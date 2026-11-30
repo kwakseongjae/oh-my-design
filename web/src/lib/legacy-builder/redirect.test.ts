@@ -19,6 +19,9 @@ describe("legacy /builder redirect table", () => {
     ["ref=toss&color=blue", "/design-systems/toss#use"],
     // Dotted ids are real ids.
     ["step=preview&ref=linear.app&cfg=x", "/design-systems/linear.app#use"],
+    // A reference merged into another lands on the survivor (2026-11-30).
+    ["ref=tokyo", "/design-systems/tokyo-metropolitan#use"],
+    ["step=preview&ref=tokyo&cfg=x", "/design-systems/tokyo-metropolitan#use"],
     // No ref at all.
     ["", "/design-systems"],
     ["step=select", "/design-systems"],

@@ -10,6 +10,11 @@ const BLOG_ON_SUBDOMAIN = process.env.NEXT_PUBLIC_BLOG_SUBDOMAIN === "1";
 // reason; __tests__/docs-redirects.test.ts asserts they agree.
 const DOCS_LOCALE_PATTERN = "en|ko|ja|zh-cn|zh-tw";
 
+// Removed duplicate references → the reference that stayed, mirrored from
+// src/lib/merged-references.ts (MERGED_REFERENCES) for the same reason;
+// __tests__/merged-reference-redirects.test.ts asserts they agree.
+const MERGED_REFERENCES: Record<string, string> = { tokyo: "tokyo-metropolitan" };
+
 const nextConfig: NextConfig = {
   trailingSlash: false,
   outputFileTracingIncludes: {
@@ -43,6 +48,14 @@ const nextConfig: NextConfig = {
   // before rewrites: /design-systems/foo.md → 301 → /foo/design.md → /r/foo.
   async redirects() {
     return [
+      // A merged reference's old .md shape goes straight to the survivor's raw
+      // twin. It must sit above the generic rule below, which would otherwise
+      // send it to /<removed id>/design.md and add a second hop.
+      ...Object.entries(MERGED_REFERENCES).map(([removed, kept]) => ({
+        source: `/design-systems/${removed}.md`,
+        destination: `/${kept}/design.md`,
+        permanent: true,
+      })),
       {
         source: "/design-systems/:id.md",
         destination: "/:id/design.md",
@@ -72,6 +85,24 @@ const nextConfig: NextConfig = {
       { source: "/changelog/:version", destination: "/changelog#v:version", permanent: true },
       { source: "/alternatives/:slug", destination: "/alternatives#:slug", permanent: true },
       { source: "/cli", destination: "/docs/en", permanent: true },
+      // Merged references (owner decision 2026-11-30, tokyo → tokyo-metropolitan;
+      // table and reasons in src/lib/merged-references.ts). Every URL that carried
+      // the removed id lands on the surviving reference in one hop: the item page
+      // in each locale (/ja/design-systems arrives later; the rule is harmless
+      // before it), and the raw twin. Redirects run before the /:id/design.md
+      // rewrite above, so /<removed>/design.md never reaches /r/<removed>.
+      ...Object.entries(MERGED_REFERENCES).flatMap(([removed, kept]) =>
+        ["", "/ko", "/ja"]
+          .map((locale) => ({
+            source: `${locale}/design-systems/${removed}`,
+            destination: `${locale}/design-systems/${kept}`,
+            permanent: true,
+          }))
+          .concat(
+            { source: `/${removed}/design.md`, destination: `/${kept}/design.md`, permanent: true },
+            { source: `/r/${removed}`, destination: `/r/${kept}`, permanent: true },
+          ),
+      ),
       // The retired MCP connector's docs page (listed in the Connectors Directory
       // submission). What it promised, reading DESIGN.md from an agent without a
       // browser, now lives in "Use a DESIGN.md without the CLI". It pointed at
