@@ -25,6 +25,29 @@
 - Claude 백그라운드 에이전트는 동시에 2개까지다. 맡길 일이 서로 독립이고 직접 하는 것보다 쌀 때만 띄운다.
 - Haiku는 쓰지 않는다(9월 수집 시험에서 세 번 모두 탈락).
 
+### 2026-11-30 다시 배정: Codex 6.2를 더 쓰고 Opus · Sonnet을 아낀다
+
+오너(2026-11-30): 「작업에 조금 더 6.2 astra나 sol 모델을 활용해도 좋을 거 같아. codex 크레딧이 조금 있긴 하거든. fable은 대체 못하니까 OPUS랑 sonnet을 효율적으로 사용하는 관점에서 접근해줘. 내가 매기고 있는 벤치마크는 opus > astra > sol = sonnet」
+
+위 표는 그대로 두고, 아래 줄이 겹치는 곳에서는 아래가 이긴다. 「확인 전」은 이 저장소에서 아직 재 보지 않았다는 뜻이고, 처음 쓸 때 옛 수치와 비교해 적는다.
+
+| 일 | 전 | 지금 | 비고 |
+|---|---|---|---|
+| 끝이 시험으로 분명한 구현(스크립트, 실행기, 데이터 처리, 동작 고침) | Opus(`ops-builder`) | Codex `gpt-6.2-astra` · high | 본 세션이 diff를 읽고 시험을 다시 돌린다. 확인 전 |
+| 취향이 걸린 일(시안, 화면 구현, 문구, 글) | Opus | Opus 그대로 | 시안은 본 세션이 그리거나 Opus가 그린다. Codex에 맡기지 않는다 |
+| 언어 스킬 출처 조사 | Opus | Opus 그대로 | 인용이 틀리면 스킬 전체의 신뢰가 깨진다 |
+| 실측 표, 기계적인 정리와 옮기기 | Sonnet(`ops-measure-analyst`) | Codex `gpt-6.2-sol` · medium | Sonnet은 Codex가 한도나 오류로 멈출 때. 확인 전 |
+| 새 레퍼런스 수집 · 작성 | Codex `gpt-6.1-sol` · medium | Codex `gpt-6.2-sol` · medium | 첫 배치를 9차 수치(verified 비율, 곳당 시간, 컴포넌트 수)와 비교한 뒤 굳힌다. `run-queue.sh`가 모델을 넘기지 않으므로 돌리기 전에 인자를 더한다 |
+| 레퍼런스 독립 검수 | Codex `gpt-6.1-sol` · high | Codex `gpt-6.2-astra` · high | aphrodite-mela가 11/26에 잰 값: astra high가 sol high보다 토큰을 덜 쓰고 더 찾았다. 여기서는 확인 전 |
+| 새 일본어 교차 점검(상시) | Codex `gpt-6.1-sol` · high | Codex `gpt-6.2-astra` · high | 11/30 폰 메뉴 문구부터 |
+| 동향 스카우트, 웹 조사 | Sonnet | Sonnet 그대로 | 웹 검색이 필요한 일 |
+| 평가 실행의 생성 모델 | — | 실험 변수다 | 계획서에 적힌 모델만. 아끼려고 바꾸지 않는다 |
+| 지휘, 지시서, 최종 검수, 오너와의 대화 | Fable | Fable 그대로 | |
+
+- Codex 동시 실행 4개는 이 Mac 전체의 한도다. 다른 프로젝트(aphrodite-mela)의 실행도 센다: 띄우기 전에 `pgrep -f "codex exec"`로 본다. 평가 실행기(`scripts/lang/*/run-arm.sh`)는 `spawn.sh`의 계수를 거치지 않으므로 평가와 레퍼런스 워커를 겹쳐 띄우지 않는다.
+- 크레딧은 「조금」이다. 보고마다 그 사이에 쓴 Codex 실행 수를 적는다.
+- `~/.codex/config.toml`은 건드리지 않는다(기본값은 `gpt-6.1-sol` · medium). 부를 때마다 모델과 effort를 적고, 로그 머리의 `model:` 줄을 읽은 뒤 결과를 믿는다.
+
 ## 2. 모델별로 지시서를 쓸 때
 
 **Fable 5.2 (본 세션, 규칙 검증)**

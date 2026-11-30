@@ -4,7 +4,14 @@
 새 일이 생기면 「지금」 블록을 고쳐 쓰고, 날짜 절은 최근 것만 아래에 둔다. 오래된 절은 `docs/archive/state/`로 옮긴다.
 방향과 트랙은 `docs/ROADMAP.md`, 오너에게 묻는 것과 묻지 않는 것은 `docs/AUTONOMY_LOOP.md` §1–2에 있다.
 
-## 지금 (2026-11-30 15:58) — **새 세션이 맨 먼저 할 일: 보고 페이지를 지금 계정에 새 아티팩트로 올린다**(묻지 않음, 오너 11/30 승인. `~/.omd-workers/reports/2026-11-30-sprint/index.html` + `img/` · `hdr/` · `mock-header/` 그림 59장. 폴더를 세션 scratchpad로 복사 → 아티팩트 guide → 게시) · **오너 대기: 승인 셋(#166 → #165 → #168, 페이지가 올라간 뒤의 go만) · 폰 헤더 시안 A/B/C · 논의(「이긴다」의 뜻, 기준선 재실험 채널, 방향 셋)** · 도는 에이전트 없음 · 서버 없음 · 영상 v5는 오너가 더 봄
+## 지금 (2026-11-30 18:15) — **사용 한도로 중간에 멈춤.** 새 세션: ① 보고 페이지를 지금 계정에 아티팩트로(`~/.omd-workers/reports/2026-11-30-sprint/index.html`) ② 기준선 결과 읽기: `node scripts/lang/skill-eval/report-ko.mjs ~/.omd-workers/skill-eval/20261130-ko`(9회, `logs/status-A.txt`에 ALL DONE) → PLAN.md의 표대로 판정해 보고 ③ 일본어 점검 결과 `~/.omd-workers/review/2026-11-30-ja-menu/verdicts.json` ④ ROADMAP §5-1을 「증명 + 연료」로 고쳐 쓰기(아직 안 함) · JOURNAL · asktrack ingest · **오너 대기: 폰 메뉴 시안 A/B(추천 B)** · 머지 셋은 헤더 구현과 전 · 후 그림 뒤
+
+**11/30 16:50 오너: 헤더 시안 전부 반려(햄버거는 OK, 펼친 면을 참고 화면처럼) · 방향은 「증명과 연료 먼저」 · 머지는 헤더가 해결되면 · Codex 6.2 astra/sol을 더 쓰고 Opus · Sonnet은 아끼기(순위 opus > astra > sol = sonnet)**
+- 시안 2차 17장(`scripts/report/mock-header.mjs`, A = 참고 화면에 가깝게 / B = design.md 규칙대로). 내 해석: 시안 컨펌 → 세 PR을 합친 위에서 구현 → 전 · 후 → 넷을 함께 머지.
+- 증명: 계획서 `docs/research/2026-11-30-skill-head-to-head/PLAN.md`, 1단계(한국어 A갈래 9회, astra medium)를 18:11에 띄움. 판정 기준은 결과 전에 적음.
+- 연료: 11/02 센서스의 남은 162곳은 reject 118 · blocked 36 · weak 8, promising 0. 10차는 11/13에 이미 착지(§5-1의 「10차 8곳」 「700은 1월 초」는 틀림). 첫 일은 새 후보 조사.
+- 모델 배정은 `docs/workers/ROLES.md` §1 아래, 메모리 `feedback_model_ranking.md`.
+
 
 **11/30 15:40 오너: 「정할것 중에서 1235는 승인이고, 4번은 지금부터 나랑 의논하면 좋을 거 같아 … 일본어쪽에서 모바일 뷰 기준 헤더가 햄버거 스택같은 형태로 바뀌지 않고 두줄로 보이는 거 같은데, 이 부분은 제대로 작업해서 시안 보여주고 컨펌 받아줘. 한국어 버전이나 영어 버전도 같은 이슈가 있는지 … MCP쪽은 작업한게 있을까 ? mcp를 같이 가져간다면 스킬을 단독으로 가져가는 것 대비해서 얻는 이점 … 지금 내 제일 관심사 두개는 aphrodite-mela 프로젝트 … 와 emil의 스킬을 이기는것」**
 - 내 해석: 정할 것 1 · 2 · 3 · 5 = A로 승인(Codex 상시 · 제목과 표본 · 대표 언어는 일본어판 · 보고는 지금 계정). **승인 카드 셋(머지)은 말하지 않았으므로 머지하지 않음.** 4는 논의.
