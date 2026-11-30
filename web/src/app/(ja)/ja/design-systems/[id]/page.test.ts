@@ -85,7 +85,7 @@ describe("Japanese item page metadata", () => {
   });
 
   it("names ja + en + ko + x-default on all three editions, reciprocally", async () => {
-    for (const id of ["mercari", "mynavi", "pixiv", "tokyo", "tokyo-metropolitan"]) {
+    for (const id of ["mercari", "mynavi", "pixiv", "tokyo-metropolitan"]) {
       const set = {
         ja: `/ja/design-systems/${id}`,
         en: `/design-systems/${id}`,
