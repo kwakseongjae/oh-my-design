@@ -99,6 +99,21 @@ tags: [release, design-systems]
 없는 로케일은 hreflang에서 빠진다. 반대로 EN만 있으면 `/blog/<slug>`가
 `/blog/en/<slug>`로 307한다.
 
+## 3.1 일본어판
+
+일본어 독자를 먼저 보고 쓴 글은 `web/src/content/blog/<slug>/ja.md`를 둔다(ja.md만 있어도 된다). 일본어판이 있는 글이
+하나라도 생기면 `/blog/ja`(블로그 호스트에서는 `/ja`), 일본어 피드, hreflang, 사이트맵과 사이트 일본어 페이지의 Blog 링크가
+함께 열린다(`getBlogLocales`). 아이템 페이지 링크는 `/ja/design-systems/<id>`로 단다.
+
+- **일본어 문장은 프리뷰 전에 다른 계열의 모델이 한 번 읽는다.** 반영한 뒤에는 문장을 고치지 않고, 고칠 곳이 보이면 다시
+  읽힌다. 원어민 검토가 아니라는 사실은 글 안에 적는다.
+- **그림의 일본어는 새로 짓지 않는다.** 라벨과 캡션은 점검받은 본문에 있는 말만 쓰고, 생성기는 ja.md에 없는 일본어를 그리면
+  멈춘다(`docs/research/2026-11-30-ja-ui-writing/figures.mjs`). alt 텍스트처럼 새로 쓴 일본어는 따로 읽힌다.
+- **표지.** `covers/<slug>.mjs`의 `titles.ja`는 글 제목 그대로 쓰고 끊어도 되는 자리를 `|`로 표시한다. 일본어 표지는
+  Noto Sans JP 부분 집합으로 그리므로, 집합에 없는 글자가 있으면 `render.mjs`가 멈춘다. 그때는
+  `node scripts/blog-covers/subset-ja-font.mjs <NotoSansJP[wght].ttf>`로 다시 만든다. `cover-ja.png`와, 일본어판이 처음
+  생기는 글이면 `cover-home-ja.png`도 있어야 테스트가 통과한다.
+
 ## 4. 검수 (병렬)
 
 ```
