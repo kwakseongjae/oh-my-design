@@ -52,14 +52,14 @@ describe("blog, Japanese edition, published", () => {
     }
   });
 
-  it("pairs the Korean and Japanese editions, each its own canonical, x-default on the Korean one", async () => {
+  it("pairs the Korean and Japanese editions, each its own canonical, x-default on the Japanese one", async () => {
     const { posts, metadata } = await load(false);
     expect(posts.getPostLocales(POST)).toEqual(["ko", "ja"]);
     const pair = {
       ko: "https://oh-my-design.kr/blog/" + POST,
       ja: "https://oh-my-design.kr/blog/ja/" + POST,
-      // POST_LOCALES order (lib/blog/locales.ts): Korean before Japanese, though the Japanese is the original
-      "x-default": "https://oh-my-design.kr/blog/" + POST,
+      // both editions say `primary: ja` (owner, 2026-11-30): it was written for Japanese readers first
+      "x-default": "https://oh-my-design.kr/blog/ja/" + POST,
     };
     for (const locale of ["ko", "ja"] as const) {
       const meta = metadata.blogPostMetadata(POST, locale);
@@ -156,5 +156,69 @@ describe("blog, Japanese edition, with a ja-only post (fixture)", () => {
     const posts = await import("@/lib/blog/posts");
     expect(posts.getPostLocales(SLUG)).toEqual([]);
     expect(posts.getAllPosts("ja").map((p) => p.slug)).toEqual([POST]);
+  });
+});
+
+describe("blog, a post's primary edition", () => {
+  const OLDER = ["baemin-typography-decisions", "korean-brand-colors-measured", "v2-a-design-system-your-agent-can-hold"];
+  const url = (slug: string, locale = "") => "https://oh-my-design.kr/blog" + (locale ? "/" + locale : "") + "/" + slug;
+
+  it("resolves the published post to its Japanese edition, the Korean one still served at the root", async () => {
+    const { posts, index } = await load(false);
+    expect(posts.getPost(POST)?.locale).toBe("ja");
+    expect(posts.getPost(POST, "ko")?.primary).toBe("ja");
+    expect(posts.getPost(POST, "ko")?.locale).toBe("ko");
+    // the Korean index card still opens the Korean edition at the root URL
+    expect(index("ko")).toMatch(new RegExp('lang="ko" href="/blog/' + POST + '"|href="/blog/' + POST + '" class="bh-card" lang="ko"'));
+  });
+
+  it("fails the build when editions name different primaries, naming the slug and the files", async () => {
+    vi.resetModules();
+    vi.stubEnv("BLOG_FIXTURE_DIR", join(process.cwd(), "__tests__", "fixtures", "blog-primary", "disagree"));
+    const posts = await import("@/lib/blog/posts");
+    expect(() => posts.getPost("primary-disagree")).toThrow(
+      "blog: primary-disagree — editions disagree on primary: primary-disagree/ja.md says ja, primary-disagree/ko.md says ko",
+    );
+  });
+
+  it("fails the build when primary names an edition the post does not have", async () => {
+    vi.resetModules();
+    vi.stubEnv("BLOG_FIXTURE_DIR", join(process.cwd(), "__tests__", "fixtures", "blog-primary", "missing"));
+    const posts = await import("@/lib/blog/posts");
+    expect(() => posts.getPost("primary-missing")).toThrow(
+      "blog: primary-missing — primary-missing/en.md, primary-missing/ko.md names primary: ja, but primary-missing/ja.md does not exist",
+    );
+  });
+
+  it("lists the post once in the main sitemap at its Japanese URL, both editions in the blog sitemap", async () => {
+    const { sitemap: blogSitemap } = await load(false);
+    const map = await blogSitemap.GET().text();
+    for (const loc of [url(POST), url(POST, "ja")]) {
+      const entry = map.split("<url>").find((chunk) => chunk.includes("<loc>" + loc + "</loc>"));
+      expect(entry, loc).toContain('hreflang="ko" href="' + url(POST) + '"');
+      expect(entry, loc).toContain('hreflang="ja" href="' + url(POST, "ja") + '"');
+    }
+    const { default: sitemap } = await import("@/app/sitemap");
+    const urls = (await sitemap()).map((entry) => entry.url).filter((u) => u.endsWith("/" + POST));
+    expect(urls).toEqual([url(POST, "ja")]);
+  });
+
+  it("leaves the three older posts on their Korean x-default and their Korean sitemap URL", async () => {
+    const { metadata, sitemap: blogSitemap } = await load(false);
+    const map = await blogSitemap.GET().text();
+    const { default: sitemap } = await import("@/app/sitemap");
+    const main = (await sitemap()).map((entry) => entry.url);
+    for (const slug of OLDER) {
+      for (const locale of ["ko", "en"] as const) {
+        expect(metadata.blogPostMetadata(slug, locale).alternates?.languages, slug + " " + locale).toEqual({
+          ko: url(slug),
+          en: url(slug, "en"),
+          "x-default": url(slug),
+        });
+      }
+      expect(main.filter((u) => u.endsWith("/" + slug)), slug).toEqual([url(slug)]);
+      expect(map, slug).toContain("<loc>" + url(slug) + "</loc>");
+      expect(map, slug).toContain("<loc>" + url(slug, "en") + "</loc>");
+    }
   });
 });

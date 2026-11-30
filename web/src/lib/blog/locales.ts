@@ -9,10 +9,11 @@
  *
  *  - ROOT_LOCALE is the locale that owns the blog's unprefixed URLs (/, /<slug>). Every other
  *    locale sits under its own segment (/en, /ja). It is a fact about URLs only.
- *  - POST_LOCALES order is the precedence between a post's editions when no reader locale
- *    decides: x-default, the one URL per post in the main sitemap, the locale-less lookup.
- *    A post written for Japanese readers first has no Korean edition, and its first
- *    existing edition in this order stands in. Every edition is its own rel=canonical.
+ *  - A post's primary edition decides when no reader locale does: x-default, the one URL per
+ *    post in the main sitemap, the locale-less lookup. A post names it in its frontmatter
+ *    (`primary: ja`); one that names none takes its first existing edition in POST_LOCALES
+ *    order. The loader (lib/blog/posts.ts) resolves it once and carries it on every edition
+ *    as BlogPost.primary. Every edition is its own rel=canonical.
  */
 
 export const POST_LOCALES = ["ko", "en", "ja"] as const;
@@ -32,7 +33,10 @@ export const READER_FALLBACK: Readonly<Record<PostLocale, readonly PostLocale[]>
   ja: ["ja", "en", "ko"],
 };
 
-/** The first of `locales` in POST_LOCALES order — a post's primary edition (and x-default). */
+/**
+ * The first of `locales` in POST_LOCALES order: the primary edition of a post that names
+ * none, and the x-default of the blog indexes.
+ */
 export function primaryLocale(locales: readonly PostLocale[]): PostLocale | undefined {
   return POST_LOCALES.find((locale) => locales.includes(locale));
 }

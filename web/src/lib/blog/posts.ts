@@ -15,8 +15,13 @@
  * A post folder holds any of ko.md, en.md and ja.md; none of them is required.
  * Most posts are Korean with an English adaptation, and a post written for
  * Japanese readers first may hold ja.md alone. Callers fall back to whatever
- * exists, in the order lib/blog/locales.ts sets out (POST_LOCALES for the
- * locale-less lookup, READER_FALLBACK for an index page).
+ * exists, in the order lib/blog/locales.ts sets out (the post's primary edition
+ * for the locale-less lookup, READER_FALLBACK for an index page).
+ *
+ * The primary edition is resolved here, once per post, and carried on every
+ * edition as `primary`: the frontmatter's `primary` when the post names one,
+ * otherwise the first of POST_LOCALES the post has. Editions that name it must
+ * agree, and the edition they name must exist; the build fails otherwise.
  *
  * BLOG_FIXTURE_DIR adds the post folders of a second directory, outside a
  * production build only. Tests and render checks use it to exercise a locale
@@ -26,7 +31,7 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from "fs";
 import { join } from "path";
-import { parseFrontmatter } from "./frontmatter";
+import { parseFrontmatter, type PostFrontmatter } from "./frontmatter";
 import {
   POST_LOCALES,
   READER_FALLBACK,
@@ -41,6 +46,11 @@ export { POST_LOCALES, ROOT_LOCALE, type PostLocale };
 export interface BlogPost {
   slug: string;
   locale: PostLocale;
+  /**
+   * The post's primary edition, the same on every edition of it: x-default, the locale-less
+   * lookup and the post's one URL in the main sitemap. Resolved by the loader (see above).
+   */
+  primary: PostLocale;
   title: string;
   description: string;
   /** ISO date, publication day. */
@@ -95,7 +105,8 @@ function loadPosts(): PostsBySlug {
     }
 
     const byLocale: Partial<Record<PostLocale, BlogPost>> = {};
-    for (const file of readdirSync(dir)) {
+    const declared: Array<{ file: string; primary: PostLocale }> = [];
+    for (const file of readdirSync(dir).sort()) {
       if (!file.endsWith(".md")) continue;
       const locale = file.slice(0, -".md".length);
       if (!isPostLocale(locale)) {
@@ -106,13 +117,18 @@ function loadPosts(): PostsBySlug {
       const source = `blog/${slug}/${file}`;
       const { data, body } = parseFrontmatter(readFileSync(join(dir, file), "utf-8"), source);
       if (!body) throw new Error(`${source}: post has no body`);
+      const { primary, ...fields }: PostFrontmatter = data;
+      if (primary) declared.push({ file, primary });
       const cover = coverOf(slug, locale);
-      byLocale[locale] = { slug, locale, ...data, body, ...(cover && { cover }) };
+      // primary is a placeholder until every edition is read
+      byLocale[locale] = { slug, locale, primary: locale, ...fields, body, ...(cover && { cover }) };
     }
 
     if (Object.keys(byLocale).length === 0) {
       throw new Error(`blog: ${slug}/ has no <locale>.md file`);
     }
+    const primary = resolvePrimary(slug, byLocale, declared);
+    for (const post of Object.values(byLocale)) post.primary = primary;
     posts.set(slug, byLocale);
   }
 
@@ -126,11 +142,34 @@ function localesOf(byLocale: Editions): PostLocale[] {
   return POST_LOCALES.filter((locale) => byLocale[locale]);
 }
 
-/** That locale's edition; with no locale, the primary edition (lib/blog/locales.ts). */
+/**
+ * A post's primary edition: the one its editions name in `primary`, or the first of
+ * POST_LOCALES it has. Throws when editions name different ones or name a missing edition.
+ */
+function resolvePrimary(
+  slug: string,
+  byLocale: Editions,
+  declared: ReadonlyArray<{ file: string; primary: PostLocale }>,
+): PostLocale {
+  const fallback = primaryLocale(localesOf(byLocale))!;
+  if (declared.length === 0) return fallback;
+  const named = declared[0].primary;
+  if (declared.some((d) => d.primary !== named)) {
+    const says = declared.map((d) => `${slug}/${d.file} says ${d.primary}`).join(", ");
+    throw new Error(`blog: ${slug} — editions disagree on primary: ${says}`);
+  }
+  if (!byLocale[named]) {
+    const files = declared.map((d) => `${slug}/${d.file}`).join(", ");
+    throw new Error(`blog: ${slug} — ${files} names primary: ${named}, but ${slug}/${named}.md does not exist`);
+  }
+  return named;
+}
+
+/** That locale's edition; with no locale, the primary edition. */
 function pick(byLocale: Editions, locale?: PostLocale): BlogPost | undefined {
   if (locale) return byLocale[locale];
-  const primary = primaryLocale(localesOf(byLocale));
-  return primary && byLocale[primary];
+  const any = Object.values(byLocale)[0];
+  return any && byLocale[any.primary];
 }
 
 /**

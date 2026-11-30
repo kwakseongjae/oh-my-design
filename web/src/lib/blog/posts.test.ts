@@ -47,12 +47,15 @@ describe("locale fallback", () => {
     }
   });
 
-  it("prefers the root locale when the post has one, and otherwise the first edition in POST_LOCALES order", () => {
+  it("resolves to the edition the post names as primary, otherwise the root locale, then POST_LOCALES order", () => {
     for (const slug of slugs) {
-      if (getPostLocales(slug).includes(ROOT_LOCALE)) {
-        expect(getPost(slug)!.locale).toBe(ROOT_LOCALE);
-      }
-      expect(getPost(slug)!.locale).toBe(primaryLocale(getPostLocales(slug)));
+      const post = getPost(slug)!;
+      // every edition carries the same resolved primary, and the locale-less lookup returns it
+      for (const locale of getPostLocales(slug)) expect(getPost(slug, locale)!.primary, slug).toBe(post.primary);
+      expect(post.locale, slug).toBe(post.primary);
+      if (slug === "ai-japanese-ui-nine-pages-checked") continue; // names `primary: ja`
+      if (getPostLocales(slug).includes(ROOT_LOCALE)) expect(post.locale, slug).toBe(ROOT_LOCALE);
+      expect(post.locale, slug).toBe(primaryLocale(getPostLocales(slug)));
     }
   });
 

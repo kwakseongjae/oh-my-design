@@ -70,8 +70,12 @@ tags: [release, design-systems]
 본문...
 ```
 
-허용 키는 `title` / `description` / `date` / `tags` 넷뿐. `date`는 `YYYY-MM-DD`,
+필수 키는 `title` / `description` / `date` / `tags` 넷, 선택 키는 `updated`(수정일)와 `primary` 둘이다. `date`는 `YYYY-MM-DD`,
 `tags`는 비어 있으면 안 된다.
+
+`primary: ja`처럼 `primary`에 로케일을 적으면 그 판이 글의 대표판이 된다(x-default, 메인 sitemap에 올라가는 하나의 URL).
+적지 않으면 ko → en → ja 순서로 처음 있는 판이다. 판마다 같은 값을 적는다. 판끼리 값이 다르거나 없는 판을 가리키면
+빌드가 실패한다. rel=canonical은 판마다 자기 자신 그대로다.
 
 ## 2. 한국어 다듬기
 

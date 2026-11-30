@@ -2,10 +2,10 @@
  * Metadata builders shared by the four blog routes (index and post, ko and en).
  *
  * hreflang lists only the locales a post actually has: advertising a Korean
- * alternate that 404s is worse than advertising none. x-default points at the
- * primary edition (lib/blog/locales.ts): Korean when it exists, otherwise the
- * first of English and Japanese the post has. An index lists the published
- * locales only (getBlogLocales).
+ * alternate that 404s is worse than advertising none. A post's x-default points
+ * at its primary edition (BlogPost.primary: the one its frontmatter names,
+ * otherwise Korean when it exists, then English, then Japanese). An index lists
+ * the published locales only (getBlogLocales), x-default on the first of them.
  */
 
 import type { Metadata } from "next";
@@ -37,11 +37,11 @@ function indexImage(locale: PostLocale) {
 function languageMap(
   locales: PostLocale[],
   url: (locale: PostLocale) => string,
+  xDefault: PostLocale | undefined,
 ): Record<string, string> {
   const languages: Record<string, string> = {};
   for (const locale of locales) languages[HTML_LANG[locale]] = url(locale);
-  const fallback = primaryLocale(locales);
-  if (fallback) languages["x-default"] = url(fallback);
+  if (xDefault) languages["x-default"] = url(xDefault);
   return languages;
 }
 
@@ -65,7 +65,7 @@ export function blogIndexMetadata(locale: PostLocale): Metadata {
     description: chrome.indexIntro,
     alternates: {
       canonical: url,
-      languages: languageMap(getBlogLocales(), blogIndexUrl),
+      languages: languageMap(getBlogLocales(), blogIndexUrl, primaryLocale(getBlogLocales())),
       types: feedAlternate(locale),
     },
     openGraph: {
@@ -98,7 +98,7 @@ export function blogPostMetadata(slug: string, locale: PostLocale): Metadata {
     keywords: post.tags,
     alternates: {
       canonical: url,
-      languages: languageMap(locales, (l) => blogPostUrl(slug, l)),
+      languages: languageMap(locales, (l) => blogPostUrl(slug, l), post.primary),
       types: feedAlternate(post.locale),
     },
     openGraph: {

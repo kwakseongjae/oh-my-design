@@ -3,6 +3,7 @@ title: "AI가 짠 일본어 화면 9개를 검사해 보니, 조판은 깨끗하
 description: "Codex의 gpt-6.1-sol이 만든 일본어 화면 9개를 검사했습니다. 조판 경고는 0건이었습니다. 대신 「あなた」(당신)가 9개 화면 모두에 들어갔고(39곳), 한자 비율도 9개 모두 30%를 넘었습니다."
 date: 2026-11-30
 tags: [data, japanese, ux-writing, typography, ai]
+primary: ja
 ---
 
 일본어 화면을 AI 코딩 에이전트로 만든다면 행간이나 글꼴보다 문구를 먼저 보셔야 할 것 같습니다. Codex CLI의 gpt-6.1-sol(medium, 스킬 없음)에게 과제 세 개를 세 번씩 맡겨 일본어 화면 아홉 개를 만들고, oh-my-design의 검사기로 읽었습니다.
