@@ -1,0 +1,21 @@
+/* A Japanese post (bp-ja on the article, components/blog/post-view.tsx). Loaded by the (blog-ja) root
+   layout only, so the Korean and English posts' styles are untouched. Unlayered on purpose: these
+   override the Tailwind utilities the shared Markdown renderer sets (text-sm, leading-relaxed,
+   tracking-tight), which sit in @layer utilities.
+
+   docs/drafts/kana/references/rules.md: Noto Sans JP for body (JT-22, through --sq-f-ja); body 16px
+   with line-height 1.8 (JT-01; 1.7 is the floor here); no negative letter-spacing (JT-05: 0, .01em or
+   .02em only); word-break normal, not keep-all, which would leave Japanese with no break points
+   (JT-13); line-break strict for kinsoku; headings keep phrases whole with auto-phrase, which Chrome
+   honours under lang="ja" (JT-14). */
+
+.bp-ja{font-family:var(--sq-f-ja);word-break:normal;line-break:strict;text-autospace:normal;letter-spacing:0}
+.bp-ja *{letter-spacing:0}
+.bp-ja :is(p,li,blockquote,dd,dt,td,th){font-size:16px;line-height:1.8}
+.bp-ja h1{line-height:1.4;word-break:auto-phrase}
+.bp-ja :is(h2,h3,h4){line-height:1.5;word-break:auto-phrase}
+/* the description under the title: text-lg, so 18px */
+.bp-ja h1 + p{font-size:18px;line-height:1.8}
+/* the date is set in the mono face, which has no kanji: 2026年11月30日 takes the page's face instead */
+.bp-ja time{font-family:inherit;text-transform:none}
+.bp-ja :is(pre,code){font-family:var(--font-geist-mono),var(--sq-f-ja)}

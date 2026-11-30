@@ -3,6 +3,7 @@ import { SITE_LOCALES, SITE_LOCALE_META, type SiteLocale } from "@/lib/i18n/site
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { docsHref, type DocsLocale } from "@/lib/docs/locales";
 import { blogIndexHref } from "@/lib/site";
+import type { PostLocale } from "@/lib/blog/locales";
 import { ManageConsentButton } from "@/components/manage-consent-button";
 import { fmt, getCopy } from "./copy";
 import { GITHUB_MARK, NPM_URL, THREADS_MARK, THREADS_URL, getChromeCopy, type Mark } from "./copy/r11-chrome";
@@ -37,7 +38,10 @@ export function SiteFooterA({
   origin = "",
   extraLinks = [],
   docsLocale,
+  blogLocale = blogLocaleOf(locale),
 }: {
+  /** The blog edition the Blog link opens (SiteHeaderA's prop of the same name). */
+  blogLocale?: PostLocale;
   locale?: SiteLocale;
   current?: SiteLocale | null;
   /** Prefix for internal links; the blog passes the site origin on its own host. */
@@ -52,8 +56,7 @@ export function SiteFooterA({
   const meta = SITE_LOCALE_META[locale];
   const o = (path: string) => `${origin}${path}`;
   const docs = docsLocale ?? DOCS_LOCALE_OF[locale];
-  const blogLocale = blogLocaleOf(locale);
-  const blogHref = blogHrefFor(locale);
+  const blogHref = blogHrefFor(locale, blogLocale);
   // the blog's own footer passes its index again; the Product column already has it
   const extras = extraLinks.filter((l) => l.href !== blogIndexHref(blogLocale));
   const ext = { target: "_blank", rel: "noopener noreferrer" } as const;

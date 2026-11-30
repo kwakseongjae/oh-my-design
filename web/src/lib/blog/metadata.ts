@@ -3,21 +3,17 @@
  *
  * hreflang lists only the locales a post actually has: advertising a Korean
  * alternate that 404s is worse than advertising none. x-default points at the
- * canonical locale when it exists, and at the only version otherwise.
+ * primary edition (lib/blog/locales.ts): Korean when it exists, otherwise the
+ * first of English and Japanese the post has. An index lists the published
+ * locales only (getBlogLocales).
  */
 
 import type { Metadata } from "next";
 import { BLOG_CHROME } from "./i18n";
-import {
-  CANONICAL_LOCALE,
-  HTML_LANG,
-  OG_LOCALE,
-  POST_LOCALES,
-  type PostLocale,
-} from "./locales";
+import { HTML_LANG, OG_LOCALE, primaryLocale, type PostLocale } from "./locales";
 import { existsSync } from "fs";
 import { join } from "path";
-import { getPost, getPostLocales, lastModified, type BlogPost } from "./posts";
+import { getBlogLocales, getPost, getPostLocales, lastModified, type BlogPost } from "./posts";
 import { DEFAULT_OG_IMAGE, SITE_ORIGIN, blogFeedUrl, blogIndexUrl, blogPostUrl } from "@/lib/site";
 
 const SITE_NAME = "oh-my-design";
@@ -44,7 +40,7 @@ function languageMap(
 ): Record<string, string> {
   const languages: Record<string, string> = {};
   for (const locale of locales) languages[HTML_LANG[locale]] = url(locale);
-  const fallback = locales.includes(CANONICAL_LOCALE) ? CANONICAL_LOCALE : locales[0];
+  const fallback = primaryLocale(locales);
   if (fallback) languages["x-default"] = url(fallback);
   return languages;
 }
@@ -69,7 +65,7 @@ export function blogIndexMetadata(locale: PostLocale): Metadata {
     description: chrome.indexIntro,
     alternates: {
       canonical: url,
-      languages: languageMap([...POST_LOCALES], blogIndexUrl),
+      languages: languageMap(getBlogLocales(), blogIndexUrl),
       types: feedAlternate(locale),
     },
     openGraph: {

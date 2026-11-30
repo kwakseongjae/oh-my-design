@@ -4,8 +4,9 @@
  * post cards with each post's cover. web/public/design.md: Asset: the blog field, Asset: blog covers,
  * Component: topic chips, Component: post card.
  *
- * A post that has no version in this locale still gets a card, carrying a badge and linking to the
- * locale it does exist in, rather than disappearing from the list.
+ * A post that has no version in this locale still gets a card, after the posts that do, carrying the
+ * short code of the language it is shown in and linking to that edition, rather than disappearing
+ * from the list.
  *
  * No back link to the main site above the title (owner, 2026-11-23): the blog reads as a site of
  * its own. The way back is the shared header's logo and nav and the footer's links.
@@ -17,8 +18,8 @@ import { BlogFooter } from "./blog-footer";
 import { BlogHeader } from "./blog-header";
 import { TopicGrid } from "./topic-grid";
 import { BLOG_CHROME, formatPostDate } from "@/lib/blog/i18n";
-import { OTHER_LOCALE, type PostLocale } from "@/lib/blog/locales";
-import { listPosts } from "@/lib/blog/posts";
+import type { PostLocale } from "@/lib/blog/locales";
+import { getBlogLocales, listPosts } from "@/lib/blog/posts";
 import { TOPICS, topicsOf } from "@/lib/blog/topics";
 import { blogIndexHref, blogPostHref } from "@/lib/site";
 import "./blog-home.css";
@@ -26,7 +27,9 @@ import "./blog-home.css";
 export function BlogIndexView({ locale }: { locale: PostLocale }) {
   const posts = listPosts(locale).map((post) => ({ post, topics: topicsOf(post.tags) }));
   const chrome = BLOG_CHROME[locale];
-  const other = OTHER_LOCALE[locale];
+  const switchTo = getBlogLocales()
+    .filter((l) => l !== locale)
+    .map((l) => ({ locale: l, href: blogIndexHref(l) }));
   const chips = TOPICS.map((topic) => ({
     id: topic.id,
     label: topic.label[locale],
@@ -35,7 +38,7 @@ export function BlogIndexView({ locale }: { locale: PostLocale }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <BlogHeader locale={locale} switchTo={blogIndexHref(other)} />
+      <BlogHeader locale={locale} switchTo={switchTo} />
 
       <main id="main" className="bh" lang={locale}>
         <section className="bh-banner" aria-hidden="true">
@@ -66,7 +69,7 @@ export function BlogIndexView({ locale }: { locale: PostLocale }) {
                 </div>
                 <div className="bh-cap">
                   <div className="bh-topics">
-                    {post.locale !== locale && <span className="bh-badge">{chrome.otherLanguageBadge}</span>}
+                    {post.locale !== locale && <span className="bh-badge">{BLOG_CHROME[post.locale].localeShort}</span>}
                     {topics.map((topic) => (
                       <span key={topic.id}>{topic.label[locale]}</span>
                     ))}

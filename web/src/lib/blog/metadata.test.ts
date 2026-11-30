@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { blogIndexMetadata, blogPostJsonLd, blogPostMetadata } from "./metadata";
-import { getAllPosts, getPost, getPostLocales, lastModified } from "./posts";
+import { getAllPosts, getBlogLocales, getPost, getPostLocales, lastModified } from "./posts";
 import { POST_LOCALES } from "./locales";
 import { readFileSync } from "fs";
 import { join } from "path";
@@ -58,7 +58,7 @@ describe("blog metadata", () => {
   });
 
   it("gives each index its own localized share card, not the main site's", () => {
-    for (const locale of POST_LOCALES) {
+    for (const locale of getBlogLocales()) {
       const meta = blogIndexMetadata(locale);
       const og = meta.openGraph as Record<string, unknown>;
       const twitter = meta.twitter as Record<string, unknown>;
@@ -98,7 +98,7 @@ describe("blog covers (scripts/blog-covers)", () => {
         expect(pngSize(`/blog-assets/${slug}/cover-${locale}.png`)).toEqual([1200, 630]);
       }
     }
-    for (const locale of POST_LOCALES) expect(pngSize(`/blog-assets/cover-home-${locale}.png`)).toEqual([1200, 630]);
+    for (const locale of getBlogLocales()) expect(pngSize(`/blog-assets/cover-home-${locale}.png`)).toEqual([1200, 630]);
   });
 
   it("shares the cover, not the drawn card, as og:image and twitter:image", () => {

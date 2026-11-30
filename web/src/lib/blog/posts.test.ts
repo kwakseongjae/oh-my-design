@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { CANONICAL_LOCALE, getAllPosts, getPost, getPostLocales, listPosts } from "./posts";
+import { getAllPosts, getBlogLocales, getPost, getPostLocales, listPosts } from "./posts";
+import { POST_LOCALES, ROOT_LOCALE, primaryLocale } from "./locales";
 
 /**
  * These run against the real src/content/blog tree, so a malformed post fails
@@ -46,25 +47,35 @@ describe("locale fallback", () => {
     }
   });
 
-  it("prefers the canonical locale when the post has one", () => {
+  it("prefers the root locale when the post has one, and otherwise the first edition in POST_LOCALES order", () => {
     for (const slug of slugs) {
-      if (getPostLocales(slug).includes(CANONICAL_LOCALE)) {
-        expect(getPost(slug)!.locale).toBe(CANONICAL_LOCALE);
+      if (getPostLocales(slug).includes(ROOT_LOCALE)) {
+        expect(getPost(slug)!.locale).toBe(ROOT_LOCALE);
       }
+      expect(getPost(slug)!.locale).toBe(primaryLocale(getPostLocales(slug)));
     }
   });
 
   it("lists a post on every index, in its own locale when there is no translation", () => {
     // A reader of one index still sees a post written only in the other —
     // hiding it from half the audience is worse than admitting the gap.
-    for (const locale of ["ko", "en"] as const) {
+    for (const locale of POST_LOCALES) {
       expect(listPosts(locale).map((post) => post.slug).sort()).toEqual([...slugs].sort());
+    }
+  });
+
+  it("publishes the root locale always and another locale only once a post exists in it", () => {
+    const locales = getBlogLocales();
+    expect(locales).toContain(ROOT_LOCALE);
+    for (const locale of POST_LOCALES) {
+      if (locale === ROOT_LOCALE) continue;
+      expect(locales.includes(locale), locale).toBe(getAllPosts(locale).length > 0);
     }
   });
 
   it("returns nothing when a locale the post does not have is demanded", () => {
     for (const slug of slugs) {
-      for (const locale of ["ko", "en"] as const) {
+      for (const locale of POST_LOCALES) {
         if (!getPostLocales(slug).includes(locale)) {
           expect(getPost(slug, locale)).toBeUndefined();
           expect(getAllPosts(locale).map((post) => post.slug)).not.toContain(slug);

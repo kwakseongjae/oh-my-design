@@ -1,16 +1,19 @@
 import { ImageResponse } from "next/og";
 import { NextRequest, NextResponse } from "next/server";
 import { getPost } from "@/lib/blog/posts";
-import { isPostLocale } from "@/lib/blog/locales";
+import { isPostLocale, type PostLocale } from "@/lib/blog/locales";
 
 /**
  * OG card for a blog post, at /og/blog?slug=<slug>&locale=<locale>. Not under
  * /api/: robots.txt disallows that prefix and share-card fetchers obey it.
  *
- * The canonical locale is Korean and none of the site's fonts carry Hangul, so
- * the font is fetched per-render as a Google Fonts subset — a few KB, and the
- * result is cached by the crawlers that fetch OG images. Satori cannot parse
- * woff2, hence the ancient User-Agent: it makes Google serve a plain woff.
+ * Most posts are Korean, a Japanese post needs kanji and kana, and none of the
+ * site's fonts carry either, so the font is fetched per-render as a Google Fonts
+ * subset of the face for the post's locale — a few KB, and the result is cached
+ * by the crawlers that fetch OG images. Noto Sans KR has no kana and only the
+ * hanja of Korean, so a Japanese title in it would come out part tofu. Satori
+ * cannot parse woff2, hence the ancient User-Agent: it makes Google serve a
+ * plain woff.
  *
  * The subset must cover *every* string the card draws, not just the title. Ask
  * for the title alone and the date renders half in this font and half in the
@@ -20,12 +23,13 @@ import { isPostLocale } from "@/lib/blog/locales";
  * row of missing glyphs would look worse than a card that says less.
  */
 
-const FONT_FAMILY = "Noto Sans KR";
+/** The card's face per post locale. English keeps Noto Sans KR, which it has always used. */
+const FONT_FAMILY: Record<PostLocale, string> = { ko: "Noto Sans KR", en: "Noto Sans KR", ja: "Noto Sans JP" };
 
-async function loadTitleFont(text: string): Promise<ArrayBuffer | null> {
+async function loadTitleFont(family: string, text: string): Promise<ArrayBuffer | null> {
   try {
     const css = await fetch(
-      `https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700&text=${encodeURIComponent(text)}`,
+      `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@700&text=${encodeURIComponent(text)}`,
       { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 6.1)" } },
     ).then((res) => (res.ok ? res.text() : null));
     if (!css) return null;
@@ -50,7 +54,8 @@ export async function GET(req: NextRequest) {
 
   const eyebrow = "OH-MY-DESIGN / BLOG";
   const tags = post.tags.slice(0, 4);
-  const font = await loadTitleFont([eyebrow, post.title, post.date, ...tags].join(""));
+  const family = FONT_FAMILY[post.locale];
+  const font = await loadTitleFont(family, [eyebrow, post.title, post.date, ...tags].join(""));
 
   return new ImageResponse(
     (
@@ -64,7 +69,7 @@ export async function GET(req: NextRequest) {
           padding: "68px",
           background: "#0a0a0f",
           color: "#fafafa",
-          fontFamily: font ? FONT_FAMILY : "sans-serif",
+          fontFamily: font ? family : "sans-serif",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -107,7 +112,7 @@ export async function GET(req: NextRequest) {
       width: 1200,
       height: 630,
       fonts: font
-        ? [{ name: FONT_FAMILY, data: font, weight: 700 as const, style: "normal" as const }]
+        ? [{ name: family, data: font, weight: 700 as const, style: "normal" as const }]
         : undefined,
     },
   );

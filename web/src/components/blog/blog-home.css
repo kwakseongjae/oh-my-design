@@ -3,6 +3,16 @@
 
 .bh{width:100%;max-width:var(--sq-max);margin:0 auto;padding:8px var(--sq-gut) 96px;font-family:var(--sq-f-ko)}
 .bh:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+/* Japanese: the Japanese index (main lang=ja), and a Japanese card on another locale's index (the card's
+   own lang=ja). --sq-f-ja is Noto Sans JP where the (blog-ja) layout loads it, the platform's Japanese
+   face elsewhere, never Wanted Sans (no kanji). No negative tracking, strict kinsoku, normal breaking
+   between characters (keep-all would leave Japanese unbreakable), phrases kept whole in headings.
+   docs/drafts/kana/references/rules.md JT-01, JT-05, JT-13, JT-14, JT-22. */
+.bh:lang(ja),.bh-card:lang(ja){font-family:var(--sq-f-ja);word-break:normal;line-break:strict;text-autospace:normal}
+.bh:lang(ja) .bh-title{letter-spacing:0;word-break:auto-phrase;line-height:1.35}
+.bh:lang(ja) .bh-lede{line-height:1.8}
+.bh-card:lang(ja) h2{letter-spacing:0;word-break:auto-phrase;line-height:1.45}
+.bh-card:lang(ja) p{line-height:1.7}
 
 /* the field banner; the poster's masks use #fff only for its alpha. Sizes: radius.panel 168px; radius.card 128px at 900px and below */
 .bh-banner{position:relative;height:168px;border-radius:var(--sq-r-panel);overflow:hidden;transform:translateZ(0)}

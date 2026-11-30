@@ -41,8 +41,7 @@ export function blogLocaleOf(locale: SiteLocale): PostLocale {
  * Where the header's and footer's "Blog" link goes: the blog's home in that language. Absolute once the
  * blog has its own host, so the link works from the main site; a path on this host until then.
  */
-export function blogHrefFor(locale: SiteLocale): string {
-  const l = blogLocaleOf(locale);
+export function blogHrefFor(locale: SiteLocale, l: PostLocale = blogLocaleOf(locale)): string {
   return BLOG_ON_SUBDOMAIN ? blogIndexUrl(l) : blogIndexHref(l);
 }
 
@@ -82,9 +81,15 @@ export function SiteHeaderA({
   twins = false,
   docsLocale,
   section,
+  blogLocale = blogLocaleOf(locale),
 }: {
   /** The site section this page belongs to, marked in the nav (the blog's pages). */
   section?: "blog";
+  /**
+   * The blog edition the Blog link opens. The blog's own pages pass the edition they belong to
+   * (the Japanese blog, once it has a post, is not what blogLocaleOf gives a Japanese page).
+   */
+  blogLocale?: PostLocale;
   /** Language-switch targets read from the page's hreflang alternates (a shared layout's header). */
   twins?: boolean;
   /** Language-switch targets when this page has translated twins (the item page). */
@@ -123,9 +128,9 @@ export function SiteHeaderA({
       <Link href={`${origin}${docsHref(docs)}`} prefetch={false}>{t.docs}</Link>
       {section === "blog" ? (
         // on the blog itself the link stays relative, so it never leaves the host the blog is served from
-        <a href={blogIndexHref(blogLocaleOf(locale))} aria-current="page">{blogLabel}</a>
+        <a href={blogIndexHref(blogLocale)} aria-current="page">{blogLabel}</a>
       ) : (
-        <a href={blogHrefFor(locale)}>{blogLabel}</a>
+        <a href={blogHrefFor(locale, blogLocale)}>{blogLabel}</a>
       )}
     </>
   );

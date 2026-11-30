@@ -175,7 +175,7 @@ describe("header: Blog is the last nav link (owner, 2026-11-23)", () => {
     const { renderToStaticMarkup } = await import("react-dom/server");
     const { createElement } = await import("react");
     const { BlogHeader } = await import("@/components/blog/blog-header");
-    const ko = renderToStaticMarkup(createElement(BlogHeader, { locale: "ko", switchTo: "/blog/en" }));
+    const ko = renderToStaticMarkup(createElement(BlogHeader, { locale: "ko", switchTo: [{ locale: "en", href: "/blog/en" }] }));
     expect(anchors(menuOf(ko, "sq-menu")).at(-1)).toEqual(["/blog", "블로그"]);
     expect(ko).toMatch(/<a href="\/blog" aria-current="page">블로그<\/a>/);
     expect(ko).not.toContain("sq-xlink-on");

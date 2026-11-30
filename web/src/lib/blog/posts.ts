@@ -12,18 +12,31 @@
  * cannot exist in one surface and not another. Like the changelog, the cache is
  * process-wide: a dev server needs a restart to pick up an edited post.
  *
- * Korean is canonical (CANONICAL_LOCALE) and English accompanies it. A post
- * with only one locale is legal — callers fall back to whatever exists — which
- * is what lets the English v2.0.0 post keep working before its Korean twin is
- * written.
+ * A post folder holds any of ko.md, en.md and ja.md; none of them is required.
+ * Most posts are Korean with an English adaptation, and a post written for
+ * Japanese readers first may hold ja.md alone. Callers fall back to whatever
+ * exists, in the order lib/blog/locales.ts sets out (POST_LOCALES for the
+ * locale-less lookup, READER_FALLBACK for an index page).
+ *
+ * BLOG_FIXTURE_DIR adds the post folders of a second directory, outside a
+ * production build only. Tests and render checks use it to exercise a locale
+ * with no published post (web/__tests__/fixtures/blog) without adding a post
+ * to src/content/blog.
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from "fs";
 import { join } from "path";
 import { parseFrontmatter } from "./frontmatter";
-import { CANONICAL_LOCALE, POST_LOCALES, isPostLocale, type PostLocale } from "./locales";
+import {
+  POST_LOCALES,
+  READER_FALLBACK,
+  ROOT_LOCALE,
+  isPostLocale,
+  primaryLocale,
+  type PostLocale,
+} from "./locales";
 
-export { CANONICAL_LOCALE, POST_LOCALES, type PostLocale };
+export { POST_LOCALES, ROOT_LOCALE, type PostLocale };
 
 export interface BlogPost {
   slug: string;
@@ -45,6 +58,13 @@ export interface BlogPost {
 }
 
 const CONTENT_DIR = join(process.cwd(), "src", "content", "blog");
+
+/** Post directories to read: the published tree, plus a fixture tree outside production builds. */
+function contentDirs(): string[] {
+  const fixtures = process.env.BLOG_FIXTURE_DIR;
+  if (!fixtures || process.env.NODE_ENV === "production") return [CONTENT_DIR];
+  return [CONTENT_DIR, fixtures];
+}
 const PUBLIC_DIR = join(process.cwd(), "public");
 
 /** Where scripts/blog-covers writes a post's cover; the public path, or undefined when there is none. */
@@ -63,9 +83,13 @@ function loadPosts(): PostsBySlug {
 
   const posts: PostsBySlug = new Map();
 
-  for (const slug of readdirSync(CONTENT_DIR).sort()) {
-    const dir = join(CONTENT_DIR, slug);
+  const folders = contentDirs()
+    .flatMap((root) => readdirSync(root).map((slug) => ({ slug, dir: join(root, slug) })))
+    .sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+
+  for (const { slug, dir } of folders) {
     if (!statSync(dir).isDirectory()) continue;
+    if (posts.has(slug)) throw new Error(`blog: "${slug}" exists twice`);
     if (!SLUG_RE.test(slug)) {
       throw new Error(`blog: "${slug}" is not a valid slug — lowercase kebab-case only`);
     }
@@ -96,19 +120,22 @@ function loadPosts(): PostsBySlug {
   return posts;
 }
 
-/** Canonical first, then any other locale that exists. */
-function pick(
-  byLocale: Partial<Record<PostLocale, BlogPost>>,
-  locale?: PostLocale,
-): BlogPost | undefined {
+type Editions = Partial<Record<PostLocale, BlogPost>>;
+
+function localesOf(byLocale: Editions): PostLocale[] {
+  return POST_LOCALES.filter((locale) => byLocale[locale]);
+}
+
+/** That locale's edition; with no locale, the primary edition (lib/blog/locales.ts). */
+function pick(byLocale: Editions, locale?: PostLocale): BlogPost | undefined {
   if (locale) return byLocale[locale];
-  return byLocale[CANONICAL_LOCALE] ?? POST_LOCALES.map((l) => byLocale[l]).find(Boolean);
+  const primary = primaryLocale(localesOf(byLocale));
+  return primary && byLocale[primary];
 }
 
 /**
- * Newest first. With no locale, returns one entry per post in its canonical
- * locale (falling back to a translation); with a locale, only posts that exist
- * in that locale.
+ * Newest first. With no locale, returns one entry per post in its primary
+ * edition; with a locale, only posts that exist in that locale.
  */
 export function getAllPosts(locale?: PostLocale): BlogPost[] {
   return [...loadPosts().values()]
@@ -118,16 +145,29 @@ export function getAllPosts(locale?: PostLocale): BlogPost[] {
 }
 
 /**
- * One entry per post for an index page: the requested locale when it exists,
- * otherwise whatever locale does. A reader of the Korean index still sees an
- * English-only post — the card links to the version that actually exists,
- * which is better than hiding the post from half the audience.
+ * One entry per post for an index page: the reader's locale when it exists,
+ * otherwise the next edition in READER_FALLBACK. A reader of the Korean index
+ * still sees an English-only post — the card links to the version that
+ * actually exists, which is better than hiding the post from part of the
+ * audience. Posts in the reader's locale come first, each group newest first.
  */
 export function listPosts(locale: PostLocale): BlogPost[] {
+  const own = (post: BlogPost) => (post.locale === locale ? 0 : 1);
   return [...loadPosts().values()]
-    .map((byLocale) => byLocale[locale] ?? pick(byLocale))
+    .map((byLocale) => READER_FALLBACK[locale].map((l) => byLocale[l]).find(Boolean))
     .filter((post): post is BlogPost => Boolean(post))
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => own(a) - own(b) || b.date.localeCompare(a.date));
+}
+
+/**
+ * The locales the blog is published in: the root locale always, any other once
+ * at least one post exists in it. Every surface that names a locale's index —
+ * hreflang, the language switch, the sitemap, robots.txt, the site header's
+ * Blog link — goes through this, so a locale with no post appears nowhere.
+ */
+export function getBlogLocales(): PostLocale[] {
+  const posts = [...loadPosts().values()];
+  return POST_LOCALES.filter((locale) => locale === ROOT_LOCALE || posts.some((byLocale) => byLocale[locale]));
 }
 
 export function getPost(slug: string, locale?: PostLocale): BlogPost | undefined {
@@ -146,5 +186,5 @@ export function lastModified(post: BlogPost): string {
 /** Which locales a post exists in — the input for hreflang links. */
 export function getPostLocales(slug: string): PostLocale[] {
   const byLocale = loadPosts().get(slug);
-  return byLocale ? POST_LOCALES.filter((locale) => byLocale[locale]) : [];
+  return byLocale ? localesOf(byLocale) : [];
 }
