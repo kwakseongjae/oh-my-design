@@ -12852,28 +12852,6 @@ export const REFERENCE_QUALITY = [
     "paletteGrounding": null
   },
   {
-    "id": "tokyo",
-    "status": "verified_v2",
-    "verifiedAt": "2026-11-12",
-    "tokensExtractedAt": "2026-11-12",
-    "nextReverifyAt": "2027-05-11",
-    "renewedSourceCount": 0,
-    "tokenSource": "live-extract",
-    "claimCount": 84,
-    "evidenceClaimCount": 84,
-    "evidenceCoverage": 1,
-    "surfaceCount": 1,
-    "sourceCount": 9,
-    "conflictCount": 0,
-    "tier1SourceCount": 9,
-    "componentCount": 5,
-    "interactiveComponentCount": 4,
-    "statedComponentCount": 4,
-    "reasonCodes": [],
-    "advisoryCodes": [],
-    "paletteGrounding": null
-  },
-  {
     "id": "tokyo-metropolitan",
     "status": "verified_v2",
     "verifiedAt": "2026-11-03",
@@ -14755,10 +14733,10 @@ export const REFERENCE_QUALITY = [
 ] as const satisfies readonly ReferenceQualityEntry[];
 
 export const REFERENCE_QUALITY_COUNTS = {
-  "verified_v2": 455,
+  "verified_v2": 454,
   "partial": 86,
   "legacy_snapshot": 81,
-  "total": 622
+  "total": 621
 } as const;
 
 export const REFERENCE_QUALITY_BY_ID: Readonly<Record<string, ReferenceQualityEntry>> = Object.freeze(
