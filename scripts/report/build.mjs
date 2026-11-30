@@ -15,6 +15,9 @@
  *     goals: { head: [..], rows: [[..]] }, numbers: [ { k, v, d } ], rules: [ { k, t } ] }
  * figure: { kind: "pair", before, after, caption, phone, tall }  two pictures, labelled 전 / 후
  *         { kind: "new", items: [ { src, caption, phone, tall } ] }   new screens, labelled 새 화면
+ *         { kind: "mock", items: [ … ] }   still mock-ups shown before anything is built, labelled 시안
+ *         { kind: "now", items: [ … ] }    the live site as it is, labelled 지금
+ * A decision may carry figures too (mock-ups to choose between).
  * "tall" puts a whole-page picture in a frame that scrolls; "phone" shows a 390px picture at phone width.
  * Text fields are plain text; `code` in backticks becomes <code>. A picture named in the data but missing on disk
  * stops the build.
@@ -38,7 +41,8 @@ const shot = (src, label, cls, o) =>
   `<figure class="shot${o.phone ? " phone" : ""}"><div class="frame${o.tall ? " tall" : ""}">${img(src, label + ": " + (o.caption ?? ""))}</div><figcaption class="${cls}">${esc(label)}</figcaption></figure>`;
 const figure = (f) => {
   if (f.kind === "pair") return `<div class="fig"><div class="pair${f.phone ? " phones" : ""}">${shot(f.before, "전", "b", f)}${shot(f.after, "후", "a", f)}</div>${f.caption ? `<p class="cap">${t(f.caption)}</p>` : ""}</div>`;
-  return `<div class="fig"><div class="news">${f.items.map((i) => shot(i.src, "새 화면" + (i.caption ? " · " + i.caption : ""), "n", i)).join("")}</div>${f.caption ? `<p class="cap">${t(f.caption)}</p>` : ""}</div>`;
+  const label = { mock: "시안", now: "지금" }[f.kind] ?? "새 화면";
+  return `<div class="fig"><div class="news">${f.items.map((i) => shot(i.src, label + (i.caption ? " · " + i.caption : ""), f.kind === "now" ? "b" : "n", i)).join("")}</div>${f.caption ? `<p class="cap">${t(f.caption)}</p>` : ""}</div>`;
 };
 const list = (items) => `<ul>${items.map((x) => `<li>${t(x)}</li>`).join("")}</ul>`;
 const kt = (items) => `<dl class="kt">${items.map((x) => `<div><dt>${t(x.k)}${x.mock ? '<span class="chip">시안 먼저</span>' : ""}</dt><dd>${t(x.t)}</dd></div>`).join("")}</dl>`;
@@ -62,6 +66,7 @@ const decisions = d.decisions.map((c, i) => `
   <h3>${t(c.title)}</h3>
   <p>${t(c.body)}</p>
   ${c.open ? `<p><b>열어 볼 것</b> ${t(c.open)}</p>` : ""}
+  ${(c.figures ?? []).map(figure).join("")}
   <div class="opts">${c.options.map((o) => `<div class="opt${o.rec ? " on" : ""}"><b>${esc(o.k)}</b>${t(o.t)}${o.rec ? '<span class="chip">추천</span>' : ""}${o.d ? `<br><span class="small">${t(o.d)}</span>` : ""}</div>`).join("")}</div>
 </section>`).join("");
 
