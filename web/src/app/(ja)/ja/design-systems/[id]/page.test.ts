@@ -125,7 +125,7 @@ describe("Japanese display names", () => {
       if (KANA_KANJI.test(n)) expect(n).toBe(r.displayName);
       else expect(n).toBe(r.name || r.displayName);
     }
-    // nine of the 76 record a kana or kanji name today
+    // nine of the 75 record a kana or kanji name today
     expect(DETAIL_IDS.ja.filter((id) => KANA_KANJI.test(detailName("ja", id)))).toHaveLength(9);
   });
 });
