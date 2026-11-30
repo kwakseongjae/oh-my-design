@@ -412,9 +412,9 @@ export const ITEM_JA: ItemChrome = {
       editorial: "エディトリアル",
     },
     license: {
-      OFL: "オープン書体 · OFL",
-      "Apache 2.0": "オープン書体 · Apache 2.0",
-      Proprietary: "商用書体",
+      OFL: "オープンソース書体 · OFL",
+      "Apache 2.0": "オープンソース書体 · Apache 2.0",
+      Proprietary: "独自ライセンスの書体",
       "Brand-proprietary": "ブランド専用書体（一般配布なし）",
       System: "システム書体",
       Mixed: "ライセンス混在",
