@@ -1,0 +1,103 @@
+{
+ "runs": 9,
+ "findings": 58,
+ "warn": 0,
+ "perRun": {
+  "p1-A-r1": {
+   "WARN": 0,
+   "FYI": 6
+  },
+  "p1-A-r2": {
+   "WARN": 0,
+   "FYI": 7
+  },
+  "p1-A-r3": {
+   "WARN": 0,
+   "FYI": 9
+  },
+  "p2-A-r1": {
+   "WARN": 0,
+   "FYI": 9
+  },
+  "p2-A-r2": {
+   "WARN": 0,
+   "FYI": 9
+  },
+  "p2-A-r3": {
+   "WARN": 0,
+   "FYI": 8
+  },
+  "p3-A-r1": {
+   "WARN": 0,
+   "FYI": 3
+  },
+  "p3-A-r2": {
+   "WARN": 0,
+   "FYI": 4
+  },
+  "p3-A-r3": {
+   "WARN": 0,
+   "FYI": 3
+  }
+ },
+ "perRule": {
+  "KW-12": {
+   "severity": "FYI",
+   "findings": 39,
+   "runs": 9,
+   "source": "WP 3-5 (translation guide only; where English has you/your)"
+  },
+  "KW-35": {
+   "severity": "FYI",
+   "findings": 9,
+   "runs": 9,
+   "source": "UB, MZ (one company guide, Ubie, gives the 3:7 aim; one translation guide, Mozilla, the direction only)"
+  },
+  "KW-02": {
+   "severity": "FYI",
+   "findings": 3,
+   "runs": 3,
+   "source": "MZ, WP, SH-app (one company guide, SmartHR, and two translation guides)"
+  },
+  "KW-20": {
+   "severity": "FYI",
+   "findings": 3,
+   "runs": 3,
+   "source": "DADS-md (government design system; modal dialogs)"
+  },
+  "KW-32": {
+   "severity": "FYI",
+   "findings": 3,
+   "runs": 2,
+   "source": "UB (one company guide, Ubie)"
+  },
+  "KW-62": {
+   "severity": "FYI",
+   "findings": 1,
+   "runs": 1,
+   "source": "MS (translation guide only, Microsoft; for a question asking which action to take)"
+  }
+ },
+ "anataPerRun": {
+  "p1-A-r1": 4,
+  "p1-A-r2": 5,
+  "p1-A-r3": 7,
+  "p2-A-r1": 7,
+  "p2-A-r2": 6,
+  "p2-A-r3": 6,
+  "p3-A-r1": 2,
+  "p3-A-r2": 1,
+  "p3-A-r3": 1
+ },
+ "kanjiRatioPerRun": {
+  "p1-A-r1": "36%",
+  "p1-A-r2": "37%",
+  "p1-A-r3": "35%",
+  "p2-A-r1": "34%",
+  "p2-A-r2": "37%",
+  "p2-A-r3": "35%",
+  "p3-A-r1": "44%",
+  "p3-A-r2": "40%",
+  "p3-A-r3": "42%"
+ }
+}
