@@ -7,6 +7,7 @@ import { screensPublished } from "@/lib/screens/source.server";
 import { SCREENS_NAV_LABEL, SCREENS_PATH } from "@/components/screens/copy";
 import { BLOG_ON_SUBDOMAIN, blogIndexHref, blogIndexUrl } from "@/lib/site";
 import type { PostLocale } from "@/lib/blog/locales";
+import { getBlogLocales } from "@/lib/blog/posts";
 import { getCopy } from "./copy";
 import { getChromeCopy } from "./copy/r11-chrome";
 import { LocaleSwitch } from "./locale-switch";
@@ -32,9 +33,14 @@ export function skillsHrefFor(locale: SiteLocale, docsLocale?: DocsLocale): stri
   return docsHref(docsLocale ?? DOCS_LOCALE_OF[locale], "skills");
 }
 
-/** The blog's language for a site locale: the blog is ko + en, so Korean pages read the Korean blog and the others the English one. */
+/**
+ * The blog's language for a site locale: Korean pages read the Korean blog, Japanese pages the Japanese
+ * blog once it has a post (getBlogLocales, the one gate for that), and the others the English one.
+ */
 export function blogLocaleOf(locale: SiteLocale): PostLocale {
-  return locale === "ko" ? "ko" : "en";
+  if (locale === "ko") return "ko";
+  if (locale === "ja" && getBlogLocales().includes("ja")) return "ja";
+  return "en";
 }
 
 /**
@@ -86,8 +92,8 @@ export function SiteHeaderA({
   /** The site section this page belongs to, marked in the nav (the blog's pages). */
   section?: "blog";
   /**
-   * The blog edition the Blog link opens. The blog's own pages pass the edition they belong to
-   * (the Japanese blog, once it has a post, is not what blogLocaleOf gives a Japanese page).
+   * The blog edition the Blog link opens; blogLocaleOf(locale) unless given. The blog's own pages pass
+   * the edition they belong to.
    */
   blogLocale?: PostLocale;
   /** Language-switch targets read from the page's hreflang alternates (a shared layout's header). */

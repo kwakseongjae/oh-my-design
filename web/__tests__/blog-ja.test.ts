@@ -2,13 +2,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { join } from "path";
 
 /**
- * The Japanese edition of the blog. No Japanese post is published yet, so the first block asserts
- * that it shows up nowhere; the second loads the fixture post in __tests__/fixtures/blog (a ja.md
- * with no Korean or English twin) through BLOG_FIXTURE_DIR and checks every surface that names it.
+ * The Japanese edition of the blog. The first block checks the published tree: one post with a Japanese
+ * edition (POST, ja + ko) puts ja on every surface the gate (getBlogLocales) decides. The second loads the
+ * fixture post in __tests__/fixtures/blog (a ja.md with no Korean or English twin) through
+ * BLOG_FIXTURE_DIR and checks every surface that names a Japanese-only post.
  */
 
 const FIXTURES = join(process.cwd(), "__tests__", "fixtures", "blog");
 const SLUG = "ja-edition-fixture";
+/** The first published post with a Japanese edition (2026-11-30), with a Korean one beside it. */
+const POST = "ai-japanese-ui-nine-pages-checked";
 
 async function load(withFixture: boolean) {
   vi.resetModules();
@@ -34,21 +37,36 @@ afterEach(() => {
   vi.resetModules();
 });
 
-describe("blog, Japanese edition, with no Japanese post", () => {
-  it("is published nowhere: indexes, hreflang, sitemap, robots, feed", async () => {
+describe("blog, Japanese edition, published", () => {
+  it("is published everywhere the gate decides: indexes, hreflang, sitemap, robots, feed", async () => {
     const { posts, metadata, sitemap, robots, jaFeed, index } = await load(false);
-    expect(posts.getBlogLocales()).toEqual(["ko", "en"]);
-    expect(Object.keys(metadata.blogIndexMetadata("ko").alternates?.languages ?? {})).toEqual(["ko", "en", "x-default"]);
+    expect(posts.getBlogLocales()).toEqual(["ko", "en", "ja"]);
+    expect(posts.getAllPosts("ja").map((p) => p.slug)).toEqual([POST]);
+    expect(Object.keys(metadata.blogIndexMetadata("ko").alternates?.languages ?? {})).toEqual(["ko", "en", "ja", "x-default"]);
     const xml = await sitemap.GET().text();
-    expect(xml).not.toMatch(/\/ja[/<"]/);
-    expect(xml).not.toContain('hreflang="ja"');
-    expect(await robots.GET().text()).not.toContain("/ja/feed.xml");
-    expect(jaFeed.GET().status).toBe(404);
+    expect(xml).toContain('hreflang="ja" href="https://oh-my-design.kr/blog/ja/' + POST + '"');
+    expect(await robots.GET().text()).toContain("# https://oh-my-design.kr/blog/ja/feed.xml");
+    expect(jaFeed.GET().status).toBe(200);
     for (const locale of ["ko", "en"] as const) {
-      const html = index(locale);
-      expect(html, locale).not.toContain("/blog/ja");
-      expect(html, locale).not.toContain('class="sq-xlink" hrefLang="ja"');
+      expect(index(locale), locale).toMatch(/href="\/blog\/ja"[^>]*>JA<\/a>/);
     }
+  });
+
+  it("pairs the Korean and Japanese editions, each its own canonical, x-default on the Korean one", async () => {
+    const { posts, metadata } = await load(false);
+    expect(posts.getPostLocales(POST)).toEqual(["ko", "ja"]);
+    const pair = {
+      ko: "https://oh-my-design.kr/blog/" + POST,
+      ja: "https://oh-my-design.kr/blog/ja/" + POST,
+      // POST_LOCALES order (lib/blog/locales.ts): Korean before Japanese, though the Japanese is the original
+      "x-default": "https://oh-my-design.kr/blog/" + POST,
+    };
+    for (const locale of ["ko", "ja"] as const) {
+      const meta = metadata.blogPostMetadata(POST, locale);
+      expect(meta.alternates?.canonical, locale).toBe(pair[locale]);
+      expect(meta.alternates?.languages, locale).toEqual(pair);
+    }
+    expect((metadata.blogPostMetadata(POST, "ja").openGraph as Record<string, unknown>).locale).toBe("ja_JP");
   });
 });
 
@@ -58,7 +76,7 @@ describe("blog, Japanese edition, with a ja-only post (fixture)", () => {
     expect(posts.getBlogLocales()).toEqual(["ko", "en", "ja"]);
     expect(posts.getPostLocales(SLUG)).toEqual(["ja"]);
     expect(posts.getPost(SLUG)?.locale).toBe("ja");
-    expect(posts.getAllPosts("ja").map((p) => p.slug)).toEqual([SLUG]);
+    expect(posts.getAllPosts("ja").map((p) => p.slug).sort()).toEqual([POST, SLUG].sort());
   });
 
   it("gives the post hreflang for itself only, with x-default on itself", async () => {
@@ -87,9 +105,9 @@ describe("blog, Japanese edition, with a ja-only post (fixture)", () => {
     expect(ja).toContain('<main id="main" class="bh" lang="ja">');
     expect(ja).toContain('<h1 class="bh-title">oh-my-designブログ</h1>');
     const jaCards = cards(ja);
-    expect(jaCards[0]).toEqual(["ja", "/blog/ja/" + SLUG]);
-    // a ko+en post is shown to a Japanese reader in English
-    expect(jaCards.slice(1).every(([l]) => l === "en")).toBe(true);
+    // the Japanese posts first, then every ko+en post in English
+    expect(jaCards.slice(0, 2).map(([l, href]) => [l, href]).sort()).toEqual([["ja", "/blog/ja/" + POST], ["ja", "/blog/ja/" + SLUG]]);
+    expect(jaCards.slice(2).every(([l]) => l === "en")).toBe(true);
     expect(ja).toContain('<span class="bh-badge">EN</span>');
     const ko = index("ko");
     const koCards = cards(ko);
@@ -105,7 +123,7 @@ describe("blog, Japanese edition, with a ja-only post (fixture)", () => {
     const { feed, sitemap, robots, jaFeed } = await load(true);
     const xml = feed.buildFeed("ja");
     expect(xml).toContain("<language>ja</language>");
-    expect(xml.match(/<item>/g)?.length).toBe(1);
+    expect(xml.match(/<item>/g)?.length).toBe(2);
     expect(xml).toContain("<link>https://oh-my-design.kr/blog/ja/" + SLUG + "</link>");
     expect(jaFeed.GET().status).toBe(200);
     expect(feed.buildFeed("ko")).not.toContain(SLUG);
@@ -137,6 +155,6 @@ describe("blog, Japanese edition, with a ja-only post (fixture)", () => {
     vi.stubEnv("NODE_ENV", "production");
     const posts = await import("@/lib/blog/posts");
     expect(posts.getPostLocales(SLUG)).toEqual([]);
-    expect(posts.getBlogLocales()).toEqual(["ko", "en"]);
+    expect(posts.getAllPosts("ja").map((p) => p.slug)).toEqual([POST]);
   });
 });

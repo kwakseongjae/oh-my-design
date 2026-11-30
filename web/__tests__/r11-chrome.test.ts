@@ -164,7 +164,8 @@ describe("header: Blog is the last nav link (owner, 2026-11-23)", () => {
         expect(links.at(-1), `${l} ${cls}`).toEqual([blogHrefFor(l), label]);
         expect(links.at(-2)?.[1], `${l} ${cls}`).toBe(getCopy(l).nav.docs);
       }
-      if (l !== "ko") expect(blogHrefFor(l), l).toBe("/blog/en");
+      // the Japanese pages open the Japanese blog now that it has a post; the others the English one
+      if (l !== "ko") expect(blogHrefFor(l), l).toBe(l === "ja" ? "/blog/ja" : "/blog/en");
       const foot = renderToStaticMarkup(createElement(SiteFooterA, { locale: l }));
       expect(foot, l).toContain(`<a href="${blogHrefFor(l)}">${label}</a>`);
       expect(html, l).not.toContain('aria-current="page"');
@@ -194,7 +195,7 @@ describe("header: Blog is the last nav link (owner, 2026-11-23)", () => {
       const { SiteHeaderA, blogHrefFor } = await import("@/components/brand-a/site-header");
       const { BlogHeader } = await import("@/components/blog/blog-header");
       expect(blogHrefFor("ko")).toBe("https://blog.oh-my-design.kr");
-      expect(blogHrefFor("ja")).toBe("https://blog.oh-my-design.kr/en");
+      expect(blogHrefFor("ja")).toBe("https://blog.oh-my-design.kr/ja");
       const site = renderToStaticMarkup(createElement(SiteHeaderA, { locale: "en" }));
       expect(anchors(menuOf(site, "sq-menu")).at(-1)).toEqual(["https://blog.oh-my-design.kr/en", "Blog"]);
       const blog = renderToStaticMarkup(createElement(BlogHeader, { locale: "ko" }));
