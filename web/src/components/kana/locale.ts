@@ -1,5 +1,10 @@
+import data from "@/data/kana-rules.generated.json";
 import { AREA_KO, KANA_COPY, KANA_PATH, KANA_RULES_PATH, SOURCE_ORGS, type KanaChrome, type KanaLocale, type SourceOrg } from "./copy";
 import { AREA_JA, KANA_COPY_JA, KANA_ISSUE_URL, KANA_PATH_JA, KANA_RULES_PATH_JA, SOURCE_ORGS_JA } from "./copy-ja";
+
+/** The house choices the sources really split on. One of the sixteen listed (UW-30) was checked and found not to be a
+ *  disagreement: the rules page lists and labels it, and no count of "points the sources split on" includes it. */
+export const HOUSE_SPLITS = data.houseChoices.filter((c) => !c.notADisagreement).length;
 
 /** What each edition of the kana pages reads its words from: one bundle per locale, picked by the page's prop. */
 export interface KanaKit {

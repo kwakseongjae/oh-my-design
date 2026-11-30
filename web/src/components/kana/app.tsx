@@ -4,7 +4,7 @@ import { APP_PAIRS, type AppSide } from "./app-copy";
 import { AppScreen } from "./app-screen";
 import type { KanaLocale } from "./copy";
 import { KANA_KIT } from "./locale";
-import { Mixed, PairLines, QuoteLine, SourceLink, type Example } from "./parts";
+import { Phrased, PairLines, QuoteLine, SourceLink, type Example } from "./parts";
 import { PairMid } from "./pair-mid";
 import { jaLead } from "./rule-lead";
 import "@/components/hangul/hangul.css";
@@ -71,7 +71,7 @@ export function AppPair({ locale, tone }: { locale: KanaLocale; tone: "night" | 
                   <a className="km-tag-id" href={`#${p.rule.toLowerCase()}`} lang="en">
                     {p.rule}
                   </a>{" "}
-                  <Mixed text={t.app.tags[p.rule]} />
+                  <Phrased text={t.app.tags[p.rule]} />
                 </li>
               ))}
             </ol>
