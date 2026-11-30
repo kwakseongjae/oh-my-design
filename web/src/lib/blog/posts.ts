@@ -160,7 +160,7 @@ function resolvePrimary(
   }
   if (!byLocale[named]) {
     const files = declared.map((d) => `${slug}/${d.file}`).join(", ");
-    throw new Error(`blog: ${slug} — ${files} names primary: ${named}, but ${slug}/${named}.md does not exist`);
+    throw new Error(`blog: ${slug} — primary: ${named} (in ${files}), but ${slug}/${named}.md does not exist`);
   }
   return named;
 }

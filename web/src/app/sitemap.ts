@@ -121,9 +121,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
           changeFrequency: "weekly" as const,
           priority: 0.75,
         },
-        // post.locale, not the canonical default: a post with no Korean
-        // version redirects from its Korean URL, and a sitemap that lists a
-        // redirect is asking the crawler to discard the entry.
+        // One URL per post, its primary edition (BlogPost.primary, the same
+        // edition x-default names), at post.locale rather than the root URL: a
+        // post with no Korean version redirects from its Korean URL, and a
+        // sitemap that lists a redirect is asking the crawler to discard the entry.
         ...getAllPosts().map((post) => ({
           url: blogPostUrl(post.slug, post.locale),
           lastModified: new Date(`${post.date}T00:00:00Z`),

@@ -186,7 +186,7 @@ describe("blog, a post's primary edition", () => {
     vi.stubEnv("BLOG_FIXTURE_DIR", join(process.cwd(), "__tests__", "fixtures", "blog-primary", "missing"));
     const posts = await import("@/lib/blog/posts");
     expect(() => posts.getPost("primary-missing")).toThrow(
-      "blog: primary-missing — primary-missing/en.md, primary-missing/ko.md names primary: ja, but primary-missing/ja.md does not exist",
+      "blog: primary-missing — primary: ja (in primary-missing/en.md, primary-missing/ko.md), but primary-missing/ja.md does not exist",
     );
   });
 
