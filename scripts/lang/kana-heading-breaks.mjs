@@ -24,7 +24,7 @@ const { chromium } = require("playwright-core");
 const args = process.argv.slice(2);
 const at = args.indexOf("--base");
 const base = at >= 0 ? args[at + 1] : "http://localhost:3417";
-const pages = args.filter((a, i) => a.startsWith("/") && i !== at + 1);
+const pages = args.filter((a, i) => a.startsWith("/") && (at < 0 || i !== at + 1));
 const WIDTHS = [1440, 1024, 768, 430, 390, 360, 320];
 const HEADINGS = "main h1, main h2, main h3, .km-row-h, .km-note-t";
 

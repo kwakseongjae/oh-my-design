@@ -5,7 +5,7 @@ import { notoSansJP } from "@/components/brand-a/journey/faces";
 import data from "@/data/kana-rules.generated.json";
 import { HOUSE_KO, RULE_KO, type KanaLocale } from "./copy";
 import { KANA_KIT, KANA_RULES_PATHS } from "./locale";
-import { Ja, Mixed, SourceLink, Tiers } from "./parts";
+import { Phrased, Ja, Mixed, SourceLink, Tiers } from "./parts";
 import { jaLead } from "./rule-lead";
 import "./kana.css";
 
@@ -235,7 +235,7 @@ function Sources({ locale }: { locale: KanaLocale }) {
         return (
           <div key={o.prefix} className="kn-org">
             <h3 className="kn-org-h">
-              <Mixed text={o.name} />
+              <Phrased text={o.name} />
             </h3>
             <p className="kn-org-kind">{o.kind}</p>
             <ul className="kn-org-list">
@@ -354,7 +354,7 @@ export function KanaRulesPage({ locale }: { locale: KanaLocale }) {
           ))}
         </Section>
 
-        <Section id="house" h2={t.house.h2} intro={t.house.intro}>
+        <Section id="house" h2={<Phrased text={t.house.h2} />} intro={t.house.intro}>
           <div className="kn-grid">
             {data.houseChoices.map((c) => {
               const ko = HOUSE_KO[c.id];

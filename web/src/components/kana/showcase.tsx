@@ -7,7 +7,7 @@ import { APP_PAIRS, type AppSide } from "./app-copy";
 import { AppPart, AppSheet } from "./app-screen";
 import { KanaStage } from "./compare";
 import { RULE_KO, RULE_LABEL_KO, type KanaLocale } from "./copy";
-import { KANA_KIT, KANA_PATHS } from "./locale";
+import { HOUSE_SPLITS, KANA_KIT, KANA_PATHS } from "./locale";
 import { Mixed, PairLines, Phrased, QuoteLine, RuleLine, SourceLink, leadIndex, tierText, type Example, type Quote } from "./parts";
 import { TYPE_MEASURED, TYPE_QUOTE } from "./type-quotes";
 import "./kana.css";
@@ -31,7 +31,7 @@ import "./showcase.css";
 const RULE = new Map(data.rules.map((r) => [r.id, r]));
 const COUNTS = {
   rules: data.rules.length,
-  house: data.houseChoices.length,
+  house: HOUSE_SPLITS,
   sources: data.sources.length,
   services: data.fonts.services,
   opened: data.sources[0].opened,
@@ -207,11 +207,11 @@ function Register({ locale }: { locale: KanaLocale }) {
                   {/* the Japanese edition's line restates the rule as the sources do, with a verb; a heading would be a noun (KW-02) */}
                   {locale === "ko" ? (
                     <h3 id={`km-${row.rule}-h`} className="km-row-h">
-                      <Mixed text={c.rows[row.rule].h} />
+                      <Phrased text={c.rows[row.rule].h} />
                     </h3>
                   ) : (
                     <p id={`km-${row.rule}-h`} className="km-row-h">
-                      {c.rows[row.rule].h}
+                      {locale === "ja" ? <Phrased text={c.rows[row.rule].h} /> : c.rows[row.rule].h}
                     </p>
                   )}
                   <p className="km-row-b">{body ? <Mixed text={body} /> : <RuleLine id={row.rule} locale={locale} />}</p>

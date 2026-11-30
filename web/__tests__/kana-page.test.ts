@@ -16,6 +16,7 @@ import { KanaShowcase } from "@/components/kana/showcase";
 import { KanaRulesPage } from "@/components/kana/rules-page";
 import { AREA_KO, COMPARE_STOPS, HOUSE_KO, KANA_COPY, RULE_KO, RULE_LABEL_KO, SOURCE_ORGS, type KanaLocale } from "@/components/kana/copy";
 import { AREA_JA, KANA_COPY_JA, SOURCE_ORGS_JA, composedJa } from "@/components/kana/copy-ja";
+import { HOUSE_SPLITS } from "@/components/kana/locale";
 import { JA_KEEP } from "@/components/kana/parts";
 import { APP_CANCEL, APP_PAIRS, APP_SHARED, appStrings } from "@/components/kana/app-copy";
 import { TYPE_MEASURED, TYPE_QUOTES } from "@/components/kana/type-quotes";
@@ -221,7 +222,7 @@ describe.each(LOCALES)("/%s/kana (the showcase)", (locale) => {
 
   it("the index's links to the rules page state the data's own counts", () => {
     const more = text(main.slice(main.indexOf('class="km-more"'))).replace(/\n/g, " ");
-    for (const n of [data.rules.length, data.houseChoices.length, data.sources.length, data.fonts.services]) expect(more).toContain(String(n));
+    for (const n of [data.rules.length, HOUSE_SPLITS, data.sources.length, data.fonts.services]) expect(more).toContain(String(n));
   });
 
   it("no install command: the status band says what is not done yet", () => {
@@ -369,15 +370,17 @@ describe("Japanese headings keep their phrases whole", () => {
 
   it("every listed phrase is still on the Japanese page (a reworded heading must bring its phrases along)", () => {
     const page = text(showcase.ja);
-    for (const phrase of JA_KEEP) expect(page, phrase).toContain(phrase);
+    const both = page + text(rules.ja);
+    for (const phrase of JA_KEEP) expect(both, phrase).toContain(phrase);
     expect(showcase.ja.match(/class="km-ph"/g)?.length ?? 0).toBeGreaterThanOrEqual(JA_KEEP.length - 2);
   });
 
-  it("the title is set as phrases, and its last line is the 11 characters showcase.css sizes the phone title for", () => {
+  it("the title is set as two phrases of seven characters, which fit a 320px phone at the title size", () => {
     const h1 = showcase.ja.match(/<h1[^>]*>(.*?)<\/h1>/)![1];
     expect(text(h1)).toBe(KANA_COPY_JA.app.h2);
-    expect(h1.match(/class="km-ph"/g)).toHaveLength(3);
-    expect(KANA_COPY_JA.app.h2!.split("、")[1]).toHaveLength(11);
+    const phrases = [...h1.matchAll(/class="km-ph">(.*?)<\/span><\/span>/g)].map((m) => text(m[1]));
+    expect(phrases).toHaveLength(2);
+    for (const p of phrases) expect(p.length, p).toBeLessThanOrEqual(8); // 8 × 36px = 288px, the 320px page's text width
   });
 
   it("the Korean page has none of them", () => {

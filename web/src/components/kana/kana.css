@@ -244,3 +244,5 @@
 /* Japanese headings on the rules page (the Japanese edition's cards lead with a quote): phrases kept whole where the
    browser can (auto-phrase, JT-14), and no one-character last line where it can avoid one (text-wrap: pretty) */
 .kn-root:lang(ja) :is(.kn-h1,.kn-h2,.kn-card-h,.kn-area-h){word-break:auto-phrase;text-wrap:pretty}
+/* a heading phrase kept whole (parts.tsx Phrased): lines end between phrases in every browser */
+.km-ph{display:inline-block}

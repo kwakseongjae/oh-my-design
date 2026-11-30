@@ -35,11 +35,7 @@
 @media (max-width:639px){.km-main .hg-h1{font-size:36px;line-height:1.3}.km-main .hg-h2{font-size:28px;line-height:1.35}}
 /* Japanese headings: no negative tracking, a looser line, phrases kept whole where supported */
 .km-main:lang(ja) :is(.hg-h1,.hg-h2,.km-row-h,.km-note-t,.km-li-t){letter-spacing:0;word-break:auto-phrase}
-.km-main:lang(ja) .hg-h1{line-height:1.35}
-.km-ph{display:inline-block}
-/* the Japanese title's second line is 11 characters (ガイドに沿った書き直し): sized to fit one line beside the 16px gutters */
-@media (max-width:639px){.km-main:lang(ja) .km-hero .hg-h1{font-size:clamp(26px,calc((100vw - 32px) / 11.1),36px)}}
-.km-main:lang(ja) .hg-h2{line-height:1.4}
+.km-main:lang(ja) .hg-h1{line-height:1.35}.km-main:lang(ja) .hg-h2{line-height:1.4}
 .km-main:lang(ja) :is(.hg-intro,.hg-lede,.km-row-b,.km-note-mine,.km-status-list dd){line-height:1.8}
 
 .km-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--sq-r-pill);border:1px solid #4a4c52;

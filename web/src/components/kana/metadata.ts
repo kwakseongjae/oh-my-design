@@ -3,7 +3,7 @@ import data from "@/data/kana-rules.generated.json";
 import { SITE_LOCALE_META } from "@/lib/i18n/site-locales";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import type { KanaLocale } from "./copy";
-import { KANA_KIT, KANA_PATHS, KANA_RULES_PATHS } from "./locale";
+import { HOUSE_SPLITS, KANA_KIT, KANA_PATHS, KANA_RULES_PATHS } from "./locale";
 
 export type KanaPage = "showcase" | "rules";
 
@@ -22,7 +22,7 @@ export function kanaMetadata(locale: KanaLocale, page: KanaPage = "showcase"): M
   const { t, path: showcase, rulesPath } = KANA_KIT[locale];
   const path = page === "showcase" ? showcase : rulesPath;
   const title = page === "showcase" ? t.meta.title : t.meta.rulesTitle;
-  const description = page === "showcase" ? t.meta.description : t.meta.rulesDescription(data.rules.length, data.houseChoices.length);
+  const description = page === "showcase" ? t.meta.description : t.meta.rulesDescription(data.rules.length, HOUSE_SPLITS);
   return {
     title,
     description,
