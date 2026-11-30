@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="807" viewBox="0 0 720 807" role="img" aria-label="일본 서비스 77곳의 조판" font-family="'Wanted Sans Variable', 'Wanted Sans', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" lang="ko">
+<style>text{font-variant-numeric:tabular-nums}</style>
+<rect x="0.5" y="0.5" width="719" height="806" rx="16" fill="#ffffff" stroke="#e5e6eb"/>
+<text x="32" y="51" font-size="19" fill="#13131a" font-weight="700">일본 서비스 77곳의 조판</text>
+<text x="32" y="79.3" font-size="14" fill="#5a5a63">2026년 11월 12일에 88곳의 홈페이지를 쟀고, 77곳이 읽혔습니다.</text>
+<text x="32" y="111.3" font-size="14" fill="#13131a" font-weight="700">행간</text>
+<line x1="232" y1="127.3" x2="232" y2="249.3" stroke="#e5e6eb" stroke-width="1"/>
+<line x1="407.38" y1="127.3" x2="407.38" y2="249.3" stroke="#d3d3db" stroke-width="1"/>
+<line x1="582.77" y1="127.3" x2="582.77" y2="249.3" stroke="#e5e6eb" stroke-width="1"/>
+<text x="32" y="157.3" font-size="14" fill="#13131a" font-weight="600">본문 행간</text>
+<text x="32" y="175.3" font-size="12" fill="#5a5a63">75곳</text>
+<line x1="232" y1="153.3" x2="683.09" y2="153.3" stroke="#a4a4ab" stroke-width="1.5"/>
+<line x1="232" y1="148.3" x2="232" y2="158.3" stroke="#a4a4ab" stroke-width="1.5"/>
+<line x1="683.09" y1="148.3" x2="683.09" y2="158.3" stroke="#a4a4ab" stroke-width="1.5"/>
+<rect x="407.38" y="145.3" width="75.06" height="16" fill="#eaebfe" stroke="#d8d8ff" stroke-width="1"/>
+<rect x="440.96" y="142.3" width="3" height="22" fill="#6749e2"/>
+<text x="442.46" y="138.3" font-size="12" fill="#13131a" font-weight="650" text-anchor="middle">중앙값 1.6</text>
+<text x="403.38" y="176.3" font-size="12" fill="#5a5a63" text-anchor="end">p25 1.5</text>
+<text x="486.45" y="176.3" font-size="12" fill="#5a5a63">p75 1.714</text>
+<text x="32" y="223.3" font-size="14" fill="#13131a" font-weight="600">두 줄 넘게 이어지는 문단</text>
+<text x="32" y="241.3" font-size="12" fill="#5a5a63">57곳</text>
+<line x1="348.81" y1="219.3" x2="582.77" y2="219.3" stroke="#a4a4ab" stroke-width="1.5"/>
+<line x1="348.81" y1="214.3" x2="348.81" y2="224.3" stroke="#a4a4ab" stroke-width="1.5"/>
+<line x1="582.77" y1="214.3" x2="582.77" y2="224.3" stroke="#a4a4ab" stroke-width="1.5"/>
+<rect x="407.38" y="211.3" width="87.69" height="16" fill="#eaebfe" stroke="#d8d8ff" stroke-width="1"/>
+<rect x="476.04" y="208.3" width="3" height="22" fill="#6749e2"/>
+<text x="477.54" y="204.3" font-size="12" fill="#13131a" font-weight="650" text-anchor="middle">중앙값 1.7</text>
+<text x="403.38" y="242.3" font-size="12" fill="#5a5a63" text-anchor="end">p25 1.5</text>
+<text x="499.08" y="242.3" font-size="12" fill="#5a5a63">p75 1.75</text>
+<text x="232" y="264.3" font-size="12" fill="#5a5a63" text-anchor="middle">1.0</text>
+<text x="407.38" y="264.3" font-size="12" fill="#5a5a63" text-anchor="middle">1.5</text>
+<text x="582.77" y="264.3" font-size="12" fill="#5a5a63" text-anchor="middle">2.0</text>
+<text x="32" y="295.3" font-size="14" fill="#13131a" font-weight="700">본문 자간은 77곳 중 63곳이 0</text>
+<rect x="32" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="248" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="272" y="309.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="32" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="248" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="272" y="333.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="32" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="248" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="272" y="357.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="32" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="248" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="272" y="381.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="32" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="248" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="272" y="405.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="32" y="429.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="429.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="429.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="429.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="429.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="429.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="429.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="429.3" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="429.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="248" y="429.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="272" y="429.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="32" y="453.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="56" y="453.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="80" y="453.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="104" y="453.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="128" y="453.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="152" y="453.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="176" y="453.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="200" y="453.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="224" y="453.3" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="248" y="453.3" width="20" height="20" rx="3" fill="#3f3f48"/>
+<rect x="272" y="453.3" width="20" height="20" rx="3" fill="#3f3f48"/>
+<rect x="324" y="312.3" width="12" height="12" rx="2" fill="#6749e2"/>
+<text x="344" y="323.3" font-size="14" fill="#13131a"><tspan font-weight="600">0</tspan><tspan fill="#5a5a63">  63곳</tspan></text>
+<rect x="324" y="338.3" width="12" height="12" rx="2" fill="#a4a4ab"/>
+<text x="344" y="349.3" font-size="14" fill="#13131a"><tspan font-weight="600">&gt; 0</tspan><tspan fill="#5a5a63">  12곳</tspan></text>
+<rect x="324" y="364.3" width="12" height="12" rx="2" fill="#3f3f48"/>
+<text x="344" y="375.3" font-size="14" fill="#13131a"><tspan font-weight="600">&lt; 0</tspan><tspan fill="#5a5a63">  2곳</tspan></text>
+<text x="32" y="513.3" font-size="14" fill="#13131a" font-weight="700">맨 앞에 지정한 일본어 글꼴</text>
+<text x="220" y="542.3" font-size="14" fill="#13131a" text-anchor="end">Noto Sans JP</text>
+<rect x="232" y="529.3" width="376" height="18" rx="2" fill="#3f3f48"/>
+<text x="616" y="543.3" font-size="14" fill="#5a5a63">25곳</text>
+<text x="220" y="570.3" font-size="14" fill="#13131a" text-anchor="end">Hiragino Kaku Gothic</text>
+<rect x="232" y="557.3" width="255.68" height="18" rx="2" fill="#3f3f48"/>
+<text x="495.68" y="571.3" font-size="14" fill="#5a5a63">17곳</text>
+<text x="220" y="598.3" font-size="14" fill="#13131a" text-anchor="end">Hiragino Sans</text>
+<rect x="232" y="585.3" width="150.4" height="18" rx="2" fill="#3f3f48"/>
+<text x="390.4" y="599.3" font-size="14" fill="#5a5a63">10곳</text>
+<text x="220" y="626.3" font-size="14" fill="#13131a" text-anchor="end">Yu Gothic</text>
+<rect x="232" y="613.3" width="105.28" height="18" rx="2" fill="#3f3f48"/>
+<text x="345.28" y="627.3" font-size="14" fill="#5a5a63">7곳</text>
+<text x="220" y="654.3" font-size="14" fill="#13131a" text-anchor="end">Meiryo</text>
+<rect x="232" y="641.3" width="105.28" height="18" rx="2" fill="#3f3f48"/>
+<text x="345.28" y="655.3" font-size="14" fill="#5a5a63">7곳</text>
+<text x="220" y="682.3" font-size="14" fill="#13131a" text-anchor="end">Tazugane Gothic</text>
+<rect x="232" y="669.3" width="30.08" height="18" rx="2" fill="#3f3f48"/>
+<text x="270.08" y="683.3" font-size="14" fill="#5a5a63">2곳</text>
+<text x="220" y="710.3" font-size="14" fill="#13131a" text-anchor="end">LINE Seed JP</text>
+<rect x="232" y="697.3" width="15.04" height="18" rx="2" fill="#3f3f48"/>
+<text x="255.04" y="711.3" font-size="14" fill="#5a5a63">1곳</text>
+<text x="220" y="738.3" font-size="14" fill="#13131a" text-anchor="end">Shin Go</text>
+<rect x="232" y="725.3" width="15.04" height="18" rx="2" fill="#3f3f48"/>
+<text x="255.04" y="739.3" font-size="14" fill="#5a5a63">1곳</text>
+<text x="220" y="766.3" font-size="14" fill="#13131a" text-anchor="end">—</text>
+<rect x="232" y="753.3" width="105.28" height="18" rx="2" fill="#d3d3db"/>
+<text x="345.28" y="767.3" font-size="14" fill="#5a5a63">7곳</text>
+</svg>

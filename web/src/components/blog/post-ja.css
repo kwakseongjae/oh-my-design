@@ -14,6 +14,9 @@
 .bp-ja :is(p,li,blockquote,dd,dt,td,th){font-size:16px;line-height:1.8}
 .bp-ja h1{line-height:1.4;word-break:auto-phrase}
 .bp-ja :is(h2,h3,h4){line-height:1.5;word-break:auto-phrase}
+/* a figure's caption (the paragraph right after a <picture>, post-view.tsx): 13px like the other editions',
+   not the body size the rule above would give it */
+.bp-ja picture + p{font-size:13px;line-height:1.7}
 /* the description under the title: text-lg, so 18px */
 .bp-ja h1 + p{font-size:18px;line-height:1.8}
 /* the date is set in the mono face, which has no kanji: 2026年11月30日 takes the page's face instead */
