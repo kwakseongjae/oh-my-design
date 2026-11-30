@@ -3,13 +3,14 @@
  *
  * Separate from the site sitemap because, once the blog has its own host, a
  * sitemap may only list URLs on the host that serves it. Each entry carries its
- * hreflang alternates so the two locales are declared as one page in two
- * languages rather than as duplicates.
+ * hreflang alternates so a post's editions are declared as one page in
+ * several languages rather than as duplicates. Indexes are listed for the
+ * published locales only (getBlogLocales).
  */
 
 import { blogIndexUrl, blogPostUrl } from "@/lib/site";
-import { HTML_LANG, POST_LOCALES, type PostLocale } from "@/lib/blog/locales";
-import { getAllPosts, getPost, getPostLocales, lastModified } from "@/lib/blog/posts";
+import { HTML_LANG, type PostLocale } from "@/lib/blog/locales";
+import { getAllPosts, getBlogLocales, getPost, getPostLocales, lastModified } from "@/lib/blog/posts";
 
 interface Entry {
   url: string;
@@ -34,12 +35,13 @@ ${links}
 export function GET() {
   const today = new Date().toISOString().slice(0, 10);
 
-  const indexAlternates = POST_LOCALES.map((locale) => ({
+  const indexLocales = getBlogLocales();
+  const indexAlternates = indexLocales.map((locale) => ({
     locale,
     url: blogIndexUrl(locale),
   }));
 
-  const entries: Entry[] = POST_LOCALES.map((locale) => ({
+  const entries: Entry[] = indexLocales.map((locale) => ({
     url: blogIndexUrl(locale),
     lastModified: today,
     alternates: indexAlternates,

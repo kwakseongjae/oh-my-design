@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="828" viewBox="0 0 720 828" role="img" aria-label="77サイトの計測" font-family="'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" lang="ja">
+<style>text{font-variant-numeric:tabular-nums}</style>
+<rect x="0.5" y="0.5" width="719" height="827" rx="16" fill="#ffffff" stroke="#e5e6eb"/>
+<text x="32" y="51" font-size="19" fill="#13131a" font-weight="700">77サイトの計測</text>
+<text x="32" y="79.3" font-size="14" fill="#5a5a63">88サイトのトップページを2026年11月12日に測りました。</text>
+<text x="32" y="99.6" font-size="14" fill="#5a5a63">読み取れたのは77サイトです。</text>
+<text x="32" y="131.6" font-size="14" fill="#13131a" font-weight="700">行間</text>
+<line x1="232" y1="147.6" x2="232" y2="269.6" stroke="#e5e6eb" stroke-width="1"/>
+<line x1="407.38" y1="147.6" x2="407.38" y2="269.6" stroke="#d3d3db" stroke-width="1"/>
+<line x1="582.77" y1="147.6" x2="582.77" y2="269.6" stroke="#e5e6eb" stroke-width="1"/>
+<text x="32" y="177.6" font-size="14" fill="#13131a" font-weight="600">本文の行間</text>
+<text x="32" y="195.6" font-size="12" fill="#5a5a63">75サイト</text>
+<line x1="232" y1="173.6" x2="683.09" y2="173.6" stroke="#a4a4ab" stroke-width="1.5"/>
+<line x1="232" y1="168.6" x2="232" y2="178.6" stroke="#a4a4ab" stroke-width="1.5"/>
+<line x1="683.09" y1="168.6" x2="683.09" y2="178.6" stroke="#a4a4ab" stroke-width="1.5"/>
+<rect x="407.38" y="165.6" width="75.06" height="16" fill="#eaebfe" stroke="#d8d8ff" stroke-width="1"/>
+<rect x="440.96" y="162.6" width="3" height="22" fill="#6749e2"/>
+<text x="442.46" y="158.6" font-size="12" fill="#13131a" font-weight="650" text-anchor="middle">中央値1.6</text>
+<text x="403.38" y="196.6" font-size="12" fill="#5a5a63" text-anchor="end">p25 1.5</text>
+<text x="486.45" y="196.6" font-size="12" fill="#5a5a63">p75 1.714</text>
+<text x="32" y="243.6" font-size="14" fill="#13131a" font-weight="600">2行以上に折り返す段落</text>
+<text x="32" y="261.6" font-size="12" fill="#5a5a63">57サイト</text>
+<line x1="348.81" y1="239.6" x2="582.77" y2="239.6" stroke="#a4a4ab" stroke-width="1.5"/>
+<line x1="348.81" y1="234.6" x2="348.81" y2="244.6" stroke="#a4a4ab" stroke-width="1.5"/>
+<line x1="582.77" y1="234.6" x2="582.77" y2="244.6" stroke="#a4a4ab" stroke-width="1.5"/>
+<rect x="407.38" y="231.6" width="87.69" height="16" fill="#eaebfe" stroke="#d8d8ff" stroke-width="1"/>
+<rect x="476.04" y="228.6" width="3" height="22" fill="#6749e2"/>
+<text x="477.54" y="224.6" font-size="12" fill="#13131a" font-weight="650" text-anchor="middle">中央値1.7</text>
+<text x="403.38" y="262.6" font-size="12" fill="#5a5a63" text-anchor="end">p25 1.5</text>
+<text x="499.08" y="262.6" font-size="12" fill="#5a5a63">p75 1.75</text>
+<text x="232" y="284.6" font-size="12" fill="#5a5a63" text-anchor="middle">1.0</text>
+<text x="407.38" y="284.6" font-size="12" fill="#5a5a63" text-anchor="middle">1.5</text>
+<text x="582.77" y="284.6" font-size="12" fill="#5a5a63" text-anchor="middle">2.0</text>
+<text x="32" y="315.6" font-size="14" fill="#13131a" font-weight="700">本文の字間は、77サイトのうち63サイトが0</text>
+<rect x="32" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="248" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="272" y="329.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="32" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="248" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="272" y="353.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="32" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="248" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="272" y="377.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="32" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="248" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="272" y="401.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="32" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="248" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="272" y="425.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="32" y="449.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="56" y="449.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="80" y="449.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="104" y="449.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="128" y="449.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="152" y="449.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="176" y="449.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="200" y="449.6" width="20" height="20" rx="3" fill="#6749e2"/>
+<rect x="224" y="449.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="248" y="449.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="272" y="449.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="32" y="473.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="56" y="473.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="80" y="473.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="104" y="473.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="128" y="473.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="152" y="473.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="176" y="473.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="200" y="473.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="224" y="473.6" width="20" height="20" rx="3" fill="#a4a4ab"/>
+<rect x="248" y="473.6" width="20" height="20" rx="3" fill="#3f3f48"/>
+<rect x="272" y="473.6" width="20" height="20" rx="3" fill="#3f3f48"/>
+<rect x="324" y="332.6" width="12" height="12" rx="2" fill="#6749e2"/>
+<text x="344" y="343.6" font-size="14" fill="#13131a"><tspan font-weight="600">0</tspan><tspan fill="#5a5a63">  63サイト</tspan></text>
+<rect x="324" y="358.6" width="12" height="12" rx="2" fill="#a4a4ab"/>
+<text x="344" y="369.6" font-size="14" fill="#13131a"><tspan font-weight="600">&gt; 0</tspan><tspan fill="#5a5a63">  12サイト</tspan></text>
+<rect x="324" y="384.6" width="12" height="12" rx="2" fill="#3f3f48"/>
+<text x="344" y="395.6" font-size="14" fill="#13131a"><tspan font-weight="600">&lt; 0</tspan><tspan fill="#5a5a63">  2サイト</tspan></text>
+<text x="32" y="533.6" font-size="14" fill="#13131a" font-weight="700">いちばん先に指定された日本語の書体</text>
+<text x="220" y="562.6" font-size="14" fill="#13131a" text-anchor="end">Noto Sans JP</text>
+<rect x="232" y="549.6" width="376" height="18" rx="2" fill="#3f3f48"/>
+<text x="616" y="563.6" font-size="14" fill="#5a5a63">25サイト</text>
+<text x="220" y="590.6" font-size="14" fill="#13131a" text-anchor="end">Hiragino Kaku Gothic</text>
+<rect x="232" y="577.6" width="255.68" height="18" rx="2" fill="#3f3f48"/>
+<text x="495.68" y="591.6" font-size="14" fill="#5a5a63">17サイト</text>
+<text x="220" y="618.6" font-size="14" fill="#13131a" text-anchor="end">Hiragino Sans</text>
+<rect x="232" y="605.6" width="150.4" height="18" rx="2" fill="#3f3f48"/>
+<text x="390.4" y="619.6" font-size="14" fill="#5a5a63">10サイト</text>
+<text x="220" y="646.6" font-size="14" fill="#13131a" text-anchor="end">Yu Gothic</text>
+<rect x="232" y="633.6" width="105.28" height="18" rx="2" fill="#3f3f48"/>
+<text x="345.28" y="647.6" font-size="14" fill="#5a5a63">7サイト</text>
+<text x="220" y="674.6" font-size="14" fill="#13131a" text-anchor="end">Meiryo</text>
+<rect x="232" y="661.6" width="105.28" height="18" rx="2" fill="#3f3f48"/>
+<text x="345.28" y="675.6" font-size="14" fill="#5a5a63">7サイト</text>
+<text x="220" y="702.6" font-size="14" fill="#13131a" text-anchor="end">Tazugane Gothic</text>
+<rect x="232" y="689.6" width="30.08" height="18" rx="2" fill="#3f3f48"/>
+<text x="270.08" y="703.6" font-size="14" fill="#5a5a63">2サイト</text>
+<text x="220" y="730.6" font-size="14" fill="#13131a" text-anchor="end">LINE Seed JP</text>
+<rect x="232" y="717.6" width="15.04" height="18" rx="2" fill="#3f3f48"/>
+<text x="255.04" y="731.6" font-size="14" fill="#5a5a63">1サイト</text>
+<text x="220" y="758.6" font-size="14" fill="#13131a" text-anchor="end">Shin Go</text>
+<rect x="232" y="745.6" width="15.04" height="18" rx="2" fill="#3f3f48"/>
+<text x="255.04" y="759.6" font-size="14" fill="#5a5a63">1サイト</text>
+<text x="220" y="786.6" font-size="14" fill="#13131a" text-anchor="end">—</text>
+<rect x="232" y="773.6" width="105.28" height="18" rx="2" fill="#d3d3db"/>
+<text x="345.28" y="787.6" font-size="14" fill="#5a5a63">7サイト</text>
+</svg>

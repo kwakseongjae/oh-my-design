@@ -17,15 +17,19 @@ export interface BlogChrome {
   topicsLabel: string;
   allTopics: string;
   allPosts: string;
-  /** Label on a card whose body is not in the reader's locale. */
-  otherLanguageBadge: string;
-  /** Link that switches the current page to the other locale. */
-  switchLocale: string;
+  /**
+   * Label of a link that opens this locale's edition, written in this locale ("Read in English"):
+   * the accessible name of the language switch on another locale's page.
+   */
+  readInThisLocale: string;
+  /**
+   * This locale's short code: the text of the language switch that leads here, and the badge on a
+   * card in another locale's index whose post is shown in this locale.
+   */
+  localeShort: string;
   ctaTitle: string;
   ctaLink: string;
   feedLabel: string;
-  /** Short locale code shown next to the language icon on narrow screens. */
-  switchLocaleShort: string;
 }
 
 export const BLOG_CHROME: Record<PostLocale, BlogChrome> = {
@@ -37,12 +41,11 @@ export const BLOG_CHROME: Record<PostLocale, BlogChrome> = {
     topicsLabel: "주제",
     allTopics: "전체",
     allPosts: "글 목록",
-    otherLanguageBadge: "EN",
-    switchLocale: "Read in English",
+    readInThisLocale: "한국어로 읽기",
+    localeShort: "KO",
     ctaTitle: "직접 해보기",
     ctaLink: "CLI가 에이전트에게 무엇을 주는지 →",
     feedLabel: "RSS",
-    switchLocaleShort: "EN",
   },
   en: {
     dateLocale: "en-US",
@@ -52,12 +55,28 @@ export const BLOG_CHROME: Record<PostLocale, BlogChrome> = {
     topicsLabel: "Topics",
     allTopics: "All",
     allPosts: "All posts",
-    otherLanguageBadge: "KO",
-    switchLocale: "한국어로 읽기",
+    readInThisLocale: "Read in English",
+    localeShort: "EN",
     ctaTitle: "Try it",
     ctaLink: "What the CLI gives your agent →",
     feedLabel: "RSS",
-    switchLocaleShort: "KO",
+  },
+  // Written in です・ます, labels as nouns; ブログ and 使い方 are the /ja landing's own words
+  // (components/brand-a/copy/ja.ts), and like that copy no space is typed between Latin and
+  // Japanese: the page's text-autospace adds it.
+  ja: {
+    dateLocale: "ja-JP",
+    indexTitle: "oh-my-designブログ",
+    indexIntro:
+      "実在するサービスのカラー、タイポグラフィ、デザインシステムを読み解き、AIで画面をつくる話を書いています。",
+    topicsLabel: "トピック",
+    allTopics: "すべて",
+    allPosts: "記事一覧",
+    readInThisLocale: "日本語版",
+    localeShort: "JA",
+    ctaTitle: "使い方",
+    ctaLink: "CLIがエージェントに渡すもの →",
+    feedLabel: "RSS",
   },
 };
 

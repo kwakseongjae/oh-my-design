@@ -7,6 +7,7 @@
  */
 
 import { BLOG_ORIGIN, blogFeedUrl } from "@/lib/site";
+import { getBlogLocales } from "@/lib/blog/posts";
 
 export function GET() {
   const body = `User-agent: *
@@ -17,9 +18,7 @@ Sitemap: ${BLOG_ORIGIN}/sitemap.xml
 Host: ${BLOG_ORIGIN}
 
 # Feeds
-# ${blogFeedUrl("ko")}
-# ${blogFeedUrl("en")}
-`;
+${getBlogLocales().map((locale) => `# ${blogFeedUrl(locale)}\n`).join("")}`;
 
   return new Response(body, {
     headers: {
