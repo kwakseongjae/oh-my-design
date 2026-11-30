@@ -14,6 +14,16 @@
 .bp-ja :is(p,li,blockquote,dd,dt,td,th){font-size:16px;line-height:1.8}
 .bp-ja h1{line-height:1.4;word-break:auto-phrase}
 .bp-ja :is(h2,h3,h4){line-height:1.5;word-break:auto-phrase}
+/* the shared renderer sets quotes in italic; a Japanese face has no italic, so that is the regular face
+   slanted, which DADS asks to avoid (rules.md JT-26) */
+.bp-ja blockquote{font-style:normal}
+/* tables: a cell breaks inside a word only when it must (the article's overflow-wrap:anywhere lets a narrow
+   column split "KW-12"), and a header keeps its word whole, as the Korean edition's tables do */
+.bp-ja :is(td,th){overflow-wrap:break-word}
+.bp-ja th{word-break:keep-all}
+/* a table's first column holds its keys (rule ids such as KW-12, which Japanese line breaking splits after
+   the hyphen): each stays on one line; a table too wide for a phone scrolls in its own box */
+.bp-ja td:first-child{white-space:nowrap}
 /* a figure's caption (the paragraph right after a <picture>, post-view.tsx): 13px like the other editions',
    not the body size the rule above would give it */
 .bp-ja picture + p{font-size:13px;line-height:1.7}
