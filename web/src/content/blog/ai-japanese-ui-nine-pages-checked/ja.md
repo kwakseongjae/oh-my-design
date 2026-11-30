@@ -37,7 +37,7 @@ AIコーディングエージェントに日本語の画面を9つ作らせた�
 
 <picture>
 <source media="(max-width: 639px)" srcset="/blog-assets/ai-japanese-ui-nine-pages-checked/figure-sites-narrow.svg" width="360" height="952">
-<img src="/blog-assets/ai-japanese-ui-nine-pages-checked/figure-sites.svg" alt="77サイトの計測。本文の行間は中央値1.6（75サイト、p25 1.5、p75 1.714）、2行以上に折り返す段落だけを見ると中央値1.7（57サイト）。本文の字間は、77サイトのうち63サイトが0、0より大きいサイトが12、0より小さいサイトが2。いちばん先に指定された日本語の書体は、Noto Sans JPが25サイト、Hiragino Kaku Gothicが17サイト、Hiragino Sansが10サイト、Yu Gothicが7サイト、Meiryoが7サイト、Tazugane Gothicが2サイト、LINE Seed JPが1サイト、Shin Goが1サイト。残る7サイトは、指定された書体の名前から日本語の書体を判断できませんでした（図の「—」）。" width="720" height="828">
+<img src="/blog-assets/ai-japanese-ui-nine-pages-checked/figure-sites.svg" alt="77サイトの計測結果です。本文の行間は中央値1.6（75サイト、p25 1.5、p75 1.714）で、2行以上に折り返される段落だけを見ると中央値1.7です（57サイト）。本文の字間は、77サイトのうち63サイトが0、12サイトが0より大きく、2サイトが0より小さい値です。いちばん先に指定された日本語の書体は、Noto Sans JPが25サイト、Hiragino Kaku Gothicが17サイト、Hiragino Sansが10サイト、Yu Gothicが7サイト、Meiryoが7サイト、Tazugane Gothicが2サイト、LINE Seed JPが1サイト、Shin Goが1サイトです。残る7サイトは、指定された書体の名前から日本語の書体を判断できませんでした（図の「—」）。" width="720" height="828">
 </picture>
 
 77サイトの計測は`docs/drafts/kana/references/measured-jp.md`です。
@@ -96,7 +96,7 @@ Mozillaは具体的な数値を示さず、漢字を使いすぎないよう勧�
 
 <picture>
 <source media="(max-width: 639px)" srcset="/blog-assets/ai-japanese-ui-nine-pages-checked/figure-pages-narrow.svg" width="360" height="382">
-<img src="/blog-assets/ai-japanese-ui-nine-pages-checked/figure-pages.svg" alt="9画面ごとの「あなた」の件数と漢字の割合。ヒーローは4・5・7件、36%・37%・35%。設定ページは7・6・6件、34%・37%・35%。料金プランは2・1・1件、44%・40%・42%。30%の位置に線。" width="720" height="404">
+<img src="/blog-assets/ai-japanese-ui-nine-pages-checked/figure-pages.svg" alt="9画面それぞれの「あなた」の件数と漢字の割合です。ヒーローは4・5・7件、36%・37%・35%です。設定ページは7・6・6件、34%・37%・35%です。料金プランは2・1・1件、44%・40%・42%です。30%の位置に線があります。" width="720" height="404">
 </picture>
 
 「あなた」は9画面すべてで計39か所、漢字の割合は9画面すべてで30%を超えていました（34〜44%）。
