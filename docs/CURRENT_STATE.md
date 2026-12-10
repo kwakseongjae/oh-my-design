@@ -4,7 +4,18 @@
 새 일이 생기면 「지금」 블록을 고쳐 쓰고, 날짜 절은 최근 것만 아래에 둔다. 오래된 절은 `docs/archive/state/`로 옮긴다.
 방향과 트랙은 `docs/ROADMAP.md`, 오너에게 묻는 것과 묻지 않는 것은 `docs/AUTONOMY_LOOP.md` §1–2에 있다.
 
-## 지금 (2026-12-10 18:30) — **오너 답 대기: 「정할 것」 다섯**(스킬 방향 · 기준선 모델 · 화면 아카이브 운영 · 블로그 · 수집 방법). 보고 페이지 https://claude.ai/artifact/H7EsiWsPcfmSCKXtQiVajK (자료 `~/.omd-workers/reports/2026-12-10-direction/report.json`, 다음 보고는 같은 주소에 새 판으로: `Artifact publish`에 `url`을 준다). 도는 것 없음.
+## 지금 (2026-12-10 19:10) — **오너 답 대기: 승인 요청 다섯**(폰 메뉴 시안 A/B · 글 화면 시안 A/A2/B · 작업 계획 · 경량화 일정 · 확인 셋). 보고 페이지 https://claude.ai/artifact/H7EsiWsPcfmSCKXtQiVajK (3판, 자료 `~/.omd-workers/reports/2026-12-10-direction/report.json`과 그 옆 `mock-header/` · `mock-article/`). **구현은 시작하지 않았다**(오너: 「작업하지 말고 리서치, 작업계획 구성, 필요하면 시안 + 승인요청」). 도는 것 없음.
+
+**12/10 저녁 오너 결정:** 스킬은 A(한국어 끝내기 관문) + B(실제 회사 값), 「DESIGN.md를 빌딩」(우리 것에서 또는 본인 디자인 시스템에서) · 기준선은 Sonnet과 Neon 3회씩 · 화면 아카이브는 웹 주 5곳 + 폰 세션, 절차를 시험으로 스킬화 · 블로그는 글 넷 + 글 화면 시안, 글은 Neon, 그림은 agy로 · 수집은 하루 시험 + 측정 넓히기 + 새 후보 · **Codex는 쓰지 않는다** · poteto의 방법으로 경량화 일정.
+- **계획의 정본:** `docs/ROADMAP.md` §5-1(여섯 줄, 줄마다 순서, 주 단위 시간표). 700의 날짜는 적지 않았다.
+- **역할:** `wm.py show`(sol 전부 뺌, `write` = neon → opus). `docs/workers/ROLES.md` 12/10 절에 「Codex를 빼면서 멈춘 것」: 레퍼런스 수집 줄 전체, 재검증, 평가 실행기.
+- **기준선:** 모델마다 과제 3개를 한 번씩(6회). 판정 규칙은 `docs/research/2026-11-30-skill-head-to-head/PLAN.md`에 실행 전에 적음. 실행기 둘(Claude Code, agy)을 지어야 한다. Neon 한도는 12/13 06:51에 풀림(지금 12%).
+- **경량화 감사:** `docs/research/2026-12-10-direction/6-lightening-audit.md`(1단계만 함, 지운 것 없음). 이 파일이 166KB인 것이 첫 표적이다: 승인되면 0~1단계부터(이 파일 ≤ 40KB, 크기 규칙을 실패하는 검사로).
+- **시안:** 폰 메뉴 17장(`scripts/report/mock-header.mjs`, 일본어 지적 셋 반영)과 글 화면 27장(`scripts/report/mock-article.mjs`, Opus). 추천은 폰 메뉴 B, 글 화면 B.
+- **agy 그림:** `image-generator` 서브에이전트가 있으나 `agy -p`가 그림 전에 끝남(1.5.23). 기다리게 하는 방법을 시험해야 함.
+- **묵은 것:** 공개 가지의 Search Console 문단 · 산출물 백업 위치 · 사용자용 Codex 지원 유지 여부를 「확인 셋」 카드로 물음.
+
+**12/10 18:30(조사 넷과 정할 것 다섯, 답 받음)** — **오너 답 대기: 「정할 것」 다섯**(스킬 방향 · 기준선 모델 · 화면 아카이브 운영 · 블로그 · 수집 방법). 보고 페이지 https://claude.ai/artifact/H7EsiWsPcfmSCKXtQiVajK (자료 `~/.omd-workers/reports/2026-12-10-direction/report.json`, 다음 보고는 같은 주소에 새 판으로: `Artifact publish`에 `url`을 준다). 도는 것 없음.
 
 **12/10 오너: 재개 전에 방향 다섯 가지의 세팅과 조사 먼저, 계획은 그 뒤.** ① 워커는 Neon 먼저(전역 스킬 `worker-models`) ② 사이트 디자인 추출 기법 ③ 웹 · 데스크톱 앱 · 모바일 앱 아카이브를 양산하는 법 ④ 블로그 글과 글 화면 미감(시안 → 승인 → 구현 → 프리뷰 → 최종 컨펌 → 머지) ⑤ 스킬 방향과 700 계획(「제일 잘하는 건 emil이랑 taste skill」)
 - **세팅 끝:** `wm.py show`에 이 저장소 역할 다섯(`mock` · `ref-capture` · `ref-write` · `ref-review` · `ja-check`). 설명은 `docs/workers/ROLES.md` 12/10 절. Neon 시범 1건(일본어 메뉴 문구 13건, 2분 30초, 지적 4건: `~/.omd-workers/review/2026-11-30-ja-menu/report.md`). **Antigravity 한도: Gemini 주간 14%(12/13 06:51에 풀림), Claude · GPT 0%(12/13 10:10).** 그 전에는 큰 Neon 일을 띄우지 않는다. astra는 은퇴: 기준선의 생성 모델은 오너가 다시 정한다.
