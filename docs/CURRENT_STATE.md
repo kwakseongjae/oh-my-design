@@ -4,7 +4,14 @@
 새 일이 생기면 「지금」 블록을 고쳐 쓰고, 날짜 절은 최근 것만 아래에 둔다. 오래된 절은 `docs/archive/state/`로 옮긴다.
 방향과 트랙은 `docs/ROADMAP.md`, 오너에게 묻는 것과 묻지 않는 것은 `docs/AUTONOMY_LOOP.md` §1–2에 있다.
 
-## 지금 (2026-11-30 18:15) — **사용 한도로 중간에 멈춤.** 새 세션: ① 보고 페이지를 지금 계정에 아티팩트로(`~/.omd-workers/reports/2026-11-30-sprint/index.html`) ② 기준선 결과 읽기: `node scripts/lang/skill-eval/report-ko.mjs ~/.omd-workers/skill-eval/20261130-ko`(9회, `logs/status-A.txt`에 ALL DONE) → PLAN.md의 표대로 판정해 보고 ③ 일본어 점검 결과 `~/.omd-workers/review/2026-11-30-ja-menu/verdicts.json` ④ ROADMAP §5-1을 「증명 + 연료」로 고쳐 쓰기(아직 안 함) · JOURNAL · asktrack ingest · **오너 대기: 폰 메뉴 시안 A/B(추천 B)** · 머지 셋은 헤더 구현과 전 · 후 그림 뒤
+## 지금 (2026-12-10 17:35) — **열흘 만에 복기. `~/.omd-workers/`가 통째로 없다(원인 못 찾음). 아래 11/30 절의 그 경로들은 전부 죽은 주소다.** 재개 순서: ① 폰 메뉴 시안 2차 17장을 다시 찍고(`node scripts/report/mock-header.mjs <out>`, 창 없음 · 무료) 보고 페이지를 다시 만들어 이 계정에 게시. 2차 시안은 오너에게 보인 적이 없다 ② 일본어 메뉴 문구 Codex 점검 다시(1회, 유료) ③ 한국어 기준선 9회 다시(astra medium, 유료; 11/30 18:14에 9회 중 2회만 끝난 것까지 확인됐고 결과는 없다) → PLAN.md 표대로 판정 ④ ROADMAP §5-1을 「증명 + 연료」로 고쳐 쓰기(표의 12/1~12/7 주는 지나갔다) · JOURNAL · asktrack ingest(11/30 이후) ⑤ 연료: 새 후보 조사
+
+- **오늘 확인한 것:** #165 · #166 · #168은 초안 · 충돌 없음 · 미머지(헤더 구현 뒤에 머지). main은 11/30 #167 뒤로 변화 없음. 상태 가지는 푸시돼 있음. 도는 에이전트 · 워커 없음. 저장소 안 로컬 보관소(`artifacts/reference-evidence` · `reverify`)와 iCloud 백업은 그대로.
+- **잃은 것(`~/.omd-workers/`):** 다시 만들 수 있음(무료) = 시안 그림 · 전후 스크린샷 · 보고 페이지(`report.json` 내용, 점검 지시서 · 문구 목록은 세션 기록 `d60526f5…jsonl`에 남아 있음). 유료로 다시 = 기준선 9회 · 일본어 메뉴 점검. 없어짐 = 일본어 재점검 · 남은 26개 점검 기록, 11/27 일본 조판 표, 요청 분석 표, 화면 아카이브 원본 촬영(`screens/web`, 공개분은 Blob에 있음), 재검증 실행 기록(queenit 등), 언어 스킬 출처 모음(`lang-sources` · `kana/sources`), 영상 빌드, `backups/root-DESIGN.md.2026-10-13`.
+- **단서 하나:** `~/.omd`의 세 보관소와 `.DS_Store`가 12/6 17:53에 찍혀 있다. 지운 명령은 세션 기록 · 정리 스크립트(`disk-sweep.sh`, `dev-artifact-sweep.sh`)에서 못 찾았다.
+- **정리 후보(보고만):** 워크트리 14개 중 깨끗하지만 main에 안 합쳐진 가지 6개(hangul-launch · kana-ja · screens · mcp-docs · agent 둘), 옛 scratchpad의 prunable 1개. #129는 충돌.
+
+**11/30 18:15 (옛 「지금」, 경로는 죽음)** — **사용 한도로 중간에 멈춤.** 새 세션: ① 보고 페이지를 지금 계정에 아티팩트로(`~/.omd-workers/reports/2026-11-30-sprint/index.html`) ② 기준선 결과 읽기: `node scripts/lang/skill-eval/report-ko.mjs ~/.omd-workers/skill-eval/20261130-ko`(9회, `logs/status-A.txt`에 ALL DONE) → PLAN.md의 표대로 판정해 보고 ③ 일본어 점검 결과 `~/.omd-workers/review/2026-11-30-ja-menu/verdicts.json` ④ ROADMAP §5-1을 「증명 + 연료」로 고쳐 쓰기(아직 안 함) · JOURNAL · asktrack ingest · **오너 대기: 폰 메뉴 시안 A/B(추천 B)** · 머지 셋은 헤더 구현과 전 · 후 그림 뒤
 
 **11/30 16:50 오너: 헤더 시안 전부 반려(햄버거는 OK, 펼친 면을 참고 화면처럼) · 방향은 「증명과 연료 먼저」 · 머지는 헤더가 해결되면 · Codex 6.2 astra/sol을 더 쓰고 Opus · Sonnet은 아끼기(순위 opus > astra > sol = sonnet)**
 - 시안 2차 17장(`scripts/report/mock-header.mjs`, A = 참고 화면에 가깝게 / B = design.md 규칙대로). 내 해석: 시안 컨펌 → 세 PR을 합친 위에서 구현 → 전 · 후 → 넷을 함께 머지.
