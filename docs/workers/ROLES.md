@@ -25,11 +25,11 @@
 - Claude 백그라운드 에이전트는 동시에 2개까지다. 맡길 일이 서로 독립이고 직접 하는 것보다 쌀 때만 띄운다.
 - Haiku는 쓰지 않는다(9월 수집 시험에서 세 번 모두 탈락).
 
-### 2026-12-10 다시 배정: Neon 먼저, 모델은 `wm.py pick`으로 고른다
+### 2026-12-10 다시 배정: Neon 먼저, Codex는 쓰지 않는다, 모델은 `wm.py pick`으로 고른다
 
-오너(2026-12-10): 「현재 antigravity를 잘 쓰고 있어. 그래서 전역 스킬로 워커들의 모델들을 Neon 베이스로 설정하는 스킬을 정했는데, 그걸 잘 활용해서 세팅을 해줘.」 전역 결정(2026-12-04, 스킬 `worker-models`): Fable은 기획 · 조사 · 계획만. astra는 은퇴. Codex는 sol만, 맨 뒤 후보. 검수는 구현과 다른 회사 모델.
+오너(2026-12-10): 「현재 antigravity를 잘 쓰고 있어. 그래서 전역 스킬로 워커들의 모델들을 Neon 베이스로 설정하는 스킬을 정했는데, 그걸 잘 활용해서 세팅을 해줘.」 · 「우리 이제 codex는 안써.」 · 「글쓰기는 Neon이 잘하더라. 이미지같은거 만들게 있으면 agy cli로 nano banana 호출해서 써봐.」 전역 결정(2026-12-04, 스킬 `worker-models`): Fable은 기획 · 조사 · 계획만. 검수는 만든 모델과 다른 회사 모델.
 
-**이 절이 위의 표와 아래 11/30 절을 이긴다.** 모델 이름은 이 문서에서 읽지 않고 띄우기 직전에 고른다:
+**이 절이 위의 표와 아래 11/30 절을 이긴다. 위아래에서 Codex · sol · astra를 쓰는 줄은 전부 더는 유효하지 않다.** 모델 이름은 이 문서에서 읽지 않고 띄우기 직전에 고른다:
 
 ```bash
 python3 -I ~/.claude/skills/worker-models/scripts/wm.py pick <역할> [--builder <만든 모델>] [--needs network,commit]
@@ -37,20 +37,27 @@ python3 -I ~/.claude/skills/worker-models/scripts/wm.py show     # 이 저장소
 python3 -I ~/.claude/skills/worker-models/scripts/wm.py quota    # Antigravity 한도
 ```
 
-전역 역할(`build-hard` · `build-plain` · `sweep` · `fix` · `doc-draft` · `review-*`)은 전역 값 그대로 쓴다. 이 저장소에만 있는 역할은 설정 파일(`~/.claude/worker-models/config.json`)의 프로젝트 칸에 적었다:
+이 저장소의 역할(설정 파일 `~/.claude/worker-models/config.json`의 프로젝트 칸. 전역 기본에 남아 있는 sol은 이 저장소에서 전부 뺐다):
 
 | 역할 | 무엇 | 후보(앞에서부터) | 왜 · 조건 |
 |---|---|---|---|
-| `mock` | 시안, 화면 구현, 문구, 글 | opus → neon:xhigh | 취향이 걸린 일은 Opus 그대로(오너 순위 11/30). Neon은 같은 지시서로 한 번 견줘 본 뒤 순서를 다시 정한다 |
-| `ref-capture` | 새 레퍼런스의 출처 모으기와 창 없는 캡처 | sol:medium → sonnet | 네트워크와 `probe_page`가 필요하다. Antigravity 워커는 네트워크가 없어 못 한다 |
-| `ref-write` | 캡처 폴더만 읽고 DESIGN.md 쓰기 | sol:medium → neon:high → sonnet(시범이 통과하면 neon을 맨 앞으로) | **시범 전.** 11월 라운드 2 · 3에서 Sonnet medium으로 나눠 썼을 때 컴포넌트 −24% · 주장 −31%라 채택하지 않았다. 그 뒤 측정값을 스크립트가 컴파일하게 됐으므로 Neon으로 3곳을 9차 수치(verified 비율 · 곳당 시간 · 컴포넌트 수)와 견준 뒤 굳힌다. 그 전까지 배치는 sol medium 한 줄로 돈다. 시범은 `--model`을 직접 적어 Neon으로 띄운다 |
-| `ref-review` | 레퍼런스 독립 검수 | neon:high → agy-opus:high → opus → sonnet → sol:high | `--builder`에 쓴 모델을 준다. 같은 회사 모델은 건너뛴다 |
-| `ja-check` | 새 일본어 문구 교차 점검 | neon:high → sol:high | Claude가 쓴 문구를 다른 계열이 본다. 11/30까지는 astra였다 |
+| `plan` · `research` | 기획, 계획, 조사, 지시서 | fable | 웹이 필요한 조사는 Fable 에이전트, 동시에 2개까지 |
+| `mock` | 시안, 화면 구현 | opus → neon:xhigh | 취향이 걸린 화면은 Opus 먼저. Neon은 같은 지시서로 한 번 견줘 본 뒤 순서를 다시 정한다 |
+| `write` | 블로그 글 | neon:high → opus | 오너 12/10. 검수는 다른 회사 모델(`review-doc --builder neon`), 사실 확인은 본 세션 |
+| `build-hard` · `build-plain` · `fix` | 구현, 닫힌 수리 | neon:xhigh → opus · neon:medium → hydrogen:high → sonnet · 만든 모델 → neon:high → opus | 전역 값에서 sol만 뺌 |
+| `review-code` · `review-doc` · `review-screen` | 검수 | neon:high → opus → sonnet(코드) · 전역 값(문서, 화면) | `--builder`를 꼭 준다 |
+| `ref-capture` | 새 레퍼런스의 출처 모으기와 창 없는 캡처 | sonnet → opus | **시범 전.** 네트워크가 필요해 Antigravity 워커는 못 한다. Codex용 `probe_page` 도구와 실행기를 Claude 쪽으로 옮겨야 한다 |
+| `ref-write` | 캡처 폴더만 읽고 DESIGN.md 쓰기 | neon:high → sonnet | **시범 전.** 11월 라운드 2 · 3에서 Sonnet medium으로 나눠 썼을 때 컴포넌트 −24% · 주장 −31%였다. 그 뒤 측정값을 스크립트가 컴파일하게 됐으므로 3곳을 9차 수치와 견준 뒤 굳힌다 |
+| `ref-review` | 레퍼런스 독립 검수 | neon:high → agy-opus:high → opus → sonnet | `--builder`에 쓴 모델을 준다 |
+| `ja-check` | 새 일본어 문구 교차 점검 | neon:high → opus | 쓴 모델과 다른 회사가 본다(12/10 시범: Neon high, 13건 2분 30초) |
 
+- **Codex를 빼면서 멈춘 것(옮기기 전에는 못 돌린다):** 새 레퍼런스 수집(`scripts/workers/`의 실행기 · 지시서 · `probe_page` 도구가 Codex용), 재검증, 평가 실행기(`scripts/lang/skill-eval/run-arm.sh`), 이미지 생성 경로 `codex-image`. 옮길 순서는 `docs/ROADMAP.md` §5-1.
+- **심사는 두 계열로 엇갈리게:** Claude가 만든 것은 Gemini가, Gemini가 만든 것은 Claude가 본다. 「다른 계열 심사」가 필요한 평가도 이 둘로 짠다.
 - **Antigravity 워커(`agy`)가 못 하는 것:** 네트워크, docker, git 커밋. 지시서에 필요한 글과 파일을 붙여 넣고, 의존성 설치 · 캡처 · 커밋은 본 세션이 한다. 파일 도구는 작업 폴더 밖에도 쓸 수 있으므로 끝난 뒤 `git status`로 요청 밖 변경을 대조한다.
-- **한도:** `wm.py quota`가 20% 아래면 그 모델의 큰 일을 새로 띄우지 않는다. 2026-12-10 17:40에 Gemini 주간 14%(12/13 06:51에 풀림), Antigravity의 Claude · GPT 주간 0%(12/13 10:10에 풀림)였다.
-- **평가 실행의 생성 모델은 여전히 실험 변수다.** 기준선 계획서의 `gpt-6.2-astra`는 은퇴해서 그대로 못 돌린다. 어느 모델로 잴지는 오너가 정한다(`docs/research/2026-11-30-skill-head-to-head/PLAN.md`).
-- 조사는 Fable 에이전트(웹이 필요해서), 동시에 2개까지. Codex 동시 4개 한도와 「보고마다 쓴 실행 수를 적는다」는 그대로다(Antigravity 실행 수도 같이 적는다).
+- **이미지(12/10 확인):** `agy`에 `image-generator` 서브에이전트가 있다. `agy -p`로 두 번 불러 봤는데 서브에이전트가 끝나기 전에 턴이 끝나 파일이 나오지 않았다(1.5.23). 쓰기 전에 기다리게 하는 방법을 한 번 시험한다. 잰 값을 그리는 그림(막대, 표)은 생성하지 않고 데이터로 그린다.
+- **한도:** `wm.py quota`가 20% 아래면 그 모델의 큰 일을 새로 띄우지 않는다. 2026-12-10 18:40에 Gemini 주간 12%(12/13 06:51에 풀림), Antigravity의 Claude · GPT 주간 0%(12/13 10:10에 풀림).
+- **평가 실행의 생성 모델은 실험 변수다.** 12/10 오너 결정: 한국어 기준선은 Sonnet 5.5와 Neon, 과제 3개를 한 번씩(`docs/research/2026-11-30-skill-head-to-head/PLAN.md`).
+- 보고마다 그 사이에 쓴 Antigravity 실행 수와 Claude 에이전트 수를 적는다.
 
 ### 2026-11-30 다시 배정: Codex 6.2를 더 쓰고 Opus · Sonnet을 아낀다
 

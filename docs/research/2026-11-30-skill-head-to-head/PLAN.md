@@ -22,6 +22,18 @@ The table below was written to decide whether to run the head-to-head. A second 
 
 Which models are measured is the owner's choice (asked 2026-12-10). This rule is fixed before the first run and is not edited after a score is read.
 
+### Owner, 2026-12-10: two models, three runs each (written before any run; replaces the 9-run bands for this step)
+
+「sonnet과 neon을 3번정도씩 하는건 좋은 거같은데. 왜 9번이나 하는거야?」 Nine was 3 prompts × 3 repeats. The step now runs each of the 3 prompts once per model: Claude Sonnet 5.5 through Claude Code and Gemini 4 Neon through Antigravity, 6 runs in all. Codex is no longer used by this project, so `run-arm.sh` is not the runner; each channel needs a runner with the same isolation (a workspace outside this repository, an empty home that holds only the login; how Antigravity isolates is to be verified before the first run).
+
+Bands for 3 runs per model (runs with a BLOCK or WARN from `check.mjs`):
+
+- 0 of 3: this model no longer needs a skill for the typography rules this checker tests;
+- 2 or 3 of 3: the September finding still holds on this model;
+- 1 of 3: unclear; run the same 3 prompts twice more on that model (9 in all) and read the 9-run table below.
+
+Gate decision: any model at 2–3 (or at 5–9 after the extension): build the gate. Both models at 0: no typography gate; read the copy findings (`copy-check.mjs`) and the rendered pass (`render-check.mjs`) before deciding what a gate would hold. What 3 runs cannot show: with one run per prompt there is no repeat, so a prompt that fails one time in three can come out clean; a 0 of 3 is weaker evidence than a 0 of 9 and is reported with that sentence. The judge "of another family" is cross-judging between the two vendors: Gemini grades Claude's pages and Claude grades Gemini's.
+
 ### What step 1 decides (written before the result)
 
 | Runs of 9 with a BLOCK or WARN from check.mjs | Reading | Next |
