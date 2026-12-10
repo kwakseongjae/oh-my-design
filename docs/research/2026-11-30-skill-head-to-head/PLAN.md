@@ -2,7 +2,9 @@
 
 Owner, 2026-11-30: the next sprint is "proof and fuel first". The proof is this: on Korean and Japanese screens, does an agent with oh-my-design's language skill produce fewer defects than the same agent with no skill, with Emil Kowalski's skills, or with taste-skill? Before that question is worth its runs there is an earlier one: does a current model still get Korean wrong without any skill? The September baseline (17 of 18 no-skill runs with a BLOCK or WARN) is from `gpt-6-astra` and the Sonnet of that month. On 2026-11-14 the Japanese no-skill arm on `gpt-6.1-sol` had 0 warnings in 9 runs.
 
-## Step 1: the Korean baseline on a current model (running, 2026-11-30)
+## Step 1: the Korean baseline on a current model (lost and not rerun; the channel must be chosen again)
+
+> 2026-12-10: the 11/30 run's output folder (`~/.omd-workers/skill-eval/20261130-ko`) no longer exists; 2 of 9 runs had finished when the session stopped, and no score was read. `gpt-6.2-astra` was retired on 2026-12-04 (global worker-models decision), so the channel below cannot run as written. The generator is the experiment's variable: the owner chooses which current models to measure (candidates: Gemini 4 Neon through Antigravity, Claude Sonnet 5.5 / Opus 5.5 through Claude Code, `gpt-6.2-sol` through Codex). `run-arm.sh` drives Codex only; another channel needs a runner of its own with the same isolation.
 
 - 3 prompts × 3 runs, arm A (the prompt only). The prompts are the September ones, byte for byte (`scripts/lang/skill-eval/prompts-ko.json`, taken from `docs/research/2026-09-29-growth/hangul-eval-plan.md`).
 - Channel: Codex CLI 0.170.0, `gpt-6.2-astra`, `model_reasoning_effort=medium` (September's Codex channel was `gpt-6-astra` at medium).

@@ -1,0 +1,26 @@
+You are researching for the lead session of oh-my-design (OmD): a catalog of measured DESIGN.md files for 621 real companies (Asia-first), plus design skills for coding agents.
+
+GOAL. The owner asked: "what techniques exist for extracting a site's design that we could use?" and named two ideas: (1) skills like "extract taste" (find the actual skill(s) with a name like extract-taste / taste extraction in the agent-skills ecosystem, read what they do), and (2) using Cloudflare (Browser Rendering / its crawl or markdown endpoints) or Firecrawl to pull a site's HTML and assets, REPRODUCE THE PAGE LOCALLY, and curate the design more deeply from the local copy. The result feeds a plan for how OmD's reference collection should change on the way from 621 to 700 references. I need the delta against what OmD already does, not a tutorial.
+
+WHAT OmD ALREADY DOES (read these first, they are the baseline):
+- docs/research/2026-11-09-collection-method-test.md (rounds 1-4, batch 9, T1): headless capture -> a script compiles measured values (scripts/workers/compile-evidence.mjs or similar) -> a model writes DESIGN.md; scripts/t1/remeasure.mjs re-measures controls with no model.
+- skills/omd-reference-capture, skills/omd-taste, skills/omd-brand-look (SKILL.md of each), scripts/workers/, scripts/t1/.
+- Hard rules in AGENTS.md: "Unknown means absent", no unlabelled font substitution, separate evidence domains. A technique that yields plausible-but-unmeasured values is not usable as fact.
+- Known pain: of the remaining CJK candidates, 36 are "blocked" (bot walls, WAF, login) and app-first companies have no measurable web surface.
+
+QUESTIONS TO ANSWER.
+1. Inventory of extraction techniques as of December 2026, each with: what it returns, fidelity for computed styles/fonts/states, cost, bot-wall behaviour, licence/ToS risk. Cover at least: Cloudflare Browser Rendering REST endpoints (content, snapshot, crawl, markdown, json, whatever exists now) and pricing; Firecrawl (scrape/crawl/extract, branding or design-extraction features if any, pricing, self-host); archive formats and local replay (SingleFile, monolith, MHTML, WARC + replayweb.page / pywb, HAR replay via Playwright routeFromHAR, Chrome DevTools "DOMSnapshot.captureSnapshot" and CSS coverage); design-token extractors (Dembrandt, Project Wallace css-analyzer, Superposition, CSS Stats, any "extract design system from URL" tools or MCP servers, Figma html-to-design); agent skills/plugins that do "taste extraction" or "clone this site" (names, repos, stars, what they actually instruct).
+2. For LOCAL REPRODUCTION specifically: what breaks (web fonts and CORS, lazy loading, JS-rendered state, hover/focus states, responsive breakpoints, CSP, signed asset URLs), and which format keeps computed values identical to live. What would a cheap equivalence test look like (same computed values live vs replay)?
+3. What would deeper curation from a local copy give that OmD's current live capture does not (e.g. full stylesheet statistics, every breakpoint, component inventory by DOM clustering, spacing scale inference, motion/transition tokens, dark mode, asset inventory)? Which of these are measurable facts versus heuristics?
+4. Do Cloudflare/Firecrawl or residential-proxy style services actually get past the bot walls that block a headless Chromium, and is using them consistent with a site's robots.txt/ToS? State the legal/ethical line plainly.
+5. Anything in the "taste extraction" skills that OmD's own skills (omd-taste, omd-brand-look) lack.
+
+OUTPUT FILE: /Users/kwakseongjae/projects/oh-my-design/docs/research/2026-12-10-direction/2-extraction-techniques.md
+
+Ground rules (all apply):
+- Research only. Do not build, install, sign up for anything, create accounts, use API keys, or make paid calls. Do not open a windowed browser (the owner is using this Mac); plain HTTP fetches and web search are fine.
+- The repository is /Users/kwakseongjae/projects/oh-my-design (use this absolute path; do not rely on the working directory). Read whatever you need in it. WRITE ONLY ONE FILE: the output file named below. Do not edit, commit, or push anything else. Ignore the session-continuity protocol in AGENTS.md (do not touch docs/CURRENT_STATE.md or docs/JOURNAL.md).
+- Every factual claim about an outside tool or service carries its URL and the date checked (today is 2026-12-10). Vendor claims are marked as self-reported. If you could not verify something, write "not verified" rather than guessing. Your training data may be stale about tool names and versions: check the live page before stating a capability.
+- Time box: about 25 minutes and at most about 45 web calls. After the first 10 minutes write what you have to the output file, then keep refining it, so that a stall loses nothing.
+- Output language: English, plain prose and tables, no hype. End the file with a section "Options for the owner" (2-4 concrete options with cost, risk, and what a one-day test of each would look like) and a section "Not verified".
+- Your final message back: a 15-line summary of the findings plus the output path.

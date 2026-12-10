@@ -25,7 +25,36 @@
 - Claude 백그라운드 에이전트는 동시에 2개까지다. 맡길 일이 서로 독립이고 직접 하는 것보다 쌀 때만 띄운다.
 - Haiku는 쓰지 않는다(9월 수집 시험에서 세 번 모두 탈락).
 
+### 2026-12-10 다시 배정: Neon 먼저, 모델은 `wm.py pick`으로 고른다
+
+오너(2026-12-10): 「현재 antigravity를 잘 쓰고 있어. 그래서 전역 스킬로 워커들의 모델들을 Neon 베이스로 설정하는 스킬을 정했는데, 그걸 잘 활용해서 세팅을 해줘.」 전역 결정(2026-12-04, 스킬 `worker-models`): Fable은 기획 · 조사 · 계획만. astra는 은퇴. Codex는 sol만, 맨 뒤 후보. 검수는 구현과 다른 회사 모델.
+
+**이 절이 위의 표와 아래 11/30 절을 이긴다.** 모델 이름은 이 문서에서 읽지 않고 띄우기 직전에 고른다:
+
+```bash
+python3 -I ~/.claude/skills/worker-models/scripts/wm.py pick <역할> [--builder <만든 모델>] [--needs network,commit]
+python3 -I ~/.claude/skills/worker-models/scripts/wm.py show     # 이 저장소의 배치표
+python3 -I ~/.claude/skills/worker-models/scripts/wm.py quota    # Antigravity 한도
+```
+
+전역 역할(`build-hard` · `build-plain` · `sweep` · `fix` · `doc-draft` · `review-*`)은 전역 값 그대로 쓴다. 이 저장소에만 있는 역할은 설정 파일(`~/.claude/worker-models/config.json`)의 프로젝트 칸에 적었다:
+
+| 역할 | 무엇 | 후보(앞에서부터) | 왜 · 조건 |
+|---|---|---|---|
+| `mock` | 시안, 화면 구현, 문구, 글 | opus → neon:xhigh | 취향이 걸린 일은 Opus 그대로(오너 순위 11/30). Neon은 같은 지시서로 한 번 견줘 본 뒤 순서를 다시 정한다 |
+| `ref-capture` | 새 레퍼런스의 출처 모으기와 창 없는 캡처 | sol:medium → sonnet | 네트워크와 `probe_page`가 필요하다. Antigravity 워커는 네트워크가 없어 못 한다 |
+| `ref-write` | 캡처 폴더만 읽고 DESIGN.md 쓰기 | neon:high → sol:medium → sonnet | **시범 전.** 11월 라운드 2 · 3에서 Sonnet medium으로 나눠 썼을 때 컴포넌트 −24% · 주장 −31%라 채택하지 않았다. 그 뒤 측정값을 스크립트가 컴파일하게 됐으므로 Neon으로 3곳을 9차 수치(verified 비율 · 곳당 시간 · 컴포넌트 수)와 견준 뒤 굳힌다. 그 전까지 배치는 sol medium 한 줄로 돈다 |
+| `ref-review` | 레퍼런스 독립 검수 | neon:high → agy-opus:high → opus → sonnet → sol:high | `--builder`에 쓴 모델을 준다. 같은 회사 모델은 건너뛴다 |
+| `ja-check` | 새 일본어 문구 교차 점검 | neon:high → sol:high | Claude가 쓴 문구를 다른 계열이 본다. 11/30까지는 astra였다 |
+
+- **Antigravity 워커(`agy`)가 못 하는 것:** 네트워크, docker, git 커밋. 지시서에 필요한 글과 파일을 붙여 넣고, 의존성 설치 · 캡처 · 커밋은 본 세션이 한다. 파일 도구는 작업 폴더 밖에도 쓸 수 있으므로 끝난 뒤 `git status`로 요청 밖 변경을 대조한다.
+- **한도:** `wm.py quota`가 20% 아래면 그 모델의 큰 일을 새로 띄우지 않는다. 2026-12-10 17:40에 Gemini 주간 14%(12/13 06:51에 풀림), Antigravity의 Claude · GPT 주간 0%(12/13 10:10에 풀림)였다.
+- **평가 실행의 생성 모델은 여전히 실험 변수다.** 기준선 계획서의 `gpt-6.2-astra`는 은퇴해서 그대로 못 돌린다. 어느 모델로 잴지는 오너가 정한다(`docs/research/2026-11-30-skill-head-to-head/PLAN.md`).
+- 조사는 Fable 에이전트(웹이 필요해서), 동시에 2개까지. Codex 동시 4개 한도와 「보고마다 쓴 실행 수를 적는다」는 그대로다(Antigravity 실행 수도 같이 적는다).
+
 ### 2026-11-30 다시 배정: Codex 6.2를 더 쓰고 Opus · Sonnet을 아낀다
+
+> 2026-12-10: 이 절에서 astra를 쓰는 줄은 더는 유효하지 않다(은퇴). 위 12/10 절을 따른다.
 
 오너(2026-11-30): 「작업에 조금 더 6.2 astra나 sol 모델을 활용해도 좋을 거 같아. codex 크레딧이 조금 있긴 하거든. fable은 대체 못하니까 OPUS랑 sonnet을 효율적으로 사용하는 관점에서 접근해줘. 내가 매기고 있는 벤치마크는 opus > astra > sol = sonnet」
 
