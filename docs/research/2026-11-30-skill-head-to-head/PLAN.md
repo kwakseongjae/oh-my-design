@@ -12,6 +12,16 @@ Owner, 2026-11-30: the next sprint is "proof and fuel first". The proof is this:
 - Scoring: `node scripts/lang/skill-eval/report-ko.mjs <out>`. `check.mjs` (typography) and `copy-check.mjs` (copy), both at the SHA-256 written to `meta-A.json` before the first run.
 - Output: `~/.omd-workers/skill-eval/20261130-ko/` (outside the repository).
 
+### Extended on 2026-12-10, before any run: what step 1 decides about a finish gate, and two models
+
+The table below was written to decide whether to run the head-to-head. A second question now hangs on the same runs: whether to build a Korean finish gate for `/hangul` (`docs/research/2026-12-10-direction/5-skill-direction.md`, direction A). The same bands are read per model, and:
+
+- any measured model at 5–9: build the gate (and run step 2);
+- every measured model at 0–2: no typography gate; read the copy findings and the rendered pass before deciding what a gate would hold;
+- anything else (a model at 3–4, or two models in different bands): report every model's count as it is; the owner decides.
+
+Which models are measured is the owner's choice (asked 2026-12-10). This rule is fixed before the first run and is not edited after a score is read.
+
 ### What step 1 decides (written before the result)
 
 | Runs of 9 with a BLOCK or WARN from check.mjs | Reading | Next |

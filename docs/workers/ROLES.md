@@ -43,7 +43,7 @@ python3 -I ~/.claude/skills/worker-models/scripts/wm.py quota    # Antigravity �
 |---|---|---|---|
 | `mock` | 시안, 화면 구현, 문구, 글 | opus → neon:xhigh | 취향이 걸린 일은 Opus 그대로(오너 순위 11/30). Neon은 같은 지시서로 한 번 견줘 본 뒤 순서를 다시 정한다 |
 | `ref-capture` | 새 레퍼런스의 출처 모으기와 창 없는 캡처 | sol:medium → sonnet | 네트워크와 `probe_page`가 필요하다. Antigravity 워커는 네트워크가 없어 못 한다 |
-| `ref-write` | 캡처 폴더만 읽고 DESIGN.md 쓰기 | neon:high → sol:medium → sonnet | **시범 전.** 11월 라운드 2 · 3에서 Sonnet medium으로 나눠 썼을 때 컴포넌트 −24% · 주장 −31%라 채택하지 않았다. 그 뒤 측정값을 스크립트가 컴파일하게 됐으므로 Neon으로 3곳을 9차 수치(verified 비율 · 곳당 시간 · 컴포넌트 수)와 견준 뒤 굳힌다. 그 전까지 배치는 sol medium 한 줄로 돈다 |
+| `ref-write` | 캡처 폴더만 읽고 DESIGN.md 쓰기 | sol:medium → neon:high → sonnet(시범이 통과하면 neon을 맨 앞으로) | **시범 전.** 11월 라운드 2 · 3에서 Sonnet medium으로 나눠 썼을 때 컴포넌트 −24% · 주장 −31%라 채택하지 않았다. 그 뒤 측정값을 스크립트가 컴파일하게 됐으므로 Neon으로 3곳을 9차 수치(verified 비율 · 곳당 시간 · 컴포넌트 수)와 견준 뒤 굳힌다. 그 전까지 배치는 sol medium 한 줄로 돈다. 시범은 `--model`을 직접 적어 Neon으로 띄운다 |
 | `ref-review` | 레퍼런스 독립 검수 | neon:high → agy-opus:high → opus → sonnet → sol:high | `--builder`에 쓴 모델을 준다. 같은 회사 모델은 건너뛴다 |
 | `ja-check` | 새 일본어 문구 교차 점검 | neon:high → sol:high | Claude가 쓴 문구를 다른 계열이 본다. 11/30까지는 astra였다 |
 
