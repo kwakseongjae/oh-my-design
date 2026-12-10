@@ -4,7 +4,7 @@
 새 일이 생기면 「지금」 블록을 고쳐 쓰고, 날짜 절은 최근 것만 아래에 둔다. 오래된 절은 `docs/archive/state/`로 옮긴다.
 방향과 트랙은 `docs/ROADMAP.md`, 오너에게 묻는 것과 묻지 않는 것은 `docs/AUTONOMY_LOOP.md` §1–2에 있다.
 
-## 지금 (2026-12-10 18:30) — **오너 답 대기: 「정할 것」 다섯**(스킬 방향 · 기준선 모델 · 화면 아카이브 운영 · 블로그 · 수집 방법). 보고 페이지 `~/.omd-workers/reports/2026-12-10-direction/index.html`(아티팩트로 게시). 도는 것 없음.
+## 지금 (2026-12-10 18:30) — **오너 답 대기: 「정할 것」 다섯**(스킬 방향 · 기준선 모델 · 화면 아카이브 운영 · 블로그 · 수집 방법). 보고 페이지 https://claude.ai/artifact/H7EsiWsPcfmSCKXtQiVajK (자료 `~/.omd-workers/reports/2026-12-10-direction/report.json`, 다음 보고는 같은 주소에 새 판으로: `Artifact publish`에 `url`을 준다). 도는 것 없음.
 
 **12/10 오너: 재개 전에 방향 다섯 가지의 세팅과 조사 먼저, 계획은 그 뒤.** ① 워커는 Neon 먼저(전역 스킬 `worker-models`) ② 사이트 디자인 추출 기법 ③ 웹 · 데스크톱 앱 · 모바일 앱 아카이브를 양산하는 법 ④ 블로그 글과 글 화면 미감(시안 → 승인 → 구현 → 프리뷰 → 최종 컨펌 → 머지) ⑤ 스킬 방향과 700 계획(「제일 잘하는 건 emil이랑 taste skill」)
 - **세팅 끝:** `wm.py show`에 이 저장소 역할 다섯(`mock` · `ref-capture` · `ref-write` · `ref-review` · `ja-check`). 설명은 `docs/workers/ROLES.md` 12/10 절. Neon 시범 1건(일본어 메뉴 문구 13건, 2분 30초, 지적 4건: `~/.omd-workers/review/2026-11-30-ja-menu/report.md`). **Antigravity 한도: Gemini 주간 14%(12/13 06:51에 풀림), Claude · GPT 0%(12/13 10:10).** 그 전에는 큰 Neon 일을 띄우지 않는다. astra는 은퇴: 기준선의 생성 모델은 오너가 다시 정한다.
