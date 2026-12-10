@@ -19,6 +19,8 @@
  *         { kind: "now", items: [ … ] }    the live site as it is, labelled 지금
  * A decision may carry figures too (mock-ups to choose between).
  * "tall" puts a whole-page picture in a frame that scrolls; "phone" shows a 390px picture at phone width.
+ * The page is written without doctype/html/head/body (the artifact viewer wraps it); `pageTitle` is the stable name of the
+ * living artifact (its <title>), `title` the heading of this edition.
  * Text fields are plain text; `code` in backticks becomes <code>. A picture named in the data but missing on disk
  * stops the build.
  */
@@ -70,18 +72,15 @@ const decisions = d.decisions.map((c, i) => `
   <div class="opts">${c.options.map((o) => `<div class="opt${o.rec ? " on" : ""}"><b>${esc(o.k)}</b>${t(o.t)}${o.rec ? '<span class="chip">추천</span>' : ""}${o.d ? `<br><span class="small">${t(o.d)}</span>` : ""}</div>`).join("")}</div>
 </section>`).join("");
 
-const html = `<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(d.title)}</title>
+const html = `<meta name="claude:viewport-fit-sides" content="cover">
+<title>${esc(d.pageTitle ?? d.title)}</title>
 <style>
 :root{--bg:#f5f5f3;--paper:#fff;--ink:#17181a;--ink2:#5b5e66;--line:#e1e1dc;--accent:#3b5bdb;--tint:#eef2ff;--b:#b45309;--a:#1d4ed8;--warn:#fff4e5}
-@media (prefers-color-scheme:dark){:root{--bg:#111214;--paper:#1a1b1e;--ink:#ececea;--ink2:#a3a6ad;--line:#2c2e33;--accent:#8ea2ff;--tint:#1e2440;--b:#f5a524;--a:#8ea2ff;--warn:#3a2c12}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111214;--paper:#1a1b1e;--ink:#ececea;--ink2:#a3a6ad;--line:#2c2e33;--accent:#8ea2ff;--tint:#1e2440;--b:#f5a524;--a:#8ea2ff;--warn:#3a2c12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111214;--paper:#1a1b1e;--ink:#ececea;--ink2:#a3a6ad;--line:#2c2e33;--accent:#8ea2ff;--tint:#1e2440;--b:#f5a524;--a:#8ea2ff;--warn:#3a2c12;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:1080px;margin:0 auto;padding:40px 20px 96px}
+main{max-width:1080px;margin:0 auto;padding-block:40px 96px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 h1{font-size:30px;line-height:1.3;margin:0 0 6px}
 h2{font-size:23px;line-height:1.35;margin:48px 0 14px;padding-top:20px;border-top:2px solid var(--ink)}
 h3{font-size:20px;line-height:1.4;margin:0 0 6px}
@@ -131,8 +130,6 @@ th{color:var(--ink2);font-weight:650}
 .num span{font-size:14px;color:var(--ink2)}
 @media (max-width:700px){.pair{grid-template-columns:1fr}h1{font-size:25px}.card{padding:16px}}
 </style>
-</head>
-<body>
 <main>
 <h1>${esc(d.title)}</h1>
 <p class="lede">${t(d.lede)}</p>
@@ -160,8 +157,6 @@ ${decisions}
 <h2 id="rules">일하는 방식</h2>
 <section class="card">${kt(d.rules)}</section>
 </main>
-</body>
-</html>
 `;
 fs.writeFileSync(out, html);
 console.log(out, Math.round(html.length / 1024) + " KB");
