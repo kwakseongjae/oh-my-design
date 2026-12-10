@@ -6,7 +6,7 @@
 
 ## 지금 (2026-12-10 17:35) — **열흘 만에 복기. `~/.omd-workers/`가 통째로 없다(원인 못 찾음). 아래 11/30 절의 그 경로들은 전부 죽은 주소다.** 재개 순서: ① 폰 메뉴 시안 2차 17장을 다시 찍고(`node scripts/report/mock-header.mjs <out>`, 창 없음 · 무료) 보고 페이지를 다시 만들어 이 계정에 게시. 2차 시안은 오너에게 보인 적이 없다 ② 일본어 메뉴 문구 Codex 점검 다시(1회, 유료) ③ 한국어 기준선 9회 다시(astra medium, 유료; 11/30 18:14에 9회 중 2회만 끝난 것까지 확인됐고 결과는 없다) → PLAN.md 표대로 판정 ④ ROADMAP §5-1을 「증명 + 연료」로 고쳐 쓰기(표의 12/1~12/7 주는 지나갔다) · JOURNAL · asktrack ingest(11/30 이후) ⑤ 연료: 새 후보 조사
 
-- **오늘 확인한 것:** #165 · #166 · #168은 초안 · 충돌 없음 · 미머지(헤더 구현 뒤에 머지). main은 11/30 #167 뒤로 변화 없음. 상태 가지는 푸시돼 있음. 도는 에이전트 · 워커 없음. 저장소 안 로컬 보관소(`artifacts/reference-evidence` · `reverify`)와 iCloud 백업은 그대로.
+- **오늘 확인한 것:** #165 · #166 · #168은 초안 · 충돌 없음 · 미머지(헤더 구현 뒤에 머지). main은 11/30 #167 뒤로 변화 없음. 상태 가지는 푸시돼 있음. 도는 에이전트 · 워커 없음. 저장소 안 로컬 보관소(`artifacts/reference-evidence` · `reverify`)와 iCloud 백업 폴더는 있음(해시 대조 `local-store.mjs --verify`는 안 돌림).
 - **잃은 것(`~/.omd-workers/`):** 다시 만들 수 있음(무료) = 시안 그림 · 전후 스크린샷 · 보고 페이지(`report.json` 내용, 점검 지시서 · 문구 목록은 세션 기록 `d60526f5…jsonl`에 남아 있음). 유료로 다시 = 기준선 9회 · 일본어 메뉴 점검. 없어짐 = 일본어 재점검 · 남은 26개 점검 기록, 11/27 일본 조판 표, 요청 분석 표, 화면 아카이브 원본 촬영(`screens/web`, 공개분은 Blob에 있음), 재검증 실행 기록(queenit 등), 언어 스킬 출처 모음(`lang-sources` · `kana/sources`), 영상 빌드, `backups/root-DESIGN.md.2026-10-13`.
 - **단서 하나:** `~/.omd`의 세 보관소와 `.DS_Store`가 12/6 17:53에 찍혀 있다. 지운 명령은 세션 기록 · 정리 스크립트(`disk-sweep.sh`, `dev-artifact-sweep.sh`)에서 못 찾았다.
 - **정리 후보(보고만):** 워크트리 14개 중 깨끗하지만 main에 안 합쳐진 가지 6개(hangul-launch · kana-ja · screens · mcp-docs · agent 둘), 옛 scratchpad의 prunable 1개. #129는 충돌.
