@@ -176,8 +176,19 @@ describe("on a published manifest", () => {
 });
 
 describe("get_screen_context", () => {
+  it("leaves the source of each value out unless asked, and says how to ask", () => {
+    const lean = outputs.get_screen_context.parse(getScreenContext({ id: "toss", key: "home" }, FIXTURE));
+    const full = outputs.get_screen_context.parse(getScreenContext({ id: "toss", key: "home", evidence: true }, FIXTURE));
+    expect(lean.evidence_left_out).toContain("evidence: true");
+    expect(full).not.toHaveProperty("evidence_left_out");
+    expect(lean.seen_on_this_screen!.colors.map((c) => [c.path, c.value, c.design_md?.value])).toEqual(full.seen_on_this_screen!.colors.map((c) => [c.path, c.value, c.design_md?.value]));
+    expect(lean.from_design_md!.typography!.map((v) => [v.path, v.value, v.substitutes])).toEqual(full.from_design_md!.typography!.map((v) => [v.path, v.value, v.substitutes]));
+    expect(lean.from_design_md!.fonts).toEqual(full.from_design_md!.fonts);
+    expect(JSON.stringify(lean).length).toBeLessThan(JSON.stringify(full).length * 0.6);
+  });
+
   it("separates what was seen on the screen from what comes from the DESIGN.md, and joins evidence while values agree", () => {
-    const data = outputs.get_screen_context.parse(getScreenContext({ id: "toss", key: "home" }, FIXTURE));
+    const data = outputs.get_screen_context.parse(getScreenContext({ id: "toss", key: "home", evidence: true }, FIXTURE));
     noNulls(data);
     expect(data.seen_on_this_screen?.label).toBe(SEEN_ON_SCREEN);
     expect(data.seen_on_this_screen?.colors.map((c) => c.path)).toEqual([C1.path, C2.path]);

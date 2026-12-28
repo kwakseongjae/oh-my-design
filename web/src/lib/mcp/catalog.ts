@@ -6,6 +6,7 @@ import { hasKoDetail } from "@/lib/i18n/ko-detail";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { descriptorIndex, hasHangul, searchFields, sectionsOf } from "./search-data.mjs";
 import { buildBrief, type Brief, type BriefLang, type BriefPurpose } from "@/lib/brief/brief";
+import { withoutEvidence } from "./lean";
 import { isMeasuredSubstitute, SUBSTITUTE_LABEL } from "./substitutes";
 import descriptorData from "@/data/search-descriptors.generated.json";
 import {
@@ -330,12 +331,13 @@ export function briefOf(id: string, options: { lang?: BriefLang; for?: BriefPurp
   return { ...brief, summary };
 }
 
-export function getComponentStates({ id, component }: ToolInput<"get_component_states">) {
+export function getComponentStates({ id, component, evidence }: ToolInput<"get_component_states">) {
   const reference = load(id);
   const components = componentsOf(reference, component);
   const absent = [...reference.summary.absent, ...components.flatMap((item) => item.absent)];
   if (!components.length) absent.push(component ? `components.${component}` : "components");
-  return envelope({ reference: reference.summary, components }, absent);
+  const answer = envelope({ reference: reference.summary, components }, absent);
+  return evidence ? answer : withoutEvidence(answer);
 }
 
 export function compareReferences({ ids, aspects = [...ASPECTS] }: ToolInput<"compare_references">) {

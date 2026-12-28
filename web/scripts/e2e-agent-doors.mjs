@@ -15,7 +15,7 @@ const client = new Client({ name: "omd-e2e", version: "1.0.0" });
 await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/api/mcp`)));
 report(true, "initialize", `${JSON.stringify(client.getServerVersion())}, instructions ${client.getInstructions()?.length ?? 0} characters`);
 const { tools } = await client.listTools();
-report(tools.every((t) => t.title && t.annotations?.readOnlyHint === true && t.annotations?.destructiveHint === false), "tools/list", `${tools.length} tools, all titled, read-only, not destructive; ${JSON.stringify(tools).length} characters`);
+report(tools.every((t) => t.annotations?.title && t.annotations?.readOnlyHint === true && t.annotations?.destructiveHint === false), "tools/list", `${tools.length} tools, all titled, read-only, not destructive; ${JSON.stringify(tools).length} characters`);
 
 const listed = await client.callTool({ name: "get_service_screens", arguments: { id: "karrot", device: "mobile" } });
 const key = listed.structuredContent.groups?.[0]?.screens?.[0]?.key;

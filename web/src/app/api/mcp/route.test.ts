@@ -3,6 +3,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import { AjvJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/ajv";
+import type { JsonSchemaType } from "@modelcontextprotocol/sdk/validation/types.js";
+import { z } from "zod";
 import { inputs, outputs, annotations, titles, CATALOG, NOTICE, SCREEN_USE, type ToolName } from "@/lib/mcp/contracts";
 import { MAX_RESPONSE_BYTES } from "@/lib/mcp/response";
 import { TEXT_JSON_LIMIT } from "@/lib/mcp/text";
@@ -62,10 +65,17 @@ async function rpc(method: string, params?: object, headers?: HeadersInit) {
   expect(Buffer.byteLength(text)).toBeLessThanOrEqual(MAX_RESPONSE_BYTES);
   return { response, body: JSON.parse(text) };
 }
+const validators = new Map<ToolName, ReturnType<AjvJsonSchemaValidator["getValidator"]>>();
+function contract(name: ToolName) {
+  if (!validators.has(name)) validators.set(name, new AjvJsonSchemaValidator().getValidator(z.toJSONSchema(outputs[name], { target: "draft-7" }) as JsonSchemaType));
+  return validators.get(name)!;
+}
 async function tool(name: ToolName, args: object) {
   const { response, body } = await rpc("tools/call", { name, arguments: args });
   expect(response.status).toBe(200);
   const result = body.result as CallToolResult;
+  // tools/list only says "an object"; every answer is held here to the whole contract, with no field it does not name.
+  if (!result.isError) expect(contract(name)(result.structuredContent)).toMatchObject({ valid: true });
   if (name === "get_design_brief" && !result.isError) {
     // The brief is already the short form: its text part is the brief itself.
     expect((result.content[0] as { text: string }).text).toBe((result.structuredContent as { brief: string }).brief);
@@ -98,13 +108,10 @@ it("initializes statelessly and lists exactly the twelve read-only tools with in
   expect(body.result.tools.map((item: { name: string }) => item.name)).toEqual(Object.keys(inputs));
   expect(body.result.tools).toHaveLength(12);
   for (const item of body.result.tools) {
-    expect(item.title).toBe(titles[item.name as ToolName]);
-    expect(item.annotations).toEqual({ ...annotations, title: item.title });
+    expect(item.annotations).toEqual({ ...annotations, title: titles[item.name as ToolName] });
     expect(item.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
     expect(item.inputSchema.type).toBe("object");
     expect(item.outputSchema.type).toBe("object");
-    expect(item.outputSchema.properties).toHaveProperty("catalog");
-    expect(item.outputSchema.properties).toHaveProperty("notice");
   }
 });
 
@@ -593,13 +600,13 @@ describe("screen tools", () => {
 
   it.skipIf(!FIRST)("keep the largest picture and the longest list of values together inside the answer", async () => {
     // Every published screen of the service whose values take the most room, with a picture at the cap.
-    const size = (id: string, key: string) => JSON.stringify(getScreenContext({ id, key })).length;
+    const size = (id: string, key: string) => JSON.stringify(getScreenContext({ id, key, evidence: true })).length;
     const heaviest = servicesOf(COMMITTED_MANIFEST).flatMap((s) => s.cards.filter((card) => card.stills.length).slice(0, 1).map((card) => ({ id: s.summary.id, key: card.key, width: card.stills[0].width, size: size(s.summary.id, card.key) }))).sort((a, b) => b.size - a.size)[0];
     vi.stubGlobal("fetch", vi.fn(async () => new Response(Buffer.alloc(MAX_IMAGE_CHARS * 3 / 4, 7))));
-    const result = await tool("get_screen_context", { id: heaviest.id, key: heaviest.key, image: heaviest.width < 800 ? "mobile" : "desktop" });
+    const result = await tool("get_screen_context", { id: heaviest.id, key: heaviest.key, evidence: true, image: heaviest.width < 800 ? "mobile" : "desktop" });
     expect(result.isError).not.toBe(true);
     expect((result.content.find((block) => block.type === "image") as { data: string }).data).toHaveLength(MAX_IMAGE_CHARS);
-    const without = JSON.stringify((await tool("get_screen_context", { id: heaviest.id, key: heaviest.key })).structuredContent).length;
+    const without = JSON.stringify((await tool("get_screen_context", { id: heaviest.id, key: heaviest.key, evidence: true })).structuredContent).length;
     // The picture took room from the values, which say so, instead of the whole answer being refused.
     expect(JSON.stringify(result.structuredContent).length).toBeLessThan(without);
   });

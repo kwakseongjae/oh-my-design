@@ -33,42 +33,62 @@ export const titles = {
   get_service_screens: "List a service's screens",
   get_screen_context: "Get one screen with its design values",
 } as const;
-const id = z.string().min(1).max(80).describe("Exact catalog id; use search_references to discover it. Names are never substituted.");
+/** What an agent reads to choose a tool. How the tools work together is in the server's instructions (server.ts). */
+export const descriptions = {
+  search_references: "Find design references by company, product type, mood or colour, in English, Korean, Japanese or Chinese. Gives the id the other tools take.",
+  get_design_brief: "Start here: one reference in 1,000 characters, each value copied from its file.",
+  get_reference: "One reference's status, sections, counts and sources.",
+  get_design_md: "The whole DESIGN.md, or only the sections named.",
+  get_tokens: "Token values with evidence, and faces with their substitutes. Name groups to keep it small.",
+  get_component_states: "Components at rest and their measured hover, pressed and focus values.",
+  compare_references: "The same values of 2 to 4 references side by side.",
+  get_logo: "A company's own logo files, their terms and how it asks for removal.",
+  list_screen_types: `Types of real product screens, with counts. ${SCREEN_USE}`,
+  search_screens: `Find real product screens by type, service or words. ${SCREEN_USE}`,
+  get_service_screens: `One service's screens by type. ${SCREEN_USE}`,
+  get_screen_context: `One screen with the design values to build something like it. ${SCREEN_USE}`,
+} as const satisfies Record<keyof typeof titles, string>;
+const id = z.string().min(1).max(80);
+/**
+ * What each tool takes. Every client downloads this list on every connection (lib/mcp/tool-list.ts), so a field is
+ * described only when its name and its choices do not say it.
+ */
 export const inputs = {
   search_references: z.object({
     query: z.string().max(500).optional(),
     country: z.array(z.string().min(1).max(40)).max(30).optional(),
     category: z.array(z.string().min(1).max(80)).max(30).optional(),
-    status: z.enum(["verified", "any"]).optional().describe("verified filters to verified_v2; any (default) includes all, verified first."),
+    status: z.enum(["verified", "any"]).optional(),
     limit: z.number().int().min(1).max(20).optional(),
   }).strict(),
   get_design_brief: z.object({
     id,
-    for: z.enum(BRIEF_PURPOSES).optional().describe("What you are making. It changes which values come first and adds a line on units; the values are the same."),
-    lang: z.enum(["en", "ko"]).optional().describe("Language of the labels. Default en. Values and rules stay as the file has them."),
+    for: z.enum(BRIEF_PURPOSES).optional().describe("What you are making; the values are the same."),
+    lang: z.enum(["en", "ko"]).optional(),
   }).strict(),
   get_reference: z.object({ id }).strict(),
   get_design_md: z.object({ id, sections: z.array(z.enum(SECTIONS)).min(1).max(SECTIONS.length).optional() }).strict(),
-  get_tokens: z.object({ id, groups: z.array(z.enum(TOKEN_GROUPS)).min(1).max(TOKEN_GROUPS.length).optional().describe("Only these groups, always returned whole. Ask for what you need: [\"colors\"], or [\"typography\"] for the type scale and faces. Default: every group, except that a very large reference leaves its largest groups out and names them in omitted_for_size.") }).strict(),
-  get_component_states: z.object({ id, component: z.string().min(1).max(160).optional() }).strict(),
+  get_tokens: z.object({ id, groups: z.array(z.enum(TOKEN_GROUPS)).min(1).max(TOKEN_GROUPS.length).optional() }).strict(),
+  get_component_states: z.object({ id, component: z.string().min(1).max(160).optional(), evidence: z.boolean().optional().describe("Add each value's source, method and date.") }).strict(),
   compare_references: z.object({ ids: z.array(id).min(2).max(4).refine((ids) => new Set(ids).size === ids.length, "Use distinct reference ids."), aspects: z.array(z.enum(ASPECTS)).min(1).max(ASPECTS.length).optional() }).strict(),
   get_logo: z.object({ id }).strict(),
   list_screen_types: z.object({}).strict(),
   search_screens: z.object({
-    query: z.string().max(200).optional().describe("Words matched against service ids and names (English and Korean), screen titles (Korean, as shot) and screen types."),
-    type: z.string().min(1).max(40).optional().describe("A screen type by slug (sign-in), English name (Sign-in) or Korean name (로그인); list_screen_types lists them."),
-    service: id.optional().describe("Exact catalog id of one service."),
+    query: z.string().max(200).optional(),
+    type: z.string().min(1).max(40).optional().describe("From list_screen_types."),
+    service: id.optional(),
     country: z.array(z.string().min(1).max(40)).max(30).optional(),
     category: z.array(z.string().min(1).max(80)).max(30).optional(),
-    device: z.enum(DEVICES).optional().describe("Keep screens shot on this device; only its images are returned."),
-    limit: z.number().int().min(1).max(30).optional().describe("Default 10."),
+    device: z.enum(DEVICES).optional(),
+    limit: z.number().int().min(1).max(30).optional(),
   }).strict(),
   get_service_screens: z.object({ id, device: z.enum(DEVICES).optional() }).strict(),
   get_screen_context: z.object({
     id,
-    key: z.string().min(1).max(64).describe("The screen's key, from search_screens or get_service_screens."),
-    include: z.array(z.enum(CONTEXT_GROUPS)).min(1).max(CONTEXT_GROUPS.length).optional().describe("What to bring from the service's DESIGN.md. Default: all."),
-    image: z.enum(DEVICES).optional().describe("Also return the picture itself, as shot on this device. One picture; a large one comes in its small rendition. Without this you get its address only."),
+    key: z.string().min(1).max(64).describe("From search_screens."),
+    include: z.array(z.enum(CONTEXT_GROUPS)).min(1).max(CONTEXT_GROUPS.length).optional(),
+    image: z.enum(DEVICES).optional().describe("Also return the picture."),
+    evidence: z.boolean().optional().describe("Add each value's source, method and date."),
   }).strict(),
 };
 export type ToolName = keyof typeof inputs;
@@ -106,6 +126,12 @@ export const componentSchema = z.object({
   states: z.object({ hover: z.array(valueSchema).optional(), pressed: z.array(valueSchema).optional(), focus: z.array(valueSchema).optional() }),
   not_measured: z.array(z.enum(STATES)), absent: z.array(z.string()), ...trust,
 });
+/** The same without the source of each value, which these answers give only on request (lean.ts). */
+const leanValue = valueSchema.partial({ evidence: true });
+const leanComponent = componentSchema.extend({
+  rest: z.array(leanValue),
+  states: z.object({ hover: z.array(leanValue).optional(), pressed: z.array(leanValue).optional(), focus: z.array(leanValue).optional() }),
+});
 export const fontsSchema = z.object({
   faces: z.record(z.string(), record).optional(),
   substitutes: z.array(substituteSchema).optional(),
@@ -131,7 +157,7 @@ const referenceOutputs = {
   }),
   get_design_md: z.object({ ...common, reference: summarySchema, markdown: z.string() }),
   get_tokens: z.object({ ...common, reference: summarySchema, groups: z.record(z.string(), z.array(valueSchema)), fonts: fontsSchema.optional(), omitted_for_size: z.array(z.enum(TOKEN_GROUPS)).optional() }),
-  get_component_states: z.object({ ...common, reference: summarySchema, components: z.array(componentSchema) }),
+  get_component_states: z.object({ ...common, reference: summarySchema, components: z.array(leanComponent), evidence_left_out: z.string().optional() }),
   compare_references: z.object({
     ...common, references: z.array(summarySchema),
     rows: z.array(z.object({ aspect: z.enum(ASPECTS), path: z.string(), values: z.record(z.string(), valueSchema), absent: z.array(z.string()) })),
@@ -220,17 +246,18 @@ const screenOutputs = {
     outline: outlineSchema.optional(),
     seen_on_this_screen: z.object({
       label: z.literal(SEEN_ON_SCREEN), basis: z.string(),
-      colors: z.array(seenColorSchema.extend({ design_md: valueSchema.optional(), design_md_value_now: z.string().optional() })),
+      colors: z.array(seenColorSchema.extend({ design_md: leanValue.optional(), design_md_value_now: z.string().optional() })),
     }).optional(),
     compared_not_seen: z.array(z.object({ path: z.string(), token: z.string(), value: z.string() })).optional(),
     from_design_md: z.object({
       label: z.literal(FROM_DESIGN_MD),
-      typography: z.array(valueSchema).optional(), fonts: fontsSchema.optional(),
-      rounded: z.array(valueSchema).optional(), spacing: z.array(valueSchema).optional(),
-      components: z.array(componentSchema).optional(),
+      typography: z.array(leanValue).optional(), fonts: fontsSchema.optional(),
+      rounded: z.array(leanValue).optional(), spacing: z.array(leanValue).optional(),
+      components: z.array(leanComponent).optional(),
       omitted_for_size: z.array(z.enum(["components", "fonts", "typography", "spacing", "rounded"])).optional(),
     }).optional(),
     not_known_for_this_screen: z.array(z.string()).optional(),
+    evidence_left_out: z.string().optional(),
     next: nextSchema.optional(),
   }),
 };

@@ -1,0 +1,27 @@
+/**
+ * An answer without the source, method and date beside each value: 70 to 80 percent of a component or screen answer, and
+ * the same few blocks over and over. An agent that builds something needs the values; one that checks them asks again
+ * with evidence: true. What changes how a value may be used always stays: the "unsourced" mark, "unverified", and the
+ * label of a substitute face.
+ */
+import type { Json } from "./contracts";
+
+export const EVIDENCE_LEFT_OUT = "A value here has a recorded source, method and date, and the page it was measured on, unless it says unsourced. Call again with evidence: true to get them.";
+const EVIDENCE = new Set(["evidence", "type_evidence"]);
+const isMap = (value: unknown): value is Record<string, Json> => !!value && typeof value === "object" && !Array.isArray(value);
+
+export function withoutEvidence<T extends object>(data: T): T & { evidence_left_out?: string } {
+  let left = false;
+  const strip = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(strip);
+    if (!isMap(value)) return value;
+    return Object.fromEntries(Object.entries(value).flatMap(([key, item]) => {
+      // A face's evidence is a list of classes ("declared-only"), which says how far it is the brand's: it stays.
+      if (!EVIDENCE.has(key) || !isMap(item) || item.status === "unsourced") return [[key, strip(item)]];
+      left = true;
+      return [];
+    }));
+  };
+  const lean = strip(data) as T;
+  return left ? { ...lean, evidence_left_out: EVIDENCE_LEFT_OUT } : lean;
+}
