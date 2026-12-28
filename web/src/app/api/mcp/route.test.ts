@@ -9,7 +9,8 @@ import { TEXT_JSON_LIMIT } from "@/lib/mcp/text";
 import { getComponentStates } from "@/lib/mcp/catalog";
 import { getLogo } from "@/lib/mcp/logo";
 import { mcpRateLimit } from "@/lib/mcp/operations";
-import { COMMITTED_MANIFEST, servicesOf } from "@/lib/mcp/screens";
+import { MAX_IMAGE_CHARS } from "@/lib/mcp/screen-image";
+import { COMMITTED_MANIFEST, getScreenContext, servicesOf } from "@/lib/mcp/screens";
 import { typeParam } from "@/lib/screens/screen-types";
 import { REGISTRY } from "@/data/registry.generated";
 import { REFERENCE_QUALITY } from "@/data/reference-quality.generated";
@@ -29,10 +30,11 @@ vi.mock("@/lib/kv", async (importOriginal) => ({
   getRedis: () => ({
     hincrby: async (...args: unknown[]) => { mocks.counters.push(["hincrby", ...args]); if (mocks.failRedis) throw new Error("unavailable"); return 1; },
     expire: async (...args: unknown[]) => { mocks.counters.push(["expire", ...args]); if (mocks.failRedis) throw new Error("unavailable"); return 1; },
-    eval: async (_script: string, keys: string[], args: unknown[]) => {
+    eval: async (script: string, keys: string[], args: unknown[]) => {
+      expect(script).toContain("'INCRBY', KEYS[1], ARGV[2]");
       if (mocks.failRedis) throw new Error("unavailable");
       mocks.counters.push(["eval", ...keys, ...args]);
-      const count = (mocks.windows.get(keys[0]) ?? 0) + 1;
+      const count = (mocks.windows.get(keys[0]) ?? 0) + Number(args[1]);
       mocks.windows.set(keys[0], count);
       return [count, 60];
     },
@@ -118,9 +120,9 @@ describe("get_design_brief", () => {
     expect(await (await page(new Request("https://oh-my-design.kr/toss/brief.md"), { params: Promise.resolve({ lang: "en", id: "toss" }) })).text()).toBe(data.brief);
   });
 
-  it("takes a purpose and a language, names what is absent and refuses an unknown id", async () => {
+  it("takes a purpose and a language, names what it leaves out and refuses an unknown id", async () => {
     const slides = outputs.get_design_brief.parse((await tool("get_design_brief", { id: "airbnb", for: "slides", lang: "ko" })).structuredContent);
-    expect(slides).toMatchObject({ for: "slides", lang: "ko", absent: expect.arrayContaining(["main_button"]) });
+    expect(slides).toMatchObject({ for: "slides", lang: "ko", not_in_brief: expect.arrayContaining(["main_button"]) });
     expect(slides.brief).toContain("슬라이드");
     const unknown = await tool("get_design_brief", { id: "toss-bank" });
     expect(unknown.structuredContent).toMatchObject({ error: { code: "unknown_reference" } });
@@ -425,6 +427,41 @@ it("rejects the 61st request, never stores the IP and fails open when Redis fail
   expect((await rpc("tools/list")).response.status).toBe(200);
 });
 
+describe("a batch", () => {
+  const post = (messages: object[]) => POST(new Request("http://localhost:3517/api/mcp", {
+    method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "x-forwarded-for": "203.0.113.8" },
+    body: JSON.stringify(messages.map((message, id) => ({ jsonrpc: "2.0", id, ...message }))),
+  }));
+  const call = (name: string, args: object) => ({ method: "tools/call", params: { name, arguments: args } });
+  const spent = () => [...mocks.windows.values()];
+
+  it("spends one call of the limit for each message in it", async () => {
+    const response = await post(Array.from({ length: 20 }, () => call("get_design_brief", { id: "toss" })));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toHaveLength(20);
+    expect(spent()).toEqual([20]);
+    expect((await post(Array.from({ length: 40 }, () => call("get_design_brief", { id: "toss" })))).status).toBe(200);
+    const over = await post([call("get_design_brief", { id: "toss" })]);
+    expect(over.status).toBe(429);
+    expect(over.headers.get("retry-after")).toBe("60");
+  });
+
+  it("over the limit runs nothing", async () => {
+    expect((await post(Array.from({ length: 61 }, () => call("get_design_brief", { id: "toss" })))).status).toBe(429);
+    expect(mocks.scheduled).toHaveLength(0);
+  });
+
+  it("may ask for one picture, and with two reads none", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(Buffer.alloc(1000, 7))));
+    const picture = call("get_screen_context", { id: FIRST!.id, key: FIRST!.key, image: "mobile" });
+    const two = await post([picture, call("get_design_brief", { id: "toss" }), picture]);
+    expect(two.status).toBe(400);
+    expect((await two.json()).error.message).toContain("one picture");
+    expect(fetch).not.toHaveBeenCalled();
+    expect((await post([picture, call("get_screen_context", { id: FIRST!.id, key: FIRST!.key })])).status).toBe(200);
+  });
+});
+
 it.each(["https://evil.test", "null", "https://claude.ai.evil.test", "https://claude.ai/path"])("rejects a foreign or malformed origin: %s", async (origin) => {
   expect((await rpc("tools/list", undefined, { origin })).response.status).toBe(403);
   expect(mocks.counters).toHaveLength(0);
@@ -519,6 +556,19 @@ describe("screen tools", () => {
     expect(down.data.image).toMatchObject({ returned: false, reason: expect.stringContaining("address") });
     expect(down.data.absent).toContain("image");
     expect(down.data.screen?.images.mobile?.still).toMatch(/^https:\/\/oh-my-design\.kr\/screens-img\//);
+  });
+
+  it.skipIf(!FIRST)("keep the largest picture and the longest list of values together inside the answer", async () => {
+    // Every published screen of the service whose values take the most room, with a picture at the cap.
+    const size = (id: string, key: string) => JSON.stringify(getScreenContext({ id, key })).length;
+    const heaviest = servicesOf(COMMITTED_MANIFEST).flatMap((s) => s.cards.filter((card) => card.stills.length).slice(0, 1).map((card) => ({ id: s.summary.id, key: card.key, width: card.stills[0].width, size: size(s.summary.id, card.key) }))).sort((a, b) => b.size - a.size)[0];
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(Buffer.alloc(MAX_IMAGE_CHARS * 3 / 4, 7))));
+    const result = await tool("get_screen_context", { id: heaviest.id, key: heaviest.key, image: heaviest.width < 800 ? "mobile" : "desktop" });
+    expect(result.isError).not.toBe(true);
+    expect((result.content.find((block) => block.type === "image") as { data: string }).data).toHaveLength(MAX_IMAGE_CHARS);
+    const without = JSON.stringify((await tool("get_screen_context", { id: heaviest.id, key: heaviest.key })).structuredContent).length;
+    // The picture took room from the values, which say so, instead of the whole answer being refused.
+    expect(JSON.stringify(result.structuredContent).length).toBeLessThan(without);
   });
 
   it.skipIf(!FIRST)("fetch nothing for an unknown screen or when no picture is asked for", async () => {

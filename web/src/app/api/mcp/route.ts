@@ -33,16 +33,29 @@ function withFullAccept(request: Request): Request {
   return new Request(request, { headers });
 }
 
+/**
+ * What a JSON-RPC body asks for: how many messages (an array may hold up to 100) and how many pictures, each of which is
+ * a read from the image store. A body that is not JSON counts as one message; the transport answers it.
+ */
+async function asksFor(request: Request): Promise<{ messages: number; pictures: number }> {
+  const body: unknown = await request.json().catch(() => null);
+  const messages = Array.isArray(body) ? body : [body];
+  const pictures = messages.filter((m) => m?.method === "tools/call" && m.params?.name === "get_screen_context" && m.params.arguments?.image !== undefined).length;
+  return { messages: Math.max(1, messages.length), pictures };
+}
+
 async function handle(request: Request): Promise<Response> {
   const headers = new Headers({ "cache-control": "no-store", Vary: "Origin" });
   if (!originAllowed(request)) return httpError(403, "Forbidden origin", headers);
   const origin = request.headers.get("origin");
   if (origin) headers.set("access-control-allow-origin", origin);
-  const rate = await mcpRateLimit(clientIp(request));
-  if (!rate.ok) {
-    headers.set("retry-after", String(rate.retryAfterSec));
+  const ip = clientIp(request);
+  const limited = (retryAfterSec: number) => {
+    headers.set("retry-after", String(retryAfterSec));
     return httpError(429, "Rate limited", headers);
-  }
+  };
+  const rate = await mcpRateLimit(ip);
+  if (!rate.ok) return limited(rate.retryAfterSec);
   if (request.method === "OPTIONS") {
     headers.set("access-control-allow-methods", "GET, POST, DELETE, OPTIONS");
     headers.set("access-control-allow-headers", "content-type, mcp-protocol-version, mcp-session-id, last-event-id");
@@ -54,6 +67,13 @@ async function handle(request: Request): Promise<Response> {
     headers.set("allow", "POST, OPTIONS");
     return httpError(405, "Use Streamable HTTP POST with initialize, tools/list or tools/call.", headers);
   }
+  // One message was counted before the body was read; a batch counts each of the others too.
+  const { messages, pictures } = await asksFor(request.clone());
+  if (messages > 1) {
+    const batch = await mcpRateLimit(ip, messages - 1);
+    if (!batch.ok) return limited(batch.retryAfterSec);
+  }
+  if (pictures > 1) return httpError(400, "Ask for one picture per request.", headers);
   // Fresh instances per request: no sessions, retained messages or shared client state.
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   const server = createMcpServer();

@@ -53,6 +53,11 @@ describe("/find.md", () => {
     }
   });
 
+  it("searches for the first 200 characters only", async () => {
+    expect(await (await search(`${"z".repeat(195)} toss`)).text()).toContain("/toss/brief.md");
+    expect(await (await search(`${"z".repeat(199)} toss`)).text()).not.toContain("/brief.md");
+  });
+
   it("shares the MCP endpoint's limit, and a refusal is not cached", async () => {
     limit.ok = false;
     const response = await search("toss");
