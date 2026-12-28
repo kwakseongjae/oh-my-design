@@ -6,13 +6,13 @@
 
 **오너 지시(18:28): 이번 라운드는 Opus로만 한다**(기획, 조사, 구현, 검수). 자동화, 최적화, 오류, CI의 병목을 리팩터링 수준으로 99% 이상 개선한다(트랙 P).
 
-**오너 답 대기:** 보고 페이지 https://claude.ai/artifact/2HBFE7LTkysLfZ8H4uy5Th (새 판: `publish_files`에 slug `0a5b5a54-c1f2-461f-a724-58d7e2b760fc`와 지금 `base_version`. 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 만드는 법 `scripts/report/build.mjs`). 홈 시안 A/B/C, 밝기, 브랜드 페이지, 연결 화면, 약관 문장, 공식 목록 범위, #171 머지.
+**오너 답 대기:** 보고 페이지 https://claude.ai/artifact/2HBFE7LTkysLfZ8H4uy5Th (새 판: `publish_files`에 slug `0a5b5a54-c1f2-461f-a724-58d7e2b760fc`와 지금 `base_version`. 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 만드는 법 `scripts/report/build.mjs`). 홈 시안 A/B/C, 밝기, 브랜드 페이지, 연결 화면, 약관 문장, 공식 목록 범위, #171 머지, 서버 요청 한도 600과 웹 앱 네 곳(그림 요청은 60으로 따로), 개인정보 처리방침 한 문장(`/find.md`, #172 전에 필요).
 
 **도는 것(같은 세션의 Opus 에이전트, 최대 둘)**
 | 일 | 가지 · 작업 폴더(`.claude/worktrees/`) | 상태 |
 |---|---|---|
-| 에이전트 연동 서버 | `feat/agent-server`(PR #172) · 작업 폴더 `agent-doors`(`feat/agent-doors`) | PR 올림. 독립 검수 중 → `~/.omd-workers/reports/2026-12-28-platform/review3-server.md`. 뺀 것 둘: `4fe7aa8d` Origin 네 곳과 한도 600(오너), `9f0acea2` 연결 안내 페이지(시안 승인 뒤). 다음: `tools/list` 77KB 중 85%가 outputSchema, 겹치는 정의를 묶어 줄이기 |
-| CI · 빌드 · 자동화(트랙 P) | `chore/fast-pipeline` · `fast-pipeline` | 시작함. 지시서 같은 폴더의 `brief-5-pipeline.md` |
+| 에이전트 연동 서버 | `feat/agent-server`(PR #172) · 작업 폴더 `agent-doors`(`feat/agent-doors`) | PR 올림. 검수 끝(막음 3), doors-build가 수리 중 → `~/.omd-workers/reports/2026-12-28-platform/review3-server.md`. 수리 뒤 다시 확인하고 오너 머지. 뺀 것 둘: `4fe7aa8d` Origin 네 곳과 한도 600(오너), `9f0acea2` 연결 안내 페이지(시안 승인 뒤). 다음: `tools/list` 77KB 중 85%가 outputSchema, 겹치는 정의를 묶어 줄이기 |
+| CI · 빌드 · 자동화(트랙 P) | `chore/fast-pipeline` · `fast-pipeline` | 커밋 넷(빌드 한 번, 흔들리는 시험, `wt.mjs`, 생성 병렬). `scripts/ci/plan.mjs`와 `quality.yml` 작성 중. 지시서 `docs/research/2026-12-28-platform/briefs/brief-5-pipeline.md` |
 
 **열린 PR:** #172 에이전트 서버(검수 뒤 오너 머지) · #171 Next.js 16.5.3(검사 모두 통과, 머지는 오너) · #165 #166 #168 일본어 묶음(폰 메뉴 B 구현 뒤) · #129 충돌 · #102 · #170 봇(#171이 대신함).
 
