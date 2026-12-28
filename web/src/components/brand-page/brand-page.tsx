@@ -22,11 +22,11 @@ import { SCREENS_NOTICE } from "@/components/screens/notice-copy";
 import { AGENT_MARKS } from "@/data/agent-marks";
 import { shownAgents } from "@/data/agents";
 import type { BrandPageModel, LogoSection, Part, ScreensSection, TypeSection } from "@/lib/brand-page/page.server";
-import type { ComponentSample, DrawnState, StateKey } from "@/lib/brand-page/recorded";
+import { isSystemFace, type ComponentSample, type DrawnState, type StateKey } from "@/lib/brand-page/recorded";
 import { LOGO_REMOVAL_URL } from "@/lib/brand-logos";
 import { contrastRatio } from "@/lib/contrast";
 import { AgentPanel, type AgentChoice } from "./agent-panel";
-import { BRAND_PAGE_COPY, usesPageSize, type BrandPageCopy } from "./copy";
+import { BRAND_PAGE_COPY, hasSidePadding, ownLine, typeLines, type BrandPageCopy } from "./copy";
 import { CopyDoc, DocLink, DocProvider, DocToggle, DownloadDoc, FullText } from "./doc";
 import { ColorStrip, LogoDownload, OfficialLink, PageStart } from "./islands";
 import "@/components/brand-a/chrome.css";
@@ -186,7 +186,7 @@ function Sample({ part, state, t }: { part: Part; state?: DrawnState; t: BrandPa
       className="bp-sample"
       data-type={s.type}
       style={{
-        background: p.fill ?? s.fill, color: p.text ?? s.text, border: p.border ?? s.borderCss, borderRadius: s.radius, height: s.height, padding: s.type === "input" ? undefined : sidePadding(s.padding),
+        background: p.fill ?? s.fill, color: p.text ?? s.text, border: p.border ?? s.borderCss, borderRadius: s.radius, height: s.height, padding: s.type === "input" ? undefined : hasSidePadding(s) ? s.padding : undefined,
         boxShadow: p.shadow ?? s.shadow, outline: p.outline, outlineOffset: p.outlineOffset, opacity: p.opacity, fontFamily: s.family, fontSize: s.fontSize, fontWeight: s.fontWeight,
       }}
     >
@@ -194,12 +194,6 @@ function Sample({ part, state, t }: { part: Part; state?: DrawnState; t: BrandPa
     </span>
   );
 }
-
-/** A control recorded with no side padding has a fixed width in its product; here the page's own 16px keeps the label inside. */
-const sidePadding = (padding?: string) => {
-  const parts = padding?.split(/\s+/) ?? [];
-  return parseFloat(parts[1] ?? parts[0] ?? "") > 0 ? padding : undefined;
-};
 
 /** The stage is white. White text on no fill would vanish there, and so would a white control with no edge. */
 const stageFor = (s: ComponentSample): "dark" | "soft" | undefined => {
@@ -221,7 +215,7 @@ function Parts({ parts, t }: { parts: NonNullable<BrandPageModel["parts"]>; t: B
     <section className="kit-sec" aria-labelledby="parts-heading">
       <SectionHead
         id="parts-heading" title={t.parts.title} lead={keys.length ? t.parts.states(keys) : t.parts.still}
-        rest={usesPageSize(parts.shown.map((p) => p.sample)) ? t.parts.fifteen : undefined}
+        rest={ownLine(t.parts, parts.shown.map((p) => p.sample))}
         more={parts.total ? <DocLink section="Components" label={t.parts.more(parts.total)} /> : undefined}
       />
       <div className="kit-panel" style={{ "--cols": drawn.length, "--cols-s": 1 } as CSSProperties}>
@@ -279,29 +273,22 @@ function Screens({ page, screens, t }: { page: BrandPageModel; screens: ScreensS
 
 function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
   const drawn = type.rows.some((r) => r.specimen);
-  const named = [...new Map(type.faces.map((f) => [f.name, f])).values()];
-  const system = named.filter((f) => f.license === "System"), other = named.filter((f) => f.license !== "System");
-  const loaded = other.filter((f) => f.live && !f.live.startsWith(`"${f.name}"`));
-  const source = other.find((f) => f.source)?.source;
-  // A role draws its own face. Where none does, each named face shows itself, and the sizes stand as bars.
-  const faces = drawn ? [] : other;
+  const source = type.faces.find((f) => f.source)?.source;
+  // A size draws in its own face. Where none does, each named face shows itself, and the sizes stand as bars.
+  const faces = drawn ? [] : type.faces.filter((f) => !isSystemFace(f.family));
+  const { lead, rest } = typeLines(t.type, type);
   return (
     <section className="kit-sec" aria-labelledby="type-heading">
       <SectionHead
         id="type-heading" title={type.faces.length ? t.type.title : t.type.sizes}
-        lead={other.length ? t.type.faces(other.map((f) => f.name)) : system.length ? t.type.system : undefined}
-        rest={[
-          drawn && other.length ? t.type.drawn : null,
-          ...loaded.map((f) => t.type.editions(f.name, f.live!.split(",")[0].replaceAll('"', ""))),
-          !drawn && other.length && !other.some((f) => f.live) ? t.type.bars : null,
-        ].filter(Boolean).join(" ") || undefined}
+        lead={lead} rest={rest}
         more={source ? { label: t.type.get(source.name), href: source.url, external: true } : undefined}
       />
       <div className="kit-panel bp-one">
         <div className="kit-card bp-type">
           {faces.map((f) => (
             <div key={f.role + f.family}>
-              <span><b>{t.type.role[f.role] ?? <span lang="en">{f.role}</span>}</b> {f.license ? t.type.license[f.license] : null}</span>
+              <span><b>{t.type.role[f.role] ?? <span lang="en">{f.role}</span>}</b> {[f.license ? t.type.license[f.license] : null, !f.live && faces.some((x) => x.live) ? t.type.noSample : null].filter(Boolean).join(", ")}</span>
               <strong lang="en" style={f.live ? { fontFamily: f.live, fontSize: 40 } : undefined} data-face={f.live ? undefined : ""}>{f.name}</strong>
             </div>
           ))}

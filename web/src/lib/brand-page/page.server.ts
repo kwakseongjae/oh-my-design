@@ -20,8 +20,8 @@ import type { LoadedDetail } from "@/lib/references/detail-loader.server";
 import { stillOn, type ScreenCard } from "@/lib/screens/model";
 import { screensOf } from "@/lib/screens/source.server";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
-import type { ColorModel, ComponentSample, FontFace, Swatch, TypeStep } from "./recorded";
-import { recordedOf } from "./recorded.server";
+import { isSystemFace, type ColorModel, type ComponentSample, type FontFace, type Swatch, type TypeStep } from "./recorded";
+import { editionOf, recordedOf } from "./recorded.server";
 import { agentMessage, colourLine, colourRole, isRound, sourceLine, type ButtonWords } from "./words";
 
 const SITE = "https://oh-my-design.kr";
@@ -158,8 +158,9 @@ function logosOf(id: string): LogoSection | null {
   if (record) {
     const order = ["symbol", "combined", "wordmark"];
     const variants = Object.entries(record.variants).filter(([, v]) => v.source && v.license).sort(([a], [b]) => order.indexOf(a) - order.indexOf(b));
-    const from = variants.map(([, v]) => hostOf(v.source_url ?? "")).find(Boolean);
-    if (variants.length && from) {
+    // One company's files can come from two of its sites; the page names both.
+    const from = [...new Set(variants.map(([, v]) => hostOf(v.source_url ?? "")).filter(Boolean))].join(", ");
+    if (from) {
       const cards: LogoCard[] = variants.map(([key, v]) => ({ key, picture: variantPicture(key, v), format: "SVG", onDark: Boolean(v.dark_bg) }));
       // On a dark ground too, but only a mark that shows there as it is.
       const plain = cards.find((c) => c.picture.shape === "plain");
@@ -218,7 +219,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   const screens = screensSection(id);
   const sized = buttons.find((b) => b.height || b.radius);
   const size = (group: string) => Object.keys(map(frontmatter[group])).length;
-  const faceName = (family: string) => (/^system\b/i.test(family) ? "system" : family);
+  const faceName = (family: string) => (isSystemFace(family) ? "system" : family);
   const heading = value("heading_face"), face = value("face");
   const place = sized?.place ? { place: sized.place } : {};
   const facts: Fact[] = structured
@@ -238,7 +239,11 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   const evidence = detail.referenceAst?.evidence;
   const hosts = [...new Set([...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].map((s) => hostOf(s.url)).filter((h) => h !== null))];
   const shown = partsOf(recorded.components, mains.map((b) => b.id));
-  const faces = recorded.fonts.map((f) => ({ ...f, name: String(map(map(map(frontmatter.fonts).faces)[f.family]).name ?? f.name) }));
+  const faces = recorded.fonts.map((f) => {
+    const name = String(map(map(map(frontmatter.fonts).faces)[f.family]).name ?? f.name);
+    const edition = editionOf(f.family, name);
+    return { ...f, name, ...(edition ? { edition } : {}) };
+  });
   const near = getRelatedReferences(id, 24, locale).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
   const archive = catalogPathFor(locale);
   const self = locale === "ko" ? `/ko/design-systems/${id}` : `/design-systems/${id}`;

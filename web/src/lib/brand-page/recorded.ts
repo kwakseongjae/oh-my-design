@@ -60,6 +60,10 @@ export interface FontFace {
   readonly source?: { readonly name: string; readonly url: string; readonly installable: boolean };
   /** CSS font-family when this face loads in the browser (open web font or the OS face it names). */
   readonly live?: string;
+  /** Comes with some operating systems and has no web font: it shows as itself only on a device that has it. */
+  readonly device?: true;
+  /** Set when what loads goes by another name than the recorded face ("LINE Seed" loads as LINE Seed JP): which, and from where. */
+  readonly edition?: { readonly name: string; readonly from: string };
 }
 
 export interface Specimen {
@@ -135,6 +139,12 @@ export interface Recorded {
 }
 
 export const NOTHING_RECORDED: Recorded = { colors: null, fonts: [], scale: [], components: [], stylesheets: [] };
+
+/** The device's own interface font, however a file writes it; not a face with a name. */
+export const isSystemFace = (family: string) => /^["']?(?:system\b|system-ui|-apple-system|BlinkMacSystemFont|ui-[a-z-]+|(?:sans-serif|serif|monospace)\s*(?:,|$))/i.test(family.trim());
+
+/** The first family of a stack, bare. */
+export const firstFamily = (stack: string) => stack.split(",")[0].replace(/['"]/g, "").trim();
 
 /* ─────────── recorded values → CSS ─────────── */
 

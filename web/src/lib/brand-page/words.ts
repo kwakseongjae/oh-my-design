@@ -7,6 +7,7 @@ import type { PageLocale } from "@/components/kit/paths";
 import { colorFamilyForHex, type ColorFamily } from "@/lib/color-family";
 import { contrastRatio } from "@/lib/contrast";
 import type { Brief } from "@/lib/brief/brief";
+import { isSystemFace } from "./recorded";
 
 /* ─────────── colours in words ─────────── */
 
@@ -126,7 +127,6 @@ export function agentMessage(locale: PageLocale, m: { name: string; brief: Pick<
   const ko = locale === "ko";
   const accent = m.lead && m.lead.toLowerCase() !== text?.toLowerCase() ? m.lead : undefined;
   const list = (parts: (string | null | undefined | false)[]) => parts.filter(Boolean).join(", ");
-  const system = (family: string) => /^system\b/i.test(family);
   const lines = [
     ko ? `${m.name}의 디자인을 이 값으로 기억해 줘.` : `Remember ${m.name}'s design by these values.`,
     ...(m.verified ? [] : [ko ? "다시 확인하지 않은 값이야." : "These values have not been re-checked."]),
@@ -138,8 +138,8 @@ export function agentMessage(locale: PageLocale, m: { name: string; brief: Pick<
         : list([`Button${b.place ? ` (${b.place})` : ""} ${b.fill}`, b.label && `label ${b.label}`, b.height && `height ${b.height}`, b.radius && (round ? "fully round" : `radius ${b.radius}`), b.size, b.weight && `weight ${b.weight}`]);
     }),
     ko
-      ? list([body && `본문 ${body}`, face && (system(face) ? "글꼴은 기기의 시스템 글꼴" : `글꼴 ${face}`), heading && `제목 글꼴 ${heading}`])
-      : list([body && `Body text ${body}`, face && (system(face) ? "in the device's system font" : `face ${face}`), heading && `heading face ${heading}`]),
+      ? list([body && `본문 ${body}`, face && (isSystemFace(face) ? "글꼴은 기기의 시스템 글꼴" : `글꼴 ${face}`), heading && `제목 글꼴 ${heading}`])
+      : list([body && `Body text ${body}`, face && (isSystemFace(face) ? "in the device's system font" : `face ${face}`), heading && `heading face ${heading}`]),
     ko ? "여기 없는 값은 확인되지 않은 것이니 지어내지 말고 알려 줘." : "A value that is not here is unknown: tell me, do not make it up.",
     ko ? `더 필요하면 읽기: ${m.raw}` : `Need more? Read ${m.raw}`,
   ];

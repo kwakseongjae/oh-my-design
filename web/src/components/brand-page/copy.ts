@@ -5,8 +5,8 @@
  */
 import type { CopyLabels } from "@/components/brand-a/copy-button";
 import type { PageLocale } from "@/components/kit/paths";
-import type { FactKind, PartKind } from "@/lib/brand-page/page.server";
-import type { ComponentSample, StateKey } from "@/lib/brand-page/recorded";
+import type { FactKind, PartKind, TypeSection } from "@/lib/brand-page/page.server";
+import { firstFamily, isSystemFace, type ComponentSample, type StateKey } from "@/lib/brand-page/recorded";
 import { isRound } from "@/lib/brand-page/words";
 import type { FontLicense } from "@/lib/font-registry";
 import type { ShareLabels } from "@/components/reference-share-button";
@@ -37,7 +37,7 @@ export interface BrandPageCopy {
     note: string; ask: string;
   };
   parts: {
-    title: string; states: (keys: readonly StateKey[]) => string; still: string; fifteen: string; more: (n: number) => string;
+    title: string; states: (keys: readonly StateKey[]) => string; still: string; own: (parts: readonly string[]) => string; ownParts: Record<OwnPart, string>; more: (n: number) => string;
     kind: Record<PartKind, string>; sample: Record<PartKind, string>;
     rest: string; state: Record<StateKey, string>;
     spec: (s: ComponentSample) => string;
@@ -46,7 +46,9 @@ export interface BrandPageCopy {
   type: {
     /** `sizes`: the title when the file names no face. */
     title: string; sizes: string;
-    system: string; faces: (names: readonly string[]) => string; drawn: string; bars: string; editions: (recorded: string, loaded: string) => string;
+    system: string; alsoSystem: (role: string | null) => string; faces: (names: readonly string[]) => string;
+    drawn: string; drawnIn: (names: readonly string[]) => string; systemName: string; bars: (n: number) => string; noSample: string;
+    edition: (recorded: string, loaded: string, from: string) => string; onlyThere: (names: readonly string[]) => string;
     role: Record<string, string>; tier: (key: string) => { label: string; lang?: "en" }; weight: (n: number) => string;
     license: Record<FontLicense, string>; get: (where: string) => string;
   };
@@ -54,9 +56,52 @@ export interface BrandPageCopy {
   near: { title: string; rest: (kind: string) => string };
 }
 
-const px15 = (s: ComponentSample) => (s.type === "button" || s.type === "input") && !s.fontSize;
-/** True when a drawn control has no recorded text size, so the page chose one. */
-export const usesPageSize = (samples: readonly ComponentSample[]) => samples.some(px15);
+type OwnPart = "face" | "size" | "weight" | "padding";
+
+/** True when a control's recorded padding says how far its label stands from the sides. A zero means its width is fixed. */
+export const hasSidePadding = (s: ComponentSample) => {
+  const parts = s.padding?.split(/\s+/) ?? [];
+  return parseFloat(parts[1] ?? parts[0] ?? "") > 0;
+};
+
+/** What the page had to choose itself to draw these parts, said in one sentence; undefined when nothing. */
+export function ownLine(t: BrandPageCopy["parts"], samples: readonly ComponentSample[]): string | undefined {
+  const own: OwnPart[] = [
+    ...(samples.some((s) => !s.family) ? ["face" as const] : []),
+    ...(samples.some((s) => !s.fontSize) ? ["size" as const] : []),
+    ...(samples.some((s) => !s.fontWeight) ? ["weight" as const] : []),
+    ...(samples.some((s) => s.type === "input" || !hasSidePadding(s)) ? ["padding" as const] : []),
+  ];
+  return own.length ? t.own(own.map((part) => t.ownParts[part])) : undefined;
+}
+
+
+/**
+ * What the type section says above its samples: the recorded faces, and in which face each sample is really set. The
+ * second half is read from the samples themselves, so the page never says "set in it" over another face.
+ */
+export function typeLines(t: BrandPageCopy["type"], type: TypeSection): { lead?: string; rest?: string } {
+  const named = [...new Map(type.faces.filter((f) => !isSystemFace(f.family)).map((f) => [f.name, f])).values()];
+  const system = type.faces.find((f) => isSystemFace(f.family));
+  const sets = [...new Set(type.rows.flatMap((r) => (r.specimen ? [r.specimen.css] : [])))].map((css) => {
+    const face = type.faces.find((f) => f.live === css);
+    return isSystemFace(css) ? { name: t.systemName } : { face, name: face?.name ?? firstFamily(css) };
+  });
+  // Without a sample per size, each face that loads shows its own name.
+  const drawn = sets.length ? sets.flatMap((s) => (s.face ? [s.face] : [])) : named.filter((f) => f.live);
+  const only = named.length === 1 && !system && sets.length === 1 && sets[0].face === named[0];
+  const there = drawn.flatMap((f) => (f.device && f.live ? [firstFamily(f.live)] : []));
+  return {
+    lead: named.length ? t.faces(named.map((f) => f.name)) : system ? t.system : undefined,
+    rest: [
+      named.length && system ? t.alsoSystem(t.role[system.role] ?? null) : null,
+      !sets.length || !named.length ? null : only ? t.drawn : t.drawnIn(sets.map((s) => s.name)),
+      ...drawn.flatMap((f) => (f.edition ? [t.edition(f.name, f.edition.name, f.edition.from)] : [])),
+      there.length ? t.onlyThere(there) : null,
+      !sets.length && named.length && !drawn.length ? t.bars(named.length) : null,
+    ].filter(Boolean).join(" ") || undefined,
+  };
+}
 
 export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
   en: {
@@ -101,7 +146,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     parts: {
       title: "Buttons and parts",
       states: (keys) => `At rest, ${keys.map((k) => ({ hover: "on hover", pressed: "pressed", active: "active", focus: "focused", disabled: "disabled", selected: "selected", checked: "checked", error: "in error" })[k]).join(", ")}: each has its own recorded values.`,
-      still: "Parts whose size is recorded.", fifteen: "Where the text size is not known it is drawn at 15px.", more: (n) => (n === 1 ? "1 component" : `${n} components`),
+      still: "Parts whose size is recorded.", own: (p) => `What is not recorded, or cannot be drawn here, is this site's own: ${p.join(", ")}.`, ownParts: { face: "typeface", size: "15px text", weight: "weight", padding: "side padding" }, more: (n) => (n === 1 ? "1 component" : `${n} components`),
       kind: { main: "Main button", secondary: "Second button", danger: "Delete button", button: "Button", input: "Field", badge: "Badge", tab: "Tab" },
       sample: { main: "Continue", secondary: "Cancel", danger: "Delete", button: "Continue", input: "Search", badge: "New", tab: "Home" },
       rest: "At rest", state: { hover: "Hover", pressed: "Pressed", active: "Active", focus: "Focus", disabled: "Disabled", selected: "Selected", checked: "Checked", error: "Error" },
@@ -114,8 +159,9 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     screens: { title: "Real screens", lead: (n) => (n === 1 ? "1 screen of the service." : `${n} screens of the service.`), rest: "Desktop and phone side by side.", all: (n) => `All ${n}`, alt: (t) => `${t}, as it first opens` },
     type: {
       title: "Typeface", sizes: "Text sizes",
-      system: "It uses the system font of the device.", faces: (n) => `${n.join(", ")}.`, drawn: "The samples are set in it.", bars: "It cannot be drawn here, so bars show the sizes.",
-      editions: (a, b) => `The sample of ${a} is set in ${b}, its edition on Google Fonts.`,
+      system: "It uses the system font of the device.", faces: (n) => `${n.join(", ")}.`, alsoSystem: (role) => (role ? `The ${/^[A-Z][a-z]/.test(role) ? role[0].toLowerCase() + role.slice(1) : role} is the system font of the device.` : "It also uses the system font of the device."),
+      drawn: "The samples are set in it.", drawnIn: (n) => `The samples are set in ${n.join(" and ")}.`, systemName: "the system font of your device", bars: (n) => `${n > 1 ? "They" : "It"} cannot be drawn here, so bars show the sizes.`, noSample: "no sample",
+      edition: (a, b, from) => `${a} is drawn as ${b}, the edition on ${from}.`, onlyThere: (n) => `${n.join(", ")} shows only on a device that has it.`,
       role: { sans: "Main typeface", ui: "Interface typeface", product: "Product typeface", body: "Body typeface", text: "Text typeface", primary: "Main typeface", display: "Heading typeface", heading: "Heading typeface", brand: "Brand typeface", mono: "Code typeface", code: "Code typeface", serif: "Serif typeface", fallback: "Next in the stack", latin: "Latin typeface", cjk: "CJK typeface" },
       tier: (key) => ({ label: key }), weight: (n) => String(n),
       license: { OFL: "Open font, OFL", "Apache 2.0": "Open font, Apache 2.0", Proprietary: "Commercial font", "Brand-proprietary": "Brand face, not distributed", System: "System font", Mixed: "Mixed licences" },
@@ -166,7 +212,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     parts: {
       title: "버튼과 부품",
       states: (keys) => `평소, ${keys.map((k) => ({ hover: "올렸을 때", pressed: "눌렀을 때", active: "눌렀을 때", focus: "키보드 초점", disabled: "꺼졌을 때", selected: "골랐을 때", checked: "체크했을 때", error: "오류일 때" })[k]).filter((k, i, all) => all.indexOf(k) === i).join(", ")}의 값이 따로 있습니다.`,
-      still: "크기까지 확인된 부품입니다.", fifteen: "글자 크기를 모르는 것은 15px로 그렸습니다.", more: (n) => `부품 ${n}개`,
+      still: "크기까지 확인된 부품입니다.", own: (p) => `확인되지 않았거나 여기서 그릴 수 없는 것은 이 사이트의 값입니다: ${p.join(", ")}.`, ownParts: { face: "글꼴", size: "글자 크기 15px", weight: "굵기", padding: "좌우 여백" }, more: (n) => `부품 ${n}개`,
       kind: { main: "기본 버튼", secondary: "보조 버튼", danger: "삭제 버튼", button: "버튼", input: "입력칸", badge: "배지", tab: "탭" },
       sample: { main: "계속하기", secondary: "취소", danger: "삭제", button: "계속하기", input: "검색", badge: "새 글", tab: "홈" },
       rest: "평소", state: { hover: "올렸을 때", pressed: "눌렀을 때", active: "눌렀을 때", focus: "키보드 초점", disabled: "꺼졌을 때", selected: "골랐을 때", checked: "체크했을 때", error: "오류일 때" },
@@ -179,8 +225,9 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     screens: { title: "실제 화면", lead: (n) => `이 서비스의 화면 ${n}장.`, rest: "데스크톱과 폰을 함께 봅니다.", all: (n) => `${n}장 모두`, alt: (t) => `${t} 첫 화면` },
     type: {
       title: "글꼴", sizes: "글자 크기",
-      system: "보는 기기의 시스템 글꼴을 씁니다.", faces: (n) => `${n.join(", ")}.`, drawn: "견본은 이 글꼴로 그렸습니다.", bars: "여기서는 이 글꼴을 그릴 수 없어서 크기를 막대로 보여 줍니다.",
-      editions: (a, b) => `${a}의 견본은 Google Fonts에 있는 판인 ${b}로 그렸습니다.`,
+      system: "보는 기기의 시스템 글꼴을 씁니다.", faces: (n) => `${n.join(", ")}.`, alsoSystem: (role) => (role ? `${role}은 보는 기기의 시스템 글꼴입니다.` : "보는 기기의 시스템 글꼴도 씁니다."),
+      drawn: "견본은 이 글꼴로 그렸습니다.", drawnIn: (n) => `견본은 ${n.join(", ")} 글꼴로 그렸습니다.`, systemName: "보는 기기의 시스템", bars: () => "여기서는 이 글꼴을 그릴 수 없어서 크기를 막대로 보여 줍니다.", noSample: "견본 없음",
+      edition: (a, b, from) => `${a}의 견본은 ${from}에 있는 ${b} 판입니다.`, onlyThere: (n) => `${n.join(", ")} 글꼴은 그 글꼴이 있는 기기에서만 제 모양으로 보입니다.`,
       role: { sans: "기본 글꼴", ui: "화면 글꼴", product: "제품 글꼴", body: "본문 글꼴", text: "본문 글꼴", primary: "기본 글꼴", display: "제목 글꼴", heading: "제목 글꼴", brand: "브랜드 글꼴", mono: "코드 글꼴", code: "코드 글꼴", serif: "명조 계열", fallback: "다음 순서 글꼴", latin: "라틴 글꼴", cjk: "한중일 글꼴" },
       tier: (key) => {
         const h = /^h([1-6])$/i.exec(key);

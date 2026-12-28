@@ -50,6 +50,7 @@
   --sq-paper: #ffffff;
   --sq-ink: var(--sq-n900);
   --sq-ink-2: var(--sq-n600);
+  --sq-ink-link: var(--sq-n700);
   --sq-icon: var(--sq-n500);
   --sq-band: var(--sq-n50);
   --sq-cell: var(--sq-n100);

@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { BRAND_PAGE_COPY, ownLine, typeLines } from "@/components/brand-page/copy";
 import { REGISTRY } from "@/data/registry.generated";
 import { refusedBy } from "@/lib/brand-logos";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { brandPage, partsOf, typeRows } from "./page.server";
-import type { ComponentSample } from "./recorded";
+import { isSystemFace, type ComponentSample } from "./recorded";
 
 /** Every reference through both pages: what holds for all of them, not for a chosen few. */
 describe("every brand page", () => {
@@ -46,6 +47,41 @@ describe("every brand page", () => {
       expect(page.logos?.refused ?? false, page.id).toBe(refusedBy(page.id) !== null);
       if (refusedBy(page.id)) expect(page.picture, page.id).toBeNull();
     }
+  });
+
+  it("says a sample is set in a face only when it is, and names the face that really loads", () => {
+    for (const { page } of pages) {
+      if (!page.type) continue;
+      const { rows, faces } = page.type;
+      const t = BRAND_PAGE_COPY[page.locale].type;
+      const { rest = "" } = typeLines(t, page.type);
+      const set = [...new Set(rows.flatMap((r) => (r.specimen ? [r.specimen.css] : [])))];
+      const named = faces.filter((f) => !isSystemFace(f.family));
+      if (rest.includes(t.drawn)) expect([set.length, named.every((f) => f.live === set[0])], page.id).toEqual([1, true]);
+      if (rest.includes(t.bars(1)) || rest.includes(t.bars(2))) expect(named.some((f) => f.live) || set.length > 0, page.id).toBe(false);
+      for (const f of faces) {
+        if (f.edition) expect(page.stylesheets.some((href) => decodeURIComponent(href).includes(f.edition!.name)), `${page.id} ${f.name}`).toBe(true);
+        // A recorded system font is never dropped beside a named face.
+        if (isSystemFace(f.family) && named.length) expect(rest, page.id).toMatch(page.locale === "ko" ? /시스템 글꼴/ : /system font/);
+      }
+    }
+  });
+
+  it("tells LINE's product font from its brand face, and the edition of the brand face it draws", () => {
+    const line = pages.find(({ page }) => page.id === "line" && page.locale === "ko")!.page;
+    expect(typeLines(BRAND_PAGE_COPY.ko.type, line.type!)).toEqual({ lead: "LINE Seed.", rest: "기본 글꼴은 보는 기기의 시스템 글꼴입니다. LINE Seed의 견본은 Google Fonts에 있는 LINE Seed JP 판입니다." });
+    // Pretendard comes from another host under its "Variable" name: the same face, so there is no edition to name.
+    for (const { page } of pages) for (const f of page.type?.faces ?? []) if (/^Pretendard/.test(f.family)) expect(f.edition, page.id).toBeUndefined();
+  });
+
+  it("says when a control's label is set in this site's own face", () => {
+    const toss = pages.find(({ page }) => page.id === "toss" && page.locale === "ko")!.page.parts!.shown.map((p) => p.sample);
+    expect(toss.every((s) => !s.family)).toBe(true);
+    expect(ownLine(BRAND_PAGE_COPY.ko.parts, toss)).toContain("이 사이트의 값입니다: 글꼴");
+  });
+
+  it("has somewhere to go for the link to the components", () => {
+    for (const { md, page } of pages) if (page.parts?.total) expect(md, page.id).toMatch(/^## components[ \t]*$/m);
   });
 
   it("leaves no empty word in the text for an agent", () => {

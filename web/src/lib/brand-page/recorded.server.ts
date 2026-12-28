@@ -21,7 +21,9 @@ import {
   NOTHING_RECORDED,
   buildColorModel,
   buildTypeScale,
+  firstFamily,
   inAuthorOrder,
+  isSystemFace,
   sampleFor,
   sampleOf,
   type FontFace,
@@ -39,8 +41,14 @@ function canonical(node: ReferenceAstNode | undefined): Scalar | undefined {
   return v.origin === "frontmatter" && v.confidence === "high" ? v.value : undefined;
 }
 
-function firstFamily(stack: string): string {
-  return stack.split(",")[0]?.replace(/['"]/g, "").trim() ?? "";
+/** The face that loads for a recorded family, when its name is neither the recorded one nor the one the page shows. */
+export function editionOf(family: string, shown: string): FontFace["edition"] {
+  const { mode, cssFamily, stylesheetHref } = resolveRuntimeFont(family);
+  if (mode !== "real" || !stylesheetHref) return undefined;
+  const plain = (s: string) => firstFamily(s).toLowerCase().replace(/variable$/, "").replace(/[\s_-]+/g, "");
+  if ([family, shown].some((s) => plain(s) === plain(cssFamily))) return undefined;
+  const { host } = new URL(stylesheetHref);
+  return { name: firstFamily(cssFamily), from: host === "fonts.googleapis.com" ? "Google Fonts" : host };
 }
 
 type Detail = Pick<LoadedDetail, "id" | "referenceAst"> & Parameters<typeof extractTokens>[0];
@@ -85,6 +93,7 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
     // lookupFont() guesses "Brand-proprietary" for a face it has no record of; that guess is not shown.
     const known = !info.notes?.startsWith("Not in the OMD font registry");
     const live = loads(family);
+    const device = resolveRuntimeFont(family).mode === "system" && !isSystemFace(family);
     return [{
       role,
       family,
@@ -92,6 +101,7 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
       ...(known ? { license: info.license } : {}),
       ...(known && info.source ? { source: { ...info.source, installable: info.installable } } : {}),
       ...(live ? { live } : {}),
+      ...(device ? { device } : {}),
     } satisfies FontFace];
   });
 
