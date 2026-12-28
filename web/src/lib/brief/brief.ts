@@ -76,7 +76,7 @@ function buttonValues(frontmatter: Data, { id, fill }: MainButton): ButtonValues
   return { label, height: px(c.height), radius: px(c.rounded), size: type?.[1] ?? null, weight: type?.[2] ?? null };
 }
 
-const isFilledButton = (raw: unknown) => { const c = map(raw); return c.type === "button" && /^(?:#|rgb|linear|oklch|oklab|lab)/i.test(String(c.backgroundColor ?? "")); };
+const isButton = (raw: unknown) => map(raw).type === "button";
 
 // ---- type ----------------------------------------------------------------------------------------------------------
 
@@ -204,6 +204,9 @@ interface BriefOptions { lang?: BriefLang; for?: BriefPurpose }
  * longer is, and then the entry has to be judged again.
  */
 export const FILE_DISAGREES: Readonly<Record<string, string>> = {
+  bbva: "| Primary action and link | `#001391` |",
+  greeting: "| Dark | `#0f0f0f` fill | In-page primary buttons",
+  skyscanner: "Live CSS separately declares a navy primary button",
   cookpad: "its named primary CSS variant is black",
   nulab: "Backlog's filled action",
   reddit: "Primary action blue — switch checked state, primary button",
@@ -270,7 +273,7 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
   } else {
     // The file may well have a main button these rules could not tell. Say only where the buttons are.
     notInBrief.push("main_button");
-    if (Object.values(components).some(isFilledButton)) lines.button = t.otherButtons;
+    if (Object.values(components).some(isButton)) lines.button = t.otherButtons;
   }
   if (typeof primary === "string" && HEX.test(primary) && !buttons.some((b) => b.fill.toLowerCase() === primary.toLowerCase())) {
     // Another button may carry it: then say which.

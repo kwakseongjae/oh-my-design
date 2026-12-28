@@ -92,6 +92,11 @@ describe("the main button", () => {
     ["plaid", ""], ["maicoin", ""], ["renault", ""], ["mustit", ""], // two colours claim it, and the file does not settle it
     ["banksalad", ""], ["smarthr", ""], // the rules give another colour to the primary action
     ["airbnb", ""], ["stripe", ""],
+    ["monzo", ""], ["note", ""], ["epidemicsound", ""], // signing up, and only the name says primary
+    ["studio", "button-primary #222222"], // "Start For Free"; signup is only in its address
+    ["cakeresume", "button-primary #13AB67"], // a sign-up the file calls "the single most important action"
+    // FILE_DISAGREES: the name or the description says primary, and the file's text says something else.
+    ["bbva", ""], ["cookpad", ""], ["greeting", ""], ["nulab", ""], ["reddit", ""], ["skyscanner", ""], ["twilio", ""], ["wired", ""],
     // How the rules are read. Each of these comes out wrong when one part of the reading is taken away.
     ["rakuten", "button-primary #bf0000"], // example prompts name colours for one component only
     ["github", "button-primary #1f883d"], // "blue for links, not for primary buttons" gives them no colour
@@ -127,6 +132,8 @@ describe("the main button", () => {
     expect(pick({ "primary-login": button({ use: "The primary action" }) })).toBe("primary-login");
     expect(pick({ "button-primary": button({ use: "ログイン in the header" }) })).toBe("");
     expect(pick({ "button-primary": button({ use: "ログイン in the header" }) }, "- Use #112233 for the primary action.")).toBe("button-primary");
+    expect(pick({ "button-primary": button({ use: "Sign up, in the header" }) })).toBe("");
+    expect(pick({ "button-primary": button({ use: "Start, a link to app.example.com/signup" }) })).toBe("button-primary");
     expect(pick({ "careers-primary": button({ use: "Open roles" }) })).toBe("");
     expect(pick({ "round-action": button({ use: "Primary action in the recording panel" }) })).toBe("");
     expect(pick({ "round-action": button({ use: "Contact, beside the primary action" }) })).toBe("");
@@ -183,6 +190,7 @@ describe("the main button", () => {
     expect(briefOf("satispay").text).toContain("- Buttons: see components in the full file");
     expect(briefOf("satispay", { lang: "ko" }).text).toContain("- 버튼: 전문의 components에 있음");
     expect(buildBrief(source({ components: { card: { type: "card", backgroundColor: "#112233" } } })).text).not.toContain("Buttons");
+    expect(buildBrief(source({ components: { quiet: button({ backgroundColor: "transparent" }) } })).text).toContain("- Buttons: see components in the full file");
   });
 
   it("takes every value of a button from that one component, and says when the brand colour is not its colour", () => {

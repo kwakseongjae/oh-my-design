@@ -18,13 +18,13 @@ export interface MainButton { id: string; fill: string; surface: Surface | null;
 
 /** A button whose name says it is another kind of control or a lesser action. */
 const OTHER_KIND = /secondary|tertiary|outline|ghost|text|link|nav|tab|menu|icon|close|toggle|chip|trigger|arrow|carousel|slider|map|language|locale|search|gnb|filter|sort|footer|cookie|consent|skip|disabled|danger|destructive|delete|cancel|inverse|neutral|soft|tint|weak|social|error/;
-/** Signing in, starting a recording or opening a chat is not what a page asks of its reader, unless its own words say so. */
+/** Signing in or up, starting a recording or opening a chat is not what a page asks of its reader, unless its own words say so. */
 const SIDE_ACTION = /log-?in|sign-?in|sign-?up|register|record|chat|launcher|subscribe/;
-const SIDE_USE = /\blog[ -]?in\b|\bsign[ -]in\b|로그인|ログイン|登入|\brecording\b|chat launcher/i;
+const SIDE_USE = /\b(?:log|sign)[ -]?(?:in|up)\b|\bregister\b|\bcreate (?:\w+ )?account\b|로그인|회원가입|ログイン|会員登録|新規登録|登入|註冊|注册|cr[ée]er mon compte|reg[ií]strate|\brecording\b|chat launcher/i;
 /** A link to the newsroom or the careers page, unless its words or the file's rules make it the main action. */
 const SIDE_PAGE = /news|topics|career|recruit|blog|mission|about/;
 /** "Primary action", "main button", "the primary CTA": the words together. Not /main, main-page, or --button--primary-bg. */
-const SAYS_MAIN = /(?<![\w/-])(?:primary|main|highest-(?:priority|emphasis))(?![\w/-])(?:\s+[\w-]+){0,3}\s+(?:actions?|ctas?|buttons?|call[- ]to[- ]action)\b/i;
+const SAYS_MAIN = /(?<![\w/-])(?:primary|main|highest-(?:priority|emphasis)|single most important)(?![\w/-])(?:\s+[\w-]+){0,3}\s+(?:actions?|ctas?|buttons?|call[- ]to[- ]action)\b/i;
 /** The words go on to name one panel, not the page: "primary action in the recording panel". */
 const LOCAL = /^[^.;]{0,60}\b(?:in|of|on|inside)\b[^.;]{0,40}\b(?:panel|composer|rail|widget|product demo|mode|dialog|modal|popup|sheet)\b/i;
 const OVERLAY = /\b(?:sheet|popup|modal|dialog|panel)\b/i;
@@ -49,8 +49,8 @@ const surfaceIn = (text: string): Surface | null => SURFACES.find(([, words]) =>
 const surfaceOfUse = (use: string): Surface | null => { const found = surfaceIn(use); return found && ["app", "careers", "blog", "marketing", "corporate"].includes(found) ? found : null; };
 const surfaceOfName = (id: string): Surface | null => (NAMED.test(id) ? surfaceIn(id) : null);
 
-/** Custom property names and code are not words about the button. */
-const prose = (text: unknown) => String(text ?? "").replace(/`[^`]*`|--[\w-]+|\S+::\[[^\]]*\]/g, " ");
+/** Custom property names, addresses and code are not words about the button. */
+const prose = (text: unknown) => String(text ?? "").replace(/`[^`]*`|--[\w-]+|\S+::\[[^\]]*\]|(?:^|(?<=\s))(?:[\w-]+(?:\.[\w-]+)+)?\/\S*/g, " ");
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 /** The page's own colour, give or take a rounding: nothing to see. A pale yellow on white is still a button. */
 function isCanvas(fill: string, canvas: string): boolean {
@@ -124,7 +124,7 @@ export function mainButtons(frontmatter: Data, sections: readonly { title: strin
     const onlyOne = statement && !OVERLAY.test(use) && filled.filter((other) => same(other.fill, fill) && !OTHER_KIND.test(other.id)).length === 1;
     if (!said) {
       if (SIDE_ACTION.test(id)) return [];
-      if (SIDE_USE.test(use) && !(named && statement?.strong)) return [];
+      if (SIDE_USE.test(use) && !(statement?.strong && (named || onlyOne))) return [];
       if (PLAIN_LINK.test(use.trim()) && !STARTS.test(use) && !(named && statement)) return [];
       if (SIDE_PAGE.test(id) && !onlyOne) return [];
     }
