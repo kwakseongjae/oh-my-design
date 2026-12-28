@@ -41,7 +41,12 @@ const nextConfig: NextConfig = {
   // `/design.md` suffix means top-level static routes (/docs, /faq, …) are never
   // shadowed (an unknown id 404s in the handler).
   async rewrites() {
-    return [{ source: "/:id/design.md", destination: "/r/:id" }];
+    return [
+      { source: "/:id/design.md", destination: "/r/:id" },
+      // The brief is built ahead per language; a static handler cannot read ?lang, so the rewrite does.
+      { source: "/:id/brief.md", has: [{ type: "query", key: "lang", value: "ko" }], destination: "/b/ko/:id" },
+      { source: "/:id/brief.md", destination: "/b/en/:id" },
+    ];
   },
   // Permanent redirect from the previous .md shape so already-published links
   // (llms.txt, npm launch copy, agent caches) keep resolving. Redirects run
@@ -100,6 +105,7 @@ const nextConfig: NextConfig = {
           }))
           .concat(
             { source: `/${removed}/design.md`, destination: `/${kept}/design.md`, permanent: true },
+            { source: `/${removed}/brief.md`, destination: `/${kept}/brief.md`, permanent: true },
             { source: `/r/${removed}`, destination: `/r/${kept}`, permanent: true },
           ),
       ),

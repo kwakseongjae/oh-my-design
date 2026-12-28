@@ -27,6 +27,7 @@ const EXPECTED: Record<string, string> = {
   "/ko/design-systems/tokyo": "/ko/design-systems/tokyo-metropolitan",
   "/ja/design-systems/tokyo": "/ja/design-systems/tokyo-metropolitan",
   "/tokyo/design.md": "/tokyo-metropolitan/design.md",
+  "/tokyo/brief.md": "/tokyo-metropolitan/brief.md",
   "/r/tokyo": "/r/tokyo-metropolitan",
   "/design-systems/tokyo.md": "/tokyo-metropolitan/design.md",
 };
