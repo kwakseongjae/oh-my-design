@@ -44,6 +44,8 @@ footer{border-top:1px solid var(--line2);padding:34px 0 46px;font-size:14px;line
 .hero>*:not(.fly){position:relative}
 /* an app icon is already a tile: it fills ours */
 .mark .t.app img,.agl .i.app img{width:100%;height:100%;object-fit:cover;border-radius:inherit;padding:0;background:none}.mark .t.app::after{content:none}
+/* no mark may be shown: the name itself, larger, at the foot of the card */
+.ac.nm{display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:flex-start}.ac.nm h3{font-size:26px;font-weight:680;letter-spacing:-.035em;line-height:1.15}.ac.nm p{margin:0}
 /* option D: half of B's first screen */
 .hh{padding:56px 0 64px}.hh h1{font-size:46px;line-height:1.2;letter-spacing:-.045em}.hh .sub{margin:14px auto 24px;font-size:18px}.hh .ph1{display:none}
 .pc{height:238px;background:var(--card)}.pc .s{position:absolute;inset:0 0 72px;background:var(--c);overflow:hidden}.pc .mark{position:absolute;left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:88px;height:88px}.pc .mark .e{border-color:var(--on);opacity:.34}.pc .mark .e:nth-child(2){opacity:.2}.pc .mark .e:nth-child(3){opacity:.1}.pc .mark .t{box-shadow:0 16px 34px -14px rgba(0,0,0,.45)}.pc .mark .t{background:#fff}.pc .mark .t.li img{background:none;padding:0;width:56%;height:56%}.pc .mark .t::after{border-color:#ececf1}.pc h3{position:absolute;left:20px;bottom:33px;font-weight:600;font-size:17px;letter-spacing:-.015em}.pc p{position:absolute;left:20px;bottom:13px;font-size:14px;color:var(--ink2)}.pc code{position:absolute;right:18px;bottom:14px;font:500 12.5px/1.5 "SF Mono",Menlo,monospace;color:var(--ink3)}
@@ -94,3 +96,4 @@ footer .w{padding:0 20px}
 @media(max-width:1180px){.fly.half .f{display:grid;width:calc(var(--s)*.8);height:calc(var(--s)*.8);left:var(--x);top:var(--y)}.hh h1{font-size:38px}}
 @media(max-width:700px){.hh{padding:104px 0 52px}.hh h1{font-size:35px}.hh .ph1{display:inline}.hh .sub{font-size:16.5px;margin:12px auto 22px}.fly.half .f{width:44px;height:44px;left:var(--mx);top:34px}
 .panel.ag{grid-template-columns:repeat(3,minmax(0,1fr))}.ag .ac{height:134px;padding:13px 10px}.ag .ac h3{font-size:14.5px;letter-spacing:-.03em}.ag .ac p{font-size:13px}.ag .ac .mark{width:46px;height:46px;right:12px;bottom:12px}}
+@media(max-width:700px){.ag .ac.nm h3{font-size:19px}}
