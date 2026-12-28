@@ -12,7 +12,7 @@
 | 일 | 가지 · 작업 폴더(`.claude/worktrees/`) | 상태 |
 |---|---|---|
 | 에이전트 연동 서버 | `feat/agent-server`(#172) → 그 위에 `feat/agent-tools-size`(#173) · 작업 폴더 `agent-doors` | 검수 두 번 끝(`review3-server.md`, `review4-server.md`): #172는 합쳐도 됨. **오너 머지 대기**, 처리방침 문장과 함께. #173은 승인한 규격을 바꾸므로 오너 승인이 머지다. `feat/agent-doors`의 `4fe7aa8d`(한도, Origin)와 `9f0acea2`(안내 페이지)는 답 뒤에 옮긴다 |
-| CI · 빌드 · 자동화(트랙 P) | `chore/fast-pipeline`(#174) · `fast-pipeline` | 다 만들고 GitHub에서 잼: 문서만 고친 PR 214초 → 29초, 전부 도는 PR 94초(캐시 없을 때 158초), Vercel은 사이트와 상관없는 푸시를 건너뜀. 표는 `docs/pipeline/RESULTS.md`. **오너 머지 대기**: 검사 시점이 바뀐다(벤치마크는 관련 PR과 main에서만, 예약은 매주) |
+| CI · 빌드 · 자동화(트랙 P) | `chore/fast-pipeline`(#174) · `fast-pipeline` | 다 만들고 GitHub에서 잼: 문서만 고친 PR 214초 → 29초, 전부 도는 PR 111초(캐시 없을 때 158초), Vercel은 사이트와 상관없는 푸시를 건너뜀. 표는 `docs/pipeline/RESULTS.md`. **오너 머지 대기**: 검사 시점이 바뀐다(벤치마크는 관련 PR과 main에서만, 예약은 매주) |
 
 **열린 PR:** #172 에이전트 서버 · #173 도구 목록 줄이기(#172 뒤) · #174 CI · #171 Next.js 16.5.3(검사 모두 통과, 머지는 오너) · #165 #166 #168 일본어 묶음(폰 메뉴 B 구현 뒤) · #129 충돌 · #102 · #170 봇(#171이 대신함).
 
