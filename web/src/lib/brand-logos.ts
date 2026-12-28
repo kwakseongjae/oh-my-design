@@ -19,6 +19,9 @@ export interface LogoVariant {
 export interface LogoRecord {
   id: string;
   risk_tier?: string;
+  /** On the record itself only when no file is kept (`variants` is empty): the rule that is the reason. */
+  license_url?: string;
+  license_note?: string;
   default_variant?: string;
   variants: Record<string, LogoVariant>;
 }

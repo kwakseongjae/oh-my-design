@@ -152,7 +152,7 @@ describe("get_logo", () => {
     expect((await logo("11st")).guideline_url).toBe("https://www.11stcorp.com/brand");
   });
 
-  it.each([["line", "https://line.me/ja/logo"], ["cybozu", "https://cybozu.co.jp/logotypes/"], ["kintone", "https://cybozu.co.jp/logotypes/"]])("gives %s's guideline and no file, as the archive does", async (id, guideline) => {
+  it.each([["line", "https://line.me/ja/logo"], ["cybozu", "https://cybozu.co.jp/logotypes/"], ["kintone", "https://cybozu.co.jp/logotypes/"], ["google", "https://about.google/brand-resource-center/guidance/"]])("gives %s's guideline and no file, as the archive does", async (id, guideline) => {
     const data = await logo(id);
     expect(data.logos).toEqual([]);
     expect(data).not.toHaveProperty("icon");
