@@ -131,8 +131,8 @@
   .bp-acts .kit-pill{height:48px;padding:0 8px;font-size:15px}
   .bp-acts .kit-pill-primary{grid-column:1/-1;font-size:16px}
   .bp-facts{padding-bottom:64px}
-  .bp-strip{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;height:176px;border-radius:18px}
-  .bp-strip:is([data-n="1"],[data-n="2"],[data-n="3"],[data-n="4"],[data-n="5"]){grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;height:96px}
+  .bp-strip{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:minmax(85px,auto);height:auto;border-radius:18px}
+  .bp-strip:is([data-n="1"],[data-n="2"],[data-n="3"],[data-n="4"],[data-n="5"]){grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-rows:96px}
   .bp-strip[data-n="6"]{grid-template-columns:repeat(3,1fr)}
   .bp-strip:is([data-n="7"],[data-n="8"]){grid-template-columns:repeat(4,1fr)}
   .bp-strip[data-n="7"] button:first-child,.bp-strip[data-n="9"] button:first-child{grid-column:span 2}

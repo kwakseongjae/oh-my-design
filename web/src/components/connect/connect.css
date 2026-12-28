@@ -22,6 +22,7 @@
 .cn-how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);scroll-margin-top:calc(var(--sq-header-h) + 16px)}
 .cn-steps{padding:30px 28px;--size:68px;--capital:18px}
 .cn-steps .kit-agent{margin-bottom:26px;box-shadow:0 0 0 1px var(--sq-tile-edge),var(--sq-tile-shadow)}
+.cn-steps h3:has(.kit-lockup){margin-bottom:12px}
 .cn-steps h3{font-size:25px;font-weight:680;line-height:1.35;letter-spacing:-.03em}
 .kit .cn-steps p{margin-top:6px;font-size:16px;line-height:1.6;color:var(--sq-ink-2)}
 .kit .cn-steps ol{display:grid;gap:11px;margin-top:22px;counter-reset:n}
@@ -57,7 +58,7 @@
   .cn-agent{height:134px;padding:13px 10px;--size:46px}
   .cn-agent b{font-size:14.5px;letter-spacing:-.03em}
   .cn-agent small{font-size:13px}
-  .cn-agent[data-named]{--capital:11px}
+  .cn-agent[data-named]{--capital:8.5px}
   .cn-agent[data-named] b{font-size:19px}
   .cn-agent .kit-mark{right:12px;bottom:12px}
   .cn-steps{padding:22px 18px 20px;--size:58px}
