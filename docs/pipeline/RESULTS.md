@@ -28,18 +28,19 @@ Local numbers: 18-core Mac shared with other sessions, two clones side by side, 
 
 99 % was reached only where work disappeared. Where work remains, the floor is in the last column.
 
-## Expected on GitHub, not measured
+## Measured on GitHub
 
-These need a push. They are built from the step times above and must be replaced by real runs.
+Pull request #174, run 52284146459, 2026-12-28. Wall time from the first job's start to the last job's end; the first attempt from the run's creation.
 
-| What | Before | Expected | Made of |
+| What | Before | After | How |
 |---|---|---|---|
-| Pull request, docs only | 214 s median | 25 to 35 s | plan, guards and verdict: three small runners |
-| Pull request, everything | 214 s median, 245 s max | 85 to 100 s | plan 15, longest job 50 to 65, verdict 5 |
-| First run after a web lockfile change | same | 40 to 60 s more | the cache is empty; `npm ci` in `web/` |
-| Scheduled runs | 7 a week | 1 a week | |
+| Pull request, everything, warm cache | 214 s median, 245 s max | 94 s | second attempt. Longest job: CLI tests, 70 s |
+| Pull request, everything, empty cache | same | 158 s | first attempt. Web tests took 92 and 128 s, half of it `npm ci` |
+| Pull request, docs only | same | being measured | pull request on top of this one |
+| Vercel, a push that changes no site file | 114 s build | being measured | same pull request, second push |
+| Scheduled runs | 7 a week | 1 a week | the schedule itself |
 
-A cache made by a pull request is visible to that pull request only. The first run on main fills the shared one, so the pull request that brings this change will not show the saving.
+A cache made by a pull request is visible to that pull request only. The first run on main fills the shared one.
 
 ## Checks that moved to another moment
 
