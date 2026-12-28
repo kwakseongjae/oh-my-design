@@ -1,29 +1,28 @@
 import { unstable_cache } from "next/cache";
-import { getInstallCounts } from "./install-counts.server";
-import { NO_COUNTS, type Popularity } from "./popularity";
-import { getViewCounts } from "./view-counts.server";
+import { fetchInstallCounts } from "./install-counts.server";
+import type { Popularity } from "./popularity";
+import { fetchViewCounts } from "./view-counts.server";
 
 /** A deployment reads the counts once; its key keeps the next one from getting this one's. */
 const DEPLOYMENT = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? new Date().toISOString().slice(0, 10);
 
-const read = unstable_cache(
-  async (): Promise<Popularity> => {
-    const [installs, views] = await Promise.all([getInstallCounts(), getViewCounts()]);
-    return { installs, views };
-  },
-  ["omd-popularity-v1", DEPLOYMENT],
-  { revalidate: false },
-);
+type Counts = Record<string, number>;
+/** A failed read throws inside the cache and so is not kept; the caller then has no counts of that kind. */
+const kept = (key: string, read: () => Promise<Counts>) => {
+  const cached = unstable_cache(read, [key, DEPLOYMENT], { revalidate: false });
+  return () => cached().catch((): Counts => ({}));
+};
+const installsOf = kept("omd-popularity-installs-v1", fetchInstallCounts);
+const viewsOf = kept("omd-popularity-views-v1", fetchViewCounts);
+
+let once: Promise<Popularity> | undefined;
 
 /**
  * The counts as they stood when the site was built, for pages that stay static: the 1,100 item pages use them only to
  * choose four neighbours, which is not worth rebuilding each of them every hour. The archive, which prints the numbers,
- * reads them hourly. Empty without credentials (local and CI builds).
+ * reads them hourly. Asked once per process, so a source that does not answer costs one timeout and not one per page.
+ * Empty without credentials (local and CI builds).
  */
-export async function getPopularity(): Promise<Popularity> {
-  try {
-    return await read();
-  } catch {
-    return NO_COUNTS;
-  }
+export function getPopularity(): Promise<Popularity> {
+  return (once ??= Promise.all([installsOf(), viewsOf()]).then(([installs, views]) => ({ installs, views })));
 }

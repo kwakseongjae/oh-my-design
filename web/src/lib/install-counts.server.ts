@@ -49,19 +49,20 @@ export async function readInstallCounts(redis: CounterReader | null): Promise<Re
   return out;
 }
 
-async function readOrEmpty(): Promise<Record<string, number>> {
+/** The counts as they are now. An error or a timeout throws, so that a caller can tell "none" from "not read". */
+export async function fetchInstallCounts(): Promise<Record<string, number>> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("KV timeout")), TIMEOUT_MS);
+  });
   try {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const timeout = new Promise<Record<string, number>>((resolve) => {
-      timer = setTimeout(() => resolve({}), TIMEOUT_MS);
-    });
-    const counts = await Promise.race([readInstallCounts(getRedis()), timeout]);
-    if (timer) clearTimeout(timer);
-    return counts;
-  } catch {
-    return {};
+    return await Promise.race([readInstallCounts(getRedis()), timeout]);
+  } finally {
+    clearTimeout(timer);
   }
 }
+
+const readOrEmpty = () => fetchInstallCounts().catch((): Record<string, number> => ({}));
 
 /** Install counts by reference id, cached for an hour. Empty when KV is not configured. */
 export const getInstallCounts = unstable_cache(readOrEmpty, ["omd-install-counts-v1"], { revalidate: 3600 });

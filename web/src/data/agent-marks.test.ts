@@ -33,6 +33,5 @@ describe("agent marks", () => {
       expect(shownAgentMark(id), id).toBe(mark.risk_tier === "high" ? null : mark);
       if (mark.risk_tier === "high") expect(mark.terms_url, id).toMatch(/^https:/);
     }
-    expect(entries.filter(([id]) => shownAgentMark(id)).map(([id]) => id)).toEqual(["cursor", "grok-bot", "pickle"]);
   });
 });

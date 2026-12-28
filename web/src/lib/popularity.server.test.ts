@@ -1,0 +1,16 @@
+import { expect, it, vi } from "vitest";
+
+const read = vi.hoisted(() => ({ installs: vi.fn(), views: vi.fn() }));
+vi.mock("next/cache", () => ({ unstable_cache: (fn: unknown) => fn }));
+vi.mock("./install-counts.server", () => ({ fetchInstallCounts: read.installs }));
+vi.mock("./view-counts.server", () => ({ fetchViewCounts: read.views }));
+
+it("loses only the count that could not be read, and asks once for all the pages", async () => {
+  read.installs.mockRejectedValue(new Error("KV timeout"));
+  read.views.mockResolvedValue({ toss: 7 });
+  const { getPopularity } = await import("./popularity.server");
+  const pages = await Promise.all([getPopularity(), getPopularity()]);
+  expect(pages).toEqual([{ installs: {}, views: { toss: 7 } }, { installs: {}, views: { toss: 7 } }]);
+  expect(await getPopularity()).toBe(pages[0]);
+  expect(read.installs).toHaveBeenCalledTimes(1);
+});
