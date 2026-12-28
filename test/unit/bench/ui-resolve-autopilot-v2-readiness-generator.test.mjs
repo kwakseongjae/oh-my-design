@@ -146,7 +146,7 @@ describe('Autopilot 2.0 readiness generator', () => {
     legacyBypass.calibration.current_hash_browser_replay_pass = true;
     expect(() => evaluateAutopilotV2Readiness(manifest, legacyBypass, data.root)).toThrow(/schema does not match/);
     expect(() => generateAutopilotV2Readiness({ ...data, repoRoot: data.root, runCommand })).toThrow(/clean worktree/);
-  }, 15_000);
+  });
 
   it('requires exact clean HEAD and rejects uncommitted or wrong commits', () => {
     const data = fixture();

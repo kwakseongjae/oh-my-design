@@ -65,13 +65,7 @@ jobs:
       BUDGET_USD: ${{ inputs.budget_usd || '1' }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - run: npm ci
-        working-directory: web
+      - uses: ./.github/actions/web-deps
       - run: npm run build-registry
         working-directory: web
       - run: npm run quality:references
