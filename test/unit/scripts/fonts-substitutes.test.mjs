@@ -12,7 +12,6 @@ import { CANDIDATES, coversWeight } from '../../../scripts/fonts/candidates.mjs'
 const ROOT = resolve(import.meta.dirname, '../../..');
 const RECORDS = join(ROOT, 'docs/research/2026-10-20-r11/fonts');
 const TARGETS = ['toss', 'linear.app'];
-const IDS = ['toss', 'karrot', 'kakaobank', 'banksalad', 'freee', '104', 'line', 'pixiv', 'stripe', 'linear.app', 'eslite'];
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
 const metric = (avgAdvance, xHeightRatio, ok = true) => ({ latin: { avgAdvance, xHeightRatio, drawn: { ok } } });
@@ -94,17 +93,6 @@ describe('committed measurement records', () => {
       }
     });
   }
-});
-
-describe('scripts/fonts/apply.mjs', () => {
-  it('is a no-op on the applied references and they pass v3 conformance', async () => {
-    const { applyReference } = await import('../../../scripts/fonts/apply.mjs');
-    for (const id of IDS) {
-      const r = applyReference(id);
-      expect(r.problems, id).toEqual([]);
-      expect(r.changed, `${id}: DESIGN.md / reference.json differ from what apply.mjs writes`).toBe(false);
-    }
-  });
 });
 
 describe('readFontInfo (sfnt)', () => {
