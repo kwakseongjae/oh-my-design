@@ -1,0 +1,31 @@
+/* Header of the pages of cards (kit/top-bar.tsx): logo and links on the left, search, language and the connect action on
+   the right; on a phone the logo, search and a menu. */
+.kit-top{position:sticky;top:0;z-index:20;overflow:visible;border-bottom:1px solid var(--sq-line-2);background:color-mix(in srgb,var(--sq-paper) 92%,transparent);backdrop-filter:blur(8px)}
+.kit-top-in{height:64px;max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:30px;font-size:15px;color:var(--sq-ink-2)}
+.kit-top-logo{display:flex;align-items:center;gap:10px;margin-right:8px;color:var(--sq-ink)}
+.kit-top .sq-logo-icon{width:30px;height:30px}
+.kit-top .sq-logo-text{font-size:17px}
+.kit-top-nav{display:flex;gap:30px}
+.kit-top-nav a{display:inline-flex;align-items:center;min-height:36px;transition:color .15s}
+.kit-top-nav a:hover,.kit-top a[data-on]{color:var(--sq-ink)}
+.kit-top a[data-on]{font-weight:600}
+.kit-top-tools{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--sq-ink)}
+.kit-top-icon,.kit-top-more summary{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--sq-r-pill);cursor:pointer}
+.kit-top-icon:hover,.kit-top-more summary:hover{background:var(--sq-panel)}
+.kit-top-icon svg{width:19px;height:19px}
+.kit-top .sq-lp-btn{color:var(--sq-ink);font-weight:400;margin-right:6px}
+.kit-top .sq-lp-btn>svg:first-child{display:none}
+.kit-top .sq-lp{background:var(--sq-card);box-shadow:var(--sq-shadow-panel)}
+.kit-top-more{display:none}
+.kit-top-more summary{list-style:none}
+.kit-top-more summary::-webkit-details-marker{display:none}
+.kit-top-more svg{width:23px;height:23px}
+.kit-top-sheet{position:absolute;left:0;right:0;top:100%;display:grid;gap:12px;padding:8px 16px 20px;background:var(--sq-paper);border-bottom:1px solid var(--sq-line-2);box-shadow:var(--sq-shadow-panel)}
+.kit-top-sheet nav a{display:flex;align-items:center;min-height:48px;font-size:17px;color:var(--sq-ink)}
+.kit-top-sheet .kit-pill{height:48px;font-size:16px}
+@media (max-width:860px){
+  .kit-top-in{height:56px;padding:0 16px;gap:14px}
+  .kit-top-nav,.kit-top-tools>.kit-pill,.kit-top-tools>.sq-lp-wrap{display:none}
+  .kit-top-more{display:block}
+  .kit-top-tools{gap:0;margin-right:-10px}
+}

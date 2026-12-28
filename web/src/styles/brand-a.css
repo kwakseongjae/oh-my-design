@@ -19,7 +19,7 @@
  * Radius (B): inner 6 · control 14 · pill on actions and chips · card 20 · panel 28 ·
  * bubble 22. Nested radii shrink inward. The "square chrome" rule of rounds 1-9 is retired.
  *
- * Light only (owner, 2026-10-16): one palette, no theme switch, color-scheme: light.
+ * Light by default; the same roles in the dark are in ./dark.css (owner, 2026-12-28), behind one build switch.
  */
 @import "./wanted-sans-latin.css";
 
@@ -67,6 +67,20 @@
   --sq-term-dim: #a9a6bd;
   --sq-term-acc: var(--sq-p200);
   --sq-term-warn: #f2c879;
+  /* pages of cards (owner, 2026-12-28; components/kit): a grey panel holds white cards */
+  --sq-panel: #f1f1f5;
+  --sq-card: #ffffff;
+  --sq-ink-3: #6f6f79;
+  --sq-line: #e1e1e8;
+  --sq-line-2: #ededf2;
+  --sq-code: #fafafc;
+  --sq-accent-ink: var(--sq-p700);
+  /* the tile a logo stands on, and the echo of its outline behind it */
+  --sq-tile: linear-gradient(160deg, #ffffff, #f3f3f8);
+  --sq-tile-edge: rgba(19, 19, 26, .1);
+  --sq-tile-shadow: 0 14px 34px -16px rgba(30, 25, 80, .28);
+  --sq-glow: .2;
+  --sq-echo: .2;
   /* resting panels: one soft violet-grey shadow, no outline */
   --sq-shadow-panel: 0 1px 2px rgba(20, 20, 60, .04), 0 16px 40px -16px rgba(40, 30, 120, .16);
   /* status text/icon colours (licence badges, copy feedback). ≥5.4:1 on paper and cell; never fills. */

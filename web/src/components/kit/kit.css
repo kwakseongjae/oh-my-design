@@ -1,0 +1,116 @@
+/* Shared pieces of the pages of cards (owner, 2026-12-28): section head, panel of cards, logo tile, brand card, colour
+   card, pills. Tokens: --sq-* roles only (styles/brand-a.css, styles/dark.css), so both schemes come from one rule.
+   A page sits in a 1056px column; a grey panel (28) holds white cards (22) with 6px between them. */
+.kit{background:var(--sq-paper);color:var(--sq-ink);font-family:var(--sq-f-en);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere;overflow-x:clip}
+.kit:lang(ko){font-family:var(--sq-f-ko);word-break:keep-all}
+.kit :is(h1,h2,h3,h4,p,ul,ol,li,pre){margin:0;padding:0}
+.kit :is(ul,ol){list-style:none}
+.kit a{color:inherit;text-decoration:none}
+.kit :focus-visible{outline:2px solid var(--sq-focus);outline-offset:2px}
+.kit p{text-wrap:pretty}
+.kit-w{width:100%;max-width:1104px;margin:0 auto;padding:0 24px}
+.kit-num{font-variant-numeric:tabular-nums}
+.kit-mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+
+/* pills: every action is one */
+.kit-pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:var(--sq-r-pill);font-weight:600;font-size:16px;line-height:1.2;white-space:nowrap;transition:background-color .15s,box-shadow .15s}
+.kit .kit-pill-primary{background:var(--sq-primary);color:var(--sq-on-primary)}
+.kit-pill-primary:hover{background:var(--sq-primary-hover)}
+.kit-pill-primary:active{background:var(--sq-primary-press)}
+.kit-pill-line{box-shadow:inset 0 0 0 1px var(--sq-line)}
+.kit-pill-line:hover{background:var(--sq-panel)}
+.kit-pill-small{height:36px;padding:0 16px;font-size:14px}
+.kit-pill:focus-visible{outline:2px solid var(--sq-focus);outline-offset:3px}
+.kit-pill svg{width:17px;height:17px;flex:none}
+.kit-acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* section */
+.kit-sec{padding-bottom:104px;scroll-margin-top:calc(var(--sq-header-h) + 24px)}
+.kit-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 20px;margin-bottom:28px}
+.kit h2{font-weight:680;font-size:36px;line-height:1.3;letter-spacing:-.035em}
+.kit-head p{font-size:18px;line-height:1.6;color:var(--sq-ink-2);margin-top:12px;max-width:660px;letter-spacing:-.01em}
+.kit-head p b{color:var(--sq-ink);font-weight:600}
+.kit-note{font-size:14px;line-height:1.6;color:var(--sq-ink-2);padding:14px 20px 0}
+.kit-note :is(a,button){color:var(--sq-ink);font-weight:600}
+.kit-note a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* panel of cards */
+.kit-panel{background:var(--sq-panel);border-radius:28px;padding:6px;display:grid;gap:6px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+.kit-card{position:relative;background:var(--sq-card);border-radius:22px;overflow:hidden;min-width:0}
+
+/* logo tile, with the outline of the tile echoed behind it. The size comes from the place (--size). */
+.kit-mark{--r:calc(var(--size)*.27);position:relative;display:block;width:var(--size);height:var(--size)}
+.kit-mark>i{position:absolute;inset:calc(var(--k)*-1);border-radius:calc(var(--r) + var(--k));border:1px solid color-mix(in srgb,var(--c,var(--sq-ink-2)) 45%,var(--sq-ink));opacity:var(--sq-echo);--k:13px}
+.kit-mark>i:nth-child(2){--k:30px;opacity:calc(var(--sq-echo)*.62)}
+.kit-mark>i:nth-child(3){--k:52px;opacity:calc(var(--sq-echo)*.34)}
+.kit-tile{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:var(--r);background:var(--sq-tile);box-shadow:0 0 0 1px var(--sq-tile-edge),var(--sq-tile-shadow)}
+.kit-tile:not([data-app])::after{content:"";position:absolute;inset:5px;border-radius:calc(var(--r) - 5px);border:1px solid var(--sq-line-2)}
+.kit-tile img{display:block;width:56%;height:56%;object-fit:contain}
+.kit-tile[data-shape="fill"] img{width:60%;height:60%;object-fit:cover;border-radius:24%}
+.kit-tile[data-app] img{width:100%;height:100%;border-radius:inherit}
+.kit-tile[data-ink]{background:var(--sq-n900)}
+.kit-colors{display:grid;grid-template-columns:1fr 1fr;width:56%;height:56%;border-radius:24%;overflow:hidden}
+.kit-colors>u:first-child:nth-last-child(odd){grid-column:1/-1}
+.kit-mark[data-wide]{width:max-content;max-width:min(320px,100%);margin-inline:auto}
+.kit-mark[data-wide] .kit-tile{position:relative;height:100%;padding:0 calc(var(--size)*.34)}
+.kit-mark[data-wide] .kit-tile img{width:auto;max-width:220px;height:calc(var(--size)*.38)}
+/* dark parts disappear on the dark tile: in the dark that mark gets a white plate */
+@media (prefers-color-scheme:dark){
+  html[data-scheme="device"] .kit-tile[data-shape="dark"]:not([data-ink]) img{background:#fff;padding:9%;border-radius:24%;width:62%;height:62%}
+  html[data-scheme="device"] .kit-mark[data-wide] .kit-tile[data-shape="dark"]:not([data-ink]){background:#fff}
+  html[data-scheme="device"] .kit-mark[data-wide] .kit-tile[data-shape="dark"]:not([data-ink]) img{width:auto;height:calc(var(--size)*.38);padding:0;border-radius:0}
+}
+
+/* a brand as a card: name, kind, its colours, its mark; the glow is its colour */
+.kit-brand{display:block;height:186px;padding:19px 20px;--size:84px;transition:box-shadow .2s}
+.kit-brand:hover{box-shadow:inset 0 0 0 1px var(--sq-line)}
+.kit-brand::before{content:"";position:absolute;right:-70px;bottom:-90px;width:270px;height:270px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:var(--sq-glow)}
+.kit-brand:focus-visible,.kit-colour:focus-visible{outline-offset:-3px}
+.kit-brand :is(b,small),.kit-colour :is(b,small){position:relative;z-index:2;display:block}
+.kit-brand b,.kit-colour b{font-weight:600;font-size:17px;line-height:1.35;letter-spacing:-.015em}
+.kit-brand small,.kit-colour small{font-size:14px;line-height:1.45;color:var(--sq-ink-2);margin-top:3px}
+.kit-brand .kit-mark{position:absolute;right:20px;bottom:20px}
+.kit-dots{position:absolute;left:20px;bottom:20px;display:flex;z-index:2}
+.kit-dots i{width:16px;height:16px;border-radius:50%;margin-right:-4px;box-shadow:0 0 0 2px var(--sq-card),inset 0 0 0 1px var(--sq-tile-edge)}
+
+/* a brand as a card on its own colour */
+.kit-colour{display:block;height:238px;--size:88px}
+.kit-colour-s{position:absolute;inset:0 0 72px;display:grid;place-items:center;background:var(--c);overflow:hidden}
+.kit-colour .kit-mark>i{border-color:var(--on);opacity:.34}
+.kit-colour .kit-mark>i:nth-child(2){opacity:.2}
+.kit-colour .kit-mark>i:nth-child(3){opacity:.1}
+.kit-colour .kit-tile:not([data-ink]){background:#fff;box-shadow:0 16px 34px -14px rgba(0,0,0,.45)}
+.kit .kit-colour b{position:absolute;left:20px;bottom:33px}
+.kit .kit-colour small{position:absolute;left:20px;bottom:13px;margin:0}
+.kit-colour code{position:absolute;right:18px;bottom:14px;font:500 12.5px/1.5 "SF Mono",ui-monospace,Menlo,monospace;color:var(--sq-ink-3)}
+
+/* whose the designs are, at the foot of the page */
+.kit-rights{border-top:1px solid var(--sq-line-2);padding:34px 0;font-size:14px;line-height:1.7;color:var(--sq-ink-2)}
+.kit-rights .kit-w>p{padding:0 20px}
+.kit-rights a{color:var(--sq-ink);font-weight:600}
+.kit-rights a:hover{text-decoration:underline;text-underline-offset:3px}
+.kit-rights+.sq-foot{margin-top:0}
+
+@media (max-width:700px){
+  .kit-w{padding:0 16px}
+  .kit-sec{padding-bottom:72px}
+  .kit-head{display:block;padding:0 4px;margin-bottom:20px}
+  .kit h2{font-size:28px}
+  .kit-head p{font-size:16px;margin-top:8px}
+  .kit-head .kit-pill{margin-top:16px;height:44px}
+  .kit-panel{grid-template-columns:repeat(var(--cols-s,2),minmax(0,1fr));border-radius:24px}
+  .kit-card{border-radius:18px}
+  .kit-note{padding:12px 6px 0}
+  .kit-brand{height:176px;padding:15px 16px;--size:68px}
+  .kit-brand b,.kit-colour b{font-size:16px}
+  .kit-brand small,.kit-colour small{font-size:13.5px}
+  .kit-brand .kit-mark{right:16px;bottom:16px}
+  .kit-mark>i:nth-child(3){display:none}
+  .kit-dots{left:16px;bottom:16px}
+  .kit-dots i{width:13px;height:13px}
+  .kit-colour{height:206px;--size:74px}
+  .kit-colour-s{bottom:66px}
+  .kit .kit-colour b{left:16px;bottom:31px}
+  .kit .kit-colour small{left:16px;bottom:12px}
+  .kit-colour code{display:none}
+}

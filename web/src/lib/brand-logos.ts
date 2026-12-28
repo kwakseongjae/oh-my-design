@@ -23,6 +23,14 @@ export interface LogoRecord {
   variants: Record<string, LogoVariant>;
 }
 
+/** The form a company uses to have its mark removed or shown differently (.github/ISSUE_TEMPLATE/brand-owner.yml). */
+export const LOGO_REMOVAL_URL = "https://github.com/kwakseongjae/oh-my-design/issues/new?template=brand-owner.yml";
+
+/** The recorded licence address when it is a page about using the mark, not the home page or the file itself. */
+export function guidelineOf(record: LogoRecord): string | undefined {
+  return Object.values(record.variants).map((v) => v.license_url).find((url) => !!url && !/\.svg$|wikimedia\.org|creativecommons\.org/i.test(url) && /logo|brand|guideline|press-kit|mediakit|\/legal\//i.test(new URL(url).pathname));
+}
+
 export const LOGO_RECORDS = (logoCollection as unknown as { records: LogoRecord[] }).records;
 export const LOGO_BY_ID = new Map(LOGO_RECORDS.map((r) => [r.id, r]));
 

@@ -1,0 +1,50 @@
+/*
+ * The dark form of the roles in brand-a.css (owner, 2026-12-28; replaces "light only" of 2026-10-16).
+ *
+ * It follows the device: there is no control on the page. It is also behind one build switch, because some pages
+ * have no dark form yet: RootDocument writes data-scheme="device" on <html> only when the site is built with
+ * OMD_DARK=1 (lib/color-scheme.ts). Production does not set it, so nothing here matches and every page stays light.
+ *
+ * Only roles are given a second value. A component that reads a step of the ramp directly (--sq-p50, --sq-n900 …)
+ * stays light in the dark and has to move to a role before the switch can go.
+ *
+ * Contrast (WCAG 2.x, on the hex values): ink on paper 18.3, ink-2 on paper 7.8, ink-2 on panel 7.1, ink-3 on paper
+ * 4.9, white on primary 5.1 and on its hover 5.8, accent-ink on code 7.9.
+ */
+@media (prefers-color-scheme: dark) {
+  html[data-scheme="device"] {
+    color-scheme: dark;
+
+    --sq-paper: #0a0a0c;
+    --sq-card: #0d0d10;
+    --sq-panel: #17171b;
+    --sq-cell: #1c1c21;
+    --sq-band: #0f0f12;
+    --sq-code: #121216;
+    --sq-ink: #f6f6f8;
+    --sq-ink-2: #a2a2ac;
+    --sq-ink-3: #7d7d88;
+    --sq-icon: #8b8b96;
+    --sq-guide: #3a3a42;
+    --sq-guide-2: #2a2a31;
+    --sq-line: rgba(255, 255, 255, .1);
+    --sq-line-2: rgba(255, 255, 255, .055);
+
+    --sq-primary: #6f52ec;
+    --sq-primary-hover: #6749e2;
+    --sq-primary-press: #5437c1;
+    --sq-accent-ink: #ab9bff;
+    --sq-focus: #9c95ff;
+    --sq-tint: #1b1830;
+    --sq-ok: #5fd08f;
+    --sq-warn: #f2c879;
+    --sq-err: #ff8f86;
+
+    --sq-tile: linear-gradient(160deg, #2b2b33, #141418);
+    --sq-tile-edge: rgba(255, 255, 255, .12);
+    --sq-tile-shadow: 0 18px 40px -18px rgba(0, 0, 0, .9);
+    --sq-shadow-panel: 0 0 0 1px rgba(255, 255, 255, .1), 0 16px 40px -16px rgba(0, 0, 0, .8);
+    --sq-glow: .34;
+    --sq-echo: .17;
+  }
+}

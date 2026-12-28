@@ -3,12 +3,11 @@
  * a file is the company's own SVG (data/brand-logos.json, each with its source) or the icon its own site declares
  * (data/brand-icons.json). A company whose guideline forbids showing its mark here gets no file, only its guideline.
  */
-import { ICON_BY_ID, LOGO_BY_ID, refusedBy, type LogoVariant } from "@/lib/brand-logos";
+import { guidelineOf, ICON_BY_ID, LOGO_BY_ID, LOGO_REMOVAL_URL, refusedBy } from "@/lib/brand-logos";
 import { summaryFor } from "./catalog";
 import { envelope, type ToolInput } from "./contracts";
 
 const SITE = "https://oh-my-design.kr";
-const REMOVAL_URL = "https://github.com/kwakseongjae/oh-my-design/issues/new?template=brand-owner.yml";
 
 /** What the collection's licence codes mean, in words. */
 const LICENCES: Record<string, string> = {
@@ -18,17 +17,12 @@ const LICENCES: Record<string, string> = {
   "CC-BY-SA-4.0": "CC BY-SA 4.0 on Wikimedia Commons: credit the author and share alike. It is still the company's trademark.",
 };
 
-/** The recorded licence address when it is a page about using the mark, not the home page or the file itself. */
-function guidelineOf(variants: LogoVariant[]): string | undefined {
-  return variants.map((v) => v.license_url).find((url) => !!url && !/\.svg$|wikimedia\.org|creativecommons\.org/i.test(url) && /logo|brand|guideline|press-kit|mediakit|\/legal\//i.test(new URL(url).pathname));
-}
-
 export function getLogo({ id }: ToolInput<"get_logo">) {
   const reference = summaryFor(id);
   const refused = refusedBy(id);
   const record = refused ?? LOGO_BY_ID.get(id);
   const icon = refused ? undefined : ICON_BY_ID.get(id);
-  const guideline_url = record ? guidelineOf(Object.values(record.variants)) : undefined;
+  const guideline_url = record ? guidelineOf(record) : undefined;
   const logos = refused || !record ? [] : Object.entries(record.variants).filter(([, v]) => v.source && v.license).map(([variant, v]) => ({
     variant, url: `${SITE}/${v.ref}`, format: "svg" as const, default: variant === record.default_variant,
     ...(v.dark_bg ? { for_dark_background: true } : {}),
@@ -44,6 +38,6 @@ export function getLogo({ id }: ToolInput<"get_logo">) {
     ...(guideline_url ? { guideline_url } : {}),
     ...(refused ? { withheld: "The company's guideline asks for its permission before its mark is shown, so no file is given here. Read guideline_url and ask the company." } : {}),
     ownership: `The mark belongs to ${refused && refused.id !== id ? "the company that owns " : ""}${reference.name}. It is here to identify the company; that gives you no permission to use it. Follow the company's guideline, and do not redraw, recolour or combine it.`,
-    removal: { how: "A company can ask for its mark to be removed or shown differently with this form.", url: REMOVAL_URL },
+    removal: { how: "A company can ask for its mark to be removed or shown differently with this form.", url: LOGO_REMOVAL_URL },
   }, absent);
 }
