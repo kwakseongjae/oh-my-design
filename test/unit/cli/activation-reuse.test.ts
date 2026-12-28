@@ -37,15 +37,12 @@ describe('time-compressed activation reuse', () => {
     });
   }
 
-  function contentTreeHash(root: string): string {
-    const hash = createHash('sha256');
-    for (const file of filesUnder(root).sort()) {
-      hash.update(relative(root, file));
-      hash.update('\0');
-      hash.update(readFileSync(file));
-      hash.update('\0');
-    }
-    return hash.digest('hex');
+  /** One hash per file, so that a difference names the file that changed. */
+  function contentHashes(root: string): Record<string, string> {
+    return Object.fromEntries(filesUnder(root).sort().map((file) => [
+      relative(root, file),
+      createHash('sha256').update(readFileSync(file)).digest('hex'),
+    ]));
   }
 
   function ageTree(root: string, ageMs: number): void {
@@ -74,11 +71,11 @@ describe('time-compressed activation reuse', () => {
       })).toBe(0);
       writeFileSync(join(root, 'DESIGN.md'), '# Project design\n');
 
-      const day0Hash = contentTreeHash(root);
+      const day0 = contentHashes(root);
       expect(collectDoctorReport({ dir: root }).state).toBe('ready');
 
       ageTree(root, eightDaysMs);
-      expect(contentTreeHash(root)).toBe(day0Hash);
+      expect(contentHashes(root)).toEqual(day0);
       expect(collectDoctorReport({ dir: root }).state).toBe('ready');
 
       for (const locale of locales) {
@@ -108,8 +105,8 @@ describe('time-compressed activation reuse', () => {
         all: true,
         lang: channel === 'cursor' ? 'ja' : 'ko',
       })).toBe(0);
-      expect(contentTreeHash(root)).toBe(day0Hash);
+      expect(contentHashes(root)).toEqual(day0);
       expect(collectDoctorReport({ dir: root }).state).toBe('ready');
     }
-  }, 30_000);
+  });
 });
