@@ -58,6 +58,9 @@ try {
       url,
       "--id", "reference-capture-fixture",
       "--max-routes", "1",
+      // The page is static and shows 11 elements. The collector waits for 20, so without this every run sat out
+      // its whole 10 s limit. One second still runs the wait and its give-up path.
+      "--render-wait-ms", "1000",
       "--out", output,
     ], { cwd: WEB_ROOT, stdio: "inherit" });
     child.once("error", reject);
