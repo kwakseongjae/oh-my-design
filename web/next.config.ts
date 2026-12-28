@@ -19,6 +19,19 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   outputFileTracingIncludes: {
     "/api/mcp": ["./references/*/DESIGN.md", "./references/*/reference.json"],
+    // Searches the same files at request time.
+    "/find.md": ["./references/*/DESIGN.md", "./references/*/reference.json"],
+  },
+  // The Agent Skill is a static copy of skills-for-agents/ (the site build cannot
+  // read above web/); src/app/agents.md/doors.test.ts keeps the two equal.
+  async headers() {
+    return [{
+      source: "/skills/:path*",
+      headers: [
+        { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+        { key: "X-Robots-Tag", value: "noindex" },
+      ],
+    }];
   },
   // Two root layouts — app/(en) renders <html lang="en">, app/(ko) renders
   // <html lang="ko"> — so an unmatched URL has no single layout to build a 404

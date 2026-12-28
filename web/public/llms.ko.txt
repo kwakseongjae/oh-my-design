@@ -94,4 +94,8 @@ Cursor 2.4+는 `.cursor/skills/`에서 호환 OmD Agent Skills 32개를 읽고, 
 - 레퍼런스 원문: `https://oh-my-design.kr/<id>/design.md`
 - 예시: https://oh-my-design.kr/toss/design.md
 
+- 에이전트용 안내 한 장: https://oh-my-design.kr/agents.md
+- 주소로 찾기: `https://oh-my-design.kr/find.md?q=토스`
+- 1,000자 요약: `https://oh-my-design.kr/<id>/brief.md?lang=ko`
+- Agent Skill: https://oh-my-design.kr/skills/oh-my-design/SKILL.md
 - MCP 서버: `https://oh-my-design.kr/api/mcp` (streamable HTTP, 읽기 전용, 로그인 없음). 레퍼런스를 찾고 토큰, 컴포넌트 상태, 화면을 근거와 함께 받습니다.
