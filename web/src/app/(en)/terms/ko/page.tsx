@@ -4,7 +4,7 @@ import { SiteFooterA } from "@/components/brand-a/site-footer";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-const UPDATED = "2026년 7월 11일";
+const UPDATED = "2026년 12월 28일";
 
 export const metadata: Metadata = {
   title: "이용약관 — oh-my-design",
@@ -53,9 +53,8 @@ export default function TermsKoPage() {
         </p>
 
         <Section n={1} title="목적 및 제공 서비스">
-          <p>본 약관은 oh-my-design.kr 웹사이트·카탈로그, 오픈소스 CLI 및 레퍼런스 수집
-            스킬 이용에 적용됩니다. 기존 MCP 패키지와 공개 커넥터는 종료했으며 과거 소스
-            코드로만 보존합니다. 회원가입은 없으며 서비스는
+          <p>본 약관은 oh-my-design.kr 웹사이트·카탈로그, 오픈소스 CLI, 레퍼런스 수집 스킬,
+            공개 MCP 서버(oh-my-design.kr/api/mcp) 이용에 적용됩니다. 회원가입은 없으며 서비스는
             무료입니다. 운영자는 서비스의 전부 또는 일부를 언제든 변경·중단할 수 있습니다.</p>
         </Section>
 
@@ -76,11 +75,12 @@ export default function TermsKoPage() {
             부정확하거나 최신이 아닐 수 있습니다.</p>
         </Section>
 
-        <Section n={4} title="종료된 커넥터">
-          <p>기존 읽기 전용 Claude 커넥터는 더 이상 제공하지 않습니다. 스킬과 에이전트는
-            로컬 파일 또는 공개 raw DESIGN.md URL을 직접 사용합니다. 과거 집계 기록의 처리는{" "}
+        <Section n={4} title="에이전트 연결">
+          <p>MCP 서버는 카탈로그를 읽기만 합니다. 로그인이 없고 무료이며, 지나치게 많은 요청은
+            제한할 수 있습니다. 답변은 공개된 화면과 문서에서 잰 값이며 해당 회사가 만들거나 확인한
+            자료가 아닙니다. 처리하는 정보는{" "}
             <Link href="/privacy/ko" className="underline underline-offset-2 hover:text-foreground">개인정보 처리방침</Link>
-            을 참고하세요.</p>
+            에 적혀 있습니다.</p>
         </Section>
 
         <Section n={5} title="보증의 부인 및 책임의 제한">
