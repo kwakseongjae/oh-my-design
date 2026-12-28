@@ -7,7 +7,8 @@ import { ManageConsentButton } from "@/components/manage-consent-button";
 import { fmt, getCopy } from "./copy";
 import { GITHUB_MARK, NPM_URL, THREADS_MARK, THREADS_URL, getChromeCopy, type Mark } from "./copy/r11-chrome";
 import { Logo } from "./logo";
-import { DOCS_LOCALE_OF, GITHUB_URL, blogHrefFor, blogLocaleOf, skillsHrefFor } from "./site-header";
+import { DOCS_LOCALE_OF, blogHrefFor, blogLocaleOf, skillsHrefFor } from "@/components/site-links";
+import { GITHUB_URL } from "./site-header";
 import "./chrome.css";
 
 const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;

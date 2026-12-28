@@ -19,7 +19,7 @@ export interface BrandPageCopy {
   download: string;
   official: string;
   share: ShareLabels;
-  copyColor: (label: string, hex: string) => string;
+  copyColor: (label: string | null, hex: string) => string;
   copied: string;
   fact: (kind: FactKind, value: string, place?: string) => { value: string; label: string };
   agents: {
@@ -112,7 +112,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     download: "Download",
     official: "Official site",
     share: { share: "Share", copied: "Copied", aria: "Copy share link", ariaCopied: "Share link copied" },
-    copyColor: (label, hex) => `Copy ${label} ${hex}`,
+    copyColor: (label, hex) => (label ? `Copy ${label} ${hex}` : `Copy ${hex}`),
     copied: "Copied",
     fact: (kind, value, place) => {
       const at = place ? ` (${place})` : "";
@@ -178,7 +178,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     download: "내려받기",
     official: "공식 사이트",
     share: { share: "공유", copied: "복사했습니다", aria: "공유 링크 복사", ariaCopied: "공유 링크를 복사했습니다" },
-    copyColor: (label, hex) => `${label} ${hex} 복사`,
+    copyColor: (label, hex) => (label ? `${label} ${hex} 복사` : `${hex} 복사`),
     copied: "복사됨",
     fact: (kind, value, place) => {
       const at = place ? `${place} ` : "";

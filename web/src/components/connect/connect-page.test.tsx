@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import config from "../../../next.config";
 import sitemap from "@/app/sitemap";
 import { AGENTS, MCP_ADDRESS } from "@/data/agents";
-import { shownAgentMark } from "@/data/agent-marks";
+import { AGENT_MARKS, shownAgentMark } from "@/data/agent-marks";
 import { ConnectPage } from "./connect-page";
 import { connectMetadata } from "./metadata";
 
@@ -30,6 +30,17 @@ describe("the connect page", () => {
       expect(html, id).toContain(`href="#${id}"`);
     }
     expect(html).not.toContain("직접 연결해 본 에이전트만 싣습니다.");
+  });
+
+  it("shows a company that asks for permission by its name alone: no picture and no empty tile in its place", () => {
+    const html = render("en", AGENTS);
+    for (const { id } of AGENTS) {
+      const card = html.split(`href="#${id}"`)[1].split("</a>")[0];
+      const mark = shownAgentMark(id);
+      expect(card.includes("<img"), id).toBe(mark !== null);
+      expect(card.includes("kit-mark"), id).toBe(mark !== null && mark.kind !== "lockup");
+      if (!mark) expect(card, id).toContain(`<b>${AGENT_MARKS[id].name.en}</b>`);
+    }
   });
 
   it("draws no mark a company asks permission for", () => {

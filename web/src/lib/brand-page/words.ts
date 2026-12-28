@@ -5,7 +5,6 @@
  */
 import type { PageLocale } from "@/components/kit/paths";
 import { colorFamilyForHex, type ColorFamily } from "@/lib/color-family";
-import { contrastRatio } from "@/lib/contrast";
 import type { Brief } from "@/lib/brief/brief";
 import { isSystemFace } from "./recorded";
 
@@ -52,32 +51,6 @@ export function colourLine(locale: PageLocale, c: { lead?: string; canvas?: stri
   const lead = c.lead ? `The main color is ${named(c.lead, EN_NAME, EN_DEPTH)}` : null;
   const page = ground ? `${named(ground.text, EN_NAME, EN_DEPTH)} text on a ${named(ground.canvas, EN_NAME, EN_DEPTH)} page` : null;
   return lead && page ? `${lead}, with ${page}.` : lead ? `${lead}.` : `${page![0].toUpperCase()}${page!.slice(1)}.`;
-}
-
-/* ─────────── colour names ─────────── */
-
-/** Role names that mean the same in every file, in Korean. Any other key is shown as the file writes it. */
-const KO_COLOR_ROLES: Record<string, string> = {
-  primary: "대표", brand: "브랜드", accent: "강조", secondary: "보조",
-  "primary-hover": "대표 올림", "primary-pressed": "대표 누름", "primary-active": "대표 누름",
-  canvas: "바탕", background: "바탕", surface: "면",
-  border: "선", hairline: "옅은 선", divider: "구분선", outline: "외곽선", line: "선",
-  success: "성공", positive: "성공", error: "오류", danger: "위험", negative: "오류", warning: "주의", info: "안내",
-  white: "흰색", black: "검정",
-};
-/** These name text. In some files the same word names a ground, so the colour has to be readable on the page first. */
-const KO_TEXT_ROLES: Record<string, string> = {
-  foreground: "글자", ink: "글자", text: "글자", "text-primary": "글자", body: "본문", heading: "제목", link: "링크",
-  muted: "흐린 글자", "text-muted": "흐린 글자", faint: "흐린 글자", "text-secondary": "보조 글자", "on-primary": "대표 위 글자",
-};
-
-export function colourRole(locale: PageLocale, key: string, hex: string, canvas = "#ffffff"): { label: string } {
-  if (locale === "ko") {
-    const k = key.toLowerCase();
-    if (KO_COLOR_ROLES[k]) return { label: KO_COLOR_ROLES[k] };
-    if (KO_TEXT_ROLES[k] && (k === "on-primary" || contrastRatio(hex, canvas) >= 2)) return { label: KO_TEXT_ROLES[k] };
-  }
-  return { label: key };
 }
 
 /* ─────────── where the values come from ─────────── */

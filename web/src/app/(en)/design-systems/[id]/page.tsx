@@ -12,6 +12,7 @@ import { BrandPage } from "@/components/brand-page/brand-page";
 import { BRAND_PAGE_COPY } from "@/components/brand-page/copy";
 import { TopBar } from "@/components/kit/top-bar";
 import { brandPage } from "@/lib/brand-page/page.server";
+import { getPopularity } from "@/lib/popularity.server";
 import { firstSentence } from "../archive-rows.server";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { getReferenceEnglishEditorial } from "@/lib/references/editorial";
@@ -141,7 +142,7 @@ export default async function DesignSystemDetailPage({
   const detail = loadDetail(id);
   if (!detail) notFound();
   const name = refName(id);
-  const page = brandPage(detail, name, "en");
+  const page = brandPage(detail, name, "en", await getPopularity());
   const summary = buildSummary(name, detail);
   const pageUrl = `${SITE_URL}/design-systems/${id}`;
 

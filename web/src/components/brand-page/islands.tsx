@@ -41,7 +41,7 @@ export function ColorStrip({ colors, copied }: { colors: readonly (StripColor & 
             setTimeout(() => setDone((name) => (name === c.name ? null : name)), 1400);
           }}
         >
-          <b lang={c.labelLang}>{c.label}</b>
+          {c.label ? <b>{c.label}</b> : null}
           <span aria-live="polite">{done === c.name ? copied : c.hex}</span>
         </button>
       ))}

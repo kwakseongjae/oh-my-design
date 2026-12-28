@@ -21,11 +21,11 @@
 /* the values that say most */
 .bp-facts{padding-bottom:96px}
 .bp-strip{grid-column:1/-1;display:flex;height:112px;border-radius:22px;overflow:hidden}
-.bp-strip button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:11px 13px;font-size:13px;line-height:1.4;white-space:nowrap}
+.bp-strip button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:11px 12px;font-size:13px;line-height:1.35}
 .bp-strip button[data-lead]{flex:1.9}
 .bp-strip button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
-.bp-strip :is(b,span){overflow:hidden;text-overflow:ellipsis}
-.bp-strip b{font-weight:600}
+/* a name wraps between its words, or where a long one may break (lib/brand-page/colour-words.ts); nothing is cut */
+.bp-strip b{font-weight:600;overflow-wrap:normal;hyphens:manual}
 .bp-fact{padding:18px 20px;height:100px}
 .bp-fact strong{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:650;letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
 .bp-fact strong[data-long]{font-size:17px;line-height:30px}
@@ -44,8 +44,8 @@
 
 /* agents: the list and the text for the one picked */
 .bp-give{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}
-.bp-agents{padding:12px;display:grid;gap:2px;align-content:start;--size:32px}
-.bp-agents button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:13px;min-height:50px;padding:9px 12px;border-radius:14px;font-size:16px;font-weight:600}
+.bp-agents{padding:12px;display:grid;gap:2px;align-content:start;--size:28px;--capital:12px}
+.bp-agents button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:11px;min-height:50px;padding:9px 14px;border-radius:14px;font-size:17px;font-weight:600;letter-spacing:-.015em}
 .bp-agents small{margin-left:auto;font-size:13.5px;font-weight:400;color:var(--sq-ink-2)}
 .bp-agents button:hover,.bp-agents button[aria-selected="true"]{background:var(--sq-panel)}
 .bp-agents button:focus-visible{outline:2px solid var(--sq-focus);outline-offset:-2px}
@@ -117,7 +117,7 @@
 @media (max-width:1000px){
   .bp-give{grid-template-columns:minmax(0,1fr)}
   .bp-agents{display:flex;overflow-x:auto;scrollbar-width:none}
-  .bp-agents button{flex:none;gap:10px;padding:7px 14px 7px 7px;font-size:14.5px;white-space:nowrap}
+  .bp-agents button{flex:none;gap:10px;padding:7px 14px;font-size:15.5px;white-space:nowrap}
   .bp-agents small{display:none}
 }
 @media (max-width:700px){
@@ -127,21 +127,23 @@
   .bp-crumb+h1{margin-top:44px}
   .bp-hero h1{font-size:38px;line-height:1.2;letter-spacing:-.045em}
   .kit .bp-sub{font-size:16.5px;margin-top:14px}
-  .bp-acts{margin-top:24px;gap:8px}
-  .bp-acts .kit-pill{height:48px;padding:0 18px}
+  .bp-hero .bp-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
+  .bp-acts .kit-pill{height:48px;padding:0 8px;font-size:15px}
+  .bp-acts .kit-pill-primary{grid-column:1/-1;font-size:16px}
   .bp-facts{padding-bottom:64px}
   .bp-strip{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;height:176px;border-radius:18px}
   .bp-strip:is([data-n="1"],[data-n="2"],[data-n="3"],[data-n="4"],[data-n="5"]){grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;height:96px}
   .bp-strip[data-n="6"]{grid-template-columns:repeat(3,1fr)}
   .bp-strip:is([data-n="7"],[data-n="8"]){grid-template-columns:repeat(4,1fr)}
   .bp-strip[data-n="7"] button:first-child,.bp-strip[data-n="9"] button:first-child{grid-column:span 2}
-  .bp-strip button{padding:9px;font-size:11px}
-  .bp-strip b{font-size:11.5px}
+  .bp-strip button{padding:8px 7px;font-size:11px}
+  .bp-strip b{font-size:11px;letter-spacing:-.02em}
   .bp-fact{height:104px;padding:16px}
   .bp-fact strong{font-size:20px}
   .bp-fact strong[data-long]{font-size:14.5px;line-height:26px}
   .bp-source{display:block}
-  .bp-source p:last-child{margin-top:8px}
+  .kit .bp-source p:last-child{margin-top:8px}
+  .kit .bp-source:first-child p:last-child{justify-content:center;margin-top:0}
   .bp-source :is(a,button){display:inline-flex;align-items:center;min-height:44px}
   .bp-text{padding:20px 16px 18px}
   .bp-text .kit-acts .kit-pill{flex:1;padding:0 10px}

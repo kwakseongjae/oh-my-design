@@ -9,9 +9,10 @@ import { trackAgentCopy, trackAgentPick } from "./analytics";
 
 export interface AgentChoice {
   id: AgentId | "any";
-  name: string;
-  way: string;
+  /** The name, or the company's lockup that spells it; then its square mark, if one may be shown. */
+  name: ReactNode;
   tile: ReactNode;
+  way: string;
   title: string;
   /** What to paste: the message with the values, or the command that connects. */
   text: string;
@@ -48,8 +49,8 @@ export function AgentPanel({ reference, agents, labels }: {
       <div className="kit-card bp-agents" role="tablist" aria-label={labels.list} aria-orientation="vertical" onKeyDown={onKeyDown}>
         {agents.map((a, i) => (
           <button key={a.id} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`agent-${a.id}`} aria-selected={i === at} aria-controls="agent-text" tabIndex={i === at ? 0 : -1} onClick={() => pick(i)}>
-            {a.tile}
             {a.name}
+            {a.tile}
             <small>{a.way}</small>
           </button>
         ))}

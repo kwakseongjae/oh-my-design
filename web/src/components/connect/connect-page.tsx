@@ -5,7 +5,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
-import { AgentTile } from "@/components/kit/agent-tile";
+import { AgentName, AgentTile, squareMark } from "@/components/kit/agent-mark";
 import { Linked } from "@/components/kit/linked";
 import { CONNECT_PATH, type PageLocale } from "@/components/kit/paths";
 import { RightsNote } from "@/components/kit/rights-note";
@@ -47,10 +47,11 @@ export function ConnectPage({ locale, agents = shownAgents() }: { locale: PageLo
             <nav className="kit-sec" aria-label={t.agents}>
               <div className="kit-panel cn-grid" style={{ "--cols": 3, "--cols-s": 3 } as CSSProperties}>
                 {GRID.flatMap((id) => agents.filter((a) => a.id === id)).map((a) => (
-                  <a key={a.id} className="kit-card cn-agent" href={`#${a.id}`}>
-                    <b>{nameOf(a)}</b>
+                  // Without a square mark the name itself is what one sees: larger, at the foot of the card.
+                  <a key={a.id} className="kit-card cn-agent" href={`#${a.id}`} data-named={!squareMark(a.id) || undefined}>
+                    <b><AgentName id={a.id} name={nameOf(a)} /></b>
                     <small>{a.codes ? a.way[locale] : t.steps(a.steps[locale].length)}</small>
-                    <span className="kit-mark" aria-hidden="true"><i /><i /><i /><AgentTile id={a.id} codes={a.codes} /></span>
+                    {squareMark(a.id) ? <span className="kit-mark" aria-hidden="true"><i /><i /><i /><AgentTile id={a.id} /></span> : null}
                   </a>
                 ))}
               </div>
@@ -87,7 +88,7 @@ export function ConnectPage({ locale, agents = shownAgents() }: { locale: PageLo
 }
 
 /** One card: what the agent is and the steps on the left, what to give it on the right. */
-function Card({ id, tile, name, about, steps, children }: { id: string; tile: ReactNode; name: string; about: string; steps: readonly string[]; children: ReactNode }) {
+function Card({ id, tile, name, about, steps, children }: { id: string; tile?: ReactNode; name: ReactNode; about: string; steps: readonly string[]; children: ReactNode }) {
   return (
     <article id={id} className="kit-card cn-how">
       <div className="cn-steps">
@@ -113,7 +114,7 @@ function Ask({ agent, locale, t }: { agent: Agent; locale: PageLocale; t: Connec
 function OneAgent({ agent, name, locale, t }: { agent: Agent; name: string; locale: PageLocale; t: ConnectCopy }) {
   const { setup } = agent;
   return (
-    <Card id={agent.id} tile={<AgentTile id={agent.id} />} name={name} about={agent.about[locale]} steps={agent.steps[locale]}>
+    <Card id={agent.id} tile={<AgentTile id={agent.id} />} name={<AgentName id={agent.id} name={name} />} about={agent.about[locale]} steps={agent.steps[locale]}>
       {setup.kind === "link" ? (
         <>
           <p className="cn-label">{t.first.link}</p>
@@ -132,7 +133,7 @@ function CodingAgents({ agents, names, locale, t }: { agents: readonly Agent[]; 
   const [first] = agents;
   const one = agents.length === 1;
   return (
-    <Card id="coding" tile={<AgentTile id={one ? first.id : "any"} codes />} name={names.join(", ")} about={first.about[locale]} steps={one ? first.steps[locale] : t.coding.steps}>
+    <Card id="coding" tile={one ? <AgentTile id={first.id} /> : null} name={one ? <AgentName id={first.id} name={names[0]} /> : names.join(", ")} about={first.about[locale]} steps={one ? first.steps[locale] : t.coding.steps}>
       {agents.map((agent, i) => agent.setup.kind === "link" ? null : (
         <div key={agent.id} id={agent.id} className="cn-part">
           <Give agent={agent} label={agent.setup.kind === "file" ? t.file(names[i], agent.setup.name) : names[i]} what={agent.setup.kind} text={agent.setup.text[locale]} name={names[i]} t={t} />

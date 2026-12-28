@@ -8,8 +8,6 @@ const PATHS = {
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   down: <path d="M12 4v12m-5-5 5 5 5-5M5 20h14" />,
   menu: <path d="M4 8h16M4 16h16" />,
-  chat: <path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7L7.5 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5Z" />,
-  terminal: <><rect x="3.5" y="5" width="17" height="14" rx="2.5" /><path d="m7.5 9.5 2.5 2.5-2.5 2.5M12.5 14.5h4" /></>,
 } satisfies Record<string, ReactNode>;
 
 export function Icon({ name }: { name: keyof typeof PATHS }) {

@@ -8,7 +8,7 @@
  */
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { AgentTile } from "@/components/kit/agent-tile";
+import { AgentName, AgentTile } from "@/components/kit/agent-mark";
 import { BrandCard } from "@/components/kit/brand-card";
 import { Icon } from "@/components/kit/icons";
 import { Mark } from "@/components/kit/mark";
@@ -95,7 +95,7 @@ function Facts({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
     <section className="kit-sec bp-facts" aria-label={t.h1(page.name)}>
       {page.strip.length || page.facts.length ? (
         <div className="kit-panel" style={{ "--cols": Math.min(4, page.facts.length) || 1, "--cols-s": Math.min(2, page.facts.length) || 1 } as CSSProperties}>
-          {page.strip.length ? <ColorStrip copied={t.copied} colors={page.strip.map((c) => ({ ...c, copy: t.copyColor(c.label, c.hex) }))} /> : null}
+          {page.strip.length ? <ColorStrip copied={t.copied} colors={page.strip.map((c) => ({ ...c, copy: t.copyColor(c.label?.replaceAll("\u00ad", "") ?? null, c.hex) }))} /> : null}
           {page.facts.map((fact) => {
             const { value, label } = t.fact(fact.kind, fact.value, fact.place);
             return (
@@ -123,7 +123,7 @@ function Agents({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
   const agents = shownAgents();
   const choices = agents.map((agent): AgentChoice => {
     const name = AGENT_MARKS[agent.id].name[page.locale];
-    const base = { id: agent.id, name, way: agent.way[page.locale], tile: <AgentTile id={agent.id} codes={agent.codes} />, connect: `${connect}#${agent.id}` };
+    const base = { id: agent.id, name: <AgentName id={agent.id} name={name} />, tile: <AgentTile id={agent.id} />, way: agent.way[page.locale], connect: `${connect}#${agent.id}` };
     // A coding agent connects with one command and then reads the values itself; any other takes them in the message.
     if (agent.codes && agent.setup.kind !== "link") {
       return { ...base, title: agent.setup.kind === "file" ? t.agents.fileFor(name) : t.agents.commandFor(name), text: agent.setup.text[page.locale], command: true, ask: t.agents.askFor(page.name, page.id) };
@@ -132,7 +132,7 @@ function Agents({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
   });
   // The message works in any chat, so while no agent that takes one is listed it stands under its own name.
   if (choices.every((c) => c.command)) {
-    choices.unshift({ id: "any", name: t.agents.any, way: t.agents.anyWay, tile: <AgentTile id="any" />, title: t.agents.messageForAny, text: page.message, command: false, connect });
+    choices.unshift({ id: "any", name: t.agents.any, tile: null, way: t.agents.anyWay, title: t.agents.messageForAny, text: page.message, command: false, connect });
   }
   return (
     <section id="give" className="kit-sec" aria-labelledby="give-heading">

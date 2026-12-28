@@ -12,6 +12,7 @@
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { getLogoRef, type LogoRef } from "@/lib/logos";
 import { siteName } from "@/lib/i18n/display-name";
+import { byPopularity, NO_COUNTS, type Popularity } from "@/lib/popularity";
 import {
   REFERENCE_QUALITY_BY_ID,
   type ReferenceQualityStatus,
@@ -69,42 +70,23 @@ function hexToRgb(hex: string): [number, number, number] | null {
 }
 
 /**
- * Sibling references for the detail-page "Related design systems" block.
- * Same category first (the strongest "you might also like" signal), then
- * nearest by primary-color distance, so the list is always full and visually
- * coherent. Deterministic (id tie-break) so SSG output is stable. Powers
- * detail→detail internal links for session + crawl depth.
+ * Brands to look at next, for the item page: the same field first, then the ones people take and open most (lib/popularity.ts).
+ * On a Korean page the field's Korean companies come before the others (owner's review, 2026-12-28), and brands are named
+ * in Hangul where the reference records it. Without counts, the nearest main colour decides; the id breaks a tie, so a
+ * build always gives the same list.
  */
-/** `locale` "ko" names brands in Hangul where the reference records it; every other page gets the English name. */
-export function getRelatedReferences(id: string, n = 6, locale: "en" | "ko" = "en"): RelatedRef[] {
+export function getRelatedReferences(id: string, n = 6, locale: "en" | "ko" = "en", popularity: Popularity = NO_COUNTS): RelatedRef[] {
   const self = REGISTRY_BY_ID[id];
   if (!self) return [];
   const selfRgb = hexToRgb(self.primaryColor);
-
+  const popular = byPopularity(popularity);
   const scored = REGISTRY.filter((e) => e.id !== id).map((e) => {
-    const sameCat = e.category === self.category ? 0 : 1;
     const rgb = hexToRgb(e.primaryColor);
-    const dist =
-      selfRgb && rgb
-        ? Math.sqrt(
-            (selfRgb[0] - rgb[0]) ** 2 +
-              (selfRgb[1] - rgb[1]) ** 2 +
-              (selfRgb[2] - rgb[2]) ** 2,
-          )
-        : Number.MAX_SAFE_INTEGER;
-    return { e, sameCat, dist };
+    const dist = selfRgb && rgb ? Math.hypot(selfRgb[0] - rgb[0], selfRgb[1] - rgb[1], selfRgb[2] - rgb[2]) : Number.MAX_SAFE_INTEGER;
+    return { e, field: e.category === self.category ? 0 : 1, away: locale === "ko" && e.country !== "KR" ? 1 : 0, dist };
   });
-
-  scored.sort(
-    (a, b) => a.sameCat - b.sameCat || a.dist - b.dist || a.e.id.localeCompare(b.e.id),
-  );
-
-  return scored.slice(0, n).map(({ e }) => ({
-    id: e.id,
-    name: siteName(e, locale),
-    category: e.category,
-    primaryColor: e.primaryColor,
-  }));
+  scored.sort((a, b) => a.field - b.field || a.away - b.away || popular(a.e.id, b.e.id) || a.dist - b.dist || a.e.id.localeCompare(b.e.id));
+  return scored.slice(0, n).map(({ e }) => ({ id: e.id, name: siteName(e, locale), category: e.category, primaryColor: e.primaryColor }));
 }
 
 /** All 400 references; official systems first, then brand guides, then refs. */

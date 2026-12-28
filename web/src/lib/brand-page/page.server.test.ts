@@ -30,7 +30,8 @@ describe("every brand page", () => {
   it("fits its places: ten colours without a repeat, facts in full rows, three parts, four sizes, four brands", () => {
     for (const { page } of pages) {
       expect(new Set(page.strip.map((c) => c.hex)).size, page.id).toBe(page.strip.length);
-      expect(new Set(page.strip.map((c) => c.label)).size, page.id).toBe(page.strip.length);
+      const names = page.strip.flatMap((c) => (c.label ? [c.label] : []));
+      expect(new Set(names).size, page.id).toBe(names.length);
       expect(page.strip.length, page.id).toBeLessThanOrEqual(10);
       expect([0, 1, 2, 3, 4, 8], page.id).toContain(page.facts.length);
       expect(page.parts?.shown.length ?? 1, page.id).toBeLessThanOrEqual(3);

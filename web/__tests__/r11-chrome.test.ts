@@ -127,7 +127,7 @@ describe("catalog showcase: per locale", () => {
 
 describe("header: Skills opens the docs skills page (#29)", () => {
   it("every site locale maps to its docs locale and its skills page", async () => {
-    const { DOCS_LOCALE_OF, skillsHrefFor } = await import("@/components/brand-a/site-header");
+    const { DOCS_LOCALE_OF, skillsHrefFor } = await import("@/components/site-links");
     const { DOC_LOCALES } = await import("@/lib/docs/locales");
     expect(Object.keys(DOCS_LOCALE_OF).sort()).toEqual([...SITE_LOCALES].sort());
     for (const l of SITE_LOCALES) {
@@ -151,7 +151,8 @@ describe("header: Blog is the last nav link (owner, 2026-11-23)", () => {
   it("every locale: after Docs, the footer's own label and link, on desktop and phone rows", async () => {
     const { renderToStaticMarkup } = await import("react-dom/server");
     const { createElement } = await import("react");
-    const { SiteHeaderA, blogHrefFor } = await import("@/components/brand-a/site-header");
+    const { SiteHeaderA } = await import("@/components/brand-a/site-header");
+    const { blogHrefFor } = await import("@/components/site-links");
     const { SiteFooterA } = await import("@/components/brand-a/site-footer");
     const { getChromeCopy } = await import("@/components/brand-a/copy/r11-chrome");
     const { getCopy } = await import("@/components/brand-a/copy");
@@ -168,6 +169,20 @@ describe("header: Blog is the last nav link (owner, 2026-11-23)", () => {
       const foot = renderToStaticMarkup(createElement(SiteFooterA, { locale: l }));
       expect(foot, l).toContain(`<a href="${blogHrefFor(l)}">${label}</a>`);
       expect(html, l).not.toContain('aria-current="page"');
+    }
+  });
+
+  it("the header of the pages of cards has the same links in the same order, on the bar and in the phone's menu", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { createElement } = await import("react");
+    const { SiteHeaderA } = await import("@/components/brand-a/site-header");
+    const { TopBar } = await import("@/components/kit/top-bar");
+    for (const l of ["en", "ko"] as const) {
+      const hrefs = anchors(menuOf(renderToStaticMarkup(createElement(SiteHeaderA, { locale: l })), "sq-menu")).map(([href]) => href);
+      const bar = renderToStaticMarkup(createElement(TopBar, { locale: l, hrefs: { en: "/connect" } }));
+      expect(anchors(menuOf(bar, "kit-top-nav")).map(([href]) => href), l).toEqual(hrefs);
+      expect(anchors(menuOf(bar, "kit-top-sheet")).map(([href]) => href).slice(0, hrefs.length), l).toEqual(hrefs);
+      expect(anchors(menuOf(bar, "kit-top-nav")).at(-1)?.[1], l).toBe(l === "ko" ? "블로그" : "Blog");
     }
   });
 
@@ -191,7 +206,8 @@ describe("header: Blog is the last nav link (owner, 2026-11-23)", () => {
     try {
       const { renderToStaticMarkup } = await import("react-dom/server");
       const { createElement } = await import("react");
-      const { SiteHeaderA, blogHrefFor } = await import("@/components/brand-a/site-header");
+      const { SiteHeaderA } = await import("@/components/brand-a/site-header");
+      const { blogHrefFor } = await import("@/components/site-links");
       const { BlogHeader } = await import("@/components/blog/blog-header");
       expect(blogHrefFor("ko")).toBe("https://blog.oh-my-design.kr");
       expect(blogHrefFor("ja")).toBe("https://blog.oh-my-design.kr/en");

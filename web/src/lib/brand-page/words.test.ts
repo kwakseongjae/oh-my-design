@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agentMessage, colourLine, colourRole, shadeOf, sourceLine } from "./words";
+import { agentMessage, colourLine, shadeOf, sourceLine } from "./words";
 
 describe("colours in words", () => {
   it("names a colour as a person would at a glance", () => {
@@ -15,15 +15,6 @@ describe("colours in words", () => {
     expect(colourLine("en", { lead: "#ff6f0f", canvas: "#ffffff", text: "#212124" })).toBe("The main color is orange, with black text on a white page.");
     expect(colourLine("en", { canvas: "#ffffff", text: "#212124" })).toBe("Black text on a white page.");
     expect(colourLine("en", { canvas: "#ffffff" })).toBeNull();
-  });
-
-  it("translates a role name only when it can be nothing else", () => {
-    expect(colourRole("ko", "primary", "#ff6f0f").label).toBe("대표");
-    expect(colourRole("ko", "marketing", "#ff6600").label).toBe("marketing");
-    // "muted" is text in one file and a ground in another; near-white on white is not text.
-    expect(colourRole("ko", "muted", "#868b94").label).toBe("흐린 글자");
-    expect(colourRole("ko", "muted", "#f7f7f7").label).toBe("muted");
-    expect(colourRole("en", "primary", "#ff6f0f").label).toBe("primary");
   });
 });
 

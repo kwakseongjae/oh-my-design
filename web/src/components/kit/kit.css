@@ -61,15 +61,18 @@
   html[data-scheme="device"] .kit-mark[data-wide] .kit-tile[data-shape="dark"]:not([data-ink]) img{width:auto;height:calc(var(--size)*.38);padding:0;border-radius:0}
 }
 
-/* an agent's mark, or how one talks to it. The size comes from the place (--size). */
-.kit-agent{display:grid;place-items:center;flex:none;width:var(--size);height:var(--size);border-radius:calc(var(--size)*.29);overflow:hidden;background:var(--sq-tile);box-shadow:0 0 0 1px var(--sq-tile-edge);color:var(--sq-ink-2)}
+/* an agent's square mark (--size from the place), and a lockup in place of its name (--capital: the height of its capitals) */
+.kit-agent{display:grid;place-items:center;flex:none;width:var(--size);height:var(--size);border-radius:calc(var(--size)*.29);overflow:hidden;background:var(--sq-tile);box-shadow:0 0 0 1px var(--sq-tile-edge)}
 .kit-agent img{display:block;width:62%;height:62%;object-fit:contain}
 .kit-agent[data-app] img{width:100%;height:100%;object-fit:cover}
-.kit-agent svg{width:54%;height:54%}
-.kit-agent img[data-dark]{display:none}
+.kit-lockup{--dh-px:calc(var(--capital)/var(--dc));--h:calc(var(--dh-px)/var(--dh));position:relative;display:inline-block;height:var(--dh-px);width:calc(var(--h)*var(--ratio)*var(--dw));vertical-align:middle}
+.kit-lockup img{position:absolute;left:calc(var(--h)*var(--ratio)*var(--dx)*-1);top:calc(var(--h)*var(--dy)*-1);height:var(--h);width:calc(var(--h)*var(--ratio));max-width:none}
+.kit-agent img[data-dark],.kit-lockup[data-dark]{display:none}
 @media (prefers-color-scheme:dark){
   html[data-scheme="device"] .kit-agent img[data-light]{display:none}
+  html[data-scheme="device"] .kit-lockup[data-light]{display:none}
   html[data-scheme="device"] .kit-agent img[data-dark]{display:block}
+  html[data-scheme="device"] .kit-lockup[data-dark]{display:inline-block}
 }
 
 /* a brand as a card: name, kind, its colours, its mark; the glow is its colour */

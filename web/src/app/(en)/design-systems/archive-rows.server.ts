@@ -29,6 +29,7 @@ import { REGISTRY, REGISTRY_BY_ID, type RefEntry } from "@/data/registry.generat
 import { ICON_BY_ID, ICON_RECORDS, LOGO_BY_ID, LOGO_RECORDS, refusedBy, type LogoRecord } from "@/lib/brand-logos";
 import { CJK_RE } from "@/lib/landing-a/resolve";
 import { loadDetail } from "@/lib/references/detail-loader.server";
+import { byPopularity } from "@/lib/popularity";
 import { SEARCH_ALIASES } from "@/lib/search-aliases";
 import { hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
 import { detailHrefFor } from "@/lib/i18n/ko-detail";
@@ -308,8 +309,10 @@ export function archiveRow(
  * JSON-LD list agree. Without KV or GA4 data it is the incoming order.
  */
 export function defaultOrder(rows: ArchiveRow[]): ArchiveRow[] {
+  const count = (key: "installs" | "views") => Object.fromEntries(rows.map((row) => [row.id, row[key]]));
+  const popular = byPopularity({ installs: count("installs"), views: count("views") });
   return rows
     .map((row, i) => ({ row, i }))
-    .sort((a, b) => b.row.installs - a.row.installs || b.row.views - a.row.views || a.i - b.i)
+    .sort((a, b) => popular(a.row.id, b.row.id) || a.i - b.i)
     .map((x) => x.row);
 }

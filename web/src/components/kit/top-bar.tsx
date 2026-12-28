@@ -2,12 +2,9 @@ import Link from "next/link";
 import { getCopy } from "@/components/brand-a/copy";
 import { LocaleSwitch } from "@/components/brand-a/locale-switch";
 import { Logo } from "@/components/brand-a/logo";
-import { DOCS_LOCALE_OF, skillsHrefFor } from "@/components/brand-a/site-header";
-import { SCREENS_PATH } from "@/components/screens/copy";
-import { docsHref } from "@/lib/docs/locales";
+import { siteLinks } from "@/components/site-links";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { SITE_LOCALE_META } from "@/lib/i18n/site-locales";
-import { screensPublished } from "@/lib/screens/source.server";
 import { CONNECT_PATH, type PageLocale } from "./paths";
 import { Icon } from "./icons";
 import "@/components/brand-a/chrome.css";
@@ -15,13 +12,13 @@ import "./kit.css";
 import "./top-bar.css";
 
 const COPY = {
-  en: { brands: "Brands", screens: "Screens", skills: "Skills", docs: "Docs", connect: "Connect an agent", find: "Find a brand", menu: "Menu" },
-  ko: { brands: "브랜드", screens: "화면", skills: "스킬", docs: "문서", connect: "에이전트 연결", find: "브랜드 찾기", menu: "메뉴" },
+  en: { brands: "Brands", screens: "Screens", skills: "Skills", docs: "Docs", blog: "Blog", connect: "Connect an agent", find: "Find a brand", menu: "Menu" },
+  ko: { brands: "브랜드", screens: "화면", skills: "스킬", docs: "문서", blog: "블로그", connect: "에이전트 연결", find: "브랜드 찾기", menu: "메뉴" },
 } as const;
 
 /**
  * The header of the pages of cards (brand and connect pages; the home page follows). The other pages keep SiteHeaderA
- * until each has its own approved mock-up. The blog and the GitHub link are in the footer of every page.
+ * until each has its own approved mock-up; both take their links from components/site-links.ts. GitHub is in the footer.
  */
 export function TopBar({ locale, section, hrefs }: {
   locale: PageLocale;
@@ -32,15 +29,9 @@ export function TopBar({ locale, section, hrefs }: {
 }) {
   const t = COPY[locale];
   const nav = getCopy(locale).nav;
-  const links = [
-    { href: catalogPathFor(locale), label: t.brands, on: section === "brands" },
-    ...(screensPublished() ? [{ href: SCREENS_PATH[locale], label: t.screens, on: false }] : []),
-    { href: skillsHrefFor(locale), label: t.skills, on: false },
-    { href: docsHref(DOCS_LOCALE_OF[locale]), label: t.docs, on: false },
-  ];
-  const list = links.map((l) => (
-    <Link key={l.href} href={l.href} prefetch={false} data-on={l.on || undefined}>{l.label}</Link>
-  ));
+  const list = siteLinks(locale).map(({ key, href, external }) =>
+    external ? <a key={key} href={href}>{t[key]}</a> : <Link key={key} href={href} prefetch={false} data-on={key === section || undefined}>{t[key]}</Link>,
+  );
   const connect = (
     <Link className="kit-pill kit-pill-primary kit-pill-small" href={CONNECT_PATH[locale]} prefetch={false} aria-current={section === "connect" ? "page" : undefined}>
       {t.connect}

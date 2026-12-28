@@ -19,6 +19,7 @@ import { BrandPage } from "@/components/brand-page/brand-page";
 import { BRAND_PAGE_COPY } from "@/components/brand-page/copy";
 import { TopBar } from "@/components/kit/top-bar";
 import { brandPage } from "@/lib/brand-page/page.server";
+import { getPopularity } from "@/lib/popularity.server";
 import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { KO_DETAIL_IDS, hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
@@ -96,7 +97,7 @@ export default async function KoreanDesignSystemPage({
   const loaded = load(id);
   if (!loaded) notFound();
   const { detail, name, summary } = loaded;
-  const page = brandPage(detail, name, "ko");
+  const page = brandPage(detail, name, "ko", await getPopularity());
   const pageUrl = `${SITE_URL}${koDetailPath(id)}`;
   const enName = REGISTRY_BY_ID[id]?.name;
 

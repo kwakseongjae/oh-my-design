@@ -13,6 +13,11 @@ export interface AgentMarkFile {
   file: string;
   width: number;
   height: number;
+  /**
+   * A lockup only: where the drawing is inside the file, and how tall its capitals are, as shares of the file's size and
+   * of the drawing's height (measured 2026-12-28). It lines a lockup up with text; the file itself is drawn whole.
+   */
+  drawing?: { x: number; y: number; width: number; height: number; capital: number };
 }
 
 export interface AgentMark extends AgentMarkFile {
@@ -60,7 +65,8 @@ export const AGENT_MARKS: Record<AgentId, AgentMark> = {
   "claude-code": {
     name: { en: "Claude Code", ko: "Claude Code" },
     kind: "lockup", file: "agents/claude-code.svg", width: 14552, height: 2000,
-    dark: { file: "agents/claude-code-dark.svg", width: 8192, height: 2000 },
+    drawing: { x: 0, y: 0, width: 1, height: 1, capital: 0.77 },
+    dark: { file: "agents/claude-code-dark.svg", width: 8192, height: 2000, drawing: { x: 0, y: 0.2172, width: 1, height: 0.5656, capital: 0.77 } },
     ...ANTHROPIC_KIT, source_path: "Anthropic media resources/Anthropic logos/Claude logos/2 Claude Code logo/SVG/Claude Code logo - {Slate,Ivory}.svg",
   },
   cursor: {
@@ -77,8 +83,8 @@ export const AGENT_MARKS: Record<AgentId, AgentMark> = {
   },
   codex: {
     name: { en: "Codex", ko: "Codex" },
-    kind: "lockup", file: "agents/codex.svg", width: 1638, height: 611,
-    dark: { file: "agents/codex-dark.svg", width: 1638, height: 611 },
+    kind: "lockup", file: "agents/codex.svg", width: 1638, height: 611, drawing: { x: 0.064, y: 0.1715, width: 0.812, height: 0.656, capital: 0.49 },
+    dark: { file: "agents/codex-dark.svg", width: 1638, height: 611, drawing: { x: 0.064, y: 0.1715, width: 0.812, height: 0.656, capital: 0.49 } },
     page_url: "https://openai.com/brand/",
     source_url: "https://assets.ctfassets.net/kftzwdyauwt9/2AG56hwUrWBCUH2PaLrLSq/0f4346b572a7f17cf59eef4b2322572c/Codex-logos.zip",
     source_path: "Codex-logos/SVGs/OAI_Codex_Lockup_{Black,White}.svg",
@@ -86,8 +92,8 @@ export const AGENT_MARKS: Record<AgentId, AgentMark> = {
   },
   chatgpt: {
     name: { en: "ChatGPT", ko: "ChatGPT" },
-    kind: "lockup", file: "agents/chatgpt.svg", width: 1994, height: 611,
-    dark: { file: "agents/chatgpt-dark.svg", width: 1994, height: 611 },
+    kind: "lockup", file: "agents/chatgpt.svg", width: 1994, height: 611, drawing: { x: 0.0525, y: 0.1715, width: 0.8455, height: 0.656, capital: 0.49 },
+    dark: { file: "agents/chatgpt-dark.svg", width: 1994, height: 611, drawing: { x: 0.0525, y: 0.1715, width: 0.8455, height: 0.656, capital: 0.49 } },
     page_url: "https://openai.com/brand/",
     source_url: "https://assets.ctfassets.net/kftzwdyauwt9/1exDDHrBLBTSASb0tFm1dC/ae14d5e40ce969486e52455205d447aa/ChatGPT-logos.zip",
     source_path: "ChatGPT-logos/SVGs/OAI_ChatGPT_Lockup_{Black,White}.svg",

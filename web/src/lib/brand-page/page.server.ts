@@ -2,7 +2,7 @@
  * Everything the brand page shows, for one reference and one language, built on the server from the canonical file.
  * The view (components/brand-page) only lays it out: a part that is null here has no section there.
  */
-import { REGISTRY_BY_ID } from "@/data/registry.generated";
+import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { domainLabel, ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
 import type { BrandCardData } from "@/components/kit/brand-card";
 import type { PageLocale } from "@/components/kit/paths";
@@ -12,6 +12,7 @@ import { guidelineOf, ICON_BY_ID, LOGO_BY_ID, refusedBy } from "@/lib/brand-logo
 import { brandCard } from "@/lib/brand-card.server";
 import { bestTextOn } from "@/lib/contrast";
 import { getDesignSystem, getRelatedReferences } from "@/lib/design-systems";
+import { NO_COUNTS, type Popularity } from "@/lib/popularity";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { heroPicture, shapeOf, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
@@ -22,7 +23,8 @@ import { screensOf } from "@/lib/screens/source.server";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { isSystemFace, type ColorModel, type ComponentSample, type FontFace, type Swatch, type TypeStep } from "./recorded";
 import { editionOf, recordedOf } from "./recorded.server";
-import { agentMessage, colourLine, colourRole, isRound, sourceLine, type ButtonWords } from "./words";
+import { colourLabel } from "./colour-words";
+import { agentMessage, colourLine, isRound, sourceLine, type ButtonWords } from "./words";
 
 const SITE = "https://oh-my-design.kr";
 type Data = Record<string, unknown>;
@@ -30,7 +32,8 @@ const map = (value: unknown): Data => (value && typeof value === "object" && !Ar
 
 /* ─────────── model ─────────── */
 
-export interface StripColor { name: string; label: string; labelLang?: "en"; hex: string; on: string; lead: boolean }
+/** `label`: the key in plain words, or null when it has none; the page then shows the value alone. */
+export interface StripColor { name: string; label: string | null; hex: string; on: string; lead: boolean }
 export type FactKind = "lead" | "height" | "radius" | "face" | "heading" | "colors" | "sizes" | "components" | "screens";
 export interface Fact { kind: FactKind; value: string; /** Where the button stands, when the file has two main ones. */ place?: string }
 export interface LogoCard { key: string; picture: LogoPicture; format: string; onDark: boolean }
@@ -198,7 +201,7 @@ const PLACE: Record<PageLocale, Record<Surface, string>> = {
   ko: { app: "제품 화면", careers: "채용 화면", blog: "블로그", marketing: "홍보 화면", corporate: "회사 소개", studio: "스튜디오", docs: "문서", business: "기업용 화면", consumer: "소비자 화면", game: "게임 화면" },
 };
 
-export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale): BrandPageModel {
+export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale, popularity: Popularity = NO_COUNTS): BrandPageModel {
   const { id, designMd } = detail;
   const entry = REGISTRY_BY_ID[id];
   const recorded = recordedOf(detail, locale);
@@ -244,7 +247,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     const edition = editionOf(f.family, name);
     return { ...f, name, ...(edition ? { edition } : {}) };
   });
-  const near = getRelatedReferences(id, 24, locale).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
+  const near = getRelatedReferences(id, REGISTRY.length, locale, popularity).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
   const archive = catalogPathFor(locale);
   const self = locale === "ko" ? `/ko/design-systems/${id}` : `/design-systems/${id}`;
 
@@ -259,10 +262,10 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     color: lead?.hex ?? null,
     line: structured ? colourLine(locale, { lead: lead?.hex, canvas, text: value("text") }) : null,
     strip: strip.map((s, i) => {
-      // Two keys can share one plain word ("canvas" and "background" are both 바탕): the second keeps its own name.
-      const word = (c: Swatch) => colourRole(locale, c.name, c.hex, canvas);
-      const role = strip.slice(0, i).some((c) => word(c).label === word(s).label) ? colourRole("en", s.name, s.hex) : word(s);
-      return { name: s.name, label: role.label, ...(locale === "ko" && role.label === s.name ? { labelLang: "en" as const } : {}), hex: s.hex.toLowerCase(), on: bestTextOn(s.hex), lead: s === lead };
+      const label = colourLabel(locale, s.name, s.hex, canvas);
+      // Two keys can come to the same words; only the first is named, so that no two colours share a name.
+      const taken = strip.slice(0, i).some((c) => colourLabel(locale, c.name, c.hex, canvas) === label);
+      return { name: s.name, label: taken ? null : label, hex: s.hex.toLowerCase(), on: bestTextOn(s.hex), lead: s === lead };
     }),
     // Rows of four: eight facts, or the four that say most; fewer than four stand side by side.
     facts: facts.length >= 8 ? facts.slice(0, 8) : facts.slice(0, 4),
