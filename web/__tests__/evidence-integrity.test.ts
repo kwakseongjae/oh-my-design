@@ -13,11 +13,27 @@ import { readReferenceSource } from "../scripts/lib/reference-source.mjs";
  * which projects its frontmatter from reference.json; a file that does not parse now fails the
  * test instead of silently dropping out of the counts it defends.
  */
-function catalogSource(refsDir: string, id: string): string | null {
-  const raw = readFileSync(join(refsDir, id, "DESIGN.md"), "utf8");
+function catalogSource(id: string): string | null {
+  const raw = readFileSync(join(REFS_DIR, id, "DESIGN.md"), "utf8");
   if (raw.includes("<!-- design-md:section ")) return null;
-  return readReferenceSource(join(refsDir, id)).markdown;
+  return readReferenceSource(join(REFS_DIR, id)).markdown;
 }
+
+const REFS_DIR = join(import.meta.dirname, "..", "references");
+const IDS = readdirSync(REFS_DIR).filter((id) => existsSync(join(REFS_DIR, id, "DESIGN.md")));
+
+/** Every reference the tests below judge, read and parsed once: parsing is nearly all of what they cost. */
+const CATALOG = IDS.flatMap((id) => {
+  const markdown = catalogSource(id);
+  if (markdown === null) return [];
+  const verification = join(REFS_DIR, id, ".verification.md");
+  return [{
+    id,
+    markdown,
+    frontmatter: parseReferenceFrontmatter(markdown, join(REFS_DIR, id, "DESIGN.md")) as any,
+    verificationMarkdown: existsSync(verification) ? readFileSync(verification, "utf8") : "",
+  }];
+});
 
 /**
  * Guards against making the catalog look verified without making it truer.
@@ -93,14 +109,8 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     // Forgery 4: a `captured` date in the future, or one that postdates the check
     // that blessed it, buys years of validity for an observation nobody made.
     const offenders: string[] = [];
-    const refsDir = join(import.meta.dirname, "..", "references");
-    for (const id of readdirSync(refsDir)) {
-      const design = join(refsDir, id, "DESIGN.md");
-      if (!existsSync(design)) continue;
-      const markdown = catalogSource(refsDir, id);
-      if (markdown === null) continue;
-      const front: any = parseReferenceFrontmatter(markdown, design);
-      const v2 = front?.verification_v2;
+    for (const { id, frontmatter } of CATALOG) {
+      const v2 = frontmatter?.verification_v2;
       if (!v2?.checked || !Array.isArray(v2.sources)) continue;
       for (const source of v2.sources) {
         if (typeof source?.captured !== "string") continue;
@@ -125,22 +135,10 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     // It went undetected once already: the first matcher used `\Z`, which JavaScript
     // reads as a literal Z, so any reference whose Motion section came last silently
     // passed and the finding read 37 instead of 288.
-    const refsDir = join(import.meta.dirname, "..", "references");
     const flagged: string[] = [];
-    for (const id of readdirSync(refsDir)) {
-      const design = join(refsDir, id, "DESIGN.md");
-      if (!existsSync(design)) continue;
-      const markdown = catalogSource(refsDir, id);
-      if (markdown === null) continue;
-      const front: any = parseReferenceFrontmatter(markdown, design);
-      const verification = join(refsDir, id, ".verification.md");
-      const result = evaluateReferenceQuality({
-        id,
-        markdown,
-        frontmatter: front,
-        verificationMarkdown: existsSync(verification) ? readFileSync(verification, "utf8") : "",
-        asOf: "2026-09-17",
-      });
+    for (const reference of CATALOG) {
+      const { id } = reference;
+      const result = evaluateReferenceQuality({ ...reference, asOf: "2026-09-17" });
       if (result.advisoryCodes?.includes("motion_value_unsourced")) flagged.push(id);
     }
     // 286 when the finding was made. Only 30 could be cleared mechanically.
@@ -251,27 +249,14 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     // `palette_contradicted` means the 2026-07 capture and the 2026-09 page BOTH report
     // a low figure. Agreement across two months is not something a redesign produces.
     // Calling both "uncertain" would waste the stronger evidence.
-    const refsDir = join(import.meta.dirname, "..", "references");
     const snapshot = JSON.parse(
       readFileSync(join(import.meta.dirname, "..", "..", "data", "colour-grounding.json"), "utf8"),
     );
     const contradicted: string[] = [];
     const low: string[] = [];
-    for (const id of readdirSync(refsDir)) {
-      const design = join(refsDir, id, "DESIGN.md");
-      if (!existsSync(design)) continue;
-      const markdown = catalogSource(refsDir, id);
-      if (markdown === null) continue;
-      const front: any = parseReferenceFrontmatter(markdown, design);
-      const verification = join(refsDir, id, ".verification.md");
-      const result = evaluateReferenceQuality({
-        id,
-        markdown,
-        frontmatter: front,
-        verificationMarkdown: existsSync(verification) ? readFileSync(verification, "utf8") : "",
-        asOf: "2026-09-17",
-        colourGrounding: snapshot.references[id],
-      });
+    for (const reference of CATALOG) {
+      const { id } = reference;
+      const result = evaluateReferenceQuality({ ...reference, asOf: "2026-09-17", colourGrounding: snapshot.references[id] });
       if (result.advisoryCodes.includes("palette_contradicted")) contradicted.push(id);
       else if (result.advisoryCodes.includes("palette_grounding_low")) low.push(id);
     }
@@ -296,60 +281,16 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     // Forgeries 1-3 all exist to avoid this number. Asserting it means the cliff is a
     // known, dated fact in the test suite rather than a Saturday-morning surprise —
     // and a change that "fixes" it has to explain itself here first.
-    const refsDir = join(import.meta.dirname, "..", "references");
-    const frontOf = (id: string) => {
-      const design = join(refsDir, id, "DESIGN.md");
-      if (!existsSync(design)) return null;
-      const markdown = catalogSource(refsDir, id);
-      return markdown === null ? null : parseReferenceFrontmatter(markdown, design) as any;
-    };
     /** The newest `captured` date across a reference's verification_v2 sources. */
     const latestCapture = (id: string) => {
-      const sources = frontOf(id)?.verification_v2?.sources ?? [];
+      const sources = CATALOG.find((reference) => reference.id === id)?.frontmatter?.verification_v2?.sources ?? [];
       const dates = (Array.isArray(sources) ? sources : [])
         .map((s: any) => s?.captured).filter((d: any) => typeof d === "string").sort();
       return dates[dates.length - 1] ?? "";
     };
-    const ids = (asOf: string) => {
-      const out: string[] = [];
-      for (const id of readdirSync(refsDir)) {
-        const design = join(refsDir, id, "DESIGN.md");
-        if (!existsSync(design)) continue;
-        const markdown = catalogSource(refsDir, id);
-        if (markdown === null) continue;
-        const front: any = parseReferenceFrontmatter(markdown, design);
-        const verification = join(refsDir, id, ".verification.md");
-        const result = evaluateReferenceQuality({
-          id, markdown, frontmatter: front,
-          verificationMarkdown: existsSync(verification) ? readFileSync(verification, "utf8") : "",
-          asOf,
-          expireByDate: true,
-        });
-        if (result.status === "verified_v2") out.push(id);
-      }
-      return out;
-    };
-    const count = (asOf: string) => {
-      let verified = 0;
-      for (const id of readdirSync(refsDir)) {
-        const design = join(refsDir, id, "DESIGN.md");
-        if (!existsSync(design)) continue;
-        const markdown = catalogSource(refsDir, id);
-        if (markdown === null) continue;
-        const front: any = parseReferenceFrontmatter(markdown, design);
-        const verification = join(refsDir, id, ".verification.md");
-        const result = evaluateReferenceQuality({
-          id,
-          markdown,
-          frontmatter: front,
-          verificationMarkdown: existsSync(verification) ? readFileSync(verification, "utf8") : "",
-          asOf,
-          expireByDate: true,
-        });
-        if (result.status === "verified_v2") verified += 1;
-      }
-      return verified;
-    };
+    const verifiedOn = (asOf: string) => CATALOG
+      .filter((reference) => evaluateReferenceQuality({ ...reference, asOf, expireByDate: true }).status === "verified_v2")
+      .map(({ id }) => id);
 
     // Measured 2026-09-17, after the owner raised product-surface to 180d and
     // official-doc to 365d. The cliff did not go away — it moved, and it is still a
@@ -367,11 +308,8 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     // this ledger does not look. Counting the adopted references explicitly
     // keeps the July batch fully accounted for and makes adoption visible here
     // instead of letting it quietly erode the number this assertion defends.
-    const adopted = readdirSync(refsDir).filter((id) => {
-      const design = join(refsDir, id, "DESIGN.md");
-      return existsSync(design) && readFileSync(design, "utf8").includes("<!-- design-md:section ");
-    });
-    expect(count("2027-01-07") + adopted.length).toBeGreaterThanOrEqual(140);
+    const adopted = IDS.length - CATALOG.length;
+    expect(verifiedOn("2027-01-07").length + adopted).toBeGreaterThanOrEqual(140);
 
     // Changed shape on 2026-09-22, and the comment above asked whoever did it to say why.
     //
@@ -387,7 +325,7 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     // date on evidence older than the capture track. Checked 2026-09-22 — all twelve
     // survivors carried sources captured 2026-09-21 or later, and none of the July batch
     // stood. This bound does not need raising when a wave lands.
-    const survivors = ids("2027-01-10");
+    const survivors = verifiedOn("2027-01-10");
     const CAPTURE_TRACK_BEGAN = "2026-08-01";
     const stale = survivors.filter((id) => latestCapture(id) < CAPTURE_TRACK_BEGAN);
     expect(stale).toEqual([]);

@@ -499,8 +499,7 @@ export function projectLegacyFrontmatter(v3, sidecar = {}) {
 }
 
 /** Legacy-shaped markdown (frontmatter the pipeline parses + the v3 body) for a v3 file. */
-export function projectLegacyMarkdown(v3Text, sidecar) {
-  const parsed = parseV3(v3Text);
+export function projectLegacyMarkdown(v3Text, sidecar, parsed = parseV3(v3Text)) {
   if (!parsed) throw new Error("not a DESIGN.md v3 file");
   const fm = projectLegacyFrontmatter(parsed.frontmatter, sidecar);
   return `---\n${yaml.dump(fm, { lineWidth: -1, noRefs: true })}---\n\n${parsed.body.replace(/^\n+/, "")}`;

@@ -1,46 +1,39 @@
 #!/usr/bin/env bash
-# Catalog-integrity gate. Runs the vitest suite when any of the data-plane
-# paths change. Otherwise skips silently so unrelated commits stay fast.
+# Every worktree of the main checkout runs this one file (core.hooksPath), also on branches that do not have
+# everything it calls yet.
 #
-# Bypass (emergencies only): `git commit --no-verify`.
+# Bypass (emergencies only): git commit --no-verify
 
 set -euo pipefail
 
-# --- Release-hygiene gate: block experiment byproducts (v1/v2 .bak, _source,
-# contact sheets, logs, scratch dirs) from entering a commit. See
-# scripts/check-release-hygiene.sh and the omd-release-hygiene skill. ---
+# --- Release hygiene: no experiment byproducts (v1/v2 .bak, _source, contact sheets, logs, scratch dirs).
+# See scripts/check-release-hygiene.sh and the omd-release-hygiene skill. ---
 if [ -x scripts/check-release-hygiene.sh ]; then
   bash scripts/check-release-hygiene.sh staged
 fi
 
-# --- Count-drift gate: README / llms.txt / SEO layout metadata carry literal
-# reference / skill / sub-agent counts that can't import the TS constants. Fast
-# (reads ~9 files); fails the commit if any drifted from the authoritative
-# source. Fix: node web/scripts/sync-catalog.mjs ---
+# --- Session documents stay small enough to be read whole at session start. ---
+if [ -f scripts/check-session-docs.mjs ]; then node scripts/check-session-docs.mjs; fi
+
+# --- Count drift: README, llms.txt and the SEO metadata carry counts as text and cannot import the constants.
+# Fix: node web/scripts/sync-catalog.mjs ---
 echo "[husky] count-drift gate…"
 node scripts/check-counts.mjs
 
-# --- Reader-blindness gate: an adopted reference keeps no frontmatter, so a
-# reader that opens its DESIGN.md raw succeeds and returns nothing. Has shipped
-# twice (drift sweep, MCP bundle). Fast (reads ~250 files); fails the commit on
-# a new pipeline reader that has not chosen a side.
-# Fix: read via readReferenceSource, or list the path with a reason.
+# --- Reader blindness: an adopted reference keeps no frontmatter, so a reader that opens its DESIGN.md raw
+# succeeds and returns nothing. It has shipped twice (drift sweep, MCP bundle).
+# Fix: read via readReferenceSource, or list the path with a reason. ---
 echo "[husky] reader-blindness gate…"
 node scripts/check-reader-blindness.mjs
 
-changed=$(git diff --cached --name-only)
-
-if echo "$changed" | grep -qE '^(web/references/|data/reference-(fingerprints|quality)\.json|scripts/build-reference-quality-data\.mjs|web/scripts/lib/reference-quality\.mjs)'; then
-  echo "[husky] reference-query data gate…"
+# --- Catalog: the generated data, the evidence ledger and the integrity tests, when the plan CI uses says this
+# commit can move them. The planner is the one beside this file, not the worktree's, which may be older. ---
+needed=$(node "$(dirname "$0")/../scripts/ci/plan.mjs" --staged)
+if grep -qx catalog <<<"$needed"; then
+  echo "[husky] catalog gate…"
   npm run query:references:data:check
-fi
-
-if echo "$changed" | grep -qE '^(web/references/|references/|data/reference-fingerprints\.json|\.claude/data/reference-fingerprints\.json|\.codex/data/reference-fingerprints\.json|web/src/data/(registry|reference-quality)\.generated\.(ts|json)|web/scripts/(build-registry|build-reference-quality|build-reference-ast)\.(mjs|ts)|web/scripts/lib/reference-quality\.mjs|web/scripts/migrate-frontmatters\.mjs|web/__tests__/(catalog-integrity|reference-quality|reference-ast-fleet|evidence-integrity)\.test\.ts|web/src/lib/references/|spec/(reference-v2|regional-sources)\.(md|yaml)|design-md/)'; then
-  echo "[husky] catalog-integrity gate: running vitest…"
   npm run check:catalog
-  echo "[husky] evidence-ledger gate…"
-  (cd web && npm run evidence:ledger:check)
   (cd web && npm test -- --run __tests__/catalog-integrity.test.ts __tests__/reference-quality.test.ts __tests__/evidence-integrity.test.ts)
 else
-  echo "[husky] catalog-integrity gate: no data-plane changes, skipping."
+  echo "[husky] catalog gate: nothing in this commit can move it, skipping."
 fi

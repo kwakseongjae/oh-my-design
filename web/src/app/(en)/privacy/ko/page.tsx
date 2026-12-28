@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ManageConsentButton } from "@/components/manage-consent-button";
 
-const UPDATED = "2026년 11월 2일";
+const UPDATED = "2026년 12월 28일";
 
 export const metadata: Metadata = {
   title: "개인정보 처리방침 — oh-my-design",
@@ -155,6 +155,8 @@ export default function PrivacyKoPage() {
             커넥터는 도구별·레퍼런스별 호출 수와 MCP가 아닌 GET 요청의 일별 합계만 기록합니다.
             이 집계에는 검색 문구, IP 주소, 계정, 원본 User-Agent 등 개인에 관한 정보가 없습니다.
             요청 횟수 제한에는 60초 후 만료되는 키 기반 해시를 사용합니다. 검색은 전부 자체 서버에서 처리하며, 검색 문구를 다른 서비스로 보내거나 저장하지 않습니다.</p>
+          <p>커넥터 없이 주소로 찾을 때(oh-my-design.kr/find.md)는 검색 문구가 주소에 들어가므로
+            호스팅 업체(Vercel)의 접속 기록에 남을 수 있습니다. 저희는 이 문구를 따로 저장하거나 집계하지 않습니다.</p>
         </Section>
 
         <Section n={13} title="처리방침의 변경">

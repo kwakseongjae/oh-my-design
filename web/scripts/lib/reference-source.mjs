@@ -87,13 +87,14 @@ export function readReferenceSource(referenceDir) {
   // project it from the v3 frontmatter and reference.json through the exact inverse of the
   // conversion mapping (web/scripts/lib/design-md-v3.mjs). The body is the v3 body: readers that
   // look at sections find them by name.
-  if (isV3Markdown(onDisk)) {
+  const v3 = parseV3(onDisk);
+  if (v3) {
     const sidecar = readReferenceSidecar(referenceDir);
     if (!sidecar) {
       throw new Error(`${designPath}: DESIGN.md v3 without ${join(referenceDir, "reference.json")}. `
         + "A catalog reference keeps its identity and evidence in the sidecar.");
     }
-    return { markdown: projectLegacyMarkdown(onDisk, sidecar), format: "v3", reconstructed: false, projected: true };
+    return { markdown: projectLegacyMarkdown(onDisk, sidecar, v3), format: "v3", reconstructed: false, projected: true };
   }
   if (!isCoreV2Markdown(onDisk)) {
     return { markdown: onDisk, format: "legacy", reconstructed: false, projected: false };
