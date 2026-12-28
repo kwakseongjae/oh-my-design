@@ -12,6 +12,9 @@ if [ -x scripts/check-release-hygiene.sh ]; then
   bash scripts/check-release-hygiene.sh staged
 fi
 
+# --- Session documents stay small enough to be read whole at session start. ---
+if [ -f scripts/check-session-docs.mjs ]; then node scripts/check-session-docs.mjs; fi
+
 # --- Count drift: README, llms.txt and the SEO metadata carry counts as text and cannot import the constants.
 # Fix: node web/scripts/sync-catalog.mjs ---
 echo "[husky] count-drift gate…"
