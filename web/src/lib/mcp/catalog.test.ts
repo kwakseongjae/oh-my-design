@@ -42,6 +42,8 @@ it("leaves the source of each value out of component answers unless asked, and n
     expect(lean, id).toEqual(strip(full));
     const marks = (data: unknown) => JSON.stringify(data).match(/"status":"unsourced"|"trust":"unverified"|substitute — not the brand face/g)?.length ?? 0;
     expect(marks(lean), id).toBe(marks(full));
+    // The note says a source, a method and a date are recorded for what it left out.
+    for (const value of [...full.components.flatMap((c) => [...c.rest, ...Object.values(c.states).flat()]), ...Object.values(getTokens({ id, groups: [...TOKEN_GROUPS] }).groups).flat()]) if (value.evidence.status !== "unsourced") expect([value.path, !!value.evidence.source, !!value.evidence.method, !!value.evidence.captured], id).toEqual([value.path, true, true, true]);
     expect(!!note, id).toBe(JSON.stringify(lean) !== JSON.stringify(full));
     if (note) { expect(note).toContain("evidence: true"); left += JSON.stringify(lean).length; whole += JSON.stringify(full).length; }
   }
