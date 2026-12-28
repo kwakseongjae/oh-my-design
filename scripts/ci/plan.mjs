@@ -37,6 +37,7 @@ export const RULES = [
   ['docs/{CLI_V2_AUTOPILOT_CONTRACT,OMD_2_0_LUNA_MAX_RELEASE_PLAN}.md', 'bench'],
   ['docs/design-excellence/**', 'core', 'package'],
   ['docs/drafts/**', 'core', 'web'],
+  ['docs/agent-doors/E2E.md', 'web'], // agents.test.ts: an agent marked as tested has its record
   ['docs/design-md-weight/{migrated,golden-samples}/**', 'core', 'web'],
   ['docs/research/{2026-10-14-referral,2026-10-20-r11}/**', 'core', 'web'],
   ['CHANGELOG.md', 'package', 'web', 'site'],

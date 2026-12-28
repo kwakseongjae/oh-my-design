@@ -24,6 +24,8 @@ describe('what a change needs', () => {
     ['benchmark tests only', ['test/unit/bench/ui-resolve-bench.test.mjs'], 'bench'],
     ['the changelog, a page of the site', ['CHANGELOG.md'], 'package web site'],
     ['docs/guide, part of llms-full.txt', ['docs/guide/skills.md'], 'site'],
+    ['the record of the agents that were run, which a site test looks for', ['docs/agent-doors/E2E.md'], 'web'],
+    ['its neighbours, which nothing reads', ['docs/agent-doors/main-buttons.md'], ''],
     ['a root lockfile', ['package-lock.json'], CHECKS.join(' ')],
     ['a web lockfile', ['web/package-lock.json'], CHECKS.join(' ')],
     ['a workflow', ['.github/workflows/quality.yml'], CHECKS.join(' ')],

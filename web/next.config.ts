@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
   // from. global-not-found.tsx is the documented answer for that case.
   experimental: {
     globalNotFound: true,
+    // When to upgrade is the owner's decision: no reminders, and no block in AGENTS.md telling agents to follow them.
+    agentUpgrade: false,
   },
   // Hide the dev-only on-screen route indicator (the floating "N" badge in
   // bottom-left). Errors still surface normally; this only removes the
