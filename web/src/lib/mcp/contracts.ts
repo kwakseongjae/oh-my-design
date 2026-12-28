@@ -69,7 +69,7 @@ export const inputs = {
   get_reference: z.object({ id }).strict(),
   get_design_md: z.object({ id, sections: z.array(z.enum(SECTIONS)).min(1).max(SECTIONS.length).optional() }).strict(),
   get_tokens: z.object({ id, groups: z.array(z.enum(TOKEN_GROUPS)).min(1).max(TOKEN_GROUPS.length).optional() }).strict(),
-  get_component_states: z.object({ id, component: z.string().min(1).max(160).optional(), evidence: z.boolean().optional() }).strict(),
+  get_component_states: z.object({ id, component: z.string().min(1).max(160).optional(), evidence: z.boolean().optional().describe("Add each value's source, method and date.") }).strict(),
   compare_references: z.object({ ids: z.array(id).min(2).max(4).refine((ids) => new Set(ids).size === ids.length, "Use distinct reference ids."), aspects: z.array(z.enum(ASPECTS)).min(1).max(ASPECTS.length).optional() }).strict(),
   get_logo: z.object({ id }).strict(),
   list_screen_types: z.object({}).strict(),
@@ -88,7 +88,7 @@ export const inputs = {
     key: z.string().min(1).max(64).describe("From search_screens."),
     include: z.array(z.enum(CONTEXT_GROUPS)).min(1).max(CONTEXT_GROUPS.length).optional(),
     image: z.enum(DEVICES).optional().describe("Also return the picture."),
-    evidence: z.boolean().optional(),
+    evidence: z.boolean().optional().describe("Add each value's source, method and date."),
   }).strict(),
 };
 export type ToolName = keyof typeof inputs;

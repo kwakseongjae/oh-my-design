@@ -6,7 +6,7 @@
  */
 import type { Json } from "./contracts";
 
-export const EVIDENCE_LEFT_OUT = "A value here has a recorded source, method and date unless it says unsourced. Call again with evidence: true to get them.";
+export const EVIDENCE_LEFT_OUT = "A value here has a recorded source, method and date, and the page it was measured on, unless it says unsourced. Call again with evidence: true to get them.";
 const EVIDENCE = new Set(["evidence", "type_evidence"]);
 const isMap = (value: unknown): value is Record<string, Json> => !!value && typeof value === "object" && !Array.isArray(value);
 
