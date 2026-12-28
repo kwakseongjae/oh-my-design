@@ -46,6 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       # Under a second each and nothing to install, so they do not need a plan.
+      - run: node scripts/ci/check-plan.mjs
       - run: node scripts/check-counts.mjs
       - run: node scripts/build-web-core-verifier.cjs --check
       - run: node scripts/build-ui-benchmark-public-data.mjs --check

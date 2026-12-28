@@ -1,14 +1,12 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { CHECKS, RULES, checksFor, plan } from '../../../scripts/ci/plan.mjs';
+import { CHECKS, plan } from '../../../scripts/ci/plan.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../../..');
 const PLAN = join(ROOT, 'scripts/ci/plan.mjs');
-const read = (path) => readFileSync(join(ROOT, path), 'utf8');
-const TRACKED = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0').filter(Boolean);
 
 describe('what a change needs', () => {
   it.each([
@@ -39,69 +37,10 @@ describe('what a change needs', () => {
     expect(plan(paths).join(' ')).toBe(expected);
   });
 
-  it('names only checks that exist, and no rule is dead', () => {
-    for (const [pattern, ...checks] of RULES) expect(CHECKS, pattern).toEqual(expect.arrayContaining(checks));
-    // Each rule has its own array, so counting the arrays that decide counts the rules in use, and the fallback.
-    expect(new Set(TRACKED.map(checksFor)).size).toBe(RULES.length + 1);
-  });
-});
-
-describe('the rules stay true', () => {
-  /** Paths that code names, comments removed, join('docs', 'x') read as docs/x. */
-  const named = (source) => [...source
-    .replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '')
-    .replace(/['"]\s*,\s*['"]/g, '/')
-    .matchAll(/(?<![\w@-])(?:docs|spec|research|artifacts|packages|data|test-v2|JOURNAL|CLAUDE)[\w./@-]*/g)].map(([path]) => path);
-
-  /** Named but not read. */
-  const NOT_READ = [
-    'src/core/agent-detect.ts names CLAUDE.md', // looks for one in the user's project
-    'test/unit/bench/ui-resolve-bench.test.mjs names CLAUDE.md', // writes one in a temporary folder
-    'web/src/data/go-links.ts names docs/HANGUL_VIRAL_2026-11-05.md', // where a link was decided
-    'web/src/data/go-links.ts names docs/THREADS_PLAN_2026-11.md',
-  ];
-
-  const readers = TRACKED.filter((path) => /\.(ts|tsx|mjs|cjs)$/.test(path) && !path.includes('.generated.')
-    && path !== 'test/unit/scripts/plan.test.mjs'
-    && (/^(test\/unit|web\/__tests__|web\/src|web\/scripts\/(lib|build-|generate)|src|bin)/.test(path) || path === 'scripts/gen-llms-full.cjs'));
-
-  it('nothing that a check or the build names by path is called unread', () => {
-    const tracked = new Set(TRACKED);
-    const wrong = readers.flatMap((reader) => named(read(reader))
-      .filter((path) => tracked.has(path) && checksFor(path).length === 0)
-      .map((path) => `${reader} names ${path}`)).filter((line) => !NOT_READ.includes(line));
-    expect(wrong).toEqual([]);
-  });
-
-  it('every file npm ships runs the packaged tests', () => {
-    const files = JSON.parse(read('package.json')).files.map((entry) => entry.split('*')[0]);
-    const shipped = TRACKED.filter((path) => files.some((entry) => path === entry || path.startsWith(entry.endsWith('/') ? entry : `${entry}/`)));
-    expect(shipped.length).toBeGreaterThan(1000);
-    expect(shipped.filter((path) => !checksFor(path).includes('package'))).toEqual([]);
-  });
-
-  it('everything the site build reads outside web/ rebuilds the site', () => {
-    const sources = [...read('scripts/gen-llms-full.cjs').matchAll(/safeRead\('([^']+)'\)/g)].map(([, path]) => path);
-    expect(sources.length).toBeGreaterThan(5);
-    for (const path of [...sources, 'CHANGELOG.md', 'package.json', 'agents/omd-new.md', 'data/surface-drift-2027-01-01.json']) {
-      expect(checksFor(path), path).toContain('site');
-    }
-  });
-
-  it('quality.yml runs every check, under the two names it has always reported', () => {
-    const workflow = read('.github/workflows/quality.yml');
-    const asked = [...workflow.matchAll(/if: fromJSON\(needs\.plan\.outputs\.checks\)\.(\w+)/g)].map(([, check]) => check);
-    expect(asked.sort()).toEqual(CHECKS.filter((check) => !['catalog', 'site'].includes(check)).sort());
-    expect(workflow).toContain('{ name: CLI, ');
-    expect(workflow).toContain('{ name: Web and reference integrity, ');
-    // catalog is the first step of the web job, so whatever moves one has to run the other
-    for (const [pattern, ...checks] of RULES) if (checks.includes('catalog')) expect(checks, pattern).toContain('web');
-  });
-
-  it('Vercel asks the planner', () => {
-    const { ignoreCommand } = JSON.parse(read('web/vercel.json'));
-    expect(ignoreCommand).toBe('node ../scripts/ci/plan.mjs --vercel');
-    expect(existsSync(join(ROOT, 'web', '../scripts/ci/plan.mjs'))).toBe(true);
+  it('and the rules are still true (check-plan.mjs, a guard on every pull request)', () => {
+    const result = spawnSync(process.execPath, [join(ROOT, 'scripts/ci/check-plan.mjs')], { encoding: 'utf8' });
+    expect(result.stderr).toBe('');
+    expect(result.status).toBe(0);
   });
 });
 
@@ -168,6 +107,16 @@ describe('reading the change', () => {
     commit('web/src/page.tsx');
     commit('docs/c.md'); // the last commit alone would say skip
     expect(vercel({ VERCEL_GIT_PREVIOUS_SHA: deployed })).toBe(1);
+  });
+
+  it('answers the same when it is reached through a symlink, as the shared hook does', () => {
+    const before = start();
+    commit('web/src/page.tsx');
+    symlinkSync(ROOT, join(root, 'link'));
+    const result = spawnSync(process.execPath, [join(root, 'link/scripts/ci/plan.mjs'), '--vercel'], {
+      cwd: root, env: { PATH: process.env.PATH, VERCEL_ENV: 'preview', VERCEL_GIT_PREVIOUS_SHA: before },
+    });
+    expect(result.status).toBe(1);
   });
 
   it('a file moved out of the site counts where it was; names with spaces and Hangul are read as they are', () => {

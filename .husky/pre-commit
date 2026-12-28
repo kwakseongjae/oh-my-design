@@ -24,9 +24,8 @@ echo "[husky] reader-blindness gate…"
 node scripts/check-reader-blindness.mjs
 
 # --- Catalog: the generated data, the evidence ledger and the integrity tests, when the plan CI uses says this
-# commit can move them. ---
-needed=catalog
-if [ -f scripts/ci/plan.mjs ]; then needed=$(node scripts/ci/plan.mjs --staged); fi
+# commit can move them. The planner is the one beside this file, not the worktree's, which may be older. ---
+needed=$(node "$(dirname "$0")/../scripts/ci/plan.mjs" --staged)
 if grep -qx catalog <<<"$needed"; then
   echo "[husky] catalog gate…"
   npm run query:references:data:check

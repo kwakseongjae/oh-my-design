@@ -12,7 +12,7 @@
  * and any error all mean everything runs. No dependencies, because it runs before any install.
  */
 import { execFileSync } from 'node:child_process';
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 /** core, package, bench: the root vitest projects. catalog: generated data against the references (pre-commit; in
@@ -24,7 +24,7 @@ export const CHECKS = ['core', 'package', 'bench', 'catalog', 'web', 'types', 'c
  * The first pattern that matches a path decides. `*` stays inside one folder, `**` does not.
  *
  * These come from tracing what each check opens (docs/pipeline/RESULTS.md, "How the rules were found"), not from
- * what a folder is called. A rule with no check says that nothing reads the file. Left out on purpose, because they
+ * what a folder is called; check-plan.mjs, a guard on every pull request, keeps them true. A rule with no check says that nothing reads the file. Left out on purpose, because they
  * can change everything: package.json, package-lock.json, .github/workflows, .github/actions, .husky.
  *
  * Two reads are left to another check: the site build type-checks the tests (types does that), and the catalog data
@@ -105,10 +105,13 @@ const matcher = (pattern) => new RegExp(`^${pattern
   .replace(/[.+()[\]|^$]/g, '\\$&')
   .replace(/\{([^}]*)\}/g, (_, names) => `(?:${names.replaceAll(',', '|')})`)
   .replace(/\*\*|\*/g, (stars) => (stars === '**' ? '.*' : '[^/]*'))}$`);
-const COMPILED = RULES.map(([pattern, ...checks]) => [matcher(pattern), checks]);
+const COMPILED = RULES.map((rule) => [matcher(rule[0]), rule]);
+
+/** The rule that decides a path, if one names it. */
+export const ruleFor = (path) => COMPILED.find(([pattern]) => pattern.test(path))?.[1];
 
 /** The checks one path needs. A path no rule names needs all of them. */
-export const checksFor = (path) => COMPILED.find(([pattern]) => pattern.test(path))?.[1] ?? CHECKS;
+export const checksFor = (path) => ruleFor(path)?.slice(1) ?? CHECKS;
 
 /** The checks a list of changed paths needs, in CHECKS order. No paths is not "no work": it means the diff failed. */
 export function plan(paths) {
@@ -158,4 +161,5 @@ function main([mode, head]) {
   return 0;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));
+// realpath: the hook is reached through a symlink, and not recognising ourselves would mean exit 0, "nothing to do".
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));
