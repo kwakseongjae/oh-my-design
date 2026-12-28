@@ -8,7 +8,7 @@ Local numbers: 18-core Mac shared with other sessions, two clones side by side, 
 
 | What | Before | After | Change | How measured | Floor |
 |---|---|---|---|---|---|
-| Preview builds on Vercel | 101 | 52 | -49 % | the 113 deployments since 11-22 (12 production) replayed through the planner; a build is 114 s median (36 builds), so about 93 minutes | 15 builds had site changes; 33 were the first push of a branch and 4 lay beyond Vercel's ten-commit clone, where there is nothing to compare with. 3 of the 33 could have been skipped |
+| Preview builds on Vercel | 101 | 52 | -49 % | the 113 deployments since 11-22 (12 production) replayed through the planner; a build is 114 s median (36 builds), so about 93 minutes. Builds, not deployments: Vercel still counts a cancelled one towards the daily quota and a build slot | 15 builds had site changes; 33 were the first push of a branch and 4 lay beyond Vercel's ten-commit clone, where there is nothing to compare with. 3 of the 33 could have been skipped |
 | Merged pull requests that need the benchmark tests | 60 of 60 | 22 of 60 | -63 % | last 60 merged pull requests replayed | a change to skills, agents or the CLI is an input of these tests |
 | Merged pull requests that need no check beyond the guards | 0 of 60 | 9 of 60 | | same replay | |
 | Decision itself (`plan.mjs`) | none | 0.03 s | | shallow clone, four cases | starting node |
@@ -50,6 +50,8 @@ A cache made by a pull request is visible to that pull request only. The first r
 - One font test moved from the root suite to the web suite.
 - `spec/reference-v2.md` and `spec/regional-sources.yaml` no longer start the catalog gate of the hook. No check opens them.
 
+Every job was also run in the state GitHub gives it: a depth-1 clone with only that job's dependencies, the types before anything is generated, the package tests with an empty npm cache.
+
 No assertion was removed or loosened. The generated-data gate was tried against four stale files (registry, quality, ledger, version) and failed on each. The verdict jobs were tried against eleven combinations of results, including a cancelled plan and a job skipped without being told to.
 
 ## The daily schedule
@@ -58,11 +60,11 @@ Date expiry has been off since 2026-11-13. With the clock moved 0, 30, 200 and 8
 
 ## How the rules were found
 
-Every check, the data generation and a complete `next build` (1,853 pages) ran with a hook that logged each repository file Node opened. All 32,559 reads were then compared with the rules. Two kinds are left to another check on purpose, both noted in `plan.mjs`: the site build type-checks the test files, and the catalog data counts public skills.
+Every check, the data generation and a complete `next build` (1,853 pages) ran with a hook that logged each repository file Node opened. All 33,108 reads were then compared with the rules, the root suite again on the final tests. Two kinds are left to another check on purpose, both noted in `plan.mjs`: the site build type-checks the test files, and the catalog data counts public skills.
 
 Outside `web/` the site build reads: `package.json`, `README.md`, `CHANGELOG.md`, `docs/guide/*.md`, `skills/*/SKILL.md`, `agents/`, `spec/design-md-core-v2.md`, three files in `data/` and `scripts/gen-llms-full.cjs`.
 
-The hook sees Node's file calls, not reads made by native code or by programs that are not Node. `test/unit/scripts/plan.test.mjs` covers part of that gap: it fails when code names a file the rules call unread, when a shipped file does not run the packaged tests, and when a rule matches nothing.
+The hook sees Node's file calls, not reads made by native code or by programs that are not Node. `scripts/ci/check-plan.mjs`, a guard on every pull request, covers part of that gap: it fails when code names a file the rules call unread, when a shipped file does not run the packaged tests, and when a rule matches nothing.
 
 ## Not deleted, with evidence
 
