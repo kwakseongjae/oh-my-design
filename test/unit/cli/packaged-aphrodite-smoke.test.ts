@@ -1,11 +1,10 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { afterEach, describe, expect, inject, it } from 'vitest';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { runSerializedPackageBuildAndPack } from './package-build-lock';
 
-const repoRoot = resolve(import.meta.dirname, '../../..');
+const { packedPaths, cli } = inject('packagedCli');
 let root: string | null = null;
 
 function run(command: string, args: string[], cwd: string) {
@@ -32,14 +31,8 @@ afterEach(() => {
 describe('published Aphrodite dependency closure', () => {
   it('installs into a clean consumer and runs its font, fx, and real render paths', () => {
     root = mkdtempSync(join(tmpdir(), 'omd-packaged-aphrodite-'));
-    const packDir = join(root, 'pack');
-    const consumerDir = join(root, 'consumer');
-    mkdirSync(packDir, { recursive: true });
-    mkdirSync(consumerDir, { recursive: true });
-    writeFileSync(join(consumerDir, 'package.json'), `${JSON.stringify({ name: 'aphrodite-consumer', private: true })}\n`);
-
-    const manifest = JSON.parse(runSerializedPackageBuildAndPack(repoRoot, packDir));
-    const packagedPaths = new Set(manifest[0].files.map((file: { path: string }) => file.path));
+    const consumerDir = root;
+    const packagedPaths = new Set(packedPaths);
     for (const path of [
       'skills/omd-aphrodite/SKILL.md',
       'test-v2/tools/font-inline.mjs',
@@ -49,10 +42,6 @@ describe('published Aphrodite dependency closure', () => {
       'docs/design-excellence/fx-library/scroll-gsap/lib/LICENSES.md',
     ]) expect(packagedPaths.has(path), `tarball contains ${path}`).toBe(true);
 
-    const tarball = join(packDir, manifest[0].filename);
-    run('npm', ['install', '--offline', '--ignore-scripts', '--no-package-lock', '--no-audit', '--no-fund', tarball], consumerDir);
-    const packageRoot = join(consumerDir, 'node_modules/oh-my-design-cli');
-    const cli = join(packageRoot, 'dist/bin/oh-my-design.js');
     run(process.execPath, [cli, 'install-skills', '--dir', consumerDir, '--agent', 'codex', '--skills', 'omd-aphrodite', '--skills-only'], consumerDir);
 
     const skillRoot = join(consumerDir, '.agents/skills/omd-aphrodite');

@@ -1,0 +1,20 @@
+name: Web dependencies
+description: >-
+  Node 22 and web/node_modules. An npm ci in web/ takes 40 to 60 s, almost all of it unpacking, so the installed
+  folder is cached by lockfile, exact Node version and platform. Install scripts have already run in what is cached.
+runs:
+  using: composite
+  steps:
+    - id: node
+      uses: actions/setup-node@v5
+      with:
+        node-version: 22
+    - id: cache
+      uses: actions/cache@v6
+      with:
+        path: web/node_modules
+        key: web-node-modules-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('web/package-lock.json') }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      run: npm ci
+      working-directory: web
+      shell: bash
