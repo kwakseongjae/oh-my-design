@@ -47,3 +47,4 @@ AI slop の判定基準と比較: https://oh-my-design.kr/docs/ja/anti-slop
 OmD リファレンス + shadcn スキルのレシピ: https://oh-my-design.kr/docs/ja/shadcn
 Full context: https://oh-my-design.kr/llms-full.txt
 Raw reference: `https://oh-my-design.kr/<id>/design.md`
+MCP server（streamable HTTP、読み取り専用、サインイン不要）: `https://oh-my-design.kr/api/mcp`
