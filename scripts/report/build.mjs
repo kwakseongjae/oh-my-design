@@ -46,6 +46,8 @@ const figure = (f) => {
   const label = { mock: "시안", now: "지금" }[f.kind] ?? "새 화면";
   return `<div class="fig"><div class="news">${f.items.map((i) => shot(i.src, label + (i.caption ? " · " + i.caption : ""), f.kind === "now" ? "b" : "n", i)).join("")}</div>${f.caption ? `<p class="cap">${t(f.caption)}</p>` : ""}</div>`;
 };
+/* a decision body: blank lines split paragraphs; one starting with "> " is text the owner copies, shown as a block */
+const paras = (s) => String(s ?? "").split("\n\n").map((p) => (p.startsWith("> ") ? `<p class="copy">${t(p.slice(2))}</p>` : `<p>${t(p)}</p>`)).join("");
 const list = (items) => `<ul>${items.map((x) => `<li>${t(x)}</li>`).join("")}</ul>`;
 const kt = (items) => `<dl class="kt">${items.map((x) => `<div><dt>${t(x.k)}${x.mock ? '<span class="chip">시안 먼저</span>' : ""}</dt><dd>${t(x.t)}</dd></div>`).join("")}</dl>`;
 
@@ -66,7 +68,7 @@ const decisions = d.decisions.map((c, i) => `
 <section class="card" id="d${i + 1}">
   <p class="tag">정할 것 ${i + 1}</p>
   <h3>${t(c.title)}</h3>
-  <p>${t(c.body)}</p>
+  ${paras(c.body)}
   ${c.open ? `<p><b>열어 볼 것</b> ${t(c.open)}</p>` : ""}
   ${(c.figures ?? []).map(figure).join("")}
   <div class="opts">${c.options.map((o) => `<div class="opt${o.rec ? " on" : ""}"><b>${esc(o.k)}</b>${t(o.t)}${o.rec ? '<span class="chip">추천</span>' : ""}${o.d ? `<br><span class="small">${t(o.d)}</span>` : ""}</div>`).join("")}</div>
@@ -89,6 +91,7 @@ p{margin:0 0 10px}
 ul{margin:0 0 10px;padding-left:20px}
 li{margin:3px 0}
 a{color:var(--accent);text-underline-offset:3px}
+.copy{background:var(--tint);border-radius:10px;padding:14px 16px;user-select:all}
 code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);padding:1px 5px;border-radius:6px}
 .lede{color:var(--ink2);margin-bottom:14px}
 .how,.warn{padding:12px 16px;border-radius:12px;font-size:15px}
