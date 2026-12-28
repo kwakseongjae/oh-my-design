@@ -84,6 +84,8 @@ describe("the main button", () => {
   it("never mixes two components: Karrot's measured button keeps its own colour", () => {
     expect(briefOf("karrot").values.filter((v) => v.role.startsWith("button_")).every((v) => v.path.startsWith("components.marketing-primary."))).toBe(true);
     expect(value("karrot", "button_fill")).toBe("#ff6600");
+    // The product button's colour is known and its size is not, so it is named beside the brand colour instead.
+    expect(briefOf("karrot").text).toContain("Brand colour: #ff6f0f (primary); the fill of box-button");
   });
 
   it("skips secondary, unnamed, same-as-the-page and transparent buttons", () => {

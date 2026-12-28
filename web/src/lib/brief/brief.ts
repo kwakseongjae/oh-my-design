@@ -191,7 +191,7 @@ const COPY = {
     verified: (date?: string) => `Values checked${date ? ` ${date}` : ""} by oh-my-design on public screens. Not made or approved by the company.`,
     unverified: "UNVERIFIED: these values have not been re-checked. Not made or approved by the company.",
     canvas: "Canvas", text: "Text", button: "Main button", fill: "fill", label: "label", height: "height", radius: "radius", weight: "weight",
-    brand: "Brand colour", noButton: "no main button was measured", notButton: "not the main button's colour",
+    brand: "Brand colour", noButton: "no main button was measured", notButton: "not the main button's colour", fills: (id: string) => `the fill of ${id}`,
     face: "Face", heading: "Heading face", system: "the device's system font", public: "free to install", notInstallable: "not installable", substitute: "substitute, not the brand face",
     body: "Body text", do: "Do", dont: "Don't",
     units: {
@@ -208,7 +208,7 @@ const COPY = {
     verified: (date?: string) => `oh-my-design이 공개 화면에서 ${date ? `${date}에 ` : ""}확인한 값이에요. 회사가 만들거나 승인한 자료가 아니에요.`,
     unverified: "미검증: 다시 확인하지 않은 값이에요. 회사가 만들거나 승인한 자료가 아니에요.",
     canvas: "바탕", text: "글자", button: "대표 버튼", fill: "배경", label: "글자", height: "높이", radius: "모서리", weight: "굵기",
-    brand: "브랜드 색", noButton: "대표 버튼은 잰 것이 없음", notButton: "대표 버튼 색이 아님",
+    brand: "브랜드 색", noButton: "대표 버튼은 잰 것이 없음", notButton: "대표 버튼 색이 아님", fills: (id: string) => `${id}의 배경`,
     face: "글꼴", heading: "제목 글꼴", system: "기기의 기본 글꼴", public: "무료로 설치 가능", notInstallable: "설치할 수 없음", substitute: "대체 글꼴, 브랜드 글꼴이 아님",
     body: "본문", do: "Do", dont: "Don't",
     units: {
@@ -261,7 +261,9 @@ export function buildBrief(source: BriefSource, options: { lang?: BriefLang; for
 
   const primary = colors.primary;
   if (typeof primary === "string" && HEX.test(primary) && primary.toLowerCase() !== button?.fill.toLowerCase()) {
-    lines.brand = `${t.brand}: ${add("brand", "colors.primary", primary)} (primary); ${button ? t.notButton : t.noButton}`;
+    // Another button may carry it (Karrot's box-button, whose size was not measured): then say which, not that none does.
+    const carrier = Object.entries(map(source.frontmatter.components)).find(([id, c]) => id !== button?.id && map(c).type === "button" && !NOT_MAIN.test(id) && String(map(c).backgroundColor).toLowerCase() === primary.toLowerCase())?.[0];
+    lines.brand = `${t.brand}: ${add("brand", "colors.primary", primary)} (primary); ${carrier ? t.fills(carrier) : button ? t.notButton : t.noButton}`;
   }
 
   const face = faceFor(source, FACE_ROLES);
