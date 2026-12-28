@@ -36,8 +36,8 @@ Pull request #174, run 52284146459, 2026-12-28. Wall time from the first job's s
 |---|---|---|---|
 | Pull request, everything, warm cache | 214 s median, 245 s max | 94 s | second attempt. Longest job: CLI tests, 70 s |
 | Pull request, everything, empty cache | same | 158 s | first attempt. Web tests took 92 and 128 s, half of it `npm ci` |
-| Pull request, docs only | same | being measured | pull request on top of this one |
-| Vercel, a push that changes no site file | 114 s build | being measured | same pull request, second push |
+| Pull request, docs only | same | being measured | pull request #175 on top of this one, second push |
+| Vercel, a push that changes no site file | 114 s build | being measured | same push |
 | Scheduled runs | 7 a week | 1 a week | the schedule itself |
 
 A cache made by a pull request is visible to that pull request only. The first run on main fills the shared one.
