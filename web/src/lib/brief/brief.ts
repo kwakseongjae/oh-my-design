@@ -72,7 +72,7 @@ function pick(colors: Data, names: readonly string[], accept: (value: string) =>
 // ---- the main button -----------------------------------------------------------------------------------------------
 
 /** A button whose name says it is something else than the main action. */
-const NOT_MAIN = /secondary|tertiary|outline|ghost|text|link|nav|tab|menu|icon|close|toggle|chip|trigger|arrow|carousel|slider|language|locale|search|gnb|filter|sort|footer|cookie|consent|skip|disabled|danger|destructive|delete|cancel|inverse|neutral|soft|tint|weak|social|kakao-|naver-|google-|apple-|news|topics|career|recruit|blog|error/;
+const NOT_MAIN = /secondary|tertiary|outline|ghost|text|link|nav|tab|menu|icon|close|toggle|chip|trigger|arrow|carousel|slider|language|locale|search|gnb|filter|sort|footer|cookie|consent|skip|disabled|danger|destructive|delete|cancel|inverse|neutral|soft|tint|weak|social|kakao-|naver-|google-|apple-|news|topics|career|recruit|blog|error|mission|about/;
 const NOT_MAIN_USE = /\b(?:secondary|tertiary|cookie|consent|disabled|destructive|dismiss|cancel)\b/i;
 const MARKETING = /marketing|corporate|campaign|docs?\b|event|download/;
 /** "Primary action", "main button": the words together, not a path (/main) or "main-page link". */
@@ -170,6 +170,8 @@ export function rulesOf(source: BriefSource, max = 3): { kind: "do" | "dont"; te
     const text = negative ? negative[1] : raw;
     const which = negative ? "dont" : kind;
     if (!which || text.length > RULE_LENGTH || ABOUT_THE_RECORD.test(raw)) return [];
+    // A line under "Don't" that already forbids something ("… 금지", "Avoid …") would be turned round by the label.
+    if (which === "dont" && !negative && /금지|말 것|마세요|않|지양|^(?:avoid|no|not)\b/i.test(text)) return [];
     // A colour in a rule must be one the file lists as a value.
     const hexes = text.match(/#[0-9a-f]{6}\b/gi) ?? [];
     if (hexes.some((hex) => !known.has(hex.toLowerCase()))) return [];

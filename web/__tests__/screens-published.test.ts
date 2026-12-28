@@ -485,7 +485,7 @@ describe("our own image path: the route that answers it, and robots.txt", () => 
       { source: "/:id/brief.md", destination: "/b/en/:id" },
     ]);
     // The one header rule is the agent skill's.
-    expect((await config.headers!()).map((rule) => rule.source)).toEqual(["/skills/:path*"]);
+    expect((await config.headers!()).map((rule) => rule.source)).toEqual(["/skills/:name/SKILL.md"]);
   });
 
   it("robots.txt disallows /screens-img/ for every agent only once published", async () => {

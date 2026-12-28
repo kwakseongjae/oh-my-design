@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
   // read above web/); src/app/agents.md/doors.test.ts keeps the two equal.
   async headers() {
     return [{
-      source: "/skills/:path*",
+      source: "/skills/:name/SKILL.md",
       headers: [
         { key: "Content-Type", value: "text/markdown; charset=utf-8" },
         { key: "X-Robots-Tag", value: "noindex" },

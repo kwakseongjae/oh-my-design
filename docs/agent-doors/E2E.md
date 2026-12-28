@@ -271,4 +271,6 @@ With `Accept: application/json` the same address answers JSON, with `Accept: tex
 - **`/find.md` on Vercel:** the build's trace file lists all 621 references for that function, but only a deployment proves it.
 - **The rate limit was not exercised:** there is no Redis on this machine, so it let everything through. Its tests use a stand-in.
 - **Toss's file disagrees with itself:** its Typography section says the substitutes were chosen by measurement on 2026-10-20 and its last section says none was measured. The run noticed. The file was not touched.
+- **The brief's main button is chosen by rule, not by eye.** Of 621 references 348 have one. A name such as `cta` can still be a link of little weight: PayPay's `main-cta` opens "other ways to charge". The 30 samples do not cover every such case.
+- **The transcripts above are shortened** (each result cut at 200 to 300 characters, local paths removed).
 - **Nothing here says an agent that was not run is supported.**

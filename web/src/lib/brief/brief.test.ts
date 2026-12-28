@@ -129,6 +129,12 @@ describe("colours, faces and rules", () => {
     ]);
   });
 
+  it("drops a line under Don't that already forbids, so the label never turns a rule round", () => {
+    const markdown = "## Do's and Don'ts\n\n### Do\n- Keep corners at 8px.\n\n### Don't\n- 컬러 강조 금지\n- 그림자를 쓰지 말 것\n- Avoid hard shadows.\n- Don't tint shadows.\n";
+    expect(rulesOf(source({}, { sections: [{ title: "Do's and Don'ts", markdown }] })).map((r) => r.text)).toEqual(["Keep corners at 8px.", "Tint shadows."]);
+    for (const { id } of REGISTRY) expect(briefOf(id).text, id).not.toMatch(/^- Don't: .*(?:금지|말 것)/m);
+  });
+
   it("orders values by purpose and adds one line on units, which names no value", () => {
     const slides = briefOf("toss", { for: "slides" }).text;
     expect(slides.indexOf("Face:")).toBeLessThan(slides.indexOf("Main button"));

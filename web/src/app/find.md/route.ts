@@ -3,12 +3,15 @@
  * as the search_references tool, answered as a short Markdown list whose links are briefs.
  *
  * Outside /api/ on purpose: robots.txt keeps that path from fetchers that follow it. Same per-address limit as the MCP
- * endpoint; the CDN keeps an answer for an hour. The query is never logged, counted or written back into the page.
+ * endpoint; the CDN keeps an answer for an hour. This code does not log or count the query, or write it back into the
+ * page. It is part of the address, though, so unlike a tool call's it can appear in the host's request logs.
  */
 import { clientIp, mcpRateLimit } from "@/lib/mcp/operations";
 import { searchReferences } from "@/lib/mcp/catalog";
 
 export const runtime = "nodejs";
+/** The first search reads every reference, as in the MCP route. */
+export const maxDuration = 60;
 
 const MAX_QUERY = 200;
 const LIMIT = 8;
