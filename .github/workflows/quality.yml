@@ -1,11 +1,19 @@
 name: Quality
 
+# scripts/ci/plan.mjs decides what a pull request needs. main, the schedule and a manual run always get everything.
+# Two jobs at the end, "CLI" and "Web and reference integrity", report the result under the names this workflow
+# has always had: they are the ones to require in branch protection, because they also report when the work was
+# skipped, and they fail when a job was skipped for any reason other than the plan.
+
 on:
   pull_request:
   push:
     branches: [main]
   schedule:
-    - cron: "17 0 * * *"
+    # Weekly: nothing here depends on the date any more (docs/pipeline/RESULTS.md). It still catches what changes
+    # without a commit: the runner image, its Chrome, Node 22 releases. Thursday, because reverify.yml uses the same
+    # node_modules cache on Mondays and GitHub drops a cache nobody read for 7 days.
+    - cron: "17 0 * * 4"
   workflow_dispatch:
 
 permissions:
@@ -16,60 +24,137 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  cli:
-    name: CLI
+  plan:
+    name: Plan
     runs-on: ubuntu-latest
+    outputs:
+      checks: ${{ steps.plan.outputs.checks }}
     steps:
       - uses: actions/checkout@v5
         with:
-          # Bench tests vendor historical OmD versions by commit sha.
-          fetch-depth: 0
+          # A pull request is checked out as its merge commit: the two parents are enough for the diff, and the
+          # diff needs file names only.
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: scripts/ci
+      - id: plan
+        run: node scripts/ci/plan.mjs --github
+
+  guards:
+    name: Guards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Under a second each and nothing to install, so they do not need a plan.
+      - run: node scripts/check-counts.mjs
+      - run: node scripts/build-web-core-verifier.cjs --check
+      - run: node scripts/build-ui-benchmark-public-data.mjs --check
+      - run: node scripts/bench-store.mjs --check
+
+  core:
+    name: CLI tests
+    needs: plan
+    if: fromJSON(needs.plan.outputs.checks).core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci # its prepare script is the build
+      - run: npm run lint
+      - run: npm test -- --project core
+
+  package:
+    name: Packaged CLI
+    needs: plan
+    if: fromJSON(needs.plan.outputs.checks).package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm ci
-      # Root scripts (and `npm pack` via prepublishOnly) import web/scripts/lib,
-      # which resolves its dependencies from web/node_modules.
-      - name: Install web quality dependencies
-        run: npm ci
-        working-directory: web
-      - name: Warm the npm metadata cache for offline install smoke tests
-        run: |
-          # npm ci fetches tarballs by resolved URL, so registry packuments stay
-          # uncached. The packaged smoke tests install the built tarball with
-          # --offline, which has to resolve those ranges from the cache.
-          DEPS=$(node -p "Object.keys(require('./package.json').dependencies).join(' ')")
-          npm install --no-save --no-package-lock --no-audit --no-fund \
-            --prefix "$RUNNER_TEMP/npm-warm" $DEPS
-      - run: npm run lint
-      - run: npm test
-      - run: npm run check:web-core-verifier
-      - run: npm run build
-      - run: npm run check-counts
-      - run: npm run bench:ui:public-data:check
+      - run: npm test -- --project package
 
-  web-reference:
-    name: Web and reference integrity
+  bench:
+    name: Benchmark tests
+    needs: plan
+    if: fromJSON(needs.plan.outputs.checks).bench
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
-          # Bench tests vendor historical OmD versions by commit sha.
-          fetch-depth: 0
+          fetch-depth: 0 # these tests vendor historical OmD versions by commit sha
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: package-lock.json
       - run: npm ci
-        working-directory: web
-      - run: npm run check:reference-pipeline
+      - run: npm test -- --project bench
+
+  web:
+    name: Web tests and generated data
+    needs: plan
+    if: fromJSON(needs.plan.outputs.checks).web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/web-deps
+      - run: npm run check:reference-pipeline # also writes the AST the tests read
         working-directory: web
       - run: npm test
         working-directory: web
-      - run: npm run capture:fixture:check
-        working-directory: web
+
+  types:
+    name: Web types
+    needs: plan
+    if: fromJSON(needs.plan.outputs.checks).types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/web-deps
       - run: npm run typecheck
         working-directory: web
+
+  capture:
+    name: Capture fixture
+    needs: plan
+    if: fromJSON(needs.plan.outputs.checks).capture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/web-deps
+      - run: npm run capture:fixture:check
+        working-directory: web
+
+  verdict:
+    name: ${{ matrix.name }}
+    needs: [plan, guards, core, package, bench, web, types, capture]
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: CLI, jobs: guards core package bench }
+          - { name: Web and reference integrity, jobs: web types capture }
+    steps:
+      - name: Every job passed, or the plan did not ask for it
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          JOBS: ${{ matrix.jobs }}
+        run: |
+          jq -e --arg jobs "$JOBS" '
+            . as $needs
+            | $needs.plan.result == "success" and (
+                ($needs.plan.outputs.checks | fromjson) as $asked
+                | all($jobs | split(" ")[];
+                    $needs[.].result == "success" or ($needs[.].result == "skipped" and $asked[.] == false))
+              )' <<< "$NEEDS" || { jq 'map_values(.result)' <<< "$NEEDS"; exit 1; }
