@@ -55,13 +55,13 @@ export const AGENT_MARKS: Record<AgentId, AgentMark> = {
   claude: {
     name: { en: "Claude", ko: "Claude" },
     kind: "symbol", file: "agents/claude.svg", width: 94, height: 94,
-    ...ANTHROPIC_KIT, source_path: "Anthropic logos/Claude logos/3 Claude Spark/SVG/Claude Spark - Clay.svg",
+    ...ANTHROPIC_KIT, source_path: "Anthropic media resources/Anthropic logos/Claude logos/3 Claude Spark/SVG/Claude Spark - Clay.svg",
   },
   "claude-code": {
     name: { en: "Claude Code", ko: "Claude Code" },
     kind: "lockup", file: "agents/claude-code.svg", width: 14552, height: 2000,
     dark: { file: "agents/claude-code-dark.svg", width: 8192, height: 2000 },
-    ...ANTHROPIC_KIT, source_path: "Anthropic logos/Claude logos/2 Claude Code logo/SVG/Claude Code logo - {Slate,Ivory}.svg",
+    ...ANTHROPIC_KIT, source_path: "Anthropic media resources/Anthropic logos/Claude logos/2 Claude Code logo/SVG/Claude Code logo - {Slate,Ivory}.svg",
   },
   cursor: {
     name: { en: "Cursor", ko: "Cursor" },
