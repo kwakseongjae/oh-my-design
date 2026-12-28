@@ -45,5 +45,5 @@ describe.skipIf(!enabled)('Autopilot greenfield evaluator browser E2E', () => {
       expect(score.ui_resolved).toBe(false);
       expect(score.groups[id === 'overflow' ? 'responsive' : 'functionality'].pass).toBe(false);
     }
-  }, 30_000);
+  });
 });

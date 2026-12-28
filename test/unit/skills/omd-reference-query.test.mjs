@@ -22,9 +22,9 @@ const FIXTURE = JSON.parse(readFileSync(
   'utf8',
 ));
 
-function productionData() {
-  return loadReferenceQueryData(DATA_ROOT);
-}
+// Read once: parsing and indexing the catalog is nearly all of what a query costs, and a query does not change it.
+const production = loadReferenceQueryData(DATA_ROOT);
+const productionData = () => production;
 
 describe('omd:init deterministic reference query', () => {
   it('resolves the repository data root without network or a model call', () => {
@@ -58,6 +58,12 @@ describe('omd:init deterministic reference query', () => {
       }
     },
   );
+
+  it('answers the same from a second load of the data files', () => {
+    const { task } = FIXTURE.cases.find((entry) => entry.expected_status === 'ok');
+    expect(queryReferences({ task, limit: 5, ...loadReferenceQueryData(DATA_ROOT) }))
+      .toEqual(queryReferences({ task, limit: 5, ...productionData() }));
+  });
 
   it('does not invent a generic fallback for an unrecognized request', () => {
     const entry = FIXTURE.cases.find((candidate) => candidate.id === 'vague-no-fallback');
