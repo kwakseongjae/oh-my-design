@@ -30,14 +30,14 @@ Local numbers: 18-core Mac shared with other sessions, two clones side by side, 
 
 ## Measured on GitHub
 
-Pull request #174, run 52284146459, 2026-12-28. Wall time from the first job's start to the last job's end; the first attempt from the run's creation.
+Pull request #174, run 52284146459, 2026-12-28. Wall time from the run's creation to its end; the warm run is a second attempt, timed from its first job.
 
 | What | Before | After | How |
 |---|---|---|---|
 | Pull request, everything, warm cache | 214 s median, 245 s max | 94 s | second attempt. Longest job: CLI tests, 70 s |
 | Pull request, everything, empty cache | same | 158 s | first attempt. Web tests took 92 and 128 s, half of it `npm ci` |
-| Pull request, docs only | same | being measured | pull request #175 on top of this one, second push |
-| Vercel, a push that changes no site file | 114 s build | being measured | same push |
+| Pull request, docs only | same | 29 s | run 52285734926 (#175, docs on top of this branch): six jobs skipped, both verdicts passed |
+| Vercel, a push that changes no site file | 114 s build | no build | same push: "Canceled by Ignored Build Step" |
 | Scheduled runs | 7 a week | 1 a week | the schedule itself |
 
 A cache made by a pull request is visible to that pull request only. The first run on main fills the shared one.
