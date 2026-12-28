@@ -33,42 +33,61 @@ export const titles = {
   get_service_screens: "List a service's screens",
   get_screen_context: "Get one screen with its design values",
 } as const;
-const id = z.string().min(1).max(80).describe("Exact catalog id; use search_references to discover it. Names are never substituted.");
+/** What an agent reads to choose a tool. How the tools work together is in the server's instructions (server.ts). */
+export const descriptions = {
+  search_references: "Find design references by company, product type, mood or colour, in English, Korean, Japanese or Chinese. Gives the id the other tools take.",
+  get_design_brief: "Start here: one reference in 1,000 characters, each value copied from its file.",
+  get_reference: "One reference's status, sections, counts and sources.",
+  get_design_md: "The whole DESIGN.md, or only the sections named.",
+  get_tokens: "Token values with evidence, and faces with their substitutes. Name groups to keep it small.",
+  get_component_states: "Components at rest and their measured hover, pressed and focus values.",
+  compare_references: "The same values of 2 to 4 references side by side.",
+  get_logo: "A company's own logo files, their terms and how it asks for removal.",
+  list_screen_types: `Types of real product screens, with counts. ${SCREEN_USE}`,
+  search_screens: `Find real product screens by type, service or words. ${SCREEN_USE}`,
+  get_service_screens: `One service's screens by type. ${SCREEN_USE}`,
+  get_screen_context: `One screen with the design values to build something like it. ${SCREEN_USE}`,
+} as const satisfies Record<keyof typeof titles, string>;
+const id = z.string().min(1).max(80);
+/**
+ * What each tool takes. Every client downloads this list on every connection (lib/mcp/tool-list.ts), so a field is
+ * described only when its name and its choices do not say it.
+ */
 export const inputs = {
   search_references: z.object({
     query: z.string().max(500).optional(),
     country: z.array(z.string().min(1).max(40)).max(30).optional(),
     category: z.array(z.string().min(1).max(80)).max(30).optional(),
-    status: z.enum(["verified", "any"]).optional().describe("verified filters to verified_v2; any (default) includes all, verified first."),
+    status: z.enum(["verified", "any"]).optional(),
     limit: z.number().int().min(1).max(20).optional(),
   }).strict(),
   get_design_brief: z.object({
     id,
-    for: z.enum(BRIEF_PURPOSES).optional().describe("What you are making. It changes which values come first and adds a line on units; the values are the same."),
-    lang: z.enum(["en", "ko"]).optional().describe("Language of the labels. Default en. Values and rules stay as the file has them."),
+    for: z.enum(BRIEF_PURPOSES).optional().describe("What you are making; the values are the same."),
+    lang: z.enum(["en", "ko"]).optional(),
   }).strict(),
   get_reference: z.object({ id }).strict(),
   get_design_md: z.object({ id, sections: z.array(z.enum(SECTIONS)).min(1).max(SECTIONS.length).optional() }).strict(),
-  get_tokens: z.object({ id, groups: z.array(z.enum(TOKEN_GROUPS)).min(1).max(TOKEN_GROUPS.length).optional().describe("Only these groups, always returned whole. Ask for what you need: [\"colors\"], or [\"typography\"] for the type scale and faces. Default: every group, except that a very large reference leaves its largest groups out and names them in omitted_for_size.") }).strict(),
+  get_tokens: z.object({ id, groups: z.array(z.enum(TOKEN_GROUPS)).min(1).max(TOKEN_GROUPS.length).optional() }).strict(),
   get_component_states: z.object({ id, component: z.string().min(1).max(160).optional() }).strict(),
   compare_references: z.object({ ids: z.array(id).min(2).max(4).refine((ids) => new Set(ids).size === ids.length, "Use distinct reference ids."), aspects: z.array(z.enum(ASPECTS)).min(1).max(ASPECTS.length).optional() }).strict(),
   get_logo: z.object({ id }).strict(),
   list_screen_types: z.object({}).strict(),
   search_screens: z.object({
-    query: z.string().max(200).optional().describe("Words matched against service ids and names (English and Korean), screen titles (Korean, as shot) and screen types."),
-    type: z.string().min(1).max(40).optional().describe("A screen type by slug (sign-in), English name (Sign-in) or Korean name (로그인); list_screen_types lists them."),
-    service: id.optional().describe("Exact catalog id of one service."),
+    query: z.string().max(200).optional(),
+    type: z.string().min(1).max(40).optional().describe("From list_screen_types."),
+    service: id.optional(),
     country: z.array(z.string().min(1).max(40)).max(30).optional(),
     category: z.array(z.string().min(1).max(80)).max(30).optional(),
-    device: z.enum(DEVICES).optional().describe("Keep screens shot on this device; only its images are returned."),
-    limit: z.number().int().min(1).max(30).optional().describe("Default 10."),
+    device: z.enum(DEVICES).optional(),
+    limit: z.number().int().min(1).max(30).optional(),
   }).strict(),
   get_service_screens: z.object({ id, device: z.enum(DEVICES).optional() }).strict(),
   get_screen_context: z.object({
     id,
-    key: z.string().min(1).max(64).describe("The screen's key, from search_screens or get_service_screens."),
-    include: z.array(z.enum(CONTEXT_GROUPS)).min(1).max(CONTEXT_GROUPS.length).optional().describe("What to bring from the service's DESIGN.md. Default: all."),
-    image: z.enum(DEVICES).optional().describe("Also return the picture itself, as shot on this device. One picture; a large one comes in its small rendition. Without this you get its address only."),
+    key: z.string().min(1).max(64).describe("From search_screens."),
+    include: z.array(z.enum(CONTEXT_GROUPS)).min(1).max(CONTEXT_GROUPS.length).optional(),
+    image: z.enum(DEVICES).optional().describe("Also return the picture."),
   }).strict(),
 };
 export type ToolName = keyof typeof inputs;
