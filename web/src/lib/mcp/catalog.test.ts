@@ -31,6 +31,23 @@ it.each(["toss", "sixt"])("every emitted %s token value has joined claim evidenc
   }
 });
 
+it("leaves the source of each value out of component answers unless asked, and never what changes how a value may be used", () => {
+  const strip = (value: unknown): unknown => Array.isArray(value) ? value.map(strip) : value && typeof value === "object"
+    ? Object.fromEntries(Object.entries(value).filter(([key, item]) => !(["evidence", "type_evidence"].includes(key) && item && !Array.isArray(item) && item.status !== "unsourced")).map(([key, item]) => [key, strip(item)])) : value;
+  let left = 0;
+  let whole = 0;
+  for (const { id } of REGISTRY) {
+    const full = getComponentStates({ id, evidence: true });
+    const { evidence_left_out: note, ...lean } = getComponentStates({ id }) as ReturnType<typeof getComponentStates> & { evidence_left_out?: string };
+    expect(lean, id).toEqual(strip(full));
+    const marks = (data: unknown) => JSON.stringify(data).match(/"status":"unsourced"|"trust":"unverified"|substitute — not the brand face/g)?.length ?? 0;
+    expect(marks(lean), id).toBe(marks(full));
+    expect(!!note, id).toBe(JSON.stringify(lean) !== JSON.stringify(full));
+    if (note) { expect(note).toContain("evidence: true"); left += JSON.stringify(lean).length; whole += JSON.stringify(full).length; }
+  }
+  expect(left / whole).toBeLessThan(0.35);
+});
+
 it("counts only evidenced states, omits missing sections and keeps siblings of absent groups", () => {
   const states = getComponentStates({ id: "toss" });
   const button = states.components.find((component) => component.id === "tds-button")!;

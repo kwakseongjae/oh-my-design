@@ -567,13 +567,13 @@ describe("screen tools", () => {
 
   it.skipIf(!FIRST)("keep the largest picture and the longest list of values together inside the answer", async () => {
     // Every published screen of the service whose values take the most room, with a picture at the cap.
-    const size = (id: string, key: string) => JSON.stringify(getScreenContext({ id, key })).length;
+    const size = (id: string, key: string) => JSON.stringify(getScreenContext({ id, key, evidence: true })).length;
     const heaviest = servicesOf(COMMITTED_MANIFEST).flatMap((s) => s.cards.filter((card) => card.stills.length).slice(0, 1).map((card) => ({ id: s.summary.id, key: card.key, width: card.stills[0].width, size: size(s.summary.id, card.key) }))).sort((a, b) => b.size - a.size)[0];
     vi.stubGlobal("fetch", vi.fn(async () => new Response(Buffer.alloc(MAX_IMAGE_CHARS * 3 / 4, 7))));
-    const result = await tool("get_screen_context", { id: heaviest.id, key: heaviest.key, image: heaviest.width < 800 ? "mobile" : "desktop" });
+    const result = await tool("get_screen_context", { id: heaviest.id, key: heaviest.key, evidence: true, image: heaviest.width < 800 ? "mobile" : "desktop" });
     expect(result.isError).not.toBe(true);
     expect((result.content.find((block) => block.type === "image") as { data: string }).data).toHaveLength(MAX_IMAGE_CHARS);
-    const without = JSON.stringify((await tool("get_screen_context", { id: heaviest.id, key: heaviest.key })).structuredContent).length;
+    const without = JSON.stringify((await tool("get_screen_context", { id: heaviest.id, key: heaviest.key, evidence: true })).structuredContent).length;
     // The picture took room from the values, which say so, instead of the whole answer being refused.
     expect(JSON.stringify(result.structuredContent).length).toBeLessThan(without);
   });

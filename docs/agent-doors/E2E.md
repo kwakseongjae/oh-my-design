@@ -266,8 +266,8 @@ With `Accept: application/json` the same address answers JSON, with `Accept: tex
 
 ## What this showed, and what is left
 
-- **Claude Code gives the model structuredContent, not the text part.** In run 1 the 48 KB of Karrot's component states arrived whole. The short text helps clients that read text; for Claude Code the smaller answers are `get_design_brief` and `groups`.
-- **The tool list is large:** 77 KB, nearly all of it output schemas (69 KB before, with ten tools). It was not reduced here.
+- **Claude Code gives the model structuredContent, not the text part.** In run 1 the 48 KB of Karrot's component states arrived whole. The short text helps clients that read text; for Claude Code the smaller answers are `get_design_brief` and `groups`. Since then the source of each value is left out of component and screen answers unless `evidence: true` asks for it: Karrot's component states are 12 KB instead of 48, a screen with its values 20 KB instead of 66.
+- **The tool list was large:** 77,275 characters, nearly all of it output schemas (69,244 with the ten tools before). It is 7,429 now: `outputSchema` only says "an object", and the server and its tests hold every answer to the full contract instead (`web/src/lib/mcp/tool-list.ts`). The runs above are from before that.
 - **`/find.md` on Vercel:** the build's trace file lists all 621 references for that function, but only a deployment proves it.
 - **The rate limit was not exercised:** there is no Redis on this machine, so it let everything through. Its tests use a stand-in.
 - **Toss's file disagrees with itself:** its Typography section says the substitutes were chosen by measurement on 2026-10-20 and its last section says none was measured. The run noticed. The file was not touched.

@@ -69,7 +69,7 @@ export const inputs = {
   get_reference: z.object({ id }).strict(),
   get_design_md: z.object({ id, sections: z.array(z.enum(SECTIONS)).min(1).max(SECTIONS.length).optional() }).strict(),
   get_tokens: z.object({ id, groups: z.array(z.enum(TOKEN_GROUPS)).min(1).max(TOKEN_GROUPS.length).optional() }).strict(),
-  get_component_states: z.object({ id, component: z.string().min(1).max(160).optional() }).strict(),
+  get_component_states: z.object({ id, component: z.string().min(1).max(160).optional(), evidence: z.boolean().optional() }).strict(),
   compare_references: z.object({ ids: z.array(id).min(2).max(4).refine((ids) => new Set(ids).size === ids.length, "Use distinct reference ids."), aspects: z.array(z.enum(ASPECTS)).min(1).max(ASPECTS.length).optional() }).strict(),
   get_logo: z.object({ id }).strict(),
   list_screen_types: z.object({}).strict(),
@@ -88,6 +88,7 @@ export const inputs = {
     key: z.string().min(1).max(64).describe("From search_screens."),
     include: z.array(z.enum(CONTEXT_GROUPS)).min(1).max(CONTEXT_GROUPS.length).optional(),
     image: z.enum(DEVICES).optional().describe("Also return the picture."),
+    evidence: z.boolean().optional(),
   }).strict(),
 };
 export type ToolName = keyof typeof inputs;
@@ -125,6 +126,12 @@ export const componentSchema = z.object({
   states: z.object({ hover: z.array(valueSchema).optional(), pressed: z.array(valueSchema).optional(), focus: z.array(valueSchema).optional() }),
   not_measured: z.array(z.enum(STATES)), absent: z.array(z.string()), ...trust,
 });
+/** The same without the source of each value, which these answers give only on request (lean.ts). */
+const leanValue = valueSchema.partial({ evidence: true });
+const leanComponent = componentSchema.extend({
+  rest: z.array(leanValue),
+  states: z.object({ hover: z.array(leanValue).optional(), pressed: z.array(leanValue).optional(), focus: z.array(leanValue).optional() }),
+});
 export const fontsSchema = z.object({
   faces: z.record(z.string(), record).optional(),
   substitutes: z.array(substituteSchema).optional(),
@@ -150,7 +157,7 @@ const referenceOutputs = {
   }),
   get_design_md: z.object({ ...common, reference: summarySchema, markdown: z.string() }),
   get_tokens: z.object({ ...common, reference: summarySchema, groups: z.record(z.string(), z.array(valueSchema)), fonts: fontsSchema.optional(), omitted_for_size: z.array(z.enum(TOKEN_GROUPS)).optional() }),
-  get_component_states: z.object({ ...common, reference: summarySchema, components: z.array(componentSchema) }),
+  get_component_states: z.object({ ...common, reference: summarySchema, components: z.array(leanComponent), evidence_left_out: z.string().optional() }),
   compare_references: z.object({
     ...common, references: z.array(summarySchema),
     rows: z.array(z.object({ aspect: z.enum(ASPECTS), path: z.string(), values: z.record(z.string(), valueSchema), absent: z.array(z.string()) })),
@@ -239,17 +246,18 @@ const screenOutputs = {
     outline: outlineSchema.optional(),
     seen_on_this_screen: z.object({
       label: z.literal(SEEN_ON_SCREEN), basis: z.string(),
-      colors: z.array(seenColorSchema.extend({ design_md: valueSchema.optional(), design_md_value_now: z.string().optional() })),
+      colors: z.array(seenColorSchema.extend({ design_md: leanValue.optional(), design_md_value_now: z.string().optional() })),
     }).optional(),
     compared_not_seen: z.array(z.object({ path: z.string(), token: z.string(), value: z.string() })).optional(),
     from_design_md: z.object({
       label: z.literal(FROM_DESIGN_MD),
-      typography: z.array(valueSchema).optional(), fonts: fontsSchema.optional(),
-      rounded: z.array(valueSchema).optional(), spacing: z.array(valueSchema).optional(),
-      components: z.array(componentSchema).optional(),
+      typography: z.array(leanValue).optional(), fonts: fontsSchema.optional(),
+      rounded: z.array(leanValue).optional(), spacing: z.array(leanValue).optional(),
+      components: z.array(leanComponent).optional(),
       omitted_for_size: z.array(z.enum(["components", "fonts", "typography", "spacing", "rounded"])).optional(),
     }).optional(),
     not_known_for_this_screen: z.array(z.string()).optional(),
+    evidence_left_out: z.string().optional(),
     next: nextSchema.optional(),
   }),
 };

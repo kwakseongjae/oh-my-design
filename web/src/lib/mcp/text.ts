@@ -16,7 +16,8 @@ const LEFT_OUT = new Set(["catalog", "evidence", "type_evidence", "reason_codes"
 
 type Data = Record<string, unknown>;
 const isMap = (value: unknown): value is Data => !!value && typeof value === "object" && !Array.isArray(value);
-const isSourced = (value: unknown): value is Data => isMap(value) && typeof value.path === "string" && "value" in value && "evidence" in value;
+/** A value of the file, with its evidence or, in a lean answer (lean.ts), without. A screen's colour has a token beside it and is not one. */
+const isSourced = (value: unknown): value is Data => isMap(value) && typeof value.path === "string" && "value" in value && !("token" in value);
 const isScreen = (value: unknown): value is Data => isMap(value) && typeof value.key === "string" && isMap(value.images) && isMap(value.provenance);
 const isRow = (value: unknown): value is Data => isMap(value) && typeof value.path === "string" && isMap(value.values);
 
@@ -89,7 +90,7 @@ export function textOf(data: Data): string {
   const omitted = Array.isArray(data.omitted_for_size) ? data.omitted_for_size : [];
   if (Array.isArray(data.rows)) delete rest.absent; // each row names its own gaps
   return [
-    "Shortened text: every value in this answer is here; the evidence for each (source, method, date) and long prose are in structuredContent. Values listed under absent are not in the file: do not invent them.",
+    `Shortened text: every value in this answer is here; ${data.evidence_left_out ? "long prose is" : "the evidence for each (source, method, date) and long prose are"} in structuredContent. Values listed under absent are not in the file: do not invent them.`,
     ...(omitted.length ? [`Not in this answer because of its size: ${omitted.join(", ")}. Ask for it by name in groups.`] : []),
     ...render("", rest, 0),
   ].join("\n");

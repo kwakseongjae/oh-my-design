@@ -25,6 +25,7 @@ import {
   CONTEXT_GROUPS, DEVICES, FROM_CAPTURE, FROM_DESIGN_MD, SCREEN_USE, SEEN_ON_SCREEN, CatalogError, envelope,
   type SourcedValue, type Summary, type ToolInput,
 } from "./contracts";
+import { withoutEvidence } from "./lean";
 import { fitsResponseBudget, MAX_RESPONSE_BYTES } from "./response";
 
 const SITE = "https://oh-my-design.kr";
@@ -388,7 +389,7 @@ const NOT_KNOWN = [
 ];
 
 export function getScreenContext(
-  { id, key, include = [...CONTEXT_GROUPS] }: ToolInput<"get_screen_context">,
+  { id, key, include = [...CONTEXT_GROUPS], evidence }: ToolInput<"get_screen_context">,
   manifest: PublicManifest | null = COMMITTED_MANIFEST,
   outlines: Outlines = COMMITTED_OUTLINES,
   budget: number = MAX_RESPONSE_BYTES,
@@ -424,14 +425,15 @@ export function getScreenContext(
   }
   if (groups.includes("typography") && tokens.fonts) from.fonts = tokens.fonts;
   if (groups.includes("components")) {
-    const states = getComponentStates({ id });
+    const states = getComponentStates({ id, evidence: true });
     if (states.components.length) from.components = states.components;
     else absent.push("from_design_md.components");
   }
 
   // A component-rich DESIGN.md can outgrow one response. Rather than fail, leave the largest DESIGN.md groups out, in
   // this order, name them, and let next point to the tool that gives them whole.
-  const answer = () => screensEnvelope(manifest, {
+  const shown = <T extends object>(data: T) => (evidence ? data : withoutEvidence(data));
+  const answer = () => shown(screensEnvelope(manifest, {
     reference,
     screen: screenOf(s, card),
     ...(outline ? { outline } : {}),
@@ -444,7 +446,7 @@ export function getScreenContext(
     from_design_md: from,
     not_known_for_this_screen: NOT_KNOWN,
     next: nextFor(id, key),
-  }, absent);
+  }, absent));
   let data = answer();
   const omitted: string[] = [];
   for (const group of ["components", "fonts", "typography", "spacing", "rounded"]) {
