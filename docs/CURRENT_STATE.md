@@ -12,7 +12,8 @@
 | 일 | 가지 · 작업 폴더(`.claude/worktrees/`) | 상태 |
 |---|---|---|
 | 승인된 화면(브랜드, 연결) | `feat/brand-pages` · `brand-pages` | `site-build`. 지시서 `docs/research/2026-12-28-platform/briefs/brief-6-pages.md`. 홈은 오너 확인 뒤에 시작 |
-| 에이전트 로고, 빈 로고 다섯, 낡은 잠금 글 | `feat/agent-marks`, `feat/logos-and-lock` | `marks`. 지시서 `brief-7-marks.md` |
+| 에이전트 로고 | `feat/agent-marks`(푸시 안 함) | 끝남. 여섯(Claude, Claude Code, ChatGPT, Codex, Dots, Muse)은 회사가 허락을 먼저 요구한다 → 이름만 쓸지 오너 답 대기(추천: 이름, 비교 그림 `mock3/logos-or-names.jpg`). `web/src/data/agent-marks.ts` 한 곳에서 바뀐다 |
+| 기아, 신한은행 로고와 쓰기 안내 | `feat/logos-and-lock`(#177) | 전후 그림을 오너에게 보냄, 머지 대기. 구글은 신청 필요, 테슬라와 레볼루트는 사이트가 막음 |
 
 **합쳐짐(22:00쯤):** #171 Next.js 16.5.3 · #172 에이전트 서버 · #173 도구 목록 · #174 CI · #176 약관. 운영에서 도구 12개를 모두 불러 확인. main의 필수 검사: 「CLI」, 「Web and reference integrity」. **열린 PR:** #165 #166 #168 일본어 묶음(폰 메뉴 B 구현 뒤) · #129 충돌 · #102.
 
@@ -28,7 +29,7 @@
 1. 오너가 Muse, 피클, Grok Bot에서 한 번씩 시험(보낼 글은 연결 화면 시안) → 값만 주는 등록용 주소 → 공식 목록 제출.
 2. 홈 구현(오너 확인 뒤), 상위 100곳의 빈칸 채우기.
 3. 승인된 화면 구현(홈, 브랜드, 연결), 폰 메뉴 B, 글 화면 B. 목록 페이지 HTML이 1.3MB라 구현할 때 같이 줄인다.
-4. 로고가 없는 상위 곳 채우기: 기아, 테슬라, 구글, 신한은행, 레볼루트. LINE 등 네 곳은 허가가 필요해 싣지 않는다.
+4. 브랜드 아이콘 352개에는 사용 규칙 기록이 없다(Claude, OpenAI 포함). 많이 쓰는 100곳부터 확인. LINE 등 네 곳은 허가가 필요해 싣지 않고, Apple은 오너가 알고 싣기로 했다.
 
 ## 알아 둘 것
 
