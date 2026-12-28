@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회원가입</title>
+<style>
+  /* 값 출처: oh-my-design "karrot" (카탈로그 2.0.6, 2026-07-11 확인)
+     [빌림] = 값은 있지만 다른 용도의 값을 여기에 가져다 쓴 것
+     [임의] = 자료에 없어서 화면을 만들려고 정한 것 */
+  :root {
+    --primary: #ff6f0f;
+    --primary-hover: #ff9e66;
+    --primary-pressed: #ff9e66;
+    --on-primary: #ffffff;
+    --canvas: #ffffff;
+    --foreground: #212124;
+    --muted: #868b94;
+    --hairline: #eaebee;
+    --error: #fa2314;
+    --radius-md: 8px;
+    --sm: 4px;
+    --md: 8px;
+    --lg: 12px;
+    --xl: 16px;
+    --section: 64px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: -0.02em;
+    word-break: keep-all; /* [임의] 한글 줄바꿈 */
+  }
+
+  main {
+    max-width: 390px;          /* 요청하신 휴대폰 폭 */
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: var(--section) var(--xl) var(--xl);
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1 {
+    margin: 0 0 var(--md);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 135%;
+    letter-spacing: 0;
+  }
+
+  .lead { margin: 0 0 calc(var(--xl) * 2); color: var(--muted); }  /* [임의] 32px = 16px × 2 */
+
+  form { flex: 1; display: flex; flex-direction: column; }
+
+  .field { margin-bottom: var(--xl); }
+
+  label.name {
+    display: block;
+    margin-bottom: var(--md);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  input[type="tel"], input[type="text"] {
+    width: 100%;
+    padding: var(--lg) var(--xl);          /* [빌림] 입력창 안쪽 여백 */
+    border: 1px solid var(--hairline);     /* [빌림] 선 색, [임의] 1px */
+    border-radius: var(--radius-md);       /* [빌림] 마케팅 웹의 모서리 */
+    background: var(--canvas);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  input::placeholder { color: var(--muted); }
+  /* 포커스: 입력창 값이 측정되지 않아 브라우저 기본 표시를 그대로 둠 */
+
+  input[aria-invalid="true"] {
+    border: 2px solid var(--error);
+    padding: calc(var(--lg) - 1px) calc(var(--xl) - 1px);
+  }
+
+  .error {
+    display: none;
+    margin: var(--sm) 0 0;
+    color: var(--error);
+    font-size: 13px;
+  }
+  .error.on { display: block; }
+
+  .bottom { margin-top: auto; padding-top: var(--xl); }
+
+  .agree {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--md);
+    font-size: 14px;
+  }
+  .agree input {
+    margin: 0;
+    width: var(--xl);
+    height: var(--xl);
+    margin-top: 2px;                 /* [임의] 글줄 가운데 맞춤 */
+    accent-color: var(--primary);    /* [빌림] */
+    flex: none;
+  }
+
+  button {
+    width: 100%;
+    margin-top: var(--xl);
+    padding: var(--lg) var(--xl);        /* [빌림] Box Button 크기값은 없음 */
+    border: 0;
+    border-radius: var(--radius-md);     /* [빌림] */
+    background: var(--primary);
+    color: var(--on-primary);
+    font: inherit;
+    font-weight: 700;                    /* [빌림] */
+    cursor: pointer;
+  }
+  button:hover { background: var(--primary-hover); }
+  button:active { background: var(--primary-pressed); }
+
+  .done { margin: var(--md) 0 0; text-align: center; font-size: 14px; min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>반가워요!<br>휴대폰 번호로 시작해요</h1>
+  <p class="lead">동네 이웃과 안심하고 거래할 수 있게<br>몇 가지만 알려 주세요.</p>
+
+  <form id="signup" novalidate>
+    <div class="field">
+      <label class="name" for="phone">휴대폰 번호</label>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="01012345678" aria-describedby="phone-error">
+      <p class="error" id="phone-error" role="alert">휴대폰 번호를 다시 확인해 주세요</p>
+    </div>
+
+    <div class="field">
+      <label class="name" for="nickname">닉네임</label>
+      <input id="nickname" type="text" autocomplete="nickname" placeholder="이웃에게 보여질 이름이에요" aria-describedby="nickname-error">
+      <p class="error" id="nickname-error" role="alert">닉네임을 입력해 주세요</p>
+    </div>
+
+    <div class="bottom">
+      <label class="agree">
+        <input id="terms" type="checkbox" aria-describedby="terms-error">
+        <span>(필수) 이용약관과 개인정보 처리방침에 동의해요</span>
+      </label>
+      <p class="error" id="terms-error" role="alert">약관에 동의해 주세요</p>
+
+      <button type="submit">인증문자 받기</button>
+      <p class="done" id="done" role="status"></p>
+    </div>
+  </form>
+</main>
+
+<script>
+  const form = document.getElementById('signup');
+  const checks = [
+    ['phone', el => /^01[016789]\d{7,8}$/.test(el.value.replace(/[\s-]/g, ''))],
+    ['nickname', el => el.value.trim() !== ''],
+    ['terms', el => el.checked],
+  ];
+
+  function show(id, ok) {
+    document.getElementById(id).setAttribute('aria-invalid', String(!ok));
+    document.getElementById(id + '-error').classList.toggle('on', !ok);
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    let firstBad = null;
+    for (const [id, valid] of checks) {
+      const el = document.getElementById(id);
+      const ok = valid(el);
+      show(id, ok);
+      if (!ok && !firstBad) firstBad = el;
+    }
+    if (firstBad) firstBad.focus();
+    document.getElementById('done').textContent =
+      firstBad ? '' : '예시 화면이라 문자는 보내지 않아요';
+  });
+
+  form.addEventListener('input', event => {
+    show(event.target.id, true);
+    document.getElementById('done').textContent = '';
+  });
+</script>
+</body>
+</html>
