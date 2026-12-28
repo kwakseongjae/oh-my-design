@@ -102,7 +102,7 @@ button,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px sol
 #reply{white-space:pre-wrap;font-size:15px;line-height:1.6;margin:0 0 14px;max-height:46vh;overflow:auto}
 .side textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:16px;resize:vertical;margin:4px 0 12px}.side label{font-size:14px;color:var(--ink2)}.side .b{width:100%}
 .dec{margin-top:88px}.ask{font-size:18px;font-weight:600;margin-bottom:14px}
-.copy{background:var(--band);border-radius:14px;padding:16px 18px;margin:0 0 14px;max-width:70ch}.copy p{margin-bottom:12px}
+.copy{background:var(--band);border-radius:14px;padding:16px 18px;margin:0 0 14px;max-width:70ch}.copy p{margin-bottom:12px;white-space:pre-line}
 .fig{margin:24px 0}.shots{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.shot{margin:0;flex:1 1 340px}.shot.phone{flex:0 1 184px}
 .frame{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}.frame.tall{max-height:440px}.frame img{display:block;width:100%;height:auto}
 figcaption,.cap{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.5}
