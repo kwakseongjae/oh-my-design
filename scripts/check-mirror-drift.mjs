@@ -82,20 +82,20 @@ const SKILL_MIRRORS = [
 ];
 
 /** Skills that live in a mirror with no `skills/` source, on purpose.
- *  Repo-local tooling and Core-v2 write gates: they are not shipped to npm and
+ *  Repo-local tooling and catalog authoring: they are not shipped to npm and
  *  must not be, so their absence from `skills/` is the correct state, not drift.
  *  Anything appearing in a mirror that is NOT on this list is an orphan — either
  *  a skill someone forgot to add to `skills/`, or a leftover from a rename. */
 const MIRROR_ONLY_SKILLS = new Set([
   "google-analytics",          // repo-local GA4 analysis, not a product skill
   "omd",                       // legacy `omd` invocation router
-  "omd-add-reference",         // Core v2 write gate
-  "omd-batch-launch",          // Core v2 write gate
-  "omd-component-harvest",     // Core v2 write gate
+  "omd-add-reference",         // catalog authoring
+  "omd-batch-launch",          // catalog authoring
+  "omd-component-harvest",     // catalog authoring
   "omd-lab-01-designmd-impact",// archived Lab #01 gate
-  "omd-migrate",               // Core v2 write gate
+  "omd-migrate",               // catalog authoring
   "omd-release-hygiene",       // repo-local release checklist
-  "omd-token-backfill",        // Core v2 write gate
+  "omd-token-backfill",        // catalog authoring
 ]);
 
 const MANAGED_HEADER =
