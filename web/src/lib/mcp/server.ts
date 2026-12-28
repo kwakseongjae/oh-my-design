@@ -1,10 +1,14 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { after } from "next/server";
-import { compareReferences, getComponentStates, getDesignMd, getReference, getTokens, searchReferences } from "./catalog";
-import { annotations, CatalogError, errorEnvelope, inputs, outputs, SCREEN_USE, titles, type ToolName } from "./contracts";
+import { briefOf, compareReferences, getComponentStates, getDesignMd, getReference, getTokens, searchReferences } from "./catalog";
+import { annotations, CatalogError, envelope, errorEnvelope, inputs, outputs, SCREEN_USE, titles, type ToolName } from "./contracts";
 import { getScreenContext, getServiceScreens, listScreenTypes, searchScreens } from "./screens";
+import { getLogo } from "./logo";
 import { countToolCall } from "./operations";
-import { toolResult } from "./response";
+import { MAX_RESPONSE_BYTES, toolResult } from "./response";
+import { screenImage } from "./screen-image";
+
+const INSTRUCTIONS = "Measured designs of real products, for making pages, slides, posters or messages in their style. Usual order: search_references to find an id, get_design_brief for the few values to start from, then get_tokens, get_component_states or get_design_md only for what the brief does not have. For screens: search_screens, then get_screen_context (image returns the picture). A value listed as absent is not known: leave it out and say so, never invent it. Marks and screens belong to their companies.";
 
 /** Everything a tool declares besides its description. The title is repeated in annotations for clients of the older revisions. */
 function definition<T extends ToolName>(tool: T) {
@@ -12,10 +16,11 @@ function definition<T extends ToolName>(tool: T) {
 }
 
 export function createMcpServer(): McpServer {
-  const server = new McpServer({ name: "oh-my-design", version: "2.1.0" }, { capabilities: { tools: {} } });
-  async function call(tool: ToolName, run: () => Record<string, unknown> | Promise<Record<string, unknown>>, ids: readonly string[] = []) {
+  const server = new McpServer({ name: "oh-my-design", version: "2.2.0" }, { capabilities: { tools: {} }, instructions: INSTRUCTIONS });
+  type Data = Record<string, unknown>;
+  async function call(tool: ToolName, run: () => Data | Promise<Data>, ids: readonly string[] = [], extra: (data: Data) => Parameters<typeof toolResult>[2] = () => ({})) {
     after(() => countToolCall(tool, ids));
-    try { return toolResult(await run()); }
+    try { const data = await run(); return toolResult(data, false, extra(data)); }
     catch (error) {
       return toolResult(error instanceof CatalogError
         ? errorEnvelope(error.code, error.message)
@@ -26,6 +31,13 @@ export function createMcpServer(): McpServer {
     description: "Search the public catalog by id, name, Hangul display name, country, category, Overview, and search terms written ahead of time for each reference in English, Korean, Japanese and Chinese (mood, product type, colour families), so vague requests like \"calm blue fintech\" work. No query leaves the server. Verified references rank first. search_mode is hybrid when the term index is present, otherwise keyword.",
     ...definition("search_references"),
   }, (args) => call("search_references", () => searchReferences(args)));
+  server.registerTool("get_design_brief", {
+    description: "Start here once you have an id: the reference in at most 1,000 characters, ready to work from. Canvas, text and main-button colours, button size, face, body size and up to three rules, each copied from the file with its name there. A value the file does not have is left out and named in absent.",
+    ...definition("get_design_brief"),
+  }, ({ id, ...options }) => call("get_design_brief", () => {
+    const { text, values, absent, summary } = briefOf(id, options);
+    return envelope({ reference: summary, lang: options.lang ?? "en", ...(options.for ? { for: options.for } : {}), brief: text, values }, absent);
+  }, [id], (data) => ({ text: String(data.brief) })));
   server.registerTool("get_reference", {
     description: "Get an exact reference's identity, verification status, v3 table of contents, token counts and evidence sources.",
     ...definition("get_reference"),
@@ -46,6 +58,10 @@ export function createMcpServer(): McpServer {
     description: "Lay 2–4 exact references' measured values side by side by claim path. Missing cells are absent. No score, recommendation or generated values.",
     ...definition("compare_references"),
   }, (args) => call("compare_references", () => compareReferences(args), args.ids));
+  server.registerTool("get_logo", {
+    description: "The company's own logo as SVG and the icon its site declares, when this site holds them, with source, licence note and the company's guideline. The mark belongs to the company: the answer says what that means and how a company asks for removal. Nothing is redrawn; what is not held is absent.",
+    ...definition("get_logo"),
+  }, (args) => call("get_logo", () => getLogo(args), [args.id]));
 
   // Screens: real product screens, each beside its service's measured DESIGN.md. Every result names whose the screen
   // is, when and how it was shot, and how to ask for it to be taken down.
@@ -63,8 +79,19 @@ export function createMcpServer(): McpServer {
     ...definition("get_service_screens"),
   }, (args) => call("get_service_screens", () => getServiceScreens(args), [args.id]));
   server.registerTool("get_screen_context", {
-    description: `${screens} One screen together with the measured values to build something like it: the DESIGN.md colours seen on that screen with their evidence, and, labelled as coming from the service's DESIGN.md rather than from the screen, its type scale, fonts, radii, spacing and components with measured states. not_known_for_this_screen lists what the data cannot say.`,
+    description: `${screens} One screen together with the measured values to build something like it: the DESIGN.md colours seen on that screen with their evidence, and, labelled as coming from the service's DESIGN.md rather than from the screen, its type scale, fonts, radii, spacing and components with measured states. not_known_for_this_screen lists what the data cannot say. With image ("mobile" or "desktop") the picture itself comes too.`,
     ...definition("get_screen_context"),
-  }, (args) => call("get_screen_context", () => getScreenContext(args), [args.id]));
+  }, async (args) => {
+    let picture: string | undefined;
+    return call("get_screen_context", async () => {
+      if (!args.image) return getScreenContext(args);
+      getScreenContext(args); // An unknown id or screen is an error before anything is fetched.
+      const { data, ...image } = { data: undefined, ...await screenImage({ id: args.id, key: args.key, device: args.image }) };
+      picture = data;
+      // The values beside the picture get what the picture leaves of the answer's budget.
+      const context = getScreenContext(args, undefined, undefined, MAX_RESPONSE_BYTES - (data?.length ?? 0) - 1024);
+      return { ...context, image, absent: image.returned ? context.absent : [...context.absent, "image"] };
+    }, [args.id], () => ({ image: picture }));
+  });
   return server;
 }

@@ -56,6 +56,18 @@ export function validManifest(raw: unknown, allowLocalBase: boolean): PublicMani
   return services.length ? { generated: str(m.generated) ?? "", base, services } : null;
 }
 
+/** The file names the manifest lists for a service: each record's still, and its small rendition when it has one.
+ *  Nothing else in the store is answered, by the image route (app/screens-img) or by the MCP tools. */
+export function listedFiles(records: { key: string; width: number; thumb?: boolean }[]): Set<string> {
+  const files = new Set<string>();
+  for (const r of records) {
+    if (!r || typeof r.key !== "string" || !Number.isInteger(r.width)) continue;
+    files.add(`${r.width}-${r.key}.jpg`);
+    if (r.thumb === true) files.add(`${r.width}-${r.key}.thumb.jpg`);
+  }
+  return files;
+}
+
 /** One published service as the Screens tab's model. Stills only, no full page; a record that says withheld or
  *  blocked (the script never writes one) is dropped all the same. With the store's https base the pages print our own
  *  path (published-base.ts SCREENS_IMG_PATH, answered by app/screens-img, which fetches from the store), never the store's address; a

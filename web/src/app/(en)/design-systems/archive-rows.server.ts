@@ -21,13 +21,12 @@
  * an initial. A record whose guideline forbids gallery or decorated use
  * (`risk_tier: "high"`: LINE, Cybozu, Loglass) shows no logo at all, as landing-a/caps.ts
  * already refuses it; its favicon and icon are the same protected mark, so neither is shown.
- * A product whose mark falls under such a company's guideline (UNDER_HIGH_RISK: kintone) is
+ * A product whose mark falls under such a company's guideline (lib/brand-logos.ts: kintone) is
  * treated the same.
  */
 
 import { REGISTRY, REGISTRY_BY_ID, type RefEntry } from "@/data/registry.generated";
-import logoCollection from "@/data/brand-logos.json";
-import iconCollection from "@/data/brand-icons.json";
+import { ICON_BY_ID, ICON_RECORDS, LOGO_BY_ID, LOGO_RECORDS, refusedBy, type LogoRecord } from "@/lib/brand-logos";
 import { CJK_RE } from "@/lib/landing-a/resolve";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { SEARCH_ALIASES } from "@/lib/search-aliases";
@@ -45,40 +44,7 @@ export interface ArchiveLogo {
   dark?: boolean;
 }
 
-interface LogoVariant {
-  ref: string;
-  source?: string;
-  license?: string;
-  dark_bg?: boolean;
-}
-interface LogoRecord {
-  id: string;
-  risk_tier?: string;
-  default_variant?: string;
-  variants: Record<string, LogoVariant>;
-}
-
-const LOGO_RECORDS = (logoCollection as unknown as { records: LogoRecord[] }).records;
-const LOGO_BY_ID = new Map(LOGO_RECORDS.map((r) => [r.id, r]));
-
-/** One harvested icon (data/brand-icons.json); `file` is relative to public/. */
-export interface IconRecord {
-  id: string;
-  file: string;
-  source_url: string;
-  page_url: string;
-  host: string;
-  declared: string;
-  width: number;
-  height: number;
-  format: string;
-  captured: string;
-  source_width?: number;
-  source_height?: number;
-}
-
-export const ICON_RECORDS = (iconCollection as unknown as { records: IconRecord[] }).records;
-const ICON_BY_ID = new Map(ICON_RECORDS.map((r) => [r.id, r]));
+export { ICON_RECORDS };
 
 /**
  * Registry favicons that are not a usable brand image, from a probe of all 396
@@ -91,14 +57,6 @@ const FAVICON_UNUSABLE = new Set([
   "megabox", "melon", "poya", "sainsburys", "serendie", "soomgo", "taishinbank", "thsr",
   "trenbe", "wconcept", "wired", "yogiyo",
 ]);
-
-/**
- * Products with no record of their own whose logo is governed by a `risk_tier: "high"` company
- * record (product id → company id). kintone (owner, 2026-11-04): Cybozu's logo page
- * (cybozu.co.jp/logotypes/) puts kintone's logo under the same application-and-review rule
- * and offers a kintone-logo self-check before applying.
- */
-const UNDER_HIGH_RISK: Record<string, string> = { kintone: "cybozu" };
 
 function svgLogo(rec: LogoRecord): ArchiveLogo | null {
   // A symbol reads at card size and does not repeat the name printed beside it.
@@ -114,8 +72,7 @@ function svgLogo(rec: LogoRecord): ArchiveLogo | null {
 /** The logo for a reference, or null (text only). */
 export function logoFor(id: string): ArchiveLogo | null {
   const rec = LOGO_BY_ID.get(id);
-  if (rec?.risk_tier === "high") return null;
-  if (LOGO_BY_ID.get(UNDER_HIGH_RISK[id])?.risk_tier === "high") return null;
+  if (refusedBy(id)) return null;
   if (rec) {
     const svg = svgLogo(rec);
     if (svg) return svg;

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
@@ -7,6 +7,7 @@ import { inputs, outputs, annotations, titles, CATALOG, NOTICE, SCREEN_USE, type
 import { MAX_RESPONSE_BYTES } from "@/lib/mcp/response";
 import { TEXT_JSON_LIMIT } from "@/lib/mcp/text";
 import { getComponentStates } from "@/lib/mcp/catalog";
+import { getLogo } from "@/lib/mcp/logo";
 import { mcpRateLimit } from "@/lib/mcp/operations";
 import { COMMITTED_MANIFEST, servicesOf } from "@/lib/mcp/screens";
 import { typeParam } from "@/lib/screens/screen-types";
@@ -63,6 +64,11 @@ async function tool(name: ToolName, args: object) {
   const { response, body } = await rpc("tools/call", { name, arguments: args });
   expect(response.status).toBe(200);
   const result = body.result as CallToolResult;
+  if (name === "get_design_brief" && !result.isError) {
+    // The brief is already the short form: its text part is the brief itself.
+    expect((result.content[0] as { text: string }).text).toBe((result.structuredContent as { brief: string }).brief);
+    return result;
+  }
   expect(result).toBeDefined();
   expect(result.structuredContent).toMatchObject({ catalog: CATALOG, notice: NOTICE });
   expect(result.content[0].type).toBe("text");
@@ -80,14 +86,15 @@ function noNulls(value: unknown): void {
 type ReferenceTool = "search_references" | "get_reference" | "get_design_md" | "get_tokens" | "get_component_states" | "compare_references";
 async function flushCounters() { await Promise.all(mocks.scheduled.splice(0).map((callback) => callback())); }
 
-it("initializes statelessly and lists exactly the ten read-only tools with input and output schemas", async () => {
+it("initializes statelessly and lists exactly the twelve read-only tools with input and output schemas", async () => {
   const init = await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "contract-test", version: "1" } });
   expect(init.response.status).toBe(200);
   expect(init.response.headers.has("mcp-session-id")).toBe(false);
-  expect(init.body.result.serverInfo).toEqual({ name: "oh-my-design", version: "2.1.0" });
+  expect(init.body.result.serverInfo).toEqual({ name: "oh-my-design", version: "2.2.0" });
+  expect(init.body.result.instructions).toContain("get_design_brief");
   const { body } = await rpc("tools/list");
   expect(body.result.tools.map((item: { name: string }) => item.name)).toEqual(Object.keys(inputs));
-  expect(body.result.tools).toHaveLength(10);
+  expect(body.result.tools).toHaveLength(12);
   for (const item of body.result.tools) {
     expect(item.title).toBe(titles[item.name as ToolName]);
     expect(item.annotations).toEqual({ ...annotations, title: item.title });
@@ -97,6 +104,65 @@ it("initializes statelessly and lists exactly the ten read-only tools with input
     expect(item.outputSchema.properties).toHaveProperty("catalog");
     expect(item.outputSchema.properties).toHaveProperty("notice");
   }
+});
+
+describe("get_design_brief", () => {
+  it("answers the text of /<id>/brief.md with the path of every value, within 1,000 characters", async () => {
+    const result = await tool("get_design_brief", { id: "toss" });
+    const data = outputs.get_design_brief.parse(result.structuredContent);
+    noNulls(data);
+    expect(data.brief.length).toBeLessThanOrEqual(1000);
+    expect(data.values).toContainEqual({ role: "button_fill", path: "components.tds-button.backgroundColor", value: "#3182f6" });
+    expect(data.reference.status).toBe("verified_v2");
+    const { GET: page } = await import("@/app/b/[lang]/[id]/route");
+    expect(await (await page(new Request("https://oh-my-design.kr/toss/brief.md"), { params: Promise.resolve({ lang: "en", id: "toss" }) })).text()).toBe(data.brief);
+  });
+
+  it("takes a purpose and a language, names what is absent and refuses an unknown id", async () => {
+    const slides = outputs.get_design_brief.parse((await tool("get_design_brief", { id: "airbnb", for: "slides", lang: "ko" })).structuredContent);
+    expect(slides).toMatchObject({ for: "slides", lang: "ko", absent: expect.arrayContaining(["main_button"]) });
+    expect(slides.brief).toContain("슬라이드");
+    const unknown = await tool("get_design_brief", { id: "toss-bank" });
+    expect(unknown.structuredContent).toMatchObject({ error: { code: "unknown_reference" } });
+    expect((await rpc("tools/call", { name: "get_design_brief", arguments: { id: "toss", for: "tattoo" } })).body.result.isError).toBe(true);
+  });
+});
+
+describe("get_logo", () => {
+  const logo = async (id: string) => outputs.get_logo.parse((await tool("get_logo", { id })).structuredContent);
+
+  it("gives the held SVGs with source, licence, whose they are and how to ask for removal", async () => {
+    const data = await logo("karrot");
+    noNulls(data);
+    expect(data.logos.find((l) => l.default)).toMatchObject({ variant: "symbol", url: "https://oh-my-design.kr/brand-svg/karrot/symbol.svg", source_url: "https://www.daangn.com" });
+    for (const l of data.logos) expect(existsSync(join(process.cwd(), "public", new URL(l.url).pathname))).toBe(true);
+    expect(data.ownership).toContain("belongs to Karrot");
+    expect(data.removal.url).toContain("brand-owner.yml");
+    expect(data).not.toHaveProperty("guideline_url"); // only the home page is recorded
+    expect(data.absent).toContain("guideline_url");
+    expect((await logo("11st")).guideline_url).toBe("https://www.11stcorp.com/brand");
+  });
+
+  it.each([["line", "https://line.me/ja/logo"], ["cybozu", "https://cybozu.co.jp/logotypes/"], ["kintone", "https://cybozu.co.jp/logotypes/"]])("gives %s's guideline and no file, as the archive does", async (id, guideline) => {
+    const data = await logo(id);
+    expect(data.logos).toEqual([]);
+    expect(data).not.toHaveProperty("icon");
+    expect(data.guideline_url).toBe(guideline);
+    expect(data.withheld).toContain("permission");
+    expect(JSON.stringify(data)).not.toMatch(/brand-svg|logos\/icons/);
+  });
+
+  it("answers every reference on the contract, and says absent when nothing is held", () => {
+    let none = 0;
+    for (const { id } of REGISTRY) {
+      const data = outputs.get_logo.parse(getLogo({ id }));
+      noNulls(data);
+      if (!data.logos.length) expect(data.absent).toContain("logos");
+      if (!data.logos.length && !data.icon) none++;
+      for (const l of data.logos) expect(l.url).toMatch(/^https:\/\/oh-my-design\.kr\/brand-svg\/.+\.svg$/);
+    }
+    expect(none).toBeGreaterThan(0);
+  });
 });
 
 describe("Accept", () => {
@@ -417,6 +483,47 @@ describe("screen tools", () => {
       expect(data.screens).toMatchObject({ published: true, use: SCREEN_USE });
       expect(JSON.stringify(data)).not.toContain(new URL(COMMITTED_MANIFEST!.base).host);
     }
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  const picture = async (bytes: number | "down", device = "mobile") => {
+    const asked: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      asked.push(url);
+      if (bytes === "down") throw new Error("unreachable");
+      return new Response(Buffer.alloc(url.includes(".thumb.") ? 1000 : bytes, 7));
+    }));
+    const target = servicesOf(COMMITTED_MANIFEST).flatMap((s) => s.cards.map((card) => ({ id: s.summary.id, key: card.key, widths: card.stills.map((still) => still.width) }))).find((c) => c.widths.some((w) => w < 800) && c.widths.some((w) => w >= 800))!;
+    const result = await tool("get_screen_context", { id: target.id, key: target.key, image: device });
+    return { asked, result, data: outputs.get_screen_context.parse(result.structuredContent), image: result.content.find((block) => block.type === "image") as { data: string; mimeType: string } | undefined };
+  };
+
+  it.skipIf(!FIRST)("return the picture itself on request, beside the values, inside the 256 KB answer", async () => {
+    const { asked, result, data, image } = await picture(100_000);
+    expect(asked).toHaveLength(1);
+    expect(image).toMatchObject({ mimeType: "image/jpeg", data: Buffer.alloc(100_000, 7).toString("base64") });
+    expect(data.image).toMatchObject({ returned: true, device: "mobile", rendition: "still" });
+    expect(data.seen_on_this_screen).toBeDefined();
+    expect(result.content[0].type).toBe("text");
+    // The store is read, never named.
+    expect(JSON.stringify(result.structuredContent)).not.toContain(new URL(COMMITTED_MANIFEST!.base).host);
+    expect((result.content[0] as { text: string }).text).not.toContain(new URL(COMMITTED_MANIFEST!.base).host);
+  });
+
+  it.skipIf(!FIRST)("send the small rendition when the picture is too large, and say so when none can be read", async () => {
+    const large = await picture(400_000, "desktop");
+    expect(large.data.image).toMatchObject({ returned: true, device: "desktop", rendition: "small" });
+    expect(Buffer.from(large.image!.data, "base64")).toHaveLength(1000);
+    const down = await picture("down");
+    expect(down.image).toBeUndefined();
+    expect(down.data.image).toMatchObject({ returned: false, reason: expect.stringContaining("address") });
+    expect(down.data.absent).toContain("image");
+    expect(down.data.screen?.images.mobile?.still).toMatch(/^https:\/\/oh-my-design\.kr\/screens-img\//);
+  });
+
+  it.skipIf(!FIRST)("fetch nothing for an unknown screen or when no picture is asked for", async () => {
+    expect((await tool("get_screen_context", { id: FIRST!.id, key: "zz-none", image: "mobile" })).structuredContent).toMatchObject({ error: { code: "unknown_screen" } });
+    expect((await tool("get_screen_context", { id: FIRST!.id, key: FIRST!.key })).content.map((block) => block.type)).toEqual(["text"]);
     expect(fetch).not.toHaveBeenCalled();
   });
 

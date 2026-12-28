@@ -16,7 +16,7 @@
  * starts with an empty CDN cache, so a takedown (scripts/publish-screens.mjs --remove, then deploy) stops here at once.
  */
 import committed from "@/data/screens-public.generated.json";
-import { validManifest } from "@/lib/screens/manifest";
+import { listedFiles, validManifest } from "@/lib/screens/manifest";
 
 export const runtime = "nodejs";
 
@@ -29,17 +29,6 @@ const manifest = validManifest(committed, false);
 
 const notFound = () =>
   new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": ROBOTS } });
-
-/** The file names the manifest lists for a service: each record's still, and its small rendition when it has one. */
-function listedFiles(records: { key: string; width: number; thumb?: boolean }[]): Set<string> {
-  const files = new Set<string>();
-  for (const r of records) {
-    if (!r || typeof r.key !== "string" || !Number.isInteger(r.width)) continue;
-    files.add(`${r.width}-${r.key}.jpg`);
-    if (r.thumb === true) files.add(`${r.width}-${r.key}.thumb.jpg`);
-  }
-  return files;
-}
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string; file: string }> }) {
   const { slug, file } = await params;
