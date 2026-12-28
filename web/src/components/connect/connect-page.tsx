@@ -35,7 +35,7 @@ export function ConnectPage({ locale, agents = shownAgents() }: { locale: PageLo
         <div className="kit-w">
           <section className="cn-hero">
             <h1>{t.h1[0]}<br />{t.h1[1]}</h1>
-            <p>{t.sub[0]}<br />{t.sub[1]}</p>
+            <p>{t.sub[0]} <br />{t.sub[1]}</p>
             <div className="cn-address kit-mono">
               <span>{MCP_ADDRESS.replace("https://", "")}</span>
               <ConnectCopyButton agent="any" what="address" text={MCP_ADDRESS} labels={t.address} className="kit-pill kit-pill-primary kit-pill-small" />

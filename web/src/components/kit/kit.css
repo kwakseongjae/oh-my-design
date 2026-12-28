@@ -112,6 +112,7 @@
   .kit-panel{grid-template-columns:repeat(var(--cols-s,2),minmax(0,1fr));border-radius:24px}
   .kit-card{border-radius:18px}
   .kit .kit-note{padding:12px 6px 0}
+  .kit-rights .kit-w>p{padding:0 6px}
   .kit-brand{height:176px;padding:15px 16px;--size:68px}
   .kit-brand b,.kit-colour b{font-size:16px}
   .kit-brand small,.kit-colour small{font-size:13.5px}
