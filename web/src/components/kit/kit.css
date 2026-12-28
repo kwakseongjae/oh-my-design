@@ -92,10 +92,9 @@
 .kit-brand:has(.kit-mark[data-wide]){--echo:.45}
 .kit-brand :is(.kit-mark[data-wide],.kit-dots[data-beside]){--size:64px;--most:100cqw}
 .kit-brand .kit-mark[data-wide]>i:nth-child(3){display:none}
-/* the colours stand beside a mark only where all of them fit: the room left, times a lot, is either nothing or enough */
-.kit-dots{--tile:var(--size);--dots:52px;max-width:clamp(0px,calc((100cqw - var(--tile) - var(--dots) - 10px)*9999),var(--dots));overflow:hidden}
+/* the colours stand beside a mark only where all of them fit: what is missing, times a lot, is nothing or moves them off the card */
+.kit-dots{--tile:var(--size);--dots:52px;margin-left:calc(clamp(0px,calc((var(--tile) + var(--dots) + 10px - 100cqw)*9999),400px)*-1)}
 .kit-dots i{width:16px;height:16px;border-radius:50%;margin-right:-4px;box-shadow:0 0 0 2px var(--sq-card),inset 0 0 0 1px var(--sq-tile-edge)}
-.kit-dots i:last-child{margin-right:0}
 
 /* a brand as a card on its own colour */
 .kit-colour{display:block;height:238px;--size:88px}
