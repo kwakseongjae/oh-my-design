@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import shapes from "@/data/logo-shapes.json";
+import { proportions, shapes } from "@/data/logo-shapes.json";
 import { REGISTRY } from "@/data/registry.generated";
 import { ICON_RECORDS, LOGO_RECORDS } from "@/lib/brand-logos";
-import { heroPicture, tileFor } from "./logo-picture.server";
+import { logoPicture, tileFor, variantPicture } from "./logo-picture.server";
 
 const files = [...new Set([...LOGO_RECORDS.flatMap((r) => Object.values(r.variants).map((v) => v.ref)), ...ICON_RECORDS.map((r) => r.file)])];
 
@@ -21,7 +21,7 @@ describe("logo pictures", () => {
 
   it("draws no mark of a company whose guideline forbids it, only its colours", () => {
     for (const id of ["line", "cybozu", "loglass", "kintone"]) {
-      expect(heroPicture(id), id).toBeNull();
+      expect(logoPicture(id), id).toBeNull();
       const tile = tileFor(id);
       if (tile) expect(tile, id).toHaveProperty("colors");
     }
@@ -30,7 +30,7 @@ describe("logo pictures", () => {
 
   it("every picture is a stored file, and no reference gets a remote favicon or our own logo", () => {
     for (const { id } of REGISTRY) {
-      for (const logo of [heroPicture(id), ((t) => (t && "logo" in t ? t.logo : null))(tileFor(id))]) {
+      for (const logo of [logoPicture(id), ((t) => (t && "logo" in t ? t.logo : null))(tileFor(id))]) {
         if (!logo) continue;
         expect(logo.src, id).toMatch(/^\/(brand-svg|logos\/icons)\//);
         expect(existsSync(join(process.cwd(), "public", logo.src)), logo.src).toBe(true);
@@ -38,11 +38,25 @@ describe("logo pictures", () => {
     }
   });
 
-  it("a wordmark never goes on a square tile", () => {
-    for (const { id } of REGISTRY) {
-      const tile = tileFor(id);
-      if (tile && "logo" in tile) expect(tile.logo.wide, id).toBeUndefined();
+  it("a company with any file that may be shown has it on its card, never its colours", () => {
+    for (const record of LOGO_RECORDS) {
+      if (record.risk_tier === "high") continue;
+      expect(tileFor(record.id), record.id).toEqual({ logo: logoPicture(record.id) });
+      expect(logoPicture(record.id), record.id).not.toBeNull();
     }
-    expect(heroPicture("naver")?.wide).toBe(true);
+    for (const id of ["kakao", "naver", "samsung", "coupang", "kurly", "hyundaicard"]) expect(logoPicture(id)?.wide, id).toBeDefined();
+    expect(logoPicture("karrot")?.wide).toBeUndefined();
+  });
+
+  it("every wordmark has its proportions, and covers the same area as the others unless it is too tall", () => {
+    const wordmarks = LOGO_RECORDS.flatMap((r) => Object.entries(r.variants).filter(([name]) => name !== "symbol").map(([name, v]) => ({ name, v })));
+    expect(Object.keys(proportions).sort()).toEqual([...new Set(wordmarks.map(({ v }) => v.ref))].sort());
+    for (const { name, v } of wordmarks) {
+      const [ratio, across, down] = (proportions as Record<string, number[]>)[v.ref];
+      const { span } = variantPicture(name, v).wide!;
+      const height = (span / ratio) * down, area = span * across * height;
+      expect(height, v.ref).toBeLessThanOrEqual(0.625);
+      if (height < 0.61) expect(area, v.ref).toBeCloseTo(0.47, 2);
+    }
   });
 });

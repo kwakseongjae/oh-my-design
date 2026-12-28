@@ -7,9 +7,13 @@ import { fetchViewCounts } from "./view-counts.server";
 const DEPLOYMENT = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? new Date().toISOString().slice(0, 10);
 
 type Counts = Record<string, number>;
-/** A failed read throws inside the cache and so is not kept; the caller then has no counts of that kind. */
+/** Only counts are kept. A failed read, or an empty one (no credentials), throws inside the cache; the caller has none. */
 const kept = (key: string, read: () => Promise<Counts>) => {
-  const cached = unstable_cache(read, [key, DEPLOYMENT], { revalidate: false });
+  const cached = unstable_cache(async () => {
+    const counts = await read();
+    if (!Object.keys(counts).length) throw new Error(`${key}: nothing to keep`);
+    return counts;
+  }, [key, DEPLOYMENT], { revalidate: false });
   return () => cached().catch((): Counts => ({}));
 };
 const installsOf = kept("omd-popularity-installs-v1", fetchInstallCounts);

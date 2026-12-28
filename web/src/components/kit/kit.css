@@ -49,16 +49,19 @@
 .kit-tile[data-shape="fill"] img{width:60%;height:60%;object-fit:cover;border-radius:24%}
 .kit-tile[data-app] img{width:100%;height:100%;border-radius:inherit}
 .kit-tile[data-ink]{background:var(--sq-n900)}
+.kit-tile[data-ink]:not([data-app])::after{border-color:rgba(255,255,255,.1)}
 .kit-colors{display:grid;grid-template-columns:1fr 1fr;width:56%;height:56%;border-radius:24%;overflow:hidden}
 .kit-colors>u:first-child:nth-last-child(odd){grid-column:1/-1}
-.kit-mark[data-wide]{width:max-content;max-width:min(320px,100%);margin-inline:auto}
-.kit-mark[data-wide] .kit-tile{position:relative;height:100%;padding:0 calc(var(--size)*.34)}
-.kit-mark[data-wide] .kit-tile img{width:auto;max-width:220px;height:calc(var(--size)*.38)}
+/* a wordmark: the tile is as wide as the file and a margin, at least square and at most --most; the file is always whole */
+.kit-mark[data-wide],.kit-dots[data-beside]{--tile:max(var(--size),calc(var(--size)*(var(--span) + .6)))}
+.kit-mark[data-wide]{width:min(var(--tile),var(--most,100%));margin-inline:auto}
+.kit-mark[data-wide] .kit-tile{padding:0 10px}
+.kit-mark[data-wide] .kit-tile img{width:calc(var(--size)*var(--span));max-width:100%;height:auto;aspect-ratio:var(--ratio)}
 /* dark parts disappear on the dark tile: in the dark that mark gets a white plate */
 @media (prefers-color-scheme:dark){
   html[data-scheme="device"] .kit-tile[data-shape="dark"]:not([data-ink]) img{background:#fff;padding:9%;border-radius:24%;width:62%;height:62%}
   html[data-scheme="device"] .kit-mark[data-wide] .kit-tile[data-shape="dark"]:not([data-ink]){background:#fff}
-  html[data-scheme="device"] .kit-mark[data-wide] .kit-tile[data-shape="dark"]:not([data-ink]) img{width:auto;height:calc(var(--size)*.38);padding:0;border-radius:0}
+  html[data-scheme="device"] .kit-mark[data-wide] .kit-tile[data-shape="dark"]:not([data-ink]) img{width:calc(var(--size)*var(--span));height:auto;padding:0;border-radius:0}
 }
 
 /* an agent's square mark (--size from the place), and a lockup in place of its name (--capital: the height of its capitals) */
@@ -76,7 +79,7 @@
 }
 
 /* a brand as a card: name, kind, its colours, its mark; the glow is its colour */
-.kit-brand{display:block;height:186px;padding:19px 20px;--size:84px;transition:box-shadow .2s}
+.kit-brand{display:block;height:186px;padding:19px 20px;--size:84px;container-type:inline-size;transition:box-shadow .2s}
 .kit-brand:hover{box-shadow:inset 0 0 0 1px var(--sq-line)}
 .kit-brand::before{content:"";position:absolute;right:-70px;bottom:-90px;width:270px;height:270px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:var(--sq-glow)}
 .kit-brand:focus-visible,.kit-colour:focus-visible{outline-offset:-3px}
@@ -85,11 +88,19 @@
 .kit-brand small,.kit-colour small{font-size:14px;line-height:1.45;color:var(--sq-ink-2);margin-top:3px}
 .kit-brand .kit-mark{position:absolute;right:20px;bottom:20px}
 .kit-dots{position:absolute;left:20px;bottom:20px;display:flex;z-index:2}
+/* a wordmark's tile is lower, spans the card when it has to, and its rings stay near it, clear of a name of two lines */
+.kit-brand:has(.kit-mark[data-wide]){--echo:.45}
+.kit-brand :is(.kit-mark[data-wide],.kit-dots[data-beside]){--size:64px;--most:100cqw}
+.kit-brand .kit-mark[data-wide]>i:nth-child(3){display:none}
+/* the colours stand beside a mark only where all of them fit: the room left, times a lot, is either nothing or enough */
+.kit-dots{--tile:var(--size);--dots:52px;max-width:clamp(0px,calc((100cqw - var(--tile) - var(--dots) - 10px)*9999),var(--dots));overflow:hidden}
 .kit-dots i{width:16px;height:16px;border-radius:50%;margin-right:-4px;box-shadow:0 0 0 2px var(--sq-card),inset 0 0 0 1px var(--sq-tile-edge)}
+.kit-dots i:last-child{margin-right:0}
 
 /* a brand as a card on its own colour */
 .kit-colour{display:block;height:238px;--size:88px}
-.kit-colour-s{position:absolute;inset:0 0 72px;display:grid;place-items:center;background:var(--c);overflow:hidden}
+.kit-colour-s{position:absolute;inset:0 0 72px;display:grid;place-items:center;padding:0 16px;background:var(--c);overflow:hidden}
+.kit-colour .kit-mark[data-wide]{--size:72px}
 .kit-colour .kit-mark>i{border-color:var(--on);opacity:.34}
 .kit-colour .kit-mark>i:nth-child(2){opacity:.2}
 .kit-colour .kit-mark>i:nth-child(3){opacity:.1}
@@ -106,9 +117,12 @@
 .kit-rights+.sq-foot{margin-top:0}
 
 /* four narrow cards in a row: the rings stay clear of the name */
-@media (min-width:701px) and (max-width:1000px){
+@media (min-width:701px) and (max-width:1103px){
   .kit-brand{--echo:.62}
   .kit-brand .kit-mark>i:nth-child(3){display:none}
+}
+@media (min-width:701px) and (max-width:860px){
+  .kit-brand{--size:68px}
 }
 @media (max-width:700px){
   .kit-w{padding:0 16px}
@@ -125,8 +139,10 @@
   .kit-brand b,.kit-colour b{font-size:16px}
   .kit-brand small,.kit-colour small{font-size:13.5px}
   .kit-brand .kit-mark{right:16px;bottom:16px}
+  .kit-brand :is(.kit-mark[data-wide],.kit-dots[data-beside]){--size:52px}
+  .kit-colour .kit-mark[data-wide]{--size:60px}
   .kit-mark>i:nth-child(3){display:none}
-  .kit-dots{left:16px;bottom:16px}
+  .kit-dots{left:16px;bottom:16px;--dots:40px}
   .kit-dots i{width:13px;height:13px}
   .kit-colour{height:206px;--size:74px}
   .kit-colour-s{bottom:66px}

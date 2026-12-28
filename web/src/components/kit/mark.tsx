@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { LogoPicture, TilePicture } from "@/lib/logo-picture.server";
 
 /**
@@ -8,7 +9,7 @@ import type { LogoPicture, TilePicture } from "@/lib/logo-picture.server";
 export function Mark({ picture, app = false }: { picture: TilePicture; /** An app icon, already a tile: it covers ours. */ app?: boolean }) {
   const logo: LogoPicture | null = "logo" in picture ? picture.logo : null;
   return (
-    <span className="kit-mark" data-wide={logo?.wide} aria-hidden="true">
+    <span className="kit-mark" data-wide={logo?.wide ? true : undefined} style={logo?.wide ? ({ "--span": logo.wide.span, "--ratio": logo.wide.ratio } as CSSProperties) : undefined} aria-hidden="true">
       <i /><i /><i />
       <span className="kit-tile" data-shape={logo?.shape} data-ink={logo?.onInk} data-app={app || undefined}>
         {logo ? (

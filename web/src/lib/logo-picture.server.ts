@@ -5,7 +5,7 @@
  * guideline forbids showing its mark here gets none (lib/brand-logos.ts refusedBy). Where there is no picture the
  * company's own recorded colours stand in: never our logo, never an initial, never a favicon from another host.
  */
-import shapes from "@/data/logo-shapes.json";
+import files from "@/data/logo-shapes.json";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
 import { ICON_BY_ID, LOGO_BY_ID, refusedBy, type LogoVariant } from "@/lib/brand-logos";
 import { luminance } from "@/lib/contrast";
@@ -18,23 +18,44 @@ export interface LogoPicture {
   shape: LogoShape;
   /** White artwork the company published for dark grounds: it stands on an ink tile in both schemes. */
   onInk?: true;
-  /** A wordmark or a lockup: the tile grows sideways with it. */
-  wide?: true;
+  /**
+   * A wordmark or a lockup, on a tile that grows sideways with it. `ratio`: the file's width over its height. `span`: how
+   * wide the file is drawn, in tile heights, so that every company's drawing covers the same area whatever its shape.
+   */
+  wide?: { ratio: number; span: number };
 }
 export type TilePicture = { logo: LogoPicture } | { colors: readonly string[] };
 
-export const shapeOf = (file: string): LogoShape => (shapes as Record<string, LogoShape>)[file] ?? "plain";
+export const shapeOf = (file: string): LogoShape => (files.shapes as Record<string, LogoShape>)[file] ?? "plain";
 
-export function variantPicture(name: string, variant: LogoVariant): LogoPicture {
-  return { src: "/" + variant.ref, shape: shapeOf(variant.ref), ...(variant.dark_bg ? { onInk: true } : {}), ...(name === "symbol" ? {} : { wide: true }) };
+/** A wordmark's drawing: its area as a share of the square of its tile's height, and the most of that height it takes. */
+const AREA = 0.47, TALLEST = 0.62;
+function wideOf(file: string): LogoPicture["wide"] {
+  const measured = (files.proportions as Record<string, number[]>)[file];
+  if (!measured) return undefined;
+  const [ratio, across, down] = measured;
+  const height = Math.min(Math.sqrt((AREA * down) / (ratio * across)), TALLEST);
+  return { ratio, span: Number(((height * ratio) / down).toFixed(3)) };
 }
 
-/** A square picture for a card: the symbol, else the icon the company's own site declares, else null. */
-function squarePicture(id: string): LogoPicture | null {
-  const symbol = LOGO_BY_ID.get(id)?.variants.symbol;
-  if (symbol) return variantPicture("symbol", symbol);
+export function variantPicture(name: string, variant: LogoVariant): LogoPicture {
+  const wide = name === "symbol" ? undefined : wideOf(variant.ref);
+  return { src: "/" + variant.ref, shape: shapeOf(variant.ref), ...(variant.dark_bg ? { onInk: true } : {}), ...(wide ? { wide } : {}) };
+}
+
+/**
+ * A company's picture, on a card and on its page's first screen: the symbol, else the icon its own site declares, else its
+ * wordmark or lockup (the one for light grounds first), else null. Null too where the company forbids it.
+ */
+export function logoPicture(id: string): LogoPicture | null {
+  if (refusedBy(id)) return null;
+  const variants = LOGO_BY_ID.get(id)?.variants ?? {};
+  if (variants.symbol) return variantPicture("symbol", variants.symbol);
   const icon = ICON_BY_ID.get(id);
-  return icon ? { src: "/" + icon.file, shape: shapeOf(icon.file) } : null;
+  if (icon) return { src: "/" + icon.file, shape: shapeOf(icon.file) };
+  const names = Object.keys(variants);
+  const name = names.find((n) => !variants[n].dark_bg) ?? names[0];
+  return name ? variantPicture(name, variants[name]) : null;
 }
 
 /** The recorded colours that show on a light tile, at most four. */
@@ -43,22 +64,10 @@ function tileColors(id: string): string[] {
   return entry ? paletteOf(entry).filter((hex) => luminance(hex) < 0.85).slice(0, 4) : [];
 }
 
-/** What a card's tile shows, or null when the reference has neither a picture nor a colour. */
+/** What a card's tile shows: the company's picture, else its colours, or null when the reference has neither. */
 export function tileFor(id: string): TilePicture | null {
-  const logo = refusedBy(id) ? null : squarePicture(id);
+  const logo = logoPicture(id);
   if (logo) return { logo };
   const colors = tileColors(id);
   return colors.length ? { colors } : null;
-}
-
-/** The brand page's first screen: a square picture, else the company's wordmark on a wide tile, else nothing. */
-export function heroPicture(id: string): LogoPicture | null {
-  if (refusedBy(id)) return null;
-  const square = squarePicture(id);
-  if (square) return square;
-  const record = LOGO_BY_ID.get(id);
-  if (!record) return null;
-  const names = Object.keys(record.variants);
-  const name = names.find((n) => !record.variants[n].dark_bg) ?? names[0];
-  return name ? variantPicture(name, record.variants[name]) : null;
 }

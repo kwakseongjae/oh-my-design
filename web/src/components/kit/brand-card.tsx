@@ -19,11 +19,12 @@ export interface BrandCardData {
 
 /** A brand on a white card: its kind, up to four of its colours, its mark over a glow of its colour. */
 export function BrandCard({ brand }: { brand: BrandCardData }) {
+  const wide = brand.tile && "logo" in brand.tile ? brand.tile.logo.wide : undefined;
   return (
     <Link className="kit-card kit-brand" href={brand.href} prefetch={false} style={{ "--c": brand.color } as CSSProperties}>
       <b lang={brand.nameLang}>{brand.name}</b>
       <small>{brand.kind}</small>
-      <span className="kit-dots" aria-hidden="true">
+      <span className="kit-dots" data-beside={wide ? true : undefined} style={wide ? ({ "--span": wide.span } as CSSProperties) : undefined} aria-hidden="true">
         {brand.palette.slice(0, 4).map((hex) => <i key={hex} style={{ background: hex }} />)}
       </span>
       {brand.tile ? <Mark picture={brand.tile} /> : null}

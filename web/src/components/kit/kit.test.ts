@@ -18,6 +18,15 @@ describe("the kit", () => {
     expect(html).toMatch(/class="kit-mark"[^>]*aria-hidden="true"/);
   });
 
+  it("a company that has only a wordmark shows it, whole, on either card", () => {
+    for (const card of [BrandCard, ColourCard]) {
+      const html = renderToStaticMarkup(createElement(card, { brand: brand("samsung") }));
+      expect(html).toContain('src="/brand-svg/samsung/wordmark.svg"');
+      expect(html).toMatch(/class="kit-mark" data-wide="true" style="--span:[\d.]+;--ratio:6\.\d+"/);
+      expect(html).not.toContain("kit-colors");
+    }
+  });
+
   it("a company whose mark may not be shown gets its colours on the tile, on either card", () => {
     for (const card of [BrandCard, ColourCard]) {
       const html = renderToStaticMarkup(createElement(card, { brand: brand("line") }));

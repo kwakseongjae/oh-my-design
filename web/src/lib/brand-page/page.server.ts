@@ -15,7 +15,7 @@ import { getDesignSystem, getRelatedReferences } from "@/lib/design-systems";
 import { NO_COUNTS, type Popularity } from "@/lib/popularity";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
-import { heroPicture, shapeOf, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
+import { logoPicture, shapeOf, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
 import { briefOf, sectionsOf } from "@/lib/mcp/catalog";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
 import { stillOn, type ScreenCard } from "@/lib/screens/model";
@@ -259,7 +259,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
       { label: domainLabel(ARCHIVE_COPY[locale], entry.category), href: `${archive}?domain=${encodeURIComponent(entry.category)}` },
       { label: name, href: self },
     ],
-    picture: heroPicture(id),
+    picture: logoPicture(id),
     color: lead?.hex ?? null,
     line: structured ? colourLine(locale, { lead: lead?.hex, canvas, text: value("text") }) : null,
     strip: strip.map((s, i) => {
