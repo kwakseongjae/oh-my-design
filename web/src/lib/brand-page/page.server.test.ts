@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { BRAND_PAGE_COPY, ownLine, typeLines } from "@/components/brand-page/copy";
 import { REGISTRY } from "@/data/registry.generated";
-import { refusedBy } from "@/lib/brand-logos";
+import { LOGO_BY_ID, refusedBy } from "@/lib/brand-logos";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { brandPage, partsOf, typeRows } from "./page.server";
@@ -48,6 +48,21 @@ describe("every brand page", () => {
       expect(page.logos?.refused ?? false, page.id).toBe(refusedBy(page.id) !== null);
       if (refusedBy(page.id)) expect(page.picture, page.id).toBeNull();
     }
+  });
+
+  it("offers a download only for a logo file whose licence is on record, never for a site's icon", () => {
+    let icons = 0, files = 0;
+    for (const { page } of pages) {
+      if (!page.logos || page.logos.refused) continue;
+      const recorded = Object.values(LOGO_BY_ID.get(page.id)?.variants ?? {});
+      for (const card of page.logos.cards) {
+        if (page.logos.icon) { icons++; expect(card.download, page.id).toBeNull(); continue; }
+        files++;
+        expect(card.download, page.id).toBe("SVG");
+        expect(recorded.some((v) => v.license && card.picture.src === "/" + v.ref), card.picture.src).toBe(true);
+      }
+    }
+    expect(Math.min(icons, files)).toBeGreaterThan(0);
   });
 
   it("says a sample is set in a face only when it is, and names the face that really loads", () => {

@@ -67,7 +67,7 @@
 .bp-logo-s{flex:1;min-height:0;display:grid;place-items:center;background:#fff}
 .bp-logo-s[data-dark]{background:#17171b}
 .bp-logo-s img{display:block;max-width:56%;height:62px;object-fit:contain}
-.kit .bp-logo p{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 8px 18px;font-size:15px;font-weight:600;border-top:1px solid var(--sq-line-2)}
+.kit .bp-logo p{display:flex;align-items:center;justify-content:space-between;min-height:53px;padding:8px 6px 8px 18px;font-size:15px;font-weight:600;border-top:1px solid var(--sq-line-2)}
 .bp-logo a{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:var(--sq-r-pill);font-size:14px;font-weight:400;color:var(--sq-ink-2)}
 .bp-logo a:hover{background:var(--sq-panel);color:var(--sq-ink)}
 .bp-logo svg{width:16px;height:16px}

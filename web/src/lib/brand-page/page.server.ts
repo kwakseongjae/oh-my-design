@@ -36,7 +36,8 @@ const map = (value: unknown): Data => (value && typeof value === "object" && !Ar
 export interface StripColor { name: string; label: string | null; hex: string; on: string; lead: boolean }
 export type FactKind = "lead" | "height" | "radius" | "face" | "heading" | "colors" | "sizes" | "components" | "screens";
 export interface Fact { kind: FactKind; value: string; /** Where the button stands, when the file has two main ones. */ place?: string }
-export interface LogoCard { key: string; picture: LogoPicture; format: string; onDark: boolean }
+/** `download`: the file type, for a file whose licence and terms are on record (brand-logos.json); a site's icon has neither. */
+export interface LogoCard { key: string; picture: LogoPicture; download: "SVG" | null; onDark: boolean }
 export type LogoSection =
   /** `by`: the company whose guideline it is (kintone's is Cybozu's). */
   | { refused: true; by: string; guideline: string | null }
@@ -164,7 +165,7 @@ function logosOf(id: string): LogoSection | null {
     // One company's files can come from two of its sites; the page names both.
     const from = [...new Set(variants.map(([, v]) => hostOf(v.source_url ?? "")).filter(Boolean))].join(", ");
     if (from) {
-      const cards: LogoCard[] = variants.map(([key, v]) => ({ key, picture: variantPicture(key, v), format: "SVG", onDark: Boolean(v.dark_bg) }));
+      const cards: LogoCard[] = variants.map(([key, v]) => ({ key, picture: variantPicture(key, v), download: "SVG", onDark: Boolean(v.dark_bg) }));
       // On a dark ground too, but only a mark that shows there as it is.
       const plain = cards.find((c) => c.picture.shape === "plain");
       if (plain && cards.length < 3 && !cards.some((c) => c.onDark)) cards.push({ ...plain, onDark: true });
@@ -172,7 +173,7 @@ function logosOf(id: string): LogoSection | null {
     }
   }
   if (!icon) return null;
-  return { refused: false, from: hostOf(icon.page_url) ?? icon.host, icon: true, cards: [{ key: "icon", picture: { src: "/" + icon.file, shape: shapeOf(icon.file) }, format: icon.file.split(".").pop()!.toUpperCase(), onDark: false }] };
+  return { refused: false, from: hostOf(icon.page_url) ?? icon.host, icon: true, cards: [{ key: "icon", picture: { src: "/" + icon.file, shape: shapeOf(icon.file) }, download: null, onDark: false }] };
 }
 
 /* ─────────── screens ─────────── */

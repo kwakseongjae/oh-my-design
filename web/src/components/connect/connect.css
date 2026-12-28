@@ -45,6 +45,9 @@
 .kit .cn-notes .kit-note+.kit-note{padding-top:2px}
 
 @media (max-width:1000px){
+  /* three narrow cards in a row: the rings start below the text */
+  .cn-agent{--echo:.62}
+  .cn-agent .kit-mark>i:nth-child(3){display:none}
   .cn-how{grid-template-columns:minmax(0,1fr)}
   .cn-give{border-left:0;border-top:1px solid var(--sq-line-2)}
 }

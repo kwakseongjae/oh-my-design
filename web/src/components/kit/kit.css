@@ -40,9 +40,9 @@
 
 /* logo tile, with the outline of the tile echoed behind it. The size comes from the place (--size). */
 .kit-mark{--r:calc(var(--size)*.27);position:relative;display:block;width:var(--size);height:var(--size)}
-.kit-mark>i{position:absolute;inset:calc(var(--k)*-1);border-radius:calc(var(--r) + var(--k));border:1px solid color-mix(in srgb,var(--c,var(--sq-ink-2)) 45%,var(--sq-ink));opacity:var(--sq-echo);--k:13px}
-.kit-mark>i:nth-child(2){--k:30px;opacity:calc(var(--sq-echo)*.62)}
-.kit-mark>i:nth-child(3){--k:52px;opacity:calc(var(--sq-echo)*.34)}
+.kit-mark>i{position:absolute;inset:calc(var(--k)*-1);border-radius:calc(var(--r) + var(--k));border:1px solid color-mix(in srgb,var(--c,var(--sq-ink-2)) 45%,var(--sq-ink));opacity:var(--sq-echo);--k:calc(13px*var(--echo,1))}
+.kit-mark>i:nth-child(2){--k:calc(30px*var(--echo,1));opacity:calc(var(--sq-echo)*.62)}
+.kit-mark>i:nth-child(3){--k:calc(52px*var(--echo,1));opacity:calc(var(--sq-echo)*.34)}
 .kit-tile{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:var(--r);background:var(--sq-tile);box-shadow:0 0 0 1px var(--sq-tile-edge),var(--sq-tile-shadow)}
 .kit-tile:not([data-app])::after{content:"";position:absolute;inset:5px;border-radius:calc(var(--r) - 5px);border:1px solid var(--sq-line-2)}
 .kit-tile img{display:block;width:56%;height:56%;object-fit:contain}
@@ -105,6 +105,11 @@
 .kit-rights a:hover{text-decoration:underline;text-underline-offset:3px}
 .kit-rights+.sq-foot{margin-top:0}
 
+/* four narrow cards in a row: the rings stay clear of the name */
+@media (min-width:701px) and (max-width:1000px){
+  .kit-brand{--echo:.62}
+  .kit-brand .kit-mark>i:nth-child(3){display:none}
+}
 @media (max-width:700px){
   .kit-w{padding:0 16px}
   .kit-sec{padding-bottom:72px}

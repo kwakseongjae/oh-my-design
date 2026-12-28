@@ -165,7 +165,7 @@ function Logos({ id, name, logos, t }: { id: string; name: string; logos: LogoSe
               </div>
               <p>
                 {label}
-                <LogoDownload reference={id} variant={card.key} href={card.picture.src} name={`${id}-${file}`}><Icon name="down" />{card.format}</LogoDownload>
+                {card.download ? <LogoDownload reference={id} variant={card.key} href={card.picture.src} name={`${id}-${file}`}><Icon name="down" />{card.download}</LogoDownload> : null}
               </p>
             </div>
           );
