@@ -25,11 +25,13 @@ function inline(value: unknown): string {
   return typeof value === "object" ? JSON.stringify(value) : String(value);
 }
 
-function sourced(entry: Data): string {
+/** What must never be separated from a value, wherever it is written: no evidence for it, or a face that is not the brand's. */
+function labels(entry: Data): string {
   const unsourced = isMap(entry.evidence) && entry.evidence.status === "unsourced" ? " (unsourced)" : "";
   const substitutes = Array.isArray(entry.substitutes) ? entry.substitutes.filter(isMap).map((s) => ` [${s.family}, ${s.script}: ${s.label}]`).join("") : "";
-  return `${entry.path}: ${inline(entry.value)}${unsourced}${substitutes}`;
+  return unsourced + substitutes;
 }
+const sourced = (entry: Data) => `${entry.path}: ${inline(entry.value)}${labels(entry)}`;
 
 function screen(entry: Data, pad: string): string[] {
   const type = isMap(entry.type) ? `${entry.type.name_en}, ${entry.type.name_ko}` : "";
@@ -51,7 +53,7 @@ function render(key: string, value: unknown, depth: number): string[] {
   if (Array.isArray(value)) {
     if (!value.length) return key ? [`${pad}${key}: none`] : [];
     if (value.every((item) => typeof item !== "object")) return [`${pad}${key}: ${value.map(inline).join(", ")}`];
-    if (value.every(isRow)) return [`${pad}${key}:`, ...value.map((row) => `${pad}  ${row.path}: ${Object.entries(row.values as Data).map(([id, v]) => `${id}=${isMap(v) ? inline(v.value) : ""}`).join(" | ")}${(row.absent as string[]).length ? ` | absent in ${(row.absent as string[]).join(", ")}` : ""}`)];
+    if (value.every(isRow)) return [`${pad}${key}:`, ...value.map((row) => `${pad}  ${row.path}: ${Object.entries(row.values as Data).map(([id, v]) => `${id}=${isMap(v) ? inline(v.value) + labels(v) : ""}`).join(" | ")}${(row.absent as string[]).length ? ` | absent in ${(row.absent as string[]).join(", ")}` : ""}`)];
     return [`${pad}${key}:`, ...value.flatMap((item) => {
       if (!isMap(item) || isSourced(item) || isScreen(item)) return render("", item, depth + 1);
       const lines = render("", item, depth + 2);
@@ -59,7 +61,9 @@ function render(key: string, value: unknown, depth: number): string[] {
     })];
   }
   if (isMap(value)) {
-    const lines = Object.entries(value).flatMap(([name, item]) => render(name, item, key ? depth + 1 : depth));
+    // A component's type is a value too; its evidence sits beside it as type_evidence.
+    const own = (name: string, item: unknown) => (name === "type" && isMap(value.type_evidence) ? `${item}${labels({ evidence: value.type_evidence })}` : item);
+    const lines = Object.entries(value).flatMap(([name, item]) => render(name, own(name, item), key ? depth + 1 : depth));
     return key && lines.length ? [`${pad}${key}:`, ...lines] : lines;
   }
   return [`${pad}${key}: ${inline(value)}`];
