@@ -1,0 +1,12 @@
+Follow-up to your report 1-agent-integration.md. The owner's answer: a paste-this-text page is not enough; Muse, dots, Pickle and Grok Bot must be hooked up properly so people really use OmD from them. Another agent is building the server side now (brief tool, plain GET addresses, logo tool, a generic SKILL.md) in /Users/kwakseongjae/projects/oh-my-design/.claude/worktrees/agent-doors; do not touch that folder.
+
+Your job: the exact packages and steps per agent, ready to build and submit. Same ground rules as before (research only, first-party sources opened today, evidence labels, no sign-ups, no accounts, headless only, write one file, no commits). At most about 45 web calls.
+
+Write /Users/kwakseongjae/projects/oh-my-design/docs/research/2026-12-28-platform/4-agent-packages.md with, for each of: ChatGPT plugin (covers ChatGPT, Codex, dots), Grok Bot (connector, skill, plugin page), Muse (custom connector by chat, skill, Muse Code), Pickle (what a Pickle can actually do with an address, an exact GET, memories, routines if any), Claude (connector directory, Duet):
+1. The package itself, file by file, with the real manifest fields and a filled-in draft for OmD (name, descriptions in English and Korean, tool list, privacy URL https://oh-my-design.kr/privacy). Quote field names exactly from the first-party spec; mark anything you could not confirm.
+2. What the user sees and does, step by step, from zero to a first useful result, in Korean wording we can put on a page. Count the steps.
+3. Two or three jobs this agent is really good at with design data, taken from what its own documentation says it can do (a Pickle phones shops: it could give a sign or print shop exact colour and size values; a Grok Bot makes shareable pages and slides; a dot runs recurring work in Slack or documents; Muse builds its own tools and remembers a skill). For each: the exact user message, which of our tools or addresses it would call, what comes back, and what could go wrong. Label them as proposals, not as things that happened.
+4. Rich answers: does it render MCP Apps cards or images returned by a tool; exact limits.
+5. Submission: who must do it (the owner's account), what they need in hand, review time if stated.
+End with one table: agent, package, steps for the user, what is blocked on us, what is blocked on the owner. And "Not verified".
+Final message: at most 10 lines plus the path.

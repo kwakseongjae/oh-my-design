@@ -13,6 +13,10 @@ if [ -x scripts/check-release-hygiene.sh ]; then
   bash scripts/check-release-hygiene.sh staged
 fi
 
+# --- Session documents stay small enough to be read whole at session start. ---
+# Every worktree runs this file through core.hooksPath, so a branch without the script skips it.
+if [ -f scripts/check-session-docs.mjs ]; then node scripts/check-session-docs.mjs; fi
+
 # --- Count-drift gate: README / llms.txt / SEO layout metadata carry literal
 # reference / skill / sub-agent counts that can't import the TS constants. Fast
 # (reads ~9 files); fails the commit if any drifted from the authoritative

@@ -80,10 +80,6 @@ Reading: the Japanese list has two things the Korean list lacks: "一覧 / ギ�
 
 figma mcp: server, claude, claude code, limits, cost, rate limit, setup. design.md: files, github, examples, google, inspector, skill, generator, claude. design tokens: in figma, explained, examples, vs css variables. brand colors: generator, meaning, palette, hex codes.
 
-### What already reaches the catalog
-
-Topics of the queries in the local Search Console pull (no counts): brand name plus "design system", "font", "brand guidelines", "colour" or "design md" (Revolut, Toss, Monzo, Wise, Mercury, Linear and others); "ai slop design" and variants; "design.md" and "디자인 md 사이트"; bare hex codes; Korean ones such as "토스 컬러", "토스 컬러 시스템", "토스 디자인 가이드", "위버스 ui". The pattern is brand x property, which is the item page's job; an article earns its place when it compares brands on one property and links to those pages.
-
 ### What ranks for the main queries (search tool result lists)
 
 - Korean typography guidance: KRDS typography page (opened: https://www.krds.go.kr/html/site/style/style_03.html ; body at least 16px, 17px as the default for Pretendard GOV, line-height at least 150% in relative units, its style table at 150%), Brunch series, wper.kr "한글 본문의 행간, 1.5로는 왜 부족한가" (not opened; the tool's summary: 1.7 or more for long text, 1.8 to 1.9 for long reading). OmD's own rule HG-4 (skills/hangul/references/rules.md) says body 1.5, long-form up to 1.6 to 1.7, and notes the 1.7 cap is a skill call.

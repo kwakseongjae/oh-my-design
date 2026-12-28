@@ -14,11 +14,9 @@ ROADMAP_FILE="docs/ROADMAP.md"
 # 줄 단위로 max 바이트까지만 낸다(head -c는 한글 한 글자의 중간을 자를 수 있다).
 cap() { awk -v max="$1" '{ n += length($0) + 1; if (n > max) { print "… (이하 생략 — 파일을 직접 읽어라)"; exit } print }'; }
 
-echo "════════ 지금 ($STATE_FILE 앞부분) ════════"
+echo "════════ 지금 ($STATE_FILE) ════════"
 if [ -f "$STATE_FILE" ]; then
-  LC_ALL=C cap 5500 < "$STATE_FILE"
-  SIZE=$(wc -c < "$STATE_FILE" | tr -d ' ')
-  [ "$SIZE" -gt 40000 ] && echo "⚠ $STATE_FILE 가 $((SIZE / 1000))KB다. 오래된 날짜 절을 docs/archive/state/로 옮겨라."
+  LC_ALL=C cap 5500 < "$STATE_FILE" # 크기 상한은 scripts/check-session-docs.mjs가 커밋에서 지킨다
 else
   echo "(없음 — $STATE_FILE 먼저 생성 필요)"
 fi

@@ -68,7 +68,10 @@ const details = D.map((c) => '<section id="' + c.id + '" class="dec"><h2>' + c.n
 const approvals = (d.approvals ?? []).map((c, i) => '<section id="a' + (i + 1) + '" class="dec"><p class="cap">' + t(c.tag) + "</p><h2>" + t(c.title) + "</h2><p>" + t(c.summary) + "</p>" + (c.merge ? "<p><b>" + t(c.merge) + "</b></p>" : "") + "<h3>보게 될 변화</h3>" + list(c.changes) + (c.figures ?? []).map(figure).join("") + "<h3>그림으로 확인하지 못한 것</h3>" + list(c.notShown) + "<p><b>추천</b> " + t(c.recommend) + "</p><p><b>답</b> " + t(c.reply) + "</p></section>").join("");
 const R = d.request;
 const request = R ? '<section id="test" class="dec"><h2>' + esc(R.title) + "</h2>" + paras(R.body) + '<div class="tests">' + R.targets.map((x, i) => '<label for="t' + i + '">' + esc(x) + '<select id="t' + i + '" data-t="' + esc(x) + '"><option value="">아직</option>' + R.states.map((s) => "<option>" + esc(s) + "</option>").join("") + "</select></label>").join("") + "</div></section>" : "";
-const payload = JSON.stringify({ key: "omd-report-" + d.date, head: "OmD " + d.date + " 답", D: D.map((c) => ({ id: c.id, n: c.n, title: c.title, o: c.options.map((o) => ({ k: o.k, t: o.t, rec: !!o.rec })) })) }).replace(/</g, "\\u003c");
+/* a table near the top, for "where does this stand"; on phones each row becomes a small list */
+const B = d.board;
+const board = B ? '<section id="board" class="dec"><h2>' + esc(B.title) + "</h2>" + paras(B.body) + '<table class="bd"><thead><tr>' + B.head.map((h) => "<th>" + esc(h) + "</th>").join("") + "</tr></thead><tbody>" + B.rows.map((r) => "<tr>" + r.map((c, i) => '<td data-h="' + esc(B.head[i]) + '">' + (i ? t(c) : "<b>" + t(c) + "</b>") + "</td>").join("") + "</tr>").join("") + "</tbody></table></section>" : "";
+const payload = JSON.stringify({ key: "omd-report-" + (d.edition ?? d.date), head: "OmD " + d.date + " 답", D: D.map((c) => ({ id: c.id, n: c.n, title: c.title, o: c.options.map((o) => ({ k: o.k, t: o.t, rec: !!o.rec })) })) }).replace(/</g, "\\u003c");
 
 const html = `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -107,13 +110,14 @@ figcaption,.cap{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.5}
 .kt{margin:14px 0 0}.kt div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}.kt dt{font-weight:650}.kt dd{margin:0;color:var(--ink2)}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:18px 0}.nums b{display:block;font-size:28px;line-height:1.25;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.nums span{font-size:14px;color:var(--ink2)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+@media(max-width:700px){.bd thead{display:none}.bd tr{display:block;border-top:1px solid var(--line);padding:12px 0}.bd td{display:block;border:0;padding:2px 0}.bd td:not(:first-child)::before{content:attr(data-h) " ";color:var(--ink2);font-size:14px;margin-right:6px}}
 .bar{display:none}dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);overflow:auto}dialog img{display:block;margin:0 auto;max-width:100%;height:auto}dialog .b{position:fixed;top:14px;right:14px}
 @media(max-width:960px){.w{grid-template-columns:minmax(0,1fr);padding:28px 18px 120px}h1{font-size:32px}h2{font-size:23px}.grp{font-size:17px}.row{grid-template-columns:minmax(0,1fr);padding:16px 0}.row .picks{margin-top:4px}.side{position:static;margin-top:40px}.dec{margin-top:64px}.kt div{grid-template-columns:minmax(0,1fr)}.shot.phone{flex:0 1 calc(50% - 8px)}.bar{display:flex;position:fixed;inset:auto 0 0 0;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);align-items:center;justify-content:space-between;gap:12px;font-weight:620}}
 </style></head><body>
 <div class="w">
 <div class="top"><h1>${esc(d.title)}</h1><p class="lede">${t(d.lede)}</p><div class="acts"><button type="button" class="b" id="all">추천대로 모두 고르기</button><button type="button" class="b line" id="clear">모두 지우기</button></div></div>
 <main>
-${sheet}${request}${approvals}${details}
+${sheet}${board}${request}${approvals}${details}
 <section id="status" class="dec"><h2>한 일과 다음</h2><p class="cap">${t(d.basis)}</p>${kt([...(d.done ?? []), ...(d.running ?? [])])}<h3>답을 받으면 하는 순서</h3>${kt(d.next ?? [])}</section>
 <section id="goals" class="dec"><h2>목표와 남은 일</h2><div class="nums">${(d.numbers ?? []).map((n) => "<div><b>" + esc(n.v) + "</b>" + esc(n.k) + "<br><span>" + t(n.d) + "</span></div>").join("")}</div>${d.goals ? "<table><tr>" + d.goals.head.map((h) => "<th>" + esc(h) + "</th>").join("") + "</tr>" + d.goals.rows.map((r) => "<tr>" + r.map((c) => "<td>" + t(c) + "</td>").join("") + "</tr>").join("") + "</table>" : ""}${kt(d.rules ?? [])}</section>
 </main>
