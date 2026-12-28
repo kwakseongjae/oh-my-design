@@ -104,12 +104,16 @@ jobs:
     needs: plan
     if: fromJSON(needs.plan.outputs.checks).web
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        half: [1, 2] # the longest job, so its tests are split
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/web-deps
       - run: npm run check:reference-pipeline # also writes the AST the tests read
         working-directory: web
-      - run: npm test
+      - run: npm test -- --shard ${{ matrix.half }}/2
         working-directory: web
 
   types:
