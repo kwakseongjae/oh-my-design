@@ -1,44 +1,70 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { after } from "next/server";
-import { compareReferences, getComponentStates, getDesignMd, getReference, getTokens, searchReferences } from "./catalog";
-import { annotations, CatalogError, errorEnvelope, inputs, outputs, type ToolName } from "./contracts";
+import { briefOf, compareReferences, getComponentStates, getDesignMd, getReference, getTokens, searchReferences } from "./catalog";
+import { CatalogError, descriptions, envelope, errorEnvelope, inputs, outputs, type ToolName } from "./contracts";
+import { getScreenContext, getServiceScreens, listScreenTypes, searchScreens } from "./screens";
+import { getLogo } from "./logo";
 import { countToolCall } from "./operations";
-import { toolResult } from "./response";
+import { MAX_RESPONSE_BYTES, toolResult } from "./response";
+import { screenImage } from "./screen-image";
+import { TOOL_LIST } from "./tool-list";
+
+/** Sent once per connection. What was said in several tool descriptions is said here, once. */
+const INSTRUCTIONS = [
+  "Measured designs of real products, for making pages, slides, posters or messages in their style.",
+  "Usual order: search_references to find an id (ids are exact, a similar name is never substituted), get_design_brief for the few values to start from, then get_tokens, get_component_states or get_design_md only for what the brief does not have. What a brief leaves out is named in not_in_brief; the full file may have it.",
+  "Verified references come first in a search; the others say unverified. A value listed under absent, a state under not_measured and a value marked unsourced are what they say: leave out what is not known, never invent it. A face labelled a substitute is not the brand's.",
+  "For screens: search_screens, then get_screen_context (image returns the picture). Screens were shot signed out; each names its service, date, rights and how it is taken down, and not_known_for_this_screen says what the data cannot tell. With nothing published these tools answer empty and say so.",
+  "Marks and screens belong to their companies.",
+].join(" ");
+
+/** What the SDK checks a call and its answer against. What a client is told is TOOL_LIST. */
+function definition<T extends ToolName>(tool: T) {
+  return { description: descriptions[tool], inputSchema: inputs[tool], outputSchema: outputs[tool] };
+}
 
 export function createMcpServer(): McpServer {
-  const server = new McpServer({ name: "oh-my-design", version: "2.0.0" }, { capabilities: { tools: {} } });
-  async function call(tool: ToolName, run: () => Record<string, unknown> | Promise<Record<string, unknown>>, ids: readonly string[] = []) {
+  const server = new McpServer({ name: "oh-my-design", version: "2.2.0" }, { capabilities: { tools: {} }, instructions: INSTRUCTIONS });
+  type Data = Record<string, unknown>;
+  async function call(tool: ToolName, run: () => Data | Promise<Data>, ids: readonly string[] = [], extra: (data: Data) => Parameters<typeof toolResult>[2] = () => ({})) {
     after(() => countToolCall(tool, ids));
-    try { return toolResult(await run()); }
+    try { const data = await run(); return toolResult(data, false, extra(data)); }
     catch (error) {
       return toolResult(error instanceof CatalogError
         ? errorEnvelope(error.code, error.message)
         : errorEnvelope("catalog_unavailable", "The catalog could not be read. Please try again later."), true);
     }
   }
-  server.registerTool("search_references", {
-    description: "Search the public catalog by id, name, Hangul display name, country, category, Overview, and search terms written ahead of time for each reference in English, Korean, Japanese and Chinese (mood, product type, colour families), so vague requests like \"calm blue fintech\" work. No query leaves the server. Verified references rank first. search_mode is hybrid when the term index is present, otherwise keyword.",
-    inputSchema: inputs.search_references, outputSchema: outputs.search_references, annotations,
-  }, (args) => call("search_references", () => searchReferences(args)));
-  server.registerTool("get_reference", {
-    description: "Get an exact reference's identity, verification status, v3 table of contents, token counts and evidence sources.",
-    inputSchema: inputs.get_reference, outputSchema: outputs.get_reference, annotations,
-  }, (args) => call("get_reference", () => getReference(args), [args.id]));
-  server.registerTool("get_design_md", {
-    description: "Read canonical DESIGN.md bytes or exact v3 sections, in document order. Unknown ids are errors; absent sections are reported.",
-    inputSchema: inputs.get_design_md, outputSchema: outputs.get_design_md, annotations,
-  }, (args) => call("get_design_md", () => getDesignMd(args), [args.id]));
-  server.registerTool("get_tokens", {
-    description: "Get only declared token values with claim paths and joined evidence. Missing groups are absent. Font evidence classes and measured substitutes retain their labels.",
-    inputSchema: inputs.get_tokens, outputSchema: outputs.get_tokens, annotations,
-  }, (args) => call("get_tokens", () => getTokens(args), [args.id]));
-  server.registerTool("get_component_states", {
-    description: "Read component types, resting values and evidenced hover/pressed/focus values. Unmeasured states appear only in not_measured and absent.",
-    inputSchema: inputs.get_component_states, outputSchema: outputs.get_component_states, annotations,
-  }, (args) => call("get_component_states", () => getComponentStates(args), [args.id]));
-  server.registerTool("compare_references", {
-    description: "Lay 2–4 exact references' measured values side by side by claim path. Missing cells are absent. No score, recommendation or generated values.",
-    inputSchema: inputs.compare_references, outputSchema: outputs.compare_references, annotations,
-  }, (args) => call("compare_references", () => compareReferences(args), args.ids));
+  server.registerTool("search_references", definition("search_references"), (args) => call("search_references", () => searchReferences(args)));
+  server.registerTool("get_design_brief", definition("get_design_brief"), ({ id, ...options }) => call("get_design_brief", () => {
+    const { text, values, notInBrief, summary } = briefOf(id, options);
+    return envelope({ reference: summary, lang: options.lang ?? "en", ...(options.for ? { for: options.for } : {}), brief: text, values, not_in_brief: notInBrief });
+  }, [id], (data) => ({ text: String(data.brief) })));
+  server.registerTool("get_reference", definition("get_reference"), (args) => call("get_reference", () => getReference(args), [args.id]));
+  server.registerTool("get_design_md", definition("get_design_md"), (args) => call("get_design_md", () => getDesignMd(args), [args.id]));
+  server.registerTool("get_tokens", definition("get_tokens"), (args) => call("get_tokens", () => getTokens(args), [args.id]));
+  server.registerTool("get_component_states", definition("get_component_states"), (args) => call("get_component_states", () => getComponentStates(args), [args.id]));
+  server.registerTool("compare_references", definition("compare_references"), (args) => call("compare_references", () => compareReferences(args), args.ids));
+  server.registerTool("get_logo", definition("get_logo"), (args) => call("get_logo", () => getLogo(args), [args.id]));
+
+  // Screens: real product screens, each beside its service's measured DESIGN.md. Every result names whose the screen
+  // is, when and how it was shot, and how to ask for it to be taken down.
+  server.registerTool("list_screen_types", definition("list_screen_types"), (args) => call("list_screen_types", () => listScreenTypes(args)));
+  server.registerTool("search_screens", definition("search_screens"), (args) => call("search_screens", () => searchScreens(args), args.service ? [args.service] : []));
+  server.registerTool("get_service_screens", definition("get_service_screens"), (args) => call("get_service_screens", () => getServiceScreens(args), [args.id]));
+  server.registerTool("get_screen_context", definition("get_screen_context"), async (args) => {
+    let picture: string | undefined;
+    return call("get_screen_context", async () => {
+      if (!args.image) return getScreenContext(args);
+      getScreenContext(args); // An unknown id or screen is an error before anything is fetched.
+      const { data, ...image } = { data: undefined, ...await screenImage({ id: args.id, key: args.key, device: args.image }) };
+      picture = data;
+      // The values beside the picture get what the picture leaves of the answer's budget.
+      const context = getScreenContext(args, undefined, undefined, MAX_RESPONSE_BYTES - (data?.length ?? 0) - 1024);
+      return { ...context, image, absent: image.returned ? context.absent : [...context.absent, "image"] };
+    }, [args.id], () => ({ image: picture }));
+  });
+  server.server.setRequestHandler(ListToolsRequestSchema, () => TOOL_LIST);
   return server;
 }

@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "generated_at": "2026-11-21T00:00:00Z",
+ "generated_at": "2026-11-30T00:00:00Z",
  "generator": "oh-my-design parallel agent extraction (Claude Code Agent tool, no API key)",
- "count": 622,
+ "count": 621,
  "items": [
   {
    "id": "104",
@@ -13311,30 +13311,6 @@
    "signature_motion": null,
    "has_personas": false,
    "category_raw": "ai-infrastructure"
-  },
-  {
-   "id": "tokyo",
-   "primary_color_hex": "#1a753f",
-   "category": "government",
-   "visual_theme": "Tokyo Metropolitan Government is the public authority behind Tokyo’s general government portal. Its site policy identifies it as Japan’s local government, “東京都”; the official chronology records the establishment of Tokyo Metropolis in July 1943. The portal bri",
-   "voice_fingerprint": {
-    "register": "government",
-    "sentence_length": "medium declarative",
-    "metaphor_density": "low",
-    "vocabulary_register": "brand-appropriate"
-   },
-   "tone_keywords": [
-    "bold",
-    "dark",
-    "editorial",
-    "vivid"
-   ],
-   "antipatterns": [
-    "off-brand"
-   ],
-   "signature_motion": "See §15 Motion.",
-   "has_personas": true,
-   "category_raw": "government"
   },
   {
    "id": "tokyo-metropolitan",

@@ -2,13 +2,13 @@
   "schema_version": 1,
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
-  "references_with_verification_v2": 455,
-  "sources": 4072,
+  "references_with_verification_v2": 454,
+  "sources": 4063,
   "sources_by_kind": {
     "brand-asset": 284,
     "license": 141,
-    "official-doc": 1974,
-    "product-surface": 1673
+    "official-doc": 1967,
+    "product-surface": 1671
   },
   "references": {
     "104": {
@@ -23936,66 +23936,6 @@
           "kind": "product-surface",
           "captured": "2026-07-13",
           "host": "www.together.ai"
-        }
-      ]
-    },
-    "tokyo": {
-      "checked": "2026-11-12",
-      "claims": 0,
-      "sources": [
-        {
-          "id": "address",
-          "kind": "official-doc",
-          "captured": "2026-11-12",
-          "host": "www.metro.tokyo.lg.jp"
-        },
-        {
-          "id": "brand-page",
-          "kind": "official-doc",
-          "captured": "2026-11-12",
-          "host": "www.metro.tokyo.lg.jp"
-        },
-        {
-          "id": "company",
-          "kind": "official-doc",
-          "captured": "2026-11-12",
-          "host": "www.metro.tokyo.lg.jp"
-        },
-        {
-          "id": "control-404",
-          "kind": "product-surface",
-          "captured": "2026-11-12",
-          "host": "www.metro.tokyo.lg.jp"
-        },
-        {
-          "id": "ds-docs",
-          "kind": "official-doc",
-          "captured": "2026-11-12",
-          "host": "www.metro.tokyo.lg.jp"
-        },
-        {
-          "id": "history",
-          "kind": "official-doc",
-          "captured": "2026-11-12",
-          "host": "www.metro.tokyo.lg.jp"
-        },
-        {
-          "id": "home-live",
-          "kind": "product-surface",
-          "captured": "2026-11-12",
-          "host": "www.metro.tokyo.lg.jp"
-        },
-        {
-          "id": "imprint",
-          "kind": "official-doc",
-          "captured": "2026-11-12",
-          "host": "www.metro.tokyo.lg.jp"
-        },
-        {
-          "id": "renewal",
-          "kind": "official-doc",
-          "captured": "2026-11-12",
-          "host": "www.metro.tokyo.lg.jp"
         }
       ]
     },

@@ -1,6 +1,6 @@
 # oh-my-design
 
-> 品質グレード付きのデザイン根拠を AI コーディングエージェントへ渡すオープンソース・ハーネス。Claude Code、Codex、OpenCode にはフルバンドルの 33 スキルと20のエージェント定義を、Cursor 2.4+ には互換 Agent Skills 32 個と小さなプロジェクト rule、ローカルカタログを導入します。品質グレード付き DESIGN.md 622件は verified_v2 455件、partial 86件、legacy 81件で、公開デモには verified_v2 を使います。
+> 品質グレード付きのデザイン根拠を AI コーディングエージェントへ渡すオープンソース・ハーネス。Claude Code、Codex、OpenCode にはフルバンドルの 33 スキルと20のエージェント定義を、Cursor 2.4+ には互換 Agent Skills 32 個と小さなプロジェクト rule、ローカルカタログを導入します。品質グレード付き DESIGN.md 621件は verified_v2 454件、partial 86件、legacy 81件で、公開デモには verified_v2 を使います。
 
 `npx skills add kwakseongjae/oh-my-design` が一覧に出すのは 12 の公開スキル（`omd-init`、`omd-apply`、`omd-autopilot`、`omd-feel`、`hangul`、`omd-restraint`、`omd-slop-audit`、`omd-humanize`、`omd-landing`、`omd-shader-hero`、`omd-cjk-type-shader`）です。残りはワークフローが自ら呼び出す内部スキルで、フルバンドルに含まれ、そのまま動作します。
 
@@ -47,3 +47,6 @@ AI slop の判定基準と比較: https://oh-my-design.kr/docs/ja/anti-slop
 OmD リファレンス + shadcn スキルのレシピ: https://oh-my-design.kr/docs/ja/shadcn
 Full context: https://oh-my-design.kr/llms-full.txt
 Raw reference: `https://oh-my-design.kr/<id>/design.md`
+Agent guide: https://oh-my-design.kr/agents.md
+Brief (1,000 characters): `https://oh-my-design.kr/<id>/brief.md`
+MCP server（streamable HTTP、読み取り専用、サインイン不要）: `https://oh-my-design.kr/api/mcp`

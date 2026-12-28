@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, inject, it } from 'vitest';
 import {
   existsSync,
   mkdirSync,
@@ -10,13 +10,13 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { runSerializedPackageBuildAndPack } from './package-build-lock';
 
 const repoRoot = resolve(import.meta.dirname, '../../..');
 const canary = join(
   repoRoot,
   'benchmarks/ui-resolve-bench/scripts/run-autopilot-clean-dir-canary.mjs',
 );
+const { packedPaths, packageRoot, cli, installDir, doctorReport } = inject('packagedCli');
 let root: string | null = null;
 
 function run(command: string, args: string[], cwd: string) {
@@ -37,19 +37,8 @@ afterEach(() => {
 describe('published-package Autopilot acceptance', () => {
   it('packs, installs, doctors every channel, and reaches HANDOFF using only installed helpers', () => {
     root = mkdtempSync(join(tmpdir(), 'omd-packaged-autopilot-'));
-    const packDir = join(root, 'pack');
-    const consumerDir = join(root, 'consumer');
-    const installDir = join(root, 'all-channels');
     const canaryRoot = join(root, 'canary');
-    mkdirSync(packDir, { recursive: true });
-    mkdirSync(consumerDir, { recursive: true });
-    mkdirSync(installDir, { recursive: true });
-
-    const manifest = JSON.parse(runSerializedPackageBuildAndPack(repoRoot, packDir));
-    expect(manifest).toHaveLength(1);
-    const packagedPaths = new Set(
-      manifest[0].files.map((file: { path: string }) => file.path),
-    );
+    const packagedPaths = new Set(packedPaths);
     for (const path of [
       'scripts/design-md-core-schema.cjs',
       'scripts/design-md-core-conformance.cjs',
@@ -69,45 +58,11 @@ describe('published-package Autopilot acceptance', () => {
     ]) {
       expect(packagedPaths.has(path), `tarball contains ${path}`).toBe(true);
     }
-    const tarball = join(packDir, manifest[0].filename);
-    expect(existsSync(tarball)).toBe(true);
-    writeFileSync(
-      join(consumerDir, 'package.json'),
-      `${JSON.stringify({ name: 'omd-package-smoke-consumer', private: true }, null, 2)}\n`,
-      'utf8',
-    );
-    run('npm', [
-      'install',
-      '--offline',
-      '--ignore-scripts',
-      '--no-package-lock',
-      '--no-audit',
-      '--no-fund',
-      tarball,
-    ], consumerDir);
-
-    const packageRoot = join(consumerDir, 'node_modules/oh-my-design-cli');
-    const cli = join(packageRoot, 'dist/bin/oh-my-design.js');
     expect(existsSync(cli)).toBe(true);
     expect(existsSync(join(packageRoot, 'skills/omd-autopilot/SKILL.md'))).toBe(true);
     expect(existsSync(join(packageRoot, 'agents/omd-design-system-architect.md'))).toBe(true);
 
-    run(process.execPath, [
-      cli,
-      'install-skills',
-      '--dir', installDir,
-      '--agent', 'claude-code', 'codex', 'opencode', 'cursor',
-      '--all',
-    ], installDir);
-    writeFileSync(join(installDir, 'DESIGN.md'), '# Packaged install activation\n', 'utf8');
-    const doctor = run(process.execPath, [
-      cli,
-      'doctor',
-      '--dir', installDir,
-      '--json',
-      '--self-test',
-    ], installDir);
-    const report = JSON.parse(doctor.stdout);
+    const report = JSON.parse(doctorReport);
     expect(report.state).toBe('ready');
     expect(report.channels.map((channel: { id: string; installed: boolean; ready: boolean }) => ({
       id: channel.id,

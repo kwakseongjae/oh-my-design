@@ -1,6 +1,6 @@
 # oh-my-design
 
-> AI 코딩 에이전트에 품질 등급이 표시된 디자인 근거를 연결하는 오픈소스 하네스. Claude Code, Codex, OpenCode에는 전체 번들 스킬 33개와 에이전트 정의 20개를, Cursor 2.4+에는 호환 Agent Skills 32개와 작은 프로젝트 rule, 로컬 카탈로그를 설치합니다. 품질 등급이 표시된 DESIGN.md 레퍼런스 622개 중 verified_v2 455개, partial 86개, legacy 81개이며 공개 데모에는 verified_v2를 사용합니다.
+> AI 코딩 에이전트에 품질 등급이 표시된 디자인 근거를 연결하는 오픈소스 하네스. Claude Code, Codex, OpenCode에는 전체 번들 스킬 33개와 에이전트 정의 20개를, Cursor 2.4+에는 호환 Agent Skills 32개와 작은 프로젝트 rule, 로컬 카탈로그를 설치합니다. 품질 등급이 표시된 DESIGN.md 레퍼런스 621개 중 verified_v2 454개, partial 86개, legacy 81개이며 공개 데모에는 verified_v2를 사용합니다.
 
 ## 제품 모델
 
@@ -94,4 +94,8 @@ Cursor 2.4+는 `.cursor/skills/`에서 호환 OmD Agent Skills 32개를 읽고, 
 - 레퍼런스 원문: `https://oh-my-design.kr/<id>/design.md`
 - 예시: https://oh-my-design.kr/toss/design.md
 
-이전 MCP connector는 폐기되었습니다. 로컬 카탈로그와 raw DESIGN.md 경로를 사용합니다.
+- 에이전트용 안내 한 장: https://oh-my-design.kr/agents.md
+- 주소로 찾기: `https://oh-my-design.kr/find.md?q=토스`
+- 1,000자 요약: `https://oh-my-design.kr/<id>/brief.md?lang=ko`
+- Agent Skill: https://oh-my-design.kr/skills/oh-my-design/SKILL.md
+- MCP 서버: `https://oh-my-design.kr/api/mcp` (streamable HTTP, 읽기 전용, 로그인 없음). 레퍼런스를 찾고 토큰, 컴포넌트 상태, 화면을 근거와 함께 받습니다.
