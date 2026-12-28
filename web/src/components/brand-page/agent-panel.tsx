@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { CopyButton, type CopyLabels } from "@/components/brand-a/copy-button";
+import { Linked } from "@/components/kit/linked";
 import type { AgentId } from "@/data/agent-marks";
 import { trackAgentCopy, trackAgentPick } from "./analytics";
 
@@ -18,11 +19,6 @@ export interface AgentChoice {
   /** What to say after a command. */
   ask?: string;
   connect: string;
-}
-
-/** Addresses in the accent colour, so a reader sees where the text leads. */
-export function Linked({ text }: { text: string }) {
-  return text.split(/(https?:\/\/[^\s"]+)/).map((part, i) => (i % 2 ? <u key={i}>{part}</u> : part));
 }
 
 /** Pick an agent, get the text for it. A list of tabs: arrow keys move, the panel follows. */

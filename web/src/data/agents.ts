@@ -69,7 +69,7 @@ export const AGENTS: readonly Agent[] = [
       ko: ["‘처음 한 번 보내는 글’을 보냅니다.", "다음 메시지부터 일을 시킵니다.", "마음에 들면 “이 방법을 스킬로 저장해 줘”라고 합니다."],
     },
     setup: { kind: "message", text: { en: `Add ${MCP_ADDRESS} as an MCP server called oh-my-design. There is no sign-in.`, ko: `${MCP_ADDRESS} 를 oh-my-design이라는 이름의 MCP 서버로 추가해 줘. 로그인은 없어.` } },
-    ask: { en: "Turn this month's sales table into a one-page report. Use only the Toss brief for colour and type. I will send it as a link.", ko: "이번 달 매출 표로 한 페이지 보고서를 만들어 줘. 색과 글자는 토스 요약만 써. 링크로 보낼 거야." },
+    ask: { en: "Turn this month's sales table into a one-page report. Use only the Toss brief for color and type. I will send it as a link.", ko: "이번 달 매출 표로 한 페이지 보고서를 만들어 줘. 색과 글자는 토스 요약만 써. 링크로 보낼 거야." },
   },
   {
     id: "pickle", tested: null, by: "talk",
@@ -84,10 +84,10 @@ export const AGENTS: readonly Agent[] = [
       ko: `${AGENTS_PAGE} 를 열어서 읽고 기억해 줘. 앞으로 내가 “당근 느낌”처럼 회사 이름을 대면, 거기 적힌 방법으로 그 회사의 값을 찾아서 써. 없는 값은 지어내지 말고 알려 줘.`,
     } },
     ask: {
-      en: "Write a print order for a flea market poster in Karrot's look, then call three print shops nearby and ask only for price and delivery time. Do not order. Tell them the colours are screen values, so we will match them on a proof.",
+      en: "Write a print order for a flea market poster in Karrot's look, then call three print shops nearby and ask only for price and delivery time. Do not order. Tell them the colors are screen values, so we will match them on a proof.",
       ko: "당근 느낌으로 벼룩시장 포스터 주문서를 쓰고, 동네 인쇄소 세 곳에 전화로 가격과 납기만 물어봐 줘. 주문은 하지 마. 색은 화면용 값이라 교정을 보고 맞춘다고 해 줘.",
     },
-    note: { en: "Our values were measured on screens, so there is no print colour (CMYK).", ko: "우리 값은 화면에서 잰 것이라 인쇄 색(CMYK)은 없습니다." },
+    note: { en: "Our values were measured on screens, so there is no print color (CMYK).", ko: "우리 값은 화면에서 잰 것이라 인쇄 색(CMYK)은 없습니다." },
   },
   {
     id: "chatgpt", tested: null, by: "settings",
@@ -98,7 +98,7 @@ export const AGENTS: readonly Agent[] = [
       ko: ["ChatGPT의 플러그인 화면에서 +를 누르고 **Add custom MCP server**를 고릅니다.", "이름과 주소를 넣고 인증은 없음으로 둡니다.", "안내를 읽고 **I understand and want to continue**를 누릅니다.", "**Create as a plugin**을 누르고 설치합니다.", "대화에서 @oh-my-design을 부릅니다."],
     },
     setup: { kind: "values", text: { en: `Name     oh-my-design\nAddress  ${MCP_ADDRESS}\nAuth     none`, ko: `이름  oh-my-design\n주소  ${MCP_ADDRESS}\n인증  없음` } },
-    ask: { en: "@oh-my-design Make our café's menu as one sheet. Follow the Baemin brief for colour and type.", ko: "@oh-my-design 우리 카페 메뉴판을 한 장으로 만들어 줘. 색과 글자는 배달의민족 요약을 따라 줘." },
+    ask: { en: "@oh-my-design Make our café's menu as one sheet. Follow the Baemin brief for color and type.", ko: "@oh-my-design 우리 카페 메뉴판을 한 장으로 만들어 줘. 색과 글자는 배달의민족 요약을 따라 줘." },
   },
   {
     id: "dots", tested: null, by: "settings",
@@ -131,6 +131,8 @@ export const AGENTS: readonly Agent[] = [
     about: { en: "A coding agent: it builds the screen itself.", ko: "화면을 직접 만드는 코딩 에이전트입니다." },
     steps: { en: ["Run the command once in your terminal.", "Give it work in your project."], ko: ["터미널에서 명령을 한 번 실행합니다.", "프로젝트에서 일을 시킵니다."] },
     setup: { kind: "command", text: same(`claude mcp add --transport http oh-my-design ${MCP_ADDRESS}`) },
+    // The default scope, as `claude mcp get` prints it: "private to you in this project" (2.1.358).
+    note: { en: "It connects the project you run it in. Add --scope user to the command to connect all of them.", ko: "명령을 실행한 프로젝트에만 연결됩니다. 모든 프로젝트에 연결하려면 명령에 --scope user를 붙이세요." },
     ask: { en: "Fix this project's button with Karrot's button values. Include hover, pressed and focus, and leave the source in a comment.", ko: "당근 버튼 값으로 이 프로젝트의 버튼을 고쳐 줘. 올림, 누름, 초점까지 넣고 출처를 주석으로 남겨." },
   },
   {

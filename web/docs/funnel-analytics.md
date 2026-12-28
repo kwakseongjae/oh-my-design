@@ -86,7 +86,13 @@ ds_agent_pick       {reference, agent}             choose an agent in "Give it t
 ds_agent_copy       {reference, agent, what}       copy its message, command or question
 ds_logo_download    {reference, variant}           download a logo file
 ```
-`agent` = an id in `src/data/agents.ts` or `any`; `what = message | command | ask`. Copying a message hands over a few
+The connect page (`/connect`, `/ko/connect`, 2026-12-28) belongs to no reference:
+```
+conn_copy           {agent, what}                  copy the address, or what one agent needs
+conn_open           {agent}                        open the vendor's own page with our address filled in
+```
+`agent` = an id in `src/data/agents.ts` or `any`; `what = message | command | ask` on the brand page, and
+`address | message | command | file | values` on the connect page. Copying a message hands over a few
 values, not the file, so it is not an `act_handoff` and does not move the public install count.
 `channel` on `ds_detail_view` = bucketed referrer enum (`direct|search|social|ai|referral|internal`), NOT the raw referrer.
 
@@ -130,6 +136,8 @@ no dimension added:
 | `ds_agent_pick` | add 2026-12-28 | — | reference, agent | an agent is chosen on the brand page |
 | `ds_agent_copy` | add 2026-12-28 | — | reference, agent, what | the text for that agent is copied |
 | `ds_logo_download` | add 2026-12-28 | — | reference, variant | a logo file is downloaded |
+| `conn_copy` | add 2026-12-28 | — | agent, what | the server's address, or the text for one agent, is copied on /connect |
+| `conn_open` | add 2026-12-28 | — | agent | a vendor's page for adding the server is opened from /connect |
 | `ds_philosophy_toggle` | rename | `philosophy_toggle` | reference, on | philosophy section toggled |
 | `act_prompt_copy` | rename | `prompt_copy` | reference, surface | copy the agent prompt |
 | `ds_browse` | merge | `browse_ds_directory`, `browse_open`, `hot_filter` | filter | directory browse / filter |

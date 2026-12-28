@@ -757,6 +757,7 @@ Every reference DESIGN.md is fetchable as clean markdown — no JS rendering nee
 - [npm package](https://www.npmjs.com/package/oh-my-design-cli)
 - [Blog](https://oh-my-design.kr/blog): release notes and what held up in the harness — Korean canonical with English versions at /blog/en, RSS at /blog/feed.xml
 - [Use a DESIGN.md without the CLI](https://oh-my-design.kr/docs/en/getting-started#without-cli): raw /<id>/design.md endpoints and these llms files
+- [Connect an agent](https://oh-my-design.kr/connect): how a person adds the MCP server below to an agent they use (Korean: https://oh-my-design.kr/ko/connect)
 - [For any agent](https://oh-my-design.kr/agents.md): one page with every address below
 - Search by address: `https://oh-my-design.kr/find.md?q=calm+blue+fintech`
 - A reference in 1,000 characters: `https://oh-my-design.kr/<id>/brief.md` (Korean labels: `?lang=ko`)

@@ -122,11 +122,10 @@ const nextConfig: NextConfig = {
             { source: `/r/${removed}`, destination: `/r/${kept}`, permanent: true },
           ),
       ),
-      // The retired MCP connector's docs page (listed in the Connectors Directory
-      // submission). What it promised, reading DESIGN.md from an agent without a
-      // browser, now lives in "Use a DESIGN.md without the CLI". It pointed at
-      // /docs/en/ai until that page was removed in round 11.
-      { source: "/docs/connector", destination: "/docs/en/getting-started#without-cli", permanent: true },
+      // The first MCP connector's docs page (listed in the Connectors Directory
+      // submission). It pointed at the docs while there was no connector to
+      // describe; since 2026-12-28 the connect page says how to add the new one.
+      { source: "/docs/connector", destination: "/connect", permanent: true },
       // Docs pages removed in round 11 (2026-10-20, owner review item 28), in all
       // five locales: the showcase case study goes to the overview; troubleshooting
       // to getting started, whose quick start runs `doctor`; "docs for AI" to the

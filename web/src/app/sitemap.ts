@@ -10,6 +10,8 @@ import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { KO_CATALOG_PATH, koDetailPath } from "@/lib/i18n/ko-detail";
 import { HANGUL_PATH } from "@/components/hangul/copy";
 import { HANGUL_LANGUAGES } from "@/components/hangul/metadata";
+import { CONNECT_LANGUAGES } from "@/components/connect/metadata";
+import { CONNECT_PATH } from "@/components/kit/paths";
 import { SCREENS_PATH, screensServicePath } from "@/components/screens/copy";
 import { screensPublished } from "@/lib/screens/source.server";
 import { screenServiceIds } from "@/lib/screens/gallery.server";
@@ -29,6 +31,10 @@ const ARCHIVE_ALTERNATES: Record<string, string> = {
 // The /hangul launch page pair (components/hangul/metadata.ts): Korean is the default, English x-default.
 const HANGUL_ALTERNATES: Record<string, string> = Object.fromEntries(
   Object.entries(HANGUL_LANGUAGES).map(([lang, path]) => [lang, `${siteUrl}${path}`]),
+);
+
+const CONNECT_ALTERNATES: Record<string, string> = Object.fromEntries(
+  Object.entries(CONNECT_LANGUAGES).map(([lang, path]) => [lang, `${siteUrl}${path}`]),
 );
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -64,6 +70,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.85,
       alternates: { languages: HANGUL_ALTERNATES },
+    })),
+    ...[CONNECT_PATH.en, CONNECT_PATH.ko].map((path) => ({
+      url: `${siteUrl}${path}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      alternates: { languages: CONNECT_ALTERNATES },
     })),
     {
       url: `${siteUrl}/faq`,

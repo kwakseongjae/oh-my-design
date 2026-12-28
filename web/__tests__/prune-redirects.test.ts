@@ -18,7 +18,7 @@ const EXPECTED: Record<string, string> = {
   "/changelog/:version": "/changelog#v:version",
   "/alternatives/:slug": "/alternatives#:slug",
   "/cli": "/docs/en",
-  "/docs/connector": "/docs/en/getting-started#without-cli",
+  "/docs/connector": "/connect",
   "/twitter-image.png": "/og-image.png",
   "/api/og/:path*": "/og/:path*",
   "/reference/:id": "/design-systems/:id",
@@ -56,7 +56,7 @@ describe("pruned-page redirects", () => {
   });
 
   it("never points at the docs-for-AI page round 11 removed", async () => {
-    // /docs/connector used to land on /docs/en/ai; that page now 308s itself.
+    // That page 308s itself, so a rule pointing at it would chain two hops.
     const redirects = await config.redirects!();
     expect(redirects.filter((rule) => /^\/docs\/[^/]+\/ai(?:[#?/]|$)/.test(rule.destination))).toEqual([]);
   });
