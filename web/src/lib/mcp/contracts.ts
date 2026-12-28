@@ -16,7 +16,20 @@ export const SEEN_ON_SCREEN = "seen on this screen" as const;
 export const FROM_DESIGN_MD = "from this service's DESIGN.md, not claimed to be on this screen" as const;
 export const FROM_CAPTURE = "counted from the captured page's element boxes, not checked by eye" as const;
 
-export const annotations = { readOnlyHint: true, idempotentHint: true, openWorldHint: false } as const;
+export const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
+/** What a person sees in a client's tool list. */
+export const titles = {
+  search_references: "Search design references",
+  get_reference: "Get a reference's summary",
+  get_design_md: "Read a DESIGN.md",
+  get_tokens: "Get design tokens with evidence",
+  get_component_states: "Get component values and states",
+  compare_references: "Compare references side by side",
+  list_screen_types: "List screen types",
+  search_screens: "Search product screens",
+  get_service_screens: "List a service's screens",
+  get_screen_context: "Get one screen with its design values",
+} as const;
 const id = z.string().min(1).max(80).describe("Exact catalog id; use search_references to discover it. Names are never substituted.");
 export const inputs = {
   search_references: z.object({
@@ -28,7 +41,7 @@ export const inputs = {
   }).strict(),
   get_reference: z.object({ id }).strict(),
   get_design_md: z.object({ id, sections: z.array(z.enum(SECTIONS)).min(1).max(SECTIONS.length).optional() }).strict(),
-  get_tokens: z.object({ id, groups: z.array(z.enum(TOKEN_GROUPS)).min(1).max(TOKEN_GROUPS.length).optional() }).strict(),
+  get_tokens: z.object({ id, groups: z.array(z.enum(TOKEN_GROUPS)).min(1).max(TOKEN_GROUPS.length).optional().describe("Only these groups, always returned whole. Ask for what you need: [\"colors\"], or [\"typography\"] for the type scale and faces. Default: every group, except that a very large reference leaves its largest groups out and names them in omitted_for_size.") }).strict(),
   get_component_states: z.object({ id, component: z.string().min(1).max(160).optional() }).strict(),
   compare_references: z.object({ ids: z.array(id).min(2).max(4).refine((ids) => new Set(ids).size === ids.length, "Use distinct reference ids."), aspects: z.array(z.enum(ASPECTS)).min(1).max(ASPECTS.length).optional() }).strict(),
   list_screen_types: z.object({}).strict(),
@@ -102,7 +115,7 @@ const referenceOutputs = {
     sources: z.array(record), surfaces: z.array(record), conflicts: z.array(z.json()),
   }),
   get_design_md: z.object({ ...common, reference: summarySchema, markdown: z.string() }),
-  get_tokens: z.object({ ...common, reference: summarySchema, groups: z.record(z.string(), z.array(valueSchema)), fonts: fontsSchema.optional() }),
+  get_tokens: z.object({ ...common, reference: summarySchema, groups: z.record(z.string(), z.array(valueSchema)), fonts: fontsSchema.optional(), omitted_for_size: z.array(z.enum(TOKEN_GROUPS)).optional() }),
   get_component_states: z.object({ ...common, reference: summarySchema, components: z.array(componentSchema) }),
   compare_references: z.object({
     ...common, references: z.array(summarySchema),

@@ -13,6 +13,26 @@ function httpError(status: number, message: string, headers?: HeadersInit): Resp
   return Response.json({ jsonrpc: "2.0", id: null, ...errorEnvelope("transport_error", message), error: { code: -32000, message } }, { status, headers });
 }
 
+const JSON_TYPES = /(?:^|[\s,])(?:application\/json|application\/\*|\*\/\*)/i;
+const STREAM_TYPE = /text\/event-stream/i;
+
+/**
+ * The transport answers 406 unless Accept names both JSON and an event stream, which is what an MCP client sends and
+ * what a request written by hand does not. So the transport always sees both, and the caller gets what it asked for:
+ * JSON, or one event carrying the same message when it takes only a stream. Null: it takes neither (still a 406).
+ */
+function answerAs(request: Request): "json" | "stream" | null {
+  const accept = request.headers.get("accept")?.trim();
+  if (!accept || JSON_TYPES.test(accept)) return "json";
+  return STREAM_TYPE.test(accept) ? "stream" : null;
+}
+
+function withFullAccept(request: Request): Request {
+  const headers = new Headers(request.headers);
+  headers.set("accept", "application/json, text/event-stream");
+  return new Request(request, { headers });
+}
+
 async function handle(request: Request): Promise<Response> {
   const headers = new Headers({ "cache-control": "no-store", Vary: "Origin" });
   if (!originAllowed(request)) return httpError(403, "Forbidden origin", headers);
@@ -39,7 +59,8 @@ async function handle(request: Request): Promise<Response> {
   const server = createMcpServer();
   try {
     await server.connect(transport);
-    const response = await transport.handleRequest(request);
+    const as = answerAs(request);
+    const response = await transport.handleRequest(as ? withFullAccept(request) : request);
     let body = await response.text();
     if (body && response.headers.get("content-type")?.includes("application/json")) {
       const message = JSON.parse(body);
@@ -51,6 +72,11 @@ async function handle(request: Request): Promise<Response> {
     }
     if (Buffer.byteLength(body, "utf8") > MAX_RESPONSE_BYTES) return httpError(413, "Response exceeds 256 KB. Narrow the request.", headers);
     for (const [key, value] of response.headers) headers.set(key, value);
+    if (as === "stream" && response.ok && response.status !== 202) {
+      headers.set("content-type", "text/event-stream");
+      headers.delete("content-length");
+      body = `event: message\ndata: ${body}\n\n`;
+    }
     return new Response(response.status === 202 ? null : body, { status: response.status, headers });
   } finally {
     await server.close();

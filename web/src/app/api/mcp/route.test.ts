@@ -3,8 +3,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { inputs, outputs, annotations, CATALOG, NOTICE, SCREEN_USE, type ToolName } from "@/lib/mcp/contracts";
+import { inputs, outputs, annotations, titles, CATALOG, NOTICE, SCREEN_USE, type ToolName } from "@/lib/mcp/contracts";
 import { MAX_RESPONSE_BYTES } from "@/lib/mcp/response";
+import { TEXT_JSON_LIMIT } from "@/lib/mcp/text";
+import { getComponentStates } from "@/lib/mcp/catalog";
 import { mcpRateLimit } from "@/lib/mcp/operations";
 import { COMMITTED_MANIFEST, servicesOf } from "@/lib/mcp/screens";
 import { typeParam } from "@/lib/screens/screen-types";
@@ -64,7 +66,10 @@ async function tool(name: ToolName, args: object) {
   expect(result).toBeDefined();
   expect(result.structuredContent).toMatchObject({ catalog: CATALOG, notice: NOTICE });
   expect(result.content[0].type).toBe("text");
-  expect(JSON.parse((result.content[0] as { text: string }).text)).toEqual(result.structuredContent);
+  // A small result is repeated as JSON text; a large one is sent once, with a short text that says so.
+  const { text } = result.content[0] as { text: string };
+  if (Buffer.byteLength(JSON.stringify(result.structuredContent)) <= TEXT_JSON_LIMIT) expect(JSON.parse(text)).toEqual(result.structuredContent);
+  else expect(text.length).toBeLessThan(JSON.stringify(result.structuredContent).length);
   return result;
 }
 function noNulls(value: unknown): void {
@@ -84,12 +89,41 @@ it("initializes statelessly and lists exactly the ten read-only tools with input
   expect(body.result.tools.map((item: { name: string }) => item.name)).toEqual(Object.keys(inputs));
   expect(body.result.tools).toHaveLength(10);
   for (const item of body.result.tools) {
-    expect(item.annotations).toEqual(annotations);
+    expect(item.title).toBe(titles[item.name as ToolName]);
+    expect(item.annotations).toEqual({ ...annotations, title: item.title });
+    expect(item.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
     expect(item.inputSchema.type).toBe("object");
     expect(item.outputSchema.type).toBe("object");
     expect(item.outputSchema.properties).toHaveProperty("catalog");
     expect(item.outputSchema.properties).toHaveProperty("notice");
   }
+});
+
+describe("Accept", () => {
+  const raw = (accept?: string) => POST(new Request("http://localhost:3517/api/mcp", {
+    method: "POST", headers: { "content-type": "application/json", ...(accept === undefined ? {} : { accept }) },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_tokens", arguments: { id: "toss", groups: ["rounded"] } } }),
+  }));
+
+  it.each([undefined, "*/*", "application/json", "application/*", "text/html, */*;q=0.8", "application/json, text/event-stream"])("answers plain JSON for %s", async (accept) => {
+    const response = await raw(accept);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toContain("application/json");
+    expect(JSON.stringify(await response.json())).toContain("4px");
+  });
+
+  it("answers one event for a client that takes only a stream", async () => {
+    const response = await raw("text/event-stream");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("text/event-stream");
+    const body = await response.text();
+    expect(body).toMatch(/^event: message\ndata: \{.*\}\n\n$/);
+    expect(JSON.parse(body.slice(body.indexOf("data: ") + 6)).result.structuredContent.reference.id).toBe("toss");
+  });
+
+  it("still refuses a client that takes neither", async () => {
+    expect((await raw("text/html")).status).toBe(406);
+  });
 });
 
 // Re-verification moves references from partial to verified (skyscanner did on 2026-11-02), so the
@@ -205,10 +239,61 @@ it("passes font evidence classes through and attaches measured, per-script subst
   expect(family.substitutes).toHaveLength(2);
 });
 
-it("serves the default toss token request within the full HTTP budget", async () => {
+it("answers the default toss token request in a fraction of the budget, naming the group it left out", async () => {
   const result = await tool("get_tokens", { id: "toss" });
   expect(result.isError).not.toBe(true);
-  expect(outputs.get_tokens.parse(result.structuredContent).groups.colors.length).toBeGreaterThan(0);
+  const data = outputs.get_tokens.parse(result.structuredContent);
+  expect(data.groups.colors.length).toBeGreaterThan(0);
+  expect(data.omitted_for_size).toEqual(["typography"]);
+  // Left out is not absent: the file has the group, and asking for it by name returns it whole.
+  expect(data.absent).not.toContain("typography");
+  expect(data.absent).toEqual(expect.arrayContaining(["shadow", "motion"]));
+  expect(Buffer.byteLength(JSON.stringify(result))).toBeLessThan(64 * 1024);
+  const typography = outputs.get_tokens.parse((await tool("get_tokens", { id: "toss", groups: ["typography"] })).structuredContent);
+  expect(typography.groups.typography.length).toBeGreaterThan(0);
+  expect(typography).not.toHaveProperty("omitted_for_size");
+  // An ordinary reference still answers with every group it has.
+  expect(outputs.get_tokens.parse((await tool("get_tokens", { id: "karrot" })).structuredContent)).not.toHaveProperty("omitted_for_size");
+});
+
+describe("a client that reads only the text", () => {
+  const textOnly = async (name: ToolName, args: object) => ((await tool(name, args)).content[0] as { text: string }).text;
+
+  it("gets every token value of a large result, with its path and labels", async () => {
+    const result = await tool("get_tokens", { id: "toss", groups: ["colors", "typography"] });
+    const text = (result.content[0] as { text: string }).text;
+    const data = outputs.get_tokens.parse(result.structuredContent);
+    expect(text).toContain("Shortened text");
+    expect(text).toContain("structuredContent");
+    for (const value of Object.values(data.groups).flat()) expect(text).toContain(`${value.path}: ${value.value}`);
+    expect(text).toContain("substitute — not the brand face");
+    expect(text).toContain("orange800: #ed6700");
+  });
+
+  it("gets the section list for a whole DESIGN.md, and a section it asks for in full", async () => {
+    const whole = await textOnly("get_design_md", { id: "toss" });
+    expect(whole).toContain("https://oh-my-design.kr/toss/design.md");
+    expect(whole).toMatch(/Components: \d+ characters/);
+    expect(whole.length).toBeLessThan(3000);
+    const long = outputs.get_design_md.parse((await tool("get_design_md", { id: "krds", sections: ["Colors", "Typography", "Components"] })).structuredContent);
+    expect(Buffer.byteLength(long.markdown)).toBeGreaterThan(TEXT_JSON_LIMIT);
+    expect(await textOnly("get_design_md", { id: "krds", sections: ["Colors", "Typography", "Components"] })).toContain(long.markdown);
+  });
+
+  it("gets aligned values and named gaps from a comparison", async () => {
+    expect(await textOnly("get_tokens", { id: "toss" })).toContain("Not in this answer because of its size: typography.");
+    const text = await textOnly("compare_references", { ids: ["toss", "sixt"], aspects: ["colors"] });
+    expect(text).toMatch(/colors\.primary: toss=#3182f6 \| absent in sixt/);
+    expect(text).toMatch(/colors\.brand-orange: sixt=#ff5000 \| absent in toss/);
+  });
+
+  it("is told when values are unverified", async () => {
+    const id = REFERENCE_QUALITY.filter((entry) => entry.status !== "verified_v2").map((entry) => entry.id)
+      .find((candidate) => Buffer.byteLength(JSON.stringify(getComponentStates({ id: candidate }))) > TEXT_JSON_LIMIT)!;
+    const text = await textOnly("get_component_states", { id });
+    expect(text).toContain("trust: unverified");
+    expect(text).toContain("(unsourced)");
+  });
 });
 
 it("returns an actionable tool error instead of truncating a real oversized comparison", async () => {

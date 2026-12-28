@@ -289,16 +289,34 @@ export function getDesignMd({ id, sections }: ToolInput<"get_design_md">) {
   return envelope({ reference: reference.summary, markdown: sections ? reference.sections.filter((section) => sections.includes(section.title as typeof sections[number])).map((section) => section.markdown).join("") : reference.markdown }, absent);
 }
 
-export function getTokens({ id, groups = [...TOKEN_GROUPS] }: ToolInput<"get_tokens">) {
+/** A get_tokens call that names no group stays under this much JSON by leaving its largest groups out, by name. */
+const DEFAULT_TOKENS_BYTES = 48 * 1024;
+const LARGEST_GROUPS = ["typography", "colors"] as const;
+
+export function getTokens(args: ToolInput<"get_tokens">) {
+  if (args.groups) return tokensOf(args.id, args.groups);
+  const omitted: (typeof TOKEN_GROUPS[number])[] = [];
+  let data = tokensOf(args.id, TOKEN_GROUPS);
+  for (const group of LARGEST_GROUPS) {
+    if (Buffer.byteLength(JSON.stringify(data), "utf8") <= DEFAULT_TOKENS_BYTES) break;
+    if (!data.groups[group]) continue;
+    omitted.push(group);
+    data = tokensOf(args.id, TOKEN_GROUPS.filter((name) => !omitted.includes(name)), omitted);
+  }
+  return data;
+}
+
+/** `omitted` names groups the file has and this answer left out; `absent` stays what the file does not have. */
+function tokensOf(id: string, groups: readonly (typeof TOKEN_GROUPS[number])[], omitted: readonly (typeof TOKEN_GROUPS[number])[] = []) {
   const reference = load(id);
   const absent = [...reference.summary.absent];
   const result: Record<string, SourcedValue[]> = {};
-  for (const group of unique(groups) as typeof groups) {
+  for (const group of new Set(groups)) {
     const values = tokenGroup(reference, group, absent);
     if (values.length) result[group] = values;
   }
   const fonts = groups.includes("typography") ? fontData(reference, absent) : undefined;
-  return envelope({ reference: reference.summary, groups: result, ...(fonts && Object.keys(fonts).length ? { fonts } : {}) }, absent);
+  return envelope({ reference: reference.summary, groups: result, ...(fonts && Object.keys(fonts).length ? { fonts } : {}), ...(omitted.length ? { omitted_for_size: [...omitted] } : {}) }, absent);
 }
 
 export function getComponentStates({ id, component }: ToolInput<"get_component_states">) {
