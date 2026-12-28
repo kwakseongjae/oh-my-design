@@ -4,7 +4,7 @@
 새 일이 생기면 「지금」 블록을 고쳐 쓰고, 날짜 절은 최근 것만 아래에 둔다. 오래된 절은 `docs/archive/state/`로 옮긴다.
 방향과 트랙은 `docs/ROADMAP.md`, 오너에게 묻는 것과 묻지 않는 것은 `docs/AUTONOMY_LOOP.md` §1–2에 있다.
 
-## 지금 (2026-12-28 16:10) — **오너 답 대기: 플랫폼 방향**(에이전트 시험 부탁 하나와 정할 것 일곱). 보고는 파일로 냈다: `~/.omd-workers/reports/2026-12-28-platform/omd-report-2026-12-28.html`(자료 `report.json`, 그림 `mock/`). **구현한 것 없음. 도는 것 없음.**
+## 지금 (2026-12-28 16:55) — **오너 답 대기: 정할 것 열 가지와 에이전트 시험.** 보고 페이지 https://claude.ai/artifact/2HBFE7LTkysLfZ8H4uy5Th (나만 보기, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`). 고르면 답 글이 만들어진다. **구현한 것 없음. 도는 것 없음.**
 
 **12/28 오너 요청:** shadcn.io/design을 참고해 플랫폼 수준으로 키운다. DESIGN.md + 에셋과 부품 + Mobbin 같은 큐레이션을 한곳에서 꺼내 쓰게. 조사, 방향 시안, 양산 방향, DESIGN.md 규격, 사이트, 에이전트 연결(**Muse, Dots, 피클까지가 핵심**)의 구조 설계 먼저.
 - **제안의 정본:** `docs/research/2026-12-28-platform/PLATFORM_DIRECTION.md`(승인 전). 근거는 같은 폴더의 `1-agent-integration.md` · `2-platform-landscape.md`. 답을 받으면 ROADMAP §5-1을 이 방향으로 고쳐 쓴다.
@@ -12,8 +12,8 @@
 - **세어 보니:** 요약 값 넷이 다 차는 곳 173(상위 100곳 중 31). 레퍼런스 쓰기 스킬의 `CORE_V2_CATALOG_WRITE_BLOCKED` 글은 10/13 결정과 어긋나 낡았다: 게이트라 오너 승인(양산 카드) 뒤에 고친다. 수집 도구는 Codex용이라 멈춤.
 - **에이전트는 하나도 돌려 보지 않았다.** 오너의 붙여 넣기 시험이 유일한 확인이다(문서 §7의 0번, 보고의 첫 카드).
 - **승인 없이도 확인된 고칠 것:** `web/public/llms.txt:759`가 「MCP 커넥터는 은퇴」라고 적음 · `Accept: */*`에 406 · 도구 `title` 없음 · `next` 16.2.6에 치명 취약점 셋(Windows 전용 하나, 우리 코드에서 조건을 못 찾은 것 둘). 봇의 #170은 배포 확인 실패라 합치지 않고 우리 PR로 올리자고 여쭘.
-- **보고 페이지:** 로그인 계정이 바뀌어 이전 아티팩트(`H7EsiWsPcfmSCKXtQiVajK`)는 403(다른 조직 소유). 새 주소로 옮기지 않았다. 오너가 정한다.
-- **12/10의 승인 요청:** 작업 계획은 거둠. 폰 메뉴(B 추천, #165 · #166 · #168이 기다림), 글 화면(B 추천), 경량화 일정, 확인 셋은 그대로 대기.
+- **보고 페이지:** 계정이 바뀌어 이전 아티팩트(`H7EsiWsPcfmSCKXtQiVajK`)는 403이다. 오너가 아티팩트로 달라고 해서(12/28) 위 주소에 새로 만들었다. 앞으로 이 주소를 새 판으로 고친다: `node scripts/report/build.mjs <report.json>`이 마지막 줄에 그림 목록을 내고, `claude-artifacts`의 `publish_files`에 `slug`(`0a5b5a54-c1f2-461f-a724-58d7e2b760fc`)와 지금 `base_version`을 준다.
+- **12/10의 승인 요청:** 작업 계획은 거둠. 폰 메뉴, 글 화면, 경량화, 확인 셋은 새 페이지의 7~10번으로 옮겨 다시 여쭘.
 - **시안 다시 만들기:** `node scripts/report/mock-platform.mjs <저장소 밖 폴더>`.
 
 **12/10 19:10** — **오너 답 대기: 승인 요청 다섯**(폰 메뉴 시안 A/B · 글 화면 시안 A/A2/B · 작업 계획 · 경량화 일정 · 확인 셋). 보고 페이지 https://claude.ai/artifact/H7EsiWsPcfmSCKXtQiVajK (3판, 자료 `~/.omd-workers/reports/2026-12-10-direction/report.json`과 그 옆 `mock-header/` · `mock-article/`). **구현은 시작하지 않았다**(오너: 「작업하지 말고 리서치, 작업계획 구성, 필요하면 시안 + 승인요청」). 도는 것 없음.
