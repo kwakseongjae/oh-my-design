@@ -8,7 +8,7 @@ import { MAX_RESPONSE_BYTES } from "@/lib/mcp/response";
 import { TEXT_JSON_LIMIT } from "@/lib/mcp/text";
 import { getComponentStates } from "@/lib/mcp/catalog";
 import { getLogo } from "@/lib/mcp/logo";
-import { mcpRateLimit } from "@/lib/mcp/operations";
+import { ALLOWED_ORIGINS, MAX_PICTURES, MAX_REQUESTS, mcpRateLimit } from "@/lib/mcp/operations";
 import { MAX_IMAGE_CHARS } from "@/lib/mcp/screen-image";
 import { COMMITTED_MANIFEST, getScreenContext, servicesOf } from "@/lib/mcp/screens";
 import { typeParam } from "@/lib/screens/screen-types";
@@ -417,8 +417,9 @@ it("never writes catalog files, invokes a provider, or records input text/person
   expect(mocks.counters.filter(([method, key]) => method === "hincrby" && String(key).includes(":tools:"))).toHaveLength(6);
 });
 
-it("rejects the 61st request, never stores the IP and fails open when Redis fails", async () => {
-  for (let i = 0; i < 60; i++) expect((await mcpRateLimit("203.0.113.7")).ok).toBe(true);
+it("rejects the first request past the limit, never stores the IP and fails open when Redis fails", async () => {
+  expect(MAX_REQUESTS).toBe(600);
+  for (let i = 0; i < MAX_REQUESTS; i++) expect((await mcpRateLimit("203.0.113.7")).ok).toBe(true);
   const response = await rpc("tools/list", undefined, { "x-forwarded-for": "203.0.113.7, 10.0.0.1" });
   expect(response.response.status).toBe(429);
   expect(response.response.headers.get("retry-after")).toBe("60");
@@ -440,13 +441,14 @@ describe("a batch", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toHaveLength(20);
     expect(spent()).toEqual([20]);
-    expect((await post(Array.from({ length: 40 }, () => call("get_design_brief", { id: "toss" })))).status).toBe(200);
+    expect((await mcpRateLimit("203.0.113.8", MAX_REQUESTS - 20)).ok).toBe(true);
     const over = await post([call("get_design_brief", { id: "toss" })]);
     expect(over.status).toBe(429);
     expect(over.headers.get("retry-after")).toBe("60");
   });
 
   it("over the limit runs nothing", async () => {
+    await mcpRateLimit("203.0.113.8", MAX_REQUESTS - 60);
     expect((await post(Array.from({ length: 61 }, () => call("get_design_brief", { id: "toss" })))).status).toBe(429);
     expect(mocks.scheduled).toHaveLength(0);
   });
@@ -460,18 +462,49 @@ describe("a batch", () => {
     expect(fetch).not.toHaveBeenCalled();
     expect((await post([picture, call("get_screen_context", { id: FIRST!.id, key: FIRST!.key })])).status).toBe(200);
   });
+
+  it("has a smaller limit for pictures, which leaves every other call open", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(Buffer.alloc(1000, 7))));
+    const picture = call("get_screen_context", { id: FIRST!.id, key: FIRST!.key, image: "mobile" });
+    expect(MAX_PICTURES).toBe(60);
+    for (let i = 0; i < MAX_PICTURES; i++) expect((await post([picture])).status).toBe(200);
+    vi.mocked(fetch).mockClear();
+    const over = await post([picture]);
+    expect(over.status).toBe(429);
+    expect(over.headers.get("retry-after")).toBe("60");
+    expect((await over.json()).error.message).toContain("pictures");
+    expect(fetch).not.toHaveBeenCalled();
+    expect((await post([call("get_design_brief", { id: "toss" })])).status).toBe(200);
+  });
 });
 
-it.each(["https://evil.test", "null", "https://claude.ai.evil.test", "https://claude.ai/path"])("rejects a foreign or malformed origin: %s", async (origin) => {
+it("counts each address on its own, and lets fifty people behind one of them each do a ten-request task", async () => {
+  for (let i = 0; i < 50 * 10; i++) expect((await mcpRateLimit("203.0.113.8")).ok).toBe(true);
+  for (let i = 0; i < 101; i++) await mcpRateLimit("203.0.113.8");
+  expect((await mcpRateLimit("203.0.113.8")).ok).toBe(false);
+  expect((await mcpRateLimit("203.0.113.9")).ok).toBe(true);
+});
+
+it.each(["https://evil.test", "null", "https://claude.ai.evil.test", "https://claude.ai/path", "https://muse.ai.evil.test", "http://chatgpt.com", "https://google.com"])("rejects a foreign or malformed origin: %s", async (origin) => {
   expect((await rpc("tools/list", undefined, { origin })).response.status).toBe(403);
   expect(mocks.counters).toHaveLength(0);
 });
 
-it("permits the v1 origins, answers preflight and keeps the Phase 0 non-MCP GET demand signal", async () => {
-  for (const origin of ["https://oh-my-design.kr", "https://claude.ai", "https://claude.com"]) expect((await rpc("tools/list", undefined, { origin })).response.status).toBe(200);
+it("permits the listed web apps, answers preflight and keeps the Phase 0 non-MCP GET demand signal", async () => {
+  expect([...ALLOWED_ORIGINS]).toEqual(["https://oh-my-design.kr", "https://claude.ai", "https://claude.com", "https://chatgpt.com", "https://muse.ai", "https://grok.com", "https://gemini.google.com"]);
+  for (const origin of ALLOWED_ORIGINS) {
+    const { response } = await rpc("tools/list", undefined, { origin });
+    expect(response.status).toBe(200);
+    expect(response.headers.get("access-control-allow-origin")).toBe(origin);
+  }
   const preflight = await OPTIONS(new Request("https://oh-my-design.kr/api/mcp", { method: "OPTIONS", headers: { origin: "https://claude.ai" } }));
   expect(preflight.status).toBe(204);
   expect(preflight.headers.get("access-control-allow-origin")).toBe("https://claude.ai");
+  // Browser clients of the 2026-07-28 revision ask to send these two as well.
+  const newer = await OPTIONS(new Request("https://oh-my-design.kr/api/mcp", { method: "OPTIONS", headers: { origin: "https://chatgpt.com", "access-control-request-headers": "content-type, mcp-method, mcp-name" } }));
+  expect(newer.status).toBe(204);
+  expect(newer.headers.get("access-control-allow-origin")).toBe("https://chatgpt.com");
+  expect(newer.headers.get("access-control-allow-headers")).toContain("mcp-method, mcp-name");
   expect((await GET(new Request("https://oh-my-design.kr/api/mcp"))).status).toBe(405);
   expect((await GET(new Request("https://oh-my-design.kr/api/mcp", { headers: { accept: "text/event-stream" } }))).status).toBe(405);
   expect((await DELETE(new Request("https://oh-my-design.kr/api/mcp", { method: "DELETE" }))).status).toBe(405);

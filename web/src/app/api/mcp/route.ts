@@ -50,15 +50,15 @@ async function handle(request: Request): Promise<Response> {
   const origin = request.headers.get("origin");
   if (origin) headers.set("access-control-allow-origin", origin);
   const ip = clientIp(request);
-  const limited = (retryAfterSec: number) => {
+  const limited = (retryAfterSec: number, message = "Rate limited") => {
     headers.set("retry-after", String(retryAfterSec));
-    return httpError(429, "Rate limited", headers);
+    return httpError(429, message, headers);
   };
   const rate = await mcpRateLimit(ip);
   if (!rate.ok) return limited(rate.retryAfterSec);
   if (request.method === "OPTIONS") {
     headers.set("access-control-allow-methods", "GET, POST, DELETE, OPTIONS");
-    headers.set("access-control-allow-headers", "content-type, mcp-protocol-version, mcp-session-id, last-event-id");
+    headers.set("access-control-allow-headers", "content-type, mcp-protocol-version, mcp-session-id, last-event-id, mcp-method, mcp-name");
     return new Response(null, { status: 204, headers });
   }
   // Streamable HTTP permits 405 for GET when no server-initiated SSE is offered.
@@ -74,6 +74,10 @@ async function handle(request: Request): Promise<Response> {
     if (!batch.ok) return limited(batch.retryAfterSec);
   }
   if (pictures > 1) return httpError(400, "Ask for one picture per request.", headers);
+  if (pictures) {
+    const shown = await mcpRateLimit(ip, 1, "pictures");
+    if (!shown.ok) return limited(shown.retryAfterSec, "Rate limited: too many pictures. Calls without image still work.");
+  }
   // Fresh instances per request: no sessions, retained messages or shared client state.
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   const server = createMcpServer();
