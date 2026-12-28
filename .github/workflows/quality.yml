@@ -23,8 +23,9 @@ concurrency:
   group: quality-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# Every job has a limit: a checkout that hung on GitHub's side would otherwise hold the result for six hours. The
-# slowest job takes about two minutes.
+# A checkout takes 1 to 15 s and now and then hangs on GitHub's side (2 of 58 on 2026-12-28), and nine jobs check out
+# where two used to. So each gets one minute and then a second try. Every job has a limit as well: the default is six
+# hours, the slowest job takes about two minutes.
 jobs:
   plan:
     name: Plan
@@ -33,10 +34,20 @@ jobs:
     outputs:
       checks: ${{ steps.plan.outputs.checks }}
     steps:
-      - uses: actions/checkout@v5
+      - id: checkout
+        uses: actions/checkout@v5
+        timeout-minutes: 1
+        continue-on-error: true
         with:
           # A pull request is checked out as its merge commit: the two parents are enough for the diff, and the
           # diff needs file names only.
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: scripts/ci
+      - if: steps.checkout.outcome != 'success'
+        uses: actions/checkout@v5
+        timeout-minutes: 3
+        with:
           fetch-depth: 2
           filter: blob:none
           sparse-checkout: scripts/ci
@@ -48,7 +59,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - &checkout
+        id: checkout
+        uses: actions/checkout@v5
+        timeout-minutes: 1
+        continue-on-error: true
+      - &checkout-again
+        if: steps.checkout.outcome != 'success'
+        uses: actions/checkout@v5
+        timeout-minutes: 3
       # Under a second each and nothing to install, so they do not need a plan.
       - run: node scripts/ci/check-plan.mjs
       - run: node scripts/check-counts.mjs
@@ -63,7 +82,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - *checkout
+      - *checkout-again
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -80,7 +100,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - *checkout
+      - *checkout-again
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -96,9 +117,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - id: checkout
+        uses: actions/checkout@v5
+        timeout-minutes: 1
+        continue-on-error: true
         with:
           fetch-depth: 0 # these tests vendor historical OmD versions by commit sha
+      - if: steps.checkout.outcome != 'success'
+        uses: actions/checkout@v5
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -118,7 +147,8 @@ jobs:
       matrix:
         half: [1, 2] # the longest job, so its tests are split
     steps:
-      - uses: actions/checkout@v5
+      - *checkout
+      - *checkout-again
       - uses: ./.github/actions/web-deps
       - run: npm run check:reference-pipeline # also writes the AST the tests read
         working-directory: web
@@ -132,7 +162,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - *checkout
+      - *checkout-again
       - uses: ./.github/actions/web-deps
       - run: npm run typecheck
         working-directory: web
@@ -144,7 +175,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - *checkout
+      - *checkout-again
       - uses: ./.github/actions/web-deps
       - run: npm run capture:fixture:check
         working-directory: web
