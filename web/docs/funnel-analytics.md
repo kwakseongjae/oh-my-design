@@ -82,7 +82,12 @@ ds_detail_view      {reference, channel}           open a reference page
 ds_export           {reference, channel}           copy/download the canonical .md as-is
 act_install_copy    {reference, surface}           (if a directory install CTA exists)
 act_handoff         {kind, surface, reference?}    export/prompt/install handoff
+ds_agent_pick       {reference, agent}             choose an agent in "Give it to my agent" (2026-12-28)
+ds_agent_copy       {reference, agent, what}       copy its message, command or question
+ds_logo_download    {reference, variant}           download a logo file
 ```
+`agent` = an id in `src/data/agents.ts` or `any`; `what = message | command | ask`. Copying a message hands over a few
+values, not the file, so it is not an `act_handoff` and does not move the public install count.
 `channel` on `ds_detail_view` = bucketed referrer enum (`direct|search|social|ai|referral|internal`), NOT the raw referrer.
 
 **Item-page placement (2026-10-01, IA decision D2).** Landing rows and search
@@ -121,7 +126,10 @@ no dimension added:
 | `ds_detail_view` | keep+fix | `ds_detail_view` | reference, channel | detail page mounts (**referrer→enum**) |
 | `ds_export` | rename+merge | `ds_copy_md`, `ds_download_md` | reference, channel | copy/download canonical .md |
 | `ds_external_click` | keep | `ds_external_click` | reference, destination | outbound to official DS |
-| `ds_md_view_toggle` | merge | `ds_view_toggle`, `md_view_toggle` | reference, view | rendered/raw toggle |
+| `ds_md_view_toggle` | merge | `ds_view_toggle`, `md_view_toggle` | reference, view | the full DESIGN.md is opened (the only view since 2026-12-28; before, the rendered/raw toggle) |
+| `ds_agent_pick` | add 2026-12-28 | — | reference, agent | an agent is chosen on the brand page |
+| `ds_agent_copy` | add 2026-12-28 | — | reference, agent, what | the text for that agent is copied |
+| `ds_logo_download` | add 2026-12-28 | — | reference, variant | a logo file is downloaded |
 | `ds_philosophy_toggle` | rename | `philosophy_toggle` | reference, on | philosophy section toggled |
 | `act_prompt_copy` | rename | `prompt_copy` | reference, surface | copy the agent prompt |
 | `ds_browse` | merge | `browse_ds_directory`, `browse_open`, `hot_filter` | filter | directory browse / filter |

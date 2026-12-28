@@ -1,22 +1,16 @@
 /**
- * The item page's preview as data: what <ReferencePreview> draws beside the canonical DESIGN.md on
- * /design-systems/<id> and /ko/design-systems/<id>.
- *
- * Round 13 (owner, 2026-10-21): the right column read thin next to styles.refero.design although the
- * DESIGN.md on the left is rich. The values were all recorded; the presentation dropped them. Colours
- * arrived alphabetically in one flat grid with the primary mid-way, the type scale lost every role
- * without a numeric weight and everything past ten, and spacing, radius and elevation were not shown
- * at all. Analysis: docs/research/2026-10-21-r13/item/ANALYSIS.md.
+ * What a reference records, as data the brand page can draw (/design-systems/<id>, /ko/design-systems/<id>).
  *
  * This module arranges recorded values and never fills a gap:
- *   - a group with no recorded values is absent: no default scale, radius, shadow or face;
+ *   - a group with no recorded values is absent: no default colour, size, radius or face;
  *   - groups are named from the token's own key ("primary-hover" sits with the brand colours);
- *   - a component state is painted only when its whole value is one colour literal; any other value
- *     is shown verbatim (spec/design-md-v3.md §3.3: never parse free-text state descriptions);
- *   - a type specimen is set only in a face the browser can load. The server decides that and hands
- *     over the CSS family; this module never names a fallback face.
+ *   - a component is drawn only from its own recorded values, and one state of it only when the whole recorded value
+ *     reads as CSS (paintOf below). Anything else stays in the DESIGN.md as written, never interpreted
+ *     (spec/design-md-v3.md §3.3);
+ *   - a type specimen is set only in a face the browser can load. The server decides that and hands over the CSS
+ *     family; this module never names a fallback face.
  *
- * Pure and serialisable: preview-tokens.server.ts builds the model, the client component draws it.
+ * Pure and serialisable: recorded.server.ts builds the model from the reference, page.server.ts the page.
  */
 
 import type { ComponentType, ComponentVariant } from "@/lib/extract-tokens";
@@ -88,35 +82,22 @@ export interface TypeStep {
   readonly specimen?: Specimen;
 }
 
-export interface SpacingStep {
-  /** Empty when the reference writes its scale as a list, which gives positions, not names. */
-  readonly name: string;
-  readonly px: number;
-}
-
-export interface RadiusStep {
-  readonly name: string;
-  readonly css: string;
-  /** As recorded. */
-  readonly label: string;
-}
-
-export interface ShadowStep {
-  readonly name: string;
-  /** As recorded. */
-  readonly label: string;
-  /** The same value as CSS, only when it reads as a plain box-shadow (or `none`). */
-  readonly css?: string;
-}
-
 export type StateKey = "hover" | "pressed" | "active" | "focus" | "disabled" | "selected" | "checked" | "error";
 
-export interface StateValue {
+/** What a state changes, as CSS. Only what its recorded value says. */
+export interface Paint {
+  readonly fill?: string;
+  readonly text?: string;
+  readonly border?: string;
+  readonly shadow?: string;
+  readonly outline?: string;
+  readonly outlineOffset?: string;
+  readonly opacity?: number;
+}
+
+export interface DrawnState {
   readonly key: StateKey;
-  /** Verbatim. */
-  readonly value: string;
-  /** Set only when the whole value is one colour literal. */
-  readonly color?: string;
+  readonly paint: Paint;
 }
 
 export interface ComponentSample {
@@ -139,40 +120,21 @@ export interface ComponentSample {
   readonly fontWeight?: number;
   /** CSS family for the label, only when the face the component records (or the reference's one face) loads. */
   readonly family?: string;
-  readonly states: readonly StateValue[];
-  /** The recorded `states` inventory, verbatim. */
-  readonly inventory?: string;
+  /** The states whose recorded value can be drawn and looks different from rest. */
+  readonly states: readonly DrawnState[];
 }
 
-export interface PreviewModel {
+export interface Recorded {
   readonly colors: ColorModel | null;
   readonly fonts: readonly FontFace[];
   readonly scale: readonly TypeStep[];
-  readonly spacing: readonly SpacingStep[];
-  readonly radii: readonly RadiusStep[];
-  readonly shadows: readonly ShadowStep[];
+  /** Every component that can be drawn, in the author's order. */
   readonly components: readonly ComponentSample[];
   /** Web-font stylesheets for the faces above that load. */
   readonly stylesheets: readonly string[];
 }
 
-export const EMPTY_PREVIEW: PreviewModel = {
-  colors: null,
-  fonts: [],
-  scale: [],
-  spacing: [],
-  radii: [],
-  shadows: [],
-  components: [],
-  stylesheets: [],
-};
-
-/** False when the reference records nothing the preview can draw; the page then shows the DESIGN.md alone. */
-export function hasPreviewContent(m: PreviewModel): boolean {
-  return Boolean(
-    m.colors || m.fonts.length || m.scale.length || m.spacing.length || m.radii.length || m.shadows.length || m.components.length,
-  );
-}
+export const NOTHING_RECORDED: Recorded = { colors: null, fonts: [], scale: [], components: [], stylesheets: [] };
 
 /* ─────────── recorded values → CSS ─────────── */
 
@@ -181,7 +143,8 @@ export function cssValue(raw?: string): string | undefined {
   if (!raw) return undefined;
   let v = raw.replace(/`/g, "").trim();
   v = v.split(/\s+(?:or|\/)\s+/i)[0].trim();
-  v = v.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  // A note stands apart from the value ("1px solid #eee (cards)"); the brackets of rgba() do not.
+  v = v.replace(/\s+\([^)]*\)\s*$/, "").trim();
   if (!v || /^(none|n\/a|—|-)$/i.test(v)) return undefined;
   return v;
 }
@@ -408,55 +371,27 @@ export function buildTypeScale(
     .sort((a, b) => b.size - a.size);
 }
 
-/** Sample copy matched to the face's script, so no glyph falls back to another face. */
-export function sampleFor(family: string): { text: string; lang: string } {
+const SAMPLE = {
+  en: { text: "The quick brown fox jumps over the lazy dog", lang: "en" },
+  ko: { text: "다람쥐 헌 쳇바퀴에 타고파", lang: "ko" },
+} as const;
+
+/** Sample copy matched to the face's script, so no glyph falls back to another face. The system face has every script. */
+export function sampleFor(family: string, page: "en" | "ko" = "en"): { text: string; lang: string } {
+  if (/^(?:system|system[ -]ui.*)$/i.test(family)) return SAMPLE[page];
   if (/\b(?:KR|Korean)\b|Pretendard|Nanum|Spoqa|SUIT|Apple SD Gothic|Malgun|Gothic A1|Wanted Sans/i.test(family)) {
-    return { text: "다람쥐 헌 쳇바퀴에 타고파", lang: "ko" };
+    return SAMPLE.ko;
   }
   if (/\bJP\b|Japanese|Hiragino|Yu Gothic|Meiryo|M PLUS|Kosugi|Sawarabi|Zen Kaku/i.test(family)) {
     return { text: "いろはにほへと ちりぬるを", lang: "ja" };
   }
   if (/\b(?:TC|HK)\b|PingFang TC|JhengHei/i.test(family)) return { text: "永和九年，歲在癸丑", lang: "zh-Hant" };
   if (/\bSC\b|PingFang SC|YaHei/i.test(family)) return { text: "永和九年，岁在癸丑", lang: "zh-Hans" };
-  return { text: "The quick brown fox jumps over the lazy dog", lang: "en" };
-}
-
-/* ─────────── spacing, radius, elevation ─────────── */
-
-export function buildSpacing(entries: readonly { name: string; value: unknown }[]): SpacingStep[] {
-  return entries
-    .flatMap(({ name, value }) => (typeof value === "number" && Number.isFinite(value) && value >= 0 ? [{ name, px: value }] : []))
-    .sort((a, b) => a.px - b.px);
-}
-
-function radiusRank(css: string): number {
-  if (/%$/.test(css)) return 1e9;
-  const m = css.match(/^(\d+(?:\.\d+)?)px$/);
-  return m ? parseFloat(m[1]) : 1e8;
-}
-
-export function buildRadii(entries: readonly { name: string; value: unknown }[]): RadiusStep[] {
-  return entries
-    .flatMap(({ name, value }) => {
-      if (typeof value !== "string" && typeof value !== "number") return [];
-      const css = recordedRadius(value);
-      return css ? [{ name, css, label: String(value) }] : [];
-    })
-    .sort((a, b) => radiusRank(a.css) - radiusRank(b.css));
-}
-
-export function buildShadows(entries: readonly { name: string; value: unknown }[]): ShadowStep[] {
-  return entries.flatMap(({ name, value }) => {
-    if (typeof value !== "string" || !value.trim()) return [];
-    const css = cssShadow(value);
-    return [{ name, label: value.trim(), ...(css ? { css } : {}) }];
-  });
+  return SAMPLE.en;
 }
 
 /* ─────────── components ─────────── */
 
-const CORE: readonly ComponentType[] = ["button", "input", "card", "badge", "tab"];
-const PER_TYPE: Partial<Record<ComponentType, number>> = { button: 4, input: 2, card: 3, badge: 2, tab: 2 };
 const STATE_KEYS: readonly StateKey[] = ["hover", "pressed", "active", "focus", "disabled", "selected", "checked", "error"];
 
 function withStyle(border: string): string {
@@ -471,21 +406,102 @@ export function parseFontShorthand(raw?: string): { size?: number; weight?: numb
   return { size: parseFloat(m[1]), weight: Number(m[2]), ...(m[3].trim() ? { family: m[3].trim() } : {}) };
 }
 
-function statesOf(v: ComponentVariant): StateValue[] {
-  const bag: Record<string, string | undefined> = {
-    ...v.extras,
-    hover: v.hover,
-    active: v.active,
-    focus: v.focus,
-    disabled: v.disabled,
-  };
+/* ─────────── states ─────────── */
+
+const COLOR = "#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})|(?:rgba?|hsla?)\\([\\d.\\s,%/]+\\)";
+const LENGTH = "-?\\d*\\.?\\d+px";
+const CLAUSES: readonly [RegExp, (m: RegExpMatchArray, rest: Paint) => Paint][] = [
+  [new RegExp(`^bg stays (?:${COLOR}|transparent)$`, "i"), () => ({})],
+  [new RegExp(`^bg:? (${COLOR}|transparent)$`, "i"), (m) => ({ fill: m[1] })],
+  [new RegExp(`^fg:? (${COLOR})$`, "i"), (m) => ({ text: m[1] })],
+  [new RegExp(`^border:? (${LENGTH}) (solid|dashed|dotted) (${COLOR})$`, "i"), (m) => ({ border: `${m[1]} ${m[2]} ${m[3]}` })],
+  [/^opacity:? (0?\.\d+|1)$/i, (m) => ({ opacity: Number(m[1]) })],
+  [new RegExp(`^overlay (${COLOR}) at (0?\\.\\d+|1) via ::(?:before|after)$`, "i"), (m, rest) => ({ fill: `color-mix(in srgb, ${m[1]} ${Math.round(Number(m[2]) * 1000) / 10}%, ${rest.fill ?? "transparent"})` })],
+  [new RegExp(`^outline:? (${LENGTH}) (solid|dashed|dotted) (${COLOR})$`, "i"), (m) => ({ outline: `${m[1]} ${m[2]} ${m[3]}` })],
+  [new RegExp(`^(?:outline-)?offset:? (${LENGTH})$`, "i"), (m) => ({ outlineOffset: m[1] })],
+];
+
+/** Splits at `;`, and at `,` outside brackets. */
+function clausesOf(value: string): string[] {
+  const out: string[] = [];
+  let depth = 0, from = 0;
+  for (let i = 0; i <= value.length; i++) {
+    const ch = value[i];
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    else if (i === value.length || (depth === 0 && (ch === ";" || ch === ","))) {
+      out.push(value.slice(from, i).trim());
+      from = i + 1;
+    }
+  }
+  return out;
+}
+
+/** The layers of a shadow, and those that are a plain ring (no offset, no blur). */
+const layersOf = (shadow: string) => clausesOf(shadow.replaceAll(";", " "));
+const isRing = (layer: string) => /^0(?:px)? 0(?:px)? 0(?:px)? \d+px$/.test(layer.replace(new RegExp(COLOR, "gi"), "").replace(/\s+/g, " ").trim());
+
+/**
+ * A recorded state as CSS, or null. The whole value has to read as one of a closed list: a colour, or clauses such as
+ * `bg #f3f4f5`, `overlay #ffffff at 0.08 via ::before`, `outline 2px solid #06c`, `ring 0 0 0 2px #fff`. One clause that
+ * does not, and nothing is drawn: a description is never half read. A bare colour is the fill of a filled control; on
+ * focus, or on a control with no fill, it could be a ring, a border or the label, so it is not drawn there.
+ */
+export function paintOf(key: StateKey, recorded: string, rest: Paint): Paint | null {
+  const value = recorded.replace(/[`'"]/g, "").replace(/\s+\([^()]*\)$/, "").trim();
+  if (!value) return null;
+  const filled = Boolean(rest.fill) && rest.fill !== "transparent";
+  if (isColorLiteral(value)) return key === "focus" || !filled ? null : { fill: value };
+  if (/gradient/.test(rest.fill ?? "") && /^overlay/i.test(value)) return null;
+  const ring = /^(?:ring|box-shadow):? (.+)$/i.exec(value);
+  if (ring) {
+    const css = cssShadow(ring[1]);
+    if (!css || css === "none") return null;
+    const kept = layersOf(rest.shadow ?? "").filter((layer) => layer && !isRing(layer));
+    return { shadow: [css, ...kept].join(", ") };
+  }
+  let paint: Paint = {};
+  for (const clause of clausesOf(value)) {
+    const read = CLAUSES.map(([re, make]) => ({ m: clause.match(re), make })).find(({ m }) => m);
+    if (!read?.m) return null;
+    paint = { ...paint, ...read.make(read.m, rest) };
+  }
+  return Object.keys(paint).length ? paint : null;
+}
+
+/** A colour over white as 0-255 channels; the two forms paintOf() writes. */
+function onWhite(color: string | undefined): readonly number[] | null {
+  if (!color || color === "transparent") return [255, 255, 255];
+  const mix = /^color-mix\(in srgb, (.+) ([\d.]+)%, (.+)\)$/.exec(color);
+  if (mix) {
+    const top = onWhite(mix[1]), under = onWhite(mix[3]), a = Number(mix[2]) / 100;
+    return top && under ? top.map((c, i) => c * a + under[i] * (1 - a)) : null;
+  }
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color)?.[1];
+  if (hex) return (hex.length === 3 ? [...hex].map((d) => d + d) : hex.match(/../g)!).map((h) => parseInt(h, 16));
+  const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+)(%?))?\s*\)$/i.exec(color);
+  if (!rgb) return null;
+  const alpha = rgb[4] === undefined ? 1 : Number(rgb[4]) / (rgb[5] ? 100 : 1);
+  return [rgb[1], rgb[2], rgb[3]].map((c) => Number(c) * alpha + 255 * (1 - alpha));
+}
+
+/** False when a state would look the same as rest on the page: a picture of no change says nothing. */
+function showsChange(paint: Paint, rest: Paint): boolean {
+  const changed = (Object.keys(paint) as (keyof Paint)[]).filter((k) => paint[k] !== rest[k]);
+  if (changed.length !== 1 || changed[0] !== "fill") return changed.length > 0;
+  const a = onWhite(paint.fill), b = onWhite(rest.fill);
+  return !a || !b || a.some((c, i) => Math.abs(c - b[i]) >= 6);
+}
+
+function statesOf(v: ComponentVariant, rest: Paint): DrawnState[] {
+  const bag: Record<string, string | undefined> = { ...v.extras, hover: v.hover, active: v.active, focus: v.focus, disabled: v.disabled };
   return STATE_KEYS.flatMap((key) => {
-    const value = bag[key]?.replace(/`/g, "").trim();
-    if (!value) return [];
-    const literal = value.replace(/['"]/g, "");
-    return [{ key, value, ...(isColorLiteral(literal) ? { color: literal } : {}) }];
+    const paint = bag[key] ? paintOf(key, bag[key], rest) : null;
+    return paint && showsChange(paint, rest) ? [{ key, paint }] : [];
   });
 }
+
+/* ─────────── drawing one component ─────────── */
 
 /** A variant is drawn only from its own recorded values: a radius, plus a fill or an outline to see. */
 export function sampleOf(
@@ -501,7 +517,7 @@ export function sampleOf(
   const rawBorder = cssValue(v.border);
   const border =
     rawBorder &&
-    /^(?:\d*\.?\d+px|thin|medium|thick)(?:\s+(?:solid|dashed|dotted|double))?(?:\s+\S+)?$/i.test(rawBorder) &&
+    /^(?:\d*\.?\d+px|thin|medium|thick)(?:\s+(?:solid|dashed|dotted|double))?(?:\s+(?:[a-z]+\([^()]*\)|\S+))?$/i.test(rawBorder) &&
     !/^0*\.?0+px/.test(rawBorder)
       ? rawBorder
       : undefined;
@@ -514,7 +530,6 @@ export function sampleOf(
   if (type === "card" && !solid && !border && !shadow) return null;
   const font = parseFontShorthand(v.font);
   const family = familyFor(font.family);
-  const inventory = v.extras?.states?.replace(/`/g, "").trim();
   return {
     type,
     name: v.name,
@@ -530,29 +545,8 @@ export function sampleOf(
     ...(font.size ? { fontSize: font.size } : {}),
     ...(font.weight ? { fontWeight: font.weight } : {}),
     ...(family ? { family } : {}),
-    states: statesOf(v),
-    ...(inventory ? { inventory } : {}),
+    states: statesOf(v, { ...(fill ? { fill } : {}), ...(text ? { text } : {}), ...(border ? { border: withStyle(border) } : {}), ...(shadow ? { shadow } : {}) }),
   };
-}
-
-/** Drawable variants, grouped by kind in a fixed order, each kind in the reference's own order. */
-export function buildComponents(
-  variants: readonly { type: ComponentType; variant: ComponentVariant }[],
-  familyFor: (family: string | undefined) => string | undefined,
-): ComponentSample[] {
-  const out: ComponentSample[] = [];
-  for (const type of CORE) {
-    let n = 0;
-    for (const entry of variants) {
-      if (entry.type !== type || n >= (PER_TYPE[type] ?? 0)) continue;
-      const s = sampleOf(type, entry.variant, familyFor);
-      if (s) {
-        out.push(s);
-        n++;
-      }
-    }
-  }
-  return out;
 }
 
 /** Entries in the order of `keys` (the reference's authoring order); unlisted entries keep their place after them. */

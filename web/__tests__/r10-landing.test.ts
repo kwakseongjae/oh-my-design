@@ -30,7 +30,7 @@ describe("brand tokens: Iris and the radius system", () => {
   it("gamboge is gone from the site's code", () => {
     const files = [
       "src/styles/brand-a.css", "src/app/globals.css", "src/app/global-not-found.tsx",
-      "src/components/analytics-consent.tsx", "src/components/status-badge.tsx",
+      "src/components/analytics-consent.tsx",
       ...fs.readdirSync(path.join(WEB, "src/components/brand-a")).filter((f) => /\.(css|tsx|ts)$/.test(f)).map((f) => `src/components/brand-a/${f}`),
     ];
     for (const f of files) {

@@ -9,7 +9,7 @@
  *     them; the choice lives in the URL (?device=desktop) like the gallery's, and the page opens on mobile where the
  *     service has mobile stills;
  *   - the screens grouped by type in a fixed order (lib/screens/screen-types.ts), each group with its count and its
- *     own download (that type on that device); a tile opens the large view (components/item/screen-dialog.tsx),
+ *     own download (that type on that device); a tile opens the large view (screen-dialog.tsx),
  *     stepping within the chosen device, with a download of the still shown. The large view's screen is in the URL's
  *     hash (#home), so the gallery's tiles and the landing wall land on it;
  *   - blocked screens say so; people hidden on a screen are named under it and in its large view once published;
@@ -22,15 +22,14 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeftIcon, DownloadIcon } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
-import { ScreenDialog } from "@/components/item/screen-dialog";
-import { ITEM_EN, ITEM_KO } from "@/components/brand-a/copy/item";
 import { cardPicks, defaultDevice, screensPageHref, smallSrc, type ServiceScreensModel } from "@/lib/screens/gallery";
 import { cardsOn, stillOn, type Device, type ScreenCard } from "@/lib/screens/model";
 import { groupByType } from "@/lib/screens/screen-types";
 import { trackScreensDownload, type ScreensDownloadScope } from "@/lib/screens/analytics";
-import { GALLERY_COPY, SERVICE_SCREENS_COPY, type ScreensLocale, type ServiceScreensCopy } from "./copy";
+import { GALLERY_COPY, SCREEN_VIEW_COPY, SERVICE_SCREENS_COPY, type ScreensLocale, type ServiceScreensCopy } from "./copy";
 import { allZipName, fetchItems, readmeText, saveBytes, screenFileName, typeZipName, zipBytes, type DownloadItem } from "./downloads";
 import { ScreensNotice } from "./notice";
+import { ScreenDialog } from "./screen-dialog";
 import { FRAME, ServiceCardItem } from "./service-card";
 import "@/components/brand-a/screens-ui.css";
 import "@/components/brand-a/screens-card.css";
@@ -57,7 +56,7 @@ export function ServiceScreens({
   galleryHref: string;
 }) {
   const t = SERVICE_SCREENS_COPY[locale];
-  const it = (locale === "ko" ? ITEM_KO : ITEM_EN).screens;
+  const view = SCREEN_VIEW_COPY[locale];
   const { service } = model;
   const opening = defaultDevice(service.devices);
   const [device, setDevice] = useState<Device>(opening);
@@ -124,7 +123,7 @@ export function ServiceScreens({
   );
 
   const facts = t.facts(service.categoryName, service.count, model.shot, model.signedOut);
-  const masked = (c: ScreenCard) => (model.published && c.masked ? it.notice.masked : null);
+  const masked = (c: ScreenCard) => (model.published && c.masked ? t.notice.masked : null);
   const similar = useMemo(
     () =>
       model.similar
@@ -210,7 +209,7 @@ export function ServiceScreens({
                   return (
                     <li key={c.key} id={`screen-${c.key}`} className="sq-svc-tile">
                       {c.still ? (
-                        <button type="button" className="sq-svc-frame" data-device={device} onClick={() => open(c.key)} aria-label={it.openStill(c.title)}>
+                        <button type="button" className="sq-svc-frame" data-device={device} onClick={() => open(c.key)} aria-label={view.openStill(c.title)}>
                           {/* eslint-disable-next-line @next/next/no-img-element -- a still from the image store, through our own path */}
                           <img
                             src={smallSrc(c.still)}
@@ -228,7 +227,7 @@ export function ServiceScreens({
                       )}
                       <p className="sq-svc-cap">
                         <b lang="ko">{c.title}</b>
-                        {c.state ? <span className="sq-scr-chip">{it.stateName(c.state)}</span> : null}
+                        {c.state ? <span className="sq-scr-chip">{view.stateName(c.state)}</span> : null}
                       </p>
                       {masked(c) ? <p className="sq-scr-masked">{masked(c)}</p> : null}
                     </li>
@@ -251,7 +250,7 @@ export function ServiceScreens({
           current ? (
             <>
               <span lang="ko">{current.title}</span>
-              <DialogChip text={[t.typeName(current.type), current.state ? it.stateName(current.state) : null].filter(Boolean).join(" · ")} title={current.title} />
+              <DialogChip text={[t.typeName(current.type), current.state ? view.stateName(current.state) : null].filter(Boolean).join(" · ")} title={current.title} />
             </>
           ) : null
         }
@@ -259,7 +258,7 @@ export function ServiceScreens({
         total={sequence.length}
         onStep={step}
         onClose={() => open(null)}
-        labels={it}
+        labels={view}
         note={current ? masked(current) : null}
         links={
           current?.still ? (

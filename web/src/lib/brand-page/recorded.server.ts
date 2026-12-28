@@ -1,19 +1,14 @@
 /**
- * What the item page's preview may show, built on the server from the reference's own tokens.
+ * What the brand page may draw, built on the server from the reference's own tokens.
  *
- * Source of every value: the canonical Reference AST (`detail.referenceAst.tokens`), read behind the
- * same gate `extractTokens()` uses — a value counts only when it comes from the frontmatter with
- * high confidence. A legacy snapshot whose frontmatter was written from prose fails that gate, so it
- * shows no preview at all rather than prose-derived numbers (round 11, #27: "nothing unevidenced").
+ * Source of every value: the canonical Reference AST (`detail.referenceAst.tokens`), read behind the same gate
+ * `extractTokens()` uses: a value counts only when it comes from the frontmatter with high confidence. A legacy snapshot
+ * whose frontmatter was written from prose fails that gate, so its page shows the DESIGN.md and nothing drawn from it.
  *
- * The AST stores each token map with its keys sorted; the registry keeps the author's order
- * (`primary` before `primary-hover` before `canvas`), so the registry supplies the order and the AST
- * the values. Component variants still come through `extractTokens()`, which maps the recorded
- * component fields.
- *
- * Round 13: this replaces `evidencedPreviewTokens()`. The type scale is read from the tiers directly
- * because `extractTokens()` keeps only tiers with a numeric weight and at most ten of them (Toss kept
- * 6 of 30 roles, pixiv lost `caption-s`); its synthesized fallbacks never reach this page.
+ * The AST stores each token map with its keys sorted; the registry keeps the author's order (`primary` before
+ * `primary-hover` before `canvas`), so the registry supplies the order and the AST the values. Component variants come
+ * through `extractTokens()`, which maps the recorded component fields. The type scale is read from the tiers directly:
+ * `extractTokens()` keeps only tiers with a numeric weight and at most ten of them, and synthesizes fallbacks.
  */
 
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
@@ -23,20 +18,17 @@ import { resolveRuntimeFont } from "@/lib/fonts/runtime-family";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
 import type { ReferenceAstNode } from "@/lib/references/schema";
 import {
-  EMPTY_PREVIEW,
+  NOTHING_RECORDED,
   buildColorModel,
-  buildComponents,
-  buildRadii,
-  buildShadows,
-  buildSpacing,
   buildTypeScale,
   inAuthorOrder,
   sampleFor,
+  sampleOf,
   type FontFace,
-  type PreviewModel,
+  type Recorded,
   type RecordedTier,
   type Specimen,
-} from "@/components/item/preview-model";
+} from "./recorded";
 
 type Scalar = string | number | boolean | null;
 
@@ -53,9 +45,10 @@ function firstFamily(stack: string): string {
 
 type Detail = Pick<LoadedDetail, "id" | "referenceAst"> & Parameters<typeof extractTokens>[0];
 
-export function buildPreviewModel(detail: Detail): PreviewModel {
+/** `lang`: a face that covers it is shown with a sample in the page's language; a face for one script keeps that script. */
+export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
   const ast = detail.referenceAst?.tokens;
-  if (!ast) return EMPTY_PREVIEW;
+  if (!ast) return NOTHING_RECORDED;
   const authored = (REGISTRY_BY_ID[detail.id]?.tokens ?? {}) as Readonly<Record<string, unknown>>;
   const keysOf = (group: string) => {
     const g = authored[group];
@@ -111,7 +104,7 @@ export function buildPreviewModel(detail: Detail): PreviewModel {
     const family = stack ? firstFamily(stack) : only;
     if (!family) return undefined;
     const css = loads(family);
-    return css ? { css, ...sampleFor(family) } : undefined;
+    return css ? { css, ...sampleFor(family, lang) } : undefined;
   };
 
   /* type scale */
@@ -131,13 +124,6 @@ export function buildPreviewModel(detail: Detail): PreviewModel {
   });
   const scale = buildTypeScale(tiers, specimenFor);
 
-  /* spacing, radius, elevation. A scale written as a list ("[0, 4, 8, …]") has positions, not names. */
-  const spacingValues = values(ast.spacing, "spacing");
-  const positional = spacingValues.length > 0 && Object.keys(ast.spacing).every((k, i, all) => all.includes(String(i)) && /^\d+$/.test(k));
-  const spacing = buildSpacing(positional ? spacingValues.map(({ value }) => ({ name: "", value })) : spacingValues);
-  const radii = buildRadii(values(ast.rounded, "rounded"));
-  const shadows = buildShadows(values(ast.shadows, "shadow"));
-
   /* components: variants as extractTokens() maps them, in the author's order */
   const componentOrder = keysOf("components");
   const variants = extractTokens(detail).components.flatMap((block) =>
@@ -145,19 +131,13 @@ export function buildPreviewModel(detail: Detail): PreviewModel {
   );
   const rank = new Map(componentOrder.map((k, i) => [k, i]));
   variants.sort((a, b) => (rank.get(a.variant.name) ?? 1e6) - (rank.get(b.variant.name) ?? 1e6));
-  const components = buildComponents(variants, (family) => {
-    const face = family ? firstFamily(family) : only;
-    return face ? loads(face) : undefined;
+  const components = variants.flatMap(({ type, variant }) => {
+    const sample = sampleOf(type, variant, (family) => {
+      const face = family ? firstFamily(family) : only;
+      return face ? loads(face) : undefined;
+    });
+    return sample ? [sample] : [];
   });
 
-  return {
-    colors,
-    fonts,
-    scale,
-    spacing,
-    radii,
-    shadows,
-    components,
-    stylesheets: [...stylesheets].sort(),
-  };
+  return { colors, fonts, scale, components, stylesheets: [...stylesheets].sort() };
 }

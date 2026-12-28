@@ -141,7 +141,7 @@ describe("gate open (a local folder in development)", () => {
     const karrot = html.slice(html.indexOf('href="/ko/screens/karrot"'), html.indexOf('href="/ko/screens/wanted"'));
     expect(karrot.match(/src="\/screens-local[^"]+"/g)).toEqual(['src="/screens-local/karrot/390-home.jpg"', 'src="/screens-local/karrot/390-search-empty.jpg"']);
     expect(karrot).toContain('width="390" height="844" loading="eager"');
-    expect(karrot).toContain('<span class="sq-gal-name">당근</span><span class="sq-gal-meta">컨슈머 테크 · 화면 3개</span>');
+    expect(karrot).toContain('<span class="sq-gal-name">당근</span><span class="sq-gal-meta">생활 서비스 · 화면 3개</span>');
     expect(html).not.toContain("1440-");
     expect(html).not.toContain("/screens-local/not-a-reference");
     // nothing published: no rights lines
@@ -206,7 +206,7 @@ describe("gate open (a local folder in development)", () => {
     const html = renderToStaticMarkup(await KoServicePage({ params: Promise.resolve({ id: "karrot" }) }));
     expect(html).toMatch(/<a class="sq-svc-back" href="\/ko\/screens">.*서비스 화면<\/a>/);
     expect(html).toContain('<h1 class="sq-page-title">당근 서비스 화면</h1>');
-    expect(html).toContain('<p class="sq-svc-facts">컨슈머 테크 · 화면 3개 · 2026년 11월 21일 촬영 · 로그아웃 상태</p>');
+    expect(html).toContain('<p class="sq-svc-facts">생활 서비스 · 화면 3개 · 2026년 11월 21일 촬영 · 로그아웃 상태</p>');
     expect(html).toContain('<a class="sq-svc-btn sq-svc-btn-primary" href="/ko/design-systems/karrot">DESIGN.md 보기</a>');
     expect(html).toContain(">전체 내려받기</button>");
     expect(html).toContain("화면의 권리는 각 회사에 있습니다. 묶음 파일에 든 README.txt에 출처와 찍은 날, 내려 달라는 요청 방법을 적었습니다.");

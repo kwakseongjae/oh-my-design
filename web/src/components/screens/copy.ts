@@ -121,6 +121,43 @@ export const LANDING_SCREENS_COPY: Record<ScreensLocale, LandingScreensCopy> = {
   },
 };
 
+/** A tile and the large view of a screen (components/screens/screen-dialog.tsx). Titles, types and states are the walk's
+ *  own Korean words: the Korean page shows them as written, the English page names the state and keeps the title. */
+export interface ScreenViewCopy {
+  openStill: (title: string) => string;
+  stateName: (state: string) => string;
+  counter: (i: number, n: number) => string;
+  prev: string;
+  next: string;
+  close: string;
+  fullAlt: (title: string) => string;
+  /** The image's alt when there is no full page and the first-viewport still is shown. */
+  stillAlt: (title: string) => string;
+}
+
+export const SCREEN_VIEW_COPY: Record<ScreensLocale, ScreenViewCopy> = {
+  en: {
+    openStill: (title) => `Open ${title}`,
+    stateName: (state) => (state === "빈 상태" ? "Empty state" : state),
+    counter: (i, n) => `${i} / ${n}`,
+    prev: "Previous screen",
+    next: "Next screen",
+    close: "Close",
+    fullAlt: (title) => `Full page of ${title}`,
+    stillAlt: (title) => `${title}, as it first opens`,
+  },
+  ko: {
+    openStill: (title) => `${title} 크게 보기`,
+    stateName: (state) => state,
+    counter: (i, n) => `${i} / ${n}`,
+    prev: "이전 화면",
+    next: "다음 화면",
+    close: "닫기",
+    fullAlt: (title) => `${title} 전체 화면`,
+    stillAlt: (title) => `${title} 첫 화면`,
+  },
+};
+
 /** One service's screens page (components/screens/service-screens.tsx). */
 export interface ServiceScreensCopy {
   meta: { title: (name: string) => string; description: (name: string, screens: number) => string };

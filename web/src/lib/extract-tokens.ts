@@ -1,8 +1,8 @@
 /**
  * Extract structured design tokens from a parsed RefDetail + raw DESIGN.md.
  *
- * Returns a normalized ParsedTokens object that the showcase ReferencePreview
- * component renders. Falls back to sensible defaults when DESIGN.md prose
+ * Returns a normalized ParsedTokens object (the brand page takes its
+ * component variants from it). Falls back to sensible defaults when DESIGN.md prose
  * doesn't expose explicit values.
  */
 
@@ -157,7 +157,7 @@ export interface ParsedTokens {
   /** Hex colors discovered in §2 of DESIGN.md, deduped and sorted by usage frequency. */
   palette: string[];
   /** Heuristic-categorized colors with auto-derived names — drives the refero-style
-   *  Color Palette section in ReferencePreview. */
+   *  Color Palette section. */
   paletteRoles: ColorRole[];
   /** Spacing scale values found in DESIGN.md (px or rem). Falls back to 4dp scale. */
   spacing: number[];

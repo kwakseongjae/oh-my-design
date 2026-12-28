@@ -1,8 +1,7 @@
 "use client";
 
 /**
- * The full-page view of one screen, shared by the item page's Screens tab and the /screens gallery: the
- * components/ui/dialog popup (it traps focus and returns it on close), a bar with the title, the position in the
+ * The large view of one screen, on a service's screens page: the components/ui/dialog popup (it traps focus and returns it on close), a bar with the title, the position in the
  * sequence, previous / next (the arrow keys as well) and close, optional links and a note under the bar, and the
  * full-page still (or the first-viewport still when no full page was shot, as for every published screen). Styles: brand-a/screens-ui.css.
  */
@@ -11,17 +10,8 @@ import type { ReactNode } from "react";
 import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { ScreenStill } from "@/lib/screens/model";
+import type { ScreenViewCopy } from "./copy";
 import "@/components/brand-a/screens-ui.css";
-
-export interface ScreenDialogLabels {
-  counter: (i: number, n: number) => string;
-  prev: string;
-  next: string;
-  close: string;
-  fullAlt: (title: string) => string;
-  /** The image's alt when there is no full page and the first-viewport still is shown. */
-  stillAlt: (title: string) => string;
-}
 
 /** Narrower than a desktop: the dialog is phone-shaped. */
 export const isNarrowWidth = (width: number) => width < 1024;
@@ -51,7 +41,7 @@ export function ScreenDialog({
   total: number;
   onStep: (by: number) => void;
   onClose: () => void;
-  labels: ScreenDialogLabels;
+  labels: ScreenViewCopy;
   /** Links under the bar (the gallery's way to the service's DESIGN.md and its screens). */
   links?: ReactNode;
   /** A line under the bar (people hidden on this screen). */

@@ -1,22 +1,19 @@
 import { describe, expect, it } from "vitest";
 import type { ComponentVariant } from "@/lib/extract-tokens";
 import {
-  EMPTY_PREVIEW,
   buildColorModel,
-  buildComponents,
-  buildRadii,
-  buildShadows,
-  buildSpacing,
   buildTypeScale,
   cssShadow,
-  hasPreviewContent,
+  cssValue,
   inAuthorOrder,
   isColorLiteral,
   lineHeightOf,
+  paintOf,
   parseFontShorthand,
+  recordedRadius,
   sampleOf,
   trackingOf,
-} from "./preview-model";
+} from "./recorded";
 
 const none = () => undefined;
 const v = (name: string, fields: Partial<ComponentVariant>): ComponentVariant => ({ name, extras: {}, ...fields });
@@ -125,58 +122,56 @@ describe("type scale", () => {
   });
 });
 
-describe("spacing, radius, elevation", () => {
-  it("sorts spacing ascending and drops anything that is not a number", () => {
-    expect(buildSpacing([{ name: "base", value: 16 }, { name: "xs", value: 4 }, { name: "section", value: 64 }, { name: "x", value: "big" }])).toEqual([
-      { name: "xs", px: 4 },
-      { name: "base", px: 16 },
-      { name: "section", px: 64 },
-    ]);
+describe("recorded values as CSS", () => {
+  it("reads a radius as written and never invents one", () => {
+    expect(["full", "9999px", "16", 4, "50%", "6px 6px 0 0"].map((v) => recordedRadius(v))).toEqual(["9999px", "9999px", "16px", "4px", "50%", "6px 6px 0px 0px"]);
+    expect(recordedRadius("soft")).toBeUndefined();
+    expect(recordedRadius(undefined)).toBeUndefined();
   });
 
-  it("sorts radii by size with pills and percentages last, and never invents one", () => {
-    expect(buildRadii([{ name: "full", value: "9999px" }, { name: "lg", value: "16px" }, { name: "round", value: "50%" }, { name: "sm", value: 4 }]).map((r) => [r.name, r.css])).toEqual([
-      ["sm", "4px"],
-      ["lg", "16px"],
-      ["full", "9999px"],
-      ["round", "50%"],
-    ]);
-    expect(buildRadii([{ name: "odd", value: "soft" }])).toEqual([]);
+  it("drops a trailing note but keeps the brackets of a colour", () => {
+    expect(cssValue("1px solid #eee (cards)")).toBe("1px solid #eee");
+    expect(cssValue("1px solid rgba(26, 28, 32, 0.118)")).toBe("1px solid rgba(26, 28, 32, 0.118)");
   });
 
-  it("draws a shadow only when it is plain CSS; prose is kept as its label", () => {
+  it("draws a shadow only when it is plain CSS", () => {
     expect(cssShadow("0 2px 16px rgba(0,0,0,.2)")).toBe("0 2px 16px rgba(0,0,0,.2)");
     expect(cssShadow("rgba(0, 0, 0, 0.4) 0px 2px 4px 0px, inset 0 0 0 1px #23252a")).toBeDefined();
     expect(cssShadow("none")).toBe("none");
     expect(cssShadow("soft drop under cards")).toBeUndefined();
-    expect(buildShadows([{ name: "soft", value: "soft drop under cards" }])).toEqual([{ name: "soft", label: "soft drop under cards" }]);
   });
 });
 
 describe("components", () => {
-  it("paints a state only when its whole value is one colour literal", () => {
-    expect(isColorLiteral("#0090f0")).toBe(true);
+  it("draws a state only when its whole recorded value reads as CSS", () => {
     expect(isColorLiteral("rgba(0,0,0,0.08)")).toBe(true);
     expect(isColorLiteral("fg #ff0038")).toBe(false);
-    expect(isColorLiteral("#273951 text with #95a4ba border")).toBe(false);
+    const rest = { fill: "#ff6600", text: "#ffffff" };
+    expect(paintOf("hover", "#0090f0", rest)).toEqual({ fill: "#0090f0" });
+    expect(paintOf("hover", "bg #f3f4f5; fg #1a1c20", rest)).toEqual({ fill: "#f3f4f5", text: "#1a1c20" });
+    expect(paintOf("pressed", "overlay #ffffff at 0.08 via ::before", rest)).toEqual({ fill: "color-mix(in srgb, #ffffff 8%, #ff6600)" });
+    expect(paintOf("focus", "outline 2px solid #0066cc; offset 2px", rest)).toEqual({ outline: "2px solid #0066cc", outlineOffset: "2px" });
+    // One part that does not read as CSS, and nothing is drawn: a description is never half read.
+    expect(paintOf("hover", "bg #f3f4f5; lifts slightly", rest)).toBeNull();
+    expect(paintOf("hover", "#273951 text with #95a4ba border", rest)).toBeNull();
+  });
+
+  it("does not guess what a bare colour changes: not on focus, not on a control with no fill", () => {
+    expect(paintOf("focus", "#0096fa", { fill: "#ffffff" })).toBeNull();
+    expect(paintOf("hover", "#0096fa", { fill: "transparent" })).toBeNull();
+    expect(paintOf("hover", "#0096fa", {})).toBeNull();
+  });
+
+  it("keeps the states in one order and leaves out one that looks like rest", () => {
     const s = sampleOf(
       "button",
-      v("button-primary", {
-        bg: "#0096fa",
-        fg: "#ffffff",
-        radius: "9999",
-        hover: "#0090f0",
-        focus: "0 0 0 1px #8ac0ff ring on :focus-visible",
-        extras: { pressed: "#007ed2", states: "fill or weak; loading, disabled" },
-      }),
+      v("button-primary", { bg: "#0096fa", fg: "#ffffff", radius: "9999", hover: "#0090f0", focus: "0 0 0 1px #8ac0ff ring on :focus-visible", disabled: "#0096fa", extras: { pressed: "#007ed2" } }),
       none,
     )!;
     expect(s.states).toEqual([
-      { key: "hover", value: "#0090f0", color: "#0090f0" },
-      { key: "pressed", value: "#007ed2", color: "#007ed2" },
-      { key: "focus", value: "0 0 0 1px #8ac0ff ring on :focus-visible" },
+      { key: "hover", paint: { fill: "#0090f0" } },
+      { key: "pressed", paint: { fill: "#007ed2" } },
     ]);
-    expect(s.inventory).toBe("fill or weak; loading, disabled");
     expect(s.radius).toBe("9999px");
   });
 
@@ -195,26 +190,14 @@ describe("components", () => {
     expect(parseFontShorthand("17px / 400 Noto Sans KR")).toEqual({ size: 17, weight: 400, family: "Noto Sans KR" });
     expect(parseFontShorthand("14px/400/20px operating-system stack")).toEqual({ size: 14, weight: 400, family: "operating-system stack" });
     const loads = (f: string | undefined) => (f === "Noto Sans KR" ? '"Noto Sans KR"' : undefined);
-    const [a, b] = buildComponents(
-      [
-        { type: "button", variant: v("kr", { bg: "#ffffff", fg: "#999999", border: "1px solid #eeeeee", radius: "50px", font: "17px / 400 Noto Sans KR" }) },
-        { type: "button", variant: v("os", { bg: "#ff9100", fg: "#ffffff", radius: "4", font: "18px/700/42px operating-system stack" }) },
-      ],
-      loads,
-    );
+    const a = sampleOf("button", v("kr", { bg: "#ffffff", fg: "#999999", border: "1px solid #eeeeee", radius: "50px", font: "17px / 400 Noto Sans KR" }), loads)!;
+    const b = sampleOf("button", v("os", { bg: "#ff9100", fg: "#ffffff", radius: "4", font: "18px/700/42px operating-system stack" }), loads)!;
     expect(a.family).toBe('"Noto Sans KR"');
     expect(b.family).toBeUndefined();
     expect(b.fontSize).toBe(18);
   });
 });
 
-describe("model", () => {
-  it("has no content when nothing is recorded", () => {
-    expect(hasPreviewContent(EMPTY_PREVIEW)).toBe(false);
-    expect(hasPreviewContent({ ...EMPTY_PREVIEW, spacing: [{ name: "xs", px: 4 }] })).toBe(true);
-  });
-
-  it("orders entries by the author's keys and keeps unlisted ones after them", () => {
-    expect(inAuthorOrder([["b", 1], ["z", 2], ["a", 3]], ["a", "b"]).map(([k]) => k)).toEqual(["a", "b", "z"]);
-  });
+it("orders entries by the author's keys and keeps unlisted ones after them", () => {
+  expect(inAuthorOrder([["b", 1], ["z", 2], ["a", 3]], ["a", "b"]).map(([k]) => k)).toEqual(["a", "b", "z"]);
 });

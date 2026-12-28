@@ -30,7 +30,7 @@
 .kit h2{font-weight:680;font-size:36px;line-height:1.3;letter-spacing:-.035em}
 .kit-head p{font-size:18px;line-height:1.6;color:var(--sq-ink-2);margin-top:12px;max-width:660px;letter-spacing:-.01em}
 .kit-head p b{color:var(--sq-ink);font-weight:600}
-.kit-note{font-size:14px;line-height:1.6;color:var(--sq-ink-2);padding:14px 20px 0}
+.kit .kit-note{font-size:14px;line-height:1.6;color:var(--sq-ink-2);padding:14px 20px 0}
 .kit-note :is(a,button){color:var(--sq-ink);font-weight:600}
 .kit-note a:hover{text-decoration:underline;text-underline-offset:3px}
 
@@ -59,6 +59,17 @@
   html[data-scheme="device"] .kit-tile[data-shape="dark"]:not([data-ink]) img{background:#fff;padding:9%;border-radius:24%;width:62%;height:62%}
   html[data-scheme="device"] .kit-mark[data-wide] .kit-tile[data-shape="dark"]:not([data-ink]){background:#fff}
   html[data-scheme="device"] .kit-mark[data-wide] .kit-tile[data-shape="dark"]:not([data-ink]) img{width:auto;height:calc(var(--size)*.38);padding:0;border-radius:0}
+}
+
+/* an agent's mark, or how one talks to it. The size comes from the place (--size). */
+.kit-agent{display:grid;place-items:center;flex:none;width:var(--size);height:var(--size);border-radius:calc(var(--size)*.29);overflow:hidden;background:var(--sq-tile);box-shadow:0 0 0 1px var(--sq-tile-edge);color:var(--sq-ink-2)}
+.kit-agent img{display:block;width:62%;height:62%;object-fit:contain}
+.kit-agent[data-app] img{width:100%;height:100%;object-fit:cover}
+.kit-agent svg{width:54%;height:54%}
+.kit-agent img[data-dark]{display:none}
+@media (prefers-color-scheme:dark){
+  html[data-scheme="device"] .kit-agent img[data-light]{display:none}
+  html[data-scheme="device"] .kit-agent img[data-dark]{display:block}
 }
 
 /* a brand as a card: name, kind, its colours, its mark; the glow is its colour */
@@ -100,7 +111,7 @@
   .kit-head .kit-pill{margin-top:16px;height:44px}
   .kit-panel{grid-template-columns:repeat(var(--cols-s,2),minmax(0,1fr));border-radius:24px}
   .kit-card{border-radius:18px}
-  .kit-note{padding:12px 6px 0}
+  .kit .kit-note{padding:12px 6px 0}
   .kit-brand{height:176px;padding:15px 16px;--size:68px}
   .kit-brand b,.kit-colour b{font-size:16px}
   .kit-brand small,.kit-colour small{font-size:13.5px}

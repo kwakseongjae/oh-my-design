@@ -1,7 +1,7 @@
 /**
- * The rights and takedown lines under the /screens gallery and the item page's Screens tab, rendered only once
- * screens are published (the models' `published`). The e-mail part renders only when SCREENS_CONTACT_EMAIL is set.
- * No hooks: both client surfaces render it.
+ * The rights and takedown lines under the /screens gallery, a service's screens page and the brand page's screens,
+ * rendered only once screens are published (the models' `published`). The e-mail part renders only when
+ * SCREENS_CONTACT_EMAIL is set. No hooks: server and client surfaces both render it.
  */
 
 import { SCREENS_CONTACT_EMAIL, screenRemovalHref } from "@/lib/screens/contact";
@@ -14,6 +14,7 @@ export function ScreensNotice({
   signedOut,
   service,
   email = SCREENS_CONTACT_EMAIL,
+  className = "sq-scr-notice",
 }: {
   t: ScreensNoticeCopy;
   scope: NoticeScope;
@@ -22,10 +23,12 @@ export function ScreensNotice({
   /** The reference id, to fill in the form's service field. */
   service?: string;
   email?: string;
+  /** The brand page sets the lines in its own note style. */
+  className?: string;
 }) {
   const parts = t.takedown(Boolean(email));
   return (
-    <footer className="sq-scr-notice">
+    <footer className={className}>
       <p>{t.rights(scope, shot, signedOut)}</p>
       <p>
         {parts.before}

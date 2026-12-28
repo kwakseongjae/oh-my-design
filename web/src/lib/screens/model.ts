@@ -1,12 +1,7 @@
 /**
- * The item page's Screens tab — the shape the server hands the client, and the
- * pure rules the tab draws by (groups, the dialog's sequence). No fs here: the
- * client imports this file, and the reader that fills it (local.server.ts) stays
- * on the server. The /screens gallery and the landing wall have theirs in gallery.ts.
- *
- * The data comes from the published manifest (public.server.ts) or, to preview a
- * walk, a local folder (local.server.ts); source.server.ts picks. Groups, chips and the panel follow the owner-approved still
- * "b-item-screens" (tools/screen-archive/make-ia-mocks.mjs on the screens branch).
+ * A service's screens, the shape the server hands the client, and the pure rules pages share (devices, stills). No fs
+ * here: client components import this file, and the readers that fill it stay on the server: the published manifest
+ * (public.server.ts) or, to preview a walk, a local folder (local.server.ts); source.server.ts picks.
  */
 
 /** One width of one screen: the first-viewport still, its small rendition when one was made (the gallery cards and
@@ -60,25 +55,6 @@ export interface ScreensModel {
   colorCount: { matched: number; comparable: number } | null;
 }
 
-export type ScreenGroupId = "core" | "states" | "more";
-
-const CORE_TYPES = new Set(["홈", "검색", "검색 결과", "목록", "상세", "로그인"]);
-const STATE_TYPES = new Set(["오류", "팝업"]);
-
-/** 핵심 화면 · 상태 · 이 서비스의 화면, by the walk's type and state (make-ia-mocks.mjs groups). */
-export function groupOf(card: Pick<ScreenCard, "type" | "state">): ScreenGroupId {
-  if (card.state || STATE_TYPES.has(card.type)) return "states";
-  if (CORE_TYPES.has(card.type)) return "core";
-  return "more";
-}
-
-const GROUP_ORDER: ScreenGroupId[] = ["core", "states", "more"];
-
-/** The non-empty groups in their fixed order; cards keep the walk's order inside each. */
-export function groupCards<T extends Pick<ScreenCard, "type" | "state">>(cards: T[]): { id: ScreenGroupId; cards: T[] }[] {
-  return GROUP_ORDER.map((id) => ({ id, cards: cards.filter((c) => groupOf(c) === id) })).filter((g) => g.cards.length > 0);
-}
-
 /** Black and white say nothing about a brand: the card chips leave them out (the panel still lists them). */
 export function isBlackOrWhite(value: string): boolean {
   const v = value.trim().toLowerCase();
@@ -105,9 +81,4 @@ export function devicesOf(cards: Pick<ScreenCard, "stills">[]): Device[] {
 /** What one device shows: every screen with a still on it, and the blocked ones (which say so on either device). */
 export function cardsOn<T extends Pick<ScreenCard, "stills" | "blocked">>(cards: T[], device: Device): T[] {
   return cards.filter((c) => c.blocked || stillOn(c, device) !== null);
-}
-
-/** The cards the dialog walks with previous / next: on screen now, in display order, not blocked. */
-export function dialogSequence(cards: ScreenCard[]): ScreenCard[] {
-  return groupCards(cards).flatMap((g) => g.cards).filter((c) => !c.blocked && c.stills.length > 0);
 }

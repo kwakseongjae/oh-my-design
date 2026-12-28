@@ -97,48 +97,18 @@ function warm(current: SiteLocale | null, origin: string, hrefs?: Partial<Record
   }
 }
 
-type Hrefs = Partial<Record<SiteLocale, string>>;
-
-/**
- * The page's translated twins, read from its own <link rel="alternate" hreflang> tags —
- * the metadata that already declares the pair (design-systems/[id]/page.tsx), so the
- * switch can never point at a twin the page does not claim. Used by a shared layout
- * header that cannot see its page's params. `current` is the twin whose path is this page.
- */
-function twinsFromHead(): { hrefs: Hrefs; current: SiteLocale | null } | null {
-  const hrefs: Hrefs = {};
-  let current: SiteLocale | null = null;
-  for (const l of SITE_LOCALES) {
-    const el = document.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${SITE_LOCALE_META[l].hreflang}"]`);
-    if (!el) continue;
-    const u = new URL(el.href, location.href);
-    hrefs[l] = u.pathname;
-    if (u.pathname === location.pathname) current = l;
-  }
-  return Object.keys(hrefs).length > 1 ? { hrefs, current } : null;
-}
-
 export function LocaleSwitch({
-  current: currentProp,
+  current,
   t,
   origin = "",
-  hrefs: hrefsProp,
-  twins = false,
+  hrefs,
 }: {
   current: SiteLocale | null;
   t: LocaleSwitchText;
   origin?: string;
   /** Per-locale targets for a page with translated twins (the item page); landings otherwise. */
-  hrefs?: Hrefs;
-  /** Take the twins from this page's hreflang alternates (a layout header that cannot see the page). */
-  twins?: boolean;
+  hrefs?: Partial<Record<SiteLocale, string>>;
 }) {
-  const [found, setFound] = useState<{ hrefs: Hrefs; current: SiteLocale | null } | null>(null);
-  useEffect(() => {
-    if (twins && !hrefsProp) setFound(twinsFromHead());
-  }, [twins, hrefsProp]);
-  const hrefs = hrefsProp ?? found?.hrefs;
-  const current = currentProp ?? found?.current ?? null;
   const wrap = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);

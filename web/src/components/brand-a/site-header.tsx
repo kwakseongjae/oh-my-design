@@ -79,15 +79,12 @@ export function SiteHeaderA({
   skipTo = "#main",
   stars,
   localeHrefs,
-  twins = false,
   docsLocale,
   section,
 }: {
   /** The site section this page belongs to, marked in the nav (the blog's pages). */
   section?: "blog";
-  /** Language-switch targets read from the page's hreflang alternates (a shared layout's header). */
-  twins?: boolean;
-  /** Language-switch targets when this page has translated twins (the item page). */
+  /** Language-switch targets when this page has a translation. */
   localeHrefs?: Partial<Record<SiteLocale, string>>;
   /** Skip-link target; the docs' main region is #docs-content. */
   skipTo?: string;
@@ -139,7 +136,7 @@ export function SiteHeaderA({
         <nav className="sq-menu" aria-label="Main">{links}</nav>
         <div className="sq-tools">
           {extra}
-          {locales ? <LocaleSwitch current={current} t={t} origin={origin} hrefs={localeHrefs} twins={twins} /> : null}
+          {locales ? <LocaleSwitch current={current} t={t} origin={origin} hrefs={localeHrefs} /> : null}
           <StarPill stars={stars} label={t.github} />
         </div>
       </div>

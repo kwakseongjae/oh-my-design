@@ -1,8 +1,8 @@
 /**
  * The lines a page says once screens are published (lib/screens/public.server.ts screensPublished): whose screens
  * they are and when they were shot, how to ask for one to be taken down, and that people were hidden on a screen.
- * Shared by the /screens gallery (components/screens/copy.ts) and the item page's Screens tab
- * (brand-a/copy/item.ts). English plain; Korean 합니다체.
+ * Shared by the /screens pages (components/screens/copy.ts) and the brand page (components/brand-page). English plain;
+ * Korean 합니다체.
  */
 
 export type NoticeScope = "gallery" | "service";

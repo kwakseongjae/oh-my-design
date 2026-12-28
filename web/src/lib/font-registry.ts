@@ -93,6 +93,10 @@ const NORMALIZE: Record<string, string> = {
   "Universal Sans Text": "Universal Sans",
   "universalSans": "Universal Sans",
 
+  // LINE: the edition LY Corporation publishes on Google Fonts (github.com/google/fonts ofl/lineseedjp, copyright LY Corporation)
+  "LINESeed": "LINE Seed JP",
+  "LINE Seed": "LINE Seed JP",
+
   // Spotify
   "SpotifyMixUITitle": "Spotify Mix",
   "SpotifyMixUI": "Spotify Mix",
@@ -230,6 +234,7 @@ const FONT_REGISTRY: Record<string, FontInfo> = {
   "SourceCodePro": { name: "Source Code Pro", license: "OFL", installable: true, source: { name: "Google Fonts", url: "https://fonts.google.com/specimen/Source+Code+Pro" } },
   "JetBrains Mono": { name: "JetBrains Mono", license: "OFL", installable: true, source: { name: "Google Fonts", url: "https://fonts.google.com/specimen/JetBrains+Mono" } },
   "Playfair Display": { name: "Playfair Display", license: "OFL", installable: true, source: { name: "Google Fonts", url: "https://fonts.google.com/specimen/Playfair+Display" } },
+  "LINE Seed JP": { name: "LINE Seed JP", license: "OFL", installable: true, source: { name: "Google Fonts", url: "https://fonts.google.com/specimen/LINE+Seed+JP" } },
   "Work Sans": { name: "Work Sans", license: "OFL", installable: true, source: { name: "Google Fonts", url: "https://fonts.google.com/specimen/Work+Sans" } },
   "Manrope": { name: "Manrope", license: "OFL", installable: true, source: { name: "Google Fonts", url: "https://fonts.google.com/specimen/Manrope" } },
   "Plus Jakarta Sans": { name: "Plus Jakarta Sans", license: "OFL", installable: true, source: { name: "Google Fonts", url: "https://fonts.google.com/specimen/Plus+Jakarta+Sans" } },

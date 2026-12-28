@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import Page, { generateMetadata } from "./page";
 import { REGISTRY } from "@/data/registry.generated";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
+import { loadDetail } from "@/lib/references/detail-loader.server";
 import { makeScreensFixture } from "@/lib/screens/test-fixture";
 
 const params = (id: string) => ({ params: Promise.resolve({ id }) });
@@ -55,117 +56,101 @@ describe("English canonical reference metadata", () => {
   });
 });
 
-describe("English item page body", () => {
+const render = async (id: string) => renderToStaticMarkup(await Page(params(id)));
+const structured = (html: string) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((b) => JSON.parse(b[1]));
+
+describe("English brand page body", () => {
   it("server-renders one h1 '{Name} DESIGN.md', the #use actions, and truthful JSON-LD", async () => {
-    const html = renderToStaticMarkup(await Page(params("toss")));
+    const html = await render("toss");
     const h1s = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/g) ?? [];
     expect(h1s).toHaveLength(1);
     expect(h1s[0]!.replace(/<[^>]+>/g, "")).toBe("Toss DESIGN.md");
     expect(html.match(/id="use"/g)).toHaveLength(1);
-    expect(html).toContain("Copy DESIGN.md");
-    expect(html).toContain("Download");
-    // Removed in round 11: the tier badge, the how-to-use section, the evidence panel, the raw-.md link.
-    expect(html).not.toContain("Verified v2");
-    expect(html).not.toContain("Use the Toss DESIGN.md");
-    expect(html).not.toContain('id="evidence"');
-    expect(html).not.toContain("Raw .md");
-    expect(html).not.toContain("not loaded here");
-    const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((b) => JSON.parse(b[1]));
+    const use = html.split('id="use"')[1].split("</div>")[0];
+    expect(use).toContain("Copy DESIGN.md");
+    expect(use).toContain("Download");
+    expect(use).toContain('href="#give"');
+    const ld = structured(html);
     expect(ld.map((x: { "@type": string }) => x["@type"])).toEqual(["Article", "BreadcrumbList"]);
     expect(ld[0].headline).toBe("Toss DESIGN.md");
-    expect(ld[1].itemListElement.map((i: { name: string }) => i.name)).toEqual(["Home", "Archive", "Toss DESIGN.md"]);
+    expect(ld[0].description).toBe((await generateMetadata(params("toss"))).description);
   });
 
-  it("drops the description line under the h1 (round 13) but keeps it as the JSON-LD description", async () => {
-    const html = renderToStaticMarkup(await Page(params("toss")));
-    expect(html).not.toContain('class="sq-item-sum"');
-    const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((b) => JSON.parse(b[1]));
-    const { description } = (await generateMetadata(params("toss"))) as { description: string };
-    expect(ld[0].description).toBe(description);
-    // The sentence is in the structured data and the meta tags only, not in the page body.
-    const body = html.replace(/<script[\s\S]*?<\/script>/g, "");
-    expect(body).not.toContain(description);
+  it("shows the same trail to a reader and to a search engine", async () => {
+    const html = await render("toss");
+    const trail = html.split('class="bp-crumb"')[1].split("</nav>")[0];
+    const crumbs = structured(html)[1].itemListElement as { name: string; item: string }[];
+    expect(crumbs.map((c) => c.name)).toEqual(["Brands", "Fintech", "Toss"]);
+    expect([...trail.matchAll(/<li>(?:<a[^>]*>|<span[^>]*>)([^<]+)/g)].map((m) => m[1])).toEqual(crumbs.map((c) => c.name));
+    for (const c of crumbs.slice(0, 2)) expect(trail).toContain(`href="${c.item.replace("https://oh-my-design.kr", "")}"`);
+    expect(crumbs[2].item).toBe("https://oh-my-design.kr/design-systems/toss");
   });
 
-  it("presents what the reference records: grouped colours, every type role, spacing and shape, components", async () => {
-    const html = renderToStaticMarkup(await Page(params("toss")));
-    for (const heading of ["Colors", "Brand", "Surface &amp; text", "Scales", "Typography", "Type scale", "Spacing &amp; shape", "Spacing", "Corner radius", "Components"]) {
-      expect(html, heading).toContain(`>${heading}</`);
+  it("keeps the whole DESIGN.md in the HTML, character for character", async () => {
+    for (const id of ["toss", "discord"]) {
+      const html = await render(id);
+      const text = html.split('id="design-md"')[1].split(">").slice(1).join(">").split("</div>")[0]
+        .replace(/<[^>]+>/g, "").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
+      expect(text, id).toBe(loadDetail(id)!.designMd);
     }
-    expect(html).toContain("Show all 26");
-    // A face that does not load is named, never set in a stand-in, and carries no not-loaded note.
-    expect(html).not.toContain("No web font source on record");
-    expect(html).not.toMatch(/not loaded|Live preview unavailable/);
   });
 
-  it("gives a reference with nothing recorded to preview no empty pane and no phone toggle", async () => {
-    const html = renderToStaticMarkup(await Page(params("discord")));
-    expect(html).toContain("sq-item-solo");
-    expect(html).not.toContain('class="sq-item-pv');
-    expect(html).not.toContain("sq-panes-m");
+  it("has no section for what a reference does not record", async () => {
+    const html = await render("discord");
+    for (const id of ["parts-heading", "type-heading", "screens-heading"]) expect(html).not.toContain(`id="${id}"`);
+    expect(html).not.toContain("bp-strip");
     expect(html).toContain('id="md-heading"');
+    // Its values come from prose nobody re-checked, and the text for an agent says so.
+    expect(html).toContain("These values have not been re-checked.");
   });
 
-  it("shows 11st's official identity, and for a Simple Icons reference only the icon its own site declares", async () => {
-    expect(renderToStaticMarkup(await Page(params("11st")))).toContain('src="/brand-svg/11st/symbol.svg"');
-    const stripe = renderToStaticMarkup(await Page(params("stripe")));
+  it("shows only marks the company allows, and says why another is missing", async () => {
+    expect(await render("11st")).toContain('src="/brand-svg/11st/symbol.svg"');
+    const stripe = await render("stripe");
     expect(stripe).not.toMatch(/simpleicons/);
-    // The hero carries stripe.com's declared icon (data/brand-icons.json), drawn on the square tile.
-    const hero = stripe.split('id="related-heading"')[0];
-    expect(hero).toContain('src="/logos/icons/stripe.svg"');
-    expect(hero).toMatch(/class="sq-logo sq-logo-fav/);
+    expect(stripe).toContain('src="/logos/icons/stripe.svg"');
+    for (const id of ["line", "cybozu", "kintone", "loglass"]) {
+      const html = (await render(id)).split('id="related-heading"')[0];
+      const pictures = [...html.matchAll(/<img[^>]*src="([^"]+)"/g)].map((m) => m[1]);
+      expect(pictures.filter((src) => /brand-svg|logos\/icons/.test(src)), id).toEqual([]);
+      expect(html.includes("logo is not shown here."), id).toBe(true);
+    }
   });
 
-  it("draws related references as the archive's cards with English domains and real links", async () => {
-    const html = renderToStaticMarkup(await Page(params("toss")));
-    const related = (html.split('id="related-heading"')[1] ?? "").split("</section>")[0];
+  it("offers four brands like it, each a card with a real link", async () => {
+    const related = (await render("toss")).split('id="related-heading"')[1].split("</section>")[0];
     const hrefs = [...related.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    expect(hrefs).toHaveLength(6);
+    expect(hrefs).toHaveLength(4);
     for (const h of hrefs) expect(h).toMatch(/^\/design-systems\/[a-z0-9.-]+$/);
-    expect(related).toContain('class="sq-card-tag">Fintech<');
-    expect(related).toContain('class="sq-card-sum"');
+    expect(related).toContain("Fintech");
   });
 });
 
-describe("the Screens tab (local screens only)", () => {
-
-  it("renders nothing of it without a local screens folder", async () => {
-    vi.stubEnv("OMD_SCREENS_DIR", "");
-    const html = renderToStaticMarkup(await Page(params("toss")));
-    expect(html).not.toMatch(/sq-tabs-d|sq-v-hide|screens-local|role="tablist"/);
-    expect(html).not.toContain(">Product screens");
-  });
-
-  it("renders nothing of it in production even with a folder", async () => {
+describe("the screens section", () => {
+  it("is absent without screens, and a local folder never reaches production", async () => {
+    expect(await render("toss")).not.toContain('id="screens"');
     const fx = makeScreensFixture("toss");
     try {
       vi.stubEnv("OMD_SCREENS_DIR", fx.root);
       vi.stubEnv("NODE_ENV", "production");
-      expect(renderToStaticMarkup(await Page(params("toss")))).not.toContain("sq-tabs-d");
+      expect(await render("toss")).not.toContain('id="screens"');
     } finally {
       fx.cleanup();
     }
   });
 
-  it("with a folder, adds the Product screens tab, with no count; the DESIGN.md view stays the default and the h1 and #use stay", async () => {
-    const fx = makeScreensFixture("discord");
+  it("shows a desktop window and phones, each linking to the service's own screens page", async () => {
+    const fx = makeScreensFixture("toss");
     try {
       vi.stubEnv("OMD_SCREENS_DIR", fx.root);
       vi.stubEnv("NODE_ENV", "development");
-      const html = renderToStaticMarkup(await Page(params("discord")));
-      expect(html).toContain('class="sq-root sq-wrap sq-tabs-d"');
-      // The tab is named, not counted (owner 2026-11-22: "화면 00 대신 서비스 화면").
-      expect(html).toContain(">Product screens</button>");
-      expect(html).not.toContain("<small>4</small>");
-      // discord has no preview pane: the phone row is DESIGN.md and Product screens.
-      expect(html).toContain("sq-panes-m");
-      expect(html).not.toContain(">Preview<");
-      expect(html).toContain('id="md-heading"');
-      expect(html).not.toContain("sq-v-hide");
+      const html = await render("toss");
+      const section = html.split('id="screens"')[1].split("</section>")[0];
+      expect(section).toContain('href="/screens/toss"');
+      expect(section).toContain("bp-window");
+      expect(section).toContain("bp-phones");
+      expect(section).toMatch(/<img[^>]*loading="lazy"/);
       expect(html.match(/<h1[ >]/g)).toHaveLength(1);
-      expect(html).toContain('id="use"');
-      // Stills load only when the tab opens.
-      expect(html).not.toContain("/screens-local/");
     } finally {
       fx.cleanup();
     }

@@ -13,9 +13,12 @@
  * refresh hourly. A build without KV credentials renders no counts.
  */
 
+import type { Metadata } from "next";
+import { SiteFooterA } from "@/components/brand-a/site-footer";
+import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { getAllDesignSystems } from "@/lib/design-systems";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
-import { SITE_ORIGIN } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_ORIGIN } from "@/lib/site";
 import { COLLECTIONS, getCollectionEntries } from "@/lib/collections";
 import { REFERENCE_COUNT } from "@/lib/catalog-count";
 import { getInstallCounts } from "@/lib/install-counts.server";
@@ -27,6 +30,26 @@ import { CatalogView, type CatalogCollection } from "./catalog-view";
 export const revalidate = 3600;
 
 const COPY = ARCHIVE_COPY.en;
+
+// The count is the generated literal, never typed by hand.
+const TITLE = COPY.meta.title(REFERENCE_COUNT);
+const DESCRIPTION = COPY.meta.description(REFERENCE_COUNT);
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: {
+    canonical: "/design-systems",
+    languages: { en: "/design-systems", ko: "/ko/design-systems", "x-default": "/design-systems" },
+  },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/design-systems",
+    type: "website",
+    images: [DEFAULT_OG_IMAGE],
+  },
+};
 
 export default async function DesignSystemsPage() {
   const [installs, views] = await Promise.all([getInstallCounts(), getViewCounts()]);
@@ -68,18 +91,22 @@ export default async function DesignSystemsPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <CatalogView
-        locale="en"
-        rows={rows}
-        collections={collections}
-        intro={
-          <section className="sq-wrap sq-arch-hero">
-            <h1>{COPY.h1}</h1>
-            <p className="sq-arch-lede">{COPY.lede(REFERENCE_COUNT)}</p>
-          </section>
-        }
-      />
+      <SiteHeaderA localeHrefs={{ en: "/design-systems", ko: "/ko/design-systems" }} current="en" />
+      <div id="main">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <CatalogView
+          locale="en"
+          rows={rows}
+          collections={collections}
+          intro={
+            <section className="sq-wrap sq-arch-hero">
+              <h1>{COPY.h1}</h1>
+              <p className="sq-arch-lede">{COPY.lede(REFERENCE_COUNT)}</p>
+            </section>
+          }
+        />
+      </div>
+      <SiteFooterA />
     </>
   );
 }

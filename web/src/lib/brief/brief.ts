@@ -68,8 +68,8 @@ const px = (value: unknown): string | null => {
   return single ? single[1] : null;
 };
 
-interface ButtonValues { label: string | null; height: string | null; radius: string | null; size: string | null; weight: string | null }
-function buttonValues(frontmatter: Data, { id, fill }: MainButton): ButtonValues {
+export interface ButtonValues { label: string | null; height: string | null; radius: string | null; size: string | null; weight: string | null }
+export function buttonValues(frontmatter: Data, { id, fill }: MainButton): ButtonValues {
   const c = map(map(frontmatter.components)[id]);
   const type = String(c.typography ?? "").match(/^(\d+(?:\.\d+)?px)?\s*(?:\d+(?:\.\d+)?)?\s*\/\s*(\d{3})\b/);
   const label = typeof c.textColor === "string" && HEX.test(c.textColor) && contrastRatio(c.textColor, fill) >= 2 ? c.textColor : null;
@@ -221,7 +221,7 @@ export const FILE_DISAGREES: Readonly<Record<string, string>> = {
   rakuten: "Primary button fill/border in `@rakuten-rex/button`",
 };
 
-export function mainButtonsOf(source: BriefSource): MainButton[] {
+export function mainButtonsOf(source: Pick<BriefSource, "id" | "frontmatter" | "sections">): MainButton[] {
   const canvas = pick(map(source.frontmatter.colors), CANVAS_NAMES, () => true);
   return Object.hasOwn(FILE_DISAGREES, source.id) ? [] : mainButtons(source.frontmatter, source.sections, canvas?.value ?? null);
 }

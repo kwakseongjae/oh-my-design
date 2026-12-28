@@ -82,9 +82,9 @@ describe("readGallery", () => {
 
   it("country and category from the registry, named as the archive names them; the logo is the archive's", () => {
     const karrot = ko.services.find((s) => s.slug === "karrot")!;
-    expect(karrot).toMatchObject({ country: "KR", category: "consumer-tech", categoryName: "컨슈머 테크" });
+    expect(karrot).toMatchObject({ country: "KR", category: "consumer-tech", categoryName: "생활 서비스" });
     expect(en.services.find((s) => s.slug === "karrot")!.categoryName).toBe("Consumer tech");
-    expect(ko.services.find((s) => s.slug === "29cm")!.categoryName).toBe("커머스");
+    expect(ko.services.find((s) => s.slug === "29cm")!.categoryName).toBe("쇼핑");
     expect(karrot.logo).toEqual(logoFor("karrot"));
     // only values that have screens, the most common first
     expect(ko.countries).toEqual([{ value: "KR", label: "한국" }]);
