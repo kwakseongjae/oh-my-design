@@ -1,12 +1,16 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { inputs, outputs, annotations, CATALOG, NOTICE, SCREEN_USE, type ToolName } from "@/lib/mcp/contracts";
+import { inputs, outputs, annotations, titles, CATALOG, NOTICE, SCREEN_USE, type ToolName } from "@/lib/mcp/contracts";
 import { MAX_RESPONSE_BYTES } from "@/lib/mcp/response";
-import { mcpRateLimit } from "@/lib/mcp/operations";
-import { COMMITTED_MANIFEST, servicesOf } from "@/lib/mcp/screens";
+import { TEXT_JSON_LIMIT } from "@/lib/mcp/text";
+import { getComponentStates } from "@/lib/mcp/catalog";
+import { getLogo } from "@/lib/mcp/logo";
+import { ALLOWED_ORIGINS, MAX_PICTURES, MAX_REQUESTS, mcpRateLimit } from "@/lib/mcp/operations";
+import { MAX_IMAGE_CHARS } from "@/lib/mcp/screen-image";
+import { COMMITTED_MANIFEST, getScreenContext, servicesOf } from "@/lib/mcp/screens";
 import { typeParam } from "@/lib/screens/screen-types";
 import { REGISTRY } from "@/data/registry.generated";
 import { REFERENCE_QUALITY } from "@/data/reference-quality.generated";
@@ -26,10 +30,11 @@ vi.mock("@/lib/kv", async (importOriginal) => ({
   getRedis: () => ({
     hincrby: async (...args: unknown[]) => { mocks.counters.push(["hincrby", ...args]); if (mocks.failRedis) throw new Error("unavailable"); return 1; },
     expire: async (...args: unknown[]) => { mocks.counters.push(["expire", ...args]); if (mocks.failRedis) throw new Error("unavailable"); return 1; },
-    eval: async (_script: string, keys: string[], args: unknown[]) => {
+    eval: async (script: string, keys: string[], args: unknown[]) => {
+      expect(script).toContain("'INCRBY', KEYS[1], ARGV[2]");
       if (mocks.failRedis) throw new Error("unavailable");
       mocks.counters.push(["eval", ...keys, ...args]);
-      const count = (mocks.windows.get(keys[0]) ?? 0) + 1;
+      const count = (mocks.windows.get(keys[0]) ?? 0) + Number(args[1]);
       mocks.windows.set(keys[0], count);
       return [count, 60];
     },
@@ -61,10 +66,18 @@ async function tool(name: ToolName, args: object) {
   const { response, body } = await rpc("tools/call", { name, arguments: args });
   expect(response.status).toBe(200);
   const result = body.result as CallToolResult;
+  if (name === "get_design_brief" && !result.isError) {
+    // The brief is already the short form: its text part is the brief itself.
+    expect((result.content[0] as { text: string }).text).toBe((result.structuredContent as { brief: string }).brief);
+    return result;
+  }
   expect(result).toBeDefined();
   expect(result.structuredContent).toMatchObject({ catalog: CATALOG, notice: NOTICE });
   expect(result.content[0].type).toBe("text");
-  expect(JSON.parse((result.content[0] as { text: string }).text)).toEqual(result.structuredContent);
+  // A small result is repeated as JSON text; a large one is sent once, with a short text that says so.
+  const { text } = result.content[0] as { text: string };
+  if (Buffer.byteLength(JSON.stringify(result.structuredContent)) <= TEXT_JSON_LIMIT) expect(JSON.parse(text)).toEqual(result.structuredContent);
+  else expect(text.length).toBeLessThan(JSON.stringify(result.structuredContent).length);
   return result;
 }
 function noNulls(value: unknown): void {
@@ -75,21 +88,110 @@ function noNulls(value: unknown): void {
 type ReferenceTool = "search_references" | "get_reference" | "get_design_md" | "get_tokens" | "get_component_states" | "compare_references";
 async function flushCounters() { await Promise.all(mocks.scheduled.splice(0).map((callback) => callback())); }
 
-it("initializes statelessly and lists exactly the ten read-only tools with input and output schemas", async () => {
+it("initializes statelessly and lists exactly the twelve read-only tools with input and output schemas", async () => {
   const init = await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "contract-test", version: "1" } });
   expect(init.response.status).toBe(200);
   expect(init.response.headers.has("mcp-session-id")).toBe(false);
-  expect(init.body.result.serverInfo).toEqual({ name: "oh-my-design", version: "2.1.0" });
+  expect(init.body.result.serverInfo).toEqual({ name: "oh-my-design", version: "2.2.0" });
+  expect(init.body.result.instructions).toContain("get_design_brief");
   const { body } = await rpc("tools/list");
   expect(body.result.tools.map((item: { name: string }) => item.name)).toEqual(Object.keys(inputs));
-  expect(body.result.tools).toHaveLength(10);
+  expect(body.result.tools).toHaveLength(12);
   for (const item of body.result.tools) {
-    expect(item.annotations).toEqual(annotations);
+    expect(item.title).toBe(titles[item.name as ToolName]);
+    expect(item.annotations).toEqual({ ...annotations, title: item.title });
+    expect(item.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
     expect(item.inputSchema.type).toBe("object");
     expect(item.outputSchema.type).toBe("object");
     expect(item.outputSchema.properties).toHaveProperty("catalog");
     expect(item.outputSchema.properties).toHaveProperty("notice");
   }
+});
+
+describe("get_design_brief", () => {
+  it("answers the text of /<id>/brief.md with the path of every value, within 1,000 characters", async () => {
+    const result = await tool("get_design_brief", { id: "toss" });
+    const data = outputs.get_design_brief.parse(result.structuredContent);
+    noNulls(data);
+    expect(data.brief.length).toBeLessThanOrEqual(1000);
+    expect(data.values).toContainEqual({ role: "button_fill", path: "components.tds-button.backgroundColor", value: "#3182f6" });
+    expect(data.reference.status).toBe("verified_v2");
+    const { GET: page } = await import("@/app/b/[lang]/[id]/route");
+    expect(await (await page(new Request("https://oh-my-design.kr/toss/brief.md"), { params: Promise.resolve({ lang: "en", id: "toss" }) })).text()).toBe(data.brief);
+  });
+
+  it("takes a purpose and a language, names what it leaves out and refuses an unknown id", async () => {
+    const slides = outputs.get_design_brief.parse((await tool("get_design_brief", { id: "airbnb", for: "slides", lang: "ko" })).structuredContent);
+    expect(slides).toMatchObject({ for: "slides", lang: "ko", not_in_brief: expect.arrayContaining(["main_button"]) });
+    expect(slides.brief).toContain("슬라이드");
+    const unknown = await tool("get_design_brief", { id: "toss-bank" });
+    expect(unknown.structuredContent).toMatchObject({ error: { code: "unknown_reference" } });
+    expect((await rpc("tools/call", { name: "get_design_brief", arguments: { id: "toss", for: "tattoo" } })).body.result.isError).toBe(true);
+  });
+});
+
+describe("get_logo", () => {
+  const logo = async (id: string) => outputs.get_logo.parse((await tool("get_logo", { id })).structuredContent);
+
+  it("gives the held SVGs with source, licence, whose they are and how to ask for removal", async () => {
+    const data = await logo("karrot");
+    noNulls(data);
+    expect(data.logos.find((l) => l.default)).toMatchObject({ variant: "symbol", url: "https://oh-my-design.kr/brand-svg/karrot/symbol.svg", source_url: "https://www.daangn.com" });
+    for (const l of data.logos) expect(existsSync(join(process.cwd(), "public", new URL(l.url).pathname))).toBe(true);
+    expect(data.ownership).toContain("belongs to Karrot");
+    expect(data.removal.url).toContain("brand-owner.yml");
+    expect(data).not.toHaveProperty("guideline_url"); // only the home page is recorded
+    expect(data.absent).toContain("guideline_url");
+    expect((await logo("11st")).guideline_url).toBe("https://www.11stcorp.com/brand");
+  });
+
+  it.each([["line", "https://line.me/ja/logo"], ["cybozu", "https://cybozu.co.jp/logotypes/"], ["kintone", "https://cybozu.co.jp/logotypes/"]])("gives %s's guideline and no file, as the archive does", async (id, guideline) => {
+    const data = await logo(id);
+    expect(data.logos).toEqual([]);
+    expect(data).not.toHaveProperty("icon");
+    expect(data.guideline_url).toBe(guideline);
+    expect(data.withheld).toContain("permission");
+    expect(JSON.stringify(data)).not.toMatch(/brand-svg|logos\/icons/);
+  });
+
+  it("answers every reference on the contract, and says absent when nothing is held", () => {
+    let none = 0;
+    for (const { id } of REGISTRY) {
+      const data = outputs.get_logo.parse(getLogo({ id }));
+      noNulls(data);
+      if (!data.logos.length) expect(data.absent).toContain("logos");
+      if (!data.logos.length && !data.icon) none++;
+      for (const l of data.logos) expect(l.url).toMatch(/^https:\/\/oh-my-design\.kr\/brand-svg\/.+\.svg$/);
+    }
+    expect(none).toBeGreaterThan(0);
+  });
+});
+
+describe("Accept", () => {
+  const raw = (accept?: string) => POST(new Request("http://localhost:3517/api/mcp", {
+    method: "POST", headers: { "content-type": "application/json", ...(accept === undefined ? {} : { accept }) },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_tokens", arguments: { id: "toss", groups: ["rounded"] } } }),
+  }));
+
+  it.each([undefined, "*/*", "application/json", "application/*", "text/html, */*;q=0.8", "application/json, text/event-stream"])("answers plain JSON for %s", async (accept) => {
+    const response = await raw(accept);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toContain("application/json");
+    expect(JSON.stringify(await response.json())).toContain("4px");
+  });
+
+  it("answers one event for a client that takes only a stream", async () => {
+    const response = await raw("text/event-stream");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("text/event-stream");
+    const body = await response.text();
+    expect(body).toMatch(/^event: message\ndata: \{.*\}\n\n$/);
+    expect(JSON.parse(body.slice(body.indexOf("data: ") + 6)).result.structuredContent.reference.id).toBe("toss");
+  });
+
+  it("still refuses a client that takes neither", async () => {
+    expect((await raw("text/html")).status).toBe(406);
+  });
 });
 
 // Re-verification moves references from partial to verified (skyscanner did on 2026-11-02), so the
@@ -205,10 +307,61 @@ it("passes font evidence classes through and attaches measured, per-script subst
   expect(family.substitutes).toHaveLength(2);
 });
 
-it("serves the default toss token request within the full HTTP budget", async () => {
+it("answers the default toss token request in a fraction of the budget, naming the group it left out", async () => {
   const result = await tool("get_tokens", { id: "toss" });
   expect(result.isError).not.toBe(true);
-  expect(outputs.get_tokens.parse(result.structuredContent).groups.colors.length).toBeGreaterThan(0);
+  const data = outputs.get_tokens.parse(result.structuredContent);
+  expect(data.groups.colors.length).toBeGreaterThan(0);
+  expect(data.omitted_for_size).toEqual(["typography"]);
+  // Left out is not absent: the file has the group, and asking for it by name returns it whole.
+  expect(data.absent).not.toContain("typography");
+  expect(data.absent).toEqual(expect.arrayContaining(["shadow", "motion"]));
+  expect(Buffer.byteLength(JSON.stringify(result))).toBeLessThan(64 * 1024);
+  const typography = outputs.get_tokens.parse((await tool("get_tokens", { id: "toss", groups: ["typography"] })).structuredContent);
+  expect(typography.groups.typography.length).toBeGreaterThan(0);
+  expect(typography).not.toHaveProperty("omitted_for_size");
+  // An ordinary reference still answers with every group it has.
+  expect(outputs.get_tokens.parse((await tool("get_tokens", { id: "karrot" })).structuredContent)).not.toHaveProperty("omitted_for_size");
+});
+
+describe("a client that reads only the text", () => {
+  const textOnly = async (name: ToolName, args: object) => ((await tool(name, args)).content[0] as { text: string }).text;
+
+  it("gets every token value of a large result, with its path and labels", async () => {
+    const result = await tool("get_tokens", { id: "toss", groups: ["colors", "typography"] });
+    const text = (result.content[0] as { text: string }).text;
+    const data = outputs.get_tokens.parse(result.structuredContent);
+    expect(text).toContain("Shortened text");
+    expect(text).toContain("structuredContent");
+    for (const value of Object.values(data.groups).flat()) expect(text).toContain(`${value.path}: ${value.value}`);
+    expect(text).toContain("substitute — not the brand face");
+    expect(text).toContain("orange800: #ed6700");
+  });
+
+  it("gets the section list for a whole DESIGN.md, and a section it asks for in full", async () => {
+    const whole = await textOnly("get_design_md", { id: "toss" });
+    expect(whole).toContain("https://oh-my-design.kr/toss/design.md");
+    expect(whole).toMatch(/Components: \d+ characters/);
+    expect(whole.length).toBeLessThan(3000);
+    const long = outputs.get_design_md.parse((await tool("get_design_md", { id: "krds", sections: ["Colors", "Typography", "Components"] })).structuredContent);
+    expect(Buffer.byteLength(long.markdown)).toBeGreaterThan(TEXT_JSON_LIMIT);
+    expect(await textOnly("get_design_md", { id: "krds", sections: ["Colors", "Typography", "Components"] })).toContain(long.markdown);
+  });
+
+  it("gets aligned values and named gaps from a comparison", async () => {
+    expect(await textOnly("get_tokens", { id: "toss" })).toContain("Not in this answer because of its size: typography.");
+    const text = await textOnly("compare_references", { ids: ["toss", "sixt"], aspects: ["colors"] });
+    expect(text).toMatch(/colors\.primary: toss=#3182f6 \| absent in sixt/);
+    expect(text).toMatch(/colors\.brand-orange: sixt=#ff5000 \| absent in toss/);
+  });
+
+  it("is told when values are unverified", async () => {
+    const id = REFERENCE_QUALITY.filter((entry) => entry.status !== "verified_v2").map((entry) => entry.id)
+      .find((candidate) => Buffer.byteLength(JSON.stringify(getComponentStates({ id: candidate }))) > TEXT_JSON_LIMIT)!;
+    const text = await textOnly("get_component_states", { id });
+    expect(text).toContain("trust: unverified");
+    expect(text).toContain("(unsourced)");
+  });
 });
 
 it("returns an actionable tool error instead of truncating a real oversized comparison", async () => {
@@ -264,8 +417,9 @@ it("never writes catalog files, invokes a provider, or records input text/person
   expect(mocks.counters.filter(([method, key]) => method === "hincrby" && String(key).includes(":tools:"))).toHaveLength(6);
 });
 
-it("rejects the 61st request, never stores the IP and fails open when Redis fails", async () => {
-  for (let i = 0; i < 60; i++) expect((await mcpRateLimit("203.0.113.7")).ok).toBe(true);
+it("rejects the first request past the limit, never stores the IP and fails open when Redis fails", async () => {
+  expect(MAX_REQUESTS).toBe(600);
+  for (let i = 0; i < MAX_REQUESTS; i++) expect((await mcpRateLimit("203.0.113.7")).ok).toBe(true);
   const response = await rpc("tools/list", undefined, { "x-forwarded-for": "203.0.113.7, 10.0.0.1" });
   expect(response.response.status).toBe(429);
   expect(response.response.headers.get("retry-after")).toBe("60");
@@ -274,16 +428,83 @@ it("rejects the 61st request, never stores the IP and fails open when Redis fail
   expect((await rpc("tools/list")).response.status).toBe(200);
 });
 
-it.each(["https://evil.test", "null", "https://claude.ai.evil.test", "https://claude.ai/path"])("rejects a foreign or malformed origin: %s", async (origin) => {
+describe("a batch", () => {
+  const post = (messages: object[]) => POST(new Request("http://localhost:3517/api/mcp", {
+    method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "x-forwarded-for": "203.0.113.8" },
+    body: JSON.stringify(messages.map((message, id) => ({ jsonrpc: "2.0", id, ...message }))),
+  }));
+  const call = (name: string, args: object) => ({ method: "tools/call", params: { name, arguments: args } });
+  const spent = () => [...mocks.windows.values()];
+
+  it("spends one call of the limit for each message in it", async () => {
+    const response = await post(Array.from({ length: 20 }, () => call("get_design_brief", { id: "toss" })));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toHaveLength(20);
+    expect(spent()).toEqual([20]);
+    expect((await mcpRateLimit("203.0.113.8", MAX_REQUESTS - 20)).ok).toBe(true);
+    const over = await post([call("get_design_brief", { id: "toss" })]);
+    expect(over.status).toBe(429);
+    expect(over.headers.get("retry-after")).toBe("60");
+  });
+
+  it("over the limit runs nothing", async () => {
+    await mcpRateLimit("203.0.113.8", MAX_REQUESTS - 60);
+    expect((await post(Array.from({ length: 61 }, () => call("get_design_brief", { id: "toss" })))).status).toBe(429);
+    expect(mocks.scheduled).toHaveLength(0);
+  });
+
+  it("may ask for one picture, and with two reads none", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(Buffer.alloc(1000, 7))));
+    const picture = call("get_screen_context", { id: FIRST!.id, key: FIRST!.key, image: "mobile" });
+    const two = await post([picture, call("get_design_brief", { id: "toss" }), picture]);
+    expect(two.status).toBe(400);
+    expect((await two.json()).error.message).toContain("one picture");
+    expect(fetch).not.toHaveBeenCalled();
+    expect((await post([picture, call("get_screen_context", { id: FIRST!.id, key: FIRST!.key })])).status).toBe(200);
+  });
+
+  it("has a smaller limit for pictures, which leaves every other call open", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(Buffer.alloc(1000, 7))));
+    const picture = call("get_screen_context", { id: FIRST!.id, key: FIRST!.key, image: "mobile" });
+    expect(MAX_PICTURES).toBe(60);
+    for (let i = 0; i < MAX_PICTURES; i++) expect((await post([picture])).status).toBe(200);
+    vi.mocked(fetch).mockClear();
+    const over = await post([picture]);
+    expect(over.status).toBe(429);
+    expect(over.headers.get("retry-after")).toBe("60");
+    expect((await over.json()).error.message).toContain("pictures");
+    expect(fetch).not.toHaveBeenCalled();
+    expect((await post([call("get_design_brief", { id: "toss" })])).status).toBe(200);
+  });
+});
+
+it("counts each address on its own, and lets fifty people behind one of them each do a ten-request task", async () => {
+  for (let i = 0; i < 50 * 10; i++) expect((await mcpRateLimit("203.0.113.8")).ok).toBe(true);
+  for (let i = 0; i < 101; i++) await mcpRateLimit("203.0.113.8");
+  expect((await mcpRateLimit("203.0.113.8")).ok).toBe(false);
+  expect((await mcpRateLimit("203.0.113.9")).ok).toBe(true);
+});
+
+it.each(["https://evil.test", "null", "https://claude.ai.evil.test", "https://claude.ai/path", "https://muse.ai.evil.test", "http://chatgpt.com", "https://google.com"])("rejects a foreign or malformed origin: %s", async (origin) => {
   expect((await rpc("tools/list", undefined, { origin })).response.status).toBe(403);
   expect(mocks.counters).toHaveLength(0);
 });
 
-it("permits the v1 origins, answers preflight and keeps the Phase 0 non-MCP GET demand signal", async () => {
-  for (const origin of ["https://oh-my-design.kr", "https://claude.ai", "https://claude.com"]) expect((await rpc("tools/list", undefined, { origin })).response.status).toBe(200);
+it("permits the listed web apps, answers preflight and keeps the Phase 0 non-MCP GET demand signal", async () => {
+  expect([...ALLOWED_ORIGINS]).toEqual(["https://oh-my-design.kr", "https://claude.ai", "https://claude.com", "https://chatgpt.com", "https://muse.ai", "https://grok.com", "https://gemini.google.com"]);
+  for (const origin of ALLOWED_ORIGINS) {
+    const { response } = await rpc("tools/list", undefined, { origin });
+    expect(response.status).toBe(200);
+    expect(response.headers.get("access-control-allow-origin")).toBe(origin);
+  }
   const preflight = await OPTIONS(new Request("https://oh-my-design.kr/api/mcp", { method: "OPTIONS", headers: { origin: "https://claude.ai" } }));
   expect(preflight.status).toBe(204);
   expect(preflight.headers.get("access-control-allow-origin")).toBe("https://claude.ai");
+  // Browser clients of the 2026-07-28 revision ask to send these two as well.
+  const newer = await OPTIONS(new Request("https://oh-my-design.kr/api/mcp", { method: "OPTIONS", headers: { origin: "https://chatgpt.com", "access-control-request-headers": "content-type, mcp-method, mcp-name" } }));
+  expect(newer.status).toBe(204);
+  expect(newer.headers.get("access-control-allow-origin")).toBe("https://chatgpt.com");
+  expect(newer.headers.get("access-control-allow-headers")).toContain("mcp-method, mcp-name");
   expect((await GET(new Request("https://oh-my-design.kr/api/mcp"))).status).toBe(405);
   expect((await GET(new Request("https://oh-my-design.kr/api/mcp", { headers: { accept: "text/event-stream" } }))).status).toBe(405);
   expect((await DELETE(new Request("https://oh-my-design.kr/api/mcp", { method: "DELETE" }))).status).toBe(405);
@@ -332,6 +553,60 @@ describe("screen tools", () => {
       expect(data.screens).toMatchObject({ published: true, use: SCREEN_USE });
       expect(JSON.stringify(data)).not.toContain(new URL(COMMITTED_MANIFEST!.base).host);
     }
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  const picture = async (bytes: number | "down", device = "mobile") => {
+    const asked: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      asked.push(url);
+      if (bytes === "down") throw new Error("unreachable");
+      return new Response(Buffer.alloc(url.includes(".thumb.") ? 1000 : bytes, 7));
+    }));
+    const target = servicesOf(COMMITTED_MANIFEST).flatMap((s) => s.cards.map((card) => ({ id: s.summary.id, key: card.key, widths: card.stills.map((still) => still.width) }))).find((c) => c.widths.some((w) => w < 800) && c.widths.some((w) => w >= 800))!;
+    const result = await tool("get_screen_context", { id: target.id, key: target.key, image: device });
+    return { asked, result, data: outputs.get_screen_context.parse(result.structuredContent), image: result.content.find((block) => block.type === "image") as { data: string; mimeType: string } | undefined };
+  };
+
+  it.skipIf(!FIRST)("return the picture itself on request, beside the values, inside the 256 KB answer", async () => {
+    const { asked, result, data, image } = await picture(100_000);
+    expect(asked).toHaveLength(1);
+    expect(image).toMatchObject({ mimeType: "image/jpeg", data: Buffer.alloc(100_000, 7).toString("base64") });
+    expect(data.image).toMatchObject({ returned: true, device: "mobile", rendition: "still" });
+    expect(data.seen_on_this_screen).toBeDefined();
+    expect(result.content[0].type).toBe("text");
+    // The store is read, never named.
+    expect(JSON.stringify(result.structuredContent)).not.toContain(new URL(COMMITTED_MANIFEST!.base).host);
+    expect((result.content[0] as { text: string }).text).not.toContain(new URL(COMMITTED_MANIFEST!.base).host);
+  });
+
+  it.skipIf(!FIRST)("send the small rendition when the picture is too large, and say so when none can be read", async () => {
+    const large = await picture(400_000, "desktop");
+    expect(large.data.image).toMatchObject({ returned: true, device: "desktop", rendition: "small" });
+    expect(Buffer.from(large.image!.data, "base64")).toHaveLength(1000);
+    const down = await picture("down");
+    expect(down.image).toBeUndefined();
+    expect(down.data.image).toMatchObject({ returned: false, reason: expect.stringContaining("address") });
+    expect(down.data.absent).toContain("image");
+    expect(down.data.screen?.images.mobile?.still).toMatch(/^https:\/\/oh-my-design\.kr\/screens-img\//);
+  });
+
+  it.skipIf(!FIRST)("keep the largest picture and the longest list of values together inside the answer", async () => {
+    // Every published screen of the service whose values take the most room, with a picture at the cap.
+    const size = (id: string, key: string) => JSON.stringify(getScreenContext({ id, key })).length;
+    const heaviest = servicesOf(COMMITTED_MANIFEST).flatMap((s) => s.cards.filter((card) => card.stills.length).slice(0, 1).map((card) => ({ id: s.summary.id, key: card.key, width: card.stills[0].width, size: size(s.summary.id, card.key) }))).sort((a, b) => b.size - a.size)[0];
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(Buffer.alloc(MAX_IMAGE_CHARS * 3 / 4, 7))));
+    const result = await tool("get_screen_context", { id: heaviest.id, key: heaviest.key, image: heaviest.width < 800 ? "mobile" : "desktop" });
+    expect(result.isError).not.toBe(true);
+    expect((result.content.find((block) => block.type === "image") as { data: string }).data).toHaveLength(MAX_IMAGE_CHARS);
+    const without = JSON.stringify((await tool("get_screen_context", { id: heaviest.id, key: heaviest.key })).structuredContent).length;
+    // The picture took room from the values, which say so, instead of the whole answer being refused.
+    expect(JSON.stringify(result.structuredContent).length).toBeLessThan(without);
+  });
+
+  it.skipIf(!FIRST)("fetch nothing for an unknown screen or when no picture is asked for", async () => {
+    expect((await tool("get_screen_context", { id: FIRST!.id, key: "zz-none", image: "mobile" })).structuredContent).toMatchObject({ error: { code: "unknown_screen" } });
+    expect((await tool("get_screen_context", { id: FIRST!.id, key: FIRST!.key })).content.map((block) => block.type)).toEqual(["text"]);
     expect(fetch).not.toHaveBeenCalled();
   });
 

@@ -478,8 +478,14 @@ describe("our own image path: the route that answers it, and robots.txt", () => 
   it("next.config holds no rule for the path: no rewrite to the store and no header rule", async () => {
     vi.resetModules();
     const config = (await import("../next.config")).default;
-    expect((await config.rewrites!()) as { source: string }[]).toEqual([{ source: "/:id/design.md", destination: "/r/:id" }]);
-    expect(config.headers).toBeUndefined();
+    // The whole list, so a new rule has to be looked at here: the raw file and the two briefs, all to paths of this app.
+    expect((await config.rewrites!()) as { source: string }[]).toEqual([
+      { source: "/:id/design.md", destination: "/r/:id" },
+      { source: "/:id/brief.md", has: [{ type: "query", key: "lang", value: "ko" }], destination: "/b/ko/:id" },
+      { source: "/:id/brief.md", destination: "/b/en/:id" },
+    ]);
+    // The one header rule is the agent skill's.
+    expect((await config.headers!()).map((rule) => rule.source)).toEqual(["/skills/:name/SKILL.md"]);
   });
 
   it("robots.txt disallows /screens-img/ for every agent only once published", async () => {

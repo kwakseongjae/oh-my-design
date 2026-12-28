@@ -5,6 +5,8 @@ import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { hasKoDetail } from "@/lib/i18n/ko-detail";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { descriptorIndex, hasHangul, searchFields, sectionsOf } from "./search-data.mjs";
+import { buildBrief, type Brief, type BriefLang, type BriefPurpose } from "@/lib/brief/brief";
+import { isMeasuredSubstitute, SUBSTITUTE_LABEL } from "./substitutes";
 import descriptorData from "@/data/search-descriptors.generated.json";
 import {
   ASPECTS, STATES, TOKEN_GROUPS, CatalogError, envelope,
@@ -140,13 +142,12 @@ function fontData(reference: Reference, absent: string[]): Fonts {
     for (const [script, named] of Object.entries(map(declaredSubstitutes))) {
       const supplied = map(map(measurements[brand])[script]);
       const metrics = map(supplied.metrics);
-      const delta = map(metrics.delta);
-      if (supplied.family !== map(named).family || typeof metrics.xHeightRatio !== "number" || typeof metrics.avgAdvance !== "number" || !metrics.weightRange || !metrics.classification || !(delta.page || delta.record)) {
+      if (!isMeasuredSubstitute(named, supplied)) {
         absent.push(`fonts.faces.${brand}.substitutes.${script}`);
         continue;
       }
       substitutes.push({ ...(clean(supplied, "fonts.substitutes", absent) as Data),
-        brand_family: brand, script, family: String(supplied.family), label: "substitute — not the brand face", metrics: clean(metrics, "fonts.substitutes.metrics", absent) as Data });
+        brand_family: brand, script, family: String(supplied.family), label: SUBSTITUTE_LABEL, metrics: clean(metrics, "fonts.substitutes.metrics", absent) as Data });
     }
   }
   if (Object.keys(faces).length) fonts.faces = faces;
@@ -289,16 +290,44 @@ export function getDesignMd({ id, sections }: ToolInput<"get_design_md">) {
   return envelope({ reference: reference.summary, markdown: sections ? reference.sections.filter((section) => sections.includes(section.title as typeof sections[number])).map((section) => section.markdown).join("") : reference.markdown }, absent);
 }
 
-export function getTokens({ id, groups = [...TOKEN_GROUPS] }: ToolInput<"get_tokens">) {
+/** A get_tokens call that names no group stays under this much JSON by leaving its largest groups out, by name. */
+const DEFAULT_TOKENS_BYTES = 48 * 1024;
+const LARGEST_GROUPS = ["typography", "colors"] as const;
+
+export function getTokens(args: ToolInput<"get_tokens">) {
+  if (args.groups) return tokensOf(args.id, args.groups);
+  const omitted: (typeof TOKEN_GROUPS[number])[] = [];
+  let data = tokensOf(args.id, TOKEN_GROUPS);
+  for (const group of LARGEST_GROUPS) {
+    if (Buffer.byteLength(JSON.stringify(data), "utf8") <= DEFAULT_TOKENS_BYTES) break;
+    if (!data.groups[group]) continue;
+    omitted.push(group);
+    data = tokensOf(args.id, TOKEN_GROUPS.filter((name) => !omitted.includes(name)), omitted);
+  }
+  return data;
+}
+
+/** `omitted` names groups the file has and this answer left out; `absent` stays what the file does not have. */
+function tokensOf(id: string, groups: readonly (typeof TOKEN_GROUPS[number])[], omitted: readonly (typeof TOKEN_GROUPS[number])[] = []) {
   const reference = load(id);
   const absent = [...reference.summary.absent];
   const result: Record<string, SourcedValue[]> = {};
-  for (const group of unique(groups) as typeof groups) {
+  for (const group of new Set(groups)) {
     const values = tokenGroup(reference, group, absent);
     if (values.length) result[group] = values;
   }
   const fonts = groups.includes("typography") ? fontData(reference, absent) : undefined;
-  return envelope({ reference: reference.summary, groups: result, ...(fonts && Object.keys(fonts).length ? { fonts } : {}) }, absent);
+  return envelope({ reference: reference.summary, groups: result, ...(fonts && Object.keys(fonts).length ? { fonts } : {}), ...(omitted.length ? { omitted_for_size: [...omitted] } : {}) }, absent);
+}
+
+/** The reference in at most 1,000 characters (lib/brief/brief.ts), for the get_design_brief tool and /<id>/brief.md. */
+export function briefOf(id: string, options: { lang?: BriefLang; for?: BriefPurpose } = {}): Brief & { summary: Summary } {
+  const { summary, frontmatter, sections, sidecar } = load(id);
+  const brief = buildBrief({
+    id, name: summary.name, nameKo: summary.display_name_ko, status: summary.status, verifiedAt: summary.verified_at, urls: summary.urls,
+    frontmatter, sections, substituteMeasurements: map(sidecar.fonts).substitutes,
+  }, options);
+  return { ...brief, summary };
 }
 
 export function getComponentStates({ id, component }: ToolInput<"get_component_states">) {

@@ -8,6 +8,7 @@ import { readReferenceSource } from "../../../scripts/lib/reference-source.mjs";
 import { compareReferences, getComponentStates, getDesignMd, getTokens, sectionsOf, summaryFor } from "./catalog";
 import { CATALOG, TOKEN_GROUPS } from "./contracts";
 import { MAX_RESPONSE_BYTES, toolResult } from "./response";
+import { TEXT_JSON_LIMIT, textOf } from "./text";
 
 it("uses exactly the build-reference-ast hash, never a hash of reserialized v3 markdown", () => {
   const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -73,6 +74,34 @@ it("compares original values in aligned cells, without scores or fabricated miss
   expect(row.absent).toContain("sixt");
   expect(result.absent).toContain("sixt.colors.primary");
   expect(JSON.stringify(result)).not.toContain('"score"');
+});
+
+describe("the short text of a large answer", () => {
+  const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 0;
+  const LABEL = "substitute — not the brand face";
+
+  it("compares toss and krds with the substitute labels and the unsourced marks its JSON has", () => {
+    const data = compareReferences({ ids: ["toss", "krds"], aspects: ["typography"] });
+    expect(Buffer.byteLength(JSON.stringify(data))).toBeGreaterThan(TEXT_JSON_LIMIT);
+    const text = textOf(data);
+    expect(text).toMatch(/toss=Toss Product Sans[^|\n]* \[IBM Plex Sans, latin: substitute — not the brand face\]/);
+    expect(count(text, new RegExp(LABEL, "g"))).toBe(count(JSON.stringify(data), new RegExp(LABEL, "g")));
+  });
+
+  it("marks as many values unsourced, and labels as many substitutes, as the JSON does, for every neighbouring pair", () => {
+    let unsourced = 0;
+    for (const [i, { id }] of REGISTRY.entries()) for (const data of [
+      compareReferences({ ids: [id, REGISTRY[(i + 1) % REGISTRY.length].id] }), getComponentStates({ id }), getTokens({ id }),
+    ] as Record<string, unknown>[]) {
+      const json = JSON.stringify(data);
+      const text = textOf(data);
+      if (text === json) continue;
+      expect(count(text, / \(unsourced\)/g), id).toBe(count(json, /"status":"unsourced"/g));
+      expect(count(text, new RegExp(LABEL, "g")), id).toBe(count(json, new RegExp(LABEL, "g")));
+      unsourced += count(text, / \(unsourced\)/g);
+    }
+    expect(unsourced).toBeGreaterThan(1000);
+  });
 });
 
 it("reports untrusted preserved shadow values without inferring them from prose", () => {

@@ -3,12 +3,13 @@
  * (real catalog ids, made-up screens), so a publish or a takedown that rewrites the committed manifest never breaks
  * these tests; the committed manifest is held only to invariants (schema, no nulls, no store host, budget).
  */
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { REGISTRY } from "@/data/registry.generated";
 import type { PublicManifest } from "@/lib/screens/manifest";
 import { getTokens } from "./catalog";
 import { CatalogError, FROM_CAPTURE, FROM_DESIGN_MD, SCREEN_USE, SEEN_ON_SCREEN, outputs } from "./contracts";
 import { toolResult } from "./response";
+import { screenImage } from "./screen-image";
 import {
   COMMITTED_MANIFEST, COMMITTED_OUTLINES, getScreenContext, getServiceScreens, listScreenTypes, searchScreens, servicesOf, validOutlines,
 } from "./screens";
@@ -283,5 +284,19 @@ describe("the committed manifest (invariants only)", () => {
       expect((data.seen_on_this_screen?.colors.length ?? 0) + (data.compared_not_seen?.length ?? 0)).toBe(s.model.colors.length);
       for (const c of data.seen_on_this_screen?.colors ?? []) if (c.design_md) expect(String(c.design_md.value).toLowerCase()).toBe(c.value.toLowerCase());
     }
+  });
+});
+
+describe("a screen's picture", () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it("reads only files the manifest lists: a record without a small one never asks the store for it", async () => {
+    const asked: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => { asked.push(url); return new Response(null, { status: 404 }); }));
+    expect(await screenImage({ id: "toss", key: "login", device: "mobile" }, FIXTURE)).toMatchObject({ returned: false });
+    expect(asked).toEqual([`${STORE}/toss/390-login.jpg`]);
+    asked.length = 0;
+    await screenImage({ id: "toss", key: "home", device: "mobile" }, FIXTURE);
+    expect(asked).toEqual([`${STORE}/toss/390-home.jpg`, `${STORE}/toss/390-home.thumb.jpg`]);
   });
 });

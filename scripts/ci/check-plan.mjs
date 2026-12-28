@@ -24,6 +24,8 @@ for (const [pattern] of RULES) if (!used.has(pattern)) problems.push(`rule ${pat
 
 // What code names by path is not called unread. Comments are removed; join('docs', 'x') reads as docs/x.
 const NAMED_NOT_READ = [
+  'web/scripts/build-brief-samples.ts names docs/agent-doors/brief-samples.md', // writes them, by hand, for a person
+  'web/scripts/build-brief-samples.ts names docs/agent-doors/main-buttons.md',
   'src/core/agent-detect.ts names CLAUDE.md', // looks for one in the user's project
   'test/unit/bench/ui-resolve-bench.test.mjs names CLAUDE.md', // writes one in a temporary folder
   'web/src/data/go-links.ts names docs/HANGUL_VIRAL_2026-11-05.md', // where a link was decided

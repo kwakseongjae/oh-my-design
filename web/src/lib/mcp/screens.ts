@@ -350,7 +350,7 @@ function nextFor(id: string, key?: string) {
     design_md: summaryFor(id).urls.raw,
     tools: [
       ...(key ? [] : [{ name: "get_screen_context", arguments: { id, key: "<key>" }, gives: "one screen with the measured values to build something like it" }]),
-      { name: "get_tokens", arguments: { id }, gives: "every token group with evidence" },
+      { name: "get_tokens", arguments: { id }, gives: "token groups with evidence; groups picks some" },
       { name: "get_component_states", arguments: { id }, gives: "components with resting values and measured hover, pressed and focus" },
       { name: "get_design_md", arguments: { id }, gives: "the whole DESIGN.md, or sections" },
     ],

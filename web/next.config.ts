@@ -19,6 +19,19 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   outputFileTracingIncludes: {
     "/api/mcp": ["./references/*/DESIGN.md", "./references/*/reference.json"],
+    // Searches the same files at request time.
+    "/find.md": ["./references/*/DESIGN.md", "./references/*/reference.json"],
+  },
+  // The Agent Skill is a static copy of skills-for-agents/ (the site build cannot
+  // read above web/); src/app/agents.md/doors.test.ts keeps the two equal.
+  async headers() {
+    return [{
+      source: "/skills/:name/SKILL.md",
+      headers: [
+        { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+        { key: "X-Robots-Tag", value: "noindex" },
+      ],
+    }];
   },
   // Two root layouts — app/(en) renders <html lang="en">, app/(ko) renders
   // <html lang="ko"> — so an unmatched URL has no single layout to build a 404
@@ -41,7 +54,12 @@ const nextConfig: NextConfig = {
   // `/design.md` suffix means top-level static routes (/docs, /faq, …) are never
   // shadowed (an unknown id 404s in the handler).
   async rewrites() {
-    return [{ source: "/:id/design.md", destination: "/r/:id" }];
+    return [
+      { source: "/:id/design.md", destination: "/r/:id" },
+      // The brief is built ahead per language; a static handler cannot read ?lang, so the rewrite does.
+      { source: "/:id/brief.md", has: [{ type: "query", key: "lang", value: "ko" }], destination: "/b/ko/:id" },
+      { source: "/:id/brief.md", destination: "/b/en/:id" },
+    ];
   },
   // Permanent redirect from the previous .md shape so already-published links
   // (llms.txt, npm launch copy, agent caches) keep resolving. Redirects run
@@ -100,6 +118,7 @@ const nextConfig: NextConfig = {
           }))
           .concat(
             { source: `/${removed}/design.md`, destination: `/${kept}/design.md`, permanent: true },
+            { source: `/${removed}/brief.md`, destination: `/${kept}/brief.md`, permanent: true },
             { source: `/r/${removed}`, destination: `/r/${kept}`, permanent: true },
           ),
       ),

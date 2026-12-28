@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ManageConsentButton } from "@/components/manage-consent-button";
 
-const UPDATED = "November 2, 2026";
+const UPDATED = "December 28, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy — oh-my-design",
@@ -124,6 +124,10 @@ export default function PrivacyPage() {
             records aggregate call counts per tool and reference, plus a daily count of non-MCP GET requests.
             These counters contain nothing about the person: no search text, IP address, account, or raw User-Agent.
             Rate limiting uses a keyed digest that expires after 60 seconds. Search runs entirely on our server: the query text is not sent to any other service and is not stored.
+          </p>
+          <p>
+            When you search by address instead of the connector (oh-my-design.kr/find.md), the search text is part of the
+            address, so it can appear in the access logs of our host, Vercel. We do not store or count it ourselves.
           </p>
         </Section>
 

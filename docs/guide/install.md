@@ -89,5 +89,7 @@ reinstall, is in the [changelog](../../CHANGELOG.md). Coming from 0.1.x? See
 
 Every archive file is plain Markdown at `https://oh-my-design.kr/<id>/design.md`
 ([Toss](https://oh-my-design.kr/toss/design.md), for example), so any agent
-can fetch one directly. The old catalog MCP transport is retired; its code
-stays in `packages/mcp/` as an archive.
+can fetch one directly. An agent that speaks MCP can search the archive and read
+tokens, component states and screens at `https://oh-my-design.kr/api/mcp`
+(streamable HTTP, read-only, no sign-in). `packages/mcp/` is an archive of the
+old local server; the live one is part of the site.
