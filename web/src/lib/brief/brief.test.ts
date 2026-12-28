@@ -6,7 +6,8 @@ import { hasKoDetail } from "@/lib/i18n/ko-detail";
 import { briefOf } from "@/lib/mcp/catalog";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
-import { BRIEF_LIMIT, BRIEF_PURPOSES, buildBrief, contrast, DO_NOT_INVENT, mainButton, rulesOf, type BriefSource } from "./brief";
+import { mainButtons } from "./main-button";
+import { BRIEF_LIMIT, BRIEF_PURPOSES, buildBrief, DO_NOT_INVENT, FILE_DISAGREES, rulesOf, type BriefSource } from "./brief";
 
 const fileOf = (id: string) => readFileSync(join(process.cwd(), "references", id, "DESIGN.md"), "utf8");
 const frontmatterOf = (id: string) => (parseV3(fileOf(id)) as { frontmatter: Record<string, unknown> }).frontmatter;
@@ -68,44 +69,139 @@ describe("over the whole catalogue", () => {
 });
 
 describe("the main button", () => {
-  it("comes from the measured button, not from colors.primary", () => {
-    expect(value("linear.app", "button_fill")).toBe("#e5e5e6");
-    expect(briefOf("linear.app").text).toContain("Brand colour: #5e6ad2 (primary); not the main button's colour");
-    expect(value("toss", "button_fill")).toBe("#3182f6");
+  /** The files an independent review and a full read of docs/agent-doors/main-buttons.md turned on. "" = no main button. */
+  it.each([
+    ["snapchat", "button-primary #FFFC00 on the marketing site"], // yellow on white is pale, and still the button
+    ["ramp", "button-primary #e5fe54"],
+    ["satispay", ""], // the rules give orange to primary actions; the only filled button is the sign-up in aubergine
+    ["cybozu", ""], // the primary CTA measured is kintone's; the company's own is teal
+    ["wrtn", ""], // the primary action of the recording panel
+    ["zepeto", ""], // Studio's primary button; the web lobby's main action is another colour
+    ["netflix", "button-primary #FFFFFF in the product + button-cta #E50914 on the marketing site"],
+    ["adyen", ""], // a header CTA in green; nothing in the file says primary or main but a variable's name
+    ["drdiary", ""], // "the only filled action captured" is not a claim about the company
+    ["dealicious", "recruit-pill #222222"], // "Primary action: #222222", and one button has it
+    ["omnichat", "button-primary #006aff"],
+    ["megazone", ""], // white on white
+    ["paypay", ""], // named main, but a link to other ways to pay
+    ["ocado", "button-primary #4d216d"], // seen only as the chat launcher, but the file calls it "the purple primary button"
+    ["toss", "tds-button #3182f6"],
+    ["linear.app", "primary-action #e5e5e6"],
+    ["karrot", "box-button #ff6f0f in the product + marketing-primary #ff6600 on the marketing site"],
+    ["gov24", ""], ["samsungfire", ""], // signing in
+    ["plaid", ""], ["maicoin", ""], ["renault", ""], ["mustit", ""], // two colours claim it, and the file does not settle it
+    ["banksalad", ""], ["smarthr", ""], // the rules give another colour to the primary action
+    ["airbnb", ""], ["stripe", ""],
+    // How the rules are read. Each of these comes out wrong when one part of the reading is taken away.
+    ["rakuten", "button-primary #bf0000"], // example prompts name colours for one component only
+    ["github", "button-primary #1f883d"], // "blue for links, not for primary buttons" gives them no colour
+    ["voltagent", "button-primary #101010"], // near-black on near-black, with a mint outline
+    ["bbc", "button-register #000000"], // "only #000000 and #ffffff for primary buttons": white is the page
+    ["ringle", "start-button #3e00d9"], // "the one action" is weaker than "the primary action"
+    ["taiwanmobile", "button-primary #ff6700"], // a "don't" about replacing the colour does not forbid it
+    ["neosapience", "cta-primary #f97316"], // a line with two colours does not say which one its surface is about
+    ["friendliai", "button-primary #2a62db"], // "#a for the primary CTA and #b for links"
+    ["cathay", "button-primary #00512a"], // a paragraph about the record is not a rule
+  ])("%s: %s", (id, expected) => {
+    const lines = briefOf(id).text.split("\n").filter((line) => line.startsWith("- Main button"));
+    expect(lines.map((line) => line.replace(/^- Main button(.*) \(([^)]+)\): fill (#\w{6}).*$/, "$2 $3$1")).join(" + ")).toBe(expected);
+  });
+
+  const pick = (components: Record<string, unknown>, rules = "", canvas = "#ffffff") =>
+    mainButtons({ components }, [{ title: "Do's and Don'ts", markdown: `## Do's and Don'ts\n\n### Do\n${rules}\n` }], canvas).map((b) => b.id + (b.surface ? `@${b.surface}` : "")).join(" ");
+  const red = { backgroundColor: "#cc0000" };
+
+  it("needs the file's words: its description, its name, or a rule that gives the primary action its colour", () => {
+    expect(pick({ "story-tile": button({ use: "A tile on /main, --button-primary-bg" }) })).toBe("");
+    expect(pick({ "header-cta": button({ use: "Contact us" }) })).toBe("");
+    expect(pick({ "header-cta": button({ use: "The primary action of the site" }) })).toBe("header-cta");
+    expect(pick({ "header-cta": button({ states: "the main button at rest" }) })).toBe("header-cta");
+    expect(pick({ "button-primary": button() })).toBe("button-primary");
+    expect(pick({ "header-cta": button() }, "- Use #112233 for the primary action.")).toBe("header-cta");
+    expect(pick({ "header-cta": button(), "buy-cta": button() }, "- Use #112233 for the primary action.")).toBe("");
+  });
+
+  it("leaves out other kinds of button, and signing in, recording and chat unless the file calls them primary", () => {
+    expect(pick({ "button-secondary": button({ use: "Primary CTA" }) })).toBe("");
+    expect(pick({ "primary-login": button() })).toBe("");
+    expect(pick({ "primary-login": button({ use: "The primary action" }) })).toBe("primary-login");
+    expect(pick({ "button-primary": button({ use: "ログイン in the header" }) })).toBe("");
+    expect(pick({ "button-primary": button({ use: "ログイン in the header" }) }, "- Use #112233 for the primary action.")).toBe("button-primary");
+    expect(pick({ "careers-primary": button({ use: "Open roles" }) })).toBe("");
+    expect(pick({ "round-action": button({ use: "Primary action in the recording panel" }) })).toBe("");
+    expect(pick({ "round-action": button({ use: "Contact, beside the primary action" }) })).toBe("");
+    expect(pick({ "main-cta": button({ use: "Link: other ways to pay" }) })).toBe("");
+    expect(pick({ "main-cta": button({ use: "Link: start your free trial" }) })).toBe("main-cta");
+    expect(pick({ "sheet-cta": button({ use: "Install, in the app sheet" }) }, "- Use #112233 for the primary action.")).toBe("");
+    expect(pick({ "cta-primary": button({ use: "Gradient CTA" }) })).toBe("");
+  });
+
+  it("follows the rules over the name", () => {
+    expect(pick({ "button-primary": button() }, "- Use #cc0000 for the primary action.")).toBe("");
+    expect(pick({ "button-primary": button(), "buy-cta": button(red) }, "- Use #cc0000 for the primary action.")).toBe("");
+    expect(pick({ "header-primary": button(), "buy-cta": button(red) }, "- Use #cc0000 for the primary action.")).toBe("buy-cta");
+    expect(pick({ "button-primary": button() }, "- Never use #112233 on the primary action.")).toBe("");
+    expect(pick({ "button-primary": button() }, "- Keep corners square.\n\n### Don't\n- Use #cc0000 for the primary action.")).toBe("button-primary");
+    expect(pick({ "button-primary": button() }, "- Keep #112233 for the primary action.\n- Darken the primary action to #cc0000 on hover.")).toBe("button-primary");
+    expect(pick({ "button-primary": button() }, "- Primary action: #112233 with #ffffff text.")).toBe("button-primary");
+  });
+
+  it("leaves out only the page's own colour, not a pale one", () => {
+    expect(pick({ "button-primary": button({ backgroundColor: "#ffffff" }) })).toBe("");
+    expect(pick({ "button-primary": button({ backgroundColor: "#fafafa" }) })).toBe("");
+    expect(pick({ "button-primary": button({ backgroundColor: "#fffc00" }) })).toBe("button-primary");
+    expect(pick({ "button-primary": button({ backgroundColor: "#ffffff" }) }, "", "#111111")).toBe("button-primary");
+    expect(pick({ "button-primary": button({ backgroundColor: "transparent" }) })).toBe("");
+  });
+
+  it("gives two surfaces both, by name, and otherwise only a plainly named one", () => {
+    expect(pick({ "marketing-primary": button(), "app-primary": button(red) })).toBe("app-primary@app marketing-primary@marketing");
+    expect(pick({ "hero-primary": button(), "footer-band-primary-cta": button(red), "header-primary": button(red) })).toBe("");
+    expect(pick({ "hero-primary": button(), "button-primary": button(red) })).toBe("button-primary");
+    expect(pick({ "hero-cta": button({ use: "Highest-emphasis CTA" }), "button-primary": button(red) })).toBe("");
+  });
+
+  it("gives two buttons together or not at all", () => {
+    const components = { "marketing-primary": button(), "app-primary": button(red) };
+    expect(buildBrief(source({ components })).text.match(/^- Main button/gm)).toHaveLength(2);
+    const crowded = buildBrief(source({ components, colors: { canvas: "#ffffff", ink: "#111111", primary: "#123456" } }, { urls: { page: `https://oh-my-design.kr/${"a".repeat(520)}`, raw: "https://oh-my-design.kr/example/design.md" } }));
+    expect(crowded.text).not.toContain("Main button");
+    expect(crowded.text.length).toBeLessThanOrEqual(BRIEF_LIMIT);
+    expect(crowded.values.some((v) => v.role === "button_fill")).toBe(false);
+  });
+
+  it("stays silent where the file disagrees with itself in its text, for as long as the file says so", () => {
+    for (const [id, quote] of Object.entries(FILE_DISAGREES)) {
+      expect(fileOf(id).replace(/\s+/g, " "), id).toContain(quote);
+      expect(briefOf(id).notInBrief, id).toContain("main_button");
+    }
+  });
+
+  it("never says that no button was measured: it only points at the ones in the file", () => {
+    for (const { id } of REGISTRY) for (const lang of ["en", "ko"] as const) expect(briefOf(id, { lang }).text, id).not.toMatch(/no main button|was measured|잰 것이 없/);
+    expect(briefOf("airbnb").notInBrief).toContain("main_button");
+    expect(briefOf("satispay").text).toContain("- Buttons: see components in the full file");
+    expect(briefOf("satispay", { lang: "ko" }).text).toContain("- 버튼: 전문의 components에 있음");
+    expect(buildBrief(source({ components: { card: { type: "card", backgroundColor: "#112233" } } })).text).not.toContain("Buttons");
+  });
+
+  it("takes every value of a button from that one component, and says when the brand colour is not its colour", () => {
     expect(value("toss", "button_height")).toBe("56px");
-  });
-
-  it("is left out when none was measured, and the brand colour says so", () => {
-    expect(briefOf("airbnb").absent).toContain("main_button");
-    expect(briefOf("airbnb").text).toContain("Brand colour: #ff385c (primary); no main button was measured");
-    expect(briefOf("stripe").absent).toContain("main_button"); // docs search prompt and a secondary action only
-  });
-
-  it("never mixes two components: Karrot's measured button keeps its own colour", () => {
-    expect(briefOf("karrot").values.filter((v) => v.role.startsWith("button_")).every((v) => v.path.startsWith("components.marketing-primary."))).toBe(true);
-    expect(value("karrot", "button_fill")).toBe("#ff6600");
-    // The product button's colour is known and its size is not, so it is named beside the brand colour instead.
-    expect(briefOf("karrot").text).toContain("Brand colour: #ff6f0f (primary); the fill of box-button");
-  });
-
-  it("skips secondary, unnamed, same-as-the-page and transparent buttons", () => {
-    const pick = (components: Record<string, unknown>, colors = {}) => mainButton({ colors, components }, "#ffffff")?.id ?? null;
-    expect(pick({ "button-secondary": button({ use: "Primary CTA" }) })).toBeNull();
-    expect(pick({ "story-tile": button({ use: "A tile on /main" }) }, { primary: "#112233" })).toBeNull();
-    expect(pick({ "button-primary": button({ backgroundColor: "#ffffff" }) })).toBeNull();
-    expect(pick({ "button-primary": button({ backgroundColor: "transparent" }) })).toBeNull();
-    expect(pick({ "marketing-primary": button(), "app-primary": button() })).toBe("app-primary");
-    expect(pick({ "app-primary": button({ height: undefined, rounded: undefined }), "marketing-primary": button() })).toBe("marketing-primary");
+    expect(briefOf("linear.app").text).toContain("Brand colour: #5e6ad2 (primary); not the main button's colour");
+    for (const { id } of REGISTRY) {
+      const brief = briefOf(id);
+      const buttons = new Set(brief.values.filter((v) => v.role.startsWith("button_")).map((v) => v.path.slice("components.".length, v.path.lastIndexOf("."))));
+      expect(buttons.size, id).toBe(brief.text.match(/^- Main button/gm)?.length ?? 0);
+    }
   });
 });
 
 describe("colours, faces and rules", () => {
   it("does not call a colour the text when it cannot be read on the canvas", () => {
     expect(value("sixt", "text")).toBe("#1a1a1a"); // foreground is #ffffff there, for dark photos
-    const { values, absent } = buildBrief(source({ colors: { canvas: "#ffffff", foreground: "#fefefe" } }));
+    const { values, notInBrief } = buildBrief(source({ colors: { canvas: "#ffffff", foreground: "#fefefe" } }));
     expect(values.map((v) => v.role)).toEqual(["canvas"]);
-    expect(absent).toContain("text");
-    expect(contrast("#000", "#ffffff")).toBeCloseTo(21, 0);
+    expect(notInBrief).toContain("text");
   });
 
   it("names a substitute only when it was measured, and only with its label", () => {
@@ -127,6 +223,12 @@ describe("colours, faces and rules", () => {
     expect(rules).toEqual([
       { kind: "do", text: "Use #112233 for the one action." }, { kind: "do", text: "Keep corners at 8px, cards included." }, { kind: "dont", text: "Add a second accent." },
     ]);
+  });
+
+  it("drops lines about citing the record and lines that send the reader to a section of the file", () => {
+    const markdown = "## Do's and Don'ts\n\n### Do\n- Cite the rebrand of 2020.\n- Follow the rebrand case study.\n- Set titles in the display face (§3).\n- Read the renderer's button type.\n- Keep corners at 8px.\n";
+    expect(rulesOf(source({}, { sections: [{ title: "Do's and Don'ts", markdown }] })).map((r) => r.text)).toEqual(["Keep corners at 8px."]);
+    for (const { id } of REGISTRY) expect(briefOf(id).text, id).not.toMatch(/^- (?:Do|Don't): .*(?:§|\bcite\b)/im);
   });
 
   it("drops a line under Don't that already forbids, so the label never turns a rule round", () => {

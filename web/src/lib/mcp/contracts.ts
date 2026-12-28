@@ -121,6 +121,7 @@ const referenceOutputs = {
   get_design_brief: z.object({
     ...common, reference: summarySchema, lang: z.enum(["en", "ko"]), for: z.enum(BRIEF_PURPOSES).optional(),
     brief: z.string(), values: z.array(z.object({ role: z.string(), path: z.string(), value: z.string() })),
+    not_in_brief: z.array(z.string()),
   }),
   get_reference: z.object({
     ...common, reference: summarySchema,

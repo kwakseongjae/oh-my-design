@@ -32,11 +32,11 @@ export function createMcpServer(): McpServer {
     ...definition("search_references"),
   }, (args) => call("search_references", () => searchReferences(args)));
   server.registerTool("get_design_brief", {
-    description: "Start here once you have an id: the reference in at most 1,000 characters, ready to work from. Canvas, text and main-button colours, button size, face, body size and up to three rules, each copied from the file with its name there. A value the file does not have is left out and named in absent.",
+    description: "Start here once you have an id: the reference in at most 1,000 characters, ready to work from. Canvas, text and main-button colours, button size, face, body size and up to three rules, each copied from the file with its name there. What the brief leaves out is named in not_in_brief: the full file may still have it under another name.",
     ...definition("get_design_brief"),
   }, ({ id, ...options }) => call("get_design_brief", () => {
-    const { text, values, absent, summary } = briefOf(id, options);
-    return envelope({ reference: summary, lang: options.lang ?? "en", ...(options.for ? { for: options.for } : {}), brief: text, values }, absent);
+    const { text, values, notInBrief, summary } = briefOf(id, options);
+    return envelope({ reference: summary, lang: options.lang ?? "en", ...(options.for ? { for: options.for } : {}), brief: text, values, not_in_brief: notInBrief });
   }, [id], (data) => ({ text: String(data.brief) })));
   server.registerTool("get_reference", {
     description: "Get an exact reference's identity, verification status, v3 table of contents, token counts and evidence sources.",

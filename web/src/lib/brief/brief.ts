@@ -9,7 +9,9 @@
  * making something) are below, in the open. They prefer leaving a line out to guessing. Coverage and samples:
  * docs/agent-doors/ (web/scripts/build-brief-samples.ts).
  */
+import { contrastRatio } from "../contrast.ts";
 import { isMeasuredSubstitute } from "../mcp/substitutes.ts";
+import { mainButtons, type MainButton, type Surface } from "./main-button.ts";
 
 export const BRIEF_LIMIT = 1000;
 export const BRIEF_PURPOSES = ["web", "slides", "poster", "print", "message"] as const;
@@ -35,7 +37,8 @@ export interface BriefSource {
   substituteMeasurements?: unknown;
 }
 export interface BriefValue { role: string; path: string; value: string }
-export interface Brief { text: string; values: BriefValue[]; absent: string[] }
+/** `notInBrief`: what this brief does not say. The full file may still have it, under a name the rules here do not map. */
+export interface Brief { text: string; values: BriefValue[]; notInBrief: string[] }
 
 const isMap = (value: unknown): value is Data => !!value && typeof value === "object" && !Array.isArray(value);
 const map = (value: unknown): Data => (isMap(value) ? value : {});
@@ -45,20 +48,7 @@ const map = (value: unknown): Data => (isMap(value) ? value : {});
 /** Names that mean "the page's ground" and "the page's text" in this catalogue, best first. Anything else is not mapped. */
 const CANVAS_NAMES = ["canvas", "background", "body-background"];
 const TEXT_NAMES = ["foreground", "ink", "text", "text-primary", "foreground-on-light", "body"];
-const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
-
-function luminance(hex: string): number {
-  const full = hex.length === 4 ? hex.slice(1).replace(/./g, "$&$&") : hex.slice(1);
-  const [r, g, b] = [0, 2, 4].map((at) => {
-    const c = parseInt(full.slice(at, at + 2), 16) / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-export function contrast(a: string, b: string): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
+const HEX = /^#[0-9a-f]{6}$/i;
 
 interface Named { name: string; value: string }
 function pick(colors: Data, names: readonly string[], accept: (value: string) => boolean): Named | null {
@@ -69,14 +59,8 @@ function pick(colors: Data, names: readonly string[], accept: (value: string) =>
   return null;
 }
 
-// ---- the main button -----------------------------------------------------------------------------------------------
+// ---- the main button: lib/brief/main-button.ts decides which; here its values are read, all from that one component ----
 
-/** A button whose name says it is something else than the main action. */
-const NOT_MAIN = /secondary|tertiary|outline|ghost|text|link|nav|tab|menu|icon|close|toggle|chip|trigger|arrow|carousel|slider|language|locale|search|gnb|filter|sort|footer|cookie|consent|skip|disabled|danger|destructive|delete|cancel|inverse|neutral|soft|tint|weak|social|kakao-|naver-|google-|apple-|news|topics|career|recruit|blog|error|mission|about/;
-const NOT_MAIN_USE = /\b(?:secondary|tertiary|cookie|consent|disabled|destructive|dismiss|cancel)\b/i;
-const MARKETING = /marketing|corporate|campaign|docs?\b|event|download/;
-/** "Primary action", "main button": the words together, not a path (/main) or "main-page link". */
-const SAYS_MAIN = /(?<![\w/-])(?:primary|main)(?![\w/-])[^.;]{0,30}\b(?:action|cta|button|call)|high(?:est)?-(?:priority|emphasis)|\bCTA\b/i;
 const px = (value: unknown): string | null => {
   if (typeof value === "number") return String(value);
   const text = String(value ?? "").trim();
@@ -84,41 +68,15 @@ const px = (value: unknown): string | null => {
   return single ? single[1] : null;
 };
 
-interface MainButton { id: string; fill: string; label: string | null; height: string | null; radius: string | null; size: string | null; weight: string | null }
-
-/** The measured main button, or null when no component clearly is one. */
-export function mainButton(frontmatter: Data, canvas: string | null): MainButton | null {
-  const primary = String(map(frontmatter.colors).primary ?? "").toLowerCase();
-  const ranked = Object.entries(map(frontmatter.components)).flatMap(([id, raw], order) => {
-    const c = map(raw);
-    const fill = String(c.backgroundColor ?? "");
-    if (c.type !== "button" || !HEX.test(fill) || NOT_MAIN.test(id)) return [];
-    const use = String(c.use ?? "");
-    const named = /(?:^|-)(?:primary|main)(?:-|$)/.test(id);
-    if (!named && NOT_MAIN_USE.test(use)) return [];
-    // A fill that cannot be told from the page is a button for another ground (a dark hero, a photo).
-    if (contrast(fill, canvas ?? "#ffffff") < 1.15) return [];
-    const isPrimary = fill.toLowerCase() === primary;
-    let score = 0;
-    if (named) score += 4;
-    if (/(?:^|-)(?:cta|submit|buy|signup|sign-up|start)(?:-|$)/.test(id) || (isPrimary && /(?:^|-)action(?:-|$)/.test(id))) score += 2;
-    if (SAYS_MAIN.test(use)) score += 2;
-    if (MARKETING.test(id)) score -= 2;
-    // Its name or its described use has to say it is the main action; sharing the primary colour only ranks it.
-    if (score < 1) return [];
-    if (isPrimary) score += 3;
-    if (/header|login|signin/.test(id)) score -= 1;
-    const height = px(c.height);
-    const radius = px(c.rounded);
-    const type = String(c.typography ?? "").match(/^(\d+(?:\.\d+)?px)?\s*(?:\d+(?:\.\d+)?)?\s*\/\s*(\d{3})\b/);
-    const label = typeof c.textColor === "string" && HEX.test(c.textColor) && contrast(c.textColor, fill) >= 2 ? c.textColor : null;
-    // A button whose shape was measured beats one known only by its colour.
-    return [{ id, fill, label, height, radius, size: type?.[1] ?? null, weight: type?.[2] ?? null, shape: Number(!!height) + Number(!!radius), score, order }];
-  });
-  ranked.sort((a, b) => b.shape - a.shape || b.score - a.score || a.order - b.order);
-  const best = ranked[0];
-  return best ? { id: best.id, fill: best.fill, label: best.label, height: best.height, radius: best.radius, size: best.size, weight: best.weight } : null;
+interface ButtonValues { label: string | null; height: string | null; radius: string | null; size: string | null; weight: string | null }
+function buttonValues(frontmatter: Data, { id, fill }: MainButton): ButtonValues {
+  const c = map(map(frontmatter.components)[id]);
+  const type = String(c.typography ?? "").match(/^(\d+(?:\.\d+)?px)?\s*(?:\d+(?:\.\d+)?)?\s*\/\s*(\d{3})\b/);
+  const label = typeof c.textColor === "string" && HEX.test(c.textColor) && contrastRatio(c.textColor, fill) >= 2 ? c.textColor : null;
+  return { label, height: px(c.height), radius: px(c.rounded), size: type?.[1] ?? null, weight: type?.[2] ?? null };
 }
+
+const isFilledButton = (raw: unknown) => { const c = map(raw); return c.type === "button" && /^(?:#|rgb|linear|oklch|oklab|lab)/i.test(String(c.backgroundColor ?? "")); };
 
 // ---- type ----------------------------------------------------------------------------------------------------------
 
@@ -150,7 +108,7 @@ function faceFor(source: BriefSource, roles: readonly string[]): Face | null {
 // ---- do and don't --------------------------------------------------------------------------------------------------
 
 /** Words of a note about evidence or about this catalogue, not a rule for someone making something. */
-const ABOUT_THE_RECORD = /evidence|captur|observ|measur|verif|record|claim|promot|surface|token|source|provenance|reference|attribut|infer|resolv|declar|histor|fallback|substitut|canonical|export|document|snapshot|selector|proof|treat|packet|suppl|census|invent|assum|authoriz|licen[cs]|legacy|retired|current|captured|scope|hover|focus|pressed|disabled|generic|universal|separate|distinguish|unless|system font|assert|general|fabricat|remember|relabel|unavailable|unknown|average value|retained|inspectab|reclassif|\bcount\b|guess|component default|authority|live face|\bthis\b/i;
+const ABOUT_THE_RECORD = /evidence|captur|observ|measur|verif|record|claim|promot|surface|token|source|provenance|reference|attribut|infer|resolv|declar|histor|fallback|substitut|canonical|export|document|snapshot|selector|proof|treat|packet|suppl|census|invent|assum|authoriz|licen[cs]|legacy|retired|current|captured|scope|hover|focus|pressed|disabled|generic|universal|separate|distinguish|unless|system font|§|\bcites?\b|case study|renderer|--[a-z]|\w_\w|comparable|did not load|reconstruct|specimen|component (?:facts|contract|specification|system)|\bread (?:visible|oklch)|assert|general|fabricat|remember|relabel|unavailable|unknown|average value|retained|inspectab|reclassif|\bcount\b|guess|component default|authority|live face|\bthis\b/i;
 const RULE_LENGTH = 130;
 
 /** Up to `max` rules a maker can follow, in the file's order: at least one "don't" when there is one. */
@@ -193,7 +151,9 @@ const COPY = {
     verified: (date?: string) => `Values checked${date ? ` ${date}` : ""} by oh-my-design on public screens. Not made or approved by the company.`,
     unverified: "UNVERIFIED: these values have not been re-checked. Not made or approved by the company.",
     canvas: "Canvas", text: "Text", button: "Main button", fill: "fill", label: "label", height: "height", radius: "radius", weight: "weight",
-    brand: "Brand colour", noButton: "no main button was measured", notButton: "not the main button's colour", fills: (id: string) => `the fill of ${id}`,
+    brand: "Brand colour", notButton: "not the main button's colour", fills: (id: string) => `the fill of ${id}`,
+    otherButtons: "Buttons: see components in the full file",
+    surface: { app: "in the product", careers: "on the careers pages", blog: "on the blog", marketing: "on the marketing site", corporate: "on the corporate site", studio: "in the studio", docs: "in the documentation", business: "on the business pages", consumer: "on the consumer site", game: "in the game catalogue" } satisfies Record<Surface, string>,
     face: "Face", heading: "Heading face", system: "the device's system font", public: "free to install", notInstallable: "not installable", substitute: "substitute, not the brand face",
     body: "Body text", do: "Do", dont: "Don't",
     units: {
@@ -210,7 +170,9 @@ const COPY = {
     verified: (date?: string) => `oh-my-design이 공개 화면에서 ${date ? `${date}에 ` : ""}확인한 값이에요. 회사가 만들거나 승인한 자료가 아니에요.`,
     unverified: "미검증: 다시 확인하지 않은 값이에요. 회사가 만들거나 승인한 자료가 아니에요.",
     canvas: "바탕", text: "글자", button: "대표 버튼", fill: "배경", label: "글자", height: "높이", radius: "모서리", weight: "굵기",
-    brand: "브랜드 색", noButton: "대표 버튼은 잰 것이 없음", notButton: "대표 버튼 색이 아님", fills: (id: string) => `${id}의 배경`,
+    brand: "브랜드 색", notButton: "대표 버튼 색이 아님", fills: (id: string) => `${id}의 배경`,
+    otherButtons: "버튼: 전문의 components에 있음",
+    surface: { app: "제품 화면", careers: "채용 화면", blog: "블로그", marketing: "마케팅 화면", corporate: "회사 소개 화면", studio: "스튜디오 화면", docs: "문서 화면", business: "기업용 화면", consumer: "소비자 화면", game: "게임 화면" } satisfies Record<Surface, string>,
     face: "글꼴", heading: "제목 글꼴", system: "기기의 기본 글꼴", public: "무료로 설치 가능", notInstallable: "설치할 수 없음", substitute: "대체 글꼴, 브랜드 글꼴이 아님",
     body: "본문", do: "Do", dont: "Don't",
     units: {
@@ -233,39 +195,87 @@ const ORDER: Record<BriefPurpose, readonly Line[]> = {
   message: ["text", "canvas", "brand", "button", "face", "heading", "body"],
 };
 
-export function buildBrief(source: BriefSource, options: { lang?: BriefLang; for?: BriefPurpose } = {}): Brief {
+interface BriefOptions { lang?: BriefLang; for?: BriefPurpose }
+
+/**
+ * Files that contradict their own main button outside the Do/Don'ts, in words the rule does not read. Found by reading
+ * every row of main-buttons.md, and every line of those files that names a primary action with another colour
+ * (2026-12-28). Each quote is in the file; a test fails when it no
+ * longer is, and then the entry has to be judged again.
+ */
+export const FILE_DISAGREES: Readonly<Record<string, string>> = {
+  cookpad: "its named primary CSS variant is black",
+  nulab: "Backlog's filled action",
+  reddit: "Primary action blue — switch checked state, primary button",
+  twilio: "The marketing primary CTA background on `twilio.com`",
+  wired: "The primary action is solid black or solid red depending on context",
+};
+
+export function mainButtonsOf(source: BriefSource): MainButton[] {
+  const canvas = pick(map(source.frontmatter.colors), CANVAS_NAMES, () => true);
+  return Object.hasOwn(FILE_DISAGREES, source.id) ? [] : mainButtons(source.frontmatter, source.sections, canvas?.value ?? null);
+}
+
+export function buildBrief(source: BriefSource, options: BriefOptions = {}): Brief {
+  const buttons = mainButtonsOf(source);
+  const brief = assemble(source, options, buttons);
+  // Two buttons are given together or not at all: one alone would hide that the file has the other.
+  return buttons.length > 1 && brief.text.length > BRIEF_LIMIT ? assemble(source, options, []) : brief;
+}
+
+function assemble(source: BriefSource, options: BriefOptions, buttons: readonly MainButton[]): Brief {
   const lang = options.lang ?? "en";
   const t = COPY[lang];
   const colors = map(source.frontmatter.colors);
   const values: BriefValue[] = [];
-  const absent: string[] = [];
+  const notInBrief: string[] = [];
   const lines: Partial<Record<Line, string>> = {};
   const add = (role: string, path: string, value: string) => { values.push({ role, path, value }); return value; };
 
   const canvas = pick(colors, CANVAS_NAMES, () => true);
   // Text that cannot be read on the canvas (or, with no canvas recorded, on white) belongs to another ground.
-  const text = pick(colors, TEXT_NAMES, (value) => contrast(value, canvas?.value ?? "#ffffff") >= 4.5);
+  const text = pick(colors, TEXT_NAMES, (value) => contrastRatio(value, canvas?.value ?? "#ffffff") >= 4.5);
   if (canvas) lines.canvas = `${t.canvas}: ${add("canvas", `colors.${canvas.name}`, canvas.value)} (${canvas.name})`;
-  else absent.push("canvas");
+  else notInBrief.push("canvas");
   if (text) lines.text = `${t.text}: ${add("text", `colors.${text.name}`, text.value)} (${text.name})`;
-  else absent.push("text");
+  else notInBrief.push("text");
 
-  const button = mainButton(source.frontmatter, canvas?.value ?? null);
-  if (button) {
+  const components = map(source.frontmatter.components);
+  const describe = (button: MainButton) => {
     const at = `components.${button.id}`;
-    const parts = [`${t.fill} ${add("button_fill", `${at}.backgroundColor`, button.fill)}`];
-    if (button.label) parts.push(`${t.label} ${add("button_label", `${at}.textColor`, button.label)}`); else absent.push("button_label");
-    if (button.height) parts.push(`${t.height} ${add("button_height", `${at}.height`, button.height)}`); else absent.push("button_height");
-    if (button.radius) parts.push(`${t.radius} ${add("button_radius", `${at}.rounded`, button.radius)}`); else absent.push("button_radius");
-    if (button.weight) parts.push(`${button.size ? `${add("button_size", `${at}.typography`, button.size)} ` : ""}${t.weight} ${add("button_weight", `${at}.typography`, button.weight)}`); else absent.push("button_weight");
-    lines.button = `${t.button}${lang === "ko" ? "" : " "}(${button.id}): ${parts.join(", ")}`;
-  } else absent.push("main_button");
+    const v = buttonValues(source.frontmatter, button);
+    const found: BriefValue[] = [{ role: "button_fill", path: `${at}.backgroundColor`, value: button.fill }];
+    const missing: string[] = [];
+    const parts = [`${t.fill} ${button.fill}`];
+    const part = (role: string, key: string, value: string | null, word: string) => {
+      if (!value) { missing.push(role); return; }
+      found.push({ role, path: `${at}.${key}`, value });
+      parts.push(`${word} ${value}`);
+    };
+    part("button_label", "textColor", v.label, t.label);
+    part("button_height", "height", v.height, t.height);
+    part("button_radius", "rounded", v.radius, t.radius);
+    if (v.weight && v.size) found.push({ role: "button_size", path: `${at}.typography`, value: v.size });
+    part("button_weight", "typography", v.weight, v.size ? `${v.size} ${t.weight}` : t.weight);
+    const where = button.surface ? (lang === "ko" ? `(${button.id}, ${t.surface[button.surface]})` : ` ${t.surface[button.surface]} (${button.id})`) : lang === "ko" ? `(${button.id})` : ` (${button.id})`;
+    return { line: `${t.button}${where}: ${parts.join(", ")}`, found, missing };
+  };
 
   const primary = colors.primary;
-  if (typeof primary === "string" && HEX.test(primary) && primary.toLowerCase() !== button?.fill.toLowerCase()) {
-    // Another button may carry it (Karrot's box-button, whose size was not measured): then say which, not that none does.
-    const carrier = Object.entries(map(source.frontmatter.components)).find(([id, c]) => id !== button?.id && map(c).type === "button" && !NOT_MAIN.test(id) && String(map(c).backgroundColor).toLowerCase() === primary.toLowerCase())?.[0];
-    lines.brand = `${t.brand}: ${add("brand", "colors.primary", primary)} (primary); ${carrier ? t.fills(carrier) : button ? t.notButton : t.noButton}`;
+  const described = buttons.map(describe);
+  values.push(...described.flatMap((d) => d.found));
+  if (described.length) {
+    notInBrief.push(...new Set(described.flatMap((d) => d.missing)));
+    lines.button = described.map((d) => d.line).join("\n- ");
+  } else {
+    // The file may well have a main button these rules could not tell. Say only where the buttons are.
+    notInBrief.push("main_button");
+    if (Object.values(components).some(isFilledButton)) lines.button = t.otherButtons;
+  }
+  if (typeof primary === "string" && HEX.test(primary) && !buttons.some((b) => b.fill.toLowerCase() === primary.toLowerCase())) {
+    // Another button may carry it: then say which.
+    const carrier = Object.entries(components).find(([id, c]) => !buttons.some((b) => b.id === id) && map(c).type === "button" && /button|cta|action/.test(id) && !/secondary|outline|ghost|link|disabled/.test(id) && String(map(c).backgroundColor).toLowerCase() === primary.toLowerCase())?.[0];
+    lines.brand = `${t.brand}: ${add("brand", "colors.primary", primary)} (primary)${buttons.length ? `; ${carrier ? t.fills(carrier) : t.notButton}` : ""}`;
   }
 
   const face = faceFor(source, FACE_ROLES);
@@ -276,14 +286,14 @@ export function buildBrief(source: BriefSource, options: { lang?: BriefLang; for
     return `${label}: ${family}${notes.length ? ` (${notes.join("; ")})` : ""}${substitutes.length ? `. ${substitutes.join(", ")}: ${t.substitute}` : ""}`;
   };
   if (face) lines.face = faceLine(face, t.face, "face");
-  else absent.push("face");
+  else notInBrief.push("face");
   const heading = faceFor(source, HEADING_ROLES);
   if (heading && heading.family !== face?.family) lines.heading = faceLine(heading, t.heading, "heading_face");
 
   const typography = map(source.frontmatter.typography);
   const body = BODY_NAMES.map((name) => ({ name, size: px(map(typography[name]).fontSize) })).find((b) => b.size);
   if (body) lines.body = `${t.body}: ${add("body_size", `typography.${body.name}.fontSize`, body.size!)} (${body.name})`;
-  else absent.push("body_size");
+  else notInBrief.push("body_size");
 
   const name = lang === "ko" ? source.nameKo ?? source.name : source.name;
   const head = [
@@ -303,6 +313,6 @@ export function buildBrief(source: BriefSource, options: { lang?: BriefLang; for
   // The values, the addresses and the last sentence always fit; whole rules are dropped from the end until all does.
   let shown = rules.length;
   while (shown > 0 && compose(shown).length > BRIEF_LIMIT) shown--;
-  if (!shown) absent.push("rules");
-  return { text: compose(shown), values, absent };
+  if (!shown) notInBrief.push("rules");
+  return { text: compose(shown), values, notInBrief };
 }
