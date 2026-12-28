@@ -200,8 +200,9 @@ interface BriefOptions { lang?: BriefLang; for?: BriefPurpose }
 /**
  * Files that contradict their own main button outside the Do/Don'ts, in words the rule does not read. Found by reading
  * every row of main-buttons.md, and every line of those files that names a primary action with another colour
- * (2026-12-28). Each quote is in the file; a test fails when it no
- * longer is, and then the entry has to be judged again.
+ * (2026-12-28), and by an independent reader of the same rows. The last five do not contradict themselves: the button is
+ * the main one of one page, one product or one of two sites, and the rule cannot say which. Each quote is in the file; a
+ * test fails when it no longer is, and then the entry has to be judged again.
  */
 export const FILE_DISAGREES: Readonly<Record<string, string>> = {
   bbva: "| Primary action and link | `#001391` |",
@@ -212,6 +213,12 @@ export const FILE_DISAGREES: Readonly<Record<string, string>> = {
   reddit: "Primary action blue — switch checked state, primary button",
   twilio: "The marketing primary CTA background on `twilio.com`",
   wired: "The primary action is solid black or solid red depending on context",
+  salesforce: "Two action systems coexist on that page",
+  freee: "Public pricing-page primary action only",
+  ibm: "it does not represent an authenticated IBM application",
+  mikan: "The `mikan for School` primary-CTA fill",
+  neosapience: "corporate `#fe7e43`, product CTA `#f97316`",
+  rakuten: "Primary button fill/border in `@rakuten-rex/button`",
 };
 
 export function mainButtonsOf(source: BriefSource): MainButton[] {

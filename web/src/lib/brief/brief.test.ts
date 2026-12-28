@@ -6,6 +6,7 @@ import { hasKoDetail } from "@/lib/i18n/ko-detail";
 import { briefOf } from "@/lib/mcp/catalog";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
+import { sectionsOf } from "@/lib/mcp/search-data.mjs";
 import { mainButtons } from "./main-button";
 import { BRIEF_LIMIT, BRIEF_PURPOSES, buildBrief, DO_NOT_INVENT, FILE_DISAGREES, rulesOf, type BriefSource } from "./brief";
 
@@ -95,21 +96,28 @@ describe("the main button", () => {
     ["monzo", ""], ["note", ""], ["epidemicsound", ""], // signing up, and only the name says primary
     ["studio", "button-primary #222222"], // "Start For Free"; signup is only in its address
     ["cakeresume", "button-primary #13AB67"], // a sign-up the file calls "the single most important action"
-    // FILE_DISAGREES: the name or the description says primary, and the file's text says something else.
+    // FILE_DISAGREES: the name or the description says primary, and the file's text says something else or narrows it.
     ["bbva", ""], ["cookpad", ""], ["greeting", ""], ["nulab", ""], ["reddit", ""], ["skyscanner", ""], ["twilio", ""], ["wired", ""],
+    ["salesforce", ""], ["freee", ""], ["ibm", ""], ["mikan", ""], ["neosapience", ""], ["rakuten", ""],
     // How the rules are read. Each of these comes out wrong when one part of the reading is taken away.
-    ["rakuten", "button-primary #bf0000"], // example prompts name colours for one component only
     ["github", "button-primary #1f883d"], // "blue for links, not for primary buttons" gives them no colour
     ["voltagent", "button-primary #101010"], // near-black on near-black, with a mint outline
     ["bbc", "button-register #000000"], // "only #000000 and #ffffff for primary buttons": white is the page
     ["ringle", "start-button #3e00d9"], // "the one action" is weaker than "the primary action"
     ["taiwanmobile", "button-primary #ff6700"], // a "don't" about replacing the colour does not forbid it
-    ["neosapience", "cta-primary #f97316"], // a line with two colours does not say which one its surface is about
     ["friendliai", "button-primary #2a62db"], // "#a for the primary CTA and #b for links"
     ["cathay", "button-primary #00512a"], // a paragraph about the record is not a rule
   ])("%s: %s", (id, expected) => {
     const lines = briefOf(id).text.split("\n").filter((line) => line.startsWith("- Main button"));
     expect(lines.map((line) => line.replace(/^- Main button(.*) \(([^)]+)\): fill (#\w{6}).*$/, "$2 $3$1")).join(" + ")).toBe(expected);
+  });
+
+  /** The rule alone, on the file as it is: these two briefs give no button (FILE_DISAGREES), but the reading still holds. */
+  it.each([
+    ["rakuten", "button-primary #bf0000"], // example prompts name colours for one component only
+    ["neosapience", "cta-primary #f97316"], // a line with two colours does not say which one its surface is about
+  ])("%s, by the rule alone: %s", (id, expected) => {
+    expect(mainButtons(frontmatterOf(id), sectionsOf(fileOf(id)), "#ffffff").map((b) => `${b.id} ${b.fill}${b.surface ? ` on ${b.surface}` : ""}`)).toEqual([expected]);
   });
 
   const pick = (components: Record<string, unknown>, rules = "", canvas = "#ffffff") =>
