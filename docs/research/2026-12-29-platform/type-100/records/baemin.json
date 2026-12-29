@@ -1,0 +1,84 @@
+{
+ "id": "baemin",
+ "read": "2026-12-29",
+ "surfaces": [
+  { "id": "baemin-home-2026-12", "kind": "marketing", "url": "https://www.baemin.com/", "inspected": "2026-12-29" },
+  { "id": "baemin-owners", "kind": "product", "url": "https://ceo.baemin.com/", "inspected": "2026-12-29" },
+  { "id": "sandoll-work", "kind": "foundry", "url": "https://www.sandoll.co.kr/WORKLOVEPLAY", "inspected": "2026-12-29" }
+ ],
+ "sources": [
+  { "id": "baemin-live-2026-12", "kind": "product-surface", "url": "https://www.baemin.com/", "captured": "2026-12-29" },
+  { "id": "baemin-owners-live", "kind": "product-surface", "url": "https://ceo.baemin.com/", "captured": "2026-12-29" },
+  { "id": "sandoll-work-page", "kind": "official-doc", "url": "https://www.sandoll.co.kr/WORKLOVEPLAY", "captured": "2026-12-29" }
+ ],
+ "roles": {
+  "ui": "BAEMINWORK",
+  "web": ["Apple SD Gothic Neo", "baemin-home-2026-12", "baemin-live-2026-12", "computed-style"],
+  "owners": ["Spoqa Han Sans Neo", "baemin-owners", "baemin-owners-live", "computed-style"]
+ },
+ "faces": {
+  "BAEMINWORK": {
+   "name": "Baemin WORK (배민 WORK)",
+   "scripts": ["hangul", "latin"],
+   "evidence": ["official-product-use", "live-surface-use"],
+   "surface": "titles: the app since Baemin 2.0, and the headlines of baemin.com",
+   "source": "https://www.sandoll.co.kr/WORKLOVEPLAY",
+   "distribution": "unresolved",
+   "note": "Sandoll lists it as a title face in one weight, Black; baemin.com loads it as weight 400."
+  },
+  "Apple SD Gothic Neo": {
+   "scripts": ["hangul"],
+   "evidence": ["live-surface-use"],
+   "surface": "body text of baemin.com on Apple devices",
+   "source": "https://www.baemin.com/",
+   "distribution": "none-asserted",
+   "note": "Apple's system face, with San Francisco for Latin; the stack goes on to Segoe UI and Roboto."
+  },
+  "Spoqa Han Sans Neo": {
+   "scripts": ["hangul", "latin"],
+   "evidence": ["live-surface-use"],
+   "surface": "ceo.baemin.com, the site for restaurant owners",
+   "source": "https://github.com/spoqa/spoqa-han-sans",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "note": "Baemin hosts its own subset, weights 400, 500 and 700."
+  }
+ },
+ "substitutes": {
+  "BAEMINWORK": "baemin.work",
+  "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo"
+ },
+ "steps": [
+  {
+   "surface": "baemin-home-2026-12",
+   "source": "baemin-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "work-display": { "fontSize": "72px", "fontWeight": 400, "lineHeight": "100.8px", "letterSpacing": "-2.88px", "fontFamily": "BAEMINWORK, sans-serif", "use": "baemin.com headline; WORK has one weight, drawn Black" },
+    "work-title": { "fontSize": "40px", "fontWeight": 400, "lineHeight": "56px", "letterSpacing": "-1.6px", "fontFamily": "BAEMINWORK, sans-serif", "use": "baemin.com footer line" },
+    "baemin-body": { "fontSize": "20px", "fontWeight": 600, "lineHeight": "29px", "letterSpacing": "-0.1px", "use": "baemin.com text" },
+    "baemin-link": { "fontSize": "30px", "fontWeight": 700, "lineHeight": "39px", "use": "baemin.com sister sites" },
+    "baemin-small": { "fontSize": "14px", "fontWeight": 400, "lineHeight": "19.6px", "use": "baemin.com footer" }
+   }
+  },
+  {
+   "surface": "baemin-owners",
+   "source": "baemin-owners-live",
+   "method": "computed-style",
+   "roles": {
+    "owners-title": { "fontSize": "16px", "fontWeight": 700, "lineHeight": "24px", "letterSpacing": "-0.4px", "fontFamily": "Spoqa Han Sans Neo, sans-serif", "use": "ceo.baemin.com menu heads" },
+    "owners-body": { "fontSize": "14px", "fontWeight": 500, "lineHeight": "19.6px", "letterSpacing": "-0.28px", "fontFamily": "Spoqa Han Sans Neo, sans-serif", "use": "ceo.baemin.com menu" },
+    "owners-label": { "fontSize": "12px", "fontWeight": 500, "lineHeight": "15.6px", "letterSpacing": "-0.24px", "fontFamily": "Spoqa Han Sans Neo, sans-serif", "use": "ceo.baemin.com labels" }
+   }
+  }
+ ],
+ "facts": [
+  { "claim": "WORK: made by", "value": "Sandoll, from letters Baemin's designers drew; a title face, weight Black, 2,780 Hangul, 95 Latin and 967 symbols; released 2026 with LOVE (condensed) and PLAY (colour)", "url": "https://www.sandoll.co.kr/WORKLOVEPLAY" }
+ ],
+ "alternatives": [
+  { "for": "BAEMINWORK", "script": "hangul", "family": "Gothic A1", "target": "baemin.work", "why": "at 900, the same width and fill of the square; 21% less ink, and none of the block-cut strokes" },
+  { "for": "BAEMINWORK", "script": "hangul", "family": "NanumSquareNeo", "target": "baemin.work", "why": "at 900, the same height and nearly as square, 4% narrower" },
+  { "for": "BAEMINWORK", "script": "latin", "family": "Rubik", "target": "baemin.work", "why": "at 900, as dark and as tall, with softened corners; 9% narrower" },
+  { "for": "Apple SD Gothic Neo", "script": "hangul", "family": "Pretendard Variable", "target": "platform.apple-sd-gothic-neo", "why": "the same width, height and darkness to within 1%; Baemin's company site uses it" }
+ ]
+}

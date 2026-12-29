@@ -1,0 +1,80 @@
+{
+ "schema": 2,
+ "target": "platform.hiragino-pron",
+ "reference": null,
+ "family": "Hiragino Kaku Gothic ProN",
+ "page": "https://www.line.me/ja/",
+ "status": 200,
+ "measured": "2026-12-29T06:21:44.079Z",
+ "sizePx": 14,
+ "weights": [
+  400,
+  700
+ ],
+ "genres": [
+  "sans"
+ ],
+ "class": null,
+ "platformFace": "Hiragino Kaku Gothic ProN",
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "kana": "あのまちで書いた日本語アマドキ"
+ },
+ "brand": {
+  "weightRange": null,
+  "weights": {
+   "400": {
+    "kana": {
+     "inkDensity": 0.1994,
+     "xHeightRatio": 0.8319,
+     "avgAdvance": 1,
+     "inkTop": 0.7896,
+     "inkBottom": 0.0423,
+     "inkWidth": 0.8018,
+     "syllableAdvance": 1,
+     "kanaRatio": 0.9066,
+     "drawnBy": [
+      "HiraKakuProN-W3"
+     ]
+    }
+   },
+   "700": {
+    "kana": {
+     "inkDensity": 0.3231,
+     "xHeightRatio": 0.8631,
+     "avgAdvance": 1,
+     "inkTop": 0.8061,
+     "inkBottom": 0.057,
+     "inkWidth": 0.8384,
+     "syllableAdvance": 1,
+     "kanaRatio": 0.9294,
+     "drawnBy": [
+      "HiraKakuProN-W6"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "kana": {
+   "offered": 13,
+   "chosen": "IBM Plex Sans JP",
+   "rule": "best Google Fonts candidate",
+   "ranked": [
+    { "family": "IBM Plex Sans JP", "provider": "google", "eligible": true, "score": 0.0005, "advance": 0, "xHeight": 0.0014, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0183, "xHeightRatio": 0.8334, "avgAdvance": 1, "inkDensity": 0.2041, "drawnAt": [ 400, 700 ] },
+    { "family": "Noto Sans JP", "provider": "google", "eligible": true, "score": 0.0034, "advance": 0, "xHeight": 0.0087, "weightMiss": 0, "class": "humanist", "texture": 0.0317, "xHeightRatio": 0.8389, "avgAdvance": 1, "inkDensity": 0.2235, "drawnAt": [ 400, 700 ] },
+    { "family": "LINE Seed JP", "provider": "google", "eligible": true, "score": 0.0027, "advance": 0, "xHeight": 0.0071, "weightMiss": 0, "class": "geometric", "texture": 0.0455, "xHeightRatio": 0.8333, "avgAdvance": 1, "inkDensity": 0.2224, "drawnAt": [ 400, 700 ] },
+    { "family": "M PLUS 1p", "provider": "google", "eligible": true, "score": 0.003, "advance": 0, "xHeight": 0.0076, "weightMiss": 0, "class": null, "texture": 0.0466, "xHeightRatio": 0.8385, "avgAdvance": 1, "inkDensity": 0.2268, "drawnAt": [ 400, 700 ] },
+    { "family": "BIZ UDGothic", "provider": "google", "eligible": true, "score": 0.0118, "advance": 0, "xHeight": 0.0303, "weightMiss": 0, "class": null, "texture": 0.0493, "xHeightRatio": 0.8627, "avgAdvance": 1, "inkDensity": 0.2333, "drawnAt": [ 400, 700 ] },
+    { "family": "Zen Kaku Gothic Antique", "provider": "google", "eligible": true, "score": 0.0011, "advance": 0, "xHeight": 0.0027, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0543, "xHeightRatio": 0.8347, "avgAdvance": 1, "inkDensity": 0.1806, "drawnAt": [ 400, 700 ] },
+    { "family": "Zen Kaku Gothic New", "provider": "google", "eligible": true, "score": 0.0132, "advance": 0, "xHeight": 0.034, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.061, "xHeightRatio": 0.8002, "avgAdvance": 1, "inkDensity": 0.1723, "drawnAt": [ 400, 700 ] },
+    { "family": "M PLUS 2", "provider": "google", "eligible": true, "score": 0.003, "advance": 0, "xHeight": 0.0078, "weightMiss": 0, "class": null, "texture": 0.064, "xHeightRatio": 0.8446, "avgAdvance": 1, "inkDensity": 0.2346, "drawnAt": [ 400, 700 ] },
+    { "family": "M PLUS 1", "provider": "google", "eligible": true, "score": 0.0029, "advance": 0, "xHeight": 0.0074, "weightMiss": 0, "class": null, "texture": 0.0677, "xHeightRatio": 0.8441, "avgAdvance": 1, "inkDensity": 0.2364, "drawnAt": [ 400, 700 ] },
+    { "family": "Murecho", "provider": "google", "eligible": true, "score": 0.0034, "advance": 0, "xHeight": 0.0088, "weightMiss": 0, "class": "humanist", "texture": 0.0785, "xHeightRatio": 0.8426, "avgAdvance": 1, "inkDensity": 0.2343, "drawnAt": [ 400, 700 ] },
+    { "family": "BIZ UDPGothic", "provider": "google", "eligible": true, "score": 0.0276, "advance": 0.0317, "xHeight": 0.0303, "weightMiss": 0, "class": null, "texture": 0.0523, "xHeightRatio": 0.8627, "avgAdvance": 0.9633, "inkDensity": 0.2421, "drawnAt": [ 400, 700 ] },
+    { "family": "Sawarabi Gothic", "provider": "google", "eligible": true, "score": 0.0626, "advance": 0, "xHeight": 0.0182, "weightMiss": 0.5, "class": null, "texture": 0.0928, "xHeightRatio": 0.8368, "avgAdvance": 1, "inkDensity": 0.2306, "drawnAt": [ 400, 400 ] },
+    { "family": "Kosugi", "provider": "google", "eligible": true, "score": 0.0627, "advance": 0, "xHeight": 0.0184, "weightMiss": 0.5, "class": "grotesk", "texture": 0.0915, "xHeightRatio": 0.8461, "avgAdvance": 1, "inkDensity": 0.2497, "drawnAt": [ 400, 400 ] }
+   ]
+  }
+ }
+}

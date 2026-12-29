@@ -23,13 +23,31 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-11-06",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
         "kind": "product-surface",
         "url": "https://www.pinkoi.com",
         "inspected": "2026-11-06"
+      },
+      {
+        "id": "home-2026-12",
+        "kind": "product-surface",
+        "url": "https://www.pinkoi.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "about",
+        "kind": "corporate",
+        "url": "https://www.pinkoi.com/about",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "home-ja",
+        "kind": "product-surface",
+        "url": "https://jp.pinkoi.com/",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -164,6 +182,24 @@
         "kind": "product-surface",
         "url": "https://cdn02.pinkoi.com/media/dist/app/postinit-9259d59c1a80ae41b6de.css",
         "captured": "2026-11-06"
+      },
+      {
+        "id": "home-live-2026-12",
+        "kind": "product-surface",
+        "url": "https://www.pinkoi.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "about-live",
+        "kind": "product-surface",
+        "url": "https://www.pinkoi.com/about",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "home-ja-live",
+        "kind": "product-surface",
+        "url": "https://jp.pinkoi.com/",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -654,30 +690,6 @@
         "method": "computed-style",
         "captured": "2026-11-06"
       },
-      "typography.control.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-11-06"
-      },
-      "typography.control.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-11-06"
-      },
-      "typography.control.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-11-06"
-      },
-      "typography.control.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-11-06"
-      },
       "typography.meta.fontSize": {
         "surface_id": "home",
         "source_id": "home-live",
@@ -713,6 +725,300 @@
         "source_id": "home-live",
         "method": "computed-style",
         "captured": "2026-11-06"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.latin": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.japanese": {
+        "surface_id": "home-ja",
+        "source_id": "home-ja-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.windows": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "declared-stack",
+        "captured": "2026-12-29"
+      },
+      "typography.section-title.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-title.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-title.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-title.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.topic-title.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.topic-title.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.topic-title.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.topic-title.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-title.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-title.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-title.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-title.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-heading.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-heading.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-heading.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-heading.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.control.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.control.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.control.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.control.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-figure.fontSize": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-figure.fontWeight": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-figure.lineHeight": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-figure.letterSpacing": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-figure.use": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-title.fontSize": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-title.fontWeight": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-title.lineHeight": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-title.use": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-heading.fontSize": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-heading.fontWeight": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-heading.lineHeight": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-heading.use": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-body.fontSize": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-body.fontWeight": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-body.lineHeight": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-body.use": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       }
     }
   },
@@ -720,11 +1026,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 35,
+      "warnings": 45,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 3,
+      "unknown-typography-property": 13,
       "extension-component-property": 21,
       "orphaned-tokens": 11
     },
@@ -745,6 +1051,66 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.overlay-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.section-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.topic-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.menu-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.menu-item.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.legal.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.about-figure.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.about-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.about-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.about-body.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -940,6 +1306,80 @@
         "message": "'purchase' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "PingFang TC": {
+        "han-hant": {
+          "family": "Noto Sans TC",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap",
+          "metrics": {
+            "xHeightRatio": 0.9162,
+            "avgAdvance": 1,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "humanist",
+            "delta": {
+              "xHeightRatio": 0.0009,
+              "avgAdvance": 0,
+              "score": 0.0011,
+              "texture": 0.0124,
+              "inkDensity": 0.3261,
+              "brandInkDensity": 0.3183,
+              "brandXHeightRatio": 0.9153,
+              "brandAvgAdvance": 1,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "永和九年歲在書體國語設計",
+              "weights": "400, 500, 600",
+              "drawnAt": "400, 500, 600",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.pinkoi.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.pingfang-tc.json"
+            }
+          }
+        }
+      },
+      "Helvetica Neue": {
+        "latin": {
+          "family": "Geist",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap",
+          "metrics": {
+            "xHeightRatio": 0.7465,
+            "avgAdvance": 0.4731,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": 0.0224,
+              "avgAdvance": 0.0066,
+              "score": 0.0201,
+              "texture": 0.0332,
+              "inkDensity": 0.2052,
+              "brandInkDensity": 0.2069,
+              "brandXHeightRatio": 0.7241,
+              "brandAvgAdvance": 0.4665,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 500, 700",
+              "drawnAt": "400, 500, 700",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0070), chosen among the ties for its build: a neo-grotesque with the flat, horizontal ends of c, e and s that Helvetica has; by texture it would be Radio Canada",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.pinkoi.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.helvetica-neue.json"
+            }
+          }
+        }
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

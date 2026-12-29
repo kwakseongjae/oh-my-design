@@ -27,15 +27,15 @@ const MIRROR = path.join(ROOT, "design-md");
 const RECORDS = path.join(ROOT, "docs/research/2026-10-20-r11/fonts");
 const FACE_ORDER = ["name", "scripts", "evidence", "surface", "source", "licence", "distribution", "note", "substitutes"];
 
-function split(text) {
+export function split(text) {
   if (!text.startsWith("---\n")) throw new Error("no frontmatter at byte 0");
   const end = text.indexOf("\n---\n", 4);
   return { fm: yaml.load(text.slice(4, end + 1), { schema: yaml.JSON_SCHEMA }), body: text.slice(end + 5) };
 }
 
-const dump = (fm) => yaml.dump(fm, { lineWidth: -1, noRefs: true });
+export const dump = (fm) => yaml.dump(fm, { lineWidth: -1, noRefs: true });
 
-function orderedFace(face) {
+export function orderedFace(face) {
   const out = {};
   for (const k of FACE_ORDER) if (face[k] !== undefined) out[k] = face[k];
   for (const k of Object.keys(face)) if (!(k in out)) out[k] = face[k];

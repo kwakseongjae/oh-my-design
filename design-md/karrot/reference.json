@@ -28,7 +28,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-29",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "marketing-home",
@@ -47,6 +47,24 @@
         "kind": "design-system",
         "url": "https://v2.seed-design.io/",
         "inspected": "2026-07-11"
+      },
+      {
+        "id": "seed-current",
+        "kind": "design-system",
+        "url": "https://seed-design.io/foundations/typography",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "daangn-web",
+        "kind": "product",
+        "url": "https://www.daangn.com/kr/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "daangn-company",
+        "kind": "corporate",
+        "url": "https://about.daangn.com/",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -109,6 +127,30 @@
         "kind": "product-surface",
         "url": "https://www.karrotmarket.com/",
         "captured": "2026-09-29"
+      },
+      {
+        "id": "seed-typography-current",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/llms/foundations/typography.txt",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-rootage-typography",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/rootage/components/typography.json",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "daangn-live",
+        "kind": "product-surface",
+        "url": "https://www.daangn.com/kr/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "daangn-company-live",
+        "kind": "product-surface",
+        "url": "https://about.daangn.com/",
+        "captured": "2026-12-29"
       }
     ],
     "claims": {
@@ -197,12 +239,6 @@
         "captured": "2026-07-11"
       },
       "colors.marketing": {
-        "surface_id": "marketing-home",
-        "source_id": "karrot-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "fonts.roles.sans": {
         "surface_id": "marketing-home",
         "source_id": "karrot-live",
         "method": "computed-style",
@@ -1304,6 +1340,510 @@
         "method": "computed-style",
         "selector": "home::[data-omd-capture=\"8\"]",
         "captured": "2026-07-11"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.ios": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.android": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.web": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.brand": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.t1.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t1.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t2.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t2.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t3.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t3.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t4.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t4.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t5.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t5.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t6.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t6.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t7.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t7.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t8.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t8.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t9.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t9.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t10.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t10.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t11.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t11.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t12.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t12.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t13.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t13.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t14.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t14.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.screenTitle.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.screenTitle.fontWeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.screenTitle.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.screenTitle.use": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleBody.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleBody.fontWeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleBody.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleBody.use": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleNote.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleNote.fontWeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleNote.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleNote.use": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.web-section.fontSize": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-section.fontWeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-section.lineHeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-section.use": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-item.fontSize": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-item.fontWeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-item.lineHeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-item.use": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-label.fontSize": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-label.fontWeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-label.lineHeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-label.use": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-meta.fontSize": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-meta.fontWeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-meta.lineHeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-meta.use": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-hero.fontSize": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-hero.fontWeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-hero.lineHeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-hero.fontFamily": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-hero.use": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.fontSize": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.fontWeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.lineHeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.letterSpacing": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.fontFamily": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.use": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.fontSize": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.fontWeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.lineHeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.letterSpacing": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.fontFamily": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.use": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.fontSize": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.fontWeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.lineHeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.letterSpacing": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.fontFamily": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.use": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       }
     },
     "conflicts": []
@@ -1312,15 +1852,82 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 95,
+      "warnings": 106,
       "infos": 2
     },
     "byRule": {
+      "unknown-typography-property": 11,
       "extension-component-property": 74,
       "contrast-ratio": 11,
       "orphaned-tokens": 10
     },
     "findings": [
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.screenTitle.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.articleBody.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.articleNote.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.web-section.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.web-item.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.web-label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.web-meta.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.brand-hero.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.brand-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.brand-subtitle.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.brand-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
       {
         "severity": "warning",
         "rule": "broken-ref",
@@ -1892,6 +2499,113 @@
         "message": "'success' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Karrot Sans": {
+        "latin": {
+          "family": "Noto Sans KR",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+          "metrics": {
+            "xHeightRatio": 0.7409,
+            "avgAdvance": 0.4795,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "humanist",
+            "delta": {
+              "xHeightRatio": 0.0262,
+              "avgAdvance": -0.0156,
+              "score": 0.0257,
+              "texture": 0.0127,
+              "inkDensity": 0.211,
+              "brandInkDensity": 0.2149,
+              "brandXHeightRatio": 0.7147,
+              "brandAvgAdvance": 0.4951,
+              "brandClassification": "humanist",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://about.daangn.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/karrot.karrot-sans.json"
+            }
+          }
+        },
+        "hangul": {
+          "family": "Noto Sans KR",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+          "metrics": {
+            "xHeightRatio": 0.8815,
+            "avgAdvance": 0.7708,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "humanist",
+            "delta": {
+              "xHeightRatio": 0.0283,
+              "avgAdvance": 0.0122,
+              "score": 0.0226,
+              "texture": 0.0147,
+              "inkDensity": 0.2423,
+              "brandInkDensity": 0.2485,
+              "brandXHeightRatio": 0.8532,
+              "brandAvgAdvance": 0.7586,
+              "brandClassification": "humanist",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://about.daangn.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/karrot.karrot-sans.json"
+            }
+          }
+        }
+      },
+      "Apple SD Gothic Neo": {
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "metrics": {
+            "xHeightRatio": 0.8459,
+            "avgAdvance": 0.7328,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0056,
+              "avgAdvance": -0.0032,
+              "score": 0.006,
+              "texture": 0.0167,
+              "inkDensity": 0.2298,
+              "brandInkDensity": 0.2306,
+              "brandXHeightRatio": 0.8515,
+              "brandAvgAdvance": 0.736,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 15,
+              "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.naver.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+            }
+          }
+        }
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

@@ -174,7 +174,8 @@ function valueAt(reference: Reference, path: string, raw: unknown, absent: strin
     for (const [brand, face] of Object.entries(map(map(reference.frontmatter.fonts).faces))) {
       for (const [script, named] of Object.entries(map(map(face).substitutes))) {
         const family = map(named).family;
-        if (typeof family !== "string" || !value.includes(family)) continue;
+        // In a stack the stand-in follows the face it stands in for. Named alone, the same family is a face the company uses.
+        if (typeof family !== "string" || !value.includes(family) || !value.includes(brand)) continue;
         const substitute = fonts.substitutes?.find((item) => item.brand_family === brand && item.script === script);
         if (!substitute) { absent.push(path); return; }
         result.substitutes = [...(result.substitutes ?? []), substitute];

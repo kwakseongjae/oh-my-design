@@ -92,7 +92,7 @@ describe("English item page body", () => {
     for (const heading of ["Colors", "Brand", "Surface &amp; text", "Scales", "Typography", "Type scale", "Spacing &amp; shape", "Spacing", "Corner radius", "Components"]) {
       expect(html, heading).toContain(`>${heading}</`);
     }
-    expect(html).toContain("Show all 26");
+    expect(html).toContain("Show all 34");
     // A face that does not load is named, never set in a stand-in, and carries no not-loaded note.
     expect(html).not.toContain("No web font source on record");
     expect(html).not.toMatch(/not loaded|Live preview unavailable/);

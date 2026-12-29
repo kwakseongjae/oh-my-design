@@ -1,0 +1,93 @@
+{
+ "id": "29cm",
+ "read": "2026-12-29",
+ "surfaces": [
+  { "id": "home-2026-12", "kind": "storefront", "url": "https://www.29cm.co.kr/", "inspected": "2026-12-29" },
+  { "id": "best-2026-12", "kind": "catalog", "url": "https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30", "inspected": "2026-12-29" },
+  { "id": "magazine-2026-12", "kind": "editorial", "url": "https://www.29cm.co.kr/29magazine", "inspected": "2026-12-29" },
+  { "id": "product-2026-12", "kind": "product-detail", "url": "https://www.29cm.co.kr/products/3970725", "inspected": "2026-12-29" },
+  { "id": "editorial-face", "kind": "brand", "url": "https://www.29cm.co.kr/content/29-editorial/about", "inspected": "2026-12-29" }
+ ],
+ "sources": [
+  { "id": "home-live-2026-12", "kind": "product-surface", "url": "https://www.29cm.co.kr/", "captured": "2026-12-29" },
+  { "id": "best-live-2026-12", "kind": "product-surface", "url": "https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30", "captured": "2026-12-29" },
+  { "id": "magazine-live-2026-12", "kind": "product-surface", "url": "https://www.29cm.co.kr/29magazine", "captured": "2026-12-29" },
+  { "id": "product-live-2026-12", "kind": "product-surface", "url": "https://www.29cm.co.kr/products/3970725", "captured": "2026-12-29" },
+  { "id": "editorial-face-page", "kind": "official-doc", "url": "https://www.29cm.co.kr/content/29-editorial/about", "captured": "2026-12-29" }
+ ],
+ "roles": {
+  "sans": ["29CM Editorial", "home-2026-12", "home-live-2026-12", "computed-style"]
+ },
+ "faces": {
+  "29CM Editorial": {
+   "scripts": ["hangul", "latin"],
+   "evidence": ["official-product-use", "live-surface-use", "official-distributed-asset"],
+   "surface": "every text of 29cm.co.kr since October 2026",
+   "source": "https://www.29cm.co.kr/content/29-editorial/about",
+   "licence": "https://www.29cm.co.kr/content/29-editorial/about",
+   "distribution": "none-asserted",
+   "note": "Free for non-commercial use only: any commercial use needs written permission from Musinsa, and the file may not be changed."
+  }
+ },
+ "substitutes": {
+  "29CM Editorial": "29cm.editorial-sans"
+ },
+ "steps": [
+  {
+   "surface": "home-2026-12",
+   "source": "home-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "nav-display": { "fontSize": "40px", "fontWeight": 700, "lineHeight": "48px", "fontFamily": "29CM Editorial, sans-serif", "use": "Main menu at the top of the page, desktop" },
+    "nav-scrolled": { "fontSize": "24px", "fontWeight": 700, "lineHeight": "29px", "fontFamily": "29CM Editorial, sans-serif", "use": "Main menu once the page is scrolled" },
+    "nav-category": { "fontSize": "16px", "fontWeight": 600, "lineHeight": "22.4px", "fontFamily": "29CM Editorial, sans-serif", "use": "Category menu" },
+    "section-title": { "fontSize": "22px", "fontWeight": 700, "lineHeight": "29.92px", "fontFamily": "29CM Editorial, sans-serif", "use": "Home story title" },
+    "section-lead": { "fontSize": "15px", "fontWeight": 400, "lineHeight": "22.5px", "fontFamily": "29CM Editorial, sans-serif", "use": "Line under a home story title" },
+    "product-brand": { "fontSize": "11px", "fontWeight": 700, "lineHeight": "14.96px", "fontFamily": "29CM Editorial, sans-serif", "use": "Product-card brand" },
+    "product-name": { "fontSize": "12px", "fontWeight": 400, "lineHeight": "16.32px", "fontFamily": "29CM Editorial, sans-serif", "use": "Product-card item name" },
+    "product-price": { "fontSize": "13px", "fontWeight": 700, "lineHeight": "18.2px", "fontFamily": "29CM Editorial, sans-serif", "use": "Price and discount" },
+    "caption": { "fontSize": "10px", "fontWeight": 500, "lineHeight": "12px", "fontFamily": "29CM Editorial, sans-serif", "use": "Shipping and product flags" }
+   }
+  },
+  {
+   "surface": "magazine-2026-12",
+   "source": "magazine-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "editorial-title": { "fontSize": "23px", "fontWeight": 600, "lineHeight": "29.9px", "fontFamily": "29CM Editorial, sans-serif", "use": "29Magazine story title" },
+    "editorial-excerpt": { "fontSize": "14px", "fontWeight": 400, "lineHeight": "23.8px", "fontFamily": "29CM Editorial, sans-serif", "use": "29Magazine story line" }
+   }
+  },
+  {
+   "surface": "best-2026-12",
+   "source": "best-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "page-title": { "fontSize": "28px", "fontWeight": 700, "lineHeight": "38.08px", "fontFamily": "29CM Editorial, sans-serif", "use": "BEST page title" },
+    "list-brand": { "fontSize": "12px", "fontWeight": 700, "lineHeight": "16.32px", "fontFamily": "29CM Editorial, sans-serif", "use": "Brand in the BEST ranking" },
+    "list-name": { "fontSize": "13px", "fontWeight": 400, "lineHeight": "18.2px", "fontFamily": "29CM Editorial, sans-serif", "use": "Item name in the BEST ranking" },
+    "list-filter": { "fontSize": "14px", "fontWeight": 400, "lineHeight": "19.6px", "fontFamily": "29CM Editorial, sans-serif", "use": "Category filter on BEST; the chosen one is 700" }
+   }
+  },
+  {
+   "surface": "product-2026-12",
+   "source": "product-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "product-title": { "fontSize": "20px", "fontWeight": 700, "lineHeight": "27.2px", "fontFamily": "29CM Editorial, sans-serif", "use": "Section title on a product page" },
+    "product-table": { "fontSize": "14px", "fontWeight": 600, "lineHeight": "19.6px", "fontFamily": "29CM Editorial, sans-serif", "use": "Table head on a product page" }
+   }
+  }
+ ],
+ "facts": [
+  { "claim": "29CM Editorial: weights", "value": "300 to 800; 300 is a plain sans, strokes gain ends as it grows, 800 is a serif", "url": "https://www.29cm.co.kr/content/29-editorial/about" },
+  { "claim": "29CM Editorial: licence", "value": "free for non-profit use; commercial use, changes and paid distribution need prior written permission", "url": "https://www.29cm.co.kr/content/29-editorial/about" },
+  { "claim": "announced", "value": "2026-10-07, in use from 2026-10-09; developed by 29CM", "url": "https://www.etnews.com/20261007000099", "method": "press" }
+ ],
+ "alternatives": [
+  { "for": "29CM Editorial", "script": "hangul", "family": "Asta Sans", "target": "29cm.editorial-sans", "why": "for 300 to 600: the same width, a plain grotesque; 16% lighter, and it stays a sans at every weight" },
+  { "for": "29CM Editorial", "script": "hangul", "family": "Wanted Sans Variable", "target": "29cm.editorial-sans", "why": "for 300 to 600: a little nearer in darkness, with round geometric Latin like the 29CM logo" },
+  { "for": "29CM Editorial", "script": "hangul", "family": "Hahmlet", "target": "29cm.editorial-serif", "why": "for 700 and 800: a sturdy low-contrast serif as dark as the original, 9% wider" },
+  { "for": "29CM Editorial", "script": "latin", "family": "Reddit Sans", "target": "29cm.editorial-sans", "why": "the same width and nearly the same darkness, round and plain" }
+ ]
+}

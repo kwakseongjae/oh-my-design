@@ -35,6 +35,110 @@ typography:
   body-small:
     fontSize: 14px
     fontWeight: 400
+  t1:
+    fontSize: 11px
+    lineHeight: 15px
+  t2:
+    fontSize: 12px
+    lineHeight: 16px
+  t3:
+    fontSize: 13px
+    lineHeight: 18px
+  t4:
+    fontSize: 14px
+    lineHeight: 19px
+  t5:
+    fontSize: 16px
+    lineHeight: 22px
+  t6:
+    fontSize: 18px
+    lineHeight: 24px
+  t7:
+    fontSize: 20px
+    lineHeight: 27px
+  t8:
+    fontSize: 22px
+    lineHeight: 30px
+  t9:
+    fontSize: 24px
+    lineHeight: 32px
+  t10:
+    fontSize: 26px
+    lineHeight: 35px
+  t11:
+    fontSize: 28px
+    lineHeight: 38px
+  t12:
+    fontSize: 32px
+    lineHeight: 42px
+  t13:
+    fontSize: 40px
+    lineHeight: 52px
+  t14:
+    fontSize: 48px
+    lineHeight: 60px
+  screenTitle:
+    fontSize: 26px
+    fontWeight: 700
+    lineHeight: 35px
+    use: 'SEED: the main title of a screen'
+  articleBody:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 24px
+    use: 'SEED: body text of a post or article'
+  articleNote:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 22px
+    use: 'SEED: notes and secondary lists, not running text'
+  web-section:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 27px
+    use: daangn.com section title
+  web-item:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 22px
+    use: daangn.com item title
+  web-label:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 19px
+    use: daangn.com navigation and labels
+  web-meta:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 18px
+    use: daangn.com counts and secondary lines
+  brand-hero:
+    fontSize: 64px
+    fontWeight: 700
+    lineHeight: 84px
+    fontFamily: Karrot Sans, Noto Sans KR, sans-serif
+    use: about.daangn.com first headline
+  brand-title:
+    fontSize: 42px
+    fontWeight: 700
+    lineHeight: 58px
+    letterSpacing: '-0.6px'
+    fontFamily: Karrot Sans, Noto Sans KR, sans-serif
+    use: about.daangn.com section title
+  brand-subtitle:
+    fontSize: 28px
+    fontWeight: 700
+    lineHeight: 44px
+    letterSpacing: '-0.6px'
+    fontFamily: Karrot Sans, Noto Sans KR, sans-serif
+    use: about.daangn.com statement
+  brand-body:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 28px
+    letterSpacing: '-0.6px'
+    fontFamily: Karrot Sans, Noto Sans KR, sans-serif
+    use: about.daangn.com body text
 rounded:
   sm: 6px
   md: 8px
@@ -203,6 +307,77 @@ components:
 fonts:
   roles:
     sans: System
+    ios: Apple SD Gothic Neo
+    android: Noto Sans KR
+    web: Pretendard Variable
+    brand: Karrot Sans
+  faces:
+    Pretendard Variable:
+      name: Pretendard
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: SEED on Windows; the Hangul of daangn.com and business.daangn.com
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      note: SEED names it for Windows only; daangn.com serves it to everyone and lists it after the system faces.
+    Apple SD Gothic Neo:
+      scripts:
+        - hangul
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: 'the app on iOS and macOS: SEED asks for the platform''s own face there'
+      source: https://seed-design.io/foundations/typography
+      distribution: none-asserted
+      note: Apple's system face for Hangul, with San Francisco for Latin; it comes with the device and is not shipped with an app or a page.
+      substitutes:
+        hangul:
+          family: Pretendard Variable
+          provider: other
+          label: substitute — not the brand face
+    Noto Sans KR:
+      scripts:
+        - hangul
+      evidence:
+        - official-product-use
+      surface: 'the app on Android: SEED asks for the platform''s own face there'
+      source: https://seed-design.io/foundations/typography
+      licence: OFL-1.1
+      distribution: public
+      note: SEED's own example; the default face changes with the phone's maker, Android version and settings.
+    Karrot Sans:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: 'brand: wordmark, titles and text on about.daangn.com and team.daangn.com'
+      source: https://careers.daangn.com/blog/post/%EB%8B%B9%EA%B7%BC-%EB%A6%AC%EB%B8%8C%EB%9E%9C%EB%94%A9-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%B8%8C%EB%9E%9C%EB%93%9C/
+      distribution: none-asserted
+      note: Made with Leedotype for the rebrand; no download or licence is offered.
+      substitutes:
+        latin:
+          family: Noto Sans KR
+          provider: google
+          label: substitute — not the brand face
+        hangul:
+          family: Noto Sans KR
+          provider: google
+          label: substitute — not the brand face
+    System:
+      name: the system face of each phone (iOS Apple SD Gothic Neo, Android Noto Sans KR)
+      evidence:
+        - official-product-use
+      surface: the Karrot app
+      source: https://seed-design.io/foundations/typography
+      distribution: none-asserted
+      note: SEED puts the platform's own face first and Pretendard behind it, for Windows. Its Android example is Noto Sans KR; makers and settings change it.
 ---
 
 # Design System Inspiration of Karrot (당근)
@@ -213,11 +388,11 @@ fonts:
 
 Karrot is a hyperlocal platform built around the idea that technology should make neighborhood relationships feel more human, not more anonymous. Its design keeps community content dominant through warm orange accents, calm neutrals, direct language, and light interface chrome. Two related but non-identical public surfaces express that identity: the current SEED v2 product system defines semantic Primary as carrot-500 (`#ff6f0f`), while the public Karrot marketing site renders its CTA orange as `#ff6600`. Keeping those values separate preserves both product-system truth and the recognizable warmth of the brand.
 
-SEED is the canonical source for product-system colors, type roles, and component behavior. The public karrotmarket.com pages are evidence for the web font stack and the karrotmarket.com controls in §4 only; that host served an English-language surface in both captures (a US feed, Manhattan listings, on 2026-09-29), not the Korean daangn.com service. Both use warm neutrals, direct hierarchy, and restrained ornament so neighborhood content remains dominant.
+SEED is the canonical source for product-system colors, type roles, and component behavior. The public karrotmarket.com pages are evidence for the karrotmarket.com controls in §4 only; that host served an English-language surface in both captures (a US feed, Manhattan listings, on 2026-09-29), not the Korean daangn.com service. Both use warm neutrals, direct hierarchy, and restrained ornament so neighborhood content remains dominant.
 
 **Key Characteristics:**
 - SEED semantic Primary: `#ff6f0f`; current marketing CTA: `#ff6600`
-- System-first web typography; `Pretendard Variable` is declared as a fallback but was not the computed first family in the inspected pages
+- The device's own face in the app (Apple SD Gothic Neo on iOS), Pretendard on Windows and on daangn.com, Karrot Sans for the brand
 - Official SEED semantic roles backed by the open-source `global.css`
 - Components documented as behavior/state contracts, with marketing geometry kept surface-specific
 
@@ -233,14 +408,14 @@ SEED is the canonical source for product-system colors, type roles, and componen
 
 Karrot (당근, *daangn*) launched in 2015 in Pangyo, South Korea, founded by Kim Yong-hyun and Kim Jae-hyun — both former Kakao engineers who had watched the open-marketplace model (Korean e-commerce giants, nationwide shipping, anonymous counterparties) fail the one job users actually cared about: trust. Their founding bet was that secondhand transactions are not a logistics problem; they are a **neighborhood problem**. The first version of the app hard-capped transactions to a **6 km radius** (later relaxed to 10 km in KR/JP, up to 50 km in North America), on the theory that if you can walk to the meeting, you can look the other person in the eye ([Crunchbase](https://www.crunchbase.com/organization/daangn-market), [KED Global](https://www.kedglobal.com/korean-startups/newsView/ked202407040005)).
 
-The product is built around that proximity constraint. Every listing surfaces the neighborhood name. Every match is geo-scoped. Every CTA assumes the buyer and seller will eventually stand in the same parking lot. The design language follows suit: a warm orange (`#ff6600`) that reads as a fresh carrot — not the corporate orange of enterprise dashboards, not the alarm orange of warnings — and no custom typeface, because the brand doesn't want a distinctive voice *around* user content; it wants user content to feel like the voice of the neighborhood itself. **Series D $162M August 2021** at **$2.7B valuation** made **Danggeun Market Inc.** Korea's **13th unicorn** (>1 trillion KRW). Earlier September 2019 raise: 40 billion KRW from **Altos Ventures + Goodwater Capital** (Silicon Valley). By early 2025 the company reports 40M+ cumulative registered users and 20M+ monthly active users across 1,400+ regions worldwide, with 227B KRW in cumulative funding ([Crunchbase — Karrot Market](https://www.crunchbase.com/organization/daangn-market), [KED Global — Korea's top flea market $180M](https://www.kedglobal.com/newsView/ked202102010008), [about.daangn.com](https://about.daangn.com)). <!-- about.daangn.com retrieved 2026-04 -->
+The product is built around that proximity constraint. Every listing surfaces the neighborhood name. Every match is geo-scoped. Every CTA assumes the buyer and seller will eventually stand in the same parking lot. The design language follows suit: a warm orange (`#ff6600`) that reads as a fresh carrot — not the corporate orange of enterprise dashboards, not the alarm orange of warnings — and, inside the app, the phone's own typeface, so that user content sounds like the neighborhood itself. The brand keeps a face of its own, Karrot Sans, for its name and its company pages. **Series D $162M August 2021** at **$2.7B valuation** made **Danggeun Market Inc.** Korea's **13th unicorn** (>1 trillion KRW). Earlier September 2019 raise: 40 billion KRW from **Altos Ventures + Goodwater Capital** (Silicon Valley). By early 2025 the company reports 40M+ cumulative registered users and 20M+ monthly active users across 1,400+ regions worldwide, with 227B KRW in cumulative funding ([Crunchbase — Karrot Market](https://www.crunchbase.com/organization/daangn-market), [KED Global — Korea's top flea market $180M](https://www.kedglobal.com/newsView/ked202102010008), [about.daangn.com](https://about.daangn.com)). <!-- about.daangn.com retrieved 2026-04 -->
 
 What Karrot refuses: the anonymity of nationwide marketplaces (eBay, Coupang), the impersonal aesthetics of enterprise commerce (data-heavy dashboards, filter-rich search UIs), and the gamified engagement loops of consumer social (streaks, badges, algorithmic feeds). The brand's mission, stated on its own corporate page, is *"로컬의 모든 것을 연결해 동네의 숨은 가치를 기술로 깨우는"* — connecting everything local, awakening hidden neighborhood value through technology ([medium.com/daangn](https://medium.com/daangn)). Orange is the accent because the brand is supposed to feel like one warm thing in an otherwise neutral room.
 
 ### Principles
 
 1. **Orange is scarce, on purpose.** `#ff6600` appears only on the primary CTA, active states, and a small set of brand moments. It never decorates, never fills a hero background, never tints a shadow. *UI implication:* at most one orange element per viewport in the primary flow; if a design has two orange CTAs competing on one screen, one must demote to neutral-weak.
-2. **System font, because content is the brand.** No custom typeface. Pretendard on web, Apple SD Gothic Neo / system sans on native. The community's listings *are* the product; the UI's job is to disappear behind them. *UI implication:* never embed a branded webfont on Karrot-styled surfaces. If a heading needs weight, use weight 700, not a display face.
+2. **The device's face in the product, the brand's face around it.** SEED sets product text in each platform's own face, and in Pretendard on Windows; Karrot Sans is for the wordmark and the company's pages. The community's listings *are* the product; the UI's job is to disappear behind them. *UI implication:* never set a listing or a control in Karrot Sans. If a heading needs weight, use weight 700, not a display face.
 3. **Proximity is surfaced, always.** Every listing, chat, and search result shows a neighborhood name. Distance is not a filter you have to remember to toggle — it's a default. *UI implication:* every card, row, or summary that represents user content must show the neighborhood (`동` / `neighborhood`) as visible metadata, not hidden in a detail screen.
 4. **Trust comes from calm, not from badges.** No padlock icons in the main flow, no "Verified Seller" trophies, no red "FRAUD WARNING" banners on first paint. Trust is communicated through consistency, neutrality, and the user's ability to meet in person. *UI implication:* trust-and-safety copy lives in body-weight neutral text; reserve red and warning-iconography for actual errors, not ambient advisories.
 5. **Everything on the 4px grid.** The Seed Design system snaps all measurements to multiples of 4px. Off-grid values accrete into visual noise. *UI implication:* any padding, gap, or component height not in `{4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64}` must be justified in a comment or corrected.
@@ -279,40 +454,72 @@ These are official product and stakeholder contexts, not invented demographic pe
 
 ## Typography
 
-### Font Family
-- **Observed web UI**: `System`. The computed first family was `-apple-system` across 420 visible elements.
-- **Declared fallback**: `Pretendard Variable` appeared in the stack and FontFace declarations but had no visible first-family usage in this capture.
-- **Monospace**: no canonical UI monospace claim; do not invent one.
+### Faces by surface and script
 
-### Hierarchy
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| App on iOS and macOS | Apple SD Gothic Neo | San Francisco | SEED asks for the platform's own face and names Apple SD Gothic Neo |
+| App on Android | the phone's own face, for example the Noto Sans KR family | the phone's own face | SEED; it changes with the maker, the Android version and the settings |
+| App on Windows | Pretendard | Pretendard | SEED, because Malgun Gothic and Segoe UI stray from the design |
+| daangn.com, business.daangn.com | Pretendard Variable | San Francisco on a Mac | drawn by Chromium on macOS, 2026-12-29 |
+| about.daangn.com, team.daangn.com, wordmark | Karrot Sans | Karrot Sans | company article and the pages themselves |
+| karrotmarket.com (English) | none | San Francisco on a Mac | drawn by Chromium on macOS, 2026-12-29 |
 
-| Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
-|------|------|------|--------|-------------|----------------|-------|
-| H1 | System | 48px | 700 | 135% | 0 | SEED semantic h1 |
-| H2 | System | 42px | 700 | 135% | 0 | SEED semantic h2 |
-| H3 | System | 34px | 700 | 135% | 0 | SEED semantic h3 |
-| Title 1 Bold | System | 24px | 700 | 135% | 0 | Section or chapter title |
-| Body L1 | System | 16px | 400 | 150% | -0.02em on web | Long-form body |
-| Body L2 | System | 14px | 400 | 150% | -0.02em on web | Compact body |
+SEED publishes the stack as `--seed-font-family`: `-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif`. The variable downloads nothing: a page that wants Pretendard on Windows has to load it.
 
-### Principles
-- Official SEED exposes regular and bold semantic weights; do not infer a broad custom weight scale.
-- Web tracking differs by role: headings remain neutral while body roles use narrow tracking.
-- The previous 26px maximum was an old snapshot and is no longer canonical.
+### Scale: SEED, current
+
+Published at seed-design.io/foundations/typography (read 2026-12-29). Each size has its own line height, and every step comes in three weights: `regular` 400, `medium` 500, `bold` 700. No tracking is set. The values are in rem (1rem = 16px); a `-static` twin of each step keeps the pixels when the reader enlarges text.
+
+| Step | Size / line height | Step | Size / line height |
+|---|---|---|---|
+| t1 | 11 / 15px | t8 | 22 / 30px |
+| t2 | 12 / 16px | t9 | 24 / 32px |
+| t3 | 13 / 18px | t10 | 26 / 35px |
+| t4 | 14 / 19px | t11 | 28 / 38px |
+| t5 | 16 / 22px | t12 | 32 / 42px |
+| t6 | 18 / 24px | t13 | 40 / 52px |
+| t7 | 20 / 27px | t14 | 48 / 60px |
+
+- t1 to t5 are for body and supporting text, t6 to t10 for titles, t11 to t14 for large titles from the `sm` breakpoint up.
+- Named styles: `screenTitle` 26 / 35px 700, `articleBody` 16 / 24px 400, `articleNote` 14 / 22px 400. SEED asks for these before the numbered steps.
+- Medium does not weigh the same everywhere: SEED warns that Android draws Hangul 500 a little heavier than iOS.
+
+### Scale: SEED v2, the version before
+
+v2.seed-design.io is still up and names its styles by role. H1, H2, H3, Title 1 Bold, Body L1 and Body L2 are kept in the front matter as `h1`, `h2`, `h3`, `title`, `body` and `body-small`. For new work use the current steps.
+
+| Role | Size | Weight | Line height | Tracking |
+|---|---:|---:|---:|---:|
+| H1 | 48px | 700 | 135% | 0 |
+| H2 | 42px | 700 | 135% | 0 |
+| H3 | 34px | 700 | 135% | 0 |
+| Title 1 Bold | 24px | 700 | 135% | 0 |
+| Body L1 | 16px | 400 | 150% | -0.02em on web |
+| Body L2 | 14px | 400 | 150% | -0.02em on web |
+
+### Measured on the web
+
+daangn.com sets SEED's steps: section titles 20 / 27px 700, item titles 16 / 22px 700, navigation and labels 14 / 19px 500, counts 13 / 18px 400. The company site has a larger scale of its own in Karrot Sans: 64 / 84px, 42 / 58px and 28 / 44px at 700, body 16 / 28px at 400, with -0.6px tracking below the first headline.
+
+### The brand's own face: Karrot Sans
+
+Karrot drew its first typeface with Leedotype (이도타입) for the rebrand from 당근마켓 to 당근, and described it on 2024-07-26. The old lettering was heavy, blunt and rounded, and the company found it dull. The new one is a humanist sans with a hand still in it: strokes that start with a slight lift, like setting out for a trade, and first consonants a little larger than usual, for openness between neighbours. It was made for wordmark, titles and body alike, so that services such as jobs and ads could carry one name style. The company pages load Regular and Bold.
 
 | Evidence class | Karrot status |
 |---|---|
-| **Official product-use** | SEED v2 defines product typography roles around platform/system families rather than a branded display face |
-| **Live surface-use** | `-apple-system` was the visible first family across the inspected Karrot marketing surfaces |
-| **Official distributed asset** | SEED design tokens and components are published openly; no separate public Karrot typeface asset is asserted |
-| **Declared-only** | Pretendard Variable appeared in public stacks and FontFace declarations without visible first-family use in this capture |
-| **Unresolved** | Exact native-app runtime family resolution outside the published SEED semantic roles |
+| **Official product-use** | SEED: system faces on iOS, Android and macOS, Pretendard on Windows. Karrot Sans for the brand |
+| **Live surface-use** | Pretendard Variable for Hangul on daangn.com; Karrot Sans on the company pages; San Francisco for Latin on a Mac |
+| **Official distributed asset** | SEED's tokens and components are open source; Karrot Sans is not offered for download |
+| **Declared-only** | Karrot Sans in the style sheets of daangn.com and business.daangn.com; Pretendard Variable on karrotmarket.com |
+| **Unresolved** | Which face a given Android phone draws |
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** none for the observed web UI, which resolves to the OS system family (first family -apple-system). SEED defines product roles around platform and system families, and Pretendard Variable is declared only.
-- **Substitute:** none chosen; there is no brand face to stand in for.
-- **Safe default (not the brand face):** none listed; the UI face is already a system stack.
+- **Brand face:** Karrot Sans, on company and brand pages. No licence or download is offered, so nobody outside Karrot can install it. The app has no brand face by design: it is set in the device's own.
+- **Substitute for Karrot Sans, not the brand face:** Noto Sans KR for both scripts. It has the same humanist build and sets almost as dark (ink 0.242 against 0.249); its syllables are 1.6% wider and 3% taller, and the lifted strokes and larger first consonants are lost. For more of the hand, NanumHuman: 1.2% narrower and slightly darker. For Latin alone, Radio Canada has the same open letters with slanted ends and runs 4% narrower.
+- **Substitute for the app's Apple SD Gothic Neo, not the brand face:** Pretendard Variable, which is also what SEED itself falls back on. Same width to within half a percent. From Google Fonts only, Asta Sans (1.5% narrower) and IBM Plex Sans KR (2% wider, lighter) are equally near.
+- **Safe default (not the brand face):** none listed; Pretendard, SEED's own second choice, can be installed as it is.
 
 ### Values kept in prose
 
@@ -454,7 +661,7 @@ Interpretive claims (editorial, not documented Karrot statements):
 **Tier 2 (Philosophy/founders):** Crunchbase (Karrot + Kim Jae-hyun + Kim Yong-hyun profiles), KED Global ($180M unicorn 2021), Korea Herald (Canada 2M), ZoomInfo (HQ Gangnam), KoreaTechDesk.
 **Style ref:** `toss` (KR neighbor tone, retained).
 **Conflicts unresolved:** none
-**Resolved drift:** current SEED product Primary is `#ff6f0f`; current marketing-web CTA `#ff6600` is retained as a separate surface token. The prior 26px maximum and exact Pretendard/SF Mono claims were removed.
+**Resolved drift:** current SEED product Primary is `#ff6f0f`; current marketing-web CTA `#ff6600` is retained as a separate surface token. The prior 26px maximum was removed. On 2026-12-29 the current SEED scale (t1 to t14), Pretendard and Karrot Sans were read from the sources and added.
 
 ## Components
 
@@ -581,13 +788,13 @@ Sliders, Text Fields — and each variant above is its own documented component.
 
 ### Do
 - Use SEED Primary `#ff6f0f` for product-system work.
-- Use the system font result unless a target product surface proves another first family.
+- Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
 - Follow each SEED component's documented states and accessibility behavior.
 - Keep marketing `#ff6600` explicitly scoped to the observed public website.
 
 ### Don't
 - Don't relabel marketing `#ff6600` as SEED carrot-500.
-- Don't treat a declared Pretendard face as proof of visible use.
+- Don't set product text in Karrot Sans, and don't call its substitute by its name.
 - Don't reuse the retired 26px maximum; current SEED heading roles reach 48px.
 - Don't turn the karrotmarket.com listing card into native-app cards or sheets; it is a measured web-feed component, and native-app geometry remains unmeasured.
 - Don't read the browser's default focus ring on the listing card, footer link and category link as a Karrot focus style; those three controls have no authored focus style.
@@ -631,13 +838,13 @@ Karrot speaks like a trustworthy neighbor who just moved in next door: warm, pla
 
 ### Example Component Prompts
 - "Build a SEED primary action using semantic Primary `#ff6f0f`; use the Box Button's documented size and state contract rather than inventing geometry."
-- "Build a Karrot marketing header CTA with observed `#ff6600`, white text, 14px/500 System type, 36px height, and full-pill radius."
+- "Build a Karrot marketing header CTA with observed `#ff6600`, white text, 14px/500 in the device's own face, 36px height, and full-pill radius."
 - "Create a SEED text field with outlined and underlined variants, explicit label, error message, focused, readonly, required, invalid, and disabled states."
 
 ### Iteration Guide
 1. Choose the target surface first: SEED product system or Karrot marketing web.
 2. Keep `#ff6f0f` and `#ff6600` distinct.
-3. Start with System typography; Pretendard remains a fallback until target-surface use is proved.
+3. Start from `--seed-font-family` and load Pretendard for Windows; keep Karrot Sans, or its labeled substitute, for brand pages.
 4. Use only the 4/8/12/16/64 spacing observations as canonical shared values.
 5. Source component behavior from the current SEED page for that component.
 

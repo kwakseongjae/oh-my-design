@@ -1,0 +1,85 @@
+{
+ "schema": 2,
+ "target": "platform.pingfang-tc",
+ "reference": null,
+ "family": "PingFang TC",
+ "page": "https://www.pinkoi.com/",
+ "status": 200,
+ "measured": "2026-12-29T06:21:49.624Z",
+ "sizePx": 16,
+ "weights": [
+  400,
+  500,
+  600
+ ],
+ "genres": [
+  "sans"
+ ],
+ "class": null,
+ "platformFace": "PingFang TC",
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "han-hant": "永和九年歲在書體國語設計"
+ },
+ "brand": {
+  "weightRange": null,
+  "weights": {
+   "400": {
+    "han-hant": {
+     "inkDensity": 0.3183,
+     "xHeightRatio": 0.9153,
+     "avgAdvance": 1,
+     "inkTop": 0.8152,
+     "inkBottom": 0.1,
+     "inkWidth": 0.8957,
+     "syllableAdvance": 1,
+     "drawnBy": [
+      "PingFangTC-Regular"
+     ]
+    }
+   },
+   "500": {
+    "han-hant": {
+     "inkDensity": 0.4006,
+     "xHeightRatio": 0.9227,
+     "avgAdvance": 1,
+     "inkTop": 0.8195,
+     "inkBottom": 0.1032,
+     "inkWidth": 0.9044,
+     "syllableAdvance": 1,
+     "drawnBy": [
+      "PingFangTC-Medium"
+     ]
+    }
+   },
+   "600": {
+    "han-hant": {
+     "inkDensity": 0.4333,
+     "xHeightRatio": 0.9258,
+     "avgAdvance": 1,
+     "inkTop": 0.8213,
+     "inkBottom": 0.1045,
+     "inkWidth": 0.9083,
+     "syllableAdvance": 1,
+     "drawnBy": [
+      "PingFangTC-Semibold"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "han-hant": {
+   "offered": 5,
+   "chosen": "Noto Sans TC",
+   "rule": "best Google Fonts candidate",
+   "ranked": [
+    { "family": "Noto Sans TC", "provider": "google", "eligible": true, "score": 0.0011, "advance": 0, "xHeight": 0.0027, "weightMiss": 0, "class": "humanist", "texture": 0.0124, "xHeightRatio": 0.9162, "avgAdvance": 1, "inkDensity": 0.3261, "drawnAt": [ 400, 500, 600 ] },
+    { "family": "Noto Sans HK", "provider": "google", "eligible": true, "score": 0.0009, "advance": 0, "xHeight": 0.0023, "weightMiss": 0, "class": "humanist", "texture": 0.0125, "xHeightRatio": 0.9158, "avgAdvance": 1, "inkDensity": 0.3247, "drawnAt": [ 400, 500, 600 ] },
+    { "family": "Chiron Hei HK", "provider": "google", "eligible": true, "score": 0.001, "advance": 0, "xHeight": 0.0026, "weightMiss": 0, "class": "humanist", "texture": 0.0129, "xHeightRatio": 0.916, "avgAdvance": 1, "inkDensity": 0.33, "drawnAt": [ 400, 500, 600 ] },
+    { "family": "Chocolate Classical Sans", "provider": "google", "eligible": true, "score": 0.079, "advance": 0, "xHeight": 0.0127, "weightMiss": 0.6667, "class": "humanist", "texture": 0.079, "xHeightRatio": 0.9095, "avgAdvance": 1, "inkDensity": 0.3271, "drawnAt": [ 400, 400, 400 ] },
+    { "family": "LINE Seed TW", "provider": "other", "eligible": true, "score": 0.0814, "advance": 0, "xHeight": 0.0189, "weightMiss": 0.6667, "class": "geometric", "texture": 0.0578, "xHeightRatio": 0.9031, "avgAdvance": 1, "inkDensity": 0.3245, "drawnAt": [ 400, 400, 700 ] }
+   ]
+  }
+ }
+}

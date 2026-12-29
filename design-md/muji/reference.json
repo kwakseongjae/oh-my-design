@@ -22,13 +22,19 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-11-03",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
         "kind": "product-surface",
         "url": "https://www.muji.com",
         "inspected": "2026-11-03"
+      },
+      {
+        "id": "ryohin-corporate",
+        "kind": "corporate",
+        "url": "https://www.ryohin-keikaku.jp/",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -109,6 +115,18 @@
         "kind": "official-doc",
         "url": "https://www.muji.com/jp/ja/shop/046604/articles/events-and-areainfo/events/1636182",
         "captured": "2026-11-03"
+      },
+      {
+        "id": "ryohin-live",
+        "kind": "product-surface",
+        "url": "https://www.ryohin-keikaku.jp/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "morisawa-mb101",
+        "kind": "official-doc",
+        "url": "https://www.morisawa.co.jp/fonts/specimen/1202",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -485,12 +503,6 @@
         "method": "computed-style",
         "captured": "2026-11-03"
       },
-      "fonts.roles.sans": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-11-03"
-      },
       "typography.footer.lineHeight": {
         "surface_id": "home",
         "source_id": "home-live",
@@ -586,6 +598,258 @@
         "source_id": "home-live",
         "method": "computed-style",
         "captured": "2026-11-03"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-11-03"
+      },
+      "fonts.roles.corporate": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.fontSize": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.fontWeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.lineHeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.use": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.fontSize": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.fontWeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.lineHeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.use": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.fontSize": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.fontWeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.lineHeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.use": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-subheading.fontSize": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-subheading.fontWeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-subheading.lineHeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-subheading.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-subheading.use": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-news.fontSize": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-news.fontWeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-news.lineHeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-news.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-news.use": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.fontSize": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.fontWeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.lineHeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.use": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontSize": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontWeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.lineHeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.use": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.fontSize": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.fontWeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.lineHeight": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.use": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       }
     }
   },
@@ -593,11 +857,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 33,
+      "warnings": 41,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 5,
+      "unknown-typography-property": 13,
       "extension-component-property": 12,
       "missing-primary": 1,
       "orphaned-tokens": 15
@@ -631,6 +895,54 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.footer.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-hero.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-subheading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-news.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-menu.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-label.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -802,6 +1114,45 @@
         "message": "'search-hover' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Gothic MB101 DemiBold": {
+        "kana": {
+          "family": "M PLUS 1",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@100..900&display=swap",
+          "metrics": {
+            "xHeightRatio": 0.8675,
+            "avgAdvance": 1,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0291,
+              "avgAdvance": 0,
+              "score": 0.0126,
+              "texture": 0.0223,
+              "inkDensity": 0.3691,
+              "brandInkDensity": 0.3743,
+              "brandXHeightRatio": 0.8966,
+              "brandAvgAdvance": 1,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "感じ良い暮らしと社会の実現に貢献する",
+              "weights": "600",
+              "drawnAt": "600",
+              "sizePx": 26,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.ryohin-keikaku.jp/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/muji.mb101.json"
+            }
+          }
+        }
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

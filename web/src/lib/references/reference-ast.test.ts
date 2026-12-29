@@ -112,7 +112,7 @@ describe("Reference AST normalization", () => {
     expect(ast.tokens.typography.families.mono).toBeUndefined();
     expect(ast.tokens.typography.families["corporate-web"]).toBeUndefined();
     expect(ast.tokens.typography.families.brand).toBeUndefined();
-    expect(Object.keys(ast.tokens.typography.tiers)).toHaveLength(8);
+    expect(Object.keys(ast.tokens.typography.tiers)).toHaveLength(16);
     expect(Object.keys(ast.tokens.components)).toHaveLength(13);
   });
 

@@ -374,7 +374,7 @@ it("passes font evidence classes through and attaches measured, per-script subst
   expect(result.isError).not.toBe(true);
   const data = outputs.get_tokens.parse(result.structuredContent);
   expect(data.fonts?.faces?.["Toss Product Sans"].evidence).toEqual(["official-product-use", "live-surface-use"]);
-  expect(data.fonts?.faces?.Tossface.evidence).toEqual(["declared-only"]);
+  expect(data.fonts?.faces?.Tossface.evidence).toEqual(["live-surface-use", "official-distributed-asset"]);
   expect(data.fonts?.substitutes?.map((item) => item.script)).toEqual(["latin", "hangul"]);
   for (const substitute of data.fonts?.substitutes ?? []) {
     expect(substitute.label).toBe("substitute — not the brand face");
@@ -383,6 +383,11 @@ it("passes font evidence classes through and attaches measured, per-script subst
   expect(data.fonts?.safe_defaults?.hangul[0].label).toBe("safe default (not the brand face)");
   const family = data.groups.typography.find((value) => value.path === "typography.h1.fontFamily")!;
   expect(family.substitutes).toHaveLength(2);
+  // Karrot's site is set in Pretendard, which also stands in for another of its faces: named alone it is no substitute.
+  const karrot = outputs.get_tokens.parse((await tool("get_tokens", { id: "karrot", groups: ["typography"] })).structuredContent);
+  const web = karrot.groups.typography.find((value) => value.path === "fonts.roles.web")!;
+  expect(web.value).toBe("Pretendard Variable");
+  expect(web).not.toHaveProperty("substitutes");
 });
 
 it("answers the default toss token request in a fraction of the budget, naming the group it left out", async () => {
@@ -399,7 +404,7 @@ it("answers the default toss token request in a fraction of the budget, naming t
   expect(typography.groups.typography.length).toBeGreaterThan(0);
   expect(typography).not.toHaveProperty("omitted_for_size");
   // An ordinary reference still answers with every group it has.
-  expect(outputs.get_tokens.parse((await tool("get_tokens", { id: "karrot" })).structuredContent)).not.toHaveProperty("omitted_for_size");
+  expect(outputs.get_tokens.parse((await tool("get_tokens", { id: "kakaobank" })).structuredContent)).not.toHaveProperty("omitted_for_size");
 });
 
 describe("a client that reads only the text", () => {

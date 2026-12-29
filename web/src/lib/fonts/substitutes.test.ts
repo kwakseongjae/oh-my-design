@@ -53,7 +53,7 @@ describe("getSubstitutes", () => {
   });
 
   it("returns nothing where no substitute was measured or none is needed", () => {
-    for (const id of ["karrot", "kakaobank", "banksalad", "freee", "104", "line", "pixiv", "stripe", "eslite", "no-such-reference"]) {
+    for (const id of ["kakaobank", "banksalad", "freee", "104", "line", "pixiv", "stripe", "eslite", "no-such-reference"]) {
       expect(getSubstitutes(id), id).toEqual([]);
     }
   });

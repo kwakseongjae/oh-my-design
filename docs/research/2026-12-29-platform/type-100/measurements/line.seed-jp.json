@@ -1,0 +1,143 @@
+{
+ "schema": 2,
+ "target": "line.seed-jp",
+ "reference": "line",
+ "family": "LINESeedJP",
+ "page": "https://www.lycorp.co.jp/ja/",
+ "status": 200,
+ "measured": "2026-12-29T06:21:34.361Z",
+ "sizePx": 16,
+ "weights": [
+  400,
+  700
+ ],
+ "genres": [
+  "sans",
+  "rounded"
+ ],
+ "class": null,
+ "platformFace": null,
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "latin": "The quick brown fox jumps over the lazy dog",
+  "kana": "あのまちで書いた日本語アマドキ"
+ },
+ "brand": {
+  "weightRange": "400, 700, 900 (3 static weights; intermediate weights snap to them, no wght axis)",
+  "weights": {
+   "400": {
+    "latin": {
+     "inkDensity": 0.195,
+     "xHeightRatio": 0.6778,
+     "avgAdvance": 0.5277,
+     "capHeight": 0.751,
+     "xHeight": 0.509,
+     "ascender": 0.768,
+     "descender": 0.2594,
+     "digitAdvance": 0.6526,
+     "digitsTabularByDefault": false,
+     "drawnBy": [
+      "LINESeedJP_OTF-Regular"
+     ]
+    },
+    "kana": {
+     "inkDensity": 0.2201,
+     "xHeightRatio": 0.8348,
+     "avgAdvance": 1,
+     "inkTop": 0.7856,
+     "inkBottom": 0.0492,
+     "inkWidth": 0.834,
+     "syllableAdvance": 1,
+     "kanaRatio": 0.9339,
+     "drawnBy": [
+      "LINESeedJP_OTF-Regular"
+     ]
+    }
+   },
+   "700": {
+    "latin": {
+     "inkDensity": 0.2894,
+     "xHeightRatio": 0.6913,
+     "avgAdvance": 0.5632,
+     "capHeight": 0.758,
+     "xHeight": 0.524,
+     "ascender": 0.775,
+     "descender": 0.2774,
+     "digitAdvance": 0.6531,
+     "digitsTabularByDefault": false,
+     "drawnBy": [
+      "LINESeedJP_OTF-Bold"
+     ]
+    },
+    "kana": {
+     "inkDensity": 0.3511,
+     "xHeightRatio": 0.8525,
+     "avgAdvance": 1,
+     "inkTop": 0.7963,
+     "inkBottom": 0.0562,
+     "inkWidth": 0.8361,
+     "syllableAdvance": 1,
+     "kanaRatio": 0.9464,
+     "drawnBy": [
+      "LINESeedJP_OTF-Bold"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "latin": {
+   "offered": 88,
+   "chosen": "LINE Seed TW",
+   "rule": "non-Google candidate scores 0.0004 ≤ 0.8 × best Google 0.0246 (Comfortaa)",
+   "ranked": [
+    { "family": "LINE Seed TW", "provider": "other", "eligible": true, "score": 0.0004, "advance": 0.0008, "xHeight": 0, "weightMiss": 0, "class": "geometric", "texture": 0.001, "xHeightRatio": 0.6778, "avgAdvance": 0.5285, "inkDensity": 0.1952, "drawnAt": [ 400, 700 ] },
+    { "family": "NanumSquareNeo", "provider": "other", "eligible": true, "score": 0.0234, "advance": 0.0431, "xHeight": 0.0048, "weightMiss": 0, "class": null, "texture": 0.1174, "xHeightRatio": 0.6803, "avgAdvance": 0.516, "inkDensity": 0.1836, "drawnAt": [ 400, 700 ] },
+    { "family": "Comfortaa", "provider": "google", "eligible": true, "score": 0.0246, "advance": 0.0302, "xHeight": 0.0244, "weightMiss": 0, "class": null, "texture": 0.1878, "xHeightRatio": 0.7013, "avgAdvance": 0.5355, "inkDensity": 0.1733, "drawnAt": [ 400, 700 ] },
+    { "family": "Kakao Small Sans", "provider": "other", "eligible": true, "score": 0.0489, "advance": 0.0195, "xHeight": 0.1006, "weightMiss": 0, "class": null, "texture": 0.0653, "xHeightRatio": 0.751, "avgAdvance": 0.5318, "inkDensity": 0.2042, "drawnAt": [ 400, 700 ] },
+    { "family": "Epilogue", "provider": "google", "eligible": true, "score": 0.0495, "advance": 0.0586, "xHeight": 0.0519, "weightMiss": 0, "class": "geometric", "texture": 0.0568, "xHeightRatio": 0.72, "avgAdvance": 0.5021, "inkDensity": 0.2031, "drawnAt": [ 400, 700 ] },
+    { "family": "M PLUS 1p", "provider": "google", "eligible": true, "score": 0.0496, "advance": 0.0675, "xHeight": 0.0407, "weightMiss": 0, "class": null, "texture": 0.1318, "xHeightRatio": 0.7123, "avgAdvance": 0.4967, "inkDensity": 0.1677, "drawnAt": [ 400, 700 ] },
+    { "family": "Space Grotesk", "provider": "google", "eligible": true, "score": 0.0496, "advance": 0.0776, "xHeight": 0.0277, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0956, "xHeightRatio": 0.6984, "avgAdvance": 0.5024, "inkDensity": 0.1781, "drawnAt": [ 400, 700 ] },
+    { "family": "Sora", "provider": "google", "eligible": true, "score": 0.0508, "advance": 0.0378, "xHeight": 0.0821, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.094, "xHeightRatio": 0.7315, "avgAdvance": 0.5188, "inkDensity": 0.212, "drawnAt": [ 400, 700 ] },
+    { "family": "Be Vietnam Pro", "provider": "google", "eligible": true, "score": 0.0512, "advance": 0.0664, "xHeight": 0.0464, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0653, "xHeightRatio": 0.7162, "avgAdvance": 0.5001, "inkDensity": 0.2142, "drawnAt": [ 400, 700 ] },
+    { "family": "M PLUS 2", "provider": "google", "eligible": true, "score": 0.0523, "advance": 0.0729, "xHeight": 0.0407, "weightMiss": 0, "class": null, "texture": 0.0611, "xHeightRatio": 0.7123, "avgAdvance": 0.4999, "inkDensity": 0.1809, "drawnAt": [ 400, 700 ] },
+    { "family": "M PLUS 1", "provider": "google", "eligible": true, "score": 0.0529, "advance": 0.0742, "xHeight": 0.0407, "weightMiss": 0, "class": null, "texture": 0.0611, "xHeightRatio": 0.7123, "avgAdvance": 0.4992, "inkDensity": 0.1808, "drawnAt": [ 400, 700 ] },
+    { "family": "Montserrat", "provider": "google", "eligible": true, "score": 0.0537, "advance": 0.0222, "xHeight": 0.1097, "weightMiss": 0, "class": "geometric", "texture": 0.0953, "xHeightRatio": 0.7507, "avgAdvance": 0.5192, "inkDensity": 0.1634, "drawnAt": [ 400, 700 ] },
+    { "family": "BIZ UDPGothic", "provider": "google", "eligible": true, "score": 0.0544, "advance": 0.069, "xHeight": 0.0512, "weightMiss": 0, "class": null, "texture": 0.062, "xHeightRatio": 0.7195, "avgAdvance": 0.576, "inkDensity": 0.1999, "drawnAt": [ 400, 700 ] },
+    { "family": "LINE Seed Sans KR", "provider": "other", "eligible": true, "score": 0.0566, "advance": 0.0992, "xHeight": 0.018, "weightMiss": 0, "class": "geometric", "texture": 0.0256, "xHeightRatio": 0.688, "avgAdvance": 0.4806, "inkDensity": 0.1924, "drawnAt": [ 400, 700 ] },
+    { "family": "LINE Seed Sans", "provider": "other", "eligible": true, "score": 0.0566, "advance": 0.0992, "xHeight": 0.018, "weightMiss": 0, "class": "geometric", "texture": 0.0249, "xHeightRatio": 0.688, "avgAdvance": 0.4806, "inkDensity": 0.1926, "drawnAt": [ 400, 700 ] },
+    { "family": "BIZ UDGothic", "provider": "google", "eligible": true, "score": 0.0611, "advance": 0.0823, "xHeight": 0.0512, "weightMiss": 0, "class": null, "texture": 0.113, "xHeightRatio": 0.7195, "avgAdvance": 0.5, "inkDensity": 0.1837, "drawnAt": [ 400, 700 ] },
+    { "family": "Wix Madefor Text", "provider": "google", "eligible": true, "score": 0.0615, "advance": 0.1098, "xHeight": 0.017, "weightMiss": 0, "class": "geometric", "texture": 0.0788, "xHeightRatio": 0.6881, "avgAdvance": 0.4775, "inkDensity": 0.1788, "drawnAt": [ 400, 700 ] },
+    { "family": "M PLUS Rounded 1c", "provider": "google", "eligible": true, "score": 0.0631, "advance": 0.0944, "xHeight": 0.0407, "weightMiss": 0, "class": null, "texture": 0.1188, "xHeightRatio": 0.7123, "avgAdvance": 0.4823, "inkDensity": 0.1713, "drawnAt": [ 400, 700 ] },
+    { "family": "Lexend", "provider": "google", "eligible": true, "score": 0.0639, "advance": 0.0483, "xHeight": 0.1021, "weightMiss": 0, "class": "geometric", "texture": 0.1008, "xHeightRatio": 0.7504, "avgAdvance": 0.5022, "inkDensity": 0.2271, "drawnAt": [ 400, 700 ] },
+    { "family": "Nunito Sans", "provider": "google", "eligible": true, "score": 0.0692, "advance": 0.1302, "xHeight": 0.0106, "weightMiss": 0, "class": "rounded", "texture": 0.1143, "xHeightRatio": 0.6898, "avgAdvance": 0.4654, "inkDensity": 0.1793, "drawnAt": [ 400, 700 ] },
+    { "family": "DM Sans", "provider": "google", "eligible": true, "score": 0.0696, "advance": 0.102, "xHeight": 0.0477, "weightMiss": 0, "class": "geometric", "texture": 0.0399, "xHeightRatio": 0.7171, "avgAdvance": 0.4774, "inkDensity": 0.1936, "drawnAt": [ 400, 700 ] },
+    { "family": "Mulish", "provider": "google", "eligible": true, "score": 0.0706, "advance": 0.1072, "xHeight": 0.0438, "weightMiss": 0, "class": "geometric", "texture": 0.1001, "xHeightRatio": 0.7125, "avgAdvance": 0.4783, "inkDensity": 0.182, "drawnAt": [ 400, 700 ] },
+    { "family": "Kakao Big Sans", "provider": "other", "eligible": true, "score": 0.0708, "advance": 0.0654, "xHeight": 0.0979, "weightMiss": 0, "class": null, "texture": 0.0463, "xHeightRatio": 0.7497, "avgAdvance": 0.5034, "inkDensity": 0.1974, "drawnAt": [ 400, 700 ] },
+    { "family": "Nunito", "provider": "google", "eligible": true, "score": 0.0709, "advance": 0.1279, "xHeight": 0.0179, "weightMiss": 0, "class": "rounded", "texture": 0.1222, "xHeightRatio": 0.6945, "avgAdvance": 0.4663, "inkDensity": 0.1783, "drawnAt": [ 400, 700 ] }
+   ]
+  },
+  "kana": {
+   "offered": 15,
+   "chosen": "M PLUS 1p",
+   "rule": "best Google Fonts candidate",
+   "ranked": [
+    { "family": "M PLUS 1p", "provider": "google", "eligible": true, "score": 0.0018, "advance": 0, "xHeight": 0.0047, "weightMiss": 0, "class": null, "texture": 0.0147, "xHeightRatio": 0.8385, "avgAdvance": 1, "inkDensity": 0.2249, "drawnAt": [ 400, 700 ] },
+    { "family": "M PLUS Rounded 1c", "provider": "google", "eligible": true, "score": 0.0002, "advance": 0, "xHeight": 0.0006, "weightMiss": 0, "class": null, "texture": 0.0158, "xHeightRatio": 0.8356, "avgAdvance": 1, "inkDensity": 0.2205, "drawnAt": [ 400, 700 ] },
+    { "family": "M PLUS 2", "provider": "google", "eligible": true, "score": 0.0048, "advance": 0, "xHeight": 0.0123, "weightMiss": 0, "class": null, "texture": 0.0229, "xHeightRatio": 0.8446, "avgAdvance": 1, "inkDensity": 0.2324, "drawnAt": [ 400, 700 ] },
+    { "family": "Noto Sans JP", "provider": "google", "eligible": true, "score": 0.0052, "advance": 0, "xHeight": 0.0133, "weightMiss": 0, "class": "humanist", "texture": 0.0269, "xHeightRatio": 0.8389, "avgAdvance": 1, "inkDensity": 0.2214, "drawnAt": [ 400, 700 ] },
+    { "family": "M PLUS 1", "provider": "google", "eligible": true, "score": 0.0046, "advance": 0, "xHeight": 0.0118, "weightMiss": 0, "class": null, "texture": 0.0273, "xHeightRatio": 0.8441, "avgAdvance": 1, "inkDensity": 0.2342, "drawnAt": [ 400, 700 ] },
+    { "family": "IBM Plex Sans JP", "provider": "google", "eligible": true, "score": 0.0026, "advance": 0, "xHeight": 0.0066, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0301, "xHeightRatio": 0.8334, "avgAdvance": 1, "inkDensity": 0.2019, "drawnAt": [ 400, 700 ] },
+    { "family": "Murecho", "provider": "google", "eligible": true, "score": 0.0052, "advance": 0, "xHeight": 0.0133, "weightMiss": 0, "class": "humanist", "texture": 0.0378, "xHeightRatio": 0.8426, "avgAdvance": 1, "inkDensity": 0.2321, "drawnAt": [ 400, 700 ] },
+    { "family": "BIZ UDGothic", "provider": "google", "eligible": true, "score": 0.0136, "advance": 0, "xHeight": 0.0349, "weightMiss": 0, "class": null, "texture": 0.0427, "xHeightRatio": 0.8627, "avgAdvance": 1, "inkDensity": 0.2311, "drawnAt": [ 400, 700 ] },
+    { "family": "Zen Kaku Gothic Antique", "provider": "google", "eligible": true, "score": 0.002, "advance": 0, "xHeight": 0.0052, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0809, "xHeightRatio": 0.8347, "avgAdvance": 1, "inkDensity": 0.1787, "drawnAt": [ 400, 700 ] },
+    { "family": "Zen Kaku Gothic New", "provider": "google", "eligible": true, "score": 0.0115, "advance": 0, "xHeight": 0.0296, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0935, "xHeightRatio": 0.8002, "avgAdvance": 1, "inkDensity": 0.1704, "drawnAt": [ 400, 700 ] },
+    { "family": "Zen Maru Gothic", "provider": "google", "eligible": true, "score": 0.0054, "advance": 0, "xHeight": 0.0139, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.106, "xHeightRatio": 0.8122, "avgAdvance": 1, "inkDensity": 0.1665, "drawnAt": [ 400, 700 ] },
+    { "family": "BIZ UDPGothic", "provider": "google", "eligible": true, "score": 0.0294, "advance": 0.0317, "xHeight": 0.0349, "weightMiss": 0, "class": null, "texture": 0.0453, "xHeightRatio": 0.8627, "avgAdvance": 0.9633, "inkDensity": 0.2398, "drawnAt": [ 400, 700 ] },
+    { "family": "Sawarabi Gothic", "provider": "google", "eligible": true, "score": 0.0596, "advance": 0, "xHeight": 0.0104, "weightMiss": 0.5, "class": null, "texture": 0.0971, "xHeightRatio": 0.8368, "avgAdvance": 1, "inkDensity": 0.2285, "drawnAt": [ 400, 400 ] },
+    { "family": "Kosugi Maru", "provider": "google", "eligible": true, "score": 0.0596, "advance": 0, "xHeight": 0.0105, "weightMiss": 0.5, "class": "rounded", "texture": 0.0813, "xHeightRatio": 0.8443, "avgAdvance": 1, "inkDensity": 0.2521, "drawnAt": [ 400, 400 ] },
+    { "family": "Kosugi", "provider": "google", "eligible": true, "score": 0.0596, "advance": 0, "xHeight": 0.0105, "weightMiss": 0.5, "class": "grotesk", "texture": 0.0847, "xHeightRatio": 0.8461, "avgAdvance": 1, "inkDensity": 0.2477, "drawnAt": [ 400, 400 ] }
+   ]
+  }
+ }
+}

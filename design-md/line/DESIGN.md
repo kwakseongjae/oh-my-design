@@ -25,31 +25,110 @@ typography:
   heading-1:
     fontSize: 24px
     fontWeight: 900
-    use: Messenger product heading 1; official Heavy role
+    use: Messenger heading 1; Heavy
   heading-2:
     fontSize: 17px
     fontWeight: 700
-    use: Messenger product heading 2
+    use: Messenger heading 2; Bold
   title-1:
     fontSize: 23px
     fontWeight: 700
-    use: Messenger product title 1
+    use: Messenger title 1; Bold
   title-3:
     fontSize: 16px
     fontWeight: 500
-    use: Messenger product title 3; Medium or Semibold
+    use: Messenger title 3; Medium or Semibold
   body-1:
     fontSize: 16px
     fontWeight: 400
-    use: Messenger primary body
+    use: Messenger body 1; Regular
   body-2:
     fontSize: 14px
     fontWeight: 400
-    use: Messenger secondary body
+    use: Messenger body 2; Regular
   body-4:
     fontSize: 12px
     fontWeight: 400
-    use: Minimum recommended Messenger body role
+    use: Messenger body 4, the smallest recommended; Regular
+  heading-3:
+    fontSize: 14px
+    fontWeight: 700
+    use: Messenger heading 3; Bold
+  heading-4:
+    fontSize: 13px
+    fontWeight: 400
+    use: Messenger heading 4; Regular
+  title-2:
+    fontSize: 19px
+    fontWeight: 600
+    use: Messenger title 2; Semibold or Bold
+  title-4:
+    fontSize: 15px
+    fontWeight: 500
+    use: Messenger title 4; Medium or Semibold
+  title-5:
+    fontSize: 14px
+    fontWeight: 500
+    use: Messenger title 5; Medium or Semibold
+  body-3:
+    fontSize: 13px
+    fontWeight: 400
+    use: Messenger body 3; Regular
+  corporate-heading:
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 29.76px
+    letterSpacing: 1.6px
+    fontFamily: LINESeedJP, sans-serif
+    use: lycorp.co.jp section title
+  corporate-title:
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 27px
+    letterSpacing: 0.96px
+    fontFamily: LINESeedJP, sans-serif
+    use: lycorp.co.jp story title
+  corporate-body:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: 0.96px
+    fontFamily: LINESeedJP, sans-serif
+    use: lycorp.co.jp text
+  corporate-menu:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 17.36px
+    letterSpacing: 1.6px
+    fontFamily: LINESeedJP, sans-serif
+    use: lycorp.co.jp menu
+  corporate-label:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 19.8px
+    letterSpacing: 0.96px
+    fontFamily: LINESeedJP, sans-serif
+    use: lycorp.co.jp small links
+  marketing-title:
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 48px
+    use: line.me service title
+  marketing-product:
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 26px
+    use: line.me product name
+  marketing-lead:
+    fontSize: 20px
+    fontWeight: 400
+    lineHeight: 32px
+    use: line.me introduction
+  marketing-body:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20.01px
+    use: line.me description
 rounded:
   button: 5px
   button-large: 6px
@@ -122,18 +201,157 @@ components:
 fonts:
   roles:
     sans: System
+    ios: SF Pro Text
+    ios-japanese: Hiragino Sans
+    ios-chinese: PingFang
+    ios-korean: Apple SD Gothic Neo
+    ios-thai: Thonburi
+    android: Roboto
+    android-japanese: Noto Sans CJK JP
+    android-chinese: Noto Sans CJK TC
+    android-korean: Noto Sans CJK KR
+    android-thai: Noto Sans CJK Thai
     display: LINESeed
+    web: Arial
+    corporate: LINESeedJP
   faces:
     LINESeed:
       name: LINE Seed
+      scripts:
+        - latin
       evidence:
         - live-surface-use
         - official-distributed-asset
-      surface: marketing and design-system documentation display roles
+      surface: headlines of line.me and of the design-system pages
       source: https://seed.line.me/index_en.html
       licence: OFL-1.1
       distribution: public
-      note: Messenger product UI uses each platform's system font instead.
+      note: Drawn with Dalton Maag (Latin) and Sandoll (Hangul); opened to everyone on Hangul Day 2022. Messenger does not use it.
+    System:
+      name: the system face of each phone (iOS SF Pro, Hiragino Sans, Apple SD Gothic Neo; Android Roboto, Noto Sans CJK)
+      evidence:
+        - official-product-use
+      surface: LINE Messenger
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      distribution: none-asserted
+      note: LINE Design System for Messenger 3.5 selects the system font of each OS and lists the faces for iOS and for Android.
+    SF Pro Text:
+      scripts:
+        - latin
+      evidence:
+        - official-product-use
+      surface: Messenger on iOS
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      distribution: none-asserted
+      note: With SF Pro Display for large sizes; Light, Regular, Medium, Semibold, Bold and Heavy.
+    Hiragino Sans:
+      scripts:
+        - kana
+      evidence:
+        - official-product-use
+      surface: Messenger on iOS
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      distribution: none-asserted
+      note: Weights W3, W6 and W7.
+    PingFang:
+      scripts:
+        - han-hant
+        - han-hans
+      evidence:
+        - official-product-use
+      surface: Messenger on iOS
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      distribution: none-asserted
+      note: Regular, Medium and Semibold.
+    Apple SD Gothic Neo:
+      scripts:
+        - hangul
+      evidence:
+        - official-product-use
+      surface: Messenger on iOS
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      distribution: none-asserted
+      note: Light, Regular, Medium, Semibold and Bold.
+    Thonburi:
+      scripts:
+        - thai
+      evidence:
+        - official-product-use
+      surface: Messenger on iOS
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      distribution: none-asserted
+      note: Regular, Bold and Extrabold.
+    LINESeedJP:
+      name: LINE Seed JP
+      scripts:
+        - kana
+        - latin
+      evidence:
+        - live-surface-use
+        - official-distributed-asset
+      surface: every text of lycorp.co.jp, the company behind LINE
+      source: https://seed.line.me/index_jp.html
+      licence: OFL-1.1
+      distribution: public
+      note: Also on Google Fonts, in Thin, Regular, Bold and ExtraBold.
+    Arial:
+      scripts:
+        - latin
+      evidence:
+        - live-surface-use
+      surface: text of line.me
+      source: https://line.me/en/
+      distribution: none-asserted
+      note: The page asks for "SFPro", loads no such file, and falls to Arial; Japanese falls to the face of the reader's system.
+    Roboto:
+      scripts:
+        - latin
+      evidence:
+        - official-product-use
+      surface: Messenger on Android
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      licence: OFL-1.1
+      distribution: public
+      note: Regular and Bold.
+    Noto Sans CJK JP:
+      scripts:
+        - kana
+      evidence:
+        - official-product-use
+      surface: Messenger on Android
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      licence: OFL-1.1
+      distribution: public
+      note: Regular and Bold.
+    Noto Sans CJK TC:
+      scripts:
+        - han-hant
+      evidence:
+        - official-product-use
+      surface: Messenger on Android
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      licence: OFL-1.1
+      distribution: public
+      note: Regular and Bold.
+    Noto Sans CJK KR:
+      scripts:
+        - hangul
+      evidence:
+        - official-product-use
+      surface: Messenger on Android
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      licence: OFL-1.1
+      distribution: public
+      note: Regular and Bold.
+    Noto Sans CJK Thai:
+      scripts:
+        - thai
+      evidence:
+        - official-product-use
+      surface: Messenger on Android
+      source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
+      distribution: unresolved
+      note: Regular and Bold. LINE's name for it; Noto publishes its Thai as Noto Sans Thai.
 ---
 
 # Design System Inspiration of LINE
@@ -210,49 +428,88 @@ The previous `#07b53b` green was removed. It appeared in an older live tab captu
 
 ## Typography
 
-### Font evidence boundary
+### Faces by surface and script
 
-| Evidence class | Resolution |
+| Surface | Latin | Japanese | Chinese | Korean | Thai |
+|---|---|---|---|---|---|
+| LINE Messenger on iOS | SF Pro Text, SF Pro Display | Hiragino Sans | PingFang | Apple SD Gothic Neo | Thonburi |
+| LINE Messenger on Android | Roboto | Noto Sans CJK JP | Noto Sans CJK TC | Noto Sans CJK KR | Noto Sans CJK Thai |
+| line.me, headlines | LINE Seed | device | | | |
+| line.me, text | Arial | device (Hiragino on a Mac) | | | |
+| lycorp.co.jp, the company | LINE Seed JP | LINE Seed JP | | | |
+
+The Messenger rows are the LINE Design System for Messenger (version 3.5, read again 2026-12-29): it selects the system font of each OS and lists the faces with the weights each one has. A phone maker may put its own face in place of Android's. On line.me the style sheet asks for `SFPro`, a name no file stands behind, so its text falls to Arial; that is a gap in the page, not LINE's choice of face.
+
+| Face | Weights LINE lists |
 |---|---|
-| Official product-use | Messenger guidance specifies OS-native system fonts by platform. |
-| Live surface-use | Design-system pages use `system-ui`; marketing and documentation display roles use loaded `LINESeed`. |
-| Official distributed asset | LINESeed is official, but distribution does not make it the Messenger UI default. |
-| Declared-only | `SF Pro Text` and `SF Pro Display` declarations had zero observed usage. |
-| Unresolved | `SFPro` on the marketing surface had no resolved loaded face. |
+| SF Pro Text, SF Pro Display | Light, Regular, Medium, Semibold, Bold, Heavy |
+| Hiragino Sans | W3, W6, W7 |
+| PingFang | Regular, Medium, Semibold |
+| Apple SD Gothic Neo | Light, Regular, Medium, Semibold, Bold |
+| Thonburi | Regular, Bold, Extrabold |
+| Roboto and every Noto Sans CJK | Regular, Bold |
 
-Specimen availability is separate for system UI and LINESeed; neither is a substitute for the other.
+So a Medium or Semibold in the scale below is an iOS weight: on Android LINE counts on Regular and Bold only.
 
-### Product UI
+### Scale: Messenger
 
-The official Messenger typography guideline explicitly uses each operating system's system font. It lists SF Pro Text/Display and localized iOS fonts such as Hiragino Sans, PingFang, Apple SD Gothic Neo, and Thonburi. These are platform mappings, not a license to hard-code SF Pro as the universal LINE font.
+Published, in points. No line height or tracking is given. LINE calls the scale recommended, so that sizes and weights can be combined freely, but not below 12.
 
-| Role | Size | Weight |
+| Style | Size | Weight |
 |---|---:|---|
-| Heading 1 | 24pt | Heavy |
-| Heading 2 | 17pt | Bold |
-| Heading 3 | 14pt | Bold |
-| Heading 4 | 13pt | Regular |
-| Title 1 | 23pt | Bold |
-| Title 2 | 19pt | Semibold or Bold |
-| Title 3 | 16pt | Medium or Semibold |
-| Title 4 | 15pt | Medium or Semibold |
-| Title 5 | 14pt | Medium or Semibold |
-| Body 1 | 16pt | Regular |
-| Body 2 | 14pt | Regular |
-| Body 3 | 13pt | Regular |
-| Body 4 | 12pt | Regular |
+| Heading 1 | 24 | Heavy |
+| Title 1 | 23 | Bold |
+| Title 2 | 19 | Semibold or Bold |
+| Heading 2 | 17 | Bold |
+| Title 3 | 16 | Medium or Semibold |
+| Body 1 | 16 | Regular |
+| Title 4 | 15 | Medium or Semibold |
+| Heading 3 | 14 | Bold |
+| Title 5 | 14 | Medium or Semibold |
+| Body 2 | 14 | Regular |
+| Heading 4 | 13 | Regular |
+| Body 3 | 13 | Regular |
+| Body 4 | 12 | Regular |
 
-Sizes smaller than 12pt are not recommended. The scale is recommended rather than mandatory so designers can combine roles when content hierarchy requires it.
+LINE warns that Japanese and Thai run longer than English, so leave room when a screen is translated.
 
-### Marketing and documentation
+### Measured on the web
 
-The public consumer surface uses loaded `LINESeed` for major display roles: “Life on LINE” is 70px/700, while “Messenger APP” and “Services” are 60px/700. The design-system documentation also uses LINESeed for 48px/900 page titles and 32px/700 section titles, while its explanatory body uses system-ui.
+Read 2026-12-29 at 1440px.
+
+| Role | Surface | Face | Size | Weight | Line height | Tracking |
+|---|---|---|---:|---:|---:|---:|
+| First headline | line.me | LINE Seed | 70px | 700 | normal | normal |
+| Service headline | line.me | LINE Seed | 60px | 700 | 80px | normal |
+| Service title | line.me | Arial | 40px | 700 | 48px | normal |
+| Product name | line.me | Arial | 22px | 700 | 26px | normal |
+| Introduction | line.me | Arial | 20px | 400 | 32px | normal |
+| Description | line.me | Arial | 14px | 400 | 20px | normal |
+| Section title | lycorp.co.jp | LINE Seed JP | 24px | 700 | 29.76px | 1.6px |
+| Story title | lycorp.co.jp | LINE Seed JP | 18px | 700 | 27px | 0.96px |
+| Text | lycorp.co.jp | LINE Seed JP | 16px | 400 | 24px | 0.96px |
+| Menu | lycorp.co.jp | LINE Seed JP | 14px | 400 | 17.36px | 1.6px |
+| Small links | lycorp.co.jp | LINE Seed JP | 12px | 400 | 19.8px | 0.96px |
+
+The design-system pages set their own titles in LINE Seed at 48px / 900 and their text in the device's face.
+
+### The brand's own face: LINE Seed
+
+LINE describes it as a geometric typeface with some Gothic influences: the straight form of the LINE logo with clear curves. The project began in 2020; Dalton Maag drew the Latin and Sandoll the Hangul, and it was opened to everyone on Hangul Day 2022. There are editions for Latin, Japanese, Korean, Thai and Traditional Chinese, built to match without adjustment when languages stand side by side. All are under the SIL Open Font License 1.1, from seed.line.me; LINE Seed JP is on Google Fonts too.
+
+| Evidence class | LINE status |
+|---|---|
+| **Official product-use** | The system font of each OS in Messenger |
+| **Live surface-use** | LINE Seed in the headlines of line.me and of the design-system pages; LINE Seed JP on every text of lycorp.co.jp; Arial for the text of line.me |
+| **Official distributed asset** | LINE Seed EN, JP, KR, TH and TW, OFL-1.1 |
+| **Declared-only** | `SFPro` on line.me: named, never loaded; SF Pro Text and SF Pro Display on the design-system pages |
+| **Unresolved** | What a phone draws when its maker or owner has changed the system font |
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** LINE Seed (captured as LINESeed) for marketing and design-system display roles. LY Corp. releases it under the SIL Open Font License 1.1 with an official download (seed.line.me), so it can be installed as itself. Messenger product UI has no brand face: it uses each platform's system font.
-- **Substitute:** none needed; LINE Seed is installable and the product UI uses system fonts.
-- **Safe default (not the brand face):** none listed; the product UI face is already a system stack.
+- **Brand face:** LINE Seed (captured as LINESeed) for headlines, campaigns and the company site. It can be installed as itself. Messenger product UI has no brand face: it uses each platform's own.
+- **Substitute:** none needed. For Japanese and Latin, LINE Seed JP comes straight from Google Fonts; for Korean, Thai and Traditional Chinese, from seed.line.me. If a relative is wanted instead of the face itself, M PLUS Rounded 1c (softer) and M PLUS 1p (square ends) have the same kana size, and Be Vietnam Pro comes nearest among Latin faces, 5% narrower; each would be a substitute, not the brand face.
+- **Safe default (not the brand face):** none listed; the product UI face is already the platform's own.
 
 ## Layout
 
@@ -427,7 +684,7 @@ The collector safely exercised five official documentation tab controls and reco
 
 ### Do
 - Use official `#06c755` LINE Green for primary Messenger actions.
-- Use each OS's system font for product UI and LINESeed for verified marketing/display roles.
+- Use each OS's own face for product UI (on iOS SF Pro with Hiragino Sans, PingFang, Apple SD Gothic Neo or Thonburi; on Android Roboto with Noto Sans CJK) and LINE Seed for headlines and company pages.
 - Keep the primary task intuitive and visually dominant.
 - Use one primary green or red box button per screen.
 - Place affirmative popup actions on the right or above dismissive actions.
@@ -464,7 +721,7 @@ Official examples include “Keep it short,” “Buttons are the user's voice,�
 - Secondary text: `#616161`
 - Muted: `#949494`
 - Danger: `#ff334b`
-- Product font: platform `System`
+- Product font: each platform's own (iOS: SF Pro with Hiragino Sans, PingFang, Apple SD Gothic Neo, Thonburi; Android: Roboto with Noto Sans CJK); brand font: LINE Seed, OFL-1.1
 - Screen and card margin: 16pt
 - Standard body: 16pt/Regular
 - Minimum recommended body: 12pt/Regular

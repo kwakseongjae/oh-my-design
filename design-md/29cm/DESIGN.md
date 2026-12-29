@@ -14,13 +14,15 @@ typography:
   nav-display:
     fontSize: 40px
     fontWeight: 700
-    lineHeight: 1.5
-    use: Desktop editorial navigation
+    lineHeight: 48px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Main menu at the top of the page, desktop
   editorial-title:
     fontSize: 23px
     fontWeight: 600
-    lineHeight: 1.3
-    use: 29Magazine lead story title
+    lineHeight: 29.9px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: 29Magazine story title
   body:
     fontSize: 16px
     fontWeight: 400
@@ -29,23 +31,93 @@ typography:
   product-brand:
     fontSize: 11px
     fontWeight: 700
-    lineHeight: 1.36
-    use: Product-grid brand link
+    lineHeight: 14.96px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Product-card brand
   product-name:
     fontSize: 12px
     fontWeight: 400
-    lineHeight: 1.36
-    use: Product-grid item name
+    lineHeight: 16.32px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Product-card item name
   product-price:
     fontSize: 13px
     fontWeight: 700
-    lineHeight: 1.4
-    use: Price and discount percentage row
+    lineHeight: 18.2px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Price and discount
   caption:
     fontSize: 10px
     fontWeight: 500
-    lineHeight: 1.2
+    lineHeight: 12px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
     use: Shipping and product flags
+  nav-scrolled:
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 29px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Main menu once the page is scrolled
+  nav-category:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 22.4px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Category menu
+  section-title:
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 29.92px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Home story title
+  section-lead:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 22.5px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Line under a home story title
+  editorial-excerpt:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 23.8px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: 29Magazine story line
+  page-title:
+    fontSize: 28px
+    fontWeight: 700
+    lineHeight: 38.08px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: BEST page title
+  list-brand:
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 16.32px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Brand in the BEST ranking
+  list-name:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 18.2px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Item name in the BEST ranking
+  list-filter:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 19.6px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Category filter on BEST; the chosen one is 700
+  product-title:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 27.2px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Section title on a product page
+  product-table:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 19.6px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: Table head on a product page
 rounded:
   sm: 2px
   md: 4px
@@ -113,7 +185,7 @@ components:
     backgroundColor: transparent
     textColor: '#000000'
     height: 48px
-    typography: 40px / 700 / Pretendard Variable
+    typography: 40px / 700 / 29CM Editorial
     hover: '::before (parent) bar #000000, height 0→6px under the link; text colour unchanged'
     pressed: same bar as hover
     focus: browser default ring (not brand) — measured 2026-09-29; the bar is not drawn on focus
@@ -126,7 +198,7 @@ components:
     rounded: 10px
     padding: 0px 10px
     height: 32px
-    typography: 13px / 400 / Pretendard Variable (label span)
+    typography: 13px / 400 / 29CM Editorial (label span)
     selected: 'bg #000000, fg #ffffff (the chip of the period in the URL: 실시간 for period=HOURLY)'
     hover: no visible change (measured 2026-09-29)
     pressed: 'fg #5d5d5d (label)'
@@ -180,7 +252,30 @@ components:
     use: 29Magazine story tag chip
 fonts:
   roles:
-    sans: Pretendard Variable
+    sans: 29CM Editorial
+  faces:
+    29CM Editorial:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+        - official-distributed-asset
+      surface: every text of 29cm.co.kr since October 2026
+      source: https://www.29cm.co.kr/content/29-editorial/about
+      licence: https://www.29cm.co.kr/content/29-editorial/about
+      distribution: none-asserted
+      note: 'Free for non-commercial use only: any commercial use needs written permission from Musinsa, and the file may not be changed.'
+      substitutes:
+        latin:
+          family: Reddit Sans
+          provider: google
+          label: substitute — not the brand face
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
 ---
 
 # Design System Inspiration of 29CM
@@ -193,12 +288,12 @@ Across the current homepage, BEST catalog, 29Magazine, Showcase, and a public pr
 
 The desktop home navigation is materially larger than the previous reference described: the captured link is `40px` at weight `700` with a `60px` line height. 29Magazine lead titles use `23px/600`, while BEST product metadata compresses to an `11px/700` brand, `12px/400` name, `13px/700` discount and price, and `10px/500` flags. This scale contrast—not a single three-step type ramp—is the current signature.
 
-Pretendard Variable was both declared and loaded, and the collector observed it on 1,562 elements across all five surfaces. `campton` and `swiper-icons` appeared in font declarations but had zero observed usage, so neither is promoted to a canonical family. The captured surfaces remain mostly flat, but they are not radius-free: an editorial outline action uses 4px corners, product cards use 4px, a 10px chip radius exists, and product-gallery controls are fully round at 9999px.
+Since October 2026 every page is set in the company's own 29CM Editorial, a face that is a sans serif when light and a serif when heavy; the capture of July 2026 still showed Pretendard Variable. `campton` and `swiper-icons` appeared in font declarations but had zero observed usage. The captured surfaces remain mostly flat, but they are not radius-free: an editorial outline action uses 4px corners, product cards use 4px, a 10px chip radius exists, and product-gallery controls are fully round at 9999px.
 
 **Observed characteristics:**
 - Five public surfaces reconciled in one capture: storefront, BEST, 29Magazine, Showcase, and product detail
 - `#000000` and `#ffffff` dominate; `#ff4800` is sale text, not a filled pill
-- Loaded primary family: Pretendard Variable
+- Primary family: 29CM Editorial, sans serif at 300 and serif at 800 (Pretendard Variable until October 2026)
 - 40px/700 desktop editorial navigation and 23px/600 magazine story title
 - Compact commerce metadata from 10px to 13px
 - Flat containers with targeted 0px, 2px, 4px, 10px, and full-round geometry
@@ -227,7 +322,7 @@ Official published design or brand principles were not located in this verificat
 1. **Separate editorial and commerce density.** Large navigation and story titles coexist with compact product metadata.
 2. **Use color sparingly.** Black and white structure the surface; `#ff4800` identifies current sale information.
 3. **Let component geometry follow function.** Story items are square-edged, product items use small corners, and gallery controls are fully round.
-4. **Require observed usage before promoting a resource.** Pretendard Variable is canonical because it loaded and appeared on elements; declared-only fonts are not.
+4. **Require observed usage before promoting a resource.** 29CM Editorial is canonical because it loads and draws the text; Pretendard Variable, still declared, no longer does.
 
 ### Personas
 
@@ -249,35 +344,54 @@ The accent is rendered as text on a transparent background with 0px radius; it s
 
 ## Typography
 
-### Font evidence
+### The face: 29CM Editorial, since October 2026
 
-| Evidence class | Resolution |
-|---|---|
-| Official product-use | No separate public typography standard was located; product-use comes from inspected first-party surfaces. |
-| Live surface-use | Loaded `Pretendard Variable` appeared on 1,562 elements across five surfaces. |
-| Official distributed asset | No 29CM product font asset is promoted from distribution evidence. |
-| Declared-only | `campton` and `swiper-icons` had zero observed text usage. |
-| Unresolved | Native-app-only or campaign-specific families remain unresolved until inspected. |
+29CM set all its pages in Pretendard Variable until autumn 2026. On 2026-10-07 it announced a typeface of its own, **29CM Editorial**, in use from 2026-10-09. On 2026-12-29 every letter on the home page, the BEST ranking, 29Magazine and a product page was drawn in it, Hangul and Latin alike; Pretendard Variable was still declared and drew nothing. Partner tools keep Pretendard.
 
-Specimen availability is separate from family truth and follows a loadable, licensed source.
+The face changes its nature with its weight. **At 300 it is a plain sans serif; the strokes gain slanted ends as it grows heavier; at 800 it is a serif.** Latin and digits stay round at every weight, after the 29CM logo. So weight is a choice of voice here. It comes in Light 300, Regular 400, Medium 500, SemiBold 600, Bold 700 and ExtraBold 800; names and lists are set at 400, prices, brands and the menu at 700.
 
-- **Canonical family:** `Pretendard Variable` — loaded and used across all five inspected surfaces.
-- **Declared-only:** `campton` and `swiper-icons` — zero observed element usage; do not use as canonical text families.
-- **Fallbacks:** preserve the product's CSS fallback chain when implementing, but do not infer a separate display face from declarations alone.
+**Licence, before you install it.** The file can be downloaded from 29cm.co.kr/content/29-editorial/about, for non-commercial use only: personal documents, school and non-profit work, a blog that earns nothing. Advertising, goods for sale, logos, apps, paid services and content that earns money all need written permission from Musinsa first. The file may not be changed or converted and passed on. A shop or a product made with this reference therefore needs a substitute.
 
-### Captured hierarchy
+### Measured steps
 
-| Role | Size | Weight | Line height | Captured surface |
+Read on 2026-12-29 at 1440px, all in 29CM Editorial.
+
+| Role | Size | Weight | Line height | Surface |
 |---|---:|---:|---:|---|
-| Desktop editorial navigation | 40px | 700 | 60px | Home |
-| Magazine lead story title | 23px | 600 | 29.9px | 29Magazine |
-| Shared body | 16px | 400 | 24px | Home and editorial |
-| Product-grid brand | 11px | 700 | 15.0px | BEST |
-| Product-grid name | 12px | 400 | 16.3px | BEST |
-| Product price and discount | 13px | 700 | 18.2px | BEST and product detail |
-| Shipping and product flag | 10px | 500 | 12px | BEST and product detail |
+| Main menu, top of the page | 40px | 700 | 48px | all |
+| Main menu, page scrolled | 24px | 700 | 29px | all |
+| BEST page title | 28px | 700 | 38.08px | BEST |
+| Magazine story title | 23px | 600 | 29.9px | 29Magazine |
+| Home story title | 22px | 700 | 29.92px | Home |
+| Product page section | 20px | 700 | 27.2px | product |
+| Category menu | 16px | 600 | 22.4px | all |
+| Line under a story title | 15px | 400 | 22.5px | Home |
+| Magazine story line | 14px | 400 | 23.8px | 29Magazine |
+| Category filter | 14px | 400, chosen 700 | 19.6px | BEST |
+| Table head | 14px | 600 | 19.6px | product |
+| Price and discount | 13px | 700 | 18.2px | cards, BEST |
+| Item name in the ranking | 13px | 400 | 18.2px | BEST |
+| Item name on a card | 12px | 400 | 16.32px | Home |
+| Brand in the ranking | 12px | 700 | 16.32px | BEST |
+| Brand on a card | 11px | 700 | 14.96px | Home |
+| Shipping and product flag | 10px | 500 | 12px | all |
 
-Use the large-to-small contrast intentionally: editorial navigation and stories establish discovery, while dense commerce metadata stays compact. Do not substitute the obsolete 30px/700 and 22px/700 hierarchy as if it were the current live system.
+`body` (16px / 400, line height 1.5) is the reading of 2026-07-11 and was not seen again. Use the large-to-small contrast on purpose: menu and stories open the page, the commerce data stays small and dense.
+
+| Evidence class | 29CM status |
+|---|---|
+| **Official product-use** | 29CM Editorial, by the company's own page and announcement |
+| **Live surface-use** | 29CM Editorial on every text of the four pages read 2026-12-29 |
+| **Official distributed asset** | 29CM Editorial, for non-commercial use only |
+| **Declared-only** | Pretendard Variable, `campton` and `swiper-icons` |
+| **Unresolved** | The app, which the announcement says uses the new face as well; who drew it |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** 29CM Editorial. Free to download, not free for business: see the licence above.
+- **Substitute, not the brand face, for weights 300 to 600:** Asta Sans for Hangul, the same width and 3% lower, and Reddit Sans for Latin, the same width and nearly as dark. Asta Sans sets 16% lighter, so raise it a weight. Wanted Sans Variable is the other choice: 1.4% wider, a little darker, with a round Latin of its own.
+- **Substitute, not the brand face, for 700 and 800 in headlines:** Hahmlet, a sturdy low-contrast Hangul serif as dark as the original and 9% wider. No free face found changes from sans to serif as this one does, so the shift has to be made by hand: a sans for the data, Hahmlet for the headline.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
@@ -448,7 +562,7 @@ Pseudo-state evidence records visual variants available without executing state-
 ## Do's and Don'ts
 
 ### Do
-- Use loaded `Pretendard Variable` as the canonical text family.
+- Set text in `29CM Editorial` where its non-commercial licence allows it, and in the labeled substitutes everywhere else.
 - Keep `#000000` and `#ffffff` as structural colors and `#ff4800` for observed sale text.
 - Reproduce the 40px/700 navigation, 23px/600 editorial title, and compact 10–13px product metadata as distinct roles.
 - Use `#dddddd` for the verified outline and quantity borders.
@@ -480,7 +594,7 @@ These observations establish interface examples, not a complete official writing
 - Secondary and tertiary ink: `#303033`, `#474747`
 - Sale accent: `#ff4800`
 - Border: `#dddddd`
-- Font: `Pretendard Variable`
+- Font: `29CM Editorial` (non-commercial licence); substitutes Asta Sans and Reddit Sans
 - Navigation: 40px / 700 / 60px
 - Editorial title: 23px / 600 / 29.9px
 - Product brand: 11px / 700

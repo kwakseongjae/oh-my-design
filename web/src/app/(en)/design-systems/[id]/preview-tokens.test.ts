@@ -31,9 +31,9 @@ describe("item preview model, built from a reference's own tokens", () => {
     ]);
   });
 
-  it("toss: every recorded type role (26, not 6) and eight hue ramps in numeric order", () => {
+  it("toss: every recorded type role (34, not 6) and eight hue ramps in numeric order", () => {
     const m = model("toss");
-    expect(m.scale).toHaveLength(26);
+    expect(m.scale).toHaveLength(34);
     expect(m.scale.filter((s) => s.weight === undefined)).toHaveLength(20);
     expect(m.colors?.lead?.hex).toBe("#3182f6");
     expect(m.colors?.ramps.map((r) => r.hue)).toEqual(["grey", "blue", "red", "orange", "yellow", "green", "teal", "purple"]);

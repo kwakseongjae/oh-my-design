@@ -1,0 +1,88 @@
+{
+ "id": "toss",
+ "read": "2026-12-29",
+ "surfaces": [
+  { "id": "marketing-home-2026-12", "kind": "marketing", "url": "https://toss.im/", "inspected": "2026-12-29" },
+  { "id": "tds-typography-2026-12", "kind": "design-system", "url": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/", "inspected": "2026-12-29" }
+ ],
+ "sources": [
+  { "id": "toss-live-2026-12", "kind": "product-surface", "url": "https://toss.im/", "captured": "2026-12-29" },
+  { "id": "tds-typography-2026-12-doc", "kind": "official-doc", "url": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/", "captured": "2026-12-29" },
+  { "id": "tps-history", "kind": "official-doc", "url": "https://toss.im/tossfeed/article/beginning-of-tps", "captured": "2026-12-29" },
+  { "id": "apps-in-toss-faq", "kind": "official-doc", "url": "https://developers-apps-in-toss.toss.im/faq.html", "captured": "2026-12-29" },
+  { "id": "tossface-licence", "kind": "license", "url": "https://github.com/toss/tossface/blob/main/LICENSE", "captured": "2026-12-29" }
+ ],
+ "roles": {
+  "sans": "Toss Product Sans"
+ },
+ "faces": {
+  "Toss Product Sans": {
+   "surface": "the Toss app, toss.im, toss.tech, the TDS documentation and every affiliate",
+   "source": "https://toss.im/tossfeed/article/beginning-of-tps",
+   "note": "Drawn for Toss by Sandoll, from the second version with Leedotype. Not offered to anyone, partners included; mini apps get it only through TDS components."
+  },
+  "Tossface": {
+   "evidence": ["live-surface-use", "official-distributed-asset"],
+   "surface": "emoji, second in the stack of the TDS documentation",
+   "source": "https://github.com/toss/tossface",
+   "distribution": "public",
+   "note": "Loaded on the TDS typography page on 2026-12-29; toss.tech declares it and did not load it.",
+   "licence": "Toss's own: free to use and pass on, not to sell or alter"
+  }
+ },
+ "steps": [
+  {
+   "surface": "tds-typography-2026-12",
+   "source": "tds-typography-2026-12-doc",
+   "method": "official-doc",
+   "roles": {
+    "t1": { "fontSize": "30px", "lineHeight": "40px", "use": "Very large title" },
+    "st1": { "fontSize": "29px", "lineHeight": "38px" },
+    "st2": { "fontSize": "28px", "lineHeight": "37px" },
+    "st3": { "fontSize": "27px", "lineHeight": "36px" },
+    "t2": { "fontSize": "26px", "lineHeight": "35px", "use": "Large title" },
+    "st4": { "fontSize": "25px", "lineHeight": "34px" },
+    "st5": { "fontSize": "24px", "lineHeight": "33px", "use": "Slightly large title" },
+    "st6": { "fontSize": "23px", "lineHeight": "32px" },
+    "t3": { "fontSize": "22px", "lineHeight": "31px", "use": "Title" },
+    "st7": { "fontSize": "21px", "lineHeight": "30px" },
+    "t4": { "fontSize": "20px", "lineHeight": "29px", "use": "Small title" },
+    "st8": { "fontSize": "19px", "lineHeight": "28px", "use": "Slightly large body" },
+    "st9": { "fontSize": "18px", "lineHeight": "27px" },
+    "t5": { "fontSize": "17px", "lineHeight": "25.5px", "use": "Body" },
+    "st10": { "fontSize": "16px", "lineHeight": "24px" },
+    "t6": { "fontSize": "15px", "lineHeight": "22.5px", "use": "Small body" },
+    "st11": { "fontSize": "14px", "lineHeight": "21px" },
+    "t7": { "fontSize": "13px", "lineHeight": "19.5px", "use": "Text that may go unread" },
+    "st12": { "fontSize": "12px", "lineHeight": "18px" },
+    "st13": { "fontSize": "11px", "lineHeight": "16.5px", "use": "Text nobody has to read" }
+   }
+  },
+  {
+   "surface": "marketing-home-2026-12",
+   "source": "toss-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "web-hero": { "fontSize": "80px", "fontWeight": 700, "lineHeight": "96px", "fontFamily": "Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif", "use": "toss.im first statement" },
+    "web-display": { "fontSize": "56px", "fontWeight": 700, "lineHeight": "67.2px", "fontFamily": "Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif", "use": "toss.im closing statements" },
+    "web-title": { "fontSize": "48px", "fontWeight": 700, "lineHeight": "61.44px", "letterSpacing": "-0.96px", "fontFamily": "Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif", "use": "toss.im section title" },
+    "web-statement": { "fontSize": "40px", "fontWeight": 700, "lineHeight": "56px", "letterSpacing": "-0.8px", "fontFamily": "Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif", "use": "toss.im sentence of a scene" },
+    "web-subtitle": { "fontSize": "32px", "fontWeight": 700, "lineHeight": "44.8px", "letterSpacing": "-0.64px", "fontFamily": "Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif", "use": "toss.im scene title" },
+    "web-tab": { "fontSize": "20px", "fontWeight": 700, "lineHeight": "29.6px", "letterSpacing": "-0.4px", "fontFamily": "Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif", "use": "toss.im feature switch" },
+    "web-body": { "fontSize": "16px", "fontWeight": 400, "lineHeight": "25.6px", "letterSpacing": "-0.32px", "fontFamily": "Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif", "use": "toss.im text" },
+    "web-nav": { "fontSize": "16px", "fontWeight": 500, "lineHeight": "25.6px", "letterSpacing": "-0.32px", "fontFamily": "Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif", "use": "toss.im menu" }
+   }
+  }
+ ],
+ "facts": [
+  { "claim": "Toss Product Sans: made by", "value": "begun in summer 2020 with Sandoll, seven weights in the first version; from the second version with Leedotype; before it, SF on iPhone and Malgun Gothic on Windows", "url": "https://toss.im/tossfeed/article/beginning-of-tps" },
+  { "claim": "Toss Product Sans: licence", "value": "\"폰트는 별도로 제공하지 않아요\"; available only through TDS components", "url": "https://developers-apps-in-toss.toss.im/faq.html" },
+  { "claim": "Tossface: licence", "value": "Toss's own licence, not OFL: free to use, study and redistribute; not to be sold by itself or modified without leave", "url": "https://github.com/toss/tossface/blob/main/LICENSE" }
+ ],
+ "alternatives": [
+  { "for": "Toss Product Sans", "script": "latin", "family": "IBM Plex Sans", "target": "toss.product-sans", "why": "width and x-height within 1.2%; squarer and more technical, so some of the softness is lost" },
+  { "for": "Toss Product Sans", "script": "latin", "family": "Manrope", "target": "toss.product-sans", "why": "nearest in darkness, and rounder; 2% wider" },
+  { "for": "Toss Product Sans", "script": "hangul", "family": "Pretendard Variable", "target": "toss.product-sans", "why": "width within 1.3% and height within 0.7%, nearly as dark" },
+  { "for": "Toss Product Sans", "script": "hangul", "family": "Asta Sans", "target": "toss.product-sans", "why": "nearest of all in width (0.3%), and on Google Fonts" }
+ ]
+}
