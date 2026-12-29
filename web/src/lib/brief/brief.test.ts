@@ -49,6 +49,14 @@ describe("over the whole catalogue", () => {
     }
   });
 
+  it("names the days its own values were read, not the day of the last look at another part of the file", () => {
+    const dated = (days: Record<string, string>) => buildBrief(source({ colors: { canvas: "#ffffff", foreground: "#111111" } }, { verifiedAt: "2026-01-01", readOn: (path) => days[path] })).text;
+    expect(dated({ "colors.canvas": "2026-07-12", "colors.foreground": "2026-07-12", "fonts.roles.ui": "2026-12-29" })).toContain("Values checked 2026-07-12 by");
+    expect(dated({ "colors.canvas": "2026-07-12", "colors.foreground": "2026-12-29" })).toContain("Values checked 2026-07-12 to 2026-12-29 by");
+    expect(dated({})).toContain("Values checked 2026-01-01 by");
+    expect(briefOf("wanted").text).toMatch(/Values checked 2026-07-12 (?:to \S+ )?by/);
+  });
+
   it("gives the same values in Korean and for every purpose", () => {
     for (const id of ["toss", "karrot", "linear.app", "airbnb"]) {
       const values = briefOf(id).values;
@@ -223,10 +231,10 @@ describe("colours, faces and rules", () => {
 
   it("names a substitute only when it was measured, and only with its label", () => {
     const { text } = briefOf("toss");
-    expect(text).toContain("Toss Product Sans (not installable)");
+    expect(text).toContain("Toss Product Sans (no open licence found)");
     expect(text).toMatch(/IBM Plex Sans \(latin\), Pretendard Variable \(hangul\): substitute, not the brand face/);
     const unmeasured = buildBrief(source({ fonts: { roles: { ui: "Brand" }, faces: { Brand: { distribution: "none-asserted", substitutes: { latin: { family: "Inter" } } } } } }));
-    expect(unmeasured.text).toContain("Brand (not installable)");
+    expect(unmeasured.text).toContain("Brand (no open licence found)");
     expect(unmeasured.text).not.toContain("Inter");
   });
 

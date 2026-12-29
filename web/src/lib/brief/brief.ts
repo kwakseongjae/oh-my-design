@@ -30,6 +30,8 @@ export interface BriefSource {
   nameKo?: string;
   status: "verified_v2" | "partial" | "legacy";
   verifiedAt?: string;
+  /** The day the value at this path of the file was read, from its claim in reference.json. */
+  readOn?: (path: string) => string | undefined;
   urls: { page: string; page_ko?: string; raw: string };
   frontmatter: Data;
   sections: { title: string; markdown: string }[];
@@ -148,13 +150,13 @@ const COPY = {
   en: {
     title: (name: string) => `# ${name} design brief`,
     page: "Page", raw: "Full file",
-    verified: (date?: string) => `Values checked${date ? ` ${date}` : ""} by oh-my-design on public screens. Not made or approved by the company.`,
+    verified: (from?: string, to?: string) => `Values checked${from ? ` ${from}` : ""}${to && to !== from ? ` to ${to}` : ""} by oh-my-design on public screens. Not made or approved by the company.`,
     unverified: "UNVERIFIED: these values have not been re-checked. Not made or approved by the company.",
     canvas: "Canvas", text: "Text", button: "Main button", fill: "fill", label: "label", height: "height", radius: "radius", weight: "weight",
     brand: "Brand colour", notButton: "not the main button's colour", fills: (id: string) => `the fill of ${id}`,
     otherButtons: "Buttons: see components in the full file",
     surface: { app: "in the product", careers: "on the careers pages", blog: "on the blog", marketing: "on the marketing site", corporate: "on the corporate site", studio: "in the studio", docs: "in the documentation", business: "on the business pages", consumer: "on the consumer site", game: "in the game catalogue" } satisfies Record<Surface, string>,
-    face: "Face", heading: "Heading face", system: "the device's system font", public: "free to install", notInstallable: "not installable", substitute: "substitute, not the brand face",
+    face: "Face", heading: "Heading face", system: "the device's system font", public: "free to install", notInstallable: "no open licence found", substitute: "substitute, not the brand face",
     body: "Body text", do: "Do", dont: "Don't",
     units: {
       web: "Units: px here are CSS pixels.",
@@ -167,13 +169,13 @@ const COPY = {
   ko: {
     title: (name: string) => `# ${name} 디자인 요약`,
     page: "페이지", raw: "전문",
-    verified: (date?: string) => `oh-my-design이 공개 화면에서 ${date ? `${date}에 ` : ""}확인한 값이에요. 회사가 만들거나 승인한 자료가 아니에요.`,
+    verified: (from?: string, to?: string) => `oh-my-design이 공개 화면에서 ${!from ? "" : to && to !== from ? `${from}부터 ${to}까지 ` : `${from}에 `}확인한 값이에요. 회사가 만들거나 승인한 자료가 아니에요.`,
     unverified: "미검증: 다시 확인하지 않은 값이에요. 회사가 만들거나 승인한 자료가 아니에요.",
     canvas: "바탕", text: "글자", button: "대표 버튼", fill: "배경", label: "글자", height: "높이", radius: "모서리", weight: "굵기",
     brand: "브랜드 색", notButton: "대표 버튼 색이 아님", fills: (id: string) => `${id}의 배경`,
     otherButtons: "버튼: 전문의 components에 있음",
     surface: { app: "제품 화면", careers: "채용 화면", blog: "블로그", marketing: "마케팅 화면", corporate: "회사 소개 화면", studio: "스튜디오 화면", docs: "문서 화면", business: "기업용 화면", consumer: "소비자 화면", game: "게임 화면" } satisfies Record<Surface, string>,
-    face: "글꼴", heading: "제목 글꼴", system: "기기의 기본 글꼴", public: "무료로 설치 가능", notInstallable: "설치할 수 없음", substitute: "대체 글꼴, 브랜드 글꼴이 아님",
+    face: "글꼴", heading: "제목 글꼴", system: "기기의 기본 글꼴", public: "무료로 설치 가능", notInstallable: "공개 라이선스를 찾지 못함", substitute: "대체 글꼴, 브랜드 글꼴이 아님",
     body: "본문", do: "Do", dont: "Don't",
     units: {
       web: "단위: px는 CSS 픽셀이에요.",
@@ -306,11 +308,13 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
   else notInBrief.push("body_size");
 
   const name = lang === "ko" ? source.nameKo ?? source.name : source.name;
+  // The day of the values given here, not of the whole file: a reference is read in parts, on different days.
+  const days = values.flatMap((v) => source.readOn?.(v.path) ?? []).sort();
   const head = [
     t.title(name),
     `${t.page}: ${lang === "ko" && source.urls.page_ko ? source.urls.page_ko : source.urls.page}`,
     `${t.raw}: ${source.urls.raw}`,
-    source.status === "verified_v2" ? t.verified(source.verifiedAt) : t.unverified,
+    source.status === "verified_v2" ? t.verified(days[0] ?? source.verifiedAt, days.at(-1)) : t.unverified,
   ];
   const ordered = ORDER[options.for ?? "web"].flatMap((line) => (lines[line] ? [`- ${lines[line]}`] : []));
   const tail = [...(options.for ? [t.units[options.for]] : []), DO_NOT_INVENT[lang]];
