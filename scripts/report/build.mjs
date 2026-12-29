@@ -14,7 +14,7 @@
  * report.json:
  *   { title, pageTitle, date, lede, about, basis,
  *     approvals: [ { tag, title, merge, summary, changes: [..], figures: [..], notShown: [..], recommend, reply } ],
- *     decisions: [ { id, group, title, ask, body, notes: [..], figures: [..], options: [ { k, t, d, rec } ] } ],
+ *     decisions: [ { id, group, title, ask, body, notes: [..], figures: [..], posts: [ { title, items: [ { t, with } ] } ], options: [ { k, t, d, rec } ] } ],
  *     look: { title, body, figures: [..] },   how work under way looks now; it asks for nothing
  *     request: { title, body, targets: [..], states: [..], label: "시험", last: true },   label starts its line in the reply; last puts it below the decisions
  *     done: [ { k, t } ], running: [ { k, t } ], next: [ { k, t, mock } ],
@@ -24,6 +24,7 @@
  * request is something only the owner can do (a hand test); its results join the reply.
  * figure: { kind: "pair", before, after, caption, phone, tall }  two pictures, labelled 전 / 후
  *         { kind: "new" | "mock" | "now", items: [ { src, caption, phone, tall } ], caption, label }   새 화면 / 시안 / 지금, or label
+ *         { video: [ { src: "a.mp4", poster: "a.jpg", caption, phone } ] }   films, played in the page
  *         { try: [ { src: "m/a.html", label } ] }   buttons that open a self-contained page over the report, to hover and press
  * "tall" puts a whole-page picture in a frame that scrolls; "phone" shows a 390px picture at phone width. A picture opens
  * large when pressed.
@@ -53,7 +54,11 @@ const shot = (src, label, o) => {
   pictures.add(src);
   return '<figure class="shot' + (o.phone ? " phone" : "") + '"><button type="button" class="frame' + (o.tall ? " tall" : "") + '" aria-label="' + esc(label) + ' 크게 보기"><img src="' + esc(src) + '" alt="' + esc(label) + '"' + size(path.join(dir, src)) + ' loading="lazy"></button><figcaption>' + esc(label) + "</figcaption></figure>";
 };
+/* posts as they will go out, line breaks kept */
+const posts = (g) => '<h3>' + esc(g.title) + '</h3><div class="posts">' + g.items.map((x) => copyBox(x.t) + (x.with ? '<p class="cap">' + esc(x.with) + "</p>" : "")).join("") + "</div>";
+const film = (x) => { for (const s of [x.src, x.poster]) { if (!fs.existsSync(path.join(dir, s))) throw new Error("missing film: " + s); pictures.add(s); } return '<figure class="shot film' + (x.phone ? " phone" : "") + '"><video controls playsinline preload="metadata" src="' + esc(x.src) + '" poster="' + esc(x.poster) + '"' + size(path.join(dir, x.poster)) + '></video><figcaption>' + esc(x.caption) + "</figcaption></figure>"; };
 const figure = (f) => {
+  if (f.video) return '<div class="fig"><div class="shots">' + f.video.map(film).join("") + "</div></div>";
   if (f.try) return '<div class="acts">' + f.try.map((x) => { if (!fs.existsSync(path.join(dir, x.src))) throw new Error("missing page: " + x.src); pictures.add(x.src); return '<button type="button" class="b" data-try="' + esc(x.src) + '">' + esc(x.label) + "</button>"; }).join("") + "</div>";
   const items = f.kind === "pair" ? [[f.before, "전", f], [f.after, "후", f]] : f.items.map((i) => [i.src, (f.label ?? { mock: "시안", now: "지금" }[f.kind] ?? "새 화면") + (i.caption ? " · " + i.caption : ""), i]);
   return '<div class="fig"><div class="shots">' + items.map((x) => shot(...x)).join("") + "</div>" + (f.caption ? '<p class="cap">' + t(f.caption) + "</p>" : "") + "</div>";
@@ -67,7 +72,7 @@ const name = (o) => (/^([A-Z]\d?|[가-하])$/.test(o.k) ? o.k + " " + o.t : o.t)
 const picks = (c, big) => '<div class="picks' + (big ? " big" : "") + '" role="group" aria-label="' + esc(c.title) + '">' + c.options.map((o) => '<button type="button" class="pick" data-d="' + c.id + '" data-o="' + esc(o.k) + '" aria-pressed="false"><b>' + esc(big ? o.k : name(o)) + (o.rec ? " <i>추천</i>" : "") + "</b>" + (big ? "<span>" + t(o.t) + "</span>" + (o.d ? "<small>" + t(o.d) + "</small>" : "") : "") + "</button>").join("") + "</div>";
 let g = null;
 const sheet = D.map((c) => (c.group && c.group !== g ? '<h2 class="grp">' + esc((g = c.group)) + "</h2>" : "") + '<div class="row"><div><a href="#' + c.id + '">' + c.n + ". " + esc(c.title) + "</a><p>" + t(c.ask ?? "") + "</p></div>" + picks(c) + "</div>").join("");
-const details = D.map((c) => '<section id="' + c.id + '" class="dec"><h2>' + c.n + ". " + esc(c.title) + '</h2><p class="ask">' + t(c.ask ?? "") + "</p>" + paras(c.body) + list(c.notes) + (c.figures ?? []).map(figure).join("") + picks(c, true) + "</section>").join("");
+const details = D.map((c) => '<section id="' + c.id + '" class="dec"><h2>' + c.n + ". " + esc(c.title) + '</h2><p class="ask">' + t(c.ask ?? "") + "</p>" + paras(c.body) + list(c.notes) + (c.figures ?? []).map(figure).join("") + (c.posts ?? []).map(posts).join("") + picks(c, true) + "</section>").join("");
 const approvals = (d.approvals ?? []).map((c, i) => '<section id="a' + (i + 1) + '" class="dec"><p class="cap">' + t(c.tag) + "</p><h2>" + t(c.title) + "</h2><p>" + t(c.summary) + "</p>" + (c.merge ? "<p><b>" + t(c.merge) + "</b></p>" : "") + "<h3>보게 될 변화</h3>" + list(c.changes) + (c.figures ?? []).map(figure).join("") + "<h3>그림으로 확인하지 못한 것</h3>" + list(c.notShown) + "<p><b>추천</b> " + t(c.recommend) + "</p><p><b>답</b> " + t(c.reply) + "</p></section>").join("");
 const R = d.request;
 const request = R ? '<section id="test" class="dec"><h2>' + esc(R.title) + "</h2>" + paras(R.body) + '<div class="tests">' + R.targets.map((x, i) => '<label for="t' + i + '">' + esc(x) + '<select id="t' + i + '" data-t="' + esc(x) + '"><option value="">아직</option>' + R.states.map((s) => "<option>" + esc(s) + "</option>").join("") + "</select></label>").join("") + "</div></section>" : "";
@@ -108,7 +113,7 @@ button,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px sol
 .side textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:16px;resize:vertical;margin:4px 0 12px}.side label{font-size:14px;color:var(--ink2)}.side .b{width:100%}
 .dec{margin-top:88px}.ask{font-size:18px;font-weight:600;margin-bottom:14px}
 .copy{background:var(--band);border-radius:14px;padding:16px 18px;margin:0 0 14px;max-width:70ch}.copy p{margin-bottom:12px;white-space:pre-line}
-.fig{margin:24px 0}.shots{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.shot{margin:0;flex:1 1 340px}.shot.phone{flex:0 1 184px}
+.fig{margin:24px 0}.shots{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.shot{margin:0;flex:1 1 340px}.shot.phone{flex:0 1 184px}.film video{display:block;width:100%;height:auto;border-radius:14px;background:#000}.shot.film.phone{flex:0 1 320px}.shot.film:not(.phone){flex:1 1 480px}.posts .copy p{white-space:pre-line}
 .frame{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}.frame.tall{max-height:440px}.frame img{display:block;width:100%;height:auto}
 figcaption,.cap{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.5}
 .tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.tests label{font-weight:620;font-size:15px}.tests select{display:block;width:100%;min-height:44px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px}
