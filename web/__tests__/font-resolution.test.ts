@@ -43,11 +43,10 @@ describe("font resolution — no silent Inter fallback", () => {
     const legacy = extractLegacyReferenceDetail("baemin", loaded!.markdown);
     const projection = projectAstReferenceDetail(loaded!.ast!, legacy);
 
-    expect(projection.detail.fontFamily).toBe("BAEMINWORK");
+    expect(projection.detail.fontFamily).toBe("Apple SD Gothic Neo");
     expect(projection.detail.mono).toBeUndefined();
-    expect(projection.detail.brandFont).toBeUndefined();
-    expect(projection.contract.foundations.uiFont?.value).toBe("BAEMINWORK");
-    expect(resolveRuntimeFont(projection.detail.fontFamily)).toMatchObject({
+    expect(projection.contract.foundations.brandFont?.value).toBe("BAEMINWORK");
+    expect(resolveRuntimeFont("BAEMINWORK")).toMatchObject({
       mode: "unavailable",
       cssFamily: "inherit",
     });

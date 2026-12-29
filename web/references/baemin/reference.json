@@ -1253,13 +1253,13 @@
         "selector": "a.btn.btn-fill.pc \"글꼴 패키지 다운로드\" (156 x 52) via probe-component-states.mjs --match #232324 matched on radius, padding, font-size, height, fg; locale ko-KR: focus no visible change (measured 2026-10-16) on :focus-visible",
         "captured": "2026-10-16"
       },
-      "fonts.roles.ui": {
-        "surface_id": "baemin-app-rebrand",
-        "source_id": "baemin-rebrand-official",
-        "method": "official-doc",
-        "captured": "2026-07-12"
+      "fonts.roles.display": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
-      "fonts.roles.web": {
+      "fonts.roles.text": {
         "surface_id": "baemin-home-2026-12",
         "source_id": "baemin-live-2026-12",
         "method": "computed-style",
