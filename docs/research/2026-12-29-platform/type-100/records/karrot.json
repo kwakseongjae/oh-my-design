@@ -6,7 +6,9 @@
   { "id": "daangn-web", "kind": "product", "url": "https://www.daangn.com/kr/", "inspected": "2026-12-29" },
   { "id": "daangn-company", "kind": "corporate", "url": "https://about.daangn.com/", "inspected": "2026-12-29" },
   { "id": "seed-color", "kind": "design-system", "url": "https://seed-design.io/foundations/color/color-role", "inspected": "2026-12-29" },
-  { "id": "seed-action-button", "kind": "design-system", "url": "https://seed-design.io/components/action-button", "inspected": "2026-12-29" }
+  { "id": "seed-action-button", "kind": "design-system", "url": "https://seed-design.io/components/action-button", "inspected": "2026-12-29" },
+  { "id": "seed-foundations", "kind": "design-system", "url": "https://seed-design.io/foundations/radius", "inspected": "2026-12-29" },
+  { "id": "seed-components", "kind": "design-system", "url": "https://seed-design.io/components", "inspected": "2026-12-29" }
  ],
  "sources": [
   {
@@ -41,7 +43,20 @@
    "kind": "official-doc",
    "url": "https://seed-design.io/llms/react/getting-started/styling/fonts.txt",
    "captured": "2026-12-29"
-  }
+  },
+  { "id": "seed-radius", "kind": "official-doc", "url": "https://seed-design.io/llms/foundations/radius.txt", "captured": "2026-12-29" },
+  { "id": "seed-spacing", "kind": "official-doc", "url": "https://seed-design.io/llms/foundations/spacing.txt", "captured": "2026-12-29" },
+  { "id": "seed-elevation", "kind": "official-doc", "url": "https://seed-design.io/llms/foundations/elevation.txt", "captured": "2026-12-29" },
+  {
+   "id": "seed-text-input-spec",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/rootage/components/text-input.json",
+   "captured": "2026-12-29"
+  },
+  { "id": "seed-tab-spec", "kind": "official-doc", "url": "https://seed-design.io/rootage/components/tab.json", "captured": "2026-12-29" },
+  { "id": "seed-tablist-spec", "kind": "official-doc", "url": "https://seed-design.io/rootage/components/tablist.json", "captured": "2026-12-29" },
+  { "id": "seed-snackbar-spec", "kind": "official-doc", "url": "https://seed-design.io/rootage/components/snackbar.json", "captured": "2026-12-29" },
+  { "id": "seed-component-index-v3", "kind": "official-doc", "url": "https://seed-design.io/components/llms.txt", "captured": "2026-12-29" }
  ],
  "roles": {
   "sans": ["System", "seed-current", "seed-typography-current", "official-doc"],
@@ -226,6 +241,22 @@
    "claim": "hairline",
    "value": "SEED publishes $color.stroke.neutral-muted as #00000010, black at 6%; on the white canvas that paints #efefef",
    "url": "https://seed-design.io/llms/foundations/color/color-role.txt"
+  },
+  {
+   "claim": "named spacing",
+   "value": "spacing-x: between-chips x2 (8px), global-gutter x4 (16px); spacing-y: between-text x1_5 (6px), component-default x3 (12px), nav-to-title x5 (20px), screen-bottom x14 (56px)",
+   "url": "https://seed-design.io/llms/foundations/spacing.txt"
+  },
+  {
+   "claim": "shadows, dark theme",
+   "value": "s1 0px 1px 4px #00000080, s2 0px 2px 10px #000000ad, s3 0px 4px 16px #000000cc",
+   "url": "https://seed-design.io/llms/foundations/elevation.txt"
+  },
+  { "claim": "components", "value": "54 pages in the V3 index, against 34 names on v2", "url": "https://seed-design.io/components/llms.txt" },
+  {
+   "claim": "error text of a field",
+   "value": "14px / 400 / 19px, fg.critical #fa342c",
+   "url": "https://seed-design.io/rootage/components/field.json"
   }
  ],
  "alternatives": [
@@ -365,6 +396,129 @@
    "source": "seed-color-roles",
    "method": "official-doc-composited-on-canvas",
    "values": { "hairline": "#efefef" }
+  },
+  {
+   "group": "rounded",
+   "surface": "seed-foundations",
+   "source": "seed-radius",
+   "method": "official-doc",
+   "values": {
+    "r0_5": "2px",
+    "r1": "4px",
+    "r1_5": "6px",
+    "r2": "8px",
+    "r2_5": "10px",
+    "r3": "12px",
+    "r3_5": "14px",
+    "r4": "16px",
+    "r5": "20px",
+    "r6": "24px",
+    "full": "9999px"
+   }
+  },
+  {
+   "group": "spacing",
+   "surface": "seed-foundations",
+   "source": "seed-spacing",
+   "method": "official-doc",
+   "values": {
+    "x0_5": 2,
+    "x1": 4,
+    "x1_5": 6,
+    "x2": 8,
+    "x2_5": 10,
+    "x3": 12,
+    "x3_5": 14,
+    "x4": 16,
+    "x4_5": 18,
+    "x5": 20,
+    "x6": 24,
+    "x7": 28,
+    "x8": 32,
+    "x9": 36,
+    "x10": 40,
+    "x12": 48,
+    "x13": 52,
+    "x14": 56,
+    "x16": 64
+   }
+  },
+  {
+   "group": "prose",
+   "surface": "seed-foundations",
+   "source": "seed-elevation",
+   "method": "official-doc",
+   "values": { "shadow.s1": "0px 1px 4px 0px #00000014", "shadow.s2": "0px 2px 10px 0px #0000001a", "shadow.s3": "0px 4px 16px 0px #0000001f" }
+  },
+  {
+   "group": "components",
+   "surface": "seed-components",
+   "source": "seed-text-input-spec",
+   "method": "official-doc",
+   "values": {
+    "text-field": {
+     "type": "input",
+     "textColor": "#1a1c20",
+     "border": "1px solid rgba(0, 15, 51, 0.137)",
+     "rounded": "12px",
+     "height": "52px",
+     "padding": "0px 16px",
+     "typography": "16px / 400 / 22px",
+     "placeholder": "#b0b3ba",
+     "focus": "border 2px #1a1c20",
+     "error": "border 2px #fa342c",
+     "disabled": "bg #f3f4f5 fg #d1d3d8",
+     "states": "enabled, focused, invalid, disabled, read only; no hover is defined",
+     "use": "SEED Text Input inside a Field, outline at size large: one line of text"
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "seed-components",
+   "source": "seed-tab-spec",
+   "method": "official-doc",
+   "values": {
+    "tabs": {
+     "type": "tab",
+     "textColor": "#868b94",
+     "height": "44px",
+     "padding": "10px",
+     "typography": "16px / 700 / 22px",
+     "selected": "fg #1a1c20",
+     "disabled": "fg #d1d3d8",
+     "states": "enabled, selected, pressed, disabled; pressed only shrinks the tab for a moment; no hover is defined",
+     "use": "SEED Tabs, line type at size medium: switching content inside one screen"
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "seed-components",
+   "source": "seed-tablist-spec",
+   "method": "official-doc",
+   "merge": true,
+   "values": { "tabs": { "indicator": "2px #1a1c20", "border": "bottom 1px rgba(0, 0, 0, 0.063)" } }
+  },
+  {
+   "group": "components",
+   "surface": "seed-components",
+   "source": "seed-snackbar-spec",
+   "method": "official-doc",
+   "values": {
+    "snackbar": {
+     "type": "toast",
+     "backgroundColor": "#2a3038",
+     "textColor": "#ffffff",
+     "rounded": "8px",
+     "height": "44px",
+     "padding": "10px",
+     "typography": "14px / 400 / 19px",
+     "action": "fg #ff6600, 14px / 700 / 19px",
+     "states": "default, positive, critical; the icon is #079171 when positive and #fa342c when critical",
+     "use": "SEED Snackbar: the result of something the user has just done, for four seconds"
+    }
+   }
   }
  ],
  "drop": ["colors.primary-hover", "components.box-button"],
@@ -380,6 +534,9 @@
   "colors.error": ["#fa2314", "2026-07-11"],
   "colors.info": ["#009ceb", "2026-07-11"],
   "colors.success": ["#1aa174", "2026-07-11"],
-  "components.box-button": ["SEED v2, #ff6f0f, hover and pressed #ff9e66", "2026-09-17"]
+  "components.box-button": ["SEED v2, #ff6f0f, hover and pressed #ff9e66", "2026-09-17"],
+  "components.text-field": ["SEED v2, names of states only", "2026-07-11"],
+  "components.tabs": ["SEED v2, names of states only", "2026-07-11"],
+  "components.snackbar": ["SEED v2, names of states only", "2026-07-11"]
  }
 }

@@ -11,8 +11,9 @@
 //   faces               fonts.faces entries, merged over what the file has
 //   steps               groups of typography roles read from one place: { surface, source, method, roles }; "family" is
 //                       [fontFamily, surface, source, method] for the steps of the group that name none themselves
-//   values              groups of other front matter values: { group: "colors" | "components", surface, source, method, values };
-//                       merge: only the named parts of a component were read again
+//   values              groups of other front matter values: { group: "colors" | "rounded" | "spacing" | "components", surface,
+//                       source, method, values }; merge: only the named parts of a component were read again.
+//                       group "prose": what the front matter has no place for, such as "shadow.s1"; the body says it too
 //   drop                what a new reading replaces: a typography role, or a path such as "colors.primary-hover"
 //   was                 { path: [old value, day it was read] }, for the ledger
 //   substitutes         { family: comparison target }: the measured choice, one per script (compare.mjs)
@@ -141,16 +142,28 @@ export function applyType(id) {
   const inRoleOrder = (map) => Object.fromEntries([...new Set([...Object.values(roles), ...Object.keys(map)])].filter((family) => map[family]).map((family) => [family, map[family]]));
 
   const typography = { ...(fm.typography ?? {}) };
-  const groups = { colors: { ...(fm.colors ?? {}) }, components: { ...(fm.components ?? {}) } };
+  const groups = Object.fromEntries(["colors", "rounded", "spacing", "components"].map((group) => [group, { ...(fm[group] ?? {}) }]));
   for (const what of record.drop ?? []) {
     const [group, ...rest] = what.split(".");
     if (rest.length) { delete groups[group][rest.join(".")]; unclaim(what); }
     else { delete typography[what]; unclaim("typography." + what); unprose("typography." + what); }
   }
   for (const { group, surface, source, method, values, merge } of record.values ?? []) for (const [key, value] of Object.entries(values)) {
+    if (group === "prose") {
+      if (!body.includes("`" + value + "`")) throw new Error(id + ": the body does not say " + key + ": " + value);
+      const prose = ((sidecar.migration ??= {}).prose ??= []);
+      const known = prose.find((p) => p.path === key);
+      if (known) known.value = value;
+      else prose.push({ path: key, value });
+      delete v.claims["prose:" + key];
+      claim("prose:" + key, [surface, source, method]);
+      continue;
+    }
     groups[group][key] = merge ? { ...groups[group][key], ...value } : value;
     if (!merge) unclaim(group + "." + key);
-    if (typeof value === "string") claim(group + "." + key, [surface, source, method]);
+    // The catalog's readers take a radius as a number; the file writes it with its unit (spec §8.2, migration.numeric).
+    if (group === "rounded" && sidecar.migration?.numeric && !sidecar.migration.numeric.includes("rounded." + key)) sidecar.migration.numeric.push("rounded." + key);
+    if (typeof value !== "object") claim(group + "." + key, [surface, source, method]);
     else for (const leaf of Object.keys(value)) claim(group + "." + key + "." + leaf, [surface, source, method]);
   }
   for (const { surface, source, method, roles: steps, family } of record.steps ?? []) for (const [role, own] of Object.entries(steps)) {
@@ -208,7 +221,7 @@ function ledger() {
       lines.push("| face, " + role + " | " + [value].flat()[0] + " | " + c.method + " | " + url(c.source_id) + " | " + c.captured + " |");
     }
     const was = (key) => (r.was?.[key] ? " (was " + r.was[key][0] + ", read " + r.was[key][1] + ")" : "");
-    for (const g of r.values ?? []) for (const [key, value] of Object.entries(g.values)) lines.push("| " + g.group + "." + key + " | " + (typeof value === "string" ? value : Object.entries(value).filter(([k]) => k !== "use" && k !== "states").map(([k, v]) => k + " " + v).join("; ")) + was(g.group + "." + key) + " | " + g.method + " | " + url(g.source) + " | " + r.read + " |");
+    for (const g of r.values ?? []) for (const [key, value] of Object.entries(g.values)) lines.push("| " + g.group + "." + key + " | " + (typeof value !== "object" ? value : Object.entries(value).filter(([k]) => k !== "use" && k !== "states").map(([k, v]) => k + " " + v).join("; ")) + was(g.group + "." + key) + " | " + g.method + " | " + url(g.source) + " | " + r.read + " |");
     for (const what of (r.drop ?? []).filter((d) => d.includes("."))) lines.push("| " + what + " | removed" + was(what) + " | | | " + r.read + " |");
     for (const s of r.steps ?? []) for (const [role, step] of Object.entries(s.roles)) lines.push("| " + role + " | " + [step.fontSize, step.lineHeight].filter(Boolean).join(" / ") + (step.fontWeight ? ", " + step.fontWeight : "") + (step.letterSpacing ? ", tracking " + step.letterSpacing : "") + " | " + s.method + " | " + url(s.source) + " | " + r.read + " |");
     for (const f of r.facts ?? []) lines.push("| " + f.claim + " | " + f.value + " | " + (f.method ?? "official-doc") + " | " + f.url + " | " + (f.read ?? r.read) + " |");
