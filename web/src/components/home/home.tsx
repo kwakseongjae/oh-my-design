@@ -12,7 +12,7 @@ import { AgentPicture, AgentTile } from "@/components/kit/agent-mark";
 import { BrandCard, FieldCard } from "@/components/kit/brand-card";
 import { centred } from "@/components/kit/centred";
 import { Icon } from "@/components/kit/icons";
-import { CONNECT_PATH, LOGOS_PATH } from "@/components/kit/paths";
+import { CONNECT_PATH } from "@/components/kit/paths";
 import { RightsNote } from "@/components/kit/rights-note";
 import { TopBar } from "@/components/kit/top-bar";
 import { SCREENS_PATH } from "@/components/screens/copy";

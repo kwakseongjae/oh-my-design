@@ -99,14 +99,17 @@ export interface BrandPageModel {
 }
 
 /** Which parts of a brand's page have something to show. The hero's words, the ask, the agents and the like are always there. */
-export const PAGE_PARTS = ["mark", "colours", "lead colour", "body size", "about", "faces", "a face that loads", "sizes", "alternatives", "spacing", "corners", "shadows", "parts", "states", "logo files", "screens"] as const;
+export const PAGE_PARTS = ["mark", "colours", "lead colour", "body size", "about", "a named face", "sizes", "lines", "alternatives", "spacing", "corners", "shadows", "parts", "states", "logo files", "screens"] as const;
 export type PagePart = (typeof PAGE_PARTS)[number];
 export function partsPresent(page: BrandPageModel): Record<PagePart, boolean> {
-  const { type, shape } = page;
-  const faces = type?.lead ? [type.lead, ...type.others] : [];
+  const { type, shape } = page, named = [type?.lead, ...(type?.others ?? [])].filter((f): f is ShownFace => Boolean(f?.name));
   return {
     mark: page.picture !== null, colours: page.strip.length > 0, "lead colour": page.facts.some((f) => f.kind === "lead"), "body size": page.facts.some((f) => f.kind === "body"), about: page.about !== null,
-    faces: faces.length > 0, "a face that loads": faces.some((f) => f.live), sizes: Boolean(type?.rows.length), alternatives: Boolean(type?.alternatives.length),
+    "a named face": named.length > 0, sizes: Boolean(type?.rows.length),
+    // Lines set in the brand's own face or in a labelled stand-in, not sizes alone.
+    lines: Boolean(type?.rows.some((r) => r.specimen)),
+    // Nothing is owed where every face is free to use or comes with the device.
+    alternatives: named.length > 0 && (named.every((f) => f.terms === "open" || f.terms === "device") || Boolean(type?.alternatives.length)),
     spacing: Boolean(shape?.spacing), corners: Boolean(shape?.corners), shadows: Boolean(shape?.shadows.length),
     parts: page.parts.length > 0, states: page.parts.some((p) => p.sample.states.length), "logo files": page.logos.length > 0, screens: page.screens !== null,
   };

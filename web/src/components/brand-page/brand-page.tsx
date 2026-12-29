@@ -18,7 +18,7 @@ import { ScreensNotice } from "@/components/screens/notice";
 import { SCREENS_NOTICE } from "@/components/screens/notice-copy";
 import { AGENT_MARKS } from "@/data/agent-marks";
 import { AGENTS, FIRST_AGENT, handoverOf, UNTRIED } from "@/data/agents";
-import type { About, BrandPageModel, Fact, LogoCard, Part, ScreensSection, ShapeSection, ShownFace, TypeSection } from "@/lib/brand-page/page.server";
+import type { About, BrandPageModel, Fact, LogoCard, Part, ScreensSection, ShapeSection, TypeSection } from "@/lib/brand-page/page.server";
 import { contrastRatio } from "@/lib/contrast";
 import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, roleLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
 import { CopyDoc, DocProvider } from "./doc";
