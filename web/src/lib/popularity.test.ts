@@ -1,24 +1,26 @@
 import { describe, expect, it } from "vitest";
+import { fieldOf } from "@/data/brand-fields";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
 import { getRelatedReferences } from "./design-systems";
 import { byPopularity } from "./popularity";
 
-const counts = { installs: { airbnb: 90, baemin: 50, naver: 50, toss: 400 }, views: { naver: 9, baemin: 3 } };
+const counts = { installs: { mercari: 90, coupang: 50, musinsa: 50, toss: 400 }, views: { musinsa: 9, coupang: 3 } };
 
 describe("brands to look at next", () => {
   it("orders by installs, then views", () => {
-    expect(["baemin", "airbnb", "naver", "x"].sort(byPopularity(counts))).toEqual(["airbnb", "naver", "baemin", "x"]);
+    expect(["coupang", "mercari", "musinsa", "x"].sort(byPopularity(counts))).toEqual(["mercari", "musinsa", "coupang", "x"]);
   });
 
   it("stays in the field, and puts the most taken first", () => {
     const en = getRelatedReferences("karrot", 24, "en", counts);
-    expect(en.slice(0, 3).map((r) => r.id)).toEqual(["airbnb", "naver", "baemin"]);
-    for (const r of en) expect(r.category, r.id).toBe("consumer-tech");
+    expect(en.slice(0, 3).map((r) => r.id)).toEqual(["mercari", "musinsa", "coupang"]);
+    // The registry files Karrot under "consumer-tech"; people use it to buy and sell.
+    for (const r of en) expect(fieldOf(REGISTRY_BY_ID[r.id]), r.id).toBe("ecommerce");
   });
 
   it("puts the field's Korean companies first on a Korean page, before a foreign one that is taken more", () => {
     const ko = getRelatedReferences("karrot", 24, "ko", counts).map((r) => r.id);
-    expect(ko.slice(0, 2)).toEqual(["naver", "baemin"]);
+    expect(ko.slice(0, 2)).toEqual(["musinsa", "coupang"]);
     expect(ko.every((id) => REGISTRY_BY_ID[id].country === "KR")).toBe(true);
   });
 

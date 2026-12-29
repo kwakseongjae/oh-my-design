@@ -9,6 +9,7 @@
  * edit references/<id>/DESIGN.md frontmatter `ds` block, then run
  * `npm run build-registry`.
  */
+import { fieldOf } from "@/data/brand-fields";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { getLogoRef, type LogoRef } from "@/lib/logos";
 import { siteName } from "@/lib/i18n/display-name";
@@ -70,7 +71,8 @@ function hexToRgb(hex: string): [number, number, number] | null {
 }
 
 /**
- * Brands to look at next, for the item page: the same field first, then the ones people take and open most (lib/popularity.ts).
+ * Brands to look at next, for the item page: the same field first (data/brand-fields.ts, the word on the card), then the same
+ * registry category, then the ones people take and open most (lib/popularity.ts).
  * On a Korean page the field's Korean companies come before the others (owner's review, 2026-12-28), and brands are named
  * in Hangul where the reference records it. Without counts, the nearest main colour decides; the id breaks a tie, so a
  * build always gives the same list.
@@ -83,7 +85,7 @@ export function getRelatedReferences(id: string, n = 6, locale: "en" | "ko" = "e
   const scored = REGISTRY.filter((e) => e.id !== id).map((e) => {
     const rgb = hexToRgb(e.primaryColor);
     const dist = selfRgb && rgb ? Math.hypot(selfRgb[0] - rgb[0], selfRgb[1] - rgb[1], selfRgb[2] - rgb[2]) : Number.MAX_SAFE_INTEGER;
-    return { e, field: e.category === self.category ? 0 : 1, away: locale === "ko" && e.country !== "KR" ? 1 : 0, dist };
+    return { e, field: fieldOf(e) === fieldOf(self) ? 0 : e.category === self.category ? 1 : 2, away: locale === "ko" && e.country !== "KR" ? 1 : 0, dist };
   });
   scored.sort((a, b) => a.field - b.field || a.away - b.away || popular(a.e.id, b.e.id) || a.dist - b.dist || a.e.id.localeCompare(b.e.id));
   return scored.slice(0, n).map(({ e }) => ({ id: e.id, name: siteName(e, locale), category: e.category, primaryColor: e.primaryColor }));
