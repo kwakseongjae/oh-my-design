@@ -1,0 +1,171 @@
+{
+ "id": "krds",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "krds-type-2026-12",
+   "kind": "design-system",
+   "url": "https://www.krds.go.kr/html/site/style/style_03.html",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "krds-type-page",
+   "kind": "official-doc",
+   "url": "https://www.krds.go.kr/html/site/style/style_03.html",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "Pretendard GOV",
+   "krds-type-2026-12",
+   "krds-type-page",
+   "official-doc"
+  ]
+ },
+ "faces": {
+  "Pretendard GOV": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
+   "surface": "the standard style of KRDS and krds.go.kr",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://github.com/orioncactus/pretendard",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "note": "A cut of Pretendard made for government sites. KRDS sets it at 17px because it looks small beside other faces at 16px."
+  }
+ },
+ "substitutes": {
+  "Pretendard GOV": "pretendard.gov"
+ },
+ "steps": [
+  {
+   "surface": "krds-type-2026-12",
+   "source": "krds-type-page",
+   "method": "official-doc",
+   "family": [
+    "Pretendard GOV, sans-serif",
+    "krds-type-2026-12",
+    "krds-type-page",
+    "official-doc"
+   ],
+   "roles": {
+    "display-large": {
+     "fontSize": "60px",
+     "fontWeight": 700,
+     "lineHeight": "1.5",
+     "letterSpacing": "1px"
+    },
+    "display-medium": {
+     "fontSize": "44px",
+     "fontWeight": 700,
+     "lineHeight": "1.5",
+     "letterSpacing": "1px"
+    },
+    "display-small": {
+     "fontSize": "36px",
+     "fontWeight": 700,
+     "lineHeight": "1.5",
+     "letterSpacing": "1px"
+    },
+    "heading-xlarge": {
+     "fontSize": "40px",
+     "fontWeight": 700,
+     "lineHeight": "1.5",
+     "letterSpacing": "1px"
+    },
+    "heading-large": {
+     "fontSize": "32px",
+     "fontWeight": 700,
+     "lineHeight": "1.5",
+     "letterSpacing": "1px"
+    },
+    "heading-medium": {
+     "fontSize": "24px",
+     "fontWeight": 700,
+     "lineHeight": "1.5"
+    },
+    "heading-small": {
+     "fontSize": "19px",
+     "fontWeight": 700,
+     "lineHeight": "1.5"
+    },
+    "heading-xsmall": {
+     "fontSize": "17px",
+     "fontWeight": 700,
+     "lineHeight": "1.5"
+    },
+    "heading-xxsmall": {
+     "fontSize": "15px",
+     "fontWeight": 700,
+     "lineHeight": "1.5"
+    },
+    "body-large": {
+     "fontSize": "19px",
+     "fontWeight": 400,
+     "lineHeight": "1.5"
+    },
+    "body-medium": {
+     "fontSize": "17px",
+     "fontWeight": 400,
+     "lineHeight": "1.5"
+    },
+    "body-small": {
+     "fontSize": "15px",
+     "fontWeight": 400,
+     "lineHeight": "1.5"
+    },
+    "body-xsmall": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "lineHeight": "1.5"
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "sizes on a phone",
+   "value": "display 44 / 32 / 28px, heading 28 / 24 / 22 / 19 / 17 / 15px, body unchanged",
+   "url": "https://www.krds.go.kr/html/site/style/style_03.html"
+  },
+  {
+   "claim": "other faces an agency may use",
+   "value": "노토 산스, 나눔 고딕, 스포카 한 산스",
+   "url": "https://www.krds.go.kr/html/site/style/style_03.html"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "Pretendard GOV",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "pretendard.gov",
+   "reason": {
+    "ko": "구글 폰트에 있는 서체 가운데 너비와 굵기가 가장 가까운 편입니다. 글자가 조금 작습니다.",
+    "en": "Among the nearest on Google Fonts in width and darkness. The letters are a little smaller."
+   }
+  },
+  {
+   "for": "Pretendard GOV",
+   "script": "hangul",
+   "family": "Noto Sans KR",
+   "target": "pretendard.gov",
+   "reason": {
+    "ko": "KRDS가 다른 서체로 직접 추천하는 노토 산스입니다. 글자가 더 크고 넓어서 16px로 써도 됩니다.",
+    "en": "Noto Sans is one of the faces KRDS itself recommends. It is larger and wider, so 16px is enough."
+   }
+  }
+ ],
+ "families": []
+}

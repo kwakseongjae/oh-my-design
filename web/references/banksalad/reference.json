@@ -22,7 +22,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-29",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -53,6 +53,12 @@
         "kind": "product-detail",
         "url": "https://www.banksalad.com/product/cards/CARD002319",
         "inspected": "2026-07-12"
+      },
+      {
+        "id": "banksalad-home-2026-12",
+        "kind": "marketing",
+        "url": "https://www.banksalad.com/",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -121,6 +127,12 @@
         "kind": "product-surface",
         "url": "https://www.banksalad.com/product/cards/CARD002319",
         "captured": "2026-09-29"
+      },
+      {
+        "id": "banksalad-home-type",
+        "kind": "product-surface",
+        "url": "https://www.banksalad.com/",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -164,12 +176,6 @@
       "colors.line": {
         "surface_id": "safety",
         "source_id": "safety-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "fonts.roles.sans": {
-        "surface_id": "home",
-        "source_id": "home-live",
         "method": "live-inspect",
         "captured": "2026-07-12"
       },
@@ -1034,6 +1040,168 @@
         "method": "computed-style",
         "selector": "home::[data-omd-capture=\"30\"]",
         "captured": "2026-07-12"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontSize": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontWeight": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.lineHeight": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.letterSpacing": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontFamily": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.use": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.statement.fontSize": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.statement.fontWeight": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.statement.lineHeight": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.statement.fontFamily": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.statement.use": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.fontSize": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.fontWeight": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.lineHeight": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.fontFamily": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.use": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.fontSize": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.fontWeight": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.lineHeight": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.letterSpacing": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.fontFamily": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.use": {
+        "surface_id": "banksalad-home-2026-12",
+        "source_id": "banksalad-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.fontFamily": {
+        "surface_id": "loan",
+        "source_id": "loan-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.label.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.caption.fontFamily": {
+        "surface_id": "card",
+        "source_id": "card-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
       }
     }
   },
@@ -1041,11 +1209,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 70,
+      "warnings": 74,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 4,
+      "unknown-typography-property": 8,
       "extension-component-property": 54,
       "contrast-ratio": 7,
       "orphaned-tokens": 5
@@ -1073,6 +1241,30 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.caption.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.hero.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.statement.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.compact-action.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.footnote.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1472,6 +1664,96 @@
         "message": "'line' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Pretendard": {
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.838,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": -0.0079,
+              "avgAdvance": -0.0075,
+              "score": 0.0106,
+              "texture": 0.0398,
+              "inkDensity": 0.2264,
+              "brandInkDensity": 0.2288,
+              "brandXHeightRatio": 0.8459,
+              "brandAvgAdvance": 0.7328,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.kakaobank.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+            }
+          },
+          "reason": {
+            "ko": "너비와 굵기가 더 가깝습니다. 글자가 아주 조금 작습니다.",
+            "en": "Nearer in width and darkness. The letters are a touch smaller."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Pretendard": {
+        "hangul": [
+          {
+            "family": "IBM Plex Sans KR",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+            "metrics": {
+              "xHeightRatio": 0.8621,
+              "avgAdvance": 0.7514,
+              "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": 0.0162,
+                "avgAdvance": 0.0186,
+                "score": 0.021,
+                "texture": 0.0327,
+                "inkDensity": 0.2224,
+                "brandInkDensity": 0.2288,
+                "brandXHeightRatio": 0.8459,
+                "brandAvgAdvance": 0.7328,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.kakaobank.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+              }
+            },
+            "reason": {
+              "ko": "구글 폰트만 쓰는 도구에서 고르세요. 숫자가 또렷해 금리와 금액을 비교하는 화면에 어울립니다. 글자가 조금 넓습니다.",
+              "en": "For tools that take Google Fonts only. Its clear figures suit screens that compare rates and amounts. It sets a little wider."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

@@ -13,20 +13,73 @@ typography:
   display-h2:
     fontSize: 44px
     fontWeight: 400
-    lineHeight: 1.32
+    lineHeight: 58px
     letterSpacing: '-0.4px'
-    use: Observed h2 on the KR product home surface
+    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.15
+    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
     use: Observed product-surface text
   action:
     fontSize: 16px
     fontWeight: 500
-    lineHeight: 1.15
+    lineHeight: 18.4px
     letterSpacing: '-0.4px'
-    use: Observed navy vehicle action
+    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+  model-hero:
+    fontSize: 72px
+    fontWeight: 500
+    lineHeight: 82px
+    letterSpacing: '-0.25px'
+    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    use: model name on the first screen
+  model-name:
+    fontSize: 30px
+    fontWeight: 400
+    lineHeight: 37px
+    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    use: model name on a card
+  promo-title:
+    fontSize: 24px
+    fontWeight: 400
+    lineHeight: 36px
+    letterSpacing: '-0.4px'
+    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    use: title of an event or a section
+  spec-label:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 22px
+    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    use: 'name of a figure: price, mileage'
+  spec-value:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 22px
+    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+    use: the figure beside it
+  quick-action:
+    fontSize: 15px
+    fontWeight: 500
+    lineHeight: 15px
+    letterSpacing: '-0.4px'
+    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+    use: quote, consultation, test drive
+  nav:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 30px
+    fontFamily: HyundaiSansHeadKRR, sans-serif
+    use: main menu
+  long-text:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 34px
+    letterSpacing: '-0.24px'
+    fontFamily: HyundaiSansTextKRR, sans-serif
+    use: introductions to a section
 rounded:
   none: 0px
   pager: 6px
@@ -153,6 +206,85 @@ fonts:
   roles:
     display: HyundaiSansHeadKR
     body: HyundaiSansTextKR
+  faces:
+    HyundaiSansHeadKR:
+      name: Hyundai Sans Head KR
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: titles, labels and the main menu of hyundai.com/kr
+      platforms:
+        - web
+      source: https://www.hyundai.com/kr/ko/e
+      distribution: none-asserted
+      note: 'Two files under two names, both declared as weight 400: HyundaiSansHeadKR is the Medium, HyundaiSansHeadKRR the Regular. CSS weight 500 draws the same Medium.'
+      substitutes:
+        latin:
+          family: Geist
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At 600 it is as dark and as even. It sets a little wider.
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At 600 it is nearest in size and width. It is lighter than the brand face.
+      alternatives:
+        latin:
+          - family: Radio Canada
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: At 600 it is nearer in size and width. Its slanted stroke ends make it a little softer.
+        hangul:
+          - family: Pretendard Variable
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: At 600 it comes nearer to the darkness of the titles. 700 works too.
+    HyundaiSansTextKR:
+      name: Hyundai Sans Text KR
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: values, buttons and text of hyundai.com/kr
+      platforms:
+        - web
+      source: https://www.hyundai.com/kr/ko/e
+      distribution: none-asserted
+      note: 'As with Head: HyundaiSansTextKR is the Medium, HyundaiSansTextKRR the Regular, used for longer text.'
+      substitutes:
+        latin:
+          family: Red Hat Display
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At 600 it is almost as dark. The small letters are a little smaller.
+        hangul:
+          family: Pretendard Variable
+          provider: other
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At 600 its size, width and darkness are all almost the same.
+      alternatives:
+        latin:
+          - family: Heebo
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Its size and width are almost identical. At 600 it is darker, so 500 suits better.
+        hangul:
+          - family: Asta Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: It is on Google Fonts. Even at 600 it is a little lighter and slightly smaller.
 ---
 
 # Design System Inspiration of Hyundai
@@ -202,25 +334,51 @@ Component-scoped neutrals stay in their components rather than becoming palette 
 
 ## Typography
 
-### Evidence classes
+### Faces by surface and script
 
-- **Live computed product use, FontFaceSet-backed:** `HyundaiSansTextKR` (287 observed uses) and `HyundaiSansHeadKR` (84) are visible computed families with matching loaded FontFaceSet entries in the supplied KR product capture. `HyundaiSansHeadKRR` (43) and `HyundaiSansTextKRR` (35) are likewise loaded and visibly used variants.
-- **Computed stack as recorded:** on `body` and about 230 other home elements the computed `font-family` reads `HyundaiSansTextKR, "Magul Gothic"`; it is recorded here as observed.
-- **Official brand/type context:** Hyundai's 2023 official newsroom describes Hyundai Sans UI as a next-generation mobility UX typeface that inherits the formative characteristics of Hyundai Sans. That statement concerns the ccNC infotainment context; it does not establish Hyundai Sans UI as the web product-surface family.
-- **System / declared-only:** Arial is a system family observed in utility chrome. `element-icons` is declared in the capture but has no visible usage. Neither is promoted to the UI family token.
-- **License and distribution boundary:** the supplied capture records no font source URLs, and this review found no public first-party web-font licence for the KR files. The loaded families may be described by name and observed metrics, but no downloadable asset or reuse licence is asserted.
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| hyundai.com/kr, titles, labels, main menu | Hyundai Sans Head KR | Hyundai Sans Head KR | drawn 2026-12-29 |
+| hyundai.com/kr, values, buttons, text | Hyundai Sans Text KR | Hyundai Sans Text KR | drawn 2026-12-29 |
+| Screens inside the car | Hyundai Sans UI | Hyundai Sans UI | Hyundai's newsroom, 2023, on the ccNC system; not seen here |
+| The myHyundai app | not established | not established | no source read here names it |
 
-### Observed hierarchy
+The style sheet names four families, and all of them say weight 400. `HyundaiSansHeadKR` and `HyundaiSansTextKR` are the Medium files; `HyundaiSansHeadKRR` and `HyundaiSansTextKRR`, with one more R, are the Regular ones. A CSS weight of 500 draws the same Medium. So the number says less than the eye sees: text marked 400 in `HyundaiSansTextKR` is about as dark as a 600 of Pretendard.
 
-| Role | Family | Size | Weight | Line Height | Tracking | Surface |
-|------|--------|------|--------|-------------|----------|---------|
-| H2 | HyundaiSansHeadKR | 44px | 400 | 58px | -0.4px | home |
-| Body/list | HyundaiSansTextKR | 16px | 400 | 18.4px | normal | all three product surfaces |
-| Vehicle action | HyundaiSansTextKR | 16px | 500 | 18.4px | -0.4px | catalogue and IONIQ 6 |
-| Primary nav trigger | HyundaiSansHeadKRR | 16px | 400 | 30px | -0.4px | all three product surfaces |
-| Inline external link | HyundaiSansHeadKR | 14px | 500 | 14px | -0.4px | all three product surfaces |
-| Quick-menu link | HyundaiSansTextKR | 15px | 500 | 15px | -0.4px | home |
-| Slide tab | HyundaiSansTextKRR | 16px | 400 | 30px | -0.24px | home |
+Hyundai describes Hyundai Sans UI as a next-generation face for driving that inherits the shapes of Hyundai Sans. That is about the car, and says nothing on the website's files. ([newsroom](https://www.hyundai.com/worldwide/en/newsroom/detail/0000000287))
+
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `model-hero` | Head, Medium | 72px | 82px | 500 | -0.25px | model name on the first screen | 2026-12-29 |
+| `display-h2` | Head, Medium | 44px | 58px | 400 | -0.4px | — | 2026-12-29 |
+| `model-name` | Head, Medium | 30px | 37px | 400 | normal | model name on a card | 2026-12-29 |
+| `promo-title` | Head, Medium | 24px | 36px | 400 | -0.4px | title of an event or a section | 2026-12-29 |
+| `body` | Text, Medium | 16px | 18.4px | 400 | normal | Observed product-surface text | 2026-07-13 |
+| `action` | Text, Medium | 16px | 18.4px | 500 | -0.4px | — | 2026-12-29 |
+| `spec-label` | Head, Medium | 16px | 22px | 400 | normal | name of a figure: price, mileage | 2026-12-29 |
+| `spec-value` | Text, Medium | 16px | 22px | 400 | normal | the figure beside it | 2026-12-29 |
+| `nav` | Head, Regular | 16px | 30px | 400 | normal | main menu | 2026-12-29 |
+| `long-text` | Text, Regular | 16px | 34px | 400 | -0.24px | introductions to a section | 2026-12-29 |
+| `quick-action` | Text, Medium | 15px | 15px | 500 | -0.4px | quote, consultation, test drive | 2026-12-29 |
+
+In a car card, the name of a figure is set in Head and the figure itself in Text, at the same size. Most text is set 0.4px tight.
+
+| Evidence class | Hyundai status |
+|---|---|
+| **Official product-use** | Hyundai Sans UI for the screens in the car |
+| **Live surface-use** | Hyundai Sans Head KR and Text KR, Medium and Regular, on hyundai.com/kr |
+| **Official distributed asset** | none found |
+| **Declared-only** | `element-icons`. Arial appears only on buttons whose text is hidden |
+| **Unresolved** | the app, and who drew the Hangul |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** Hyundai Sans, in the cuts Head KR and Text KR. No licence for others was found, so it cannot be installed.
+- **Substitute for Head, not the brand face:** at weight 600, Asta Sans for Hangul: 0.5% wider, but 20% lighter. Pretendard Variable is 1.1% wider and 12% lighter, and 700 brings it closer. For Latin, Geist (2.3% wider) or Radio Canada (1.4% wider), both as dark.
+- **Substitute for Text, not the brand face:** at weight 600, Pretendard Variable for Hangul: 0.9% wider and as dark. Asta Sans is 7% lighter. For Latin, Red Hat Display; Heebo has the same width to within 0.1% but is 16% darker at 600, so use 500.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 

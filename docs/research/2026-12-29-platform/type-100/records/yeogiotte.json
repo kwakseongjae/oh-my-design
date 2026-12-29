@@ -1,0 +1,205 @@
+{
+ "id": "yeogiotte",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "yds-type-2026-12",
+   "kind": "design-system",
+   "url": "https://designlibrary.yeogi.com/foudations/typography",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "yds-type-page",
+   "kind": "official-doc",
+   "url": "https://designlibrary.yeogi.com/foudations/typography",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "Pretendard",
+   "yds-type-2026-12",
+   "yds-type-page",
+   "official-doc"
+  ]
+ },
+ "faces": {
+  "Pretendard": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "source": "https://github.com/orioncactus/pretendard",
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
+   "surface": "Hangul, Latin and digits alike: the one face YDS allows",
+   "platforms": [
+    "web"
+   ],
+   "note": "The Design Library names one face for the product and makes no difference between platforms; it was seen drawn on the web."
+  }
+ },
+ "substitutes": {
+  "Pretendard": "pretendard.variable"
+ },
+ "steps": [
+  {
+   "surface": "yds-type-2026-12",
+   "source": "yds-type-page",
+   "method": "official-doc",
+   "family": [
+    "Pretendard, sans-serif",
+    "yds-type-2026-12",
+    "yds-type-page",
+    "official-doc"
+   ],
+   "roles": {
+    "display-large": {
+     "fontSize": "32px",
+     "fontWeight": 700,
+     "lineHeight": "38px",
+     "use": "also 800"
+    },
+    "display-medium": {
+     "fontSize": "24px",
+     "fontWeight": 700,
+     "lineHeight": "28px",
+     "use": "also 800"
+    },
+    "display-small": {
+     "fontSize": "20px",
+     "fontWeight": 700,
+     "lineHeight": "24px",
+     "use": "also 800"
+    },
+    "title-large": {
+     "fontSize": "18px",
+     "fontWeight": 700,
+     "lineHeight": "20px",
+     "use": "also 800"
+    },
+    "title-medium": {
+     "fontSize": "16px",
+     "fontWeight": 700,
+     "lineHeight": "24px",
+     "use": "also 500; 19px line height on a single line"
+    },
+    "body-large": {
+     "fontSize": "15px",
+     "fontWeight": 400,
+     "lineHeight": "18px",
+     "use": "also 500 and 700"
+    },
+    "body-medium": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "use": "also 500 and 700; 17px line height on a single line"
+    },
+    "body-small": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "use": "also 500 and 700; 16px line height on a single line"
+    },
+    "caption-large": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "16px",
+     "use": "also 500 and 700; 14px line height on a single line"
+    },
+    "caption-medium": {
+     "fontSize": "11px",
+     "fontWeight": 400,
+     "lineHeight": "13px",
+     "use": "also 500 and 700"
+    },
+    "caption-small": {
+     "fontSize": "10px",
+     "fontWeight": 400,
+     "lineHeight": "12px",
+     "use": "also 500 and 700"
+    },
+    "badge": {
+     "fontSize": "9px",
+     "fontWeight": 600,
+     "lineHeight": "11px",
+     "use": "also 700"
+    },
+    "ui-16": {
+     "fontSize": "16px",
+     "fontWeight": 600,
+     "lineHeight": "19px"
+    },
+    "ui-15": {
+     "fontSize": "15px",
+     "fontWeight": 600,
+     "lineHeight": "18px",
+     "use": "22px line height on two lines or more"
+    },
+    "ui-14": {
+     "fontSize": "14px",
+     "fontWeight": 600,
+     "lineHeight": "17px"
+    },
+    "ui-13": {
+     "fontSize": "13px",
+     "fontWeight": 600,
+     "lineHeight": "16px"
+    },
+    "ui-12": {
+     "fontSize": "12px",
+     "fontWeight": 600,
+     "lineHeight": "14px"
+    },
+    "ui-11": {
+     "fontSize": "11px",
+     "fontWeight": 600,
+     "lineHeight": "13px"
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "letter spacing",
+   "value": "YDS sets none",
+   "url": "https://designlibrary.yeogi.com/foudations/typography"
+  },
+  {
+   "claim": "yeogi.com, 2026-12-29",
+   "value": "refused: a Cloudflare check (403) instead of the page; the values read there keep their day",
+   "url": "https://www.yeogi.com/",
+   "method": "http-status"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "구글 폰트만 쓰는 도구에서 고르세요. 9px 배지처럼 작은 글자도 줄 길이가 거의 그대로입니다.",
+    "en": "For tools that take Google Fonts only. Even small text such as a 9px badge keeps almost the same length."
+   }
+  },
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "Noto Sans KR",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "글자가 더 크고 넓습니다. 한 단계 작은 크기로 쓰면 여기어때의 촘촘한 화면에 맞습니다.",
+    "en": "Larger and wider. One step smaller, it fits the dense screens of Yeogiotte."
+   }
+  }
+ ],
+ "families": []
+}

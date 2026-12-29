@@ -9,32 +9,75 @@ colors:
   docs-layer: '#f9f9f8'
 typography:
   hero:
-    fontSize: 96px
-    fontWeight: 600
-    lineHeight: 100
-    letterSpacing: '-4.6px'
-    use: Observed marketing h1 at the captured viewport
+    fontSize: 80px
+    fontWeight: 500
+    lineHeight: 80px
+    fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
   heading:
     fontSize: 54px
-    fontWeight: 700
-    lineHeight: 56
-    letterSpacing: '-1.875px'
-    use: Observed public marketing/product h2
+    fontWeight: 500
+    lineHeight: 56px
+    fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
   body:
     fontSize: 16px
     fontWeight: 400
-    lineHeight: 24
-    use: Observed navigation, cards, and Help chrome
+    lineHeight: 24px
+    fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
   action:
     fontSize: 16px
     fontWeight: 500
-    lineHeight: 24
-    use: Observed public marketing CTA
+    lineHeight: 24px
+    fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
   label:
     fontSize: 14px
-    fontWeight: 500
-    lineHeight: 20
-    use: Observed menu trigger and Help dialog control
+    fontWeight: 420
+    lineHeight: 20px
+    fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
+  lead:
+    fontSize: 20px
+    fontWeight: 420
+    lineHeight: 30px
+    fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
+    use: statement beside a picture
+  footnote:
+    fontSize: 12px
+    fontWeight: 420
+    lineHeight: 16px
+    fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
+    use: heads of the footer
+  help-title:
+    fontSize: 54px
+    fontWeight: 700
+    lineHeight: 56px
+    letterSpacing: '-1.875px'
+    fontFamily: NotionInter, Inter, sans-serif
+    use: Help Center, page title
+  help-heading:
+    fontSize: 32px
+    fontWeight: 700
+    lineHeight: 40px
+    letterSpacing: '-0.75px'
+    fontFamily: NotionInter, Inter, sans-serif
+    use: Help Center, section
+  help-group:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 28px
+    letterSpacing: '-0.125px'
+    fontFamily: NotionInter, Inter, sans-serif
+    use: Help Center, group of topics
+  help-text:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 24px
+    fontFamily: NotionInter, Inter, sans-serif
+    use: Help Center, text
+  help-link:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: NotionInter, Inter, sans-serif
+    use: Help Center, list of articles
 rounded:
   docs-input: 5px
   control: 8px
@@ -72,7 +115,73 @@ components:
     use: Help language-picker search field
 fonts:
   roles:
-    sans: NotionInter
+    sans: Die Grotesk
+    hangul: Apple SD Gothic Neo
+    help: NotionInter
+  faces:
+    Die Grotesk:
+      scripts:
+        - latin
+      evidence:
+        - live-surface-use
+      surface: headlines and text of the marketing pages of notion.com
+      platforms:
+        - web
+      source: https://klim.co.nz/fonts/die-grotesk/
+      licence: commercial, sold by Klim Type Foundry
+      distribution: commercial
+      note: Klim's reading of Helvetica, a variable font of 2025. Notion names it nowhere; it was read from the page.
+      substitutes:
+        latin:
+          family: Hanken Grotesk
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: It shares the plain build and two-storey a of the Helvetica family. It is a little lighter and sets slightly wider.
+      alternatives:
+        latin:
+          - family: Heebo
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Almost the same darkness. Its small letters are larger, so one step smaller will do.
+    Apple SD Gothic Neo:
+      scripts:
+        - hangul
+      evidence:
+        - live-surface-use
+      surface: Hangul on notion.com/ko, on Apple devices
+      platforms:
+        - web
+      source: https://www.notion.com/ko
+      distribution: none-asserted
+      note: Die Grotesk has no Hangul and the stack names no Korean face, so each device draws its own; this is Apple's.
+      substitutes:
+        hangul:
+          family: Pretendard Variable
+          provider: other
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same as the Korean page on an Apple device. Pair it with Hanken Grotesk for Latin.
+    NotionInter:
+      name: Notion Inter
+      scripts:
+        - latin
+      evidence:
+        - live-surface-use
+      surface: the Help Center and the cookie panel of notion.com
+      platforms:
+        - web
+      source: https://www.notion.com/help
+      distribution: none-asserted
+      note: The stack names Inter right after it, and the measured letters are almost Inter's. It set the whole site on 2026-07-13.
+      substitutes:
+        latin:
+          family: Inter
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The next name in Notion's own font stack. Width and height are almost the same.
 ---
 
 # Design System Inspiration of Notion
@@ -83,12 +192,12 @@ fonts:
 
 Notion is an all-in-one workspace for notes, docs, project work, knowledge, and AI-assisted workflows. Its public web expression makes a flexible “toolbox of software building blocks” feel legible rather than enterprise-heavy: white canvas, near-black type, modest 4–12px corners, and a restrained blue action color. The supplied July 2026 capture shows this language across Korean marketing, a public product-marketing route, and the Help-center shell. Notion’s own history frames the product as a response to fragmented work tools; its current careers page extends that idea to teams of people and AI agents. The most recognizable visual move is therefore reduction: sturdy typography and quiet borders let the page’s content, screenshots, and user-defined workspace structure carry the personality. [About Notion](https://www.notion.com/about) · [Careers](https://www.notion.com/careers)
 
-The capture is deliberately narrower than an authenticated workspace or a complete internal system. Marketing and public-product promotion share the blue CTA and NotionInter family. The Help route adds its own documentation controls and muted `#f9f9f8` hover layer; it is documented as Help chrome rather than promoted as a universal workspace pattern.
+The capture is deliberately narrower than an authenticated workspace or a complete internal system. Marketing and public-product promotion shared the blue CTA and the NotionInter family in July 2026. By 2026-12-29 the marketing pages were set in Die Grotesk; only the type was read again on that day. The Help route adds its own documentation controls and muted `#f9f9f8` hover layer; it is documented as Help chrome rather than promoted as a universal workspace pattern.
 
 **Key characteristics:**
 - White canvas with `rgba(0,0,0,0.95)` / `#000000` reading color
 - `#0075de` public CTA, with darker selector-specific interaction states
-- NotionInter loaded on all three captured public routes
+- Die Grotesk on the marketing pages since the second half of 2026, Notion Inter in the Help Center
 - 4–8px controls, 12px marketing cards, and a pill-shaped language menu trigger
 - Public components are flat or whisper-bordered; the observed circular action is the only captured soft-shadow control
 
@@ -139,17 +248,52 @@ The following are product-role archetypes inferred from the first-party product 
 
 ## Typography
 
-### Evidence classes
+### Faces by surface and script
 
-**Official product-use.** Notion describes its core product as an all-in-one workspace made from configurable building blocks and says its mission is to make software toolmaking ubiquitous. Those are product and brand facts; they do not by themselves specify a webfont. [About](https://www.notion.com/about) · [Notion AI story](https://www.notion.com/blog/behind-the-scenes-notion-ai)
+| Surface | Latin and digits | Hangul | Who says so |
+|---|---|---|---|
+| notion.com, marketing pages | Die Grotesk | the device's own: Apple SD Gothic Neo on Apple devices | drawn by Chromium on macOS, 2026-12-29 |
+| Help Center | Notion Inter | not read in Korean | drawn 2026-12-29 |
+| The app | not established | not established | behind a sign-in; the picture of it on the home page is set in the device's system face |
 
-**Live computed surface-use.** `NotionInter` is computed on visible marketing, public product-marketing, and Help-chrome elements. The supplied artifact reports it loaded/high for 906 elements with matching FontFaceSet/source evidence. Measured examples include a 96px/600/100px/-4.6px marketing h1, 54px/700/56px/-1.875px h2, 16px/400/24px reading text, and 16px/500/24px CTA text.
+**The website changed its face.** On 2026-07-13 every page was set in Notion Inter (`NotionInter`). By 2026-12-29 the marketing pages had moved to Die Grotesk, with lighter headlines and no tightened tracking, while the Help Center kept Notion Inter. Notion announced nothing about it that was found here; the name is the one its own style sheet gives.
 
-**Official distributed brand asset.** The capture finds Notion-controlled `NotionInter` `.woff` and `.woff2` files at `www.notion.com` URLs. They support browser delivery on these routes, but the research found no first-party public font-license or redistribution grant. Treat the files as service assets, not a font package to redistribute.
+Die Grotesk is by Klim Type Foundry, a variable font of 2025 shaped, as Klim puts it, "in the long shadow of Helvetica" ([Klim](https://klim.co.nz/fonts/die-grotesk/)). It has no Hangul, and the stack names no Korean face, so a Korean page looks different on each device.
 
-**Declared-only.** `iA Writer Mono`, `Lyon Text`, `Noto Sans Arabic`, `Noto Sans Hebrew`, and `Permanent Marker` have `@font-face` sources in the capture but no visible computed use. They remain declared assets, not UI-family tokens.
+### Measured steps
 
-**System/unresolved.** `Inter`, `-apple-system`, `system-ui`, `Segoe UI`, Helvetica, Arial, and emoji faces appear as fallback members in the computed stack. No fallback is rendered or labeled as NotionInter. Authenticated workspace typography, local app typography, and a public NotionInter license remain unresolved.
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `hero` | Die Grotesk | 80px | 80px | 500 | normal | — | 2026-12-29 |
+| `heading` | Die Grotesk | 54px | 56px | 500 | normal | — | 2026-12-29 |
+| `help-title` | Notion Inter | 54px | 56px | 700 | -1.875px | Help Center, page title | 2026-12-29 |
+| `help-heading` | Notion Inter | 32px | 40px | 700 | -0.75px | Help Center, section | 2026-12-29 |
+| `lead` | Die Grotesk | 20px | 30px | 420 | normal | statement beside a picture | 2026-12-29 |
+| `help-group` | Notion Inter | 20px | 28px | 700 | -0.125px | Help Center, group of topics | 2026-12-29 |
+| `body` | Die Grotesk | 16px | 24px | 400 | normal | — | 2026-12-29 |
+| `action` | Die Grotesk | 16px | 24px | 500 | normal | — | 2026-12-29 |
+| `help-text` | Notion Inter | 16px | 24px | 400 | normal | Help Center, text | 2026-12-29 |
+| `help-link` | Notion Inter | 15px | 20px | 400 | normal | Help Center, list of articles | 2026-12-29 |
+| `label` | Die Grotesk | 14px | 20px | 420 | normal | — | 2026-12-29 |
+| `footnote` | Die Grotesk | 12px | 16px | 420 | normal | heads of the footer | 2026-12-29 |
+
+Headlines on the marketing pages are Medium (500), small text is 420, a step between Regular and Medium that only a variable font has.
+
+| Evidence class | Notion status |
+|---|---|
+| **Official product-use** | not stated; Notion's pages about itself name no typeface |
+| **Live surface-use** | Die Grotesk on the marketing pages, Notion Inter in the Help Center, one quotation in Lyon Text and one in Termoli |
+| **Official distributed asset** | none. Die Grotesk is sold by Klim; the Notion Inter files on notion.com come with no licence |
+| **Declared-only** | Noto Sans Arabic, Noto Sans Hebrew, NotionHand, Permanent Marker |
+| **Unresolved** | the app, and Hangul in the Help Center |
+
+### Brand face, substitute, safe default
+
+- **Brand faces:** Die Grotesk, which must be bought from Klim, and Notion Inter, which cannot be had.
+- **Substitute for Die Grotesk, not the brand face:** Hanken Grotesk: the same plain build of the Helvetica family, 4.5% wider and 12% lighter. Heebo is as dark, 3.4% wider, with taller small letters.
+- **Substitute for Notion Inter, not the brand face:** Inter, the next name in Notion's own stack: 0.6% narrower and 4% darker.
+- **For Hangul:** Pretendard Variable, which matches Apple SD Gothic Neo to within 1%.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
@@ -174,6 +318,8 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 The supplied evidence records state snapshots but no duration, easing, transition-property, or animation timing values. Motion tokens are therefore unresolved. Do not manufacture a Notion motion scale from the visual state changes above.
 
 ## Components
+
+The values below were read on 2026-07-13, when the marketing pages were still set in NotionInter. Their button text is now Die Grotesk at the same 16px / 24px and weight 500; colors, corners and paddings were not read again.
 
 ### Public marketing actions
 
@@ -300,13 +446,13 @@ Only the following states are evidenced in this packet. Empty, loading, error, s
 
 ### Do
 - Use `#0075de` only where the captured public CTA pattern is appropriate, and preserve the observed 8px action corners.
-- Keep NotionInter evidence-bound: use it only when it can be loaded from an authorized source in an implementation.
+- Set marketing headlines in Die Grotesk where it is licensed, or in Hanken Grotesk named as its substitute; use Inter for a Help Center look.
 - Separate white marketing cards from Help-specific controls and focus treatment.
 - Preserve tab, dialog, hover, pressed, and focus provenance rather than converting observed states into a generic component library.
 
 ### Don't
 - Do not restore the earlier `#455dd3` primary CTA or treat `#005bab` as its universal default.
-- Do not use declared-only iA Writer Mono, Lyon Text, Noto, or Permanent Marker as visible web typography.
+- Do not use Noto Sans Arabic, NotionHand or Permanent Marker as visible web typography; they are only declared.
 - Do not claim an authenticated Notion workspace, native-app controls, dashboard states, or a complete design-system API from these public routes.
 - Do not invent error, disabled, toast, menu, modal, or responsive variants beyond the raw observations described here.
 
@@ -325,9 +471,9 @@ Official voice examples: “Get Notion free” (public CTA); “Solve your probl
 ## Agent Prompt Guide
 
 ### Quick reference
-- Public CTA: `#0075de` / white, 8px radius, 16px / 500 / 24px NotionInter; use 36px global-nav or 38px hero geometry only in the captured marketing contexts.
+- Public CTA: `#0075de` / white, 8px radius, 16px / 500 / 24px in Die Grotesk (NotionInter until July 2026); use 36px global-nav or 38px hero geometry only in the captured marketing contexts.
 - Public card: white, 1px `rgba(0,0,0,0.1)` border, 12px radius, 24px padding, no shadow.
 - Help search: transparent field, 5px radius, 7px 10px 7px 30px padding; its blue double-ring is a focused language-picker observation only.
 
 ### Implementation boundary
-Use the public marketing, public product-marketing, and Help patterns as three related but separate surfaces. Do not make a NotionInter fallback appear to be the real font and do not fill missing authenticated-workspace components with generic substitutes.
+Use the public marketing, public product-marketing, and Help patterns as three related but separate surfaces. Do not call a substitute Die Grotesk or Notion Inter and do not fill missing authenticated-workspace components with generic substitutes.

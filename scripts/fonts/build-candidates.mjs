@@ -19,6 +19,7 @@ const POOL = {
       "Red Hat Text", "Red Hat Display", "Be Vietnam Pro", "Sora", "Rubik", "Nunito Sans", "Mulish", "Montserrat", "Poppins", "Karla", "Lato", "Cabin", "Archivo",
       "Arimo", "Barlow", "Space Grotesk", "Bricolage Grotesque", "Host Grotesk", "Funnel Sans", "Golos Text", "Wix Madefor Text", "Reddit Sans", "Commissioner",
       "Assistant", "Heebo", "Jost", "Questrial", "Epilogue", "Radio Canada", "Fira Sans", "Overpass", "Sofia Sans", "Gantari", "Afacad"],
+    square: ["Saira", "Chakra Petch", "Exo 2", "Titillium Web", "Oxanium", "Tomorrow", "Changa", "Kanit"],
     rounded: ["Nunito", "Quicksand", "Varela Round", "Fredoka", "Comfortaa", "M PLUS Rounded 1c", "Baloo 2"],
     serif: ["Noto Serif", "Source Serif 4", "Newsreader", "Lora", "Playfair Display", "Merriweather", "PT Serif", "EB Garamond", "Libre Baskerville", "Libre Caslon Text",
       "Fraunces", "Instrument Serif", "DM Serif Display", "Crimson Pro", "Spectral", "Literata", "Roboto Serif", "Bitter", "Roboto Slab", "Zilla Slab"],

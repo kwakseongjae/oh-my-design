@@ -129,6 +129,62 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for BAEMINWORK, latin | Rubik. At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower. | measured | measurements/baemin.work.json | 2026-12-29 |
 | alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. For text, not titles. It is almost the same as the text of the Baemin site on an Apple device. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 
+## banksalad
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Pretendard | computed-style | https://www.banksalad.com/ | 2026-12-29 |
+| hero | 52px / 60px, 700, tracking 0.5px | computed-style | https://www.banksalad.com/ | 2026-12-29 |
+| statement | 28px / 38px, 500 | computed-style | https://www.banksalad.com/ | 2026-12-29 |
+| compact-action | 18px / 21px, 500 | computed-style | https://www.banksalad.com/ | 2026-12-29 |
+| footnote | 12px / 18px, 500, tracking -0.06px | computed-style | https://www.banksalad.com/ | 2026-12-29 |
+| one address is gone | banksalad.com/contents answers 404; it was read on 2026-07-12 | computed-style | https://www.banksalad.com/contents | 2026-12-29 |
+| alternative for Pretendard, hangul | IBM Plex Sans KR. For tools that take Google Fonts only. Its clear figures suit screens that compare rates and amounts. It sets a little wider. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+| alternative for Pretendard, hangul | Asta Sans. Nearer in width and darkness. The letters are a touch smaller. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+
+## hyundai
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, display | HyundaiSansHeadKR | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| face, body | HyundaiSansTextKR | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| model-hero | 72px / 82px, 500, tracking -0.25px | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| display-h2 | 44px / 58px, 400, tracking -0.4px | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| model-name | 30px / 37px, 400 | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| promo-title | 24px / 36px, 400, tracking -0.4px | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| spec-label | 16px / 22px, 400 | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| spec-value | 16px / 22px, 400 | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| action | 16px / 18.4px, 500, tracking -0.4px | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| quick-action | 15px / 15px, 500, tracking -0.4px | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| nav | 16px / 30px, 400 | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| long-text | 16px / 34px, 400, tracking -0.24px | computed-style | https://www.hyundai.com/kr/ko/e | 2026-12-29 |
+| alternative for HyundaiSansHeadKR, latin | Geist. At 600 it is as dark and as even. It sets a little wider. | measured | measurements/hyundai.sans-head.json | 2026-12-29 |
+| alternative for HyundaiSansHeadKR, latin | Radio Canada. At 600 it is nearer in size and width. Its slanted stroke ends make it a little softer. | measured | measurements/hyundai.sans-head.json | 2026-12-29 |
+| alternative for HyundaiSansHeadKR, hangul | Asta Sans. At 600 it is nearest in size and width. It is lighter than the brand face. | measured | measurements/hyundai.sans-head.json | 2026-12-29 |
+| alternative for HyundaiSansHeadKR, hangul | Pretendard Variable. At 600 it comes nearer to the darkness of the titles. 700 works too. | measured | measurements/hyundai.sans-head.json | 2026-12-29 |
+| alternative for HyundaiSansTextKR, latin | Red Hat Display. At 600 it is almost as dark. The small letters are a little smaller. | measured | measurements/hyundai.sans-text.json | 2026-12-29 |
+| alternative for HyundaiSansTextKR, latin | Heebo. Its size and width are almost identical. At 600 it is darker, so 500 suits better. | measured | measurements/hyundai.sans-text.json | 2026-12-29 |
+| alternative for HyundaiSansTextKR, hangul | Pretendard Variable. At 600 its size, width and darkness are all almost the same. | measured | measurements/hyundai.sans-text.json | 2026-12-29 |
+| alternative for HyundaiSansTextKR, hangul | Asta Sans. It is on Google Fonts. Even at 600 it is a little lighter and slightly smaller. | measured | measurements/hyundai.sans-text.json | 2026-12-29 |
+
+## hyundaicard
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, display | YouandiNewKr | computed-style | https://www.hyundaicard.com/index.jsp | 2026-12-29 |
+| face, text | Apple SD Gothic Neo | computed-style | https://www.hyundaicard.com/index.jsp | 2026-12-29 |
+| hero | 40px / 52px, 600 | computed-style | https://www.hyundaicard.com/index.jsp | 2026-12-29 |
+| panel-title | 20px / 26px, 700 | computed-style | https://www.hyundaicard.com/index.jsp | 2026-12-29 |
+| text-strong | 16px / 22px, 700 | computed-style | https://www.hyundaicard.com/index.jsp | 2026-12-29 |
+| card-title | 16px / 22px, 500 | computed-style | https://www.hyundaicard.com/index.jsp | 2026-12-29 |
+| text | 14px / 20px, 500 | computed-style | https://www.hyundaicard.com/index.jsp | 2026-12-29 |
+| caption | 12px / 16px, 400 | computed-style | https://www.hyundaicard.com/index.jsp | 2026-12-29 |
+| alternative for YouandiNewKr, latin | Saira. It shares the letters drawn as rounded rectangles, like a card. Its a has two storeys. | measured | measurements/hyundaicard.youandi-new.json | 2026-12-29 |
+| alternative for YouandiNewKr, latin | Oxanium. More plainly square and nearly as wide. Its cut corners look more mechanical. | measured | measurements/hyundaicard.youandi-new.json | 2026-12-29 |
+| alternative for YouandiNewKr, hangul | Asta Sans. Nearest in size and width. The strokes are thinner and the squared consonants are lost. | measured | measurements/hyundaicard.youandi-new.json | 2026-12-29 |
+| alternative for YouandiNewKr, hangul | Pretendard Variable. A little darker, so titles keep their weight. The squared look is lost here too. | measured | measurements/hyundaicard.youandi-new.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. For text. It is almost the same as the text of the Hyundai Card site on an Apple device. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+
 ## kakao
 
 | Claim | Value | Method | Address | Read |
@@ -157,6 +213,20 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for KakaoBig, latin | Be Vietnam Pro. The same single-storey a and wide, round letters. Its lowercase is a little shorter. | measured | measurements/kakao.big.json | 2026-12-29 |
 | alternative for KakaoSmall, hangul | Noto Sans KR. Almost the same width, height and darkness. The squared ㅎ and ㅊ are lost. | measured | measurements/kakao.small.json | 2026-12-29 |
 | alternative for KakaoSmall, latin | Lexend. The same single-storey a and open spacing. It is a little narrower and darker. | measured | measurements/kakao.small.json | 2026-12-29 |
+
+## kakaobank
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, ui | Pretendard Variable | computed-style | https://www.kakaobank.com/ | 2026-12-29 |
+| service-title | 26px / 35.36px, 700, tracking -0.52px | computed-style | https://www.kakaobank.com/ | 2026-12-29 |
+| group-title | 20px / 28.8px, 700, tracking -0.4px | computed-style | https://www.kakaobank.com/ | 2026-12-29 |
+| list-item | 16px / 24px, 600, tracking -0.16px | computed-style | https://www.kakaobank.com/ | 2026-12-29 |
+| compact-action | 15px / 22.5px, 600, tracking -0.15px | computed-style | https://www.kakaobank.com/ | 2026-12-29 |
+| menu-item | 14px / 20.16px, 500 | computed-style | https://www.kakaobank.com/ | 2026-12-29 |
+| running-text | 16px / 24px, 500, tracking -0.16px | computed-style | https://www.kakaobank.com/view/about/brand/resource | 2026-12-29 |
+| alternative for Pretendard Variable, hangul | Asta Sans. For tools that take Google Fonts only. It goes up to weight 800, so the very large, heavy headline of KakaoBank stays possible. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+| alternative for Pretendard Variable, hangul | IBM Plex Sans KR. It suits text. Its heaviest weight is 700, so the large headline becomes a little lighter. | measured | measurements/pretendard.variable.json | 2026-12-29 |
 
 ## karrot
 
@@ -278,6 +348,29 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for Karrot Sans, hangul | Noto Sans KR. It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost. | measured | measurements/karrot.karrot-sans.json | 2026-12-29 |
 | alternative for Karrot Sans, hangul | NanumHuman. Its strokes keep a trace of the hand, close to the warmth of Karrot Sans. It looks a little darker. | measured | measurements/karrot.karrot-sans.json | 2026-12-29 |
 
+## krds
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Pretendard GOV | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| display-large | 60px / 1.5, 700, tracking 1px | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| display-medium | 44px / 1.5, 700, tracking 1px | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| display-small | 36px / 1.5, 700, tracking 1px | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| heading-xlarge | 40px / 1.5, 700, tracking 1px | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| heading-large | 32px / 1.5, 700, tracking 1px | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| heading-medium | 24px / 1.5, 700 | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| heading-small | 19px / 1.5, 700 | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| heading-xsmall | 17px / 1.5, 700 | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| heading-xxsmall | 15px / 1.5, 700 | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| body-large | 19px / 1.5, 400 | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| body-medium | 17px / 1.5, 400 | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| body-small | 15px / 1.5, 400 | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| body-xsmall | 13px / 1.5, 400 | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| sizes on a phone | display 44 / 32 / 28px, heading 28 / 24 / 22 / 19 / 17 / 15px, body unchanged | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| other faces an agency may use | 노토 산스, 나눔 고딕, 스포카 한 산스 | official-doc | https://www.krds.go.kr/html/site/style/style_03.html | 2026-12-29 |
+| alternative for Pretendard GOV, hangul | Asta Sans. Among the nearest on Google Fonts in width and darkness. The letters are a little smaller. | measured | measurements/pretendard.gov.json | 2026-12-29 |
+| alternative for Pretendard GOV, hangul | Noto Sans KR. Noto Sans is one of the faces KRDS itself recommends. It is larger and wider, so 16px is enough. | measured | measurements/pretendard.gov.json | 2026-12-29 |
+
 ## line
 
 | Claim | Value | Method | Address | Read |
@@ -386,6 +479,41 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for NanumHuman, hangul | IBM Plex Sans KR. It also has almost the width and height of NanumHuman, but it is lighter and the slanted stroke ends are lost. | measured | measurements/naver.nanum-human.json | 2026-12-29 |
 | alternative for NanumHuman, hangul | Noto Sans KR. Its humanist build is like NanumHuman and the darkness is nearer. The letters are a little wider. | measured | measurements/naver.nanum-human.json | 2026-12-29 |
 
+## notion
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Die Grotesk | computed-style | https://www.notion.com/ | 2026-12-29 |
+| face, hangul | Apple SD Gothic Neo | computed-style | https://www.notion.com/ko | 2026-12-29 |
+| face, help | NotionInter | computed-style | https://www.notion.com/help | 2026-12-29 |
+| hero | 80px / 80px, 500 (was 96px / 100px, 600, NotionInter, read 2026-07-13) | computed-style | https://www.notion.com/ | 2026-12-29 |
+| heading | 54px / 56px, 500 (was 54px / 56px, 700, NotionInter, read 2026-07-13) | computed-style | https://www.notion.com/ | 2026-12-29 |
+| lead | 20px / 30px, 420 | computed-style | https://www.notion.com/ | 2026-12-29 |
+| body | 16px / 24px, 400 | computed-style | https://www.notion.com/ | 2026-12-29 |
+| action | 16px / 24px, 500 | computed-style | https://www.notion.com/ | 2026-12-29 |
+| label | 14px / 20px, 420 (was 14px / 20px, 500, NotionInter, read 2026-07-13) | computed-style | https://www.notion.com/ | 2026-12-29 |
+| footnote | 12px / 16px, 420 | computed-style | https://www.notion.com/ | 2026-12-29 |
+| help-title | 54px / 56px, 700, tracking -1.875px | computed-style | https://www.notion.com/help | 2026-12-29 |
+| help-heading | 32px / 40px, 700, tracking -0.75px | computed-style | https://www.notion.com/help | 2026-12-29 |
+| help-group | 20px / 28px, 700, tracking -0.125px | computed-style | https://www.notion.com/help | 2026-12-29 |
+| help-text | 16px / 24px, 400 | computed-style | https://www.notion.com/help | 2026-12-29 |
+| help-link | 15px / 20px, 400 | computed-style | https://www.notion.com/help | 2026-12-29 |
+| Die Grotesk | designed "in the long shadow of Helvetica"; Klim's first retail variable font | official-doc | https://klim.co.nz/fonts/die-grotesk/ | 2026-12-29 |
+| the picture of the app on the home page | set in the device's system face (system-ui), 14px / 20px at weight 450; the app itself was not opened | computed-style | https://www.notion.com/ | 2026-12-29 |
+| alternative for Die Grotesk, latin | Hanken Grotesk. It shares the plain build and two-storey a of the Helvetica family. It is a little lighter and sets slightly wider. | measured | measurements/notion.die-grotesk.json | 2026-12-29 |
+| alternative for Die Grotesk, latin | Heebo. Almost the same darkness. Its small letters are larger, so one step smaller will do. | measured | measurements/notion.die-grotesk.json | 2026-12-29 |
+| alternative for NotionInter, latin | Inter. The next name in Notion's own font stack. Width and height are almost the same. | measured | measurements/notion.inter.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. Almost the same as the Korean page on an Apple device. Pair it with Hanken Grotesk for Latin. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+
+## ohouse
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, ui | Pretendard Variable | computed-style | https://ohou.se/ | 2026-07-13 |
+| the reading of 2026-12-29 | refused: ohou.se answers 403 "Access Denied" to a headless browser; the values keep their day, 2026-07-13 | http-status | https://ohou.se/ | 2026-12-29 |
+| alternative for Pretendard Variable, hangul | Asta Sans. For tools that take Google Fonts only. Lines stay almost as long in small, dense 15px text like the text of Ohouse. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+| alternative for Pretendard Variable, hangul | IBM Plex Sans KR. Its stroke ends are a little squarer. It sets wider, so a card may need one more line. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+
 ## pinkoi
 
 | Claim | Value | Method | Address | Read |
@@ -411,6 +539,29 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for Helvetica Neue, latin | Geist. A similar build with flat stroke ends. Its lowercase is a little taller. | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
 | alternative for Helvetica Neue, latin | Public Sans. Close in darkness and proportion, and plainer. It is a little wider. | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
 | alternative for Hiragino Kaku Gothic Pro, kana | IBM Plex Sans JP. equal in size and 2% darker; measured against Hiragino Kaku Gothic ProN, the same design with newer character forms | measured | measurements/platform.hiragino-pron.json | 2026-12-29 |
+
+## samsung
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, display | Samsung Sharp Sans | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| face, ui | SamsungOneKorean | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| campaign-title | 56px / 68px, 700 | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| group-title | 40px / 40px, 700 | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| display | 24px / 32px, 700 | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| product-name | 22px / 30px, 700 | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| price | 20px / 26px, 700 | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| lead | 18px / 23px, 400, tracking -0.25px | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| body | 16px / 21px, 400 | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| action | 14px / 19px, 700 | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| menu-head | 12px / 16px, 700, tracking -0.24px | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| legal | 11px / 15px, 400, tracking -0.22px | computed-style | https://www.samsung.com/sec/ | 2026-12-29 |
+| alternative for Samsung Sharp Sans, latin | Poppins. The same build from circles, with a single-storey a. It is a little darker and wider. | measured | measurements/samsung.sharp-sans.json | 2026-12-29 |
+| alternative for Samsung Sharp Sans, latin | Work Sans. Almost the same darkness and width. Its two-storey a makes it less round. | measured | measurements/samsung.sharp-sans.json | 2026-12-29 |
+| alternative for SamsungOneKorean, latin | Red Hat Display. Nearly the same darkness and width. The letters are a little rounder. | measured | measurements/samsung.one-korean.json | 2026-12-29 |
+| alternative for SamsungOneKorean, latin | Sofia Sans. It shares the squared-off curves and the narrow set. It is a little darker. | measured | measurements/samsung.one-korean.json | 2026-12-29 |
+| alternative for SamsungOneKorean, hangul | Asta Sans. Almost the same size and darkness. | measured | measurements/samsung.one-korean.json | 2026-12-29 |
+| alternative for SamsungOneKorean, hangul | Pretendard Variable. It offers many more weights and lines run about as long. The letters are a little larger. | measured | measurements/samsung.one-korean.json | 2026-12-29 |
 
 ## toss
 
@@ -452,3 +603,51 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for Toss Product Sans, latin | Manrope. The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face. | measured | measurements/toss.product-sans.json | 2026-12-29 |
 | alternative for Toss Product Sans, hangul | Pretendard Variable. Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost. | measured | measurements/toss.product-sans.json | 2026-12-29 |
 | alternative for Toss Product Sans, hangul | Asta Sans. The nearest in width, and it is on Google Fonts. It looks a little lighter. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+
+## tossbank
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Toss Product Sans | computed-style | https://www.tossbank.com/ | 2026-12-29 |
+| marketing-title | 48px / 62.4px, 700 | computed-style | https://www.tossbank.com/ | 2026-12-29 |
+| lead | 20px / 32px, 500 | computed-style | https://www.tossbank.com/ | 2026-12-29 |
+| article-title | 17px / 27.2px, 700 | computed-style | https://www.tossbank.com/ | 2026-12-29 |
+| menu-item | 16px / 24px, 700 | computed-style | https://www.tossbank.com/ | 2026-12-29 |
+| navigation | 15px / 22.5px, 500 | computed-style | https://www.tossbank.com/ | 2026-12-29 |
+| article-tag | 12px / 19.2px, 500 | computed-style | https://www.tossbank.com/ | 2026-12-29 |
+| legal | 11px / 17.6px, 400 | computed-style | https://www.tossbank.com/ | 2026-12-29 |
+| docs-title | 36px / 46.8px, 700 | computed-style | https://www.tossbank.com/customer/product-disclosure | 2026-12-29 |
+| docs-heading | 19px / 28.5px, 700 | computed-style | https://www.tossbank.com/customer/product-disclosure | 2026-12-29 |
+| docs-text | 15px / 24px, 400 | computed-style | https://www.tossbank.com/customer/product-disclosure | 2026-12-29 |
+| alternative for Toss Product Sans, latin | IBM Plex Sans. Almost the same width and height. It is squarer and more technical, so some of the softness is lost. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, latin | Manrope. The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, hangul | Pretendard Variable. Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, hangul | Asta Sans. The nearest in width, and it is on Google Fonts. It looks a little lighter. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+
+## yeogiotte
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Pretendard | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| display-large | 32px / 38px, 700 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| display-medium | 24px / 28px, 700 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| display-small | 20px / 24px, 700 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| title-large | 18px / 20px, 700 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| title-medium | 16px / 24px, 700 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| body-large | 15px / 18px, 400 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| body-medium | 14px / 20px, 400 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| body-small | 13px / 20px, 400 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| caption-large | 12px / 16px, 400 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| caption-medium | 11px / 13px, 400 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| caption-small | 10px / 12px, 400 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| badge | 9px / 11px, 600 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| ui-16 | 16px / 19px, 600 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| ui-15 | 15px / 18px, 600 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| ui-14 | 14px / 17px, 600 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| ui-13 | 13px / 16px, 600 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| ui-12 | 12px / 14px, 600 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| ui-11 | 11px / 13px, 600 | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| letter spacing | YDS sets none | official-doc | https://designlibrary.yeogi.com/foudations/typography | 2026-12-29 |
+| yeogi.com, 2026-12-29 | refused: a Cloudflare check (403) instead of the page; the values read there keep their day | http-status | https://www.yeogi.com/ | 2026-12-29 |
+| alternative for Pretendard, hangul | Asta Sans. For tools that take Google Fonts only. Even small text such as a 9px badge keeps almost the same length. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+| alternative for Pretendard, hangul | Noto Sans KR. Larger and wider. One step smaller, it fits the dense screens of Yeogiotte. | measured | measurements/pretendard.variable.json | 2026-12-29 |

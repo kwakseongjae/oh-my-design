@@ -1,0 +1,255 @@
+{
+ "id": "hyundai",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "hyundai-home-2026-12",
+   "kind": "product",
+   "url": "https://www.hyundai.com/kr/ko/e",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "hyundai-home-type",
+   "kind": "product-surface",
+   "url": "https://www.hyundai.com/kr/ko/e",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "display": [
+   "HyundaiSansHeadKR",
+   "hyundai-home-2026-12",
+   "hyundai-home-type",
+   "computed-style"
+  ],
+  "body": [
+   "HyundaiSansTextKR",
+   "hyundai-home-2026-12",
+   "hyundai-home-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "HyundaiSansHeadKR": {
+   "name": "Hyundai Sans Head KR",
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "titles, labels and the main menu of hyundai.com/kr",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.hyundai.com/kr/ko/e",
+   "distribution": "none-asserted",
+   "note": "Two files under two names, both declared as weight 400: HyundaiSansHeadKR is the Medium, HyundaiSansHeadKRR the Regular. CSS weight 500 draws the same Medium."
+  },
+  "HyundaiSansTextKR": {
+   "name": "Hyundai Sans Text KR",
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "values, buttons and text of hyundai.com/kr",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.hyundai.com/kr/ko/e",
+   "distribution": "none-asserted",
+   "note": "As with Head: HyundaiSansTextKR is the Medium, HyundaiSansTextKRR the Regular, used for longer text."
+  }
+ },
+ "substitutes": {
+  "HyundaiSansHeadKR": "hyundai.sans-head",
+  "HyundaiSansTextKR": "hyundai.sans-text"
+ },
+ "steps": [
+  {
+   "surface": "hyundai-home-2026-12",
+   "source": "hyundai-home-type",
+   "method": "computed-style",
+   "family": [
+    "HyundaiSansTextKR, sans-serif",
+    "hyundai-home-2026-12",
+    "hyundai-home-type",
+    "computed-style"
+   ],
+   "roles": {
+    "model-hero": {
+     "fontSize": "72px",
+     "fontWeight": 500,
+     "lineHeight": "82px",
+     "letterSpacing": "-0.25px",
+     "fontFamily": "HyundaiSansHeadKR, sans-serif",
+     "use": "model name on the first screen"
+    },
+    "display-h2": {
+     "fontSize": "44px",
+     "fontWeight": 400,
+     "lineHeight": "58px",
+     "letterSpacing": "-0.4px",
+     "fontFamily": "HyundaiSansHeadKR, sans-serif"
+    },
+    "model-name": {
+     "fontSize": "30px",
+     "fontWeight": 400,
+     "lineHeight": "37px",
+     "fontFamily": "HyundaiSansHeadKR, sans-serif",
+     "use": "model name on a card"
+    },
+    "promo-title": {
+     "fontSize": "24px",
+     "fontWeight": 400,
+     "lineHeight": "36px",
+     "letterSpacing": "-0.4px",
+     "fontFamily": "HyundaiSansHeadKR, sans-serif",
+     "use": "title of an event or a section"
+    },
+    "spec-label": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "22px",
+     "fontFamily": "HyundaiSansHeadKR, sans-serif",
+     "use": "name of a figure: price, mileage"
+    },
+    "spec-value": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "22px",
+     "use": "the figure beside it"
+    },
+    "action": {
+     "fontSize": "16px",
+     "fontWeight": 500,
+     "lineHeight": "18.4px",
+     "letterSpacing": "-0.4px"
+    },
+    "quick-action": {
+     "fontSize": "15px",
+     "fontWeight": 500,
+     "lineHeight": "15px",
+     "letterSpacing": "-0.4px",
+     "use": "quote, consultation, test drive"
+    },
+    "nav": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "30px",
+     "fontFamily": "HyundaiSansHeadKRR, sans-serif",
+     "use": "main menu"
+    },
+    "long-text": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "34px",
+     "letterSpacing": "-0.24px",
+     "fontFamily": "HyundaiSansTextKRR, sans-serif",
+     "use": "introductions to a section"
+    }
+   }
+  }
+ ],
+ "facts": [],
+ "alternatives": [
+  {
+   "for": "HyundaiSansHeadKR",
+   "script": "latin",
+   "family": "Geist",
+   "target": "hyundai.sans-head",
+   "reason": {
+    "ko": "600 굵기로 쓰면 진하기가 같고 반듯한 인상도 닮았습니다. 글자가 조금 넓습니다.",
+    "en": "At 600 it is as dark and as even. It sets a little wider."
+   }
+  },
+  {
+   "for": "HyundaiSansHeadKR",
+   "script": "latin",
+   "family": "Radio Canada",
+   "target": "hyundai.sans-head",
+   "reason": {
+    "ko": "600 굵기에서 크기와 너비가 더 가깝습니다. 획 끝이 비스듬해 조금 더 부드럽습니다.",
+    "en": "At 600 it is nearer in size and width. Its slanted stroke ends make it a little softer."
+   }
+  },
+  {
+   "for": "HyundaiSansHeadKR",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "hyundai.sans-head",
+   "reason": {
+    "ko": "600 굵기에서 글자 크기와 너비가 가장 가깝습니다. 원래 서체보다 옅습니다.",
+    "en": "At 600 it is nearest in size and width. It is lighter than the brand face."
+   }
+  },
+  {
+   "for": "HyundaiSansHeadKR",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "hyundai.sans-head",
+   "reason": {
+    "ko": "600 굵기로 쓰면 제목의 진하기가 더 가깝습니다. 700까지 올려도 됩니다.",
+    "en": "At 600 it comes nearer to the darkness of the titles. 700 works too."
+   }
+  },
+  {
+   "for": "HyundaiSansTextKR",
+   "script": "latin",
+   "family": "Red Hat Display",
+   "target": "hyundai.sans-text",
+   "reason": {
+    "ko": "600 굵기로 쓰면 진하기가 거의 같습니다. 소문자가 조금 작습니다.",
+    "en": "At 600 it is almost as dark. The small letters are a little smaller."
+   }
+  },
+  {
+   "for": "HyundaiSansTextKR",
+   "script": "latin",
+   "family": "Heebo",
+   "target": "hyundai.sans-text",
+   "reason": {
+    "ko": "크기와 너비는 거의 똑같습니다. 600 굵기에서는 조금 더 진하니 500이 낫습니다.",
+    "en": "Its size and width are almost identical. At 600 it is darker, so 500 suits better."
+   }
+  },
+  {
+   "for": "HyundaiSansTextKR",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "hyundai.sans-text",
+   "reason": {
+    "ko": "600 굵기로 쓰면 크기와 너비, 진하기가 모두 거의 같습니다.",
+    "en": "At 600 its size, width and darkness are all almost the same."
+   }
+  },
+  {
+   "for": "HyundaiSansTextKR",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "hyundai.sans-text",
+   "reason": {
+    "ko": "구글 폰트에 있습니다. 600 굵기에서도 조금 옅고 글자가 살짝 작습니다.",
+    "en": "It is on Google Fonts. Even at 600 it is a little lighter and slightly smaller."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "HyundaiSansTextKR, sans-serif",
+   "roles": [
+    "body"
+   ],
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "read": "2026-07-13"
+  }
+ ]
+}

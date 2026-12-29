@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 454,
-  "sources": 4119,
+  "sources": 4132,
   "sources_by_kind": {
     "brand-asset": 284,
     "license": 142,
-    "official-doc": 1993,
-    "product-surface": 1700
+    "official-doc": 1995,
+    "product-surface": 1711
   },
   "references": {
     "104": {
@@ -1740,9 +1740,15 @@
       ]
     },
     "banksalad": {
-      "checked": "2026-09-29",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
+        {
+          "id": "banksalad-home-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.banksalad.com"
+        },
         {
           "id": "banksalad-probe-card",
           "kind": "product-surface",
@@ -10122,7 +10128,7 @@
       ]
     },
     "hyundai": {
-      "checked": "2026-10-16",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -10141,6 +10147,12 @@
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-13",
+          "host": "www.hyundai.com"
+        },
+        {
+          "id": "hyundai-home-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
           "host": "www.hyundai.com"
         },
         {
@@ -10170,7 +10182,7 @@
       ]
     },
     "hyundaicard": {
-      "checked": "2026-10-16",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -10195,6 +10207,12 @@
           "id": "home-probe-2026-10-16",
           "kind": "product-surface",
           "captured": "2026-10-16",
+          "host": "www.hyundaicard.com"
+        },
+        {
+          "id": "hyundaicard-home-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
           "host": "www.hyundaicard.com"
         },
         {
@@ -11046,7 +11064,7 @@
       ]
     },
     "kakaobank": {
-      "checked": "2026-09-29",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -11065,6 +11083,18 @@
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-12",
+          "host": "www.kakaobank.com"
+        },
+        {
+          "id": "kakaobank-brand-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.kakaobank.com"
+        },
+        {
+          "id": "kakaobank-home-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
           "host": "www.kakaobank.com"
         },
         {
@@ -12720,7 +12750,7 @@
       ]
     },
     "krds": {
-      "checked": "2026-09-18",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -12763,6 +12793,12 @@
           "id": "krds-component-roster",
           "kind": "official-doc",
           "captured": "2026-09-18",
+          "host": "www.krds.go.kr"
+        },
+        {
+          "id": "krds-type-page",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
           "host": "www.krds.go.kr"
         },
         {
@@ -17430,7 +17466,7 @@
       ]
     },
     "notion": {
-      "checked": "2026-07-13",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -17461,6 +17497,24 @@
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-13",
+          "host": "www.notion.com"
+        },
+        {
+          "id": "notion-help-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.notion.com"
+        },
+        {
+          "id": "notion-home-ko-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.notion.com"
+        },
+        {
+          "id": "notion-home-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
           "host": "www.notion.com"
         },
         {
@@ -20862,7 +20916,7 @@
       ]
     },
     "samsung": {
-      "checked": "2026-09-29",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -20900,6 +20954,12 @@
           "kind": "official-doc",
           "captured": "2026-09-19",
           "host": "developer.samsung.com"
+        },
+        {
+          "id": "samsung-home-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.samsung.com"
         },
         {
           "id": "samsung-probe",
@@ -24498,7 +24558,7 @@
       ]
     },
     "tossbank": {
-      "checked": "2026-09-29",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -24536,6 +24596,18 @@
           "kind": "official-doc",
           "captured": "2026-07-13",
           "host": "developers-apps-in-toss.toss.im"
+        },
+        {
+          "id": "tossbank-docs-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.tossbank.com"
+        },
+        {
+          "id": "tossbank-home-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.tossbank.com"
         },
         {
           "id": "tossbank-probe-disclosure",
@@ -26508,7 +26580,7 @@
       ]
     },
     "yeogiotte": {
-      "checked": "2026-09-29",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -26569,6 +26641,12 @@
           "id": "typography-doc",
           "kind": "official-doc",
           "captured": "2026-07-11",
+          "host": "designlibrary.yeogi.com"
+        },
+        {
+          "id": "yds-type-page",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
           "host": "designlibrary.yeogi.com"
         },
         {

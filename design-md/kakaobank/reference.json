@@ -29,7 +29,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-29",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -48,6 +48,18 @@
         "kind": "official-brand",
         "url": "https://www.kakaobank.com/view/about/brand/resource",
         "inspected": "2026-07-12"
+      },
+      {
+        "id": "kakaobank-home-2026-12",
+        "kind": "corporate",
+        "url": "https://www.kakaobank.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "kakaobank-brand-2026-12",
+        "kind": "corporate",
+        "url": "https://www.kakaobank.com/view/about/brand/resource",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -92,6 +104,18 @@
         "kind": "product-surface",
         "url": "https://www.kakaobank.com/view/about/brand/resource",
         "captured": "2026-09-29"
+      },
+      {
+        "id": "kakaobank-home-type",
+        "kind": "product-surface",
+        "url": "https://www.kakaobank.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "kakaobank-brand-type",
+        "kind": "product-surface",
+        "url": "https://www.kakaobank.com/view/about/brand/resource",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -136,12 +160,6 @@
         "surface_id": "brand",
         "source_id": "brand-live",
         "method": "official-brand-inspect",
-        "captured": "2026-07-12"
-      },
-      "fonts.roles.ui": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
         "captured": "2026-07-12"
       },
       "typography.hero.fontSize": {
@@ -1061,6 +1079,258 @@
         "method": "computed-style",
         "selector": "home::[data-omd-capture=\"65\"]",
         "captured": "2026-07-12"
+      },
+      "fonts.roles.ui": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.service-title.fontSize": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.service-title.fontWeight": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.service-title.lineHeight": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.service-title.letterSpacing": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.service-title.fontFamily": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.service-title.use": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.fontSize": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.fontWeight": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.lineHeight": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.letterSpacing": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.fontFamily": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.use": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-item.fontSize": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-item.fontWeight": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-item.lineHeight": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-item.letterSpacing": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-item.fontFamily": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-item.use": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.fontSize": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.fontWeight": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.lineHeight": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.letterSpacing": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.fontFamily": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact-action.use": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.fontSize": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.fontWeight": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.lineHeight": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.fontFamily": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.use": {
+        "surface_id": "kakaobank-home-2026-12",
+        "source_id": "kakaobank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.running-text.fontSize": {
+        "surface_id": "kakaobank-brand-2026-12",
+        "source_id": "kakaobank-brand-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.running-text.fontWeight": {
+        "surface_id": "kakaobank-brand-2026-12",
+        "source_id": "kakaobank-brand-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.running-text.lineHeight": {
+        "surface_id": "kakaobank-brand-2026-12",
+        "source_id": "kakaobank-brand-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.running-text.letterSpacing": {
+        "surface_id": "kakaobank-brand-2026-12",
+        "source_id": "kakaobank-brand-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.running-text.fontFamily": {
+        "surface_id": "kakaobank-brand-2026-12",
+        "source_id": "kakaobank-brand-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.running-text.use": {
+        "surface_id": "kakaobank-brand-2026-12",
+        "source_id": "kakaobank-brand-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.navigation.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.display.fontFamily": {
+        "surface_id": "service",
+        "source_id": "service-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.section.fontFamily": {
+        "surface_id": "service",
+        "source_id": "service-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.card-title.fontFamily": {
+        "surface_id": "service",
+        "source_id": "service-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
       }
     }
   },
@@ -1068,11 +1338,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 66,
+      "warnings": 72,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 6,
+      "unknown-typography-property": 12,
       "extension-component-property": 51,
       "contrast-ratio": 5,
       "orphaned-tokens": 4
@@ -1112,6 +1382,42 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.navigation.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.service-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.group-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.list-item.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.compact-action.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.menu-item.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.running-text.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1475,6 +1781,96 @@
         "message": "'divider' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Pretendard Variable": {
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.838,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": -0.0079,
+              "avgAdvance": -0.0075,
+              "score": 0.0106,
+              "texture": 0.0398,
+              "inkDensity": 0.2264,
+              "brandInkDensity": 0.2288,
+              "brandXHeightRatio": 0.8459,
+              "brandAvgAdvance": 0.7328,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.kakaobank.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+            }
+          },
+          "reason": {
+            "ko": "구글 폰트만 쓰는 도구에서 고르세요. 800 굵기까지 있어 카카오뱅크처럼 아주 크고 굵은 제목도 만들 수 있습니다.",
+            "en": "For tools that take Google Fonts only. It goes up to weight 800, so the very large, heavy headline of KakaoBank stays possible."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Pretendard Variable": {
+        "hangul": [
+          {
+            "family": "IBM Plex Sans KR",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+            "metrics": {
+              "xHeightRatio": 0.8621,
+              "avgAdvance": 0.7514,
+              "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": 0.0162,
+                "avgAdvance": 0.0186,
+                "score": 0.021,
+                "texture": 0.0327,
+                "inkDensity": 0.2224,
+                "brandInkDensity": 0.2288,
+                "brandXHeightRatio": 0.8459,
+                "brandAvgAdvance": 0.7328,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.kakaobank.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+              }
+            },
+            "reason": {
+              "ko": "본문에 어울립니다. 가장 굵은 굵기가 700이라 큰 제목은 조금 가벼워집니다.",
+              "en": "It suits text. Its heaviest weight is 700, so the large headline becomes a little lighter."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",
