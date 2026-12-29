@@ -22,7 +22,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-07-13",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "storefront-home",
@@ -35,6 +35,12 @@
         "kind": "corporate",
         "url": "https://corp.oliveyoung.com/ko",
         "inspected": "2026-07-13"
+      },
+      {
+        "id": "oliveyoung-corp-2026-12",
+        "kind": "corporate",
+        "url": "https://corp.oliveyoung.com/ko",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -73,6 +79,12 @@
         "kind": "official-doc",
         "url": "https://corp.oliveyoung.com/en/company/vision",
         "captured": "2026-07-13"
+      },
+      {
+        "id": "oliveyoung-corp-type",
+        "kind": "product-surface",
+        "url": "https://corp.oliveyoung.com/ko",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -114,18 +126,6 @@
         "captured": "2026-07-13"
       },
       "colors.corporate-brand-green": {
-        "surface_id": "corporate-home",
-        "source_id": "corporate-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "fonts.roles.storefront": {
-        "surface_id": "storefront-home",
-        "source_id": "storefront-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "fonts.roles.corporate": {
         "surface_id": "corporate-home",
         "source_id": "corporate-live",
         "method": "computed-style",
@@ -738,6 +738,174 @@
         "method": "computed-style",
         "selector": "home::[data-omd-capture=\"66\"]",
         "captured": "2026-07-13"
+      },
+      "fonts.roles.storefront": {
+        "surface_id": "storefront-home",
+        "source_id": "storefront-live",
+        "method": "computed-style",
+        "captured": "2026-07-13"
+      },
+      "fonts.roles.corporate": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.fontSize": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.fontWeight": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.lineHeight": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.fontFamily": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.use": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-card.fontSize": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-card.fontWeight": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-card.lineHeight": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-card.fontFamily": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-card.use": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lead.fontSize": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lead.fontWeight": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lead.lineHeight": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lead.fontFamily": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lead.use": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.fontSize": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.fontWeight": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.fontFamily": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.use": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-small.fontSize": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-small.fontWeight": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-small.lineHeight": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-small.fontFamily": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-small.use": {
+        "surface_id": "oliveyoung-corp-2026-12",
+        "source_id": "oliveyoung-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.storefront-body.fontFamily": {
+        "surface_id": "storefront-home",
+        "source_id": "storefront-live",
+        "method": "computed-style",
+        "captured": "2026-07-13"
+      },
+      "typography.corporate-display.fontFamily": {
+        "surface_id": "corporate-home",
+        "source_id": "corporate-live",
+        "method": "computed-style",
+        "captured": "2026-07-13"
       }
     }
   },
@@ -745,11 +913,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 46,
+      "warnings": 51,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 2,
+      "unknown-typography-property": 7,
       "extension-component-property": 32,
       "missing-primary": 1,
       "contrast-ratio": 4,
@@ -766,6 +934,36 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.corporate-display.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-section.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-card.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-lead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-small.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1033,6 +1231,176 @@
         "message": "'corporate-brand-green' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "CJONLYONENew": {
+        "latin": {
+          "family": "Be Vietnam Pro",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Be+Vietnam+Pro",
+          "metrics": {
+            "xHeightRatio": 0.7162,
+            "avgAdvance": 0.5059,
+            "weightRange": "100, 200, 300, 400, 500, 600, 700, 800, 900 (static)",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": -0.0166,
+              "avgAdvance": 0.0101,
+              "score": 0.0203,
+              "texture": 0.0231,
+              "inkDensity": 0.2441,
+              "brandInkDensity": 0.2368,
+              "brandXHeightRatio": 0.7328,
+              "brandAvgAdvance": 0.4958,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "500, 700",
+              "drawnAt": "500, 700",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0066), chosen among the ties for its build: the same single-storey a and wide, round letters; by texture it would be Geist",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://corp.oliveyoung.com/ko",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/oliveyoung.onlyone.json"
+            }
+          },
+          "reason": {
+            "ko": "소문자 a가 한 층짜리이고 글자가 둥글고 넓은 점이 같습니다.",
+            "en": "It has the same single-storey a and the same wide, round letters."
+          }
+        },
+        "hangul": {
+          "family": "Noto Sans KR",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+          "metrics": {
+            "xHeightRatio": 0.8924,
+            "avgAdvance": 0.7711,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "humanist",
+            "delta": {
+              "xHeightRatio": 0.0281,
+              "avgAdvance": 0.0052,
+              "score": 0.0184,
+              "texture": 0.0255,
+              "inkDensity": 0.2982,
+              "brandInkDensity": 0.3019,
+              "brandXHeightRatio": 0.8643,
+              "brandAvgAdvance": 0.7659,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "500, 700",
+              "drawnAt": "500, 700",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://corp.oliveyoung.com/ko",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/oliveyoung.onlyone.json"
+            }
+          },
+          "reason": {
+            "ko": "진하기와 너비가 거의 같습니다. 글자가 조금 더 큽니다.",
+            "en": "Almost the same darkness and width. The letters are a little larger."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "CJONLYONENew": {
+        "latin": [
+          {
+            "family": "Inter",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Inter",
+            "metrics": {
+              "xHeightRatio": 0.7457,
+              "avgAdvance": 0.4937,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": 0.0129,
+                "avgAdvance": -0.0021,
+                "score": 0.0088,
+                "texture": 0.0115,
+                "inkDensity": 0.2374,
+                "brandInkDensity": 0.2368,
+                "brandXHeightRatio": 0.7328,
+                "brandAvgAdvance": 0.4958,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "500, 700",
+                "drawnAt": "500, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://corp.oliveyoung.com/ko",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/oliveyoung.onlyone.json"
+              }
+            },
+            "reason": {
+              "ko": "너비와 진하기가 거의 똑같습니다. 소문자 a는 두 층입니다.",
+              "en": "Its width and darkness are almost identical. Its a has two storeys."
+            }
+          }
+        ],
+        "hangul": [
+          {
+            "family": "IBM Plex Sans KR",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+            "metrics": {
+              "xHeightRatio": 0.8708,
+              "avgAdvance": 0.7514,
+              "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": 0.0065,
+                "avgAdvance": -0.0145,
+                "score": 0.0143,
+                "texture": 0.0345,
+                "inkDensity": 0.2878,
+                "brandInkDensity": 0.3019,
+                "brandXHeightRatio": 0.8643,
+                "brandAvgAdvance": 0.7659,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "500, 700",
+                "drawnAt": "500, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://corp.oliveyoung.com/ko",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/oliveyoung.onlyone.json"
+              }
+            },
+            "reason": {
+              "ko": "글자 크기가 더 가깝습니다. 조금 좁고 옅습니다.",
+              "en": "Nearer in the size of the letters. It is a little narrower and lighter."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

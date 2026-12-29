@@ -1166,6 +1166,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.body.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.action.fontSize": {
         "surface_id": "samsung-home-2026-12",
         "source_id": "samsung-home-type",
@@ -1185,6 +1191,12 @@
         "captured": "2026-12-29"
       },
       "typography.action.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.use": {
         "surface_id": "samsung-home-2026-12",
         "source_id": "samsung-home-type",
         "method": "computed-style",
@@ -1268,11 +1280,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 72,
+      "warnings": 74,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 8,
+      "unknown-typography-property": 10,
       "extension-component-property": 51,
       "contrast-ratio": 6,
       "orphaned-tokens": 7
@@ -1282,6 +1294,18 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.display.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.action.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {

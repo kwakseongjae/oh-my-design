@@ -173,6 +173,7 @@ export function applyType(id) {
   }
   for (const { surface, source, method, roles: steps, family } of record.steps ?? []) for (const [role, own] of Object.entries(steps)) {
     const { use, ...sizes } = own;
+    if (!use && typography[role]?.use) throw new Error(id + ": " + role + " loses its note on use; write one in the record");
     const step = { ...sizes, ...(family && !own.fontFamily ? { fontFamily: family[0] } : {}), ...(use ? { use } : {}) };
     typography[role] = step;
     unclaim("typography." + role);

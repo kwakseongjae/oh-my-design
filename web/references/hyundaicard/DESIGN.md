@@ -30,6 +30,7 @@ typography:
     fontWeight: 500
     lineHeight: 22px
     fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: title of a product card
   panel-title:
     fontSize: 20px
     fontWeight: 700
@@ -342,7 +343,7 @@ The menu size follows the width of the window: 17.4px / 26px at 1440px on 2026-1
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Youandi New (`YouandiNewKr`), for headlines and the menu. No licence for others was found, so it cannot be installed.
+- **Brand face:** Youandi New (`YouandiNewKr`), for headlines and the menu. The company calls it proprietary, and no licence for others or download was found.
 - **Substitute for its Latin, not the brand face:** Saira: rounded rectangles too, 0.7% wider and as dark. Oxanium is more plainly square, 1% wider and 7% lighter.
 - **Substitute for its Hangul, not the brand face:** Asta Sans, 1% wider and 18% lighter, or Pretendard Variable, 1.8% wider and 13% lighter. No open Hangul face measured here has the squared consonants.
 - **For the text:** Pretendard Variable, which matches Apple SD Gothic Neo to within 1%.

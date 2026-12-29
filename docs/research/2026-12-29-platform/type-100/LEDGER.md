@@ -48,6 +48,23 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for 29CM Editorial, hangul | Hahmlet. For bold headlines. It is close to what the 29CM face becomes when heavy, and wider. | measured | measurements/29cm.editorial-serif.json | 2026-12-29 |
 | alternative for 29CM Editorial, latin | Reddit Sans. Almost the same width and darkness in Latin, round and plain. It has no Hangul, so pair it with a Korean face. | measured | measurements/29cm.editorial-sans.json | 2026-12-29 |
 
+## ably
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, consumer | Pretendard | live-inspect | https://m.a-bly.com/ | 2026-07-12 |
+| face, corporate | Pretendard | computed-style | https://ably.team/ | 2026-12-29 |
+| face, seller | Noto Sans Korean | live-inspect | https://square.a-bly.com/ | 2026-07-12 |
+| corporate-display | 48px / 64px, 600, tracking -0.3px | computed-style | https://ably.team/ | 2026-12-29 |
+| corporate-section | 40px / 56px, 600, tracking -0.3px | computed-style | https://ably.team/ | 2026-12-29 |
+| corporate-list | 18px / 28px, 400, tracking 0.3px | computed-style | https://ably.team/ | 2026-12-29 |
+| corporate-text | 18px / 24px, 400, tracking -0.3px | computed-style | https://ably.team/ | 2026-12-29 |
+| corporate-menu | 16px / 20px, 600, tracking -0.3px | computed-style | https://ably.team/ | 2026-12-29 |
+| corporate-legal | 12px / 20px, 400, tracking -0.3px | computed-style | https://ably.team/ | 2026-12-29 |
+| m.a-bly.com, 2026-12-29 | refused: a waiting page of a bot check (403); the values read there keep their day | http-status | https://m.a-bly.com/ | 2026-12-29 |
+| alternative for Pretendard, hangul | Asta Sans. For tools that take Google Fonts only. Small text such as an 11px product line keeps almost the same length. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+| alternative for Pretendard, hangul | Noto Sans KR. ABLY sets its site for sellers in it. On a product screen it runs 5% wider. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+
 ## apple
 
 | Claim | Value | Method | Address | Read |
@@ -371,6 +388,30 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for Pretendard GOV, hangul | Asta Sans. Among the nearest on Google Fonts in width and darkness. The letters are a little smaller. | measured | measurements/pretendard.gov.json | 2026-12-29 |
 | alternative for Pretendard GOV, hangul | Noto Sans KR. Noto Sans is one of the faces KRDS itself recommends. It is larger and wider, so 16px is enough. | measured | measurements/pretendard.gov.json | 2026-12-29 |
 
+## kream
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, ui | Pretendard Variable | live-inspect | https://kream.co.kr/ | 2026-07-13 |
+| the reading of 2026-12-29 | refused: kream.co.kr answers 500 with an empty page to a headless browser; the values keep their day, 2026-07-13 | http-status | https://kream.co.kr/ | 2026-12-29 |
+| alternative for Pretendard Variable, hangul | Asta Sans. For tools that take Google Fonts only. Its weights from 300 to 800 keep the contrast between a bold search word and light text. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+| alternative for Pretendard Variable, hangul | IBM Plex Sans KR. Its squarer stroke ends look a little harder. It sets a little wider. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+
+## kurly
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Pretendard | computed-style | https://www.kurly.com/main | 2026-12-29 |
+| collection-name | 28px / 36px, 600 | computed-style | https://www.kurly.com/main | 2026-12-29 |
+| product-price | 16px / 22px, 700 | computed-style | https://www.kurly.com/main | 2026-12-29 |
+| product-name | 16px / 22px, 400 | computed-style | https://www.kurly.com/main | 2026-12-29 |
+| cart-action | 14px / 20px, 600 | computed-style | https://www.kurly.com/main | 2026-12-29 |
+| product-note | 14px / 20px, 400 | computed-style | https://www.kurly.com/main | 2026-12-29 |
+| review-count | 13px / 18px, 400 | computed-style | https://www.kurly.com/main | 2026-12-29 |
+| product-tag | 12px / 16px, 600 | computed-style | https://www.kurly.com/main | 2026-12-29 |
+| alternative for Pretendard, hangul | Asta Sans. For tools that take Google Fonts only. A product name that takes two lines stays almost as long. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+| alternative for Pretendard, hangul | IBM Plex Sans KR. Its figures are clearer in prices. It sets a little wider, so a product name may take one more line. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+
 ## line
 
 | Claim | Value | Method | Address | Read |
@@ -437,6 +478,22 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for Gothic MB101 DemiBold, kana | Murecho. The nearest in size, and a little darker. | measured | measurements/muji.mb101.json | 2026-12-29 |
 | alternative for Gothic MB101 DemiBold, kana | Noto Sans JP. The face the online store really uses. It is a little lighter, but shop and company pages can share it. | measured | measurements/muji.mb101.json | 2026-12-29 |
 
+## musinsa
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Pretendard | computed-style | https://www.musinsa.com/main/musinsa/recommend?gf=A | 2026-12-29 |
+| row-title | 20px / 26px, 600 | computed-style | https://www.musinsa.com/main/musinsa/recommend?gf=A | 2026-12-29 |
+| menu-item | 14px / 20px, 500 | computed-style | https://www.musinsa.com/main/musinsa/recommend?gf=A | 2026-12-29 |
+| deal-line | 13px / 18px, 600 | computed-style | https://www.musinsa.com/main/musinsa/recommend?gf=A | 2026-12-29 |
+| product-line | 13px / 18px, 400 | computed-style | https://www.musinsa.com/main/musinsa/recommend?gf=A | 2026-12-29 |
+| product-name | 12px / 17px, 400 | computed-style | https://www.musinsa.com/main/musinsa/recommend?gf=A | 2026-12-29 |
+| brand-name | 11px / 14px, 600 | computed-style | https://www.musinsa.com/main/musinsa/recommend?gf=A | 2026-12-29 |
+| product-caption | 11px / 14px, 400 | computed-style | https://www.musinsa.com/main/musinsa/recommend?gf=A | 2026-12-29 |
+| product-tag | 9px / 12px, 500 | computed-style | https://www.musinsa.com/main/musinsa/recommend?gf=A | 2026-12-29 |
+| alternative for Pretendard, hangul | Asta Sans. For tools that take Google Fonts only. Lines stay almost as long even where 9 to 13px text is packed as tightly as at Musinsa. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+| alternative for Pretendard, hangul | Noto Sans KR. Very small text looks larger. It is 5% wider, so check how many lines a product name takes. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+
 ## naver
 
 | Claim | Value | Method | Address | Read |
@@ -479,6 +536,25 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for NanumHuman, hangul | IBM Plex Sans KR. It also has almost the width and height of NanumHuman, but it is lighter and the slanted stroke ends are lost. | measured | measurements/naver.nanum-human.json | 2026-12-29 |
 | alternative for NanumHuman, hangul | Noto Sans KR. Its humanist build is like NanumHuman and the darkness is nearer. The letters are a little wider. | measured | measurements/naver.nanum-human.json | 2026-12-29 |
 
+## naverpay
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, developers | Apple SD Gothic Neo | computed-style | https://developers.pay.naver.com/ | 2026-12-29 |
+| face, corporate | NanumSquare | computed-style | https://www.naverfincorp.com/ | 2026-12-29 |
+| corporate-hero | 53px / 59px, 900, tracking -1px | computed-style | https://www.naverfincorp.com/ | 2026-12-29 |
+| corporate-lede | 20px / 32px, 600, tracking -0.5px | computed-style | https://www.naverfincorp.com/ | 2026-12-29 |
+| corporate-section | 18px / 25px, 900 | computed-style | https://www.naverfincorp.com/ | 2026-12-29 |
+| corporate-news | 20px / 28px, 600 | computed-style | https://www.naverfincorp.com/ | 2026-12-29 |
+| corporate-menu | 18px / 21.6px, 600 | computed-style | https://www.naverfincorp.com/ | 2026-12-29 |
+| corporate-address | 14px / 16.8px, 400 | computed-style | https://www.naverfincorp.com/ | 2026-12-29 |
+| top-nav | 15px / 21px, 400 | computed-style | https://developers.pay.naver.com/ | 2026-12-29 |
+| footer-link | 14px / 20px, 400 | computed-style | https://developers.pay.naver.com/ | 2026-12-29 |
+| prompt-title | 22px / 30px, 700, tracking -0.5px | computed-style | https://developers.pay.naver.com/ | 2026-12-29 |
+| alternative for NanumSquare, hangul | Noto Sans KR. It is on Google Fonts, just as wide and a little darker. Some of the squareness is lost. | measured | measurements/naverpay.nanum-square.json | 2026-12-29 |
+| alternative for NanumSquare, hangul | NanumSquareNeo. NAVER's own face of the same NanumSquare name, so the square look stays. It sets a little wider. | measured | measurements/naverpay.nanum-square.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. Almost the same as the developer center on an Apple device. Use it where every device must look alike. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+
 ## notion
 
 | Claim | Value | Method | Address | Read |
@@ -513,6 +589,42 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | the reading of 2026-12-29 | refused: ohou.se answers 403 "Access Denied" to a headless browser; the values keep their day, 2026-07-13 | http-status | https://ohou.se/ | 2026-12-29 |
 | alternative for Pretendard Variable, hangul | Asta Sans. For tools that take Google Fonts only. Lines stay almost as long in small, dense 15px text like the text of Ohouse. | measured | measurements/pretendard.variable.json | 2026-12-29 |
 | alternative for Pretendard Variable, hangul | IBM Plex Sans KR. Its stroke ends are a little squarer. It sets wider, so a card may need one more line. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+
+## oliveyoung
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, storefront | Montserrat | computed-style | https://www.oliveyoung.co.kr/store/main/main.do?oy=0 | 2026-07-13 |
+| face, corporate | CJONLYONENew | computed-style | https://corp.oliveyoung.com/ko | 2026-12-29 |
+| corporate-section | 48px / 48px, 700 | computed-style | https://corp.oliveyoung.com/ko | 2026-12-29 |
+| corporate-card | 24px / 33.6px, 600 | computed-style | https://corp.oliveyoung.com/ko | 2026-12-29 |
+| corporate-lead | 20px / 34px, 500 | computed-style | https://corp.oliveyoung.com/ko | 2026-12-29 |
+| corporate-label | 16px, 500 | computed-style | https://corp.oliveyoung.com/ko | 2026-12-29 |
+| corporate-small | 14px / 21px, 500 | computed-style | https://corp.oliveyoung.com/ko | 2026-12-29 |
+| oliveyoung.co.kr, 2026-12-29 | refused: a waiting page of a bot check (403); the values read there keep their day | http-status | https://www.oliveyoung.co.kr/store/main/main.do?oy=0 | 2026-12-29 |
+| alternative for CJONLYONENew, latin | Be Vietnam Pro. It has the same single-storey a and the same wide, round letters. | measured | measurements/oliveyoung.onlyone.json | 2026-12-29 |
+| alternative for CJONLYONENew, latin | Inter. Its width and darkness are almost identical. Its a has two storeys. | measured | measurements/oliveyoung.onlyone.json | 2026-12-29 |
+| alternative for CJONLYONENew, hangul | Noto Sans KR. Almost the same darkness and width. The letters are a little larger. | measured | measurements/oliveyoung.onlyone.json | 2026-12-29 |
+| alternative for CJONLYONENew, hangul | IBM Plex Sans KR. Nearer in the size of the letters. It is a little narrower and lighter. | measured | measurements/oliveyoung.onlyone.json | 2026-12-29 |
+
+## pinkfong
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, corporate-ui | Apple SD Gothic Neo | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
+| face, brand-display | Pinkfong Baby Shark Font | official-doc | https://www.thepinkfongcompany.com/news/pr/207 | 2026-12-29 |
+| corporate-hero | 50px / 70px, 700 | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
+| corporate-part | 35px / 55.0025px, 700 | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
+| corporate-menu | 30px / 64px, 700 | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
+| corporate-lead | 22px / 34.573px, 400 | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
+| corporate-text | 17px / 26.7155px, 400 | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
+| corporate-body | 16px / 25.144px, 400 | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
+| corporate-legal | 14px / 22.001px, 400 | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
+| corporate-heading | 38px / 59.717px, 700 | computed-style | https://www.thepinkfongcompany.com/business | 2026-12-29 |
+| corporate-item | 24px / 37.716px, 700 | computed-style | https://www.thepinkfongcompany.com/business | 2026-12-29 |
+| Pinkfong Baby Shark Font | made by the company for the tenth year of Baby Shark; triangles after the fin; free download under 회사소개 > 아이덴티티 | official-doc | https://www.thepinkfongcompany.com/news/pr/207 | 2026-12-29 |
+| a stand-in for its Hangul | none chosen: the nearest open display face, Do Hyeon, scores 0.117, past the tolerance of 0.10; for Latin, DM Sans scores 0.042 (measurements/pinkfong.baby-shark.json) | measured | https://www.thepinkfongcompany.com/business | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. For company text. It is almost the same as the site of The Pinkfong Company on an Apple device. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 
 ## pinkoi
 
@@ -562,6 +674,42 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for SamsungOneKorean, latin | Sofia Sans. It shares the squared-off curves and the narrow set. It is a little darker. | measured | measurements/samsung.one-korean.json | 2026-12-29 |
 | alternative for SamsungOneKorean, hangul | Asta Sans. Almost the same size and darkness. | measured | measurements/samsung.one-korean.json | 2026-12-29 |
 | alternative for SamsungOneKorean, hangul | Pretendard Variable. It offers many more weights and lines run about as long. The letters are a little larger. | measured | measurements/samsung.one-korean.json | 2026-12-29 |
+
+## socar
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, product | Pretendard | computed-style | https://www.socar.kr/ | 2026-12-29 |
+| face, brand-center | IBM Plex Sans KR | live-inspect | https://design.socar.kr/ | 2026-07-12 |
+| card-name | 16px / 24px, 600 | computed-style | https://www.socar.kr/ | 2026-12-29 |
+| offer-title | 18px / 26px, 600 | computed-style | https://www.socar.kr/ | 2026-12-29 |
+| card-note | 13px / 20px, 400 | computed-style | https://www.socar.kr/ | 2026-12-29 |
+| tag | 10px / 16px, 600 | computed-style | https://www.socar.kr/ | 2026-12-29 |
+| guide-page | 40px / 50px, 700, tracking -0.6px | computed-style | https://www.socar.kr/guide | 2026-12-29 |
+| guide-lead | 24px / 34px, 700 | computed-style | https://www.socar.kr/guide | 2026-12-29 |
+| alternative for Pretendard, hangul | Asta Sans. For tools that take Google Fonts only. A line with a car and a time stays almost as long. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+| alternative for Pretendard, hangul | IBM Plex Sans KR. SOCAR sets its own brand center in it. On a product screen it runs a little wider. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+
+## toss-securities
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Toss Product Sans | computed-style | https://www.tossinvest.com/ | 2026-12-29 |
+| compact | 13px / 20px, 600 | computed-style | https://www.tossinvest.com/ | 2026-12-29 |
+| post-text | 15px / 21.75px, 500 | computed-style | https://www.tossinvest.com/ | 2026-12-29 |
+| tab-item | 14px / 20px, 600 | computed-style | https://www.tossinvest.com/ | 2026-12-29 |
+| change | 12px / 16px, 600 | computed-style | https://www.tossinvest.com/ | 2026-12-29 |
+| row-note | 12px / 16px, 500 | computed-style | https://www.tossinvest.com/ | 2026-12-29 |
+| index-name | 13px / 13px, 500 | computed-style | https://www.tossinvest.com/ | 2026-12-29 |
+| marketing-hero | 46px / 59.8px, 700 | computed-style | https://home.tossinvest.com/en/investment-products | 2026-12-29 |
+| marketing-statement | 38px / 53.2px, 700 | computed-style | https://home.tossinvest.com/en/investment-products | 2026-12-29 |
+| marketing-heading | 18px / 28.8px, 700 | computed-style | https://home.tossinvest.com/en/investment-products | 2026-12-29 |
+| marketing-text | 16px / 25.6px, 400 | computed-style | https://home.tossinvest.com/en/investment-products | 2026-12-29 |
+| marketing-legal | 12px / 19.2px, 400 | computed-style | https://home.tossinvest.com/en/investment-products | 2026-12-29 |
+| alternative for Toss Product Sans, latin | IBM Plex Sans. Almost the same width and height. It is squarer and more technical, so some of the softness is lost. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, latin | Manrope. The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, hangul | Pretendard Variable. Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, hangul | Asta Sans. The nearest in width, and it is on Google Fonts. It looks a little lighter. | measured | measurements/toss.product-sans.json | 2026-12-29 |
 
 ## toss
 
@@ -623,6 +771,36 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | alternative for Toss Product Sans, latin | Manrope. The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face. | measured | measurements/toss.product-sans.json | 2026-12-29 |
 | alternative for Toss Product Sans, hangul | Pretendard Variable. Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost. | measured | measurements/toss.product-sans.json | 2026-12-29 |
 | alternative for Toss Product Sans, hangul | Asta Sans. The nearest in width, and it is on Google Fonts. It looks a little lighter. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+
+## wanted
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, ui | Pretendard Variable | computed-style | https://montage.wanted.co.kr/docs/foundations | 2026-12-29 |
+| display1 | 56px / 72px, tracking -0.0319em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| display2 | 40px / 52px, tracking -0.0282em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| display3 | 36px / 48px, tracking -0.027em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| title1 | 32px / 44px, tracking -0.0253em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| title2 | 28px / 38px, tracking -0.0236em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| title3 | 24px / 32px, tracking -0.023em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| heading1 | 22px / 30px, tracking -0.0194em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| heading2 | 20px / 28px, tracking -0.012em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| headline1 | 18px / 26px, tracking -0.002em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| headline2 | 17px / 26px, tracking 0em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| body1-normal | 16px / 24px, tracking 0.0057em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| body1-reading | 16px / 26px, tracking 0.0057em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| body2-normal | 15px / 22px, tracking 0.0096em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| body2-reading | 15px / 24px, tracking 0.0096em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| label1-normal | 14px / 20px, tracking 0.0145em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| label1-reading | 14px / 22px, tracking 0.0145em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| label2 | 13px / 18px, tracking 0.0194em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| caption1 | 12px / 16px, tracking 0.0252em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| caption2 | 11px / 14px, tracking 0.0311em | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| wanted.co.kr, 2026-12-29 | refused: 403 from its delivery network; the values read there keep their day | http-status | https://www.wanted.co.kr/ | 2026-12-29 |
+| how a style is asked for | typographyStyle(variant, weight), for example ('title1', 'bold'): the weight is chosen apart from the step | official-doc | https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style | 2026-12-29 |
+| Wanted Sans | Wanted Lab's own open face (OFL 1.1); Montage's site declares it and draws no text in it | official-doc | https://github.com/wanteddev/wanted-sans | 2026-12-29 |
+| alternative for Pretendard Variable, hangul | Asta Sans. For tools that take Google Fonts only. With the sizes and tracking of Montage, lines stay almost as long. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+| alternative for Pretendard Variable, hangul | IBM Plex Sans KR. It suits long text such as a job post. It sets a little wider, so lines break sooner. | measured | measurements/pretendard.variable.json | 2026-12-29 |
 
 ## yeogiotte
 

@@ -74,7 +74,8 @@
     "marketing-title": {
      "fontSize": "48px",
      "fontWeight": 700,
-     "lineHeight": "62.4px"
+     "lineHeight": "62.4px",
+     "use": "title of a part of the home page; not a size of the app"
     },
     "lead": {
      "fontSize": "20px",
@@ -97,7 +98,8 @@
     "navigation": {
      "fontSize": "15px",
      "fontWeight": 500,
-     "lineHeight": "22.5px"
+     "lineHeight": "22.5px",
+     "use": "site menu"
     },
     "article-tag": {
      "fontSize": "12px",

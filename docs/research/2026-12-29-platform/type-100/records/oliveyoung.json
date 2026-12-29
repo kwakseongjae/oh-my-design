@@ -1,0 +1,183 @@
+{
+ "id": "oliveyoung",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "oliveyoung-corp-2026-12",
+   "kind": "corporate",
+   "url": "https://corp.oliveyoung.com/ko",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "oliveyoung-corp-type",
+   "kind": "product-surface",
+   "url": "https://corp.oliveyoung.com/ko",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "storefront": "Montserrat",
+  "corporate": [
+   "CJONLYONENew",
+   "oliveyoung-corp-2026-12",
+   "oliveyoung-corp-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Montserrat": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "Latin letters and digits of the shop, oliveyoung.co.kr",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://fonts.google.com/specimen/Montserrat",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "note": "Read on 2026-07-13. It has no Hangul: by the order of the stack, Korean text of the shop falls to the system face on Apple devices and to Noto Sans CJK KR, which the shop serves, elsewhere."
+  },
+  "CJONLYONENew": {
+   "name": "CJ ONLYONE New",
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "the company site, corp.oliveyoung.com",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://corp.oliveyoung.com/ko",
+   "distribution": "none-asserted",
+   "note": "The face of the CJ group, served from its own domain in six weights. No licence for others was found."
+  }
+ },
+ "substitutes": {
+  "CJONLYONENew": "oliveyoung.onlyone"
+ },
+ "steps": [
+  {
+   "surface": "oliveyoung-corp-2026-12",
+   "source": "oliveyoung-corp-type",
+   "method": "computed-style",
+   "family": [
+    "CJONLYONENew, sans-serif",
+    "oliveyoung-corp-2026-12",
+    "oliveyoung-corp-type",
+    "computed-style"
+   ],
+   "roles": {
+    "corporate-section": {
+     "fontSize": "48px",
+     "fontWeight": 700,
+     "lineHeight": "48px",
+     "use": "section title of the company site"
+    },
+    "corporate-card": {
+     "fontSize": "24px",
+     "fontWeight": 600,
+     "lineHeight": "33.6px",
+     "use": "title of a news card"
+    },
+    "corporate-lead": {
+     "fontSize": "20px",
+     "fontWeight": 500,
+     "lineHeight": "34px",
+     "use": "introduction"
+    },
+    "corporate-label": {
+     "fontSize": "16px",
+     "fontWeight": 500,
+     "use": "labels and menu"
+    },
+    "corporate-small": {
+     "fontSize": "14px",
+     "fontWeight": 500,
+     "lineHeight": "21px",
+     "use": "links of the full menu"
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "oliveyoung.co.kr, 2026-12-29",
+   "value": "refused: a waiting page of a bot check (403); the values read there keep their day",
+   "url": "https://www.oliveyoung.co.kr/store/main/main.do?oy=0",
+   "method": "http-status"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "CJONLYONENew",
+   "script": "latin",
+   "family": "Be Vietnam Pro",
+   "target": "oliveyoung.onlyone",
+   "reason": {
+    "ko": "소문자 a가 한 층짜리이고 글자가 둥글고 넓은 점이 같습니다.",
+    "en": "It has the same single-storey a and the same wide, round letters."
+   }
+  },
+  {
+   "for": "CJONLYONENew",
+   "script": "latin",
+   "family": "Inter",
+   "target": "oliveyoung.onlyone",
+   "reason": {
+    "ko": "너비와 진하기가 거의 똑같습니다. 소문자 a는 두 층입니다.",
+    "en": "Its width and darkness are almost identical. Its a has two storeys."
+   }
+  },
+  {
+   "for": "CJONLYONENew",
+   "script": "hangul",
+   "family": "Noto Sans KR",
+   "target": "oliveyoung.onlyone",
+   "reason": {
+    "ko": "진하기와 너비가 거의 같습니다. 글자가 조금 더 큽니다.",
+    "en": "Almost the same darkness and width. The letters are a little larger."
+   }
+  },
+  {
+   "for": "CJONLYONENew",
+   "script": "hangul",
+   "family": "IBM Plex Sans KR",
+   "target": "oliveyoung.onlyone",
+   "reason": {
+    "ko": "글자 크기가 더 가깝습니다. 조금 좁고 옅습니다.",
+    "en": "Nearer in the size of the letters. It is a little narrower and lighter."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Montserrat, sans-serif",
+   "roles": [
+    "storefront-body"
+   ],
+   "surface": "storefront-home",
+   "source": "storefront-live",
+   "method": "computed-style",
+   "read": "2026-07-13"
+  },
+  {
+   "fontFamily": "CJONLYONENew, sans-serif",
+   "roles": [
+    "corporate-display"
+   ],
+   "surface": "corporate-home",
+   "source": "corporate-live",
+   "method": "computed-style",
+   "read": "2026-07-13"
+  }
+ ]
+}

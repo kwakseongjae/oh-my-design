@@ -22,11 +22,13 @@ typography:
     fontWeight: 400
     lineHeight: 21px
     fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: text of a product card
   action:
     fontSize: 14px
     fontWeight: 700
     lineHeight: 19px
     fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: label of a filled button
   campaign-title:
     fontSize: 56px
     fontWeight: 700

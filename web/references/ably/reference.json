@@ -29,7 +29,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-10-16",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "consumer",
@@ -48,6 +48,12 @@
         "kind": "seller-platform",
         "url": "https://square.a-bly.com/",
         "inspected": "2026-07-12"
+      },
+      {
+        "id": "ably-team-2026-12",
+        "kind": "corporate",
+        "url": "https://ably.team/",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -98,6 +104,12 @@
         "kind": "official-doc",
         "url": "https://ably.team/",
         "captured": "2026-10-16"
+      },
+      {
+        "id": "ably-team-type",
+        "kind": "product-surface",
+        "url": "https://ably.team/",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -153,24 +165,6 @@
       "colors.team-accent-surface": {
         "surface_id": "team",
         "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "fonts.roles.consumer": {
-        "surface_id": "consumer",
-        "source_id": "consumer-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "fonts.roles.corporate": {
-        "surface_id": "team",
-        "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "fonts.roles.seller": {
-        "surface_id": "seller",
-        "source_id": "seller-live",
         "method": "live-inspect",
         "captured": "2026-07-12"
       },
@@ -255,66 +249,6 @@
       "typography.consumer-meta.use": {
         "surface_id": "consumer",
         "source_id": "consumer-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "typography.corporate-display.fontSize": {
-        "surface_id": "team",
-        "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "typography.corporate-display.fontWeight": {
-        "surface_id": "team",
-        "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "typography.corporate-display.lineHeight": {
-        "surface_id": "team",
-        "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "typography.corporate-display.letterSpacing": {
-        "surface_id": "team",
-        "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "typography.corporate-display.use": {
-        "surface_id": "team",
-        "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "typography.corporate-section.fontSize": {
-        "surface_id": "team",
-        "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "typography.corporate-section.fontWeight": {
-        "surface_id": "team",
-        "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "typography.corporate-section.lineHeight": {
-        "surface_id": "team",
-        "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "typography.corporate-section.letterSpacing": {
-        "surface_id": "team",
-        "source_id": "team-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "typography.corporate-section.use": {
-        "surface_id": "team",
-        "source_id": "team-live",
         "method": "live-inspect",
         "captured": "2026-07-12"
       },
@@ -1288,6 +1222,276 @@
         "method": "computed-style",
         "selector": "button.sc-550aa61b-0.blCHgg \"채용공고 보러가기\" (160 x 56) via probe-component-states.mjs --match #ff5160 matched on radius, font-size, fg; locale ko-KR",
         "captured": "2026-10-16"
+      },
+      "fonts.roles.consumer": {
+        "surface_id": "consumer",
+        "source_id": "consumer-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "fonts.roles.corporate": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.seller": {
+        "surface_id": "seller",
+        "source_id": "seller-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.corporate-display.fontSize": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-display.fontWeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-display.lineHeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-display.letterSpacing": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-display.fontFamily": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-display.use": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.fontSize": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.fontWeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.lineHeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.letterSpacing": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.fontFamily": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.use": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-list.fontSize": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-list.fontWeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-list.lineHeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-list.letterSpacing": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-list.fontFamily": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-list.use": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.fontSize": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.fontWeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.lineHeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.letterSpacing": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.fontFamily": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.use": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontSize": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontWeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.lineHeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.letterSpacing": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontFamily": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.use": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.fontSize": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.fontWeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.lineHeight": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.letterSpacing": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.fontFamily": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.use": {
+        "surface_id": "ably-team-2026-12",
+        "source_id": "ably-team-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.consumer-label.fontFamily": {
+        "surface_id": "consumer",
+        "source_id": "consumer-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.consumer-compact.fontFamily": {
+        "surface_id": "consumer",
+        "source_id": "consumer-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.consumer-meta.fontFamily": {
+        "surface_id": "consumer",
+        "source_id": "consumer-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.corporate-card.fontFamily": {
+        "surface_id": "team",
+        "source_id": "team-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.corporate-body.fontFamily": {
+        "surface_id": "team",
+        "source_id": "team-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
+      },
+      "typography.seller-body.fontFamily": {
+        "surface_id": "seller",
+        "source_id": "seller-live",
+        "method": "live-inspect",
+        "captured": "2026-07-12"
       }
     }
   },
@@ -1295,11 +1499,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 84,
+      "warnings": 88,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 8,
+      "unknown-typography-property": 12,
       "extension-component-property": 62,
       "contrast-ratio": 6,
       "orphaned-tokens": 8
@@ -1351,6 +1555,30 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.seller-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-list.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-menu.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-legal.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1810,6 +2038,96 @@
         "message": "'team-accent-surface' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Pretendard": {
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.838,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": -0.0079,
+              "avgAdvance": -0.0075,
+              "score": 0.0106,
+              "texture": 0.0398,
+              "inkDensity": 0.2264,
+              "brandInkDensity": 0.2288,
+              "brandXHeightRatio": 0.8459,
+              "brandAvgAdvance": 0.7328,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.kakaobank.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+            }
+          },
+          "reason": {
+            "ko": "구글 폰트만 쓰는 도구에서 고르세요. 11px 상품 정보처럼 작은 글자도 줄 길이가 거의 그대로입니다.",
+            "en": "For tools that take Google Fonts only. Small text such as an 11px product line keeps almost the same length."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Pretendard": {
+        "hangul": [
+          {
+            "family": "Noto Sans KR",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+            "metrics": {
+              "xHeightRatio": 0.8815,
+              "avgAdvance": 0.7708,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "humanist",
+              "delta": {
+                "xHeightRatio": 0.0356,
+                "avgAdvance": 0.038,
+                "score": 0.0441,
+                "texture": 0.0409,
+                "inkDensity": 0.2423,
+                "brandInkDensity": 0.2288,
+                "brandXHeightRatio": 0.8459,
+                "brandAvgAdvance": 0.7328,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.kakaobank.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+              }
+            },
+            "reason": {
+              "ko": "에이블리가 셀러 사이트에서 쓰는 서체입니다. 상품 화면에 쓰면 5% 넓어집니다.",
+              "en": "ABLY sets its site for sellers in it. On a product screen it runs 5% wider."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

@@ -9,18 +9,63 @@ typography:
   corporate-body:
     fontSize: 16px
     fontWeight: 400
-    lineHeight: 1.5715
-    use: Observed corporate body text on the supplied public routes.
+    lineHeight: 25.144px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: links and dates
   corporate-heading:
     fontSize: 38px
     fontWeight: 700
-    lineHeight: 1.5715
-    use: Observed corporate-company h1 scale; its computed family is the system stack, not a Pinkfong font token.
+    lineHeight: 59.717px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: title of a business
   brand-display:
     fontSize: 48px
     fontWeight: 700
     lineHeight: 1
+    fontFamily: Pinkfong Baby Shark Font, DM Sans, sans-serif
     use: One corporate-business h1 uses loaded BabyShark; official release calls the distributed family Pinkfong Baby Shark Font.
+  corporate-hero:
+    fontSize: 50px
+    fontWeight: 700
+    lineHeight: 70px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: first line of the home page
+  corporate-part:
+    fontSize: 35px
+    fontWeight: 700
+    lineHeight: 55.0025px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: content, partnership, products
+  corporate-menu:
+    fontSize: 30px
+    fontWeight: 700
+    lineHeight: 64px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: open menu
+  corporate-lead:
+    fontSize: 22px
+    fontWeight: 400
+    lineHeight: 34.573px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: introduction of the company
+  corporate-text:
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 26.7155px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: text on the home page
+  corporate-legal:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 22.001px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: footer
+  corporate-item:
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 37.716px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: title of a work
 rounded:
   none: 0px
   compact: 8px
@@ -154,8 +199,58 @@ components:
     use: Business-page translucent round chip (restyled antd round primary button) at surface-3::[data-omd-capture="26"]; what the chips switch or label is not in the dump
 fonts:
   roles:
-    corporate-ui: Spoqa Han Sans Neo
+    corporate-ui: Apple SD Gothic Neo
     brand-display: Pinkfong Baby Shark Font
+  faces:
+    Apple SD Gothic Neo:
+      scripts:
+        - hangul
+      evidence:
+        - live-surface-use
+      surface: text and titles of the company site, on Apple devices
+      platforms:
+        - web
+      source: https://www.thepinkfongcompany.com/
+      distribution: none-asserted
+      note: Apple's system face, with San Francisco for Latin. The stack is the plain system one and names no Korean face.
+      substitutes:
+        hangul:
+          family: Pretendard Variable
+          provider: other
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For company text. It is almost the same as the site of The Pinkfong Company on an Apple device.
+    Pinkfong Baby Shark Font:
+      name: Pinkfong Baby Shark Font (핑크퐁 아기상어 서체)
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-distributed-asset
+        - live-surface-use
+      surface: 'the brand: a display face for characters, titles and fan work'
+      source: https://www.thepinkfongcompany.com/news/pr/207
+      distribution: public
+      note: 'Free to download from the company site since 2025-06-17: nine languages, 13,200 characters. The release names uses such as documents, fan art and card news; no full licence text was read.'
+      substitutes:
+        latin:
+          family: DM Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+    Spoqa Han Sans Neo:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: three pieces of text on the company site on 2026-07-13; none seen on the two pages read on 2026-12-29
+      platforms:
+        - web
+      source: https://github.com/spoqa/spoqa-han-sans
+      licence: OFL-1.1
+      distribution: public
+      note: The page still loads its Regular weight.
 ---
 
 # Design System Inspiration of The Pinkfong Company
@@ -166,13 +261,13 @@ fonts:
 
 The Pinkfong Company is a global family-entertainment company whose official corporate pages describe a portfolio led by Pinkfong, Baby Shark, and Bebefinn. Its public materials pair memorable music, stories, technology, character worlds, and experiences for children and families; the company page explicitly frames the work as content that connects people through joy. The current reference is intentionally narrower than that portfolio: its supplied collector evidence covers only the public corporate home, company, and business pages. Those pages use a mostly white, black, and gray corporate shell with Pinkfong pink (`#ff66af`) for a prominent action, rather than proving a universal consumer-product interface. [Company](https://www.thepinkfongcompany.com/en/company) · [Business](https://www.thepinkfongcompany.com/en/business)
 
-The company’s identity page supplies CI and BI downloads for The Pinkfong Company, Pinkfong, Baby Shark, and Bebefinn. It also links to an official Pinkfong Baby Shark Font release. That official asset expresses the character side of the brand, while the captured corporate shell uses a loaded Spoqa Han Sans Neo body family plus system-stack controls. The distinction is important: identity assets and one loaded display heading are not a general app type scale or a license to substitute a system font for the named family.
+The company’s identity page supplies CI and BI downloads for The Pinkfong Company, Pinkfong, Baby Shark, and Bebefinn. It also links to an official Pinkfong Baby Shark Font release. That official asset expresses the character side of the brand, while the company site sets its text and titles in the device's own face. The distinction is important: identity assets and one loaded display heading are not a general app type scale or a license to substitute a system font for the named family.
 
 **Key Characteristics:**
 
 - Public corporate pages use white `#ffffff`, black `#000000`, muted gray `#5a5a5a`, and a measured Pinkfong-pink `#ff66af` action.
 - `#ff66af` is a selector-backed corporate-action value and the current-page header link colour, not a blanket claim for consumer, app, or franchise controls.
-- Spoqa Han Sans Neo is loaded on the corporate capture; the generic system stack is separately observed on many public controls.
+- The company site is set in the device's own face; Spoqa Han Sans Neo, seen in three pieces of text in July, was drawn nowhere on the two pages read on 2026-12-29.
 - Pinkfong Baby Shark Font is an official distributed brand asset and one loaded corporate-business display use; it is not promoted to the corporate UI family.
 - Only corporate-page defaults, two measured selected variants (the current-page header link and the active locale), and their exact selector/surface provenance are documented. The capture holds no settled hover or pressed value. Product flows, consumer-site UI, and generic family-site components are omitted.
 
@@ -213,21 +308,52 @@ The capture does not include Pinkfong consumer pages, an authenticated product, 
 
 ## Typography
 
-### Evidence classes
+### Faces by surface and script
 
-- **Live computed surface-use:** the supplied artifact records **Spoqa Han Sans Neo** as `loaded` with high confidence on three corporate-route text elements and corroborates it with 15 Spoqa CDN source URLs. It is the verified corporate-public text family only.
-- **Live computed display use:** one corporate-business h1 computes to `BabyShark`, 48px/700/48px, with a loaded `pbs-light.otf` source on the company domain. The official release calls the distributed family **Pinkfong Baby Shark Font**; the naming difference is retained as a source boundary rather than silently normalized.
-- **Official distributed asset:** the company announced Pinkfong Baby Shark Font in 2025, describes its fin-inspired triangular form and rhythmic character, and says it is freely downloadable from the company identity page for documents, fan art, and card-news-style work. This is a font-asset and stated-use fact, not a source for uncaptured UI metrics or components. [Official release](https://www.thepinkfongcompany.com/news/pr/207)
-- **License boundary:** the current official release describes free download and the listed creative uses but does not establish a broader webfont license in this reference. Separately, the loaded corporate Spoqa Han Sans Neo is distributed by Spoqa under the SIL Open Font License. [Spoqa source and license](https://github.com/spoqa/spoqa-han-sans)
-- **Declared/system families:** `-apple-system`, `system-ui`, Segoe UI, Roboto, Helvetica Neue, Noto Sans, emoji families, and Arial appear in computed stacks. They remain system context; do not label a substituted system font as Spoqa Han Sans Neo or Pinkfong Baby Shark Font.
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| Company site, text and titles | Apple SD Gothic Neo on Apple devices | San Francisco | drawn by Chromium on macOS, 2026-12-29, on two pages |
+| the same on other devices | the device's own Korean face; the stack names none | Segoe UI, Roboto or Arial, by device | the stack of the page; not seen drawn |
+| The brand: titles, characters, fan work | Pinkfong Baby Shark Font | Pinkfong Baby Shark Font | the release of 2025-06-17 |
+| One heading of the business page | Pinkfong Baby Shark Font (`BabyShark`) | the same | read 2026-07-13; not drawn there on 2026-12-29 |
+| Pinkfong apps and videos | not established | not established | not read |
 
-### Observed hierarchy
+Three pieces of text on the company site were in Spoqa Han Sans Neo in July. The site still loads its Regular weight, but neither page read in December draws anything in it.
 
-| Role | Size | Weight | Line height | Source boundary |
-|------|------|--------|-------------|-----------------|
-| Corporate body | 16px | 400 | 25.144px | Loaded Spoqa Han Sans Neo text on supplied corporate routes |
-| Corporate heading | 38px | 700 | 59.717px | Corporate-company h1; computed system stack, not a brand-font token |
-| Brand display | 48px | 700 | 48px | One corporate-business h1 computes to loaded `BabyShark`; official distribution is Pinkfong Baby Shark Font |
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `corporate-hero` | device | 50px | 70px | 700 | normal | first line of the home page | 2026-12-29 |
+| `brand-display` | Baby Shark | 48px | 48px | 700 | normal | One corporate-business h1 uses loaded BabyShark; official release calls the distributed family Pinkfong Baby Shark Font. | 2026-07-13 |
+| `corporate-heading` | device | 38px | 59.717px | 700 | normal | title of a business | 2026-12-29 |
+| `corporate-part` | device | 35px | 55.0025px | 700 | normal | content, partnership, products | 2026-12-29 |
+| `corporate-menu` | device | 30px | 64px | 700 | normal | open menu | 2026-12-29 |
+| `corporate-item` | device | 24px | 37.716px | 700 | normal | title of a work | 2026-12-29 |
+| `corporate-lead` | device | 22px | 34.573px | 400 | normal | introduction of the company | 2026-12-29 |
+| `corporate-text` | device | 17px | 26.7155px | 400 | normal | text on the home page | 2026-12-29 |
+| `corporate-body` | device | 16px | 25.144px | 400 | normal | links and dates | 2026-12-29 |
+| `corporate-legal` | device | 14px | 22.001px | 400 | normal | footer | 2026-12-29 |
+
+- The brand's own face is Pinkfong Baby Shark Font, made for the tenth year of Baby Shark: triangles after the shark's fin, a bouncing rhythm, nine languages and 13,200 characters ([release](https://www.thepinkfongcompany.com/news/pr/207)).
+- The company site is plain by comparison: 400 for text, 700 for titles, a line height of about 1.57 at most sizes.
+- Keep the brand face for titles: the one place it was seen on the site was a 48px heading.
+
+| Evidence class | Pinkfong status |
+|---|---|
+| **Official product-use** | Pinkfong Baby Shark Font, named by the company as its official brand font |
+| **Live surface-use** | the device's face on the company site (2026-12-29) |
+| **Official distributed asset** | Pinkfong Baby Shark Font, free to download under 회사소개 > 아이덴티티 |
+| **Declared-only** | `BabyShark` and Spoqa Han Sans Neo on the pages of December |
+| **Unresolved** | the full licence text of the brand font; the apps |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** Pinkfong Baby Shark Font, free to download from the company site. The release names documents, fan art and card news as uses; the full terms were not read, so check them before commercial use.
+- **Substitute for its Latin, not the brand face:** DM Sans, 8% wider, with letters as tall and as dark. It has none of the fin triangles.
+- **Substitute for its Hangul:** none chosen. The nearest open display face, Do Hyeon, is outside the tolerance (score 0.117 against 0.10): it stands 28% taller and 46% darker.
+- **For the company site:** Pretendard Variable, which matches Apple SD Gothic Neo to within 1%.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
@@ -395,7 +521,7 @@ Live state probe, 2026-10-16 (`https://www.thepinkfongcompany.com/`), `corporate
 
 - Preserve the corporate/public source boundary when using the documented controls.
 - Use `#ff66af` only where a Pinkfong corporate-action treatment is intended and evidenced.
-- Load Spoqa Han Sans Neo before naming a corporate public-text treatment after it.
+- Set company text in the device's own Korean face, or in Pretendard Variable where every device must look alike.
 - Treat Pinkfong Baby Shark Font as a distinct display asset with its own official release and stated-use boundary.
 - Keep the recorded selector and route with every component reuse claim.
 
@@ -413,7 +539,7 @@ The official company description ties vivid characters, memorable music, and eas
 
 ## Agent Prompt Guide
 
-For a public corporate Pinkfong concept, start from the evidence boundary: white `#ffffff`, black `#000000`, muted `#5a5a5a`, and a selector-backed Pinkfong-pink `#ff66af` action. Use the specific corporate CTA, family-site pill, or business outline action only with its recorded route and default-state limitation. Load Spoqa Han Sans Neo only when the verified source can be loaded; use Pinkfong Baby Shark Font as an official display asset only within its stated distribution boundary. Do not generate a Pinkfong consumer site, child-facing app, purchase flow, status system, or generic character-card library from this reference.
+For a public corporate Pinkfong concept, start from the evidence boundary: white `#ffffff`, black `#000000`, muted `#5a5a5a`, and a selector-backed Pinkfong-pink `#ff66af` action. Use the specific corporate CTA, family-site pill, or business outline action only with its recorded route and default-state limitation. Set company text in the device's own Korean face; use Pinkfong Baby Shark Font as an official display asset only within its stated distribution boundary. Do not generate a Pinkfong consumer site, child-facing app, purchase flow, status system, or generic character-card library from this reference.
 
 ## Governance
 

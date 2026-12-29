@@ -27,70 +27,83 @@ typography:
     lineHeight: '1.5'
     letterSpacing: 1px
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: the largest text of a screen, for banners and campaigns (44px on mobile)
   display-small:
     fontSize: 36px
     fontWeight: 700
     lineHeight: '1.5'
     letterSpacing: 1px
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: small banner (28px on mobile)
   heading-xlarge:
     fontSize: 40px
     fontWeight: 700
     lineHeight: '1.5'
     letterSpacing: 1px
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: 'h1: title of a page (28px on mobile)'
   heading-large:
     fontSize: 32px
     fontWeight: 700
     lineHeight: '1.5'
     letterSpacing: 1px
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: h1 or h2 (24px on mobile)
   heading-medium:
     fontSize: 24px
     fontWeight: 700
     lineHeight: '1.5'
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: h2 or h3 (22px on mobile)
   heading-small:
     fontSize: 19px
     fontWeight: 700
     lineHeight: '1.5'
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: h3 or h4
   heading-xsmall:
     fontSize: 17px
     fontWeight: 700
     lineHeight: '1.5'
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: h4 or h5
   body-large:
     fontSize: 19px
     fontWeight: 400
     lineHeight: '1.5'
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: summary of a text or important information
   body-medium:
     fontSize: 17px
     fontWeight: 400
     lineHeight: '1.5'
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: standard body text and most of the UI
   body-small:
     fontSize: 15px
     fontWeight: 400
     lineHeight: '1.5'
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: additional explanation, less important information
   body-xsmall:
     fontSize: 13px
     fontWeight: 400
     lineHeight: '1.5'
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: annotation and secondary information
   display-medium:
     fontSize: 44px
     fontWeight: 700
     lineHeight: '1.5'
     letterSpacing: 1px
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: banner (32px on mobile)
   heading-xxsmall:
     fontSize: 15px
     fontWeight: 700
     lineHeight: '1.5'
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: h5, the smallest title
 rounded:
   sm: 4px
   md: 6px
@@ -511,7 +524,7 @@ KRDS는 **Display / Heading / Body** 3계층 + Navigation / Label 시멘틱 토�
 - **letter-spacing 0 (Display, Heading xlarge와 large만 1px)**: 자간을 인위적으로 좁히지 않음 (`--krds-letter-spacing-none: 0rem`). 한글 가독성 우선.
 - **rem 단위 기본**: 모든 토큰이 `rem` 단위. `font-size-base: 62.5%`로 1rem = 10px로 설정해 px↔rem 환산이 자명.
 
-위 표는 2026-12-29에 [KRDS 타이포그래피 페이지](https://www.krds.go.kr/html/site/style/style_03.html)에서 다시 읽었고, 값은 7월과 같습니다.
+위 표는 2026-12-29에 [KRDS 타이포그래피 페이지](https://www.krds.go.kr/html/site/style/style_03.html)에서 다시 읽었습니다. 크기와 굵기는 7월과 같고, Heading xlarge와 large의 자간 1px만 바로잡았습니다.
 
 ### Brand face, substitute, safe default
 

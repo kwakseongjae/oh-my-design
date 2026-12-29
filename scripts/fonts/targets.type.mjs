@@ -50,4 +50,8 @@ export const TYPE_TARGETS = {
   "pretendard.variable": { reference: "kakaobank", family: "Pretendard Variable", page: "https://www.kakaobank.com/", scripts: ["hangul"], weights: [400, 700], sizePx: 16, genres: ["sans"], sameAs: "Pretendard Variable", only: "google",
     pick: { hangul: { family: "Asta Sans", why: "the nearest in the score, and a variable font up to weight 800, as Pretendard is" } } },
   "pretendard.gov": { reference: "krds", family: "Pretendard GOV", page: "https://www.krds.go.kr/html/site/index.html", scripts: ["hangul"], weights: [400, 700], sizePx: 17, genres: ["sans"], sameAs: "Pretendard GOV", only: "google" },
+  "oliveyoung.onlyone": { reference: "oliveyoung", family: "CJONLYONENew", page: "https://corp.oliveyoung.com/ko", scripts: ["latin", "hangul"], weights: [500, 700], sizePx: 16, genres: ["sans"],
+    pick: { latin: { family: "Be Vietnam Pro", why: "the same single-storey a and wide, round letters" } } },
+  "naverpay.nanum-square": { reference: "naverpay", family: "NanumSquare", page: "https://www.naverfincorp.com/", scripts: ["hangul"], weights: [400, 600], drawAt: { 600: 700 }, sizePx: 20, genres: ["sans"] },
+  "pinkfong.baby-shark": { reference: "pinkfong", family: "BabyShark", page: "https://www.thepinkfongcompany.com/business", scripts: ["latin", "hangul"], weights: [400], sizePx: 48, genres: ["display", "rounded", "sans"], showAt: 40 },
 };

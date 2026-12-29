@@ -23,7 +23,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-10-16",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "public-wts",
@@ -42,6 +42,18 @@
         "kind": "product-marketing",
         "url": "https://home.tossinvest.com/en/investment-products",
         "inspected": "2026-07-13"
+      },
+      {
+        "id": "tossinvest-home-2026-12",
+        "kind": "product",
+        "url": "https://www.tossinvest.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "tossinvest-marketing-2026-12",
+        "kind": "marketing",
+        "url": "https://home.tossinvest.com/en/investment-products",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -80,6 +92,18 @@
         "kind": "product-surface",
         "url": "https://www.tossinvest.com/?focusedProductCode=A000660",
         "captured": "2026-10-16"
+      },
+      {
+        "id": "tossinvest-home-type",
+        "kind": "product-surface",
+        "url": "https://www.tossinvest.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "tossinvest-marketing-type",
+        "kind": "product-surface",
+        "url": "https://home.tossinvest.com/en/investment-products",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -120,36 +144,6 @@
         "method": "computed-style",
         "captured": "2026-07-13"
       },
-      "fonts.roles.sans": {
-        "surface_id": "public-wts",
-        "source_id": "wts-live",
-        "method": "computed-style-and-fontfaceset-source",
-        "captured": "2026-07-13"
-      },
-      "typography.compact.fontSize": {
-        "surface_id": "public-wts",
-        "source_id": "wts-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.compact.fontWeight": {
-        "surface_id": "public-wts",
-        "source_id": "wts-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.compact.lineHeight": {
-        "surface_id": "public-wts",
-        "source_id": "wts-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.compact.use": {
-        "surface_id": "public-wts",
-        "source_id": "wts-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
       "typography.body.fontSize": {
         "surface_id": "public-wts",
         "source_id": "wts-live",
@@ -171,30 +165,6 @@
       "typography.body.use": {
         "surface_id": "public-wts",
         "source_id": "wts-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.marketing-heading.fontSize": {
-        "surface_id": "investment-marketing",
-        "source_id": "investment-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.marketing-heading.fontWeight": {
-        "surface_id": "investment-marketing",
-        "source_id": "investment-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.marketing-heading.lineHeight": {
-        "surface_id": "investment-marketing",
-        "source_id": "investment-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.marketing-heading.use": {
-        "surface_id": "investment-marketing",
-        "source_id": "investment-live",
         "method": "computed-style",
         "captured": "2026-07-13"
       },
@@ -1083,6 +1053,348 @@
         "method": "live-state-probe",
         "selector": "a.tw1n-1hprh8p2h.tw1n-1hprh8p0.tw1n-1hprh8p41 \"로그인\" (60 x 32) via probe-component-states.mjs --match #3182f6 matched on radius, padding, font-size, height, fg; locale ko-KR: focus outline rgba(0, 12, 30, 0.8) solid 2px on :focus-visible",
         "captured": "2026-10-16"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact.fontSize": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact.fontWeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact.lineHeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact.fontFamily": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.compact.use": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.post-text.fontSize": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.post-text.fontWeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.post-text.lineHeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.post-text.fontFamily": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.post-text.use": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tab-item.fontSize": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tab-item.fontWeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tab-item.lineHeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tab-item.fontFamily": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tab-item.use": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.change.fontSize": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.change.fontWeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.change.lineHeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.change.fontFamily": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.change.use": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.row-note.fontSize": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.row-note.fontWeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.row-note.lineHeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.row-note.fontFamily": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.row-note.use": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.index-name.fontSize": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.index-name.fontWeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.index-name.lineHeight": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.index-name.fontFamily": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.index-name.use": {
+        "surface_id": "tossinvest-home-2026-12",
+        "source_id": "tossinvest-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-hero.fontSize": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-hero.fontWeight": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-hero.lineHeight": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-hero.fontFamily": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-hero.use": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-statement.fontSize": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-statement.fontWeight": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-statement.lineHeight": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-statement.fontFamily": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-statement.use": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-heading.fontSize": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-heading.fontWeight": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-heading.lineHeight": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-heading.fontFamily": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-heading.use": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-text.fontSize": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-text.fontWeight": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-text.lineHeight": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-text.fontFamily": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-text.use": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-legal.fontSize": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-legal.fontWeight": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-legal.lineHeight": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-legal.fontFamily": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-legal.use": {
+        "surface_id": "tossinvest-marketing-2026-12",
+        "source_id": "tossinvest-marketing-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "public-wts",
+        "source_id": "wts-live",
+        "method": "computed-style",
+        "captured": "2026-07-13"
       }
     }
   },
@@ -1090,11 +1402,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 66,
+      "warnings": 75,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 3,
+      "unknown-typography-property": 12,
       "extension-component-property": 50,
       "contrast-ratio": 9,
       "orphaned-tokens": 4
@@ -1116,6 +1428,60 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.marketing-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.post-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.tab-item.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.change.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.row-note.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.index-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.marketing-hero.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.marketing-statement.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.marketing-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.marketing-legal.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1497,6 +1863,176 @@
         "message": "'dialog-canvas' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Toss Product Sans": {
+        "latin": {
+          "family": "IBM Plex Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@100..700&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+          "metrics": {
+            "xHeightRatio": 0.7393,
+            "avgAdvance": 0.4611,
+            "weightRange": "100–700, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": 0.0085,
+              "avgAdvance": 0.0021,
+              "score": 0.0074,
+              "texture": 0.0631,
+              "inkDensity": 0.1891,
+              "brandInkDensity": 0.1922,
+              "brandXHeightRatio": 0.7308,
+              "brandAvgAdvance": 0.459,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 600, 700",
+              "drawnAt": "400, 600, 700",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0056), chosen among the ties for its build: the stand-in this face has had since 2026-10-20 (docs/research/2026-10-20-r11/fonts/toss.md): one face, one answer; by texture it would be Pretendard Variable",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+            }
+          },
+          "reason": {
+            "ko": "너비와 높이가 거의 같습니다. 획이 더 반듯해서 토스 서체의 부드러움은 조금 줄어듭니다.",
+            "en": "Almost the same width and height. It is squarer and more technical, so some of the softness is lost."
+          }
+        },
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8459,
+            "avgAdvance": 0.7328,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0056,
+              "avgAdvance": 0.0097,
+              "score": 0.0068,
+              "texture": 0.0221,
+              "inkDensity": 0.2288,
+              "brandInkDensity": 0.2337,
+              "brandXHeightRatio": 0.8515,
+              "brandAvgAdvance": 0.7231,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600, 700",
+              "drawnAt": "400, 600, 700",
+              "sizePx": 16,
+              "rule": "non-Google candidate scores 0.0068 ≤ 0.8 × best Google 0.0104 (Asta Sans)",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+            }
+          },
+          "reason": {
+            "ko": "너비와 높이, 굵기가 모두 비슷해서 토스 화면의 밀도가 거의 그대로 남습니다. 크게 그린 숫자와 기호의 특징은 사라집니다.",
+            "en": "Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Toss Product Sans": {
+        "latin": [
+          {
+            "family": "Manrope",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Manrope",
+            "metrics": {
+              "xHeightRatio": 0.7501,
+              "avgAdvance": 0.4688,
+              "weightRange": "200–800, variable wght axis",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": 0.0193,
+                "avgAdvance": 0.0098,
+                "score": 0.0174,
+                "texture": 0.0044,
+                "inkDensity": 0.1926,
+                "brandInkDensity": 0.1922,
+                "brandXHeightRatio": 0.7308,
+                "brandAvgAdvance": 0.459,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "400, 600, 700",
+                "drawnAt": "400, 600, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+              }
+            },
+            "reason": {
+              "ko": "굵기가 가장 비슷하고 글자가 더 둥급니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+              "en": "The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face."
+            }
+          }
+        ],
+        "hangul": [
+          {
+            "family": "Asta Sans",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Asta+Sans",
+            "metrics": {
+              "xHeightRatio": 0.838,
+              "avgAdvance": 0.7253,
+              "weightRange": "300–800, variable wght axis",
+              "classification": "grotesk",
+              "delta": {
+                "xHeightRatio": -0.0135,
+                "avgAdvance": 0.0022,
+                "score": 0.0104,
+                "texture": 0.0318,
+                "inkDensity": 0.2264,
+                "brandInkDensity": 0.2337,
+                "brandXHeightRatio": 0.8515,
+                "brandAvgAdvance": 0.7231,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 600, 700",
+                "drawnAt": "400, 600, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+              }
+            },
+            "reason": {
+              "ko": "글자 너비가 가장 가깝고 구글 폰트에서 바로 쓸 수 있습니다. 조금 더 옅게 보입니다.",
+              "en": "The nearest in width, and it is on Google Fonts. It looks a little lighter."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

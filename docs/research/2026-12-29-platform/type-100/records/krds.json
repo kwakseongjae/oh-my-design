@@ -64,71 +64,84 @@
      "fontSize": "60px",
      "fontWeight": 700,
      "lineHeight": "1.5",
-     "letterSpacing": "1px"
+     "letterSpacing": "1px",
+     "use": "the largest text of a screen, for banners and campaigns (44px on mobile)"
     },
     "display-medium": {
      "fontSize": "44px",
      "fontWeight": 700,
      "lineHeight": "1.5",
-     "letterSpacing": "1px"
+     "letterSpacing": "1px",
+     "use": "banner (32px on mobile)"
     },
     "display-small": {
      "fontSize": "36px",
      "fontWeight": 700,
      "lineHeight": "1.5",
-     "letterSpacing": "1px"
+     "letterSpacing": "1px",
+     "use": "small banner (28px on mobile)"
     },
     "heading-xlarge": {
      "fontSize": "40px",
      "fontWeight": 700,
      "lineHeight": "1.5",
-     "letterSpacing": "1px"
+     "letterSpacing": "1px",
+     "use": "h1: title of a page (28px on mobile)"
     },
     "heading-large": {
      "fontSize": "32px",
      "fontWeight": 700,
      "lineHeight": "1.5",
-     "letterSpacing": "1px"
+     "letterSpacing": "1px",
+     "use": "h1 or h2 (24px on mobile)"
     },
     "heading-medium": {
      "fontSize": "24px",
      "fontWeight": 700,
-     "lineHeight": "1.5"
+     "lineHeight": "1.5",
+     "use": "h2 or h3 (22px on mobile)"
     },
     "heading-small": {
      "fontSize": "19px",
      "fontWeight": 700,
-     "lineHeight": "1.5"
+     "lineHeight": "1.5",
+     "use": "h3 or h4"
     },
     "heading-xsmall": {
      "fontSize": "17px",
      "fontWeight": 700,
-     "lineHeight": "1.5"
+     "lineHeight": "1.5",
+     "use": "h4 or h5"
     },
     "heading-xxsmall": {
      "fontSize": "15px",
      "fontWeight": 700,
-     "lineHeight": "1.5"
+     "lineHeight": "1.5",
+     "use": "h5, the smallest title"
     },
     "body-large": {
      "fontSize": "19px",
      "fontWeight": 400,
-     "lineHeight": "1.5"
+     "lineHeight": "1.5",
+     "use": "summary of a text or important information"
     },
     "body-medium": {
      "fontSize": "17px",
      "fontWeight": 400,
-     "lineHeight": "1.5"
+     "lineHeight": "1.5",
+     "use": "standard body text and most of the UI"
     },
     "body-small": {
      "fontSize": "15px",
      "fontWeight": 400,
-     "lineHeight": "1.5"
+     "lineHeight": "1.5",
+     "use": "additional explanation, less important information"
     },
     "body-xsmall": {
      "fontSize": "13px",
      "fontWeight": 400,
-     "lineHeight": "1.5"
+     "lineHeight": "1.5",
+     "use": "annotation and secondary information"
     }
    }
   }

@@ -986,6 +986,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.display-h2.use": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.model-name.fontSize": {
         "surface_id": "hyundai-home-2026-12",
         "source_id": "hyundai-home-type",
@@ -1142,6 +1148,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.action.use": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.quick-action.fontSize": {
         "surface_id": "hyundai-home-2026-12",
         "source_id": "hyundai-home-type",
@@ -1256,11 +1268,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 65,
+      "warnings": 67,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 9,
+      "unknown-typography-property": 11,
       "extension-component-property": 44,
       "contrast-ratio": 6,
       "orphaned-tokens": 6
@@ -1269,7 +1281,19 @@
       {
         "severity": "warning",
         "rule": null,
+        "path": "typography.display-h2.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
         "path": "typography.body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.action.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {

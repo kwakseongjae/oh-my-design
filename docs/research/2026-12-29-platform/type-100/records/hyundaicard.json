@@ -104,7 +104,8 @@
     "card-title": {
      "fontSize": "16px",
      "fontWeight": 500,
-     "lineHeight": "22px"
+     "lineHeight": "22px",
+     "use": "title of a product card"
     },
     "text": {
      "fontSize": "14px",
