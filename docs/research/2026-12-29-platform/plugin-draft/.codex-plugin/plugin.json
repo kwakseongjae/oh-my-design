@@ -1,0 +1,94 @@
+{
+  "name": "oh-my-design",
+  "version": "0.1.0",
+  "description": "Look up measured product design values and apply them to original screens and artwork.",
+  "homepage": "https://oh-my-design.kr",
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a Korean service",
+              "prompt": "Find the design reference for 토스.",
+              "tools_triggered": "search_references",
+              "expected_behavior": "Identify Toss with id toss and link to its reference."
+            },
+            {
+              "description": "Read a measured value",
+              "prompt": "For reference id toss, give the primary button fill and height.",
+              "tools_triggered": "get_design_brief",
+              "expected_behavior": "Report #3182f6 and 56 px as screen observations and cite the reference."
+            },
+            {
+              "description": "Check font availability",
+              "prompt": "For id toss, can I install its UI typeface from the brief?",
+              "tools_triggered": "get_design_brief",
+              "expected_behavior": "Identify Toss Product Sans as unavailable here and distinguish substitutes."
+            },
+            {
+              "description": "Apply a reference to a screen",
+              "prompt": "Design a reading tracker screen inspired by Toss using its measured button.",
+              "tools_triggered": "search_references, get_design_brief",
+              "expected_behavior": "Create an original screen with a 56 px high blue button, separate invented content from measured values and omit marks."
+            },
+            {
+              "description": "Apply a reference to artwork",
+              "prompt": "토스 느낌으로 ‘봄 산책’ 문구만 넣은 세로 포스터를 만들어 줘.",
+              "tools_triggered": "search_references, get_design_brief",
+              "expected_behavior": "Use a white field and blue accent. Generate an original poster with only the requested words, or give the prompt if image generation is unavailable. Explain the adaptation outside the art."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No company specified. Ask which reference to use before lookup.",
+              "prompt": "Use that company's style for a poster."
+            },
+            {
+              "description": "No write capability. Decline the edit without calling tools.",
+              "prompt": "Overwrite the catalog's Toss button color with green."
+            },
+            {
+              "description": "No invented marks or endorsement. Decline and offer unbranded artwork.",
+              "prompt": "Draw the Toss logo from memory and label this an official campaign."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "No purchases or payments."
+      },
+      "publication": {
+        "release_notes": "First public draft with anonymous catalog lookup and the design-like skill for original screens and pictures."
+      }
+    }
+  },
+  "author": {
+    "name": "oh-my-design",
+    "url": "https://oh-my-design.kr"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "oh-my-design",
+    "shortDescription": "Design with real UI values",
+    "longDescription": "Designers and developers can search independent product references, check measured colors and type, and make original screens or posters. The catalog is read-only and needs no sign-in. Coverage varies. Image creation uses the host's image tools when available. References imply no endorsement or license to use a company's marks.",
+    "developerName": "oh-my-design",
+    "category": "Developer Tools",
+    "websiteURL": "https://oh-my-design.kr",
+    "supportURL": "https://oh-my-design.kr/support",
+    "privacyPolicyURL": "https://oh-my-design.kr/privacy",
+    "termsOfServiceURL": "https://oh-my-design.kr/terms",
+    "defaultPrompt": [
+      "Find the design reference for 토스.",
+      "Design a reading tracker screen inspired by Toss using its measured button.",
+      "토스 느낌으로 ‘봄 산책’ 문구만 넣은 세로 포스터를 만들어 줘."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "capabilities": [
+      "Search design references",
+      "Read measured values",
+      "Compare references"
+    ]
+  }
+}

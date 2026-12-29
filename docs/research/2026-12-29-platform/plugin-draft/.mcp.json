@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "oh-my-design": {
+      "url": "https://oh-my-design.kr/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}
