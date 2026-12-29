@@ -44,7 +44,8 @@
   .kit .cn-hero h1{font-size:40px}
   .kit .cn-hero p{font-size:17px;margin-top:12px}
   .cn-address{gap:10px;padding-left:18px}
-  .kit .cn-address code{font-size:13px}
+  .kit .cn-address code{font-size:13px;white-space:nowrap}
+  .cn-address .kit-pill svg{display:none}
   .cn-address .kit-pill{height:44px;padding:0 16px;font-size:15px}
   .kit .cn-agent{height:148px;padding:17px 18px}
   .cn-agent b{font-size:17px}
