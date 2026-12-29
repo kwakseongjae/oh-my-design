@@ -8359,30 +8359,25 @@ export const REFERENCE_QUALITY = [
   },
   {
     "id": "netflix",
-    "status": "legacy_snapshot",
-    "verifiedAt": "2026-06-06",
-    "tokensExtractedAt": "2026-06-09",
-    "nextReverifyAt": null,
+    "status": "verified_v2",
+    "verifiedAt": "2026-12-29",
+    "tokensExtractedAt": "2026-12-29",
+    "nextReverifyAt": "2027-06-27",
     "renewedSourceCount": 0,
-    "tokenSource": "prose-derived",
-    "claimCount": 176,
-    "evidenceClaimCount": 0,
-    "evidenceCoverage": 0,
-    "surfaceCount": 0,
-    "sourceCount": 0,
+    "tokenSource": "live-extract",
+    "claimCount": 174,
+    "evidenceClaimCount": 174,
+    "evidenceCoverage": 1,
+    "surfaceCount": 3,
+    "sourceCount": 8,
     "conflictCount": 0,
-    "tier1SourceCount": 1,
-    "componentCount": 15,
+    "tier1SourceCount": 4,
+    "componentCount": 11,
     "interactiveComponentCount": 8,
-    "statedComponentCount": 2,
-    "reasonCodes": [
-      "token_source_unverified",
-      "verification_v2_missing"
-    ],
-    "advisoryCodes": [
-      "motion_value_unsourced"
-    ],
-    "paletteGrounding": 0.308
+    "statedComponentCount": 7,
+    "reasonCodes": [],
+    "advisoryCodes": [],
+    "paletteGrounding": null
   },
   {
     "id": "newspicks",
@@ -10605,31 +10600,25 @@ export const REFERENCE_QUALITY = [
   },
   {
     "id": "revolut",
-    "status": "legacy_snapshot",
-    "verifiedAt": "2026-05-15",
-    "tokensExtractedAt": "2026-06-09",
-    "nextReverifyAt": null,
+    "status": "verified_v2",
+    "verifiedAt": "2026-12-29",
+    "tokensExtractedAt": "2026-12-29",
+    "nextReverifyAt": "2027-06-27",
     "renewedSourceCount": 0,
-    "tokenSource": "prose-derived",
-    "claimCount": 105,
-    "evidenceClaimCount": 0,
-    "evidenceCoverage": 0,
-    "surfaceCount": 0,
-    "sourceCount": 0,
+    "tokenSource": "live-extract",
+    "claimCount": 188,
+    "evidenceClaimCount": 188,
+    "evidenceCoverage": 1,
+    "surfaceCount": 3,
+    "sourceCount": 6,
     "conflictCount": 0,
-    "tier1SourceCount": 1,
-    "componentCount": 6,
-    "interactiveComponentCount": 5,
-    "statedComponentCount": 0,
-    "reasonCodes": [
-      "token_source_unverified",
-      "verification_v2_missing"
-    ],
-    "advisoryCodes": [
-      "palette_grounding_low",
-      "component_state_prose_only"
-    ],
-    "paletteGrounding": 0.2
+    "tier1SourceCount": 4,
+    "componentCount": 11,
+    "interactiveComponentCount": 8,
+    "statedComponentCount": 8,
+    "reasonCodes": [],
+    "advisoryCodes": [],
+    "paletteGrounding": null
   },
   {
     "id": "richart",
@@ -14731,9 +14720,9 @@ export const REFERENCE_QUALITY = [
 ] as const satisfies readonly ReferenceQualityEntry[];
 
 export const REFERENCE_QUALITY_COUNTS = {
-  "verified_v2": 454,
+  "verified_v2": 456,
   "partial": 86,
-  "legacy_snapshot": 81,
+  "legacy_snapshot": 79,
   "total": 621
 } as const;
 

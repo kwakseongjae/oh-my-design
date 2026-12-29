@@ -2,13 +2,13 @@
   "schema_version": 1,
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
-  "references_with_verification_v2": 454,
-  "sources": 4146,
+  "references_with_verification_v2": 456,
+  "sources": 4160,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
-    "official-doc": 1997,
-    "product-surface": 1724
+    "official-doc": 2001,
+    "product-surface": 1734
   },
   "references": {
     "104": {
@@ -16715,6 +16715,60 @@
         }
       ]
     },
+    "netflix": {
+      "checked": "2026-12-29",
+      "claims": 0,
+      "sources": [
+        {
+          "id": "about",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "about.netflix.com"
+        },
+        {
+          "id": "culture",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "jobs.netflix.com"
+        },
+        {
+          "id": "dalton-maag",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "www.daltonmaag.com"
+        },
+        {
+          "id": "help-controls",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "help.netflix.com"
+        },
+        {
+          "id": "help-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "help.netflix.com"
+        },
+        {
+          "id": "home-controls",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.netflix.com"
+        },
+        {
+          "id": "home-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.netflix.com"
+        },
+        {
+          "id": "sign-in-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.netflix.com"
+        }
+      ]
+    },
     "newspicks": {
       "checked": "2026-09-22",
       "claims": 0,
@@ -20516,6 +20570,48 @@
           "kind": "product-surface",
           "captured": "2026-09-30",
           "host": "developers.rtzr.ai"
+        }
+      ]
+    },
+    "revolut": {
+      "checked": "2026-12-29",
+      "claims": 0,
+      "sources": [
+        {
+          "id": "about",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "www.revolut.com"
+        },
+        {
+          "id": "business-controls",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.revolut.com"
+        },
+        {
+          "id": "business-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.revolut.com"
+        },
+        {
+          "id": "home-controls",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.revolut.com"
+        },
+        {
+          "id": "home-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.revolut.com"
+        },
+        {
+          "id": "plans-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.revolut.com"
         }
       ]
     },

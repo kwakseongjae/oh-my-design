@@ -565,6 +565,61 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | alternative for NanumSquare, hangul | NanumSquareNeo. NAVER's own face of the same NanumSquare name, so the square look stays. It sets a little wider. | measured | measurements/naverpay.nanum-square.json | 2026-12-29 |
 | alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. Almost the same as the developer center on an Apple device. Use it where every device must look alike. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 
+## netflix
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Netflix Sans | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| colors.primary | #e50914 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| colors.primary-hover | #c11119 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| colors.primary-pressed | #99161d | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| colors.on-primary | #ffffff | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| colors.row-hover | #414141 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| colors.canvas | #000000 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| colors.ink | #ffffff | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| colors.surface | #232323 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| colors.row | #2d2d2d | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| colors.footer | #161616 | computed-style | https://www.netflix.com/login | 2026-12-29 |
+| colors.help-canvas | #ffffff | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| colors.help-ink | #221f1f | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| colors.help-action | #0f0f0f | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| colors.help-footer | #fafafa | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| rounded.control | 4px | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| rounded.card | 8px | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| rounded.panel | 16px | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| rounded.help-field | 2px | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| spacing.xs | 4 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| spacing.sm | 6 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| spacing.md | 12 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| spacing.lg | 16 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| spacing.xl | 24 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.primary-action | type button; backgroundColor #e50914; textColor #ffffff; rounded 4px; padding 12px 24px; height 56px; typography 24px / 500; hover #c11119; pressed bg #99161d; fg rgba(255, 255, 255, 0.7); focus outline 2px solid #ffffff; outline-offset 2px | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.sign-in | type button; backgroundColor #e50914; textColor #ffffff; rounded 4px; padding 4px 16px; height 32px; typography 14px / 500; hover #c11119; pressed bg #99161d; fg rgba(255, 255, 255, 0.7); focus outline 2px solid #ffffff; outline-offset 2px | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.quiet-action | type button; backgroundColor rgba(128, 128, 128, 0.4); textColor #ffffff; rounded 4px; padding 6px 16px; height 40px; typography 16px / 500; hover rgba(128, 128, 128, 0.3); 3% larger; pressed bg rgba(128, 128, 128, 0.3); fg rgba(255, 255, 255, 0.7); 3% larger; focus outline 2px solid #ffffff; outline-offset 2px | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.email-field | type input; backgroundColor rgba(22, 22, 22, 0.7); textColor #ffffff; border 1px solid rgba(128, 128, 128, 0.7); rounded 4px; padding 24px 16px 8px; height 56px; typography 16px / 400; hover no change seen; focus outline 2px solid #ffffff; outline-offset 2px; the label moves to the top of the field | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.title-card | type card; backgroundColor #232323; textColor #ffffff; rounded 8px; padding 0px; height 252px; hover 1.05 times larger; pressed 1.05 times larger | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.question-row | type button; backgroundColor #2d2d2d; textColor #ffffff; padding 24px; height 84px; typography 24px / 400; hover #414141; pressed #414141; focus outline 2px solid #ffffff; outline-offset 2px | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.plan-panel | type card; textColor #ffffff; rounded 16px | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| components.help-action | type button; backgroundColor #0f0f0f; textColor #ffffff; rounded 4px; padding 12px 20px; height 48px; typography 16px / 700; hover rgba(0, 0, 0, 0.7); pressed bg rgba(0, 0, 0, 0.5); fg rgba(255, 255, 255, 0.7); focus bg #000000; a 2px #000000 line just outside the edge | live-state-probe | https://help.netflix.com/en | 2026-12-29 |
+| components.help-join | type button; textColor #000000; border 1px solid rgba(182, 182, 182, 0.7); rounded 4px; padding 5px 16px 6px; height 34px; typography 14px / 700; hover bg rgba(128, 128, 128, 0.2); border #000000; pressed bg rgba(128, 128, 128, 0.1); fg rgba(0, 0, 0, 0.7); focus a 2px #000000 line just outside the edge | live-state-probe | https://help.netflix.com/en | 2026-12-29 |
+| components.help-search | type input; backgroundColor #ffffff; textColor #000000; rounded 2px; padding 9px 16px 9px 52px; height 42px; typography 16px / 400; hover no change seen; focus no change seen on the input itself | live-state-probe | https://help.netflix.com/en | 2026-12-29 |
+| components.help-card | type card; backgroundColor #ffffff; border 1px solid rgba(128, 128, 128, 0.4); rounded 8px; padding 12px 12px 0px | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| hero | 56px / 70px, 700 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| heading | 24px, 500 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| question | 24px, 400 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| lead | 20px, 500 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| body | 16px / 24px, 400 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| footer | 14px / 21px, 400 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| note | 12px, 400 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| form-title | 32px, 700 | computed-style | https://www.netflix.com/login | 2026-12-29 |
+| help-title | 40px / 50px, 800 | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| help-group | 18px / 27px, 700 | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| Netflix Sans | a custom family by Dalton Maag, 2017–2023; availability: exclusive to Netflix | official-doc | https://www.daltonmaag.com/portfolio/custom-fonts/netflix-sans.html | 2026-12-29 |
+| the brand site | opens with a sign-in and a request for an account; not entered | official-doc | https://brand.netflix.com/en/ | 2026-12-29 |
+| a path that does not exist | leads to /NotFound, so the pages read are real pages | control | https://www.netflix.com/zz-nonsense-path | 2026-12-29 |
+| alternative for Netflix Sans, latin | Rubik. The same plain, square-shouldered build, and as dark at all three weights. Its corners are slightly rounded. | measured | measurements/netflix.sans.json | 2026-12-29 |
+| alternative for Netflix Sans, latin | Inter. Almost the same width, so lines keep their length. Text is a little lighter. | measured | measurements/netflix.sans.json | 2026-12-29 |
+
 ## notion
 
 | Claim | Value | Method | Address | Read |
@@ -707,6 +762,63 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | alternative for Helvetica Neue, latin | Geist. A similar build with flat stroke ends. Its lowercase is a little taller. | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
 | alternative for Helvetica Neue, latin | Public Sans. Close in darkness and proportion, and plainer. It is a little wider. | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
 | alternative for Hiragino Kaku Gothic Pro, kana | IBM Plex Sans JP. equal in size and 2% darker; measured against Hiragino Kaku Gothic ProN, the same design with newer character forms | measured | measurements/platform.hiragino-pron.json | 2026-12-29 |
+
+## revolut
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, display | Aeonik Pro | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| face, ui | Aeonik Pro | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| face, body | Inter | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| colors.primary | #1f1f1f | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| colors.on-primary | #ffffff | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| colors.canvas | #ffffff | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| colors.ink | #1f1f1f | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| colors.muted | #717173 | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| colors.canvas-dark | #000000 | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| colors.footer-dark | #191c1f | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| colors.muted-on-dark | #c9c9cd | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| colors.surface | #f7f7f7 | computed-style | https://www.revolut.com/our-pricing-plans/ | 2026-12-29 |
+| colors.surface-dark | #1c1c1e | computed-style | https://www.revolut.com/business/ | 2026-12-29 |
+| colors.link-on-dark | #6fa0ff | computed-style | https://www.revolut.com/business/ | 2026-12-29 |
+| colors.accent | #234fa6 | css-variable | https://www.revolut.com/ | 2026-12-29 |
+| colors.danger | #a90b1a | css-variable | https://www.revolut.com/ | 2026-12-29 |
+| colors.warning | #774915 | css-variable | https://www.revolut.com/ | 2026-12-29 |
+| colors.success | #005f48 | css-variable | https://www.revolut.com/ | 2026-12-29 |
+| rounded.pill | 9999px | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| rounded.card | 20px | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| rounded.media | 25px | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| rounded.row | 12px | computed-style | https://www.revolut.com/business/ | 2026-12-29 |
+| spacing.sm | 8 | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| spacing.button-y | 10 | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| spacing.segment-x | 20 | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| spacing.button-x | 24 | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| spacing.md | 16 | computed-style | https://www.revolut.com/our-pricing-plans/ | 2026-12-29 |
+| components.primary-action | type button; rounded 9999px; padding 10px 24px; height 42px; typography 16px / 500; backgroundColor #1f1f1f; textColor #ffffff; hover opacity 0.85 under a #f7f7f7 layer at 8%; pressed opacity 0.75 under a #f7f7f7 layer at 16%; focus outline 2px solid rgba(35, 79, 166, 0.5); outline-offset 2px; inside, 2px rgba(66, 117, 219, 0.5) and a white line | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| components.header-sign-up | type button; rounded 9999px; padding 10px 24px; height 42px; typography 16px / 500; backgroundColor #ffffff; textColor #000000; hover opacity 0.85 under a #080808 layer at 8%; pressed opacity 0.75 under a #080808 layer at 16%; focus outline 2px solid rgba(35, 79, 166, 0.5); outline-offset 2px; inside, 2px rgba(111, 160, 255, 0.5) and a black line | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| components.header-log-in | type button; rounded 9999px; padding 10px 24px; height 42px; typography 16px / 500; textColor #ffffff; hover rgba(255, 255, 255, 0.06); opacity 0.85; pressed rgba(255, 255, 255, 0.06); opacity 0.75; focus outline 2px solid rgba(35, 79, 166, 0.5); outline-offset 2px; inside, 2px rgba(111, 160, 255, 0.5) and a black line | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| components.header-link | type button; textColor #ffffff; rounded 50px; padding 8px 20px; height 38px; typography 16px / 500; hover rgba(0, 0, 0, 0.15); opacity 0.85; pressed rgba(0, 0, 0, 0.15); opacity 0.75; focus bg rgba(0, 0, 0, 0.15); outline 2px solid rgba(35, 79, 166, 0.5); outline-offset 2px; inside, 2px rgba(66, 117, 219, 0.5) and a white line | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| components.choice-chip | type button; rounded 9999px; padding 10px 24px; height 42px; typography 16px / 500; border 2px solid #ffffff; textColor #ffffff; hover rgba(255, 255, 255, 0.2); opacity 0.85; pressed opacity 0.8; focus outline 2px solid rgba(35, 79, 166, 0.5); outline-offset 2px; inside, 2px rgba(111, 160, 255, 0.5) and a black line; selected bg #ffffff; fg #000000; no edge; padding 10px 26px | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
+| components.business-primary | type button; rounded 9999px; padding 10px 24px; height 42px; typography 16px / 500; backgroundColor #ffffff; textColor #000000; hover opacity 0.85 under a #080808 layer at 8%; pressed opacity 0.75 under a #080808 layer at 16%; focus outline 2px solid rgba(111, 160, 255, 0.5); outline-offset 2px; inside, 2px rgba(111, 160, 255, 0.5) and a black line | live-state-probe | https://www.revolut.com/business/ | 2026-12-29 |
+| components.business-secondary | type button; rounded 9999px; padding 10px 24px; height 46px; typography 16px / 500; border 2px solid #ffffff; textColor #ffffff; hover opacity 0.85 under a #ffffff layer at 5%; pressed opacity 0.75 under a #ffffff layer at 10%; focus outline 2px solid rgba(111, 160, 255, 0.5); outline-offset 2px; inside, 2px rgba(111, 160, 255, 0.5) and a black line | live-state-probe | https://www.revolut.com/business/ | 2026-12-29 |
+| components.question-row | type button; textColor #ffffff; rounded 12px; padding 24px 0px; height 80px; typography 24px / 500; hover no change seen; pressed no change seen; focus outline 2px solid rgba(111, 160, 255, 0.5); outline-offset 2px | live-state-probe | https://www.revolut.com/business/ | 2026-12-29 |
+| components.figure-card | type card; backgroundColor #1c1c1e; rounded 20px; padding 24px | computed-style | https://www.revolut.com/business/ | 2026-12-29 |
+| components.plan-column | type card; backgroundColor #f7f7f7; textColor #1f1f1f; rounded 20px; padding 0px 16px | computed-style | https://www.revolut.com/our-pricing-plans/ | 2026-12-29 |
+| components.plan-card | type card; backgroundColor #000000; textColor #ffffff; rounded 20px; padding 24px 24px 0px | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| hero | 87.5733px / 87.5733px, 500, tracking -2.08px | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| section | 51.7867px / 51.7867px, 500, tracking -0.6px | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| title | 24px / 28px, 500, tracking -0.24px | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| lead | 18px / 24px, 500 | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| label | 16px / 22px, 500 | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| page-title | 58.0978px / 58.0978px, 500, tracking -1.2px | computed-style | https://www.revolut.com/our-pricing-plans/ | 2026-12-29 |
+| quote | 32px / 38px, 500, tracking -0.32px | computed-style | https://www.revolut.com/business/ | 2026-12-29 |
+| body | 16px / 24px, 400, tracking -0.16px | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| small | 14px / 22px, 400, tracking -0.07px | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| note | 12px / 18px, 400, tracking 0.18px | computed-style | https://www.revolut.com/ | 2026-12-29 |
+| Aeonik | a neo-grotesque with a geometric skeleton, by Mark Bloom and Joe Leadbeater, sold by CoType Foundry | official-doc | https://cotypefoundry.com/our-fonts/aeonik/ | 2026-12-29 |
+| a path that does not exist | answers 404, so the pages read are real pages | control | https://www.revolut.com/zz-nonsense-path | 2026-12-29 |
+| alternative for Aeonik Pro, latin | Funnel Sans. The same round bowls, flat ends and two-storey a. It sets 1% narrower and a little lighter. | measured | measurements/revolut.aeonik-pro.json | 2026-12-29 |
+| alternative for Aeonik Pro, latin | Host Grotesk. Closer in its heavy, wide look at headline sizes. It sets 2% wider, with slightly smaller letters. | measured | measurements/revolut.aeonik-pro.json | 2026-12-29 |
 
 ## samsung
 

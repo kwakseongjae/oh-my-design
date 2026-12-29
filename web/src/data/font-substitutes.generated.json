@@ -2533,6 +2533,90 @@
         }
       }
     ],
+    "netflix": [
+      {
+        "brandFamily": "Netflix Sans",
+        "script": "latin",
+        "family": "Rubik",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Rubik",
+        "reason": {
+          "ko": "어깨가 반듯한 담백한 뼈대가 닮았고, 세 굵기 모두 진하기가 비슷합니다. 모서리가 살짝 둥급니다.",
+          "en": "The same plain, square-shouldered build, and as dark at all three weights. Its corners are slightly rounded."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7429,
+          "avgAdvance": 0.4782,
+          "weightRange": "300–900, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0073,
+            "avgAdvance": 0.0076,
+            "score": 0.0163,
+            "texture": 0.0205,
+            "inkDensity": 0.2095,
+            "brandInkDensity": 0.2063,
+            "brandXHeightRatio": 0.7356,
+            "brandAvgAdvance": 0.4706,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 500, 700",
+            "drawnAt": "400, 500, 700",
+            "sizePx": 24,
+            "rule": "within 0.015 of the best score (0.0077), chosen among the ties for its build: the same plain, square-shouldered build and as dark at all three weights; its corners are a little rounded; by texture it would be Spoqa Han Sans Neo",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.netflix.com/kr-en/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/netflix.sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Netflix Sans",
+        "script": "latin",
+        "family": "Inter",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Inter",
+        "reason": {
+          "ko": "너비가 거의 같아 줄 길이가 그대로 남습니다. 본문은 조금 옅습니다.",
+          "en": "Almost the same width, so lines keep their length. Text is a little lighter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7272,
+          "avgAdvance": 0.4698,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": -0.0084,
+            "avgAdvance": -0.0008,
+            "score": 0.0103,
+            "texture": 0.0687,
+            "inkDensity": 0.2006,
+            "brandInkDensity": 0.2063,
+            "brandXHeightRatio": 0.7356,
+            "brandAvgAdvance": 0.4706,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 500, 700",
+            "drawnAt": "400, 500, 700",
+            "sizePx": 24,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.netflix.com/kr-en/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/netflix.sans.json"
+          }
+        }
+      }
+    ],
     "notion": [
       {
         "brandFamily": "Die Grotesk",
@@ -3190,6 +3274,90 @@
             "page": "https://www.pinkoi.com/",
             "measured": "2026-12-29",
             "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.helvetica-neue.json"
+          }
+        }
+      }
+    ],
+    "revolut": [
+      {
+        "brandFamily": "Aeonik Pro",
+        "script": "latin",
+        "family": "Funnel Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Funnel+Sans",
+        "reason": {
+          "ko": "둥근 속공간과 반듯하게 잘린 획 끝, 두 층짜리 a가 닮았습니다. 너비는 1% 좁고 조금 옅습니다.",
+          "en": "The same round bowls, flat ends and two-storey a. It sets 1% narrower and a little lighter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7407,
+          "avgAdvance": 0.4671,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": 0.0093,
+            "avgAdvance": -0.0054,
+            "score": 0.0107,
+            "texture": 0.0276,
+            "inkDensity": 0.2372,
+            "brandInkDensity": 0.2439,
+            "brandXHeightRatio": 0.7314,
+            "brandAvgAdvance": 0.4725,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "500",
+            "drawnAt": "500",
+            "sizePx": 18,
+            "rule": "within 0.015 of the best score (0.0061), chosen among the ties for its build: the same round bowls and plain flat ends, with a two-storey a; by texture it would be Pretendard Variable",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.revolut.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/revolut.aeonik-pro.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Aeonik Pro",
+        "script": "latin",
+        "family": "Host Grotesk",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Host+Grotesk",
+        "reason": {
+          "ko": "큰 제목에서 묵직한 인상이 더 가깝습니다. 너비가 2% 넓고 소문자가 조금 작습니다.",
+          "en": "Closer in its heavy, wide look at headline sizes. It sets 2% wider, with slightly smaller letters."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7086,
+          "avgAdvance": 0.481,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0228,
+            "avgAdvance": 0.0085,
+            "score": 0.0211,
+            "texture": 0.0244,
+            "inkDensity": 0.238,
+            "brandInkDensity": 0.2439,
+            "brandXHeightRatio": 0.7314,
+            "brandAvgAdvance": 0.4725,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "500",
+            "drawnAt": "500",
+            "sizePx": 18,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.revolut.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/revolut.aeonik-pro.json"
           }
         }
       }

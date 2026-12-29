@@ -86,7 +86,8 @@ describe("the main button", () => {
     ["cybozu", ""], // the primary CTA measured is kintone's; the company's own is teal
     ["wrtn", ""], // the primary action of the recording panel
     ["zepeto", ""], // Studio's primary button; the web lobby's main action is another colour
-    ["netflix", "button-primary #FFFFFF in the product + button-cta #E50914 on the marketing site"],
+    ["netflix", "primary-action #e50914"],
+    ["notion", "marketing-primary-action #000000 on the marketing site + docs-primary-action #0075de in the documentation"],
     ["adyen", ""], // a header CTA in green; nothing in the file says primary or main but a variable's name
     ["drdiary", ""], // "the only filled action captured" is not a claim about the company
     ["dealicious", "recruit-pill #222222"], // "Primary action: #222222", and one button has it
