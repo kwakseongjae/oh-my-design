@@ -24,62 +24,73 @@ typography:
   display-large:
     fontSize: 60px
     fontWeight: 700
-    lineHeight: 1.5
+    lineHeight: '1.5'
     letterSpacing: 1px
-    use: Marketing/banner display (no body use)
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
   display-small:
     fontSize: 36px
     fontWeight: 700
-    lineHeight: 1.5
+    lineHeight: '1.5'
     letterSpacing: 1px
-    use: Small display banner
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
   heading-xlarge:
     fontSize: 40px
     fontWeight: 700
-    lineHeight: 1.5
+    lineHeight: '1.5'
     letterSpacing: 1px
-    use: H1 page/section top title (28px mobile)
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
   heading-large:
     fontSize: 32px
     fontWeight: 700
-    lineHeight: 1.5
+    lineHeight: '1.5'
     letterSpacing: 1px
-    use: H1 narrow / H2
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
   heading-medium:
     fontSize: 24px
     fontWeight: 700
-    lineHeight: 1.5
-    use: H2 / H3
+    lineHeight: '1.5'
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
   heading-small:
     fontSize: 19px
     fontWeight: 700
-    lineHeight: 1.5
-    use: H3 / H4
+    lineHeight: '1.5'
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
   heading-xsmall:
     fontSize: 17px
     fontWeight: 700
-    lineHeight: 1.5
-    use: H4 / H5
+    lineHeight: '1.5'
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
   body-large:
     fontSize: 19px
     fontWeight: 400
-    lineHeight: 1.5
-    use: Emphasized body / key copy
+    lineHeight: '1.5'
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
   body-medium:
     fontSize: 17px
     fontWeight: 400
-    lineHeight: 1.5
-    use: Standard body (default)
+    lineHeight: '1.5'
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
   body-small:
     fontSize: 15px
     fontWeight: 400
-    lineHeight: 1.5
-    use: Caption / small label
+    lineHeight: '1.5'
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
   body-xsmall:
     fontSize: 13px
     fontWeight: 400
-    lineHeight: 1.5
-    use: Annotation / meta / footer
+    lineHeight: '1.5'
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
+  display-medium:
+    fontSize: 44px
+    fontWeight: 700
+    lineHeight: '1.5'
+    letterSpacing: 1px
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
+  heading-xxsmall:
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: '1.5'
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
 rounded:
   sm: 4px
   md: 6px
@@ -227,6 +238,35 @@ components:
 fonts:
   roles:
     sans: Pretendard GOV
+  faces:
+    Pretendard GOV:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: the standard style of KRDS and krds.go.kr
+      platforms:
+        - web
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      note: A cut of Pretendard made for government sites. KRDS sets it at 17px because it looks small beside other faces at 16px.
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Among the nearest on Google Fonts in width and darkness. The letters are a little smaller.
+      alternatives:
+        hangul:
+          - family: Noto Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Noto Sans is one of the faces KRDS itself recommends. It is larger and wider, so 16px is enough.
 ---
 
 # Design System Inspiration of KRDS (대한민국 정부 디자인 시스템)
@@ -409,7 +449,7 @@ KRDS 컬러 팔레트는 명도 단계 간 차이를 **WCAG 대비율과 직접 
 | Evidence class | Resolution |
 |---|---|
 | Official product-use | KRDS 공식 typography foundation이 `Pretendard GOV`를 기본 서체로 지정합니다. |
-| Live surface-use | `krds.go.kr`의 수집된 10개 surface에서 loaded/high-confidence 사용을 확인했습니다. |
+| Live surface-use | `krds.go.kr`의 첫 화면과 타이포그래피 페이지가 한글, 영문, 숫자를 모두 이 서체로 그립니다(2026-12-29에 다시 확인). |
 | Official distributed asset | KRDS가 공식 웹폰트와 구현 자산을 공개합니다. |
 | Declared-only | 기관 확장용 고딕 계열 예시는 현재 KRDS 기본 제품 사용으로 승격하지 않습니다. |
 | Unresolved | 개별 도입 기관의 자체 서체는 해당 기관 surface를 별도로 검증하기 전에는 미확정입니다. |
@@ -468,8 +508,16 @@ KRDS는 **Display / Heading / Body** 3계층 + Navigation / Label 시멘틱 토�
 - **17px가 본문 기본**: 일반적인 14~16px보다 살짝 큰 17px를 기본 본문으로 채택해 노안·저시력 사용자 가독성을 우선 (Pretendard GOV가 다른 서체 대비 작아 보이기 때문에 의도적으로 +1px).
 - **줄간격 1.5 (150%)**: WCAG 1.4.12 Text Spacing AA를 준수해 모든 텍스트 line-height는 150% 이상.
 - **사용자 직접 확대**: `--krds-zoom-{small, medium, large, xlarge, xxlarge} = 0.9 / 1 / 1.1 / 1.3 / 1.5`. 헤더의 "글자·화면 설정"에서 최대 150%까지 확대 가능. 브라우저 줌과 별개의 1차 컨트롤.
-- **letter-spacing 0 (Display만 1px)**: 자간을 인위적으로 좁히지 않음 (`--krds-letter-spacing-none: 0rem`). 한글 가독성 우선.
+- **letter-spacing 0 (Display, Heading xlarge와 large만 1px)**: 자간을 인위적으로 좁히지 않음 (`--krds-letter-spacing-none: 0rem`). 한글 가독성 우선.
 - **rem 단위 기본**: 모든 토큰이 `rem` 단위. `font-size-base: 62.5%`로 1rem = 10px로 설정해 px↔rem 환산이 자명.
+
+위 표는 2026-12-29에 [KRDS 타이포그래피 페이지](https://www.krds.go.kr/html/site/style/style_03.html)에서 다시 읽었고, 값은 7월과 같습니다.
+
+### Brand face, substitute, safe default
+
+- **Brand face:** Pretendard GOV. Pretendard를 바탕으로 공공기관의 접근성과 가독성에 맞춰 만든 서체이고, SIL Open Font License 1.1로 공개되어 그대로 설치해 쓸 수 있습니다.
+- **Substitute, not the brand face:** 구글 폰트만 쓰는 도구에서는 Asta Sans가 가장 가깝습니다(너비 -2.1%, 진하기 같음). KRDS가 확장형 스타일에 직접 추천하는 노토 산스(Noto Sans KR)는 4% 넓고 커서 17px 대신 16px로 써도 됩니다.
+- **Safe default (not the brand face):** none listed; Pretendard GOV를 그대로 설치하세요.
 
 ## Layout
 

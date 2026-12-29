@@ -23,7 +23,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-10-16",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -42,6 +42,12 @@
         "kind": "product",
         "url": "https://www.hyundai.com/kr/ko/e/vehicles/the-new-ioniq-6/intro",
         "inspected": "2026-07-13"
+      },
+      {
+        "id": "hyundai-home-2026-12",
+        "kind": "product",
+        "url": "https://www.hyundai.com/kr/ko/e",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -86,6 +92,12 @@
         "kind": "product-surface",
         "url": "https://www.hyundai.com/kr/ko/e/vehicles",
         "captured": "2026-10-16"
+      },
+      {
+        "id": "hyundai-home-type",
+        "kind": "product-surface",
+        "url": "https://www.hyundai.com/kr/ko/e",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -186,36 +198,6 @@
         "method": "computed-style",
         "captured": "2026-07-13"
       },
-      "typography.action.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.action.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.action.letterSpacing": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.action.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.action.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
       "typography.body.lineHeight": {
         "surface_id": "home",
         "source_id": "home-live",
@@ -235,48 +217,6 @@
         "captured": "2026-07-13"
       },
       "typography.body.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.display-h2.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.display-h2.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.display-h2.letterSpacing": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.display-h2.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.display-h2.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "fonts.roles.body": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "fonts.roles.display": {
         "surface_id": "home",
         "source_id": "home-live",
         "method": "computed-style",
@@ -967,6 +907,348 @@
         "method": "live-state-probe",
         "selector": "a.btn.nuxt-link-active \"홈으로\" (180 x 50) via probe-component-states.mjs --match #002c5f matched on radius, padding, font-size, height, fg; locale ko-KR: focus border #007fa8, outline #000000 solid 2px on :focus-visible",
         "captured": "2026-10-16"
+      },
+      "fonts.roles.display": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.body": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-hero.fontSize": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-hero.fontWeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-hero.lineHeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-hero.letterSpacing": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-hero.fontFamily": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-hero.use": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display-h2.fontSize": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display-h2.fontWeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display-h2.lineHeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display-h2.letterSpacing": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display-h2.fontFamily": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-name.fontSize": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-name.fontWeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-name.lineHeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-name.fontFamily": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.model-name.use": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.promo-title.fontSize": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.promo-title.fontWeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.promo-title.lineHeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.promo-title.letterSpacing": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.promo-title.fontFamily": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.promo-title.use": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.spec-label.fontSize": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.spec-label.fontWeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.spec-label.lineHeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.spec-label.fontFamily": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.spec-label.use": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.spec-value.fontSize": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.spec-value.fontWeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.spec-value.lineHeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.spec-value.fontFamily": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.spec-value.use": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontSize": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontWeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.lineHeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.letterSpacing": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontFamily": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.quick-action.fontSize": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.quick-action.fontWeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.quick-action.lineHeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.quick-action.letterSpacing": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.quick-action.fontFamily": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.quick-action.use": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav.fontSize": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav.fontWeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav.lineHeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav.fontFamily": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav.use": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.long-text.fontSize": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.long-text.fontWeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.long-text.lineHeight": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.long-text.letterSpacing": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.long-text.fontFamily": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.long-text.use": {
+        "surface_id": "hyundai-home-2026-12",
+        "source_id": "hyundai-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-07-13"
       }
     }
   },
@@ -974,22 +1256,16 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 59,
+      "warnings": 65,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 3,
+      "unknown-typography-property": 9,
       "extension-component-property": 44,
       "contrast-ratio": 6,
       "orphaned-tokens": 6
     },
     "findings": [
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.display-h2.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
       {
         "severity": "warning",
         "rule": null,
@@ -999,7 +1275,49 @@
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.action.use",
+        "path": "typography.model-hero.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.model-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.promo-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.spec-label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.spec-value.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.quick-action.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.nav.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.long-text.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1339,6 +1657,340 @@
         "message": "'footer' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "HyundaiSansHeadKR": {
+        "latin": {
+          "family": "Geist",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Geist",
+          "metrics": {
+            "xHeightRatio": 0.7521,
+            "avgAdvance": 0.4944,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": -0.0053,
+              "avgAdvance": 0.0112,
+              "score": 0.0143,
+              "texture": 0.0136,
+              "inkDensity": 0.2647,
+              "brandInkDensity": 0.2684,
+              "brandXHeightRatio": 0.7574,
+              "brandAvgAdvance": 0.4832,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "500",
+              "drawnAt": "600",
+              "sizePx": 30,
+              "rule": "best Google Fonts candidate; stack rule: Pretendard Variable also draws hangul and would override the Asta Sans substitute, so Latin candidates that cover hangul are excluded",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.hyundai.com/kr/ko/e",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-head.json"
+            }
+          },
+          "reason": {
+            "ko": "600 굵기로 쓰면 진하기가 같고 반듯한 인상도 닮았습니다. 글자가 조금 넓습니다.",
+            "en": "At 600 it is as dark and as even. It sets a little wider."
+          }
+        },
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.844,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": -0.0074,
+              "avgAdvance": 0.0035,
+              "score": 0.0058,
+              "texture": 0.104,
+              "inkDensity": 0.2791,
+              "brandInkDensity": 0.3507,
+              "brandXHeightRatio": 0.8514,
+              "brandAvgAdvance": 0.7218,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "500",
+              "drawnAt": "600",
+              "sizePx": 30,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.hyundai.com/kr/ko/e",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-head.json"
+            }
+          },
+          "reason": {
+            "ko": "600 굵기에서 글자 크기와 너비가 가장 가깝습니다. 원래 서체보다 옅습니다.",
+            "en": "At 600 it is nearest in size and width. It is lighter than the brand face."
+          }
+        }
+      },
+      "HyundaiSansTextKR": {
+        "latin": {
+          "family": "Red Hat Display",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Red+Hat+Display",
+          "metrics": {
+            "xHeightRatio": 0.7277,
+            "avgAdvance": 0.4673,
+            "weightRange": "300–900, variable wght axis",
+            "classification": "geometric",
+            "delta": {
+              "xHeightRatio": -0.0149,
+              "avgAdvance": 0.0025,
+              "score": 0.0104,
+              "texture": 0.0234,
+              "inkDensity": 0.229,
+              "brandInkDensity": 0.2345,
+              "brandXHeightRatio": 0.7426,
+              "brandAvgAdvance": 0.4648,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "500",
+              "drawnAt": "600",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.hyundai.com/kr/ko/e",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-text.json"
+            }
+          },
+          "reason": {
+            "ko": "600 굵기로 쓰면 진하기가 거의 같습니다. 소문자가 조금 작습니다.",
+            "en": "At 600 it is almost as dark. The small letters are a little smaller."
+          }
+        },
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8617,
+            "avgAdvance": 0.73,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0018,
+              "avgAdvance": 0.0067,
+              "score": 0.0055,
+              "texture": 0.021,
+              "inkDensity": 0.3139,
+              "brandInkDensity": 0.308,
+              "brandXHeightRatio": 0.8635,
+              "brandAvgAdvance": 0.7233,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "500",
+              "drawnAt": "600",
+              "sizePx": 16,
+              "rule": "non-Google candidate scores 0.0055 ≤ 0.8 × best Google 0.0101 (Asta Sans)",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.hyundai.com/kr/ko/e",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-text.json"
+            }
+          },
+          "reason": {
+            "ko": "600 굵기로 쓰면 크기와 너비, 진하기가 모두 거의 같습니다.",
+            "en": "At 600 its size, width and darkness are all almost the same."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "HyundaiSansHeadKR": {
+        "latin": [
+          {
+            "family": "Radio Canada",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Radio+Canada:wght@300..700&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Radio+Canada",
+            "metrics": {
+              "xHeightRatio": 0.7562,
+              "avgAdvance": 0.4901,
+              "weightRange": "300–700, variable wght axis",
+              "classification": "humanist",
+              "delta": {
+                "xHeightRatio": -0.0012,
+                "avgAdvance": 0.0069,
+                "score": 0.0077,
+                "texture": 0.0225,
+                "inkDensity": 0.2623,
+                "brandInkDensity": 0.2684,
+                "brandXHeightRatio": 0.7574,
+                "brandAvgAdvance": 0.4832,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "500",
+                "drawnAt": "600",
+                "sizePx": 30,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.hyundai.com/kr/ko/e",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-head.json"
+              }
+            },
+            "reason": {
+              "ko": "600 굵기에서 크기와 너비가 더 가깝습니다. 획 끝이 비스듬해 조금 더 부드럽습니다.",
+              "en": "At 600 it is nearer in size and width. Its slanted stroke ends make it a little softer."
+            }
+          }
+        ],
+        "hangul": [
+          {
+            "family": "Pretendard Variable",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+            "licence": "OFL-1.1",
+            "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+            "metrics": {
+              "xHeightRatio": 0.8617,
+              "avgAdvance": 0.73,
+              "weightRange": "45–920, variable wght axis",
+              "classification": "not stated by a first-party source",
+              "delta": {
+                "xHeightRatio": 0.0103,
+                "avgAdvance": 0.0082,
+                "score": 0.0104,
+                "texture": 0.0741,
+                "inkDensity": 0.3069,
+                "brandInkDensity": 0.3507,
+                "brandXHeightRatio": 0.8514,
+                "brandAvgAdvance": 0.7218,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "500",
+                "drawnAt": "600",
+                "sizePx": 30,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.hyundai.com/kr/ko/e",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-head.json"
+              }
+            },
+            "reason": {
+              "ko": "600 굵기로 쓰면 제목의 진하기가 더 가깝습니다. 700까지 올려도 됩니다.",
+              "en": "At 600 it comes nearer to the darkness of the titles. 700 works too."
+            }
+          }
+        ]
+      },
+      "HyundaiSansTextKR": {
+        "latin": [
+          {
+            "family": "Heebo",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Heebo",
+            "metrics": {
+              "xHeightRatio": 0.7431,
+              "avgAdvance": 0.4644,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "grotesk",
+              "delta": {
+                "xHeightRatio": 0.0005,
+                "avgAdvance": -0.0004,
+                "score": 0.0007,
+                "texture": 0.1619,
+                "inkDensity": 0.2725,
+                "brandInkDensity": 0.2345,
+                "brandXHeightRatio": 0.7426,
+                "brandAvgAdvance": 0.4648,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "500",
+                "drawnAt": "600",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.hyundai.com/kr/ko/e",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-text.json"
+              }
+            },
+            "reason": {
+              "ko": "크기와 너비는 거의 똑같습니다. 600 굵기에서는 조금 더 진하니 500이 낫습니다.",
+              "en": "Its size and width are almost identical. At 600 it is darker, so 500 suits better."
+            }
+          }
+        ],
+        "hangul": [
+          {
+            "family": "Asta Sans",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Asta+Sans",
+            "metrics": {
+              "xHeightRatio": 0.844,
+              "avgAdvance": 0.7253,
+              "weightRange": "300–800, variable wght axis",
+              "classification": "grotesk",
+              "delta": {
+                "xHeightRatio": -0.0195,
+                "avgAdvance": 0.002,
+                "score": 0.0101,
+                "texture": 0.0373,
+                "inkDensity": 0.286,
+                "brandInkDensity": 0.308,
+                "brandXHeightRatio": 0.8635,
+                "brandAvgAdvance": 0.7233,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "500",
+                "drawnAt": "600",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.hyundai.com/kr/ko/e",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-text.json"
+              }
+            },
+            "reason": {
+              "ko": "구글 폰트에 있습니다. 600 굵기에서도 조금 옅고 글자가 살짝 작습니다.",
+              "en": "It is on Google Fonts. Even at 600 it is a little lighter and slightly smaller."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

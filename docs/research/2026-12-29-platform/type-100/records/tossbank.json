@@ -1,0 +1,204 @@
+{
+ "id": "tossbank",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "tossbank-home-2026-12",
+   "kind": "product",
+   "url": "https://www.tossbank.com/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "tossbank-docs-2026-12",
+   "kind": "documentation",
+   "url": "https://www.tossbank.com/customer/product-disclosure",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "tossbank-home-type",
+   "kind": "product-surface",
+   "url": "https://www.tossbank.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "tossbank-docs-type",
+   "kind": "product-surface",
+   "url": "https://www.tossbank.com/customer/product-disclosure",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "Toss Product Sans",
+   "tossbank-home-2026-12",
+   "tossbank-home-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Toss Product Sans": {
+   "surface": "every text of tossbank.com",
+   "source": "https://toss.im/tossfeed/article/beginning-of-tps",
+   "note": "Drawn for Toss by Sandoll, from the second version with Leedotype. Not offered to anyone, partners included; mini apps get it only through TDS components.",
+   "platforms": [
+    "web"
+   ],
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
+   "distribution": "none-asserted"
+  }
+ },
+ "substitutes": {
+  "Toss Product Sans": "toss.product-sans"
+ },
+ "steps": [
+  {
+   "surface": "tossbank-home-2026-12",
+   "source": "tossbank-home-type",
+   "method": "computed-style",
+   "family": [
+    "Toss Product Sans, sans-serif",
+    "tossbank-home-2026-12",
+    "tossbank-home-type",
+    "computed-style"
+   ],
+   "roles": {
+    "marketing-title": {
+     "fontSize": "48px",
+     "fontWeight": 700,
+     "lineHeight": "62.4px"
+    },
+    "lead": {
+     "fontSize": "20px",
+     "fontWeight": 500,
+     "lineHeight": "32px",
+     "use": "the line under the headline"
+    },
+    "article-title": {
+     "fontSize": "17px",
+     "fontWeight": 700,
+     "lineHeight": "27.2px",
+     "use": "title of an article card"
+    },
+    "menu-item": {
+     "fontSize": "16px",
+     "fontWeight": 700,
+     "lineHeight": "24px",
+     "use": "products in the menu"
+    },
+    "navigation": {
+     "fontSize": "15px",
+     "fontWeight": 500,
+     "lineHeight": "22.5px"
+    },
+    "article-tag": {
+     "fontSize": "12px",
+     "fontWeight": 500,
+     "lineHeight": "19.2px",
+     "use": "topic and date of an article card"
+    },
+    "legal": {
+     "fontSize": "11px",
+     "fontWeight": 400,
+     "lineHeight": "17.6px",
+     "use": "footer"
+    }
+   }
+  },
+  {
+   "surface": "tossbank-docs-2026-12",
+   "source": "tossbank-docs-type",
+   "method": "computed-style",
+   "family": [
+    "Toss Product Sans, sans-serif",
+    "tossbank-docs-2026-12",
+    "tossbank-docs-type",
+    "computed-style"
+   ],
+   "roles": {
+    "docs-title": {
+     "fontSize": "36px",
+     "fontWeight": 700,
+     "lineHeight": "46.8px",
+     "use": "page title of the product disclosures"
+    },
+    "docs-heading": {
+     "fontSize": "19px",
+     "fontWeight": 700,
+     "lineHeight": "28.5px",
+     "use": "heads in the disclosures"
+    },
+    "docs-text": {
+     "fontSize": "15px",
+     "fontWeight": 400,
+     "lineHeight": "24px",
+     "use": "text of the disclosures"
+    }
+   }
+  }
+ ],
+ "facts": [],
+ "alternatives": [
+  {
+   "for": "Toss Product Sans",
+   "script": "latin",
+   "family": "IBM Plex Sans",
+   "target": "toss.product-sans",
+   "reason": {
+    "ko": "너비와 높이가 거의 같습니다. 획이 더 반듯해서 토스 서체의 부드러움은 조금 줄어듭니다.",
+    "en": "Almost the same width and height. It is squarer and more technical, so some of the softness is lost."
+   }
+  },
+  {
+   "for": "Toss Product Sans",
+   "script": "latin",
+   "family": "Manrope",
+   "target": "toss.product-sans",
+   "reason": {
+    "ko": "굵기가 가장 비슷하고 글자가 더 둥급니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+    "en": "The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face."
+   }
+  },
+  {
+   "for": "Toss Product Sans",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "toss.product-sans",
+   "reason": {
+    "ko": "너비와 높이, 굵기가 모두 비슷해서 토스 화면의 밀도가 거의 그대로 남습니다. 크게 그린 숫자와 기호의 특징은 사라집니다.",
+    "en": "Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost."
+   }
+  },
+  {
+   "for": "Toss Product Sans",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "toss.product-sans",
+   "reason": {
+    "ko": "글자 너비가 가장 가깝고 구글 폰트에서 바로 쓸 수 있습니다. 조금 더 옅게 보입니다.",
+    "en": "The nearest in width, and it is on Google Fonts. It looks a little lighter."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Toss Product Sans, sans-serif",
+   "roles": [
+    "docs-body",
+    "docs-utility"
+   ],
+   "surface": "protected-products",
+   "source": "protected-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  }
+ ]
+}

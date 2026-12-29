@@ -196,7 +196,7 @@ export function applyType(id) {
     if (subs) role.fontFamily = [first, ...new Set(Object.entries(subs).sort(latinFirst).map(([, s]) => s.family)), role.fontFamily.split(",").at(-1).trim()].join(", ");
   }
   for (const c of Object.values(v.claims)) if (!known.surface.has(c.surface_id) || !known.source.has(c.source_id)) throw new Error(id + ": a claim names an unknown surface or source: " + JSON.stringify(c));
-  v.checked = record.read;
+  v.checked = record.checked ?? record.read; // a site that refused the reading keeps the day it was last read
 
   const next = {};
   for (const key of ["name", "description", "colors", "typography", "rounded", "spacing", "components", "omitted", "fonts", "typesetting"]) {
@@ -228,7 +228,7 @@ function ledger() {
     const was = (key) => (r.was?.[key] ? " (was " + r.was[key][0] + ", read " + r.was[key][1] + ")" : "");
     for (const g of r.values ?? []) for (const [key, value] of Object.entries(g.values)) lines.push("| " + g.group + "." + key + " | " + (typeof value !== "object" ? value : Object.entries(value).filter(([k]) => k !== "use" && k !== "states").map(([k, v]) => k + " " + v).join("; ")) + was(g.group + "." + key) + " | " + g.method + " | " + url(g.source) + " | " + r.read + " |");
     for (const what of (r.drop ?? []).filter((d) => d.includes(".") || r.was?.[d])) lines.push("| " + what + " | removed" + was(what) + " | | | " + r.read + " |");
-    for (const s of r.steps ?? []) for (const [role, step] of Object.entries(s.roles)) lines.push("| " + role + " | " + [step.fontSize, step.lineHeight].filter(Boolean).join(" / ") + (step.fontWeight ? ", " + step.fontWeight : "") + (step.letterSpacing ? ", tracking " + step.letterSpacing : "") + " | " + s.method + " | " + url(s.source) + " | " + r.read + " |");
+    for (const s of r.steps ?? []) for (const [role, step] of Object.entries(s.roles)) lines.push("| " + role + " | " + [step.fontSize, step.lineHeight].filter(Boolean).join(" / ") + (step.fontWeight ? ", " + step.fontWeight : "") + (step.letterSpacing ? ", tracking " + step.letterSpacing : "") + was(role) + " | " + s.method + " | " + url(s.source) + " | " + r.read + " |");
     for (const f of r.facts ?? []) lines.push("| " + f.claim + " | " + f.value + " | " + (f.method ?? "official-doc") + " | " + f.url + " | " + (f.read ?? r.read) + " |");
     for (const a of r.alternatives ?? []) lines.push("| alternative for " + a.for + ", " + a.script + " | " + a.family + (a.atSize ? " at " + a.atSize + " of the size" : "") + ". " + a.reason.en + " | measured | measurements/" + a.target + ".json | " + r.read + " |");
     lines.push("");

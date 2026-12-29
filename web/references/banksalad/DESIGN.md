@@ -14,24 +14,54 @@ typography:
     fontWeight: 700
     lineHeight: 1.4
     letterSpacing: 0px
+    fontFamily: Pretendard, Asta Sans, sans-serif
     use: Product and safety section headings
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
+    fontFamily: Pretendard, Asta Sans, sans-serif
     use: Shared product body and list content
   label:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.625
     letterSpacing: '-0.08px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
     use: Prominent product labels and actions
   caption:
     fontSize: 14px
     fontWeight: 500
     lineHeight: 1.43
     letterSpacing: '-0.07px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
     use: Product metadata and helper text
+  hero:
+    fontSize: 52px
+    fontWeight: 700
+    lineHeight: 60px
+    letterSpacing: 0.5px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: first headline of banksalad.com
+  statement:
+    fontSize: 28px
+    fontWeight: 500
+    lineHeight: 38px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: one-line statement between parts of the page
+  compact-action:
+    fontSize: 18px
+    fontWeight: 500
+    lineHeight: 21px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: filled button on the home page
+  footnote:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 18px
+    letterSpacing: '-0.06px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: footer and company details
 rounded:
   chip: 6px
   action: 16px
@@ -166,10 +196,27 @@ fonts:
         - latin
       evidence:
         - live-surface-use
+      surface: every text of banksalad.com
+      platforms:
+        - web
       source: https://github.com/orioncactus/pretendard
       licence: OFL-1.1
       distribution: public
       note: Banksalad serves its own subsets of the static Pretendard weights.
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Nearer in width and darkness. The letters are a touch smaller.
+      alternatives:
+        hangul:
+          - family: IBM Plex Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: For tools that take Google Fonts only. Its clear figures suit screens that compare rates and amounts. It sets a little wider.
 ---
 
 # Design System Inspiration of Banksalad
@@ -254,44 +301,44 @@ No current public chart, authenticated dashboard, input validation, warning, err
 
 ## Typography
 
-### Font evidence boundary
+### Faces by surface and script
 
-| Evidence class | Resolution |
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| banksalad.com | Pretendard | Pretendard | drawn 2026-12-29; also read on five pages on 2026-07-12 |
+| The Banksalad app | not established | not established | BPL, the company's design language, names no face in the pages read |
+
+The page asks for `Pretendard, -apple-system, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif` and serves its own cut of the static weights from Regular to ExtraBold. BM JUA, which an older version of this file named, is on none of the pages.
+
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `hero` | Pretendard | 52px | 60px | 700 | 0.5px | first headline of banksalad.com | 2026-12-29 |
+| `statement` | Pretendard | 28px | 38px | 500 | normal | one-line statement between parts of the page | 2026-12-29 |
+| `heading` | Pretendard | 20px | 28px | 700 | 0px | Product and safety section headings | 2026-07-12 |
+| `compact-action` | Pretendard | 18px | 21px | 500 | normal | filled button on the home page | 2026-12-29 |
+| `body` | Pretendard | 16px | 24px | 400 | normal | Shared product body and list content | 2026-07-12 |
+| `label` | Pretendard | 16px | 26px | 700 | -0.08px | Prominent product labels and actions | 2026-07-12 |
+| `caption` | Pretendard | 14px | 20.02px | 500 | -0.07px | Product metadata and helper text | 2026-07-12 |
+| `footnote` | Pretendard | 12px | 18px | 500 | -0.06px | footer and company details | 2026-12-29 |
+
+- 400 is for reading, 500 for supporting lines and 700 for what a person decides on.
+- Text up to 16px is set a hair tight (-0.06 to -0.08px); the 52px headline is set a little open (+0.5px).
+- banksalad.com/contents, read in July, answered 404 on 2026-12-29.
+
+| Evidence class | Banksalad status |
 |---|---|
-| Official product-use | BPL publications establish an official product-language system, but do not publish a current universal font token in the inspected text. |
-| Live surface-use | Five public web surfaces loaded and visibly used Pretendard on 603 elements. |
-| Official distributed asset | No Banksalad-exclusive UI font asset is promoted in this reference. |
-| Declared-only | `swiper-icons` was declared with zero visible text usage. |
-| Unresolved | Native-app-only typography remains unresolved without an inspectable current surface. |
-
-Specimen availability requires a loadable font source and is separate from family truth.
-
-### Font Family
-- **Primary**: `Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif`
-- Loaded sources were observed for Pretendard Regular, Medium, SemiBold, Bold, and ExtraBold subsets.
-- BM JUA was not declared, loaded, or visibly used in this fresh capture and is omitted.
-
-### Hierarchy
-
-| Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
-|---|---|---|---|---|---|---|
-| Product Heading | Pretendard | 20px | 700 | 28px | normal | Repeated section and card heading |
-| Supporting Heading | Pretendard | 18px | 700 | 26px | -0.09px | Compact product heading |
-| Body | Pretendard | 16px | 400 | 24px | normal | Shared product body and list copy |
-| Prominent Label | Pretendard | 16px | 700 | 26px | -0.08px | Action and emphasized product label |
-| Metadata | Pretendard | 14px | 500 | 20px | -0.07px | Supporting product information |
-| Caption | Pretendard | 12px | 500–700 | 18px | -0.06px | Dense metadata where observed |
-
-### Principles
-- **Pretendard is the only current visible text family.** Do not substitute an unobserved accent face.
-- **400 carries reading; 700 carries decisions.** Current body/list copy is commonly 400, while headings and the primary loan action are 700.
-- **Tracking is subtle at product sizes.** Current 14–18px roles use approximately -0.06px to -0.09px; no -1px display token is promoted.
-- **Surface evidence stays local.** Authenticated app typography and native-only financial amount roles remain unresolved.
+| **Official product-use** | BPL describes the design language, not a face |
+| **Live surface-use** | Pretendard for every text |
+| **Official distributed asset** | none of its own |
+| **Declared-only** | `swiper-icons` |
+| **Unresolved** | the app |
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Pretendard, which its author publishes under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard); Banksalad serves its own subsets of the static weights. It can be installed as itself.
-- **Substitute:** none needed; the brand face is installable.
+- **Brand face:** Pretendard, which its author publishes under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard). It can be installed as itself.
+- **Substitute, not the brand face:** only for tools that take nothing but Google Fonts: Asta Sans, 1% narrower and as dark, or IBM Plex Sans KR, 2.5% wider, whose clear figures suit screens that compare rates and amounts.
 - **Safe default (not the brand face):** none listed; install Pretendard itself.
 
 ## Layout

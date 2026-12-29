@@ -21,13 +21,13 @@ Order: https://oh-my-design.kr/design-systems, in the order the page lists them,
 | about | 92 | 613 |
 | a named face | 15 | 149 |
 | sizes | 7 | 81 |
-| lines | 63 | 494 |
-| – no stand-in | 34 | 176 |
+| lines | 58 | 489 |
+| – no stand-in | 29 | 171 |
 | – sizes do not name their face | 13 | 146 |
 | – no sizes | 7 | 81 |
 | – no face | 9 | 66 |
 | – no weight | 0 | 25 |
-| alternatives | 57 | 448 |
+| alternatives | 52 | 443 |
 | spacing | 13 | 239 |
 | corners | 6 | 77 |
 | shadows | 66 | 495 |
@@ -47,20 +47,20 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 1 | Toss (`toss`) | 10 | 6 | 3 | · | states (in words only) |
 | 2 | Apple (`apple`) | 9 | 6 | 2 | · | nothing |
 | 3 | Karrot (`karrot`) | 10 | 6 | 4 | 3 | nothing |
-| 4 | KRDS (`krds`) | 10 | 6 | 4 | 2 | about, lines (no stand-in), alternatives, logo files |
+| 4 | KRDS (`krds`) | 10 | 6 | 4 | 2 | about, lines (no stand-in), logo files |
 | 5 | Kakao (`kakao`) | 9 | 4 | 4 | · | lead colour |
-| 6 | Samsung (`samsung`) | 8 | 3 | 3 | · | about, lines (no stand-in), alternatives |
+| 6 | Samsung (`samsung`) | 8 | 6 | 3 | · | about |
 | 7 | Baemin (`baemin`) | 10 | 6 | 4 | · | body size, states (in words only), logo files |
 | 8 | Naver (`naver`) | 10 | 6 | 4 | · | body size, states (in words only) |
-| 9 | Hyundai Card (`hyundaicard`) | 4 | 4 | 1 | · | lead colour, body size, about, lines (no stand-in), alternatives, states (in words only) |
+| 9 | Hyundai Card (`hyundaicard`) | 4 | 4 | 1 | · | lead colour, body size, about, states (in words only) |
 | 10 | 29CM (`29cm`) | 10 | 6 | 4 | · | logo files |
-| 11 | Banksalad (`banksalad`) | 7 | 3 | 4 | · | about, states (in words only) |
-| 12 | Toss Bank (`tossbank`) | 10 | 4 | 3 | · | body size, about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 11 | Banksalad (`banksalad`) | 7 | 6 | 4 | · | about, states (in words only) |
+| 12 | Toss Bank (`tossbank`) | 10 | 6 | 3 | · | body size, about, states (in words only), logo files |
 | 13 | Ohouse (`ohouse`) | 6 | 4 | 3 | 1 | lead colour, about |
-| 14 | Hyundai (`hyundai`) | 8 | 2 | 2 | 1 | about, lines (no stand-in), alternatives, spacing, states (in words only), logo files |
+| 14 | Hyundai (`hyundai`) | 8 | 6 | 2 | 1 | about, spacing, states (in words only), logo files |
 | 15 | KakaoBank (`kakaobank`) | 7 | 6 | 1 | · | about |
-| 16 | 여기어때 (`yeogiotte`) | 9 | 5 | 4 | 3 | about, logo files |
-| 17 | Notion (`notion`) | 6 | 4 | 2 | 1 | about, lines (no stand-in), logo files |
+| 16 | 여기어때 (`yeogiotte`) | 9 | 6 | 4 | 3 | about, logo files |
+| 17 | Notion (`notion`) | 6 | 6 | 2 | 1 | about, logo files |
 | 18 | SOCAR (`socar`) | 7 | 4 | 3 | 1 | about, lines (sizes do not name their face), alternatives, states (in words only) |
 | 19 | Wanted (`wanted`) | 7 | 4 | 1 | 1 | about, states (in words only) |
 | 20 | Olive Young (`oliveyoung`) | 7 | 2 | 1 | · | lead colour, body size, about, lines (no stand-in), alternatives, states (in words only) |

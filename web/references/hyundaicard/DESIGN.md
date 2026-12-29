@@ -10,23 +10,50 @@ typography:
   hero:
     fontSize: 40px
     fontWeight: 600
-    lineHeight: 52
-    use: Product-home h2 headings
+    lineHeight: 52px
+    fontFamily: YouandiNewKr, Saira, Asta Sans, sans-serif
+    use: headline of a group of cards
   corporate-hero:
     fontSize: 54px
     fontWeight: 700
     lineHeight: 80
+    fontFamily: YouandiNewKr, Saira, Asta Sans, sans-serif
     use: Corporate-information h2 headings on the two captured routes
   nav:
     fontSize: 18px
     fontWeight: 500
     lineHeight: 26
+    fontFamily: YouandiNewKr, Saira, Asta Sans, sans-serif
     use: Product-home second-level navigation links
   card-title:
     fontSize: 16px
     fontWeight: 500
-    lineHeight: 22
-    use: Product-card title labels
+    lineHeight: 22px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+  panel-title:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 26px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: title of a panel
+  text-strong:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 22px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: event titles and notices
+  text:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 20px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: running text and small actions
+  caption:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: phone numbers and notes
 rounded:
   corporate-outline-action: 3px
   carousel-control: 5px
@@ -157,7 +184,67 @@ components:
     use: Product-home quick-menu box beside the login widget (상담·문의 …)
 fonts:
   roles:
-    sans: YouandiNewKr
+    display: YouandiNewKr
+    text: Apple SD Gothic Neo
+  faces:
+    YouandiNewKr:
+      name: Youandi New (유앤아이 New)
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: headlines and the main menu of hyundaicard.com; brand and company documents
+      platforms:
+        - web
+      source: https://newsroom.hyundaicard.com/front/board/Hyundai-Card-branding-through-typeface?country=en
+      distribution: none-asserted
+      note: The renewal of 2021. The site serves its Title cut, in weights 300 to 800.
+      substitutes:
+        latin:
+          family: Saira
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: It shares the letters drawn as rounded rectangles, like a card. Its a has two storeys.
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Nearest in size and width. The strokes are thinner and the squared consonants are lost.
+      alternatives:
+        latin:
+          - family: Oxanium
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: More plainly square and nearly as wide. Its cut corners look more mechanical.
+        hangul:
+          - family: Pretendard Variable
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: A little darker, so titles keep their weight. The squared look is lost here too.
+    Apple SD Gothic Neo:
+      scripts:
+        - hangul
+      evidence:
+        - live-surface-use
+      surface: text, product names and buttons of hyundaicard.com on Apple devices
+      platforms:
+        - web
+      source: https://www.hyundaicard.com/index.jsp
+      distribution: none-asserted
+      note: Apple's system face, with San Francisco for Latin. The stack goes on to Spoqa Han Sans Neo, which the site serves, and to Malgun Gothic.
+      substitutes:
+        hangul:
+          family: Pretendard Variable
+          provider: other
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For text. It is almost the same as the text of the Hyundai Card site on an Apple device.
 ---
 
 # Design System Inspiration of Hyundai Card
@@ -182,7 +269,7 @@ Youandi is the clearest continuity thread. Hyundai Card developed the first vers
 ### Principles
 
 1. **Build identity into useful assets.** Youandi is presented as a brand asset used in product branding and official documents.
-   *UI implication:* preserve the verified family distinction instead of approximating it with a system font.
+   *UI implication:* keep Youandi New for headlines and the menu, and set the text in the device's face, as the site does.
 2. **Let the product and the cultural program remain distinct evidence domains.** The company’s libraries and DIVE expand brand context, but they are not product-component documentation.
    *UI implication:* do not transfer their colors or patterns into payment-product tokens without direct proof.
 3. **Use surface-local rules.** The current product home and corporate-information routes intentionally expose different link and inverse-action treatments.
@@ -214,15 +301,52 @@ Keyboard focus draws a third blue, `#005fcc` (`rgb(0, 95, 204)`), as an `outline
 
 ## Typography
 
-**Official product-use.** Hyundai Card says that it has used Youandi for product branding and official company documents since 2003; the 2021 renewal, YouandiNew, was designed for digital environments, readability, Korean/English balance, and variable-font use. The official account describes it as a proprietary corporate typeface, not a public web-font distribution or open-license announcement.
+### Faces by surface and script
 
-**Live computed surface-use.** `YouandiNewKr` is the only verified branded family in this packet: it is the computed family on 60 visible heading, navigation, and text observations, has a loaded FontFace match, and resolves to Hyundai Card-hosted `YouandiNewKrTitle` font files. The product home uses 40px/600/52px `h2` headings and 18px/500/26px second-level links; the two corporate-information pages use 54px/700/80px `h2` headings.
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| hyundaicard.com, headlines and main menu | Youandi New | Youandi New | drawn 2026-12-29, from Hyundai Card's own files |
+| hyundaicard.com, text, product names, buttons | Apple SD Gothic Neo on Apple devices | San Francisco | drawn by Chromium on macOS, 2026-12-29 |
+| the same text on other devices | the first the device has: Spoqa Han Sans Neo, which the site serves, or Malgun Gothic | the same | the stack of the page; not seen drawn |
+| Corporate pages, headline | Youandi New | Youandi New | read 2026-07-13 |
+| The Hyundai Card app | not established | not established | no source read here names it |
 
-**System use.** A platform stack is the first computed family on 351 ordinary body, card, button, and text observations. It is an observed runtime fallback/utility stack, not a substitute rendering of YouandiNewKr and not a brand-font claim. Product-card labels are observed at 16px/500/22px in that stack.
+On the home page of 2026-12-29, eight elements were set in Youandi New and more than a hundred in the device's own face. Youandi is the voice of the headlines, not the text face of the site.
 
-**Declared-only assets.** `Spoqa Han Sans Neo`, `YouandiModernHEB`, `YouandiModernTR`, and `YouandModern` have `@font-face` source declarations in the capture but no visible first-family usage. They remain declared-only. A password-input face named `pass` is loaded for two inputs and is not a brand type token.
+### The brand's own face: Youandi
 
-**License boundary.** The official font history establishes Hyundai Card’s ownership and internal product/document use. No public redistribution license or browser-consumable licensing terms were found in the official sources consulted; do not infer permission to ship the font outside its supplied Hyundai Card sources.
+Hyundai Card has used Youandi for its products and company documents since 2003, and says the letters took their shape and proportions from the card itself. The renewal of 2021, Youandi New, was drawn for screens, for a better balance of Hangul and Latin, and as a variable font. Latin letters are rounded rectangles, and Hangul consonants have the same squared corners. The site serves its Title cut. ([official history](https://newsroom.hyundaicard.com/front/board/Hyundai-Card-branding-through-typeface?country=en))
+
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `corporate-hero` | Youandi New | 54px | 80px | 700 | normal | Corporate-information h2 headings on the two captured routes | 2026-07-13 |
+| `hero` | Youandi New | 40px | 52px | 600 | normal | headline of a group of cards | 2026-12-29 |
+| `panel-title` | device | 20px | 26px | 700 | normal | title of a panel | 2026-12-29 |
+| `nav` | Youandi New | 18px | 26px | 500 | normal | Product-home second-level navigation links | 2026-07-13 |
+| `card-title` | device | 16px | 22px | 500 | normal | — | 2026-12-29 |
+| `text-strong` | device | 16px | 22px | 700 | normal | event titles and notices | 2026-12-29 |
+| `text` | device | 14px | 20px | 500 | normal | running text and small actions | 2026-12-29 |
+| `caption` | device | 12px | 16px | 400 | normal | phone numbers and notes | 2026-12-29 |
+
+The menu size follows the width of the window: 17.4px / 26px at 1440px on 2026-12-29.
+
+| Evidence class | Hyundai Card status |
+|---|---|
+| **Official product-use** | Youandi and Youandi New, for branding and company documents |
+| **Live surface-use** | Youandi New in headlines and the main menu; the device's face in the text |
+| **Official distributed asset** | none: the company calls it a proprietary face |
+| **Declared-only** | Spoqa Han Sans Neo and Youandi Modern: in the style sheets, not drawn on a Mac. A face named `pass` only draws the dots of a password |
+| **Unresolved** | the face of the app |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** Youandi New (`YouandiNewKr`), for headlines and the menu. No licence for others was found, so it cannot be installed.
+- **Substitute for its Latin, not the brand face:** Saira: rounded rectangles too, 0.7% wider and as dark. Oxanium is more plainly square, 1% wider and 7% lighter.
+- **Substitute for its Hangul, not the brand face:** Asta Sans, 1% wider and 18% lighter, or Pretendard Variable, 1.8% wider and 13% lighter. No open Hangul face measured here has the squared consonants.
+- **For the text:** Pretendard Variable, which matches Apple SD Gothic Neo to within 1%.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
@@ -378,7 +502,8 @@ The 2026-07-13 packet captured default styles only (`interactionCount: 0`, `inte
 
 ### Do
 
-- Use YouandiNewKr only when it is licensed and actually available from Hyundai Card-controlled sources.
+- Use YouandiNewKr for headlines and the main menu only, and only when it is licensed and actually available from Hyundai Card-controlled sources.
+- Set text, product names and buttons in the device's own face, or in Pretendard where one look is needed everywhere.
 - Preserve the product/corporate split: black-and-white foundation, product link #0070F0, corporate link #1E75D6.
 - Keep the observed product navigation and card links transparent and borderless.
 - Use the 3px corporate outline action only for the corporate-information context from which it was measured.

@@ -1,0 +1,217 @@
+{
+ "id": "samsung",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "samsung-home-2026-12",
+   "kind": "product",
+   "url": "https://www.samsung.com/sec/",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "samsung-home-type",
+   "kind": "product-surface",
+   "url": "https://www.samsung.com/sec/",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "display": [
+   "Samsung Sharp Sans",
+   "samsung-home-2026-12",
+   "samsung-home-type",
+   "computed-style"
+  ],
+  "ui": [
+   "SamsungOneKorean",
+   "samsung-home-2026-12",
+   "samsung-home-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Samsung Sharp Sans": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
+   "surface": "Latin letters and digits in the headings of samsung.com/sec",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.samsung.com/bd/about-us/brand-identity/color-and-typo/",
+   "distribution": "none-asserted",
+   "note": "It has no Hangul, so Korean words in a heading are drawn by SamsungOneKorean, the next in the stack."
+  },
+  "SamsungOneKorean": {
+   "name": "SamsungOne Korean",
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
+   "surface": "everything else on samsung.com/sec, and the Hangul of its headings",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://developer.samsung.com/design-system/font",
+   "distribution": "none-asserted",
+   "note": "Samsung publishes specimens of SamsungOne; no licence for others was found."
+  }
+ },
+ "substitutes": {
+  "Samsung Sharp Sans": "samsung.sharp-sans",
+  "SamsungOneKorean": "samsung.one-korean"
+ },
+ "steps": [
+  {
+   "surface": "samsung-home-2026-12",
+   "source": "samsung-home-type",
+   "method": "computed-style",
+   "family": [
+    "SamsungOneKorean, sans-serif",
+    "samsung-home-2026-12",
+    "samsung-home-type",
+    "computed-style"
+   ],
+   "roles": {
+    "campaign-title": {
+     "fontSize": "56px",
+     "fontWeight": 700,
+     "lineHeight": "68px",
+     "fontFamily": "Samsung Sharp Sans, SamsungOneKorean, sans-serif",
+     "use": "first headline of samsung.com/sec"
+    },
+    "group-title": {
+     "fontSize": "40px",
+     "fontWeight": 700,
+     "lineHeight": "40px",
+     "fontFamily": "Samsung Sharp Sans, SamsungOneKorean, sans-serif",
+     "use": "title of a group of products"
+    },
+    "display": {
+     "fontSize": "24px",
+     "fontWeight": 700,
+     "lineHeight": "32px",
+     "fontFamily": "Samsung Sharp Sans, SamsungOneKorean, sans-serif",
+     "use": "product and campaign titles"
+    },
+    "product-name": {
+     "fontSize": "22px",
+     "fontWeight": 700,
+     "lineHeight": "30px",
+     "use": "product name in a list"
+    },
+    "price": {
+     "fontSize": "20px",
+     "fontWeight": 700,
+     "lineHeight": "26px",
+     "use": "price"
+    },
+    "lead": {
+     "fontSize": "18px",
+     "fontWeight": 400,
+     "lineHeight": "23px",
+     "letterSpacing": "-0.25px",
+     "use": "one line under a product"
+    },
+    "body": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "21px"
+    },
+    "action": {
+     "fontSize": "14px",
+     "fontWeight": 700,
+     "lineHeight": "19px"
+    },
+    "menu-head": {
+     "fontSize": "12px",
+     "fontWeight": 700,
+     "lineHeight": "16px",
+     "letterSpacing": "-0.24px",
+     "use": "heads of the footer menu"
+    },
+    "legal": {
+     "fontSize": "11px",
+     "fontWeight": 400,
+     "lineHeight": "15px",
+     "letterSpacing": "-0.22px",
+     "use": "footer links"
+    }
+   }
+  }
+ ],
+ "facts": [],
+ "alternatives": [
+  {
+   "for": "Samsung Sharp Sans",
+   "script": "latin",
+   "family": "Poppins",
+   "target": "samsung.sharp-sans",
+   "reason": {
+    "ko": "똑같이 동그라미에서 나온 뼈대이고, 소문자 a도 한 층짜리입니다. 조금 더 진하고 넓습니다.",
+    "en": "The same build from circles, with a single-storey a. It is a little darker and wider."
+   }
+  },
+  {
+   "for": "Samsung Sharp Sans",
+   "script": "latin",
+   "family": "Work Sans",
+   "target": "samsung.sharp-sans",
+   "reason": {
+    "ko": "굵기와 너비는 거의 같지만 a가 두 층이라 표정이 덜 둥급니다.",
+    "en": "Almost the same darkness and width. Its two-storey a makes it less round."
+   }
+  },
+  {
+   "for": "SamsungOneKorean",
+   "script": "latin",
+   "family": "Red Hat Display",
+   "target": "samsung.one-korean",
+   "reason": {
+    "ko": "굵기와 너비가 거의 같습니다. 글자가 조금 더 둥급니다.",
+    "en": "Nearly the same darkness and width. The letters are a little rounder."
+   }
+  },
+  {
+   "for": "SamsungOneKorean",
+   "script": "latin",
+   "family": "Sofia Sans",
+   "target": "samsung.one-korean",
+   "reason": {
+    "ko": "네모나게 다듬은 곡선과 좁은 폭이 닮았습니다. 조금 더 진합니다.",
+    "en": "It shares the squared-off curves and the narrow set. It is a little darker."
+   }
+  },
+  {
+   "for": "SamsungOneKorean",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "samsung.one-korean",
+   "reason": {
+    "ko": "글자의 크기와 굵기가 거의 같습니다.",
+    "en": "Almost the same size and darkness."
+   }
+  },
+  {
+   "for": "SamsungOneKorean",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "samsung.one-korean",
+   "reason": {
+    "ko": "굵기 종류가 훨씬 많고 줄 길이도 비슷합니다. 글자가 조금 더 큽니다.",
+    "en": "It offers many more weights and lines run about as long. The letters are a little larger."
+   }
+  }
+ ],
+ "families": []
+}
