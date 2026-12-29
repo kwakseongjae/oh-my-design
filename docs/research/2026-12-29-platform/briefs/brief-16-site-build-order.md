@@ -5,7 +5,7 @@ Written 2026-12-29 18:55 by the main session. Several of my messages reached you
 Your report of 92e796a6 was exactly what I needed; brief-13 is done.
 
 ## 1. Merge
-`fix/pages-controls` (contains 92e796a6, so it is a fast-forward if you have not committed since): the search rule, the file panel on /logos, `<main>`, the JSON-LD function, LocaleLink in the footer, and the notes of 21 companies, each sentence held against its file. Your link tiles and footer labels won the conflicts. Then `feat/type-100` as far as it is.
+`fix/pages-controls` (contains 92e796a6, so it is a fast-forward if you have not committed since): the search rule, the file panel on /logos, `<main>`, the JSON-LD function, LocaleLink in the footer, and the notes of 21 companies, each sentence held against its file. Your link tiles and footer labels won the conflicts. Then `feat/type-100` as far as it is (1bc181519 or later: Notion read again after its redesign, the days in the brief, the names). With Notion's new file comes its new note: copy `~/.omd-workers/reports/2026-12-28-platform/brand-notes/next/notion.json` to `web/src/data/brand-notes/`. The old blue is gone from Notion's marketing pages, so its colour in the catalogue is black now.
 
 ## 2. The three blocking findings of brief-15 (B1, B2, B3)
 Read `brief-15-review-fixes.md` and the review it names. In short: a sample names the face each device really gets; a button's resting background comes only from a value recorded for it; the lead colour needs explicit evidence, for the page, the description, the Article, the brief and the share card alike.
