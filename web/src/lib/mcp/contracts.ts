@@ -42,7 +42,7 @@ export const descriptions = {
   get_design_brief: "Start here: one reference in 1,000 characters, each value copied from its file.",
   get_reference: "One reference's status, sections, counts and sources.",
   get_design_md: "The whole DESIGN.md, or only the sections named.",
-  get_tokens: "Token values with evidence, and faces with their substitutes. Name groups to keep it small.",
+  get_tokens: "Tokens and faces. No groups: every value, short, with a source id. Named groups: in full.",
   get_component_states: "Components at rest and their measured hover, pressed and focus values.",
   compare_references: "The same values of 2 to 4 references side by side.",
   search_logos: "Several companies' logos and icons in one call, by name or by country and category.",
@@ -143,6 +143,11 @@ export const componentSchema = z.object({
   states: z.object({ hover: z.array(valueSchema).optional(), pressed: z.array(valueSchema).optional(), focus: z.array(valueSchema).optional() }),
   not_measured: z.array(z.enum(STATES)), absent: z.array(z.string()), ...trust,
 });
+/** A value of a token answer: whole when its group was named, else short (lean.ts), with the id of its source. */
+const tokenValue = valueSchema.extend({
+  evidence: evidenceSchema.optional(), source: z.string().optional(),
+  substitutes: z.array(substituteSchema.partial({ brand_family: true, metrics: true })).optional(),
+});
 /** The same without the source of each value, which these answers give only on request (lean.ts). */
 const leanValue = valueSchema.partial({ evidence: true });
 const leanComponent = componentSchema.extend({
@@ -179,7 +184,7 @@ const referenceOutputs = {
     sources: z.array(record), surfaces: z.array(record), conflicts: z.array(z.json()),
   }),
   get_design_md: z.object({ ...common, reference: summarySchema, markdown: z.string() }),
-  get_tokens: z.object({ ...common, reference: summarySchema, groups: z.record(z.string(), z.array(valueSchema)), fonts: fontsSchema.optional(), omitted_for_size: z.array(z.enum(TOKEN_GROUPS)).optional() }),
+  get_tokens: z.object({ ...common, reference: summarySchema, groups: z.record(z.string(), z.array(tokenValue)), fonts: fontsSchema.optional(), sources: z.array(record).optional(), short_form: z.string().optional(), omitted_for_size: z.array(z.enum(TOKEN_GROUPS)).optional() }),
   get_component_states: z.object({ ...common, reference: summarySchema, components: z.array(leanComponent), evidence_left_out: z.string().optional() }),
   compare_references: z.object({
     ...common, references: z.array(summarySchema),

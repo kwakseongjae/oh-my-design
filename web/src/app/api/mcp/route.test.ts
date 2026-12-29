@@ -390,21 +390,27 @@ it("passes font evidence classes through and attaches measured, per-script subst
   expect(web).not.toHaveProperty("substitutes");
 });
 
-it("answers the default toss token request in a fraction of the budget, naming the group it left out", async () => {
+it("answers the default toss token request whole, in a short form, and a named group in full", async () => {
   const result = await tool("get_tokens", { id: "toss" });
   expect(result.isError).not.toBe(true);
   const data = outputs.get_tokens.parse(result.structuredContent);
   expect(data.groups.colors.length).toBeGreaterThan(0);
-  expect(data.omitted_for_size).toEqual(["typography"]);
-  // Left out is not absent: the file has the group, and asking for it by name returns it whole.
-  expect(data.absent).not.toContain("typography");
+  expect(data.groups.typography.length).toBeGreaterThan(100);
+  expect(data).not.toHaveProperty("omitted_for_size");
+  // Each value names its source, which the answer lists once; a stand-in's measurements are once too, beside the faces.
+  const primary = data.groups.colors.find((value) => value.path === "colors.primary")!;
+  expect(primary).not.toHaveProperty("evidence");
+  expect(data.sources!.map((source) => source.id)).toContain(primary.source);
+  expect(data.groups.typography.find((value) => value.path === "typography.h1.fontFamily")!.substitutes).toEqual([
+    { family: "IBM Plex Sans", script: "latin", label: "substitute — not the brand face" },
+    { family: "Pretendard Variable", script: "hangul", label: "substitute — not the brand face" },
+  ]);
+  expect(data.fonts?.substitutes?.every((item) => typeof item.metrics.xHeightRatio === "number")).toBe(true);
   expect(data.absent).toEqual(expect.arrayContaining(["shadow", "motion"]));
   expect(Buffer.byteLength(JSON.stringify(result))).toBeLessThan(64 * 1024);
   const typography = outputs.get_tokens.parse((await tool("get_tokens", { id: "toss", groups: ["typography"] })).structuredContent);
-  expect(typography.groups.typography.length).toBeGreaterThan(0);
-  expect(typography).not.toHaveProperty("omitted_for_size");
-  // An ordinary reference still answers with every group it has.
-  expect(outputs.get_tokens.parse((await tool("get_tokens", { id: "kakaobank" })).structuredContent)).not.toHaveProperty("omitted_for_size");
+  expect(typography.groups.typography.every((value) => value.evidence?.method && value.evidence.captured)).toBe(true);
+  expect(typography).not.toHaveProperty("short_form");
 });
 
 describe("a client that reads only the text", () => {
@@ -432,7 +438,7 @@ describe("a client that reads only the text", () => {
   });
 
   it("gets aligned values and named gaps from a comparison", async () => {
-    expect(await textOnly("get_tokens", { id: "toss" })).toContain("Not in this answer because of its size: typography.");
+    expect(await textOnly("get_tokens", { id: "toss" })).toContain("the source id of each and long prose are in structuredContent");
     const text = await textOnly("compare_references", { ids: ["toss", "sixt"], aspects: ["colors"] });
     expect(text).toMatch(/colors\.primary: toss=#3182f6 \| absent in sixt/);
     expect(text).toMatch(/colors\.brand-orange: sixt=#ff5000 \| absent in toss/);
