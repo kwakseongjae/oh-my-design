@@ -79,7 +79,8 @@ Values checked 2026-12-29 by oh-my-design on public screens. Not made or approve
 
 - Canvas: #ffffff (canvas)
 - Text: #1a1c20 (foreground)
-- Main button (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
+- Main button for most screens (action-button-neutral): fill #2a3038, label #ffffff, height 52px, radius 12px, 18px weight 700
+- Main button for connecting neighbours, such as chat, and core actions, such as posting (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
 - Face: the system face of each phone (the device's system font; no open licence found)
 - Body text: 16px (articleBody)
 
@@ -600,7 +601,8 @@ oh-my-design이 공개 화면에서 2026-12-29에 확인한 값이에요. 회사
 
 - 바탕: #ffffff (canvas)
 - 글자: #1a1c20 (foreground)
-- 대표 버튼(action-button): 배경 #ff6600, 글자 #ffffff, 높이 52px, 모서리 12px, 18px 굵기 700
+- 대표 버튼(action-button-neutral, for most screens): 배경 #2a3038, 글자 #ffffff, 높이 52px, 모서리 12px, 18px 굵기 700
+- 대표 버튼(action-button, for connecting neighbours, such as chat, and core actions, such as posting): 배경 #ff6600, 글자 #ffffff, 높이 52px, 모서리 12px, 18px 굵기 700
 - 글꼴: the system face of each phone (기기의 기본 글꼴; 공개 라이선스를 찾지 못함)
 - 본문: 16px (articleBody)
 
@@ -619,11 +621,11 @@ Values checked 2026-12-29 by oh-my-design on public screens. Not made or approve
 - Canvas: #ffffff (canvas)
 - Text: #1a1c20 (foreground)
 - Face: the system face of each phone (the device's system font; no open licence found)
-- Main button (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
+- Main button for most screens (action-button-neutral): fill #2a3038, label #ffffff, height 52px, radius 12px, 18px weight 700
+- Main button for connecting neighbours, such as chat, and core actions, such as posting (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
 - Body text: 16px (articleBody)
 
 - Do: Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
-- Don't: Set a title above 26px on a phone: SEED keeps t11 to t14 (28 to 48px) for the sm breakpoint and up.
 
 Units: px were read on a screen; they are not points. On a slide keep the proportions between sizes.
 Values not listed here are unknown; do not invent them.
@@ -638,11 +640,11 @@ Values checked 2026-12-29 by oh-my-design on public screens. Not made or approve
 - Canvas: #ffffff (canvas)
 - Text: #1a1c20 (foreground)
 - Face: the system face of each phone (the device's system font; no open licence found)
-- Main button (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
+- Main button for most screens (action-button-neutral): fill #2a3038, label #ffffff, height 52px, radius 12px, 18px weight 700
+- Main button for connecting neighbours, such as chat, and core actions, such as posting (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
 - Body text: 16px (articleBody)
 
 - Do: Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
-- Don't: Set a title above 26px on a phone: SEED keeps t11 to t14 (28 to 48px) for the sm breakpoint and up.
 
 Units: px were read on a screen, not on paper. Colours are screen values; no CMYK or Pantone value is known.
 Values not listed here are unknown; do not invent them.
@@ -658,10 +660,10 @@ Values checked 2026-12-29 by oh-my-design on public screens. Not made or approve
 - Text: #1a1c20 (foreground)
 - Face: the system face of each phone (the device's system font; no open licence found)
 - Body text: 16px (articleBody)
-- Main button (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
+- Main button for most screens (action-button-neutral): fill #2a3038, label #ffffff, height 52px, radius 12px, 18px weight 700
+- Main button for connecting neighbours, such as chat, and core actions, such as posting (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
 
 - Do: Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
-- Don't: Set a title above 26px on a phone: SEED keeps t11 to t14 (28 to 48px) for the sm breakpoint and up.
 
 Units: px were read on a screen, not on paper. Colours are screen values; no CMYK or Pantone value is known.
 Values not listed here are unknown; do not invent them.
@@ -674,11 +676,11 @@ Full file: https://oh-my-design.kr/karrot/design.md
 Values checked 2026-12-29 by oh-my-design on public screens. Not made or approved by the company.
 
 - Do: Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
-- Don't: Set a title above 26px on a phone: SEED keeps t11 to t14 (28 to 48px) for the sm breakpoint and up.
 
 - Text: #1a1c20 (foreground)
 - Canvas: #ffffff (canvas)
-- Main button (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
+- Main button for most screens (action-button-neutral): fill #2a3038, label #ffffff, height 52px, radius 12px, 18px weight 700
+- Main button for connecting neighbours, such as chat, and core actions, such as posting (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
 - Face: the system face of each phone (the device's system font; no open licence found)
 - Body text: 16px (articleBody)
 

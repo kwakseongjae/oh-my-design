@@ -269,7 +269,9 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     part("button_radius", "rounded", v.radius, t.radius);
     if (v.weight && v.size) found.push({ role: "button_size", path: `${at}.typography`, value: v.size });
     part("button_weight", "typography", v.weight, v.size ? `${v.size} ${t.weight}` : t.weight);
-    const where = button.surface ? (lang === "ko" ? `(${button.id}, ${t.surface[button.surface]})` : ` ${t.surface[button.surface]} (${button.id})`) : lang === "ko" ? `(${button.id})` : ` (${button.id})`;
+    if (button.purpose) found.push({ role: "button_use", path: `${at}.use`, value: button.purpose });
+    const note = button.purpose ?? (button.surface && t.surface[button.surface]);
+    const where = lang === "ko" ? `(${button.id}${note ? `, ${note}` : ""})` : `${note ? ` ${note}` : ""} (${button.id})`;
     return { line: `${t.button}${where}: ${parts.join(", ")}`, found, missing };
   };
 

@@ -89,6 +89,12 @@
    "captured": "2026-12-29"
   },
   {
+   "id": "seed-action-button-page",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/llms/components/action-button.txt",
+   "captured": "2026-12-29"
+  },
+  {
    "id": "seed-fonts-page",
    "kind": "official-doc",
    "url": "https://seed-design.io/llms/react/getting-started/styling/fonts.txt",
@@ -617,8 +623,7 @@
      "typography": "18px / 700 / 24px",
      "pressed": "bg #e14d00",
      "disabled": "bg #f3f4f5 fg #d1d3d8",
-     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined",
-     "use": "SEED Action Button, Brand Solid at size large: the primary action of a screen, one per screen"
+     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined"
     },
     "action-button-neutral": {
      "type": "button",
@@ -630,8 +635,7 @@
      "typography": "18px / 700 / 24px",
      "pressed": "bg #555d6d",
      "disabled": "bg #f3f4f5 fg #d1d3d8",
-     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined",
-     "use": "SEED Action Button, Neutral Solid at size large: the call to action on most screens"
+     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined"
     },
     "action-button-weak": {
      "type": "button",
@@ -643,7 +647,24 @@
      "typography": "18px / 700 / 24px",
      "pressed": "bg #eeeff1",
      "disabled": "bg #f3f4f5 fg #d1d3d8",
-     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined",
+     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined"
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "seed-action-button",
+   "source": "seed-action-button-page",
+   "method": "official-doc",
+   "merge": true,
+   "values": {
+    "action-button": {
+     "use": "SEED Action Button, Brand Solid at size large: for connecting neighbours, such as chat, and core actions, such as posting; one per screen advised"
+    },
+    "action-button-neutral": {
+     "use": "SEED Action Button, Neutral Solid at size large: for most screens; one per screen advised"
+    },
+    "action-button-weak": {
      "use": "SEED Action Button, Neutral Weak at size large: every action that is not the call to action"
     }
    }

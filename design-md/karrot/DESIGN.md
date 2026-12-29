@@ -372,7 +372,7 @@ components:
     pressed: 'bg #e14d00'
     disabled: 'bg #f3f4f5 fg #d1d3d8'
     states: enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined
-    use: 'SEED Action Button, Brand Solid at size large: the primary action of a screen, one per screen'
+    use: 'SEED Action Button, Brand Solid at size large: for connecting neighbours, such as chat, and core actions, such as posting; one per screen advised'
   action-button-neutral:
     type: button
     backgroundColor: '#2a3038'
@@ -384,7 +384,7 @@ components:
     pressed: 'bg #555d6d'
     disabled: 'bg #f3f4f5 fg #d1d3d8'
     states: enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined
-    use: 'SEED Action Button, Neutral Solid at size large: the call to action on most screens'
+    use: 'SEED Action Button, Neutral Solid at size large: for most screens; one per screen advised'
   action-button-weak:
     type: button
     backgroundColor: '#f3f4f5'
@@ -533,7 +533,7 @@ What Karrot refuses: the anonymity of nationwide marketplaces (eBay, Coupang), t
 
 ### Principles
 
-1. **Orange is scarce, on purpose.** `#ff6600` appears only on the primary CTA, active states, and a small set of brand moments. It never decorates, never fills a hero background, never tints a shadow. *UI implication:* at most one orange element per viewport in the primary flow; if a design has two orange CTAs competing on one screen, one must demote to neutral-weak.
+1. **Orange is scarce, on purpose.** `#ff6600` appears only on the actions Brand Solid is for, active states, and a small set of brand moments. It never decorates, never fills a hero background, never tints a shadow. *UI implication:* at most one orange element per viewport in the primary flow; if a design has two orange CTAs competing on one screen, one must demote to neutral-weak.
 2. **The device's face in the product, the brand's face around it.** SEED sets product text in each platform's own face, and in Pretendard on Windows; Karrot Sans is for the wordmark and the company's pages. The community's listings *are* the product; the UI's job is to disappear behind them. *UI implication:* never set a listing or a control in Karrot Sans. If a heading needs weight, use weight 700, not a display face.
 3. **Proximity is surfaced, always.** Every listing, chat, and search result shows a neighborhood name. Distance is not a filter you have to remember to toggle — it's a default. *UI implication:* every card, row, or summary that represents user content must show the neighborhood (`동` / `neighborhood`) as visible metadata, not hidden in a detail screen.
 4. **Trust comes from calm, not from badges.** No padlock icons in the main flow, no "Verified Seller" trophies, no red "FRAUD WARNING" banners on first paint. Trust is communicated through consistency, neutrality, and the user's ability to meet in person. *UI implication:* trust-and-safety copy lives in body-weight neutral text; reserve red and warning-iconography for actual errors, not ambient advisories.
@@ -939,8 +939,8 @@ These controls are measured on `https://www.karrotmarket.com/`, which served an 
 
 | Variant | Fill | Label | Pressed | For |
 |---|---|---|---|---|
-| Brand Solid | `#ff6600` | `#ffffff` | `#e14d00` | what connects two neighbours, such as chat; once on a screen |
-| Neutral Solid | `#2a3038` | `#ffffff` | `#555d6d` | the call to action on most screens; once on a screen |
+| Brand Solid | `#ff6600` | `#ffffff` | `#e14d00` | what connects neighbours, such as chat, and core actions, such as writing a post; one per screen advised |
+| Neutral Solid | `#2a3038` | `#ffffff` | `#555d6d` | the call to action on most screens, next in rank after Brand Solid; one per screen advised |
 | Neutral Weak | `#f3f4f5` | `#1a1c20` | `#eeeff1` | everything that is not the call to action |
 | Critical Solid | `#fa342c` | `#ffffff` | `#ca1d13` | what cannot be undone |
 | Brand Outline | none, 1px `#000f3323` | `#ff6600` | `#00000007` | a lesser action, never beside a solid one |
@@ -1024,7 +1024,7 @@ Accordion, Action Button, Alert Dialog, Attachment Input, Avatar, Badge, Bottom 
 ## Do's and Don'ts
 
 ### Do
-- Use `#ff6600` for the brand and for the one action that connects two neighbours; use Neutral Solid `#2a3038` for most other calls to action.
+- Use Brand Solid `#ff6600` for what connects neighbours, such as chat, and for core actions, such as writing a post; use Neutral Solid `#2a3038` for the call to action on most screens.
 - Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
 - Follow each SEED component's documented states and accessibility behavior.
 - In product UI, darken SEED's orange button to `#e14d00` when pressed (light theme); V3 no longer lightens it.
