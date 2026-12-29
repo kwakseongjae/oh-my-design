@@ -8,7 +8,7 @@
 
 보고 페이지(지금 계정): https://claude.ai/artifact/SAbWM1iLc5GLYTwVLgYFFH (slug `cbcb6cec-045c-4ee0-832f-d5f300a2885c`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
 
-**가지:** `feat/brand-pages`(#178 초안, 작업 폴더 `.claude/worktrees/brand-pages`)는 새 시안이 승인되면 그 위에서 고친다. 열린 PR: #165 #166 #168 일본어(폰 메뉴 B 뒤) · #129 충돌 · #102.
+**열린 PR:** #178 #183 · #165 #166 #168 일본어(폰 메뉴 B 뒤) · #129 충돌 · #102.
 
 **셋째 답(15:08, 새 시안 뒤).** 브랜드 페이지는 **나**(가운데 한 줄). 나머지는 추천대로: 분야별 목록, 고름과 초점 표현, 로그인 없이 하루 한도와 방화벽만 보강. **전부 새 페이지로 옮기되, 옮기면서 모자란 내용을 채운다.** 힘들면 많이 찾는 100곳부터, 하나씩 옮기고 채우기. 앱만 있는 곳(토스 같은)의 화면은 어떻게 할지 답할 것(토스는 TDS가 있다). computer use는 **Aside 말고 Claude Code의 것**으로, Rex에서 다른 터미널을 열어 써도 된다. dots와 Muse는 앱에 로그인돼 있다.
 
@@ -16,12 +16,13 @@
 
 ## 다음
 
-1. **구현(지금):** `feat/brand-pages`(#178, 워크트리 `brand-pages`)에서 브랜드 페이지 나, 분야별 목록, 로고 모음, 연결 화면, 홈 첫 화면, 고름과 초점 표현, 로고 셋을 한 번에. 시안 도구 `scripts/report/mock-brand.mjs`(홈은 `mock-brands.mjs --only e-home`), 시안 파일 `~/.omd-workers/reports/2026-12-28-platform/mock5/`. 프리뷰와 전후 그림으로 최종 확인을 받은 뒤 합친다.
-2. **옮기면서 채우기:** 소개 글(우리가 읽은 디자인), 특징 네 칸, 서체와 대안, 색 이름. 많이 찾는 100곳부터.
+1. **구현:** 승인된 시안은 `mock-brand.mjs`(홈은 `mock-brands.mjs --only e-home`), 파일은 `~/.omd-workers/reports/2026-12-28-platform/mock5/`. 최종 확인을 받은 뒤 합친다.
+2. **옮기면서 채우기:** 소개 글, 특징 네 칸, 서체와 대안, 색 이름. 많이 찾는 100곳부터.
 3. **dots와 Muse:** 둘 다 화면과 포스터까지 됨(12/29 16:23). 기록 `docs/research/2026-12-29-platform/6-muse-dots-by-hand.md`. 하루 한도 1천 번은 #181로 합침.
-4. **오너 답(17:03): 셋 다 추천대로.** 다음 목표는 `docs/ROADMAP.md` §5(찾게 하기 → 만들게 하기 → 고르게 하기). 방화벽 규칙과 50달러 알림(사이트 멈춤은 끔) 설정함, #182 합치고 운영 확인. 피클은 앱뿐이라 오너가 시험, Grok Bot은 싣기만. 블로그와 검색, AI 답변, X에 힘을 준다. **답 대기(판 `12/29-11`):** 전문을 접힌 줄로(시안 `mock-fulltext.mjs`), X의 말, #183 머지, 유료 관측, 피클 시험. 출시 전 수리 여덟은 brief-13(site-build). 첫 글은 `blog/kr-type`에서 Neon이 초안. 호스팅은 남기로 권함(`hosting/hosting.md`).
-5. **워커(오너 12/29: Astra와 Neon도 적극).** 끝남: 소개 글 14곳(Neon, `brand-notes/next/`, type-100의 새 값과 대조한 뒤 넣는다), 서체 대조(`8-type-review.md`), 공개 목록 초안(`7-public-listing.md`).
-6. **가지:** `feat/brand-pages`(169e7003, 푸시 전)는 홈까지 구현, 전체 시험과 빌드가 남음. `feat/type-100`(b1ffd796, 푸시 전)은 대조에서 나온 15건 고치는 중. type-100을 brand-pages에 넣은 뒤 프리뷰.
+4. **오너 답(17:03): 셋 다 추천대로.** 다음 목표는 `docs/ROADMAP.md` §5(찾게 하기 → 만들게 하기 → 고르게 하기). 방화벽 규칙, 50달러 알림(사이트 멈춤은 끔), #182 끝. 피클은 오너가 시험, Grok Bot은 싣기만. **답 대기(판 `12/29-11`):** 전문을 접힌 줄로, X의 말, #183 머지, 유료 관측, 피클 시험.
+5. **새 사이트(#178, `feat/brand-pages`):** 9c749a48을 올렸으나 시험 파일 한 줄 때문에 빌드 실패. site-build가 고치고 문장(쟀다 → 모았다)과 부탁 글을 바로잡으면 푸시 → 프리뷰 → 보고 페이지에 전후 그림 → 최종 확인. 그림 `…/scratchpad/pages-2/shots-1e6497d1/`. 출시 전 수리는 brief-13, 접힌 줄은 마지막 커밋으로 따로.
+6. **type-100:** 스무 곳 끝(35e46a97), 21~30과 Notion, 그다음 값이 없는 여섯(revolut, netflix, openai, discord, nike, starbucks). 끝나면 Neon의 소개 글 14곳(`brand-notes/next/`)을 Astra가 대조.
+7. **블로그:** 첫 글과 그림은 `blog/kr-type`, 승인된 글 화면 B는 `blog/article-page`에서 Astra가 구현(지금 본문이 14px라 이것부터). Astra 셋: pages-review(코드 검수), kr-names(한글 이름), article-page. 모두 `~/.omd-workers/reports/2026-12-29-workers/`.
 지시서는 `docs/research/2026-12-29-platform/briefs/`, 끝난 소개 글은 `~/.omd-workers/reports/2026-12-28-platform/brand-notes/`. 세운 것: 부탁 글 다섯(brief-5, 가지 `feat/media-briefs`).
 그다음 폰 메뉴 B, 글 화면 B. 상태 기록은 가지 `research/media`(워크트리 `media`)에 있다.
 
