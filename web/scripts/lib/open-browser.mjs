@@ -35,9 +35,11 @@ export class Refused extends Error {
   }
 }
 
-/** The part of an address one owner holds: www.a.co.kr and shop.a.co.kr are both a.co.kr. */
+/** The part of an address one owner holds: www.a.co.kr and shop.a.co.kr are both a.co.kr, a.github.io and b.github.io are two. */
 export function siteOf(url) {
-  const labels = new URL(url).hostname.split(".");
+  const { hostname } = new URL(url);
+  if (/\.(?:github\.io|notion\.site)$/.test(hostname)) return hostname;
+  const labels = hostname.split(".");
   const [second, top] = labels.slice(-2);
   return labels.slice(/^(ac|co|com|edu|go|gov|ne|net|or|org)$/.test(second) && top?.length === 2 ? -3 : -2).join(".");
 }

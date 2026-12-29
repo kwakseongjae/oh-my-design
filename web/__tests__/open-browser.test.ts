@@ -63,10 +63,11 @@ describe("a refusal", () => {
     expect(refusal({ status: 200, title: "How we built our sign-up", text: `We dropped the captcha. ${"More words. ".repeat(80)}` })).toBeNull();
   });
 
-  it("holds for the whole site", () => {
+  it("holds for the whole site, and not for its neighbours on a shared host", () => {
     expect(siteOf("https://www.example.co.kr/a")).toBe(siteOf("https://shop.example.co.kr/"));
     expect(siteOf("https://www.example.com/")).toBe("example.com");
     expect(siteOf("https://one.com/")).not.toBe(siteOf("https://two.com/"));
+    expect(siteOf("https://one.github.io/")).not.toBe(siteOf("https://two.github.io/"));
   });
 
   describe("ends the reading", () => {

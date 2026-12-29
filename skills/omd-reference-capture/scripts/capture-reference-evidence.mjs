@@ -162296,7 +162296,9 @@ var Refused = class extends Error {
   }
 };
 function siteOf(url) {
-  const labels = new URL(url).hostname.split(".");
+  const { hostname } = new URL(url);
+  if (/\.(?:github\.io|notion\.site)$/.test(hostname)) return hostname;
+  const labels = hostname.split(".");
   const [second, top] = labels.slice(-2);
   return labels.slice(/^(ac|co|com|edu|go|gov|ne|net|or|org)$/.test(second) && top?.length === 2 ? -3 : -2).join(".");
 }
