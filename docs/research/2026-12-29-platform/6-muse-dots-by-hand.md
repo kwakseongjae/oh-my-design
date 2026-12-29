@@ -1,6 +1,6 @@
 # Muse and dots with our server, by hand (2026-12-29)
 
-Status: **Muse done, dots under way** (15:28, in the Aside browser, which the owner opened for it).
+Status: **Muse and dots both work, screens and pictures** (16:25, in the Aside browser, which the owner opened for it).
 
 Why Claude Code's own computer use is missing in this session, two separate reasons:
 1. The session runs in Code Mode (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in `~/.claude/settings.json`). The docs list computer use as unavailable there (code.claude.com/docs/en/code-mode, "Code Mode limitations"). With `0` in the shell of a new session it stays off.
@@ -44,14 +44,31 @@ Works. It writes its own connector to our server and keeps it.
 
 Pictures: muse-1-connected.png, muse-2-karrot.png, muse-3-screen.png, muse-4-logos.png.
 
-## ChatGPT (dots), chatgpt.com in Aside, from 15:27, by the main session
+## Pictures (16:19, the same request to both)
 
-**Stopped before creating:** the form is filled in; the agreement box and the last button are the owner's.
+oh-my-design에서 당근의 색과 분위기를 가져와서, 동네 벼룩시장을 알리는 세로 포스터를 이미지로 한 장 그려 줘. 글자는 “이번 주말, 동네 벼룩시장” 한 줄만 넣고 로고는 넣지 마.
 
-Steps as shown in Korean, no developer mode needed on this account (Pro):
-1. 플러그인 (left menu), then 추가, then 사용자 지정 MCP 서버 추가. (The same menu has 플러그인 만들기 and 플러그인 압축 파일 업로드.)
+| | Muse | dots |
+|---|---|---|
+| Time | under 3 min 40 s, 7 allow clicks | under 3 min 50 s, none |
+| Words in the picture | right, on two lines | right, on one line |
+| Colour | orange, near-black, white as told; greens and browns its own | the same |
+| Logo | none, as asked | none, as asked |
+
+One run each. The ChatGPT account is Pro and Muse's plan was not looked at, so this says nothing about free accounts. The orange is still the old #ff6f0f: feat/type-100 is not live.
+
+## ChatGPT (dots), chatgpt.com in Aside, by the main session
+
+The owner allowed the agreement and the button. Pro account, no developer mode needed. Steps as shown in Korean:
+1. 플러그인 (left menu), 추가, 사용자 지정 MCP 서버 추가.
 2. 이름 `oh-my-design`; 설명 optional; 연결: 서버 URL (not 터널) `https://oh-my-design.kr/api/mcp`; 인증: change OAuth to 인증 없음.
-3. Tick 이해했으며 계속 진행하겠습니다 (it warns that a server you do not trust can take what you share), then 플러그인으로 생성.
-Icon is optional: PNG, 256 px or more, 10 KB at most. We could offer one that fits.
+3. Tick 이해했으며 계속 진행하겠습니다, then 플러그인으로 생성 (takes some ten seconds).
+4. A box opens: oh-my-design 연결. After that it is listed under the owner's name.
+5. A dot has one running conversation, no new chat. It used the plugin at once, without being told where it is.
 
-Pictures: dots-1-form.png, dots-2-filled.png.
+Asked: 당근 느낌으로 중고 자전거를 파는 화면을 만들어 줘. oh-my-design에서 값을 가져와서 써 줘. In about 4 min it made a private site (ChatGPT Sites) and checked it in a browser: #ff6f0f, #ffffff, #212124, radius 8px, body 16px, all as the server gives them. No question about each call. The site itself was not opened: it asks for a sign-in consent that is the owner's.
+
+A plugin made this way belongs to the account that made it. To be found by others it goes through OpenAI's review as a ZIP that may hold the MCP entry and skills together (developers.openai.com/plugins/deploy/submission).
+
+## Traffic (Vercel firewall page, 16:16, last 24 hours)
+/api/mcp: about 200 requests, 144 of them from one address; every other address under 10. The new limit of 1,000 a day is far from anybody.
