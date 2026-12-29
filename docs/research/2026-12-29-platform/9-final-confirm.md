@@ -41,3 +41,7 @@
 - Windows와 Android 실기기에서는 보지 않았다.
 - AGENTS.md 117번째 줄: site-build가 낸 문장은 "All nine agents in web/src/data/agents.ts are shown with their steps (owner, 2026-12-29); only those with a tested date are called tested." 오너가 정한다.
 - 출시 뒤로 미룬 것: 11-second-review.md의 S3, S4, L1, N5.
+- 당근의 부품 네 칸 가운데 하나를 짙은 회색 기본 버튼으로 바꾼다(SEED의 쓰임을 따라, 제가 정함).
+- 로고도 확인된 색도 없어 카드에 이름만 남는 곳 23: 17live, airtable, devsisters, hp, intercom, jkopay, jumpit, kintone, meta, mintlify, mustit, nvidia, piccollage, qanda, rayark, renault, revolut, riiid, sentry, triple, uniqlo, voltagent, x.ai.
+- 시키지 않은 변경: LINESeedJP를 LINE Seed JP로 읽음, "bg … fg …" 상태를 두 값으로 읽음, 쓰지 않던 chk 필드 삭제.
+- 나중에: gangnamunni의 확인 날짜, Notion의 옛 파랑(quiz-data.ts:87), v3 파일을 못 읽는 측정 도구 다섯.

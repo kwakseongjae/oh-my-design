@@ -46,7 +46,8 @@ for (const shot of spec.shots) {
   page.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
   const row = { name: shot.name, site: shot.site, path: shot.path, width: shot.width };
   try {
-    const res = await page.goto(spec.sites[shot.site] + shot.path, { waitUntil: "networkidle", timeout: 120000 });
+    const res = await page.goto(spec.sites[shot.site] + shot.path, { waitUntil: "load", timeout: 60000 });
+    await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {}); // a page that keeps asking (analytics) never gets quiet
     row.status = res?.status();
     await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
     await page.evaluate(() => document.fonts.ready);
@@ -59,7 +60,8 @@ for (const shot of spec.shots) {
     if (shot.full) {
       const h = await page.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y < h; y += 700) { await page.evaluate((v) => scrollTo(0, v), y); await page.waitForTimeout(120); }
-      await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
+      // A lazy image that never comes into view never decodes: give all of them five seconds together.
+      await page.evaluate(() => Promise.race([Promise.all([...document.images].map((i) => i.decode().catch(() => {}))), new Promise((done) => setTimeout(done, 5000))]));
       await page.evaluate(() => scrollTo(0, 0));
       await page.waitForTimeout(250);
     }
