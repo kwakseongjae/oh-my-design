@@ -79,10 +79,11 @@ describe("no script goes round it", () => {
   const tools = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "scripts", "web/scripts", "skills"], { cwd: ROOT, encoding: "utf8" })
     .split("\n").filter((path) => /\.(?:[cm]?[jt]s|py|sh)$/.test(path) && path !== COLLECTOR && path !== CLAUDE_DESIGN);
 
-  it("by hiding that it is automated", () => {
+  it("by hiding that it is automated, the landing research tools included", () => {
+    const landing = execFileSync("git", ["ls-files", "test-v2/tools", "docs/design-excellence"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter((path) => /\.[cm]?[jt]s$/.test(path));
     expect(tools.length).toBeGreaterThan(200);
     expect(tools.some((path) => path.endsWith(".mts"))).toBe(true);
-    expect(tools.flatMap((path) => hidingIn(read(path)).map((what) => `${path} ${what}`))).toEqual([]);
+    expect([...tools, ...landing].flatMap((path) => hidingIn(read(path)).map((what) => `${path} ${what}`))).toEqual([]);
   });
 
   it("by opening a browser of its own", () => {

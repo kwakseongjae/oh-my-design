@@ -33,8 +33,7 @@ const only = process.argv[2];
 for (const site of agg.sites) {
   if (only && site.site !== only) continue;
   const browser = await chromium.launch({ channel: "chrome" });
-  const ctx = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, locale: site.site.startsWith("toss") || site.site.startsWith("apple") ? "ko-KR" : "en-US", colorScheme: "light",
-    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36" });
+  const ctx = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, locale: site.site.startsWith("toss") || site.site.startsWith("apple") ? "ko-KR" : "en-US", colorScheme: "light" });
   const page = await ctx.newPage();
   const rec = { probedAt: new Date().toISOString(), perStep: [], error: null };
   try {

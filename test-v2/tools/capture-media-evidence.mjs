@@ -219,8 +219,6 @@ const context = await browser.newContext({
   // the browser profile was in dark mode and the site honours the system
   // preference — so brands were being measured under different schemes.
   colorScheme: "light",
-  userAgent:
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
 });
 const page = await context.newPage();
 

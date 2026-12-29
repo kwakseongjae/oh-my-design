@@ -33,8 +33,7 @@ const COLLECT = () => {
 const agg = JSON.parse(readFileSync(join(HERE, "measurements.json"), "utf8"));
 for (const site of agg.sites) {
   const b = await chromium.launch({ channel: "chrome" });
-  const c = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: site.site === "toss" || site.site === "apple-iphone" ? "ko-KR" : "en-US", colorScheme: "light",
-    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36" });
+  const c = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: site.site === "toss" || site.site === "apple-iphone" ? "ko-KR" : "en-US", colorScheme: "light" });
   const p = await c.newPage();
   try {
     await p.goto(site.url, { waitUntil: "load", timeout: 75000 });
