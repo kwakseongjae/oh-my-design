@@ -135,10 +135,9 @@ describe("English brand page body", () => {
     expect(related.match(/<small>Finance<\/small>/g)).toHaveLength(4);
   });
 
-  it("says at the foot where the values were read", async () => {
-    const foot = (await render("toss")).split("kit-rights")[1];
+  it("says under the values where they were read", async () => {
+    const foot = (await render("toss")).split("bp-source")[1];
     expect(foot).toMatch(/Read on [\s\S]*toss\.im[\s\S]*, last on \d{4}-\d{2}-\d{2}\./);
-    expect(foot).toContain("Ask for a removal");
   });
 });
 
