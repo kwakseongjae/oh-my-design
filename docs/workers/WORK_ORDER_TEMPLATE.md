@@ -9,6 +9,7 @@ You are a worker in <a git worktree of the oh-my-design repository | a research 
 - edit `docs/CURRENT_STATE.md`, `docs/JOURNAL.md`, `JOURNAL.md` or any other state or journal file (the orchestrator owns them);
 - commit, push or switch branches;
 - run a build (`npm run build`) unless this order asks for it;
+- open another company's site in a way that hides that you are automated: no invented user agent, no hidden flag. In code, use `web/scripts/lib/open-browser.mjs`. A site that refuses (a 403, a 429, a challenge page or a captcha) is not read: no retry, no second address. Report "refuses an automated browser" and the date;
 - touch files outside: <paths>.
 
 Leave your changes in the working tree, where the orchestrator reviews them.

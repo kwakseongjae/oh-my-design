@@ -72,7 +72,7 @@ Every prior value and sentence must end up in exactly one of three places:
 1. **Confirmed**: your new measurement or a first-party source you opened says the same. Keep it.
 2. **Corrected**: the live site or a source contradicts it. Write the new value with its evidence, and list
    `old → new` with the evidence in `verification.md` under "Changes since prior".
-3. **Unconfirmed**: you could neither confirm nor refute it (no source, element not found, blocked). Do not delete
+3. **Unconfirmed**: you could neither confirm nor refute it (no source, element not found, the site refuses). Do not delete
    it and do not present it as measured. Keep it in `body.md`, in its original words, moved under a subsection
    `### Earlier record, not re-confirmed on <today's date>` at the end of the `##` section it came from: prose as
    the sentences were, a value as `name: value`. Nothing under that heading may feed `front.yaml`: an unconfirmed
