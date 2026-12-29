@@ -9,7 +9,9 @@ import KoScreensPage from "@/app/(ko)/ko/screens/page";
 import EnServicePage, { generateStaticParams as serviceParams } from "@/app/(en)/screens/[id]/page";
 import KoServicePage from "@/app/(ko)/ko/screens/[id]/page";
 import { serviceScreensMetadata } from "@/components/screens/metadata";
-import { LandingA } from "@/components/brand-a/landing";
+import { Home } from "@/components/home/home";
+import { homeModel } from "@/lib/home.server";
+import { NO_COUNTS } from "@/lib/popularity";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { screensMetadata } from "@/components/screens/metadata";
 import { ScreensNotice } from "@/components/screens/notice";
@@ -34,9 +36,6 @@ const writeThumbs = publisher.writeThumbs as (stills: Loose) => Promise<number>;
 vi.mock("@/data/screens-public.generated.json", () => ({ default: { generated: "", base: "", services: [] } }));
 vi.mock("next/font/google", () => ({
   Inter: () => ({ variable: "t-inter", className: "t-inter", style: { fontFamily: "Inter" } }),
-}));
-vi.mock("@/components/screens/landing-wall-slot", async () => ({
-  ScreensWallSlot: (await import("@/components/screens/landing-wall")).ScreensWall,
 }));
 vi.mock("@/components/brand-a/journey/faces", () => ({
   pretendard: { variable: "t-pretendard", style: { fontFamily: "Pretendard" } },
@@ -91,6 +90,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
+const home = () => renderToStaticMarkup(createElement(Home, { home: homeModel("ko", NO_COUNTS) }));
 const publish = () => {
   vi.stubEnv("OMD_SCREENS_MANIFEST", manifestFile);
   vi.stubEnv("NODE_ENV", "development");
@@ -311,20 +311,19 @@ describe("published: the pages", () => {
     for (const locale of ["ja", "zh-tw"] as const) expect(renderToStaticMarkup(createElement(SiteHeaderA, { locale }))).not.toMatch(/\/screens/);
   });
 
-  it("the landing wall prints /screens-img and the small rendition where there is one, never the store's host", async () => {
+  it("the home prints /screens-img and the small rendition where there is one, never the store's host", () => {
     publish();
-    const ko = renderToStaticMarkup(await LandingA({ locale: "ko" }));
-    expect(ko).toContain('src="/screens-img/karrot/390-home.thumb.jpg"');
-    expect(ko).toContain('src="/screens-img/29cm/390-home.jpg"');
-    expect(ko).not.toContain("store.example");
-    expect(ko).not.toContain("/screens-local/");
+    const html = home();
+    expect(html).toContain('src="/screens-img/karrot/390-home.thumb.jpg"');
+    expect(html).not.toContain("store.example");
+    expect(html).not.toContain("/screens-local/");
   });
 
-  it("production never reads a manifest path: the pages are not found and the landing is as without the feature", async () => {
+  it("production never reads a manifest path: the pages are not found and the home has no screens", () => {
     vi.stubEnv("OMD_SCREENS_MANIFEST", manifestFile);
     vi.stubEnv("NODE_ENV", "production");
     expect(() => renderToStaticMarkup(createElement(KoScreensPage))).toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
-    expect(renderToStaticMarkup(await LandingA({ locale: "ko" }))).not.toMatch(/sq-gal|sq-wall|\/screens/);
+    expect(home()).not.toMatch(/screens-img|\/screens|screens-heading/);
   });
 
   it("the Screens tab prints /screens-img and keeps the full still for its large view; a preview manifest with a local base keeps its own path", () => {

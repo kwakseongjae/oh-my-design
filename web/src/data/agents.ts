@@ -48,6 +48,12 @@ const IN_TERMINAL = {
   ko: ["터미널에서 명령을 한 번 실행합니다.", "프로젝트에서 “당근 느낌으로 만들어 줘”라고 말합니다."],
 };
 
+/** Adding a server to ChatGPT, taken on a Pro account. The buttons were seen in Korean only, so the English says what each does and quotes none. */
+const IN_CHATGPT = {
+  en: ["In ChatGPT open Plugins from the left menu, press Add and choose to add your own MCP server.", "Name it oh-my-design, paste this address as the server URL, and set sign-in to none.", "Tick that you understand, then create it.", "On the next screen press the button that connects oh-my-design."],
+  ko: ["ChatGPT 왼쪽 메뉴에서 **플러그인**, **추가**, **사용자 지정 MCP 서버 추가**를 차례로 누릅니다.", "이름은 oh-my-design, 서버 URL은 이 주소로 넣고 인증은 **인증 없음**으로 바꿉니다.", "**이해했으며 계속 진행하겠습니다**에 표시하고 **플러그인으로 생성**을 누릅니다.", "다음 화면에서 **oh-my-design 연결**을 누릅니다."],
+};
+
 export const AGENTS: readonly Agent[] = [
   {
     id: "claude-code", tested: { on: "2026-12-28", evidence: "docs/agent-doors/E2E.md" }, way: COMMAND, steps: IN_TERMINAL,
@@ -64,17 +70,15 @@ export const AGENTS: readonly Agent[] = [
   {
     id: "chatgpt", tested: null, way: ADDRESS,
     setup: { kind: "address", text: same(MCP_ADDRESS) },
-    // Seen in Korean only, so the English says what each button does and quotes none.
-    steps: {
-      en: ["In ChatGPT open Plugins from the left menu, press Add and choose to add your own MCP server.", "Name it oh-my-design, paste this address as the server URL, and set sign-in to none.", "Tick that you understand, then create it.", "On the next screen press the button that connects oh-my-design."],
-      ko: ["ChatGPT 왼쪽 메뉴에서 **플러그인**, **추가**, **사용자 지정 MCP 서버 추가**를 차례로 누릅니다.", "이름은 oh-my-design, 서버 URL은 이 주소로 넣고 인증은 **인증 없음**으로 바꿉니다.", "**이해했으며 계속 진행하겠습니다**에 표시하고 **플러그인으로 생성**을 누릅니다.", "다음 화면에서 **oh-my-design 연결**을 누릅니다."],
-    },
+    steps: IN_CHATGPT,
     givenAt: 1,
     action: { en: "Copy the address for ChatGPT", ko: "ChatGPT에 넣을 주소 복사" },
   },
   {
-    id: "dots", tested: null, way: { en: "Through ChatGPT", ko: "ChatGPT를 통해" }, steps: null,
+    id: "dots", tested: { on: "2026-12-29", evidence: "docs/agent-doors/E2E.md" }, way: { en: "Through ChatGPT", ko: "ChatGPT를 통해" },
     setup: { kind: "address", text: same(MCP_ADDRESS) },
+    steps: { en: [...IN_CHATGPT.en, "Then just ask your dot. It finds the plugin by itself."], ko: [...IN_CHATGPT.ko, "이제 dots에게 바로 부탁합니다. 주소를 다시 알려 주지 않아도 됩니다."] },
+    givenAt: 1,
     action: { en: "Copy the address for dots", ko: "dots에 넣을 주소 복사" },
   },
   {

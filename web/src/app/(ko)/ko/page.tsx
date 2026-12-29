@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { LandingA } from "@/components/brand-a/landing";
 import { landingMetadata } from "@/components/brand-a/metadata";
+import { Home } from "@/components/home/home";
+import { homeModel } from "@/lib/home.server";
+import { getPopularity } from "@/lib/popularity.server";
 
-/** Korean landing, under the (ko) root layout so the document says <html lang="ko">. */
+/**
+ * Korean home, under the (ko) root layout so the document says <html lang="ko">. Static: it reads Karrot's file, which only a build has, so
+ * the order of the most used is the one of the deployment, as on the brand pages.
+ */
 export const metadata: Metadata = landingMetadata("ko");
-export const revalidate = 3600; // ISR: the header star count refreshes at most hourly
 
-export default function KoreanHomePage() {
-  return <LandingA locale="ko" />;
+export default async function KoreanHomePage() {
+  return <Home home={homeModel("ko", await getPopularity())} />;
 }

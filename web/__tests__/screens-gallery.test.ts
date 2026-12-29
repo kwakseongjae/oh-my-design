@@ -8,7 +8,9 @@ import EnScreensPage, { metadata as enMetadata } from "@/app/(en)/screens/page";
 import KoScreensPage, { metadata as koMetadata } from "@/app/(ko)/ko/screens/page";
 import EnServicePage, { generateStaticParams as enServiceParams, generateMetadata as enServiceMetadata } from "@/app/(en)/screens/[id]/page";
 import KoServicePage, { generateStaticParams as koServiceParams } from "@/app/(ko)/ko/screens/[id]/page";
-import { LandingA } from "@/components/brand-a/landing";
+import { Home } from "@/components/home/home";
+import { homeModel } from "@/lib/home.server";
+import { NO_COUNTS } from "@/lib/popularity";
 import { makeGalleryFixture } from "@/lib/screens/test-fixture";
 import { ScreensGallery } from "@/components/screens/screens-gallery";
 import type { GalleryModel } from "@/lib/screens/gallery";
@@ -19,11 +21,6 @@ vi.mock("@/data/screens-public.generated.json", () => ({ default: { generated: "
 // next/font/local only works inside the Next compiler; the landing needs nothing from it but the class.
 vi.mock("next/font/google", () => ({
   Inter: () => ({ variable: "t-inter", className: "t-inter", style: { fontFamily: "Inter" } }),
-}));
-// The landing's screens section is a next/dynamic chunk (its own stylesheet), which renderToStaticMarkup leaves as an
-// empty Suspense fallback; render the section itself so its markup can be checked. Next renders it on the server for real.
-vi.mock("@/components/screens/landing-wall-slot", async () => ({
-  ScreensWallSlot: (await import("@/components/screens/landing-wall")).ScreensWall,
 }));
 vi.mock("@/components/brand-a/journey/faces", () => ({
   pretendard: { variable: "t-pretendard", style: { fontFamily: "Pretendard" } },
@@ -69,6 +66,8 @@ const pages = [
   ["/ko/screens", KoScreensPage],
 ] as const;
 
+const home = (locale: "en" | "ko") => renderToStaticMarkup(createElement(Home, { home: homeModel(locale, NO_COUNTS) }));
+
 describe("gate shut", () => {
   it("both pages are not found without a folder, and in production even with one", () => {
     for (const [route, Page] of pages) {
@@ -79,14 +78,14 @@ describe("gate shut", () => {
     }
   });
 
-  it("the landing renders exactly as without the feature: no section, no markup, no link", async () => {
-    for (const locale of ["en", "ko", "ja", "zh-tw"] as const) {
-      const without = renderToStaticMarkup(await LandingA({ locale }));
-      shutInProduction();
-      const withFolder = renderToStaticMarkup(await LandingA({ locale }));
+  it("the home shows no screens: no section, no picture, no link", () => {
+    for (const locale of ["en", "ko"] as const) for (const shut of [() => {}, shutInProduction]) {
+      shut();
+      const html = home(locale);
+      expect(html, locale).not.toMatch(/screens-local|screens-img|\/screens|screens-heading|hm-shots/);
+      // the example keeps its other cells
+      expect(html.match(/hm-cell/g), locale).toHaveLength(5);
       vi.stubEnv("OMD_SCREENS_DIR", "");
-      expect(withFolder, locale).toBe(without);
-      expect(without, locale).not.toMatch(/sq-gal|sq-wall|screens-local|\/screens|#screens|h-screens/);
     }
   });
 
@@ -238,32 +237,17 @@ describe("gate open (a local folder in development)", () => {
     expect(html).not.toContain("당근");
   });
 
-  it("the landing gains a section of its own right after the journey, before the CLI section (en and ko only)", async () => {
+  it("the home shows a screen of each service it names, small, with the way to all of them (en and ko only)", () => {
     open();
-    const ko = renderToStaticMarkup(await LandingA({ locale: "ko" }));
-    const at = ko.indexOf('<section class="sq-sec sq-wall-sec"');
-    expect(at).toBeGreaterThan(ko.indexOf('id="reference"'));
-    expect(at).toBeLessThan(ko.indexOf('id="use"'));
-    expect(ko.indexOf("sq-wall")).toBe(ko.indexOf("sq-wall-sec"));
-    const section = ko.slice(at, ko.indexOf('id="use"'));
-    expect(section).toContain('<h2 id="h-screens">실제 화면도 함께 봅니다</h2>');
-    expect(section).toContain('<p class="sq-intro">서비스 3곳의 화면 9개를 모았습니다. 화면에서 그 회사의 DESIGN.md로 바로 이어집니다.</p>');
-    // two rows; each service once per row; every still named and opening its screen on the service's screens page
-    expect(section.match(/<ul class="sq-wall-row">/g)).toHaveLength(2);
-    expect(section.match(/class="sq-wall-tile"/g)).toHaveLength(6);
-    expect(section).toContain('<a class="sq-wall-tile" aria-label="당근, 홈 화면" href="/ko/screens/karrot#home">');
-    expect(section).toContain('src="/screens-local/karrot/390-home.jpg"');
-    // one desktop still in each row (three services), drawn wide, opening on desktop
-    expect(section.match(/<li class="sq-wall-wide">/g)).toHaveLength(2);
-    expect(section).toMatch(/<li class="sq-wall-wide"><a class="sq-wall-tile" aria-label="[^"]+" href="\/ko\/screens\/[a-z0-9]+\?device=desktop#home">/);
-    // one action, to the gallery; the strip in the showcase is gone
-    expect(section).toMatch(/<a class="sq-sc-cta" href="\/ko\/screens">서비스 화면 보기<\/a>/);
-    expect(ko).not.toMatch(/sq-gal-strip|sc-screens/);
-    const en = renderToStaticMarkup(await LandingA({ locale: "en" }));
-    expect(en).toContain('<h2 id="h-screens">See the real screens too</h2>');
-    expect(en).toContain("9 screens from 3 services.");
-    expect(en).toContain('aria-label="Karrot, 홈 화면" href="/screens/karrot#home"');
-    expect(en).toMatch(/<a class="sq-sc-cta" href="\/screens">See product screens<\/a>/);
-    for (const locale of ["ja", "zh-tw"] as const) expect(renderToStaticMarkup(await LandingA({ locale }))).not.toMatch(/sq-wall|sq-gal/);
+    const ko = home("ko"), section = ko.slice(ko.indexOf('id="screens-heading"'), ko.indexOf('id="agents-heading"'));
+    expect(section).toContain("서비스 3곳, 9장.");
+    // the fixture has one of the five; a screen that is not there leaves no gap and no broken picture
+    expect(section.match(/<li>/g)).toHaveLength(1);
+    expect(section).toContain('<a href="/ko/screens/karrot#home"><img src="/screens-local/karrot/390-home.jpg" alt="당근 홈 화면"');
+    expect(section).toContain('href="/ko/screens"');
+    expect(ko.match(/hm-cell/g)).toHaveLength(6);
+    const en = home("en");
+    expect(en).toContain('<a href="/screens/karrot#home"><img src="/screens-local/karrot/390-home.jpg" alt="Karrot, Home"');
+    expect(en.slice(en.indexOf('id="screens-heading"'), en.indexOf('id="agents-heading"'))).not.toMatch(/[가-힣]/);
   });
 });

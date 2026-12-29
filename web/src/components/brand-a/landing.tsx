@@ -1,4 +1,3 @@
-import { createElement } from "react";
 import { preload } from "react-dom";
 import { getLandingData } from "@/lib/landing-a/data.server";
 import { getRepoStars } from "@/lib/github-stars.server";
@@ -14,7 +13,6 @@ import { HeroSection } from "./hero-section";
 import { JourneySection } from "./journey-section";
 import { ibmPlexSans, pretendard } from "./journey/faces";
 import { SiteFooterA } from "./site-footer";
-import { screensLandingSection } from "@/components/screens/landing-section";
 import { GITHUB_URL, SiteHeaderA } from "./site-header";
 // section styles in the original cascade order (split out of landing.css before round 11)
 import "./landing.css";
@@ -28,7 +26,8 @@ const GH_SKILLS = `${GITHUB_URL}/tree/main/skills`;
 const GH_ISSUES = `${GITHUB_URL}/issues`;
 
 /**
- * The landing, shared by /, /ko, /ja and /zh-tw. Round 10 (owner, 2026-10-16: "go with the
+ * The landing of /ja and /zh-tw. English and Korean have the home of 2026-12-29 (components/home); this one goes when
+ * these two have a mock-up of theirs. Round 10 (owner, 2026-10-16: "go with the
  * recommendation", docs/research/2026-10-17-direction/DIRECTIONS.md): B's structure in Iris with
  * A's restraint. The hero is the headline, one sentence and two actions over one stage: the 3D
  * logo keycaps on the left (poster until three.js mounts; the 2D drop on a language switch) and
@@ -61,25 +60,19 @@ export async function LandingA({ locale }: { locale: SiteLocale }) {
   const htmlLang = SITE_LOCALE_META[locale].htmlLang;
   const first = REGION_ORDER[locale][0] as "KR" | "JP" | "TW";
   const archive = catalogPathFor(locale);
-  // real screens, after the journey from DESIGN.md to a screen; null unless there are screens to read
-  // (components/screens/landing-section.tsx). Left out of <main>'s children when null, not passed as an empty slot.
-  const screens = screensLandingSection(locale);
 
   // the root carries the self-hosted substitute faces' variables for the hero card and the CLI
   // screen (journey/face.ts SUB_FACES); their files load only where text is set in them
   return (
     <div className={`sq-root sq-root-page ${pretendard.variable} ${ibmPlexSans.variable}`} lang={htmlLang}>
       <SiteHeaderA locale={locale} current={locale} onLanding stars={stars} />
-      {createElement(
-        "main",
-        { id: "main" },
-        <HeroSection locale={locale} c={c} r={r} data={data} f={f} archive={archive} />,
-        <JourneySection locale={locale} c={c} data={data} first={first} />,
-        ...(screens ? [screens] : []),
-        <CliSection locale={locale} c={c} r={r} total={F.total} skills={F.skills} skillsHref={GH_SKILLS} />,
-        <FaqSection r={r} f={f} issuesHref={GH_ISSUES} />,
-        <CloseSection r={r} f={f} archive={archive} />,
-      )}
+      <main id="main">
+        <HeroSection locale={locale} c={c} r={r} data={data} f={f} archive={archive} />
+        <JourneySection locale={locale} c={c} data={data} first={first} />
+        <CliSection locale={locale} c={c} r={r} total={F.total} skills={F.skills} skillsHref={GH_SKILLS} />
+        <FaqSection r={r} f={f} issuesHref={GH_ISSUES} />
+        <CloseSection r={r} f={f} archive={archive} />
+      </main>
       <SiteFooterA locale={locale} current={locale} />
     </div>
   );

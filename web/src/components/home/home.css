@@ -1,0 +1,100 @@
+/* The home page (components/home). Trays, brand, field and agent cells are in kit/kit.css; roles only. */
+.hm-hero{position:relative;padding:104px 24px 112px;text-align:center}
+.hm-hero>:not(.hm-around){position:relative}
+.kit .hm-hero h1{font-size:72px;line-height:1.16}
+.kit .hm-hero>p{margin:22px auto 30px;font-size:20px;line-height:1.65;color:var(--sq-ink-2);text-wrap:balance}
+.hm-do{display:flex;justify-content:center;gap:8px}
+.hm-goes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:40px;font-size:15px;font-weight:500;line-height:1.5;color:var(--sq-ink-2);--size:26px}
+.hm-goes li{display:inline-flex;align-items:center;gap:8px}
+.hm-around{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hm-around span{position:absolute;left:var(--x);top:var(--y);display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:24%;overflow:hidden;background:var(--sq-plate);box-shadow:0 0 0 1px rgba(19,19,26,.07),0 24px 60px -18px color-mix(in srgb,var(--c) 60%,transparent)}
+.hm-around img{display:block;width:62%;height:62%;object-fit:contain}
+.hm-around [data-shape="fill"] img{width:100%;height:100%}
+.hm-around [data-ink]{background:var(--sq-plate-ink)}
+
+/* sections: the heading on the left, the way to all of it on the right */
+.hm{padding-bottom:130px}
+.hm>section+section{padding-top:112px}
+.hm-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:28px;padding:0 6px}
+.kit .hm-head h2{margin:0;text-align:left}
+.hm-head p{max-width:40em;margin-top:10px;font-size:18px;line-height:1.6;color:var(--sq-ink-2);text-wrap:balance}
+.hm-head p b{color:var(--sq-ink);font-weight:600}
+.hm-head p span{white-space:nowrap}
+.hm-head p img{display:inline-block;width:1.15em;height:1.15em;margin-right:.28em;vertical-align:-.22em;object-fit:contain}
+.hm-head p img[data-shape="fill"]{border-radius:.26em}
+.hm-head a:not(.kit-pill):hover{text-decoration:underline;text-underline-offset:4px}
+.hm-find{max-width:372px;margin-bottom:18px}
+
+/* one brand taken apart */
+.hm-cell{height:256px;padding:20px 22px}
+.kit .hm-cell h3{font-size:17px;font-weight:620;letter-spacing:-.018em;line-height:1.4}
+.hm-cell>small{display:block}
+.hm-cell>div{position:absolute;left:22px;right:22px;bottom:22px;height:134px}
+.hm-logos{display:flex;gap:8px}
+.hm-logos span{flex:1;display:grid;place-items:center;min-width:0;border-radius:16px;background:var(--sq-plate);box-shadow:inset 0 0 0 1px var(--sq-ring)}
+.hm-logos span+span{flex:1.7}
+.hm-logos img{display:block;max-width:70%;height:46px;object-fit:contain}
+.hm-colors{display:flex;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--sq-ring)}
+.hm-colors span{flex:1;display:flex;align-items:flex-end;padding:10px 12px;font:500 13px/1.4 var(--sq-f-mono);letter-spacing:-.03em;white-space:nowrap}
+.hm-colors span:first-child{flex:none;width:32%}
+.hm-type{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.hm-type strong{font-size:62px;font-weight:700;line-height:.95;letter-spacing:-.05em;white-space:nowrap}
+.hm-type ul{font-size:14px;line-height:1.75;text-align:right;color:var(--sq-ink-2);white-space:nowrap}
+.hm-type li b{color:var(--sq-ink);font-weight:600}
+.hm-looks{display:flex;justify-content:center;align-items:center;gap:12px;border-radius:16px;background:var(--sq-plate);box-shadow:inset 0 0 0 1px var(--sq-ring)}
+.hm-looks>span{display:grid;justify-items:center;gap:10px}
+.kit .hm-looks small{color:#5a5a63}
+.hm-shots{display:flex;gap:8px;overflow:hidden}
+.hm-cell>.hm-shots{bottom:0;height:156px}
+.hm-shots img{flex:1;display:block;min-width:0;height:auto;aspect-ratio:390/760;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;background:var(--sq-plate);box-shadow:0 0 0 1px var(--sq-ring)}
+.hm-file{padding:14px 16px;border-radius:16px;background:var(--sq-panel);overflow:hidden}
+.hm-file code{display:block;font-size:13px;line-height:1.7;white-space:pre;color:var(--sq-ink-2)}
+
+/* real screens */
+.hm-phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.hm-phones a{display:block}
+.hm-phones img{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:390/760;padding:6px;border-radius:26px;background:var(--sq-panel);object-fit:cover;object-position:top;transition:background-color .2s}
+.hm-phones a:hover img{background:var(--sq-panel-hover)}
+.hm-phones span{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding:0 6px;font-size:15px;font-weight:600;line-height:1.5}
+
+/* the talk with an agent, and what comes of it */
+.hm-talk{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.hm-said{display:flex;flex-direction:column;gap:16px;padding:28px 30px;font-size:15px}
+.hm-me{align-self:flex-end;max-width:80%;padding:10px 16px;border-radius:18px 18px 6px 18px;background:var(--sq-btn);color:var(--sq-on-btn);line-height:1.5}
+.hm-said ul{display:grid;gap:12px;color:var(--sq-ink-2);line-height:1.5}
+.hm-said li{display:flex;gap:11px;align-items:flex-start}
+.hm-said li svg{width:17px;height:17px;margin-top:3px}
+.hm-said li code{color:var(--sq-ink)}
+.hm-it{align-self:flex-start;max-width:90%;padding:11px 16px;border-radius:18px 18px 18px 6px;background:var(--sq-panel);line-height:1.6}
+.hm-made{display:grid;place-items:center;padding:44px 26px 30px}
+.hm-made>small{position:absolute;left:24px;top:18px}
+.hm-made>div{width:236px;padding:22px 20px 20px;border-radius:24px;background:var(--sq-plate);color:#13131a;box-shadow:0 0 0 1px rgba(19,19,26,.07),var(--sq-lift);font-size:14px;line-height:1.5}
+.hm-made b{display:block;font-size:20px;font-weight:680;line-height:1.35;letter-spacing:-.02em}
+.hm-made p{margin:6px 0 14px;color:#5a5a63}
+.hm-made div>span:not(.bp-pt){display:block;margin-bottom:8px;padding:11px 12px;border-radius:8px;background:#f3f3f8;color:#5a5a63}
+.hm-made .bp-pt{width:100%;margin-top:6px}
+
+@media (max-width:1180px){
+  .hm-around span{width:calc(var(--s)*.76);height:calc(var(--s)*.76)}
+  .kit .hm-hero h1{font-size:60px}
+}
+@media (max-width:760px){
+  .hm-hero{padding:110px 18px 60px}
+  .kit .hm-hero h1{font-size:38px;line-height:1.2}
+  .kit .hm-hero>p{margin:14px auto 22px;font-size:17px}
+  .hm-goes{gap:10px 16px;margin-top:26px;font-size:14px}
+  .hm-around span{left:var(--mx);top:34px;width:44px;height:44px;box-shadow:0 0 0 1px rgba(19,19,26,.07),0 14px 30px -12px color-mix(in srgb,var(--c) 60%,transparent)}
+  .hm-around span[data-web]{display:none}
+  .hm{padding-bottom:90px}
+  .hm>section+section{padding-top:72px}
+  .hm-head{display:block;margin-bottom:18px;padding:0 4px}
+  .hm-head p{margin-top:8px;font-size:16px}
+  .hm-head .kit-pill{margin-top:14px}
+  .hm-find{max-width:none}
+  .hm-cell{height:240px;padding:18px 20px}
+  .hm-cell>div{left:20px;right:20px;bottom:20px;height:128px}
+  .hm-phones{grid-template-columns:repeat(5,56%);gap:10px;margin:0 -14px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+  .hm-talk{grid-template-columns:minmax(0,1fr)}
+  .hm-said{padding:22px 18px}
+  .hm-me,.hm-it{max-width:94%}
+}

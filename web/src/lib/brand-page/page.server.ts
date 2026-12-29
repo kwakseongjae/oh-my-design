@@ -262,7 +262,7 @@ function alternativesOf(id: string, faces: readonly ShownFace[], locale: PageLoc
     const reasons = [...new Set(entries.flatMap((s) => (s.reason ? [s.reason[locale]] : [])))];
     const css = `"${family}", sans-serif`;
     return {
-      family: FAMILY_NAME(family), css, instead: [...new Set(entries.map((s) => faces.find((f) => f.family === s.brandFamily)!.name))], sample: { ko: "송금 1,284", ja: "送金 1,284", "zh-Hant": "轉帳 1,284", "zh-Hans": "转账 1,284" }[lang] ?? "Send 1,284", lang, scripts,
+      family: FAMILY_NAME(family), css, instead: [...new Set(entries.map((s) => faces.find((f) => f.family === s.brandFamily)!.name))], sample: { ko: "가격 1,284", ja: "価格 1,284", "zh-Hant": "價格 1,284", "zh-Hans": "价格 1,284" }[lang] ?? "Price 1,284", lang, scripts,
       free: entries.every((s) => s.provider === "google" || /^(?:OFL|Apache|MIT)/i.test(s.licence ?? "") || TERMS[lookupFont(s.family).license] === "open"),
       reason: reasons.length ? reasons.join(" ") : null, off: offOf(entries),
       code: `/* a stand-in for ${entries[0].brandFamily}, not the brand face */\n@import url("${entries[0].cssUrl}");\n\nfont-family: ${css};`,

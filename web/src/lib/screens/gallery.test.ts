@@ -12,15 +12,14 @@ import {
   smallSrc,
   stillOn,
   typeOptions,
-  wallRows,
   type Filter,
   type GalleryModel,
   type GalleryService,
   type GalleryShot,
 } from "./gallery";
 
-/** The /screens gallery's, the screens pages' and the landing wall's rules: the filters and their URL, the card's
- *  stills, the type view, the links to a service's screens page, similar services, the wall. */
+/** The /screens gallery's and the screens pages' rules: the filters and their URL, the card's stills, the type view, the
+ *  links to a service's screens page, similar services. */
 
 const still = (width: number, key: string, thumb = true) => ({ width, still: `/s/${width}-${key}.jpg`, thumb: thumb ? `/s/${width}-${key}.thumb.jpg` : null, full: null });
 const shot = (slug: string, key: string, type: string, extra: Partial<GalleryShot> = {}): GalleryShot => ({
@@ -197,54 +196,5 @@ describe("filters", () => {
       { name: "인프런", platform: null },
     ];
     expect(orderServices(list, "ko").map((s) => s.name)).toEqual(["29CM", "당근", "컬리", "원티드", "인프런"]);
-  });
-});
-
-describe("the landing wall", () => {
-  const slugs = ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"];
-  const model = {
-    services: slugs.map((s) => service(s)),
-    shots: slugs.flatMap((s) => [shot(s, "home", "홈"), shot(s, "list", "목록"), shot(s, "detail", "상세")]),
-  };
-  const [a, b] = wallRows(model);
-
-  it("each row holds every service once: no service repeats in a row", () => {
-    for (const row of [a, b]) {
-      expect(row).toHaveLength(slugs.length);
-      expect(new Set(row.map((t) => t.slug)).size).toBe(slugs.length);
-    }
-  });
-  it("the first row leads with home screens in gallery order, the second starts halfway with another screen", () => {
-    expect(a.map((t) => t.slug)).toEqual(slugs);
-    expect(a.filter((t) => !t.wide).every((t) => t.key === "home")).toBe(true);
-    expect(b.map((t) => t.slug)).toEqual([...slugs.slice(5), ...slugs.slice(0, 5)]);
-    expect(b.filter((t) => !t.wide).every((t) => t.key === "list")).toBe(true);
-  });
-  it("two desktop stills per row from eight services up, one below, each at a service that has one", () => {
-    expect(a.filter((t) => t.wide).map((t) => t.slug)).toEqual(["s2", "s7"]);
-    expect(b.filter((t) => t.wide).map((t) => t.slug)).toEqual(["s8", "s3"]);
-    const small = wallRows({ services: model.services.slice(0, 4), shots: model.shots.filter((s) => ["s0", "s1", "s2", "s3"].includes(s.slug)) });
-    expect(small[0].filter((t) => t.wide)).toHaveLength(1);
-    const noWebAt2 = wallRows({
-      services: model.services.slice(0, 4),
-      shots: model.shots.filter((s) => ["s0", "s1", "s2", "s3"].includes(s.slug)).map((s) => (s.slug === "s2" ? { ...s, stills: s.stills.filter((x) => x.width === 390) } : s)),
-    });
-    expect(noWebAt2[0].filter((t) => t.wide).map((t) => t.slug)).toEqual(["s3"]);
-  });
-  it("no still appears twice on the wall, even where both rows would draw the same service wide", () => {
-    const srcs = [...a, ...b].map((t) => `${t.slug} ${t.src}`);
-    expect(new Set(srcs).size).toBe(srcs.length);
-    // eleven services: the second row's second slot lands on a service the first row drew wide, and moves on
-    const eleven = Array.from({ length: 11 }, (_, i) => `t${i}`);
-    const [ra, rb] = wallRows({ services: eleven.map((s) => service(s)), shots: eleven.flatMap((s) => [shot(s, "home", "홈"), shot(s, "list", "목록")]) });
-    const wideA = ra.filter((t) => t.wide).map((t) => t.slug);
-    const wideB = rb.filter((t) => t.wide).map((t) => t.slug);
-    expect(wideA).toEqual(["t2", "t7"]);
-    expect(wideB.some((s) => wideA.includes(s))).toBe(false);
-    expect(wideB).toHaveLength(2);
-  });
-  it("each still opens its service's screens page at that screen on its device, and loads the small rendition", () => {
-    expect(a[0]).toMatchObject({ href: "/screens/s0#home", src: "/s/390-home.thumb.jpg", title: "홈 화면", name: "S0" });
-    expect(a.find((t) => t.wide)).toMatchObject({ href: "/screens/s2?device=desktop#home", src: "/s/1440-home.thumb.jpg" });
   });
 });

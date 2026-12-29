@@ -1,9 +1,9 @@
 /* One recorded part, drawn live (brand-page/sample.tsx), and the plate it stands on. */
 /* a plate: white in both schemes, dark for what was drawn for a dark ground */
-.bp-plate{background:var(--sq-plate);color:#13131a;--sq-focus:var(--sq-p600)}
+.kit .bp-plate{background:var(--sq-plate);color:#13131a;--sq-focus:var(--sq-p600)}
 .kit .bp-plate small{color:#5a5a63}
-.bp-plate[data-ground="soft"]{background:#efeff4}
-.bp-plate[data-ground="dark"]{background:var(--sq-plate-ink);color:#f5f5f8;--sq-focus:var(--sq-p400)}
+.kit .bp-plate[data-ground="soft"]{background:#efeff4}
+.kit .bp-plate[data-ground="dark"]{background:var(--sq-plate-ink);color:#f5f5f8;--sq-focus:var(--sq-p400)}
 .kit .bp-plate[data-ground="dark"] small{color:#a4a4ae}
 
 /* it answers the pointer and the keyboard as the file records it */
