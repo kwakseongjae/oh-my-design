@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "쇼핑몰 첫 화면은 각진 흰 진열대로 꾸리고, 회사 소개에는 브랜드 초록을 씁니다.",
+    "en": "The shop opens with a white grid of square photos, and the company site uses brand green."
+  },
+  "lede": {
+    "ko": "올리브영 쇼핑몰 첫 화면은 흰 바탕에 짙은 회색 글자를 씁니다.",
+    "en": "Olive Young's shop opens with dark grey text on white."
+  },
+  "body": [
+    {
+      "ko": "쇼핑몰은 흰 바탕에 각진 상품 사진과 네모 찜 버튼이 빼곡히 들어섭니다. 찜 버튼은 그림자 없이 연한 회색 테두리로 감쌉니다.",
+      "en": "The shop packs square product photos and square wishlist buttons onto pure white. Thin light grey borders frame the wishlist buttons without shadows."
+    },
+    {
+      "ko": "쇼핑몰과 회사 소개 사이트는 색과 서체를 다르게 씁니다. 회사 소개에는 공식 올리브 그린과 전용 서체 CJONLYONENew를 씁니다. 쇼핑몰은 영문과 숫자에 Montserrat를 쓰고, 한글은 기기에 따라 다른 서체로 표시합니다.",
+      "en": "The shop and company site use colour and type differently. The company site uses Olive Green and CJONLYONENew. The shop uses Montserrat for English and digits, while Korean type varies by device."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "회사 소개에 쓰는 초록",
+        "en": "Brand green on the company site"
+      },
+      "text": {
+        "ko": "공식 올리브 그린은 회사 소개 첫 화면에 씁니다. 쇼핑몰 첫 화면은 흰색과 회색이 중심입니다.",
+        "en": "Official Olive Green appears on the corporate home page. White and grey dominate the shop front."
+      },
+      "on": "colors.corporate-brand-green"
+    },
+    {
+      "title": {
+        "ko": "각진 사진과 네모 찜 버튼",
+        "en": "Square photos and wishlist boxes"
+      },
+      "text": {
+        "ko": "상품 사진과 찜 버튼 모두 모서리를 둥글리지 않습니다. 찜 버튼에는 그림자 없이 얇은 회색 테두리를 씁니다.",
+        "en": "Both product photos and wishlist buttons keep square corners. Wishlist buttons have thin grey borders and no shadows."
+      },
+      "on": "components.wishlist-control"
+    },
+    {
+      "title": {
+        "ko": "지금 배너 번호만 둥글게",
+        "en": "A dark pill for the current banner"
+      },
+      "text": {
+        "ko": "나머지 배너 번호는 옅은 회색 글자뿐입니다. 지금 보는 번호만 짙은 먹색 바탕에 모서리 {rounded.pagination-current}로 감쌉니다.",
+        "en": "Other banner numbers sit in pale grey text. Only the current number gets a dark fill with {rounded.pagination-current} corners."
+      },
+      "on": "components.pagination-current"
+    },
+    {
+      "title": {
+        "ko": "자간을 좁힌 쇼핑몰 서체",
+        "en": "Tight type for dense shelves"
+      },
+      "text": {
+        "ko": "쇼핑몰 본문은 {typography.storefront-body.fontSize}로 자간을 좁히고, 영문과 숫자에 Montserrat를 씁니다. 회사 소개는 CJONLYONENew를 씁니다.",
+        "en": "Shop body text uses tight spacing at {typography.storefront-body.fontSize}, with Montserrat for English and digits. Corporate pages use CJONLYONENew."
+      },
+      "on": "fonts.roles"
+    }
+  ]
+}

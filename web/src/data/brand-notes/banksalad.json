@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "금융 조건을 흰 바탕에 펼쳐 놓고, 초록으로 누를 곳을 짚어 줍니다.",
+    "en": "Financial terms sit on white, and green shows where to press."
+  },
+  "lede": {
+    "ko": "뱅크샐러드는 꾸밈을 줄이고 비교할 정보와 초록 버튼을 앞세웁니다.",
+    "en": "Banksalad keeps ornament sparse and highlights comparison details and green buttons."
+  },
+  "body": [
+    {
+      "ko": "카드 혜택과 금리 조건을 검정에 가까운 글자로 촘촘히 펼쳐 놓습니다. 읽는 글은 보통 굵기, 제목과 중요한 말은 굵게 씁니다.",
+      "en": "Card perks and loan rates are set closely in type that is almost black. Body copy stays regular while titles and key words turn bold."
+    },
+    {
+      "ko": "초록은 하는 일에 따라 둘로 나눕니다. 메뉴에 마우스를 올리면 밝은 초록 {colors.primary}으로 바뀌고, 대출 버튼에는 짙은 초록 {colors.action}을 씁니다. 모서리도 쓰임마다 다르게 둥글립니다.",
+      "en": "Two greens split the work. Menu links turn bright green {colors.primary} on hover, while the loan button uses deeper green {colors.action}. Corners also change with each element's role."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "대출 버튼의 짙은 초록",
+        "en": "A deeper green for loans"
+      },
+      "text": {
+        "ko": "대출 금리 조회처럼 가로폭을 채우는 주요 버튼에는 한 톤 짙은 초록을 씁니다.",
+        "en": "The green steps darker for actions that span the full width, like checking loan rates."
+      },
+      "on": "components.primary-action"
+    },
+    {
+      "title": {
+        "ko": "쓰임마다 다른 모서리",
+        "en": "Corners by role"
+      },
+      "text": {
+        "ko": "고객 안전 카드는 모서리가 {rounded.card}입니다. 펼침 목록은 둥글리지 않고 각지게 둡니다.",
+        "en": "Customer safety cards have {rounded.card} corners. Expandable rows stay square."
+      },
+      "on": "rounded.card"
+    },
+    {
+      "title": {
+        "ko": "굵기로 나눈 서체",
+        "en": "One face sorted by weight"
+      },
+      "text": {
+        "ko": "확인한 공개 웹페이지 다섯 곳은 모두 Pretendard를 씁니다. 본문은 {typography.body.fontSize} 보통 굵기, 제목은 굵게 씁니다.",
+        "en": "All five public pages examined use Pretendard. Reading text is regular {typography.body.fontSize}, and titles are bold."
+      },
+      "on": "fonts.roles.sans"
+    },
+    {
+      "title": {
+        "ko": "누르면 어두워지는 버튼",
+        "en": "A button that dims on press"
+      },
+      "text": {
+        "ko": "대출 버튼은 높이 {components.primary-action.height}입니다. 마우스를 올리거나 누르면 얇은 검은 막이 덮입니다.",
+        "en": "The loan button is {components.primary-action.height} high. Hovering or pressing lays a faint black film over the green."
+      },
+      "on": "components.primary-action"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "숙소 사진을 앞세우고, 파란 버튼으로 검색한 뒤 둥근 단추로 조건을 추립니다.",
+    "en": "Stay photos lead the page, with a blue search button and round filters to narrow the list."
+  },
+  "lede": {
+    "ko": "여기어때는 사진을 앞세우고, 숙소 정보를 일정한 순서로 놓아 비교와 예약을 돕습니다.",
+    "en": "YEOGIEOTTAE leads with photos and puts stay details in a consistent order to help visitors compare and book."
+  },
+  "body": [
+    {
+      "ko": "숙소 목록에서는 사진 아래에 등급과 이름, 위치, 평점, 가격을 차례로 놓습니다. 홈의 검색 버튼과 선택한 탭에는 파랑을 씁니다. YDS에서는 할인이나 경고는 빨강, 평점은 노랑으로 나눕니다.",
+      "en": "In the listings, the photo is followed by grade, name, location, rating and price. The home page uses blue for the search button and selected tabs. In YDS, red marks discounts or warnings and yellow highlights ratings."
+    },
+    {
+      "ko": "디자인 시스템 YDS가 색과 서체, 여백의 기준을 정합니다. 채도 있는 색에는 임의로 투명도를 얹지 않습니다.",
+      "en": "The YDS design system sets standards for colour, type and spacing. Vivid colours never take arbitrary opacity."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "사진만 반응하는 숙소 카드",
+        "en": "Cards where only the photo shifts"
+      },
+      "text": {
+        "ko": "모서리 {rounded.lg}의 흰 카드에 사진과 숙소 정보를 담습니다. 마우스를 올려도 틀은 가만히 있고 사진만 짙어집니다.",
+        "en": "White cards with {rounded.lg} corners hold each photo and its details. Hovering leaves the frame still and deepens only the photo."
+      },
+      "on": "components.listing-card"
+    },
+    {
+      "title": {
+        "ko": "조건을 고르는 둥근 단추",
+        "en": "Round buttons for filtering"
+      },
+      "text": {
+        "ko": "높이 {components.filter-chip.height}의 둥근 흰 단추로 가격대와 등급을 고릅니다. 가격 단추를 키보드로 고르면 테두리가 어두운 남색으로 바뀝니다.",
+        "en": "Round white buttons, {components.filter-chip.height} high, filter by price and grade. Keyboard focus turns the price filter's border dark navy."
+      },
+      "on": "components.filter-chip"
+    },
+    {
+      "title": {
+        "ko": "지도 위 가격 말풍선",
+        "en": "Price markers on the map"
+      },
+      "text": {
+        "ko": "YDS의 지도 가격 표지는 흰 바탕에 모서리가 {rounded.xl}입니다.",
+        "en": "YDS map price markers have white backgrounds and {rounded.xl} corners."
+      },
+      "on": "components.price-marker"
+    },
+    {
+      "title": {
+        "ko": "밑줄과 취소선의 규칙",
+        "en": "Rules for underlines and strikes"
+      },
+      "text": {
+        "ko": "한글과 영문, 숫자 모두 Pretendard로 맞추고 자간을 바꾸지 않습니다. 밑줄은 링크에만, 취소선은 할인 전 가격에만 씁니다.",
+        "en": "Pretendard sets Korean, English and numbers with default spacing. Underlines belong to links, and strikethroughs to original prices."
+      },
+      "on": "## Typography"
+    }
+  ]
+}

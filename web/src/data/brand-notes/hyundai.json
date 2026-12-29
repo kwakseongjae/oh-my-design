@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "각진 남색 버튼과 전용 서체로 차량 화면의 중심을 잡습니다.",
+    "en": "Square navy buttons and bespoke type anchor the vehicle pages."
+  },
+  "lede": {
+    "ko": "현대자동차 한국 사이트는 둥글림과 그림자를 줄이고, 남색과 청록으로 역할을 나눕니다.",
+    "en": "Hyundai's Korean site uses few curves and shadows, splitting navy and teal by role."
+  },
+  "body": [
+    {
+      "ko": "검은 글자와 각진 남색 버튼을 함께 씁니다. 메뉴와 하단 펼침 버튼도 그림자 없이 평평합니다. 홈에는 둥근 챗봇 버튼도 있습니다.",
+      "en": "Square navy buttons sit alongside black text. Menus and footer toggles stay flat without shadows. The home page also has a round chatbot button."
+    },
+    {
+      "ko": "파랑은 쓰임에 따라 나눕니다. 차량 버튼은 짙은 남색, 넘겨 보는 사진의 현재 표시는 청록입니다. 제목과 본문에는 현대 전용 서체를 두 벌 씁니다.",
+      "en": "Blue splits by job. Vehicle buttons are deep navy, while active slide markers turn teal. Headings and body text use two Hyundai typefaces."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "각진 남색 버튼",
+        "en": "Square navy buttons"
+      },
+      "text": {
+        "ko": "차량 목록과 아이오닉 6 소개의 주요 버튼은 높이 {components.vehicle-action.height}입니다. 모서리를 둥글리지 않습니다.",
+        "en": "Main buttons in the catalogue and IONIQ 6 introduction stand {components.vehicle-action.height} high. Their corners stay completely square."
+      },
+      "on": "components.vehicle-action"
+    },
+    {
+      "title": {
+        "ko": "현재 순서를 알리는 청록",
+        "en": "Teal for the current slide"
+      },
+      "text": {
+        "ko": "홈에서 사진을 넘길 때 현재 순서를 나타내는 점과 선택한 탭 글자에 청록을 씁니다. 나머지 탭 글자는 회색입니다.",
+        "en": "On the home page, teal marks the current slide dot and selected tab text. The other tabs have grey text at rest."
+      },
+      "on": "colors.accent-teal"
+    },
+    {
+      "title": {
+        "ko": "제목과 본문의 전용 서체",
+        "en": "Two Hyundai typefaces"
+      },
+      "text": {
+        "ko": "{typography.display-h2.fontSize} 제목에는 HyundaiSansHeadKR을 씁니다. 본문과 버튼에는 HyundaiSansTextKR을 씁니다.",
+        "en": "HyundaiSansHeadKR sets {typography.display-h2.fontSize} headings. HyundaiSansTextKR handles body text and buttons."
+      },
+      "on": "fonts.roles"
+    },
+    {
+      "title": {
+        "ko": "챗봇에만 넣은 그림자",
+        "en": "One shadow for the chatbot"
+      },
+      "text": {
+        "ko": "차량 버튼과 메뉴는 평평합니다. 홈에서는 둥근 하늘색 챗봇 버튼에만 그림자를 넣습니다.",
+        "en": "Vehicle buttons and menus sit flat. On the home page only the round cyan chatbot button casts a shadow."
+      },
+      "on": "components.chatbot-trigger"
+    }
+  ]
+}
