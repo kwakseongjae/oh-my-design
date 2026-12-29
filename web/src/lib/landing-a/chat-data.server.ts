@@ -179,16 +179,11 @@ const CHAT_PREFERRED_BUTTON: Readonly<Record<string, string>> = { yanolja: "outl
 /**
  * Tiers a generic card takes by name where the role ladders below would pick another. Toss's card
  * title is its h3 (round 11). CADDi publishes an unnamed size scale (12–48px, sizes without weights)
- * whose §3 says 16px leads and 14px follows; its 20px step titles the card. `strong: null` is running text.
- * Kurly and SOCAR are held where they were before the reading of 2026-12-29 added sizes to their files. The new ones would
- * suit better (Kurly's row title 28px / 600 and price 16px / 700, SOCAR's offer title 18px / 600), but they change the
- * hero, so they wait for the owner.
+ * whose §3 says 16px leads and 14px follows; its 20px step titles the card.
  */
-const PIN: Readonly<Record<string, { readonly title?: string; readonly text?: string; readonly small?: string; readonly strong?: string | null }>> = {
+const PIN: Readonly<Record<string, { readonly title?: string; readonly text?: string; readonly small?: string }>> = {
   toss: { title: "h3" },
   caddi: { title: "l", text: "m", small: "s" },
-  kurly: { title: "category-tab", strong: null },
-  socar: { strong: null },
 };
 
 /* ---------- coverage ---------- */
@@ -549,8 +544,6 @@ const markOn = (primary: Tok | null, fill: string | null) => (primary && fill &&
 
 /** Emphasised short text (a price, a value): the label tier, else the largest emphasised tier of 14–20px, else running text. */
 function strongType(id: string, s: ResolvedSlots): TypeToks | null {
-  const pin = PIN[id]?.strong;
-  if (pin !== undefined) return pin ? tierType(id, pin) : textType(id, s);
   const lab = slotType(id, s.label);
   if (lab) return lab;
   const pick = largest(tiersOf(id).filter((t) => t.weight != null && t.weight >= 600 && t.size >= 14 && t.size <= 20 && !INPUT_KEY.test(t.k)));

@@ -19,6 +19,12 @@
    "kind": "documentation",
    "url": "https://www.notion.com/help",
    "inspected": "2026-12-29"
+  },
+  {
+   "id": "notion-pricing-2026-12",
+   "kind": "marketing",
+   "url": "https://www.notion.com/pricing",
+   "inspected": "2026-12-29"
   }
  ],
  "sources": [
@@ -39,6 +45,24 @@
    "kind": "product-surface",
    "url": "https://www.notion.com/help",
    "captured": "2026-12-29"
+  },
+  {
+   "id": "notion-home-controls",
+   "kind": "product-surface",
+   "url": "https://www.notion.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "notion-pricing",
+   "kind": "product-surface",
+   "url": "https://www.notion.com/pricing",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "notion-help-controls",
+   "kind": "product-surface",
+   "url": "https://www.notion.com/help",
+   "captured": "2026-12-29"
   }
  ],
  "roles": {
@@ -49,7 +73,7 @@
    "computed-style"
   ],
   "hangul": [
-   "Apple SD Gothic Neo",
+   "-apple-system",
    "notion-home-ko-2026-12",
    "notion-home-ko-type",
    "computed-style"
@@ -78,20 +102,21 @@
    "distribution": "commercial",
    "note": "Klim's reading of Helvetica, a variable font of 2025. Notion names it nowhere; it was read from the page."
   },
-  "Apple SD Gothic Neo": {
+  "-apple-system": {
+   "name": "the device's own face",
    "scripts": [
     "hangul"
    ],
    "evidence": [
     "live-surface-use"
    ],
-   "surface": "Hangul on notion.com/ko, on Apple devices",
+   "surface": "Hangul on notion.com/ko",
    "platforms": [
     "web"
    ],
    "source": "https://www.notion.com/ko",
    "distribution": "none-asserted",
-   "note": "Die Grotesk has no Hangul and the stack names no Korean face, so each device draws its own; this is Apple's."
+   "note": "Die Grotesk has no Hangul and the stack names no Korean face, so each device draws its own. On the Mac of this reading that was Apple SD Gothic Neo."
   },
   "NotionInter": {
    "name": "Notion Inter",
@@ -101,7 +126,7 @@
    "evidence": [
     "live-surface-use"
    ],
-   "surface": "the Help Center and the cookie panel of notion.com",
+   "surface": "the Help Center; the comparison table and the questions of the pricing page; the cookie panel",
    "platforms": [
     "web"
    ],
@@ -113,7 +138,7 @@
  "substitutes": {
   "Die Grotesk": "notion.die-grotesk",
   "NotionInter": "notion.inter",
-  "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo"
+  "-apple-system": "platform.apple-sd-gothic-neo"
  },
  "steps": [
   {
@@ -140,16 +165,16 @@
      "use": "title of a part of a marketing page"
     },
     "lead": {
-     "fontSize": "20px",
-     "fontWeight": 420,
-     "lineHeight": "30px",
-     "use": "statement beside a picture"
+     "fontSize": "18px",
+     "fontWeight": 400,
+     "lineHeight": "28px",
+     "use": "sentence under the first headline"
     },
     "body": {
      "fontSize": "16px",
      "fontWeight": 400,
      "lineHeight": "24px",
-     "use": "menu, cards and running text"
+     "use": "text under a card title"
     },
     "action": {
      "fontSize": "16px",
@@ -168,6 +193,12 @@
      "fontWeight": 420,
      "lineHeight": "16px",
      "use": "heads of the footer"
+    },
+    "card-title": {
+     "fontSize": "16px",
+     "fontWeight": 500,
+     "lineHeight": "24px",
+     "use": "title of a card"
     }
    }
   },
@@ -216,6 +247,31 @@
      "use": "Help Center, list of articles"
     }
    }
+  },
+  {
+   "surface": "notion-pricing-2026-12",
+   "source": "notion-pricing",
+   "method": "computed-style",
+   "family": [
+    "Die Grotesk, sans-serif",
+    "notion-pricing-2026-12",
+    "notion-pricing",
+    "computed-style"
+   ],
+   "roles": {
+    "plan-title": {
+     "fontSize": "32px",
+     "fontWeight": 700,
+     "lineHeight": "40px",
+     "use": "pricing page, what a plan is for"
+    },
+    "plan-note": {
+     "fontSize": "13px",
+     "fontWeight": 420,
+     "lineHeight": "20px",
+     "use": "pricing page, list of a plan"
+    }
+   }
   }
  ],
  "facts": [
@@ -228,6 +284,12 @@
    "claim": "the picture of the app on the home page",
    "value": "set in the device's system face (system-ui), 14px / 20px at weight 450; the app itself was not opened",
    "url": "https://www.notion.com/",
+   "method": "computed-style"
+  },
+  {
+   "claim": "https://www.notion.com/product",
+   "value": "shows the home page; an unknown address on notion.com asks for a sign-in (401), so it proves nothing about a page",
+   "url": "https://www.notion.com/product",
    "method": "computed-style"
   }
  ],
@@ -263,7 +325,7 @@
    }
   },
   {
-   "for": "Apple SD Gothic Neo",
+   "for": "-apple-system",
    "script": "hangul",
    "family": "Pretendard Variable",
    "target": "platform.apple-sd-gothic-neo",
@@ -286,6 +348,317 @@
   "label": [
    "14px / 20px, 500, NotionInter",
    "2026-07-13"
+  ],
+  "colors.primary": [
+   "#0075de, the blue of the main button",
+   "2026-07-13"
+  ],
+  "lead": [
+   "20px / 30px, 420: words inside the picture of the app, not a size of the page",
+   "2026-12-29, corrected the same day"
+  ],
+  "components.marketing-primary-action": [
+   "8px corners, 36 and 38px high, #0075de; hover #005bab",
+   "2026-07-13"
   ]
- }
+ },
+ "dropFaces": [
+  "Apple SD Gothic Neo"
+ ],
+ "drop": [
+  "colors.muted",
+  "colors.docs-layer",
+  "colors.primary-hover",
+  "rounded.docs-input",
+  "rounded.control",
+  "components.help-search"
+ ],
+ "values": [
+  {
+   "group": "colors",
+   "surface": "notion-home-2026-12",
+   "source": "notion-home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "primary": "#000000",
+    "on-primary": "#ffffff",
+    "surface": "#f6f5f4",
+    "surface-hover": "#dfdcd9",
+    "canvas": "#ffffff",
+    "ink": "#000000",
+    "focus-ring": "#78736f"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "notion-pricing-2026-12",
+   "source": "notion-pricing",
+   "method": "computed-style",
+   "values": {
+    "plan-layer": "#f9f9f8"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "notion-help-2026-12",
+   "source": "notion-help-controls",
+   "method": "live-state-probe",
+   "values": {
+    "help-action": "#0075de",
+    "help-action-hover": "#005bab"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "notion-help-2026-12",
+   "source": "notion-help-controls",
+   "method": "computed-style",
+   "values": {
+    "help-link": "#615d59"
+   }
+  },
+  {
+   "group": "rounded",
+   "surface": "notion-home-2026-12",
+   "source": "notion-home-controls",
+   "method": "computed-style",
+   "values": {
+    "pill": "9999px",
+    "card": "12px"
+   }
+  },
+  {
+   "group": "rounded",
+   "surface": "notion-help-2026-12",
+   "source": "notion-help-controls",
+   "method": "computed-style",
+   "values": {
+    "help-topic": "4px",
+    "help-control": "8px",
+    "help-card": "16px"
+   }
+  },
+  {
+   "group": "spacing",
+   "surface": "notion-home-2026-12",
+   "source": "notion-home-controls",
+   "method": "computed-style",
+   "values": {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16
+   }
+  },
+  {
+   "group": "spacing",
+   "surface": "notion-help-2026-12",
+   "source": "notion-help-controls",
+   "method": "computed-style",
+   "values": {
+    "xl": 24
+   }
+  },
+  {
+   "group": "spacing",
+   "surface": "notion-pricing-2026-12",
+   "source": "notion-pricing",
+   "method": "computed-style",
+   "values": {
+    "2xl": 32
+   }
+  },
+  {
+   "group": "components",
+   "surface": "notion-home-2026-12",
+   "source": "notion-home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "marketing-primary-action": {
+     "type": "button",
+     "rounded": "9999px",
+     "backgroundColor": "#000000",
+     "textColor": "#ffffff",
+     "padding": "6px 23px",
+     "height": "44px",
+     "typography": "16px / 500",
+     "hover": "rgba(0, 0, 0, 0.75)",
+     "pressed": "rgba(0, 0, 0, 0.898)",
+     "focus": "bg rgba(0, 0, 0, 0.75); outline 2px solid #78736f; outline-offset 2px",
+     "use": "Get Notion free, the first button of the home page, 162.5px wide. Its corners compute to 9999.01px, which is a full round; 1px transparent border."
+    },
+    "marketing-secondary-action": {
+     "type": "button",
+     "rounded": "9999px",
+     "backgroundColor": "#f6f5f4",
+     "textColor": "#000000",
+     "padding": "6px 23px",
+     "height": "44px",
+     "typography": "16px / 500",
+     "hover": "#dfdcd9",
+     "pressed": "#dfdcd9",
+     "focus": "bg #dfdcd9; outline 2px solid #78736f; outline-offset 2px",
+     "use": "Request a demo, beside the first button and as wide."
+    },
+    "header-try": {
+     "type": "button",
+     "rounded": "9999px",
+     "padding": "4px 12px",
+     "height": "32px",
+     "typography": "14px / 500",
+     "hover": "rgba(0, 0, 0, 0.1)",
+     "pressed": "rgba(0, 0, 0, 0.1)",
+     "focus": "outline 2px solid #78736f; outline-offset 2px",
+     "use": "Try Notion in the header. The link is transparent on a wrapper filled rgba(0, 0, 0, 0.05); label rgba(0, 0, 0, 0.95)."
+    },
+    "header-link": {
+     "type": "button",
+     "rounded": "9999px",
+     "padding": "2px 12px",
+     "height": "32px",
+     "typography": "14px / 420",
+     "hover": "#f6f5f4",
+     "pressed": "#f6f5f4",
+     "focus": "outline 2px solid #78736f; outline-offset 2px",
+     "use": "Product, How to, Enterprise and Pricing in the header. Transparent; label rgba(0, 0, 0, 0.95)."
+    },
+    "carousel-action": {
+     "type": "button",
+     "rounded": "9999px",
+     "backgroundColor": "#ffffff",
+     "border": "1px solid rgba(0, 0, 0, 0.1)",
+     "padding": "0px",
+     "height": "40px",
+     "hover": "#f6f5f4",
+     "pressed": "#f6f5f4",
+     "focus": "bg #f6f5f4; outline 2px solid #78736f; outline-offset 2px",
+     "use": "Round arrow of the row of customer workspaces, 40 by 40px. The arrow with nowhere to go is rgba(0, 0, 0, 0.3) and marked aria-disabled."
+    },
+    "language-picker": {
+     "type": "button",
+     "rounded": "9999px",
+     "backgroundColor": "#ffffff",
+     "border": "1px solid rgba(0, 0, 0, 0.1)",
+     "padding": "8px 16px",
+     "height": "38px",
+     "typography": "14px / 500",
+     "hover": "#f6f5f4",
+     "pressed": "#f6f5f4",
+     "focus": "bg #f6f5f4; outline 2px solid #78736f; outline-offset 2px",
+     "use": "English (US) in the footer. It was not opened."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "notion-home-2026-12",
+   "source": "notion-home-controls",
+   "method": "computed-style",
+   "values": {
+    "picture-card": {
+     "type": "card",
+     "backgroundColor": "#f6f5f4",
+     "rounded": "12px",
+     "padding": "0px",
+     "use": "Customer workspaces on the home page, 400 by 550px, a picture to the edge. The softest of shadows, given under Elevation."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "notion-pricing-2026-12",
+   "source": "notion-pricing",
+   "method": "computed-style",
+   "values": {
+    "plan-card": {
+     "type": "card",
+     "backgroundColor": "#f9f9f8",
+     "rounded": "12px",
+     "padding": "32px 32px 0px",
+     "use": "The plan the pricing page puts forward, 614px wide. The plan beside it is #ffffff with a 2px #f6f5f4 edge."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "notion-help-2026-12",
+   "source": "notion-help-controls",
+   "method": "live-state-probe",
+   "values": {
+    "docs-primary-action": {
+     "type": "button",
+     "backgroundColor": "#0075de",
+     "textColor": "#ffffff",
+     "rounded": "8px",
+     "padding": "4px 14px",
+     "height": "36px",
+     "typography": "16px / 500",
+     "hover": "#005bab",
+     "pressed": "#005bab",
+     "focus": "bg #005bab; outline 2px solid #0075de; outline-offset 2px",
+     "use": "Start learning, in the Help Center only. Its header button Try Notion has the same two blues at 28px high."
+    },
+    "docs-secondary-action": {
+     "type": "button",
+     "backgroundColor": "#ffffff",
+     "border": "1px solid rgba(0, 0, 0, 0.1)",
+     "rounded": "8px",
+     "padding": "4px 14px",
+     "height": "36px",
+     "typography": "16px / 500",
+     "hover": "#f6f5f4",
+     "pressed": "#f6f5f4",
+     "focus": "bg #f6f5f4; outline 2px solid #0075de; outline-offset 2px",
+     "use": "View more, in the Help Center. Label rgba(0, 0, 0, 0.95)."
+    },
+    "help-topic-link": {
+     "type": "button",
+     "backgroundColor": "#f9f9f8",
+     "textColor": "#000000",
+     "rounded": "4px",
+     "padding": "4px 16px",
+     "height": "28px",
+     "typography": "14px / 400",
+     "hover": "opacity 0.7",
+     "pressed": "opacity 0.7",
+     "focus": "outline 2px solid #0075de; outline-offset 2px",
+     "use": "Billing and the other suggested topics under the search field."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "notion-help-2026-12",
+   "source": "notion-help-controls",
+   "method": "live-state-probe",
+   "values": {
+    "help-search": {
+     "type": "input",
+     "border": "1px solid rgba(0, 0, 0, 0.08)",
+     "rounded": "200px",
+     "padding": "16px 16px 16px 24px",
+     "height": "56px",
+     "typography": "16px / 400",
+     "use": "Search field of the Help Center, 800px wide; the box is a wrapper around a transparent input.",
+     "states": "hover and keyboard focus read 2026-12-29: neither the field nor its box changed"
+    },
+    "help-card": {
+     "type": "card",
+     "backgroundColor": "#f6f5f4",
+     "rounded": "16px",
+     "padding": "24px",
+     "use": "Popular topics of the Help Center, 252px wide, three in a row; no edge and no shadow."
+    }
+   }
+  },
+  {
+   "group": "prose",
+   "surface": "notion-home-2026-12",
+   "source": "notion-home-controls",
+   "method": "computed-style",
+   "values": {
+    "shadow.picture-card": "rgba(0,0,0,0.01) 0px 0.175px 1.041px, rgba(0,0,0,0.02) 0px 0.8px 2.925px, rgba(0,0,0,0.027) 0px 2.025px 7.847px, rgba(0,0,0,0.04) 0px 4px 18px"
+   }
+  }
+ ]
 }
