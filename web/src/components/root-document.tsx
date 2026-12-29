@@ -82,11 +82,18 @@ const SITE_JSON_LD = {
   ],
 };
 
+const BLOG_JSON_LD = {
+  ...SITE_JSON_LD,
+  "@graph": SITE_JSON_LD["@graph"].filter((item) => item["@type"] !== "SoftwareApplication"),
+};
+
 export function RootDocument({
+  blog = false,
   lang,
   className,
   children,
 }: Readonly<{
+  blog?: boolean;
   lang: "en" | "ko" | "ja" | "zh-Hant-TW";
   className: string;
   children: React.ReactNode;
@@ -102,13 +109,13 @@ export function RootDocument({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(blog ? BLOG_JSON_LD : SITE_JSON_LD) }}
         />
       </head>
       <body className="min-h-full flex flex-col">
         <ThemeProvider>{children}</ThemeProvider>
         <AnalyticsInit />
-        <AnalyticsConsent />
+        <AnalyticsConsent blogLocale={blog && (lang === "ko" || lang === "en") ? lang : undefined} />
         <VercelAnalytics />
         {GA_ID && (
           <>

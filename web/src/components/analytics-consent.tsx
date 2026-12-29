@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { siteHref } from "@/lib/site";
 import { usePathname } from "next/navigation";
 import {
   getStoredConsent,
@@ -83,11 +84,14 @@ function consentLocale(pathname: string): ConsentLocale {
  *
  * GA's own page_view comes from gtag config + enhanced measurement.
  */
-export function AnalyticsConsent() {
+export function AnalyticsConsent({ blogLocale }: { blogLocale?: "ko" | "en" }) {
   const [showBanner, setShowBanner] = useState(false);
   const pathname = usePathname();
-  const copy = CONSENT_COPY[consentLocale(pathname)];
-  const privacyHref = consentLocale(pathname) === "ko" ? "/privacy/ko" : "/privacy";
+  // On the blog host the Korean root is / and article paths have no locale prefix.
+  const loc = blogLocale ?? consentLocale(pathname);
+  const copy = CONSENT_COPY[loc];
+  const privacy = loc === "ko" ? "/privacy/ko" : "/privacy";
+  const privacyHref = blogLocale ? siteHref(privacy) : privacy;
 
   const applyGrant = useCallback(() => {
     grantGAConsent();
@@ -171,7 +175,6 @@ export function AnalyticsConsent() {
   // (regulatory practice: refusing is as easy as agreeing). On phones it is a compact card
   // fixed to the bottom edge, below the hero's actions. Presentation only: the geo /
   // stored-choice / accept / decline logic above is unchanged.
-  const loc = consentLocale(pathname);
   return (
     <div
       ref={card}

@@ -1,11 +1,24 @@
 ---
 title: "한글 본문은 몇 px로 쓸까? 한국 서비스 144곳은 절반 넘게 16px였습니다"
-description: "한국 서비스 144곳의 웹 본문 글자 크기를 모았더니 16px가 54.9%, 14px가 22.9%였습니다. 행간은 1.5가 가장 많았습니다. 제품 화면과 소개 페이지의 차이, 바로 쓸 수 있는 시작값도 정리했습니다."
+description: "한국 서비스 144곳의 웹 본문 글자 크기를 모았습니다. 제품 화면과 소개 페이지의 차이, 가장 흔한 행간과 바로 쓸 수 있는 시작값을 정리했습니다."
 date: 2026-12-29
 tags: [data, typography, korea]
+answerValue: 16px
+answerText: 본문 크기를 확인한 144곳 가운데 79곳(54.9%)이 16px였습니다.
+measured: 2026-12-29
+dataFolder: docs/research/2026-12-29-kr-type/
+calculationScript: scripts/blog/kr-type.mjs
+figureScript: figures.py
 ---
 
-한국 서비스 144곳의 웹 본문 크기를 모았더니 16px가 79곳(54.9%)으로 가장 많았습니다. 그다음은 14px로 33곳(22.9%)입니다. 한 줄이 차지하는 높이인 행간은 값을 알 수 있는 117곳 가운데 62곳(53.0%)이 정확히 1.5였습니다.
+<picture>
+<source media="(max-width: 639px)" srcset="/blog-assets/korean-body-text-measured/figure-sizes-narrow.svg" width="360" height="332">
+<img src="/blog-assets/korean-body-text-measured/figure-sizes.svg" alt="12, 14, 15, 16, 18px로 쓴 ‘한글 본문’과 크기마다 쓰는 곳의 수. 정확한 수치는 아래 표에 있습니다." width="720" height="342">
+</picture>
+
+그림: 왼쪽은 크기별 한글 본문 예시입니다. 막대 하나의 회색 바탕 전체가 144곳입니다.
+
+그다음은 14px로 33곳(22.9%)입니다. 한 줄이 차지하는 높이인 행간은 값을 알 수 있는 117곳 가운데 62곳(53.0%)이 정확히 1.5였습니다.
 
 | 본문 크기 | 곳 수 | 비율 |
 |---|---:|---:|
@@ -16,13 +29,6 @@ tags: [data, typography, korea]
 | 18px | 6 | 4.2% |
 | 그 밖(10.8, 13, 16.5, 17, 22px) | 9 | 6.3% |
 | 합계 | 144 | 100% |
-
-<picture>
-<source media="(max-width: 639px)" srcset="/blog-assets/korean-body-text-measured/figure-sizes-narrow.svg" width="360" height="332">
-<img src="/blog-assets/korean-body-text-measured/figure-sizes.svg" alt="12, 14, 15, 16, 18px로 쓴 ‘한글 본문’과 크기마다 쓰는 곳의 수. 정확한 수치는 위 표에 있습니다." width="720" height="342">
-</picture>
-
-그림: 왼쪽 글자는 실제 크기입니다. 막대 하나의 회색 바탕 전체가 144곳입니다.
 
 144곳은 oh-my-design에 올라 있는 한국 서비스 가운데 본문 크기를 확인한 곳입니다. 한국 서비스 전체를 대표하는 표본은 아닙니다. 값은 공개된 웹 화면과 회사가 공개한 디자인 문서에서 왔고, 2026년 7월부터 11월 사이에 확인했습니다. 휴대폰 너비와 데스크톱 너비는 나누지 않았고, 앱 화면은 들어 있지 않습니다.
 
@@ -91,7 +97,7 @@ oh-my-design에 있는 한국 서비스 229곳 가운데 값을 검증한 187곳
 
 예외도 있습니다. [잡플래닛](https://oh-my-design.kr/ko/design-systems/jobplanet)은 `body`라는 이름의 값이 13px지만 실제로 문단에 가장 많이 쓰는 크기는 16px입니다. [포티투닷](https://oh-my-design.kr/ko/design-systems/42dot)의 10.8px처럼 유난히 작은 값도 있습니다. 규칙을 지키려고 이런 값도 고치지 않고 그대로 셌습니다.
 
-계산한 날은 2026년 12월 29일입니다. [집계표](https://github.com/kwakseongjae/oh-my-design/blob/main/docs/research/2026-12-29-kr-type/tables.md)와 [서비스별 값](https://github.com/kwakseongjae/oh-my-design/blob/main/docs/research/2026-12-29-kr-type/rows.csv), [원문과 대조한 기록](https://github.com/kwakseongjae/oh-my-design/blob/main/docs/research/2026-12-29-kr-type/check.md), [계산 스크립트](https://github.com/kwakseongjae/oh-my-design/blob/main/scripts/blog/kr-type.mjs)를 공개해 두었습니다. 같은 아카이브에서 [한국 서비스의 브랜드 컬러](https://blog.oh-my-design.kr/korean-brand-colors-measured)도 세어 보았습니다.
+[집계표](https://github.com/kwakseongjae/oh-my-design/blob/main/docs/research/2026-12-29-kr-type/tables.md)와 [서비스별 값](https://github.com/kwakseongjae/oh-my-design/blob/main/docs/research/2026-12-29-kr-type/rows.csv), [원문과 대조한 기록](https://github.com/kwakseongjae/oh-my-design/blob/main/docs/research/2026-12-29-kr-type/check.md), [계산 스크립트](https://github.com/kwakseongjae/oh-my-design/blob/main/scripts/blog/kr-type.mjs)를 공개해 두었습니다. 같은 아카이브에서 [한국 서비스의 브랜드 컬러](https://blog.oh-my-design.kr/korean-brand-colors-measured)도 세어 보았습니다.
 
 <!-- fact map
 모든 수치의 출처는 docs/research/2026-12-29-kr-type/tables.md, rows.csv, check.md (계산 2026-12-29, scripts/blog/kr-type.mjs). 별도 표기가 없으면 tables.md.
