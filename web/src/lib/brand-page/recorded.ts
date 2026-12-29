@@ -140,6 +140,22 @@ export interface ComponentSample {
   readonly states: readonly DrawnState[];
 }
 
+/**
+ * A button its file records without one of the values a drawing needs (its background, its label colour, its corners or
+ * its size): the values that are there, to be read instead of seen.
+ */
+export interface ToldButton {
+  readonly name: string;
+  readonly fill?: string;
+  readonly text?: string;
+  readonly radius?: string;
+  readonly height?: string;
+  readonly padding?: string;
+  readonly site?: string;
+  /** Each state as its parts, or as the one colour recorded for it, whose place the file does not say. */
+  readonly states: readonly { readonly key: StateKey; readonly paint: Paint | string }[];
+}
+
 /** Distances, corners and shadows, each list from small to large and without a repeat. */
 export interface ShapeModel {
   /** In px. */
@@ -156,12 +172,17 @@ export interface Recorded {
   readonly shape: ShapeModel;
   /** Every component that can be drawn, in the author's order. */
   readonly components: readonly ComponentSample[];
+  /** The buttons that cannot be drawn for want of one value, in the same order. */
+  readonly told: readonly ToldButton[];
 }
 
-export const NOTHING_RECORDED: Recorded = { colors: null, fonts: [], scale: [], shape: { spacing: [], corners: [], shadows: [] }, components: [] };
+export const NOTHING_RECORDED: Recorded = { colors: null, fonts: [], scale: [], shape: { spacing: [], corners: [], shadows: [] }, components: [], told: [] };
 
 /** The device's own interface font, however a file writes it; not a face with a name. */
 export const isSystemFace = (family: string) => /^["']?(?:system\b|system-ui|-apple-system|BlinkMacSystemFont|ui-[a-z-]+|(?:sans-serif|serif|monospace)\s*(?:,|$))/i.test(family.trim());
+
+/** A face by its name, without what its variable file adds to it. */
+export const plainName = (family: string) => family.replace(/ Variable$/, "");
 
 /** The first family of a stack, bare. */
 export const firstFamily = (stack: string) => stack.split(",")[0].replace(/['"]/g, "").trim();
@@ -562,10 +583,14 @@ function showsChange(paint: Paint, rest: Paint): boolean {
   return !a || !b || a.some((c, i) => Math.abs(c - b[i]) >= 6);
 }
 
-function statesOf(v: ComponentVariant, rest: Paint): DrawnState[] {
+const recordedStates = (v: ComponentVariant): [StateKey, string][] => {
   const bag: Record<string, string | undefined> = { ...v.extras, hover: v.hover, active: v.active, focus: v.focus, disabled: v.disabled };
-  return STATE_KEYS.flatMap((key) => {
-    const paint = bag[key] ? paintOf(key, bag[key], rest) : null;
+  return STATE_KEYS.flatMap((key) => (bag[key] ? [[key, bag[key]]] : []));
+};
+
+function statesOf(v: ComponentVariant, rest: Paint): DrawnState[] {
+  return recordedStates(v).flatMap(([key, recorded]) => {
+    const paint = paintOf(key, recorded, rest);
     return paint && showsChange(paint, rest) ? [{ key, paint }] : [];
   });
 }
@@ -616,6 +641,27 @@ export function sampleOf(
     ...(family ? { family } : {}),
     states: statesOf(v, { ...(fill ? { fill } : {}), ...(text ? { text } : {}), ...(border ? { border: withStyle(border) } : {}), ...(shadow ? { shadow } : {}) }),
   };
+}
+
+/** The files list as buttons, too, what a page is moved through with (its menu, links in the text, arrows, icons without a label) and one that is switched off. */
+const NOT_ONE_TO_TELL = /(?:^|-)(?:nav|menu|link|tab|icon|arrow|carousel|slider?|pager|scroll|toggle|trigger|close|disabled)(?:-|$)/i;
+const ANY_COLOR = /^(?:#[0-9a-f]{3,8}|(?:rgb|hsl|lab|lch|oklab|oklch)a?\([^()]+\))$/i;
+
+/** What to say of a button that sampleOf() cannot draw, or that has no size; null when it lacks nothing or there is too little to say. */
+export function toldOf(v: ComponentVariant): ToldButton | null {
+  const colour = (raw?: string) => { const value = cssValue(raw); return value && ANY_COLOR.test(value) ? value : undefined; };
+  const fill = cssGradient(v.bg) ?? (/^transparent$/i.test(cssValue(v.bg) ?? "") ? "transparent" : colour(v.bg)), text = colour(v.fg), radius = recordedRadius(v.radius);
+  const height = recordedLength(v.height), padding = recordedPadding(v.padding), [top, right = top, , left = right] = padding?.split(" ").map(parseFloat) ?? [0];
+  const readable = (value?: string) => value === "transparent" || /gradient/.test(value ?? "") || isColorLiteral(value);
+  if (readable(fill) && readable(text) && radius && (height || padding)) return null;
+  // A shape of its own: rounded, or with room at both sides. Without it, it is a word on the page.
+  if (NOT_ONE_TO_TELL.test(v.name) || !(parseFloat(radius ?? "") > 0 || (left > 0 && right > 0))) return null;
+  const states = recordedStates(v).flatMap(([key, recorded]) => {
+    const value = recorded.replace(/[`'"]/g, "").trim(), paint = isColorLiteral(value) ? value : paintOf(key, value, {});
+    return paint && paint !== fill && (typeof paint === "string" || !/color-mix/.test(paint.fill ?? "")) ? [{ key, paint }] : [];
+  });
+  const told = { ...(fill ? { fill } : {}), ...(text ? { text } : {}), ...(radius ? { radius } : {}), ...(height ? { height } : {}), ...(padding ? { padding } : {}) };
+  return Object.keys(told).length + states.length > 2 ? { name: v.name, ...told, states } : null;
 }
 
 /** Entries in the order of `keys` (the reference's authoring order); unlisted entries keep their place after them. */

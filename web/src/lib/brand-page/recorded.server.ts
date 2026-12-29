@@ -27,6 +27,7 @@ import {
   inAuthorOrder,
   sampleFor,
   sampleOf,
+  toldOf,
   type Face,
   type FontFace,
   type Recorded,
@@ -161,5 +162,10 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
     return sample ? [{ ...sample, ...(site ? { site } : {}) }] : [];
   });
 
-  return { colors, fonts, scale, shape, components };
+  const told = variants.flatMap(({ type, variant }) => {
+    const drawable = components.some((c) => c.name === variant.name && (c.height || c.padding)), button = type === "button" && !drawable ? toldOf(variant) : null, site = siteOf(variant.name);
+    return button ? [{ ...button, ...(site ? { site } : {}) }] : [];
+  });
+
+  return { colors, fonts, scale, shape, components, told };
 }

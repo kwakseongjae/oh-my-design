@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Download, ShieldCheck } from "lucide-react";
 import { ENGLISH_REFERENCE_IDS, getReferenceEnglishEditorial } from "@/lib/references/editorial";
 import { daysOf, isoDays } from "@/lib/references/read-days.server";
 import { loadReference } from "@/lib/references/repository.server";
+import { pagesRead } from "@/lib/references/pages-read";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { ReferenceShareButton } from "@/components/reference-share-button";
@@ -62,7 +63,7 @@ export default async function ReferenceEvolutionPage({ params }: { params: Promi
     inLanguage: "en",
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
     dateModified: days?.to,
-    citation: loaded.ast?.evidence?.sources.map((source) => source.url) ?? [],
+    citation: pagesRead(loaded.ast?.evidence?.sources),
     author: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
   };
 

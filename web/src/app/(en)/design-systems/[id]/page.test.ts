@@ -61,6 +61,29 @@ const render = async (id: string) => renderToStaticMarkup(await Page(params(id))
 const structured = (html: string) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((b) => JSON.parse(b[1]));
 
 describe("English brand page body", () => {
+  it("links the company's own design site whenever it is not one of the pages named before it", async () => {
+    const link = (html: string) => [...html.split("bp-source")[1].split("</p>")[0].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
+    // On a site the values were read on, but another page of it.
+    expect(link(await render("baemin"))).toEqual(expect.arrayContaining([["https://www.woowahan.com/", "woowahan.com"], ["https://www.woowahan.com/fonts", "Official design site"]]));
+    expect(link(await render("coupang")).at(-1)).toEqual(["https://news.coupang.com/coupang-media-assets-brand-guidelines-eng/", "Official design site"]);
+    // The very page that was read, with or without its last slash: named once.
+    expect(link(await render("ing")).map(([, name]) => name)).toEqual(["ing.nl", "ing.com"]);
+    // A made-up address that only tested the site is never the link, nor cited; the site's own front is.
+    expect(JSON.stringify(structured(await render("otto"))[0].citation)).toMatch(/designsystem\.otto\.de\/"/);
+    expect(JSON.stringify(structured(await render("otto")))).not.toContain("does-not-exist");
+    expect(link(await render("otto"))).toContainEqual(["https://designsystem.otto.de/", "designsystem.otto.de"]);
+  });
+
+  it("says nothing of a face before its file has come, and gives in numbers what it cannot draw", async () => {
+    const qraft = await render("qraft"), doda = await render("doda");
+    expect(qraft).toContain("bp-part");
+    expect(qraft).not.toContain("Noto Sans elsewhere");
+    const told = doda.split('class="bp-told"');
+    expect(told).toHaveLength(2);
+    expect(told[1].split("</dl>")[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).toBe(" Label #ffffff Padding 0px Hovered, Pressed #ff8340 ".replace(/^ /, "> "));
+    expect(doda).toContain("a value needed to draw it is not on record");
+  });
+
   it("server-renders one h1 '{Name} DESIGN.md', the #use actions, and truthful JSON-LD", async () => {
     const html = await render("toss");
     const h1s = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/g) ?? [];

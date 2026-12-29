@@ -23,14 +23,15 @@ import { logoNote, type LogoNote } from "@/lib/logo-page.server";
 import { logoPicture, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
 import { briefOf, sectionsOf } from "@/lib/mcp/catalog";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
+import { pagesRead } from "@/lib/references/pages-read";
 import { spanOf, type ReadDays } from "@/lib/references/read-days.server";
 import { stillOn, type ScreenCard } from "@/lib/screens/model";
 import { screensOf } from "@/lib/screens/source.server";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { placeOf, say, type NoteSource, type NoteValue } from "./notes";
 import { brandNotes } from "./notes.server";
-import { plainName, SCRIPT_LANG } from "./faces.server";
-import { faceFor, firstFamily, glyphsFor, isSystemFace, labelOf, lineFor, sampleFor, type ColorModel, type ComponentSample, type Face, type FontFace, type Swatch, type TypeStep } from "./recorded";
+import { SCRIPT_LANG } from "./faces.server";
+import { faceFor, firstFamily, glyphsFor, isSystemFace, labelOf, lineFor, plainName, sampleFor, type ColorModel, type ComponentSample, type Face, type FontFace, type Swatch, type ToldButton, type TypeStep } from "./recorded";
 import { editionOf, recordedOf } from "./recorded.server";
 import { colourLabel } from "./colour-words";
 import { colourLine } from "./words";
@@ -83,6 +84,8 @@ export interface WebFaces { sheets: { family: string; href: string }[]; asks: { 
 export interface LogoCard { key: string; picture: LogoPicture; onDark: boolean }
 export type PartKind = "main" | "secondary" | "danger" | "button" | "input" | "badge" | "tab";
 export interface Part { kind: PartKind; sample: ComponentSample }
+/** A button its file records without a value a drawing needs: given in numbers. */
+export interface ToldPart { kind: PartKind; button: ToldButton }
 export interface ScreenShot { key: string; title: string; src: string; masked: boolean }
 export interface ScreensSection { count: number; wide: ScreenShot | null; phones: ScreenShot[]; shot: string | null; signedOut: boolean; masked: boolean; published: boolean }
 export type AskKind = "screen" | "cards" | "slides";
@@ -101,6 +104,8 @@ export interface BrandPageModel {
   type: TypeSection | null;
   shape: ShapeSection | null;
   parts: Part[];
+  /** In the places the drawn parts leave free. */
+  told: ToldPart[];
   logos: LogoCard[];
   /** Who drew them, and the rule of a company that asks first; null when neither is owed. */
   logoNote: LogoNote | null;
@@ -126,6 +131,7 @@ export function partsPresent(page: BrandPageModel): Record<PagePart, boolean> {
     // Nothing is owed where every face is free to use or comes with the device.
     alternatives: named.length > 0 && (named.every((f) => f.terms === "open" || f.terms === "device") || Boolean(type?.alternatives.length)),
     spacing: Boolean(shape?.spacing), corners: Boolean(shape?.corners), shadows: Boolean(shape?.shadows.length),
+    // Drawn ones: a button given in numbers still waits for a value.
     parts: page.parts.length > 0, states: page.parts.some((p) => p.sample.states.length), "logo files": page.logos.length > 0, screens: page.screens !== null,
   };
 }
@@ -159,12 +165,13 @@ export function stripOf(colors: ColorModel): Swatch[] {
 /* ─────────── components ─────────── */
 
 const SECONDARY = /secondary|outline|ghost|tertiary|neutral|subtle|weak/i, DANGER = /danger|destructive|delete/i;
+const buttonKind = (name: string, mainIds: readonly string[] = []): PartKind => (mainIds.includes(name) ? "main" : DANGER.test(name) ? "danger" : SECONDARY.test(name) ? "secondary" : "button");
 
+const PARTS = 4;
 /** Up to four parts that show most of a look: the main button, one unlike it, a field; then whatever else is drawable. */
 export function partsOf(components: readonly ComponentSample[], mainIds: readonly string[]): Part[] {
   const kindOf = (s: ComponentSample): PartKind | null =>
-    s.type === "button" ? (mainIds.includes(s.name) ? "main" : DANGER.test(s.name) ? "danger" : SECONDARY.test(s.name) ? "secondary" : "button")
-      : s.type === "input" || s.type === "badge" || s.type === "tab" ? s.type : null;
+    s.type === "button" ? buttonKind(s.name, mainIds) : s.type === "input" || s.type === "badge" || s.type === "tab" ? s.type : null;
   // A control with neither a height nor a padding has no recorded size to draw.
   const parts = components.flatMap((sample) => {
     const kind = kindOf(sample);
@@ -175,19 +182,26 @@ export function partsOf(components: readonly ComponentSample[], mainIds: readonl
   const take = (...kinds: PartKind[]) => {
     for (const kind of kinds) {
       const next = parts.find((p) => p.kind === kind && !out.some((o) => looks(o) === looks(p)));
-      if (next && out.length < 4) return void out.push(next);
+      if (next && out.length < PARTS) return void out.push(next);
     }
   };
   take("main", "button");
+  take("main"); // a file that keeps two for different work shows both
   take("secondary", "button", "danger");
   take("input");
-  while (out.length < 4) {
+  while (out.length < PARTS) {
     const before = out.length;
     take("danger", "button", "secondary", "main", "badge", "tab", "input");
     if (out.length === before) break;
   }
   return out;
 }
+
+/** The buttons told in numbers, as many as there is room for beside the drawn ones, none twice. */
+const toldBeside = (told: readonly ToldButton[], drawn: number): ToldPart[] => {
+  const said = (b: ToldButton) => JSON.stringify({ ...b, name: "", site: "" });
+  return told.filter((b, i) => told.findIndex((o) => said(o) === said(b)) === i).slice(0, PARTS - drawn).map((button) => ({ kind: buttonKind(button.name), button }));
+};
 
 /* ─────────── type ─────────── */
 
@@ -491,7 +505,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   const evidence = detail.referenceAst?.evidence;
   // Each site once, in the order they were read, with the first page of it.
   const read = new Map<string, string>();
-  for (const { url } of [...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])]) { const name = hostOf(url); if (name && !read.has(name)) read.set(name, url); }
+  for (const url of pagesRead([...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])])) { const name = hostOf(url); if (name && !read.has(name)) read.set(name, url); }
   const hosts = [...read].map(([name, url]) => ({ name, url }));
   const near = getRelatedReferences(id, REGISTRY.length, locale, popularity).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
   const archive = catalogPathFor(locale);
@@ -502,12 +516,13 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   } : null;
   const parts = partsOf(recorded.components, mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }).map((b) => b.id))
     .map((p): Part => ({ ...p, sample: legible(p.sample, copy.parts.sample[p.kind]) }));
+  const told = toldBeside(recorded.told, parts.length);
 
   const shape = shapeOf(recorded.shape, lead?.hex ?? null);
   /** What this page shows, as the claims name it. */
   const shown = [
     ...strip.map((s) => `colors.${s.name}`), ...(type?.rows ?? []).map((r) => `typography.${r.name}`), ...(body ? [`typography.${body.name}`] : []),
-    ...(shape ? ["spacing", "rounded", "shadow"] : []), ...parts.map((p) => `components.${p.sample.name}`),
+    ...(shape ? ["spacing", "rounded", "shadow"] : []), ...[...parts.map((p) => p.sample), ...told.map((p) => p.button)].map(({ name }) => `components.${name}`),
   ].map((path) => `tokens.${path}`);
 
   return {
@@ -530,6 +545,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     type,
     shape,
     parts,
+    told,
     logos: logosOf(id),
     logoNote: duesOf(id, locale),
     screens: screensSection(id),
