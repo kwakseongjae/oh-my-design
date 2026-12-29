@@ -194,6 +194,8 @@ describe("search_logos", () => {
     noNulls(data);
     expect(ids(data.companies)).toEqual(["karrot", "toss", "toyota", "kakaobank", "ohouse", "asus", "supabase", "notion"]);
     expect(data.total).toBe(8);
+    expect(data.companies[3].asked).toEqual(["kakao bank"]);
+    expect((await search({ names: ["토스", "Toss"] })).companies.map((c) => [c.id, c.asked])).toEqual([["toss", ["토스", "Toss"]]]);
     for (const file of data.companies.flatMap((c) => c.files)) {
       expect(file.url.endsWith(`.${file.format}`)).toBe(true);
       expect(file.source && file.terms.status).toBeTruthy();
@@ -205,8 +207,8 @@ describe("search_logos", () => {
   it("gives every name its own outcome: withheld, known without a file, or not found", async () => {
     const data = await search({ names: ["LINE", "하나은행", "Oracle", "토스증", "Notion"], format: "svg" });
     expect(data.companies).toEqual([]);
-    expect(data.withheld).toMatchObject([{ id: "line", rule_url: "https://line.me/ja/logo" }]);
-    expect(data.no_file).toMatchObject([{ asked: "하나은행", id: "hana" }, { asked: "Notion", id: "notion", held_instead: ["app_icon png"] }]);
+    expect(data.withheld).toMatchObject([{ asked: ["LINE"], id: "line", rule_url: "https://line.me/ja/logo" }]);
+    expect(data.no_file).toMatchObject([{ asked: ["하나은행"], id: "hana" }, { asked: ["Notion"], id: "notion", held_instead: ["app_icon png"] }]);
     expect(data.not_found![0]).toEqual({ asked: "Oracle" });
     expect(ids(data.not_found![1].similar!)).toContain("toss-securities");
   });

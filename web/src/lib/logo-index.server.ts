@@ -142,25 +142,51 @@ export const logoEntry = (id: string): LogoEntry | undefined => ENTRY_BY_ID.get(
 
 const key = (name: string) => name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
-/** "Toss Securities (토스증권)" is called both by its whole and by each part. */
-const parts = (name: string) => [name, ...name.split(/[()（）]/)];
+/**
+ * Search aliases that lead to a reference without being its name: a product, a parent group, a former name or an everyday
+ * word. Good for finding a page, wrong for handing out a logo: "신한" is a group with a bank and a card company.
+ */
+export const NOT_ITS_NAME: Record<string, readonly string[]> = {
+  alipay: ["앤트디자인", "ant design", "antd"], cathay: ["國泰", "캐세이"], claude: ["앤트로픽", "Anthropic"],
+  devsisters: ["쿠키런"], digitalx: ["코빗", "Korbit"], "docomo-smtb-netbank": ["住信SBIネット銀行"], freee: ["フリー", "프리"],
+  genie: ["지니"], gogolook: ["Whoscall", "후스콜"], hyperconnect: ["아자르", "Azar"], kakaot: ["카카오택시", "카카오모빌리티"],
+  krafton: ["배틀그라운드", "배그"], lamborghini: ["람보"], lezhin: ["레진"], momoshop: ["momo", "모모"],
+  openai: ["챗GPT", "ChatGPT", "챗지피티"], richart: ["台新"], riiid: ["산타"], shinhancard: ["신한"],
+  wise: ["트랜스퍼와이즈", "TransferWise"], "x.ai": ["그록", "Grok"], xiaohongshu: ["레드", "redbook", "red"], zozotown: ["ZOZO", "조조"],
+};
 
+const isCjk = (text: string) => /[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(text);
+
+/**
+ * `own`: what the company is called. In "Toss Securities (토스증권)" the brackets hold the same name in another script; in
+ * "SPEEDA (Uzabase)" they hold another company, which is only `near`, like the aliases above.
+ */
 const KEYS = new Map(ENTRIES.map((e) => {
-  const names = [e.id, e.name, REGISTRY_BY_ID[e.id]?.displayName ?? "", ...(SEARCH_ALIASES[e.id] ?? [])];
-  return [e.id, new Set(names.flatMap(parts).map(key).filter(Boolean))];
+  const own = new Set([e.id]);
+  const near = new Set(NOT_ITS_NAME[e.id]);
+  for (const alias of SEARCH_ALIASES[e.id] ?? []) if (!near.has(alias)) own.add(alias);
+  for (const name of [e.name, REGISTRY_BY_ID[e.id]?.displayName ?? ""]) {
+    const [outside, ...inside] = name.split(/[()（）]/);
+    own.add(name).add(outside);
+    for (const part of inside) (isCjk(part) === isCjk(outside) ? near : own).add(part);
+  }
+  const keys = (names: Set<string>) => new Set([...names].map(key).filter(Boolean));
+  return [e.id, { own: keys(own), near: keys(near) }];
 }));
 
 /**
  * The companies called exactly that, in any language the registry or the search aliases record, ignoring case, spaces and
- * punctuation. A name that only begins alike is another company ("Toss" and "Toss Bank"), so it comes back as `similar`.
+ * punctuation. A name that only begins alike is another company ("Toss" and "Toss Bank"), and a product or a parent is not
+ * the company either, so those come back as `similar`.
  */
 export function companiesNamed(name: string): { exact: LogoEntry[]; similar: LogoEntry[] } {
   const wanted = key(name);
   if (!wanted) return { exact: [], similar: [] };
-  const exact = ENTRIES.filter((e) => KEYS.get(e.id)!.has(wanted));
+  const exact = ENTRIES.filter((e) => KEYS.get(e.id)!.own.has(wanted));
   if (exact.length) return { exact, similar: [] };
   // Two characters say enough in Hangul, kana or Han; in Latin letters they do not.
   const least = /^[\p{Script=Latin}\p{N}]+$/u.test(wanted) ? 3 : 2;
   const alike = (known: string) => known.length >= least && wanted.length >= least && (known.startsWith(wanted) || wanted.startsWith(known));
-  return { exact, similar: ENTRIES.filter((e) => [...KEYS.get(e.id)!].some(alike)).slice(0, 5) };
+  const near = ENTRIES.filter((e) => KEYS.get(e.id)!.near.has(wanted));
+  return { exact, similar: [...new Set([...near, ...ENTRIES.filter((e) => [...KEYS.get(e.id)!.own].some(alike))])].slice(0, 5) };
 }

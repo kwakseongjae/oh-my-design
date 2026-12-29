@@ -266,7 +266,7 @@ With `Accept: application/json` the same address answers JSON, with `Accept: tex
 
 ## 4. Logos, 2026-12-29
 
-Run on `feat/logo-mcp` against `next dev -p 3581`, not a build. `tools/list` is 8,486 characters with 13 tools; the official client's script passed again, with `search_logos` in it (2,493 characters for three names).
+Run on `feat/logo-mcp` against `next dev -p 3581`, not a build. `tools/list` is 8,486 characters with 13 tools; the official client's script passed again, with `search_logos` in it (2,523 characters for three names).
 
 ### One wider get_logo, or a second tool?
 
@@ -290,7 +290,7 @@ One session of Claude Code 2.1.358 with Sonnet 5.6, flags as in section 2 with `
 | logos of eight Korean finance services for a slide | `search_logos {"country":["KR"],"category":["fintech"],"limit":20}` | 20 of 25 companies, 11,476 characters | the seven with a drawn logo and KB Kookmin Bank's icon, marked "site icon, not the full logo"; that KakaoPay's file is made for a dark ground; the two public-domain drawings |
 | 오라클 로고도 있어? | `search_logos` with "오라클", then with "Oracle" | `not_found` twice, about 810 characters each | that the catalog has none, after trying both names; drew nothing |
 
-10 seconds or less each. In the last answer it also gave Oracle's trademark page from memory and said it had not opened it.
+10 seconds or less each. After this session two things were tightened: each company in an answer now carries the names that led to it (`asked`), and a product, a parent group or an everyday word ("ChatGPT", "신한", "red") is offered as similar instead of being taken for the company. The three requests' own calls were sent again by hand and answer the same but for `asked`. In the last answer it also gave Oracle's trademark page from memory and said it had not opened it.
 
 Not proven: any other agent, and the deployed site. A name is found only in the languages the registry or the search aliases record: of the companies held, 12 Japanese ones have no Japanese name recorded, 33 Taiwanese ones no Chinese name, and 107 from other countries no Korean one. Those answer "not found" in that language and are found by their English name.
 

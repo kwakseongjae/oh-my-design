@@ -38,7 +38,6 @@ export function getLogo({ id }: ToolInput<"get_logo">) {
 }
 
 const naming = ({ id, name, display_name_ko }: LogoEntry) => ({ id, name, ...(display_name_ko ? { display_name_ko } : {}) });
-const withheldOf = (entry: LogoEntry) => ({ ...naming(entry), ...entry.withheld! });
 const DEFAULT_LIMIT = 10;
 
 const COUNTRIES_HELD = [...new Set(LOGO_INDEX.map((e) => e.country))].sort();
@@ -62,40 +61,36 @@ const inOrder = (a: LogoEntry, b: LogoEntry) => drawn(b) - drawn(a) || a.id.loca
  */
 export function searchLogos({ names, country, category, kind, format, limit = DEFAULT_LIMIT }: ToolInput<"search_logos">) {
   const wanted = (entry: LogoEntry) => entry.files.filter((f) => (!kind || f.kind === kind) && (!format || f.format === format));
-  const shown: LogoEntry[] = [];
-  const withheld: LogoEntry[] = [];
-  const no_file: object[] = [];
+  let found: LogoEntry[] = [];
+  /** The names that led to a company: two of them can be one company, and an answer has to say which is which. */
+  const asked = new Map<LogoEntry, string[]>();
   const not_found: object[] = [];
   if (names?.length) {
-    for (const asked of names) {
-      const { exact, similar } = companiesNamed(asked);
-      if (!exact.length) not_found.push({ asked, ...(similar.length ? { similar: similar.map(naming) } : {}) });
-      for (const entry of exact) {
-        if (entry.withheld) withheld.push(entry);
-        else if (wanted(entry).length) shown.push(entry);
-        else no_file.push({ asked, ...naming(entry), ...(entry.files.length ? { held_instead: entry.files.map((f) => `${f.kind} ${f.format}`) } : {}) });
-      }
+    for (const name of new Set(names)) {
+      const { exact, similar } = companiesNamed(name);
+      if (!exact.length) not_found.push({ asked: name, ...(similar.length ? { similar: similar.map(naming) } : {}) });
+      for (const entry of exact) asked.set(entry, [...(asked.get(entry) ?? []), name]);
     }
+    found = [...asked.keys()];
   } else {
     const unknown = country?.filter((c) => !COUNTRY_CODES.has(c.trim().toLowerCase()));
     if (unknown?.length) throw new CatalogError("unknown_country", `No logo is held for ${unknown.join(", ")}. Countries held: ${COUNTRIES_HELD.join(", ")}.`);
     const countries = country?.map((c) => COUNTRY_CODES.get(c.trim().toLowerCase()));
-    for (const entry of LOGO_INDEX) {
-      if ((countries?.length && !countries.includes(entry.country)) || (category?.length && !category.some((c) => c === entry.category))) continue;
-      if (entry.withheld) withheld.push(entry);
-      else if (wanted(entry).length) shown.push(entry);
-    }
-    shown.sort(inOrder);
+    found = LOGO_INDEX.filter((e) => (!countries?.length || countries.includes(e.country)) && (!category?.length || category.some((c) => c === e.category))).sort(inOrder);
   }
-  const found = [...new Set(shown)];
+  const called = (entry: LogoEntry) => ({ ...(asked.has(entry) ? { asked: asked.get(entry)! } : {}), ...naming(entry) });
+  const shown = found.filter((e) => wanted(e).length);
+  const withheld = found.filter((e) => e.withheld);
+  // Only a name asks for one company; a filter that leaves a company without a file has simply done its work.
+  const no_file = found.filter((e) => asked.has(e) && !e.withheld && !wanted(e).length);
   return envelope({
-    total: found.length,
-    companies: (names?.length ? found : found.slice(0, limit)).map((entry) => ({
-      ...naming(entry), country: entry.country, ...(entry.category ? { category: entry.category, page: `${SITE}/design-systems/${entry.id}` } : {}),
+    total: shown.length,
+    companies: (names?.length ? shown : shown.slice(0, limit)).map((entry) => ({
+      ...called(entry), country: entry.country, ...(entry.category ? { category: entry.category, page: `${SITE}/design-systems/${entry.id}` } : {}),
       files: wanted(entry).map(({ file, ...f }) => ({ url: urlOf(file), ...f })),
     })),
-    ...(withheld.length ? { withheld: [...new Set(withheld)].map(withheldOf) } : {}),
-    ...(no_file.length ? { no_file } : {}),
+    ...(withheld.length ? { withheld: withheld.map((entry) => ({ ...called(entry), ...entry.withheld! })) } : {}),
+    ...(no_file.length ? { no_file: no_file.map((entry) => ({ ...called(entry), ...(entry.files.length ? { held_instead: entry.files.map((f) => `${f.kind} ${f.format}`) } : {}) })) } : {}),
     ...(not_found.length ? { not_found } : {}),
     note: "An app_icon is the icon the company's own site declares, not its full logo. An SVG's width and height only give its proportions.",
     ownership: "Each mark belongs to its company. It is here to identify the company; that gives you no permission to use it. Read each file's terms, and do not redraw, recolour or combine a mark.",

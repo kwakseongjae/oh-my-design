@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { svgSize } from "../../scripts/lib/svg-size.mjs";
 import { LOGO_RECORDS } from "./brand-logos";
-import { companiesNamed, LOGO_FORMATS, LOGO_INDEX, LOGO_KINDS, logoEntry, TERMS, TERMS_RECORDS } from "./logo-index.server";
+import { companiesNamed, LOGO_FORMATS, LOGO_INDEX, LOGO_KINDS, logoEntry, NOT_ITS_NAME, TERMS, TERMS_RECORDS } from "./logo-index.server";
+import { SEARCH_ALIASES } from "./search-aliases";
 
 const PUBLIC = join(process.cwd(), "public");
 const ids = (entries: readonly { id: string }[]) => entries.map((e) => e.id);
@@ -63,7 +64,7 @@ describe("the logo index", () => {
 });
 
 describe("companiesNamed", () => {
-  it.each([["당근", "karrot"], ["토스", "toss"], ["Toss Bank", "tossbank"], ["토스증권", "toss-securities"], ["トヨタ", "toyota"], ["任天堂", "nintendo"], ["楽天", "rakuten"], ["구글", "google"], ["linear.app", "linear.app"]])("knows %s", (name, id) => {
+  it.each([["당근", "karrot"], ["토스", "toss"], ["Toss Bank", "tossbank"], ["토스증권", "toss-securities"], ["여기어때", "yeogiotte"], ["博客來", "books"], ["トヨタ", "toyota"], ["任天堂", "nintendo"], ["楽天", "rakuten"], ["구글", "google"], ["linear.app", "linear.app"]])("knows %s", (name, id) => {
     expect(ids(companiesNamed(name).exact)).toEqual([id]);
   });
 
@@ -71,6 +72,12 @@ describe("companiesNamed", () => {
     const { exact, similar } = companiesNamed("토스증");
     expect(exact).toEqual([]);
     expect(ids(similar)).toEqual(expect.arrayContaining(["toss", "toss-securities"]));
+    // A group, a design system, an everyday word, an owner in brackets: none of them is the company's name.
+    for (const [name, id] of [["신한", "shinhancard"], ["신한", "shinhanbank"], ["Ant Design", "alipay"], ["red", "xiaohongshu"], ["Uzabase", "speeda"], ["Anthropic", "claude"], ["캐시노트", "kcd"]]) {
+      expect(companiesNamed(name).exact, name).toEqual([]);
+      expect(ids(companiesNamed(name).similar), name).toContain(id);
+    }
+    for (const [id, names] of Object.entries(NOT_ITS_NAME)) expect(SEARCH_ALIASES[id], id).toEqual(expect.arrayContaining([...names]));
     for (const nobody of ["Oracle", "오라클", "to", "", "!!"]) expect(companiesNamed(nobody)).toEqual({ exact: [], similar: [] });
   });
 });

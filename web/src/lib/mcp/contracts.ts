@@ -188,15 +188,15 @@ const referenceOutputs = {
   search_logos: z.object({
     ...common, total: z.number().int(),
     companies: z.array(companySchema.extend({
-      country: z.string(), category: z.string().optional(), page: z.string().optional(),
+      asked: z.array(z.string()).optional(), country: z.string(), category: z.string().optional(), page: z.string().optional(),
       files: z.array(z.object({
         url: z.string(), kind: z.enum(LOGO_KINDS), format: z.enum(LOGO_FORMATS), width: z.number(), height: z.number(), for_dark_background: z.boolean().optional(),
         source: z.string(), source_url: z.string().optional(), licence: z.string().optional(), licence_note: z.string().optional(), attribution: z.string().optional(),
         terms: termsSchema,
       })),
     })),
-    withheld: z.array(companySchema.extend({ reason: z.string(), rule_url: z.string() })).optional(),
-    no_file: z.array(companySchema.extend({ asked: z.string(), held_instead: z.array(z.string()).optional() })).optional(),
+    withheld: z.array(companySchema.extend({ asked: z.array(z.string()).optional(), reason: z.string(), rule_url: z.string() })).optional(),
+    no_file: z.array(companySchema.extend({ asked: z.array(z.string()), held_instead: z.array(z.string()).optional() })).optional(),
     not_found: z.array(z.object({ asked: z.string(), similar: z.array(companySchema).optional() })).optional(),
     note: z.string(), ownership: z.string(), removal: removalSchema,
   }),
