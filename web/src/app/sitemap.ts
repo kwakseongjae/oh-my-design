@@ -14,8 +14,9 @@ import { KO_CATALOG_PATH, koDetailPath } from "@/lib/i18n/ko-detail";
 import { HANGUL_PATH } from "@/components/hangul/copy";
 import { HANGUL_LANGUAGES } from "@/components/hangul/metadata";
 import { CONNECT_LANGUAGES } from "@/components/connect/metadata";
-import { CONNECT_PATH, LOGOS_PATH } from "@/components/kit/paths";
+import { CONNECT_PATH, LOGOS_PATH, SUPPORT_PATH } from "@/components/kit/paths";
 import { LOGOS_LANGUAGES } from "@/components/logos/metadata";
+import { SUPPORT_LANGUAGES } from "@/components/support/metadata";
 import { SCREENS_PATH, screensServicePath } from "@/components/screens/copy";
 import { publicManifest } from "@/lib/screens/public.server";
 import { screensPublished } from "@/lib/screens/source.server";
@@ -43,6 +44,7 @@ const absolute = (languages: Readonly<Record<string, string>>): Record<string, s
 
 const CONNECT_ALTERNATES = absolute(CONNECT_LANGUAGES);
 const LOGOS_ALTERNATES = absolute(LOGOS_LANGUAGES);
+const SUPPORT_ALTERNATES = absolute(SUPPORT_LANGUAGES);
 
 /** The newest of some days, or nothing at all: a field left out says less than a wrong one. */
 const newest = (days: readonly (string | null | undefined)[]): { lastModified?: Date } => {
@@ -92,6 +94,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.85,
       alternates: { languages: CONNECT_ALTERNATES },
+    })),
+    ...[SUPPORT_PATH.en, SUPPORT_PATH.ko].map((path) => ({
+      url: `${siteUrl}${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: { languages: SUPPORT_ALTERNATES },
     })),
     ...[LOGOS_PATH.en, LOGOS_PATH.ko].map((path) => ({
       url: `${siteUrl}${path}`,

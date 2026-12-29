@@ -1,11 +1,9 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { LOGO_REMOVAL_URL } from "@/lib/brand-logos";
 import { tileFor } from "@/lib/logo-picture.server";
 import { BrandCard, type BrandCardData } from "./brand-card";
 import { Mark } from "./mark";
-import { RightsNote } from "./rights-note";
 import { TopBar } from "./top-bar";
 
 const brand = (id: string): BrandCardData => ({ id, name: id, kind: "쇼핑", href: `/ko/design-systems/${id}`, tile: tileFor(id) });
@@ -46,9 +44,5 @@ describe("the kit", () => {
     expect(html).toMatch(/<a [^>]*data-on="true"[^>]*>브랜드<\/a>/);
     expect(html).toMatch(/<a href="\/x" hrefLang="en" lang="en">English<\/a>/);
     expect(html).toContain('href="#main"');
-  });
-
-  it("the rights note leads to the removal form", () => {
-    expect(renderToStaticMarkup(createElement(RightsNote, { locale: "en" }))).toContain(LOGO_REMOVAL_URL.replaceAll("&", "&amp;"));
   });
 });

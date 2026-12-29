@@ -156,14 +156,6 @@
   html[data-scheme="device"] .kit-brand:not(:hover):not(:focus-visible) .kit-lt:not([data-flat])[data-ink] img:not(.kit-glow){filter:grayscale(1)}
 }
 
-/* whose the designs are, at the foot of the page */
-.kit-rights{border-top:1px solid var(--sq-ring);font-size:14px;line-height:1.6;color:var(--sq-ink-2)}
-.kit-rights>div{max-width:1288px;margin:0 auto;padding:28px 24px 44px;display:flex;justify-content:space-between;gap:24px}
-.kit-rights a{color:var(--sq-ink);font-weight:600}
-.kit-rights>div>a{white-space:nowrap}
-.kit-rights a:hover{text-decoration:underline;text-underline-offset:3px}
-.kit-rights+.sq-foot{margin-top:0}
-
 @media (max-width:760px){
   .kit{font-size:16px}
   .kit h2{font-size:25px;text-align:left;margin-bottom:18px}
@@ -194,8 +186,6 @@
   .kit-brand[data-field] .kit-lt:nth-of-type(2){right:100px}
   .kit-brand[data-field] .kit-lt:nth-of-type(3){right:56px}
   .kit-brand[data-field] .kit-lt:nth-of-type(4){right:12px}
-  .kit-rights>div{display:block;padding:24px 18px}
-  .kit-rights>div>a{display:block;margin-top:8px;padding:8px 0}
 }
 @media (prefers-reduced-motion:reduce){
   .kit *{transition-duration:.01ms!important;transition-delay:0s!important}

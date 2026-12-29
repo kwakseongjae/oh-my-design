@@ -12,7 +12,6 @@ import { AgentRow, AgentTile } from "@/components/kit/agent-mark";
 import { BrandCard } from "@/components/kit/brand-card";
 import { COPY_SAID } from "@/components/kit/copy-said";
 import { Mark } from "@/components/kit/mark";
-import { RightsNote } from "@/components/kit/rights-note";
 import { screensServicePath } from "@/components/screens/copy";
 import { ScreensNotice } from "@/components/screens/notice";
 import { SCREENS_NOTICE } from "@/components/screens/notice-copy";
@@ -51,6 +50,7 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
           {page.type ? <Type type={page.type} t={t} /> : null}
           {page.shape ? <Shape shape={page.shape} t={t} /> : null}
           {page.parts.length ? <Parts parts={page.parts} t={t} /> : null}
+          {(values && page.source) || page.official ? <p className="kit-note bp-source"><Source page={values ? page : { ...page, source: null }} t={t} /></p> : null}
           {page.logos.length ? <Logos page={page} t={t} /> : null}
           {page.screens ? <Screens page={page} screens={page.screens} t={t} /> : null}
           <Asks page={page} t={t} />
@@ -69,7 +69,6 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
         </FollowBar>
       </div>
       </Faces>
-      <RightsNote locale={page.locale} values={values} source={(values && page.source) || page.official ? <Source page={values ? page : { ...page, source: null }} t={t} /> : undefined} />
     </DocProvider>
   );
 }

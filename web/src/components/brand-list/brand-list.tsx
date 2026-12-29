@@ -1,7 +1,6 @@
 import { serializeJsonLd } from "@/lib/json-ld";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import type { PageLocale } from "@/components/kit/paths";
-import { RightsNote } from "@/components/kit/rights-note";
 import { TopBar } from "@/components/kit/top-bar";
 import type { BrandListModel } from "@/lib/brand-list.server";
 import { REFERENCE_COUNT } from "@/lib/catalog-count";
@@ -20,7 +19,6 @@ export function BrandList({ locale, list, jsonLd }: { locale: PageLocale; list: 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <ListView list={list} count={REFERENCE_COUNT} />
       </main>
-      <RightsNote locale={locale} />
       <SiteFooterA locale={locale} current={locale} />
     </>
   );

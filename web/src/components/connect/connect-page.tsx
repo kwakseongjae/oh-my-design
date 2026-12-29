@@ -8,7 +8,6 @@ import { SiteFooterA } from "@/components/brand-a/site-footer";
 import { AgentPicture, AgentTile } from "@/components/kit/agent-mark";
 import { COPY_SAID } from "@/components/kit/copy-said";
 import { CONNECT_PATH, type PageLocale } from "@/components/kit/paths";
-import { RightsNote } from "@/components/kit/rights-note";
 import { TopBar } from "@/components/kit/top-bar";
 import { AGENT_MARKS } from "@/data/agent-marks";
 import { AGENTS, FIRST_AGENT, handoverOf, MCP_ADDRESS, untriedLine, type Agent } from "@/data/agents";
@@ -45,7 +44,6 @@ export function ConnectPage({ locale }: { locale: PageLocale }) {
           <p className="kit-note">{t.privacy} <Link href={t.privacyLink.href} prefetch={false}>{t.privacyLink.label}</Link></p>
         </div>
       </main>
-      <RightsNote locale={locale} />
       <SiteFooterA locale={locale} current={locale} />
     </>
   );
