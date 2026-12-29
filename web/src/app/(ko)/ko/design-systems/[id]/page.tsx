@@ -26,6 +26,7 @@ import { getPopularity } from "@/lib/popularity.server";
 import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { lastRead } from "@/lib/references/read-days.server";
+import { pagesRead } from "@/lib/references/pages-read";
 import { KO_DETAIL_IDS, hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
 import { KO_CATALOG_PATH, enDetailPath, koDetailPath } from "@/lib/i18n/ko-detail";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
@@ -112,7 +113,7 @@ export default async function KoreanDesignSystemPage({
       about: { "@type": "Brand", name, ...(enName && enName !== name ? { alternateName: enName } : {}) },
       ...(modified ? { dateModified: modified } : {}),
       ...(detail.referenceAst?.evidence?.sources.length
-        ? { citation: detail.referenceAst.evidence.sources.map((source) => source.url) }
+        ? { citation: pagesRead(detail.referenceAst.evidence.sources) }
         : {}),
       author: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
       publisher: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },

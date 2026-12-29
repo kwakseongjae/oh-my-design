@@ -133,10 +133,15 @@ export function handoverOf(agent: Agent, locale: PageLocale): Handover {
   return { agent: agent.id, what: setup.kind, label: agent.action[locale], ...(setup.kind === "link" ? { href: setup.href } : { text: setup.text[locale] }) };
 }
 
-/** Said wherever an agent is offered that has not answered from this server: some were connected, some were not. Null: it has. */
-export function untriedLine({ tested, steps }: Agent, locale: PageLocale): string | null {
-  if (tested) return null;
-  return (steps ? CONNECTED : UNTRIED)[locale];
+/** Said wherever an agent is offered that has not answered from this server: some were connected, some were not. Null: it has. `short` is for a card. */
+export function untriedLine({ tested, steps }: Agent, locale: PageLocale, short = false): string | null {
+  return tested ? null : (steps ? CONNECTED : UNTRIED)[short ? "short" : "line"][locale];
 }
-const UNTRIED: Both<string> = { en: "We have not tried this one ourselves yet.", ko: "저희가 아직 직접 연결해 보지 않았습니다." };
-const CONNECTED: Both<string> = { en: "We have connected this one, but have not had an answer from it yet.", ko: "연결은 해 봤지만, 아직 답을 받아 보지는 못했습니다." };
+const UNTRIED: Record<"line" | "short", Both<string>> = {
+  line: { en: "We have not tried this one ourselves yet.", ko: "저희가 아직 직접 연결해 보지 않았습니다." },
+  short: { en: "Not tried yet", ko: "아직 연결해 보지 않음" },
+};
+const CONNECTED: Record<"line" | "short", Both<string>> = {
+  line: { en: "We have connected this one, but have not had an answer from it yet.", ko: "연결은 해 봤지만, 아직 답을 받아 보지는 못했습니다." },
+  short: { en: "Connected, no answer yet", ko: "연결만 해 봄" },
+};

@@ -247,6 +247,12 @@
         "kind": "official-doc",
         "url": "https://seed-design.io/components/llms.txt",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-action-button-page",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/llms/components/action-button.txt",
+        "captured": "2026-12-29"
       }
     ],
     "claims": {
@@ -1317,12 +1323,6 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
-      "components.action-button.use": {
-        "surface_id": "seed-action-button",
-        "source_id": "seed-action-button-spec",
-        "method": "official-doc",
-        "captured": "2026-12-29"
-      },
       "components.action-button-neutral.type": {
         "surface_id": "seed-action-button",
         "source_id": "seed-action-button-spec",
@@ -1378,12 +1378,6 @@
         "captured": "2026-12-29"
       },
       "components.action-button-neutral.states": {
-        "surface_id": "seed-action-button",
-        "source_id": "seed-action-button-spec",
-        "method": "official-doc",
-        "captured": "2026-12-29"
-      },
-      "components.action-button-neutral.use": {
         "surface_id": "seed-action-button",
         "source_id": "seed-action-button-spec",
         "method": "official-doc",
@@ -1449,9 +1443,21 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "components.action-button.use": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.use": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "components.action-button-weak.use": {
         "surface_id": "seed-action-button",
-        "source_id": "seed-action-button-spec",
+        "source_id": "seed-action-button-page",
         "method": "official-doc",
         "captured": "2026-12-29"
       },

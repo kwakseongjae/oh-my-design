@@ -121,7 +121,7 @@ function settleFrames(samples, key, minSpan = 1) {
 
 async function measure(target, browser) {
   const out = { id: target.id, url: target.url, note: target.note || null, errors: [] };
-  const ctx = await browser.newContext({ viewport: VIEWPORT, userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36" });
+  const ctx = await browser.newContext({ viewport: VIEWPORT });
   const page = await ctx.newPage();
   await page.addInitScript(RECORDER);
   try { await page.goto(target.url, { waitUntil: "domcontentloaded", timeout: 45000 }); }

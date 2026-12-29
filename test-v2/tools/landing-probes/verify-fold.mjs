@@ -15,8 +15,7 @@ const only = process.argv[2];
 for (const [id, url, locale] of targets) {
   if (only && id !== only) continue;
   const b = await chromium.launch({ channel: "chrome" });
-  const c = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale, colorScheme: "light",
-    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36" });
+  const c = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale, colorScheme: "light" });
   const p = await c.newPage();
   await p.goto(url, { waitUntil: "load", timeout: 75000 });
   await p.waitForTimeout(6000);

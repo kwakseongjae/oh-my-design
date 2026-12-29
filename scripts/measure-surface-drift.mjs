@@ -182,7 +182,7 @@ async function measure(browser, row) {
       changed,
     };
   } catch (error) {
-    if (error instanceof Refused) return { ...row, verdict: "blocked", httpStatus: error.status, userAgent, error: error.message };
+    if (error instanceof Refused) return { ...row, verdict: "blocked", httpStatus: error.record.status, userAgent, error: error.message };
     return { ...row, verdict: "unreachable", httpStatus: null, userAgent, error: String(error).split("\n")[0].slice(0, 120) };
   } finally {
     await context.close();

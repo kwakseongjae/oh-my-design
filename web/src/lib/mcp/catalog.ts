@@ -331,7 +331,7 @@ export function briefOf(id: string, options: { lang?: BriefLang; for?: BriefPurp
   const brief = buildBrief({
     id, country: summary.country, name: summary.name, nameKo: summary.display_name_ko, status: summary.status, verifiedAt: summary.verified_at, urls: summary.urls,
     readOn: (path) => { const day = map(map(map(sidecar.verification_v2).claims)[path]).captured; return typeof day === "string" ? day : undefined; },
-    frontmatter, sections, substituteMeasurements: map(sidecar.fonts).substitutes,
+    frontmatter, sections, fromProse: entries.get(id)?.tokens?.source === "prose-derived", substituteMeasurements: map(sidecar.fonts).substitutes,
   }, options);
   return { ...brief, summary };
 }

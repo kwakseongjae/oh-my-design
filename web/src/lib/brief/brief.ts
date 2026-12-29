@@ -41,6 +41,8 @@ export interface BriefSource {
   urls: { page: string; page_ko?: string; raw: string };
   frontmatter: Data;
   sections: { title: string; markdown: string }[];
+  /** The file's values were taken out of its text, not read on a page: no brand colour is chosen from them, here or on the brand page. */
+  fromProse?: boolean;
   /** reference.json's fonts.substitutes: brand face -> script -> measurement. */
   substituteMeasurements?: unknown;
 }
@@ -152,6 +154,12 @@ export function rulesOf(source: BriefSource, max = 3): { kind: "do" | "dont"; te
 
 // ---- the text ------------------------------------------------------------------------------------------------------
 
+/** Where a main button stands, when the file keeps another one elsewhere. */
+export const SURFACE_WORDS: Readonly<Record<BriefLang, Readonly<Record<Surface, string>>>> = {
+  en: { app: "in the product", careers: "on the careers pages", blog: "on the blog", marketing: "on the marketing site", corporate: "on the corporate site", studio: "in the studio", docs: "in the documentation", business: "on the business pages", consumer: "on the consumer site", game: "in the game catalogue" },
+  ko: { app: "제품 화면", careers: "채용 화면", blog: "블로그", marketing: "마케팅 화면", corporate: "회사 소개 화면", studio: "스튜디오 화면", docs: "문서 화면", business: "기업용 화면", consumer: "소비자 화면", game: "게임 화면" },
+};
+
 const COPY = {
   en: {
     title: (name: string) => `# ${name} design brief`,
@@ -161,7 +169,7 @@ const COPY = {
     canvas: "Canvas", text: "Text", button: "Main button", fill: "fill", label: "label", height: "height", radius: "radius", weight: "weight",
     brand: "Brand colour", notButton: "not the main button's colour", fills: (id: string) => `the fill of ${id}`,
     otherButtons: "Buttons: see components in the full file",
-    surface: { app: "in the product", careers: "on the careers pages", blog: "on the blog", marketing: "on the marketing site", corporate: "on the corporate site", studio: "in the studio", docs: "in the documentation", business: "on the business pages", consumer: "on the consumer site", game: "in the game catalogue" } satisfies Record<Surface, string>,
+    surface: SURFACE_WORDS.en,
     face: "Face", heading: "Heading face", system: "the device's system font", public: "free to install", notInstallable: "no open licence found", substitute: "substitute, not the brand face",
     body: "Body text", do: "Do", dont: "Don't",
     units: {
@@ -180,7 +188,7 @@ const COPY = {
     canvas: "바탕", text: "글자", button: "대표 버튼", fill: "배경", label: "글자", height: "높이", radius: "모서리", weight: "굵기",
     brand: "브랜드 색", notButton: "대표 버튼 색이 아님", fills: (id: string) => `${id}의 배경`,
     otherButtons: "버튼: 전문의 components에 있음",
-    surface: { app: "제품 화면", careers: "채용 화면", blog: "블로그", marketing: "마케팅 화면", corporate: "회사 소개 화면", studio: "스튜디오 화면", docs: "문서 화면", business: "기업용 화면", consumer: "소비자 화면", game: "게임 화면" } satisfies Record<Surface, string>,
+    surface: SURFACE_WORDS.ko,
     face: "글꼴", heading: "제목 글꼴", system: "기기의 기본 글꼴", public: "무료로 설치 가능", notInstallable: "공개 라이선스를 찾지 못함", substitute: "대체 글꼴, 브랜드 글꼴이 아님",
     body: "본문", do: "Do", dont: "Don't",
     units: {
@@ -275,11 +283,13 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     part("button_radius", "rounded", v.radius, t.radius);
     if (v.weight && v.size) found.push({ role: "button_size", path: `${at}.typography`, value: v.size });
     part("button_weight", "typography", v.weight, v.size ? `${v.size} ${t.weight}` : t.weight);
-    const where = button.surface ? (lang === "ko" ? `(${button.id}, ${t.surface[button.surface]})` : ` ${t.surface[button.surface]} (${button.id})`) : lang === "ko" ? `(${button.id})` : ` (${button.id})`;
+    if (button.purpose) found.push({ role: "button_use", path: `${at}.use`, value: button.purpose });
+    const note = button.purpose ?? (button.surface && t.surface[button.surface]);
+    const where = lang === "ko" ? `(${button.id}${note ? `, ${note}` : ""})` : `${note ? ` ${note}` : ""} (${button.id})`;
     return { line: `${t.button}${where}: ${parts.join(", ")}`, found, missing };
   };
 
-  const lead = leadColor(Object.entries(colors).flatMap(([name, value]) => (typeof value === "string" && HEX.test(value) ? [{ name, value }] : [])));
+  const lead = source.fromProse ? null : leadColor(Object.entries(colors).flatMap(([name, value]) => (typeof value === "string" && HEX.test(value) ? [{ name, value }] : [])));
   const described = buttons.map(describe);
   values.push(...described.flatMap((d) => d.found));
   if (described.length) {

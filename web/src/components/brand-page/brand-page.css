@@ -91,9 +91,15 @@
 }
 
 /* parts: they answer the pointer and the keyboard as the file records it */
-.bp-part{height:200px;display:grid;place-items:center;padding:0 16px 52px}
-.bp-said{position:absolute;inset:auto 24px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
-.bp-said small:nth-child(3){flex-basis:100%;overflow-wrap:anywhere}
+.bp-part{min-height:200px;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;align-items:center;gap:10px;padding:14px 16px 18px}
+/* two lines have their place in every card, so that the controls of a row stand at one height; a third makes the row taller */
+.bp-said{justify-self:stretch;min-height:42px;margin:0 8px;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:space-between;gap:2px 12px}
+.bp-said small:nth-child(n+3){flex-basis:100%;overflow-wrap:anywhere}
+/* a button given in numbers: what its file records, a line each */
+.bp-told{justify-self:stretch;margin:6px 8px 0;display:grid;gap:4px;font-size:15px;line-height:1.4}
+.bp-told>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px}
+.bp-told dt{color:#5a5a63}
+.bp-told dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 /* logo */
 .bp-logo{height:220px;display:grid;place-items:center}
 .bp-logo img{display:block;height:76px;max-width:64%;object-fit:contain}
@@ -178,7 +184,7 @@
   .bp-shape .kit-card{height:auto;min-height:200px}
   .bp-shape .kit-card>div{padding-top:20px}
   .bp-shape .kit-card>.bp-shadows{min-height:130px;padding-top:0}
-  .bp-part{height:188px}
+  .bp-part{min-height:188px}
   .bp-logo{height:176px}
   .bp-shots{grid-template-columns:repeat(4,62%);gap:10px;margin:0 -14px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
   .bp-wide img{height:226px}

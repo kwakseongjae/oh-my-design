@@ -21,6 +21,8 @@ export interface BrandNotes {
   points: readonly [NotePoint, NotePoint, NotePoint, NotePoint];
   /** What to ask an agent for, when the field's own example does not fit. */
   ask?: Said;
+  /** By component: in Korean, what the file keeps each of its two main buttons for. The English is the file's own words. */
+  uses?: Readonly<Record<string, string>>;
 }
 export interface NotePoint { title: Said; text: Said; on: string }
 

@@ -7,7 +7,7 @@
  */
 import { getSubstitutes, type FontScript } from "@/lib/fonts/substitutes";
 import { resolveRuntimeFont, webFace } from "@/lib/fonts/runtime-family";
-import { isSystemFace, sampleFor, type Face } from "./recorded";
+import { isSystemFace, plainName, sampleFor, type Face } from "./recorded";
 
 export const SCRIPT_LANG: Record<FontScript, string> = { latin: "en", hangul: "ko", kana: "ja", "han-hant": "zh-Hant", "han-hans": "zh-Hans" };
 /** The owner's safe default per script (2026-10-13): never the brand's face, and named wherever it shows. */
@@ -26,8 +26,6 @@ const ANOTHER_ANSWERS = /^(?:Arial|Helvetica|Tahoma|Verdana|Georgia|Times(?: New
 const SANS = /^(?:Arial|Helvetica|Tahoma|Verdana)$/i, FOR_CODE = /^(?:Menlo|Consolas)/i;
 /** The name of one face in another language, which some systems know it by. */
 const ALSO: Readonly<Record<string, string>> = { 微軟正黑體: "Microsoft JhengHei" };
-
-export const plainName = (family: string) => family.replace(/ Variable$/, "");
 
 /** `page`: the language of the page, for a face that covers it. */
 export function faceOf(id: string, stack: string, page: "en" | "ko"): (Face & { lang: string }) | undefined {

@@ -24,6 +24,7 @@ describe("the notes on brands", () => {
       expect(text.ko, text.ko).toMatch(/[가-힣]/);
       expect(text.en, text.en).not.toMatch(/[가-힣]/);
     }
+    for (const [name, use] of Object.entries(notes.uses ?? {})) { expect(placeOf(`components.${name}`, source), name).not.toBeNull(); expect(use, name).toMatch(/[가-힣]/); expect(use, name).not.toMatch(WRITTEN_OUT); }
   });
 });
 

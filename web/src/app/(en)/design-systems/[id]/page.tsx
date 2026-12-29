@@ -21,6 +21,7 @@ import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { getReferenceEnglishEditorial } from "@/lib/references/editorial";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { lastRead } from "@/lib/references/read-days.server";
+import { pagesRead } from "@/lib/references/pages-read";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { koDetailPath } from "@/lib/i18n/ko-detail";
 import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
@@ -149,7 +150,7 @@ export default async function DesignSystemDetailPage({
         },
       ],
       ...(detail.referenceAst?.evidence?.sources.length
-        ? { citation: detail.referenceAst.evidence.sources.map((source) => source.url) }
+        ? { citation: pagesRead(detail.referenceAst.evidence.sources) }
         : {}),
       author: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
       publisher: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },

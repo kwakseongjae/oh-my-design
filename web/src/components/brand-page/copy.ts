@@ -7,8 +7,8 @@ import type { CopyLabels } from "@/components/brand-a/copy-button";
 import { COPY_SAID } from "@/components/kit/copy-said";
 import type { PageLocale } from "@/components/kit/paths";
 import type { NoteValue } from "@/lib/brand-page/notes";
-import type { Alternative, AskKind, FaceTerms, PartKind, ShapeSection, ShownFace, TypeSection } from "@/lib/brand-page/page.server";
-import { firstFamily, type ComponentSample, type Face } from "@/lib/brand-page/recorded";
+import type { Alternative, AskKind, FaceTerms, PartKind, ShapeSection, ShownFace, ToldPart, TypeSection } from "@/lib/brand-page/page.server";
+import { firstFamily, plainName, type ComponentSample, type Face, type Paint, type StateKey } from "@/lib/brand-page/recorded";
 import { isRound } from "@/lib/brand-page/words";
 import type { FontScript } from "@/lib/fonts/substitutes";
 import type { ReadDays } from "@/lib/references/read-days.server";
@@ -37,7 +37,9 @@ export interface BrandPageCopy {
   };
   shape: { spacing: string; corners: string; shadows: string; pill: string; kinds: (n: number) => string };
   parts: {
-    title: string; kind: Record<PartKind, string>; sample: Record<PartKind, string>; spec: (s: ComponentSample) => string;
+    title: string; kind: Record<PartKind, string>; sample: Record<PartKind, string>; spec: (s: Partial<Pick<ComponentSample, "height" | "border" | "radius">>) => string;
+    /** The face a part is seen in; null: the device's own. */ face: (name: string | null) => string; seen: (device: NonNullable<Face["device"]>) => string;
+    /** Of a button given in numbers. */ told: string; value: Record<"fill" | "text" | "border" | "padding", string>; state: Record<StateKey, string>; paint: Record<Exclude<keyof Paint, "outlineOffset">, string>;
     own: (parts: readonly string[]) => string; ownParts: Record<OwnPart, string>;
   };
   logo: { title: string; copy: CopyLabels; get: string };
@@ -68,13 +70,32 @@ export function ownLine(t: BrandPageCopy["parts"], samples: readonly ComponentSa
   return own.length ? t.own(own.map((part) => t.ownParts[part])) : undefined;
 }
 
-/** Under the name of the large face: who may use it, and what a visitor really sees when that is not simply the face. */
-export function faceLine(t: BrandPageCopy["type"], face: ShownFace, type: TypeSection): string {
+/** On a part's card: the face its label is seen in, where that is not simply the large one above. */
+export function partFaceLine(t: BrandPageCopy["parts"], face: Face | undefined, large: Face | undefined): string | null {
+  if (!face) return null; // this site's own, which the line under the parts says
+  return face.device ? t.seen(face.device) : face.css === large?.css ? null : t.face(face.needs.length ? plainName(face.needs[0]) : null);
+}
+
+/** What the file records of a button that is not drawn, a line for each value; two states that change the same share one. */
+export function toldLines(t: BrandPageCopy["parts"], { button }: ToldPart): { what: string; value: string }[] {
+  const states = new Map<string, Set<string>>();
+  for (const { key, paint } of button.states) {
+    const value = typeof paint === "string" ? paint : (Object.keys(t.paint) as (keyof typeof t.paint)[]).flatMap((k) => (paint[k] === undefined ? [] : [`${t.paint[k]} ${paint[k]}`])).join(", ");
+    if (value) states.set(value, (states.get(value) ?? new Set()).add(t.state[key]));
+  }
+  return [
+    ...(["fill", "text", "border", "padding"] as const).flatMap((key) => (button[key] ? [{ what: t.value[key], value: button[key] }] : [])),
+    ...[...states].slice(0, 3).map(([value, keys]) => ({ what: [...keys].join(", "), value })),
+  ];
+}
+
+/** Under the name of the large face: who may use it, and what a visitor really sees when that is not simply the face. `here`: whether it has arrived. */
+export function faceLine(t: BrandPageCopy["type"], face: ShownFace, type: TypeSection, here = true): string {
   return [
     face.placed ? t.usedIn(roleLine(t, face, true)) : null,
     face.terms ? t.terms[face.terms] : null,
-    face.edition ? t.edition(face.edition.name, face.edition.from) : null,
-    face.live?.device ? t.seen(face.live.device) : null,
+    here && face.edition ? t.edition(face.edition.name, face.edition.from) : null,
+    here && face.live?.device ? t.seen(face.live.device) : null,
     // Unless the line above the sizes says it of this same face.
     !face.live && (!type.rows.length || type.set.web.length || (type.set.standins.length > 0 && !type.set.standins.some((s) => s.face === face.name))) ? t.unseen : null,
   ].filter(Boolean).join(" ");
@@ -168,7 +189,11 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       title: "Buttons and parts",
       kind: { main: "Main button", secondary: "Second button", danger: "Delete button", button: "Button", input: "Field", badge: "Badge", tab: "Tab" },
       sample: { main: "Continue", secondary: "Cancel", danger: "Delete", button: "Continue", input: "Search", badge: "New", tab: "Home" },
-      spec: (s) => [s.height, s.border ? `${s.border.split(/\s/)[0]} line` : isRound(s.radius, s.height) ? "pill" : `corners ${s.radius}`].filter(Boolean).join(", "),
+      spec: (s) => [s.height, s.border ? `${s.border.split(/\s/)[0]} line` : !s.radius ? null : isRound(s.radius, s.height) ? "pill" : `corners ${s.radius}`].filter(Boolean).join(", "),
+      face: (name) => (name ? `Set in ${name}` : "Set in your device's system font"), seen: (d) => `${d.name} ${d.on === "apple" ? "on Apple devices" : "where the device has it"}, ${d.instead} elsewhere`,
+      told: "Where a button is given only in numbers, a value needed to draw it is not on record or cannot be drawn here.", value: { fill: "Background", text: "Label", border: "Line", padding: "Padding" },
+      state: { hover: "Hovered", pressed: "Pressed", active: "Pressed", focus: "Focused", disabled: "Disabled", selected: "Selected", checked: "Checked", error: "Error" },
+      paint: { fill: "background", text: "label", border: "line", shadow: "shadow", outline: "outline", opacity: "opacity" },
       own: (p) => `Not recorded, or not possible to draw here, and so this site's own: ${p.join(", ")}.`, ownParts: { face: "typeface", size: "15px text", weight: "weight", padding: "side padding", width: "width" },
     },
     logo: { title: "Logo", copy: { copy: "SVG", ...COPY_SAID.en }, get: "Download" },
@@ -226,7 +251,11 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       title: "버튼과 부품",
       kind: { main: "기본 버튼", secondary: "보조 버튼", danger: "삭제 버튼", button: "버튼", input: "입력칸", badge: "배지", tab: "탭" },
       sample: { main: "계속하기", secondary: "취소", danger: "삭제", button: "계속하기", input: "검색", badge: "새 글", tab: "홈" },
-      spec: (s) => [s.height, s.border ? `선 ${s.border.split(/\s/)[0]}` : isRound(s.radius, s.height) ? "알약 모양" : `모서리 ${s.radius}`].filter(Boolean).join(", "),
+      spec: (s) => [s.height, s.border ? `선 ${s.border.split(/\s/)[0]}` : !s.radius ? null : isRound(s.radius, s.height) ? "알약 모양" : `모서리 ${s.radius}`].filter(Boolean).join(", "),
+      face: (name) => (name ? `${name} 서체` : "기기의 시스템 서체"), seen: (d) => (d.on === "apple" ? `Apple 기기에서는 ${d.name}, 다른 기기에서는 ${d.instead} 서체` : `기기에 따라 ${d.name} 또는 ${d.instead} 서체`),
+      told: "수치로만 적은 버튼은 그리는 데 필요한 값이 기록에 없거나, 여기서 그릴 수 없는 값입니다.", value: { fill: "배경", text: "글자색", border: "선", padding: "여백" },
+      state: { hover: "올렸을 때", pressed: "눌렀을 때", active: "눌렀을 때", focus: "초점이 왔을 때", disabled: "쓸 수 없을 때", selected: "골랐을 때", checked: "표시했을 때", error: "오류일 때" },
+      paint: { fill: "배경", text: "글자", border: "선", shadow: "그림자", outline: "바깥선", opacity: "불투명도" },
       own: (p) => `${p.join(", ")}: 확인되지 않았거나 여기서 그릴 수 없어 이 사이트의 값으로 그렸습니다.`, ownParts: { face: "서체", size: "글자 크기 15px", weight: "굵기", padding: "좌우 여백", width: "너비" },
     },
     logo: { title: "로고", copy: { copy: "SVG", ...COPY_SAID.ko }, get: "받기" },

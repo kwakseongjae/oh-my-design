@@ -366,7 +366,6 @@ async function run(site) {
   const browser = await chromium.launch({ channel: "chrome" });
   const context = await browser.newContext({
     viewport: VIEWPORT, deviceScaleFactor: 1, locale: site.locale, colorScheme: "light",
-    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
   });
   const page = await context.newPage();
   const result = { site: site.id, url: site.url, why: site.why, capturedAt: stamp, viewport: VIEWPORT, errors: [] };

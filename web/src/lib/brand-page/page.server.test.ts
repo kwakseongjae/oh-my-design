@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { BRAND_PAGE_COPY, faceLine, roleLine, ownLine } from "@/components/brand-page/copy";
+import { BRAND_PAGE_COPY, faceLine, ownLine, partFaceLine, roleLine, toldLines } from "@/components/brand-page/copy";
 import { REGISTRY } from "@/data/registry.generated";
 import { LOGO_BY_ID, asksFirst, refusedBy } from "@/lib/brand-logos";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
@@ -47,7 +47,7 @@ describe("every brand page", () => {
       expect(new Set(names).size, page.id).toBe(names.length);
       expect(page.strip.length, page.id).toBeLessThanOrEqual(10);
       expect(page.facts.length, page.id).toBeLessThanOrEqual(3);
-      expect(page.parts.length, page.id).toBeLessThanOrEqual(4);
+      expect(page.parts.length + page.told.length, page.id).toBeLessThanOrEqual(4);
       expect(page.logos.length, page.id).toBeLessThanOrEqual(3);
       expect(page.type?.rows.length ?? 0, page.id).toBeLessThanOrEqual(6);
       expect(new Set(page.type?.rows.map((r) => r.size)).size, page.id).toBe(page.type?.rows.length ?? 0);
@@ -207,6 +207,78 @@ describe("every brand page", () => {
     for (const { page } of pages) for (const { sample } of page.parts) if (sample.site) expect(sample.site, page.id).toMatch(/^[\w.-]+\.\w+$/);
   });
 
+  const page = (id: string, locale: "en" | "ko" = "en") => pages.find((p) => p.page.id === id && p.page.locale === locale)!.page;
+  const linesOf = (id: string, name: string, locale: "en" | "ko" = "en") => { const found = page(id, locale).told.find((p) => p.button.name === name)!; return [...toldLines(BRAND_PAGE_COPY[locale].parts, found).map((l) => `${l.what}: ${l.value}`), BRAND_PAGE_COPY[locale].parts.spec(found.button)]; };
+
+  it("gives a button in numbers when a value its drawing needs is not on record or cannot be drawn, and draws nothing for it", () => {
+    expect(linesOf("doda", "register")).toEqual(["Label: #ffffff", "Padding: 0px", "Hovered, Pressed: #ff8340", "48px, corners 8px"]);
+    expect(linesOf("sparkful", "button-primary")).toEqual(["Label: #ffffff", "Padding: 14px 28px", "56px, pill"]);
+    expect(linesOf("surveycake", "button-primary")).toEqual(["Background: #3dba90", "Label: #ffffff", "corners 4px"]);
+    expect(linesOf("mailchimp", "login-secondary", "ko")).toEqual(["글자색: #231e15", "여백: 12px 24px", "43.5px, 알약 모양"]);
+    for (const id of ["richart", "emag"]) expect(page(id).told.length, id).toBeGreaterThan(0);
+    // On record, but in a colour space this page does not draw: said as it is written.
+    expect(linesOf("lovable", "header-primary-action")).toEqual(["Background: lab(0 0 0 / 0.88)", "Label: lab(98.2716 0 0)", "Padding: 6px 10px", "32px, corners 8px"]);
+    // A background and no corners is still a button; a clear one under a gradient is not what a visitor sees.
+    expect(linesOf("portone", "hero-cta")).toEqual(["Background: linear-gradient(180deg, #363a44 0%, #030712 100%)", "Label: #ffffff", "49.5px"]);
+    expect(linesOf("dailymotion", "button-gradient")).toEqual(["Label: #0d0d0d", "Padding: 0px 16px", "Hovered: #f682f2", "Pressed: #fde1fc", "40px, corners 6px"]);
+    expect(linesOf("emag", "search-button")).toContain("Line: #0082e6");
+    // The brief's main button is the card's.
+    expect(page("surveycake").told.map((p) => p.kind)).toEqual(["main", "secondary"]);
+    let told = 0, colours = 0;
+    for (const { md, page } of pages) for (const { button } of page.told) {
+      told++;
+      // Every value is in the file, and no state is said in the words of whoever wrote it down.
+      for (const value of [button.fill, button.text, button.border]) if (value && value !== "transparent") expect(md, `${page.id} ${button.name}`).toContain(value.toLowerCase());
+      for (const value of [button.radius, button.height, button.padding]) for (const n of value?.match(/[\d.]+/g) ?? []) if (value !== "9999px") expect(md, `${page.id} ${button.name}`).toContain(n);
+      for (const { value } of toldLines(BRAND_PAGE_COPY[page.locale].parts, { kind: "button", button })) expect(value, `${page.id} ${button.name}`).not.toMatch(/->|::|undefined|NaN|;/);
+      expect(page.parts.some((p) => p.sample.name === button.name), `${page.id} ${button.name}`).toBe(false);
+      // A colour the file gives for it is on the card, however it is written.
+      const { bg, fg } = (REGISTRY.find((r) => r.id === page.id)!.tokens?.components as Record<string, Record<string, unknown>> | undefined)?.[button.name] ?? {};
+      for (const [recorded, shown] of [[bg, button.fill], [fg, button.text]]) if (/^(?:#[0-9a-f]{3,8}|[a-z]+\([^()]+\))$/i.test(String(recorded))) { colours++; expect(shown, `${page.id} ${button.name}`).toBe(recorded); }
+    }
+    expect(told).toBeGreaterThan(100);
+    expect(colours).toBeGreaterThan(100);
+  });
+
+  it("shows both main buttons of a file that keeps two, each with what it is for", () => {
+    const uses = (id: string, locale: "en" | "ko" = "en") => page(id, locale).parts.filter((p) => p.kind === "main").map((p) => p.use);
+    expect(uses("karrot")).toEqual(["For connecting neighbours, such as chat, and core actions, such as posting", "For most screens"]);
+    expect(uses("karrot", "ko")).toEqual(["채팅처럼 이웃을 잇는 행동, 글쓰기 같은 핵심 행동에", "대부분의 화면에"]);
+    expect(uses("notion", "ko")).toEqual(["마케팅 화면", "문서 화면"]);
+    for (const { page } of pages) { const mains = page.parts.filter((p) => p.kind === "main"); if (mains.length > 1) for (const p of mains) expect(p.use, `${page.id} ${page.locale}`).toBeTruthy(); }
+    expect(page("karrot", "ko").parts.map((p) => [p.kind, p.sample.fill])).toEqual([["main", "#ff6600"], ["main", "#2a3038"], ["secondary", "transparent"], ["input", undefined]]);
+  });
+
+  it("says on a part's card which face its label is seen in, unless that is the large one", () => {
+    const faces = (id: string, locale: "en" | "ko" = "en") => page(id, locale).parts.map((p) => partFaceLine(BRAND_PAGE_COPY[locale].parts, p.sample.family, page(id, locale).type?.lead?.live));
+    expect(faces("qraft")).toContain("Helvetica Neue where the device has it, Noto Sans elsewhere");
+    expect(faces("workday")).toContain("Set in Roboto");
+    expect(faces("idus", "ko")).toContain("Apple 기기에서는 Apple SD Gothic Neo, 다른 기기에서는 Noto Sans KR 서체");
+    for (const { page } of pages) {
+      const large = page.type?.lead, t = BRAND_PAGE_COPY[page.locale];
+      const seen = [...page.parts.map((p) => p.sample), ...(page.about?.points ?? []).flatMap((p) => (p.value.kind === "part" ? [p.value.sample] : []))];
+      for (const { family, name } of seen) {
+        const line = partFaceLine(t.parts, family, large?.live);
+        for (const face of !family ? [] : family.device ? [family.device.name, family.device.instead] : family.css === large?.live?.css ? [] : family.needs.map((f) => f.replace(/ Variable$/, ""))) expect(line, `${page.id} ${name}`).toContain(face);
+      }
+      // A part drawn in a sentence of ours has no card to say it on.
+      for (const p of page.about?.points ?? []) if (p.value.kind === "part") expect(partFaceLine(t.parts, p.value.sample.family, large?.live), page.id).toBeNull();
+    }
+  });
+
+  it("claims no edition and no device face for the large specimen before its file has come", () => {
+    let held = 0;
+    for (const { page } of pages) {
+      const { type } = page, t = BRAND_PAGE_COPY[page.locale].type;
+      if (!type?.lead?.live || !(type.lead.edition || type.lead.live.device)) continue;
+      held++;
+      const before = faceLine(t, type.lead, type, false);
+      expect(before.length, page.id).toBeLessThan(faceLine(t, type.lead, type).length);
+      expect(before, page.id).not.toMatch(/Drawn here|show it here|cannot be drawn|그렸습니다|보입니다|그릴 수 없/);
+    }
+    expect(held).toBeGreaterThan(0);
+  });
+
   it("says when a control's label is set in this site's own face", () => {
     const toss = pages.find(({ page }) => page.id === "toss" && page.locale === "ko")!.page.parts.map((p) => p.sample);
     expect(toss.every((s) => !s.family)).toBe(true);
@@ -218,9 +290,11 @@ describe("every brand page", () => {
     for (const { page } of pages) for (const { name, url } of page.source?.hosts ?? []) expect(new URL(url).hostname.replace(/^www\./, ""), page.id).toBe(name);
     for (const { page } of pages) more += Number((page.source?.more ?? 0) > 0);
     expect(more).toBeGreaterThan(0); // the sentence names three; the rest are counted
+    // An address made up to test a site is not where anything was read.
+    for (const { page } of pages) for (const { url } of page.source?.hosts ?? []) expect(url, page.id).not.toMatch(/does-not-exist/);
     // In the order they were read: a site that is read again later does not lose its place.
     for (const { page } of pages.filter(({ page }) => page.locale === "ko")) {
-      const evidence = loadDetail(page.id)!.referenceAst?.evidence, all = [...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].flatMap(({ url }) => (URL.canParse(url) ? [{ name: new URL(url).hostname.replace(/^www\./, ""), url }] : []));
+      const evidence = loadDetail(page.id)!.referenceAst?.evidence, all = [...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].flatMap(({ url }) => (URL.canParse(url) && !url.includes("/zz-") ? [{ name: new URL(url).hostname.replace(/^www\./, ""), url }] : []));
       expect(page.source?.hosts ?? [], page.id).toEqual([...new Set(all.map((h) => h.name))].slice(0, 3).map((name) => all.find((h) => h.name === name)));
     }
   });

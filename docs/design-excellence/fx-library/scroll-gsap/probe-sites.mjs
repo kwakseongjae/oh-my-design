@@ -6,7 +6,7 @@ const { chromium, launchOptions } = chromiumRuntime();
 const SITES = process.argv.slice(2);
 const b = await chromium.launch(launchOptions);
 for (const url of SITES) {
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36" });
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   try {
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
