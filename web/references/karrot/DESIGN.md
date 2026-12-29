@@ -20,24 +20,6 @@ colors:
   warning: '#9b7821'
   focus-ring: '#5e98fe'
 typography:
-  h1:
-    fontSize: 48px
-    fontWeight: 700
-  h2:
-    fontSize: 42px
-    fontWeight: 700
-  h3:
-    fontSize: 34px
-    fontWeight: 700
-  title:
-    fontSize: 24px
-    fontWeight: 700
-  body:
-    fontSize: 16px
-    fontWeight: 400
-  body-small:
-    fontSize: 14px
-    fontWeight: 400
   t1:
     fontSize: 11px
     lineHeight: 15px
@@ -163,6 +145,12 @@ typography:
     letterSpacing: '-0.6px'
     fontFamily: Karrot Sans, Noto Sans KR, sans-serif
     use: about.daangn.com body text
+  t12Bold:
+    fontSize: 32px
+    fontWeight: 700
+    lineHeight: 42px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: 'SEED: t12 in its bold weight, a large title; from the sm breakpoint up'
 rounded:
   sm: 6px
   md: 8px
@@ -694,18 +682,9 @@ Published at seed-design.io/foundations/typography (read 2026-12-29). Each size 
 - Named styles: `screenTitle` 26 / 35px 700, `articleBody` 16 / 24px 400, `articleNote` 14 / 22px 400. SEED asks for these before the numbered steps.
 - Medium does not weigh the same everywhere: SEED warns that Android draws Hangul 500 a little heavier than iOS.
 
-### Scale: SEED v2, the version before
+### Sizes that came from SEED v2
 
-v2.seed-design.io is still up and names its styles by role. H1, H2, H3, Title 1 Bold, Body L1 and Body L2 are kept in the front matter as `h1`, `h2`, `h3`, `title`, `body` and `body-small`. For new work use the current steps.
-
-| Role | Size | Weight | Line height | Tracking |
-|---|---:|---:|---:|---:|
-| H1 | 48px | 700 | 135% | 0 |
-| H2 | 42px | 700 | 135% | 0 |
-| H3 | 34px | 700 | 135% | 0 |
-| Title 1 Bold | 24px | 700 | 135% | 0 |
-| Body L1 | 16px | 400 | 150% | -0.02em on web |
-| Body L2 | 14px | 400 | 150% | -0.02em on web |
+v2 named its sizes by role, and this file carried six of them until 2026-12-29. In V3, H1 (48px) is `t14`, Title 1 (24px) `t9`, Body L1 (16px) `t5` or `articleBody`, and Body L2 (14px) `t4` or `articleNote`. H2 (42px) and H3 (34px) have no twin: the nearest steps are `t13` (40px) and `t12` (32px). v2.seed-design.io still shows the old set.
 
 ### Measured on the web
 
@@ -729,17 +708,6 @@ Karrot drew its first typeface with Leedotype (이도타입) for the rebrand fro
 - **Substitute for Karrot Sans, not the brand face:** Noto Sans KR for both scripts. It has the same humanist build and sets almost as dark (ink 0.242 against 0.249); its syllables are 1.6% wider and 3% taller, and the lifted strokes and larger first consonants are lost. For more of the hand, NanumHuman: 1.2% narrower and slightly darker. For Latin alone, Radio Canada has the same open letters with slanted ends and runs 4% narrower.
 - **Substitute for the app's Apple SD Gothic Neo, not the brand face:** Pretendard Variable, which is also what SEED itself falls back on. Same width to within half a percent. From Google Fonts only, Asta Sans (1.5% narrower) and IBM Plex Sans KR (2% wider, lighter) are equally near.
 - **Safe default (not the brand face):** none listed; Pretendard, SEED's own second choice, can be installed as it is.
-
-### Values kept in prose
-
-Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
-
-- `typography.h1.lineHeight`: `135%`
-- `typography.h2.lineHeight`: `135%`
-- `typography.h3.lineHeight`: `135%`
-- `typography.title.lineHeight`: `135%`
-- `typography.body.lineHeight`: `150%`
-- `typography.body-small.lineHeight`: `150%`
 
 ## Layout
 
@@ -1077,7 +1045,7 @@ Accordion, Action Button, Alert Dialog, Attachment Input, Avatar, Badge, Bottom 
 ### Don't
 - Don't use the v2 orange `#ff6f0f` or its light hover `#ff9e66` in new work.
 - Don't set product text in Karrot Sans, and don't call its substitute by its name.
-- Don't reuse the retired 26px maximum; current SEED heading roles reach 48px.
+- Don't set a title above 26px on a phone: SEED keeps `t11` to `t14` (28 to 48px) for the `sm` breakpoint and up.
 - Don't turn the karrotmarket.com listing card into native-app cards or sheets; it is a measured web-feed component, and native-app geometry remains unmeasured.
 - Don't read the browser's default focus ring on the listing card, footer link and category link as a Karrot focus style; those three controls have no authored focus style.
 

@@ -83,7 +83,7 @@ const isButton = (raw: unknown) => map(raw).type === "button";
 const FACE_ROLES = ["ui", "product", "sans", "body", "text", "primary", "default", "base"];
 const HEADING_ROLES = ["display", "heading"];
 const SYSTEM_FACE = /^(?:system|system-ui|-apple-system|blinkmacsystemfont|ui-sans-serif|sans-serif|serif)\b/i;
-const BODY_NAMES = ["body", "base", "body-1", "body1", "body-m", "body-md", "body-medium"];
+const BODY_NAMES = ["body", "base", "body-1", "body1", "body-m", "body-md", "body-medium", "articleBody"];
 
 interface Face { role: string; family: string; system: boolean; note: "public" | "not-installable" | null; licence: string | null; substitutes: { script: string; family: string }[] }
 function faceFor(source: BriefSource, roles: readonly string[]): Face | null {

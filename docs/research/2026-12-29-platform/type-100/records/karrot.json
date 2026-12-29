@@ -144,6 +144,7 @@
    "source": "seed-rootage-typography",
    "method": "official-doc",
    "roles": {
+    "t12Bold": { "fontSize": "32px", "fontWeight": 700, "lineHeight": "42px", "use": "SEED: t12 in its bold weight, a large title; from the sm breakpoint up" },
     "screenTitle": { "fontSize": "26px", "fontWeight": 700, "lineHeight": "35px", "use": "SEED: the main title of a screen" },
     "articleBody": { "fontSize": "16px", "fontWeight": 400, "lineHeight": "24px", "use": "SEED: body text of a post or article" },
     "articleNote": { "fontSize": "14px", "fontWeight": 400, "lineHeight": "22px", "use": "SEED: notes and secondary lists, not running text" }
@@ -521,7 +522,7 @@
    }
   }
  ],
- "drop": ["colors.primary-hover", "components.box-button"],
+ "drop": ["colors.primary-hover", "components.box-button", "h1", "h2", "h3", "title", "body", "body-small"],
  "was": {
   "colors.primary": ["#ff6f0f", "2026-07-11"],
   "colors.primary-hover": ["#ff9e66", "2026-07-11"],
@@ -537,6 +538,12 @@
   "components.box-button": ["SEED v2, #ff6f0f, hover and pressed #ff9e66", "2026-09-17"],
   "components.text-field": ["SEED v2, names of states only", "2026-07-11"],
   "components.tabs": ["SEED v2, names of states only", "2026-07-11"],
-  "components.snackbar": ["SEED v2, names of states only", "2026-07-11"]
+  "components.snackbar": ["SEED v2, names of states only", "2026-07-11"],
+  "h1": ["48px / 135%, 700", "2026-07-11"],
+  "h2": ["42px / 135%, 700", "2026-07-11"],
+  "h3": ["34px / 135%, 700", "2026-07-11"],
+  "title": ["24px / 135%, 700", "2026-07-11"],
+  "body": ["16px / 150%, 400", "2026-07-11"],
+  "body-small": ["14px / 150%, 400", "2026-07-11"]
  }
 }

@@ -7,6 +7,8 @@
  * slot is refilled from the same region, never shown with a guessed value.
  */
 
+import type { TypePick } from "./resolve";
+
 /* Round 5: the cap set moved to data/hero-caps.json (per locale) and brand/pale is now
  * computed from the logo fills (lib/landing-a/caps.ts) — the same nine Korean logo caps,
  * plus three native-glyph caps of verified JP refs on /ja and TW refs on /zh-tw until
@@ -26,6 +28,15 @@ export const GEN_UI_IDS = ["toss", "karrot", "kakaobank", "banksalad", "freee", 
 export const GEN_UI_PREFERRED_BUTTON: Readonly<Record<string, string>> = {
   toss: "tds-button",
   line: "box-button-primary",
+};
+
+/**
+ * The sizes a sample screen is set in, where a reference names its steps by number or by purpose and the resolver's names
+ * (h3, body, body-small) find nothing. Karrot's are SEED V3's: 32px bold is the published step nearest the 34px of SEED v2
+ * that stood here before.
+ */
+export const GEN_UI_PREFERRED_TYPE: Readonly<Record<string, TypePick>> = {
+  karrot: { head: "t12Bold", bod: "articleBody", small: "articleNote" },
 };
 
 /**
