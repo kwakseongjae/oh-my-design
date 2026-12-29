@@ -167,12 +167,41 @@ rounded:
   sm: 6px
   md: 8px
   full: 9999px
+  r0_5: 2px
+  r1: 4px
+  r1_5: 6px
+  r2: 8px
+  r2_5: 10px
+  r3: 12px
+  r3_5: 14px
+  r4: 16px
+  r5: 20px
+  r6: 24px
 spacing:
   sm: 4
   md: 8
   lg: 12
   xl: 16
   section: 64
+  x0_5: 2
+  x1: 4
+  x1_5: 6
+  x2: 8
+  x2_5: 10
+  x3: 12
+  x3_5: 14
+  x4: 16
+  x4_5: 18
+  x5: 20
+  x6: 24
+  x7: 28
+  x8: 32
+  x9: 36
+  x10: 40
+  x12: 48
+  x13: 52
+  x14: 56
+  x16: 64
 components:
   marketing-primary:
     type: button
@@ -189,16 +218,41 @@ components:
     use: Karrot marketing-site CTA
   text-field:
     type: input
-    states: outlined, underlined, focused, disabled, readonly, required, invalid
-    use: SEED single-line form field
+    textColor: '#1a1c20'
+    border: 1px solid rgba(0, 15, 51, 0.137)
+    rounded: 12px
+    height: 52px
+    padding: 0px 16px
+    typography: 16px / 400 / 22px
+    placeholder: '#b0b3ba'
+    focus: 'border 2px #1a1c20'
+    error: 'border 2px #fa342c'
+    disabled: 'bg #f3f4f5 fg #d1d3d8'
+    states: enabled, focused, invalid, disabled, read only; no hover is defined
+    use: 'SEED Text Input inside a Field, outline at size large: one line of text'
   tabs:
     type: tab
-    states: selected, disabled, focus
-    use: SEED category switching with indicator
+    textColor: '#868b94'
+    height: 44px
+    padding: 10px
+    typography: 16px / 700 / 22px
+    selected: 'fg #1a1c20'
+    disabled: 'fg #d1d3d8'
+    states: enabled, selected, pressed, disabled; pressed only shrinks the tab for a moment; no hover is defined
+    use: 'SEED Tabs, line type at size medium: switching content inside one screen'
+    indicator: '2px #1a1c20'
+    border: bottom 1px rgba(0, 0, 0, 0.063)
   snackbar:
     type: toast
-    states: default, success, warning, action focus
-    use: SEED transient action feedback
+    backgroundColor: '#2a3038'
+    textColor: '#ffffff'
+    rounded: 8px
+    height: 44px
+    padding: 10px
+    typography: 14px / 400 / 19px
+    action: 'fg #ff6600, 14px / 700 / 19px'
+    states: 'default, positive, critical; the icon is #079171 when positive and #fa342c when critical'
+    use: 'SEED Snackbar: the result of something the user has just done, for four seconds'
   marketing-secondary:
     type: button
     backgroundColor: transparent
@@ -508,7 +562,7 @@ What Karrot refuses: the anonymity of nationwide marketplaces (eBay, Coupang), t
 2. **The device's face in the product, the brand's face around it.** SEED sets product text in each platform's own face, and in Pretendard on Windows; Karrot Sans is for the wordmark and the company's pages. The community's listings *are* the product; the UI's job is to disappear behind them. *UI implication:* never set a listing or a control in Karrot Sans. If a heading needs weight, use weight 700, not a display face.
 3. **Proximity is surfaced, always.** Every listing, chat, and search result shows a neighborhood name. Distance is not a filter you have to remember to toggle — it's a default. *UI implication:* every card, row, or summary that represents user content must show the neighborhood (`동` / `neighborhood`) as visible metadata, not hidden in a detail screen.
 4. **Trust comes from calm, not from badges.** No padlock icons in the main flow, no "Verified Seller" trophies, no red "FRAUD WARNING" banners on first paint. Trust is communicated through consistency, neutrality, and the user's ability to meet in person. *UI implication:* trust-and-safety copy lives in body-weight neutral text; reserve red and warning-iconography for actual errors, not ambient advisories.
-5. **Everything on the 4px grid.** The Seed Design system snaps all measurements to multiples of 4px. Off-grid values accrete into visual noise. *UI implication:* any padding, gap, or component height not in `{4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64}` must be justified in a comment or corrected.
+5. **Every gap from one scale.** SEED counts spacing in steps of 4px, with a half step between the small ones: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24 and on to 64px. *UI implication:* take padding, gaps and heights from `x0_5` to `x16`; a value off the scale needs a reason.
 6. **One accent. One system. One rhythm.** No secondary brand hue exists. No "Karrot Blue" for utility, no "Karrot Green" for success-branded promo. Semantic colors (`fg-critical`, `fg-informative`, `fg-positive`) exist — but they are utility, not brand. *UI implication:* if a design introduces a second brand-scale color, it has drifted off-system; reject or re-scope to semantic.
 7. **Dark mode is a remap, not an inversion.** Semantic tokens point to different palette entries in dark mode; brand solid, critical, and informative are intentionally re-tuned rather than auto-computed. *UI implication:* never rely on `filter: invert()` or runtime HSL math. Every component reads from semantic tokens that already account for theme.
 8. **Content-dense, chrome-light.** Users scan many listings in one session — a listing card is closer to an SMS than to a Pinterest tile. *UI implication:* target 3–4 listings visible per mobile viewport; chrome (borders, shadows, decorative space) must not push that below 3.
@@ -690,23 +744,48 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 ## Layout
 
 ### Spacing System
-- Base unit: 4px
-- Observed public-web clusters: 4px, 8px, 12px, 16px, and 64px
-- Treat larger marketing gaps as surface composition, not universal product tokens
+
+SEED's scale, published at seed-design.io/foundations/spacing (read 2026-12-29). The number is a count of 4px: `x4` is 16px.
+
+| Step | Size | Step | Size | Step | Size |
+|---|---:|---|---:|---|---:|
+| x0_5 | 2px | x3_5 | 14px | x8 | 32px |
+| x1 | 4px | x4 | 16px | x9 | 36px |
+| x1_5 | 6px | x4_5 | 18px | x10 | 40px |
+| x2 | 8px | x5 | 20px | x12 | 48px |
+| x2_5 | 10px | x6 | 24px | x13 | 52px |
+| x3 | 12px | x7 | 28px | x14, x16 | 56px, 64px |
+
+Six gaps have a name of their own, and SEED asks for the name before the step:
+
+| Name | Step | For |
+|---|---|---|
+| `spacing-x.global-gutter` | x4, 16px | between content and the edge of the screen |
+| `spacing-x.between-chips` | x2, 8px | between chips |
+| `spacing-y.nav-to-title` | x5, 20px | under the navigation bar, above the title |
+| `spacing-y.component-default` | x3, 12px | between components, and between the parts of a card or a form |
+| `spacing-y.between-text` | x1_5, 6px | between two texts |
+| `spacing-y.screen-bottom` | x14, 56px | at the bottom of a screen |
+
+- `sm`, `md`, `lg`, `xl` and `section` in the front matter are what karrotmarket.com used on 2026-07-11: 4, 8, 12, 16 and 64px.
 
 ### Grid & Container
 - Marketing pages use responsive full-width sections and a centered content column.
-- SEED keeps 16px between content and the edge of the screen (`global-gutter`).
 
 ### Whitespace Philosophy
 - Keep content dominant and chrome quiet.
-- Use the observed 4/8/12/16 rhythm locally; do not extrapolate undocumented marketplace grid rules from the marketing site.
+- Inside the product use SEED's scale; the marketing site's 4/8/12/16 rhythm falls on the same steps.
 
 ### Border Radius Scale
-- Small: 6px, observed on a public CTA.
-- Medium: 8px, observed on a public CTA.
-- Full: 9999px, dominant public-web button geometry.
-- Component-specific radii from SEED must be taken from that component's current style page, not inferred from this marketing scale.
+
+SEED's scale, published at seed-design.io/foundations/radius (read 2026-12-29).
+
+| r0_5 | r1 | r1_5 | r2 | r2_5 | r3 | r3_5 | r4 | r5 | r6 | full |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2px | 4px | 6px | 8px | 10px | 12px | 14px | 16px | 20px | 24px | 9999px |
+
+- In use: a large button and a large text field take `r3`, a small or medium button and a snackbar `r2`, the smallest button `full`.
+- `sm` (6px) and `md` (8px) in the front matter are what karrotmarket.com's buttons had on 2026-07-11; most of its controls are full pills.
 
 ### Responsive Behavior
 
@@ -714,11 +793,23 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 - Public marketing controls render as compact 36px pills in the header and larger 40–48px CTAs deeper in the page.
 - SEED Action Button comes in four sizes, 32, 36, 40 and 52px high, and fills its container or hugs its label.
 - SEED Tabs supports `hug` and `fill`; fill is limited to five stable top-level items, while hug is recommended for six or more or variable categories.
-- Text Field labels and descriptions may wrap; the input value itself remains one line and clips horizontally.
+- A snackbar is at most 464px wide and sits in the middle of a wider screen.
 
 ## Elevation & Depth
 
-The header controls on karrotmarket.com are flat at rest (`box-shadow: none`). Two measured exceptions are component-local: the search pill wrapper (two soft shadows plus a 2px ring, 2026-09-29) and the flag menu popover (an inset hairline plus two soft shadows, 2026-07-11). Keyboard focus on the header pills is also drawn with box-shadow. No universal shadow tokens are published in the canonical frontmatter until current component-style sources are captured claim by claim.
+SEED publishes three shadows at seed-design.io/foundations/elevation (read 2026-12-29).
+
+| Token | Light | Dark |
+|---|---|---|
+| `shadow.s1` | `0px 1px 4px 0px #00000014` | `0px 1px 4px 0px #00000080` |
+| `shadow.s2` | `0px 2px 10px 0px #0000001a` | `0px 2px 10px 0px #000000ad` |
+| `shadow.s3` | `0px 4px 16px 0px #0000001f` | `0px 4px 16px 0px #000000cc` |
+
+A shadow is one of three ways SEED shows that something lies above something else. The others are the colour of the surface, as on a snackbar, and a line, as on the bottom navigation. Shadows hardly show in dark mode, so SEED keeps them for the few elements that must stand out, such as the contextual floating button. In dark mode a higher surface is also a lighter one: `bg.layer-default` is gray-100 and `bg.layer-floating` gray-200.
+
+The order of layers is fixed: the page, then a bottom sheet or menu sheet, then an alert dialog above everything. Inside one layer come the content, then floating buttons, then a snackbar or other short message.
+
+The header controls on karrotmarket.com are flat at rest (`box-shadow: none`). Two measured exceptions are component-local: the search pill wrapper (two soft shadows plus a 2px ring, 2026-09-29) and the flag menu popover (an inset hairline plus two soft shadows, 2026-07-11). Keyboard focus on the header pills is also drawn with box-shadow.
 
 ## Motion & Easing
 
@@ -816,7 +907,7 @@ Interpretive claims (editorial, not documented Karrot statements):
 **Tier 2 (Philosophy/founders):** Crunchbase (Karrot + Kim Jae-hyun + Kim Yong-hyun profiles), KED Global ($180M unicorn 2021), Korea Herald (Canada 2M), ZoomInfo (HQ Gangnam), KoreaTechDesk.
 **Style ref:** `toss` (KR neighbor tone, retained).
 **Conflicts unresolved:** none
-**Resolved drift:** SEED moved from v2 to V3. On 2026-12-29 its colours (Primary `#ff6f0f` to `#ff6600`, text `#212124` to `#1a1c20`), its scale (t1 to t14) and its Action Button were read from seed-design.io, and Pretendard and Karrot Sans were added. Text Field, Tabs and Snackbar below still come from the v2 pages.
+**Resolved drift:** SEED moved from v2 to V3. On 2026-12-29 its colours (Primary `#ff6f0f` to `#ff6600`, text `#212124` to `#1a1c20`), its scale (t1 to t14) and its Action Button were read from seed-design.io, and Pretendard and Karrot Sans were added. The radius and spacing scales, the shadows, Text Field, Tabs, Snackbar and the list of components followed on the same day.
 
 ## Components
 
@@ -905,28 +996,45 @@ These controls are measured on `https://www.karrotmarket.com/`, which served an 
 - A press also shrinks the button for a moment. SEED defines no hover
 - Labels say what will happen, as a verb: `시작하기`, not `다음`. Never four buttons in a row, and three are discouraged
 
-**Text Field**
-- States: outlined, underlined, focused, disabled, readonly, required, invalid
-- Use: Single-line form input with label, description, error message, and optional prefix/suffix
+**Text Field** (read 2026-12-29; V3 builds it from a Text Input inside a Field)
 
-**Tabs**
-- States: selected, disabled, focus
-- Use: Hug or fill category navigation with a current-selection indicator
+| Variant | Height, at least | Radius | Padding | Text |
+|---|---:|---:|---|---|
+| Outline, large | 52px | 12px | 16px left and right | 16 / 22px 400 |
+| Outline, medium | 40px | 8px | 14px left and right | 14 / 19px 400 |
+| Underline, large | 40px | none | 8px above and below | 18 / 24px 400 |
+| Underline, medium | 34px | none | 6px above and below | 16 / 22px 400 |
 
-**Snackbar**
-- States: default, success, warning, action focus
-- Use: Brief action feedback with at most one related action
+- The line is 1px `#000f3323`; focused it is 2px `#1a1c20`, invalid 2px `#fa342c`. Text `#1a1c20`, placeholder `#b0b3ba`
+- Disabled: `#d1d3d8` text, and on the outline a `#f3f4f5` fill. Read only: the same fill on the outline; on the underline `#555d6d` text
+- The Field around it carries the label, a description in `#868b94` and an error message in `#fa342c`, both 14 / 19px 400
+- Use the underline when it is the only input on the screen
 
-### Published component roster (34 published, none measured here)
+**Tabs** (read 2026-12-29)
 
-SEED Design publishes **34 components**, read from its own index at `https://v2.seed-design.io/component/` on
-2026-09-19. Every host in this group serves a shell to a plain fetch, so the names come from the
-rendered page in a browser. No value, state or geometry below is asserted by this reference.
+| Size | Height | Padding | Label |
+|---|---:|---:|---|
+| Medium | 44px | 10px | 16 / 22px 700 |
+| Small | 40px | 10px | 14 / 19px 700 |
 
-Action Sheet, Alert Dialog, Avatar, Avatar Group, Bottom Sheet, Box Button, Box Toggle Button, Capsule Toggle Button, Text Button, Actionable Callout, Callout, Dismissable Callout, Checkbox, Chip Button, Chip Filter, Chip Radio Group, Chip Toggle Button, Extended Floating Action Button, Floating Action Button, Menu Floating Action Button, Help Bubble, Actionable Inline Alert, Dismissable Inline Alert, Inline Alert, Radio Group, Select Box, Range Slider, Slider, Snackbar, Spinner, Switch, Tabs, Multiline Text Field, Text Field
+- Label `#868b94`, selected `#1a1c20`, disabled `#d1d3d8`. The indicator is 2px `#1a1c20` and slides in 200ms; the line under the row is 1px `#00000010`
+- Fill divides the width among at most five tabs. For six or more, or long labels, use hug, with 16px before the first tab
+- A chip type exists beside the line type, solid or outline. For two levels, use lines first and chips second
 
-The host groups variants under a shared heading — Buttons, Callouts, Chips, FABs, Inline Alerts,
-Sliders, Text Fields — and each variant above is its own documented component.
+**Snackbar** (read 2026-12-29)
+
+- Fill `#2a3038`, text `#ffffff` 14 / 19px 400, 8px radius, at least 44px high, 10px padding, at most 464px wide, 8px from the edges
+- Three variants: default, positive and critical. Only the 24px icon differs, `#079171` or `#fa342c`
+- One action at most, `#ff6600` 700, named by what it does: `되돌리기`, not `확인`
+- It stays for four seconds, longer for a long text, and waits while it is touched. One at a time; the next one queues
+- One sentence takes no full stop, two or more take one each
+
+### Published component roster (54 published, four read here)
+
+SEED V3 lists **54 components** in its own index at `https://seed-design.io/components/llms.txt` (read 2026-12-29).
+Action Button, Text Input, Tabs and Snackbar are described above. For the others this reference gives the name only. Of the v2 names, Box Button became Action Button and Action Sheet became Menu Sheet.
+
+Accordion, Action Button, Alert Dialog, Attachment Input, Avatar, Badge, Bottom Navigation, Bottom Sheet, Callout, Checkbox, Chip, Content Placeholder, Contextual Floating Button, Date Picker, Dialog, Divider, Field, Floating Action Button, Footer, Help Bubble, Identity Placeholder, Image Frame, Input Button, List, Manner Temp & Manner Temp Badge, Menu, Menu Sheet, Notification Badge, Page Banner, Pagination, Progress Circle, Quantity Picker, Radio, Reaction Button, Result Section, Scroll Fog, Search Bar, Segmented Control, Segmented Text Input, Select, Select Box, Side Navigation, Side Panel, Skeleton, Slider, Snackbar, Switch, Table Pagination, Tabs, Tag Group, Text Input & Textarea, Time Picker, Top Navigation, Wheel Picker
 
 ### States
 
@@ -938,8 +1046,8 @@ Sliders, Text Fields — and each variant above is its own documented component.
 | **Loading (first paint)** | Skeleton blocks at `gray-200` matching the final listing-card layout — 1:1 thumbnail box, two text lines, one metadata line. Shimmer at 1.2s with 8% white highlight. |
 | **Loading (infinite scroll)** | Bottom-of-list spinner in Karrot Orange, 24px diameter. No overlay. Existing cards stay visible. |
 | **Loading (refresh / pull-to-refresh)** | Pull-down reveals a carrot-glyph progress indicator in Karrot Orange; never a generic iOS spinner on branded surfaces. |
-| **Error (inline field)** | Input border becomes `#fa342c` (red-700) 2px, helper text below in red-700 13px. One actionable sentence (`동네를 다시 선택해 주세요`). |
-| **Error (toast)** | `#1a1c20` (gray-1000) background, white 14px weight 400 text, 3s auto-dismiss. Bottom of screen with 16px inset above the tab bar. One sentence. No icon. |
+| **Error (inline field)** | Input border becomes `#fa342c` (red-700) 2px, helper text below in red-700 14px. One actionable sentence (`동네를 다시 선택해 주세요`). |
+| **Error (snackbar)** | SEED's critical snackbar: `#2a3038` (gray-900) background, white 14px weight 400 text, a `#fa342c` icon, closes after 4 seconds. Bottom of the screen, 8px from the edges. |
 | **Error (network / server-blocking)** | Full-screen centered message in `gray-1000` 16px weight 600, `gray-800` 14px weight 400 subline, retry button in Karrot Orange. No illustration. |
 | **Success (inline flash)** | Brief 300ms flash of `#fff2ec` (carrot-100) behind the updated element, fading back to default. For routine confirmations (favorited, saved search). |
 | **Success (transaction complete)** | Dedicated confirmation screen — not a toast. `#079171` (positive green) check icon top-center, one-line past-tense sentence (`거래가 완료되었어요`), and a single primary button `매너 평가 남기기` (leave manner rating). |
@@ -1012,13 +1120,13 @@ Karrot speaks like a trustworthy neighbor who just moved in next door: warm, pla
 ### Example Component Prompts
 - "Build a SEED Brand Solid button: `#ff6600`, white 18px/700 label, at least 52px high, 12px radius, 14px 20px padding; pressed `#e14d00`; disabled `#f3f4f5` with a `#d1d3d8` label."
 - "Build a Karrot marketing header CTA with observed `#ff6600`, white text, 14px/500 in the device's own face, 36px height, and full-pill radius."
-- "Create a SEED text field with outlined and underlined variants, explicit label, error message, focused, readonly, required, invalid, and disabled states."
+- "Create a SEED text field: 52px high, 12px radius, 16px side padding, 16px/400 text, a 1px `#000f3323` line that turns 2px `#1a1c20` when focused and 2px `#fa342c` when invalid; label above, 14px error message below."
 
 ### Iteration Guide
 1. Choose the target surface first: SEED product system or Karrot marketing web.
 2. Take every colour from a SEED role; use the palette only where no role fits.
 3. Start from `--seed-font-family` and load Pretendard for Windows; keep Karrot Sans, or its labeled substitute, for brand pages.
-4. Use only the 4/8/12/16/64 spacing observations as canonical shared values.
+4. Take gaps from SEED's spacing scale, by name where there is one, and corners from its radius scale.
 5. Source component behavior from the current SEED page for that component.
 
 ---

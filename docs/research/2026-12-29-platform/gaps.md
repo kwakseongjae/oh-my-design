@@ -30,7 +30,7 @@ Order: https://oh-my-design.kr/design-systems, in the order the page lists them,
 | alternatives | 57 | 448 |
 | spacing | 13 | 239 |
 | corners | 6 | 77 |
-| shadows | 67 | 496 |
+| shadows | 66 | 495 |
 | parts | 11 | 150 |
 | states | 69 | 401 |
 | – in words only | 58 | 303 |
@@ -46,7 +46,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 |---:|---|---:|---:|---:|---:|---|
 | 1 | Toss (`toss`) | 10 | 6 | 3 | · | states (in words only) |
 | 2 | Apple (`apple`) | 9 | 6 | 2 | · | nothing |
-| 3 | Karrot (`karrot`) | 10 | 5 | 4 | · | nothing |
+| 3 | Karrot (`karrot`) | 10 | 5 | 4 | 3 | nothing |
 | 4 | KRDS (`krds`) | 10 | 6 | 4 | 2 | about, lines (no stand-in), alternatives, logo files |
 | 5 | Kakao (`kakao`) | 9 | 4 | 4 | · | lead colour |
 | 6 | Samsung (`samsung`) | 8 | 3 | 3 | · | about, lines (no stand-in), alternatives |

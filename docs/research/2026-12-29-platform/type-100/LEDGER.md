@@ -187,6 +187,43 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | components.action-button-neutral | type button; backgroundColor #2a3038; textColor #ffffff; rounded 12px; height 52px; padding 14px 20px; typography 18px / 700 / 24px; pressed bg #555d6d; disabled bg #f3f4f5 fg #d1d3d8 | official-doc | https://seed-design.io/rootage/components/action-button.json | 2026-12-29 |
 | components.action-button-weak | type button; backgroundColor #f3f4f5; textColor #1a1c20; rounded 12px; height 52px; padding 14px 20px; typography 18px / 700 / 24px; pressed bg #eeeff1; disabled bg #f3f4f5 fg #d1d3d8 | official-doc | https://seed-design.io/rootage/components/action-button.json | 2026-12-29 |
 | colors.hairline | #efefef (was #eaebee, read 2026-07-11) | official-doc-composited-on-canvas | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| rounded.r0_5 | 2px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| rounded.r1 | 4px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| rounded.r1_5 | 6px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| rounded.r2 | 8px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| rounded.r2_5 | 10px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| rounded.r3 | 12px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| rounded.r3_5 | 14px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| rounded.r4 | 16px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| rounded.r5 | 20px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| rounded.r6 | 24px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| rounded.full | 9999px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
+| spacing.x0_5 | 2 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x1 | 4 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x1_5 | 6 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x2 | 8 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x2_5 | 10 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x3 | 12 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x3_5 | 14 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x4 | 16 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x4_5 | 18 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x5 | 20 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x6 | 24 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x7 | 28 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x8 | 32 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x9 | 36 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x10 | 40 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x12 | 48 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x13 | 52 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x14 | 56 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| spacing.x16 | 64 | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| prose.shadow.s1 | 0px 1px 4px 0px #00000014 | official-doc | https://seed-design.io/llms/foundations/elevation.txt | 2026-12-29 |
+| prose.shadow.s2 | 0px 2px 10px 0px #0000001a | official-doc | https://seed-design.io/llms/foundations/elevation.txt | 2026-12-29 |
+| prose.shadow.s3 | 0px 4px 16px 0px #0000001f | official-doc | https://seed-design.io/llms/foundations/elevation.txt | 2026-12-29 |
+| components.text-field | type input; textColor #1a1c20; border 1px solid rgba(0, 15, 51, 0.137); rounded 12px; height 52px; padding 0px 16px; typography 16px / 400 / 22px; placeholder #b0b3ba; focus border 2px #1a1c20; error border 2px #fa342c; disabled bg #f3f4f5 fg #d1d3d8 (was SEED v2, names of states only, read 2026-07-11) | official-doc | https://seed-design.io/rootage/components/text-input.json | 2026-12-29 |
+| components.tabs | type tab; textColor #868b94; height 44px; padding 10px; typography 16px / 700 / 22px; selected fg #1a1c20; disabled fg #d1d3d8 (was SEED v2, names of states only, read 2026-07-11) | official-doc | https://seed-design.io/rootage/components/tab.json | 2026-12-29 |
+| components.tabs | indicator 2px #1a1c20; border bottom 1px rgba(0, 0, 0, 0.063) (was SEED v2, names of states only, read 2026-07-11) | official-doc | https://seed-design.io/rootage/components/tablist.json | 2026-12-29 |
+| components.snackbar | type toast; backgroundColor #2a3038; textColor #ffffff; rounded 8px; height 44px; padding 10px; typography 14px / 400 / 19px; action fg #ff6600, 14px / 700 / 19px (was SEED v2, names of states only, read 2026-07-11) | official-doc | https://seed-design.io/rootage/components/snackbar.json | 2026-12-29 |
 | colors.primary-hover | removed (was #ff9e66, read 2026-07-11) | | | 2026-12-29 |
 | components.box-button | removed (was SEED v2, #ff6f0f, hover and pressed #ff9e66, read 2026-09-17) | | | 2026-12-29 |
 | t1 | 11px / 15px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
@@ -223,6 +260,10 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | Box Button to Action Button | "SEED Action Button은 기존 Box Button의 주요 문제를 해결하며" | official-doc | https://seed-design.io/llms/updates/whats-new-in-action-button.txt | 2026-12-29 |
 | "Carrot Sans" (a search summary) | not found: SEED's posts on its rebrand name no typeface and its site loads only Pretendard; the company's own face is Karrot Sans | official-doc | https://seed-design.io/llms/updates/why-design-system-needs-branding.txt | 2026-12-29 |
 | hairline | SEED publishes $color.stroke.neutral-muted as #00000010, black at 6%; on the white canvas that paints #efefef | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| named spacing | spacing-x: between-chips x2 (8px), global-gutter x4 (16px); spacing-y: between-text x1_5 (6px), component-default x3 (12px), nav-to-title x5 (20px), screen-bottom x14 (56px) | official-doc | https://seed-design.io/llms/foundations/spacing.txt | 2026-12-29 |
+| shadows, dark theme | s1 0px 1px 4px #00000080, s2 0px 2px 10px #000000ad, s3 0px 4px 16px #000000cc | official-doc | https://seed-design.io/llms/foundations/elevation.txt | 2026-12-29 |
+| components | 54 pages in the V3 index, against 34 names on v2 | official-doc | https://seed-design.io/components/llms.txt | 2026-12-29 |
+| error text of a field | 14px / 400 / 19px, fg.critical #fa342c | official-doc | https://seed-design.io/rootage/components/field.json | 2026-12-29 |
 | alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. Width, height and darkness are almost the same. SEED itself uses it on Windows. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 | alternative for Apple SD Gothic Neo, hangul | Asta Sans. One of the two nearest faces on Google Fonts. It sets a touch narrower. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 | alternative for Karrot Sans, latin | Noto Sans KR. It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost. | measured | measurements/karrot.karrot-sans.json | 2026-12-29 |

@@ -3,11 +3,11 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 454,
-  "sources": 4111,
+  "sources": 4119,
   "sources_by_kind": {
     "brand-asset": 284,
     "license": 142,
-    "official-doc": 1985,
+    "official-doc": 1993,
     "product-surface": 1700
   },
   "references": {
@@ -11560,6 +11560,18 @@
           "host": "seed-design.io"
         },
         {
+          "id": "seed-component-index-v3",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-elevation",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
           "id": "seed-fonts-page",
           "kind": "official-doc",
           "captured": "2026-12-29",
@@ -11567,6 +11579,12 @@
         },
         {
           "id": "seed-palette",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-radius",
           "kind": "official-doc",
           "captured": "2026-12-29",
           "host": "seed-design.io"
@@ -11584,10 +11602,34 @@
           "host": "v2.seed-design.io"
         },
         {
+          "id": "seed-snackbar-spec",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
           "id": "seed-source",
           "kind": "official-doc",
           "captured": "2026-07-11",
           "host": "github.com"
+        },
+        {
+          "id": "seed-spacing",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-tab-spec",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-tablist-spec",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
         },
         {
           "id": "seed-tabs",
@@ -11600,6 +11642,12 @@
           "kind": "official-doc",
           "captured": "2026-07-11",
           "host": "v2.seed-design.io"
+        },
+        {
+          "id": "seed-text-input-spec",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
         },
         {
           "id": "seed-typography",
