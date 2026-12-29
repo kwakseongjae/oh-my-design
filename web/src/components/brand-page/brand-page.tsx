@@ -34,6 +34,8 @@ const cols = (wide: number, narrow = 1) => ({ "--cols": wide, "--cols-s": narrow
 
 export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: string }) {
   const t = BRAND_PAGE_COPY[page.locale];
+  // A file written from prose shows no value, so nothing is said of where its values were read.
+  const values = Boolean(page.strip.length || page.facts.length || page.type || page.shape || page.parts.length);
   return (
     <DocProvider reference={page.id} md={designMd}>
       <PageStart reference={page.id} stylesheets={page.stylesheets} />
@@ -63,7 +65,7 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
           <CopyDoc labels={t.copyShort} />
         </FollowBar>
       </div>
-      <RightsNote locale={page.locale} source={page.source || page.official ? <Source page={page} t={t} /> : undefined} />
+      <RightsNote locale={page.locale} values={values} source={(values && page.source) || page.official ? <Source page={values ? page : { ...page, source: null }} t={t} /> : undefined} />
     </DocProvider>
   );
 }

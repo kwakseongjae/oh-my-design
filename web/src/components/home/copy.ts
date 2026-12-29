@@ -18,7 +18,7 @@ export interface HomeCopy {
 export const HOME_COPY: Record<PageLocale, HomeCopy> = {
   en: {
     h1: ["The design of real products,", "for your agent"],
-    sub: (n) => `We collected the colors, type and buttons of ${n} companies, with their logos and real screens.`,
+    sub: (n) => `The colors, type and buttons of ${n} real services in Korea, Japan, Taiwan and beyond, collected as DESIGN.md. Their logos and real screens are here too.`,
     browse: "Find a brand", connect: "Connect an agent",
     find: {
       h2: "Find a brand", more: "See all", lead: (n) => ` and ${n} more.`,
@@ -40,7 +40,7 @@ export const HOME_COPY: Record<PageLocale, HomeCopy> = {
   },
   ko: {
     h1: ["실제 서비스의 디자인을", "내 에이전트에게"],
-    sub: (n) => `${n}곳의 색, 서체, 버튼을 모았습니다. 로고와 실제 화면도 담았습니다.`,
+    sub: (n) => `한국, 일본, 대만을 비롯한 실제 서비스 ${n}곳의 색, 서체, 버튼을 DESIGN.md로 모았습니다. 로고와 실제 화면도 담았습니다.`,
     browse: "브랜드 찾기", connect: "에이전트 연결",
     find: {
       h2: "브랜드 찾기", more: "전체 보기", lead: (n) => ` 외 ${n}곳.`,

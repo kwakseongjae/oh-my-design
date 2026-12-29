@@ -22,7 +22,7 @@ export const CONNECT_COPY: Record<PageLocale, ConnectCopy> = {
   en: {
     meta: {
       title: "Connect your AI agent to oh-my-design",
-      description: "Give the AI agent you already use the measured designs of real companies: colors, buttons, type and screens. Free, no sign-in, read-only.",
+      description: "Give the AI agent you already use the designs of real companies: colors, buttons, type and screens. Free, no sign-in, read-only.",
     },
     h1: ["Connect the agent", "you use, once"],
     sub: "From then on, “make it look like Karrot” is all you have to say.",
