@@ -34,7 +34,7 @@ describe("what a search result says of a brand's page", () => {
   }, 180_000);
 
   it("says what each number measures", () => {
-    expect(read("toss", "en").description).toBe("Toss DESIGN.md: main color #3182f6, typeface Toss Product Sans, body text 16px / 24px, main button 56px tall with 16px corners. Blue is kept for what you can press; the type is large and the words are plain.");
+    expect(read("toss", "en").description).toBe("Toss DESIGN.md: main color #3182f6, typeface Toss Product Sans, body text 16px / 24px, main button 56px tall with 16px corners. Blue marks what you can press. The type is large and the words are plain.");
     expect(read("toss", "ko").description).toBe("토스 DESIGN.md입니다. 대표색은 #3182f6, 서체는 Toss Product Sans, 본문은 16px / 24px, 기본 버튼은 높이 56px에 모서리 16px입니다. 파랑은 누를 곳에만 쓰고, 글은 크고 쉽게 씁니다. 파일을 복사하거나 쓰던 에이전트에 연결해 쓸 수 있습니다.");
     expect(read("apple", "en").description).toContain("main button 44px tall, pill-shaped");
     expect(read("apple", "en").description).not.toMatch(/8px\b|980px/);

@@ -9,8 +9,8 @@
   },
   "body": [
     {
-      "ko": "큰 사진과 굵은 검은 글자가 먼저 나오고, 상품의 이름과 가격은 작게 물러나 있습니다. 읽을거리와 살 거리가 한 화면에 있어도 섞이지 않습니다.",
-      "en": "Large photographs and heavy black type come first; product names and prices step back and stay small. Reading and buying share a page without getting mixed up."
+      "ko": "큰 사진과 굵은 먹색 메뉴가 먼저 나오고, BEST 목록의 상품 이름과 가격은 작게 물러나 있습니다. 읽을거리와 살 거리는 글자 크기로 구분합니다.",
+      "en": "Large photographs and a heavy, nearly black menu come first. Product names and prices on BEST stay small. Type size sets stories apart from shopping details."
     },
     {
       "ko": "색은 거의 쓰지 않습니다. 흰 바탕과 검은 글자 사이에서 할인만 주황으로 보입니다.",
@@ -24,8 +24,8 @@
         "en": "Orange is for the discount"
       },
       "text": {
-        "ko": "화면에서 되풀이되는 색은 이것 하나입니다.",
-        "en": "The one colour that repeats across the shop."
+        "ko": "BEST 목록과 상품 화면에서 되풀이되는 강조색은 이 주황 하나입니다.",
+        "en": "This orange is the only recurring accent on BEST and product pages."
       },
       "on": "colors.accent"
     },
@@ -35,8 +35,8 @@
         "en": "Size does the sorting"
       },
       "text": {
-        "ko": "메뉴는 {typography.nav-display.fontSize}, 상품 이름은 {typography.product-name.fontSize}입니다.",
-        "en": "The menu is {typography.nav-display.fontSize} and a product name {typography.product-name.fontSize}."
+        "ko": "데스크톱 화면 맨 위의 주 메뉴는 {typography.nav-display.fontSize}, BEST 목록의 상품 이름은 {typography.product-name.fontSize}입니다.",
+        "en": "At the top of the desktop page the main menu is {typography.nav-display.fontSize} and a product name on BEST is {typography.product-name.fontSize}."
       },
       "on": "typography.nav-display.fontSize"
     },
@@ -46,8 +46,8 @@
         "en": "Corners almost square"
       },
       "text": {
-        "ko": "상품 사진의 모서리는 {rounded.md}만 둥급니다.",
-        "en": "Product pictures are rounded by just {rounded.md}."
+        "ko": "BEST 목록에서 상품 카드의 모서리는 {rounded.md}만 둥급니다.",
+        "en": "Product cards on BEST are rounded by just {rounded.md}."
       },
       "on": "rounded.md"
     },
@@ -57,8 +57,8 @@
         "en": "A typeface that changes with weight"
       },
       "text": {
-        "ko": "2026년 10월부터 쓰는 29CM Editorial입니다. 가늘면 반듯하고, 굵어지면 획 끝이 살아나 책 제목처럼 보입니다.",
-        "en": "29CM Editorial, in use since October 2026: plain when it is light, with slanted stroke ends like a book title when it is heavy."
+        "ko": "2026년 10월에 나온 29CM Editorial입니다. 가늘면 반듯하고, 굵어지면 획 끝이 비스듬해집니다.",
+        "en": "29CM Editorial first appeared in October 2026. It is plain when light and gains slanted stroke ends as it grows heavier."
       },
       "on": "fonts.roles.sans"
     }
