@@ -6,27 +6,30 @@
  * in a face the words beside it do not name.
  */
 import { createContext, createElement, useContext, useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import type { WebFace } from "@/lib/brand-page/page.server";
+import type { WebFaces } from "@/lib/brand-page/page.server";
 import type { Face } from "@/lib/brand-page/recorded";
 
 const Here = createContext<ReadonlySet<string>>(new Set());
 const useHere = (needs: readonly string[]) => { const here = useContext(Here); return needs.every((family) => here.has(family)); };
 
-export function Faces({ faces, children }: { faces: readonly WebFace[]; children: ReactNode }) {
+export function Faces({ faces, children }: { faces: WebFaces; children: ReactNode }) {
   const [here, setHere] = useState<ReadonlySet<string>>(new Set());
   const asked = JSON.stringify(faces);
   useEffect(() => {
     let gone = false;
-    const all = JSON.parse(asked) as WebFace[];
-    const links = [...new Set(all.map((face) => face.href))].map((href) => {
-      const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href });
-      link.onload = () => all.filter((face) => face.href === href).forEach(async ({ family, weight, text }) => {
-        const loaded = await document.fonts.load(`${weight} 16px "${family}"`, text).catch(() => []);
-        if (!gone && loaded.length) setHere((now) => new Set(now).add(family));
-      });
-      document.head.appendChild(link);
-      return link;
-    });
+    const { sheets, asks } = JSON.parse(asked) as WebFaces;
+    const links = new Map(sheets.map(({ href }) => [href, Object.assign(document.createElement("link"), { rel: "stylesheet", href })]));
+    const came = new Map([...links].map(([href, link]) => [href, new Promise<boolean>((done) => { link.onload = () => done(true); link.onerror = () => done(false); })]));
+    /** Every file this text needs: one that does not come would leave some of the letters to another face. */
+    const arrived = async ({ needs, weight, text }: WebFaces["asks"][number]) => {
+      const styled = await Promise.all(sheets.filter((s) => needs.includes(s.family)).map((s) => came.get(s.href)));
+      if (gone || !styled.every(Boolean)) return false;
+      return document.fonts.load(`${weight} 16px ${needs.map((family) => `"${family}"`).join(", ")}`, text).then((files) => files.length > 0, () => false);
+    };
+    for (const { family } of sheets) {
+      void Promise.all(asks.filter((a) => a.needs.includes(family)).map(arrived)).then((all) => { if (!gone && all.every(Boolean)) setHere((now) => new Set(now).add(family)); });
+    }
+    document.head.append(...links.values());
     return () => { gone = true; links.forEach((link) => link.remove()); };
   }, [asked]);
   return <Here.Provider value={here}>{children}</Here.Provider>;

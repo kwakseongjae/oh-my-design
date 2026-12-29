@@ -56,6 +56,8 @@ export interface Face {
   readonly needs: readonly string[];
   /** Set when the face comes with a device: which face, on what, and the web face every other device shows. */
   readonly device?: { readonly name: string; readonly on: "apple" | "some"; readonly instead: string };
+  /** Set when it is not the recorded face at all but this one, which the page has to name. */
+  readonly another?: string;
 }
 
 export interface FontFace {
@@ -404,16 +406,27 @@ const SAMPLE = {
 /** Sample copy matched to the face's script, so no glyph falls back to another face. The system face has every script. */
 export function sampleFor(family: string, page: "en" | "ko" = "en"): { text: string; lang: string } {
   if (isSystemFace(family)) return SAMPLE[page];
-  if (/\b(?:KR|Korean)\b|Pretendard|Nanum|Spoqa|SUIT|Apple SD Gothic|Malgun|Gothic A1|Wanted Sans/i.test(family)) {
+  if (/\b(?:KR|Korean)\b|Pretendard|Nanum|Spoqa|SUIT|Apple SD Gothic|Malgun|Gothic A1|Asta Sans|Hahmlet|Wanted Sans/i.test(family)) {
     return SAMPLE.ko;
   }
-  if (/\bJP\b|Japanese|Hiragino|Yu Gothic|Meiryo|M PLUS|Kosugi|Sawarabi|Zen Kaku/i.test(family)) {
+  if (/\bJP\b|Japanese|Hiragino|Yu Gothic|Meiryo|M PLUS|Murecho|Kosugi|Sawarabi|Zen Kaku/i.test(family)) {
     return { text: "いろはにほへと ちりぬるを", lang: "ja" };
   }
   if (/\b(?:TC|HK)\b|PingFang TC|JhengHei/i.test(family)) return { text: "永和九年，歲在癸丑", lang: "zh-Hant" };
   if (/\bSC\b|PingFang SC|YaHei/i.test(family)) return { text: "永和九年，岁在癸丑", lang: "zh-Hans" };
   return SAMPLE.en;
 }
+
+/** Whether a face is known to hold the letters of a text. What it lacks the browser takes from another face, unsaid. */
+export function holds(family: string, text: string): boolean {
+  const { lang } = sampleFor(family, "ko");
+  return /[ㄱ-ㆎ가-힣]/.test(text) ? lang === "ko" : /[ぁ-ヿ]/.test(text) ? lang === "ja" : /[一-鿿]/.test(text) ? lang !== "en" && lang !== "ko" : true;
+}
+/** The face, if it can set this text whole. */
+export const faceFor = (face: Face | undefined, text: string): Face | undefined => (face?.needs.every((family) => holds(family, text)) ? face : undefined);
+
+/** A control's label: the one the file quotes ("송금하기"), else a plain word. */
+export const labelOf = (s: ComponentSample, word: string): string => /["'“”‘’「」]([^"'“”‘’「」]{1,18})["'“”‘’「」]/.exec(s.name)?.[1] ?? word;
 
 /**
  * Lines to set a scale in, from the largest size to the smallest: words of this site, not of the company. A face for one

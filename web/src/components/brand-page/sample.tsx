@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { ComponentSample, Paint } from "@/lib/brand-page/recorded";
+import { labelOf, type ComponentSample, type Paint } from "@/lib/brand-page/recorded";
 import { contrastRatio } from "@/lib/contrast";
 import { sidePadding } from "./copy";
 import { InFace } from "./faces";
@@ -13,8 +13,7 @@ const vars = (paint: Paint, prefix = "") => Object.fromEntries(VARS.flatMap(([ke
 export function Sample({ sample: s, word, still = false }: { sample: ComponentSample; /** Its label when the file quotes none. */ word: string; still?: boolean }) {
   const paint = (...keys: string[]) => s.states.find((state) => keys.includes(state.key))?.paint ?? {};
   const hover = paint("hover"), press = paint("pressed", "active"), focus = paint("focus");
-  // A label the file quotes ("송금하기") is the control's own; otherwise a plain word stands in.
-  const label = /["'“”‘’「」]([^"'“”‘’「」]{1,18})["'“”‘’「」]/.exec(s.name)?.[1] ?? word;
+  const label = labelOf(s, word);
   const props = {
     className: "bp-pt",
     "data-type": s.type,

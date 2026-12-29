@@ -3,6 +3,7 @@
  * brands, Karrot's own page as the example, and the screens gallery. Nothing here is typed by hand but which companies
  * and which screens are drawn.
  */
+import { HOME_COPY } from "@/components/home/copy";
 import type { PageLocale } from "@/components/kit/paths";
 import { screenTypeName } from "@/components/screens/copy";
 import { FIELDS } from "@/data/brand-fields";
@@ -10,7 +11,7 @@ import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { enName } from "@/app/(en)/design-systems/archive-rows.server";
 import { shortName } from "@/lib/brand-card.server";
 import { brandList, type ListField, type ListRow } from "@/lib/brand-list.server";
-import { brandPage, type BrandPageModel, type WebFace } from "@/lib/brand-page/page.server";
+import { brandPage, labelled, webFaces, type BrandPageModel, type WebFaces } from "@/lib/brand-page/page.server";
 import type { ComponentSample } from "@/lib/brand-page/recorded";
 import { leadColor } from "@/lib/lead-color";
 import { koName } from "@/lib/i18n/ko-detail.server";
@@ -44,7 +45,7 @@ export interface HomeModel {
   /** The control the example shows in its states and the talk makes: the first button of its page. */
   button: ComponentSample | null;
   /** The web faces those two are drawn in. */
-  faces: readonly WebFace[];
+  faces: WebFaces;
   /** The first lines of its file, as they are. */
   file: string;
   screens: { services: number; shots: number; korean: boolean; tiles: { name: string; type: string; src: string; href: string }[] } | null;
@@ -75,7 +76,7 @@ export function homeModel(locale: PageLocale, popularity: Popularity): HomeModel
     fields: list.fields.slice(0, 8),
     fieldCount: Object.keys(FIELDS).length,
     example, button,
-    faces: example.faces.filter((f) => [...(example.type?.lead?.live?.needs ?? []), ...(button?.family?.needs ?? [])].includes(f.family)),
+    faces: webFaces(EXAMPLE, [{ face: example.type?.lead?.live, weight: 700, text: example.type?.lead?.glyphs ?? "" }, ...(button ? [labelled(button, HOME_COPY[locale].agents.made.button)] : [])]),
     file: detail.designMd.split("\n").slice(0, 5).join("\n"),
     screens: screensOf(locale, nameOf),
   };

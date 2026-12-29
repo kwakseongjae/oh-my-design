@@ -19,6 +19,7 @@ import { SCREENS_NOTICE } from "@/components/screens/notice-copy";
 import { AGENT_MARKS } from "@/data/agent-marks";
 import { AGENTS, FIRST_AGENT, handoverOf, untriedLine } from "@/data/agents";
 import type { About, BrandPageModel, Fact, LogoCard, Part, ScreensSection, ShapeSection, TypeSection } from "@/lib/brand-page/page.server";
+import { faceFor } from "@/lib/brand-page/recorded";
 import { contrastRatio } from "@/lib/contrast";
 import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, roleLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
 import { CopyDoc, DocProvider } from "./doc";
@@ -124,7 +125,7 @@ function AboutSection({ about, t }: { about: About; t: BrandPageCopy }) {
               <p>{text}</p>
               {value.kind === "color" ? <em><u style={{ background: value.hex, color: contrastRatio(value.hex, "#ffffff") >= 4.5 ? "#ffffff" : "#13131a" }}>{value.hex}</u></em>
                 : value.kind === "part" ? <em><Sample sample={value.sample} word={t.parts.sample.main} still /></em>
-                  : line ? <InFace as="em" face={value.kind === "names" ? value.face : undefined}>{line}</InFace> : null}
+                  : line ? <InFace as="em" face={value.kind === "names" ? faceFor(value.face, line) : undefined}>{line}</InFace> : null}
             </div>
           );
         })}
@@ -139,6 +140,8 @@ const FACE_SPAN: Record<number, readonly number[]> = { 1: [6], 2: [3, 3], 3: [2,
 
 function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
   const { lead, others, rows, alternatives } = type;
+  // The lines appear together: the sentence above them speaks of them all.
+  const needs = rows.flatMap((r) => r.specimen?.needs ?? []);
   const line = rows.length ? t.type.set(type) : null, below = lead ? faceLine(t.type, lead, type) : "";
   return (
     <section className="kit-sec" aria-labelledby="type-heading">
@@ -147,7 +150,7 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
         {lead ? (
           <div className="kit-card bp-face">
             <div>
-              <InFace as="strong" face={lead.name ? lead.live : undefined}>{lead.name || t.system}</InFace>
+              <InFace as="strong" face={lead.name ? faceFor(lead.live, lead.name) : undefined}>{lead.name || t.system}</InFace>
               {below ? <p>{below}</p> : null}
             </div>
             {lead.live && lead.glyphs ? <InFace as="div" face={lead.live} only className="bp-glyphs" aria-hidden="true">{lead.glyphs}</InFace> : null}
@@ -161,14 +164,14 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
         ))}
         {rows.length ? (
           <ul className="kit-card bp-sizes">
-            {line ? <li><WhenHere needs={rows.flatMap((r) => r.specimen?.needs ?? [])} otherwise={<small>{t.type.onlySizes}</small>}><small>{line}</small></WhenHere></li> : null}
+            {line ? <li><WhenHere needs={needs} otherwise={<small>{t.type.onlySizes}</small>}><small>{line}</small></WhenHere></li> : null}
             {rows.map((r) => {
               const numbers = <span className="bp-size" data-room={r.specimen ? true : undefined} style={{ "--fz": `${r.size}px` } as CSSProperties}><i /><small>{t.type.step(r.name, r.weight)}</small></span>;
               return (
                 <li key={r.size}>
                   <code>{r.line ? `${r.size} / ${r.line}` : r.size}</code>
                   {r.specimen ? (
-                    <WhenHere needs={r.specimen.needs} otherwise={numbers}>
+                    <WhenHere needs={needs} otherwise={numbers}>
                       <span lang={r.specimen.lang} style={{ "--fz": `${r.size}px`, fontFamily: r.specimen.css, fontWeight: r.specimen.weight ?? r.weight } as CSSProperties}>{r.specimen.text}</span>
                     </WhenHere>
                   ) : numbers}

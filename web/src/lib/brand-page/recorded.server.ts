@@ -71,7 +71,7 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
     });
 
   const drawn = (stack: string): (Face & { lang: string }) | undefined => faceOf(detail.id, stack, lang);
-  const plain = ({ css, needs, device }: Face): Face => ({ css, needs, ...(device ? { device } : {}) });
+  const plain = ({ css, needs, device, another }: Face): Face => ({ css, needs, ...(device ? { device } : {}), ...(another ? { another } : {}) });
 
   /* colours */
   const colors = buildColorModel(
@@ -96,7 +96,7 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
       name: known ? info.name || family : family,
       ...(known ? { license: info.license } : {}),
       ...(known && info.source ? { source: { ...info.source, installable: info.installable } } : {}),
-      ...(live ? { live: plain(live) } : {}),
+      ...(live && !live.another ? { live: plain(live) } : {}),
     } satisfies FontFace];
   });
 
@@ -155,7 +155,7 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
   const components = variants.flatMap(({ type, variant }) => {
     const sample = sampleOf(type, variant, (stack) => {
       const face = stack || only ? drawn((stack || only)!) : undefined;
-      return face ? plain(face) : undefined;
+      return face && !face.another ? plain(face) : undefined;
     });
     const site = siteOf(variant.name);
     return sample ? [{ ...sample, ...(site ? { site } : {}) }] : [];
