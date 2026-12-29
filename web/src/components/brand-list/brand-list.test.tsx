@@ -7,6 +7,7 @@ import { brandList } from "@/lib/brand-list.server";
 import { COLLECTIONS } from "@/lib/collections";
 import { detailHrefFor } from "@/lib/i18n/ko-detail";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
+import mostUsed from "@/data/most-used.json";
 import { NO_COUNTS } from "@/lib/popularity";
 import { BrandList } from "./brand-list";
 
@@ -29,6 +30,9 @@ describe("the list of brands", () => {
   it("puts the most used first: installs, then views, and the same list when nothing is counted", () => {
     expect(brandList("ko", counts).popular.slice(0, 4)).toEqual(["toss", "apple", "karrot", "kakao"]);
     expect(brandList("ko", counts).popular).toHaveLength(8);
+    // Nothing counted: the order last seen on the live list, not an alphabet under "most used".
+    for (const locale of ["ko", "en"] as const) expect(brandList(locale, NO_COUNTS).popular).toEqual(mostUsed.ids.slice(0, 8));
+    expect(mostUsed.ids.filter((id) => !REGISTRY.some((r) => r.id === id))).toEqual([]);
     const still = brandList("ko", NO_COUNTS).rows.map((r) => r.id);
     expect(still).toEqual(brandList("ko", NO_COUNTS).rows.map((r) => r.id));
     // Korean companies come first on the Korean page then.

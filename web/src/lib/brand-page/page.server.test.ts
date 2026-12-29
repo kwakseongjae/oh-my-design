@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { BRAND_PAGE_COPY, roleLine, ownLine } from "@/components/brand-page/copy";
+import { BRAND_PAGE_COPY, faceLine, roleLine, ownLine } from "@/components/brand-page/copy";
 import { REGISTRY } from "@/data/registry.generated";
 import { LOGO_BY_ID, asksFirst, refusedBy } from "@/lib/brand-logos";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
@@ -123,6 +123,9 @@ describe("every brand page", () => {
     expect(line.others.slice(0, 2).map((f) => [f.name, roleLine(t, f)])).toEqual([["SF Pro Text", "iPhone"], ["Roboto", "Android"]]);
     const karrot = typeOf("karrot");
     expect(karrot.lead!.name).toBe("Pretendard");
+    // The app keeps the phone's own face, so the large one says where it is used.
+    expect(faceLine(t, karrot.lead!, karrot)).toBe("Windows, 웹에 씁니다. 누구나 무료로 쓸 수 있는 서체입니다.");
+    expect(line.lead!.placed).toBeUndefined();
     expect(karrot.others.map((f) => [f.name, roleLine(t, f)])).toEqual([["Apple SD Gothic Neo", "iPhone, Mac"], ["Noto Sans KR", "Android"], ["Karrot Sans", "브랜드"]]);
     // The registry has one entry for all of San Francisco; Apple's file tells its Korean cut apart.
     expect(typeOf("apple").others.map((f) => f.name)).toContain("SF Pro KR");

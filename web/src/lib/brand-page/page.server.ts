@@ -44,7 +44,7 @@ export interface About { lede: string; body: string[]; points: { title: string; 
 
 /** What a person may do with a face. Null: nobody has found out. */
 export type FaceTerms = "open" | "device" | "apple" | "paid" | "own" | "mixed" | null;
-export interface ShownFace extends FontFace { roles: string[]; /** The systems its file places it on: "ios", "android", "web". */ platforms: string[]; terms: FaceTerms; /** Glyphs in its script, when it loads. */ glyphs?: string }
+export interface ShownFace extends FontFace { roles: string[]; /** The systems its file places it on: "ios", "android", "web". */ platforms: string[]; terms: FaceTerms; /** Its file says only where it is used, not that it is the main face: the page says where. */ placed?: true; /** Glyphs in its script, when it loads. */ glyphs?: string }
 /** Another face that can stand in for the brand's own. It is one everywhere it is named: the group it stands in says so. */
 export interface Alternative { family: string; /** The faces it stands in for, as the page names them. */ instead: string[]; css: string; sample: string; lang: string; scripts: FontScript[]; free: boolean; reason: string | null; /** How far its letters are from the brand's, in percent. */ off: { height: number; width: number } | null; code: string | null }
 export interface TypeRow { size: number; line: string | null; name: string; weight?: number; specimen?: { css: string; text: string; lang: string } }
@@ -227,7 +227,8 @@ function facesOf(fonts: readonly FontFace[], records: Data, locale: PageLocale):
   // "The system's face" says nothing once the file names the face of each device.
   const told = faces.some((f) => f.name && f.roles.some((r) => DEVICE_ROLE.test(r)));
   const shown = told ? faces.filter((f) => f.name) : faces, named = shown.filter((f) => f.name);
-  const lead = named.find((f) => f.roles.some((r) => !PLACE_ROLE.test(r))) ?? named.find((f) => f.live && f.roles.includes("web")) ?? named[0] ?? shown[0] ?? null;
+  const main = named.find((f) => f.roles.some((r) => !PLACE_ROLE.test(r))), lead = main ?? named.find((f) => f.live && f.roles.includes("web")) ?? named[0] ?? shown[0] ?? null;
+  if (lead?.name && !main) lead.placed = true;
   // There is room for six: a face for one language comes after those for all.
   const oneLanguage = (f: ShownFace) => Number(f.roles.every((r) => LANGUAGE_ROLE.test(r)));
   return { lead, others: shown.filter((f) => f !== lead).sort((a, b) => oneLanguage(a) - oneLanguage(b)) };

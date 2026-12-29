@@ -7,6 +7,7 @@ import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
 import type { BrandCardData } from "@/components/kit/brand-card";
 import type { PageLocale } from "@/components/kit/paths";
 import { FIELD_FACES, FIELDS, fieldOf, type Field } from "@/data/brand-fields";
+import mostUsed from "@/data/most-used.json";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { archiveRegion, summaryOf } from "@/app/(en)/design-systems/archive-rows.server";
@@ -35,9 +36,17 @@ function baseOrder(locale: PageLocale): string[] {
   return REGISTRY.map((r) => r.id).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, "en"));
 }
 
-/** Every reference, the most used first. */
+const LAST_SEEN = new Map(mostUsed.ids.map((id, i) => [id, i]));
+const lastSeen = (id: string) => LAST_SEEN.get(id) ?? mostUsed.ids.length;
+
+/**
+ * Every reference, the most used first. When nothing can be counted (a preview without the store, or the store is down)
+ * the first hundred stand as the live list showed them on the day in data/most-used.json: the page calls them the most
+ * used, and an alphabet is not that. Only their order is kept, never a number.
+ */
 export function rankedIds(locale: PageLocale, popularity: Popularity): string[] {
-  return baseOrder(locale).sort(byPopularity(popularity)); // a stable sort: ties keep the base order
+  const counted = Object.keys(popularity.installs).length + Object.keys(popularity.views).length > 0;
+  return baseOrder(locale).sort(counted ? byPopularity(popularity) : (a, b) => lastSeen(a) - lastSeen(b)); // a stable sort: ties keep the base order
 }
 
 export function brandList(locale: PageLocale, popularity: Popularity): BrandListModel {
