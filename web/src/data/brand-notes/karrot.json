@@ -60,7 +60,7 @@
         "ko": "당근 영문 사이트의 머리글 버튼은 평소에 그림자가 없습니다. 검색창 둘레와 국기 메뉴에는 그림자가 있습니다.",
         "en": "On Karrot's English site the header buttons have no shadow at rest. The search field wrapper and the flag menu have shadows."
       },
-      "on": "components.search-field"
+      "on": "## Elevation & Depth"
     }
   ],
   "uses": {
