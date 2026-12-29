@@ -93,7 +93,9 @@ footer .w{padding:0 20px}
 .ty{padding:6px 16px 10px}.ty>div{grid-template-columns:minmax(0,1fr);gap:4px;padding:13px 0}.ty b{font-size:min(var(--fz),34px)!important}.full{padding:18px 16px;font-size:12.5px}.note{padding:18px;font-size:15px}
 .addr{font-size:12.5px;padding:0 6px 0 16px;gap:8px;height:52px;max-width:100%}.addr .pill{padding:0 14px;font-size:14px}
 .how .l{padding:22px 18px 20px}.how .l .mark{width:58px;height:58px;margin-bottom:18px}.how h3{font-size:22px}.how .rr{border-left:0;border-top:1px solid var(--line2);padding:20px 16px}.msg.me{margin-left:20px}}
+.ht{padding:104px 0 112px}.ht h1{font-size:72px;line-height:1.16;letter-spacing:-.035em}.ht .sub{margin:22px auto 30px;font-size:20px}
+.goes{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-top:40px;font-size:15px;font-weight:500;color:var(--ink2,#55555f)}.goes span{display:inline-flex;align-items:center;gap:8px}.goes i{width:26px;height:26px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--tileEdge);display:grid;place-items:center;overflow:hidden}.goes img{width:62%;height:62%;object-fit:contain}.goes .cv img{width:100%;height:100%}
 @media(max-width:1180px){.fly.half .f{display:grid;width:calc(var(--s)*.8);height:calc(var(--s)*.8);left:var(--x);top:var(--y)}.hh h1{font-size:38px}}
-@media(max-width:700px){.hh{padding:104px 0 52px}.hh h1{font-size:35px}.hh .ph1{display:inline}.hh .sub{font-size:16.5px;margin:12px auto 22px}.fly.half .f{width:44px;height:44px;left:var(--mx);top:34px}
+@media(max-width:700px){.fly.tall .web{display:none}.ht{padding:110px 0 60px}.ht h1{font-size:38px}.ht .sub{font-size:16.5px;margin:14px auto 22px}.goes{margin-top:26px;font-size:14px;gap:10px 16px}.hh{padding:104px 0 52px}.hh h1{font-size:35px}.hh .ph1{display:inline}.hh .sub{font-size:16.5px;margin:12px auto 22px}.fly.half .f{width:44px;height:44px;left:var(--mx);top:34px}
 .panel.ag{grid-template-columns:repeat(3,minmax(0,1fr))}.ag .ac{height:134px;padding:13px 10px}.ag .ac h3{font-size:14.5px;letter-spacing:-.03em}.ag .ac p{font-size:13px}.ag .ac .mark{width:46px;height:46px;right:12px;bottom:12px}}
 @media(max-width:700px){.ag .ac.nm h3{font-size:19px}}

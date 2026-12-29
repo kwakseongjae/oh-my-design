@@ -15,7 +15,7 @@
  *   { title, pageTitle, date, lede, about, basis,
  *     approvals: [ { tag, title, merge, summary, changes: [..], figures: [..], notShown: [..], recommend, reply } ],
  *     decisions: [ { id, group, title, ask, body, notes: [..], figures: [..], options: [ { k, t, d, rec } ] } ],
- *     request: { title, body, targets: [..], states: [..] },
+ *     request: { title, body, targets: [..], states: [..], label: "시험" },   label starts its line in the reply
  *     done: [ { k, t } ], running: [ { k, t } ], next: [ { k, t, mock } ],
  *     goals: { head: [..], rows: [[..]] }, numbers: [ { k, v, d } ], rules: [ { k, t } ] }
  * id is the section's hash and the key a pick is remembered under: ASCII, and never reused for another question.
@@ -41,7 +41,7 @@ const pictures = new Set();
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const t = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
 const copyBox = (s) => '<div class="copy"><p>' + esc(s) + '</p><button type="button" class="b small" data-copy="' + esc(s) + '">글 복사</button></div>';
-const paras = (s) => String(s ?? "").split("\n\n").filter(Boolean).map((p) => (p.startsWith("> ") ? copyBox(p.slice(2)) : "<p>" + t(p) + "</p>")).join("");
+const paras = (s) => String(s ?? "").split("\n\n").filter(Boolean).map((p) => (p.startsWith("> ") ? copyBox(p.slice(2)) : "<p>" + t(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>") + "</p>")).join("");
 const list = (items) => (items?.length ? "<ul>" + items.map((x) => "<li>" + t(x) + "</li>").join("") + "</ul>" : "");
 const kt = (items) => '<dl class="kt">' + items.map((x) => "<div><dt>" + t(x.k) + (x.mock ? " <small>시안 먼저</small>" : "") + "</dt><dd>" + t(x.t) + "</dd></div>").join("") + "</dl>";
 /* width and height of a JPEG, so a picture's place is kept before it loads */
@@ -71,7 +71,7 @@ const request = R ? '<section id="test" class="dec"><h2>' + esc(R.title) + "</h2
 /* a table near the top, for "where does this stand"; on phones each row becomes a small list */
 const B = d.board;
 const board = B ? '<section id="board" class="dec"><h2>' + esc(B.title) + "</h2>" + paras(B.body) + '<table class="bd"><thead><tr>' + B.head.map((h) => "<th>" + esc(h) + "</th>").join("") + "</tr></thead><tbody>" + B.rows.map((r) => "<tr>" + r.map((c, i) => '<td data-h="' + esc(B.head[i]) + '">' + (i ? t(c) : "<b>" + t(c) + "</b>") + "</td>").join("") + "</tr>").join("") + "</tbody></table></section>" : "";
-const payload = JSON.stringify({ key: "omd-report-" + (d.edition ?? d.date), head: "OmD " + d.date + " 답", D: D.map((c) => ({ id: c.id, n: c.n, title: c.title, o: c.options.map((o) => ({ k: o.k, t: o.t, rec: !!o.rec })) })) }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ key: "omd-report-" + (d.edition ?? d.date), head: "OmD " + d.date + " 답", rl: d.request?.label ?? "시험", D: D.map((c) => ({ id: c.id, n: c.n, title: c.title, o: c.options.map((o) => ({ k: o.k, t: o.t, rec: !!o.rec })) })) }).replace(/</g, "\\u003c");
 
 const html = `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,7 +129,7 @@ ${sheet}${board}${request}${approvals}${details}
 const P=${payload},$=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
 let S={p:{},t:{},m:""};
 const fit=(x)=>{const s={p:{},t:{},m:String(x?.m??"")};for(const c of P.D)if(c.o.some((o)=>o.k===x?.p?.[c.id]))s.p[c.id]=x.p[c.id];$$("[data-t]").forEach((e)=>{if([...e.options].some((o)=>o.value&&o.value===x?.t?.[e.dataset.t]))s.t[e.dataset.t]=x.t[e.dataset.t]});return s};
-const text=()=>{const l=[P.head];for(const c of P.D){const o=c.o.find((o)=>o.k===S.p[c.id]);if(o)l.push(c.n+". "+c.title+": "+o.k+(o.t&&o.t!==o.k?" ("+o.t+")":""))}const r=Object.entries(S.t);if(r.length)l.push("시험: "+r.map((x)=>x.join(" ")).join(", "));if(S.m.trim())l.push("덧붙임: "+S.m.trim());return l};
+const text=()=>{const l=[P.head];for(const c of P.D){const o=c.o.find((o)=>o.k===S.p[c.id]);if(o)l.push(c.n+". "+c.title+": "+o.k+(o.t&&o.t!==o.k?" ("+o.t+")":""))}const r=Object.entries(S.t);if(r.length)l.push(P.rl+": "+r.map((x)=>x.join(" ")).join(", "));if(S.m.trim())l.push("덧붙임: "+S.m.trim());return l};
 const draw=()=>{$$("[data-d]").forEach((b)=>b.setAttribute("aria-pressed",S.p[b.dataset.d]===b.dataset.o));$$("[data-t]").forEach((e)=>{e.value=S.t[e.dataset.t]??""});if($("#memo").value!==S.m)$("#memo").value=S.m;const l=text(),n=Object.keys(S.p).length;$("#reply").textContent=l.length>1?l.join("\\n"):"고르시면 여기에 답 글이 만들어집니다.";$("#count").textContent=P.D.length+"개 중 "+n+"개 고름"};
 const save=()=>{try{localStorage.setItem(P.key,JSON.stringify(S))}catch{}draw()};
 const copy=async(b,s)=>{const was=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent="복사했습니다"}catch{const r=document.createRange(),e=b.matches("[data-reply]")?$("#reply"):b.previousElementSibling;r.selectNodeContents(e);getSelection().removeAllRanges();getSelection().addRange(r);e.scrollIntoView({block:"center"});b.textContent="글을 골라 두었으니 직접 복사해 주세요"}setTimeout(()=>{b.textContent=was},2400)};

@@ -5,7 +5,7 @@
 ## 지금 (2026-12-29 14:00)
 
 **오너 답(13:47).** 원문의 뜻만 줄여 적는다.
-1. 브랜드 페이지(#178)는 **반려, 시안부터 다시.** 글자 간격과 보더 같은 디테일이 빠졌고 미감이 약하다. 참고: styles.refero.design(ElevenLabs), shadcn.io/design/stripe. 색 띠와 숫자 칸은 WCAG도 어기고 보기 나쁘다. DESIGN.md 전문은 보이지 않고 복사만. 「비슷한 곳」 → 「비슷한 기업」, 「글꼴」 → 「타이포그래피」 + 서체 이름. 에이전트에 주는 곳은 공식 로고를 쓰고 MCP 연결을 이끈다. 이 페이지의 일은 DESIGN.md를 잘 내주고 에이전트에게 잘 넘기는 것.
+1. 브랜드 페이지(#178)는 **반려, 시안부터 다시.** 글자 간격과 보더 같은 디테일이 빠졌고 미감이 약하다(다듬기와 내용 둘 다: 행간, 자간, 간격, 모서리, 보더, 그림자, 색 전체를 잰 값이 있으면 보여 준다). 참고: styles.refero.design(ElevenLabs), shadcn.io/design/stripe. 색 띠와 숫자 칸은 WCAG도 어기고 보기 나쁘다. DESIGN.md 전문도, 에이전트에 보낼 글도 펼쳐 보이지 않고 복사만(로고, 복사, MCP 연결 단추). 「비슷한 곳」 → 「비슷한 기업」, 「글꼴」 → 「타이포그래피」 + 서체 이름. 에이전트에 주는 곳은 공식 로고를 쓰고 MCP 연결을 이끈다. 이 페이지의 일은 DESIGN.md를 잘 내주고 에이전트에게 잘 넘기는 것.
 2. #177 합침(끝, `c50da842`).
 3. 홈은 괜찮다. 웹에서 첫 화면이 낮아 답답하니 높인다.
 4. 허락이 필요한 로고는 **모두 로고로**(흑백도 됨), 요청이 오면 내린다.
@@ -20,8 +20,9 @@
 
 ## 다음
 
-1. 시안: 브랜드 페이지, 로고 모음, 연결, 홈 첫 화면 → 보고 페이지에서 오너 확인.
-2. MCP: 로고 · 아이콘 도구, 포스터 · 카드뉴스 · PPT용 요약. 에이전트 시험 기록은 `docs/agent-doors/`.
+1. **시안 답 대기(12/29 14:15 판):** 브랜드 페이지 가(두 칸, 추천)/나(한 줄), 로고 모음, 홈 첫 화면, 연결 화면, 빼 둔 세 곳(LINE, Cybozu, Loglass). 그린 도구 `scripts/report/mock-pages.mjs`(홈은 `mock-brands.mjs --only e-home`), 그림 `~/.omd-workers/reports/2026-12-28-platform/mock4/`.
+   오너 손이 필요한 것: Claude의 「항상 허용」, Aside의 Computer Use, ChatGPT · Muse · Grok 로그인, 피클(휴대폰).
+2. 도는 것(Opus 에이전트 둘, 지시서 `docs/research/2026-12-29-platform/briefs/`): `logo-mcp`(가지 `feat/logo-mcp`, `fix/google-fonts`), `media-proof`(가지 `research/media`, 결과물 `~/.omd-workers/reports/2026-12-29-media/`). 에이전트 시험 기록: `docs/research/2026-12-29-platform/1-agent-tests.md`(Codex 됨, Claude는 허용 단계).
 3. 승인 뒤 구현 → 프리뷰 → 최종 확인 → 합침. 그다음 폰 메뉴 B, 블로그 글 화면 B, 상위 100곳의 빈칸.
 
 ## 알아 둘 것
