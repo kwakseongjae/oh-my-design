@@ -17,13 +17,13 @@ typography:
     fontSize: 70px
     fontWeight: 700
     fontFamily: LINESeed, sans-serif
-    use: Public line.me Life on LINE heading
+    use: Public line.me Life on LINE heading (read 2026-07-11)
   marketing-service:
     fontSize: 60px
     fontWeight: 700
     lineHeight: 1.334
     fontFamily: LINESeed, sans-serif
-    use: Public line.me Messenger and Services headings
+    use: Public line.me Messenger and Services headings (read 2026-07-11)
   heading-1:
     fontSize: 24px
     fontWeight: 900

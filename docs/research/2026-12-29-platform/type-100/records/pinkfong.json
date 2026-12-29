@@ -43,7 +43,7 @@
  ],
  "roles": {
   "corporate-ui": [
-   "Apple SD Gothic Neo",
+   "-apple-system",
    "pinkfong-home-2026-12",
    "pinkfong-home-type",
    "computed-style"
@@ -56,20 +56,22 @@
   ]
  },
  "faces": {
-  "Apple SD Gothic Neo": {
+  "-apple-system": {
+   "name": "the device's own face",
    "scripts": [
-    "hangul"
+    "hangul",
+    "latin"
    ],
    "evidence": [
     "live-surface-use"
    ],
-   "surface": "text and titles of the company site, on Apple devices",
+   "surface": "text and titles of the company site",
    "platforms": [
     "web"
    ],
    "source": "https://www.thepinkfongcompany.com/",
    "distribution": "none-asserted",
-   "note": "Apple's system face, with San Francisco for Latin. The stack is the plain system one and names no Korean face."
+   "note": "The page asks for the system face and names no Korean one, so each device draws its own. On the Mac of this reading that was San Francisco for Latin and Apple SD Gothic Neo for Hangul."
   },
   "Pinkfong Baby Shark Font": {
    "name": "Pinkfong Baby Shark Font (핑크퐁 아기상어 서체)",
@@ -105,7 +107,7 @@
   }
  },
  "substitutes": {
-  "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo",
+  "-apple-system": "platform.apple-sd-gothic-neo",
   "Pinkfong Baby Shark Font": "pinkfong.baby-shark"
  },
  "steps": [
@@ -114,7 +116,7 @@
    "source": "pinkfong-home-type",
    "method": "computed-style",
    "family": [
-    "-apple-system, Apple SD Gothic Neo, sans-serif",
+    "-apple-system, sans-serif",
     "pinkfong-home-2026-12",
     "pinkfong-home-type",
     "computed-style"
@@ -169,7 +171,7 @@
    "source": "pinkfong-business-type",
    "method": "computed-style",
    "family": [
-    "-apple-system, Apple SD Gothic Neo, sans-serif",
+    "-apple-system, sans-serif",
     "pinkfong-business-2026-12",
     "pinkfong-business-type",
     "computed-style"
@@ -205,7 +207,7 @@
  ],
  "alternatives": [
   {
-   "for": "Apple SD Gothic Neo",
+   "for": "-apple-system",
    "script": "hangul",
    "family": "Pretendard Variable",
    "target": "platform.apple-sd-gothic-neo",
@@ -226,5 +228,15 @@
    "method": "live-inspect",
    "read": "2026-07-13"
   }
- ]
+ ],
+ "dropFaces": [
+  "Apple SD Gothic Neo"
+ ],
+ "setAt": {
+  "Pinkfong Baby Shark Font": {
+   "DM Sans": {
+    "700": 400
+   }
+  }
+ }
 }

@@ -1654,7 +1654,7 @@
   },
   "fonts": {
     "substitutes": {
-      "Apple SD Gothic Neo": {
+      "-apple-system": {
         "hangul": {
           "family": "Pretendard Variable",
           "provider": "other",

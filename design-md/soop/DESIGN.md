@@ -1,5 +1,5 @@
 ---
-name: 숲
+name: SOOP
 colors:
   primary: '#0182ff'
   surface-subtle: '#f6f6f9'
@@ -174,7 +174,7 @@ fonts:
     ui: Pretendard
 ---
 
-# 숲 — Design Reference
+# Design System Inspiration of SOOP (숲)
 
 ## Overview
 

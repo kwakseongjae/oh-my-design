@@ -40,7 +40,7 @@ export const SEARCH_ALIASES: Record<string, string[]> = {
   gmarket: ["지마켓", "G마켓"],
   inflearn: ["인프런"],
   jumpit: ["점핏"],
-  krds: ["케이알디에스"],
+  krds: ["케이알디에스", "대한민국 정부 디자인 시스템", "정부 디자인 시스템"],
   kream: ["크림"],
   lunit: ["루닛"],
   myrealtrip: ["마이리얼트립", "마리트"],

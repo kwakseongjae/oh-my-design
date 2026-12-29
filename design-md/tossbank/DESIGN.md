@@ -30,13 +30,13 @@ typography:
     fontWeight: 400
     lineHeight: 1.5
     fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
-    use: Observed product-disclosure and protected-products content text.
+    use: Observed product-disclosure and protected-products content text (read 2026-07-12)
   docs-utility:
     fontSize: 11px
     fontWeight: 600
     lineHeight: 1.6
     fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
-    use: Observed compact documentation control text.
+    use: Observed compact documentation control text (read 2026-07-12)
   lead:
     fontSize: 20px
     fontWeight: 500
@@ -343,14 +343,14 @@ Toss drew Toss Product Sans as a product typeface for finance on small screens, 
 
 | Role | Face | Size | Line height | Weight | Tracking | Use | Read |
 |---|---|---:|---:|---:|---:|---|---|
-| `marketing-title` | Toss Product Sans | 48px | 62.4px | 700 | normal | — | 2026-12-29 |
+| `marketing-title` | Toss Product Sans | 48px | 62.4px | 700 | normal | title of a part of the home page; not a size of the app | 2026-12-29 |
 | `docs-title` | Toss Product Sans | 36px | 46.8px | 700 | normal | page title of the product disclosures | 2026-12-29 |
 | `lead` | Toss Product Sans | 20px | 32px | 500 | normal | the line under the headline | 2026-12-29 |
 | `docs-heading` | Toss Product Sans | 19px | 28.5px | 700 | normal | heads in the disclosures | 2026-12-29 |
 | `article-title` | Toss Product Sans | 17px | 27.2px | 700 | normal | title of an article card | 2026-12-29 |
 | `docs-body` | Toss Product Sans | 16px | 24px | 400 | normal | Observed product-disclosure and protected-products content text. | 2026-07-12 |
 | `menu-item` | Toss Product Sans | 16px | 24px | 700 | normal | products in the menu | 2026-12-29 |
-| `navigation` | Toss Product Sans | 15px | 22.5px | 500 | normal | — | 2026-12-29 |
+| `navigation` | Toss Product Sans | 15px | 22.5px | 500 | normal | site menu | 2026-12-29 |
 | `docs-text` | Toss Product Sans | 15px | 24px | 400 | normal | text of the disclosures | 2026-12-29 |
 | `article-tag` | Toss Product Sans | 12px | 19.2px | 500 | normal | topic and date of an article card | 2026-12-29 |
 | `docs-utility` | Toss Product Sans | 11px | 17.6px | 600 | normal | Observed compact documentation control text. | 2026-07-12 |
@@ -523,4 +523,3 @@ For a public Toss Bank marketing or customer-information concept, use the verifi
 
 ### Known Gaps
 
-- **Contrast, `submenu-link`.** Text `#191f28` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

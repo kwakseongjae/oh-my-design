@@ -3,6 +3,9 @@
   "catalog": {
     "id": "wavve",
     "name": "Wavve",
+    "display_name_kr": "웨이브",
+    "display_name_kr_source": "https://www.wavve.com/",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.wavve.com",

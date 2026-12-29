@@ -16,27 +16,27 @@ typography:
     lineHeight: 1.36
     letterSpacing: '-0.4268px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Current product section headings and Montage headings
+    use: Product section headings and Montage headings (read 2026-07-12)
   subtitle:
     fontSize: 16px
     fontWeight: 600
     lineHeight: 1.5
     letterSpacing: 0.0912px
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Job-card position title
+    use: Job-card position title (read 2026-07-12)
   body:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.43
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Product lists, cards, actions, and supporting copy
+    use: Product lists, cards, actions, and supporting copy (read 2026-07-12)
   caption:
     fontSize: 12px
     fontWeight: 500
     lineHeight: 1.33
     letterSpacing: 0.3024px
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Job-card industry and metadata
+    use: Job-card industry and metadata (read 2026-07-12)
   display1:
     fontSize: 56px
     lineHeight: 72px
@@ -382,7 +382,7 @@ Wanted Lab also makes a face of its own, Wanted Sans, and gives it away under th
 | `title1` | Pretendard Variable | 32px | 44px | by variant | -0.0253em | — | 2026-12-29 |
 | `title2` | Pretendard Variable | 28px | 38px | by variant | -0.0236em | — | 2026-12-29 |
 | `title3` | Pretendard Variable | 24px | 32px | by variant | -0.023em | — | 2026-12-29 |
-| `heading` | Pretendard Variable | 22px | 29.92px | 600 | -0.4268px | Current product section headings and Montage headings | 2026-07-12 |
+| `heading` | Pretendard Variable | 22px | 29.92px | 600 | -0.4268px | Product section headings and Montage headings | 2026-07-12 |
 | `heading1` | Pretendard Variable | 22px | 30px | by variant | -0.0194em | — | 2026-12-29 |
 | `heading2` | Pretendard Variable | 20px | 28px | by variant | -0.012em | — | 2026-12-29 |
 | `headline1` | Pretendard Variable | 18px | 26px | by variant | -0.002em | — | 2026-12-29 |
@@ -573,6 +573,3 @@ Wanted's official system language is practical, encouraging, and centered on hel
 
 ### Known Gaps
 
-- **Contrast, `header-action`.** Text `#0066ff` on `#00000000` measures 4.34:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `filter-button`.** Text `#171719` on `#00000000` measures 1.17:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-link`.** Text `#171719` on `#00000000` measures 1.17:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

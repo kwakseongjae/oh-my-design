@@ -1,5 +1,5 @@
 ---
-name: 카카오게임즈
+name: Kakao Games
 colors:
   ink: '#000000'
   hero-on-dark: '#ffffff'
@@ -108,7 +108,7 @@ fonts:
     ui: SUIT Variable
 ---
 
-# Design System Inspiration of 카카오게임즈
+# Design System Inspiration of Kakao Games (카카오게임즈)
 
 ## Overview
 

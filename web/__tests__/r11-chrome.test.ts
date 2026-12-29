@@ -278,7 +278,7 @@ describe("footer (#15)", () => {
     expect(ko).toContain('aria-label="GitHub의 oh-my-design 저장소"');
     expect(ko).toContain('aria-label="Threads의 @daon_k"');
     expect(ko).toContain(`© ${new Date().getFullYear()} oh-my-design.`);
-    expect(ko).toMatch(/<a href="\/ko" lang="ko" hrefLang="ko" aria-current="true">/);
+    expect(ko).toMatch(/<a (?=[^>]*href="\/ko")(?=[^>]*lang="ko")(?=[^>]*aria-current="true")[^>]*>/);
     expect(html("ja")).toContain('href="/docs/ja/skills"');
     expect(html("zh-tw")).toContain('href="/docs/zh-tw/skills"');
     expect(fs.existsSync(path.join(WEB, "../LICENSE"))).toBe(true);

@@ -17,7 +17,7 @@ typography:
     lineHeight: 1.25
     letterSpacing: '-0.4px'
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Current mobile consumer labels
+    use: Mobile consumer labels (read 2026-07-12)
   consumer-compact:
     fontSize: 12px
     fontWeight: 600
@@ -30,7 +30,7 @@ typography:
     fontWeight: 400
     lineHeight: 1.27
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Current mobile consumer metadata
+    use: Mobile consumer metadata (read 2026-07-12)
   corporate-display:
     fontSize: 48px
     fontWeight: 600
@@ -51,20 +51,20 @@ typography:
     lineHeight: 1.33
     letterSpacing: '-0.3px'
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Current ABLY Team card heading
+    use: ABLY Team card heading (read 2026-07-12)
   corporate-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: '-0.3px'
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Current ABLY Team body and card copy
+    use: ABLY Team body and card copy (read 2026-07-12)
   seller-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.6
     fontFamily: Noto Sans Korean, sans-serif
-    use: Current Seller Square body and navigation text
+    use: Seller Square body and navigation text (read 2026-07-12)
   corporate-list:
     fontSize: 18px
     fontWeight: 400
@@ -367,16 +367,16 @@ Pretendard is the face a shopper and an applicant see; a seller sees Noto Sans K
 |---|---|---:|---:|---:|---:|---|---|
 | `corporate-display` | Pretendard | 48px | 64px | 600 | -0.3px | headline of the company site | 2026-12-29 |
 | `corporate-section` | Pretendard | 40px | 56px | 600 | -0.3px | section title of the company site | 2026-12-29 |
-| `corporate-card` | Pretendard | 24px | 31.92px | 600 | -0.3px | Current ABLY Team card heading | 2026-07-12 |
+| `corporate-card` | Pretendard | 24px | 31.92px | 600 | -0.3px | ABLY Team card heading | 2026-07-12 |
 | `corporate-list` | Pretendard | 18px | 28px | 400 | 0.3px | list of benefits | 2026-12-29 |
 | `corporate-text` | Pretendard | 18px | 24px | 400 | -0.3px | line under a headline | 2026-12-29 |
-| `consumer-label` | Pretendard | 16px | 20px | 600 | -0.4px | Current mobile consumer labels | 2026-07-12 |
-| `corporate-body` | Pretendard | 16px | 24px | 400 | -0.3px | Current ABLY Team body and card copy | 2026-07-12 |
-| `seller-body` | Noto Sans KR | 16px | 25.6px | 400 | normal | Current Seller Square body and navigation text | 2026-07-12 |
+| `consumer-label` | Pretendard | 16px | 20px | 600 | -0.4px | Mobile consumer labels | 2026-07-12 |
+| `corporate-body` | Pretendard | 16px | 24px | 400 | -0.3px | ABLY Team body and card copy | 2026-07-12 |
+| `seller-body` | Noto Sans KR | 16px | 25.6px | 400 | normal | Seller Square body and navigation text | 2026-07-12 |
 | `corporate-menu` | Pretendard | 16px | 20px | 600 | -0.3px | main menu | 2026-12-29 |
 | `consumer-compact` | Pretendard | 12px | 15.96px | 600 | -0.2px | Mobile-web app-entry label as captured 2026-07-12; the rebuilt control measured 2026-09-29 renders a 10px / 400 label | 2026-07-12 |
 | `corporate-legal` | Pretendard | 12px | 20px | 400 | -0.3px | footer | 2026-12-29 |
-| `consumer-meta` | Pretendard | 11px | 13.97px | 400 | normal | Current mobile consumer metadata | 2026-07-12 |
+| `consumer-meta` | Pretendard | 11px | 13.97px | 400 | normal | Mobile consumer metadata | 2026-07-12 |
 
 - The shop sets 11 to 16px, tight at the labels (-0.4px at 16px).
 - The company site is set at 600 for anything that heads something, always with -0.3px of tracking; only the list of benefits is opened, +0.3px.
@@ -538,6 +538,3 @@ ABLY's official voice is energetic, friendly, and direct. Consumer and product s
 - **Contrast, `corporate-primary`.** Text `#ffffff` on `#ff5160` measures 3.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `corporate-soft-action`.** Text `#ff5160` on `#fff2ea` measures 2.90:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `seller-primary`.** Text `#ffffff` on `#ff5160` measures 3.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `team-nav-link`.** Text `#1f1f1f` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `team-story-card`.** Text `#1f1f1f` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `seller-nav-link`.** Text `#1f1f1f` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

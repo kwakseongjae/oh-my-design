@@ -14,35 +14,35 @@ typography:
     lineHeight: 30
     letterSpacing: '-0.3px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Observed h1 on the consumer home
+    use: Observed h1 on the consumer home (read 2026-07-13)
   body:
     fontSize: 15px
     fontWeight: 400
     lineHeight: 15
     letterSpacing: '-0.3px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Observed list, card, and text content on the consumer home
+    use: Observed list, card, and text content on the consumer home (read 2026-07-13)
   body-lg:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24
     letterSpacing: '-0.3px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Observed body content on the consumer home
+    use: Observed body content on the consumer home (read 2026-07-13)
   action:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 20
     letterSpacing: '-0.3px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Observed text action on the consumer home
+    use: Observed text action on the consumer home (read 2026-07-13)
   compact-action:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 18
     letterSpacing: '-0.3px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Observed compact blue action
+    use: Observed compact blue action (read 2026-07-13)
 rounded:
   square: 0px
   sm: 4px
@@ -480,12 +480,5 @@ Use a prompt bounded to the evidence, for example: “Create a desktop Ohouse-in
 
 ### Known Gaps
 
-- **Contrast, `product-list-article`.** Text `#424242` on `#00000000` measures 2.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `compact-blue-action`.** Text `#ffffff` on `#00a1ff` measures 2.78:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `circular-floating-control`.** Text `#ffffff` on `#ffffff` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `outlined-utility-control`.** Text `#2f3438` on `#00000000` measures 1.67:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `top-nav-search-input`.** Text `#141414` on `#00000000` measures 1.14:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `primary-nav-link`.** Text `#2f3438` on `#00000000` measures 1.67:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `header-subnav-link`.** Text `#424242` on `#00000000` measures 2.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `header-utility-link`.** Text `#2f3438` on `#00000000` measures 1.67:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `scrap-toggle`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

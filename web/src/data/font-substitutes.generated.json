@@ -2951,7 +2951,7 @@
     ],
     "pinkfong": [
       {
-        "brandFamily": "Apple SD Gothic Neo",
+        "brandFamily": "-apple-system",
         "script": "hangul",
         "family": "Pretendard Variable",
         "provider": "other",

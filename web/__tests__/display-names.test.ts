@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
+import { brandCard } from "@/lib/brand-card.server";
 import { brandList } from "@/lib/brand-list.server";
 import { NO_COUNTS } from "@/lib/popularity";
 import { refMatchesQuery, searchHaystack } from "@/lib/search-aliases";
@@ -96,5 +97,38 @@ describe("a company that writes its name in kana or Han is shown by its English 
       expect(REGISTRY.filter((r) => searchHaystack(r).includes(query)).map((r) => r.id)).toEqual([id]);
       expect(companiesNamed(query).exact.map((e) => e.id)).toEqual([id]);
     }
+  });
+});
+
+/**
+ * Owner, 2026-12-29: every Korean company has the Hangul name it writes itself on the Korean pages, with the page it was
+ * read on (catalog.display_name_kr_source); the English pages keep the English one, and either spelling finds it.
+ */
+describe("a Korean company carries its own Hangul name", () => {
+  const KR = REGISTRY.filter((r) => r.country === "KR");
+
+  it("only companies that write themselves in Latin letters have none", () => {
+    expect(KR.filter((r) => !HANGUL_RE.test(r.displayName)).map((r) => r.id).sort()).toEqual(["29cm", "cgv", "flex", "kbs", "krds", "kream", "nhn", "nhncloud"]);
+  });
+
+  it("two are known by their Hangul name alone: no English one was found on a page of theirs", () => {
+    expect(KR.filter((r) => HANGUL_RE.test(r.name) && !/[a-z]/i.test(r.name)).map((r) => r.id).sort()).toEqual(["dabang", "peterpanz"]);
+  });
+
+  it.each([["upbit", "Upbit", "업비트"], ["banksalad", "Banksalad", "뱅크샐러드"], ["hyundaicard", "Hyundai Card", "현대카드"], ["gov24", "Government24", "정부24"], ["riiid", "Riiid", "뤼이드"], ["soop", "SOOP", "숲"], ["kakaogames", "Kakao Games", "카카오게임즈"], ["onestore", "ONEstore", "원스토어"], ["gangnamunni", "Unni", "강남언니"], ["yeogiotte", "YEOGIEOTTAE", "여기어때"]])("%s: %s in English, %s in Korean, both found", (id, english, hangul) => {
+    const r = REGISTRY_BY_ID[id];
+    for (const locale of ["en", "ja", "zh-tw"] as const) expect(siteName(r, locale)).toBe(english);
+    expect(siteName(r, "ko")).toBe(hangul);
+    for (const query of [english, hangul]) {
+      expect(refMatchesQuery(r, query), query).toBe(true);
+      expect(companiesNamed(query).exact.map((e) => e.id), query).toContain(id);
+    }
+    expect(brandCard(id, "en").name).toBe(english);
+    expect(brandCard(id, "ko").name).toBe(hangul);
+  });
+
+  it("KRDS keeps its short name and is found by its full one", () => {
+    expect(siteName(REGISTRY_BY_ID.krds, "ko")).toBe("KRDS");
+    expect(refMatchesQuery(REGISTRY_BY_ID.krds, "대한민국 정부 디자인 시스템")).toBe(true);
   });
 });

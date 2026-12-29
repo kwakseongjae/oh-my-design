@@ -400,7 +400,9 @@ routing them through Core v2.
     "homepage": "https://stripe.com", "primary_color": "#635bff",
     "logo": { "type": "simpleicons", "slug": "stripe" }, "verified": "2026-07-13", "ds": { … }
     // optional: "name_local" (kana or Han, where "name" is the company's own English name; search reads both),
-    // with the page the English spelling was read on ("name_source") and the day ("name_checked")
+    // with the page the English spelling was read on ("name_source") and the day ("name_checked");
+    // "display_name_kr" (the company's own Hangul spelling, for the Korean pages and for search), with
+    // "display_name_kr_source" and "display_name_kr_checked"
   },
   "tokens": {             // legacy token metadata that is not a token
     "source": "reconciled", "extracted": "2026-07-13", "note": "…", "components_harvested": true

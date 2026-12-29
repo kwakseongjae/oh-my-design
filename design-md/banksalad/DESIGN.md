@@ -15,27 +15,27 @@ typography:
     lineHeight: 1.4
     letterSpacing: 0px
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Product and safety section headings
+    use: Product and safety section headings (read 2026-07-12)
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Shared product body and list content
+    use: Shared product body and list content (read 2026-07-12)
   label:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.625
     letterSpacing: '-0.08px'
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Prominent product labels and actions
+    use: Prominent product labels and actions (read 2026-07-12)
   caption:
     fontSize: 14px
     fontWeight: 500
     lineHeight: 1.43
     letterSpacing: '-0.07px'
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Product metadata and helper text
+    use: Product metadata and helper text (read 2026-07-12)
   hero:
     fontSize: 52px
     fontWeight: 700
@@ -526,9 +526,5 @@ No complete official voice-and-tone manual was found. Push notifications, authen
 ### Known Gaps
 
 - **Contrast, `primary-action`.** Text `#ffffff` on `#06a96c` measures 3.04:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `filter-chip`.** Text `#13bd7e` on `#13bd7e26` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `disclosure-row`.** Text `#272a30` on `#00000000` measures 1.46:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `gnb-link`.** Text `#111111` on `#00000000` measures 1.11:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `hero-pill-cta`.** Text `#ffffff` on `#13bd7e` measures 2.44:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `hero-outline-pill`.** Text `#13bd7e` on `#ffffff` measures 2.44:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-link`.** Text `#111111` on `#00000000` measures 1.11:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

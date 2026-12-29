@@ -22,7 +22,7 @@ typography:
     fontWeight: 400
     lineHeight: 1.15
     fontFamily: HyundaiSansTextKR, sans-serif
-    use: Observed product-surface text
+    use: Observed product-surface text (read 2026-07-13)
   action:
     fontSize: 16px
     fontWeight: 500
@@ -378,11 +378,11 @@ Hyundai describes Hyundai Sans UI as a next-generation face for driving that inh
 | Role | Face | Size | Line height | Weight | Tracking | Use | Read |
 |---|---|---:|---:|---:|---:|---|---|
 | `model-hero` | Head, Medium | 72px | 82px | 500 | -0.25px | model name on the first screen | 2026-12-29 |
-| `display-h2` | Head, Medium | 44px | 58px | 400 | -0.4px | — | 2026-12-29 |
+| `display-h2` | Head, Medium | 44px | 58px | 400 | -0.4px | section title of the product home | 2026-12-29 |
 | `model-name` | Head, Medium | 30px | 37px | 400 | normal | model name on a card | 2026-12-29 |
 | `promo-title` | Head, Medium | 24px | 36px | 400 | -0.4px | title of an event or a section | 2026-12-29 |
 | `body` | Text, Medium | 16px | 18.4px | 400 | normal | Observed product-surface text | 2026-07-13 |
-| `action` | Text, Medium | 16px | 18.4px | 500 | -0.4px | — | 2026-12-29 |
+| `action` | Text, Medium | 16px | 18.4px | 500 | -0.4px | button on a vehicle | 2026-12-29 |
 | `spec-label` | Head, Medium | 16px | 22px | 400 | normal | name of a figure: price, mileage | 2026-12-29 |
 | `spec-value` | Text, Medium | 16px | 22px | 400 | normal | the figure beside it | 2026-12-29 |
 | `nav` | Head, Regular | 16px | 30px | 400 | normal | main menu | 2026-12-29 |
@@ -604,9 +604,3 @@ Apply only source-bound values: a navy vehicle action (`#002c5f`, white text, 0p
 
 ### Known Gaps
 
-- **Contrast, `primary-nav-trigger`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `external-link-sm`.** Text `#444444` on `#00000000` measures 2.16:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `quick-menu-link`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `slide-tab`.** Text `#666666` on `#00000000` measures 3.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `more-link`.** Text `#002c5f` on `#00000000` measures 1.53:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-disclosure-toggle`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

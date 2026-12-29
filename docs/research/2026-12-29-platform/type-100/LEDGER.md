@@ -621,7 +621,7 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 
 | Claim | Value | Method | Address | Read |
 |---|---|---|---|---|
-| face, corporate-ui | Apple SD Gothic Neo | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
+| face, corporate-ui | -apple-system | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
 | face, brand-display | Pinkfong Baby Shark Font | official-doc | https://www.thepinkfongcompany.com/news/pr/207 | 2026-12-29 |
 | corporate-hero | 50px / 70px, 700 | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
 | corporate-part | 35px / 55.0025px, 700 | computed-style | https://www.thepinkfongcompany.com/ | 2026-12-29 |
@@ -634,7 +634,7 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | corporate-item | 24px / 37.716px, 700 | computed-style | https://www.thepinkfongcompany.com/business | 2026-12-29 |
 | Pinkfong Baby Shark Font | made by the company for the tenth year of Baby Shark; triangles after the fin; free download under 회사소개 > 아이덴티티 | official-doc | https://www.thepinkfongcompany.com/news/pr/207 | 2026-12-29 |
 | a stand-in for its Hangul | none chosen: the nearest open display face, Do Hyeon, scores 0.117, past the tolerance of 0.10; for Latin, DM Sans scores 0.042 (measurements/pinkfong.baby-shark.json) | measured | https://www.thepinkfongcompany.com/business | 2026-12-29 |
-| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. For company text. It is almost the same as the site of The Pinkfong Company on an Apple device. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for -apple-system, hangul | Pretendard Variable. For company text. It is almost the same as the site of The Pinkfong Company on an Apple device. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 
 ## pinkoi
 
