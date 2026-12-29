@@ -23,6 +23,7 @@
  * request is something only the owner can do (a hand test); its results join the reply.
  * figure: { kind: "pair", before, after, caption, phone, tall }  two pictures, labelled 전 / 후
  *         { kind: "new" | "mock" | "now", items: [ { src, caption, phone, tall } ], caption, label }   새 화면 / 시안 / 지금, or label
+ *         { try: [ { src: "m/a.html", label } ] }   buttons that open a self-contained page over the report, to hover and press
  * "tall" puts a whole-page picture in a frame that scrolls; "phone" shows a 390px picture at phone width. A picture opens
  * large when pressed.
  * Text fields are plain text; `code` in backticks becomes <code>, [text](https://…) a link. In body, blank lines split paragraphs
@@ -52,6 +53,7 @@ const shot = (src, label, o) => {
   return '<figure class="shot' + (o.phone ? " phone" : "") + '"><button type="button" class="frame' + (o.tall ? " tall" : "") + '" aria-label="' + esc(label) + ' 크게 보기"><img src="' + esc(src) + '" alt="' + esc(label) + '"' + size(path.join(dir, src)) + ' loading="lazy"></button><figcaption>' + esc(label) + "</figcaption></figure>";
 };
 const figure = (f) => {
+  if (f.try) return '<div class="acts">' + f.try.map((x) => { if (!fs.existsSync(path.join(dir, x.src))) throw new Error("missing page: " + x.src); pictures.add(x.src); return '<button type="button" class="b" data-try="' + esc(x.src) + '">' + esc(x.label) + "</button>"; }).join("") + "</div>";
   const items = f.kind === "pair" ? [[f.before, "전", f], [f.after, "후", f]] : f.items.map((i) => [i.src, (f.label ?? { mock: "시안", now: "지금" }[f.kind] ?? "새 화면") + (i.caption ? " · " + i.caption : ""), i]);
   return '<div class="fig"><div class="shots">' + items.map((x) => shot(...x)).join("") + "</div>" + (f.caption ? '<p class="cap">' + t(f.caption) + "</p>" : "") + "</div>";
 };
@@ -60,7 +62,7 @@ const D = d.decisions.map((c, i) => ({ ...c, id: c.id ?? "d" + (i + 1), n: i + 1
 const ids = new Set(D.map((c) => c.id));
 if (ids.size !== D.length) throw new Error("two decisions share an id");
 /* on the answer sheet a lettered option carries its name, any other shows the name alone */
-const name = (o) => (/^[A-Z]\d?$/.test(o.k) ? o.k + " " + o.t : o.t);
+const name = (o) => (/^([A-Z]\d?|[가-하])$/.test(o.k) ? o.k + " " + o.t : o.t);
 const picks = (c, big) => '<div class="picks' + (big ? " big" : "") + '" role="group" aria-label="' + esc(c.title) + '">' + c.options.map((o) => '<button type="button" class="pick" data-d="' + c.id + '" data-o="' + esc(o.k) + '" aria-pressed="false"><b>' + esc(big ? o.k : name(o)) + (o.rec ? " <i>추천</i>" : "") + "</b>" + (big ? "<span>" + t(o.t) + "</span>" + (o.d ? "<small>" + t(o.d) + "</small>" : "") : "") + "</button>").join("") + "</div>";
 let g = null;
 const sheet = D.map((c) => (c.group && c.group !== g ? '<h2 class="grp">' + esc((g = c.group)) + "</h2>" : "") + '<div class="row"><div><a href="#' + c.id + '">' + c.n + ". " + esc(c.title) + "</a><p>" + t(c.ask ?? "") + "</p></div>" + picks(c) + "</div>").join("");
@@ -111,7 +113,7 @@ figcaption,.cap{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.5}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:18px 0}.nums b{display:block;font-size:28px;line-height:1.25;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.nums span{font-size:14px;color:var(--ink2)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
 @media(max-width:700px){.bd thead{display:none}.bd tr{display:block;border-top:1px solid var(--line);padding:12px 0}.bd td{display:block;border:0;padding:2px 0}.bd td:not(:first-child)::before{content:attr(data-h) " ";color:var(--ink2);font-size:14px;margin-right:6px}}
-.bar{display:none}dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);overflow:auto}dialog img{display:block;margin:0 auto;max-width:100%;height:auto}dialog .b{position:fixed;top:14px;right:14px}
+.bar{display:none}dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);overflow:auto}dialog iframe{display:block;width:100%;height:100%;border:0;background:#fff}dialog img{display:block;margin:0 auto;max-width:100%;height:auto}dialog .b{position:fixed;top:14px;right:14px}
 @media(max-width:960px){.w{grid-template-columns:minmax(0,1fr);padding:28px 18px 120px}h1{font-size:32px}h2{font-size:23px}.grp{font-size:17px}.row{grid-template-columns:minmax(0,1fr);padding:16px 0}.row .picks{margin-top:4px}.side{position:static;margin-top:40px}.dec{margin-top:64px}.kt div{grid-template-columns:minmax(0,1fr)}.shot.phone{flex:0 1 calc(50% - 8px)}.bar{display:flex;position:fixed;inset:auto 0 0 0;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);align-items:center;justify-content:space-between;gap:12px;font-weight:620}}
 </style></head><body>
 <div class="w">
@@ -125,6 +127,7 @@ ${sheet}${board}${request}${approvals}${details}
 </div>
 <div class="bar"><a id="count" href="#answer"></a><button type="button" class="b" data-reply>답 복사</button></div>
 <dialog id="zoom" aria-label="그림 크게 보기"><button type="button" class="b">닫기</button><img alt=""></dialog>
+<dialog id="live" aria-label="눌러 보는 시안"><button type="button" class="b">닫기</button><iframe title="눌러 보는 시안"></iframe></dialog>
 <script>{
 const P=${payload},$=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
 let S={p:{},t:{},m:""};
@@ -133,9 +136,10 @@ const text=()=>{const l=[P.head];for(const c of P.D){const o=c.o.find((o)=>o.k==
 const draw=()=>{$$("[data-d]").forEach((b)=>b.setAttribute("aria-pressed",S.p[b.dataset.d]===b.dataset.o));$$("[data-t]").forEach((e)=>{e.value=S.t[e.dataset.t]??""});if($("#memo").value!==S.m)$("#memo").value=S.m;const l=text(),n=Object.keys(S.p).length;$("#reply").textContent=l.length>1?l.join("\\n"):"고르시면 여기에 답 글이 만들어집니다.";$("#count").textContent=P.D.length+"개 중 "+n+"개 고름"};
 const save=()=>{try{localStorage.setItem(P.key,JSON.stringify(S))}catch{}draw()};
 const copy=async(b,s)=>{const was=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent="복사했습니다"}catch{const r=document.createRange(),e=b.matches("[data-reply]")?$("#reply"):b.previousElementSibling;r.selectNodeContents(e);getSelection().removeAllRanges();getSelection().addRange(r);e.scrollIntoView({block:"center"});b.textContent="글을 골라 두었으니 직접 복사해 주세요"}setTimeout(()=>{b.textContent=was},2400)};
-document.addEventListener("click",(e)=>{const p=e.target.closest("[data-d]"),c=e.target.closest("[data-copy]"),r=e.target.closest("[data-reply]"),f=e.target.closest(".frame");
+document.addEventListener("click",(e)=>{const p=e.target.closest("[data-d]"),c=e.target.closest("[data-copy]"),r=e.target.closest("[data-reply]"),f=e.target.closest(".frame"),y=e.target.closest("[data-try]");
+if(y){const z=$("#live");z.querySelector("iframe").src=y.dataset.try;z.showModal();return}
 if(p){const{d,o}=p.dataset;if(S.p[d]===o)delete S.p[d];else S.p[d]=o;save()}else if(c)copy(c,c.dataset.copy);else if(r)copy(r,text().join("\\n"));else if(f){const z=$("#zoom");z.querySelector("img").src=f.querySelector("img").src;z.querySelector("img").alt=f.querySelector("img").alt;z.showModal();z.scrollTop=0}});
-$("#zoom .b").addEventListener("click",()=>$("#zoom").close());
+$$("#zoom .b,#live .b").forEach((b)=>b.addEventListener("click",()=>b.parentNode.close()));
 $("#all").addEventListener("click",()=>{for(const c of P.D){const o=c.o.find((o)=>o.rec);if(o)S.p[c.id]=o.k}save()});
 $("#clear").addEventListener("click",()=>{S={p:{},t:{},m:""};save()});
 $$("[data-t]").forEach((e)=>e.addEventListener("change",()=>{if(e.value)S.t[e.dataset.t]=e.value;else delete S.t[e.dataset.t];save()}));
