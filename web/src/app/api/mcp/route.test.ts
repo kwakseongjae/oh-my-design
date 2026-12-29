@@ -12,7 +12,7 @@ import { MAX_RESPONSE_BYTES } from "@/lib/mcp/response";
 import { TEXT_JSON_LIMIT } from "@/lib/mcp/text";
 import { getComponentStates } from "@/lib/mcp/catalog";
 import { getLogo, searchLogos } from "@/lib/mcp/logo";
-import { ALLOWED_ORIGINS, MAX_PICTURES, MAX_REQUESTS, mcpRateLimit } from "@/lib/mcp/operations";
+import { ALLOWED_ORIGINS, MAX_PICTURES, MAX_REQUESTS, MAX_REQUESTS_DAY, mcpRateLimit } from "@/lib/mcp/operations";
 import { MAX_IMAGE_CHARS } from "@/lib/mcp/screen-image";
 import { COMMITTED_MANIFEST, getScreenContext, servicesOf } from "@/lib/mcp/screens";
 import { typeParam } from "@/lib/screens/screen-types";
@@ -38,9 +38,8 @@ vi.mock("@/lib/kv", async (importOriginal) => ({
       expect(script).toContain("'INCRBY', KEYS[1], ARGV[2]");
       if (mocks.failRedis) throw new Error("unavailable");
       mocks.counters.push(["eval", ...keys, ...args]);
-      const count = (mocks.windows.get(keys[0]) ?? 0) + Number(args[1]);
-      mocks.windows.set(keys[0], count);
-      return [count, 60];
+      for (const key of keys) mocks.windows.set(key, (mocks.windows.get(key) ?? 0) + Number(args[1]));
+      return [mocks.windows.get(keys[0]), 60, mocks.windows.get(keys[1])];
     },
   }),
 }));
@@ -506,13 +505,29 @@ it("rejects the first request past the limit, never stores the IP and fails open
   expect((await rpc("tools/list")).response.status).toBe(200);
 });
 
+it("stops an address for the rest of the UTC day once it has spent the day's calls, and leaves the next address alone", async () => {
+  vi.useFakeTimers({ now: new Date("2026-12-29T23:00:00Z"), toFake: ["Date"] });
+  try {
+    expect((await mcpRateLimit("203.0.113.10")).ok).toBe(true);
+    const [day] = [...mocks.windows.keys()].filter((key) => key.includes(":day:"));
+    mocks.windows.set(day, MAX_REQUESTS_DAY - 1);
+    expect((await mcpRateLimit("203.0.113.10")).ok).toBe(true);
+    expect(await mcpRateLimit("203.0.113.10")).toEqual({ ok: false, retryAfterSec: 3600 });
+    expect((await mcpRateLimit("203.0.113.11")).ok).toBe(true);
+    vi.setSystemTime(new Date("2026-12-30T00:00:01Z"));
+    expect((await mcpRateLimit("203.0.113.10")).ok).toBe(true);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 describe("a batch", () => {
   const post = (messages: object[]) => POST(new Request("http://localhost:3517/api/mcp", {
     method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "x-forwarded-for": "203.0.113.8" },
     body: JSON.stringify(messages.map((message, id) => ({ jsonrpc: "2.0", id, ...message }))),
   }));
   const call = (name: string, args: object) => ({ method: "tools/call", params: { name, arguments: args } });
-  const spent = () => [...mocks.windows.values()];
+  const spent = () => [...mocks.windows].filter(([key]) => !key.includes(":day:")).map(([, count]) => count);
 
   it("spends one call of the limit for each message in it", async () => {
     const response = await post(Array.from({ length: 20 }, () => call("get_design_brief", { id: "toss" })));
