@@ -357,6 +357,8 @@ export interface RecordedTier {
   readonly tracking?: unknown;
   readonly use?: unknown;
   readonly family?: unknown;
+  /** It is set in a face of its own that the file does not name (a size for code beside faces for text). */
+  readonly faceless?: boolean;
 }
 
 /**
@@ -376,7 +378,7 @@ export function buildTypeScale(
       const lineHeight = lineHeightOf(t.lineHeight);
       const tracking = trackingOf(t.tracking);
       const use = typeof t.use === "string" && t.use.trim() ? t.use.trim() : undefined;
-      const specimen = specimenFor(typeof t.family === "string" && t.family.trim() ? t.family : undefined);
+      const specimen = t.faceless ? undefined : specimenFor(typeof t.family === "string" && t.family.trim() ? t.family : undefined);
       return [{
         name: t.key,
         size,

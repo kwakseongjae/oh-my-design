@@ -38,7 +38,7 @@ Cursor 2.4+ discovers the 32 compatible OmD Agent Skills from `.cursor/skills/`,
 
 For older Cursor clients, `--cursor-rule-only` installs the rule + catalog compatibility mode without Agent Skills. There, create the project spec through one of these paths:
 
-1. Open a reference page at https://oh-my-design.kr/design-systems/<id> (or fetch the raw file at https://oh-my-design.kr/<id>/design.md), download `DESIGN.md`, and save it at the project root; or
+1. Open a reference page at https://oh-my-design.kr/design-systems/<id> and copy its `DESIGN.md` (or fetch the raw file at https://oh-my-design.kr/<id>/design.md), and save it at the project root; or
 2. ask Cursor: `Read .claude/data/references/toss/DESIGN.md and create a root DESIGN.md for this product using confirmed values only. Keep unknown facts absent.`
 
 Then ask Cursor: `Read @DESIGN.md and redesign the home screen without changing behavior.` The installed rule applies root `DESIGN.md` first, pending `.omd/preferences.md` corrections second, and framework defaults last.
@@ -753,7 +753,7 @@ Every reference DESIGN.md is fetchable as clean markdown — no JS rendering nee
 - [Documentation](https://oh-my-design.kr/docs/en): the DESIGN.md archive and oh-my-design-cli: install, workflows, skills
 - [Skills](https://oh-my-design.kr/docs/en/skills): the 12 public skills and what each one does; the installer also writes the internal skills they call
 - [OmD reference + shadcn skill](https://oh-my-design.kr/docs/en/shadcn): where to get a real DESIGN.md for shadcn's skill (`npx skills add shadcn/ui`), what carries over (tokens, Known Gaps, labelled font fallback) and the measured limits
-- [Design Systems catalog](https://oh-my-design.kr/design-systems): browse all references; each reference page copies or downloads its DESIGN.md
+- [Design Systems catalog](https://oh-my-design.kr/design-systems): browse all references; each reference page copies its DESIGN.md; the raw file is at /<id>/design.md
 - [npm package](https://www.npmjs.com/package/oh-my-design-cli)
 - [Blog](https://oh-my-design.kr/blog): release notes and what held up in the harness — Korean canonical with English versions at /blog/en, RSS at /blog/feed.xml
 - [Use a DESIGN.md without the CLI](https://oh-my-design.kr/docs/en/getting-started#without-cli): raw /<id>/design.md endpoints and these llms files

@@ -9,7 +9,6 @@ import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { KO_DETAIL_IDS, koName } from "@/lib/i18n/ko-detail.server";
 import { detailHrefFor, hasKoDetailShort } from "@/lib/i18n/ko-detail";
 import { loadDetail } from "@/lib/references/detail-loader.server";
-import { koSummary } from "./ko-summary";
 import { FIELDS, fieldOf } from "@/data/brand-fields";
 
 const HANGUL = /[가-힣]/;
@@ -90,16 +89,6 @@ describe("Korean display names", () => {
       if (HANGUL.test(n)) expect(n).toBe(r.displayName);
       else expect(n).toBe(r.name || r.displayName);
     }
-  });
-});
-
-describe("Korean summary", () => {
-  it("is built only from recorded values, omits a missing one, and no longer counts sourced values", () => {
-    expect(koSummary("A", { primary: "#000000", radius: "", fontFamily: "Inter" })).toBe(
-      "A DESIGN.md에는 대표 색상(#000000), 글꼴(Inter)이 기록돼 있어요.",
-    );
-    expect(koSummary("A", {})).toBe("");
-    expect(koSummary("A", { radius: "6px" })).toBe("A DESIGN.md에는 모서리 반경(6px)이 기록돼 있어요.");
   });
 });
 

@@ -142,8 +142,21 @@ describe("every brand page", () => {
     expect(ownLine(BRAND_PAGE_COPY.ko.parts, toss)).toMatch(/^서체.*이 사이트의 값으로 그렸습니다/);
   });
 
-  it("asks in a whole sentence", () => {
-    for (const { page } of pages) expect(page.asks[0].text, page.id).toMatch(page.locale === "ko" ? /[을를] 만들어 줘$/ : /^Make .+ in the style of .+$/);
+  it("links every site its values were read on, to a page of it", () => {
+    let more = 0;
+    for (const { page } of pages) for (const { name, url } of page.source?.hosts ?? []) expect(new URL(url).hostname.replace(/^www\./, ""), page.id).toBe(name);
+    for (const { page } of pages) more += Number((page.source?.more ?? 0) > 0);
+    expect(more).toBeGreaterThan(0); // the sentence names three; the rest are counted
+  });
+
+  it("sets a size that names no face in the only face for text, and never in one for code", () => {
+    const vercel = pages.find(({ page }) => page.id === "vercel" && page.locale === "en")!.page.type!;
+    expect(vercel.others.map((f) => f.name)).toContain("Geist Mono");
+    for (const { page } of pages) for (const r of page.type?.rows ?? []) if (r.specimen && /(?:^|-)(?:mono|code)(?:-|$)/i.test(r.name)) expect(r.specimen.css, `${page.id} ${r.name}`).toMatch(/mono|code|courier|consol|menlo/i);
+  });
+
+  it("asks in a whole sentence that names us, or an agent has no reason to call our server", () => {
+    for (const { page } of pages) expect(page.asks[0].text, page.id).toMatch(page.locale === "ko" ? /[을를] 만들어 줘\. oh-my-design에서 값을 가져와서 써 줘\.$/ : /^Make .+ in the style of .+\. Take the values from oh-my-design\.$/);
   });
 });
 

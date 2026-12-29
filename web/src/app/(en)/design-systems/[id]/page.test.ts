@@ -14,7 +14,7 @@ beforeEach(() => vi.stubEnv("OMD_SCREENS_DIR", ""));
 afterEach(() => vi.unstubAllEnvs());
 
 describe("English canonical reference metadata", () => {
-  it("publishes the reviewed Toss summary, hreflang, and verified OG card", async () => {
+  it("publishes what the page shows of Toss, hreflang, and verified OG card", async () => {
     const metadata = await generateMetadata({ params: Promise.resolve({ id: "toss" }) });
     expect(metadata.description).toContain("Toss Product Sans");
     expect(metadata.alternates?.canonical).toBe("/design-systems/toss");

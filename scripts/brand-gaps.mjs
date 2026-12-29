@@ -90,6 +90,8 @@ ${PAGE_PARTS.flatMap((p) => [`| ${p} | ${lacking(first, p)} | ${lacking(rows, p)
 
 The numbers in the rows are how many the page shows: of ten colours, six sizes, four parts.
 
+${rows.filter((r) => r.missing.includes("mark")).length} pages have no mark in the hero. The first sixty, most used first: ${rows.filter((r) => r.missing.includes("mark")).slice(0, 60).map((r) => `${r.id} (${r.rank ?? "–"})`).join(", ")}.
+
 | # | Reference | Colours | Sizes | Parts | Shadows | Missing |
 |---:|---|---:|---:|---:|---:|---|
 ${rows.map((r) => `| ${r.rank ?? "–"} | ${r.name.replace(/\|/g, "/")} (\`${r.id}\`) | ${cell(r.page.strip.length)} | ${cell(r.page.type?.rows.length)} | ${cell(r.page.parts.length)} | ${cell(r.page.shape?.shadows.length)} | ${said(r).join(", ") || "nothing"} |`).join("\n")}

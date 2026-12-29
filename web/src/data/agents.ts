@@ -68,7 +68,7 @@ export const AGENTS: readonly Agent[] = [
     action: { en: "Copy the Codex command", ko: "Codex 명령 복사" },
   },
   {
-    id: "chatgpt", tested: null, way: ADDRESS,
+    id: "chatgpt", tested: { on: "2026-12-29", evidence: "docs/agent-doors/E2E.md" }, way: ADDRESS,
     setup: { kind: "address", text: same(MCP_ADDRESS) },
     steps: IN_CHATGPT,
     givenAt: 1,
@@ -77,7 +77,7 @@ export const AGENTS: readonly Agent[] = [
   {
     id: "dots", tested: { on: "2026-12-29", evidence: "docs/agent-doors/E2E.md" }, way: { en: "Through ChatGPT", ko: "ChatGPT를 통해" },
     setup: { kind: "address", text: same(MCP_ADDRESS) },
-    steps: { en: [...IN_CHATGPT.en, "Then just ask your dot. It finds the plugin by itself."], ko: [...IN_CHATGPT.ko, "이제 dots에게 바로 부탁합니다. 주소를 다시 알려 주지 않아도 됩니다."] },
+    steps: { en: [...IN_CHATGPT.en, "Then ask your dot, in the talk you already have: “take Karrot’s colors and mood from oh-my-design and draw a tall poster for a neighborhood flea market, as an image”."], ko: [...IN_CHATGPT.ko, "하던 대화에서 dots에게 부탁합니다. “oh-my-design에서 당근의 색과 분위기를 가져와서, 동네 벼룩시장을 알리는 세로 포스터를 이미지로 한 장 그려 줘”처럼 말합니다."] },
     givenAt: 1,
     action: { en: "Copy the address for dots", ko: "dots에 넣을 주소 복사" },
   },
