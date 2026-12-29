@@ -271,7 +271,9 @@ describe("published: the pages", () => {
     expect(html).toContain(
       '<p>화면을 내려 달라는 요청은 <a href="https://github.com/kwakseongjae/oh-my-design/issues/new?template=screen-removal.yml" target="_blank" rel="noopener noreferrer">GitHub 요청 양식</a>으로 받습니다.</p>',
     );
-    expect(html).not.toContain("mailto:");
+    // The footer has the site's own address since 2026-12-29; the line about screens names none.
+    expect(html).toContain("<footer");
+    expect(html.split("<footer")[0]).not.toContain("mailto:");
   });
 
   it("/screens: the English lines", () => {
