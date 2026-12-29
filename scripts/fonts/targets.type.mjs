@@ -54,14 +54,9 @@ export const TYPE_TARGETS = {
     pick: { latin: { family: "Be Vietnam Pro", why: "the same single-storey a and wide, round letters" } } },
   "naverpay.nanum-square": { reference: "naverpay", family: "NanumSquare", page: "https://www.naverfincorp.com/", scripts: ["hangul"], weights: [400, 600], drawAt: { 600: 700 }, sizePx: 20, genres: ["sans"] },
   "pinkfong.baby-shark": { reference: "pinkfong", family: "BabyShark", page: "https://www.thepinkfongcompany.com/business", scripts: ["latin", "hangul"], weights: [400], sizePx: 48, genres: ["display", "rounded", "sans"], showAt: 40 },
-  // the six references that had never been measured
-  "revolut.aeonik-pro": { reference: "revolut", family: "Aeonik Pro", page: "https://www.revolut.com/", scripts: ["latin"], weights: [500], sizePx: 18, genres: ["sans"],
-    pick: { latin: { family: "Funnel Sans", why: "the same round bowls and plain flat ends, with a two-storey a" } } },
+  // references that had never been measured
   "netflix.sans": { reference: "netflix", family: "Netflix Sans", page: "https://www.netflix.com/", scripts: ["latin"], weights: [400, 500, 700], sizePx: 24, genres: ["sans"],
     pick: { latin: { family: "Rubik", why: "the same plain, square-shouldered build and as dark at all three weights; its corners are a little rounded" } } },
-  "openai.sans": { reference: "openai", family: "OpenAI Sans", page: "https://openai.com/", scripts: ["latin"], weights: [400, 500, 600], sizePx: 16, genres: ["sans"] },
-  "discord.ginto": { reference: "discord", family: "Abcgintodiscord", page: "https://discord.com/", scripts: ["latin"], weights: [400, 500], sizePx: 20, genres: ["sans"] },
-  "discord.ginto-nord": { reference: "discord", family: "Abcgintodiscordnord", page: "https://discord.com/", scripts: ["latin"], weights: [700], sizePx: 48, genres: ["display", "sans"] },
   "nike.helvetica-text": { reference: "nike", family: "Helvetica Now Text", page: "https://www.nike.com/", scripts: ["latin"], weights: [400], sizePx: 16, genres: ["sans"],
     pick: { latin: { family: "Host Grotesk", why: "the choice for the Medium of the same family too: one family for both weights" } } },
   "nike.helvetica-medium": { reference: "nike", family: "Helvetica Now Text Medium", page: "https://www.nike.com/", scripts: ["latin"], weights: [400], drawAt: { 400: 500 }, sizePx: 16, genres: ["sans"] },

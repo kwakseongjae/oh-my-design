@@ -185,7 +185,7 @@ Basis: `use` = the button's own description calls it the primary or main action;
 | resend | primary-cta | #00a3ff | marketing | use | Home marketing primary CTA |
 | retool | button-primary | #3c3c3c |  | use | Default primary action on light (Save, Run) |
 | returnzero | primary-cta | #222222 |  | name | Large filled actions: 리턴제로 STT 알아보기 in the home hero at home::[data-omd-capture="17"] (247 x 69), 서비스 도입문의 on /stt and 맞춤 요금제 문의 on /pricing |
-| revolut | primary-action | #1f1f1f |  | use | Download the app, the main button of the home page, 181.5px wide. |
+| revolut | button-primary | #191c1f |  | name | Primary dark pill, hover opacity 0.85 |
 | richart | button-primary | #17b6c9 |  | use | Primary CTA pill, hover #15a6b7 |
 | riiid | button-primary | #14161a |  | use | Default primary action, 40px height |
 | ringle | start-button | #3e00d9 |  | use | 링글 시작하기, the primary action: 200 x 61 in the hero of /ko/1on1 and /ko/student/landing/home, repeated at 320 x 61 three more times down /ko/1on1 |

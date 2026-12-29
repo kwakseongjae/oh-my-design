@@ -2,13 +2,13 @@
   "schema_version": 1,
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
-  "references_with_verification_v2": 456,
-  "sources": 4160,
+  "references_with_verification_v2": 455,
+  "sources": 4154,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
-    "official-doc": 2001,
-    "product-surface": 1734
+    "official-doc": 2000,
+    "product-surface": 1729
   },
   "references": {
     "104": {
@@ -20570,48 +20570,6 @@
           "kind": "product-surface",
           "captured": "2026-09-30",
           "host": "developers.rtzr.ai"
-        }
-      ]
-    },
-    "revolut": {
-      "checked": "2026-12-29",
-      "claims": 0,
-      "sources": [
-        {
-          "id": "about",
-          "kind": "official-doc",
-          "captured": "2026-12-29",
-          "host": "www.revolut.com"
-        },
-        {
-          "id": "business-controls",
-          "kind": "product-surface",
-          "captured": "2026-12-29",
-          "host": "www.revolut.com"
-        },
-        {
-          "id": "business-live",
-          "kind": "product-surface",
-          "captured": "2026-12-29",
-          "host": "www.revolut.com"
-        },
-        {
-          "id": "home-controls",
-          "kind": "product-surface",
-          "captured": "2026-12-29",
-          "host": "www.revolut.com"
-        },
-        {
-          "id": "home-live",
-          "kind": "product-surface",
-          "captured": "2026-12-29",
-          "host": "www.revolut.com"
-        },
-        {
-          "id": "plans-live",
-          "kind": "product-surface",
-          "captured": "2026-12-29",
-          "host": "www.revolut.com"
         }
       ]
     },

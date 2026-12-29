@@ -763,63 +763,6 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | alternative for Helvetica Neue, latin | Public Sans. Close in darkness and proportion, and plainer. It is a little wider. | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
 | alternative for Hiragino Kaku Gothic Pro, kana | IBM Plex Sans JP. equal in size and 2% darker; measured against Hiragino Kaku Gothic ProN, the same design with newer character forms | measured | measurements/platform.hiragino-pron.json | 2026-12-29 |
 
-## revolut
-
-| Claim | Value | Method | Address | Read |
-|---|---|---|---|---|
-| face, display | Aeonik Pro | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| face, ui | Aeonik Pro | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| face, body | Inter | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| colors.primary | #1f1f1f | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| colors.on-primary | #ffffff | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| colors.canvas | #ffffff | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| colors.ink | #1f1f1f | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| colors.muted | #717173 | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| colors.canvas-dark | #000000 | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| colors.footer-dark | #191c1f | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| colors.muted-on-dark | #c9c9cd | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| colors.surface | #f7f7f7 | computed-style | https://www.revolut.com/our-pricing-plans/ | 2026-12-29 |
-| colors.surface-dark | #1c1c1e | computed-style | https://www.revolut.com/business/ | 2026-12-29 |
-| colors.link-on-dark | #6fa0ff | computed-style | https://www.revolut.com/business/ | 2026-12-29 |
-| colors.accent | #234fa6 | css-variable | https://www.revolut.com/ | 2026-12-29 |
-| colors.danger | #a90b1a | css-variable | https://www.revolut.com/ | 2026-12-29 |
-| colors.warning | #774915 | css-variable | https://www.revolut.com/ | 2026-12-29 |
-| colors.success | #005f48 | css-variable | https://www.revolut.com/ | 2026-12-29 |
-| rounded.pill | 9999px | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| rounded.card | 20px | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| rounded.media | 25px | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| rounded.row | 12px | computed-style | https://www.revolut.com/business/ | 2026-12-29 |
-| spacing.sm | 8 | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| spacing.button-y | 10 | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| spacing.segment-x | 20 | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| spacing.button-x | 24 | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| spacing.md | 16 | computed-style | https://www.revolut.com/our-pricing-plans/ | 2026-12-29 |
-| components.primary-action | type button; rounded 9999px; padding 10px 24px; height 42px; typography 16px / 500; backgroundColor #1f1f1f; textColor #ffffff; hover opacity 0.85 under a #f7f7f7 layer at 8%; pressed opacity 0.75 under a #f7f7f7 layer at 16%; focus outline 2px solid rgba(35, 79, 166, 0.5); outline-offset 2px; inside, 2px rgba(66, 117, 219, 0.5) and a white line | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| components.header-sign-up | type button; rounded 9999px; padding 10px 24px; height 42px; typography 16px / 500; backgroundColor #ffffff; textColor #000000; hover opacity 0.85 under a #080808 layer at 8%; pressed opacity 0.75 under a #080808 layer at 16%; focus outline 2px solid rgba(35, 79, 166, 0.5); outline-offset 2px; inside, 2px rgba(111, 160, 255, 0.5) and a black line | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| components.header-log-in | type button; rounded 9999px; padding 10px 24px; height 42px; typography 16px / 500; textColor #ffffff; hover rgba(255, 255, 255, 0.06); opacity 0.85; pressed rgba(255, 255, 255, 0.06); opacity 0.75; focus outline 2px solid rgba(35, 79, 166, 0.5); outline-offset 2px; inside, 2px rgba(111, 160, 255, 0.5) and a black line | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| components.header-link | type button; textColor #ffffff; rounded 50px; padding 8px 20px; height 38px; typography 16px / 500; hover rgba(0, 0, 0, 0.15); opacity 0.85; pressed rgba(0, 0, 0, 0.15); opacity 0.75; focus bg rgba(0, 0, 0, 0.15); outline 2px solid rgba(35, 79, 166, 0.5); outline-offset 2px; inside, 2px rgba(66, 117, 219, 0.5) and a white line | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| components.choice-chip | type button; rounded 9999px; padding 10px 24px; height 42px; typography 16px / 500; border 2px solid #ffffff; textColor #ffffff; hover rgba(255, 255, 255, 0.2); opacity 0.85; pressed opacity 0.8; focus outline 2px solid rgba(35, 79, 166, 0.5); outline-offset 2px; inside, 2px rgba(111, 160, 255, 0.5) and a black line; selected bg #ffffff; fg #000000; no edge; padding 10px 26px | live-state-probe | https://www.revolut.com/ | 2026-12-29 |
-| components.business-primary | type button; rounded 9999px; padding 10px 24px; height 42px; typography 16px / 500; backgroundColor #ffffff; textColor #000000; hover opacity 0.85 under a #080808 layer at 8%; pressed opacity 0.75 under a #080808 layer at 16%; focus outline 2px solid rgba(111, 160, 255, 0.5); outline-offset 2px; inside, 2px rgba(111, 160, 255, 0.5) and a black line | live-state-probe | https://www.revolut.com/business/ | 2026-12-29 |
-| components.business-secondary | type button; rounded 9999px; padding 10px 24px; height 46px; typography 16px / 500; border 2px solid #ffffff; textColor #ffffff; hover opacity 0.85 under a #ffffff layer at 5%; pressed opacity 0.75 under a #ffffff layer at 10%; focus outline 2px solid rgba(111, 160, 255, 0.5); outline-offset 2px; inside, 2px rgba(111, 160, 255, 0.5) and a black line | live-state-probe | https://www.revolut.com/business/ | 2026-12-29 |
-| components.question-row | type button; textColor #ffffff; rounded 12px; padding 24px 0px; height 80px; typography 24px / 500; hover no change seen; pressed no change seen; focus outline 2px solid rgba(111, 160, 255, 0.5); outline-offset 2px | live-state-probe | https://www.revolut.com/business/ | 2026-12-29 |
-| components.figure-card | type card; backgroundColor #1c1c1e; rounded 20px; padding 24px | computed-style | https://www.revolut.com/business/ | 2026-12-29 |
-| components.plan-column | type card; backgroundColor #f7f7f7; textColor #1f1f1f; rounded 20px; padding 0px 16px | computed-style | https://www.revolut.com/our-pricing-plans/ | 2026-12-29 |
-| components.plan-card | type card; backgroundColor #000000; textColor #ffffff; rounded 20px; padding 24px 24px 0px | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| hero | 87.5733px / 87.5733px, 500, tracking -2.08px | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| section | 51.7867px / 51.7867px, 500, tracking -0.6px | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| title | 24px / 28px, 500, tracking -0.24px | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| lead | 18px / 24px, 500 | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| label | 16px / 22px, 500 | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| page-title | 58.0978px / 58.0978px, 500, tracking -1.2px | computed-style | https://www.revolut.com/our-pricing-plans/ | 2026-12-29 |
-| quote | 32px / 38px, 500, tracking -0.32px | computed-style | https://www.revolut.com/business/ | 2026-12-29 |
-| body | 16px / 24px, 400, tracking -0.16px | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| small | 14px / 22px, 400, tracking -0.07px | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| note | 12px / 18px, 400, tracking 0.18px | computed-style | https://www.revolut.com/ | 2026-12-29 |
-| Aeonik | a neo-grotesque with a geometric skeleton, by Mark Bloom and Joe Leadbeater, sold by CoType Foundry | official-doc | https://cotypefoundry.com/our-fonts/aeonik/ | 2026-12-29 |
-| a path that does not exist | answers 404, so the pages read are real pages | control | https://www.revolut.com/zz-nonsense-path | 2026-12-29 |
-| alternative for Aeonik Pro, latin | Funnel Sans. The same round bowls, flat ends and two-storey a. It sets 1% narrower and a little lighter. | measured | measurements/revolut.aeonik-pro.json | 2026-12-29 |
-| alternative for Aeonik Pro, latin | Host Grotesk. Closer in its heavy, wide look at headline sizes. It sets 2% wider, with slightly smaller letters. | measured | measurements/revolut.aeonik-pro.json | 2026-12-29 |
-
 ## samsung
 
 | Claim | Value | Method | Address | Read |
@@ -997,3 +940,11 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | yeogi.com, 2026-12-29 | refused: a Cloudflare check (403) instead of the page; the values read there keep their day | http-status | https://www.yeogi.com/ | 2026-12-29 |
 | alternative for Pretendard, hangul | Asta Sans. For tools that take Google Fonts only. Even small text such as a 9px badge keeps almost the same length. | measured | measurements/pretendard.variable.json | 2026-12-29 |
 | alternative for Pretendard, hangul | Noto Sans KR. Larger and wider. One step smaller, it fits the dense screens of Yeogiotte. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+
+## Sites that refused
+
+| Reference | Address | Answer | Day |
+|---|---|---|---|
+| revolut | https://www.revolut.com/ | 403 to a browser that says it is headless; the file is left as it was | 2026-12-29 |
+| openai | https://openai.com/ | 403 to a browser that says it is headless; the file is left as it was | 2026-12-29 |
+| discord | https://discord.com/ | 403 to a browser that says it is headless; the file is left as it was | 2026-12-29 |

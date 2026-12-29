@@ -10600,25 +10600,31 @@ export const REFERENCE_QUALITY = [
   },
   {
     "id": "revolut",
-    "status": "verified_v2",
-    "verifiedAt": "2026-12-29",
-    "tokensExtractedAt": "2026-12-29",
-    "nextReverifyAt": "2027-06-27",
+    "status": "legacy_snapshot",
+    "verifiedAt": "2026-05-15",
+    "tokensExtractedAt": "2026-06-09",
+    "nextReverifyAt": null,
     "renewedSourceCount": 0,
-    "tokenSource": "live-extract",
-    "claimCount": 188,
-    "evidenceClaimCount": 188,
-    "evidenceCoverage": 1,
-    "surfaceCount": 3,
-    "sourceCount": 6,
+    "tokenSource": "prose-derived",
+    "claimCount": 105,
+    "evidenceClaimCount": 0,
+    "evidenceCoverage": 0,
+    "surfaceCount": 0,
+    "sourceCount": 0,
     "conflictCount": 0,
-    "tier1SourceCount": 4,
-    "componentCount": 11,
-    "interactiveComponentCount": 8,
-    "statedComponentCount": 8,
-    "reasonCodes": [],
-    "advisoryCodes": [],
-    "paletteGrounding": null
+    "tier1SourceCount": 1,
+    "componentCount": 6,
+    "interactiveComponentCount": 5,
+    "statedComponentCount": 0,
+    "reasonCodes": [
+      "token_source_unverified",
+      "verification_v2_missing"
+    ],
+    "advisoryCodes": [
+      "palette_grounding_low",
+      "component_state_prose_only"
+    ],
+    "paletteGrounding": 0.2
   },
   {
     "id": "richart",
@@ -14720,9 +14726,9 @@ export const REFERENCE_QUALITY = [
 ] as const satisfies readonly ReferenceQualityEntry[];
 
 export const REFERENCE_QUALITY_COUNTS = {
-  "verified_v2": 456,
+  "verified_v2": 455,
   "partial": 86,
-  "legacy_snapshot": 79,
+  "legacy_snapshot": 80,
   "total": 621
 } as const;
 
