@@ -113,6 +113,15 @@ async function collector() {
   }
 }
 
+async function others() {
+  const component = await run(join(WEB, "scripts/probe-component-states.mjs"), [at("component", 1), "--text", "Buy now", "--wait", "200", "--locale", "en-US"]);
+  same("component probe, refused at its second load: exit, requests, values printed", [component.code, count("component"), /#123456/.test(component.said)], [REFUSED_EXIT, 2, false]);
+  const sites = join(TMP, "sites.tsv");
+  writeFileSync(sites, `refuses\t${at("typography", 0)}\nrefuses-2\t${at("typography-2", 9)}\n`);
+  const batch = await run(join(ROOT, "scripts/lang/measure-typography.mjs"), [sites, "--lang", "ko", "--out", join(TMP, "typography")]);
+  same("a tool that goes through a list: exit, requests to the site and to its second page", [batch.code, count("typography"), count("typography-2")], [REFUSED_EXIT, 1, 0]);
+}
+
 async function phone() {
   const out = join(TMP, "phone.json");
   const { code } = await run(join(WEB, "scripts/text-census.mjs"), [at("phone", 1), "--viewport", "phone", "--out", out]);
@@ -120,7 +129,7 @@ async function phone() {
 }
 
 try {
-  await Promise.all([probe(), service(), runner(), collector(), phone()]);
+  await Promise.all([probe(), service(), runner(), collector(), others(), phone()]);
   const agents = new Set([...asked.values()].flat());
   same("user agents without the word HeadlessChrome", [...agents].filter((agent) => !agent.includes("HeadlessChrome")), []);
   same("navigator.webdriver, as the pages saw it", [...webdriver], ["true"]);

@@ -68,11 +68,14 @@ note = f"""
 - `prior-verification.md`: the earlier proof notes, if there were any. They are the claims to re-check, not evidence.
 - `prior-v3-DESIGN.md`: the published conversion, for reference only. Do not copy its format.
 
-Every prior value and sentence must end up in exactly one of three places:
+If `probe_page` answers REFUSED, stop here: what happens to values of a site that refuses is the owner's decision, so the
+reference stays as it is. Write no `front.yaml` and no `body.md`, only the refusal and the date in `report.md`.
+
+Otherwise every prior value and sentence must end up in exactly one of three places:
 1. **Confirmed**: your new measurement or a first-party source you opened says the same. Keep it.
 2. **Corrected**: the live site or a source contradicts it. Write the new value with its evidence, and list
    `old → new` with the evidence in `verification.md` under "Changes since prior".
-3. **Unconfirmed**: you could neither confirm nor refute it (no source, element not found, the site refuses). Do not delete
+3. **Unconfirmed**: you could neither confirm nor refute it (no source, element not found). Do not delete
    it and do not present it as measured. Keep it in `body.md`, in its original words, moved under a subsection
    `### Earlier record, not re-confirmed on <today's date>` at the end of the `##` section it came from: prose as
    the sentences were, a value as `name: value`. Nothing under that heading may feed `front.yaml`: an unconfirmed

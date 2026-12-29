@@ -119,6 +119,7 @@ describe("a refusal", () => {
     expect(refusal({ status: 503, title: "Just a moment..." })).toContain("Just a moment");
     expect(refusal({ status: 200, title: "shop", text: "Are you a robot? Tick the box." })).toContain("shop");
     expect(refusal({ status: 404, title: "Not found" })).toBeNull();
+    expect(refusal({ status: 401, title: "Sign in" })).toBeNull();
     expect(refusal({ status: 500 })).toBeNull();
     expect(refusal({ status: 200, title: "How we built our sign-up", text: `We dropped the captcha. ${"More words. ".repeat(80)}` })).toBeNull();
   });

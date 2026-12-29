@@ -162292,7 +162292,7 @@ async function launchBrowser({ headless = true, executablePath = process.env.OMD
   };
   return browser2;
 }
-var REFUSING_STATUS = /* @__PURE__ */ new Set([401, 403, 407, 429, 451]);
+var REFUSING_STATUS = /* @__PURE__ */ new Set([403, 429]);
 var REFUSING_WORDS = /access denied|forbidden|just a moment|attention required|captcha|are you (a )?robot|unusual traffic|request blocked|request unsuccessful|비정상적인 접근|접근이 거부|접근 제한/i;
 function refusal({ status = null, headers = {}, title = "", text: text2 = "" }) {
   if (REFUSING_STATUS.has(status)) return `HTTP ${status}`;

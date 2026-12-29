@@ -1,8 +1,9 @@
 /**
  * How a measuring tool here opens a browser, and how it reads a site that is not ours.
  *
- * The browser says what it is: no switch that hides automation, no patched navigator.webdriver, no user agent without the
- * word HeadlessChrome. A site that refuses such a browser is not read by these tools: not again, not under another name,
+ * The browser says what it is: no switch that hides automation, no patched navigator.webdriver, and where a tool sets a user
+ * agent, one with the word HeadlessChrome. (A visible window has Chrome's ordinary name; there only navigator.webdriver
+ * tells.) A site that refuses such a browser is not read by these tools: not again, not under another name,
  * not at a second address (2026-12-29; until then they posed as an ordinary Chrome). Whether a refused site may be opened
  * in the owner's own browser (docs/ASIDE_PIPELINE_2026-09-22.md) or in a visible window at night (docs/ROADMAP.md T0) is the
  * owner's decision, not a tool's.
@@ -38,7 +39,8 @@ export async function launchBrowser({ headless = true, executablePath = process.
 export const phoneAgent = (browser) =>
   `Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/${browser.version().split(".")[0]}.0.0.0 Mobile Safari/537.36`;
 
-const REFUSING_STATUS = new Set([401, 403, 407, 429, 451]);
+/** Not 401: that asks for a sign-in, also from a person. */
+const REFUSING_STATUS = new Set([403, 429]);
 const REFUSING_WORDS = /access denied|forbidden|just a moment|attention required|captcha|are you (a )?robot|unusual traffic|request blocked|request unsuccessful|비정상적인 접근|접근이 거부|접근 제한/i;
 
 /**
@@ -80,7 +82,7 @@ const refused = new Map();
 export const refusalOf = (...urls) => urls.filter(Boolean).map((url) => refused.get(siteOf(url))).find(Boolean) ?? null;
 
 /** One line, the exit code, and no more requests to the site that was asked or to the one that refused. */
-function refuse(error) {
+export function refuse(error) {
   if (error.record.sites.every((site) => refused.has(site))) return;
   for (const site of error.record.sites) if (!refused.has(site)) refused.set(site, error);
   console.error(error.message);
