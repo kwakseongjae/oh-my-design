@@ -86,7 +86,6 @@ Values checked 2026-12-29 by oh-my-design on public screens. Not made or approve
 - Body text: 16px (articleBody)
 
 - Do: Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
-- Don't: Set a title above 26px on a phone: SEED keeps t11 to t14 (28 to 48px) for the sm breakpoint and up.
 
 Our advice, not the company's: break Korean lines only between words (word-break: keep-all; overflow-wrap: break-word).
 Values not listed here are unknown; do not invent them.
@@ -643,8 +642,6 @@ Values checked 2026-12-29 by oh-my-design on public screens. Not made or approve
 - Main button for connecting neighbours, such as chat, and core actions, such as posting (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
 - Body text: 16px (articleBody)
 
-- Do: Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
-
 Units: px were read on a screen; they are not points. On a slide keep the proportions between sizes.
 Our advice, not the company's: break Korean lines only between words (word-break: keep-all; overflow-wrap: break-word).
 Values not listed here are unknown; do not invent them.
@@ -663,8 +660,6 @@ Values checked 2026-12-29 by oh-my-design on public screens. Not made or approve
 - Main button for connecting neighbours, such as chat, and core actions, such as posting (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
 - Body text: 16px (articleBody)
 
-- Do: Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
-
 Units: px were read on a screen, not on paper. Colours are screen values; no CMYK or Pantone value is known.
 Our advice, not the company's: break Korean lines only between words (word-break: keep-all; overflow-wrap: break-word).
 Values not listed here are unknown; do not invent them.
@@ -683,8 +678,6 @@ Values checked 2026-12-29 by oh-my-design on public screens. Not made or approve
 - Main button for most screens (action-button-neutral): fill #2a3038, label #ffffff, height 52px, radius 12px, 18px weight 700
 - Main button for connecting neighbours, such as chat, and core actions, such as posting (action-button): fill #ff6600, label #ffffff, height 52px, radius 12px, 18px weight 700
 
-- Do: Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
-
 Units: px were read on a screen, not on paper. Colours are screen values; no CMYK or Pantone value is known.
 Our advice, not the company's: break Korean lines only between words (word-break: keep-all; overflow-wrap: break-word).
 Values not listed here are unknown; do not invent them.
@@ -695,8 +688,6 @@ Values not listed here are unknown; do not invent them.
 Page: https://oh-my-design.kr/design-systems/karrot
 Full file: https://oh-my-design.kr/karrot/design.md
 Values checked 2026-12-29 by oh-my-design on public screens. Not made or approved by the company.
-
-- Do: Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
 
 - Text: #1a1c20 (foreground)
 - Canvas: #ffffff (canvas)
