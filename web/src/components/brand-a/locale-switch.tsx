@@ -109,10 +109,12 @@ export function LocaleSwitch({
   t,
   origin = "",
   hrefs,
+  locales = SITE_LOCALES,
 }: {
   current: SiteLocale | null;
   t: LocaleSwitchText;
   origin?: string;
+  locales?: readonly SiteLocale[];
   /** Per-locale targets for a page with translated twins (the item page); landings otherwise. */
   hrefs?: Partial<Record<SiteLocale, string>>;
 }) {
@@ -213,7 +215,7 @@ export function LocaleSwitch({
         </svg>
       </button>
       <ul ref={list} id="sq-lp-menu" className="sq-lp" role="menu" aria-label={t.lang} hidden={!open} onKeyDown={onKey}>
-        {SITE_LOCALES.map((l) => {
+        {locales.map((l) => {
           const m = SITE_LOCALE_META[l];
           const on = l === current;
           return (

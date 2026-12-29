@@ -13,10 +13,7 @@ import "../../styles/wanted-sans-cjk.css";
  *
  * Not app/(ko), whose layout belongs to the Korean landing. Since the blog home's
  * redesign (2026-11-24) this one loads the same Wanted Sans Hangul slices, so
- * Korean on the blog is set in the site's face, not the platform's. The English blog (/blog/en/…) and the blog's
- * route handlers (feeds, sitemap, robots) stay under app/(en); handlers render
- * no layout. Moving between this layout and (en) is a full page load — only the
- * ko ↔ en switch and links out to the main site cross it.
+ * Korean on the blog is set in the site's face, not the platform's. The English blog uses (blog-en).
  */
 export const viewport = siteViewport;
 export const metadata = siteMetadata;
@@ -27,7 +24,7 @@ export default function KoreanBlogRootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <RootDocument lang="ko" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <RootDocument blog lang="ko" className={`${geistSans.variable} ${geistMono.variable}`}>
       {children}
     </RootDocument>
   );

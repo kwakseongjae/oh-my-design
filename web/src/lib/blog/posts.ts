@@ -20,21 +20,14 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from "fs";
 import { join } from "path";
-import { parseFrontmatter } from "./frontmatter";
+import { parseFrontmatter, type PostFrontmatter } from "./frontmatter";
 import { CANONICAL_LOCALE, POST_LOCALES, isPostLocale, type PostLocale } from "./locales";
 
 export { CANONICAL_LOCALE, POST_LOCALES, type PostLocale };
 
-export interface BlogPost {
+export interface BlogPost extends PostFrontmatter {
   slug: string;
   locale: PostLocale;
-  title: string;
-  description: string;
-  /** ISO date, publication day. */
-  date: string;
-  /** ISO date of the last correction, if any. Never earlier than `date`. */
-  updated?: string;
-  tags: string[];
   /** Markdown body, frontmatter removed. */
   body: string;
   /**

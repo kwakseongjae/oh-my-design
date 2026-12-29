@@ -1,11 +1,16 @@
 ---
 title: "We measured the brand colors of 185 Korean services. About a third are blue"
-description: "We collected the brand colors of the 185 Korean services listed as verified references on oh-my-design as hex codes, and blue was the largest hue family under all seven ways of choosing the primary color (29.5–36.6%)."
+description: "We collected hex codes from the 185 Korean services listed as verified references on oh-my-design. We compared colors across sectors and checked how well white text stands out on buttons."
 date: 2026-11-21
 tags: [data, brand-color, accessibility, korea]
+answerValue: 35.5%
+answerText: Of the 169 services whose primary could be pinned to a single color, 60 (35.5%) are blue.
+answerNote: Blue stayed the largest family under all seven ways of choosing the primary color we tried, at between 29.5% and 36.6%.
+measured: 2026-11-21
+dataFolder: docs/research/2026-11-14-kr-brand-colours/
+calculationScript: compute.py
+figureScript: figures.py
 ---
-
-Among the 185 Korean services archived on oh-my-design, blue is the most common brand color. We took the one color each service's reference file names as its primary and sorted those colors by hue family. Of the 169 services whose primary could be pinned to a single color, 60 (35.5%) are blue: about a third.
 
 <picture>
 <source media="(max-width: 639px)" srcset="/blog-assets/korean-brand-colors-measured/figure-wall-en-narrow.svg" width="360" height="870">
@@ -14,11 +19,11 @@ Among the 185 Korean services archived on oh-my-design, blue is the most common 
 
 Figure: one tile per service, showing its primary color. Grouped by hue family, blue is the largest group at 60 tiles (W1).
 
+We took the one color each service's reference file names as its primary and sorted those colors by hue family.
+
 The 185 services we started from are the Korean services listed as verified references on oh-my-design, an archive that records the colors, fonts and button values of real services from their public web pages and materials, one DESIGN.md file per service. They are the services in this archive, not a sample drawn from all Korean services.
 
-Blue stayed the largest family under all seven ways of choosing the primary color we tried, at between 29.5% and 36.6%.
-
-All figures were calculated on November 21, 2026. The tables, the calculation script and the raw row for each reference are in [`docs/research/2026-11-14-kr-brand-colours/tables.md`](https://github.com/kwakseongjae/oh-my-design/blob/main/docs/research/2026-11-14-kr-brand-colours/tables.md) and the same folder of the oh-my-design public repository. Labels in parentheses such as W1 and W5 are section names in `tables.md`; the counting rules are at the end, under "How we counted".
+The tables, the calculation script and the raw row for each reference are in [`docs/research/2026-11-14-kr-brand-colours/tables.md`](https://github.com/kwakseongjae/oh-my-design/blob/main/docs/research/2026-11-14-kr-brand-colours/tables.md) and the same folder of the oh-my-design public repository. Labels in parentheses such as W1 and W5 are section names in `tables.md`; the counting rules are at the end, under "How we counted".
 
 ## What comes after blue?
 
