@@ -93,16 +93,16 @@ describe("English brand page body", () => {
     }
   });
 
-  it("has no section for what a reference does not record, and still ends as every page does", async () => {
+  it("has no section for what a reference does not record, and still ends in three", async () => {
     const html = await render("discord");
-    expect([...html.matchAll(/<h2 id="([a-z]+)-heading"/g)].map((m) => m[1])).toEqual(["ask", "connect", "related", "full"]);
+    expect([...html.matchAll(/<h2 id="([a-z]+)-heading"/g)].map((m) => m[1])).toEqual(["ask", "connect", "related"]);
     expect(html).not.toContain("bp-strip");
     expect(html).not.toContain("bp-facts");
   });
 
   it("keeps the order of the approved page when everything is there", async () => {
     const html = await render("apple");
-    expect([...html.matchAll(/<h2 id="([a-z]+)-heading"/g)].map((m) => m[1])).toEqual(["about", "type", "shape", "parts", "logo", "ask", "connect", "related", "full"]);
+    expect([...html.matchAll(/<h2 id="([a-z]+)-heading"/g)].map((m) => m[1])).toEqual(["about", "type", "shape", "parts", "logo", "ask", "connect", "related"]);
     expect(html).toContain("This is our reading of the file, not the company&#x27;s own words.");
   });
 
@@ -125,14 +125,6 @@ describe("English brand page body", () => {
 
   it("names the device's own face where a stand-in is for that", async () => {
     expect(await render("notion")).toContain("<small>for System font, Hangul, free</small>");
-  });
-
-  it("holds the whole file behind a closed line at its foot, with its links", async () => {
-    const html = await render("toss"), foot = html.slice(html.indexOf('id="full-heading"'));
-    expect(html).toMatch(/<details class="bp-full"><summary>/);
-    expect(foot).toMatch(/^id="full-heading">Full DESIGN\.md</);
-    expect(foot.match(/<a href="https:/g)!.length).toBeGreaterThan(3);
-    expect(html.match(/<h1/g)).toHaveLength(1);
   });
 
   it("offers four brands like it, each a card with a real link", async () => {

@@ -4,7 +4,7 @@
  * One centred column. The first screen says who it is and hands the file over (`#use`: copy it, or connect an agent; old
  * /builder?ref= links land there). Then what the file records, drawn: colours, what we read in it, type, shape, parts,
  * logo, screens; then what to ask for, the agents, and companies like it. Every section comes from the reference
- * (lib/brand-page/page.server.ts) and is absent when there is nothing to show. The file itself stands behind one closed line.
+ * (lib/brand-page/page.server.ts) and is absent when there is nothing to show. The file itself is copied, not printed.
  */
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -22,7 +22,7 @@ import type { About, BrandPageModel, Fact, LogoCard, Part, ScreensSection, Shape
 import { faceFor } from "@/lib/brand-page/recorded";
 import { contrastRatio } from "@/lib/contrast";
 import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, roleLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
-import { CopyDoc, DocProvider, FullDoc } from "./doc";
+import { CopyDoc, DocProvider } from "./doc";
 import { Faces, InFace, WhenHere } from "./faces";
 import { groundFor, Sample } from "./sample";
 import { centred } from "@/components/kit/centred";
@@ -61,7 +61,6 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
               <div className="kit-panel" style={cols(4, 2)}>{page.near.map((brand) => <BrandCard key={brand.id} brand={brand} />)}</div>
             </section>
           ) : null}
-          <FullDoc title={t.full} />
         </div>
         <FollowBar label={t.use}>
           <b>{t.h1(page.name)}</b>
