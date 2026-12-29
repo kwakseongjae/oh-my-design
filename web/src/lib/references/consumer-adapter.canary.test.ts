@@ -482,6 +482,6 @@ ${shape}
     expect(loaded?.markdown).toBe(legacy);
     const projection = projectActiveReference(loaded!);
     expect(projection.referenceAst).not.toBeNull();
-    expect(projection.detail.fontFamily).toBe("BAEMINWORK");
+    expect(projection.detail.fontFamily).toBe("Apple SD Gothic Neo"); // the website's text; WORK is the display face
   });
 });

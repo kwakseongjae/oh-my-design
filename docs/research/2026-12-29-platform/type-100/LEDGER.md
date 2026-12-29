@@ -112,8 +112,8 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 
 | Claim | Value | Method | Address | Read |
 |---|---|---|---|---|
-| face, ui | BAEMINWORK | official-doc | https://www.woowahan.com/report/detail/975?page=1 | 2026-07-12 |
-| face, web | Apple SD Gothic Neo | computed-style | https://www.baemin.com/ | 2026-12-29 |
+| face, display | BAEMINWORK | computed-style | https://www.baemin.com/ | 2026-12-29 |
+| face, text | Apple SD Gothic Neo | computed-style | https://www.baemin.com/ | 2026-12-29 |
 | face, owners | Spoqa Han Sans Neo | computed-style | https://ceo.baemin.com/ | 2026-12-29 |
 | work-display | 72px / 100.8px, 400, tracking -2.88px | computed-style | https://www.baemin.com/ | 2026-12-29 |
 | work-title | 40px / 56px, 400, tracking -1.6px | computed-style | https://www.baemin.com/ | 2026-12-29 |

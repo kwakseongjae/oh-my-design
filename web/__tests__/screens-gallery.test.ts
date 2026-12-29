@@ -87,7 +87,7 @@ describe("gate shut", () => {
       expect(html.match(/hm-cell/g), locale).toHaveLength(5);
       vi.stubEnv("OMD_SCREENS_DIR", "");
     }
-  });
+  }, 120_000); // the first home of a run reads every reference once
 
   it("is in no sitemap and linked from no shared header or footer, even with the gate open", () => {
     open();

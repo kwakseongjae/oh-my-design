@@ -260,11 +260,17 @@ interface SearchableRef {
   id: string;
   name: string;
   displayName?: string;
+  localName?: string;
 }
 
-/** Lowercased haystack for a reference: id + name + displayName + aliases. */
+/** Other names a reference is found by: the local name its record keeps, then the aliases above. */
+export function otherNames(ref: { id: string; localName?: string }): string[] {
+  return [...(ref.localName ? [ref.localName] : []), ...(SEARCH_ALIASES[ref.id] ?? [])];
+}
+
+/** Lowercased haystack for a reference: id + name + displayName + local name + aliases. */
 export function searchHaystack(ref: SearchableRef): string {
-  const parts = [ref.id, ref.name, ref.displayName ?? "", ...(SEARCH_ALIASES[ref.id] ?? [])];
+  const parts = [ref.id, ref.name, ref.displayName ?? "", ...otherNames(ref)];
   return parts.join(" ").toLowerCase();
 }
 

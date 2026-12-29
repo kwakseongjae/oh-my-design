@@ -12,8 +12,8 @@
   { "id": "sandoll-work-page", "kind": "official-doc", "url": "https://www.sandoll.co.kr/WORKLOVEPLAY", "captured": "2026-12-29" }
  ],
  "roles": {
-  "ui": "BAEMINWORK",
-  "web": ["Apple SD Gothic Neo", "baemin-home-2026-12", "baemin-live-2026-12", "computed-style"],
+  "display": ["BAEMINWORK", "baemin-home-2026-12", "baemin-live-2026-12", "computed-style"],
+  "text": ["Apple SD Gothic Neo", "baemin-home-2026-12", "baemin-live-2026-12", "computed-style"],
   "owners": ["Spoqa Han Sans Neo", "baemin-owners", "baemin-owners-live", "computed-style"]
  },
  "faces": {
@@ -30,7 +30,7 @@
   "Apple SD Gothic Neo": {
    "scripts": ["hangul"],
    "evidence": ["live-surface-use"],
-   "surface": "body text of baemin.com on Apple devices",
+   "surface": "text of the website baemin.com on Apple devices; the app's text face is not known",
    "source": "https://www.baemin.com/",
    "distribution": "none-asserted",
    "note": "Apple's system face, with San Francisco for Latin; the stack goes on to Segoe UI and Roboto.",

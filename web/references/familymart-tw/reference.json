@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "familymart-tw",
-    "name": "全家便利商店",
+    "name": "Taiwan FamilyMart",
+    "name_local": "全家便利商店",
+    "name_source": "https://apps.apple.com/tw/app/familymart/id431477571",
+    "name_checked": "2026-12-29",
     "country": "TW",
     "category": "ecommerce",
     "homepage": "https://www.family.com.tw/Marketing/",

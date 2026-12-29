@@ -16,7 +16,7 @@ import { getAllDesignSystems } from "@/lib/design-systems";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { tileFor, type TilePicture } from "@/lib/logo-picture.server";
 import { byPopularity, type Popularity } from "@/lib/popularity";
-import { SEARCH_ALIASES } from "@/lib/search-aliases";
+import { otherNames } from "@/lib/search-aliases";
 
 export interface ListRow extends BrandCardData {
   field: Field;
@@ -44,7 +44,7 @@ export function brandList(locale: PageLocale, popularity: Popularity): BrandList
   const ids = rankedIds(locale, popularity);
   const rows = ids.map((id): ListRow => {
     const entry = REGISTRY_BY_ID[id], card = brandCard(id, locale);
-    return { ...card, field: fieldOf(entry), terms: [...new Set([id, entry.name, entry.displayName, ...(SEARCH_ALIASES[id] ?? []), summaryOf(id)])].filter((t) => t && t !== card.name) };
+    return { ...card, field: fieldOf(entry), terms: [...new Set([id, entry.name, entry.displayName, ...otherNames(entry), summaryOf(id)])].filter((t) => t && t !== card.name) };
   });
   const fields = (Object.keys(FIELDS) as Field[]).map((key): ListField => ({
     key, name: FIELDS[key][locale], ids: rows.filter((r) => r.field === key).map((r) => r.id),

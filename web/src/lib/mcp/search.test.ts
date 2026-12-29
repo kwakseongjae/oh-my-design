@@ -46,6 +46,13 @@ it("finds references by their written terms in any locale and reports hybrid mod
   expect(fetch).not.toHaveBeenCalled();
 });
 
+it.each([["ソニー", "sony"], ["宏碁", "acer"], ["さくらインターネット", "sakura-internet"], ["104人力銀行", "104"], ["Sony", "sony"], ["Acer", "acer"]])("finds %s by the name the company writes at home and by its English one", async (query, id) => {
+  setIndex({ model: null, entries: {} });
+  const { results: [first] } = await search({ query, status: "any" });
+  expect(first.id).toBe(id);
+  expect(first.match).toContain(/^[\x20-\x7e]+$/.test(query) ? "name" : "name_local");
+});
+
 it("ranks the reference whose terms cover more of a vague query first", async () => {
   const result = await search({ query: "차분한 금융 앱" });
   expect(result.results[0].id).toBe("toss");

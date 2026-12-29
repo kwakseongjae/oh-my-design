@@ -12,7 +12,7 @@ import { rankedIds } from "@/lib/brand-list.server";
 import { LOGO_INDEX, logoEntry, TERMS, type LogoFile } from "@/lib/logo-index.server";
 import { logoPicture, shiftOf, type LogoPicture } from "@/lib/logo-picture.server";
 import type { Popularity } from "@/lib/popularity";
-import { SEARCH_ALIASES } from "@/lib/search-aliases";
+import { otherNames } from "@/lib/search-aliases";
 
 /** What has to be said beside a company's files. */
 export interface LogoNote {
@@ -74,7 +74,7 @@ export function logoRows(locale: PageLocale, popularity: Popularity): LogoRow[] 
       country: entry.country, picture: logoPicture(id)!,
       files: files.map((f) => ({ key: f.kind, src: "/" + f.file, onDark: Boolean(f.for_dark_background), ...(shiftOf(f.file) ? { shift: shiftOf(f.file) } : {}) })),
       note: logoNote(id, locale)!,
-      terms: [...new Set([id, entry.name, reference?.displayName ?? "", ...(SEARCH_ALIASES[id] ?? [])])].filter((t) => t && t !== name),
+      terms: [...new Set([id, entry.name, reference?.displayName ?? "", ...otherNames(reference ?? entry)])].filter((t) => t && t !== name),
     };
   });
 }

@@ -262,8 +262,8 @@ components:
     use: Woowa font catalog pill button (.btn), ten instances
 fonts:
   roles:
-    ui: BAEMINWORK
-    web: Apple SD Gothic Neo
+    display: BAEMINWORK
+    text: Apple SD Gothic Neo
     owners: Spoqa Han Sans Neo
   faces:
     BAEMINWORK:
@@ -307,7 +307,7 @@ fonts:
         - hangul
       evidence:
         - live-surface-use
-      surface: body text of baemin.com on Apple devices
+      surface: text of the website baemin.com on Apple devices; the app's text face is not known
       platforms:
         - web
       source: https://www.baemin.com/
@@ -597,7 +597,7 @@ A real Tab walk reached six baemin.com controls: the App Store and QR buttons, t
 **Verified:** 2026-07-12 (verification v2, four live first-party web surfaces + official Baemin 2.0 product source)
 **Tier 1 sources:** https://www.baemin.com/ https://www.woowahan.com/ https://www.woowahan.com/fonts https://www.woowahan.com/fonts/license https://www.woowahan.com/report/detail/975?page=1
 **Tier 2 sources:** https://getdesign.md/baemin and https://styles.refero.design/?q=Baemin did not provide importable current records.
-**Surface split:** WORK is promoted only as the officially confirmed app family; baemin.com, Woowa corporate, and the asset catalog retain their separately measured metrics and roles.
+**Surface split:** WORK is the title face of the app and of baemin.com, so it fills the display role only. The text role is what the website baemin.com sets its text in; the app's own text face is not known and stays out; baemin.com, Woowa corporate, and the asset catalog retain their separately measured metrics and roles.
 **Conflicts unresolved:** none
 
 ### States

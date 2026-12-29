@@ -150,6 +150,7 @@ for (const id of ids) {
     logo: { type: fm.logo.type, slug: fm.logo.slug },
     verified: fm.verified,
   };
+  if (fm.name_local) entry.localName = fm.name_local;
   if (fm.added) entry.added = fm.added;
   if (tokens) entry.tokens = tokens;
   if (fullFrontmatter?.verification_v2) entry.verificationV2 = fullFrontmatter.verification_v2;
@@ -179,6 +180,8 @@ const TYPES = `export interface RefEntry {
   readonly id: string;
   readonly name: string;
   readonly displayName: string;
+  /** The name in the company's own kana or Han, where name is its English one. Found by search; shown on the Japanese and Taiwanese landing pages. */
+  readonly localName?: string;
   readonly country: 'KR' | 'US' | 'JP' | 'TW' | 'CN' | 'UK' | 'DE' | 'FR' | 'IT' | 'FI' | 'NL' | 'SE' | 'ES' | 'LT' | 'NO' | 'DK' | 'AT' | 'EE' | 'CZ' | 'RO' | 'BE' | 'CH' | 'HK';
   readonly category: string;
   readonly homepage: string;
@@ -222,7 +225,7 @@ const entryLines = entries.map(e => {
   const dsBlock = e.ds
     ? `, ds: { name: ${literal(e.ds.name)}, url: ${literal(e.ds.url)}, type: ${literal(e.ds.type)}, description: ${literal(e.ds.description)}${e.ds.ogImage ? `, ogImage: ${literal(e.ds.ogImage)}` : ''} }`
     : '';
-  return `  { id: ${literal(e.id)}, name: ${literal(e.name)}, displayName: ${literal(e.displayName)}, country: ${literal(e.country)}, category: ${literal(e.category)}, homepage: ${literal(e.homepage)}, primaryColor: ${literal(e.primaryColor)}, logo: { type: ${literal(e.logo.type)}, slug: ${literal(e.logo.slug)} }, verified: ${literal(e.verified)}${e.added ? `, added: ${literal(e.added)}` : ''}${e.tokens ? `, tokens: ${JSON.stringify(e.tokens)}` : ''}${dsBlock} }`;
+  return `  { id: ${literal(e.id)}, name: ${literal(e.name)}, displayName: ${literal(e.displayName)}${e.localName ? `, localName: ${literal(e.localName)}` : ''}, country: ${literal(e.country)}, category: ${literal(e.category)}, homepage: ${literal(e.homepage)}, primaryColor: ${literal(e.primaryColor)}, logo: { type: ${literal(e.logo.type)}, slug: ${literal(e.logo.slug)} }, verified: ${literal(e.verified)}${e.added ? `, added: ${literal(e.added)}` : ''}${e.tokens ? `, tokens: ${JSON.stringify(e.tokens)}` : ''}${dsBlock} }`;
 }).join(',\n');
 
 const out = `${header}\n\n${TYPES}\n\nexport const REGISTRY: readonly RefEntry[] = [\n${entryLines},\n] as const;\n\nexport const REGISTRY_BY_ID: Readonly<Record<string, RefEntry>> = Object.freeze(\n  Object.fromEntries(REGISTRY.map(e => [e.id, e]))\n);\n\n/** Convenience helper — single homepage URL by id (replaces homepage-urls.ts). */\nexport function getHomepageUrl(id: string): string | null {\n  return REGISTRY_BY_ID[id]?.homepage ?? null;\n}\n`;

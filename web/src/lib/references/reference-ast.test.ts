@@ -102,13 +102,14 @@ describe("Reference AST normalization", () => {
     expect(ast.document.sections.some((section) => section.number === "1" || section.title === "Overview")).toBe(true);
   });
 
-  it("keeps Baemin's verified metrics and components with official WORK family", () => {
+  it("keeps Baemin's verified metrics and components, with WORK for titles and the website's face for text", () => {
     const ast = loadReference("baemin");
 
     expect(ast.tokens.colors.primary?.value).toBe("#0cefd3");
     expect(ast.tokens.colors["corporate-foreground"]?.value).toBe("#232324");
-    expect(selectUiFont(ast)?.value).toBe("BAEMINWORK");
-    expect(ast.tokens.typography.families.ui?.value).toBe("BAEMINWORK");
+    expect(selectUiFont(ast)?.value).toBe("Apple SD Gothic Neo");
+    expect(ast.tokens.typography.families.display?.value).toBe("BAEMINWORK");
+    expect(ast.tokens.typography.families.ui).toBeUndefined(); // no source names the app's text face
     expect(ast.tokens.typography.families.mono).toBeUndefined();
     expect(ast.tokens.typography.families["corporate-web"]).toBeUndefined();
     expect(ast.tokens.typography.families.brand).toBeUndefined();

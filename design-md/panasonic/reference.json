@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "panasonic",
-    "name": "パナソニック",
+    "name": "Panasonic",
+    "name_local": "パナソニック",
+    "name_source": "https://news.panasonic.com/global/",
+    "name_checked": "2026-12-29",
     "country": "JP",
     "category": "consumer-tech",
     "homepage": "https://holdings.panasonic/global/",

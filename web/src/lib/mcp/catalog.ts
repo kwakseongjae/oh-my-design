@@ -257,7 +257,7 @@ export function searchReferences(args: ToolInput<"search_references">) {
       let found = false;
       for (const [field, text] of Object.entries(fields)) if (text.normalize("NFKC").toLowerCase().includes(term)) {
         match.push(field); found = true;
-        score += ["id", "name", "display_name_ko"].includes(field) ? 10 : field === "overview" ? 1 : field === "descriptors" ? 4 : 3;
+        score += ["id", "name", "display_name_ko", "name_local"].includes(field) ? 10 : field === "overview" ? 1 : field === "descriptors" ? 4 : 3;
       }
       if (found) matchedTerms++;
     }
