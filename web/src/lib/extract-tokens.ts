@@ -1550,7 +1550,7 @@ export function extractTokens(detail: {
     airbnb: "Airbnb", clickhouse: "ClickHouse", karrot: "Karrot",
     toss: "Toss", baemin: "Baemin", kakao: "Kakao", pinkoi: "Pinkoi",
     dcard: "Dcard", line: "LINE", mercari: "Mercari", freee: "freee",
-    yeogiotte: "여기어때", musinsa: "Musinsa", kurly: "Kurly", ohouse: "Ohouse",
+    yeogiotte: "YEOGIEOTTAE", musinsa: "Musinsa", kurly: "Kurly", ohouse: "Ohouse",
     naver: "Naver", yanolja: "Yanolja", coupang: "Coupang",
   };
   return {

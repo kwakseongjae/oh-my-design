@@ -3,6 +3,9 @@
   "catalog": {
     "id": "goodoc",
     "name": "Goodoc",
+    "display_name_kr": "굿닥",
+    "display_name_kr_source": "https://www.goodoc.co.kr/",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "healthcare",
     "homepage": "https://www.goodoc.co.kr/",

@@ -3,6 +3,9 @@
   "catalog": {
     "id": "trenbe",
     "name": "Trenbe",
+    "display_name_kr": "트렌비",
+    "display_name_kr_source": "https://apps.apple.com/kr/app/%ED%8A%B8%EB%A0%8C%EB%B9%84-%EC%A0%84%EC%84%B8%EA%B3%84-%EB%AA%85%ED%92%88-%EC%87%BC%ED%95%91-%ED%94%8C%EB%9E%AB%ED%8F%BC/id1474931093?platform=ipad",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "ecommerce",
     "homepage": "https://www.trenbe.com",

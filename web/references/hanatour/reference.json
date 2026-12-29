@@ -3,6 +3,9 @@
   "catalog": {
     "id": "hanatour",
     "name": "Hanatour",
+    "display_name_kr": "하나투어",
+    "display_name_kr_source": "https://apps.apple.com/kr/app/%ED%95%98%EB%82%98%ED%88%AC%EC%96%B4-%ED%8C%A8%ED%82%A4%EC%A7%80-%ED%95%AD%EA%B3%B5-%ED%98%B8%ED%85%94-%EC%97%AC%ED%96%89-%ED%95%A0%EC%9D%B8/id550971489?platform=ipad",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.hanatour.com/",

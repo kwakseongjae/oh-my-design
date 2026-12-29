@@ -3,6 +3,9 @@
   "catalog": {
     "id": "banksalad",
     "name": "Banksalad",
+    "display_name_kr": "뱅크샐러드",
+    "display_name_kr_source": "https://www.banksalad.com/",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "fintech",
     "homepage": "https://www.banksalad.com",

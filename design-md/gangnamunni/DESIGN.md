@@ -1,5 +1,5 @@
 ---
-name: 강남언니
+name: Unni
 colors:
   canvas: '#ffffff'
   foreground: '#131517'
@@ -124,7 +124,7 @@ fonts:
     sans: PretendardVariable
 ---
 
-# Design System Inspiration of Gangnamunni (강남언니)
+# Design System Inspiration of Unni (강남언니)
 
 ## Overview
 

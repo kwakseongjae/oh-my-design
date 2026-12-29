@@ -2,8 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "yeogiotte",
-    "name": "여기어때",
-    "display_name_kr": "여기어때 (GoodChoice)",
+    "name": "YEOGIEOTTAE",
+    "display_name_kr": "여기어때",
+    "name_source": "https://gccompany.co.kr/en/",
+    "name_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.yeogi.com",

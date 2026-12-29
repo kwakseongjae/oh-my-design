@@ -3,6 +3,9 @@
   "catalog": {
     "id": "kiwoom",
     "name": "Kiwoom Securities",
+    "display_name_kr": "키움증권",
+    "display_name_kr_source": "https://www.kiwoom.com/h/ir/introduce/VOutlineView?dummyVal=0",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "fintech",
     "homepage": "https://www.kiwoom.com/",

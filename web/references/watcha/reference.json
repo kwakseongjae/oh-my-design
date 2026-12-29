@@ -3,6 +3,9 @@
   "catalog": {
     "id": "watcha",
     "name": "Watcha",
+    "display_name_kr": "왓챠",
+    "display_name_kr_source": "https://watcha.com/ko/browse/all",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://watcha.com",

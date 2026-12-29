@@ -1,5 +1,5 @@
 ---
-name: 여기어때
+name: YEOGIEOTTAE
 colors:
   primary: '#1d8bff'
   canvas: '#ffffff'
@@ -295,7 +295,7 @@ fonts:
             why: Larger and wider. One step smaller, it fits the dense screens of Yeogiotte.
 ---
 
-# Design System Inspiration of 여기어때 (GoodChoice)
+# Design System Inspiration of YEOGIEOTTAE (여기어때)
 
 ## Overview
 

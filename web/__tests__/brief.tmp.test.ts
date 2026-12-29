@@ -1,0 +1,2 @@
+import { it } from "vitest"; import { getBriefForTest } from "./x"; E
+rm -f __tests__/brief.tmp.test.ts; grep -n "Upbit\|업비트\|Banksalad\|뱅크샐러드" ../docs/agent-doors/brief-samples.md public/llms-full.txt | cut -c1-160 | head
