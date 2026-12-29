@@ -2,7 +2,7 @@
 
 세션을 시작할 때 `scripts/context_restore.sh`가 이 파일을 통째로 낸다. 5,500바이트를 넘으면 커밋이 막힌다(`scripts/check-session-docs.mjs`). 끝난 것은 `docs/archive/state/`로 글자 그대로 옮긴다. 방향은 `docs/ROADMAP.md`, 오너 몫은 `docs/AUTONOMY_LOOP.md` §1–2.
 
-## 지금 (2026-12-29 17:00)
+## 지금 (2026-12-29 18:25)
 
 **첫 답에서 살아 있는 것** (원문: `docs/archive/state/CURRENT_STATE-2026-12-29-afternoon.md`): 브랜드 페이지의 일은 DESIGN.md를 잘 내주고 에이전트에게 잘 넘기는 것, 글은 펼치지 않고 복사만. 허락이 필요한 로고도 모두 로고로(흑백도 됨), 요청이 오면 내린다. 레퍼런스 확충과 MCP 고도화. 피클, Muse, dots에 실제로 연결해 시험. 한중일 자료가 많다는 느낌을 은근히. README와 소개 글도 고쳐도 된다.
 
@@ -19,10 +19,10 @@
 1. **구현:** 승인된 시안은 `mock-brand.mjs`(홈은 `mock-brands.mjs --only e-home`), 파일은 `~/.omd-workers/reports/2026-12-28-platform/mock5/`. 최종 확인을 받은 뒤 합친다.
 2. **옮기면서 채우기:** 소개 글, 특징 네 칸, 서체와 대안, 색 이름. 많이 찾는 100곳부터.
 3. **dots와 Muse:** 둘 다 화면과 포스터까지 됨(12/29 16:23). 기록 `docs/research/2026-12-29-platform/6-muse-dots-by-hand.md`. 하루 한도 1천 번은 #181로 합침.
-4. **오너 답(17:03): 셋 다 추천대로.** 다음 목표는 `docs/ROADMAP.md` §5(찾게 하기 → 만들게 하기 → 고르게 하기). 방화벽 규칙, 50달러 알림(사이트 멈춤은 끔), #182 끝. 피클은 오너가 시험, Grok Bot은 싣기만. **답 대기(판 `12/29-11`):** 전문을 접힌 줄로, X의 말, #183 머지, 유료 관측, 피클 시험.
-5. **새 사이트(#178, `feat/brand-pages`):** 9c749a48을 올렸으나 시험 파일 한 줄 때문에 빌드 실패. site-build가 고치고 문장(쟀다 → 모았다)과 부탁 글을 바로잡으면 푸시 → 프리뷰 → 보고 페이지에 전후 그림 → 최종 확인. 그림 `…/scratchpad/pages-2/shots-1e6497d1/`. 출시 전 수리는 brief-13, 접힌 줄은 마지막 커밋으로 따로.
-6. **type-100:** 스무 곳 끝(35e46a97), 21~30과 Notion, 그다음 값이 없는 여섯(revolut, netflix, openai, discord, nike, starbucks). 끝나면 Neon의 소개 글 14곳(`brand-notes/next/`)을 Astra가 대조.
-7. **블로그:** 첫 글과 그림은 `blog/kr-type`, 승인된 글 화면 B는 `blog/article-page`에서 Astra가 구현(지금 본문이 14px라 이것부터). Astra 셋: pages-review(코드 검수), kr-names(한글 이름), article-page. 모두 `~/.omd-workers/reports/2026-12-29-workers/`.
+4. **오너 답(17:03): 셋 다 추천대로.** 다음 목표는 `docs/ROADMAP.md` §5(찾게 하기 → 만들게 하기 → 고르게 하기). 방화벽 규칙, 50달러 알림(사이트 멈춤은 끔), #182 끝. 피클은 오너가 시험, Grok Bot은 싣기만. **답 대기(판 `12/29-12`):** 전문을 접힌 줄로, 글 화면과 첫 글, X의 말, #183 머지, 유료 관측, 피클 시험.
+5. **새 사이트(#178, `feat/brand-pages`):** 프리뷰 `oh-my-design-git-feat-brand-pages-kwakseongjaes-projects.vercel.app`(eb2dd8f2, CI 통과). Astra 검수에서 출시 차단 3, 출시 전 13: 순서와 결정은 brief-15. site-build가 B1~B3부터 고치는 중, 조작 쪽은 `fix/pages-controls`(b0a7439f)로 끝나 합치기만 남음. 그다음 brief-13, 접힌 줄은 마지막 커밋. 끝나면 그림을 새로 찍어 최종 확인.
+6. **type-100:** 서른 곳 끝. 남은 순서는 brief-14(지시는 이 파일이 정본, 메시지가 유실된 적 있음). 1번 가운데 처음 열 곳은 0f8267f4a. 1·2번이 끝나면 Neon의 소개 글 14곳(`brand-notes/next/`)을 Astra가 대조.
+7. **블로그:** 글 화면 B와 첫 글은 `blog/article-page`(프리뷰 있음, 보고 페이지 2번에서 답 대기). #178 뒤에 합치고, 내기 직전에 `scripts/blog/kr-type.mjs`로 숫자를 다시 센다.
 지시서는 `docs/research/2026-12-29-platform/briefs/`, 끝난 소개 글은 `~/.omd-workers/reports/2026-12-28-platform/brand-notes/`. 세운 것: 부탁 글 다섯(brief-5, 가지 `feat/media-briefs`).
 그다음 폰 메뉴 B, 글 화면 B. 상태 기록은 가지 `research/media`(워크트리 `media`)에 있다.
 
