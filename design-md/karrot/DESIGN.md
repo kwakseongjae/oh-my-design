@@ -23,76 +23,76 @@ typography:
   t1:
     fontSize: 11px
     lineHeight: 15px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t2:
     fontSize: 12px
     lineHeight: 16px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t3:
     fontSize: 13px
     lineHeight: 18px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t4:
     fontSize: 14px
     lineHeight: 19px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t5:
     fontSize: 16px
     lineHeight: 22px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t6:
     fontSize: 18px
     lineHeight: 24px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t7:
     fontSize: 20px
     lineHeight: 27px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t8:
     fontSize: 22px
     lineHeight: 30px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t9:
     fontSize: 24px
     lineHeight: 32px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t10:
     fontSize: 26px
     lineHeight: 35px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t11:
     fontSize: 28px
     lineHeight: 38px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t12:
     fontSize: 32px
     lineHeight: 42px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t13:
     fontSize: 40px
     lineHeight: 52px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   t14:
     fontSize: 48px
     lineHeight: 60px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   screenTitle:
     fontSize: 26px
     fontWeight: 700
     lineHeight: 35px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: 'SEED: the main title of a screen'
   articleBody:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: 'SEED: body text of a post or article'
   articleNote:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 22px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: 'SEED: notes and secondary lists, not running text'
   web-section:
     fontSize: 20px
@@ -149,7 +149,7 @@ typography:
     fontSize: 32px
     fontWeight: 700
     lineHeight: 42px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: 'SEED: t12 in its bold weight, a large title; from the sm breakpoint up'
 rounded:
   sm: 6px
@@ -401,7 +401,6 @@ fonts:
   roles:
     sans: System
     ios: Apple SD Gothic Neo
-    android: Noto Sans KR
     web: Pretendard Variable
     brand: Karrot Sans
   faces:
@@ -448,18 +447,6 @@ fonts:
             label: substitute — not the brand face
             licence: OFL-1.1
             why: One of the two nearest faces on Google Fonts. It sets a touch narrower.
-    Noto Sans KR:
-      scripts:
-        - hangul
-      evidence:
-        - official-product-use
-      surface: 'the app on Android: SEED asks for the platform''s own face there'
-      platforms:
-        - android
-      source: https://seed-design.io/foundations/typography
-      licence: OFL-1.1
-      distribution: public
-      note: SEED's own example; the default face changes with the phone's maker, Android version and settings.
     Karrot Sans:
       scripts:
         - hangul
@@ -472,14 +459,14 @@ fonts:
         - web
       source: https://careers.daangn.com/blog/post/%EB%8B%B9%EA%B7%BC-%EB%A6%AC%EB%B8%8C%EB%9E%9C%EB%94%A9-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%B8%8C%EB%9E%9C%EB%93%9C/
       distribution: none-asserted
-      note: Made with Leedotype for the rebrand; no download or licence is offered.
+      note: Made with Leedotype for the rebrand. No public way to get it was found.
       substitutes:
         latin:
           family: Noto Sans KR
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
-          why: It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost.
+          why: Its Latin is almost as dark and a little narrower. The slanted stroke ends are lost, so it looks plainer.
         hangul:
           family: Noto Sans KR
           provider: google
@@ -500,7 +487,7 @@ fonts:
             licence: 'NAVER font licence: free, commercial use and redistribution allowed'
             why: Its strokes keep a trace of the hand, close to the warmth of Karrot Sans. It looks a little darker.
     System:
-      name: the system face of each phone (iOS Apple SD Gothic Neo, Android Noto Sans KR)
+      name: the system face of each phone
       evidence:
         - official-product-use
       surface: the Karrot app
@@ -509,7 +496,7 @@ fonts:
         - android
       source: https://seed-design.io/foundations/typography
       distribution: none-asserted
-      note: SEED puts the platform's own face first and Pretendard behind it, for Windows. Its Android example is Noto Sans KR; makers and settings change it.
+      note: 'SEED puts the platform''s own face first: Apple SD Gothic Neo on iOS. For Android it names no fixed face; Noto Sans KR is its example, and makers and settings change it. Pretendard stands behind, for Windows.'
 ---
 
 # Design System Inspiration of Karrot (당근)
@@ -523,7 +510,7 @@ Karrot is a hyperlocal platform built around the idea that technology should mak
 SEED is the canonical source for product-system colors, type roles, and component behavior. The public karrotmarket.com pages are evidence for the karrotmarket.com controls in §4 only; that host served an English-language surface in both captures (a US feed, Manhattan listings, on 2026-09-29), not the Korean daangn.com service. Both use warm neutrals, direct hierarchy, and restrained ornament so neighborhood content remains dominant.
 
 **Key Characteristics:**
-- One orange, `#ff6600`, for SEED's brand role and the marketing CTA; pressed it turns darker, `#e14d00`
+- One orange, `#ff6600`, for SEED's brand role and the marketing CTA. Pressed, SEED's button darkens to `#e14d00` in the light theme; the button of karrotmarket.com lays white at 12% over the orange and uses `#e14d00` for its focus ring
 - The device's own face in the app (Apple SD Gothic Neo on iOS), Pretendard on Windows and on daangn.com, Karrot Sans for the brand
 - Colours named by role (`bg`, `fg`, `stroke`) over a seven-hue, ten-step palette, light and dark, all published
 - Components documented as behavior/state contracts, with marketing geometry kept surface-specific
@@ -656,7 +643,7 @@ SEED rebuilt its colours in V3 for contrast. Until 2026-12-29 this file held the
 | Surface | Hangul | Latin and digits | Who says so |
 |---|---|---|---|
 | App on iOS and macOS | Apple SD Gothic Neo | San Francisco | SEED asks for the platform's own face and names Apple SD Gothic Neo |
-| App on Android | the phone's own face, for example the Noto Sans KR family | the phone's own face | SEED; it changes with the maker, the Android version and the settings |
+| App on Android | the phone's own face; SEED's example is Noto Sans KR | the phone's own face | SEED; it changes with the maker, the Android version and the settings, so no face is assigned |
 | App on Windows | Pretendard | Pretendard | SEED, because Malgun Gothic and Segoe UI stray from the design |
 | daangn.com, business.daangn.com | Pretendard Variable | San Francisco on a Mac | drawn by Chromium on macOS, 2026-12-29 |
 | about.daangn.com, team.daangn.com, wordmark | Karrot Sans | Karrot Sans | company article and the pages themselves |
@@ -698,14 +685,14 @@ Karrot drew its first typeface with Leedotype (이도타입) for the rebrand fro
 |---|---|
 | **Official product-use** | SEED: system faces on iOS, Android and macOS, Pretendard on Windows. Karrot Sans for the brand |
 | **Live surface-use** | Pretendard Variable for Hangul on daangn.com; Karrot Sans on the company pages; San Francisco for Latin on a Mac |
-| **Official distributed asset** | SEED's tokens and components are open source; Karrot Sans is not offered for download |
+| **Official distributed asset** | SEED's tokens and components are open source; no public way to get Karrot Sans was found |
 | **Declared-only** | Karrot Sans in the style sheets of daangn.com and business.daangn.com; Pretendard Variable on karrotmarket.com |
 | **Unresolved** | Which face a given Android phone draws |
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Karrot Sans, on company and brand pages. No licence or download is offered, so nobody outside Karrot can install it. The app has no brand face by design: it is set in the device's own.
-- **Substitute for Karrot Sans, not the brand face:** Noto Sans KR for both scripts. It has the same humanist build and sets almost as dark (ink 0.242 against 0.249); its syllables are 1.6% wider and 3% taller, and the lifted strokes and larger first consonants are lost. For more of the hand, NanumHuman: 1.2% narrower and slightly darker. For Latin alone, Radio Canada has the same open letters with slanted ends and runs 4% narrower.
+- **Brand face:** Karrot Sans, on company and brand pages. No public way to get it was found, and no licence for others. The app has no brand face by design: it is set in the device's own.
+- **Substitute for Karrot Sans, not the brand face:** Noto Sans KR for both scripts, almost as dark. In Hangul it is 1.6% wider and 3% taller, so lines get a little longer, and the lifted strokes and larger first consonants are lost. In Latin it goes the other way, 3.2% narrower, and loses the slanted stroke ends. For more of the hand, NanumHuman: 1.2% narrower and slightly darker. For Latin alone, Radio Canada has the same open letters with slanted ends and runs 4% narrower.
 - **Substitute for the app's Apple SD Gothic Neo, not the brand face:** Pretendard Variable, which is also what SEED itself falls back on. Same width to within half a percent. From Google Fonts only, Asta Sans (1.5% narrower) and IBM Plex Sans KR (2% wider, lighter) are equally near.
 - **Safe default (not the brand face):** none listed; Pretendard, SEED's own second choice, can be installed as it is.
 
@@ -1040,7 +1027,7 @@ Accordion, Action Button, Alert Dialog, Attachment Input, Avatar, Badge, Bottom 
 - Use `#ff6600` for the brand and for the one action that connects two neighbours; use Neutral Solid `#2a3038` for most other calls to action.
 - Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
 - Follow each SEED component's documented states and accessibility behavior.
-- Darken the orange when pressed, to `#e14d00`; V3 no longer lightens it.
+- In product UI, darken SEED's orange button to `#e14d00` when pressed (light theme); V3 no longer lightens it.
 
 ### Don't
 - Don't use the v2 orange `#ff6f0f` or its light hover `#ff9e66` in new work.
@@ -1079,7 +1066,7 @@ Karrot speaks like a trustworthy neighbor who just moved in next door: warm, pla
 ## Agent Prompt Guide
 
 ### Quick Color Reference
-- Brand and marketing CTA: `#ff6600`; pressed: `#e14d00`; tint: `#fff2ec`
+- Brand and marketing CTA: `#ff6600`; tint: `#fff2ec`. Pressed: `#e14d00` for SEED's button; white at 12% over the orange on karrotmarket.com
 - Neutral call to action: `#2a3038`
 - Canvas: `#ffffff`; Background: `#f3f4f5`; Surface: `#f7f8f9`
 - Text: `#1a1c20`, then `#555d6d`, then `#868b94`; Divider: `#00000010`, which is `#efefef` on white
@@ -1105,12 +1092,3 @@ Karrot speaks like a trustworthy neighbor who just moved in next door: warm, pla
 
 - **Contrast, `marketing-primary`.** Text `#ffffff` on `#ff6600` measures 2.94:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `action-button`.** Text `#ffffff` on `#ff6600` measures 2.94:1, below the WCAG AA 4.5:1 minimum for normal-size text. SEED checks its pairs by APCA instead. Recorded as published, not adjusted.
-- **Contrast, `marketing-secondary`.** Text `#1a1c20` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `marketing-ghost`.** Text `#1a1c20` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `flag-menu-button`.** Text `#1a1c20` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `flag-menu-item`.** Text `#1a1c20` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `location-chip`.** Text `#1a1c20` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `listing-card`.** Text `#2a3038` on `#00000000` measures 1.58:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-link`.** Text `#555d6d` on `#00000000` measures 3.17:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `category-link`.** Text `#1a1c20` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-keyword-link`.** Text `#1a1c20` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

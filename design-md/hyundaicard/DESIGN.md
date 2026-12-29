@@ -29,31 +29,31 @@ typography:
     fontSize: 16px
     fontWeight: 500
     lineHeight: 22px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: title of a product card
   panel-title:
     fontSize: 20px
     fontWeight: 700
     lineHeight: 26px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: title of a panel
   text-strong:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 22px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: event titles and notices
   text:
     fontSize: 14px
     fontWeight: 500
     lineHeight: 20px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: running text and small actions
   caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: phone numbers and notes
 rounded:
   corporate-outline-action: 3px

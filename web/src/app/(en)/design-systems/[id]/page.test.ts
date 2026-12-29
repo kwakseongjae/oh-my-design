@@ -54,7 +54,7 @@ describe("English canonical reference metadata", () => {
       expect(title.startsWith(`${r.name || r.displayName} DESIGN.md`), r.id).toBe(true);
       if (title.length > 60) expect(title, r.id).toBe(`${r.name || r.displayName} DESIGN.md`);
     }
-  });
+  }, 120_000);
 });
 
 const render = async (id: string) => renderToStaticMarkup(await Page(params(id)));

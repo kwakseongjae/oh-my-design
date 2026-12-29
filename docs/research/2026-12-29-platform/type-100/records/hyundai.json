@@ -253,5 +253,23 @@
    "method": "computed-style",
    "read": "2026-07-13"
   }
- ]
+ ],
+ "setAt": {
+  "HyundaiSansHeadKR": {
+   "*": {
+    "400": 600,
+    "500": 600
+   }
+  },
+  "HyundaiSansTextKR": {
+   "*": {
+    "400": 600,
+    "500": 600
+   },
+   "Heebo": {
+    "400": 500,
+    "500": 500
+   }
+  }
+ }
 }

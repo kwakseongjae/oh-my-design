@@ -126,7 +126,7 @@ describe("every brand page", () => {
     // The app keeps the phone's own face, so the large one says where it is used.
     expect(faceLine(t, karrot.lead!, karrot)).toBe("Windows, 웹에 씁니다. 누구나 무료로 쓸 수 있는 서체입니다.");
     expect(line.lead!.placed).toBeUndefined();
-    expect(karrot.others.map((f) => [f.name, roleLine(t, f)])).toEqual([["Apple SD Gothic Neo", "iPhone, Mac"], ["Noto Sans KR", "Android"], ["Karrot Sans", "브랜드"]]);
+    expect(karrot.others.map((f) => [f.name, roleLine(t, f)])).toEqual([["Apple SD Gothic Neo", "iPhone, Mac"], ["Karrot Sans", "브랜드"]]);
     // The registry has one entry for all of San Francisco; Apple's file tells its Korean cut apart.
     expect(typeOf("apple").others.map((f) => f.name)).toContain("SF Pro KR");
     for (const { page } of pages) for (const f of page.type?.others ?? []) expect(roleLine(BRAND_PAGE_COPY[page.locale].type, f), page.id).not.toBe("");
@@ -134,6 +134,20 @@ describe("every brand page", () => {
     expect(typeOf("baemin").lead!.name).toBe("배민 WORK");
     // Pretendard comes from another host under its "Variable" name: the same face, so there is no edition to name.
     for (const { page } of pages) for (const f of page.type ? [page.type.lead, ...page.type.others] : []) if (f && /^Pretendard/.test(f.family)) expect(f.edition, page.id).toBeUndefined();
+  });
+
+  it("sets each size in the stand-in meant for its weight, at the weight that needs", () => {
+    const rowsOf = (id: string) => pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.type!;
+    const cm = rowsOf("29cm");
+    expect(cm.rows.filter((r) => r.weight! >= 700).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Hahmlet", sans-serif'));
+    expect(cm.rows.filter((r) => r.weight! <= 500).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Reddit Sans", "Asta Sans", sans-serif'));
+    expect(cm.set).toEqual({ by: "alternatives", names: ["Asta Sans", "Reddit Sans", "Hahmlet"] });
+    for (const r of rowsOf("hyundai").rows) expect(r.specimen!.weight, String(r.size)).toBe(600); // its file says 400 and 500 of the company's face look like 600
+    expect(rowsOf("baemin").alternatives.map((a) => [a.family, a.weight])).toEqual([["Gothic A1", 900], ["Rubik", 900], ["NanumSquareNeo", 900], ["Pretendard", undefined]]);
+  });
+
+  it("writes Korean lines on a Korean page where the sizes are in the device's own face", () => {
+    for (const id of ["karrot", "naver", "baemin"]) for (const r of pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.type!.rows) expect(r.specimen?.text, id).toMatch(/[가-힣]/);
   });
 
   it("says when a control's label is set in this site's own face", () => {

@@ -17,7 +17,7 @@ typography:
     fontSize: 60px
     fontWeight: 800
     lineHeight: 84px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   baemin-heading:
     fontSize: 24px
     fontWeight: 700
@@ -25,7 +25,7 @@ typography:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 22.4px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   corporate-heading:
     fontSize: 40px
     fontWeight: 700
@@ -61,33 +61,33 @@ typography:
     fontWeight: 400
     lineHeight: 100.8px
     letterSpacing: '-2.88px'
-    fontFamily: BAEMINWORK, Rubik, Gothic A1, sans-serif
-    use: baemin.com headline; WORK has one weight, drawn Black
+    fontFamily: BAEMINWORK, sans-serif
+    use: baemin.com headline; WORK has one weight, Black, called at 400; a stand-in needs 900
   work-title:
     fontSize: 40px
     fontWeight: 400
     lineHeight: 56px
     letterSpacing: '-1.6px'
-    fontFamily: BAEMINWORK, Rubik, Gothic A1, sans-serif
-    use: baemin.com footer line
+    fontFamily: BAEMINWORK, sans-serif
+    use: baemin.com footer line, in the same single weight; a stand-in needs 900
   baemin-body:
     fontSize: 20px
     fontWeight: 600
     lineHeight: 29px
     letterSpacing: '-0.1px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: baemin.com text
   baemin-link:
     fontSize: 30px
     fontWeight: 700
     lineHeight: 39px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: baemin.com sister sites
   baemin-small:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 19.6px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: baemin.com footer
   owners-title:
     fontSize: 16px
@@ -288,20 +288,26 @@ fonts:
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
-          why: At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower.
+          setAt:
+            '400': 900
+          why: Set it at 900. The height and darkness are close. The corners are soft and the letters narrower.
         hangul:
           family: Gothic A1
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
-          why: At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost.
+          setAt:
+            '400': 900
+          why: Set it at 900. It fills the square in the same way and runs a little wider. It is lighter, and the block-cut strokes are lost.
       alternatives:
         hangul:
           - family: NanumSquareNeo
             provider: other
             label: substitute — not the brand face
             licence: OFL-1.1
-            why: At its heaviest weight it is just as tall and nearly as square. It is a little narrower.
+            setAt:
+              '400': 900
+            why: Set it at 900. It is just as tall and nearly as square. It is a little narrower.
     Apple SD Gothic Neo:
       scripts:
         - hangul
@@ -468,8 +474,8 @@ Each row stays with the surface it was read on. Baemin publishes no type scale f
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Baemin WORK, for titles. No licence for others and no download were found, so whether anyone else may use it is not established.
-- **Substitute, not the brand face:** Gothic A1 at weight 900 for Hangul: the same width and the same full square, with 21% less ink. NanumSquare Neo Heavy is the other choice, 4% narrower and just as tall. For Latin, Rubik at 900, as dark and as tall with softened corners, 9% narrower. The block-cut diagonal strokes that make WORK recognizable are lost in all of them. Any lighter weight is a different picture.
+- **Brand face:** Baemin WORK, for titles. No public way to get it was found, and no licence for others.
+- **Substitute, not the brand face:** Gothic A1 at weight 900 for Hangul: 2.2% wider, the same full square, with 21% less ink. NanumSquare Neo Heavy is the other choice, 4% narrower and just as tall. For Latin, Rubik at 900, as dark and as tall with softened corners, 9% narrower. The block-cut diagonal strokes that make WORK recognizable are lost in all of them. The website calls WORK's one file at weight 400 although it is Black, so the 400 of its two headline sizes is not the weight for a stand-in: that is 900, the only weight compared.
 - **For text around it:** Pretendard Variable, which Woowa's own site uses and which matches Apple SD Gothic Neo to within 1%.
 - **Safe default (not the brand face):** none listed.
 
@@ -620,7 +626,7 @@ Live state probe, 2026-10-16 (`https://www.woowahan.com/fonts`), `catalog-fill-b
 ## Do's and Don'ts
 
 ### Do
-- Use WORK for Baemin titles and headlines, and say that no licence for others was found; set text in Pretendard or the device's own face.
+- Use WORK for Baemin titles and headlines, and say that no public way to get it was found; set text in Pretendard or the device's own face.
 - Keep public-web and corporate type metrics attached to their measured surfaces.
 - Treat Hanna, Jua, Dohyeon, Euljiro, and Kkubulim as official brand assets with their own historical character.
 - Name each component by its source surface.
@@ -658,6 +664,4 @@ Verified brand expressions include the current mission around keeping things fro
 
 ### Known Gaps
 
-- **Contrast, `woowa-carousel-control`.** Text `#000000` on `#00000066` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `font-download`.** Text `#232324` on `#00000000` measures 1.34:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `catalog-pill-button`.** Text `#a6a7a9` on `#f3f4f5` measures 2.19:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

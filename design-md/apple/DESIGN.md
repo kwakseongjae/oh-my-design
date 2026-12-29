@@ -55,121 +55,143 @@ typography:
     lineHeight: 41px
     letterSpacing: 0.4px
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 34 / 41 in points, carried over to px one for one
   ios-title-1:
     fontSize: 28px
     fontWeight: 400
     lineHeight: 34px
     letterSpacing: 0.38px
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 28 / 34 in points, carried over to px one for one
   ios-title-2:
     fontSize: 22px
     fontWeight: 400
     lineHeight: 28px
     letterSpacing: '-0.26px'
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 22 / 28 in points, carried over to px one for one
   ios-title-3:
     fontSize: 20px
     fontWeight: 400
     lineHeight: 25px
     letterSpacing: '-0.45px'
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 20 / 25 in points, carried over to px one for one
   ios-headline:
     fontSize: 17px
     fontWeight: 600
     lineHeight: 22px
     letterSpacing: '-0.43px'
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 17 / 22 in points, carried over to px one for one
   ios-body:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 22px
     letterSpacing: '-0.43px'
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 17 / 22 in points, carried over to px one for one
   ios-callout:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 21px
     letterSpacing: '-0.31px'
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 16 / 21 in points, carried over to px one for one
   ios-subhead:
     fontSize: 15px
     fontWeight: 400
     lineHeight: 20px
     letterSpacing: '-0.23px'
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 15 / 20 in points, carried over to px one for one
   ios-footnote:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 18px
     letterSpacing: '-0.08px'
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 13 / 18 in points, carried over to px one for one
   ios-caption-1:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16px
     letterSpacing: 0px
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 12 / 16 in points, carried over to px one for one
   ios-caption-2:
     fontSize: 11px
     fontWeight: 400
     lineHeight: 13px
     letterSpacing: 0.06px
     fontFamily: SF Pro, sans-serif
+    use: iOS text style; Apple gives 11 / 13 in points, carried over to px one for one
   mac-large-title:
     fontSize: 26px
     fontWeight: 400
     lineHeight: 32px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 26 / 32 in points, carried over to px one for one
   mac-title-1:
     fontSize: 22px
     fontWeight: 400
     lineHeight: 26px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 22 / 26 in points, carried over to px one for one
   mac-title-2:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 22px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 17 / 22 in points, carried over to px one for one
   mac-title-3:
     fontSize: 15px
     fontWeight: 400
     lineHeight: 20px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 15 / 20 in points, carried over to px one for one
   mac-headline:
     fontSize: 13px
     fontWeight: 700
     lineHeight: 16px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 13 / 16 in points, carried over to px one for one
   mac-body:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 16px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 13 / 16 in points, carried over to px one for one
   mac-callout:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 15px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 12 / 15 in points, carried over to px one for one
   mac-subheadline:
     fontSize: 11px
     fontWeight: 400
     lineHeight: 14px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 11 / 14 in points, carried over to px one for one
   mac-footnote:
     fontSize: 10px
     fontWeight: 400
     lineHeight: 13px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 10 / 13 in points, carried over to px one for one
   mac-caption-1:
     fontSize: 10px
     fontWeight: 400
     lineHeight: 13px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 10 / 13 in points, carried over to px one for one
   mac-caption-2:
     fontSize: 10px
     fontWeight: 500
     lineHeight: 13px
     fontFamily: SF Pro, sans-serif
+    use: macOS text style; Apple gives 10 / 13 in points, carried over to px one for one
   tile-copy:
     fontSize: 21px
     fontWeight: 400
@@ -296,9 +318,9 @@ fonts:
       platforms:
         - web
       source: https://developer.apple.com/fonts/
-      licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
+      licence: 'Apple San Francisco font licence: for registered Apple developers, or with Apple''s written permission; only to make mock-ups of interfaces for software on iOS, OS X or tvOS'
       distribution: none-asserted
-      note: Apple offers the download for interface mock-ups only; it is not a face to install in a product.
+      note: A download for interface mock-ups, not a face to install in a product.
       substitutes:
         latin:
           family: DM Sans
@@ -317,9 +339,9 @@ fonts:
       platforms:
         - web
       source: https://developer.apple.com/fonts/
-      licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
+      licence: 'Apple San Francisco font licence: for registered Apple developers, or with Apple''s written permission; only to make mock-ups of interfaces for software on iOS, OS X or tvOS'
       distribution: none-asserted
-      note: Apple offers the download for interface mock-ups only; it is not a face to install in a product.
+      note: A download for interface mock-ups, not a face to install in a product.
       substitutes:
         latin:
           family: Inter
@@ -397,9 +419,8 @@ fonts:
         - macos
         - web
       source: https://developer.apple.com/fonts/
-      licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
-      distribution: none-asserted
-      note: Apple offers the download for interface mock-ups only; it is not a face to install in a product.
+      distribution: unresolved
+      note: Apple offers a download; the two licences printed on that page are for San Francisco and San Francisco Compact and do not name SF Mono, so read the one that comes with the file.
     SF Pro:
       scripts:
         - latin
@@ -413,9 +434,9 @@ fonts:
         - tvos
         - visionos
       source: https://developer.apple.com/fonts/
-      licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
+      licence: 'Apple San Francisco font licence: for registered Apple developers, or with Apple''s written permission; only to make mock-ups of interfaces for software on iOS, OS X or tvOS'
       distribution: none-asserted
-      note: One family with nine weights and optical sizes; the system picks the size cut by itself. Apple offers the download for interface mock-ups only.
+      note: One family with nine weights and optical sizes; the system picks the size cut by itself. The download is for interface mock-ups.
 ---
 
 # Design System Inspiration of Apple
@@ -500,7 +521,7 @@ Apple serves the country faces from its own sites and does not offer them among 
 
 ### Scale: iOS and iPadOS
 
-Published in the Human Interface Guidelines, at the default text size (Large). Points; tracking is SF Pro's own value for that size. The system applies it by itself: set it only in mock-ups and on the web.
+Published in the Human Interface Guidelines, at the default text size (Large). The unit is the point. The front matter writes the same numbers in px, one for one, because the format has no pt. Tracking is SF Pro's own value for that size. The system applies it by itself: set it only in mock-ups and on the web.
 
 | Style | Size | Weight | Leading | Emphasized | Tracking |
 |---|---:|---:|---:|---|---:|
@@ -564,13 +585,13 @@ What changes with the script: Korean and Japanese get more line height at the sa
 |---|---|
 | **Official product-use** | SF Pro is the system family for Apple platforms; SF Compact serves watchOS; SF Mono serves coding environments such as Xcode |
 | **Live surface-use** | SF Pro Text and Display on apple.com, SF Pro KR, JP, TC and SC on the country sites, SF Mono on developer.apple.com |
-| **Official distributed asset** | SF Pro, SF Compact, SF Mono, New York, and SF Arabic, Armenian, Georgian and Hebrew, under Apple's own licence |
+| **Official distributed asset** | SF Pro, SF Compact, SF Mono, New York, and SF Arabic, Armenian, Georgian and Hebrew, under Apple's own licences, which limit who may use them and for what |
 | **Declared-only** | Myriad Set Pro and older local faces in the country stacks |
 | **Unresolved** | The names of the Hangul, kana and Han faces iOS and macOS use beside SF: the guidelines read here do not give them |
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** SF Pro. Apple lets you download it only to make mock-ups of interfaces for software on Apple's systems. Apps on those systems get it from the system and should not embed it; a website or another brand may not use it.
+- **Brand face:** SF Pro. Its licence, printed at [developer.apple.com/fonts](https://developer.apple.com/fonts/), is for registered Apple developers, or for others with Apple's written permission, and only for mock-ups of interfaces of software for iOS, OS X or tvOS. San Francisco Compact has a licence of its own, for watchOS mock-ups only. The page prints none that names SF Mono. Apps on Apple's systems get the face from the system.
 - **Substitute for Latin text, not the brand face:** Inter. The same upright skeleton with flat stroke ends, width and x-height within 1%, 6% darker; it has an optical-size axis as SF does. For large sizes DM Sans is nearer in width at 40px, and more geometric. Inter runs 5.5% wider there: -0.024em tracking brings it back.
 - **Substitute for Hangul, not the brand face:** Asta Sans is the nearest at the same size, though SF Pro KR is small in its square: Asta Sans sets 9% wider and 4% taller. Pretendard Variable (10% wider) brings an Inter-like Latin with it.
 - **Japanese and Chinese:** no free face fits at the same font size, so none is chosen. Apple draws SF Pro JP, TC and SC smaller in the square. Reduced, they agree: Noto Sans TC at 88.5% and Noto Sans SC at 88.8% match width and height; M PLUS 2 or Noto Sans JP at 88% match the height and need -0.07em tracking, because Apple sets kana proportionally.
@@ -692,7 +713,7 @@ to every platform.
 ### Don't
 - Don't call the HIG website's 18px card a universal Apple platform card.
 - Don't use SF Mono outside code, or an icon font as a text family.
-- Don't ship SF Pro on a website or in another brand's product: its licence covers mock-ups for Apple's systems only.
+- Don't ship SF Pro on a website or in another brand's product: its licence covers mock-ups by registered Apple developers for iOS, OS X and tvOS only.
 - Don't treat `#0066cc` as a filled-button background.
 - Don't collapse 36px and 44px marketing controls into one invented default.
 - Don't infer hover, disabled, or focus visuals that were not retained by the capture.
@@ -711,7 +732,3 @@ Clarity does not mean stripping away character. Apple’s current principles pai
 - “When building a native app, treat this web reference as inspiration and consult the relevant platform HIG instead of copying web geometry.”
 
 ## Governance
-
-### Known Gaps
-
-- **Contrast, `marketing-outline`.** Text `#0066cc` on `#00000000` measures 3.77:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

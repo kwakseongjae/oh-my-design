@@ -1149,12 +1149,6 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
-      "fonts.roles.android": {
-        "surface_id": "seed-current",
-        "source_id": "seed-typography-current",
-        "method": "official-doc",
-        "captured": "2026-12-29"
-      },
       "fonts.roles.web": {
         "surface_id": "daangn-web",
         "source_id": "daangn-live",
@@ -3371,8 +3365,8 @@
             }
           },
           "reason": {
-            "ko": "손으로 쓴 글씨에서 온 뼈대와 굵기가 닮았습니다. 끝이 살짝 들린 획과 큼직한 첫소리의 표정은 사라집니다.",
-            "en": "It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost."
+            "ko": "영문의 진하기가 거의 같고 글자는 조금 좁습니다. 획 끝의 기울기가 사라져 담백해 보입니다.",
+            "en": "Its Latin is almost as dark and a little narrower. The slanted stroke ends are lost, so it looks plainer."
           }
         },
         "hangul": {

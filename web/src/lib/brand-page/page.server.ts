@@ -46,8 +46,8 @@ export interface About { lede: string; body: string[]; points: { title: string; 
 export type FaceTerms = "open" | "device" | "apple" | "paid" | "own" | "mixed" | null;
 export interface ShownFace extends FontFace { roles: string[]; /** The systems its file places it on: "ios", "android", "web". */ platforms: string[]; terms: FaceTerms; /** Its file says only where it is used, not that it is the main face: the page says where. */ placed?: true; /** Glyphs in its script, when it loads. */ glyphs?: string }
 /** Another face that can stand in for the brand's own. It is one everywhere it is named: the group it stands in says so. */
-export interface Alternative { family: string; /** The faces it stands in for, as the page names them. */ instead: string[]; css: string; sample: string; lang: string; scripts: FontScript[]; free: boolean; reason: string | null; /** How far its letters are from the brand's, in percent. */ off: { height: number; width: number } | null; code: string | null }
-export interface TypeRow { size: number; line: string | null; name: string; weight?: number; specimen?: { css: string; text: string; lang: string } }
+export interface Alternative { family: string; /** The faces it stands in for, as the page names them. */ instead: string[]; css: string; sample: string; /** The weight the sample is set in, where its file says which it needs. */ weight?: number; lang: string; scripts: FontScript[]; free: boolean; reason: string | null; /** How far its letters are from the brand's, in percent. */ off: { height: number; width: number } | null; code: string | null }
+export interface TypeRow { size: number; line: string | null; name: string; weight?: number; /** `weight`: the one a stand-in needs to look like the recorded one. */ specimen?: { css: string; text: string; lang: string; weight?: number } }
 export interface TypeSection {
   lead: ShownFace | null;
   others: ShownFace[];
@@ -250,11 +250,25 @@ function offOf(entries: readonly FontSubstitute[]): Alternative["off"] {
   return height === null || width === null ? null : { height, width };
 }
 
+/** The weights of the brand's face a stand-in is for, and the one to set it at instead, as its file says (design-md-v3, `forWeights` and `setAt`). */
+function weightsOf(records: Data, s: FontSubstitute) {
+  const record = map(records[s.brandFamily]), further = map(record.alternatives)[s.script];
+  const entry = [map(record.substitutes)[s.script], ...(Array.isArray(further) ? further : [])].map(map).find((e) => e.family === s.family) ?? {};
+  const [from, to] = String(entry.forWeights ?? "").split("–").map(Number), at = map(entry.setAt), needed = [...new Set(Object.values(at).map(Number))];
+  return {
+    some: to > 0,
+    fits: (weight: number) => !(to > 0) || (weight >= from && weight <= to),
+    at: (weight: number) => Number(at[weight] ?? weight),
+    /** For a sample on its own, of 600 where nothing else is asked for. */
+    sample: Number(at[600] ?? (needed.length === 1 ? needed[0] : to > 0 ? Math.min(to, Math.max(from, 600)) : 600)),
+  };
+}
+
 /**
  * Stand-ins for the faces on the page that a visitor cannot use, each once with every script it covers: the first choices
  * for the large face, then those in the page's own script, four in all.
  */
-function alternativesOf(id: string, faces: readonly ShownFace[], locale: PageLocale): Alternative[] {
+function alternativesOf(id: string, faces: readonly ShownFace[], records: Data, locale: PageLocale): Alternative[] {
   const wanted = new Set(faces.filter((f) => f.terms !== "open").map((f) => f.family));
   const found = getSubstitutes(id).filter((s) => wanted.has(s.brandFamily) && s.cssUrl);
   const chosen = firstChoices(id, faces[0]), own = locale === "ko" ? "hangul" : "latin";
@@ -264,9 +278,10 @@ function alternativesOf(id: string, faces: readonly ShownFace[], locale: PageLoc
     const scripts = [...new Set(entries.map((s) => s.script))];
     const lang = SCRIPT_LANG[scripts.find((s) => s !== "latin") ?? "latin"];
     const reasons = [...new Set(entries.flatMap((s) => (s.reason ? [s.reason[locale]] : [])))];
-    const css = `"${family}", sans-serif`;
+    const css = `"${family}", sans-serif`, { sample } = weightsOf(records, entries[0]);
     return {
       family: FAMILY_NAME(family), css, instead: [...new Set(entries.map((s) => faces.find((f) => f.family === s.brandFamily)!.name))], sample: { ko: "가격 1,284", ja: "価格 1,284", "zh-Hant": "價格 1,284", "zh-Hans": "价格 1,284" }[lang] ?? "Price 1,284", lang, scripts,
+      ...(sample === 600 ? {} : { weight: sample }),
       free: entries.every((s) => s.provider === "google" || /^(?:OFL|Apache|MIT)|\bfree\b/i.test(s.licence ?? "") || TERMS[lookupFont(s.family).license] === "open"),
       reason: reasons.length ? reasons.join(" ") : null, off: offOf(entries),
       code: `/* a stand-in for ${entries[0].brandFamily}, not the brand face */\n@import url("${entries[0].cssUrl}");\n\nfont-family: ${css};`,
@@ -283,20 +298,30 @@ const firstChoices = (id: string, face: ShownFace | undefined): string[] => {
 function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Data, locale: PageLocale): TypeSection | null {
   if (!recorded.fonts.length && !recorded.scale.length) return null;
   const { lead, others } = facesOf(recorded.fonts, records, locale);
-  const alternatives = alternativesOf(id, lead ? [lead, ...others] : [], locale);
+  const alternatives = alternativesOf(id, lead ? [lead, ...others] : [], records, locale);
   const drawn = recorded.scale.some((s) => s.specimen);
   const standins = !drawn && lead && !lead.live ? alternatives.filter((a) => a.instead.includes(lead.name) && firstChoices(id, lead).map(FAMILY_NAME).includes(a.family)) : [];
   const steps = typeRows(recorded.scale, standins.length > 0);
   // The product's face does not load here: the sizes are set in its own stand-ins, and the page says so.
-  const standing = standins.length ? { css: [...standins].sort((a, b) => Number(a.lang !== "en") - Number(b.lang !== "en")).map((a) => a.css.split(",")[0]).join(", ") + ", sans-serif", lang: standins.some((a) => a.lang === locale) ? locale : standins[0].lang } : null;
+  const offered = standins.length ? getSubstitutes(id).filter((s) => s.brandFamily === lead!.family && alternatives.some((a) => a.family === FAMILY_NAME(s.family))) : [];
+  const standing = (weight: number) => {
+    // For each script the first choice that is meant for this weight; one that needs another weight than the rest is left out.
+    const fit = [...new Set(offered.map((s) => s.script))].flatMap((script) => offered.filter((s) => s.script === script).filter((s, i) => i === 0 || weightsOf(records, s).some).find((s) => weightsOf(records, s).fits(weight)) ?? []);
+    const used = alternatives.filter((a) => fit.some((s) => FAMILY_NAME(s.family) === a.family)), own = used.find((a) => a.lang === locale) ?? used[0];
+    if (!own) return null;
+    const at = (a: Alternative) => weightsOf(records, fit.find((s) => FAMILY_NAME(s.family) === a.family)!).at(weight), drawn = used.filter((a) => at(a) === at(own));
+    return { names: drawn.map((a) => a.family), css: [...drawn].sort((a, b) => Number(a.lang !== "en") - Number(b.lang !== "en")).map((a) => a.css.split(",")[0]).join(", ") + ", sans-serif", lang: own.lang, ...(at(own) === weight ? {} : { weight: at(own) }) };
+  };
+  const names = new Set<string>();
   const rows = steps.map((s, i): TypeRow => {
-    const set = s.specimen ? { css: s.specimen.css, lang: s.specimen.lang } : standing && s.weight ? standing : null;
-    return { size: s.size, line: s.lineHeight ? tidy(s.lineHeight.label).replace(/px$/, "") : null, name: s.name, ...(s.weight ? { weight: s.weight } : {}), ...(set ? { specimen: { ...set, text: lineFor(set.lang, steps.length < ROWS ? Math.round((i * 5) / Math.max(1, steps.length - 1)) : i) } } : {}) };
+    const { names: by = [], ...set } = s.specimen ? { css: s.specimen.css, lang: s.specimen.lang } : (standins.length && s.weight && standing(s.weight)) || { css: "", lang: "" };
+    by.forEach((n) => names.add(n));
+    return { size: s.size, line: s.lineHeight ? tidy(s.lineHeight.label).replace(/px$/, "") : null, name: s.name, ...(s.weight ? { weight: s.weight } : {}), ...(set.css ? { specimen: { ...set, text: lineFor(set.lang, steps.length < ROWS ? Math.round((i * 5) / Math.max(1, steps.length - 1)) : i) } } : {}) };
   });
   const sets = [...new Set(rows.flatMap((r) => (r.specimen ? [r.specimen.css] : [])))];
   const nameOf = (css: string) => [lead, ...others].find((f) => f?.live === css)?.name ?? (isSystemFace(css) ? "" : FAMILY_NAME(firstFamily(css)));
   const set: TypeSection["set"] = !sets.length ? { by: "none" }
-    : standing ? { by: "alternatives", names: standins.map((a) => a.family) }
+    : names.size ? { by: "alternatives", names: alternatives.map((a) => a.family).filter((n) => names.has(n)) }
       : lead && sets.every((css) => css === lead.live) ? { by: "lead" } : { by: "recorded", names: [...new Set(sets.map(nameOf))] };
   return { lead, others: others.slice(0, 6), rows, set, alternatives };
 }

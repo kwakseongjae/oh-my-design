@@ -12,8 +12,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Reddit+Sans",
         "reason": {
-          "ko": "영문의 너비와 굵기가 거의 같고 모양이 둥글고 담백합니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
-          "en": "Almost the same width and darkness in Latin, round and plain. It has no Hangul, so pair it with a Korean face."
+          "ko": "500 이하의 영문에 씁니다. 400과 500에서 재었고 너비와 굵기가 거의 같습니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+          "en": "For Latin up to 500, measured at 400 and 500, with almost the same width and darkness. It has no Hangul, so pair it with a Korean face."
         },
         "metrics": {
           "xHeightRatio": 0.7191,
@@ -53,8 +53,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Asta+Sans",
         "reason": {
-          "ko": "가늘거나 보통인 굵기에서 너비가 거의 같습니다. 더 옅고, 굵어져도 세리프로 바뀌지 않습니다.",
-          "en": "At light and regular weights the width is almost the same. It is lighter, and it never turns into a serif."
+          "ko": "500 이하에 씁니다. 400과 500에서 재었고 너비가 거의 같습니다. 더 옅고, 굵어져도 세리프로 바뀌지 않습니다.",
+          "en": "For weights up to 500, measured at 400 and 500. The width is almost the same. It is lighter, and it never turns into a serif."
         },
         "metrics": {
           "xHeightRatio": 0.838,
@@ -94,8 +94,8 @@
         "licence": "OFL-1.1",
         "source": "https://github.com/wanteddev/wanted-sans/blob/main/OFL.txt",
         "reason": {
-          "ko": "가늘거나 보통인 굵기에 알맞습니다. 둥근 영문이 29CM 로고와 결이 같습니다.",
-          "en": "For light and regular weights. Its round Latin has the feel of the 29CM logo."
+          "ko": "500 이하에 씁니다. 400과 500에서 재었습니다. 둥근 영문이 29CM 로고와 결이 같습니다.",
+          "en": "For weights up to 500, measured at 400 and 500. Its round Latin has the feel of the 29CM logo."
         },
         "metrics": {
           "xHeightRatio": 0.8448,
@@ -135,8 +135,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Hahmlet",
         "reason": {
-          "ko": "굵은 제목에 씁니다. 굵어지며 세리프가 되는 29CM 서체의 모습에 가깝고 글자는 더 넓습니다.",
-          "en": "For bold headlines. It is close to what the 29CM face becomes when heavy, and wider."
+          "ko": "700과 800의 제목에 씁니다. 29CM 서체 800을 이 서체 700과 견주었습니다. 굵어지며 세리프가 되는 모습에 가깝고 글자는 더 넓습니다.",
+          "en": "For headlines at 700 and 800. Its 700 was compared with 800 of the 29CM face. It is close to what that face becomes when heavy, and wider."
         },
         "metrics": {
           "xHeightRatio": 0.8856,
@@ -428,8 +428,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Rubik",
         "reason": {
-          "ko": "가장 굵은 굵기로 쓰면 높이와 진하기가 비슷합니다. 모서리가 둥글고 글자가 더 좁습니다.",
-          "en": "At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower."
+          "ko": "굵기 900으로 쓰세요. 높이와 진하기가 비슷합니다. 모서리가 둥글고 글자가 더 좁습니다.",
+          "en": "Set it at 900. The height and darkness are close. The corners are soft and the letters narrower."
         },
         "metrics": {
           "xHeightRatio": 0.7429,
@@ -469,8 +469,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Gothic+A1",
         "reason": {
-          "ko": "가장 굵은 굵기로 쓰면 네모를 꽉 채우는 느낌이 같습니다. 더 옅고, 블록처럼 잘라 낸 획은 사라집니다.",
-          "en": "At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost."
+          "ko": "굵기 900으로 쓰세요. 네모를 꽉 채우는 느낌이 같고 조금 넓습니다. 더 옅고, 블록처럼 잘라 낸 획은 사라집니다.",
+          "en": "Set it at 900. It fills the square in the same way and runs a little wider. It is lighter, and the block-cut strokes are lost."
         },
         "metrics": {
           "xHeightRatio": 0.9419,
@@ -510,8 +510,8 @@
         "licence": "OFL-1.1",
         "source": "https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko",
         "reason": {
-          "ko": "가장 굵은 굵기로 쓰면 높이가 같고 글자가 네모반듯합니다. 조금 좁습니다.",
-          "en": "At its heaviest weight it is just as tall and nearly as square. It is a little narrower."
+          "ko": "굵기 900으로 쓰세요. 높이가 같고 글자가 네모반듯합니다. 조금 좁습니다.",
+          "en": "Set it at 900. It is just as tall and nearly as square. It is a little narrower."
         },
         "metrics": {
           "xHeightRatio": 0.9313,
@@ -1547,8 +1547,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
         "reason": {
-          "ko": "손으로 쓴 글씨에서 온 뼈대와 굵기가 닮았습니다. 끝이 살짝 들린 획과 큼직한 첫소리의 표정은 사라집니다.",
-          "en": "It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost."
+          "ko": "영문의 진하기가 거의 같고 글자는 조금 좁습니다. 획 끝의 기울기가 사라져 담백해 보입니다.",
+          "en": "Its Latin is almost as dark and a little narrower. The slanted stroke ends are lost, so it looks plainer."
         },
         "metrics": {
           "xHeightRatio": 0.7409,

@@ -161,7 +161,7 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
               <li key={r.size}>
                 <code>{r.line ? `${r.size} / ${r.line}` : r.size}</code>
                 {r.specimen
-                  ? <span lang={r.specimen.lang} style={{ "--fz": `${r.size}px`, fontFamily: r.specimen.css, fontWeight: r.weight } as CSSProperties}>{r.specimen.text}</span>
+                  ? <span lang={r.specimen.lang} style={{ "--fz": `${r.size}px`, fontFamily: r.specimen.css, fontWeight: r.specimen.weight ?? r.weight } as CSSProperties}>{r.specimen.text}</span>
                   : <span className="bp-size"><i style={{ "--fz": `${r.size}px` } as CSSProperties} /><small>{t.type.step(r.name, r.weight)}</small></span>}
               </li>
             ))}
@@ -173,7 +173,7 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
           <h3>{t.type.alternatives}</h3>
           {alternatives.map((a) => (
             <div key={a.family} className="kit-card">
-              <div lang={a.lang} style={{ fontFamily: a.css }}>{a.sample}</div>
+              <div lang={a.lang} style={{ fontFamily: a.css, fontWeight: a.weight }}>{a.sample}</div>
               <strong>{a.family}</strong>
               {alternativeLine(t.type, a) ? <p>{alternativeLine(t.type, a)}</p> : null}
               <div className="bp-foot">

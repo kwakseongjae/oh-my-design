@@ -17,24 +17,19 @@ typography:
     fontSize: 40px
     fontWeight: 700
     lineHeight: 48px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, Hahmlet, sans-serif
     use: Main menu at the top of the page, desktop
   editorial-title:
     fontSize: 23px
     fontWeight: 600
     lineHeight: 29.9px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, sans-serif
     use: 29Magazine story title
-  body:
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 1.5
-    use: Shared commerce and editorial body
   product-brand:
     fontSize: 11px
     fontWeight: 700
     lineHeight: 14.96px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, Hahmlet, sans-serif
     use: Product-card brand
   product-name:
     fontSize: 12px
@@ -46,7 +41,7 @@ typography:
     fontSize: 13px
     fontWeight: 700
     lineHeight: 18.2px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, Hahmlet, sans-serif
     use: Price and discount
   caption:
     fontSize: 10px
@@ -58,19 +53,19 @@ typography:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 29px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, Hahmlet, sans-serif
     use: Main menu once the page is scrolled
   nav-category:
     fontSize: 16px
     fontWeight: 600
     lineHeight: 22.4px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, sans-serif
     use: Category menu
   section-title:
     fontSize: 22px
     fontWeight: 700
     lineHeight: 29.92px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, Hahmlet, sans-serif
     use: Home story title
   section-lead:
     fontSize: 15px
@@ -88,13 +83,13 @@ typography:
     fontSize: 28px
     fontWeight: 700
     lineHeight: 38.08px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, Hahmlet, sans-serif
     use: BEST page title
   list-brand:
     fontSize: 12px
     fontWeight: 700
     lineHeight: 16.32px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, Hahmlet, sans-serif
     use: Brand in the BEST ranking
   list-name:
     fontSize: 13px
@@ -112,13 +107,13 @@ typography:
     fontSize: 20px
     fontWeight: 700
     lineHeight: 27.2px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, Hahmlet, sans-serif
     use: Section title on a product page
   product-table:
     fontSize: 14px
     fontWeight: 600
     lineHeight: 19.6px
-    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    fontFamily: 29CM Editorial, sans-serif
     use: Table head on a product page
 rounded:
   sm: 2px
@@ -145,7 +140,7 @@ components:
     hover: no visible change (measured 2026-12-29)
     pressed: 'bg #f0f0f0'
     focus: 'outline 1px #375fff, offset 2px (authored, not the browser ring) — measured 2026-12-29'
-    states: 'rest, hover, pressed and keyboard focus measured on the home ''더보기'' on 2026-12-29, after the October redesign: the text and the pressed fill changed, the shape did not'
+    states: 'rest, hover, pressed and keyboard focus measured on the home ''더보기'' on 2026-12-29, against the readings before the new face: the text and the pressed fill changed, the shape did not'
     use: Editorial more and brand-home action
   carousel-control:
     type: button
@@ -205,7 +200,7 @@ components:
     hover: no visible change (measured 2026-12-29)
     pressed: 'fg #8a8a8a (label)'
     focus: 'outline 1px #375fff, offset 1px (authored) — measured 2026-12-29'
-    states: 'rest, selected, hover, pressed and keyboard focus measured 2026-12-29 on ''일간'', after the October redesign: the greys changed, the shape did not'
+    states: 'rest, selected, hover, pressed and keyboard focus measured 2026-12-29 on ''일간'', against the readings before the new face: the greys changed, the shape did not'
     use: BEST ranking period chips (실시간, 일간, 주간, 월간)
   product-image-link:
     type: card
@@ -264,7 +259,7 @@ fonts:
         - official-product-use
         - live-surface-use
         - official-distributed-asset
-      surface: every text of 29cm.co.kr since October 2026
+      surface: every text of the home page, the BEST ranking, a 29Magazine list and one product page (2026-12-29)
       platforms:
         - web
       source: https://www.29cm.co.kr/content/29-editorial/about
@@ -277,25 +272,31 @@ fonts:
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
-          why: Almost the same width and darkness in Latin, round and plain. It has no Hangul, so pair it with a Korean face.
+          forWeights: 300–500
+          why: For Latin up to 500, measured at 400 and 500, with almost the same width and darkness. It has no Hangul, so pair it with a Korean face.
         hangul:
           family: Asta Sans
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
-          why: At light and regular weights the width is almost the same. It is lighter, and it never turns into a serif.
+          forWeights: 300–500
+          why: For weights up to 500, measured at 400 and 500. The width is almost the same. It is lighter, and it never turns into a serif.
       alternatives:
         hangul:
           - family: Wanted Sans Variable
             provider: other
             label: substitute — not the brand face
             licence: OFL-1.1
-            why: For light and regular weights. Its round Latin has the feel of the 29CM logo.
+            forWeights: 300–500
+            why: For weights up to 500, measured at 400 and 500. Its round Latin has the feel of the 29CM logo.
           - family: Hahmlet
             provider: google
             label: substitute — not the brand face
             licence: OFL-1.1
-            why: For bold headlines. It is close to what the 29CM face becomes when heavy, and wider.
+            forWeights: 700–800
+            setAt:
+              '800': 700
+            why: For headlines at 700 and 800. Its 700 was compared with 800 of the 29CM face. It is close to what that face becomes when heavy, and wider.
 ---
 
 # Design System Inspiration of 29CM
@@ -308,12 +309,12 @@ Across the current homepage, BEST catalog, 29Magazine, Showcase, and a public pr
 
 The desktop home navigation is materially larger than the previous reference described: the captured link is `40px` at weight `700` with a `48px` line height. 29Magazine lead titles use `23px/600`, while BEST product metadata compresses to an `11px/700` brand, `12px/400` name, `13px/700` discount and price, and `10px/500` flags. This scale contrast—not a single three-step type ramp—is the current signature.
 
-Since October 2026 every page is set in the company's own 29CM Editorial, a face that is a sans serif when light and a serif when heavy; the capture of July 2026 still showed Pretendard Variable. `campton` and `swiper-icons` appeared in font declarations but had zero observed usage. The captured surfaces remain mostly flat, but they are not radius-free: an editorial outline action uses 4px corners, product cards use 4px, a 10px chip radius exists, and product-gallery controls are fully round at 9999px.
+The four pages read on 2026-12-29 (home, BEST, 29Magazine, one product page) are set in the company's own 29CM Editorial, a face that is a sans serif when light and a serif when heavy; the capture of 2026-07-11 still showed Pretendard Variable. `campton` and `swiper-icons` appeared in font declarations but had zero observed usage. The captured surfaces remain mostly flat, but they are not radius-free: an editorial outline action uses 4px corners, product cards use 4px, a 10px chip radius exists, and product-gallery controls are fully round at 9999px.
 
 **Observed characteristics:**
 - Five public surfaces reconciled in one capture: storefront, BEST, 29Magazine, Showcase, and product detail
 - `#1f1f1f` and `#ffffff` dominate; `#ff4800` is sale text, not a filled pill
-- Primary family: 29CM Editorial, sans serif at 300 and serif at 800 (Pretendard Variable until October 2026)
+- Primary family: 29CM Editorial, sans serif at 300 and serif at 800 (Pretendard Variable in the reading of 2026-07-11)
 - 40px/700 desktop editorial navigation and 23px/600 magazine story title
 - Compact commerce metadata from 10px to 13px
 - Flat containers with targeted 0px, 2px, 4px, 10px, and full-round geometry
@@ -351,9 +352,9 @@ No current first-party persona definitions were verified. Observable task contex
 ## Colors
 
 ### Core
-Read again on 2026-12-29, after the redesign of October 2026. The greys moved; the accent, the border and the focus color did not.
+Read again on 2026-12-29. Since the reading of July the greys have moved; the accent, the border and the focus color have not.
 
-- **Primary / foreground** — `#1f1f1f`: navigation, product names and prices, the filled button and the selected chip. It was `#000000` until October. Pure black is still used for category links and section titles.
+- **Primary / foreground** — `#1f1f1f`: navigation, product names and prices, the filled button and the selected chip. It was `#000000` in the July reading. Pure black is still used for category links and section titles.
 - **Canvas** — `#ffffff`: page and control surfaces.
 - **Muted** — `#6a6a6a`: filters, chip labels and secondary copy (was `#5d5d5d`).
 - **Secondary ink** — `#303033`: magazine and product-detail copy.
@@ -368,9 +369,9 @@ The accent is rendered as text on a transparent background with 0px radius; it s
 
 ## Typography
 
-### The face: 29CM Editorial, since October 2026
+### The face: 29CM Editorial
 
-29CM set all its pages in Pretendard Variable until autumn 2026. On 2026-10-07 it announced a typeface of its own, **29CM Editorial**, in use from 2026-10-09. On 2026-12-29 every letter on the home page, the BEST ranking, 29Magazine and a product page was drawn in it, Hangul and Latin alike; Pretendard Variable was still declared and drew nothing. Partner tools keep Pretendard.
+On 2026-07-11 the pages read here were set in Pretendard Variable. On 2026-12-29 every letter on the home page, the BEST ranking, a 29Magazine list and one product page was drawn in a typeface of 29CM's own, **29CM Editorial**, Hangul and Latin alike; Pretendard Variable was still declared and drew nothing. A press article ([ETNews](https://www.etnews.com/20261007000099)) dates the announcement to 2026-10-07 and the first use to 2026-10-09. When each page changed, and whether all have, is not established.
 
 The face changes its nature with its weight. **At 300 it is a plain sans serif; the strokes gain slanted ends as it grows heavier; at 800 it is a serif.** Latin and digits stay round at every weight, after the 29CM logo. So weight is a choice of voice here. It comes in Light 300, Regular 400, Medium 500, SemiBold 600, Bold 700 and ExtraBold 800; names and lists are set at 400, prices, brands and the menu at 700.
 
@@ -400,7 +401,7 @@ Read on 2026-12-29 at 1440px, all in 29CM Editorial.
 | Brand on a card | 11px | 700 | 14.96px | Home |
 | Shipping and product flag | 10px | 500 | 12px | all |
 
-`body` (16px / 400, line height 1.5) is the reading of 2026-07-11 and was not seen again. Use the large-to-small contrast on purpose: menu and stories open the page, the commerce data stays small and dense.
+Before the new face, on 2026-07-11, running text was read at 16px / 400 with a line height of 1.5. It was not seen on the four pages of December, so it is not among the current sizes. Use the large-to-small contrast on purpose: menu and stories open the page, the commerce data stays small and dense.
 
 | Evidence class | 29CM status |
 |---|---|
@@ -413,8 +414,8 @@ Read on 2026-12-29 at 1440px, all in 29CM Editorial.
 ### Brand face, substitute, safe default
 
 - **Brand face:** 29CM Editorial. Free to download, not free for business: see the licence above.
-- **Substitute, not the brand face, for weights 300 to 600:** Asta Sans for Hangul, the same width and 3% lower, and Reddit Sans for Latin, the same width and nearly as dark. Asta Sans sets 16% lighter, so raise it a weight. Wanted Sans Variable is the other choice: 1.4% wider, a little darker, with a round Latin of its own.
-- **Substitute, not the brand face, for 700 and 800 in headlines:** Hahmlet, a sturdy low-contrast Hangul serif as dark as the original and 9% wider. No free face found changes from sans to serif as this one does, so the shift has to be made by hand: a sans for the data, Hahmlet for the headline.
+- **Substitute, not the brand face, for weights up to 500 (measured at 400 and 500):** Asta Sans for Hangul, the same width and 3% lower, and Reddit Sans for Latin, the same width and nearly as dark. Asta Sans sets 16% lighter. Wanted Sans Variable is the other choice: 1.4% wider and as light, with a round Latin of its own.
+- **Substitute, not the brand face, for 700 and 800 (its 700 was measured against 29CM's 800):** Hahmlet, a sturdy low-contrast Hangul serif, 4% lighter and 9% wider. For 600 nothing was measured. No free face found changes from sans to serif as this one does, so the shift has to be made by hand: a sans for the data, Hahmlet for the headline.
 - **Safe default (not the brand face):** none listed.
 
 ## Layout
@@ -469,7 +470,7 @@ The evidence set records static default and pseudo-state snapshots only. Do not 
 - Height: 52px
 - Font: 14px at weight 700
 - Hover: no visible change (measured 2026-12-29)
-- Pressed: background `#f0f0f0`, text unchanged (measured 2026-12-29; until October `#f4f4f4` with `#474747` text)
+- Pressed: background `#f0f0f0`, text unchanged (measured 2026-12-29; on 2026-09-29 it was `#f4f4f4` with `#474747` text)
 - Focus: authored outline 1px `#375fff`, offset 2px (measured 2026-12-29)
 - Use: editorial more action and brand-home action
 
@@ -638,7 +639,3 @@ Use the exact component evidence before extrapolating. If a requested state, vie
 ---
 
 ## Governance
-
-### Known Gaps
-
-- **Contrast, `nav-display-link`.** Text `#1f1f1f` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

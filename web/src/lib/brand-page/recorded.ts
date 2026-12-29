@@ -400,7 +400,7 @@ const SAMPLE = {
 
 /** Sample copy matched to the face's script, so no glyph falls back to another face. The system face has every script. */
 export function sampleFor(family: string, page: "en" | "ko" = "en"): { text: string; lang: string } {
-  if (/^(?:system|system[ -]ui.*)$/i.test(family)) return SAMPLE[page];
+  if (isSystemFace(family)) return SAMPLE[page];
   if (/\b(?:KR|Korean)\b|Pretendard|Nanum|Spoqa|SUIT|Apple SD Gothic|Malgun|Gothic A1|Wanted Sans/i.test(family)) {
     return SAMPLE.ko;
   }

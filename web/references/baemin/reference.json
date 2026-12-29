@@ -2102,8 +2102,8 @@
             }
           },
           "reason": {
-            "ko": "가장 굵은 굵기로 쓰면 높이와 진하기가 비슷합니다. 모서리가 둥글고 글자가 더 좁습니다.",
-            "en": "At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower."
+            "ko": "굵기 900으로 쓰세요. 높이와 진하기가 비슷합니다. 모서리가 둥글고 글자가 더 좁습니다.",
+            "en": "Set it at 900. The height and darkness are close. The corners are soft and the letters narrower."
           }
         },
         "hangul": {
@@ -2141,8 +2141,8 @@
             }
           },
           "reason": {
-            "ko": "가장 굵은 굵기로 쓰면 네모를 꽉 채우는 느낌이 같습니다. 더 옅고, 블록처럼 잘라 낸 획은 사라집니다.",
-            "en": "At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost."
+            "ko": "굵기 900으로 쓰세요. 네모를 꽉 채우는 느낌이 같고 조금 넓습니다. 더 옅고, 블록처럼 잘라 낸 획은 사라집니다.",
+            "en": "Set it at 900. It fills the square in the same way and runs a little wider. It is lighter, and the block-cut strokes are lost."
           }
         }
       },
@@ -2226,8 +2226,8 @@
               }
             },
             "reason": {
-              "ko": "가장 굵은 굵기로 쓰면 높이가 같고 글자가 네모반듯합니다. 조금 좁습니다.",
-              "en": "At its heaviest weight it is just as tall and nearly as square. It is a little narrower."
+              "ko": "굵기 900으로 쓰세요. 높이가 같고 글자가 네모반듯합니다. 조금 좁습니다.",
+              "en": "Set it at 900. It is just as tall and nearly as square. It is a little narrower."
             }
           }
         ]

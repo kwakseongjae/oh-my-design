@@ -17,13 +17,13 @@ Order: https://oh-my-design.kr/design-systems, in the order the page lists them,
 | mark | 13 | 188 |
 | colours | 6 | 77 |
 | lead colour | 20 | 138 |
-| body size | 31 | 258 |
+| body size | 32 | 259 |
 | about | 92 | 613 |
 | a named face | 15 | 149 |
 | sizes | 7 | 81 |
-| lines | 52 | 468 |
+| lines | 52 | 469 |
 | – no stand-in | 26 | 168 |
-| – sizes do not name their face | 10 | 128 |
+| – sizes do not name their face | 10 | 129 |
 | – no sizes | 7 | 81 |
 | – no face | 9 | 66 |
 | – no weight | 0 | 25 |
@@ -55,7 +55,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 7 | Baemin (`baemin`) | 10 | 6 | 4 | · | body size, states (in words only), logo files |
 | 8 | Naver (`naver`) | 10 | 6 | 4 | · | body size, states (in words only) |
 | 9 | Hyundai Card (`hyundaicard`) | 4 | 4 | 1 | · | lead colour, body size, about, states (in words only) |
-| 10 | 29CM (`29cm`) | 10 | 6 | 4 | · | logo files |
+| 10 | 29CM (`29cm`) | 10 | 6 | 4 | · | body size, logo files |
 | 11 | Banksalad (`banksalad`) | 7 | 6 | 4 | · | about, states (in words only) |
 | 12 | Toss Bank (`tossbank`) | 10 | 6 | 3 | · | body size, about, states (in words only), logo files |
 | 13 | Ohouse (`ohouse`) | 6 | 4 | 3 | 1 | lead colour, about |
@@ -265,7 +265,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 217 | TellingMe (`tellingme`) | 8 | 4 | 2 | 1 | body size, about, lines (no stand-in), alternatives, logo files |
 | 218 | Wavve (`wavve`) | 7 | 4 | 1 | · | lead colour, body size, about, states (in words only), logo files |
 | 219 | Moreh (`moreh`) | 10 | 6 | 4 | · | about, logo files |
-| 220 | Pinkoi (`pinkoi`) | 10 | 6 | 2 | · | body size, about |
+| 220 | Pinkoi (`pinkoi`) | 10 | 6 | 2 | · | body size, about, lines (sizes do not name their face) |
 | 221 | Too Good To Go (`toogoodtogo`) | 10 | 2 | 1 | · | mark, lead colour, about, lines (no stand-in), alternatives, spacing, logo files |
 | 222 | Cake (`cakeresume`) | · | · | · | · | every value (written from prose), about |
 | 223 | POSTYPE (`postype`) | 10 | 6 | 4 | · | about, lines (no stand-in), alternatives, logo files |
