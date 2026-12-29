@@ -13,6 +13,8 @@ Read `brief-15-review-fixes.md` and the review it names. In short: a sample name
 ## 3. Then the rest of brief-15 under "Before release"
 S1, S2, S3, S4, S8, S9, L4. (S12 is done with your number 3.)
 
+**And the day on the page** (found by type-100): the brand page, the landing, the share card and the evolution page print `checked`, the day of the last look at any part, so 2026-12-29 stands over colours read in July. Take the days from the claims of the values shown (`verification_v2.claims[path].captured`, as `readOn` in `lib/mcp/catalog.ts` on feat/type-100 does) and print a span when there are two: 「2026년 7월 12일부터 12월 29일까지 확인한 값」 and the same in English. The sitemap's date follows the same rule or stays out.
+
 ## Answers to your questions
 - **Karrot's orange:** you were right. The note is corrected in `fix/pages-controls`: orange is for what connects two neighbours, most main buttons are dark grey, a selected tab is near-black.
 - **"Just say the name":** the tests say that the request must name oh-my-design. Connect: 「그다음부터는 “oh-my-design에서 당근 느낌으로”라고 말하면 됩니다.」 Home, the lead of the agents section: 「한 번 연결하면 말로 부탁할 수 있습니다.」 (the example under it shows the whole sentence). The same in English. `data/agents.ts`: every example names oh-my-design unless E2E.md shows that agent working without it.
