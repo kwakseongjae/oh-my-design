@@ -12,7 +12,7 @@ import { DEFAULT_OG_IMAGE, SITE_ORIGIN } from "@/lib/site";
 // has never heard of the project. Tier names (verified_v2 …) and role counts
 // belong on the pages that explain them, not in the snippet.
 export const SITE_DESCRIPTION =
-  `Real design systems from ${REFERENCE_COUNT} companies, written as DESIGN.md files your AI coding agent can follow. Pick a brand, adjust it, and download. Free and open source.`;
+  `Real design systems from ${REFERENCE_COUNT} companies, written as DESIGN.md files your AI coding agent can follow. Pick a brand, then copy its file or connect the agent you use. Free and open source.`;
 
 export const SITE_TITLE = "oh-my-design — DESIGN.md for AI coding agents";
 

@@ -259,8 +259,8 @@ function weightsOf(records: Data, s: FontSubstitute) {
     some: to > 0,
     fits: (weight: number) => !(to > 0) || (weight >= from && weight <= to),
     at: (weight: number) => Number(at[weight] ?? weight),
-    /** The one weight it needs, whatever the page's own number is. */
-    needs: needed.length === 1 ? needed[0] : null,
+    /** "400 -> 900": what to write instead of the weights of the brand's face. */
+    instead: Object.entries(at).map(([own, its]) => `${own} -> ${its}`),
     /** For a sample on its own, of 600 where nothing else is asked for. */
     sample: Number(at[600] ?? (needed.length === 1 ? needed[0] : to > 0 ? Math.min(to, Math.max(from, 600)) : 600)),
   };
@@ -287,14 +287,16 @@ function alternativesOf(id: string, faces: readonly ShownFace[], records: Data, 
     const scripts = [...new Set(entries.map((s) => s.script))];
     const lang = SCRIPT_LANG[scripts.find((s) => s !== "latin") ?? "latin"];
     const reasons = [...new Set(entries.flatMap((s) => (s.reason ? [s.reason[locale]] : [])))];
-    const { sample, needs } = weightsOf(records, entries[0]), cut = cutOf(family, sample);
-    const css = `"${cut ?? family}", sans-serif`, weight = cut ? 400 : needs;
+    const { sample, instead } = weightsOf(records, entries[0]), cut = cutOf(family, sample);
+    const css = `"${cut ?? family}", sans-serif`;
+    // The code is for all the text, so it sets no weight; what the weights turn into stands beside it.
+    const said = [...(instead.length ? [`its weights for the brand's: ${instead.join(", ")}`] : []), ...(cut ? [`each weight is a family of its own: ${Object.entries(CUTS[family]).map(([w, name]) => `${name} (${w})`).join(", ")}`] : [])];
     return {
       family: FAMILY_NAME(family), css, instead: [...new Set(entries.map((s) => faces.find((f) => f.family === s.brandFamily)!.name))], sample: { ko: "가격 1,284", ja: "価格 1,284", "zh-Hant": "價格 1,284", "zh-Hans": "价格 1,284" }[lang] ?? "Price 1,284", lang, scripts,
       ...(cut ? { weight: 400 } : sample === 600 ? {} : { weight: sample }),
       free: entries.every((s) => s.provider === "google" || /^(?:OFL|Apache|MIT)|\bfree\b/i.test(s.licence ?? "") || TERMS[lookupFont(s.family).license] === "open"),
       reason: reasons.length ? reasons.join(" ") : null, off: offOf(entries),
-      code: `/* a stand-in for ${entries[0].brandFamily}, not the brand face */\n@import url("${entries[0].cssUrl}");\n\nfont-family: ${css};${weight ? `\nfont-weight: ${weight};` : ""}`,
+      code: `/* a stand-in for ${entries[0].brandFamily}, not the brand face */\n@import url("${entries[0].cssUrl}");\n\nfont-family: "${family}", sans-serif;${said.map((s) => `\n/* ${s} */`).join("")}`,
     };
   });
 }
@@ -446,8 +448,10 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
 
   const notes = brandNotes(id);
   const evidence = detail.referenceAst?.evidence;
-  // Each site once, with the page of it that was read first.
-  const hosts = [...new Map([...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].reverse().flatMap((s) => { const name = hostOf(s.url); return name ? [[name, s.url] as const] : []; })).entries()].reverse().map(([name, url]) => ({ name, url }));
+  // Each site once, in the order they were read, with the first page of it.
+  const read = new Map<string, string>();
+  for (const { url } of [...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])]) { const name = hostOf(url); if (name && !read.has(name)) read.set(name, url); }
+  const hosts = [...read].map(([name, url]) => ({ name, url }));
   const near = getRelatedReferences(id, REGISTRY.length, locale, popularity).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
   const archive = catalogPathFor(locale);
 
