@@ -69,6 +69,3 @@ The owner allowed the agreement and the button. Pro account, no developer mode n
 Asked: 당근 느낌으로 중고 자전거를 파는 화면을 만들어 줘. oh-my-design에서 값을 가져와서 써 줘. In about 4 min it made a private site (ChatGPT Sites) and checked it in a browser: #ff6f0f, #ffffff, #212124, radius 8px, body 16px, all as the server gives them. No question about each call. The site itself was not opened: it asks for a sign-in consent that is the owner's.
 
 A plugin made this way belongs to the account that made it. To be found by others it goes through OpenAI's review as a ZIP that may hold the MCP entry and skills together (developers.openai.com/plugins/deploy/submission).
-
-## Traffic (Vercel firewall page, 16:16, last 24 hours)
-/api/mcp: about 200 requests, 144 of them from one address; every other address under 10. The new limit of 1,000 a day is far from anybody.
