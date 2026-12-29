@@ -25,7 +25,7 @@
 1. **시안 답 대기(12/29 오후 판):** 브랜드 페이지 가와 나 새 판, 분야별 목록(호버하면 색이 들어옴), 고름과 초점 표현, 로그인을 둘지. 승인된 것(로고 모음, 홈 첫 화면, 연결 화면, 로고 셋 추가)은 이 답과 함께 `feat/brand-pages`에서 한 번에 만든다. 그린 도구 `scripts/report/mock-brand.mjs`(홈은 `mock-brands.mjs --only e-home`), 그림과 눌러 보는 파일 `~/.omd-workers/reports/2026-12-28-platform/mock5/`.
    오너 손이 필요한 것: macOS 손쉬운 사용에서 「Aside Computer Use」 켜기, ChatGPT와 Muse 로그인, Claude의 「항상 허용」. Aside의 Computer Use 스위치는 12/29 14:36에 켰다. 어뷰징 답: `3-abuse.md`(로그인은 아직 두지 않기를 추천).
 2. **합침:** #179(로고 MCP, 운영에서 답함), #180(서체, 운영에서 AEON의 Poppins와 Notion의 막대 확인). 상태 기록은 이제 가지 `research/media`(워크트리 `.claude/worktrees/media`)에 있다. `chore/state-1122b`는 여기에 합쳤다.
-   도는 것(지시서 `docs/research/2026-12-29-platform/briefs/`): `media-proof`가 사람들이 붙여 넣을 부탁 글 다섯과 그 결과(brief-5, 가지 `feat/media-briefs`), `type-100`이 많이 찾는 100곳의 서체와 대안(brief-4, 가지 `feat/type-100`, 처음 열 곳을 보고받은 뒤 나머지). 만들어 본 결과와 결론: `~/.omd-workers/reports/2026-12-29-media/`, 가지 `research/media`의 `2-media.md`. 에이전트 시험 기록: `docs/research/2026-12-29-platform/1-agent-tests.md`(Codex 됨, Claude는 허용 단계).
+   도는 것(지시서 `docs/research/2026-12-29-platform/briefs/`): `media-proof`가 사람들이 붙여 넣을 부탁 글 다섯과 그 결과(brief-5, 가지 `feat/media-briefs`. 매체별 요약은 끝남, 아직 안 올림), `type-100`이 많이 찾는 100곳의 서체와 대안(brief-4, 가지 `feat/type-100`, 처음 열 곳을 보고받은 뒤 나머지). 만들어 본 결과와 결론: `~/.omd-workers/reports/2026-12-29-media/`, 가지 `research/media`의 `2-media.md`. 에이전트 시험 기록: `docs/research/2026-12-29-platform/1-agent-tests.md`(Codex 됨, Claude는 허용 단계).
 3. 승인 뒤 구현 → 프리뷰 → 최종 확인 → 합침. 그다음 폰 메뉴 B, 블로그 글 화면 B, 상위 100곳의 빈칸.
 
 ## 알아 둘 것
