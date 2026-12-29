@@ -268,7 +268,7 @@ fonts:
 
 The Starbucks site is a wall of warm halves. On 2026-12-29 the home page of starbucks.com stacks full-width parts, each half photograph and half colour: the house green `#006242` with white text, or a cream (`#f5f1eb`) with green text. The text is centred, short, and set in SoDo Sans; the button under it is a thin green outline. Above them all a green band asks the one question that matters in the morning: start an order. [Home](https://www.starbucks.com/)
 
-Three greens share the work. `#006242` fills the bands, `#00754a` is for what can be pressed and for the focus ring, and `#006241` for the links in text. The Rewards page has a palette of its own around them: creams, a dark leaf green for headlines, gold and near-black for the higher levels.
+Three greens share the work. `#006242` fills the green parts and the band under the header, with the button inside it. `#00754a` is the outline button, the filled button of the Rewards page and the focus ring. `#006241` is for the links in text. The Rewards page has a palette of its own around them: creams, a dark leaf green for headlines, gold and near-black for the higher levels.
 
 **Key characteristics:**
 - Full-width parts, half picture and half colour, without rounded corners
@@ -298,7 +298,7 @@ about.starbucks.com refused the reading on that day, so the history of the compa
 No design principles by Starbucks could be read. What the pages do, read on 2026-12-29:
 
 1. **One drink, one part.** Each part has a title, one or two sentences and one button.
-2. **Green means go.** What can be pressed is `#00754a`; what is only a ground is `#006242`.
+2. **The button takes its colour from its ground.** Green edge on cream, white edge on green, black in the white header.
 3. **Status has a colour.** Green, gold and near-black tell the levels of Rewards apart before the text does.
 
 ### Personas
@@ -313,7 +313,7 @@ The pages speak to guests who order for now and to members of Rewards at three l
 |---|---|---|
 | `primary` | `#00754a` | edge and label of the outline button; fill of Join now on the Rewards page; focus ring |
 | `on-primary` | `#ffffff` | text on green |
-| `band` | `#006242` | green parts and the band under the header |
+| `band` | `#006242` | green parts, the band under the header and the button in it |
 | `band-hover` | `#00422c` | Start an order on hover |
 | `canvas` | `#ffffff` | page, header, footer |
 | `surface` | `#f5f1eb` | cream parts |
@@ -456,7 +456,7 @@ The filled Join now of the Rewards page did not change under the pointer. Disabl
 ### Do
 
 - Split a part into a picture and a flat colour of the same height.
-- Use #00754a for what can be pressed and #006242 for a ground.
+- Use #00754a for the outline button and the focus ring, and #006242 to fill a part.
 - Put text on cream rather than on grey.
 - Give buttons a full round and a thin edge.
 

@@ -45,12 +45,10 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { chromium } from "playwright-core";
+import { launchBrowser, openUrl } from "./lib/open-browser.mjs";
 
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REFS = join(WEB, "references");
-const CHROME = process.env.OMD_CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const REAL_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 const MAX_DISTANCE = 60;
 const MIN_OCCURRENCES = 5;
 
@@ -87,8 +85,7 @@ function chromaCompatible(a, b) {
 
 const write = process.argv.includes("--write");
 const ids = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-const browser = await chromium.launch({ executablePath: CHROME, headless: true,
-  args: ["--disable-http2", "--disable-blink-features=AutomationControlled"] });
+const browser = await launchBrowser();
 
 for (const id of ids) {
   const file = join(REFS, id, "DESIGN.md");
@@ -101,13 +98,13 @@ for (const id of ids) {
     .map(([k, v]) => [k, v.toLowerCase()]);
   if (!declared.length || !front.homepage) { console.log(`\n### ${id} — 대상 아님`); continue; }
 
-  const ctx = await browser.newContext({ userAgent: REAL_UA, viewport: { width: 1440, height: 1000 },
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 },
     locale: "ko-KR", extraHTTPHeaders: { "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8" } });
   const page = await ctx.newPage();
   let live;
   try {
-    await page.goto(front.homepage, { waitUntil: "domcontentloaded", timeout: 25000 });
-    await page.waitForTimeout(2500);
+    const resp = await openUrl(page, front.homepage, { waitUntil: "domcontentloaded", timeout: 25000, wait: 2500 });
+    if (resp?.status() >= 400) throw new Error(`HTTP ${resp.status()}`);
     live = await page.evaluate(() => {
       const m = new Map();
       const toHex = (v) => { const x = String(v).match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);
@@ -121,7 +118,7 @@ for (const id of ids) {
       }
       return [...m];
     });
-  } catch (e) { console.log(`\n### ${id} — 접근 실패 ${String(e.message).slice(0, 40)}`); await ctx.close(); continue; }
+  } catch (e) { console.log(`\n### ${id} — 접근 실패 ${String(e.message).split("\n")[0]}`); await ctx.close(); continue; }
   await ctx.close();
 
   const liveMap = new Map(live);

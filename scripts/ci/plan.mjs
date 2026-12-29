@@ -85,7 +85,8 @@ export const RULES = [
   ['scripts/gen-llms-full.cjs', 'core', 'site'],
   ['scripts/{analytics,activation,execution}/**', 'core'],
   ['scripts/{lang,fonts,design-md-v3,hangul}/**', 'core', 'web', 'types'],
-  ['scripts/{growth,workers,content,readme,site-audit,t1,collection-r4,bench}/**'],
+  ['scripts/{workers,t1}/**', 'web'], // they read other people's sites: open-browser.test.ts
+  ['scripts/{growth,content,readme,site-audit,collection-r4,bench}/**'],
   ['scripts/ci/**', ...CHECKS],
   ['scripts/**', 'core', 'package', 'bench', 'catalog', 'web'],
   ['config/**', 'capture', 'web'],

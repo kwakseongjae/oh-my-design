@@ -14,7 +14,7 @@
  *
  * `--browser headless` (spawn.sh --mcp capture-headless) runs the same probe with no window, so a batch can run
  * while the owner is at the computer (docs/ROADMAP.md T0). The default stays the headed worker Chrome. A site that
- * blocks headless is recorded as BLOCKED by the worker and re-queued for the headed night window, never worked around.
+ * refuses an automated browser is recorded as BLOCKED and not read, not with the headed Chrome either (2026-12-29).
  */
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -58,7 +58,7 @@ server.registerTool('probe_page', {
     locale: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/).default('en-US'),
     mode: z.enum(['survey', 'states']).default('states'),
     viewport: z.enum(['desktop', 'phone']).default('desktop')
-      .describe('desktop = 1440x1000 (the default every reference was measured at). phone = 390x844 with touch and a phone user agent: only for a product that is a mobile web, and only when the order says so. Use the same viewport for the survey and the states call, and say in your report which one each value came from.'),
+      .describe('desktop = 1440x1000 (the default every reference was measured at). phone = 390x844 with touch, under the browser's own user agent (give the mobile address of a site that has one): only for a product that is a mobile web, and only when the order says so. Use the same viewport for the survey and the states call, and say in your report which one each value came from.'),
     controls: z.array(z.object({
       key: z.string().regex(/^[a-z0-9-]{1,30}$/),
       label: z.string().max(80).optional(),

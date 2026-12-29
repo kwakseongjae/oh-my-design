@@ -35,6 +35,9 @@ panasonic  cgv  sony  inflearn  yanolja  china-airlines  baemin  wanted
    HTTP 403  →  200, 컨트롤 렌더
 ```
 
+> 2026-12-29부터 이 방법은 쓰지 않는다. 도구는 자동 브라우저임을 밝히고, 거절하는 사이트는 읽지 않는다
+> (`web/scripts/lib/open-browser.mjs`). 그래서 아래의 90%는 지금 도구로 닿는 비율이 아니다.
+
 user-agent와 언어 헤더를 붙이고 자동화 플래그를 끈 것뿐이다. 우회가 아니라 **공개 페이지를
 사람의 브라우저와 같은 조건으로 받는 것**이다. 로그인·유료 장벽·접근 제어는 넘지 않으며,
 그런 표면은 애초에 이 카탈로그의 증거가 아니다.

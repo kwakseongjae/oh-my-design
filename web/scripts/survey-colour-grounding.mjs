@@ -25,13 +25,11 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { chromium } from "playwright-core";
+import { launchBrowser, openUrl, Refused } from "./lib/open-browser.mjs";
 
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(WEB, "..");
 const REFS = join(WEB, "references");
-const CHROME = process.env.OMD_CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const REAL_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
 const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 1] : d; };
@@ -57,8 +55,7 @@ for (const id of readdirSync(REFS).sort()) {
 const limit = Number(opt("limit", "0"));
 const list = limit > 0 ? targets.slice(0, limit) : targets;
 
-const browser = await chromium.launch({ executablePath: CHROME, headless: true,
-  args: ["--disable-http2", "--disable-blink-features=AutomationControlled"] });
+const browser = await launchBrowser();
 const rows = [];
 for (const t of list) {
   // 1) 번들
@@ -75,14 +72,13 @@ for (const t of list) {
   // 2) 라이브
   let live = null, note = "";
   if (t.homepage) {
-    const ctx = await browser.newContext({ userAgent: REAL_UA, viewport: { width: 1440, height: 1000 },
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 },
       locale: "ko-KR", extraHTTPHeaders: { "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8" } });
     const page = await ctx.newPage();
     try {
-      const resp = await page.goto(t.homepage, { waitUntil: "domcontentloaded", timeout: 22000 });
+      const resp = await openUrl(page, t.homepage, { waitUntil: "domcontentloaded", timeout: 22000, wait: 2200 });
       if ((resp?.status() ?? 0) >= 400) note = `HTTP ${resp.status()}`;
       else {
-        await page.waitForTimeout(2200);
         const seen = await page.evaluate(() => {
           const out = new Set();
           const toHex = (v) => { const m = String(v).match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);
@@ -99,7 +95,7 @@ for (const t of list) {
         const set = new Set(seen);
         live = t.colours.filter((c) => set.has(c)).length;
       }
-    } catch (e) { note = String(e.message).slice(0, 26); }
+    } catch (e) { note = e instanceof Refused ? e.message : String(e.message).slice(0, 26); }
     await page.close().catch(() => {}); await ctx.close().catch(() => {});
   }
   const row = { ...t, declared: t.colours.length, inBundle, live, note };

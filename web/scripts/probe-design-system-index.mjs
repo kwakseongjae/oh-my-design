@@ -65,9 +65,6 @@ import { readReferenceSource } from "./lib/reference-source.mjs";
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REFS = join(WEB, "references");
 
-const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-  + "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
-
 /** Below this, an llms.txt is a pointer rather than a roster — pega's had five. */
 const POINTER_ENTRY_CEILING = 12;
 
@@ -92,7 +89,7 @@ const isHtml = (body) => /^\s*(?:<!doctype|<html)/i.test(body.slice(0, 200));
 async function get(url) {
   try {
     const response = await fetch(url, {
-      headers: { "user-agent": UA, accept: "*/*" },
+      headers: { accept: "*/*" },
       redirect: "follow",
       signal: AbortSignal.timeout(15_000),
     });

@@ -110,7 +110,6 @@ const TARGETS = REGISTRY.filter((r) => !hasOfficialSvg(r.id) && !isHigh(r.id));
 
 /* ─────────── http ─────────── */
 
-const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
 const LANG = { KR: "ko-KR,ko;q=0.9,en;q=0.8", JP: "ja-JP,ja;q=0.9,en;q=0.8", TW: "zh-TW,zh;q=0.9,en;q=0.8", HK: "zh-HK,zh;q=0.9,en;q=0.8", CN: "zh-CN,zh;q=0.9,en;q=0.8" };
 const NO_RETRY = new Set([401, 403, 406, 429, 451]);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -141,7 +140,6 @@ async function get(url, { accept, lang, referer, timeout, max }) {
         redirect: "follow",
         signal: AbortSignal.timeout(timeout),
         headers: {
-          "user-agent": UA,
           accept,
           "accept-language": lang ?? "en-US,en;q=0.9",
           ...(referer ? { referer } : {}),
