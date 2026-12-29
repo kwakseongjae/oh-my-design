@@ -15,7 +15,8 @@
  *   { title, pageTitle, date, lede, about, basis,
  *     approvals: [ { tag, title, merge, summary, changes: [..], figures: [..], notShown: [..], recommend, reply } ],
  *     decisions: [ { id, group, title, ask, body, notes: [..], figures: [..], options: [ { k, t, d, rec } ] } ],
- *     request: { title, body, targets: [..], states: [..], label: "시험" },   label starts its line in the reply
+ *     look: { title, body, figures: [..] },   how work under way looks now; it asks for nothing
+ *     request: { title, body, targets: [..], states: [..], label: "시험", last: true },   label starts its line in the reply; last puts it below the decisions
  *     done: [ { k, t } ], running: [ { k, t } ], next: [ { k, t, mock } ],
  *     goals: { head: [..], rows: [[..]] }, numbers: [ { k, v, d } ], rules: [ { k, t } ] }
  * id is the section's hash and the key a pick is remembered under: ASCII, and never reused for another question.
@@ -70,6 +71,8 @@ const details = D.map((c) => '<section id="' + c.id + '" class="dec"><h2>' + c.n
 const approvals = (d.approvals ?? []).map((c, i) => '<section id="a' + (i + 1) + '" class="dec"><p class="cap">' + t(c.tag) + "</p><h2>" + t(c.title) + "</h2><p>" + t(c.summary) + "</p>" + (c.merge ? "<p><b>" + t(c.merge) + "</b></p>" : "") + "<h3>보게 될 변화</h3>" + list(c.changes) + (c.figures ?? []).map(figure).join("") + "<h3>그림으로 확인하지 못한 것</h3>" + list(c.notShown) + "<p><b>추천</b> " + t(c.recommend) + "</p><p><b>답</b> " + t(c.reply) + "</p></section>").join("");
 const R = d.request;
 const request = R ? '<section id="test" class="dec"><h2>' + esc(R.title) + "</h2>" + paras(R.body) + '<div class="tests">' + R.targets.map((x, i) => '<label for="t' + i + '">' + esc(x) + '<select id="t' + i + '" data-t="' + esc(x) + '"><option value="">아직</option>' + R.states.map((s) => "<option>" + esc(s) + "</option>").join("") + "</select></label>").join("") + "</div></section>" : "";
+const L = d.look;
+const look = L ? '<section id="look" class="dec"><h2>' + esc(L.title) + "</h2>" + paras(L.body) + (L.figures ?? []).map(figure).join("") + "</section>" : "";
 /* a table near the top, for "where does this stand"; on phones each row becomes a small list */
 const B = d.board;
 const board = B ? '<section id="board" class="dec"><h2>' + esc(B.title) + "</h2>" + paras(B.body) + '<table class="bd"><thead><tr>' + B.head.map((h) => "<th>" + esc(h) + "</th>").join("") + "</tr></thead><tbody>" + B.rows.map((r) => "<tr>" + r.map((c, i) => '<td data-h="' + esc(B.head[i]) + '">' + (i ? t(c) : "<b>" + t(c) + "</b>") + "</td>").join("") + "</tr>").join("") + "</tbody></table></section>" : "";
@@ -119,7 +122,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}th,td{t
 <div class="w">
 <div class="top"><h1>${esc(d.title)}</h1><p class="lede">${t(d.lede)}</p><div class="acts"><button type="button" class="b" id="all">추천대로 모두 고르기</button><button type="button" class="b line" id="clear">모두 지우기</button></div></div>
 <main>
-${sheet}${board}${request}${approvals}${details}
+${sheet}${board}${R?.last ? "" : request}${approvals}${details}${R?.last ? request : ""}${look}
 <section id="status" class="dec"><h2>한 일과 다음</h2><p class="cap">${t(d.basis)}</p>${kt([...(d.done ?? []), ...(d.running ?? [])])}<h3>답을 받으면 하는 순서</h3>${kt(d.next ?? [])}</section>
 <section id="goals" class="dec"><h2>목표와 남은 일</h2><div class="nums">${(d.numbers ?? []).map((n) => "<div><b>" + esc(n.v) + "</b>" + esc(n.k) + "<br><span>" + t(n.d) + "</span></div>").join("")}</div>${d.goals ? "<table><tr>" + d.goals.head.map((h) => "<th>" + esc(h) + "</th>").join("") + "</tr>" + d.goals.rows.map((r) => "<tr>" + r.map((c) => "<td>" + t(c) + "</td>").join("") + "</tr>").join("") + "</table>" : ""}${kt(d.rules ?? [])}</section>
 </main>

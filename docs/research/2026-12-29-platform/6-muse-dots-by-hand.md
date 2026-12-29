@@ -1,0 +1,57 @@
+# Muse and dots with our server, by hand (2026-12-29)
+
+Status: **Muse done, dots under way** (15:28, in the Aside browser, which the owner opened for it).
+
+Why Claude Code's own computer use is missing in this session, two separate reasons:
+1. The session runs in Code Mode (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in `~/.claude/settings.json`). The docs list computer use as unavailable there (code.claude.com/docs/en/code-mode, "Code Mode limitations"). With `0` in the shell of a new session it stays off.
+2. The account signed in is on a Team plan with the role "user"; on Team, computer use is "Owner-enabled" (docs, feature availability). Whether the Owner has enabled it was not checked.
+
+Aside instead: `aside mcp --computer-use --app Muse --app ChatGPT` starts and offers one `repl` tool limited to those two apps, but every call answers "Computer Use is turned off. Ask the user to turn it on in Aside, in Settings › Capabilities › Computer Use." (The state file says it was turned on at 14:36; at 15:17 it is off.) macOS permissions are not checked yet.
+
+## What the server gives (read with curl at 15:11, raw answers in `baseline/`)
+
+| Value | Server says |
+|---|---|
+| Product orange | #ff6f0f (box-button background, white text), hover and pressed #ff9e66 |
+| Marketing orange | #ff6600 (marketing-primary, 36px high, radius 9999px, 14px / 500) |
+| Text | #212124; muted #868b94; hairline #eaebee; background #f2f3f6; surface #f7f8fa |
+| Button height | product: not given; marketing: 36px |
+| Faces | `System` only; no named face |
+| Radius | 6, 8, 9999px |
+| Body | 16px / 400 / 150% |
+| Logos | Karrot: combined.svg, symbol.svg. Toss: wordmark.svg, symbol.svg. All "company's own, no licence found" |
+
+Server: oh-my-design 2.3.0, 13 tools, all marked read-only, about 1 to 2 s an answer. `agents.md` answers 200, 2,103 bytes.
+
+## Muse (web, muse.ai in Aside, 15:20 to 15:27, by the main session)
+
+Works. It writes its own connector to our server and keeps it.
+
+| Step | What happened | Time | Allow clicks |
+|---|---|---|---|
+| 1. New side chat (채팅 및 사이드 채팅 열기, 새로운 사이드 채팅), paste our "first message" | Connector `custom.oh-my-design` and a skill made and saved; 13 tools seen; search for a calm finance app gave K bank, Klarna, Toss | 2 min 19 s | 10 |
+| 2. Another new chat: 당근 느낌으로 중고 자전거를 파는 화면을 만들어 줘. oh-my-design에서 값을 가져와서 써 줘. | Used the saved connector without being told the address; made a phone screen that can be pressed | under 2 min | 10 |
+| 3. Same chat: 당근이랑 토스 로고 줘 | Links to the right four SVG files, with the licence warning | under 1 min 45 s | 2 |
+
+- **Right:** every value it named is the server's (K bank, Klarna, Toss in step 1; ten Karrot values in step 2).
+- **Its own:** the green of the manner temperature, emoji as thumbnails, a made-up seller and text (it said the bicycle and the text were new).
+- **Wrong:** Korean lines break inside words (부드/럽습니다, 드릴/게요).
+- **Friction:** it asks again for every call: 한 번만 허용 / 이 사이트 항상 허용 / 거부. "Always" covers oh-my-design.kr and its subdomains. 22 clicks in all with "once".
+- **Logos** show as link cards with a file name, not as a picture.
+
+**Our page should say:** paste the first message; when it asks, check the address; 이 사이트 항상 허용 saves some ten clicks a task. After that, name oh-my-design in the request.
+**Our server should:** put the Korean line-break rule (word-break: keep-all) in the brief of a Korean reference; offer a PNG beside each SVG, so a chat can show it (not tried).
+
+Pictures: muse-1-connected.png, muse-2-karrot.png, muse-3-screen.png, muse-4-logos.png.
+
+## ChatGPT (dots), chatgpt.com in Aside, from 15:27, by the main session
+
+**Stopped before creating:** the form is filled in; the agreement box and the last button are the owner's.
+
+Steps as shown in Korean, no developer mode needed on this account (Pro):
+1. 플러그인 (left menu), then 추가, then 사용자 지정 MCP 서버 추가. (The same menu has 플러그인 만들기 and 플러그인 압축 파일 업로드.)
+2. 이름 `oh-my-design`; 설명 optional; 연결: 서버 URL (not 터널) `https://oh-my-design.kr/api/mcp`; 인증: change OAuth to 인증 없음.
+3. Tick 이해했으며 계속 진행하겠습니다 (it warns that a server you do not trust can take what you share), then 플러그인으로 생성.
+Icon is optional: PNG, 256 px or more, 10 KB at most. We could offer one that fits.
+
+Pictures: dots-1-form.png, dots-2-filled.png.
