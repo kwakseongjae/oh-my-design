@@ -10,7 +10,9 @@ What was run on this machine against a production build of this branch (`next bu
 | Plain curl | yes | below |
 | Codex CLI 0.177.3, by hand on 2026-12-29, against the live site | yes, 1 run | chose `search_references`, then `get_design_brief` in Korean, by itself; gave Karrot's colours and said which button height the file does not have; made nothing up |
 | Claude on the web, by hand on 2026-12-29, against the live site | **connected only** | the “Add to Claude” link fills in the name and the address; then Continue, Review and add, Connect. It called `search_references` and stopped at the permission question, so no answer has come back yet |
-| Muse, ChatGPT and dots, Pickle, Grok and Grok Bot, Claude Duet, Cursor, Gemini | **no** | needs an account; the hand tests in the integration research are still the only check |
+| Muse on the web, by hand on 2026-12-29, against the live site | yes, 3 requests | our first message made it write its own connector and keep it (13 tools seen); a later chat used it without being told the address and made a Karrot screen; it gave the four right logo files for Karrot and Toss. Every value it named is the server's. It asks for permission at every call unless the site is always allowed, and broke Korean lines inside words |
+| ChatGPT, by hand on 2026-12-29, against the live site | **connected only** | Plugins, add, own MCP server; name, server URL, no sign-in; tick the notice, create; then one more button, “oh-my-design 연결”. The buttons were seen in Korean. No answer recorded yet |
+| dots, Pickle, Grok and Grok Bot, Claude Duet, Cursor, Gemini | **no** | needs an account; the hand tests in the integration research are still the only check |
 | The deployed site (Vercel, its CDN, the rate limit with Redis) | **no** | nothing here has been deployed |
 
 ## 1. Official MCP client

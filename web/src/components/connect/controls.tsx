@@ -36,9 +36,9 @@ export function AgentChooser({ choices, start, label, said }: { choices: readonl
   }, [choices, setAt]);
   return (
     <>
-      <div className="kit-panel cn-grid" {...group} aria-label={label}>
+      <div className="kit-panel kit-agent-cells" {...group} aria-label={label}>
         {choices.map((c, i) => (
-          <button key={c.give.agent} id={c.give.agent} className="kit-card kit-pick cn-agent" {...option(i)}>
+          <button key={c.give.agent} id={c.give.agent} className="kit-card kit-pick kit-agent-cell" {...option(i)}>
             <b>{c.name}</b>
             <small>{c.way}</small>
             {c.picture}

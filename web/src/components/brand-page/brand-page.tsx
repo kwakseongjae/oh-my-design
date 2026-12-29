@@ -17,12 +17,12 @@ import { screensServicePath } from "@/components/screens/copy";
 import { ScreensNotice } from "@/components/screens/notice";
 import { SCREENS_NOTICE } from "@/components/screens/notice-copy";
 import { AGENT_MARKS } from "@/data/agent-marks";
-import { AGENTS, FIRST_AGENT, handoverOf, MCP_ADDRESS, UNTRIED } from "@/data/agents";
+import { AGENTS, FIRST_AGENT, handoverOf, UNTRIED } from "@/data/agents";
 import type { About, BrandPageModel, Fact, LogoCard, Part, ScreensSection, ShapeSection, ShownFace, TypeSection } from "@/lib/brand-page/page.server";
-import type { ComponentSample, Paint } from "@/lib/brand-page/recorded";
 import { contrastRatio } from "@/lib/contrast";
-import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, hasSidePadding, ownLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
+import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
 import { CopyDoc, DocProvider } from "./doc";
+import { groundFor, Sample } from "./sample";
 import { centred } from "@/components/kit/centred";
 import { LOGO_WORDS, LogoDues } from "@/components/kit/logo-words";
 import { AskCopy, CodeCopy, ColorStrip, ConnectPanel, FollowBar, LogoActions, OfficialLink, PageStart } from "./islands";
@@ -118,7 +118,7 @@ function AboutSection({ about, t }: { about: About; t: BrandPageCopy }) {
               <b>{title}</b>
               <p>{text}</p>
               {value.kind === "color" ? <em><u style={{ background: value.hex, color: contrastRatio(value.hex, "#ffffff") >= 4.5 ? "#ffffff" : "#13131a" }}>{value.hex}</u></em>
-                : value.kind === "part" ? <em><Sample part={{ kind: "main", sample: value.sample }} t={t} still /></em>
+                : value.kind === "part" ? <em><Sample sample={value.sample} word={t.parts.sample.main} still /></em>
                   : line ? <em style={value.kind === "names" && value.css ? { fontFamily: value.css } : undefined}>{line}</em> : null}
             </div>
           );
@@ -222,39 +222,6 @@ function Shape({ shape, t }: { shape: ShapeSection; t: BrandPageCopy }) {
   );
 }
 
-const VARS: readonly [keyof Paint, string][] = [["fill", "bg"], ["text", "fg"], ["border", "bd"], ["shadow", "sh"], ["outline", "ol"], ["outlineOffset", "oo"], ["opacity", "op"]];
-/** A state's paint as custom properties, so that the real pointer and the real keyboard bring it out (brand-page.css). */
-const vars = (paint: Paint, prefix = "") => Object.fromEntries(VARS.flatMap(([key, name]) => (paint[key] === undefined ? [] : [[`--${prefix}${name}`, paint[key]]])));
-
-/** One part, drawn from its recorded values. It answers the pointer and the keyboard only in the ways the file records. */
-function Sample({ part, t, still = false }: { part: Part; t: BrandPageCopy; still?: boolean }) {
-  const s: ComponentSample = part.sample;
-  const paint = (...keys: string[]) => s.states.find((state) => keys.includes(state.key))?.paint ?? {};
-  const hover = paint("hover"), press = paint("pressed", "active"), focus = paint("focus");
-  // A label the file quotes ("송금하기") is the control's own; otherwise a plain word stands in.
-  const label = /["'“”‘’「」]([^"'“”‘’「」]{1,18})["'“”‘’「」]/.exec(s.name)?.[1] ?? t.parts.sample[part.kind];
-  const props = {
-    className: "bp-pt",
-    "data-type": s.type,
-    style: {
-      ...vars({ fill: s.fill, text: s.text, border: s.borderCss, shadow: s.shadow }), ...vars(hover, "h-"), ...vars(press, "a-"), ...vars(focus, "f-"),
-      ...(focus.shadow && !focus.outline ? { "--f-ol": "none" } : {}),
-      borderRadius: s.radius, height: s.height, padding: s.type !== "input" && hasSidePadding(s) ? s.padding : undefined, fontFamily: s.family, fontSize: s.fontSize, fontWeight: s.fontWeight,
-    } as CSSProperties,
-  };
-  const answers = !still && s.states.some((state) => ["hover", "pressed", "active", "focus"].includes(state.key));
-  return answers ? <button type="button" {...props}>{label}</button> : <span {...props}>{label}</span>;
-}
-
-/** The ground is white. White text on no fill would vanish there, and so would a white control with no edge. */
-const groundFor = (s: ComponentSample): "dark" | "soft" | undefined => {
-  const near = (v?: string) => /^#[0-9a-f]{6}$/i.test(v ?? "") && contrastRatio(v!, "#ffffff") < 1.08;
-  const alpha = /^(?:rgb|hsl)a?\(.*[,/]\s*([\d.]+)(%?)\s*\)$/.exec(s.fill && s.fill.split(/[,/]/).length > 3 ? s.fill : "");
-  const clear = s.fill === undefined || s.fill === "transparent" || (alpha !== null && Number(alpha[1]) / (alpha[2] ? 100 : 1) < 0.5);
-  if (clear && /^#[0-9a-f]{6}$/i.test(s.text ?? "") && contrastRatio(s.text!, "#ffffff") < 1.6) return "dark";
-  return near(s.fill) && !s.borderCss && !s.shadow ? "soft" : undefined;
-};
-
 function Parts({ parts, t }: { parts: readonly Part[]; t: BrandPageCopy }) {
   const own = ownLine(t.parts, parts.map((p) => p.sample));
   return (
@@ -263,7 +230,7 @@ function Parts({ parts, t }: { parts: readonly Part[]; t: BrandPageCopy }) {
       <div className="kit-panel" style={cols(parts.length === 4 ? 2 : parts.length)}>
         {parts.map((part) => (
           <div key={part.sample.name} className="kit-card bp-plate bp-part" data-ground={groundFor(part.sample)}>
-            <Sample part={part} t={t} />
+            <Sample sample={part.sample} word={t.parts.sample[part.kind]} />
             <small>{t.parts.kind[part.kind]}</small>
             <small>{t.parts.spec(part.sample)}</small>
           </div>
@@ -346,7 +313,7 @@ function Connect({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
       <h2 id="connect-heading">{t.agents.title}</h2>
       <div className="kit-panel">
         <ConnectPanel
-          reference={page.id} address={MCP_ADDRESS} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT)} labels={t.agents} said={COPY_SAID[page.locale]}
+          reference={page.id} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT)} label={t.agents.list} said={COPY_SAID[page.locale]}
           agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} />, untried: a.steps ? null : UNTRIED[page.locale] }))}
         />
       </div>

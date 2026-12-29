@@ -33,6 +33,12 @@ function remember(to: SiteLocale, from: SiteLocale | null, note = true) {
   }
 }
 
+/** A plain link to a page in another language that keeps the choice, as the picker does: `/` alone would follow the old one (src/proxy.ts). */
+export function LocaleLink({ to, from, href }: { to: SiteLocale; from: SiteLocale; href: string }) {
+  const m = SITE_LOCALE_META[to];
+  return <a href={href} hrefLang={m.hreflang} lang={m.htmlLang} onClick={() => remember(to, from, false)}>{m.label}</a>;
+}
+
 export interface LocaleSwitchText {
   lang: string;
   langTitle: string;
@@ -87,7 +93,8 @@ function warm(current: SiteLocale | null, origin: string, hrefs?: Partial<Record
     }
     if (hrefs) return;
     const phone = matchMedia("(max-width:900px)").matches;
-    for (const l of new Set(others.flatMap((x) => [...dropAssets(x, phone), posterOf(x, phone)]))) {
+    // English and Korean homes have no keyboard to fetch (components/home).
+    for (const l of new Set(others.filter((x) => x === "ja" || x === "zh-tw").flatMap((x) => [...dropAssets(x, phone), posterOf(x, phone)]))) {
       const img = new Image();
       img.decoding = "async";
       img.src = `${origin}${l}`;

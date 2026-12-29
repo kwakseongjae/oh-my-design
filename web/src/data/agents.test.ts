@@ -23,8 +23,9 @@ describe("the agents", () => {
   });
 
   it("have steps only where somebody took them, the same number in both languages", () => {
-    // Claude was connected on 2026-12-29 but has not answered yet, so it has steps and no date.
-    expect(AGENTS.filter((a) => a.steps).map((a) => a.id)).toEqual(["claude-code", "codex", "claude"]);
+    expect(AGENTS.filter((a) => a.steps).map((a) => a.id)).toEqual(["claude-code", "codex", "chatgpt", "muse", "claude"]);
+    // ChatGPT and Claude were connected on 2026-12-29 but have not answered yet, so they have steps and no date.
+    expect(AGENTS.filter((a) => a.steps && !a.tested).map((a) => a.id)).toEqual(["chatgpt", "claude"]);
     for (const a of AGENTS) {
       if (a.tested) expect(a.steps, a.id).not.toBeNull();
       if (a.steps) expect(a.steps.ko, a.id).toHaveLength(a.steps.en.length);

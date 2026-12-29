@@ -76,35 +76,20 @@ export function FollowBar({ label, children }: { label: string; children: ReactN
   return <div className="bp-bar" role="group" aria-label={label} data-on={on || undefined} inert={!on}>{children}</div>;
 }
 
-/** All the agents in a row, and one button for the one picked. */
-export function ConnectPanel({ reference, agents, start, labels, said, address }: {
+/** All the agents in a row, each with its name, and one button for the one picked. */
+export function ConnectPanel({ reference, agents, start, label, said }: {
   reference: string;
   agents: readonly { give: Handover; name: string; tile: ReactNode; untried: string | null }[];
   start: number;
-  labels: { list: string; other: string };
+  label: string;
   said: Omit<CopyLabels, "copy">;
-  address: string;
 }) {
   const { at, group, option } = usePick(agents.length, start, (i) => trackAgentPick({ reference, agent: agents[i].give.agent }));
-  const [done, setDone] = useState(false);
   const { give, untried } = agents[at];
   return (
     <div className="kit-card bp-connect">
-      <div className="bp-agents">
-        <div {...group} aria-label={labels.list}>
-          {agents.map((a, i) => <button key={a.give.agent} className="kit-pick" aria-label={a.name} title={a.name} {...option(i)}>{a.tile}</button>)}
-        </div>
-        <button
-          type="button" className="kit-pick" aria-label={labels.other} title={labels.other}
-          onClick={async (event) => {
-            if (!(await copyText(address, { restoreTarget: event.currentTarget, onSuccess: () => trackAgentCopy({ reference, agent: "any", what: "address" }) }))) return;
-            setDone(true);
-            setTimeout(() => setDone(false), 1600);
-          }}
-        >
-          <span className="kit-agent" data-kind="line"><Icon name={done ? "check" : "link"} /></span>
-          <span className="bp-said" aria-live="polite">{done ? said.copied : ""}</span>
-        </button>
+      <div className="bp-agents" {...group} aria-label={label}>
+        {agents.map((a, i) => <button key={a.give.agent} className="kit-pick" {...option(i)}>{a.tile}<span>{a.name}</span></button>)}
       </div>
       <HandoverButton give={give} said={said} onGiven={({ agent, what }) => trackAgentCopy({ reference, agent, what })} />
       {untried ? <small>{untried}</small> : null}

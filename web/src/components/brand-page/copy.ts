@@ -42,7 +42,7 @@ export interface BrandPageCopy {
   logo: { title: string; copy: CopyLabels; get: string };
   screens: { title: string; alt: (title: string) => string };
   ask: { title: string; kind: Record<AskKind, string>; copy: CopyLabels };
-  agents: { title: string; list: string; other: string };
+  agents: { title: string; list: string };
   near: string;
   source: { before: string; between: string; after: (more: number, checked: string | null) => string; official: string };
 }
@@ -140,7 +140,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     logo: { title: "Logo", copy: { copy: "SVG", ...COPY_SAID.en }, get: "Download" },
     screens: { title: "Real screens", alt: (t) => `${t}, as it first opens` },
     ask: { title: "Ask like this", kind: { screen: "Screen", cards: "Card post", slides: "Slides" }, copy: { copy: "Copy", ...COPY_SAID.en } },
-    agents: { title: "Connect the agent you use", list: "Agents", other: "Copy the address for another agent" },
+    agents: { title: "Connect the agent you use", list: "Agents" },
     near: "Similar companies",
     source: { before: "Read on ", between: ", ", after: (more, checked) => `${more ? ` and ${more} more` : ""}${checked ? `, last on ${checked}` : ""}.`, official: "Official design site" },
   },
@@ -183,7 +183,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     logo: { title: "로고", copy: { copy: "SVG", ...COPY_SAID.ko }, get: "받기" },
     screens: { title: "실제 화면", alt: (t) => `${t} 첫 화면` },
     ask: { title: "이렇게 부탁해 보세요", kind: { screen: "화면", cards: "카드뉴스", slides: "PPT" }, copy: { copy: "복사", ...COPY_SAID.ko } },
-    agents: { title: "쓰던 에이전트에 연결하세요", list: "에이전트", other: "다른 에이전트에 줄 주소 복사" },
+    agents: { title: "쓰던 에이전트에 연결하세요", list: "에이전트" },
     near: "비슷한 기업",
     source: { before: "값은 ", between: ", ", after: (more, checked) => `${more ? ` 외 ${more}곳` : ""}에서 확인했습니다.${checked ? ` 마지막으로 본 날은 ${checked.replace(/^(\d+)-0?(\d+)-0?(\d+).*$/, "$1년 $2월 $3일")}입니다.` : ""}`, official: "공식 디자인 사이트" },
   },

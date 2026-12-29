@@ -96,6 +96,24 @@
 }
 .kit-agents{display:flex;gap:4px;--size:26px}
 
+/* the agents as cells: name, how it connects, its mark in the corner */
+.kit-agent-cells{--cols:3;--cols-s:2}
+.kit .kit-agent-cell{position:relative;display:flex;flex-direction:column;align-items:flex-start;height:172px;padding:22px 24px;scroll-margin-top:calc(var(--sq-header-h) + 16px)}
+.kit-agent-cell>:is(b,small){position:relative;z-index:2}
+.kit-agent-cell b{font-size:19px;font-weight:640;letter-spacing:-.022em;line-height:1.4}
+.kit-agent-corner{--size:72px}
+.kit-agent-corner .kit-agent{position:absolute;right:26px;bottom:24px;box-shadow:0 0 0 1px rgba(19,19,26,.07),var(--sq-lift);transition:transform .45s var(--ease)}
+.kit-agent-corner .kit-rings i{--w:72px;--k:13px;right:calc(26px - var(--k));bottom:calc(24px - var(--k));height:calc(72px + var(--k)*2);border-radius:calc(20px + var(--k));-webkit-mask:linear-gradient(to left,#000 45%,transparent);mask:linear-gradient(to left,#000 45%,transparent)}
+.kit-agent-corner .kit-rings i:nth-child(2){--k:29px}
+.kit-agent-corner .kit-rings i:nth-child(3){--k:48px}
+.kit-agent-cell:hover .kit-agent{transform:translateY(-4px)}
+.kit-agent-cell:hover .kit-rings i{transform:scale(1.04)}
+.kit-three{position:absolute;right:18px;bottom:20px;display:flex}
+.kit-three img{display:block;width:62px;height:62px;margin-left:-12px;transition:transform .45s var(--ease)}
+.kit-agent-cell:hover .kit-three img{transform:translateY(-6px)}
+.kit-agent-cell:hover .kit-three img:nth-child(2){transform:translateY(-12px);transition-delay:.04s}
+.kit-agent-cell:hover .kit-three img:nth-child(3){transition-delay:.08s}
+
 /* a brand, or a field with three of its brands: grey at rest, their own colours on approach. Upright, whole, never recoloured. */
 .kit-brand{--w:116px;display:flex;flex-direction:column;align-items:flex-start;height:164px;padding:20px 22px;text-align:left}
 .kit-brand>:is(b,small){position:relative;z-index:3}
@@ -159,6 +177,14 @@
   .kit-sec{padding-top:80px}
   .kit-panel{border-radius:26px;grid-template-columns:repeat(var(--cols-s,1),minmax(0,1fr))}
   .kit-card{border-radius:20px}
+  .kit .kit-agent-cell{height:148px;padding:17px 18px}
+  .kit-agent-cell b{font-size:17px}
+  .kit-agent-corner{--size:54px}
+  .kit-agent-corner .kit-agent{right:18px;bottom:16px}
+  .kit-agent-corner .kit-rings{display:none}
+  .kit-three{right:10px;bottom:14px}
+  .kit-three img{width:46px;height:46px}
+  .kit-agent-cell:last-child{grid-column:1/-1}
   .kit-brand{height:148px;padding:16px 18px}
   .kit-brand b{font-size:16px}
   .kit-brand[data-wide]{--logo:calc(34px*var(--span))}

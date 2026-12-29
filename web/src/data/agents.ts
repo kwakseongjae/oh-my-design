@@ -34,6 +34,8 @@ export interface Agent {
   action: Both<string>;
   /** What the person who connected it did, in order; a word between ** is the vendor's own label. */
   steps: Both<readonly string[]> | null;
+  /** The step that uses what is given, counted from 0; the first when left out. */
+  givenAt?: number;
   note?: Both<string>;
 }
 
@@ -60,8 +62,14 @@ export const AGENTS: readonly Agent[] = [
     action: { en: "Copy the Codex command", ko: "Codex 명령 복사" },
   },
   {
-    id: "chatgpt", tested: null, way: ADDRESS, steps: null,
+    id: "chatgpt", tested: null, way: ADDRESS,
     setup: { kind: "address", text: same(MCP_ADDRESS) },
+    // Seen in Korean only, so the English says what each button does and quotes none.
+    steps: {
+      en: ["In ChatGPT open Plugins from the left menu, press Add and choose to add your own MCP server.", "Name it oh-my-design, paste this address as the server URL, and set sign-in to none.", "Tick that you understand, then create it.", "On the next screen press the button that connects oh-my-design."],
+      ko: ["ChatGPT 왼쪽 메뉴에서 **플러그인**, **추가**, **사용자 지정 MCP 서버 추가**를 차례로 누릅니다.", "이름은 oh-my-design, 서버 URL은 이 주소로 넣고 인증은 **인증 없음**으로 바꿉니다.", "**이해했으며 계속 진행하겠습니다**에 표시하고 **플러그인으로 생성**을 누릅니다.", "다음 화면에서 **oh-my-design 연결**을 누릅니다."],
+    },
+    givenAt: 1,
     action: { en: "Copy the address for ChatGPT", ko: "ChatGPT에 넣을 주소 복사" },
   },
   {
@@ -70,7 +78,11 @@ export const AGENTS: readonly Agent[] = [
     action: { en: "Copy the address for dots", ko: "dots에 넣을 주소 복사" },
   },
   {
-    id: "muse", tested: null, way: MESSAGE, steps: null,
+    id: "muse", tested: { on: "2026-12-29", evidence: "docs/agent-doors/E2E.md" }, way: MESSAGE,
+    steps: {
+      en: ["Open a new chat and send this message.", "When it asks for permission, check that the address is oh-my-design.kr. Allowing the site always keeps it from asking at every step.", "From then on name oh-my-design in what you ask: “make a screen that looks like Karrot, with the values from oh-my-design”."],
+      ko: ["새 채팅을 열고 이 글을 보냅니다.", "허용을 물으면 주소가 oh-my-design.kr인지 확인합니다. **이 사이트 항상 허용**을 고르면 단계마다 다시 묻지 않습니다.", "다음부터는 “당근 느낌으로 화면을 만들어 줘. oh-my-design에서 값을 가져와 줘”처럼 oh-my-design을 함께 말합니다."],
+    },
     setup: { kind: "message", text: {
       en: `Make a connector called oh-my-design.\nAddress: ${MCP_ADDRESS}\nKind: remote MCP server, streamable HTTP, no sign-in, read-only\nOnce it is connected, find “calm finance app”, show me what you get, and save it so I can use it again.\nIf that does not work, read ${AGENTS_PAGE} and do what it says.`,
       ko: `oh-my-design이라는 커넥터를 만들어 줘.\n주소: ${MCP_ADDRESS}\n방식: 원격 MCP 서버, streamable HTTP, 로그인 없음, 읽기 전용\n연결되면 ‘차분한 금융 앱’을 찾아서 보여 주고, 다음에도 쓸 수 있게 저장해 줘.\n안 되면 ${AGENTS_PAGE} 를 읽고 거기 적힌 대로 해 줘.`,

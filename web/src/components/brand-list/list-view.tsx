@@ -8,11 +8,11 @@
 import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BrandCard, CornerTile, Rings } from "@/components/kit/brand-card";
+import { BrandCard, FieldCard } from "@/components/kit/brand-card";
 import { FindField } from "@/components/kit/find-field";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { trackDetailOpen } from "@/lib/design-systems/analytics";
-import type { BrandListModel, ListField, ListGroup, ListRow } from "@/lib/brand-list.server";
+import type { BrandListModel, ListGroup, ListRow } from "@/lib/brand-list.server";
 import { LIST_COPY, type ListCopy } from "./copy";
 
 const GRID = { "--cols": 4, "--cols-s": 2 } as CSSProperties;
@@ -129,7 +129,7 @@ export function ListView({ list, count }: { list: BrandListModel; count: number 
       ))}
       <section id="fields" className="ls-fields">
         <h2>{t.fields}</h2>
-        <div className="kit-panel" style={GRID}>{fields.map((f) => <FieldCard key={f.key} field={f} count={t.count(f.ids.length)} on={f.key === field} />)}</div>
+        <div className="kit-panel" style={GRID}>{fields.map((f) => <FieldCard key={f.key} name={f.name} count={t.count(f.ids.length)} faces={f.faces} href={`#${f.key}`} on={f.key === field} />)}</div>
       </section>
     </div>
   );
@@ -142,17 +142,6 @@ function Heading({ title, count, all, href = "#fields" }: { title: string; count
       <h2>{title} <span>{count}</span></h2>
       <a className="kit-pill kit-pill-small" href={href}>{all}</a>
     </div>
-  );
-}
-
-function FieldCard({ field, count, on }: { field: ListField; count: string; on: boolean }) {
-  return (
-    <a className="kit-card kit-brand kit-pick" data-field="true" href={`#${field.key}`} aria-current={on || undefined}>
-      <b>{field.name}</b>
-      <small>{count}</small>
-      <Rings />
-      {field.faces.map((picture, i) => <CornerTile key={i} picture={picture} />)}
-    </a>
   );
 }
 

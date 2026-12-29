@@ -89,23 +89,10 @@
   html[data-scheme="device"] .bp-shape[data-deep]{--d:var(--sq-ink-2)}
 }
 
-/* a plate: white in both schemes, dark for what was drawn for a dark ground */
-.bp-plate{background:var(--sq-plate);color:#13131a;--sq-focus:var(--sq-p600)}
-.kit .bp-plate small{color:#5a5a63}
-.bp-plate[data-ground="soft"]{background:#efeff4}
-.bp-plate[data-ground="dark"]{background:var(--sq-plate-ink);color:#f5f5f8;--sq-focus:var(--sq-p400)}
-.kit .bp-plate[data-ground="dark"] small{color:#a4a4ae}
-
 /* parts: they answer the pointer and the keyboard as the file records it */
 .bp-part{height:184px;display:grid;place-items:center;padding:0 16px 34px}
 .bp-part>small{position:absolute;left:24px;bottom:18px}
 .bp-part>small+small{left:auto;right:24px}
-.bp-pt{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:0 16px;font-size:15px;font-weight:600;line-height:1.2;letter-spacing:0;white-space:nowrap;background:var(--bg,transparent);color:var(--fg,#13131a);border:var(--bd,0 solid);box-shadow:var(--sh,none);transition:background-color .15s,box-shadow .15s,opacity .15s}
-.bp-pt[data-type="input"]{width:min(300px,100%);justify-content:flex-start;padding:0 20px;font-weight:400}
-button.bp-pt:hover{background:var(--h-bg,var(--bg,transparent));color:var(--h-fg,var(--fg,#13131a));border:var(--h-bd,var(--bd,0 solid));box-shadow:var(--h-sh,var(--sh,none));outline:var(--h-ol,none);outline-offset:var(--h-oo,0);opacity:var(--h-op,1)}
-.kit button.bp-pt:focus-visible{background:var(--f-bg,var(--bg,transparent));color:var(--f-fg,var(--fg,#13131a));border:var(--f-bd,var(--bd,0 solid));box-shadow:var(--f-sh,var(--sh,none));outline:var(--f-ol,2px solid var(--sq-focus));outline-offset:var(--f-oo,3px);opacity:var(--f-op,1)}
-button.bp-pt:active{background:var(--a-bg,var(--h-bg,var(--bg,transparent)));color:var(--a-fg,var(--h-fg,var(--fg,#13131a)));border:var(--a-bd,var(--h-bd,var(--bd,0 solid)));box-shadow:var(--a-sh,var(--h-sh,var(--sh,none)));opacity:var(--a-op,var(--h-op,1))}
-
 /* logo */
 .bp-logo{height:220px;display:grid;place-items:center}
 .bp-logo img{display:block;height:76px;max-width:64%;object-fit:contain}
@@ -130,13 +117,10 @@ button.bp-pt:active{background:var(--a-bg,var(--h-bg,var(--bg,transparent)));col
 
 /* the agents: one to pick, one button */
 .bp-connect{display:grid;justify-items:center;gap:24px;padding:34px;text-align:center}
-.bp-agents{display:grid;grid-template-columns:9fr 1fr;gap:4px;width:100%;max-width:760px;--size:52px}
-.bp-agents>div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
-.bp-agents button{position:relative;display:grid;justify-items:center;padding:8px 0;border-radius:18px}
+.bp-agents{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:100%;--size:52px}
+.bp-agents button{display:grid;justify-items:center;gap:8px;padding:12px 2px 10px;border-radius:18px;font-size:14px;font-weight:560;line-height:1.35;letter-spacing:-.01em;color:var(--sq-ink-2)}
 .bp-agents .kit-agent{transition:transform .35s var(--ease)}
 .bp-agents button:hover .kit-agent{transform:translateY(-2px)}
-.bp-agents .kit-agent[data-kind="line"]{background:var(--sq-panel);box-shadow:none;color:var(--sq-ink-2)}
-.bp-said{position:absolute;top:100%;font-size:14px;line-height:1.5;white-space:nowrap}
 /* in the cell's own margin, so that nothing moves when another agent is picked */
 .bp-connect>small{position:absolute;left:12px;right:12px;bottom:8px}
 
@@ -199,8 +183,7 @@ button.bp-pt:active{background:var(--a-bg,var(--h-bg,var(--bg,transparent)));col
   .bp-wide img{height:226px}
   .bp-ask{min-height:170px;padding:22px}
   .bp-connect{padding:22px 16px}
-  .bp-agents{grid-template-columns:repeat(5,minmax(0,1fr));--size:44px}
-  .bp-agents>div{display:contents}
+  .bp-agents{grid-template-columns:repeat(3,minmax(0,1fr));--size:46px}
   .bp-bar{left:14px;right:14px;bottom:14px;justify-content:space-between;transform:translateY(90px)}
   .bp-bar[data-on]{transform:none}
   .bp-bar b{margin-right:0;flex:1 1 0;min-width:0;font-size:15px}

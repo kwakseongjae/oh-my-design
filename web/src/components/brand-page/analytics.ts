@@ -9,8 +9,8 @@ export function trackAgentPick(args: { reference: string; agent: AgentId }) {
   event("ds_agent_pick", args);
 }
 
-/** What that agent needs, handed over; `any` with the plain address. Not an export: it never moves the public install count. */
-export function trackAgentCopy(args: { reference: string; agent: AgentId | "any"; what: Handover["what"] }) {
+/** What that agent needs, handed over. Not an export: it never moves the public install count. */
+export function trackAgentCopy(args: { reference: string; agent: AgentId; what: Handover["what"] }) {
   event("ds_agent_copy", args);
 }
 

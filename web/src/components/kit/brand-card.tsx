@@ -41,3 +41,15 @@ export function BrandCard({ brand }: { brand: BrandCardData }) {
     </Link>
   );
 }
+
+/** A field on a cell, with three of its companies. */
+export function FieldCard({ name, count, faces, href, on }: { name: string; count: string; faces: readonly TilePicture[]; href: string; on?: boolean }) {
+  return (
+    <a className="kit-card kit-brand kit-pick" data-field="true" href={href} aria-current={on || undefined}>
+      <b>{name}</b>
+      <small>{count}</small>
+      <Rings />
+      {faces.map((picture, i) => <CornerTile key={i} picture={picture} />)}
+    </a>
+  );
+}

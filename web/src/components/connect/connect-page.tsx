@@ -5,8 +5,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
-import { AgentTile } from "@/components/kit/agent-mark";
-import { Rings } from "@/components/kit/brand-card";
+import { AgentPicture, AgentTile } from "@/components/kit/agent-mark";
 import { COPY_SAID } from "@/components/kit/copy-said";
 import { CONNECT_PATH, type PageLocale } from "@/components/kit/paths";
 import { RightsNote } from "@/components/kit/rights-note";
@@ -25,7 +24,7 @@ export function ConnectPage({ locale }: { locale: PageLocale }) {
     give: handoverOf(agent, locale),
     name: AGENT_MARKS[agent.id].name[locale],
     way: agent.way[locale],
-    picture: <Picture agent={agent} />,
+    picture: <AgentPicture id={agent.id} />,
     tile: <AgentTile id={agent.id} />,
     how: <How agent={agent} locale={locale} />,
   }));
@@ -52,21 +51,8 @@ export function ConnectPage({ locale }: { locale: PageLocale }) {
   );
 }
 
-/** The mark in the corner of its cell. A product shown as several characters stands as those, without a tile. */
-function Picture({ agent }: { agent: Agent }) {
-  const { others, file } = AGENT_MARKS[agent.id];
-  if (!others) return <span className="cn-mark" aria-hidden="true"><Rings /><AgentTile id={agent.id} /></span>;
-  const [first, last] = others;
-  return (
-    <span className="cn-three" aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element -- the company's files, as published */}
-      {[first.file, file, last.file].map((src) => <img key={src} src={"/" + src} alt="" decoding="async" />)}
-    </span>
-  );
-}
-
 function How({ agent, locale }: { agent: Agent; locale: PageLocale }) {
-  const { setup, steps, note } = agent;
+  const { setup, steps, givenAt = 0, note } = agent;
   const text = setup.kind === "link" ? null : setup.text[locale];
   return (
     <>
@@ -76,7 +62,7 @@ function How({ agent, locale }: { agent: Agent; locale: PageLocale }) {
             <li key={step}>
               <span>
                 {step.split("**").map((part, k) => (k % 2 ? <b key={k}>{part}</b> : part))}
-                {i === 0 && text ? <code>{text}</code> : null}
+                {i === givenAt && text ? <code>{text}</code> : null}
               </span>
             </li>
           ))}

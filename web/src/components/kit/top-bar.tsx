@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { getCopy } from "@/components/brand-a/copy";
-import { LocaleSwitch } from "@/components/brand-a/locale-switch";
+import { LocaleLink, LocaleSwitch } from "@/components/brand-a/locale-switch";
 import { Logo } from "@/components/brand-a/logo";
 import { siteLinks } from "@/components/site-links";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
-import { SITE_LOCALE_META } from "@/lib/i18n/site-locales";
+import { SITE_LOCALE_META, SITE_LOCALES, type SiteLocale } from "@/lib/i18n/site-locales";
 import { CONNECT_PATH, type PageLocale } from "./paths";
 import { Icon } from "./icons";
 import "@/components/brand-a/chrome.css";
@@ -24,8 +24,8 @@ export function TopBar({ locale, section, hrefs }: {
   locale: PageLocale;
   /** The section this page belongs to. */
   section?: "brands" | "logos" | "connect";
-  /** This page in both languages; a page that exists only in English names only that. */
-  hrefs: { en: string; ko?: string };
+  /** This page in both languages; a page that exists only in English names only that. Left out on the home, which every language has. */
+  hrefs?: { en: string; ko?: string };
 }) {
   const t = COPY[locale];
   const nav = getCopy(locale).nav;
@@ -52,9 +52,10 @@ export function TopBar({ locale, section, hrefs }: {
             <div className="kit-top-sheet">
               <nav aria-label={t.menu}>
                 {list}
-                {(["ko", "en"] as const).filter((l) => l !== locale && hrefs[l]).map((l) => (
-                  <a key={l} href={hrefs[l]} hrefLang={l} lang={l}>{SITE_LOCALE_META[l].label}</a>
-                ))}
+                {SITE_LOCALES.filter((l) => l !== locale).flatMap((l) => {
+                  const href = hrefs ? (hrefs as Partial<Record<SiteLocale, string>>)[l] : SITE_LOCALE_META[l].path;
+                  return href ? [<LocaleLink key={l} to={l} from={locale} href={href} />] : [];
+                })}
               </nav>
               {connect}
             </div>
