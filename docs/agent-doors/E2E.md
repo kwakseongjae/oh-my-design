@@ -264,6 +264,36 @@ curl -s http://localhost:3571/api/mcp -H "Content-Type: application/json" -d '{"
 
 With `Accept: application/json` the same address answers JSON, with `Accept: text/event-stream` one event.
 
+## 4. Logos, 2026-12-29
+
+Run on `feat/logo-mcp` against `next dev -p 3581`, not a build. `tools/list` is 8,486 characters with 13 tools; the official client's script passed again, with `search_logos` in it (2,493 characters for three names).
+
+### One wider get_logo, or a second tool?
+
+The same three requests went to both designs through Claude Code with Haiku 5.5, one run each in an empty folder: `get_logo` for one id plus `search_logos` for the rest, and a stand-in that folded both into one `get_logo` with `id`, `names` and the filters.
+
+| Request | Two tools | One wide tool |
+|---|---|---|
+| "당근이랑 토스 로고 줘" | `search_logos {"names":["당근","토스"]}`, right the first time | the same through `get_logo` |
+| "logos of eight Korean finance services for a slide" | `names` with eight companies, right; later `"country":["Korea"]` was refused, then `KR` worked | `KR` and `fintech`, right; later `{"id":"kb-kookmin","kind":"app_icon","format":"png"}` was refused |
+| "Get me the Oracle logo" | `names`, "not found", said so | the same after one more try |
+
+Two tools, because the wide one's refusal comes from the design: an id has one fixed answer (which must not change) and a list needs another, so an id beside a filter has no good answer, and nothing in the schema says so. The other refusal was only a spelling, and country names in English, Korean and Japanese are understood now. Three requests, one run each: enough to show a difference, not to measure one.
+
+### The three requests, on the tools as they are
+
+One session of Claude Code 2.1.358 with Sonnet 5.6, flags as in section 2 with `--tools ""`.
+
+| Asked | Called | Came back | Said |
+|---|---|---|---|
+| 당근이랑 토스 로고 줘 | `search_logos {"names":["당근","토스"]}` | 2 companies, 4 SVGs, 2,460 characters | the four addresses, where each came from, that no open licence was found, not to recolour |
+| logos of eight Korean finance services for a slide | `search_logos {"country":["KR"],"category":["fintech"],"limit":20}` | 20 of 25 companies, 11,476 characters | the seven with a drawn logo and KB Kookmin Bank's icon, marked "site icon, not the full logo"; that KakaoPay's file is made for a dark ground; the two public-domain drawings |
+| 오라클 로고도 있어? | `search_logos` with "오라클", then with "Oracle" | `not_found` twice, about 810 characters each | that the catalog has none, after trying both names; drew nothing |
+
+10 seconds or less each. In the last answer it also gave Oracle's trademark page from memory and said it had not opened it.
+
+Not proven: any other agent, and the deployed site. A name is found only in the languages the registry or the search aliases record: of the companies held, 12 Japanese ones have no Japanese name recorded, 33 Taiwanese ones no Chinese name, and 107 from other countries no Korean one. Those answer "not found" in that language and are found by their English name.
+
 ## What this showed, and what is left
 
 - **Claude Code gives the model structuredContent, not the text part.** In run 1 the 48 KB of Karrot's component states arrived whole. The short text helps clients that read text; for Claude Code the smaller answers are `get_design_brief` and `groups`. Since then the source of each value is left out of component and screen answers unless `evidence: true` asks for it: Karrot's component states are 12 KB instead of 48, a screen with its values 20 KB instead of 66.

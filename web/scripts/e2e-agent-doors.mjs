@@ -22,7 +22,7 @@ const key = listed.structuredContent.groups?.[0]?.screens?.[0]?.key;
 const calls = [
   ["search_references", { query: "차분한 핀테크" }], ["get_design_brief", { id: "karrot", for: "web", lang: "ko" }], ["get_reference", { id: "karrot" }],
   ["get_design_md", { id: "karrot", sections: ["Colors"] }], ["get_tokens", { id: "toss" }], ["get_component_states", { id: "karrot" }],
-  ["compare_references", { ids: ["toss", "karrot"], aspects: ["radius"] }], ["get_logo", { id: "karrot" }], ["list_screen_types", {}],
+  ["compare_references", { ids: ["toss", "karrot"], aspects: ["radius"] }], ["search_logos", { names: ["당근", "토스", "Oracle"] }], ["get_logo", { id: "karrot" }], ["list_screen_types", {}],
   ["search_screens", { type: "sign-in", limit: 3 }], ["get_service_screens", { id: "karrot" }], ["get_screen_context", { id: "karrot", key, image: "mobile" }],
 ];
 for (const [name, args] of calls) {

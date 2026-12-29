@@ -6,11 +6,12 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { AjvJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/ajv";
 import type { JsonSchemaType } from "@modelcontextprotocol/sdk/validation/types.js";
 import { z } from "zod";
-import { inputs, outputs, annotations, titles, CATALOG, NOTICE, SCREEN_USE, type ToolName } from "@/lib/mcp/contracts";
+import { inputs, outputs, annotations, titles, CATALOG, MARK_AND_SCREEN_TOOLS, NOTICE, SCREEN_USE, type ToolName } from "@/lib/mcp/contracts";
+import { LOGO_FORMATS, LOGO_INDEX, LOGO_KINDS } from "@/lib/logo-index.server";
 import { MAX_RESPONSE_BYTES } from "@/lib/mcp/response";
 import { TEXT_JSON_LIMIT } from "@/lib/mcp/text";
 import { getComponentStates } from "@/lib/mcp/catalog";
-import { getLogo } from "@/lib/mcp/logo";
+import { getLogo, searchLogos } from "@/lib/mcp/logo";
 import { ALLOWED_ORIGINS, MAX_PICTURES, MAX_REQUESTS, mcpRateLimit } from "@/lib/mcp/operations";
 import { MAX_IMAGE_CHARS } from "@/lib/mcp/screen-image";
 import { COMMITTED_MANIFEST, getScreenContext, servicesOf } from "@/lib/mcp/screens";
@@ -98,15 +99,15 @@ function noNulls(value: unknown): void {
 type ReferenceTool = "search_references" | "get_reference" | "get_design_md" | "get_tokens" | "get_component_states" | "compare_references";
 async function flushCounters() { await Promise.all(mocks.scheduled.splice(0).map((callback) => callback())); }
 
-it("initializes statelessly and lists exactly the twelve read-only tools with input and output schemas", async () => {
+it("initializes statelessly and lists exactly the thirteen read-only tools with input and output schemas", async () => {
   const init = await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "contract-test", version: "1" } });
   expect(init.response.status).toBe(200);
   expect(init.response.headers.has("mcp-session-id")).toBe(false);
-  expect(init.body.result.serverInfo).toEqual({ name: "oh-my-design", version: "2.2.0" });
+  expect(init.body.result.serverInfo).toEqual({ name: "oh-my-design", version: "2.3.0" });
   expect(init.body.result.instructions).toContain("get_design_brief");
   const { body } = await rpc("tools/list");
   expect(body.result.tools.map((item: { name: string }) => item.name)).toEqual(Object.keys(inputs));
-  expect(body.result.tools).toHaveLength(12);
+  expect(body.result.tools).toHaveLength(13);
   for (const item of body.result.tools) {
     expect(item.annotations).toEqual({ ...annotations, title: titles[item.name as ToolName] });
     expect(item.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
@@ -172,6 +173,74 @@ describe("get_logo", () => {
     }
     expect(none).toBeGreaterThan(0);
   });
+
+  it("carries each file's size and terms, and knows the companies the collection holds without a reference", async () => {
+    const notion = await logo("notion");
+    expect(notion.icon!.terms).toMatchObject({ status: "company asks for permission first", rule_url: expect.stringContaining("Notion-Trademark-Usage-Guidelines") });
+    expect(notion.guideline_url).toBe(notion.icon!.terms.rule_url);
+    const asus = await logo("asus");
+    expect(asus.logos[0]).toMatchObject({ width: 400, height: 84, terms: { status: "company's own, no licence found" } });
+    expect(asus.reference).toEqual({ id: "asus", name: "ASUS" });
+    expect((await tool("get_logo", { id: "oracle" })).structuredContent).toMatchObject({ error: { code: "unknown_reference", message: expect.stringContaining("search_logos") } });
+  });
+});
+
+describe("search_logos", () => {
+  const search = async (args: object) => outputs.search_logos.parse((await tool("search_logos", args)).structuredContent);
+  const ids = (companies: { id: string }[]) => companies.map((c) => c.id);
+
+  it("gives several companies at once, by their names in any language, each file with address, format, source and terms", async () => {
+    const data = await search({ names: ["당근", "Toss", "トヨタ", "kakao bank", "ohouse", "ASUS", "수파베이스", "Notion"] });
+    noNulls(data);
+    expect(ids(data.companies)).toEqual(["karrot", "toss", "toyota", "kakaobank", "ohouse", "asus", "supabase", "notion"]);
+    expect(data.total).toBe(8);
+    for (const file of data.companies.flatMap((c) => c.files)) {
+      expect(file.url.endsWith(`.${file.format}`)).toBe(true);
+      expect(file.source && file.terms.status).toBeTruthy();
+    }
+    expect(data.removal.url).toContain("brand-owner.yml");
+    expect(data).not.toHaveProperty("not_found");
+  });
+
+  it("gives every name its own outcome: withheld, known without a file, or not found", async () => {
+    const data = await search({ names: ["LINE", "하나은행", "Oracle", "토스증", "Notion"], format: "svg" });
+    expect(data.companies).toEqual([]);
+    expect(data.withheld).toMatchObject([{ id: "line", rule_url: "https://line.me/ja/logo" }]);
+    expect(data.no_file).toMatchObject([{ asked: "하나은행", id: "hana" }, { asked: "Notion", id: "notion", held_instead: ["app_icon png"] }]);
+    expect(data.not_found![0]).toEqual({ asked: "Oracle" });
+    expect(ids(data.not_found![1].similar!)).toContain("toss-securities");
+  });
+
+  it("narrows by country, category, kind and format, drawn logos first, and counts what the limit left out", async () => {
+    const data = await search({ country: ["Korea"], category: ["fintech"], limit: 8 });
+    expect(data.companies).toHaveLength(8);
+    expect(data.total).toBeGreaterThan(8);
+    for (const c of data.companies) expect(c).toMatchObject({ country: "KR", category: "fintech" });
+    const drawn = data.companies.map((c) => c.files.some((f) => f.kind !== "app_icon"));
+    expect(drawn).toEqual([...drawn].sort((a, b) => Number(b) - Number(a)));
+    expect((await search({ country: ["kr"], category: ["fintech"], limit: 8 })).companies).toEqual(data.companies);
+    for (const c of (await search({ kind: "symbol", format: "svg", limit: 20 })).companies) for (const f of c.files) expect(f).toMatchObject({ kind: "symbol", format: "svg" });
+    expect((await tool("search_logos", { country: ["Atlantis"] })).structuredContent).toMatchObject({ error: { code: "unknown_country", message: expect.stringContaining("KR") } });
+  });
+
+  it("never gives a file of a withheld company, whatever is asked", () => {
+    const withheld = LOGO_INDEX.filter((e) => e.withheld);
+    const answers = [
+      searchLogos({ names: withheld.flatMap((e) => [e.id, e.name]) }),
+      ...withheld.flatMap((e) => LOGO_KINDS.flatMap((kind) => LOGO_FORMATS.map((format) => searchLogos({ country: [e.country], kind, format, limit: 20 })))),
+      ...withheld.map((e) => getLogo({ id: e.id })),
+    ];
+    for (const { id } of withheld) expect(JSON.stringify(answers)).not.toMatch(new RegExp(`(brand-svg|logos/icons)/${id}[/.]`));
+    expect(ids(searchLogos({ country: ["JP"] }).withheld!).sort()).toEqual(["cybozu", "kintone", "line", "loglass"]);
+  });
+
+  it("stays small enough for its text to be the whole answer when nothing is narrowed", () => {
+    for (const country of new Set(LOGO_INDEX.map((e) => e.country))) expect(Buffer.byteLength(JSON.stringify(searchLogos({ country: [country] })))).toBeLessThanOrEqual(TEXT_JSON_LIMIT);
+  });
+});
+
+it("names in one list every tool that hands out marks or screens", () => {
+  expect([...MARK_AND_SCREEN_TOOLS]).toEqual(Object.keys(inputs).filter((name) => /logo|screen/.test(name)));
 });
 
 describe("Accept", () => {
