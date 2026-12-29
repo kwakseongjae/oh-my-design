@@ -1,6 +1,918 @@
 {
   "schema": 1,
   "substitutes": {
+    "29cm": [
+      {
+        "brandFamily": "29CM Editorial",
+        "script": "latin",
+        "family": "Reddit Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@200..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Reddit+Sans",
+        "reason": {
+          "ko": "영문의 너비와 굵기가 거의 같고 모양이 둥글고 담백합니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+          "en": "Almost the same width and darkness in Latin, round and plain. It has no Hangul, so pair it with a Korean face."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7191,
+          "avgAdvance": 0.4618,
+          "weightRange": "200–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0183,
+            "avgAdvance": -0.0008,
+            "score": 0.0119,
+            "texture": 0.0189,
+            "inkDensity": 0.2034,
+            "brandInkDensity": 0.2113,
+            "brandXHeightRatio": 0.7008,
+            "brandAvgAdvance": 0.4626,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 500",
+            "drawnAt": "400, 500",
+            "sizePx": 16,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.29cm.co.kr/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/29cm.editorial-sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "29CM Editorial",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "가늘거나 보통인 굵기에서 너비가 거의 같습니다. 더 옅고, 굵어져도 세리프로 바뀌지 않습니다.",
+          "en": "At light and regular weights the width is almost the same. It is lighter, and it never turns into a serif."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0264,
+            "avgAdvance": 0.0028,
+            "score": 0.0137,
+            "texture": 0.0744,
+            "inkDensity": 0.2264,
+            "brandInkDensity": 0.2682,
+            "brandXHeightRatio": 0.8644,
+            "brandAvgAdvance": 0.7225,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 500",
+            "drawnAt": "400, 500",
+            "sizePx": 16,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.29cm.co.kr/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/29cm.editorial-sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "29CM Editorial",
+        "script": "hangul",
+        "family": "Wanted Sans Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/wanteddev/wanted-sans/blob/main/OFL.txt",
+        "reason": {
+          "ko": "가늘거나 보통인 굵기에 알맞습니다. 둥근 영문이 29CM 로고와 결이 같습니다.",
+          "en": "For light and regular weights. Its round Latin has the feel of the 29CM logo."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8448,
+          "avgAdvance": 0.7326,
+          "weightRange": "400–1000, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": -0.0196,
+            "avgAdvance": 0.0101,
+            "score": 0.0144,
+            "texture": 0.0654,
+            "inkDensity": 0.2293,
+            "brandInkDensity": 0.2682,
+            "brandXHeightRatio": 0.8644,
+            "brandAvgAdvance": 0.7225,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 500",
+            "drawnAt": "400, 500",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.29cm.co.kr/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/29cm.editorial-sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "29CM Editorial",
+        "script": "hangul",
+        "family": "Hahmlet",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Hahmlet",
+        "reason": {
+          "ko": "굵은 제목에 씁니다. 굵어지며 세리프가 되는 29CM 서체의 모습에 가깝고 글자는 더 넓습니다.",
+          "en": "For bold headlines. It is close to what the 29CM face becomes when heavy, and wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8856,
+          "avgAdvance": 0.786,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "serif transitional",
+          "delta": {
+            "xHeightRatio": 0.0099,
+            "avgAdvance": 0.0635,
+            "score": 0.0483,
+            "texture": 0.0694,
+            "inkDensity": 0.3581,
+            "brandInkDensity": 0.3731,
+            "brandXHeightRatio": 0.8757,
+            "brandAvgAdvance": 0.7225,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "800",
+            "drawnAt": "700",
+            "sizePx": 24,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.29cm.co.kr/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/29cm.editorial-serif.json"
+          }
+        }
+      }
+    ],
+    "apple": [
+      {
+        "brandFamily": "SF Pro Display",
+        "script": "latin",
+        "family": "DM Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/DM+Sans",
+        "reason": {
+          "ko": "큰 글자에서 너비와 높이가 거의 같습니다. 둥근 글자가 더 반듯한 원에 가까워 인상이 조금 가볍습니다.",
+          "en": "At large sizes the width and height are almost the same. Its round letters are closer to a true circle, so it feels a little lighter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7086,
+          "avgAdvance": 0.4307,
+          "weightRange": "100–1000, variable wght axis",
+          "classification": "geometric",
+          "delta": {
+            "xHeightRatio": -0.0121,
+            "avgAdvance": 0.0038,
+            "score": 0.0141,
+            "texture": 0.0262,
+            "inkDensity": 0.1948,
+            "brandInkDensity": 0.1993,
+            "brandXHeightRatio": 0.7207,
+            "brandAvgAdvance": 0.4269,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 40,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.apple.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/apple.sf-display.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "SF Pro Text",
+        "script": "latin",
+        "family": "Inter",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Inter",
+        "reason": {
+          "ko": "곧게 선 뼈대와 평평한 획 끝이 같고 너비와 높이도 거의 같습니다. 화면에서는 조금 더 진하게 보입니다.",
+          "en": "The same upright build and flat stroke ends, with almost the same width and height. It looks a little darker on screen."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7434,
+          "avgAdvance": 0.4867,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": -0.0037,
+            "avgAdvance": -0.0024,
+            "score": 0.0112,
+            "texture": 0.0656,
+            "inkDensity": 0.2044,
+            "brandInkDensity": 0.1924,
+            "brandXHeightRatio": 0.7471,
+            "brandAvgAdvance": 0.4891,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 17,
+            "rule": "within 0.015 of the best score (0.0042), chosen among the ties for its build: the same upright grotesque skeleton, closed c, e and s with flat ends, and an optical-size axis like SF's; by texture it would be Open Sans",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.apple.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/apple.sf-text.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "SF Pro KR",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "같은 크기에서 가장 가까운 한글입니다. 애플의 한글이 작게 그려져 있어 눈에 띄게 넓고 옅게 보입니다.",
+          "en": "The nearest Hangul at the same size. Apple draws its own small, so this looks clearly wider and lighter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": 0.0318,
+            "avgAdvance": 0.061,
+            "score": 0.0579,
+            "texture": 0.0917,
+            "inkDensity": 0.2255,
+            "brandInkDensity": 0.254,
+            "brandXHeightRatio": 0.8062,
+            "brandAvgAdvance": 0.6643,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 17,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.apple.com/kr/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/apple.sf-kr.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "SF Pro KR",
+        "script": "hangul",
+        "family": "Pretendard Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+        "reason": {
+          "ko": "인터를 바탕으로 한 영문과 한 벌이라 애플의 영문과 한글이 함께 놓인 느낌에 가깝습니다. 글자는 더 넓습니다.",
+          "en": "Its Latin is based on Inter, so the pair feels close to Apple's Latin beside its Hangul. The letters are wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8459,
+          "avgAdvance": 0.7328,
+          "weightRange": "45–920, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": 0.0397,
+            "avgAdvance": 0.0685,
+            "score": 0.0686,
+            "texture": 0.0774,
+            "inkDensity": 0.2279,
+            "brandInkDensity": 0.254,
+            "brandXHeightRatio": 0.8062,
+            "brandAvgAdvance": 0.6643,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 17,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.apple.com/kr/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/apple.sf-kr.json"
+          }
+        }
+      }
+    ],
+    "baemin": [
+      {
+        "brandFamily": "BAEMINWORK",
+        "script": "latin",
+        "family": "Rubik",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Rubik",
+        "reason": {
+          "ko": "가장 굵은 굵기로 쓰면 높이와 진하기가 비슷합니다. 모서리가 둥글고 글자가 더 좁습니다.",
+          "en": "At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7429,
+          "avgAdvance": 0.5335,
+          "weightRange": "300–900, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.01,
+            "avgAdvance": -0.05,
+            "score": 0.0482,
+            "texture": 0.0272,
+            "inkDensity": 0.3868,
+            "brandInkDensity": 0.3976,
+            "brandXHeightRatio": 0.7329,
+            "brandAvgAdvance": 0.5835,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400",
+            "drawnAt": "900",
+            "sizePx": 40,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.baemin.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/baemin.work.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "BAEMINWORK",
+        "script": "hangul",
+        "family": "Gothic A1",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Gothic+A1:wght@100;200;300;400;500;600;700;800;900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Gothic+A1",
+        "reason": {
+          "ko": "가장 굵은 굵기로 쓰면 네모를 꽉 채우는 느낌이 같습니다. 더 옅고, 블록처럼 잘라 낸 획은 사라집니다.",
+          "en": "At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost."
+        },
+        "metrics": {
+          "xHeightRatio": 0.9419,
+          "avgAdvance": 0.8534,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700, 800, 900 (static)",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0136,
+            "avgAdvance": 0.0184,
+            "score": 0.0167,
+            "texture": 0.121,
+            "inkDensity": 0.4126,
+            "brandInkDensity": 0.5254,
+            "brandXHeightRatio": 0.9283,
+            "brandAvgAdvance": 0.835,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400",
+            "drawnAt": "900",
+            "sizePx": 40,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.baemin.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/baemin.work.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "BAEMINWORK",
+        "script": "hangul",
+        "family": "NanumSquareNeo",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css",
+        "licence": "OFL-1.1",
+        "source": "https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko",
+        "reason": {
+          "ko": "가장 굵은 굵기로 쓰면 높이가 같고 글자가 네모반듯합니다. 조금 좁습니다.",
+          "en": "At its heaviest weight it is just as tall and nearly as square. It is a little narrower."
+        },
+        "metrics": {
+          "xHeightRatio": 0.9313,
+          "avgAdvance": 0.7984,
+          "weightRange": "300, 400, 700, 800, 900 (static)",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": 0.003,
+            "avgAdvance": -0.0366,
+            "score": 0.0232,
+            "texture": 0.1075,
+            "inkDensity": 0.4331,
+            "brandInkDensity": 0.5254,
+            "brandXHeightRatio": 0.9283,
+            "brandAvgAdvance": 0.835,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400",
+            "drawnAt": "900",
+            "sizePx": 40,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.baemin.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/baemin.work.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Apple SD Gothic Neo",
+        "script": "hangul",
+        "family": "Pretendard Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+        "reason": {
+          "ko": "제목이 아니라 본문에 씁니다. 애플 기기에서 보는 배민 사이트의 본문과 거의 같습니다.",
+          "en": "For text, not titles. It is almost the same as the text of the Baemin site on an Apple device."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8459,
+          "avgAdvance": 0.7328,
+          "weightRange": "45–920, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": -0.0056,
+            "avgAdvance": -0.0032,
+            "score": 0.006,
+            "texture": 0.0167,
+            "inkDensity": 0.2298,
+            "brandInkDensity": 0.2306,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.736,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 15,
+            "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.naver.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+          }
+        }
+      }
+    ],
+    "kakao": [
+      {
+        "brandFamily": "KakaoBig",
+        "script": "latin",
+        "family": "Be Vietnam Pro",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Be+Vietnam+Pro",
+        "reason": {
+          "ko": "한 층으로 그린 a와 넓고 둥근 글자가 닮았습니다. 소문자의 키는 조금 낮습니다.",
+          "en": "The same single-storey a and wide, round letters. Its lowercase is a little shorter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7162,
+          "avgAdvance": 0.5001,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700, 800, 900 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": -0.0335,
+            "avgAdvance": -0.004,
+            "score": 0.0214,
+            "texture": 0.1041,
+            "inkDensity": 0.2086,
+            "brandInkDensity": 0.192,
+            "brandXHeightRatio": 0.7497,
+            "brandAvgAdvance": 0.5041,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 30,
+            "rule": "within 0.015 of the best score (0.0074), chosen among the ties for its build: the same single-storey a and wide round letters; by texture it would be Schibsted Grotesk",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaocorp.com/page/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/kakao.big.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "KakaoBig",
+        "script": "hangul",
+        "family": "IBM Plex Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+        "reason": {
+          "ko": "너비와 높이가 거의 같고 획이 곧습니다. 더 옅게 보이고, 크게 그린 첫소리는 없습니다.",
+          "en": "Almost the same width and height, with straight strokes. It looks lighter and has no enlarged first consonants."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8621,
+          "avgAdvance": 0.7514,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": -0.0126,
+            "avgAdvance": 0.0046,
+            "score": 0.0069,
+            "texture": 0.0565,
+            "inkDensity": 0.2158,
+            "brandInkDensity": 0.2578,
+            "brandXHeightRatio": 0.8747,
+            "brandAvgAdvance": 0.7468,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 30,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaocorp.com/page/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/kakao.big.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "KakaoSmall",
+        "script": "latin",
+        "family": "Lexend",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Lexend",
+        "reason": {
+          "ko": "한 층으로 그린 a와 넉넉한 글자 사이가 닮았습니다. 조금 좁고 진합니다.",
+          "en": "The same single-storey a and open spacing. It is a little narrower and darker."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7504,
+          "avgAdvance": 0.5022,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "geometric",
+          "delta": {
+            "xHeightRatio": -0.0006,
+            "avgAdvance": -0.0296,
+            "score": 0.0213,
+            "texture": 0.1223,
+            "inkDensity": 0.2285,
+            "brandInkDensity": 0.2061,
+            "brandXHeightRatio": 0.751,
+            "brandAvgAdvance": 0.5318,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 14,
+            "rule": "within 0.015 of the best score (0.0107), chosen among the ties for its build: the same single-storey a, and as wide a set; by texture it would be Sora",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaocorp.com/page/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/kakao.small.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "KakaoSmall",
+        "script": "hangul",
+        "family": "Noto Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+        "reason": {
+          "ko": "너비와 높이, 굵기가 거의 같습니다. 각지게 다듬은 ㅎ과 ㅊ은 사라집니다.",
+          "en": "Almost the same width, height and darkness. The squared ㅎ and ㅊ are lost."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8815,
+          "avgAdvance": 0.7708,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0077,
+            "avgAdvance": -0.0031,
+            "score": 0.0113,
+            "texture": 0.0489,
+            "inkDensity": 0.2443,
+            "brandInkDensity": 0.2507,
+            "brandXHeightRatio": 0.8738,
+            "brandAvgAdvance": 0.7739,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 14,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaocorp.com/page/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/kakao.small.json"
+          }
+        }
+      }
+    ],
+    "karrot": [
+      {
+        "brandFamily": "Apple SD Gothic Neo",
+        "script": "hangul",
+        "family": "Pretendard Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+        "reason": {
+          "ko": "글자의 너비와 높이, 굵기가 거의 같습니다. SEED도 윈도우에서는 이 서체를 씁니다.",
+          "en": "Width, height and darkness are almost the same. SEED itself uses it on Windows."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8459,
+          "avgAdvance": 0.7328,
+          "weightRange": "45–920, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": -0.0056,
+            "avgAdvance": -0.0032,
+            "score": 0.006,
+            "texture": 0.0167,
+            "inkDensity": 0.2298,
+            "brandInkDensity": 0.2306,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.736,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 15,
+            "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.naver.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Apple SD Gothic Neo",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "구글 폰트에 있는 서체 가운데 가장 가까운 편입니다. 글자가 아주 조금 좁습니다.",
+          "en": "One of the two nearest faces on Google Fonts. It sets a touch narrower."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0135,
+            "avgAdvance": -0.0107,
+            "score": 0.0159,
+            "texture": 0.0201,
+            "inkDensity": 0.2274,
+            "brandInkDensity": 0.2306,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.736,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 15,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.naver.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Karrot Sans",
+        "script": "latin",
+        "family": "Noto Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+        "reason": {
+          "ko": "손으로 쓴 글씨에서 온 뼈대와 굵기가 닮았습니다. 끝이 살짝 들린 획과 큼직한 첫소리의 표정은 사라집니다.",
+          "en": "It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7409,
+          "avgAdvance": 0.4795,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0262,
+            "avgAdvance": -0.0156,
+            "score": 0.0257,
+            "texture": 0.0127,
+            "inkDensity": 0.211,
+            "brandInkDensity": 0.2149,
+            "brandXHeightRatio": 0.7147,
+            "brandAvgAdvance": 0.4951,
+            "brandClassification": "humanist",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://about.daangn.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/karrot.karrot-sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Karrot Sans",
+        "script": "latin",
+        "family": "Radio Canada",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Radio+Canada:wght@300..700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Radio+Canada",
+        "reason": {
+          "ko": "끝이 비스듬하고 속이 트인 영문이 닮았습니다. 한글이 없어 다른 한글 서체와 함께 써야 합니다.",
+          "en": "Open Latin letters with slanted ends, as in Karrot Sans. It has no Hangul, so pair it with a Korean face."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7464,
+          "avgAdvance": 0.4766,
+          "weightRange": "300–700, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0317,
+            "avgAdvance": -0.0185,
+            "score": 0.034,
+            "texture": 0.0291,
+            "inkDensity": 0.2049,
+            "brandInkDensity": 0.2149,
+            "brandXHeightRatio": 0.7147,
+            "brandAvgAdvance": 0.4951,
+            "brandClassification": "humanist",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://about.daangn.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/karrot.karrot-sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Karrot Sans",
+        "script": "hangul",
+        "family": "Noto Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+        "reason": {
+          "ko": "손으로 쓴 글씨에서 온 뼈대와 굵기가 닮았습니다. 끝이 살짝 들린 획과 큼직한 첫소리의 표정은 사라집니다.",
+          "en": "It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8815,
+          "avgAdvance": 0.7708,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0283,
+            "avgAdvance": 0.0122,
+            "score": 0.0226,
+            "texture": 0.0147,
+            "inkDensity": 0.2423,
+            "brandInkDensity": 0.2485,
+            "brandXHeightRatio": 0.8532,
+            "brandAvgAdvance": 0.7586,
+            "brandClassification": "humanist",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://about.daangn.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/karrot.karrot-sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Karrot Sans",
+        "script": "hangul",
+        "family": "NanumHuman",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://hangeul.pstatic.net/hangeul_static/css/NanumHuman.css",
+        "licence": "NAVER font licence: free, commercial use and redistribution allowed",
+        "source": "https://hangeul.naver.com/font",
+        "reason": {
+          "ko": "획 끝에 손맛이 남아 있어 당근 산스의 친근함에 가깝습니다. 조금 더 진하게 보입니다.",
+          "en": "Its strokes keep a trace of the hand, close to the warmth of Karrot Sans. It looks a little darker."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8706,
+          "avgAdvance": 0.7494,
+          "weightRange": "200, 300, 400, 700, 800, 900 (static)",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": 0.0174,
+            "avgAdvance": -0.0092,
+            "score": 0.0148,
+            "texture": 0.0539,
+            "inkDensity": 0.2588,
+            "brandInkDensity": 0.2485,
+            "brandXHeightRatio": 0.8532,
+            "brandAvgAdvance": 0.7586,
+            "brandClassification": "humanist",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://about.daangn.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/karrot.karrot-sans.json"
+          }
+        }
+      }
+    ],
     "linear.app": [
       {
         "brandFamily": "Berkeley Mono",
@@ -39,6 +951,503 @@
         }
       }
     ],
+    "muji": [
+      {
+        "brandFamily": "Gothic MB101 DemiBold",
+        "script": "kana",
+        "family": "M PLUS 1",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/M+PLUS+1",
+        "reason": {
+          "ko": "굵기가 가장 비슷합니다. 획 끝이 도톰해지는 맛은 없고 더 담백합니다.",
+          "en": "The nearest in darkness. It is plainer, without strokes that swell at the ends."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8675,
+          "avgAdvance": 1,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": -0.0291,
+            "avgAdvance": 0,
+            "score": 0.0126,
+            "texture": 0.0223,
+            "inkDensity": 0.3691,
+            "brandInkDensity": 0.3743,
+            "brandXHeightRatio": 0.8966,
+            "brandAvgAdvance": 1,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "感じ良い暮らしと社会の実現に貢献する",
+            "weights": "600",
+            "drawnAt": "600",
+            "sizePx": 26,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.ryohin-keikaku.jp/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/muji.mb101.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Gothic MB101 DemiBold",
+        "script": "kana",
+        "family": "Murecho",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Murecho:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Murecho",
+        "reason": {
+          "ko": "글자 크기가 가장 가깝고 조금 더 진합니다.",
+          "en": "The nearest in size, and a little darker."
+        },
+        "metrics": {
+          "xHeightRatio": 0.877,
+          "avgAdvance": 1,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": -0.0196,
+            "avgAdvance": 0,
+            "score": 0.0085,
+            "texture": 0.0276,
+            "inkDensity": 0.388,
+            "brandInkDensity": 0.3743,
+            "brandXHeightRatio": 0.8966,
+            "brandAvgAdvance": 1,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "感じ良い暮らしと社会の実現に貢献する",
+            "weights": "600",
+            "drawnAt": "600",
+            "sizePx": 26,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.ryohin-keikaku.jp/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/muji.mb101.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Gothic MB101 DemiBold",
+        "script": "kana",
+        "family": "Noto Sans JP",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Noto+Sans+JP",
+        "reason": {
+          "ko": "온라인 스토어가 실제로 쓰는 서체입니다. 조금 옅지만 스토어와 회사 사이트를 한 벌로 맞출 수 있습니다.",
+          "en": "The face the online store really uses. It is a little lighter, but shop and company pages can share it."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8746,
+          "avgAdvance": 1,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": -0.022,
+            "avgAdvance": 0,
+            "score": 0.0096,
+            "texture": 0.0616,
+            "inkDensity": 0.3371,
+            "brandInkDensity": 0.3743,
+            "brandXHeightRatio": 0.8966,
+            "brandAvgAdvance": 1,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "感じ良い暮らしと社会の実現に貢献する",
+            "weights": "600",
+            "drawnAt": "600",
+            "sizePx": 26,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.ryohin-keikaku.jp/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/muji.mb101.json"
+          }
+        }
+      }
+    ],
+    "naver": [
+      {
+        "brandFamily": "Apple SD Gothic Neo",
+        "script": "hangul",
+        "family": "Pretendard Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+        "reason": {
+          "ko": "너비와 높이, 굵기가 거의 같아서 애플 기기에서 보는 네이버와 가장 비슷합니다.",
+          "en": "Width, height and darkness are almost the same, so it comes closest to NAVER as an Apple device shows it."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8459,
+          "avgAdvance": 0.7328,
+          "weightRange": "45–920, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": -0.0056,
+            "avgAdvance": -0.0032,
+            "score": 0.006,
+            "texture": 0.0167,
+            "inkDensity": 0.2298,
+            "brandInkDensity": 0.2306,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.736,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 15,
+            "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.naver.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Apple SD Gothic Neo",
+        "script": "hangul",
+        "family": "SUIT Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@v2.0.5/fonts/variable/woff2/SUIT-Variable.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/sun-typeface/SUIT/blob/main/LICENSE",
+        "reason": {
+          "ko": "너비와 높이가 꼭 맞습니다. 조금 더 옅게 보입니다.",
+          "en": "The width and height match exactly. It looks a little lighter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8525,
+          "avgAdvance": 0.736,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": 0.001,
+            "avgAdvance": 0,
+            "score": 0.0013,
+            "texture": 0.0175,
+            "inkDensity": 0.2252,
+            "brandInkDensity": 0.2306,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.736,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 15,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.naver.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Apple SD Gothic Neo",
+        "script": "hangul",
+        "family": "IBM Plex Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+        "reason": {
+          "ko": "구글 폰트에 있는 서체 가운데 가장 가깝고 조금 넓습니다.",
+          "en": "The nearest on Google Fonts, and a little wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8621,
+          "avgAdvance": 0.7514,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0106,
+            "avgAdvance": 0.0154,
+            "score": 0.0149,
+            "texture": 0.0548,
+            "inkDensity": 0.2234,
+            "brandInkDensity": 0.2306,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.736,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 15,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.naver.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "NanumHuman",
+        "script": "hangul",
+        "family": "IBM Plex Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+        "reason": {
+          "ko": "나눔휴먼과도 너비와 높이가 거의 같지만 더 옅고, 비스듬하게 다듬은 획 끝은 사라집니다.",
+          "en": "It also has almost the width and height of NanumHuman, but it is lighter and the slanted stroke ends are lost."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8561,
+          "avgAdvance": 0.892,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": -0.0074,
+            "avgAdvance": -0.001,
+            "score": 0.0032,
+            "texture": 0.0749,
+            "inkDensity": 0.2234,
+            "brandInkDensity": 0.2578,
+            "brandXHeightRatio": 0.8635,
+            "brandAvgAdvance": 0.893,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "네이버의서비스와기술을한눈에소개",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 18,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.navercorp.com/main",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/naver.nanum-human.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "NanumHuman",
+        "script": "hangul",
+        "family": "Noto Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+        "reason": {
+          "ko": "손글씨에서 온 뼈대가 나눔휴먼과 닮았고 굵기도 더 가깝습니다. 글자는 조금 넓습니다.",
+          "en": "Its humanist build is like NanumHuman and the darkness is nearer. The letters are a little wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8752,
+          "avgAdvance": 0.92,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0117,
+            "avgAdvance": 0.027,
+            "score": 0.0242,
+            "texture": 0.061,
+            "inkDensity": 0.2404,
+            "brandInkDensity": 0.2578,
+            "brandXHeightRatio": 0.8635,
+            "brandAvgAdvance": 0.893,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "네이버의서비스와기술을한눈에소개",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 18,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.navercorp.com/main",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/naver.nanum-human.json"
+          }
+        }
+      }
+    ],
+    "pinkoi": [
+      {
+        "brandFamily": "PingFang TC",
+        "script": "han-hant",
+        "family": "Noto Sans TC",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Noto+Sans+TC",
+        "reason": {
+          "ko": "글자 크기와 굵기가 거의 같고 대만에서 쓰는 자형을 따릅니다.",
+          "en": "Almost the same size and darkness, with the character forms used in Taiwan."
+        },
+        "metrics": {
+          "xHeightRatio": 0.9162,
+          "avgAdvance": 1,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0009,
+            "avgAdvance": 0,
+            "score": 0.0011,
+            "texture": 0.0124,
+            "inkDensity": 0.3261,
+            "brandInkDensity": 0.3183,
+            "brandXHeightRatio": 0.9153,
+            "brandAvgAdvance": 1,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "永和九年歲在書體國語設計",
+            "weights": "400, 500, 600",
+            "drawnAt": "400, 500, 600",
+            "sizePx": 16,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.pinkoi.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.pingfang-tc.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "PingFang TC",
+        "script": "han-hant",
+        "family": "LINE Seed TW",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "licence": "OFL-1.1",
+        "source": "https://seed.line.me/index_tw.html",
+        "reason": {
+          "ko": "글자 크기가 비슷하고 더 둥글어 따뜻해 보입니다. 중간 굵기가 없습니다.",
+          "en": "About the same size, and rounder, so it feels warmer. It has no medium weights."
+        },
+        "metrics": {
+          "xHeightRatio": 0.9031,
+          "avgAdvance": 1,
+          "weightRange": "100, 400, 700, 800 (static)",
+          "classification": "geometric",
+          "delta": {
+            "xHeightRatio": -0.0122,
+            "avgAdvance": 0,
+            "score": 0.0814,
+            "texture": 0.0578,
+            "inkDensity": 0.3245,
+            "brandInkDensity": 0.3183,
+            "brandXHeightRatio": 0.9153,
+            "brandAvgAdvance": 1,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "永和九年歲在書體國語設計",
+            "weights": "400, 500, 600",
+            "drawnAt": "400, 400, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.pinkoi.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.pingfang-tc.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Helvetica Neue",
+        "script": "latin",
+        "family": "Geist",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Geist",
+        "reason": {
+          "ko": "획 끝이 평평한 뼈대가 닮았습니다. 소문자의 키가 조금 높습니다.",
+          "en": "A similar build with flat stroke ends. Its lowercase is a little taller."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7465,
+          "avgAdvance": 0.4731,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0224,
+            "avgAdvance": 0.0066,
+            "score": 0.0201,
+            "texture": 0.0332,
+            "inkDensity": 0.2052,
+            "brandInkDensity": 0.2069,
+            "brandXHeightRatio": 0.7241,
+            "brandAvgAdvance": 0.4665,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 500, 700",
+            "drawnAt": "400, 500, 700",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0070), chosen among the ties for its build: a neo-grotesque with the flat, horizontal ends of c, e and s that Helvetica has; by texture it would be Radio Canada",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.pinkoi.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.helvetica-neue.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Helvetica Neue",
+        "script": "latin",
+        "family": "Public Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Public+Sans",
+        "reason": {
+          "ko": "굵기와 비례가 가깝고 더 담담합니다. 조금 넓습니다.",
+          "en": "Close in darkness and proportion, and plainer. It is a little wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7151,
+          "avgAdvance": 0.4771,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.009,
+            "avgAdvance": 0.0106,
+            "score": 0.0124,
+            "texture": 0.0355,
+            "inkDensity": 0.2032,
+            "brandInkDensity": 0.2069,
+            "brandXHeightRatio": 0.7241,
+            "brandAvgAdvance": 0.4665,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 500, 700",
+            "drawnAt": "400, 500, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.pinkoi.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.helvetica-neue.json"
+          }
+        }
+      }
+    ],
     "toss": [
       {
         "brandFamily": "Toss Product Sans",
@@ -47,6 +1456,12 @@
         "provider": "google",
         "label": "substitute — not the brand face",
         "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@100..700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+        "reason": {
+          "ko": "너비와 높이가 거의 같습니다. 획이 더 반듯해서 토스 서체의 부드러움은 조금 줄어듭니다.",
+          "en": "Almost the same width and height. It is squarer and more technical, so some of the softness is lost."
+        },
         "metrics": {
           "xHeightRatio": 0.7393,
           "avgAdvance": 0.4611,
@@ -78,11 +1493,58 @@
       },
       {
         "brandFamily": "Toss Product Sans",
+        "script": "latin",
+        "family": "Manrope",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Manrope",
+        "reason": {
+          "ko": "굵기가 가장 비슷하고 글자가 더 둥급니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+          "en": "The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7501,
+          "avgAdvance": 0.4688,
+          "weightRange": "200–800, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0193,
+            "avgAdvance": 0.0098,
+            "score": 0.0174,
+            "texture": 0.0044,
+            "inkDensity": 0.1926,
+            "brandInkDensity": 0.1922,
+            "brandXHeightRatio": 0.7308,
+            "brandAvgAdvance": 0.459,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 600, 700",
+            "drawnAt": "400, 600, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Toss Product Sans",
         "script": "hangul",
         "family": "Pretendard Variable",
         "provider": "other",
         "label": "substitute — not the brand face",
         "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+        "reason": {
+          "ko": "너비와 높이, 굵기가 모두 비슷해서 토스 화면의 밀도가 거의 그대로 남습니다. 크게 그린 숫자와 기호의 특징은 사라집니다.",
+          "en": "Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost."
+        },
         "metrics": {
           "xHeightRatio": 0.8459,
           "avgAdvance": 0.7328,
@@ -109,6 +1571,47 @@
             "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
             "measured": "2026-10-20",
             "record": "docs/research/2026-10-20-r11/fonts/toss.measurements.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Toss Product Sans",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "글자 너비가 가장 가깝고 구글 폰트에서 바로 쓸 수 있습니다. 조금 더 옅게 보입니다.",
+          "en": "The nearest in width, and it is on Google Fonts. It looks a little lighter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0135,
+            "avgAdvance": 0.0022,
+            "score": 0.0104,
+            "texture": 0.0318,
+            "inkDensity": 0.2264,
+            "brandInkDensity": 0.2337,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.7231,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600, 700",
+            "drawnAt": "400, 600, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
           }
         }
       }

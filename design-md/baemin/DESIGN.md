@@ -17,6 +17,7 @@ typography:
     fontSize: 60px
     fontWeight: 800
     lineHeight: 84px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   baemin-heading:
     fontSize: 24px
     fontWeight: 700
@@ -24,31 +25,91 @@ typography:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 22.4px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   corporate-heading:
     fontSize: 40px
     fontWeight: 700
     lineHeight: 52px
     letterSpacing: '-1.2px'
+    fontFamily: Pretendard Variable, sans-serif
   corporate-card-title:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 36px
     letterSpacing: '-0.4px'
+    fontFamily: Pretendard Variable, sans-serif
   corporate-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
     letterSpacing: '-0.32px'
+    fontFamily: Pretendard Variable, sans-serif
   corporate-label:
     fontSize: 14px
     fontWeight: 700
     lineHeight: 21px
     letterSpacing: '-0.32px'
+    fontFamily: Pretendard Variable, sans-serif
   catalog-title:
     fontSize: 48px
     fontWeight: 700
     lineHeight: 64.8px
     letterSpacing: '-0.32px'
+    fontFamily: Pretendard Variable, sans-serif
+  work-display:
+    fontSize: 72px
+    fontWeight: 400
+    lineHeight: 100.8px
+    letterSpacing: '-2.88px'
+    fontFamily: BAEMINWORK, Rubik, Gothic A1, sans-serif
+    use: baemin.com headline; WORK has one weight, drawn Black
+  work-title:
+    fontSize: 40px
+    fontWeight: 400
+    lineHeight: 56px
+    letterSpacing: '-1.6px'
+    fontFamily: BAEMINWORK, Rubik, Gothic A1, sans-serif
+    use: baemin.com footer line
+  baemin-body:
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 29px
+    letterSpacing: '-0.1px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: baemin.com text
+  baemin-link:
+    fontSize: 30px
+    fontWeight: 700
+    lineHeight: 39px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: baemin.com sister sites
+  baemin-small:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 19.6px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    use: baemin.com footer
+  owners-title:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 24px
+    letterSpacing: '-0.4px'
+    fontFamily: Spoqa Han Sans Neo, sans-serif
+    use: ceo.baemin.com menu heads
+  owners-body:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 19.6px
+    letterSpacing: '-0.28px'
+    fontFamily: Spoqa Han Sans Neo, sans-serif
+    use: ceo.baemin.com menu
+  owners-label:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 15.6px
+    letterSpacing: '-0.24px'
+    fontFamily: Spoqa Han Sans Neo, sans-serif
+    use: ceo.baemin.com labels
 rounded:
   corporate-control: 8px
   download-card: 12px
@@ -202,6 +263,76 @@ components:
 fonts:
   roles:
     ui: BAEMINWORK
+    web: Apple SD Gothic Neo
+    owners: Spoqa Han Sans Neo
+  faces:
+    BAEMINWORK:
+      name: Baemin WORK (배민 WORK)
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: 'titles: the app since Baemin 2.0, and the headlines of baemin.com'
+      platforms:
+        - ios
+        - android
+        - web
+      source: https://www.sandoll.co.kr/WORKLOVEPLAY
+      distribution: unresolved
+      note: Sandoll lists it as a title face in one weight, Black; baemin.com loads it as weight 400.
+      substitutes:
+        latin:
+          family: Rubik
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower.
+        hangul:
+          family: Gothic A1
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost.
+      alternatives:
+        hangul:
+          - family: NanumSquareNeo
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: At its heaviest weight it is just as tall and nearly as square. It is a little narrower.
+    Apple SD Gothic Neo:
+      scripts:
+        - hangul
+      evidence:
+        - live-surface-use
+      surface: body text of baemin.com on Apple devices
+      platforms:
+        - web
+      source: https://www.baemin.com/
+      distribution: none-asserted
+      note: Apple's system face, with San Francisco for Latin; the stack goes on to Segoe UI and Roboto.
+      substitutes:
+        hangul:
+          family: Pretendard Variable
+          provider: other
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For text, not titles. It is almost the same as the text of the Baemin site on an Apple device.
+    Spoqa Han Sans Neo:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: ceo.baemin.com, the site for restaurant owners
+      platforms:
+        - web
+      source: https://github.com/spoqa/spoqa-han-sans
+      licence: OFL-1.1
+      distribution: public
+      note: Baemin hosts its own subset, weights 400, 500 and 700.
 ---
 
 # Design System Inspiration of Baemin (배달의민족)
@@ -218,7 +349,7 @@ Baemin 2.0 adds a clearer digital layer to that playful heritage. In July 2025, 
 
 **Key Characteristics:**
 - Bright Baemin 2.0 mint: official direction, measured live on baemin.com as `#0cefd3`
-- WORK (`BAEMINWORK`): the official current Baemin app typeface, designed for simple and clear digital reading
+- WORK (`BAEMINWORK`): the current Baemin title typeface, one Black weight, in the app and in the headlines of baemin.com
 - A long-running public font program rooted in Korean storefront lettering and freely shared brand culture
 - Playful warmth in brand expression, paired with clearer and more direct product communication
 - Surface-local metrics: app identity, baemin.com, Woowa corporate UI, and the font catalog are not flattened into one false system
@@ -275,9 +406,20 @@ These are official stakeholder contexts from Woowa Brothers reporting, not inven
 
 ## Typography
 
-### Current Product Typeface — WORK
+### Faces by surface and script
 
-**WORK** (captured family name: `BAEMINWORK`) is the current official Baemin app typeface introduced with Baemin 2.0 in July 2025. Woowa Brothers describes it as simpler and clearer than the earlier Hanna-led identity, with diagonal Hangeul strokes reduced into block-like forms. The family is a verified product-font fact; its binary is not publicly loaded by this preview, so the builder shows metadata without substituting another face.
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| Baemin app, titles | Baemin WORK | Baemin WORK | Woowa Brothers on Baemin 2.0; Sandoll, who drew it |
+| Baemin app, body text | not established | not established | no source read here names it |
+| baemin.com, headlines | Baemin WORK (`BAEMINWORK`) | Baemin WORK | drawn 2026-12-29 |
+| baemin.com, text | Apple SD Gothic Neo on Apple devices | San Francisco | drawn by Chromium on macOS, 2026-12-29 |
+| ceo.baemin.com, for restaurant owners | Spoqa Han Sans Neo | Spoqa Han Sans Neo | drawn 2026-12-29 |
+| woowahan.com and the font catalog | Pretendard Variable | Pretendard Variable | read 2026-07-11; the site refused the 2026-12-29 reading |
+
+### Current product typeface: WORK
+
+**WORK** (captured family name: `BAEMINWORK`) came with Baemin 2.0 in July 2025. Woowa Brothers describes it as simpler and clearer than the earlier Hanna-led identity, with the diagonal strokes of Hangul reduced to block-like forms. Sandoll made it from letters Baemin's own designers had drawn, and lists it as a **title face**: one weight, Black, with 2,780 Hangul syllables. It belongs to a family with LOVE (condensed) and PLAY (a brush in color, with Basic, Line and Fill), which Sandoll dates 2026. So WORK is for headlines. Setting a paragraph or a form in it has no source, and there is no lighter cut to do it with.
 
 ### Official Baemin Font Program
 
@@ -291,30 +433,45 @@ The downloadable font catalog is a separate but essential brand layer. These fac
 | Euljiro series | Weathered neighborhood sign lettering imagined across the passage of time | Expressive display/brand asset |
 | Kkubulim | Bent rather than simply rounded edges, giving stiff text a free-spirited character | Current catalog asset |
 
-The official license permits personal and corporate commercial/non-commercial use and modification under its stated terms; selling the font files by themselves is prohibited. Bundling or redistribution must retain the license text and reserved-name conditions.
+The official license permits personal and corporate commercial/non-commercial use and modification under its stated terms; selling the font files by themselves is prohibited. Bundling or redistribution must retain the license text and reserved-name conditions. This program does not list WORK in the readings made so far.
 
-### Verified Surface Metrics
+### Measured steps
 
-The table below keeps measurements tied to the surfaces where they were observed. The baemin.com and Woowa rows describe current public web rendering, not a fallback stack for the Baemin app.
+Each row stays with the surface it was read on. Baemin publishes no type scale for the app.
+
+| Role | Face | Size | Weight | Line height | Tracking | Read |
+|---|---|---:|---:|---:|---:|---|
+| baemin.com headline | WORK | 72px | 400 (Black) | 100.8px | -2.88px | 2026-12-29 |
+| baemin.com word list | device | 60px | 800 | 84px | normal | 2026-12-29 |
+| baemin.com closing line | WORK | 40px | 400 (Black) | 56px | -1.6px | 2026-12-29 |
+| baemin.com sister sites | device | 30px | 700 | 39px | normal | 2026-12-29 |
+| baemin.com heading | device | 24px | 700 | normal | normal | 2026-07-11 |
+| baemin.com text | device | 20px | 600 | 29px | -0.1px | 2026-12-29 |
+| baemin.com button | device | 16px | 700 | 22.4px | normal | 2026-07-11 |
+| baemin.com footer | device | 14px | 400 | 19.6px | normal | 2026-12-29 |
+| Owners' site, menu head | Spoqa Han Sans Neo | 16px | 700 | 24px | -0.4px | 2026-12-29 |
+| Owners' site, menu | Spoqa Han Sans Neo | 14px | 500 | 19.6px | -0.28px | 2026-12-29 |
+| Owners' site, label | Spoqa Han Sans Neo | 12px | 500 | 15.6px | -0.24px | 2026-12-29 |
+| Corporate heading | Pretendard Variable | 40px | 700 | 52px | -1.2px | 2026-07-11 |
+| Corporate card title | Pretendard Variable | 24px | 700 | 36px | -0.4px | 2026-07-11 |
+| Corporate body | Pretendard Variable | 16px | 400 | 24px | -0.32px | 2026-07-11 |
+| Corporate label | Pretendard Variable | 14px | 700 | 21px | -0.32px | 2026-07-11 |
+| Font catalog title | Pretendard Variable | 48px | 700 | 64.8px | -0.32px | 2026-07-11 |
 
 | Evidence class | Baemin status |
 |---|---|
 | **Official product-use** | WORK / `BAEMINWORK`, confirmed as applied to the Baemin app in the official Baemin 2.0 announcement |
-| **Live surface-use** | System on baemin.com; Pretendard Variable on Woowa corporate and font-catalog surfaces |
+| **Live surface-use** | WORK in the headlines of baemin.com and the device's face in its text; Spoqa Han Sans Neo on ceo.baemin.com; Pretendard Variable on Woowa corporate and font-catalog surfaces |
 | **Official distributed asset** | Hanna, Jua, Dohyeon, Euljiro, Kkubulim, and the wider downloadable Baemin font program |
-| **Declared-only** | Heritage BM FontFace assets declared on public pages but not observed as first-family page chrome |
-| **Unresolved** | Exact native-app type scale/weights and an authorized browser-loadable WORK specimen |
+| **Declared-only** | Heritage BM FontFace assets declared on public pages but not observed as first-family page chrome; Pretendard Variable on baemin.com |
+| **Unresolved** | The app's type scale and body face, and the licence of WORK: baemin.com serves the file, no page read here offers it |
 
-| Role | Size | Weight | Line Height | Tracking |
-|---|---:|---:|---:|---:|
-| Baemin Web Hero | 60px | 800 | 84px | normal |
-| Baemin Web Heading | 24px | 700 | normal | normal |
-| Baemin Web Button | 16px | 700 | 22.4px | normal |
-| Corporate Heading | 40px | 700 | 52px | -1.2px |
-| Corporate Card Title | 24px | 700 | 36px | -0.4px |
-| Corporate Body | 16px | 400 | 24px | -0.32px |
-| Corporate Label | 14px | 700 | 21px | -0.32px |
-| Font Catalog Title | 48px | 700 | 64.8px | -0.32px |
+### Brand face, substitute, safe default
+
+- **Brand face:** Baemin WORK, for titles. No licence or download was found, so it cannot be installed.
+- **Substitute, not the brand face:** Gothic A1 at weight 900 for Hangul: the same width and the same full square, with 21% less ink. NanumSquare Neo Heavy is the other choice, 4% narrower and just as tall. For Latin, Rubik at 900, as dark and as tall with softened corners, 9% narrower. The block-cut diagonal strokes that make WORK recognizable are lost in all of them. Any lighter weight is a different picture.
+- **For text around it:** Pretendard Variable, which Woowa's own site uses and which matches Apple SD Gothic Neo to within 1%.
+- **Safe default (not the brand face):** none listed.
 
 ### Values kept in prose
 
@@ -463,13 +620,13 @@ Live state probe, 2026-10-16 (`https://www.woowahan.com/fonts`), `catalog-fill-b
 ## Do's and Don'ts
 
 ### Do
-- Use WORK as the current Baemin app identity when a typeface name is required, while marking live preview availability honestly.
+- Use WORK for Baemin titles and headlines, and say that it cannot be installed; set text in Pretendard or the device's own face.
 - Keep public-web and corporate type metrics attached to their measured surfaces.
 - Treat Hanna, Jua, Dohyeon, Euljiro, and Kkubulim as official brand assets with their own historical character.
 - Name each component by its source surface.
 
 ### Don't
-- Don't replace WORK with System, Arial, Pretendard, or a catalog display face in an app-facing design.
+- Don't pass off Gothic A1, Pretendard, or a catalog display face as WORK, and don't set body text in a Black title face.
 - Don't treat every official Baemin font as a functional product UI family.
 - Don't treat `#2ac1bc` as a verified current web token; this run observed `#0cefd3` on baemin.com.
 - Don't treat the black pill as retired: the `#000000` 9999px gift-certificate link (`기업용 상품권 구매하기`) is in the 2026-09-29 DOM, though the 2026-07-11 capture did not record it.
@@ -493,7 +650,7 @@ Verified brand expressions include the current mission around keeping things fro
 ## Agent Prompt Guide
 
 - “Reproduce the current baemin.com download action as a 54px white card with 12px radius, 14px 19px padding, `#222222` text, and 13.3333px/400 type.”
-- “Use WORK as the Baemin 2.0 product typeface, but leave the live specimen unavailable unless an authorized browser-loadable source is present.”
+- “Set Baemin 2.0 titles in WORK where a licensed file is present, otherwise in Gothic A1 at 900 labeled as a substitute; set all other text in Pretendard.”
 - “Use the verified Woowa corporate geometry with `#232324` foreground and 8px control radius only for Woowa corporate surfaces.”
 - “Pair Baemin's playful cultural character with the clearer, more direct customer experience of Baemin 2.0.”
 

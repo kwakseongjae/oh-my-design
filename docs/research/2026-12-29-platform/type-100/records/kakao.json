@@ -1,0 +1,228 @@
+{
+ "id": "kakao",
+ "read": "2026-12-29",
+ "surfaces": [
+  { "id": "corp-home-2026-12", "kind": "marketing", "url": "https://www.kakaocorp.com/page/", "inspected": "2026-12-29" },
+  { "id": "corp-talk", "kind": "marketing", "url": "https://www.kakaocorp.com/page/service/service/KakaoTalk", "inspected": "2026-12-29" },
+  { "id": "kakao-developers", "kind": "documentation", "url": "https://developers.kakao.com/", "inspected": "2026-12-29" }
+ ],
+ "sources": [
+  { "id": "corp-home-live-2026-12", "kind": "product-surface", "url": "https://www.kakaocorp.com/page/", "captured": "2026-12-29" },
+  { "id": "corp-talk-live", "kind": "product-surface", "url": "https://www.kakaocorp.com/page/service/service/KakaoTalk", "captured": "2026-12-29" },
+  { "id": "kakao-developers-live", "kind": "product-surface", "url": "https://developers.kakao.com/", "captured": "2026-12-29" },
+  {
+   "id": "login-guide-2026-12",
+   "kind": "official-doc",
+   "url": "https://developers.kakao.com/docs/latest/ko/kakaologin/design-guide",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "display": ["KakaoBig", "corp-home-2026-12", "corp-home-live-2026-12", "computed-style"],
+  "text": ["KakaoSmall", "corp-home-2026-12", "corp-home-live-2026-12", "computed-style"],
+  "docs": ["Pretendard", "kakao-developers", "kakao-developers-live", "computed-style"],
+  "login": ["System", "login-guide", "login-guide-2026-12", "official-doc"]
+ },
+ "faces": {
+  "KakaoBig": {
+   "name": "Kakao Big Sans (카카오 큰글씨)",
+   "scripts": ["hangul", "latin"],
+   "evidence": ["official-product-use", "live-surface-use", "official-distributed-asset"],
+   "surface": "kakaocorp.com titles and navigation, all text of tech.kakao.com",
+   "source": "https://www.kakaocorp.com/page/detail/11571",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "note": "Weights 400, 700 and 800; Kakao gives a zip and no style sheet to link.",
+   "platforms": ["web"]
+  },
+  "KakaoSmall": {
+   "name": "Kakao Small Sans (카카오 작은글씨)",
+   "scripts": ["hangul", "latin"],
+   "evidence": ["official-product-use", "live-surface-use", "official-distributed-asset"],
+   "surface": "kakaocorp.com body, captions and controls",
+   "source": "https://www.kakaocorp.com/page/detail/11571",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "note": "Weights 300, 400 and 700; Kakao gives a zip and no style sheet to link.",
+   "platforms": ["web"]
+  },
+  "Pretendard": {
+   "scripts": ["hangul", "latin"],
+   "evidence": ["live-surface-use"],
+   "surface": "developers.kakao.com",
+   "source": "https://github.com/orioncactus/pretendard",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "note": "The documentation site only.",
+   "platforms": ["web"]
+  },
+  "System": {
+   "name": "the device's own face, on the Kakao Login button",
+   "evidence": ["official-product-use"],
+   "surface": "label of the Kakao Login button",
+   "source": "https://developers.kakao.com/docs/latest/ko/kakaologin/design-guide",
+   "distribution": "none-asserted",
+   "note": "The guide asks for each OS's default system face at 30Pt (Sp/Dp) and names none.",
+   "platforms": ["ios", "android", "web"]
+  }
+ },
+ "substitutes": { "KakaoBig": "kakao.big", "KakaoSmall": "kakao.small" },
+ "steps": [
+  {
+   "surface": "corp-home-2026-12",
+   "source": "corp-home-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "display": {
+     "fontSize": "63px",
+     "fontWeight": 700,
+     "lineHeight": "80.01px",
+     "letterSpacing": "-3px",
+     "fontFamily": "KakaoBig, sans-serif",
+     "use": "kakaocorp.com first headline"
+    },
+    "heading": {
+     "fontSize": "30px",
+     "fontWeight": 700,
+     "lineHeight": "42px",
+     "letterSpacing": "-1px",
+     "fontFamily": "KakaoBig, sans-serif",
+     "use": "kakaocorp.com section title"
+    },
+    "nav": { "fontSize": "17px", "fontWeight": 400, "lineHeight": "27px", "fontFamily": "KakaoBig, sans-serif", "use": "kakaocorp.com main menu" },
+    "lead": {
+     "fontSize": "20px",
+     "fontWeight": 400,
+     "lineHeight": "26px",
+     "letterSpacing": "-0.5px",
+     "fontFamily": "KakaoBig, sans-serif",
+     "use": "kakaocorp.com label above a story"
+    },
+    "card-text": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "28px",
+     "letterSpacing": "-0.5px",
+     "fontFamily": "KakaoBig, sans-serif",
+     "use": "kakaocorp.com story title"
+    },
+    "body-readable": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "24.92px",
+     "letterSpacing": "-0.2px",
+     "fontFamily": "KakaoSmall, sans-serif",
+     "use": "kakaocorp.com footer and lists"
+    },
+    "caption": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "18px",
+     "letterSpacing": "-0.2px",
+     "fontFamily": "KakaoSmall, sans-serif",
+     "use": "kakaocorp.com legal links"
+    }
+   }
+  },
+  {
+   "surface": "corp-talk",
+   "source": "corp-talk-live",
+   "method": "computed-style",
+   "roles": {
+    "service-title": {
+     "fontSize": "36px",
+     "fontWeight": 700,
+     "lineHeight": "51.84px",
+     "letterSpacing": "-0.8px",
+     "fontFamily": "KakaoBig, sans-serif",
+     "use": "KakaoTalk page section title"
+    },
+    "service-heading": {
+     "fontSize": "26px",
+     "fontWeight": 700,
+     "lineHeight": "36px",
+     "letterSpacing": "-0.6px",
+     "fontFamily": "KakaoBig, sans-serif",
+     "use": "KakaoTalk page story title"
+    },
+    "service-body": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "28px",
+     "letterSpacing": "-0.5px",
+     "fontFamily": "KakaoSmall, sans-serif",
+     "use": "KakaoTalk page body text"
+    }
+   }
+  },
+  {
+   "surface": "kakao-developers",
+   "source": "kakao-developers-live",
+   "method": "computed-style",
+   "roles": {
+    "docs-title": { "fontSize": "42px", "fontWeight": 600, "lineHeight": "50px", "fontFamily": "Pretendard, sans-serif", "use": "developers.kakao.com headline" },
+    "docs-heading": { "fontSize": "24px", "fontWeight": 600, "lineHeight": "31px", "fontFamily": "Pretendard, sans-serif", "use": "developers.kakao.com section" },
+    "docs-body": { "fontSize": "16px", "fontWeight": 400, "lineHeight": "22px", "fontFamily": "Pretendard, sans-serif", "use": "developers.kakao.com text" },
+    "docs-label": { "fontSize": "14px", "fontWeight": 400, "lineHeight": "20px", "fontFamily": "Pretendard, sans-serif", "use": "developers.kakao.com lists" }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Kakao Big Sans, Kakao Small Sans: licence",
+   "value": "OFL-1.1, free for personal and commercial use; page dated 2025-05-29, press release 2025-06-17",
+   "url": "https://www.kakaocorp.com/page/detail/11571"
+  },
+  {
+   "claim": "what each is for",
+   "value": "Big for titles, Small for body and captions; first consonants enlarged so that ㅋㅋ and ㅇㅇ read alone; ligatures tidy text emoticons",
+   "url": "https://www.kakaocorp.com/page/detail/11594"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "KakaoBig",
+   "script": "hangul",
+   "family": "IBM Plex Sans KR",
+   "target": "kakao.big",
+   "reason": {
+    "ko": "너비와 높이가 거의 같고 획이 곧습니다. 더 옅게 보이고, 크게 그린 첫소리는 없습니다.",
+    "en": "Almost the same width and height, with straight strokes. It looks lighter and has no enlarged first consonants."
+   }
+  },
+  {
+   "for": "KakaoBig",
+   "script": "latin",
+   "family": "Be Vietnam Pro",
+   "target": "kakao.big",
+   "reason": {
+    "ko": "한 층으로 그린 a와 넓고 둥근 글자가 닮았습니다. 소문자의 키는 조금 낮습니다.",
+    "en": "The same single-storey a and wide, round letters. Its lowercase is a little shorter."
+   }
+  },
+  {
+   "for": "KakaoSmall",
+   "script": "hangul",
+   "family": "Noto Sans KR",
+   "target": "kakao.small",
+   "reason": { "ko": "너비와 높이, 굵기가 거의 같습니다. 각지게 다듬은 ㅎ과 ㅊ은 사라집니다.", "en": "Almost the same width, height and darkness. The squared ㅎ and ㅊ are lost." }
+  },
+  {
+   "for": "KakaoSmall",
+   "script": "latin",
+   "family": "Lexend",
+   "target": "kakao.small",
+   "reason": { "ko": "한 층으로 그린 a와 넉넉한 글자 사이가 닮았습니다. 조금 좁고 진합니다.", "en": "The same single-storey a and open spacing. It is a little narrower and darker." }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "KakaoSmall, sans-serif",
+   "roles": ["title", "body"],
+   "surface": "corp-home",
+   "source": "corp-home-live",
+   "method": "computed-style",
+   "read": "2026-07-11"
+  }
+ ]
+}

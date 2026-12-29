@@ -21,27 +21,88 @@ typography:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.6
+    fontFamily: Noto Sans JP, sans-serif
     use: Header category button; live metrics, Noto Sans JP live-loaded; Helvetica Neue declared-only
   action:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.6
+    fontFamily: Noto Sans JP, sans-serif
     use: Store-search button and visible More-products label
   product-description:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.6
+    fontFamily: Noto Sans JP, sans-serif
     use: First product description link in the survey
   price:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.2
+    fontFamily: Noto Sans JP, sans-serif
     use: Product price link in the survey
   footer:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 1.6
+    fontFamily: Noto Sans JP, sans-serif
     use: Footer store-information link
+  corporate-hero:
+    fontSize: 38px
+    fontWeight: 600
+    lineHeight: 54px
+    letterSpacing: 5.7px
+    fontFamily: Gothic MB101 DemiBold, M PLUS 1, sans-serif
+    use: Company site, first statement
+  corporate-title:
+    fontSize: 32px
+    fontWeight: 600
+    lineHeight: 51.2px
+    letterSpacing: 1.6px
+    fontFamily: Gothic MB101 DemiBold, M PLUS 1, sans-serif
+    use: Company site, page title
+  corporate-heading:
+    fontSize: 26px
+    fontWeight: 600
+    lineHeight: 41.6px
+    letterSpacing: 1.3px
+    fontFamily: Gothic MB101 DemiBold, M PLUS 1, sans-serif
+    use: Company site, section title
+  corporate-subheading:
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 28.8px
+    letterSpacing: 0.9px
+    fontFamily: Gothic MB101 DemiBold, M PLUS 1, sans-serif
+    use: Company site, card title
+  corporate-news:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 25.6px
+    letterSpacing: 0.8px
+    fontFamily: Gothic MB101 Regular, sans-serif
+    use: Company site, news line
+  corporate-body:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 28px
+    letterSpacing: 0.7px
+    fontFamily: Gothic MB101 Regular, sans-serif
+    use: Company site, text
+  corporate-menu:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 22.4px
+    letterSpacing: 0.7px
+    fontFamily: Gothic MB101 DemiBold, M PLUS 1, sans-serif
+    use: Company site, menu
+  corporate-label:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 19.2px
+    letterSpacing: 0.6px
+    fontFamily: Gothic MB101 Regular, sans-serif
+    use: Company site, small links
 rounded:
   none: 0px
   action: 4px
@@ -94,6 +155,53 @@ components:
 fonts:
   roles:
     sans: Noto Sans JP
+    corporate: Gothic MB101 DemiBold
+  faces:
+    Noto Sans JP:
+      scripts:
+        - kana
+        - latin
+      evidence:
+        - live-surface-use
+      surface: the Japanese store, www.muji.com
+      platforms:
+        - web
+      source: https://github.com/notofonts/noto-cjk
+      licence: OFL-1.1
+      distribution: public
+      note: The one face the store loads; its stack puts Helvetica Neue first for Latin.
+    Gothic MB101 DemiBold:
+      name: Gothic MB101 (ゴシックMB101)
+      scripts:
+        - kana
+      evidence:
+        - live-surface-use
+      surface: 'ryohin-keikaku.jp, the company site: Regular for text, DemiBold for titles'
+      platforms:
+        - web
+      source: https://www.morisawa.co.jp/fonts/specimen/1202
+      licence: Commercial, Morisawa Fonts subscription
+      distribution: none-asserted
+      note: Served through TypeSquare, cut down to the characters of each page. A company page, not the store.
+      substitutes:
+        kana:
+          family: M PLUS 1
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The nearest in darkness. It is plainer, without strokes that swell at the ends.
+      alternatives:
+        kana:
+          - family: Murecho
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest in size, and a little darker.
+          - family: Noto Sans JP
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The face the online store really uses. It is a little lighter, but shop and company pages can share it.
 ---
 
 # Design System Inspiration of MUJI (無印良品)
@@ -156,17 +264,23 @@ The filled store-search button darkens to `#1d1d1f` on both hover and press. Thi
 
 ## Typography
 
+### Faces by surface and script
+
+| Surface | Japanese | Latin and digits | Who says so |
+|---|---|---|---|
+| www.muji.com, the Japanese store | Noto Sans JP | Helvetica Neue where the device has it, else Arial | loaded face and stack, read 2026-11-03 |
+| ryohin-keikaku.jp, the company | Gothic MB101 (Regular, DemiBold) | the device's own; digits in a separate web font the page calls Numeric Font | drawn 2026-12-29 |
+| Signs, packages, logo | not established | not established | no first-party source was found |
+
+The store refused the browser on 2026-12-29, so nothing of it was read again and the values of 2026-11-03 stand. The company site is a separate surface: its face and sizes describe corporate pages and must not be moved into the shop.
+
 **Official product use:** no opened first-party typography specification names a product face. The historical claim about a typeface chosen by Hara remains unresolved.
 
-**Live-loaded:** `document.fonts` lists **Noto Sans JP**, normal, variable weight `100 900`, served by the site's relative WOFF2 source `../media/4bebc6b2128cde3f-s.261mtuh2r_gpj.woff2`. This is the face retained in `tokens.typography.family`. The loaded list also contains **Noto Sans JP Fallback**, whose `@font-face` source is `local("Arial")`; it is reported as the site's fallback alias, not promoted as another brand family.
+**Store stack:** body, H1 and buttons declare `"Helvetica Neue", Arial, "Noto Sans JP", "Noto Sans JP Fallback", "Hiragino Kaku Gothic ProN, Meiryo", sans-serif`. The only face the store loads is Noto Sans JP, variable, weight 100 to 900. `Noto Sans JP Fallback` is an alias for the local Arial, and the last quoted name, comma included, is a typing error in the site's own code. `swiper-icons` and `VideoJS` are declared icon fonts and are left out.
 
-**Official distributed assets:** no separately documented font download, distribution licence or official font specimen was opened. The measured WOFF2 declaration is serving evidence only.
+### Measured steps: the store
 
-**Declared-only:** body, H1 and button CSS all declare `"Helvetica Neue", Arial, "Noto Sans JP", "Noto Sans JP Fallback", "Hiragino Kaku Gothic ProN, Meiryo", sans-serif`. Helvetica Neue is therefore retained as a CSS fact, with no loaded face or specimen established. The last quoted name, including its comma, is reproduced exactly as the census records it. The survey's short `family: Helvetica Neue` field identifies the first CSS name; it is not independent proof of a rendered Helvetica face. `swiper-icons` and `VideoJS` are declared icon fonts, absent from the loaded list and excluded from typography tokens.
-
-**Unresolved:** an official Latin brand face, the prior Japanese stack including Yu Gothic, and the attribution of type selection to Hara. Substitute: none chosen. No specimen is supplied for an unloaded face.
-
-Measured sizes retain their specific element roles:
+Read 2026-11-03. Measured sizes keep the element they were read on.
 
 | Element | Size / weight | Line height | Tracking |
 |---|---|---|---|
@@ -179,6 +293,40 @@ Measured sizes retain their specific element roles:
 | Footer “店舗情報” | 12px / 400 | 19.2px | normal |
 
 The visible More-products label is weight 700 although its outer anchor computes to 400. These observations support ordinary and bold interface text; they do not establish the old light-heading scale.
+
+### Measured steps: the company site
+
+Read 2026-12-29 at 1440px, in Gothic MB101. Everything is tracked open, 0.05em for text and 0.15em for the first statement.
+
+| Role | Size | Weight | Line height | Tracking |
+|---|---:|---:|---:|---:|
+| First statement | 38px | 600 | 54px | 5.7px |
+| Page title | 32px | 600 | 51.2px | 1.6px |
+| Section title | 26px | 600 | 41.6px | 1.3px |
+| Card title | 18px | 600 | 28.8px | 0.9px |
+| News line | 16px | 400 | 25.6px | 0.8px |
+| Text | 14px | 400 | 28px | 0.7px |
+| Menu | 14px | 600 | 22.4px | 0.7px |
+| Small links | 12px | 400 | 19.2px | 0.6px |
+
+### Gothic MB101
+
+A Morisawa face, not one drawn for MUJI. Morisawa describes it as a gothic in the traditional line, with a sturdy frame and strength running to the ends of its strokes, which makes it friendly and trustworthy; the heavy weights are for titles and copy, the light ones for text and subheads. It is sold with a Morisawa Fonts subscription and reaches the site through TypeSquare.
+
+| Evidence class | MUJI status |
+|---|---|
+| **Official product-use** | None published |
+| **Live surface-use** | Noto Sans JP in the store (2026-11-03); Gothic MB101 on the company site (2026-12-29) |
+| **Official distributed asset** | None from MUJI |
+| **Declared-only** | Helvetica Neue, first in the store's stack, with no file behind it |
+| **Unresolved** | The faces of logo, signs and packages, and who chose them |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** MUJI publishes none. The store is set in Noto Sans JP, which can be installed as it is.
+- **Substitute for the company site's Gothic MB101, not the brand face:** M PLUS 1 at 600, as dark as DemiBold and 3% lower in the square, but plainer: the swelling ends of the strokes are lost. Murecho is nearest in size (2% lower) and a little darker. Noto Sans JP sets 10% lighter and keeps shop and company in one family.
+- **Latin:** no substitute is chosen for Helvetica Neue, because the store loads no file for it and takes what the device has.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
@@ -242,7 +390,7 @@ The live homepage also gives a discount percentage and a closing date in its top
 
 ## Agent Prompt Guide
 
-“Recreate the captured Japanese MUJI store chrome with a white canvas, `#3c3c43` foreground, square category links and large campaign photographs. Use the measured desktop 64px outer placement and approximately 24px grid gutters. Use Noto Sans JP only under its live-loaded evidence class; no Latin substitute has been chosen.”
+“Recreate the captured Japanese MUJI store chrome with a white canvas, `#3c3c43` foreground, square category links and large campaign photographs. Use the measured desktop 64px outer placement and approximately 24px grid gutters. Set the text in Noto Sans JP, the face the store loads. Keep Gothic MB101 and its open tracking for company pages, and label its substitute.”
 
 “Build the measured store-search button: 96×58px, 4px radius, 16px 20px padding, `#3c3c43` fill and `#ffffff` 16px/700 label. Hover and pressed fill: `#1d1d1f`. No new focus token was observed.”
 

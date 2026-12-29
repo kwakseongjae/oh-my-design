@@ -1,0 +1,406 @@
+# Type ledger
+
+One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `records/<id>.json`. Method: official-doc is the company's own page; computed-style is what a page of theirs drew in headless Chromium on macOS on that day (`scripts/fonts/probe-page.mjs`).
+
+## 29cm
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | 29CM Editorial | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| colors.primary | #1f1f1f (was #000000, read 2026-07-11) | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.foreground | #1f1f1f (was #000000, read 2026-07-11) | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.canvas | #ffffff | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.muted | #6a6a6a (was #5d5d5d, read 2026-07-11) | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.ink-tertiary | #8a8a8a (was #474747, read 2026-07-11) | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.accent | #ff4800 | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.focus-outline | #375fff | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.surface | #f7f7f7 | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.control-fill | #f0f0f0 | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.border | #dddddd | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| colors.ink-secondary | #303033 | computed-style | https://www.29cm.co.kr/29magazine | 2026-12-29 |
+| components.ghost-outline | textColor #1f1f1f; hover no visible change (measured 2026-12-29); pressed bg #f0f0f0; focus outline 1px #375fff, offset 2px (authored, not the browser ring) — measured 2026-12-29 (was text #000000, pressed #f4f4f4 with #474747, read 2026-09-29) | live-state-probe | https://www.29cm.co.kr/ | 2026-12-29 |
+| components.nav-display-link | textColor #1f1f1f (was text #000000, read 2026-07-11) | live-state-probe | https://www.29cm.co.kr/ | 2026-12-29 |
+| components.period-chip | backgroundColor #f0f0f0; textColor #6a6a6a; selected bg #1f1f1f, fg #ffffff, weight 500 (the chip of the period in the URL: 실시간 for period=HOURLY); hover no visible change (measured 2026-12-29); pressed fg #8a8a8a (label); focus outline 1px #375fff, offset 1px (authored) — measured 2026-12-29 (was fill rgba(93,93,93,0.08), label #474747, selected #000000, pressed #5d5d5d, read 2026-09-29) | live-state-probe | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| components.buy-cta | backgroundColor #1f1f1f (was fill #000000, read 2026-09-29) | computed-style | https://www.29cm.co.kr/products/3970725 | 2026-12-29 |
+| components.carousel-control | backgroundColor rgba(0,0,0,0.38) (was fill rgba(0,0,0,0.5), read 2026-07-11) | computed-style | https://www.29cm.co.kr/products/3970725 | 2026-12-29 |
+| nav-display | 40px / 48px, 700 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| nav-scrolled | 24px / 29px, 700 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| nav-category | 16px / 22.4px, 600 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| section-title | 22px / 29.92px, 700 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| section-lead | 15px / 22.5px, 400 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| product-brand | 11px / 14.96px, 700 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| product-name | 12px / 16.32px, 400 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| product-price | 13px / 18.2px, 700 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| caption | 10px / 12px, 500 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| editorial-title | 23px / 29.9px, 600 | computed-style | https://www.29cm.co.kr/29magazine | 2026-12-29 |
+| editorial-excerpt | 14px / 23.8px, 400 | computed-style | https://www.29cm.co.kr/29magazine | 2026-12-29 |
+| page-title | 28px / 38.08px, 700 | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| list-brand | 12px / 16.32px, 700 | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| list-name | 13px / 18.2px, 400 | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| list-filter | 14px / 19.6px, 400 | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| product-title | 20px / 27.2px, 700 | computed-style | https://www.29cm.co.kr/products/3970725 | 2026-12-29 |
+| product-table | 14px / 19.6px, 600 | computed-style | https://www.29cm.co.kr/products/3970725 | 2026-12-29 |
+| 29CM Editorial: weights | 300 to 800; 300 is a plain sans, strokes gain ends as it grows, 800 is a serif | official-doc | https://www.29cm.co.kr/content/29-editorial/about | 2026-12-29 |
+| 29CM Editorial: licence | free for non-profit use; commercial use, changes and paid distribution need prior written permission | official-doc | https://www.29cm.co.kr/content/29-editorial/about | 2026-12-29 |
+| announced | 2026-10-07, in use from 2026-10-09; developed by 29CM | press | https://www.etnews.com/20261007000099 | 2026-12-29 |
+| alternative for 29CM Editorial, hangul | Asta Sans. At light and regular weights the width is almost the same. It is lighter, and it never turns into a serif. | measured | measurements/29cm.editorial-sans.json | 2026-12-29 |
+| alternative for 29CM Editorial, hangul | Wanted Sans Variable. For light and regular weights. Its round Latin has the feel of the 29CM logo. | measured | measurements/29cm.editorial-sans.json | 2026-12-29 |
+| alternative for 29CM Editorial, hangul | Hahmlet. For bold headlines. It is close to what the 29CM face becomes when heavy, and wider. | measured | measurements/29cm.editorial-serif.json | 2026-12-29 |
+| alternative for 29CM Editorial, latin | Reddit Sans. Almost the same width and darkness in Latin, round and plain. It has no Hangul, so pair it with a Korean face. | measured | measurements/29cm.editorial-sans.json | 2026-12-29 |
+
+## apple
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, display | SF Pro Display | computed-style | https://www.apple.com/ | 2026-12-29 |
+| face, text | SF Pro Text | computed-style | https://www.apple.com/ | 2026-12-29 |
+| face, ios | SF Pro | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| face, macos | SF Pro | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| face, korean | SF Pro KR | computed-style | https://www.apple.com/kr/ | 2026-12-29 |
+| face, japanese | SF Pro JP | computed-style | https://www.apple.com/jp/ | 2026-12-29 |
+| face, traditional-chinese | SF Pro TC | computed-style | https://www.apple.com/tw/ | 2026-12-29 |
+| face, simplified-chinese | SF Pro SC | computed-style | https://www.apple.com.cn/ | 2026-12-29 |
+| face, mono | SF Mono | computed-style | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-large-title | 34px / 41px, 400, tracking 0.4px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-title-1 | 28px / 34px, 400, tracking 0.38px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-title-2 | 22px / 28px, 400, tracking -0.26px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-title-3 | 20px / 25px, 400, tracking -0.45px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-headline | 17px / 22px, 600, tracking -0.43px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-body | 17px / 22px, 400, tracking -0.43px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-callout | 16px / 21px, 400, tracking -0.31px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-subhead | 15px / 20px, 400, tracking -0.23px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-footnote | 13px / 18px, 400, tracking -0.08px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-caption-1 | 12px / 16px, 400, tracking 0px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| ios-caption-2 | 11px / 13px, 400, tracking 0.06px | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-large-title | 26px / 32px, 400 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-title-1 | 22px / 26px, 400 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-title-2 | 17px / 22px, 400 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-title-3 | 15px / 20px, 400 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-headline | 13px / 16px, 700 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-body | 13px / 16px, 400 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-callout | 12px / 15px, 400 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-subheadline | 11px / 14px, 400 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-footnote | 10px / 13px, 400 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-caption-1 | 10px / 13px, 400 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| mac-caption-2 | 10px / 13px, 500 | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| display-hero | 56px / 60px, 600, tracking -0.28px | computed-style | https://www.apple.com/ | 2026-12-29 |
+| section | 40px / 44px, 600 | computed-style | https://www.apple.com/ | 2026-12-29 |
+| tile-heading | 28px / 32px, 400, tracking 0.196px | computed-style | https://www.apple.com/ | 2026-12-29 |
+| tile-copy | 21px / 25px, 400, tracking 0.23px | computed-style | https://www.apple.com/ | 2026-12-29 |
+| link | 17px / 20px, 400, tracking -0.37px | computed-style | https://www.apple.com/ | 2026-12-29 |
+| body-small | 14px / 18.0008px, 400, tracking -0.224px | computed-style | https://www.apple.com/ | 2026-12-29 |
+| caption | 12px / 16.0005px, 400, tracking -0.12px | computed-style | https://www.apple.com/ | 2026-12-29 |
+| korean-tile-heading | 28px / 35px, 400, tracking 0.2px | computed-style | https://www.apple.com/kr/ | 2026-12-29 |
+| korean-tile-copy | 21px / 27px, 400, tracking 0.23px | computed-style | https://www.apple.com/kr/ | 2026-12-29 |
+| korean-link | 17px / 20px, 400 | computed-style | https://www.apple.com/kr/ | 2026-12-29 |
+| korean-caption | 12px / 16px, 400 | computed-style | https://www.apple.com/kr/ | 2026-12-29 |
+| japanese-tile-copy | 21px / 26px, 400, tracking 0.23px | computed-style | https://www.apple.com/jp/ | 2026-12-29 |
+| japanese-caption | 12px / 17px, 400 | computed-style | https://www.apple.com/jp/ | 2026-12-29 |
+| body | 17px / 25px, 400, tracking -0.374px | computed-style | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| SF Pro | system font of iOS, iPadOS, macOS, tvOS and visionOS; SF Compact on watchOS; New York as the serif | official-doc | https://developer.apple.com/design/human-interface-guidelines/typography | 2026-12-29 |
+| downloads | SF Pro, SF Compact, SF Mono, New York, SF Arabic, Armenian, Georgian and Hebrew | official-doc | https://developer.apple.com/fonts/ | 2026-12-29 |
+| alternative for SF Pro Text, latin | Inter. The same upright build and flat stroke ends, with almost the same width and height. It looks a little darker on screen. | measured | measurements/apple.sf-text.json | 2026-12-29 |
+| alternative for SF Pro Display, latin | DM Sans. At large sizes the width and height are almost the same. Its round letters are closer to a true circle, so it feels a little lighter. | measured | measurements/apple.sf-display.json | 2026-12-29 |
+| alternative for SF Pro KR, hangul | Asta Sans. The nearest Hangul at the same size. Apple draws its own small, so this looks clearly wider and lighter. | measured | measurements/apple.sf-kr.json | 2026-12-29 |
+| alternative for SF Pro KR, hangul | Pretendard Variable. Its Latin is based on Inter, so the pair feels close to Apple's Latin beside its Hangul. The letters are wider. | measured | measurements/apple.sf-kr.json | 2026-12-29 |
+| alternative for SF Pro JP, kana | M PLUS 2 at 88% of the size. nothing fits at the same size; at 88% the height is right, and -0.07em tracking closes the width | measured | measurements/apple.sf-jp.json | 2026-12-29 |
+| alternative for SF Pro JP, kana | Noto Sans JP at 88% of the size. as above, a little lighter | measured | measurements/apple.sf-jp.json | 2026-12-29 |
+| alternative for SF Pro TC, han-hant | Noto Sans TC at 88.5% of the size. nothing fits at the same size; at 88.5% both width and height agree | measured | measurements/apple.sf-tc.json | 2026-12-29 |
+| alternative for SF Pro SC, han-hans | Noto Sans SC at 88.8% of the size. nothing fits at the same size; at 88.8% both width and height agree | measured | measurements/apple.sf-sc.json | 2026-12-29 |
+
+## baemin
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, ui | BAEMINWORK | official-doc | https://www.woowahan.com/report/detail/975?page=1 | 2026-07-12 |
+| face, web | Apple SD Gothic Neo | computed-style | https://www.baemin.com/ | 2026-12-29 |
+| face, owners | Spoqa Han Sans Neo | computed-style | https://ceo.baemin.com/ | 2026-12-29 |
+| work-display | 72px / 100.8px, 400, tracking -2.88px | computed-style | https://www.baemin.com/ | 2026-12-29 |
+| work-title | 40px / 56px, 400, tracking -1.6px | computed-style | https://www.baemin.com/ | 2026-12-29 |
+| baemin-body | 20px / 29px, 600, tracking -0.1px | computed-style | https://www.baemin.com/ | 2026-12-29 |
+| baemin-link | 30px / 39px, 700 | computed-style | https://www.baemin.com/ | 2026-12-29 |
+| baemin-small | 14px / 19.6px, 400 | computed-style | https://www.baemin.com/ | 2026-12-29 |
+| owners-title | 16px / 24px, 700, tracking -0.4px | computed-style | https://ceo.baemin.com/ | 2026-12-29 |
+| owners-body | 14px / 19.6px, 500, tracking -0.28px | computed-style | https://ceo.baemin.com/ | 2026-12-29 |
+| owners-label | 12px / 15.6px, 500, tracking -0.24px | computed-style | https://ceo.baemin.com/ | 2026-12-29 |
+| WORK: made by | Sandoll, from letters Baemin's designers drew; a title face, weight Black, 2,780 Hangul, 95 Latin and 967 symbols; released 2026 with LOVE (condensed) and PLAY (colour) | official-doc | https://www.sandoll.co.kr/WORKLOVEPLAY | 2026-12-29 |
+| alternative for BAEMINWORK, hangul | Gothic A1. At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost. | measured | measurements/baemin.work.json | 2026-12-29 |
+| alternative for BAEMINWORK, hangul | NanumSquareNeo. At its heaviest weight it is just as tall and nearly as square. It is a little narrower. | measured | measurements/baemin.work.json | 2026-12-29 |
+| alternative for BAEMINWORK, latin | Rubik. At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower. | measured | measurements/baemin.work.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. For text, not titles. It is almost the same as the text of the Baemin site on an Apple device. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+
+## kakao
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, display | KakaoBig | computed-style | https://www.kakaocorp.com/page/ | 2026-12-29 |
+| face, text | KakaoSmall | computed-style | https://www.kakaocorp.com/page/ | 2026-12-29 |
+| face, docs | Pretendard | computed-style | https://developers.kakao.com/ | 2026-12-29 |
+| face, login | System | official-doc | https://developers.kakao.com/docs/latest/ko/kakaologin/design-guide | 2026-12-29 |
+| display | 63px / 80.01px, 700, tracking -3px | computed-style | https://www.kakaocorp.com/page/ | 2026-12-29 |
+| heading | 30px / 42px, 700, tracking -1px | computed-style | https://www.kakaocorp.com/page/ | 2026-12-29 |
+| nav | 17px / 27px, 400 | computed-style | https://www.kakaocorp.com/page/ | 2026-12-29 |
+| lead | 20px / 26px, 400, tracking -0.5px | computed-style | https://www.kakaocorp.com/page/ | 2026-12-29 |
+| card-text | 16px / 28px, 400, tracking -0.5px | computed-style | https://www.kakaocorp.com/page/ | 2026-12-29 |
+| body-readable | 14px / 24.92px, 400, tracking -0.2px | computed-style | https://www.kakaocorp.com/page/ | 2026-12-29 |
+| caption | 12px / 18px, 400, tracking -0.2px | computed-style | https://www.kakaocorp.com/page/ | 2026-12-29 |
+| service-title | 36px / 51.84px, 700, tracking -0.8px | computed-style | https://www.kakaocorp.com/page/service/service/KakaoTalk | 2026-12-29 |
+| service-heading | 26px / 36px, 700, tracking -0.6px | computed-style | https://www.kakaocorp.com/page/service/service/KakaoTalk | 2026-12-29 |
+| service-body | 16px / 28px, 400, tracking -0.5px | computed-style | https://www.kakaocorp.com/page/service/service/KakaoTalk | 2026-12-29 |
+| docs-title | 42px / 50px, 600 | computed-style | https://developers.kakao.com/ | 2026-12-29 |
+| docs-heading | 24px / 31px, 600 | computed-style | https://developers.kakao.com/ | 2026-12-29 |
+| docs-body | 16px / 22px, 400 | computed-style | https://developers.kakao.com/ | 2026-12-29 |
+| docs-label | 14px / 20px, 400 | computed-style | https://developers.kakao.com/ | 2026-12-29 |
+| Kakao Big Sans, Kakao Small Sans: licence | OFL-1.1, free for personal and commercial use; page dated 2025-05-29, press release 2025-06-17 | official-doc | https://www.kakaocorp.com/page/detail/11571 | 2026-12-29 |
+| what each is for | Big for titles, Small for body and captions; first consonants enlarged so that ㅋㅋ and ㅇㅇ read alone; ligatures tidy text emoticons | official-doc | https://www.kakaocorp.com/page/detail/11594 | 2026-12-29 |
+| alternative for KakaoBig, hangul | IBM Plex Sans KR. Almost the same width and height, with straight strokes. It looks lighter and has no enlarged first consonants. | measured | measurements/kakao.big.json | 2026-12-29 |
+| alternative for KakaoBig, latin | Be Vietnam Pro. The same single-storey a and wide, round letters. Its lowercase is a little shorter. | measured | measurements/kakao.big.json | 2026-12-29 |
+| alternative for KakaoSmall, hangul | Noto Sans KR. Almost the same width, height and darkness. The squared ㅎ and ㅊ are lost. | measured | measurements/kakao.small.json | 2026-12-29 |
+| alternative for KakaoSmall, latin | Lexend. The same single-storey a and open spacing. It is a little narrower and darker. | measured | measurements/kakao.small.json | 2026-12-29 |
+
+## karrot
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | System | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| face, ios | Apple SD Gothic Neo | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| face, android | Noto Sans KR | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| face, web | Pretendard Variable | computed-style | https://www.daangn.com/kr/ | 2026-12-29 |
+| face, brand | Karrot Sans | computed-style | https://about.daangn.com/ | 2026-12-29 |
+| colors.primary | #ff6600 (was #ff6f0f, read 2026-07-11) | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.primary-pressed | #e14d00 (was #ff9e66, read 2026-07-11) | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.canvas | #ffffff | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.background | #f3f4f5 (was #f2f3f6, read 2026-07-11) | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.surface | #f7f8f9 (was #f7f8fa, read 2026-07-11) | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.foreground | #1a1c20 (was #212124, read 2026-07-11) | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.foreground-muted | #555d6d | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.muted | #868b94 | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.on-primary | #ffffff | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.brand-tint | #fff2ec (was #fff5f0, read 2026-07-11) | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.neutral-solid | #2a3038 | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.error | #fa342c (was #fa2314, read 2026-07-11) | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.info | #217cf9 (was #009ceb, read 2026-07-11) | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.success | #079171 (was #1aa174, read 2026-07-11) | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.warning | #9b7821 | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.focus-ring | #5e98fe | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| components.action-button | type button; backgroundColor #ff6600; textColor #ffffff; rounded 12px; height 52px; padding 14px 20px; typography 18px / 700 / 24px; pressed bg #e14d00; disabled bg #f3f4f5 fg #d1d3d8 | official-doc | https://seed-design.io/rootage/components/action-button.json | 2026-12-29 |
+| components.action-button-neutral | type button; backgroundColor #2a3038; textColor #ffffff; rounded 12px; height 52px; padding 14px 20px; typography 18px / 700 / 24px; pressed bg #555d6d; disabled bg #f3f4f5 fg #d1d3d8 | official-doc | https://seed-design.io/rootage/components/action-button.json | 2026-12-29 |
+| components.action-button-weak | type button; backgroundColor #f3f4f5; textColor #1a1c20; rounded 12px; height 52px; padding 14px 20px; typography 18px / 700 / 24px; pressed bg #eeeff1; disabled bg #f3f4f5 fg #d1d3d8 | official-doc | https://seed-design.io/rootage/components/action-button.json | 2026-12-29 |
+| colors.hairline | #efefef (was #eaebee, read 2026-07-11) | official-doc-composited-on-canvas | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| colors.primary-hover | removed (was #ff9e66, read 2026-07-11) | | | 2026-12-29 |
+| components.box-button | removed (was SEED v2, #ff6f0f, hover and pressed #ff9e66, read 2026-09-17) | | | 2026-12-29 |
+| t1 | 11px / 15px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t2 | 12px / 16px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t3 | 13px / 18px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t4 | 14px / 19px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t5 | 16px / 22px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t6 | 18px / 24px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t7 | 20px / 27px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t8 | 22px / 30px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t9 | 24px / 32px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t10 | 26px / 35px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t11 | 28px / 38px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t12 | 32px / 42px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t13 | 40px / 52px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t14 | 48px / 60px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| screenTitle | 26px / 35px, 700 | official-doc | https://seed-design.io/rootage/components/typography.json | 2026-12-29 |
+| articleBody | 16px / 24px, 400 | official-doc | https://seed-design.io/rootage/components/typography.json | 2026-12-29 |
+| articleNote | 14px / 22px, 400 | official-doc | https://seed-design.io/rootage/components/typography.json | 2026-12-29 |
+| web-section | 20px / 27px, 700 | computed-style | https://www.daangn.com/kr/ | 2026-12-29 |
+| web-item | 16px / 22px, 700 | computed-style | https://www.daangn.com/kr/ | 2026-12-29 |
+| web-label | 14px / 19px, 500 | computed-style | https://www.daangn.com/kr/ | 2026-12-29 |
+| web-meta | 13px / 18px, 400 | computed-style | https://www.daangn.com/kr/ | 2026-12-29 |
+| brand-hero | 64px / 84px, 700 | computed-style | https://about.daangn.com/ | 2026-12-29 |
+| brand-title | 42px / 58px, 700, tracking -0.6px | computed-style | https://about.daangn.com/ | 2026-12-29 |
+| brand-subtitle | 28px / 44px, 700, tracking -0.6px | computed-style | https://about.daangn.com/ | 2026-12-29 |
+| brand-body | 16px / 28px, 400, tracking -0.6px | computed-style | https://about.daangn.com/ | 2026-12-29 |
+| Karrot Sans: made with | 이도타입 (Leedotype); a humanist sans for wordmark, title and body | official-doc | https://careers.daangn.com/blog/post/%EB%8B%B9%EA%B7%BC-%EB%A6%AC%EB%B8%8C%EB%9E%9C%EB%94%A9-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%B8%8C%EB%9E%9C%EB%93%9C/ | 2026-12-29 |
+| platform faces | iOS, Android and macOS: the system face; Windows: Pretendard | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| --seed-font-family | -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Segoe UI", Roboto, … | official-doc | https://seed-design.io/llms/react/getting-started/styling/fonts.txt | 2026-12-29 |
+| palette | ten steps each of gray, carrot, blue, red, green, yellow and purple, light and dark; carrot-600 #ff6600 | official-doc | https://seed-design.io/llms/foundations/color/palette.txt | 2026-12-29 |
+| the same values live | --seed-color-bg-brand-solid #f60, --seed-color-fg-neutral #1a1c20, --seed-color-bg-neutral-weak #f3f4f5, on seed-design.io and on daangn.com | css-custom-property | https://www.daangn.com/kr/ | 2026-12-29 |
+| why it changed | SEED V3 rebuilt the colours for contrast, split them into fg, bg and stroke, and cut the text styles from 38 to 24 | official-doc | https://seed-design.io/llms/updates/how-seed-evolved.txt | 2026-12-29 |
+| Box Button to Action Button | "SEED Action Button은 기존 Box Button의 주요 문제를 해결하며" | official-doc | https://seed-design.io/llms/updates/whats-new-in-action-button.txt | 2026-12-29 |
+| "Carrot Sans" (a search summary) | not found: SEED's posts on its rebrand name no typeface and its site loads only Pretendard; the company's own face is Karrot Sans | official-doc | https://seed-design.io/llms/updates/why-design-system-needs-branding.txt | 2026-12-29 |
+| hairline | SEED publishes $color.stroke.neutral-muted as #00000010, black at 6%; on the white canvas that paints #efefef | official-doc | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. Width, height and darkness are almost the same. SEED itself uses it on Windows. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | Asta Sans. One of the two nearest faces on Google Fonts. It sets a touch narrower. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for Karrot Sans, latin | Noto Sans KR. It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost. | measured | measurements/karrot.karrot-sans.json | 2026-12-29 |
+| alternative for Karrot Sans, latin | Radio Canada. Open Latin letters with slanted ends, as in Karrot Sans. It has no Hangul, so pair it with a Korean face. | measured | measurements/karrot.karrot-sans.json | 2026-12-29 |
+| alternative for Karrot Sans, hangul | Noto Sans KR. It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost. | measured | measurements/karrot.karrot-sans.json | 2026-12-29 |
+| alternative for Karrot Sans, hangul | NanumHuman. Its strokes keep a trace of the hand, close to the warmth of Karrot Sans. It looks a little darker. | measured | measurements/karrot.karrot-sans.json | 2026-12-29 |
+
+## line
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | System | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, ios | SF Pro Text | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, ios-japanese | Hiragino Sans | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, ios-chinese | PingFang | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, ios-korean | Apple SD Gothic Neo | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, ios-thai | Thonburi | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, android | Roboto | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, android-japanese | Noto Sans CJK JP | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, android-chinese | Noto Sans CJK TC | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, android-korean | Noto Sans CJK KR | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, android-thai | Noto Sans CJK Thai | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| face, display | LINESeed | computed-style | https://line.me/en/ | 2026-12-29 |
+| face, web | Arial | computed-style | https://line.me/en/ | 2026-12-29 |
+| face, corporate | LINESeedJP | computed-style | https://www.lycorp.co.jp/ja/ | 2026-12-29 |
+| heading-1 | 24px, 900 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| heading-2 | 17px, 700 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| heading-3 | 14px, 700 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| heading-4 | 13px, 400 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| title-1 | 23px, 700 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| title-2 | 19px, 600 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| title-3 | 16px, 500 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| title-4 | 15px, 500 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| title-5 | 14px, 500 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| body-1 | 16px, 400 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| body-2 | 14px, 400 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| body-3 | 13px, 400 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| body-4 | 12px, 400 | official-doc | https://designsystem.line.me/LDSM/foundation/typography-ex-en/ | 2026-12-29 |
+| marketing-title | 40px / 48px, 700 | computed-style | https://line.me/en/ | 2026-12-29 |
+| marketing-product | 22px / 26px, 700 | computed-style | https://line.me/en/ | 2026-12-29 |
+| marketing-lead | 20px / 32px, 400 | computed-style | https://line.me/en/ | 2026-12-29 |
+| marketing-body | 14px / 20.01px, 400 | computed-style | https://line.me/en/ | 2026-12-29 |
+| corporate-heading | 24px / 29.76px, 700, tracking 1.6px | computed-style | https://www.lycorp.co.jp/ja/ | 2026-12-29 |
+| corporate-title | 18px / 27px, 700, tracking 0.96px | computed-style | https://www.lycorp.co.jp/ja/ | 2026-12-29 |
+| corporate-body | 16px / 24px, 400, tracking 0.96px | computed-style | https://www.lycorp.co.jp/ja/ | 2026-12-29 |
+| corporate-menu | 14px / 17.36px, 400, tracking 1.6px | computed-style | https://www.lycorp.co.jp/ja/ | 2026-12-29 |
+| corporate-label | 12px / 19.8px, 400, tracking 0.96px | computed-style | https://www.lycorp.co.jp/ja/ | 2026-12-29 |
+| LINE Seed | "a Geometric typeface with some Gothic influences"; EN, JP, KR, TH, TW; OFL-1.1 | official-doc | https://seed.line.me/index_en.html | 2026-12-29 |
+| LINE Seed: made by | Dalton Maag (Latin), Sandoll (Hangul); public on Hangul Day 2022 | official-doc | https://en.sandoll.co.kr/Story/?bmode=view&idx=19496329 | 2026-12-29 |
+| alternative for LINE Seed, kana | M PLUS Rounded 1c. a relative on Google Fonts with soft ends, equal in size and darkness | measured | measurements/line.seed-jp.json | 2026-12-29 |
+| alternative for LINE Seed, kana | M PLUS 1p. the same skeleton with square ends, equal in size | measured | measurements/line.seed-jp.json | 2026-12-29 |
+| alternative for LINE Seed, latin | Be Vietnam Pro. round, open and wide in the same way; 5% narrower and taller in the x-height | measured | measurements/line.seed-jp.json | 2026-12-29 |
+
+## muji
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Noto Sans JP | computed-style | https://www.muji.com | 2026-11-03 |
+| face, corporate | Gothic MB101 DemiBold | computed-style | https://www.ryohin-keikaku.jp/ | 2026-12-29 |
+| corporate-hero | 38px / 54px, 600, tracking 5.7px | computed-style | https://www.ryohin-keikaku.jp/ | 2026-12-29 |
+| corporate-title | 32px / 51.2px, 600, tracking 1.6px | computed-style | https://www.ryohin-keikaku.jp/ | 2026-12-29 |
+| corporate-heading | 26px / 41.6px, 600, tracking 1.3px | computed-style | https://www.ryohin-keikaku.jp/ | 2026-12-29 |
+| corporate-subheading | 18px / 28.8px, 600, tracking 0.9px | computed-style | https://www.ryohin-keikaku.jp/ | 2026-12-29 |
+| corporate-news | 16px / 25.6px, 400, tracking 0.8px | computed-style | https://www.ryohin-keikaku.jp/ | 2026-12-29 |
+| corporate-body | 14px / 28px, 400, tracking 0.7px | computed-style | https://www.ryohin-keikaku.jp/ | 2026-12-29 |
+| corporate-menu | 14px / 22.4px, 600, tracking 0.7px | computed-style | https://www.ryohin-keikaku.jp/ | 2026-12-29 |
+| corporate-label | 12px / 19.2px, 400, tracking 0.6px | computed-style | https://www.ryohin-keikaku.jp/ | 2026-12-29 |
+| Gothic MB101 | Morisawa: a gothic in the traditional line, with strength in the ends of its strokes, friendly and trustworthy | official-doc | https://www.morisawa.co.jp/fonts/specimen/1202 | 2026-12-29 |
+| muji.com on this day | refused the headless browser (ERR_HTTP2_PROTOCOL_ERROR); not read again, the values of 2026-11-03 stand | not read | https://www.muji.com/jp/ja/store | 2026-12-29 |
+| alternative for Gothic MB101 DemiBold, kana | M PLUS 1. The nearest in darkness. It is plainer, without strokes that swell at the ends. | measured | measurements/muji.mb101.json | 2026-12-29 |
+| alternative for Gothic MB101 DemiBold, kana | Murecho. The nearest in size, and a little darker. | measured | measurements/muji.mb101.json | 2026-12-29 |
+| alternative for Gothic MB101 DemiBold, kana | Noto Sans JP. The face the online store really uses. It is a little lighter, but shop and company pages can share it. | measured | measurements/muji.mb101.json | 2026-12-29 |
+
+## naver
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, ui | Apple SD Gothic Neo | computed-style | https://www.naver.com/ | 2026-12-29 |
+| face, windows | Malgun Gothic | declared-stack | https://www.naver.com/ | 2026-12-29 |
+| face, mobile-tabs | NanumSquareNeo | computed-style | https://m.naver.com/ | 2026-12-29 |
+| face, corporate | NanumHuman | computed-style | https://www.navercorp.com/ | 2026-12-29 |
+| face, corporate-latin | InterVariable | computed-style | https://www.navercorp.com/ | 2026-12-29 |
+| face, campaign | NanumSquare | computed-style | https://hangeul.naver.com/ | 2026-12-29 |
+| portal-search | 21px / 24px, 700, tracking -0.4px | computed-style | https://www.naver.com/ | 2026-12-29 |
+| portal-tab | 16.8px / 23px, 800, tracking -0.4px | computed-style | https://www.naver.com/ | 2026-12-29 |
+| portal-title | 15.75px / 22px, 800, tracking -0.4px | computed-style | https://www.naver.com/ | 2026-12-29 |
+| portal-headline | 14.7px / 20px, 500, tracking -0.4px | computed-style | https://www.naver.com/ | 2026-12-29 |
+| portal-body | 13.65px / 20px, 500, tracking -0.4px | computed-style | https://www.naver.com/ | 2026-12-29 |
+| portal-label | 12px / 17.85px, 600, tracking -0.4px | computed-style | https://www.naver.com/ | 2026-12-29 |
+| mobile-tab | 16px / 56px, 700, tracking -0.5px | computed-style | https://m.naver.com/ | 2026-12-29 |
+| mobile-headline | 18.13px / 25.6px, 700, tracking -0.5px | computed-style | https://m.naver.com/ | 2026-12-29 |
+| mobile-body | 16px / 23.47px, 400, tracking -0.5px | computed-style | https://m.naver.com/ | 2026-12-29 |
+| mobile-meta | 13.87px / 19px, 400, tracking -0.3px | computed-style | https://m.naver.com/ | 2026-12-29 |
+| search-tab | 16px / 21px, 600, tracking -0.3px | computed-style | https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8 | 2026-12-29 |
+| search-title | 18px / 24px, 600, tracking -0.3px | computed-style | https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8 | 2026-12-29 |
+| search-link | 19px / 27px, 400, tracking -0.3px | computed-style | https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8 | 2026-12-29 |
+| search-body | 16px / 24px, 400, tracking -0.3px | computed-style | https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8 | 2026-12-29 |
+| search-meta | 14px / 19px, 400, tracking -0.3px | computed-style | https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8 | 2026-12-29 |
+| search-caption | 12px / 16px, 400, tracking -0.3px | computed-style | https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8 | 2026-12-29 |
+| corporate-title | 32px / 42px, 600, tracking -1px | computed-style | https://www.navercorp.com/ | 2026-12-29 |
+| corporate-heading | 26px / 35.98px, 600, tracking -0.8px | computed-style | https://www.navercorp.com/ | 2026-12-29 |
+| corporate-tab | 20px / 28px, 600, tracking -0.6px | computed-style | https://www.navercorp.com/ | 2026-12-29 |
+| corporate-body | 18px / 29.88px, 400, tracking -0.5px | computed-style | https://www.navercorp.com/ | 2026-12-29 |
+| corporate-nav | 16px / 26px, 400, tracking -0.5px | computed-style | https://www.navercorp.com/ | 2026-12-29 |
+| corporate-small | 14px / 21.99px, 400, tracking -0.3px | computed-style | https://www.navercorp.com/ | 2026-12-29 |
+| corporate-caption | 12px / 18px, 400 | computed-style | https://www.navercorp.com/ | 2026-12-29 |
+| NAVER's typefaces: licence | free for everyone, commercial use included; the files may be bundled, changed and passed on, not sold by themselves; the licence text is OFL-1.1 | official-doc | https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko | 2026-12-29 |
+| NanumSquare Neo | "네이버의 새로운 브랜드 폰트" | official-doc | https://hangeul.naver.com/font | 2026-12-29 |
+| NanumHuman weights | Extra Light, Light, Regular, Bold, Extra Bold, Heavy | official-doc | https://hangeul.naver.com/fonts/search?f=nanum | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. Width, height and darkness are almost the same, so it comes closest to NAVER as an Apple device shows it. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | SUIT Variable. The width and height match exactly. It looks a little lighter. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | IBM Plex Sans KR. The nearest on Google Fonts, and a little wider. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for NanumHuman, hangul | IBM Plex Sans KR. It also has almost the width and height of NanumHuman, but it is lighter and the slanted stroke ends are lost. | measured | measurements/naver.nanum-human.json | 2026-12-29 |
+| alternative for NanumHuman, hangul | Noto Sans KR. Its humanist build is like NanumHuman and the darkness is nearer. The letters are a little wider. | measured | measurements/naver.nanum-human.json | 2026-12-29 |
+
+## pinkoi
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | PingFang TC | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
+| face, latin | Helvetica Neue | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
+| face, japanese | Hiragino Kaku Gothic Pro | computed-style | https://jp.pinkoi.com/ | 2026-12-29 |
+| face, windows | Microsoft JhengHei | declared-stack | https://www.pinkoi.com/ | 2026-12-29 |
+| section-title | 30px / 42px, 600 | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
+| topic-title | 18px / 25.2px, 500 | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
+| product-title | 16px / 22.4px, 500 | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
+| menu-heading | 14px / 20px, 700 | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
+| control | 14px / 20px, 400 | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
+| menu-item | 13px / 14px, 400 | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
+| legal | 12px / 19.2px, 500 | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
+| about-figure | 36px / 40px, 600, tracking 2px | computed-style | https://www.pinkoi.com/about | 2026-12-29 |
+| about-title | 26px / 28px, 600 | computed-style | https://www.pinkoi.com/about | 2026-12-29 |
+| about-heading | 18px / 28px, 600 | computed-style | https://www.pinkoi.com/about | 2026-12-29 |
+| about-body | 16px / 28px, 400 | computed-style | https://www.pinkoi.com/about | 2026-12-29 |
+| web fonts | none loaded for text on www.pinkoi.com or jp.pinkoi.com | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
+| alternative for PingFang TC, han-hant | Noto Sans TC. Almost the same size and darkness, with the character forms used in Taiwan. | measured | measurements/platform.pingfang-tc.json | 2026-12-29 |
+| alternative for PingFang TC, han-hant | LINE Seed TW. About the same size, and rounder, so it feels warmer. It has no medium weights. | measured | measurements/platform.pingfang-tc.json | 2026-12-29 |
+| alternative for Helvetica Neue, latin | Geist. A similar build with flat stroke ends. Its lowercase is a little taller. | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
+| alternative for Helvetica Neue, latin | Public Sans. Close in darkness and proportion, and plainer. It is a little wider. | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
+| alternative for Hiragino Kaku Gothic Pro, kana | IBM Plex Sans JP. equal in size and 2% darker; measured against Hiragino Kaku Gothic ProN, the same design with newer character forms | measured | measurements/platform.hiragino-pron.json | 2026-12-29 |
+
+## toss
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Toss Product Sans | computed-style-and-official-doc | https://tossmini-docs.toss.im/tds-mobile/components/button/ | 2026-07-11 |
+| t1 | 30px / 40px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st1 | 29px / 38px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st2 | 28px / 37px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st3 | 27px / 36px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| t2 | 26px / 35px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st4 | 25px / 34px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st5 | 24px / 33px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st6 | 23px / 32px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| t3 | 22px / 31px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st7 | 21px / 30px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| t4 | 20px / 29px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st8 | 19px / 28px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st9 | 18px / 27px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| t5 | 17px / 25.5px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st10 | 16px / 24px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| t6 | 15px / 22.5px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st11 | 14px / 21px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| t7 | 13px / 19.5px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st12 | 12px / 18px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| st13 | 11px / 16.5px | official-doc | https://tossmini-docs.toss.im/tds-mobile/foundation/typography/ | 2026-12-29 |
+| web-hero | 80px / 96px, 700 | computed-style | https://toss.im/ | 2026-12-29 |
+| web-display | 56px / 67.2px, 700 | computed-style | https://toss.im/ | 2026-12-29 |
+| web-title | 48px / 61.44px, 700, tracking -0.96px | computed-style | https://toss.im/ | 2026-12-29 |
+| web-statement | 40px / 56px, 700, tracking -0.8px | computed-style | https://toss.im/ | 2026-12-29 |
+| web-subtitle | 32px / 44.8px, 700, tracking -0.64px | computed-style | https://toss.im/ | 2026-12-29 |
+| web-tab | 20px / 29.6px, 700, tracking -0.4px | computed-style | https://toss.im/ | 2026-12-29 |
+| web-body | 16px / 25.6px, 400, tracking -0.32px | computed-style | https://toss.im/ | 2026-12-29 |
+| web-nav | 16px / 25.6px, 500, tracking -0.32px | computed-style | https://toss.im/ | 2026-12-29 |
+| Toss Product Sans: made by | begun in summer 2020 with Sandoll, seven weights in the first version; from the second version with Leedotype; before it, SF on iPhone and Malgun Gothic on Windows | official-doc | https://toss.im/tossfeed/article/beginning-of-tps | 2026-12-29 |
+| Toss Product Sans: licence | "폰트는 별도로 제공하지 않아요"; available only through TDS components | official-doc | https://developers-apps-in-toss.toss.im/faq.html | 2026-12-29 |
+| Tossface: licence | Toss's own licence, not OFL: free to use, study and redistribute; not to be sold by itself or modified without leave | official-doc | https://github.com/toss/tossface/blob/main/LICENSE | 2026-12-29 |
+| alternative for Toss Product Sans, latin | IBM Plex Sans. Almost the same width and height. It is squarer and more technical, so some of the softness is lost. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, latin | Manrope. The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, hangul | Pretendard Variable. Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, hangul | Asta Sans. The nearest in width, and it is on Google Fonts. It looks a little lighter. | measured | measurements/toss.product-sans.json | 2026-12-29 |

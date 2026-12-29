@@ -118,7 +118,8 @@ describe("English brand page body", () => {
   it("offers all nine agents, and says of one nobody here has connected that it is so", async () => {
     const connect = (await render("toss")).split('id="connect"')[1].split("</section>")[0];
     expect(connect.match(/role="radio"/g)).toHaveLength(9);
-    expect(connect).toMatch(/aria-checked="true"[^>]*aria-label="Claude"|aria-label="Claude"[^>]*aria-checked="true"/);
+    expect(connect.split('aria-checked="true"')[1].split("</button>")[0]).toContain("<span>Claude</span>");
+    for (const name of ["Claude Code", "Codex", "ChatGPT", "dots", "Muse", "Cursor", "Grok Bot", "Pickle"]) expect(connect, name).toContain(`<span>${name}</span></button>`);
     expect(connect).toContain("https://claude.ai/customize/connectors");
   });
 

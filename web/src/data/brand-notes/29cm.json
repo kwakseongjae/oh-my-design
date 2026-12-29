@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "흑백 화면에 할인만 주황으로 표시합니다.",
+    "en": "A black and white shop where only the discount is orange."
+  },
+  "lede": {
+    "ko": "29CM는 물건을 파는 잡지처럼 보입니다.",
+    "en": "29CM looks like a magazine that happens to sell things."
+  },
+  "body": [
+    {
+      "ko": "큰 사진과 굵은 검은 글자가 먼저 나오고, 상품의 이름과 가격은 작게 물러나 있습니다. 읽을거리와 살 거리가 한 화면에 있어도 섞이지 않습니다.",
+      "en": "Large photographs and heavy black type come first; product names and prices step back and stay small. Reading and buying share a page without getting mixed up."
+    },
+    {
+      "ko": "색은 거의 쓰지 않습니다. 흰 바탕과 검은 글자 사이에서 할인만 주황으로 보입니다.",
+      "en": "There is hardly any colour. Between white ground and black text, only a discount is orange."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "주황은 할인에만",
+        "en": "Orange is for the discount"
+      },
+      "text": {
+        "ko": "화면에서 되풀이되는 색은 이것 하나입니다.",
+        "en": "The one colour that repeats across the shop."
+      },
+      "on": "colors.accent"
+    },
+    {
+      "title": {
+        "ko": "크기 차이로 나누기",
+        "en": "Size does the sorting"
+      },
+      "text": {
+        "ko": "메뉴는 {typography.nav-display.fontSize}, 상품 이름은 {typography.product-name.fontSize}입니다.",
+        "en": "The menu is {typography.nav-display.fontSize} and a product name {typography.product-name.fontSize}."
+      },
+      "on": "typography.nav-display.fontSize"
+    },
+    {
+      "title": {
+        "ko": "거의 각진 모서리",
+        "en": "Corners almost square"
+      },
+      "text": {
+        "ko": "상품 사진의 모서리는 {rounded.md}만 둥급니다.",
+        "en": "Product pictures are rounded by just {rounded.md}."
+      },
+      "on": "rounded.md"
+    },
+    {
+      "title": {
+        "ko": "굵을수록 달라지는 서체",
+        "en": "A typeface that changes with weight"
+      },
+      "text": {
+        "ko": "2026년 10월부터 쓰는 29CM Editorial입니다. 가늘면 반듯하고, 굵어지면 획 끝이 살아나 책 제목처럼 보입니다.",
+        "en": "29CM Editorial, in use since October 2026: plain when it is light, with slanted stroke ends like a book title when it is heavy."
+      },
+      "on": "fonts.roles.sans"
+    }
+  ]
+}

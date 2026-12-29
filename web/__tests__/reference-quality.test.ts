@@ -282,9 +282,9 @@ describe("generated reference quality manifest", () => {
     expect(REFERENCE_QUALITY_BY_ID.baemin).toMatchObject({
       status: "verified_v2",
       evidenceCoverage: 1,
-      surfaceCount: 5,
-      // 7 since 2026-10-16: the font-catalog-probe-2026-10-16 source that measured catalog-fill-button's pressed/focus.
-      sourceCount: 7,
+      // 8 and 10 since 2026-12-29: type read again on baemin.com and ceo.baemin.com, and on Sandoll's page about WORK.
+      surfaceCount: 8,
+      sourceCount: 10,
       conflictCount: 0,
       reasonCodes: [],
     });

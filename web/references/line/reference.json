@@ -29,7 +29,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-19",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -114,6 +114,30 @@
         "kind": "corporate",
         "url": "https://www.lycorp.co.jp/en/technology-design/design/",
         "inspected": "2026-07-11"
+      },
+      {
+        "id": "home-2026-12",
+        "kind": "marketing",
+        "url": "https://line.me/en/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "home-ja",
+        "kind": "marketing",
+        "url": "https://line.me/ja/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "typography-2026-12",
+        "kind": "design-system",
+        "url": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "ly-corporate",
+        "kind": "corporate",
+        "url": "https://www.lycorp.co.jp/ja/",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -206,6 +230,36 @@
         "kind": "official-doc",
         "url": "https://www.lycorp.co.jp/en/technology-design/design/",
         "captured": "2026-07-11"
+      },
+      {
+        "id": "home-live-2026-12",
+        "kind": "product-surface",
+        "url": "https://line.me/en/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "home-ja-live",
+        "kind": "product-surface",
+        "url": "https://line.me/ja/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "typography-doc-2026-12",
+        "kind": "official-doc",
+        "url": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "ly-corporate-live",
+        "kind": "product-surface",
+        "url": "https://www.lycorp.co.jp/ja/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "line-seed-page",
+        "kind": "official-doc",
+        "url": "https://seed.line.me/index_en.html",
+        "captured": "2026-12-29"
       }
     ],
     "claims": {
@@ -629,108 +683,6 @@
         "method": "official-doc",
         "captured": "2026-07-11"
       },
-      "typography.body-1.fontSize": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-1.use": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-1.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-2.fontSize": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-2.use": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-2.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-4.fontSize": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-4.use": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-4.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "fonts.roles.display": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "fonts.roles.sans": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-1.fontSize": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-1.use": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-1.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-2.fontSize": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-2.use": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-2.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
       "typography.marketing-hero.fontSize": {
         "surface_id": "home",
         "source_id": "home-live",
@@ -773,41 +725,713 @@
         "method": "live-inspect",
         "captured": "2026-07-11"
       },
-      "typography.title-1.fontSize": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
+      "fonts.roles.sans": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
-      "typography.title-1.use": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
+      "fonts.roles.ios": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.ios-japanese": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.ios-chinese": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.ios-korean": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.ios-thai": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.android": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.android-japanese": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.android-chinese": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.android-korean": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.android-thai": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.display": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.web": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.corporate": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-1.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-1.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-1.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-1.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-2.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-2.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-2.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-2.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-3.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-3.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-3.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-3.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-4.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-4.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-4.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-4.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-1.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
       },
       "typography.title-1.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
+      },
+      "typography.title-1.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-1.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-2.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-2.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-2.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-2.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
       },
       "typography.title-3.fontSize": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
         "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.title-3.use": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "typography.title-3.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "typography-doc",
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
+      },
+      "typography.title-3.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-3.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-4.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-4.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-4.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-4.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-5.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-5.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-5.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.title-5.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-1.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-1.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-1.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-1.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-2.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-2.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-2.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-2.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-3.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-3.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-3.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-3.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-4.fontSize": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-4.fontWeight": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-4.fontFamily": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-4.use": {
+        "surface_id": "typography-2026-12",
+        "source_id": "typography-doc-2026-12",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-title.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-title.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-title.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-title.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-title.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-product.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-product.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-product.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-product.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-product.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-lead.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-lead.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-lead.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-lead.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-lead.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-body.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-body.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-body.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-body.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-body.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.fontSize": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.fontWeight": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.lineHeight": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.letterSpacing": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.fontFamily": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.use": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.fontSize": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.fontWeight": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.lineHeight": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.letterSpacing": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.fontFamily": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.use": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.fontSize": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.fontWeight": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.lineHeight": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.letterSpacing": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.fontFamily": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.use": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontSize": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontWeight": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.lineHeight": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.letterSpacing": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontFamily": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.use": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.fontSize": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.fontWeight": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.lineHeight": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.letterSpacing": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.fontFamily": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-label.use": {
+        "surface_id": "ly-corporate",
+        "source_id": "ly-corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-hero.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.marketing-service.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       }
     }
   },
@@ -815,11 +1439,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 48,
+      "warnings": 63,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 9,
+      "unknown-typography-property": 24,
       "extension-component-property": 26,
       "contrast-ratio": 5,
       "orphaned-tokens": 8
@@ -877,6 +1501,96 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.body-4.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.heading-3.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.heading-4.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.title-2.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.title-4.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.title-5.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body-3.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-menu.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.marketing-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.marketing-product.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.marketing-lead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.marketing-body.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {

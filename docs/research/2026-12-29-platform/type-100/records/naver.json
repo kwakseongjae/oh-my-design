@@ -1,0 +1,285 @@
+{
+ "id": "naver",
+ "read": "2026-12-29",
+ "surfaces": [
+  { "id": "portal-home-2026-12", "kind": "product", "url": "https://www.naver.com/", "inspected": "2026-12-29" },
+  { "id": "portal-mobile", "kind": "product", "url": "https://m.naver.com/", "inspected": "2026-12-29" },
+  {
+   "id": "search-results-2026-12",
+   "kind": "product",
+   "url": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8",
+   "inspected": "2026-12-29"
+  },
+  { "id": "corporate-home", "kind": "corporate", "url": "https://www.navercorp.com/", "inspected": "2026-12-29" },
+  { "id": "hangeul-campaign", "kind": "brand", "url": "https://hangeul.naver.com/", "inspected": "2026-12-29" }
+ ],
+ "sources": [
+  { "id": "portal-live-2026-12", "kind": "product-surface", "url": "https://www.naver.com/", "captured": "2026-12-29" },
+  { "id": "portal-mobile-live", "kind": "product-surface", "url": "https://m.naver.com/", "captured": "2026-12-29" },
+  {
+   "id": "search-live-2026-12",
+   "kind": "product-surface",
+   "url": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8",
+   "captured": "2026-12-29"
+  },
+  { "id": "corporate-live", "kind": "product-surface", "url": "https://www.navercorp.com/", "captured": "2026-12-29" },
+  { "id": "hangeul-live", "kind": "product-surface", "url": "https://hangeul.naver.com/", "captured": "2026-12-29" },
+  { "id": "naver-font-page", "kind": "official-doc", "url": "https://hangeul.naver.com/font", "captured": "2026-12-29" }
+ ],
+ "roles": {
+  "ui": ["Apple SD Gothic Neo", "portal-home-2026-12", "portal-live-2026-12", "computed-style"],
+  "windows": ["Malgun Gothic", "portal-home-2026-12", "portal-live-2026-12", "declared-stack"],
+  "mobile-tabs": ["NanumSquareNeo", "portal-mobile", "portal-mobile-live", "computed-style"],
+  "corporate": ["NanumHuman", "corporate-home", "corporate-live", "computed-style"],
+  "corporate-latin": ["InterVariable", "corporate-home", "corporate-live", "computed-style"],
+  "campaign": ["NanumSquare", "hangeul-campaign", "hangeul-live", "computed-style"]
+ },
+ "faces": {
+  "Apple SD Gothic Neo": {
+   "scripts": ["hangul"],
+   "evidence": ["live-surface-use"],
+   "surface": "portal, search and news on Apple devices",
+   "source": "https://www.naver.com/",
+   "distribution": "none-asserted",
+   "note": "Apple's system face, with San Francisco for Latin. NAVER's stack starts with -apple-system and loads no face for text.",
+   "platforms": ["web"]
+  },
+  "Malgun Gothic": {
+   "scripts": ["hangul", "latin"],
+   "evidence": ["declared-only"],
+   "surface": "portal on Windows",
+   "source": "https://www.naver.com/",
+   "distribution": "none-asserted",
+   "note": "The first Hangul face named for Windows in the portal's stack; not seen drawn, the reading was made on a Mac.",
+   "platforms": ["web"]
+  },
+  "NanumSquareNeo": {
+   "name": "NanumSquare Neo (나눔스퀘어 네오)",
+   "scripts": ["hangul", "latin"],
+   "evidence": ["live-surface-use", "official-distributed-asset"],
+   "surface": "tab bar of the mobile home, m.naver.com",
+   "source": "https://hangeul.naver.com/font",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "note": "NAVER calls it its new brand font; the PC home fetches its ExtraBold for the header.",
+   "platforms": ["web"]
+  },
+  "NanumHuman": {
+   "name": "NanumHuman (나눔휴먼)",
+   "scripts": ["hangul"],
+   "evidence": ["live-surface-use", "official-distributed-asset"],
+   "surface": "Hangul of navercorp.com",
+   "source": "https://hangeul.naver.com/font",
+   "licence": "NAVER font licence: free, commercial use and redistribution allowed",
+   "distribution": "public",
+   "note": "Set behind Inter in the stack, so it draws the Hangul and Inter the Latin and digits.",
+   "platforms": ["web"]
+  },
+  "InterVariable": {
+   "name": "Inter",
+   "scripts": ["latin"],
+   "evidence": ["live-surface-use"],
+   "surface": "Latin and digits of navercorp.com",
+   "source": "https://rsms.me/inter/",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "platforms": ["web"]
+  },
+  "NanumSquare": {
+   "name": "NanumSquare (나눔스퀘어)",
+   "scripts": ["hangul", "latin"],
+   "evidence": ["live-surface-use", "official-distributed-asset"],
+   "surface": "hangeul.naver.com, the Hangul campaign site",
+   "source": "https://hangeul.naver.com/font",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "platforms": ["web"]
+  }
+ },
+ "substitutes": { "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo", "NanumHuman": "naver.nanum-human" },
+ "steps": [
+  {
+   "surface": "portal-home-2026-12",
+   "source": "portal-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "portal-search": { "fontSize": "21px", "fontWeight": 700, "lineHeight": "24px", "letterSpacing": "-0.4px", "use": "naver.com search field" },
+    "portal-tab": { "fontSize": "16.8px", "fontWeight": 800, "lineHeight": "23px", "letterSpacing": "-0.4px", "use": "naver.com section tabs" },
+    "portal-title": { "fontSize": "15.75px", "fontWeight": 800, "lineHeight": "22px", "letterSpacing": "-0.4px", "use": "naver.com block title" },
+    "portal-headline": { "fontSize": "14.7px", "fontWeight": 500, "lineHeight": "20px", "letterSpacing": "-0.4px", "use": "naver.com headline" },
+    "portal-body": {
+     "fontSize": "13.65px",
+     "fontWeight": 500,
+     "lineHeight": "20px",
+     "letterSpacing": "-0.4px",
+     "use": "naver.com shortcuts and lists, the most used size"
+    },
+    "portal-label": { "fontSize": "12px", "fontWeight": 600, "lineHeight": "17.85px", "letterSpacing": "-0.4px", "use": "naver.com table heads" }
+   },
+   "family": ["Apple SD Gothic Neo, sans-serif", "portal-home-2026-12", "portal-live-2026-12", "computed-style"]
+  },
+  {
+   "surface": "portal-mobile",
+   "source": "portal-mobile-live",
+   "method": "computed-style",
+   "roles": {
+    "mobile-tab": {
+     "fontSize": "16px",
+     "fontWeight": 700,
+     "lineHeight": "56px",
+     "letterSpacing": "-0.5px",
+     "fontFamily": "NanumSquareNeo, sans-serif",
+     "use": "m.naver.com tab bar"
+    },
+    "mobile-headline": { "fontSize": "18.13px", "fontWeight": 700, "lineHeight": "25.6px", "letterSpacing": "-0.5px", "use": "m.naver.com lead story" },
+    "mobile-body": { "fontSize": "16px", "fontWeight": 400, "lineHeight": "23.47px", "letterSpacing": "-0.5px", "use": "m.naver.com story line" },
+    "mobile-meta": { "fontSize": "13.87px", "fontWeight": 400, "lineHeight": "19px", "letterSpacing": "-0.3px", "use": "m.naver.com source and time" }
+   },
+   "family": ["Apple SD Gothic Neo, sans-serif", "portal-mobile", "portal-mobile-live", "computed-style"]
+  },
+  {
+   "surface": "search-results-2026-12",
+   "source": "search-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "search-tab": { "fontSize": "16px", "fontWeight": 600, "lineHeight": "21px", "letterSpacing": "-0.3px", "use": "search result tabs" },
+    "search-title": { "fontSize": "18px", "fontWeight": 600, "lineHeight": "24px", "letterSpacing": "-0.3px", "use": "search block title" },
+    "search-link": { "fontSize": "19px", "fontWeight": 400, "lineHeight": "27px", "letterSpacing": "-0.3px", "use": "search result link; the matched word is 700" },
+    "search-body": { "fontSize": "16px", "fontWeight": 400, "lineHeight": "24px", "letterSpacing": "-0.3px", "use": "search result text; the matched word is 700" },
+    "search-meta": { "fontSize": "14px", "fontWeight": 400, "lineHeight": "19px", "letterSpacing": "-0.3px", "use": "search result source and side links" },
+    "search-caption": { "fontSize": "12px", "fontWeight": 400, "lineHeight": "16px", "letterSpacing": "-0.3px", "use": "search labels" }
+   },
+   "family": ["Apple SD Gothic Neo, sans-serif", "search-results-2026-12", "search-live-2026-12", "computed-style"]
+  },
+  {
+   "surface": "corporate-home",
+   "source": "corporate-live",
+   "method": "computed-style",
+   "roles": {
+    "corporate-title": {
+     "fontSize": "32px",
+     "fontWeight": 600,
+     "lineHeight": "42px",
+     "letterSpacing": "-1px",
+     "fontFamily": "InterVariable, NanumHuman, sans-serif",
+     "use": "navercorp.com section title"
+    },
+    "corporate-heading": {
+     "fontSize": "26px",
+     "fontWeight": 600,
+     "lineHeight": "35.98px",
+     "letterSpacing": "-0.8px",
+     "fontFamily": "InterVariable, NanumHuman, sans-serif",
+     "use": "navercorp.com card title"
+    },
+    "corporate-tab": {
+     "fontSize": "20px",
+     "fontWeight": 600,
+     "lineHeight": "28px",
+     "letterSpacing": "-0.6px",
+     "fontFamily": "InterVariable, NanumHuman, sans-serif",
+     "use": "navercorp.com tabs and links"
+    },
+    "corporate-body": {
+     "fontSize": "18px",
+     "fontWeight": 400,
+     "lineHeight": "29.88px",
+     "letterSpacing": "-0.5px",
+     "fontFamily": "InterVariable, NanumHuman, sans-serif",
+     "use": "navercorp.com text"
+    },
+    "corporate-nav": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "26px",
+     "letterSpacing": "-0.5px",
+     "fontFamily": "InterVariable, NanumHuman, sans-serif",
+     "use": "navercorp.com menu"
+    },
+    "corporate-small": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "21.99px",
+     "letterSpacing": "-0.3px",
+     "fontFamily": "InterVariable, NanumHuman, sans-serif",
+     "use": "navercorp.com lists"
+    },
+    "corporate-caption": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "18px",
+     "fontFamily": "InterVariable, NanumHuman, sans-serif",
+     "use": "navercorp.com labels"
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "NAVER's typefaces: licence",
+   "value": "free for everyone, commercial use included; the files may be bundled, changed and passed on, not sold by themselves; the licence text is OFL-1.1",
+   "url": "https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko"
+  },
+  { "claim": "NanumSquare Neo", "value": "\"네이버의 새로운 브랜드 폰트\"", "url": "https://hangeul.naver.com/font" },
+  {
+   "claim": "NanumHuman weights",
+   "value": "Extra Light, Light, Regular, Bold, Extra Bold, Heavy",
+   "url": "https://hangeul.naver.com/fonts/search?f=nanum"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "Apple SD Gothic Neo",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "platform.apple-sd-gothic-neo",
+   "reason": {
+    "ko": "너비와 높이, 굵기가 거의 같아서 애플 기기에서 보는 네이버와 가장 비슷합니다.",
+    "en": "Width, height and darkness are almost the same, so it comes closest to NAVER as an Apple device shows it."
+   }
+  },
+  {
+   "for": "Apple SD Gothic Neo",
+   "script": "hangul",
+   "family": "SUIT Variable",
+   "target": "platform.apple-sd-gothic-neo",
+   "reason": { "ko": "너비와 높이가 꼭 맞습니다. 조금 더 옅게 보입니다.", "en": "The width and height match exactly. It looks a little lighter." }
+  },
+  {
+   "for": "Apple SD Gothic Neo",
+   "script": "hangul",
+   "family": "IBM Plex Sans KR",
+   "target": "platform.apple-sd-gothic-neo",
+   "reason": { "ko": "구글 폰트에 있는 서체 가운데 가장 가깝고 조금 넓습니다.", "en": "The nearest on Google Fonts, and a little wider." }
+  },
+  {
+   "for": "NanumHuman",
+   "script": "hangul",
+   "family": "IBM Plex Sans KR",
+   "target": "naver.nanum-human",
+   "reason": {
+    "ko": "나눔휴먼과도 너비와 높이가 거의 같지만 더 옅고, 비스듬하게 다듬은 획 끝은 사라집니다.",
+    "en": "It also has almost the width and height of NanumHuman, but it is lighter and the slanted stroke ends are lost."
+   }
+  },
+  {
+   "for": "NanumHuman",
+   "script": "hangul",
+   "family": "Noto Sans KR",
+   "target": "naver.nanum-human",
+   "reason": {
+    "ko": "손글씨에서 온 뼈대가 나눔휴먼과 닮았고 굵기도 더 가깝습니다. 글자는 조금 넓습니다.",
+    "en": "Its humanist build is like NanumHuman and the darkness is nearer. The letters are a little wider."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Apple SD Gothic Neo, sans-serif",
+   "roles": ["portal-ui"],
+   "surface": "portal-home-2026-12",
+   "source": "portal-live-2026-12",
+   "method": "computed-style"
+  }
+ ]
+}

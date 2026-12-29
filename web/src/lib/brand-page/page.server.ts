@@ -9,7 +9,7 @@ import type { BrandCardData } from "@/components/kit/brand-card";
 import type { PageLocale } from "@/components/kit/paths";
 import { mainButtonsOf } from "@/lib/brief/brief";
 import { LOGO_BY_ID, refusedBy } from "@/lib/brand-logos";
-import { brandCard } from "@/lib/brand-card.server";
+import { brandCard, shortName } from "@/lib/brand-card.server";
 import { bestTextOn, contrastRatio } from "@/lib/contrast";
 import { getDesignSystem, getRelatedReferences } from "@/lib/design-systems";
 import { lookupFont } from "@/lib/font-registry";
@@ -44,7 +44,7 @@ export interface About { lede: string; body: string[]; points: { title: string; 
 
 /** What a person may do with a face. Null: nobody has found out. */
 export type FaceTerms = "open" | "device" | "apple" | "paid" | "own" | "mixed" | null;
-export interface ShownFace extends FontFace { roles: string[]; terms: FaceTerms; /** Glyphs in its script, when it loads. */ glyphs?: string }
+export interface ShownFace extends FontFace { roles: string[]; /** The systems its file places it on: "ios", "android", "web". */ platforms: string[]; terms: FaceTerms; /** Glyphs in its script, when it loads. */ glyphs?: string }
 /** Another face that can stand in for the brand's own. It is one everywhere it is named: the group it stands in says so. */
 export interface Alternative { family: string; /** The faces it stands in for, as the page names them. */ instead: string[]; css: string; sample: string; lang: string; scripts: FontScript[]; free: boolean; reason: string | null; /** How far its letters are from the brand's, in percent. */ off: { height: number; width: number } | null; code: string | null }
 export interface TypeRow { size: number; line: string | null; name: string; weight?: number; specimen?: { css: string; text: string; lang: string } }
@@ -197,25 +197,37 @@ export function typeRows(scale: readonly TypeStep[], weighted = false): TypeStep
 }
 
 /** Roles that say where a face is used, not what for: never the large specimen while another is recorded. */
-const PLACE_ROLE = /^(?:ios|macos|android|windows|web|app|brand|fallback|mono|code)$/i;
+const PLACE_ROLE = /^(?:ios|macos|android|windows|web|app|brand|corporate|campaign|docs|login|owners|fallback|mono|code|korean|japanese|chinese|traditional-chinese|simplified-chinese|latin)(?:-|$)/i;
+/** The part of a role that names a device, or a language: "ios-japanese" is both. */
+const DEVICE_ROLE = /^(?:ios|macos|android|windows)(?:-|$)/i, LANGUAGE_ROLE = /(?:^|-)(?:korean|japanese|chinese|thai|latin)$/i;
+/** Faces that come with a device: nobody installs or licenses them for a page. */
+const DEVICE_FACE = /^(?:Apple SD Gothic Neo|PingFang|Hiragino|Thonburi|Heiti|Malgun Gothic|Microsoft (?:JhengHei|YaHei)|Yu Gothic|Meiryo|Segoe UI|Arial)\b/i;
 const TERMS: Record<string, FaceTerms> = { OFL: "open", "Apache 2.0": "open", System: "device", Proprietary: "paid", "Brand-proprietary": "own", Mixed: "mixed" };
+const sameFace = (a: string, b: string) => { const plain = (s: string) => s.toLowerCase().replace(/variable|[\s_-]+/g, ""); return plain(a) === plain(b); };
 
 /** The recorded faces, each once with every role it has: the one the product is set in first. */
 function facesOf(fonts: readonly FontFace[], records: Data, locale: PageLocale): { lead: ShownFace | null; others: ShownFace[] } {
   const faces: ShownFace[] = [];
   for (const f of fonts) {
     const record = map(records[f.family]);
-    const name = isSystemFace(f.family) ? "" : String(record.name ?? firstFamily(f.name));
+    let name = isSystemFace(f.family) ? "" : shortName(String(record.name ?? firstFamily(f.name)), locale);
+    // The registry knows "SF Pro KR" as SF Pro; a file that records both means two faces.
+    if (name && faces.some((o) => o.name === name && !sameFace(o.family, f.family)) && !record.name) name = firstFamily(f.family);
     const same = faces.find((o) => o.name === name);
     if (same) { same.roles.push(f.role); continue; }
     const licence = String(record.licence ?? "");
-    const terms = /^(?:OFL|Apache|MIT)/i.test(licence) ? "open" : /^proprietary/i.test(licence) ? "paid" : /^SF (?:Pro|Compact|Mono)|^San Francisco/i.test(f.family) ? "apple" : isSystemFace(f.family) ? "device" : f.license ? TERMS[f.license] : record.distribution === "none-asserted" ? "own" : null;
+    const terms = /^(?:OFL|Apache|MIT)/i.test(licence) ? "open" : /^proprietary/i.test(licence) ? "paid" : /^SF (?:Pro|Compact|Mono)|^San Francisco/i.test(f.family) ? "apple"
+      : isSystemFace(f.family) || DEVICE_FACE.test(f.family) ? "device" : f.license ? TERMS[f.license] : record.distribution === "none-asserted" ? "own" : null;
     const edition = name ? editionOf(f.family, name) : undefined;
-    faces.push({ ...f, name, roles: [f.role], terms, ...(edition ? { edition } : {}), ...(f.live ? { glyphs: glyphsFor(sampleFor(f.family, locale).lang) } : {}) });
+    faces.push({ ...f, name, roles: [f.role], platforms: Array.isArray(record.platforms) ? record.platforms.map(String) : [], terms, ...(edition ? { edition } : {}), ...(f.live ? { glyphs: glyphsFor(sampleFor(f.family, locale).lang) } : {}) });
   }
-  const named = faces.filter((f) => f.name);
-  const lead = named.find((f) => f.roles.some((r) => !PLACE_ROLE.test(r))) ?? named[0] ?? faces[0] ?? null;
-  return { lead, others: faces.filter((f) => f !== lead) };
+  // "The system's face" says nothing once the file names the face of each device.
+  const told = faces.some((f) => f.name && f.roles.some((r) => DEVICE_ROLE.test(r)));
+  const shown = told ? faces.filter((f) => f.name) : faces, named = shown.filter((f) => f.name);
+  const lead = named.find((f) => f.roles.some((r) => !PLACE_ROLE.test(r))) ?? named.find((f) => f.live && f.roles.includes("web")) ?? named[0] ?? shown[0] ?? null;
+  // There is room for six: a face for one language comes after those for all.
+  const oneLanguage = (f: ShownFace) => Number(f.roles.every((r) => LANGUAGE_ROLE.test(r)));
+  return { lead, others: shown.filter((f) => f !== lead).sort((a, b) => oneLanguage(a) - oneLanguage(b)) };
 }
 
 const SCRIPT_LANG: Record<FontScript, string> = { latin: "en", hangul: "ko", kana: "ja", "han-hant": "zh-Hant", "han-hans": "zh-Hans" };
@@ -234,11 +246,16 @@ function offOf(entries: readonly FontSubstitute[]): Alternative["off"] {
   return height === null || width === null ? null : { height, width };
 }
 
-/** Stand-ins for the faces on the page that a visitor cannot use, each once with every script it covers. */
+/**
+ * Stand-ins for the faces on the page that a visitor cannot use, each once with every script it covers: the first choices
+ * for the large face, then those in the page's own script, four in all.
+ */
 function alternativesOf(id: string, faces: readonly ShownFace[], locale: PageLocale): Alternative[] {
   const wanted = new Set(faces.filter((f) => f.terms !== "open").map((f) => f.family));
   const found = getSubstitutes(id).filter((s) => wanted.has(s.brandFamily) && s.cssUrl);
-  return [...new Set(found.map((s) => s.family))].slice(0, 4).map((family) => {
+  const chosen = firstChoices(id, faces[0]), own = locale === "ko" ? "hangul" : "latin";
+  const rank = (family: string) => (chosen.includes(family) ? 0 : 2) + Number(!found.some((s) => s.family === family && s.script === own));
+  return [...new Set(found.map((s) => s.family))].sort((a, b) => rank(a) - rank(b)).slice(0, 4).map((family) => {
     const entries = found.filter((s) => s.family === family);
     const scripts = [...new Set(entries.map((s) => s.script))];
     const lang = SCRIPT_LANG[scripts.find((s) => s !== "latin") ?? "latin"];
@@ -253,12 +270,18 @@ function alternativesOf(id: string, faces: readonly ShownFace[], locale: PageLoc
   });
 }
 
+/** The first stand-in for each script of one face. */
+const firstChoices = (id: string, face: ShownFace | undefined): string[] => {
+  const all = getSubstitutes(id).filter((s) => s.brandFamily === face?.family && s.cssUrl);
+  return all.filter((s, i) => all.findIndex((o) => o.script === s.script) === i).map((s) => s.family);
+};
+
 function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Data, locale: PageLocale): TypeSection | null {
   if (!recorded.fonts.length && !recorded.scale.length) return null;
   const { lead, others } = facesOf(recorded.fonts, records, locale);
   const alternatives = alternativesOf(id, lead ? [lead, ...others] : [], locale);
   const drawn = recorded.scale.some((s) => s.specimen);
-  const standins = !drawn && lead && !lead.live ? alternatives.filter((a) => a.instead.includes(lead.name)) : [];
+  const standins = !drawn && lead && !lead.live ? alternatives.filter((a) => a.instead.includes(lead.name) && firstChoices(id, lead).map(FAMILY_NAME).includes(a.family)) : [];
   const steps = typeRows(recorded.scale, standins.length > 0);
   // The product's face does not load here: the sizes are set in its own stand-ins, and the page says so.
   const standing = standins.length ? { css: [...standins].sort((a, b) => Number(a.lang !== "en") - Number(b.lang !== "en")).map((a) => a.css.split(",")[0]).join(", ") + ", sans-serif", lang: standins.some((a) => a.lang === locale) ? locale : standins[0].lang } : null;
@@ -267,7 +290,7 @@ function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Da
     return { size: s.size, line: s.lineHeight ? tidy(s.lineHeight.label).replace(/px$/, "") : null, name: s.name, ...(s.weight ? { weight: s.weight } : {}), ...(set ? { specimen: { ...set, text: lineFor(set.lang, steps.length < ROWS ? Math.round((i * 5) / Math.max(1, steps.length - 1)) : i) } } : {}) };
   });
   const sets = [...new Set(rows.flatMap((r) => (r.specimen ? [r.specimen.css] : [])))];
-  const nameOf = (css: string) => [lead, ...others].find((f) => f?.live === css)?.name ?? "";
+  const nameOf = (css: string) => [lead, ...others].find((f) => f?.live === css)?.name ?? (isSystemFace(css) ? "" : FAMILY_NAME(firstFamily(css)));
   const set: TypeSection["set"] = !sets.length ? { by: "none" }
     : standing ? { by: "alternatives", names: standins.map((a) => a.family) }
       : lead && sets.every((css) => css === lead.live) ? { by: "lead" } : { by: "recorded", names: [...new Set(sets.map(nameOf))] };
@@ -356,6 +379,10 @@ export function noteSourceOf(detail: LoadedDetail, recorded = recordedOf(detail)
   };
 }
 
+/** What a point shows of its place: of several faces the first two, called as the page calls them. */
+const shownValue = (value: NoteValue | null, locale: PageLocale): NoteValue =>
+  value?.kind === "names" ? { ...value, names: value.names.slice(0, 2).map((n) => shortName(n, locale)) } : value ?? { kind: "section" };
+
 export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale, popularity: Popularity = NO_COUNTS): BrandPageModel {
   const { id, designMd } = detail;
   const entry = REGISTRY_BY_ID[id], field = FIELDS[fieldOf(entry)];
@@ -400,7 +427,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     facts,
     about: notes ? {
       lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),
-      points: notes.points.map((p) => ({ title: say(p.title[locale], source), text: say(p.text[locale], source), value: placeOf(p.on, source) ?? { kind: "section" } })),
+      points: notes.points.map((p) => ({ title: say(p.title[locale], source), text: say(p.text[locale], source), value: shownValue(placeOf(p.on, source), locale) })),
     } : null,
     type,
     shape: shapeOf(recorded.shape, lead?.hex ?? null),

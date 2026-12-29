@@ -1,0 +1,72 @@
+{
+ "schema": 2,
+ "target": "apple.sf-jp",
+ "reference": "apple",
+ "family": "SF Pro JP",
+ "page": "https://www.apple.com/jp/",
+ "status": 200,
+ "measured": "2026-12-29T06:21:25.596Z",
+ "sizePx": 17,
+ "weights": [
+  400,
+  600
+ ],
+ "genres": [
+  "sans"
+ ],
+ "class": null,
+ "platformFace": null,
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "kana": "あのまちで書いた日本語アマドキ"
+ },
+ "brand": {
+  "weightRange": "100, 200, 300, 400, 500, 600, 700, 800, 900 (9 static weights; intermediate weights snap to them, no wght axis)",
+  "weights": {
+   "400": {
+    "kana": {
+     "inkDensity": 0.2467,
+     "xHeightRatio": 0.7395,
+     "avgAdvance": 0.8149,
+     "inkTop": 0.7243,
+     "inkBottom": 0.0152,
+     "inkWidth": 0.7098,
+     "syllableAdvance": 0.8185,
+     "kanaRatio": 0.9255,
+     "drawnBy": [
+      "SFProJPDisplay-Regular"
+     ]
+    }
+   },
+   "600": {
+    "kana": {
+     "inkDensity": 0.3244,
+     "xHeightRatio": 0.7528,
+     "avgAdvance": 0.8203,
+     "inkTop": 0.7315,
+     "inkBottom": 0.0214,
+     "inkWidth": 0.7253,
+     "syllableAdvance": 0.8255,
+     "kanaRatio": 0.9298,
+     "drawnBy": [
+      "SFProJPDisplay-Semibold"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "kana": {
+   "offered": 13,
+   "chosen": null,
+   "rule": "best score 0.1665 exceeds tolerance 0.1",
+   "ranked": [
+    { "family": "M PLUS 2", "provider": "google", "eligible": true, "score": 0.1665, "advance": 0.2231, "xHeight": 0.1413, "weightMiss": 0, "class": null, "texture": 0.0721, "xHeightRatio": 0.8446, "avgAdvance": 1, "inkDensity": 0.2316, "drawnAt": [ 400, 600 ] },
+    { "family": "M PLUS 1", "provider": "google", "eligible": true, "score": 0.1663, "advance": 0.2231, "xHeight": 0.1407, "weightMiss": 0, "class": null, "texture": 0.0742, "xHeightRatio": 0.8441, "avgAdvance": 1, "inkDensity": 0.2333, "drawnAt": [ 400, 600 ] },
+    { "family": "Noto Sans JP", "provider": "google", "eligible": true, "score": 0.1658, "advance": 0.2231, "xHeight": 0.1396, "weightMiss": 0, "class": "humanist", "texture": 0.0805, "xHeightRatio": 0.8389, "avgAdvance": 1, "inkDensity": 0.2206, "drawnAt": [ 400, 600 ] },
+    { "family": "Murecho", "provider": "google", "eligible": true, "score": 0.1665, "advance": 0.2231, "xHeight": 0.1414, "weightMiss": 0, "class": "humanist", "texture": 0.0813, "xHeightRatio": 0.8426, "avgAdvance": 1, "inkDensity": 0.2312, "drawnAt": [ 400, 600 ] },
+    { "family": "IBM Plex Sans JP", "provider": "google", "eligible": true, "score": 0.1627, "advance": 0.2231, "xHeight": 0.1317, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0896, "xHeightRatio": 0.8334, "avgAdvance": 1, "inkDensity": 0.2011, "drawnAt": [ 400, 600 ] }
+   ]
+  }
+ }
+}

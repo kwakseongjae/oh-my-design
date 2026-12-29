@@ -3,7 +3,8 @@
  * `getSubstitutes(referenceId)` (web/src/lib/fonts/substitutes.ts).
  *
  * Source: each reference's `reference.json` `fonts.substitutes.<brand family>.<script>` record
- * (spec/design-md-v3.md §6.3, §8.2), written by scripts/fonts/apply.mjs from a measurement. Only the
+ * (spec/design-md-v3.md §6.3, §8.2), written by scripts/fonts/apply.mjs or apply-type.mjs from a measurement, and the
+ * further faces recommended for the same script under `fonts.alternatives`, in order of preference. Only the
  * sidecar is read — the DESIGN.md frontmatter declares the same substitute (family, provider, label),
  * and web/src/lib/fonts/substitutes.test.ts holds the two in agreement. A record that is not a
  * labelled, measured, loadable substitute fails the build instead of shipping.
@@ -29,6 +30,7 @@ function entry(id, brandFamily, script, rec) {
   check(rec.provider === "google" || rec.provider === "other", where, `provider '${rec.provider}' is not google | other`);
   if (rec.provider === "google") check(GOOGLE_CSS.test(rec.cssUrl ?? ""), where, "a Google Fonts substitute needs its css2 URL");
   if (rec.cssUrl !== undefined) check(/^https:\/\//.test(rec.cssUrl), where, "cssUrl must be https");
+  if (rec.reason !== undefined) check(typeof rec.reason.ko === "string" && typeof rec.reason.en === "string", where, "a reason needs both languages");
   const m = rec.metrics;
   check(m && typeof m.xHeightRatio === "number" && typeof m.avgAdvance === "number", where, "no measurement (metrics.xHeightRatio / avgAdvance)");
   check(m.delta && typeof m.delta.sample === "string" && typeof m.delta.tool === "string", where, "metrics.delta must name the sample and the tool");
@@ -40,6 +42,9 @@ function entry(id, brandFamily, script, rec) {
     provider: rec.provider,
     label: rec.label,
     ...(rec.cssUrl ? { cssUrl: rec.cssUrl } : {}),
+    ...(rec.licence ? { licence: rec.licence } : {}),
+    ...(rec.source ? { source: rec.source } : {}),
+    ...(rec.reason ? { reason: rec.reason } : {}),
     metrics: {
       xHeightRatio: m.xHeightRatio,
       avgAdvance: m.avgAdvance,
@@ -54,11 +59,14 @@ function entry(id, brandFamily, script, rec) {
 export function buildFontSubstitutes(refsDir, ids) {
   const substitutes = {};
   for (const id of [...ids].sort()) {
-    const recs = readReferenceSidecar(join(refsDir, id))?.fonts?.substitutes;
+    const fonts = readReferenceSidecar(join(refsDir, id))?.fonts;
+    const recs = fonts?.substitutes;
     if (!recs) continue;
     const list = [];
     for (const [brandFamily, byScript] of Object.entries(recs)) {
-      for (const [script, rec] of Object.entries(byScript ?? {})) list.push(entry(id, brandFamily, script, rec));
+      // The measured choice first, then the other faces recommended for the same script, in the order of the reference.
+      for (const [script, rec] of Object.entries(byScript ?? {}))
+        for (const one of [rec, ...(fonts.alternatives?.[brandFamily]?.[script] ?? [])]) list.push(entry(id, brandFamily, script, one));
     }
     if (list.length) substitutes[id] = list;
   }

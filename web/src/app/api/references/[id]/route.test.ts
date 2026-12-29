@@ -67,16 +67,17 @@ describe.sequential("GET /api/references/[id] AST contract", () => {
       // assertion is that the evidence block reaches the API at all; if this
       // date fails again, read the fixture's `verification_v2.checked` and
       // match it rather than assuming a regression.
-      checkedAt: "2026-09-19",
+      checkedAt: "2026-12-29",
       conflictCount: 0,
     });
-    // Six: the July marketing capture, its 2026-09-17 state re-verification kept
+    // Thirteen since 2026-12-29, when the type was read again: the HIG typography page, the fonts page, apple.com and
+    // four country sites. Before that six: the July marketing capture, its 2026-09-17 state re-verification kept
     // as its own source rather than folded in, the store product page, two Human
     // Interface Guidelines pages, and the 2026-09-19 HIG component index behind
     // the §4 roster. A count that grows when the reference gains a source is
     // working as intended — read the fixture before treating a change here as a
     // regression.
-    expect(contract?.evidence?.sources).toHaveLength(6);
+    expect(contract?.evidence?.sources).toHaveLength(13);
     expect(contract?.evidence?.claims.find((claim) => claim.claimPath === "tokens.colors.primary")).toMatchObject({
       surfaceId: "apple-home",
       sourceId: "apple-live",
@@ -112,7 +113,7 @@ describe.sequential("GET /api/references/[id] AST contract", () => {
     expect(body.referenceAst?.foundations.monoFont).toBeNull();
     expect(body.referenceAst?.foundations.brandFont).toBeNull();
     expect(body.referenceAst?.tokens.typography.families.ui?.value).toBe("BAEMINWORK");
-    expect(Object.keys(body.referenceAst?.tokens.typography.tiers ?? {})).toHaveLength(8);
+    expect(Object.keys(body.referenceAst?.tokens.typography.tiers ?? {})).toHaveLength(16);
     expect(Object.keys(body.referenceAst?.tokens.components ?? {})).toHaveLength(13);
   });
 

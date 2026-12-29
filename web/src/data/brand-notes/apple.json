@@ -1,31 +1,31 @@
 {
   "line": {
     "ko": "제품 사진에 무대를 내주고, 눌러야 할 곳만 파랗게 남겼습니다.",
-    "en": "The product photo has the stage, and only what you press stays blue."
+    "en": "The stage belongs to the photograph; only what you press is blue."
   },
   "lede": {
     "ko": "Apple의 화면은 제품이 말하게 두고, 디자인은 한 걸음 물러나 있습니다.",
-    "en": "Apple's screens let the product speak, and the design stands one step back."
+    "en": "Apple lets the product speak and keeps the design one step back."
   },
   "body": [
     {
       "ko": "희거나 옅은 회색이거나 검은 바탕에 큰 제목 하나, 사진 한 장이 놓입니다. 색이 들어간 것은 파란 버튼과 링크뿐입니다. 볼 것과 누를 것이 헷갈리지 않습니다.",
-      "en": "One large heading and one photo stand on white, light gray or black. Only the blue buttons and links have color. You never mix up what to look at and what to press."
+      "en": "One large headline and one photograph sit on white, pale grey or black. Only buttons and links carry colour, so what to look at and what to press are never confused."
     },
     {
       "ko": "글자도 크기에 따라 서체를 바꿉니다. 큰 제목은 SF Pro Display, 본문은 SF Pro Text입니다. 최근에는 버튼과 메뉴에 유리처럼 비치는 Liquid Glass를 더했지만, 내용 위에 얹는 층에만 씁니다.",
-      "en": "The typeface changes with the size: SF Pro Display for large headings, SF Pro Text for reading. Buttons and menus have lately gained Liquid Glass, which lets what is behind shine through, but only on the layer above the content."
+      "en": "The typeface changes with size: SF Pro Display for large titles, SF Pro Text for reading. Liquid Glass now lets controls show what is behind them, but it stays on the layer above the content."
     }
   ],
   "points": [
     {
       "title": {
         "ko": "색은 파랑 하나",
-        "en": "One color, blue"
+        "en": "Blue is the only colour"
       },
       "text": {
         "ko": "버튼과 링크에만 씁니다. 나머지는 흰색, 회색, 검정입니다.",
-        "en": "It is for buttons and links only. The rest is white, gray and black."
+        "en": "It is kept for buttons and links. The rest is white, grey and black."
       },
       "on": "colors.primary"
     },
@@ -36,35 +36,31 @@
       },
       "text": {
         "ko": "큰 글자는 촘촘하게, 작은 글자는 넉넉하게 그린 두 벌입니다.",
-        "en": "Two cuts of one design: tight for large text, open for small."
+        "en": "Two cuts of one design: tighter for large sizes, looser for small."
       },
       "on": "fonts.roles"
     },
     {
       "title": {
         "ko": "본문은 {typography.body.fontSize}",
-        "en": "Body text is {typography.body.fontSize}"
+        "en": "{typography.body.fontSize} for reading"
       },
       "text": {
-        "ko": "흔한 크기보다 조금 크고, 자간은 살짝 좁힙니다.",
-        "en": "It is a little larger than usual, with slightly tighter letters."
+        "ko": "흔히 쓰는 크기보다 조금 큽니다. 자간은 살짝 좁힙니다.",
+        "en": "A little above the usual size, with slightly tighter spacing."
       },
       "on": "typography.body.letterSpacing"
     },
     {
       "title": {
         "ko": "버튼은 알약 모양",
-        "en": "Pill buttons"
+        "en": "Buttons are pills"
       },
       "text": {
         "ko": "큰 버튼은 {components.marketing-primary.height}, 좁은 자리에서는 {components.marketing-compact.height}입니다.",
-        "en": "The large one is {components.marketing-primary.height} tall, and {components.marketing-compact.height} where space is short."
+        "en": "{components.marketing-primary.height} high, or {components.marketing-compact.height} where space is short."
       },
       "on": "components.marketing-primary"
     }
-  ],
-  "ask": {
-    "ko": "Apple 느낌으로 이어폰을 소개하는 첫 화면을 만들어 줘",
-    "en": "Make the first screen of a page for earphones in the style of Apple"
-  }
+  ]
 }

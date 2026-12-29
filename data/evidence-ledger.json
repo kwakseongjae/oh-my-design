@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 454,
-  "sources": 4063,
+  "sources": 4111,
   "sources_by_kind": {
     "brand-asset": 284,
-    "license": 141,
-    "official-doc": 1967,
-    "product-surface": 1671
+    "license": 142,
+    "official-doc": 1985,
+    "product-surface": 1700
   },
   "references": {
     "104": {
@@ -192,7 +192,7 @@
       ]
     },
     "29cm": {
-      "checked": "2026-09-29",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -220,9 +220,27 @@
           "host": "www.29cm.co.kr"
         },
         {
+          "id": "best-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.29cm.co.kr"
+        },
+        {
+          "id": "editorial-face-page",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "www.29cm.co.kr"
+        },
+        {
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-11",
+          "host": "www.29cm.co.kr"
+        },
+        {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
           "host": "www.29cm.co.kr"
         },
         {
@@ -232,9 +250,21 @@
           "host": "www.29cm.co.kr"
         },
         {
+          "id": "magazine-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.29cm.co.kr"
+        },
+        {
           "id": "product-live",
           "kind": "product-surface",
           "captured": "2026-07-11",
+          "host": "www.29cm.co.kr"
+        },
+        {
+          "id": "product-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
           "host": "www.29cm.co.kr"
         },
         {
@@ -1362,9 +1392,15 @@
       ]
     },
     "apple": {
-      "checked": "2026-09-19",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
+        {
+          "id": "apple-cn-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.apple.com.cn"
+        },
         {
           "id": "apple-component-index",
           "kind": "official-doc",
@@ -1372,9 +1408,33 @@
           "host": "developer.apple.com"
         },
         {
+          "id": "apple-fonts-page",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "developer.apple.com"
+        },
+        {
+          "id": "apple-jp-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.apple.com"
+        },
+        {
+          "id": "apple-kr-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.apple.com"
+        },
+        {
           "id": "apple-live",
           "kind": "product-surface",
           "captured": "2026-07-11",
+          "host": "www.apple.com"
+        },
+        {
+          "id": "apple-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
           "host": "www.apple.com"
         },
         {
@@ -1390,6 +1450,12 @@
           "host": "www.apple.com"
         },
         {
+          "id": "apple-tw-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.apple.com"
+        },
+        {
           "id": "hig-buttons-live",
           "kind": "official-doc",
           "captured": "2026-07-11",
@@ -1399,6 +1465,12 @@
           "id": "hig-components-live",
           "kind": "official-doc",
           "captured": "2026-07-11",
+          "host": "developer.apple.com"
+        },
+        {
+          "id": "hig-typography-doc",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
           "host": "developer.apple.com"
         }
       ]
@@ -1602,7 +1674,7 @@
       ]
     },
     "baemin": {
-      "checked": "2026-10-16",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -1610,6 +1682,18 @@
           "kind": "product-surface",
           "captured": "2026-07-11",
           "host": "www.baemin.com"
+        },
+        {
+          "id": "baemin-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.baemin.com"
+        },
+        {
+          "id": "baemin-owners-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "ceo.baemin.com"
         },
         {
           "id": "baemin-probe",
@@ -1640,6 +1724,12 @@
           "kind": "license",
           "captured": "2026-07-11",
           "host": "www.woowahan.com"
+        },
+        {
+          "id": "sandoll-work-page",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "www.sandoll.co.kr"
         },
         {
           "id": "woowa-live",
@@ -10890,7 +10980,7 @@
       ]
     },
     "kakao": {
-      "checked": "2026-10-16",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -10906,6 +10996,12 @@
           "host": "www.kakaocorp.com"
         },
         {
+          "id": "corp-home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.kakaocorp.com"
+        },
+        {
           "id": "corp-home-probe-2026-10-16",
           "kind": "product-surface",
           "captured": "2026-10-16",
@@ -10918,10 +11014,28 @@
           "host": "www.kakaocorp.com"
         },
         {
+          "id": "corp-talk-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.kakaocorp.com"
+        },
+        {
+          "id": "kakao-developers-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "developers.kakao.com"
+        },
+        {
           "id": "kakao-probe",
           "kind": "product-surface",
           "captured": "2026-09-29",
           "host": "www.kakaocorp.com"
+        },
+        {
+          "id": "login-guide-2026-12",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "developers.kakao.com"
         },
         {
           "id": "login-guide-live",
@@ -11388,9 +11502,21 @@
       ]
     },
     "karrot": {
-      "checked": "2026-09-29",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
+        {
+          "id": "daangn-company-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "about.daangn.com"
+        },
+        {
+          "id": "daangn-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.daangn.com"
+        },
         {
           "id": "karrot-component-index",
           "kind": "official-doc",
@@ -11410,6 +11536,12 @@
           "host": "www.karrotmarket.com"
         },
         {
+          "id": "seed-action-button-spec",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
           "id": "seed-box-button",
           "kind": "official-doc",
           "captured": "2026-07-11",
@@ -11420,6 +11552,30 @@
           "kind": "official-doc",
           "captured": "2026-09-17",
           "host": "v2.seed-design.io"
+        },
+        {
+          "id": "seed-color-roles",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-fonts-page",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-palette",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-rootage-typography",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
         },
         {
           "id": "seed-snackbar",
@@ -11450,6 +11606,12 @@
           "kind": "official-doc",
           "captured": "2026-07-11",
           "host": "v2.seed-design.io"
+        },
+        {
+          "id": "seed-typography-current",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
         }
       ]
     },
@@ -13242,7 +13404,7 @@
       ]
     },
     "line": {
-      "checked": "2026-09-19",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -13282,10 +13444,22 @@
           "host": "designsystem.line.me"
         },
         {
+          "id": "home-ja-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "line.me"
+        },
+        {
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-11",
           "host": "www.line.me"
+        },
+        {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "line.me"
         },
         {
           "id": "input-doc",
@@ -13304,6 +13478,18 @@
           "kind": "official-doc",
           "captured": "2026-09-19",
           "host": "designsystem.line.me"
+        },
+        {
+          "id": "line-seed-page",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed.line.me"
+        },
+        {
+          "id": "ly-corporate-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.lycorp.co.jp"
         },
         {
           "id": "popup-doc",
@@ -13327,6 +13513,12 @@
           "id": "typography-doc",
           "kind": "official-doc",
           "captured": "2026-07-11",
+          "host": "designsystem.line.me"
+        },
+        {
+          "id": "typography-doc-2026-12",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
           "host": "designsystem.line.me"
         },
         {
@@ -15678,7 +15870,7 @@
       ]
     },
     "muji": {
-      "checked": "2026-11-03",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -15758,6 +15950,18 @@
           "kind": "official-doc",
           "captured": "2026-11-03",
           "host": "www.muji.com"
+        },
+        {
+          "id": "morisawa-mb101",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "www.morisawa.co.jp"
+        },
+        {
+          "id": "ryohin-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.ryohin-keikaku.jp"
         }
       ]
     },
@@ -16128,7 +16332,7 @@
       ]
     },
     "naver": {
-      "checked": "2026-10-16",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
         {
@@ -16150,6 +16354,24 @@
           "host": "www.navercorp.com"
         },
         {
+          "id": "corporate-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.navercorp.com"
+        },
+        {
+          "id": "hangeul-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "hangeul.naver.com"
+        },
+        {
+          "id": "naver-font-page",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "hangeul.naver.com"
+        },
+        {
           "id": "naver-probe",
           "kind": "product-surface",
           "captured": "2026-09-29",
@@ -16168,9 +16390,27 @@
           "host": "www.naver.com"
         },
         {
+          "id": "portal-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.naver.com"
+        },
+        {
+          "id": "portal-mobile-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "m.naver.com"
+        },
+        {
           "id": "search-live",
           "kind": "product-surface",
           "captured": "2026-07-11",
+          "host": "search.naver.com"
+        },
+        {
+          "id": "search-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
           "host": "search.naver.com"
         }
       ]
@@ -18594,9 +18834,15 @@
       ]
     },
     "pinkoi": {
-      "checked": "2026-11-06",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
+        {
+          "id": "about-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.pinkoi.com"
+        },
         {
           "id": "brand-anniversary",
           "kind": "official-doc",
@@ -18658,9 +18904,21 @@
           "host": "cdn02.pinkoi.com"
         },
         {
+          "id": "home-ja-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "jp.pinkoi.com"
+        },
+        {
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-11-06",
+          "host": "www.pinkoi.com"
+        },
+        {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
           "host": "www.pinkoi.com"
         },
         {
@@ -24042,9 +24300,15 @@
       ]
     },
     "toss": {
-      "checked": "2026-10-13",
+      "checked": "2026-12-29",
       "claims": 0,
       "sources": [
+        {
+          "id": "apps-in-toss-faq",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "developers-apps-in-toss.toss.im"
+        },
         {
           "id": "tds-agreement",
           "kind": "official-doc",
@@ -24094,6 +24358,12 @@
           "host": "tossmini-docs.toss.im"
         },
         {
+          "id": "tds-typography-2026-12-doc",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "tossmini-docs.toss.im"
+        },
+        {
           "id": "tds-typography-doc",
           "kind": "official-doc",
           "captured": "2026-10-13",
@@ -24115,6 +24385,24 @@
           "id": "toss-live",
           "kind": "product-surface",
           "captured": "2026-07-11",
+          "host": "toss.im"
+        },
+        {
+          "id": "toss-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "toss.im"
+        },
+        {
+          "id": "tossface-licence",
+          "kind": "license",
+          "captured": "2026-12-29",
+          "host": "github.com"
+        },
+        {
+          "id": "tps-history",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
           "host": "toss.im"
         }
       ]

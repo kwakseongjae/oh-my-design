@@ -217,6 +217,7 @@ fonts:
       scripts: [hangul, latin] # scripts the face is evidenced to cover
       evidence: [official-product-use, live-surface-use]
       surface: <surface id or label>   # optional, when the evidence is surface-specific
+      platforms: [ios, web]    # optional: where the evidence places the face
       source: <url>            # first-party or foundry source
       licence: <SPDX id, licence name, or licence URL>
       distribution: public | none-asserted | unresolved
@@ -226,6 +227,15 @@ fonts:
           family: Noto Sans KR
           provider: google     # google | other
           label: substitute — not the brand face
+          licence: OFL-1.1     # optional
+          why: <what it shares with the brand face and what is lost>   # optional
+      alternatives:            # optional: further measured faces for the same script, the better first
+        hangul:
+          - family: Asta Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: <what it shares and what is lost>
   safeDefaults:                # layer 3
     hangul: [Noto Sans KR]
     latin: [Noto Sans]
@@ -237,6 +247,11 @@ fonts:
 - `licence` records what a source states. A licence is never paraphrased into a category.
 - `distribution: none-asserted` means no official source grants redistribution; `unresolved` means the
   question is open; `public` means an official download exists.
+- `platforms` takes `ios`, `android`, `macos`, `windows`, `watchos`, `tvos`, `visionos` for the company's software on
+  that system, and `web` for its pages on any device. A system face that a page falls to is `web`, and
+  `surface` says on which devices. A face without the field makes no claim about platforms.
+- `alternatives` and `platforms` are optional in both directions. A file without them is complete, and a
+  reader that does not know them loses nothing it needs: the choice for a script stays in `substitutes`.
 - Script keys: `latin`, `hangul`, `kana`, `han-hans` (Simplified), `han-hant` (Traditional), plus any
   ISO 15924-derived lowercase name a reference needs.
 - The map is lint-silent: Google's `token-like-ignored` rule (§7.2) never fires on it because it has no
@@ -255,6 +270,12 @@ evidence and lives in `reference.json` (`fonts.substitutes.<family>.<script>.met
 | `weightRange` | available weights, and whether a variable `wght` axis exists |
 | `classification` | grotesk, neo-grotesk, humanist, geometric, slab, serif, rounded |
 | `delta` | per-metric difference from the brand face, and the sample string and tool used |
+
+A script may have further faces in `alternatives`: one or two that serve another need, such as a warmer
+voice or Google Fonts only. Each is measured like the choice, stays within the same tolerance, and has
+its licence and its reason (`why`). Its measurement is in `reference.json` under
+`fonts.alternatives.<family>.<script>`, a list in the same order, with `reason.en` (the same sentence as
+`why`) and `reason.ko`. A script has `alternatives` only when it has a `substitutes` choice.
 
 If no measurement exists, **no substitute is chosen**: omit `substitutes`, and say "Substitute: none
 chosen" in the Typography prose. Never fill layer 2 by eye.
@@ -375,7 +396,9 @@ routing them through Core v2.
     "claims": { "colors.foreground": { "surface_id": "docs-home", "source_id": "docs-home-live", "method": "live-inspect", "captured": "2026-07-13" } }
   },
   "fonts": {              // optional: layer-2 measurement records (§6.3)
-    "substitutes": { "<family>": { "<script>": { "family": "…", "metrics": { … } } } }
+    "substitutes": { "<family>": { "<script>": { "family": "…", "metrics": { … } } } },
+    "alternatives": { "<family>": { "<script>": [ { "family": "…", "licence": "…", "source": "…",
+      "reason": { "en": "…", "ko": "…" }, "metrics": { … } } ] } }   // optional (§6.3)
   },
   "lint": {               // F3 sidecar: Google lint result for this exact DESIGN.md
     "tool": "@google/design.md@0.4.0",

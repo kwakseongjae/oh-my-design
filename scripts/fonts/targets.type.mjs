@@ -1,0 +1,39 @@
+// Brand faces measured for the hundred most used references (docs/research/2026-12-29-platform/type-100). One entry per
+// face: the page that loads it, the size and weights the brand sets it in, and the genre it is compared within.
+//   class        the type class a first-party source names, with that source; absent when none does
+//   drawAt       brand weight -> the weight it is compared at, when the number in the CSS says less than the ink does
+//   platformFace the face the operating system draws, for a company whose pages load none
+//   samples      other sample glyphs, for a web font cut down to the characters of its own page (NAVER's has no space)
+//   sameAs       a pool entry that is this very face
+//   only         "google" for a face anyone may install: its stand-in is for tools that take Google Fonts only
+//   pick         among candidates the score does not separate, the one built like the brand face, with the reason
+export const TYPE_TARGETS = {
+  "karrot.karrot-sans": { reference: "karrot", family: "Karrot Sans", page: "https://about.daangn.com/", scripts: ["latin", "hangul"], weights: [400, 700], sizePx: 16, genres: ["sans"],
+    class: { value: "humanist", source: "https://careers.daangn.com/blog/post/%EB%8B%B9%EA%B7%BC-%EB%A6%AC%EB%B8%8C%EB%9E%9C%EB%94%A9-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%B8%8C%EB%9E%9C%EB%93%9C/" } },
+  "toss.product-sans": { reference: "toss", family: "Toss Product Sans", page: "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/", scripts: ["latin", "hangul"], weights: [400, 600, 700], sizePx: 16, genres: ["sans"] },
+  "kakao.big": { reference: "kakao", family: "KakaoBig", page: "https://www.kakaocorp.com/page/", scripts: ["latin", "hangul"], weights: [400, 700], sizePx: 30, genres: ["sans"], sameAs: "Kakao Big Sans", only: "google",
+    pick: { latin: { family: "Be Vietnam Pro", why: "the same single-storey a and wide round letters" } } },
+  "kakao.small": { reference: "kakao", family: "KakaoSmall", page: "https://www.kakaocorp.com/page/", scripts: ["latin", "hangul"], weights: [400, 700], sizePx: 14, genres: ["sans"], sameAs: "Kakao Small Sans", only: "google",
+    pick: { latin: { family: "Lexend", why: "the same single-storey a, and as wide a set" } } },
+  "naver.nanum-human": { reference: "naver", family: "NanumHuman", page: "https://www.navercorp.com/", scripts: ["hangul"], weights: [400, 700], sizePx: 18, genres: ["sans"], sameAs: "NanumHuman", only: "google",
+    samples: { hangul: { text: "네이버의서비스와기술을한눈에소개", body: ["네", "이", "버", "의", "서", "비", "스", "와", "기", "술", "을", "한", "눈", "에", "소", "개"] } } },
+  "baemin.work": { reference: "baemin", family: "BAEMINWORK", page: "https://www.baemin.com/", scripts: ["latin", "hangul"], weights: [400], drawAt: { 400: 900 }, sizePx: 40, genres: ["display", "sans"], showAt: 40 },
+  "29cm.editorial-sans": { reference: "29cm", family: "29CM Editorial", page: "https://www.29cm.co.kr/", scripts: ["latin", "hangul"], weights: [400, 500], sizePx: 16, genres: ["sans"] },
+  "29cm.editorial-serif": { reference: "29cm", family: "29CM Editorial", page: "https://www.29cm.co.kr/", scripts: ["latin", "hangul"], weights: [800], drawAt: { 800: 700 }, sizePx: 24, genres: ["serif"] },
+  "apple.sf-text": { reference: "apple", family: "SF Pro Text", page: "https://www.apple.com/", scripts: ["latin"], weights: [400, 600], sizePx: 17, genres: ["sans"],
+    pick: { latin: { family: "Inter", why: "the same upright grotesque skeleton, closed c, e and s with flat ends, and an optical-size axis like SF's" } } },
+  "apple.sf-display": { reference: "apple", family: "SF Pro Display", page: "https://www.apple.com/", scripts: ["latin"], weights: [400, 600], sizePx: 40, genres: ["sans"] },
+  "apple.sf-kr": { reference: "apple", family: "SF Pro KR", page: "https://www.apple.com/kr/", scripts: ["hangul"], weights: [400, 600], sizePx: 17, genres: ["sans"] },
+  "apple.sf-jp": { reference: "apple", family: "SF Pro JP", page: "https://www.apple.com/jp/", scripts: ["kana"], weights: [400, 600], sizePx: 17, genres: ["sans"] },
+  "apple.sf-tc": { reference: "apple", family: "SF Pro TC", page: "https://www.apple.com/tw/", scripts: ["han-hant"], weights: [400, 600], sizePx: 17, genres: ["sans"] },
+  "apple.sf-sc": { reference: "apple", family: "SF Pro SC", page: "https://www.apple.com.cn/", scripts: ["han-hans"], weights: [400, 600], sizePx: 17, genres: ["sans"] },
+  "line.seed-jp": { reference: "line", family: "LINESeedJP", page: "https://www.lycorp.co.jp/ja/", scripts: ["latin", "kana"], weights: [400, 700], sizePx: 16, genres: ["sans", "rounded"], sameAs: "LINE Seed JP" },
+  "platform.apple-sd-gothic-neo": { reference: null, family: "Apple SD Gothic Neo", platformFace: "Apple SD Gothic Neo", page: "https://www.naver.com/", scripts: ["hangul"], weights: [400, 600], sizePx: 15, genres: ["sans"] },
+  "platform.hiragino-pron": { reference: null, family: "Hiragino Kaku Gothic ProN", platformFace: "Hiragino Kaku Gothic ProN", page: "https://line.me/ja/", scripts: ["kana"], weights: [400, 700], sizePx: 14, genres: ["sans"] },
+  "platform.pingfang-tc": { reference: null, family: "PingFang TC", platformFace: "PingFang TC", page: "https://www.pinkoi.com/", scripts: ["han-hant"], weights: [400, 500, 600], sizePx: 16, genres: ["sans"] },
+  "platform.helvetica-neue": { reference: null, family: "Helvetica Neue", platformFace: "Helvetica Neue", page: "https://www.pinkoi.com/", scripts: ["latin"], weights: [400, 500, 700], sizePx: 16, genres: ["sans"],
+    pick: { latin: { family: "Geist", why: "a neo-grotesque with the flat, horizontal ends of c, e and s that Helvetica has" } } },
+  "muji.mb101": { reference: "muji", family: "Gothic MB101 DemiBold", page: "https://www.ryohin-keikaku.jp/", scripts: ["kana"], weights: [600], sizePx: 26, genres: ["sans"],
+    samples: { kana: { text: "感じ良い暮らしと社会の実現に貢献する", body: ["感", "じ", "良", "い", "暮", "ら", "し", "と", "社", "会", "の", "実", "現", "に", "貢", "献", "す", "る"], small: ["じ", "い", "ら", "し", "と", "の", "に", "す", "る"], large: ["感", "良", "暮", "社", "会", "実", "現", "貢", "献"] } },
+    show: { kana: "感じ良い暮らしと社会の実現に貢献する" } },
+};

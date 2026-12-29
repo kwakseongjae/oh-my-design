@@ -20,7 +20,7 @@ import { AGENT_MARKS } from "@/data/agent-marks";
 import { AGENTS, FIRST_AGENT, handoverOf, UNTRIED } from "@/data/agents";
 import type { About, BrandPageModel, Fact, LogoCard, Part, ScreensSection, ShapeSection, ShownFace, TypeSection } from "@/lib/brand-page/page.server";
 import { contrastRatio } from "@/lib/contrast";
-import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
+import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, roleLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
 import { CopyDoc, DocProvider } from "./doc";
 import { groundFor, Sample } from "./sample";
 import { centred } from "@/components/kit/centred";
@@ -129,7 +129,6 @@ function AboutSection({ about, t }: { about: About; t: BrandPageCopy }) {
   );
 }
 
-const roleLine = (t: BrandPageCopy, face: ShownFace) => [...new Set(face.roles.map((r) => t.type.role[r.toLowerCase()] ?? r))].join(", ");
 /** Six columns: how many each of the smaller faces takes, so that every row is full. */
 const FACE_SPAN: Record<number, readonly number[]> = { 1: [6], 2: [3, 3], 3: [2, 2, 2], 4: [3, 3, 3, 3], 5: [2, 2, 2, 3, 3], 6: [2, 2, 2, 2, 2, 2] };
 
@@ -152,7 +151,7 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
         {others.map((face, i) => (
           <div key={face.name + face.role} className="kit-card bp-other" style={{ "--span": FACE_SPAN[others.length][i] } as CSSProperties}>
             <strong>{face.name || t.system}</strong>
-            <small>{roleLine(t, face)}</small>
+            <small>{roleLine(t.type, face)}</small>
           </div>
         ))}
         {rows.length ? (

@@ -88,7 +88,7 @@ describe("the main button", () => {
     ["ocado", "button-primary #4d216d"], // seen only as the chat launcher, but the file calls it "the purple primary button"
     ["toss", "tds-button #3182f6"],
     ["linear.app", "primary-action #e5e5e6"],
-    ["karrot", "box-button #ff6f0f in the product + marketing-primary #ff6600 on the marketing site"],
+    ["karrot", "action-button #ff6600"], // SEED V3; the marketing site's pill has the same orange since
     ["gov24", ""], ["samsungfire", ""], // signing in
     ["plaid", ""], ["maicoin", ""], ["renault", ""], ["mustit", ""], // two colours claim it, and the file does not settle it
     ["banksalad", ""], ["smarthr", ""], // the rules give another colour to the primary action

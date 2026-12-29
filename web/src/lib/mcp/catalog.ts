@@ -6,7 +6,7 @@ import { hasKoDetail } from "@/lib/i18n/ko-detail";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { descriptorIndex, hasHangul, searchFields, sectionsOf } from "./search-data.mjs";
 import { buildBrief, type Brief, type BriefLang, type BriefPurpose } from "@/lib/brief/brief";
-import { withoutEvidence } from "./lean";
+import { shortTokens, withoutEvidence } from "./lean";
 import { isMeasuredSubstitute, SUBSTITUTE_LABEL } from "./substitutes";
 import descriptorData from "@/data/search-descriptors.generated.json";
 import {
@@ -174,7 +174,8 @@ function valueAt(reference: Reference, path: string, raw: unknown, absent: strin
     for (const [brand, face] of Object.entries(map(map(reference.frontmatter.fonts).faces))) {
       for (const [script, named] of Object.entries(map(map(face).substitutes))) {
         const family = map(named).family;
-        if (typeof family !== "string" || !value.includes(family)) continue;
+        // In a stack the stand-in follows the face it stands in for. Named alone, the same family is a face the company uses.
+        if (typeof family !== "string" || !value.includes(family) || !value.includes(brand)) continue;
         const substitute = fonts.substitutes?.find((item) => item.brand_family === brand && item.script === script);
         if (!substitute) { absent.push(path); return; }
         result.substitutes = [...(result.substitutes ?? []), substitute];
@@ -291,19 +292,22 @@ export function getDesignMd({ id, sections }: ToolInput<"get_design_md">) {
   return envelope({ reference: reference.summary, markdown: sections ? reference.sections.filter((section) => sections.includes(section.title as typeof sections[number])).map((section) => section.markdown).join("") : reference.markdown }, absent);
 }
 
-/** A get_tokens call that names no group stays under this much JSON by leaving its largest groups out, by name. */
+/**
+ * A get_tokens call that names no group answers in the short form (lean.ts). Should a file outgrow this much JSON even so,
+ * its largest groups are left out, by name.
+ */
 const DEFAULT_TOKENS_BYTES = 48 * 1024;
 const LARGEST_GROUPS = ["typography", "colors"] as const;
 
 export function getTokens(args: ToolInput<"get_tokens">) {
   if (args.groups) return tokensOf(args.id, args.groups);
   const omitted: (typeof TOKEN_GROUPS[number])[] = [];
-  let data = tokensOf(args.id, TOKEN_GROUPS);
+  let data = shortTokens(tokensOf(args.id, TOKEN_GROUPS));
   for (const group of LARGEST_GROUPS) {
     if (Buffer.byteLength(JSON.stringify(data), "utf8") <= DEFAULT_TOKENS_BYTES) break;
     if (!data.groups[group]) continue;
     omitted.push(group);
-    data = tokensOf(args.id, TOKEN_GROUPS.filter((name) => !omitted.includes(name)), omitted);
+    data = shortTokens(tokensOf(args.id, TOKEN_GROUPS.filter((name) => !omitted.includes(name)), omitted));
   }
   return data;
 }

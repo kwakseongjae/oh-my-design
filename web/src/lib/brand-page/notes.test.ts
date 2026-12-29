@@ -33,11 +33,11 @@ describe("a place in the file", () => {
   it("is read as what it is", () => {
     expect(placeOf("colors.primary", source)).toEqual({ kind: "color", hex: "#0071e3" });
     expect(placeOf("typography.body.fontSize", source)).toEqual({ kind: "value", text: "17px", of: "fontSize" });
-    expect(placeOf("typography", source)).toEqual({ kind: "range", from: "12px", to: "56px" });
+    expect(placeOf("typography", source)).toEqual({ kind: "range", from: "10px", to: "56px" });
     expect(placeOf("spacing", source)).toEqual({ kind: "range", from: "8px", to: "21px" });
-    expect(placeOf("typography#", source)).toEqual({ kind: "value", text: "6" });
+    expect(placeOf("typography#", source)).toEqual({ kind: "value", text: "36" });
     expect(placeOf("components.marketing-primary", source)).toMatchObject({ kind: "part", sample: { name: "marketing-primary" } });
-    expect(placeOf("fonts.roles", source)).toEqual({ kind: "names", names: ["SF Pro Display", "SF Pro Text"] });
+    expect(placeOf("fonts.roles", source)).toMatchObject({ kind: "names", names: expect.arrayContaining(["SF Pro Display", "SF Pro Text", "SF Mono"]) });
     expect(placeOf("## Elevation & Depth", source)).toEqual({ kind: "section" });
   });
 

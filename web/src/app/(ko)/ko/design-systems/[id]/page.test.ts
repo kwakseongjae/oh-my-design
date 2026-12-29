@@ -134,9 +134,9 @@ describe("Korean item page body", () => {
   it("says under the h1 what our notes say, else only what the recorded colours say", async () => {
     const sub = async (id: string) => /<\/h1><p>([^<]+)<\/p>/.exec(await render(id))?.[1] ?? null;
     expect(await sub("karrot")).toBe("흰 바탕과 차분한 회색 위에서, 눌러야 할 곳만 주황입니다.");
-    expect(await sub("toss")).toBe("대표색은 파랑입니다. 흰 바탕에 검은 글자를 씁니다.");
-    // naver records no single text colour, so the sentence about text is left out.
-    expect(await sub("naver")).toBe("대표색은 초록입니다.");
+    expect(await sub("goorm")).toBe("대표색은 파랑입니다. 흰 바탕에 검은 글자를 씁니다.");
+    // danawa records no single text colour, so the sentence about text is left out.
+    expect(await sub("danawa")).toBe("대표색은 파랑입니다.");
     // Values written from prose are not drawn, and not put into words here either.
     expect(await sub(KO_DETAIL_IDS.find((id) => REGISTRY_BY_ID[id]?.tokens?.source === "prose-derived")!)).toBeNull();
   });

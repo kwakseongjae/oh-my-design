@@ -29,6 +29,8 @@ async function download(url, dest) {
 export async function ensureCandidateFiles(cacheDir = defaultCacheDir(), candidates = CANDIDATES) {
   fs.mkdirSync(cacheDir, { recursive: true });
   const out = {};
+  const missing = candidates.flatMap((c) => c.files).filter((f) => !f.zipPath && !(fs.existsSync(path.join(cacheDir, f.file)) && fs.statSync(path.join(cacheDir, f.file)).size));
+  for (let at = 0; at < missing.length; at += 8) await Promise.all(missing.slice(at, at + 8).map((f) => download(f.url, path.join(cacheDir, f.file))));
   for (const c of candidates) {
     for (const f of c.files) {
       const dest = path.join(cacheDir, f.file);
@@ -36,7 +38,7 @@ export async function ensureCandidateFiles(cacheDir = defaultCacheDir(), candida
         if (f.zipPath) {
           const zip = path.join(cacheDir, path.basename(new URL(f.url).pathname));
           if (!fs.existsSync(zip)) await download(f.url, zip);
-          fs.writeFileSync(dest, execFileSync("unzip", ["-p", zip, f.zipPath], { maxBuffer: 64 * 1024 * 1024 }));
+          fs.writeFileSync(dest, execFileSync("unzip", ["-p", zip, f.zipPath, "-x", "__MACOSX/*"], { maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }));
         } else {
           await download(f.url, dest);
         }

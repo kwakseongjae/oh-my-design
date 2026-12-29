@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "흰 바탕과 검은 글자 사이에서 노랑이 카카오를 알립니다.",
+    "en": "Between white ground and black type, yellow says Kakao."
+  },
+  "lede": {
+    "ko": "노란색 하나로 카카오인 줄 알게 하고, 나머지는 검정과 흰색으로 비워 둡니다.",
+    "en": "One yellow tells you it is Kakao. Black and white leave the rest empty."
+  },
+  "body": [
+    {
+      "ko": "회사 사이트는 흰 바탕에 짙은 글자를 큼직하게 놓습니다. 둥근 검색창과 알약 모양 메뉴가 딱딱해지기 쉬운 회사 소개를 부드럽게 만듭니다.",
+      "en": "The corporate site sets large dark type on white. A round search field and pill-shaped menus soften what could be a stiff company page."
+    },
+    {
+      "ko": "노랑은 사실 둘입니다. 홍보 화면에는 {colors.marketing}, 카카오 로그인 버튼에는 {colors.login}을 씁니다. 로그인 버튼은 다른 회사의 화면에도 놓이기 때문에 색과 말풍선, 글자까지 규칙으로 묶어 두었습니다.",
+      "en": "There are two yellows: {colors.marketing} for its own marketing and {colors.login} for the login button. That button sits on other companies' pages, so its colour, speech bubble and label are all fixed by rule."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "로그인 버튼의 노랑",
+        "en": "The yellow of the login button"
+      },
+      "text": {
+        "ko": "남의 화면에서도 카카오인 줄 알게 하는 색입니다. 바꾸지 않고 씁니다.",
+        "en": "It has to say Kakao on somebody else's page, so it is never changed."
+      },
+      "on": "colors.login"
+    },
+    {
+      "title": {
+        "ko": "큰 글자와 작은 글자의 서체가 다름",
+        "en": "One face for large, one for small"
+      },
+      "text": {
+        "ko": "제목에는 KakaoBig, 읽는 글에는 KakaoSmall을 씁니다.",
+        "en": "KakaoBig for titles, KakaoSmall for reading."
+      },
+      "on": "fonts.roles"
+    },
+    {
+      "title": {
+        "ko": "정해진 로그인 버튼",
+        "en": "A login button with rules"
+      },
+      "text": {
+        "ko": "말풍선은 검정, 모서리는 {rounded.login}입니다.",
+        "en": "The bubble is black and the corners are {rounded.login}."
+      },
+      "on": "rounded.login"
+    },
+    {
+      "title": {
+        "ko": "둥근 검색창",
+        "en": "A round search field"
+      },
+      "text": {
+        "ko": "높이 {components.search-control.height}에 모서리 {rounded.search}이라 양 끝이 반원이 됩니다.",
+        "en": "{components.search-control.height} high with {rounded.search} corners, so both ends are half circles."
+      },
+      "on": "rounded.search"
+    }
+  ]
+}

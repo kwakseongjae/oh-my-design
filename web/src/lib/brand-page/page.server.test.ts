@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { BRAND_PAGE_COPY, ownLine } from "@/components/brand-page/copy";
+import { BRAND_PAGE_COPY, roleLine, ownLine } from "@/components/brand-page/copy";
 import { REGISTRY } from "@/data/registry.generated";
 import { LOGO_BY_ID, asksFirst, refusedBy } from "@/lib/brand-logos";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
@@ -80,9 +80,13 @@ describe("every brand page", () => {
       const { rows, lead, others, set, alternatives } = page.type;
       const t = BRAND_PAGE_COPY[page.locale].type, line = t.set(page.type);
       const used = [...new Set(rows.flatMap((r) => (r.specimen ? [r.specimen.css] : [])))];
-      const recorded = [lead, ...others].flatMap((f) => (f?.live ? [f.live] : []));
       if (set.by === "lead") expect([used.every((css) => css === lead?.live), line], page.id).toEqual([true, null]);
-      if (set.by === "recorded") expect(used.every((css) => recorded.includes(css)), page.id).toBe(true);
+      if (set.by === "recorded") {
+        // A size may name a face the list of faces does not have; the line names it all the same, and nothing else.
+        expect(set.names, page.id).toHaveLength(used.length);
+        for (const [i, css] of used.entries()) if (!set.names[i]) expect(isSystemFace(css), page.id).toBe(true);
+        for (const name of set.names.filter(Boolean)) expect(line, page.id).toContain(name);
+      }
       if (set.by === "alternatives") {
         // Every face in the stack is one of the measured stand-ins, and the line names each.
         const stand = used.flatMap((css) => css.split(",").map((f) => f.trim().replace(/"/g, "")).filter((f) => f !== "sans-serif"));
@@ -102,18 +106,29 @@ describe("every brand page", () => {
   it("offers a stand-in only for a face a visitor cannot use, with the code that says it is one", () => {
     const toss = pages.find(({ page }) => page.id === "toss" && page.locale === "ko")!.page.type!;
     expect(toss.lead).toMatchObject({ name: "Toss Product Sans", terms: "own" });
-    expect(toss.set).toEqual({ by: "alternatives", names: ["IBM Plex Sans", "Pretendard"] });
-    expect(toss.alternatives.map((a) => [a.family, a.scripts, a.free, a.off])).toEqual([["IBM Plex Sans", ["latin"], true, { height: 1.1, width: 0.6 }], ["Pretendard", ["hangul"], true, { height: 0.5, width: 0.9 }]]);
+    // The lines take the first choice for each script; the further ones are offered after them, the page's own script first.
+    expect(toss.set).toEqual({ by: "alternatives", names: ["Pretendard", "IBM Plex Sans"] });
+    expect(toss.alternatives.map((a) => [a.family, a.scripts, a.free])).toEqual([["Pretendard", ["hangul"], true], ["IBM Plex Sans", ["latin"], true], ["Asta Sans", ["hangul"], true], ["Manrope", ["latin"], true]]);
+    for (const a of toss.alternatives) { expect(a.reason, a.family).toMatch(/[가-힣]/); expect(a.off!.width, a.family).toBeLessThan(8); }
     for (const { page } of pages) for (const a of page.type?.alternatives ?? []) {
       expect(a.code, page.id).toContain("not the brand face");
       expect([page.type!.lead, ...page.type!.others].some((f) => f && f.terms !== "open"), page.id).toBe(true);
     }
   });
 
-  it("puts the named face first and keeps the system's beside it", () => {
-    const line = pages.find(({ page }) => page.id === "line" && page.locale === "ko")!.page.type!;
+  it("puts the named face first, and names each device's own instead of 'the system's'", () => {
+    const typeOf = (id: string) => pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.type!, t = BRAND_PAGE_COPY.ko.type;
+    const line = typeOf("line");
     expect(line.lead).toMatchObject({ name: "LINE Seed", terms: "open", edition: { name: "LINE Seed JP", from: "Google Fonts" } });
-    expect(line.others.map((f) => [isSystemFace(f.family), f.terms])).toEqual([[true, "device"]]);
+    expect(line.others.slice(0, 2).map((f) => [f.name, roleLine(t, f)])).toEqual([["SF Pro Text", "iPhone"], ["Roboto", "Android"]]);
+    const karrot = typeOf("karrot");
+    expect(karrot.lead!.name).toBe("Pretendard");
+    expect(karrot.others.map((f) => [f.name, roleLine(t, f)])).toEqual([["Apple SD Gothic Neo", "iPhone, Mac"], ["Noto Sans KR", "Android"], ["Karrot Sans", "브랜드"]]);
+    // The registry has one entry for all of San Francisco; Apple's file tells its Korean cut apart.
+    expect(typeOf("apple").others.map((f) => f.name)).toContain("SF Pro KR");
+    for (const { page } of pages) for (const f of page.type?.others ?? []) expect(roleLine(BRAND_PAGE_COPY[page.locale].type, f), page.id).not.toBe("");
+    // A name in two scripts is said in the page's.
+    expect(typeOf("baemin").lead!.name).toBe("배민 WORK");
     // Pretendard comes from another host under its "Variable" name: the same face, so there is no edition to name.
     for (const { page } of pages) for (const f of page.type ? [page.type.lead, ...page.type.others] : []) if (f && /^Pretendard/.test(f.family)) expect(f.edition, page.id).toBeUndefined();
   });

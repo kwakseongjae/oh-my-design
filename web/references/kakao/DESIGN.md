@@ -14,36 +14,108 @@ colors:
   border: '#dbdbdb'
 typography:
   display:
-    fontSize: 53.82px
+    fontSize: 63px
     fontWeight: 700
-    lineHeight: 66px
-    letterSpacing: '-1px'
+    lineHeight: 80.01px
+    letterSpacing: '-3px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: kakaocorp.com first headline
   heading:
     fontSize: 30px
     fontWeight: 700
-    lineHeight: 40px
+    lineHeight: 42px
+    letterSpacing: '-1px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: kakaocorp.com section title
   title:
     fontSize: 28px
     fontWeight: 700
     lineHeight: 42px
+    fontFamily: KakaoSmall, Lexend, Noto Sans KR, sans-serif
   nav:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 27px
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: kakaocorp.com main menu
   body:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 21px
+    fontFamily: KakaoSmall, Lexend, Noto Sans KR, sans-serif
   body-readable:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 24.92px
     letterSpacing: '-0.2px'
+    fontFamily: KakaoSmall, Lexend, Noto Sans KR, sans-serif
+    use: kakaocorp.com footer and lists
   caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 18px
     letterSpacing: '-0.2px'
+    fontFamily: KakaoSmall, Lexend, Noto Sans KR, sans-serif
+    use: kakaocorp.com legal links
+  lead:
+    fontSize: 20px
+    fontWeight: 400
+    lineHeight: 26px
+    letterSpacing: '-0.5px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: kakaocorp.com label above a story
+  card-text:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 28px
+    letterSpacing: '-0.5px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: kakaocorp.com story title
+  service-title:
+    fontSize: 36px
+    fontWeight: 700
+    lineHeight: 51.84px
+    letterSpacing: '-0.8px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: KakaoTalk page section title
+  service-heading:
+    fontSize: 26px
+    fontWeight: 700
+    lineHeight: 36px
+    letterSpacing: '-0.6px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: KakaoTalk page story title
+  service-body:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 28px
+    letterSpacing: '-0.5px'
+    fontFamily: KakaoSmall, Lexend, Noto Sans KR, sans-serif
+    use: KakaoTalk page body text
+  docs-title:
+    fontSize: 42px
+    fontWeight: 600
+    lineHeight: 50px
+    fontFamily: Pretendard, sans-serif
+    use: developers.kakao.com headline
+  docs-heading:
+    fontSize: 24px
+    fontWeight: 600
+    lineHeight: 31px
+    fontFamily: Pretendard, sans-serif
+    use: developers.kakao.com section
+  docs-body:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 22px
+    fontFamily: Pretendard, sans-serif
+    use: developers.kakao.com text
+  docs-label:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: Pretendard, sans-serif
+    use: developers.kakao.com lists
 rounded:
   login: 12px
   marketing: 16px
@@ -171,7 +243,92 @@ fonts:
   roles:
     display: KakaoBig
     text: KakaoSmall
+    docs: Pretendard
     login: System
+  faces:
+    KakaoBig:
+      name: Kakao Big Sans (카카오 큰글씨)
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+        - official-distributed-asset
+      surface: kakaocorp.com titles and navigation, all text of tech.kakao.com
+      platforms:
+        - web
+      source: https://www.kakaocorp.com/page/detail/11571
+      licence: OFL-1.1
+      distribution: public
+      note: Weights 400, 700 and 800; Kakao gives a zip and no style sheet to link.
+      substitutes:
+        latin:
+          family: Be Vietnam Pro
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The same single-storey a and wide, round letters. Its lowercase is a little shorter.
+        hangul:
+          family: IBM Plex Sans KR
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same width and height, with straight strokes. It looks lighter and has no enlarged first consonants.
+    KakaoSmall:
+      name: Kakao Small Sans (카카오 작은글씨)
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+        - official-distributed-asset
+      surface: kakaocorp.com body, captions and controls
+      platforms:
+        - web
+      source: https://www.kakaocorp.com/page/detail/11571
+      licence: OFL-1.1
+      distribution: public
+      note: Weights 300, 400 and 700; Kakao gives a zip and no style sheet to link.
+      substitutes:
+        latin:
+          family: Lexend
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The same single-storey a and open spacing. It is a little narrower and darker.
+        hangul:
+          family: Noto Sans KR
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same width, height and darkness. The squared ㅎ and ㅊ are lost.
+    Pretendard:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: developers.kakao.com
+      platforms:
+        - web
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      note: The documentation site only.
+    System:
+      name: the device's own face, on the Kakao Login button
+      evidence:
+        - official-product-use
+      surface: label of the Kakao Login button
+      platforms:
+        - ios
+        - android
+        - web
+      source: https://developers.kakao.com/docs/latest/ko/kakaologin/design-guide
+      distribution: none-asserted
+      note: The guide asks for each OS's default system face at 30Pt (Sp/Dp) and names none.
 ---
 
 # Design System Inspiration of Kakao (카카오)
@@ -187,7 +344,8 @@ The clean-slate rule is therefore surface identity first: name whether a value b
 **Key Characteristics:**
 - Corporate fonts: KakaoSmall 133 visible uses; KakaoBig 49
 - Developers docs font: Pretendard 1,339 visible uses, documentation chrome only
-- Login compliance: `#fee500`, black symbol, black 85% label, 12px radius, OS system font at 30Pt
+- Login compliance: `#fee500`, black symbol, black 85% label, 12px radius, each OS's own system face at 30Pt
+- Both corporate faces are free to install under OFL-1.1 since 2025
 - Corporate marketing yellow `#fae100` remains distinct from login yellow
 
 ### Primary tasks
@@ -245,31 +403,60 @@ The official guide explicitly says colors outside this regulation must not be ap
 
 ## Typography
 
-### Verified families
-- **KakaoBig**: loaded/high; 49 visible uses; display, navigation, card, and heading roles.
-- **KakaoSmall**: loaded/high; 133 visible uses; body, input, button, badge, and heading roles.
-- **System**: required by the Kakao Login design guide for the 30Pt label.
-- **Pretendard**: 1,339 visible uses on the Kakao Developers documentation website. It is documentation chrome, not the Kakao Login label font.
-- **KakaoDigitLatin**: declared but 0 visible uses; not promoted.
+### Faces by surface and script
 
-| Role | Family | Size | Weight | Line Height | Tracking |
-|---|---|---:|---:|---:|---:|
-| Corporate Display | KakaoBig | 53.82px | 700 | 66px | -1px |
-| Corporate Heading | KakaoBig | 30px | 700 | 40px | normal |
-| Corporate Title | KakaoSmall | 28px | 700 | 42px | normal |
-| Navigation | KakaoBig | 17px | 400 | 27px | normal |
-| Body | KakaoSmall | 14px | 400 | 21px | normal |
-| Readable Body | KakaoSmall | 14px | 400 | 24.92px | -0.2px |
-| Caption | KakaoSmall | 12px | 400 | 18px | -0.2px |
-| Kakao Login Label | OS system | 30Pt | guide does not specify | proportional | unchanged |
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| kakaocorp.com, titles and menu | Kakao Big Sans (`KakaoBig`) | Kakao Big Sans | the page, drawn 2026-12-29 |
+| kakaocorp.com, body and captions | Kakao Small Sans (`KakaoSmall`) | Kakao Small Sans | the page, drawn 2026-12-29 |
+| tech.kakao.com | Kakao Big Sans | Kakao Big Sans | the page, drawn 2026-12-29 |
+| developers.kakao.com | Pretendard | Pretendard | the page, drawn 2026-12-29 |
+| Kakao Login button | the default system face of each OS | the same | Kakao Login design guide |
+| KakaoTalk app | not established | not established | no Kakao source read here names it |
+
+### The brand's own faces: Kakao Big Sans and Kakao Small Sans
+
+Kakao drew two faces for screens and gave them away in 2025 (resource page 2025-05-29, press release 2025-06-17). Big Sans (카카오 큰글씨) is for titles: open counters and straight lines that fill the square. Small Sans (카카오 작은글씨) is for body and captions: wider spacing, plainer strokes, and ㅎ and ㅊ squared off so they stay clear when small. Both enlarge the first consonants so that ㅋㅋ or ㅇㅇ can be read without a vowel, and both turn typed emoticons and arrows into drawn ones through ligatures. The licence is the SIL Open Font License: anyone may use them, for business too. Big Sans has Regular, Bold and ExtraBold; Small Sans has Light, Regular and Bold. They come as a zip from kakaocorp.com/page/detail/11571; Kakao offers no style sheet to link, so host the files yourself.
+
+### Measured steps
+
+Kakao publishes no type scale. These are the sizes its pages set, at 1440px.
+
+| Role | Face | Size | Weight | Line height | Tracking | Read |
+|---|---|---:|---:|---:|---:|---|
+| Display | Kakao Big Sans | 63px | 700 | 80.01px | -3px | 2026-12-29 |
+| Service title | Kakao Big Sans | 36px | 700 | 51.84px | -0.8px | 2026-12-29 |
+| Heading | Kakao Big Sans | 30px | 700 | 42px | -1px | 2026-12-29 |
+| Title | Kakao Small Sans | 28px | 700 | 42px | normal | 2026-07-11 |
+| Service heading | Kakao Big Sans | 26px | 700 | 36px | -0.6px | 2026-12-29 |
+| Lead | Kakao Big Sans | 20px | 400 | 26px | -0.5px | 2026-12-29 |
+| Menu | Kakao Big Sans | 17px | 400 | 27px | normal | 2026-12-29 |
+| Card text | Kakao Big Sans | 16px | 400 | 28px | -0.5px | 2026-12-29 |
+| Service body | Kakao Small Sans | 16px | 400 | 28px | -0.5px | 2026-12-29 |
+| Readable body | Kakao Small Sans | 14px | 400 | 24.92px | -0.2px | 2026-12-29 |
+| Body | Kakao Small Sans | 14px | 400 | 21px | normal | 2026-07-11 |
+| Caption | Kakao Small Sans | 12px | 400 | 18px | -0.2px | 2026-12-29 |
+| Docs title | Pretendard | 42px | 600 | 50px | normal | 2026-12-29 |
+| Docs heading | Pretendard | 24px | 600 | 31px | normal | 2026-12-29 |
+| Docs body | Pretendard | 16px | 400 | 22px | normal | 2026-12-29 |
+| Docs label | Pretendard | 14px | 400 | 20px | normal | 2026-12-29 |
+| Kakao Login label | each OS's own | 30Pt | not given | in proportion | unchanged | 2026-12-29 |
+
+On 2026-07-11 the first headline measured 53.82 / 66px with -1px, and section headings 30 / 40px without tracking.
 
 | Evidence class | Kakao status |
 |---|---|
-| **Official product-use** | The Kakao Login guide mandates OS system type for its label; KakaoBig/KakaoSmall are the official corporate families |
-| **Live surface-use** | KakaoBig and KakaoSmall are loaded on corporate surfaces; Pretendard is loaded on developer-documentation chrome |
-| **Official distributed asset** | No general redistribution right for KakaoBig/KakaoSmall is asserted by the current official sources |
-| **Declared-only** | KakaoDigitLatin is declared but had zero visible first-family uses in the inspected surfaces |
-| **Unresolved** | A universal KakaoTalk/native-service family mapping beyond the exact official surfaces documented here |
+| **Official product-use** | Kakao Big Sans and Small Sans for the company; the OS's own face for the Kakao Login label |
+| **Live surface-use** | Both on kakaocorp.com, Big Sans on tech.kakao.com; Pretendard on the developer documentation |
+| **Official distributed asset** | Kakao Big Sans and Kakao Small Sans, OFL-1.1, from kakaocorp.com |
+| **Declared-only** | KakaoDigitLatin: in the style sheet, no text set in it |
+| **Unresolved** | The face KakaoTalk itself sets |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** Kakao Big Sans for titles, Kakao Small Sans for text. Both are free under OFL-1.1, so install them; no stand-in is needed.
+- **Substitute, not the brand face, for tools that take Google Fonts only:** for Big Sans, IBM Plex Sans KR in Hangul (0.6% wider, 1.4% lower, but 16% lighter) and Be Vietnam Pro in Latin (same width, the same single-storey a). For Small Sans, Noto Sans KR in Hangul (width and height within 1%) and Lexend in Latin (the same a, 6% narrower). All four lose the enlarged first consonants and the drawn emoticons.
+- **Safe default (not the brand face):** none listed; the brand faces can be installed.
 
 ### Values kept in prose
 

@@ -29,7 +29,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-10-16",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "baemin-home",
@@ -60,6 +60,24 @@
         "kind": "product",
         "url": "https://www.woowahan.com/report/detail/975?page=1",
         "inspected": "2026-07-12"
+      },
+      {
+        "id": "baemin-home-2026-12",
+        "kind": "marketing",
+        "url": "https://www.baemin.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "baemin-owners",
+        "kind": "product",
+        "url": "https://ceo.baemin.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "sandoll-work",
+        "kind": "foundry",
+        "url": "https://www.sandoll.co.kr/WORKLOVEPLAY",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -104,6 +122,24 @@
         "kind": "official-doc",
         "url": "https://www.woowahan.com/fonts",
         "captured": "2026-10-16"
+      },
+      {
+        "id": "baemin-live-2026-12",
+        "kind": "product-surface",
+        "url": "https://www.baemin.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "baemin-owners-live",
+        "kind": "product-surface",
+        "url": "https://ceo.baemin.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "sandoll-work-page",
+        "kind": "official-doc",
+        "url": "https://www.sandoll.co.kr/WORKLOVEPLAY",
+        "captured": "2026-12-29"
       }
     ],
     "claims": {
@@ -172,12 +208,6 @@
         "source_id": "woowa-live",
         "method": "computed-style",
         "captured": "2026-07-11"
-      },
-      "fonts.roles.ui": {
-        "surface_id": "baemin-app-rebrand",
-        "source_id": "baemin-rebrand-official",
-        "method": "official-doc",
-        "captured": "2026-07-12"
       },
       "typography.baemin-hero.fontSize": {
         "surface_id": "baemin-home",
@@ -1222,6 +1252,342 @@
         "method": "live-state-probe",
         "selector": "a.btn.btn-fill.pc \"글꼴 패키지 다운로드\" (156 x 52) via probe-component-states.mjs --match #232324 matched on radius, padding, font-size, height, fg; locale ko-KR: focus no visible change (measured 2026-10-16) on :focus-visible",
         "captured": "2026-10-16"
+      },
+      "fonts.roles.ui": {
+        "surface_id": "baemin-app-rebrand",
+        "source_id": "baemin-rebrand-official",
+        "method": "official-doc",
+        "captured": "2026-07-12"
+      },
+      "fonts.roles.web": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.owners": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-display.fontSize": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-display.fontWeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-display.lineHeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-display.letterSpacing": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-display.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-display.use": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-title.fontSize": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-title.fontWeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-title.lineHeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-title.letterSpacing": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-title.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.work-title.use": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-body.fontSize": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-body.fontWeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-body.lineHeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-body.letterSpacing": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-body.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-body.use": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-link.fontSize": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-link.fontWeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-link.lineHeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-link.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-link.use": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-small.fontSize": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-small.fontWeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-small.lineHeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-small.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-small.use": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-title.fontSize": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-title.fontWeight": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-title.lineHeight": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-title.letterSpacing": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-title.fontFamily": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-title.use": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-body.fontSize": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-body.fontWeight": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-body.lineHeight": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-body.letterSpacing": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-body.fontFamily": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-body.use": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-label.fontSize": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-label.fontWeight": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-label.lineHeight": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-label.letterSpacing": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-label.fontFamily": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.owners-label.use": {
+        "surface_id": "baemin-owners",
+        "source_id": "baemin-owners-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-hero.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-button.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.fontFamily": {
+        "surface_id": "woowa-home",
+        "source_id": "woowa-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
+      },
+      "typography.corporate-card-title.fontFamily": {
+        "surface_id": "woowa-home",
+        "source_id": "woowa-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
+      },
+      "typography.corporate-body.fontFamily": {
+        "surface_id": "woowa-home",
+        "source_id": "woowa-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
+      },
+      "typography.corporate-label.fontFamily": {
+        "surface_id": "woowa-home",
+        "source_id": "woowa-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
+      },
+      "typography.catalog-title.fontFamily": {
+        "surface_id": "font-catalog",
+        "source_id": "font-catalog-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
       }
     },
     "conflicts": []
@@ -1230,15 +1596,64 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 68,
+      "warnings": 76,
       "infos": 2
     },
     "byRule": {
+      "unknown-typography-property": 8,
       "extension-component-property": 55,
       "contrast-ratio": 3,
       "orphaned-tokens": 10
     },
     "findings": [
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.work-display.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.work-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.baemin-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.baemin-link.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.baemin-small.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.owners-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.owners-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.owners-label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
       {
         "severity": "warning",
         "rule": "broken-ref",
@@ -1648,6 +2063,176 @@
         "message": "'on-dark' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "BAEMINWORK": {
+        "latin": {
+          "family": "Rubik",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Rubik",
+          "metrics": {
+            "xHeightRatio": 0.7429,
+            "avgAdvance": 0.5335,
+            "weightRange": "300–900, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": 0.01,
+              "avgAdvance": -0.05,
+              "score": 0.0482,
+              "texture": 0.0272,
+              "inkDensity": 0.3868,
+              "brandInkDensity": 0.3976,
+              "brandXHeightRatio": 0.7329,
+              "brandAvgAdvance": 0.5835,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400",
+              "drawnAt": "900",
+              "sizePx": 40,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.baemin.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/baemin.work.json"
+            }
+          },
+          "reason": {
+            "ko": "가장 굵은 굵기로 쓰면 높이와 진하기가 비슷합니다. 모서리가 둥글고 글자가 더 좁습니다.",
+            "en": "At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower."
+          }
+        },
+        "hangul": {
+          "family": "Gothic A1",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Gothic+A1:wght@100;200;300;400;500;600;700;800;900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Gothic+A1",
+          "metrics": {
+            "xHeightRatio": 0.9419,
+            "avgAdvance": 0.8534,
+            "weightRange": "100, 200, 300, 400, 500, 600, 700, 800, 900 (static)",
+            "classification": "humanist",
+            "delta": {
+              "xHeightRatio": 0.0136,
+              "avgAdvance": 0.0184,
+              "score": 0.0167,
+              "texture": 0.121,
+              "inkDensity": 0.4126,
+              "brandInkDensity": 0.5254,
+              "brandXHeightRatio": 0.9283,
+              "brandAvgAdvance": 0.835,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400",
+              "drawnAt": "900",
+              "sizePx": 40,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.baemin.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/baemin.work.json"
+            }
+          },
+          "reason": {
+            "ko": "가장 굵은 굵기로 쓰면 네모를 꽉 채우는 느낌이 같습니다. 더 옅고, 블록처럼 잘라 낸 획은 사라집니다.",
+            "en": "At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost."
+          }
+        }
+      },
+      "Apple SD Gothic Neo": {
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8459,
+            "avgAdvance": 0.7328,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0056,
+              "avgAdvance": -0.0032,
+              "score": 0.006,
+              "texture": 0.0167,
+              "inkDensity": 0.2298,
+              "brandInkDensity": 0.2306,
+              "brandXHeightRatio": 0.8515,
+              "brandAvgAdvance": 0.736,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 15,
+              "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.naver.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+            }
+          },
+          "reason": {
+            "ko": "제목이 아니라 본문에 씁니다. 애플 기기에서 보는 배민 사이트의 본문과 거의 같습니다.",
+            "en": "For text, not titles. It is almost the same as the text of the Baemin site on an Apple device."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "BAEMINWORK": {
+        "hangul": [
+          {
+            "family": "NanumSquareNeo",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css",
+            "licence": "OFL-1.1",
+            "source": "https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko",
+            "metrics": {
+              "xHeightRatio": 0.9313,
+              "avgAdvance": 0.7984,
+              "weightRange": "300, 400, 700, 800, 900 (static)",
+              "classification": "not stated by a first-party source",
+              "delta": {
+                "xHeightRatio": 0.003,
+                "avgAdvance": -0.0366,
+                "score": 0.0232,
+                "texture": 0.1075,
+                "inkDensity": 0.4331,
+                "brandInkDensity": 0.5254,
+                "brandXHeightRatio": 0.9283,
+                "brandAvgAdvance": 0.835,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400",
+                "drawnAt": "900",
+                "sizePx": 40,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.baemin.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/baemin.work.json"
+              }
+            },
+            "reason": {
+              "ko": "가장 굵은 굵기로 쓰면 높이가 같고 글자가 네모반듯합니다. 조금 좁습니다.",
+              "en": "At its heaviest weight it is just as tall and nearly as square. It is a little narrower."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

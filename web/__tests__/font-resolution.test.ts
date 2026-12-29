@@ -63,7 +63,8 @@ describe("font resolution — no silent Inter fallback", () => {
       referenceAst: projection.contract,
     });
     const canon = tokens.typography.fonts.map((f) => canonicalFontName(f.raw));
-    expect(canon).toEqual(["BAEMINWORK"]);
+    // WORK for titles, the device's face on baemin.com, Spoqa Han Sans Neo on the owners' site (type read 2026-12-29).
+    expect([...canon].sort()).toEqual(["Apple SD Gothic Neo", "BAEMINWORK", "Spoqa Han Sans Neo"]);
     expect(tokens.typography.hierarchy).toHaveLength(8);
   });
 

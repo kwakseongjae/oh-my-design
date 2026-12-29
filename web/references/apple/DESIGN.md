@@ -18,30 +18,203 @@ typography:
     fontWeight: 600
     lineHeight: 60px
     letterSpacing: '-0.28px'
+    fontFamily: SF Pro Display, DM Sans, sans-serif
   section:
     fontSize: 40px
     fontWeight: 600
     lineHeight: 44px
+    fontFamily: SF Pro Display, DM Sans, sans-serif
   tile-heading:
     fontSize: 28px
     fontWeight: 400
     lineHeight: 32px
     letterSpacing: 0.196px
+    fontFamily: SF Pro Display, DM Sans, sans-serif
   body:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 25px
     letterSpacing: '-0.374px'
+    fontFamily: SF Pro Text, Inter, sans-serif
+    use: developer.apple.com body text
   body-small:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 18.0008px
     letterSpacing: '-0.224px'
+    fontFamily: SF Pro Text, Inter, sans-serif
   caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16.0005px
     letterSpacing: '-0.12px'
+    fontFamily: SF Pro Text, Inter, sans-serif
+  ios-large-title:
+    fontSize: 34px
+    fontWeight: 400
+    lineHeight: 41px
+    letterSpacing: 0.4px
+    fontFamily: SF Pro, sans-serif
+  ios-title-1:
+    fontSize: 28px
+    fontWeight: 400
+    lineHeight: 34px
+    letterSpacing: 0.38px
+    fontFamily: SF Pro, sans-serif
+  ios-title-2:
+    fontSize: 22px
+    fontWeight: 400
+    lineHeight: 28px
+    letterSpacing: '-0.26px'
+    fontFamily: SF Pro, sans-serif
+  ios-title-3:
+    fontSize: 20px
+    fontWeight: 400
+    lineHeight: 25px
+    letterSpacing: '-0.45px'
+    fontFamily: SF Pro, sans-serif
+  ios-headline:
+    fontSize: 17px
+    fontWeight: 600
+    lineHeight: 22px
+    letterSpacing: '-0.43px'
+    fontFamily: SF Pro, sans-serif
+  ios-body:
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 22px
+    letterSpacing: '-0.43px'
+    fontFamily: SF Pro, sans-serif
+  ios-callout:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 21px
+    letterSpacing: '-0.31px'
+    fontFamily: SF Pro, sans-serif
+  ios-subhead:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: '-0.23px'
+    fontFamily: SF Pro, sans-serif
+  ios-footnote:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 18px
+    letterSpacing: '-0.08px'
+    fontFamily: SF Pro, sans-serif
+  ios-caption-1:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+    letterSpacing: 0px
+    fontFamily: SF Pro, sans-serif
+  ios-caption-2:
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 13px
+    letterSpacing: 0.06px
+    fontFamily: SF Pro, sans-serif
+  mac-large-title:
+    fontSize: 26px
+    fontWeight: 400
+    lineHeight: 32px
+    fontFamily: SF Pro, sans-serif
+  mac-title-1:
+    fontSize: 22px
+    fontWeight: 400
+    lineHeight: 26px
+    fontFamily: SF Pro, sans-serif
+  mac-title-2:
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 22px
+    fontFamily: SF Pro, sans-serif
+  mac-title-3:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: SF Pro, sans-serif
+  mac-headline:
+    fontSize: 13px
+    fontWeight: 700
+    lineHeight: 16px
+    fontFamily: SF Pro, sans-serif
+  mac-body:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 16px
+    fontFamily: SF Pro, sans-serif
+  mac-callout:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 15px
+    fontFamily: SF Pro, sans-serif
+  mac-subheadline:
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 14px
+    fontFamily: SF Pro, sans-serif
+  mac-footnote:
+    fontSize: 10px
+    fontWeight: 400
+    lineHeight: 13px
+    fontFamily: SF Pro, sans-serif
+  mac-caption-1:
+    fontSize: 10px
+    fontWeight: 400
+    lineHeight: 13px
+    fontFamily: SF Pro, sans-serif
+  mac-caption-2:
+    fontSize: 10px
+    fontWeight: 500
+    lineHeight: 13px
+    fontFamily: SF Pro, sans-serif
+  tile-copy:
+    fontSize: 21px
+    fontWeight: 400
+    lineHeight: 25px
+    letterSpacing: 0.23px
+    fontFamily: SF Pro Display, DM Sans, sans-serif
+  link:
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: '-0.37px'
+    fontFamily: SF Pro Text, Inter, sans-serif
+  korean-tile-heading:
+    fontSize: 28px
+    fontWeight: 400
+    lineHeight: 35px
+    letterSpacing: 0.2px
+    fontFamily: SF Pro KR, Asta Sans, sans-serif
+  korean-tile-copy:
+    fontSize: 21px
+    fontWeight: 400
+    lineHeight: 27px
+    letterSpacing: 0.23px
+    fontFamily: SF Pro KR, Asta Sans, sans-serif
+  korean-link:
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: SF Pro KR, Asta Sans, sans-serif
+  korean-caption:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+    fontFamily: SF Pro KR, Asta Sans, sans-serif
+  japanese-tile-copy:
+    fontSize: 21px
+    fontWeight: 400
+    lineHeight: 26px
+    letterSpacing: 0.23px
+    fontFamily: SF Pro JP, sans-serif
+  japanese-caption:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 17px
+    fontFamily: SF Pro JP, sans-serif
 rounded:
   control: 8px
   docs-card: 18px
@@ -104,6 +277,145 @@ fonts:
   roles:
     display: SF Pro Display
     text: SF Pro Text
+    ios: SF Pro
+    macos: SF Pro
+    korean: SF Pro KR
+    japanese: SF Pro JP
+    traditional-chinese: SF Pro TC
+    simplified-chinese: SF Pro SC
+    mono: SF Mono
+  faces:
+    SF Pro Display:
+      scripts:
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+        - official-distributed-asset
+      surface: apple.com, large sizes; the display cut of SF Pro
+      platforms:
+        - web
+      source: https://developer.apple.com/fonts/
+      licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
+      distribution: none-asserted
+      note: Apple offers the download for interface mock-ups only; it is not a face to install in a product.
+      substitutes:
+        latin:
+          family: DM Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At large sizes the width and height are almost the same. Its round letters are closer to a true circle, so it feels a little lighter.
+    SF Pro Text:
+      scripts:
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+        - official-distributed-asset
+      surface: apple.com and developer.apple.com, body and controls; the text cut of SF Pro
+      platforms:
+        - web
+      source: https://developer.apple.com/fonts/
+      licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
+      distribution: none-asserted
+      note: Apple offers the download for interface mock-ups only; it is not a face to install in a product.
+      substitutes:
+        latin:
+          family: Inter
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The same upright build and flat stroke ends, with almost the same width and height. It looks a little darker on screen.
+    SF Pro KR:
+      scripts:
+        - hangul
+      evidence:
+        - live-surface-use
+      surface: apple.com/kr
+      platforms:
+        - web
+      source: https://www.apple.com/kr/
+      distribution: none-asserted
+      note: Not among the downloads at developer.apple.com/fonts.
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The nearest Hangul at the same size. Apple draws its own small, so this looks clearly wider and lighter.
+      alternatives:
+        hangul:
+          - family: Pretendard Variable
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Its Latin is based on Inter, so the pair feels close to Apple's Latin beside its Hangul. The letters are wider.
+    SF Pro JP:
+      scripts:
+        - kana
+      evidence:
+        - live-surface-use
+      surface: apple.com/jp
+      platforms:
+        - web
+      source: https://www.apple.com/jp/
+      distribution: none-asserted
+      note: Not among the downloads at developer.apple.com/fonts.
+    SF Pro TC:
+      scripts:
+        - han-hant
+      evidence:
+        - live-surface-use
+      surface: apple.com/tw
+      platforms:
+        - web
+      source: https://www.apple.com/tw/
+      distribution: none-asserted
+      note: Not among the downloads at developer.apple.com/fonts.
+    SF Pro SC:
+      scripts:
+        - han-hans
+      evidence:
+        - live-surface-use
+      surface: apple.com.cn
+      platforms:
+        - web
+      source: https://www.apple.com.cn/
+      distribution: none-asserted
+      note: Not among the downloads at developer.apple.com/fonts.
+    SF Mono:
+      scripts:
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+        - official-distributed-asset
+      surface: code on developer.apple.com, and Xcode
+      platforms:
+        - macos
+        - web
+      source: https://developer.apple.com/fonts/
+      licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
+      distribution: none-asserted
+      note: Apple offers the download for interface mock-ups only; it is not a face to install in a product.
+    SF Pro:
+      scripts:
+        - latin
+      evidence:
+        - official-product-use
+        - official-distributed-asset
+      surface: the system font of iOS, iPadOS, macOS, tvOS and visionOS
+      platforms:
+        - ios
+        - macos
+        - tvos
+        - visionos
+      source: https://developer.apple.com/fonts/
+      licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
+      distribution: none-asserted
+      note: One family with nine weights and optical sizes; the system picks the size cut by itself. Apple offers the download for interface mock-ups only.
 ---
 
 # Design System Inspiration of Apple
@@ -117,7 +429,8 @@ Apple’s current design language makes hardware, software, content, and control
 This reference distinguishes three evidence domains: `apple.com` marketing, Apple Store commerce/product UI, and the Human Interface Guidelines documentation website. HIG guidance may describe native-platform components, but the computed style of the HIG website is only evidence for its documentation chrome.
 
 **Key Characteristics:**
-- SF Pro Text: 600 visible uses on current Apple public pages; SF Pro Display: 31
+- SF Pro Text for body and controls, SF Pro Display for large type; SF Pro KR, JP, TC and SC on the country sites
+- A published type scale for every platform: eleven styles on iOS, from Large Title 34 / 41 to Caption 2 11 / 13
 - Primary filled action `#0071e3`; text link `#0066cc`; dark-surface link `#2997ff`
 - 44px large pill and 36px compact pill coexist on the current homepage
 - HIG documentation cards use an 18px radius but are not native-platform component tokens
@@ -174,27 +487,94 @@ Do not infer a universal native-platform semantic palette from these web values.
 
 ## Typography
 
-### Font Family
-- **Display**: `SF Pro Display`, loaded/high confidence, 31 visible uses across current Apple public pages.
-- **Text**: `SF Pro Text`, loaded/high confidence, 600 visible uses across marketing and store surfaces; another 734 on HIG documentation surfaces.
-- **SF Mono**: declared on the HIG site but not visibly used in this capture, so it is not promoted.
+### Faces by surface and script
 
-| Role | Family | Size | Weight | Line Height | Tracking |
+| Surface | Latin | Hangul | Kana and kanji | Traditional Han | Simplified Han |
+|---|---|---|---|---|---|
+| apple.com and its country sites | SF Pro Display, SF Pro Text | SF Pro KR | SF Pro JP | SF Pro TC | SF Pro SC |
+| iOS, iPadOS, macOS, tvOS, visionOS | SF Pro | the system's own | the system's own | the system's own | the system's own |
+| watchOS | SF Compact | the system's own | the system's own | the system's own | the system's own |
+| Code, developer.apple.com and Xcode | SF Mono | | | | |
+
+Apple serves the country faces from its own sites and does not offer them among its downloads. The Human Interface Guidelines name SF for all platforms and New York as the serif that goes with it.
+
+### Scale: iOS and iPadOS
+
+Published in the Human Interface Guidelines, at the default text size (Large). Points; tracking is SF Pro's own value for that size. The system applies it by itself: set it only in mock-ups and on the web.
+
+| Style | Size | Weight | Leading | Emphasized | Tracking |
+|---|---:|---:|---:|---|---:|
+| Large Title | 34 | Regular | 41 | Bold | +0.40 |
+| Title 1 | 28 | Regular | 34 | Bold | +0.38 |
+| Title 2 | 22 | Regular | 28 | Bold | -0.26 |
+| Title 3 | 20 | Regular | 25 | Semibold | -0.45 |
+| Headline | 17 | Semibold | 22 | Semibold | -0.43 |
+| Body | 17 | Regular | 22 | Semibold | -0.43 |
+| Callout | 16 | Regular | 21 | Semibold | -0.31 |
+| Subhead | 15 | Regular | 20 | Semibold | -0.23 |
+| Footnote | 13 | Regular | 18 | Semibold | -0.08 |
+| Caption 1 | 12 | Regular | 16 | Semibold | 0 |
+| Caption 2 | 11 | Regular | 13 | Semibold | +0.06 |
+
+Every style grows and shrinks with the reader's setting: Body runs from 14 / 19 at xSmall to 23 / 29 at xxxLarge and 53 / 62 at the largest accessibility size.
+
+### Scale: the other platforms
+
+| Style | macOS | tvOS | watchOS, 40 to 42mm |
+|---|---|---|---|
+| Large Title | 26 / 32 Regular | | 36 / 38.5 Regular |
+| Title 1 | 22 / 26 Regular | 76 / 96 Medium | 34 / 36.5 Regular |
+| Title 2 | 17 / 22 Regular | 57 / 66 Medium | 28 / 30.5 Regular |
+| Title 3 | 15 / 20 Regular | 48 / 56 Medium | 19 / 21.5 Regular |
+| Headline | 13 / 16 Bold | 38 / 46 Medium | 16 / 18.5 Semibold |
+| Subtitle 1 | | 38 / 46 Regular | |
+| Body | 13 / 16 Regular | 29 / 36 Medium | 16 / 18.5 Regular |
+| Callout | 12 / 15 Regular | 31 / 38 Medium | |
+| Subheadline | 11 / 14 Regular | | |
+| Caption 1 | 10 / 13 Regular | 25 / 32 Medium | 15 / 17.5 Regular |
+| Caption 2 | 10 / 13 Medium | 23 / 30 Medium | 14 / 16.5 Regular |
+| Footnote | 10 / 13 Regular | | 13 / 15.5 and 12 / 14.5 Regular |
+
+Smallest sizes Apple recommends: 11 on iOS, 10 on macOS, 12 on watchOS and visionOS, 23 on tvOS. It advises against Ultralight, Thin and Light.
+
+### Measured on apple.com
+
+Read again on 2026-12-29 at 1440px. The web has its own scale and does not repeat the iOS one.
+
+| Role | Face | Size | Weight | Line height | Tracking |
 |---|---|---:|---:|---:|---:|
-| Display Hero | SF Pro Display | 56px | 600 | 60px | -0.28px |
+| Display hero | SF Pro Display | 56px | 600 | 60px | -0.28px |
 | Section | SF Pro Display | 40px | 600 | 44px | normal |
-| Tile Heading | SF Pro Display | 28px | 400 | 32px | 0.196px |
-| Body | SF Pro Text | 17px | 400 | 25px | -0.374px |
-| Body Small | SF Pro Text | 14px | 400 | 18.0008px | -0.224px |
-| Caption | SF Pro Text | 12px | 400 | 16.0005px | -0.12px |
+| Tile heading | SF Pro Display | 28px | 400 | 32px | 0.196px |
+| Tile copy | SF Pro Display | 21px | 400 | 25px | 0.231px |
+| Link | SF Pro Text | 17px | 400 | 20px | -0.374px |
+| Body (developer.apple.com) | SF Pro Text | 17px | 400 | 25px | -0.374px |
+| Body small | SF Pro Text | 14px | 400 | 18px | -0.224px |
+| Caption | SF Pro Text | 12px | 400 | 16px | -0.12px |
+| Tile heading, Korean | SF Pro KR | 28px | 400 | 35px | 0.196px |
+| Tile copy, Korean | SF Pro KR | 21px | 400 | 27px | 0.231px |
+| Link, Korean | SF Pro KR | 17px | 400 | 20px | normal |
+| Caption, Korean | SF Pro KR | 12px | 400 | 16px | normal |
+| Tile copy, Japanese | SF Pro JP | 21px | 400 | 26px | 0.231px |
+| Caption, Japanese | SF Pro JP | 12px | 400 | 17px | normal |
+
+What changes with the script: Korean and Japanese get more line height at the same size (27px and 26px against 25px at 21px), and small Korean and Japanese text loses the negative tracking that Latin has.
 
 | Evidence class | Apple status |
 |---|---|
 | **Official product-use** | SF Pro is the system family for Apple platforms; SF Compact serves watchOS; SF Mono serves coding environments such as Xcode |
-| **Live surface-use** | SF Pro Text and SF Pro Display are loaded and visibly used across inspected Apple marketing, Store, and HIG web surfaces |
-| **Official distributed asset** | Apple provides SF Pro, SF Compact, SF Mono, New York, script extensions, and design resources under Apple-specific licenses |
-| **Declared-only** | SF Mono was declared on the inspected HIG website but not observed as visible page chrome |
-| **Unresolved** | A universal mapping from Apple web roles to every native platform context; platform APIs remain the authority |
+| **Live surface-use** | SF Pro Text and Display on apple.com, SF Pro KR, JP, TC and SC on the country sites, SF Mono on developer.apple.com |
+| **Official distributed asset** | SF Pro, SF Compact, SF Mono, New York, and SF Arabic, Armenian, Georgian and Hebrew, under Apple's own licence |
+| **Declared-only** | Myriad Set Pro and older local faces in the country stacks |
+| **Unresolved** | The names of the Hangul, kana and Han faces iOS and macOS use beside SF: the guidelines read here do not give them |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** SF Pro. Apple lets you download it only to make mock-ups of interfaces for software on Apple's systems. Apps on those systems get it from the system and should not embed it; a website or another brand may not use it.
+- **Substitute for Latin text, not the brand face:** Inter. The same upright skeleton with flat stroke ends, width and x-height within 1%, 6% darker; it has an optical-size axis as SF does. For large sizes DM Sans is nearer in width at 40px, and more geometric. Inter runs 5.5% wider there: -0.024em tracking brings it back.
+- **Substitute for Hangul, not the brand face:** Asta Sans is the nearest at the same size, though SF Pro KR is small in its square: Asta Sans sets 9% wider and 4% taller. Pretendard Variable (10% wider) brings an Inter-like Latin with it.
+- **Japanese and Chinese:** no free face fits at the same font size, so none is chosen. Apple draws SF Pro JP, TC and SC smaller in the square. Reduced, they agree: Noto Sans TC at 88.5% and Noto Sans SC at 88.8% match width and height; M PLUS 2 or Noto Sans JP at 88% match the height and need -0.07em tracking, because Apple sets kana proportionally.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
@@ -311,7 +691,8 @@ to every platform.
 
 ### Don't
 - Don't call the HIG website's 18px card a universal Apple platform card.
-- Don't promote declared-only SF Mono or icon fonts as visible UI families.
+- Don't use SF Mono outside code, or an icon font as a text family.
+- Don't ship SF Pro on a website or in another brand's product: its licence covers mock-ups for Apple's systems only.
 - Don't treat `#0066cc` as a filled-button background.
 - Don't collapse 36px and 44px marketing controls into one invented default.
 - Don't infer hover, disabled, or focus visuals that were not retained by the capture.
