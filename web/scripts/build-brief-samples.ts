@@ -26,7 +26,7 @@ function sourceOf(entry: (typeof REGISTRY)[number]): BriefSource {
   const quality = REFERENCE_QUALITY_BY_ID[entry.id];
   const page = `${SITE}/design-systems/${entry.id}`;
   return {
-    id: entry.id, name: entry.name, ...(/\p{Script=Hangul}/u.test(entry.displayName) ? { nameKo: entry.displayName } : {}),
+    id: entry.id, country: entry.country, name: entry.name, ...(/\p{Script=Hangul}/u.test(entry.displayName) ? { nameKo: entry.displayName } : {}),
     status: quality.status === "legacy_snapshot" ? "legacy" : quality.status, ...(quality.verifiedAt ? { verifiedAt: quality.verifiedAt } : {}),
     urls: { page, raw: `${SITE}/${entry.id}/design.md`, ...(hasKoDetail(entry.country, quality.status) ? { page_ko: `${SITE}/ko/design-systems/${entry.id}` } : {}) },
     frontmatter: (parseV3(markdown) as { frontmatter: Record<string, unknown> }).frontmatter, sections: sectionsOf(markdown),

@@ -40,6 +40,8 @@ describe("tools/list", () => {
       expect(outputs[name as ToolName]).toBeDefined();
       expect(description!.length).toBeGreaterThan(40);
       expect(annotations!.title).toBeTruthy();
+      if (name === "get_logo") expect(description).toMatch(/Not a licence.*may be empty/);
+      if (name === "get_screen_context") expect(description).toContain("a smaller limit");
       if (/screen/.test(name)) expect(description).toContain(SCREEN_USE);
     }
   });

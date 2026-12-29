@@ -46,11 +46,11 @@ export const descriptions = {
   get_component_states: "Components at rest and their measured hover, pressed and focus values.",
   compare_references: "The same values of 2 to 4 references side by side.",
   search_logos: "Several companies' logos and icons in one call, by name or by country and category.",
-  get_logo: "One company's logo files by id, with their terms and removal form.",
+  get_logo: "One company's logo files by id, with their terms. Not a licence, and the list may be empty.",
   list_screen_types: `Types of real product screens, with counts. ${SCREEN_USE}`,
   search_screens: `Find real product screens by type, service or words. ${SCREEN_USE}`,
   get_service_screens: `One service's screens by type. ${SCREEN_USE}`,
-  get_screen_context: `One screen with the design values to build something like it. ${SCREEN_USE}`,
+  get_screen_context: `One screen with its design values. image adds the picture, under a smaller limit. ${SCREEN_USE}`,
 } as const satisfies Record<keyof typeof titles, string>;
 const id = z.string().min(1).max(80);
 /**
@@ -99,7 +99,7 @@ export const inputs = {
     id,
     key: z.string().min(1).max(64).describe("From search_screens."),
     include: z.array(z.enum(CONTEXT_GROUPS)).min(1).max(CONTEXT_GROUPS.length).optional(),
-    image: z.enum(DEVICES).optional().describe("Also return the picture."),
+    image: z.enum(DEVICES).optional(),
     evidence: z.boolean().optional().describe("Add each value's source, method and date."),
   }).strict(),
 };

@@ -22,7 +22,7 @@ function at(data: unknown, path: string): unknown {
 const value = (id: string, role: string) => briefOf(id).values.find((v) => v.role === role)?.value;
 
 const source = (frontmatter: Record<string, unknown>, extra: Partial<BriefSource> = {}): BriefSource => ({
-  id: "example", name: "Example", status: "verified_v2", urls: { page: "https://oh-my-design.kr/design-systems/example", raw: "https://oh-my-design.kr/example/design.md" },
+  id: "example", country: "US", name: "Example", status: "verified_v2", urls: { page: "https://oh-my-design.kr/design-systems/example", raw: "https://oh-my-design.kr/example/design.md" },
   frontmatter, sections: [], ...extra,
 });
 const button = (over: Record<string, unknown> = {}) => ({ type: "button", backgroundColor: "#112233", textColor: "#ffffff", height: "40px", rounded: "8px", typography: "16px / 600", ...over });
@@ -35,6 +35,15 @@ describe("over the whole catalogue", () => {
       expect(text).toContain(`https://oh-my-design.kr/${id}/design.md`);
       expect(text).toContain(`/design-systems/${id}\n`);
       expect(text.trimEnd().endsWith(DO_NOT_INVENT[lang])).toBe(true);
+    }
+  });
+
+  it("gives Korean word wrapping advice only for Korean references, in either brief language", () => {
+    const css = "(word-break: keep-all; overflow-wrap: break-word).";
+    expect(briefOf("toss").text).toContain(`break Korean lines only between words ${css}`);
+    expect(briefOf("toss", { lang: "ko" }).text).toContain(`한글은 띄어쓰기에서만 줄을 바꾸세요 ${css}`);
+    for (const id of ["abema", "airbnb"]) for (const lang of ["en", "ko"] as const) {
+      expect(briefOf(id, { lang }).text).not.toContain("word-break: keep-all");
     }
   });
 
