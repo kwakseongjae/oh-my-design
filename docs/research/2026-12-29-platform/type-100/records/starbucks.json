@@ -1,0 +1,484 @@
+{
+ "surfaces": [
+  {
+   "id": "home",
+   "kind": "marketing",
+   "url": "https://www.starbucks.com/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "menu",
+   "kind": "product",
+   "url": "https://www.starbucks.com/menu",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "rewards",
+   "kind": "marketing",
+   "url": "https://www.starbucks.com/rewards",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "home-live",
+   "kind": "product-surface",
+   "url": "https://www.starbucks.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "home-controls",
+   "kind": "product-surface",
+   "url": "https://www.starbucks.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "menu-live",
+   "kind": "product-surface",
+   "url": "https://www.starbucks.com/menu",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "rewards-live",
+   "kind": "product-surface",
+   "url": "https://www.starbucks.com/rewards",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "SoDoSans",
+   "home",
+   "home-live",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "SoDoSans": {
+   "name": "SoDo Sans",
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "all text read on starbucks.com",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.starbucks.com/",
+   "distribution": "none-asserted",
+   "note": "The name is the one in the style sheet of the site, which serves it in 400, 600 and 700. Who drew it was not established."
+  }
+ },
+ "substitutes": {
+  "SoDoSans": "starbucks.sodo"
+ },
+ "alternatives": [
+  {
+   "for": "SoDoSans",
+   "script": "latin",
+   "family": "Plus Jakarta Sans",
+   "target": "starbucks.sodo",
+   "reason": {
+    "ko": "두 층짜리 a와 둥근 속공간이 닮아 부드러운 인상이 남습니다. 너비가 3% 좁고 조금 옅습니다.",
+    "en": "The same two-storey a and round bowls keep the friendly look. It is 3% narrower and a little lighter."
+   }
+  },
+  {
+   "for": "SoDoSans",
+   "script": "latin",
+   "family": "Be Vietnam Pro",
+   "target": "starbucks.sodo",
+   "reason": {
+    "ko": "진하기가 같아 본문 색이 그대로입니다. 소문자 a가 한 층짜리이고 너비가 2% 넓습니다.",
+    "en": "As dark, so text keeps its colour. Its a has a single storey and it sets 2% wider."
+   }
+  }
+ ],
+ "values": [
+  {
+   "group": "colors",
+   "surface": "home",
+   "source": "home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "primary": "#00754a",
+    "band-hover": "#00422c"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "values": {
+    "on-primary": "#ffffff",
+    "canvas": "#ffffff",
+    "band": "#006242",
+    "surface": "#f5f1eb",
+    "ink": "#000000"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "menu",
+   "source": "menu-live",
+   "method": "computed-style",
+   "values": {
+    "bar": "#f9f9f9",
+    "bar-edge": "#edebe9"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "rewards",
+   "source": "rewards-live",
+   "method": "computed-style",
+   "values": {
+    "link": "#006241",
+    "rewards-canvas": "#fffcf7",
+    "rewards-surface": "#f3e9d9",
+    "rewards-card": "#f1ece4",
+    "rewards-ink": "#2c3d28",
+    "rewards-text": "#474542",
+    "gold": "#cba258",
+    "reserve": "#171717",
+    "on-reserve": "#f7f0e4"
+   }
+  },
+  {
+   "group": "rounded",
+   "surface": "home",
+   "source": "home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "pill": "50px"
+   }
+  },
+  {
+   "group": "rounded",
+   "surface": "rewards",
+   "source": "rewards-live",
+   "method": "computed-style",
+   "values": {
+    "group": "24px",
+    "card": "32px",
+    "panel": "40px"
+   }
+  },
+  {
+   "group": "spacing",
+   "surface": "home",
+   "source": "home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "button-y": 7,
+    "button-x": 16
+   }
+  },
+  {
+   "group": "spacing",
+   "surface": "rewards",
+   "source": "rewards-live",
+   "method": "computed-style",
+   "values": {
+    "lg": 24,
+    "xl": 40
+   }
+  },
+  {
+   "group": "components",
+   "surface": "rewards",
+   "source": "rewards-live",
+   "method": "live-state-probe",
+   "values": {
+    "rewards-primary-action": {
+     "type": "button",
+     "rounded": "50px",
+     "padding": "7px 16px",
+     "backgroundColor": "#00754a",
+     "textColor": "#ffffff",
+     "border": "1px solid #00754a",
+     "height": "35.2px",
+     "typography": "16px / 600",
+     "hover": "no change seen",
+     "pressed": "no change seen",
+     "focus": "outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it",
+     "use": "Join now on the Rewards page, the filled button in the green of the brand, 101.9px wide."
+    },
+    "text-link": {
+     "type": "button",
+     "textColor": "#006241",
+     "padding": "0px",
+     "height": "18px",
+     "typography": "14px / 400",
+     "hover": "the underline goes",
+     "pressed": "the underline goes",
+     "focus": "outline 2px solid #00754a; outline-offset 1px",
+     "use": "A link in running text, underlined at rest."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "home",
+   "source": "home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "outline-action": {
+     "type": "button",
+     "rounded": "50px",
+     "padding": "7px 16px",
+     "textColor": "#00754a",
+     "border": "1px solid #00754a",
+     "height": "35.2px",
+     "typography": "16px / 600",
+     "hover": "rgba(0, 117, 74, 0.1)",
+     "pressed": "rgba(0, 117, 74, 0.1); 5% smaller",
+     "focus": "outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it",
+     "use": "Order now on the cream parts of the home page, 115.5px wide. On the green parts the same shape is white."
+    },
+    "band-action": {
+     "type": "button",
+     "backgroundColor": "#006242",
+     "textColor": "#ffffff",
+     "border": "2px solid #ffffff",
+     "rounded": "50px",
+     "padding": "2px 12px",
+     "height": "41.3px",
+     "typography": "19px / 300",
+     "hover": "#00422c",
+     "pressed": "#00422c; rings of white, #00754a and white, 4px in all",
+     "focus": "rings of white, #00754a and white, 4px in all",
+     "use": "Start an order in the green band under the header, 150.4px wide."
+    },
+    "header-join": {
+     "type": "button",
+     "rounded": "50px",
+     "padding": "7px 16px",
+     "backgroundColor": "#000000",
+     "textColor": "#ffffff",
+     "border": "1px solid #000000",
+     "height": "32.8px",
+     "typography": "14px / 600",
+     "hover": "rgba(0, 0, 0, 0.7)",
+     "pressed": "rgba(0, 0, 0, 0.7); 5% smaller",
+     "focus": "outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it",
+     "use": "Join now in the header, 93.3px wide."
+    },
+    "header-sign-in": {
+     "type": "button",
+     "rounded": "50px",
+     "padding": "7px 16px",
+     "border": "1px solid rgba(0, 0, 0, 0.87)",
+     "height": "32.8px",
+     "typography": "14px / 600",
+     "hover": "rgba(0, 0, 0, 0.1)",
+     "pressed": "rgba(0, 0, 0, 0.1); 5% smaller",
+     "focus": "outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it",
+     "use": "Sign in in the header, 78.5px wide; label rgba(0, 0, 0, 0.87)."
+    },
+    "header-link": {
+     "type": "button",
+     "padding": "0px",
+     "height": "21px",
+     "typography": "14px / 700",
+     "hover": "fg #00754a",
+     "pressed": "fg #00754a",
+     "focus": "outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it",
+     "use": "MENU, REWARDS and the others in the header: capitals, tracking 1.4px, rgba(0, 0, 0, 0.9)."
+    },
+    "footer-link": {
+     "type": "button",
+     "padding": "8px 0px",
+     "height": "40px",
+     "typography": "16px / 400",
+     "hover": "fg #000000",
+     "pressed": "fg #000000",
+     "focus": "outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it",
+     "use": "Links of the footer, rgba(0, 0, 0, 0.58) at rest."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "menu",
+   "source": "menu-live",
+   "method": "live-state-probe",
+   "values": {
+    "menu-tab": {
+     "type": "button",
+     "padding": "16px 0px",
+     "height": "51.5px",
+     "typography": "13px / 400",
+     "hover": "no change seen",
+     "pressed": "no change seen",
+     "focus": "outline 2px solid #00754a; outline-offset 1px",
+     "use": "Menu, Featured, Previous and Favorites in the bar above the menu, on #f9f9f9."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "rewards",
+   "source": "rewards-live",
+   "method": "computed-style",
+   "values": {
+    "status-card": {
+     "type": "card",
+     "backgroundColor": "#006242",
+     "textColor": "#f7f0e4",
+     "rounded": "32px",
+     "padding": "40px 24px 72px",
+     "use": "Green status, 411 by 654px. Gold status is the same card in #cba258 with #2c3d28 text, Reserve status in #171717 with #f7f0e4."
+    },
+    "partner-card": {
+     "type": "card",
+     "backgroundColor": "#f1ece4",
+     "textColor": "#474542",
+     "rounded": "32px",
+     "padding": "24px",
+     "use": "A partner of Rewards, 411 by 282px."
+    },
+    "join-panel": {
+     "type": "card",
+     "backgroundColor": "#f3e9d9",
+     "textColor": "#2c3d28",
+     "rounded": "40px",
+     "padding": "40px",
+     "use": "Free to join, easy to get started, 1264px wide."
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "family": [
+    "SoDoSans, sans-serif",
+    "home",
+    "home-live",
+    "computed-style"
+   ],
+   "roles": {
+    "title": {
+     "fontSize": "24px",
+     "fontWeight": 600,
+     "lineHeight": "33.6px",
+     "letterSpacing": "-0.24px",
+     "use": "title of a part of the home page"
+    },
+    "lead": {
+     "fontSize": "19px",
+     "fontWeight": 400,
+     "lineHeight": "33.25px",
+     "letterSpacing": "-0.19px",
+     "use": "text under a title"
+    },
+    "body": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "24px",
+     "letterSpacing": "-0.16px",
+     "use": "links of the footer, text"
+    },
+    "action": {
+     "fontSize": "16px",
+     "fontWeight": 600,
+     "lineHeight": "19.2px",
+     "letterSpacing": "-0.16px",
+     "use": "buttons in a part"
+    },
+    "header-action": {
+     "fontSize": "14px",
+     "fontWeight": 600,
+     "lineHeight": "16.8px",
+     "letterSpacing": "-0.16px",
+     "use": "buttons of the header"
+    },
+    "header-menu": {
+     "fontSize": "14px",
+     "fontWeight": 700,
+     "lineHeight": "21px",
+     "letterSpacing": "1.4px",
+     "use": "capitals of the header"
+    },
+    "note": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "21px",
+     "letterSpacing": "-0.16px",
+     "use": "end of the footer; conditions of Rewards"
+    }
+   }
+  },
+  {
+   "surface": "menu",
+   "source": "menu-live",
+   "method": "computed-style",
+   "family": [
+    "SoDoSans, sans-serif",
+    "menu",
+    "menu-live",
+    "computed-style"
+   ],
+   "roles": {
+    "page-title": {
+     "fontSize": "28px",
+     "fontWeight": 700,
+     "lineHeight": "38.78px",
+     "letterSpacing": "-0.16px",
+     "use": "title of the menu; heads of the Rewards page"
+    },
+    "group": {
+     "fontSize": "24px",
+     "fontWeight": 700,
+     "lineHeight": "36px",
+     "letterSpacing": "-0.16px",
+     "use": "head of a group of the menu"
+    },
+    "item": {
+     "fontSize": "19px",
+     "fontWeight": 400,
+     "lineHeight": "28.5px",
+     "letterSpacing": "-0.16px",
+     "use": "name of a kind of drink or food"
+    },
+    "tab": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "lineHeight": "19.5px",
+     "letterSpacing": "-0.16px",
+     "use": "bar above the menu"
+    }
+   }
+  }
+ ],
+ "drop": [],
+ "families": [],
+ "facts": [
+  {
+   "claim": "creative.starbucks.com",
+   "value": "not read: its certificate was refused as invalid",
+   "url": "https://creative.starbucks.com/",
+   "method": "control"
+  },
+  {
+   "claim": "about.starbucks.com",
+   "value": "not used: 403 to a browser that says it is headless",
+   "url": "https://about.starbucks.com/about-us/",
+   "method": "control"
+  },
+  {
+   "claim": "a path that does not exist",
+   "value": "answers 404, so the pages read are real pages",
+   "url": "https://www.starbucks.com/zz-nonsense-path",
+   "method": "control"
+  }
+ ],
+ "id": "starbucks",
+ "read": "2026-12-29"
+}

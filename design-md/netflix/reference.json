@@ -11,45 +11,1154 @@
       "type": "simpleicons",
       "slug": "netflix"
     },
-    "verified": "2026-06-06",
+    "verified": "2026-12-29",
     "added": "2026-06-06"
   },
   "tokens": {
-    "source": "prose-derived",
-    "extracted": "2026-06-09",
+    "source": "live-extract",
+    "extracted": "2026-12-29",
     "components_harvested": true
   },
   "claimPaths": "design-md-v3",
+  "verification_v2": {
+    "schema": 2,
+    "checked": "2026-12-29",
+    "surfaces": [
+      {
+        "id": "home",
+        "kind": "marketing",
+        "url": "https://www.netflix.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "sign-in",
+        "kind": "product-access",
+        "url": "https://www.netflix.com/login",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "help",
+        "kind": "documentation",
+        "url": "https://help.netflix.com/en",
+        "inspected": "2026-12-29"
+      }
+    ],
+    "sources": [
+      {
+        "id": "home-live",
+        "kind": "product-surface",
+        "url": "https://www.netflix.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "home-controls",
+        "kind": "product-surface",
+        "url": "https://www.netflix.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "sign-in-live",
+        "kind": "product-surface",
+        "url": "https://www.netflix.com/login",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "help-live",
+        "kind": "product-surface",
+        "url": "https://help.netflix.com/en",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "help-controls",
+        "kind": "product-surface",
+        "url": "https://help.netflix.com/en",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "about",
+        "kind": "official-doc",
+        "url": "https://about.netflix.com/en",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "culture",
+        "kind": "official-doc",
+        "url": "https://jobs.netflix.com/culture",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "dalton-maag",
+        "kind": "official-doc",
+        "url": "https://www.daltonmaag.com/portfolio/custom-fonts/netflix-sans.html",
+        "captured": "2026-12-29"
+      }
+    ],
+    "conflicts": [],
+    "claims": {
+      "fonts.roles.sans": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.primary": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "colors.primary-hover": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "colors.primary-pressed": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "colors.on-primary": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "colors.row-hover": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "colors.canvas": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.ink": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.surface": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.row": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.footer": {
+        "surface_id": "sign-in",
+        "source_id": "sign-in-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.help-canvas": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.help-ink": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.help-action": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.help-footer": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "rounded.control": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "rounded.card": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "rounded.panel": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "rounded.help-field": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "spacing.xs": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "spacing.sm": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "spacing.md": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "spacing.lg": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "spacing.xl": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.type": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.backgroundColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.textColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.rounded": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.padding": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.height": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.typography": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.hover": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.pressed": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.focus": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.primary-action.use": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.type": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.backgroundColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.textColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.rounded": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.padding": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.height": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.typography": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.hover": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.pressed": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.focus": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.sign-in.use": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.type": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.backgroundColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.textColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.rounded": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.padding": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.height": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.typography": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.hover": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.pressed": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.focus": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.quiet-action.use": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.type": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.backgroundColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.textColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.border": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.rounded": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.padding": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.height": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.typography": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.hover": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.focus": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.email-field.use": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.title-card.type": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.title-card.backgroundColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.title-card.textColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.title-card.rounded": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.title-card.padding": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.title-card.height": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.title-card.hover": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.title-card.pressed": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.title-card.use": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.question-row.type": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.question-row.backgroundColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.question-row.textColor": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.question-row.padding": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.question-row.height": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.question-row.typography": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.question-row.hover": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.question-row.pressed": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.question-row.focus": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.question-row.use": {
+        "surface_id": "home",
+        "source_id": "home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.plan-panel.type": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.plan-panel.textColor": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.plan-panel.rounded": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.plan-panel.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.type": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.backgroundColor": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.textColor": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.rounded": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.padding": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.height": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.typography": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.hover": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.pressed": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.focus": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-action.use": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.type": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.textColor": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.border": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.rounded": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.padding": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.height": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.typography": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.hover": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.pressed": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.focus": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-join.use": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.type": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.backgroundColor": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.textColor": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.rounded": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.padding": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.height": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.typography": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.hover": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.focus": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.use": {
+        "surface_id": "help",
+        "source_id": "help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.type": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.backgroundColor": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.border": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.rounded": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.padding": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.use": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontSize": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontWeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.lineHeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.fontSize": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.fontWeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.question.fontSize": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.question.fontWeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.question.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.question.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontSize": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontWeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontSize": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontWeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.lineHeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footer.fontSize": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footer.fontWeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footer.lineHeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footer.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footer.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.note.fontSize": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.note.fontWeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.note.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.note.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.form-title.fontSize": {
+        "surface_id": "sign-in",
+        "source_id": "sign-in-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.form-title.fontWeight": {
+        "surface_id": "sign-in",
+        "source_id": "sign-in-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.form-title.fontFamily": {
+        "surface_id": "sign-in",
+        "source_id": "sign-in-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.form-title.use": {
+        "surface_id": "sign-in",
+        "source_id": "sign-in-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.fontSize": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.fontWeight": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.lineHeight": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.fontFamily": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.use": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.fontSize": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.fontWeight": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.lineHeight": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.fontFamily": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.use": {
+        "surface_id": "help",
+        "source_id": "help-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      }
+    }
+  },
   "lint": {
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 68,
+      "warnings": 71,
       "infos": 2
     },
     "byRule": {
       "unknown-typography-property": 10,
-      "extension-component-property": 47,
-      "contrast-ratio": 2,
-      "orphaned-tokens": 9
+      "extension-component-property": 49,
+      "contrast-ratio": 1,
+      "orphaned-tokens": 11
     },
     "findings": [
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.billboard-title.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.display.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.heading-lg.use",
+        "path": "typography.hero.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -61,19 +1170,13 @@
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.row-title.use",
+        "path": "typography.question.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.subtitle.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.body-lg.use",
+        "path": "typography.lead.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -85,308 +1188,332 @@
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.caption.use",
+        "path": "typography.footer.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.micro.use",
+        "path": "typography.note.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.form-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-group.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.button-primary.type",
+        "path": "components.primary-action.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.button-primary.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+        "path": "components.primary-action.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.button-primary.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+        "path": "components.primary-action.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.button-cta.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-cta.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-cta.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-secondary.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-secondary.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-secondary.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-circle.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-circle.border",
-        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-circle.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-circle.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.input-auth.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.input-auth.border",
-        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.input-auth.focus",
+        "path": "components.primary-action.focus",
         "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.input-auth.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.input-auth.use",
+        "path": "components.primary-action.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.input-search.type",
+        "path": "components.sign-in.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.input-search.border",
+        "path": "components.sign-in.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.sign-in.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.sign-in.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.sign-in.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.quiet-action.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.quiet-action.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.quiet-action.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.quiet-action.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.quiet-action.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.email-field.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.email-field.border",
         "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.input-search.use",
+        "path": "components.email-field.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.email-field.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.email-field.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.card-tile.type",
+        "path": "components.title-card.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.card-tile.shadow",
-        "message": "'shadow' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+        "path": "components.title-card.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.card-tile.use",
+        "path": "components.title-card.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.title-card.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.card-hover.type",
+        "path": "components.question-row.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.card-hover.shadow",
-        "message": "'shadow' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+        "path": "components.question-row.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.card-hover.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+        "path": "components.question-row.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.card-hover.use",
+        "path": "components.question-row.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.question-row.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.badge-new.type",
+        "path": "components.plan-panel.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.badge-new.use",
+        "path": "components.plan-panel.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.badge-top10.type",
+        "path": "components.help-action.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.badge-top10.use",
+        "path": "components.help-action.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-action.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-action.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-action.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.badge-maturity.type",
+        "path": "components.help-join.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.badge-maturity.border",
+        "path": "components.help-join.border",
         "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.badge-maturity.use",
+        "path": "components.help-join.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-join.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-join.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-join.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.tab-nav.type",
+        "path": "components.help-search.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.tab-nav.active",
-        "message": "'active' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+        "path": "components.help-search.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.tab-nav.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+        "path": "components.help-search.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.tab-nav.use",
+        "path": "components.help-search.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.toast-banner.type",
+        "path": "components.help-card.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.toast-banner.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+        "path": "components.help-card.border",
+        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.dialog-modal.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.dialog-modal.shadow",
-        "message": "'shadow' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.dialog-modal.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.toggle-default.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.toggle-default.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.toggle-default.use",
+        "path": "components.help-card.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "contrast-ratio",
-        "path": "components.badge-new",
-        "message": "textColor (#e50914) on backgroundColor (#00000000) has contrast ratio 4.38:1, below WCAG AA minimum of 4.5:1."
-      },
-      {
-        "severity": "warning",
-        "rule": "contrast-ratio",
-        "path": "components.toast-banner",
-        "message": "textColor (#ffffff) on backgroundColor (#e87c03) has contrast ratio 2.87:1, below WCAG AA minimum of 4.5:1."
+        "path": "components.quiet-action",
+        "message": "textColor (#ffffff) on backgroundColor (#80808066) has contrast ratio 3.95:1, below WCAG AA minimum of 4.5:1."
       },
       {
         "severity": "warning",
@@ -397,8 +1524,14 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.brand",
-        "message": "'brand' is defined but never referenced by any component."
+        "path": "colors.primary-pressed",
+        "message": "'primary-pressed' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.row-hover",
+        "message": "'row-hover' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
@@ -409,103 +1542,147 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.foreground",
-        "message": "'foreground' is defined but never referenced by any component."
+        "path": "colors.ink",
+        "message": "'ink' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.muted",
-        "message": "'muted' is defined but never referenced by any component."
+        "path": "colors.row",
+        "message": "'row' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.hairline",
-        "message": "'hairline' is defined but never referenced by any component."
+        "path": "colors.footer",
+        "message": "'footer' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.body",
-        "message": "'body' is defined but never referenced by any component."
+        "path": "colors.help-canvas",
+        "message": "'help-canvas' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.success",
-        "message": "'success' is defined but never referenced by any component."
+        "path": "colors.help-ink",
+        "message": "'help-ink' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.accent-match",
-        "message": "'accent-match' is defined but never referenced by any component."
+        "path": "colors.help-action",
+        "message": "'help-action' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.help-footer",
+        "message": "'help-footer' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Netflix Sans": {
+        "latin": {
+          "family": "Rubik",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Rubik",
+          "metrics": {
+            "xHeightRatio": 0.7429,
+            "avgAdvance": 0.4782,
+            "weightRange": "300–900, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": 0.0073,
+              "avgAdvance": 0.0076,
+              "score": 0.0163,
+              "texture": 0.0205,
+              "inkDensity": 0.2095,
+              "brandInkDensity": 0.2063,
+              "brandXHeightRatio": 0.7356,
+              "brandAvgAdvance": 0.4706,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 500, 700",
+              "drawnAt": "400, 500, 700",
+              "sizePx": 24,
+              "rule": "within 0.015 of the best score (0.0077), chosen among the ties for its build: the same plain, square-shouldered build and as dark at all three weights; its corners are a little rounded; by texture it would be Spoqa Han Sans Neo",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.netflix.com/kr-en/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/netflix.sans.json"
+            }
+          },
+          "reason": {
+            "ko": "어깨가 반듯한 담백한 뼈대가 닮았고, 세 굵기 모두 진하기가 비슷합니다. 모서리가 살짝 둥급니다.",
+            "en": "The same plain, square-shouldered build, and as dark at all three weights. Its corners are slightly rounded."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Netflix Sans": {
+        "latin": [
+          {
+            "family": "Inter",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Inter",
+            "metrics": {
+              "xHeightRatio": 0.7272,
+              "avgAdvance": 0.4698,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": -0.0084,
+                "avgAdvance": -0.0008,
+                "score": 0.0103,
+                "texture": 0.0687,
+                "inkDensity": 0.2006,
+                "brandInkDensity": 0.2063,
+                "brandXHeightRatio": 0.7356,
+                "brandAvgAdvance": 0.4706,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "400, 500, 700",
+                "drawnAt": "400, 500, 700",
+                "sizePx": 24,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.netflix.com/kr-en/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/netflix.sans.json"
+              }
+            },
+            "reason": {
+              "ko": "너비가 거의 같아 줄 길이가 그대로 남습니다. 본문은 조금 옅습니다.",
+              "en": "Almost the same width, so lines keep their length. Text is a little lighter."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",
     "sourceSha256": "7c6d3184e552c66ab427a9398776c7fa8f56616872440f2e7426786e921cf0f4",
     "overlay": null,
-    "prose": [
-      {
-        "path": "shadow.hover",
-        "value": "0 12px 24px rgba(0,0,0,0.8)"
-      },
-      {
-        "path": "shadow.floating",
-        "value": "0 6px 16px rgba(0,0,0,0.7)"
-      },
-      {
-        "path": "shadow.modal",
-        "value": "0 8px 32px rgba(0,0,0,0.9)"
-      }
-    ],
+    "prose": [],
     "numeric": [
-      "typography.billboard-title.fontSize",
-      "typography.billboard-title.letterSpacing",
-      "typography.display.fontSize",
-      "typography.display.letterSpacing",
-      "typography.heading-lg.fontSize",
-      "typography.heading.fontSize",
-      "typography.row-title.fontSize",
-      "typography.subtitle.fontSize",
-      "typography.body-lg.fontSize",
-      "typography.body.fontSize",
-      "typography.caption.fontSize",
-      "typography.micro.fontSize",
-      "typography.micro.letterSpacing",
-      "rounded.sm",
-      "rounded.md",
-      "rounded.lg",
-      "rounded.full"
-    ],
-    "order": {
-      "tokens": [
-        "source",
-        "extracted",
-        "colors",
-        "typography",
-        "spacing",
-        "rounded",
-        "shadow",
-        "components_harvested",
-        "components"
-      ],
-      "tokens.typography": [
-        "family",
-        "billboard-title",
-        "display",
-        "heading-lg",
-        "heading",
-        "row-title",
-        "subtitle",
-        "body-lg",
-        "body",
-        "caption",
-        "micro"
-      ]
-    }
+      "rounded.control",
+      "rounded.card",
+      "rounded.panel",
+      "rounded.help-field"
+    ]
   }
 }

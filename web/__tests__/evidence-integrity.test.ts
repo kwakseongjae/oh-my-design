@@ -210,7 +210,9 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     // 146 -> 145 (2026-11-21): peoplefund, re-verified (its earlier motion table sits under "Earlier record").
     // 145 -> 144 (2026-11-22): queenit, re-verified at the phone viewport (its earlier motion table sits under "Earlier record").
     // 144 -> 143 (2026-12-29): karrot, SEED V3's published durations and curves in place of invented ones.
-    expect(flagged.length).toBe(143);
+    // 143 -> 142 (2026-12-29): netflix, read for the first time; its timings for hover previews had no source.
+    // 142 -> 140 (2026-12-29): nike and starbucks, read for the first time.
+    expect(flagged.length).toBe(140);
 
     // The two references that handle this correctly must stay off the worklist,
     // otherwise the advisory punishes the behaviour it is meant to produce.
@@ -270,7 +272,8 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     );
     // 22 -> 21 (2026-11-03): ubie was re-extracted live; the snapshot row describes its old prose palette and
     // no longer applies (reference-quality.mjs uses the snapshot for prose-derived palettes only).
-    expect(low.length).toBe(21);
+    // 21 -> 20 (2026-12-29): starbucks was read live; its palette worked out from prose is gone.
+    expect(low.length).toBe(20);
 
     // A reference can never carry both — they are graded, not stacked.
     expect(contradicted.filter((id) => low.includes(id))).toEqual([]);

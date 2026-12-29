@@ -1,217 +1,263 @@
 ---
 name: Starbucks
 colors:
-  primary: '#00704A'
-  accent-green: '#00a862'
-  deep-forest: '#1e3932'
-  warm-white: '#f1f8f4'
-  white: '#fafafa'
-  cream: '#ede9e1'
-  latte: '#d4e9e2'
+  primary: '#00754a'
+  band-hover: '#00422c'
+  on-primary: '#ffffff'
+  canvas: '#ffffff'
+  band: '#006242'
+  surface: '#f5f1eb'
+  ink: '#000000'
+  bar: '#f9f9f9'
+  bar-edge: '#edebe9'
+  link: '#006241'
+  rewards-canvas: '#fffcf7'
+  rewards-surface: '#f3e9d9'
+  rewards-card: '#f1ece4'
+  rewards-ink: '#2c3d28'
+  rewards-text: '#474542'
   gold: '#cba258'
-  berry: '#c44d58'
-  success: '#00754a'
-  error: '#e75b52'
-  black: '#000000'
-  charcoal: '#1e1e1e'
-  body: '#4a4a4a'
-  secondary: '#6b6b6b'
-  disabled: '#8c8c8c'
-  border: '#d4d4d4'
-  light-gray: '#e8e8e8'
-  bg-gray: '#f2f0eb'
+  reserve: '#171717'
+  on-reserve: '#f7f0e4'
 typography:
-  display-hero:
-    fontSize: 48px
+  title:
+    fontSize: 24px
+    fontWeight: 600
+    lineHeight: 33.6px
+    letterSpacing: '-0.24px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: title of a part of the home page
+  lead:
+    fontSize: 19px
+    fontWeight: 400
+    lineHeight: 33.25px
+    letterSpacing: '-0.19px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: text under a title
+  body:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: '-0.16px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: links of the footer, text
+  action:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 19.2px
+    letterSpacing: '-0.16px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: buttons in a part
+  header-action:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 16.8px
+    letterSpacing: '-0.16px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: buttons of the header
+  header-menu:
+    fontSize: 14px
     fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: '-0.5px'
-    use: Campaign hero headlines (Pike/Lander)
-  display-lg:
-    fontSize: 36px
-    fontWeight: 700
-    lineHeight: 1.22
-    letterSpacing: '-0.25px'
-    use: Page titles, section openers
-  heading-1:
+    lineHeight: 21px
+    letterSpacing: 1.4px
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: capitals of the header
+  note:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 21px
+    letterSpacing: '-0.16px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: end of the footer; conditions of Rewards
+  page-title:
     fontSize: 28px
     fontWeight: 700
-    lineHeight: 1.29
-    use: Major section headings
-  heading-2:
-    fontSize: 22px
-    fontWeight: 600
-    lineHeight: 1.36
-    use: Card headings, sub-sections
-  heading-3:
-    fontSize: 18px
-    fontWeight: 600
-    lineHeight: 1.44
-    use: List headers, menu item names
-  subtitle:
-    fontSize: 16px
-    fontWeight: 600
-    lineHeight: 1.5
-    use: Navigation, emphasized labels
-  body-lg:
-    fontSize: 16px
+    lineHeight: 38.78px
+    letterSpacing: '-0.16px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: title of the menu; heads of the Rewards page
+  group:
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 36px
+    letterSpacing: '-0.16px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: head of a group of the menu
+  item:
+    fontSize: 19px
     fontWeight: 400
-    lineHeight: 1.63
-    use: Descriptions, product copy
-  body:
-    fontSize: 14px
+    lineHeight: 28.5px
+    letterSpacing: '-0.16px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: name of a kind of drink or food
+  tab:
+    fontSize: 13px
     fontWeight: 400
-    lineHeight: 1.57
-    use: Standard reading text
-  caption:
-    fontSize: 12px
-    fontWeight: 400
-    lineHeight: 1.5
-    letterSpacing: 0.2px
-    use: Metadata, fine print, legal
-  button:
-    fontSize: 14px
-    fontWeight: 600
-    lineHeight: 1
-    letterSpacing: 0.3px
-    use: Button labels
+    lineHeight: 19.5px
+    letterSpacing: '-0.16px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: bar above the menu
 rounded:
-  sm: 4px
-  md: 16px
-  lg: 20px
-  full: 9999px
+  pill: 50px
+  group: 24px
+  card: 32px
+  panel: 40px
 spacing:
-  xs: 4
-  sm: 8
-  md: 12
-  base: 16
+  button-y: 7
+  button-x: 16
   lg: 24
-  xl: 32
-  xxl: 48
-  section: 96
+  xl: 40
 components:
-  button-primary:
+  rewards-primary-action:
     type: button
-    backgroundColor: '#00704A'
+    rounded: 50px
+    padding: 7px 16px
+    backgroundColor: '#00754a'
     textColor: '#ffffff'
-    rounded: 9999px
-    padding: 12px 24px
-    typography: 14px/600 SoDo Sans
-    use: 'Primary CTA pill, hover #1e3932'
-  button-secondary:
+    border: '1px solid #00754a'
+    height: 35.2px
+    typography: 16px / 600
+    hover: no change seen
+    pressed: no change seen
+    focus: 'outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it'
+    use: Join now on the Rewards page, the filled button in the green of the brand, 101.9px wide.
+  text-link:
     type: button
-    textColor: '#00704A'
-    rounded: 9999px
-    padding: 12px 24px
-    typography: 14px/600 SoDo Sans
-    use: 'Outlined green pill, 1px #00704A border'
-  button-tertiary:
+    textColor: '#006241'
+    padding: 0px
+    height: 18px
+    typography: 14px / 400
+    hover: the underline goes
+    pressed: the underline goes
+    focus: 'outline 2px solid #00754a; outline-offset 1px'
+    use: A link in running text, underlined at rest.
+  outline-action:
     type: button
-    textColor: '#00704A'
-    padding: 8px 12px
-    typography: 14px/600 SoDo Sans
-    use: Low-emphasis inline action, underline on hover
-  button-dark:
+    rounded: 50px
+    padding: 7px 16px
+    textColor: '#00754a'
+    border: '1px solid #00754a'
+    height: 35.2px
+    typography: 16px / 600
+    hover: rgba(0, 117, 74, 0.1)
+    pressed: rgba(0, 117, 74, 0.1); 5% smaller
+    focus: 'outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it'
+    use: Order now on the cream parts of the home page, 115.5px wide. On the green parts the same shape is white.
+  band-action:
     type: button
-    backgroundColor: '#fafafa'
-    textColor: '#00704A'
-    rounded: 9999px
-    padding: 12px 24px
-    typography: 14px/600 SoDo Sans
-    use: Primary CTA on deep-forest or photo dark section
-  button-gold:
-    type: button
-    backgroundColor: '#cba258'
-    textColor: '#1e3932'
-    rounded: 9999px
-    padding: 12px 24px
-    typography: 14px/700 SoDo Sans
-    use: Rewards/loyalty CTA
-  input-text:
-    type: input
-    textColor: '#1e1e1e'
-    rounded: 4px
-    padding: 14px 16px
-    typography: 16px/400 SoDo Sans
-    use: 'Standard form input, 1px #8c8c8c border, focus 2px #00704A'
-  input-search:
-    type: input
-    backgroundColor: '#f2f0eb'
-    rounded: 9999px
-    padding: 12px 20px
-    typography: 16px/400 SoDo Sans
-    use: Store locator, menu search pill
-  card-product:
-    type: card
-    rounded: 16px
-    padding: 16px
-    use: 'Menu item, product, promo tile, 1px #e8e8e8 border, top full-bleed image'
-  card-editorial:
-    type: card
-    backgroundColor: '#f1f8f4'
-    rounded: 20px
-    padding: 32px
-    use: Story blocks, campaign features, flat warm surface
-  card-rewards:
-    type: card
+    backgroundColor: '#006242'
     textColor: '#ffffff'
-    rounded: 16px
+    border: '2px solid #ffffff'
+    rounded: 50px
+    padding: 2px 12px
+    height: 41.3px
+    typography: 19px / 300
+    hover: '#00422c'
+    pressed: '#00422c; rings of white, #00754a and white, 4px in all'
+    focus: 'rings of white, #00754a and white, 4px in all'
+    use: Start an order in the green band under the header, 150.4px wide.
+  header-join:
+    type: button
+    rounded: 50px
+    padding: 7px 16px
+    backgroundColor: '#000000'
+    textColor: '#ffffff'
+    border: '1px solid #000000'
+    height: 32.8px
+    typography: 14px / 600
+    hover: rgba(0, 0, 0, 0.7)
+    pressed: rgba(0, 0, 0, 0.7); 5% smaller
+    focus: 'outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it'
+    use: Join now in the header, 93.3px wide.
+  header-sign-in:
+    type: button
+    rounded: 50px
+    padding: 7px 16px
+    border: 1px solid rgba(0, 0, 0, 0.87)
+    height: 32.8px
+    typography: 14px / 600
+    hover: rgba(0, 0, 0, 0.1)
+    pressed: rgba(0, 0, 0, 0.1); 5% smaller
+    focus: 'outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it'
+    use: Sign in in the header, 78.5px wide; label rgba(0, 0, 0, 0.87).
+  header-link:
+    type: button
+    padding: 0px
+    height: 21px
+    typography: 14px / 700
+    hover: 'fg #00754a'
+    pressed: 'fg #00754a'
+    focus: 'outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it'
+    use: 'MENU, REWARDS and the others in the header: capitals, tracking 1.4px, rgba(0, 0, 0, 0.9).'
+  footer-link:
+    type: button
+    padding: 8px 0px
+    height: 40px
+    typography: 16px / 400
+    hover: 'fg #000000'
+    pressed: 'fg #000000'
+    focus: 'outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it'
+    use: Links of the footer, rgba(0, 0, 0, 0.58) at rest.
+  menu-tab:
+    type: button
+    padding: 16px 0px
+    height: 51.5px
+    typography: 13px / 400
+    hover: no change seen
+    pressed: no change seen
+    focus: 'outline 2px solid #00754a; outline-offset 1px'
+    use: 'Menu, Featured, Previous and Favorites in the bar above the menu, on #f9f9f9.'
+  status-card:
+    type: card
+    backgroundColor: '#006242'
+    textColor: '#f7f0e4'
+    rounded: 32px
+    padding: 40px 24px 72px
+    use: 'Green status, 411 by 654px. Gold status is the same card in #cba258 with #2c3d28 text, Reserve status in #171717 with #f7f0e4.'
+  partner-card:
+    type: card
+    backgroundColor: '#f1ece4'
+    textColor: '#474542'
+    rounded: 32px
     padding: 24px
-    use: Loyalty balance, star count, green-to-forest gradient
-  badge-status:
-    type: badge
-    backgroundColor: '#00704A'
-    textColor: '#ffffff'
-    rounded: 9999px
-    padding: 4px 12px
-    typography: 11px/700 SoDo Sans
-    use: NEW, LIMITED TIME, uppercase
-  badge-gold:
-    type: badge
-    backgroundColor: '#cba258'
-    textColor: '#1e3932'
-    rounded: 9999px
-    padding: 4px 12px
-    typography: 11px/700 SoDo Sans
-    use: Star earnings, member-exclusive
-  badge-subtle:
-    type: badge
-    backgroundColor: '#d4e9e2'
-    textColor: '#00704A'
-    rounded: 9999px
-    padding: 4px 12px
-    typography: 11px/600 SoDo Sans
-    use: Category labels, dietary tags
-  toast-default:
-    type: toast
-    backgroundColor: '#1e3932'
-    textColor: '#ffffff'
-    rounded: 8px
-    padding: 14px 18px
-    typography: 14px/600 SoDo Sans
-    use: Transient confirmation
-  toast-success:
-    type: toast
-    backgroundColor: '#d4e9e2'
-    textColor: '#00704A'
-    rounded: 8px
-    padding: 12px 16px
-    use: 'Persistent success banner, 4px #00704A left border'
-  dialog-modal:
-    type: dialog
-    textColor: '#1e1e1e'
-    rounded: 16px
-    padding: 32px
-    use: Confirmation, store selection, green-tinted scrim
-  toggle-switch:
-    type: toggle
-    backgroundColor: '#00704A'
-    rounded: 9999px
-    use: 'Preference settings, #d4d4d4 off, #ffffff thumb'
+    use: A partner of Rewards, 411 by 282px.
+  join-panel:
+    type: card
+    backgroundColor: '#f3e9d9'
+    textColor: '#2c3d28'
+    rounded: 40px
+    padding: 40px
+    use: Free to join, easy to get started, 1264px wide.
 fonts:
   roles:
-    sans: SoDo Sans
-    mono: SoDo Sans
+    sans: SoDoSans
+  faces:
+    SoDoSans:
+      name: SoDo Sans
+      scripts:
+        - latin
+      evidence:
+        - live-surface-use
+      surface: all text read on starbucks.com
+      platforms:
+        - web
+      source: https://www.starbucks.com/
+      distribution: none-asserted
+      note: The name is the one in the style sheet of the site, which serves it in 400, 600 and 700. Who drew it was not established.
+      substitutes:
+        latin:
+          family: Plus Jakarta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The same two-storey a and round bowls keep the friendly look. It is 3% narrower and a little lighter.
+      alternatives:
+        latin:
+          - family: Be Vietnam Pro
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: As dark, so text keeps its colour. Its a has a single storey and it sets 2% wider.
 ---
 
 # Design System Inspiration of Starbucks
@@ -220,535 +266,222 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Starbucks is the world's most recognizable coffee brand, and its digital surfaces translate the warmth of a "third place" — neither home nor work — into a calm, generous, premium-feeling interface. The defining gesture is the **House Green (`#00704A`)**: a deep, confident emerald that has become so iconic it functions as a category-defining color the way Tiffany blue defines luxury jewelry. It is never bright or playful; it is the green of a well-worn apron, of forest canopy, of something that has been doing the same thing well for fifty years.
+The Starbucks site is a wall of warm halves. On 2026-12-29 the home page of starbucks.com stacks full-width parts, each half photograph and half colour: the house green `#006242` with white text, or a cream (`#f5f1eb`) with green text. The text is centred, short, and set in SoDo Sans; the button under it is a thin green outline. Above them all a green band asks the one question that matters in the morning: start an order. [Home](https://www.starbucks.com/)
 
-The page opens on warm, near-white surfaces — not the clinical `#ffffff` of a tech product, but slightly creamy off-whites (`#f1f8f4`, `#fafafa`) that feel like the inside of a paper cup. Text is set in near-black warm charcoal. Generous whitespace surrounds large, appetizing food-and-beverage photography, which is the real hero of every layout. The UI gets out of the way so the product can be desired.
+Three greens share the work. `#006242` fills the bands, `#00754a` is for what can be pressed and for the focus ring, and `#006241` for the links in text. The Rewards page has a palette of its own around them: creams, a dark leaf green for headlines, gold and near-black for the higher levels.
 
-Typography is built on **SoDo Sans**, Starbucks' proprietary humanist sans-serif (the name nods to the SoDo — South of Downtown — Seattle neighborhood of its headquarters), supported by **Lander** (an expressive serif for editorial moments) and **Pike** (a condensed display face for wayfinding and impactful headlines). The combination feels crafted and editorial rather than templated, reinforcing the artisanal-at-scale tension that is the whole brand.
-
-What defines Starbucks visually is **warmth disciplined by restraint**: a single dominant green, warm neutrals, big rounded shapes (the Rewards program lives in pill-shaped buttons and circular reward stars), and photography-forward layouts. It reads premium, approachable, and unmistakably itself.
-
-**Key Characteristics:**
-- House Green (`#00704A`) as the singular brand-defining color — used for primary actions, brand marks, and accents
-- Warm off-white backgrounds (`#f1f8f4`, `#fafafa`) rather than pure white — the "paper cup" feel
-- SoDo Sans proprietary humanist sans as the workhorse, with Lander serif and Pike condensed for expression
-- Fully-rounded **pill buttons** (border-radius 9999px) — a signature shape
-- Photography-forward, editorial layouts where the product is the hero
-- Generous whitespace and large touch targets — premium, unhurried, approachable
-- Accent Spring Green (`#00a862`) and deep forest (`#1e3932`) for layering within the green family
+**Key characteristics:**
+- Full-width parts, half picture and half colour, without rounded corners
+- Every button a full round with a thin edge, 33 to 41px high
+- SoDo Sans throughout, tightened by 1%; capitals and wide tracking only in the header
+- Cream in place of grey behind text
+- Large round corners (24 to 40px) on the Rewards page only
 
 ### Primary tasks
 
-- Order ahead through the app and skip the line at pickup
-- Find a store with seating and wifi near the next meeting
-- Check how many Stars remain before the next free drink
-- Browse the menu for new seasonal drinks between visits
+- Start an order
+- Look through the menu
+- Join Rewards or sign in
+- See what is new this season
+- Find a café
 
 ### Brand Narrative
 
-Starbucks was founded in **1971 in Seattle's Pike Place Market** — the Pike typeface and SoDo Sans both carry the company's home geography in their names. The original store sold coffee beans; the modern company was shaped by **Howard Schultz**, who returned from a trip to Italy convinced that America needed the espresso bar as a social institution. From that came the brand's central idea: the **"third place"** — a welcoming space between home and work where anyone can sit, connect, and feel at home over a cup of coffee.
+The home page follows the season: on 2026-12-29 it sold the last of the holiday drinks before the new year. [Home](https://www.starbucks.com/)
 
-The visual identity has refined steadily toward that idea. The **Siren** — the twin-tailed mermaid — anchors the logo, rendered in House Green; over successive redesigns she shed her surrounding wordmark ring to become a confident, standalone mark, signaling a brand so recognizable it no longer needs to spell its name. The green itself has become cultural shorthand for "coffee" the way few colors own a category.
+Membership is built on Stars. The Rewards page sets out three levels, Green, Gold from 500 Stars a year and Reserve from 2,500, each with its own colour and list of benefits. [Rewards](https://www.starbucks.com/rewards)
 
-Digitally, Starbucks runs one of the most successful loyalty programs in retail — **Starbucks Rewards** — whose stars, gold tier, and mobile order-ahead reshaped how the entire quick-service industry thinks about app-driven loyalty. The design system therefore carries two jobs at once: express the warm, premium, crafted third-place feeling, and power a high-frequency transactional app where ordering must be fast, clear, and rewarding.
-
-What Starbucks refuses: the cold efficiency of pure-tech interfaces, discount-retail crowding, and trend-chasing. It chooses warmth, restraint, generous space, and a single iconic green held steady across decades.
+about.starbucks.com refused the reading on that day, so the history of the company is not told here.
 
 ### Principles
 
-1. **One green, held steady.** House Green `#00704a` is the brand. It carries primary action, identity, and accent. Foreign hues dilute fifty years of equity — resist them.
-2. **Warmth over clinical.** Surfaces are warm off-whites; shadows and scrims are green-tinted; type is humanist. Nothing reads cold or sterile. The interface should feel like the inside of the cup.
-3. **Photography leads, UI serves.** The product is the desire. Layouts are built around appetizing imagery; chrome recedes so the coffee can be wanted.
-4. **Pills everywhere.** The fully-rounded shape is a brand signature. Buttons, badges, chips, search, toggles — round them. Sharp corners feel like a different company.
-5. **Premium is space.** Generous whitespace is not wasted; it is the signal of craft and quality. When in doubt, add room, not content.
-6. **Reward generously.** Loyalty surfaces (gold `#cba258`, stars, tiers) celebrate the customer. The tone of Rewards is "you've earned this", never transactional.
-7. **Crafted, not templated.** Three proprietary typefaces with distinct jobs, art-directed photography, and warm palette layering make every surface feel made, not assembled.
-8. **Fast where it counts.** Behind the warmth is a high-frequency ordering app. Order, pay, and reward flows must be unambiguous and quick — warmth never costs clarity at checkout.
+No design principles by Starbucks could be read. What the pages do, read on 2026-12-29:
+
+1. **One drink, one part.** Each part has a title, one or two sentences and one button.
+2. **Green means go.** What can be pressed is `#00754a`; what is only a ground is `#006242`.
+3. **Status has a colour.** Green, gold and near-black tell the levels of Rewards apart before the text does.
 
 ### Personas
 
-*Personas below are fictional archetypes informed by publicly described Starbucks customer segments, not individual people.*
-
-**Maya, 26, Chicago.** Marketing coordinator who order-aheads a venti oat milk latte five mornings a week on her commute. Lives in the app's Order tab; expects her favorites to be one tap away and her stars to update instantly. Knows exactly how many stars until her next free drink. If mobile order-ahead is slow or her usual store isn't pre-selected, she's annoyed before 9am. The app is a daily ritual utility for her, not a place to browse.
-
-**David, 41, Austin.** Works from coffee shops two or three days a week — Starbucks is his rotating office. Uses the store locator constantly to find a location with seating and wifi near his next meeting. Values the "third place" promise literally. Browses the menu occasionally for new seasonal drinks, reads the story/editorial content, and appreciates that the brand feels consistent and warm wherever he is.
-
-**Priya, 19, Seattle.** College student and Rewards power-user who games the program — Double Star Days, app-exclusive offers, personalized challenges. Treats Stars like a points game and screenshots her gold tier. Highly responsive to celebratory, generous loyalty copy; turned off by anything that feels like a cold corporate upsell. Discovers limited-time drinks through the app and social, then orders ahead to skip the line.
+The pages speak to guests who order for now and to members of Rewards at three levels. No individual persona was verified.
 
 ## Colors
 
-### Primary
-- **House Green** (`#00704A`): The brand. Primary CTAs, links, active states, brand mark, the apron green. The single most important color in the system.
-- **Accent Green / Spring Green** (`#00a862`): Brighter secondary green for highlights, illustration accents, success-adjacent moments, and energetic surfaces.
-- **House Black-Green / Deep Forest** (`#1e3932`): Darkest green, near-black with green undertone. Dark surfaces, footers, premium dark sections, headings on light editorial layouts.
-- **Warm White** (`#f1f8f4`): Faint green-tinted off-white. Section backgrounds, the default "paper cup" surface.
-- **Pure-ish White** (`#fafafa`): Card and page background where a cleaner neutral is needed.
+### Home and menu
 
-### Secondary (Warm & Editorial)
-- **Cream** (`#f7f7f7` / `#ede9e1`): Warm neutral panels, alternating section backgrounds, editorial blocks.
-- **Light Tan / Latte** (`#d4e9e2`): Soft green-tinted tint blocks, info banners, subtle promotional surfaces.
-- **Gold / Rewards** (`#cba258`): Starbucks Rewards accent — used for the gold tier, reward stars, loyalty surfaces.
-- **Berry / Accent** (`#c44d58`): Seasonal accent (used sparingly for limited-time / holiday moments).
+| Role | Value | Where it was read, 2026-12-29 |
+|---|---|---|
+| `primary` | `#00754a` | edge and label of the outline button; fill of Join now on the Rewards page; focus ring |
+| `on-primary` | `#ffffff` | text on green |
+| `band` | `#006242` | green parts and the band under the header |
+| `band-hover` | `#00422c` | Start an order on hover |
+| `canvas` | `#ffffff` | page, header, footer |
+| `surface` | `#f5f1eb` | cream parts |
+| `ink` | `#000000` | Join now in the header; with alpha, the text of the menu and the footer |
+| `bar` | `#f9f9f9` | bar above the menu; conditions of Rewards |
+| `bar-edge` | `#edebe9` | line under that bar |
 
-### Semantic
-- **Success Green** (`#00754a`): Confirmation, order-ready, completed states. Tracks the house green deliberately.
-- **Error Red** (`#e75b52`): Errors, destructive actions, form validation failures.
-- **Warning Amber** (`#cba258`): Pending, attention-needed, expiring rewards.
-- **Info Green** (`#1e3932` on `#d4e9e2`): Informational banners using the green family rather than a foreign blue.
+### Rewards
 
-### Neutral Scale
-- **Black** (`#000000`): Reserved — true black for maximum-contrast brand moments.
-- **Warm Charcoal** (`#1e1e1e`): Primary heading text. Warm near-black.
-- **Body Gray** (`#4a4a4a`): Standard body copy.
-- **Secondary Gray** (`#6b6b6b`): Captions, metadata, secondary labels.
-- **Disabled Gray** (`#8c8c8c`): Placeholder and disabled text.
-- **Border Gray** (`#d4d4d4`): Default borders, dividers, input outlines.
-- **Light Gray** (`#e8e8e8`): Subtle dividers, disabled fills.
-- **Background Gray** (`#f2f0eb`): Warm neutral section fill.
+| Role | Value | Where it was read, 2026-12-29 |
+|---|---|---|
+| `link` | `#006241` | links in text |
+| `rewards-canvas` | `#fffcf7` | page |
+| `rewards-surface` | `#f3e9d9` | first part, the panel to join |
+| `rewards-card` | `#f1ece4` | cards of partners |
+| `rewards-ink` | `#2c3d28` | headlines |
+| `rewards-text` | `#474542` | text |
+| `gold` | `#cba258` | card of Gold status |
+| `reserve` | `#171717` | card of Reserve status |
+| `on-reserve` | `#f7f0e4` | text on the green and the near-black card |
 
-### Surface & Borders
-- **Border Default**: `#d4d4d4`. Standard input and card borders.
-- **Border Strong**: `#1e3932`. Outlined buttons, emphasized edges.
-- **Overlay Scrim**: `rgba(30,57,50,0.6)`. Green-tinted modal backdrop (never neutral black — the scrim carries brand).
-- **Photo Gradient**: `linear-gradient(rgba(0,0,0,0) 0%, rgba(30,57,50,0.7) 100%)`. Text-legibility gradient over hero photography.
+Text on white is black with alpha: `rgba(0, 0, 0, 0.87)` for heads and text, `rgba(0, 0, 0, 0.58)` for links of the footer and the kinds in the menu.
 
 ## Typography
 
-### Font Family
-- **Primary**: `"SoDo Sans", "Helvetica Neue", Helvetica, Arial, sans-serif` — proprietary humanist sans, the UI workhorse (body, labels, buttons, navigation).
-- **Display / Editorial Serif**: `"Lander", Georgia, "Times New Roman", serif` — expressive accent for hero headlines and editorial moments.
-- **Condensed Display**: `"Pike", "Oswald", "Arial Narrow", sans-serif` — condensed, impactful headlines and in-store-style wayfinding.
-- **Fallback stack note**: SoDo Sans ships in multiple weights; the UI primarily uses 400 (Regular), 600 (SemiBold), and 700 (Bold).
+### Faces by surface and script
 
-### Hierarchy
+| Surface | Latin | Who says so |
+|---|---|---|
+| starbucks.com, all three pages read | SoDo Sans | drawn by Chromium, 2026-12-29 |
+| The app, cups and stores | not established | not read |
 
-| Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
-|------|------|------|--------|-------------|----------------|-------|
-| Display Hero | Pike / Lander | 48px | 700 | 52px (1.08) | -0.5px | Campaign hero headlines |
-| Display Large | SoDo Sans | 36px | 700 | 44px (1.22) | -0.25px | Page titles, section openers |
-| Heading 1 | SoDo Sans | 28px | 700 | 36px (1.29) | normal | Major section headings |
-| Heading 2 | SoDo Sans | 22px | 600 | 30px (1.36) | normal | Card headings, sub-sections |
-| Heading 3 | SoDo Sans | 18px | 600 | 26px (1.44) | normal | List headers, menu item names |
-| Subtitle | SoDo Sans | 16px | 600 | 24px (1.50) | normal | Navigation, emphasized labels |
-| Body Large | SoDo Sans | 16px | 400 | 26px (1.63) | normal | Descriptions, product copy |
-| Body | SoDo Sans | 14px | 400 | 22px (1.57) | normal | Standard reading text |
-| Caption | SoDo Sans | 12px | 400 | 18px (1.50) | 0.2px | Metadata, fine print, legal |
-| Button Label | SoDo Sans | 14-16px | 600 | 1.0 | 0.3px | All-caps optional for nav CTAs |
-| Price / Numeric | SoDo Sans | 16px | 700 | 1.2 | normal | Menu prices, reward star counts |
+### Measured steps
 
-### Principles
-- **Three faces, clear jobs**: SoDo Sans does the daily UI work; Lander adds editorial warmth in hero/story moments; Pike supplies condensed impact for wayfinding. Never mix all three in one component.
-- **Humanist warmth**: SoDo Sans has soft, slightly open letterforms — never use a geometric or grotesque substitute that reads cold or techy.
-- **Generous leading**: Body copy runs 1.5–1.63 line-height. The brand reads unhurried; tight leading feels cheap.
-- **Restrained weights**: 400 body, 600 emphasis/buttons, 700 headings. Avoid thin (300) and black (900) weights in product UI.
-- **Sentence case default**: Headlines and body are sentence case; all-caps reserved for small nav CTAs and legal labels with added letter-spacing.
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `page-title` | SoDoSans | 28px | 38.78px | 700 | -0.16px | title of the menu; heads of the Rewards page | 2026-12-29 |
+| `title` | SoDoSans | 24px | 33.6px | 600 | -0.24px | title of a part of the home page | 2026-12-29 |
+| `group` | SoDoSans | 24px | 36px | 700 | -0.16px | head of a group of the menu | 2026-12-29 |
+| `lead` | SoDoSans | 19px | 33.25px | 400 | -0.19px | text under a title | 2026-12-29 |
+| `item` | SoDoSans | 19px | 28.5px | 400 | -0.16px | name of a kind of drink or food | 2026-12-29 |
+| `body` | SoDoSans | 16px | 24px | 400 | -0.16px | links of the footer, text | 2026-12-29 |
+| `action` | SoDoSans | 16px | 19.2px | 600 | -0.16px | buttons in a part | 2026-12-29 |
+| `header-action` | SoDoSans | 14px | 16.8px | 600 | -0.16px | buttons of the header | 2026-12-29 |
+| `header-menu` | SoDoSans | 14px | 21px | 700 | 1.4px | capitals of the header | 2026-12-29 |
+| `note` | SoDoSans | 14px | 21px | 400 | -0.16px | end of the footer; conditions of Rewards | 2026-12-29 |
+| `tab` | SoDoSans | 13px | 19.5px | 400 | -0.16px | bar above the menu | 2026-12-29 |
+
+- Almost all text is tightened by about 1%. Only the capitals of the header open, by 1.4px.
+- 600 is for titles and buttons of the home page, 700 for the heads of the menu and of Rewards, 400 for reading.
+- The band under the header sets its button at 300, a weight the site does not serve; the page draws it in 400.
+
+| Evidence class | Starbucks status |
+|---|---|
+| **Official product-use** | no page of Starbucks that names its typefaces was read |
+| **Live surface-use** | SoDo Sans on the three pages read |
+| **Official distributed asset** | none found |
+| **Declared-only** | LanderTall, in the style sheet of the home page and not seen drawn |
+| **Unresolved** | who drew SoDo Sans, and other faces of the brand |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** SoDo Sans (`SoDoSans`). No licence for others and no public way to get it was found.
+- **Substitute, not the brand face:** Plus Jakarta Sans: the same two-storey a and round bowls, 2.6% narrower and 8% lighter at 400. Be Vietnam Pro is as dark, 2.1% wider, with a single-storey a.
+- The comparison was made at 400, 600 and 700.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
-### Spacing System
-- Base unit: 4px; primary rhythm on 8px
-- Common values: 4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px, 96px
-- Section vertical padding: 64–96px on desktop — generous, unhurried
-- Card content padding: 16–32px
-
-### Grid & Container
-- Max content width: 1280px, centered
-- Desktop grid: 12 columns, 24px gutters
-- Horizontal page padding: 24px mobile, 48px desktop
-- Product grids: 2 cols mobile → 3 cols tablet → 4 cols desktop
-
-### Whitespace Philosophy
-- **Premium = space**: Generous margins around photography and CTAs signal craft and quality. Crowding reads as discount.
-- **Photography-led**: Layouts are built around large appetizing imagery; copy and CTAs sit in the negative space the photo leaves.
-- **Alternating warmth**: Sections alternate between warm white (`#f1f8f4`) and pure-ish white (`#fafafa`) to create rhythm without hard dividers.
-
-### Border Radius Scale
-- Pill (9999px): Buttons, badges, search fields, toggles, chips — the signature shape
-- Comfortable (16px): Standard cards, modals, image containers
-- Large (20px): Feature/editorial cards
-- Compact (4-8px): Text inputs, toasts, inline banners
+Read at 1440px wide. The header is 100px high with the logo at the left. Parts of the home page fill the width, 420px high, split in two halves of 720px, with 32px of white between them; the green band is 110px high. On the Rewards page the content is 1264px wide and the three levels stand side by side as cards of 411px.
 
 ### Responsive Behavior
 
-#### Breakpoints
-| Name | Width | Key Changes |
-|------|-------|-------------|
-| Mobile | <768px | Single-column, full-width photos, hamburger nav, sticky bottom CTA |
-| Tablet | 768–1024px | 2–3 column product grids, expanded nav |
-| Desktop | >1024px | 4-column grids, full top nav, 1280px max content width |
-
-#### Touch Targets
-- Buttons: minimum 44px height (48px preferred on mobile)
-- Nav and list items: minimum 48px tap height
-- Icon buttons: 44×44px minimum hit area
-
-#### Collapsing Strategy
-- Top nav collapses to a hamburger menu + persistent siren logo and "Sign in" on mobile
-- Multi-column footer stacks into accordion sections on mobile
-- Product grids reflow 4 → 3 → 2 → 1 columns down the breakpoints
-- Sticky bottom "Order now" CTA bar appears on mobile menu/product flows
-
-#### Image Behavior
-- Hero photography: full-bleed, art-directed crops per breakpoint, bottom green gradient for text legibility
-- Product images: square (1:1) within rounded cards, lazy-loaded
-- Siren logo: scales 32–48px, always circular, never recolored off House Green
+Only the desktop width of 1440px was read. How the header folds, and the sizes on a phone, are not known here.
 
 ## Elevation & Depth
 
-| Level | Treatment | Use |
-|-------|-----------|-----|
-| Flat (0) | No shadow | Page sections, warm flat editorial cards |
-| Subtle (1) | `0 2px 8px rgba(30,57,50,0.08)` | Product cards, list items |
-| Standard (2) | `0 4px 16px rgba(30,57,50,0.12)` | Hover-raised cards, sticky nav on scroll |
-| Elevated (3) | `0 6px 20px rgba(30,57,50,0.25)` | Toasts, dropdowns, popovers |
-| Modal (4) | `0 12px 40px rgba(30,57,50,0.24)` | Dialogs, bottom sheets |
-
-**Shadow Philosophy**: Shadows are tinted with the deep-forest green (`rgba(30,57,50,...)`) rather than pure black. This keeps elevation feeling warm and on-brand — even depth carries the green. Elevation is used sparingly; the primary tools for hierarchy are whitespace, warm surface layering, and photography, not heavy shadows.
-
-### Blur Effects
-- Sticky nav applies a subtle backdrop blur (`backdrop-filter: blur(8px)`) with a translucent white background on scroll.
-- Photographic hero overlays use a bottom-up green gradient rather than blur for text legibility.
-
-### Values kept in prose
-
-Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
-
-- `shadow.subtle`: `0 2px 8px rgba(30,57,50,0.08)`
-- `shadow.standard`: `0 4px 16px rgba(30,57,50,0.12)`
-- `shadow.elevated`: `0 6px 20px rgba(30,57,50,0.25)`
-- `shadow.modal`: `0 12px 40px rgba(30,57,50,0.24)`
+The header and the footer have a faint shadow: `0px 1px 3px rgba(0, 0, 0, 0.1), 0px 2px 2px rgba(0, 0, 0, 0.06), 0px 0px 2px rgba(0, 0, 0, 0.07)`, turned upwards for the footer. Parts, cards and buttons have none.
 
 ## Motion & Easing
 
-**Durations** (named):
-
-| Token | Value | Use |
-|---|---|---|
-| `motion-instant` | 0ms | Checkbox/toggle state, reduced-motion fallback |
-| `motion-fast` | 150ms | Hover, focus, button press, small reveals |
-| `motion-standard` | 250ms | Default — card hover-raise, dropdown, tab switch |
-| `motion-emphasis` | 400ms | Modal entrance, Rewards star earn, success moments |
-| `motion-page` | 350ms | Route/screen transitions |
-
-**Easings:**
-
-| Token | Curve | Use |
-|---|---|---|
-| `ease-enter` | `cubic-bezier(0.0, 0.0, 0.2, 1)` | Things appearing — modals, toasts, sheets |
-| `ease-exit` | `cubic-bezier(0.4, 0.0, 1, 1)` | Things leaving — dismissals |
-| `ease-standard` | `cubic-bezier(0.4, 0.0, 0.2, 1)` | Two-way — hovers, tabs, expand/collapse |
-| `ease-celebrate` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Reserved for Rewards / stars-earned — a small joyful overshoot. Nowhere else. |
-
-**Signature motions.**
-
-1. **Card hover-raise.** Product cards lift on hover — `transform: translateY(-4px)` with shadow growing from Level 1 to Level 2 over `motion-standard / ease-standard`. Warm, gentle, premium.
-2. **Stars earned.** When stars are awarded, the gold star scales in with `ease-celebrate` overshoot over `motion-emphasis`, and the count rolls up. This is the one place playful spring motion is licensed — loyalty should feel rewarding.
-3. **Add-to-order.** The cart badge increments with a brief scale pulse (`scale 1 → 1.2 → 1` over `motion-fast`) so the action is felt, paired with the confirmation toast.
-4. **Modal & sheet entrance.** Modals fade + scale from 0.96 with `ease-enter` over `motion-emphasis`, green-tinted scrim fading in synchronously. Dismissal is faster via `ease-exit`.
-5. **Reduce motion.** Under `prefers-reduced-motion: reduce`, all tokens collapse to `motion-instant`; the celebratory star earn becomes a simple fade. The app stays warm and usable, just less kinetic.
-
-<!--
-OmD v0.1 Sources — Starbucks
-
-Token grounding:
-- Primary House Green #00704A confirmed via multiple brand-color references and
-  Starbucks Creative Expression (creative.starbucks.com).
-- Typography (SoDo Sans primary, Lander serif, Pike condensed) confirmed via
-  creative.starbucks.com/typography and brand-guide summaries.
-- Accent Spring Green (#00a862), Deep Forest / House Black-Green (#1e3932),
-  warm whites, and Rewards gold (#cba258) are widely documented Starbucks
-  palette values used across web and app surfaces.
-
-Web search (2026-06-06):
-- creative.starbucks.com/typography/ (typefaces)
-- usbrandcolors.com/starbucks-colors, brandpalettes.com, colorswall.com/color/00704a
-  (hex confirmation for #00704A)
-- mobbin.com/colors/brand/starbucks (palette + UI references)
-
-Component geometry (pill buttons 9999px radius, 16px cards, green-tinted shadows)
-and interaction patterns are editorial readings of Starbucks' live web/app
-surfaces and Rewards program design language, not verbatim spec-doc claims.
-
-Personas (§13) are fictional archetypes informed by publicly described
-Starbucks customer segments. Any resemblance to specific individuals is unintended.
--->
+Read from the controls of the home page: buttons change in `0.25s`, ease, and shrink to 95% while pressed. Links in the header and the footer change at once. The movement of pictures was not read.
 
 ## Components
 
-### Buttons
+Read at 1440 by 1000px with a real pointer and the Tab key. The site shows a cookie panel that offers Agree or settings; neither was pressed, and the panel was hidden for the reading. No link was followed.
 
-The signature Starbucks button is a **fully-rounded pill** (`border-radius: 9999px`). This shape echoes the Rewards program's circular language and is the single most recognizable interaction primitive in the system.
+| Component | Height and corners | Padding and type | At rest |
+|---|---|---|---|
+| `rewards-primary-action` | 35.2px, corners 50px | 7px 16px; 16px / 600 | fill `#00754a`, label `#ffffff`, edge `1px solid #00754a` |
+| `text-link` | 18px, square | 0px; 14px / 400 | no fill of its own, label `#006241` |
+| `outline-action` | 35.2px, corners 50px | 7px 16px; 16px / 600 | no fill of its own, label `#00754a`, edge `1px solid #00754a` |
+| `band-action` | 41.3px, corners 50px | 2px 12px; 19px / 300 | fill `#006242`, label `#ffffff`, edge `2px solid #ffffff` |
+| `header-join` | 32.8px, corners 50px | 7px 16px; 14px / 600 | fill `#000000`, label `#ffffff`, edge `1px solid #000000` |
+| `header-sign-in` | 32.8px, corners 50px | 7px 16px; 14px / 600 | no fill of its own, edge `1px solid rgba(0, 0, 0, 0.87)` |
+| `header-link` | 21px, square | 0px; 14px / 700 | no fill of its own |
+| `footer-link` | 40px, square | 8px 0px; 16px / 400 | no fill of its own |
+| `menu-tab` | 51.5px, square | 16px 0px; 13px / 400 | no fill of its own |
+| `status-card` | corners 32px | 40px 24px 72px | fill `#006242`, label `#f7f0e4` |
+| `partner-card` | corners 32px | 24px | fill `#f1ece4`, label `#474542` |
+| `join-panel` | corners 40px | 40px | fill `#f3e9d9`, label `#2c3d28` |
 
-**Primary (Filled Green)**
-- Background: `#00704a`
-- Text: `#ffffff`
-- Border: none
-- Radius: 9999px (pill)
-- Padding: 12px 24px
-- Font: 14px / 600 / SoDo Sans, letter-spacing 0.3px
-- Hover: background `#1e3932` (deep forest)
-- Active/Pressed: background `#16352e`
-- Disabled: background `#d4d4d4`, text `#8c8c8c`
-- Min height: 44px
-- Use: Primary CTA — "Order now", "Join now", "Add to order"
+- `rewards-primary-action`: Join now on the Rewards page, the filled button in the green of the brand, 101.9px wide.
+- `text-link`: A link in running text, underlined at rest.
+- `outline-action`: Order now on the cream parts of the home page, 115.5px wide. On the green parts the same shape is white.
+- `band-action`: Start an order in the green band under the header, 150.4px wide.
+- `header-join`: Join now in the header, 93.3px wide.
+- `header-sign-in`: Sign in in the header, 78.5px wide; label rgba(0, 0, 0, 0.87).
+- `header-link`: MENU, REWARDS and the others in the header: capitals, tracking 1.4px, rgba(0, 0, 0, 0.9).
+- `footer-link`: Links of the footer, rgba(0, 0, 0, 0.58) at rest.
+- `menu-tab`: Menu, Featured, Previous and Favorites in the bar above the menu, on #f9f9f9.
+- `status-card`: Green status, 411 by 654px. Gold status is the same card in #cba258 with #2c3d28 text, Reserve status in #171717 with #f7f0e4.
+- `partner-card`: A partner of Rewards, 411 by 282px.
+- `join-panel`: Free to join, easy to get started, 1264px wide.
 
-**Secondary (Outlined Green)**
-- Background: transparent
-- Text: `#00704a`
-- Border: 1px solid `#00704a`
-- Radius: 9999px (pill)
-- Padding: 12px 24px
-- Font: 14px / 600 / SoDo Sans, letter-spacing 0.3px
-- Hover: background `rgba(0,112,74,0.06)`, border `#1e3932`, text `#1e3932`
-- Use: Secondary action paired with a filled primary — "Sign in", "Learn more"
-
-**Tertiary / Text Link**
-- Background: none
-- Text: `#00704a`
-- Border: none, with `text-decoration: underline` on hover
-- Padding: 8px 12px
-- Font: 14px / 600 / SoDo Sans
-- Use: Low-emphasis inline action
-
-**Dark Surface (Filled White)**
-- Background: `#ffffff`
-- Text: `#00704a`
-- Border: none
-- Radius: 9999px
-- Padding: 12px 24px
-- Font: 14px / 600 / SoDo Sans
-- Use: Primary CTA placed on a deep-forest (`#1e3932`) or photographic dark section
-
-**Rewards / Gold**
-- Background: `#cba258`
-- Text: `#1e3932`
-- Border: none
-- Radius: 9999px
-- Padding: 12px 24px
-- Font: 14px / 700 / SoDo Sans
-- Use: Loyalty / Rewards-specific CTA ("Join Starbucks Rewards")
-
-### Inputs
-
-**Text Field (Default)**
-- Background: `#ffffff`
-- Text: `#1e1e1e`
-- Border: 1px solid `#8c8c8c`
-- Radius: 4px
-- Padding: 14px 16px
-- Font: 16px / 400 / SoDo Sans
-- Label: floating/top label, 12px / 600 / `#4a4a4a`
-- Placeholder: `#8c8c8c`
-- Focus: 2px solid `#00704a`, subtle `0 0 0 3px rgba(0,112,74,0.15)` focus ring
-- Use: Standard form input (account, store search, checkout)
-
-**Text Field (Error)**
-- Border: 2px solid `#e75b52`
-- Helper text: `#e75b52`, 12px / 400, below field
-- Use: Validation failure — paired with one specific, actionable message
-
-**Search Field**
-- Background: `#f2f0eb`
-- Border: none
-- Radius: 9999px (pill, matching button language)
-- Padding: 12px 20px, leading search icon `#6b6b6b`
-- Font: 16px / 400 / SoDo Sans
-- Use: Store locator, menu search
-
-### Cards
-
-**Standard Product Card**
-- Background: `#ffffff`
-- Border: 1px solid `#e8e8e8`
-- Radius: 16px
-- Padding: 0 (image flush to top corners) then 16px content padding
-- Shadow: `0 2px 8px rgba(30,57,50,0.08)`
-- Image: top, full-bleed, matching top radius
-- Use: Menu item, product, promotional tile
-
-**Editorial / Feature Card**
-- Background: `#f1f8f4`
-- Border: none
-- Radius: 20px
-- Padding: 32px
-- Shadow: none — flat warm surface
-- Use: Story blocks, "what's new", campaign features
-
-**Rewards Card**
-- Background: `linear-gradient(135deg, #00704a, #1e3932)`
-- Text: `#ffffff`, star icon `#cba258`
-- Radius: 16px
-- Padding: 24px
-- Shadow: `0 4px 16px rgba(30,57,50,0.18)`
-- Use: Loyalty balance, star count, reward progress
-
-### Badges / Tags
-
-**Status (New / LTO)**
-- Background: `#00704a`
-- Text: `#ffffff`
-- Radius: 9999px
-- Padding: 4px 12px
-- Font: 11px / 700 / SoDo Sans, letter-spacing 0.4px, uppercase
-- Use: "NEW", "LIMITED TIME"
-
-**Rewards (Gold)**
-- Background: `#cba258`
-- Text: `#1e3932`
-- Radius: 9999px
-- Padding: 4px 12px
-- Font: 11px / 700 / SoDo Sans, uppercase
-- Use: Star earnings, member-exclusive markers
-
-**Subtle (Tinted)**
-- Background: `#d4e9e2`
-- Text: `#00704a`
-- Radius: 9999px
-- Padding: 4px 12px
-- Font: 11px / 600 / SoDo Sans
-- Use: Category labels, dietary tags ("Vegan", "New")
-
-### Navigation
-
-**Top Nav Bar**
-- Background: `#ffffff`
-- Height: 72px
-- Border-bottom: 1px solid `#e8e8e8`
-- Logo: circular siren mark, `#00704a`, ~48px
-- Links: `#1e1e1e`, 14px / 600, hover underline in `#00704a`
-- Right CTAs: "Sign in" (outlined pill) + "Join now" (filled green pill)
-- Use: Desktop primary navigation — sticky on scroll
-
-**Footer**
-- Background: `#1e3932` (deep forest) or `#000000`
-- Text: `#ffffff` headings, `#d4d4d4` links
-- Link hover: underline, `#ffffff`
-- Use: Global footer — dark, generous, multi-column
-
-### Toasts / Alerts
-
-**Default Toast**
-- Background: `#1e3932`
-- Text: `#ffffff`
-- Border: none
-- Radius: 8px
-- Padding: 14px 18px
-- Shadow: `0 6px 20px rgba(30,57,50,0.25)`
-- Font: 14px / 600 / SoDo Sans
-- Use: Transient confirmation ("Added to your order")
-
-**Inline Success Banner**
-- Background: `#d4e9e2`
-- Text: `#00704a`
-- Border-left: 4px solid `#00704a`
-- Radius: 8px
-- Padding: 12px 16px
-- Use: Persistent success / informational message
-
-### Dialogs / Modals
-
-**Centered Modal**
-- Background: `#ffffff`
-- Text: `#1e1e1e`
-- Border: none
-- Radius: 16px
-- Padding: 32px
-- Shadow: `0 12px 40px rgba(30,57,50,0.24)`
-- Scrim: `rgba(30,57,50,0.6)` (green-tinted)
-- Use: Confirmation, store selection, account prompts
-
-### Toggles
-
-**Switch**
-- Track: `#00704a` (on) / `#d4d4d4` (off)
-- Thumb: `#ffffff` 20px circle, `0 1px 3px rgba(0,0,0,0.2)`
-- Radius: 9999px
-- Use: Preference settings, notification opt-ins
-
-**Tier 1 sources:** https://www.starbucks.com (live production site, verified via live DOM getComputedStyle).
+---
+**Verified:** 2026-12-29
+**Tier 1 sources:** [home](https://www.starbucks.com/), [menu](https://www.starbucks.com/menu), [Rewards](https://www.starbucks.com/rewards); United States edition.
+**Earlier text:** until this day the file held values worked out from descriptions. None was kept without being read.
+**Conflicts unresolved:** none
 
 ### States
 
-| State | Treatment |
-|---|---|
-| **Empty (no orders)** | Warm single line of `#4a4a4a` body copy ("No orders yet — let's find your favorite") plus a green pill CTA. Encouraging, never blank. |
-| **Empty (search)** | `#6b6b6b` caption ("We couldn't find that — try a different search"), gentle and specific. No illustration of failure. |
-| **Loading (first paint)** | Skeleton blocks at `#f2f0eb` (warm gray) matching final layout; product images as rounded skeleton tiles. Subtle 1.2s shimmer. |
-| **Loading (action)** | In-button spinner in white on the green pill; button width preserved, label hidden, no double-submit. |
-| **Error (inline field)** | 2px `#e75b52` border on input, helper text below in `#e75b52`, one specific actionable sentence. |
-| **Error (toast)** | `#1e3932` background, white 14px text, 8px radius, 3s auto-dismiss, bottom of screen. Warm phrasing. |
-| **Error (blocking)** | Reserved for outage/network. Centered warm message in `#1e1e1e` 18px weight 600, green pill retry button below. |
-| **Success (added to order)** | `#1e3932` toast ("Added to your order") + cart badge count increments with a brief scale pulse. |
-| **Success (stars earned)** | Celebratory moment — gold `#cba258` star animates in, "+25 Stars" counts up, Rewards card balance updates. This is intentionally delightful. |
-| **Disabled** | Button background `#d4d4d4`, text `#8c8c8c`. Inputs keep `#d4d4d4` border so geometry stays stable if re-enabled. |
-| **Selected (store/option)** | 2px `#00704a` border + `#f1f8f4` fill + green check icon. Clear, warm affirmation of choice. |
+| Component | Hover | Pressed | Keyboard focus |
+|---|---|---|---|
+| `rewards-primary-action` | no change seen | no change seen | outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it |
+| `text-link` | the underline goes | the underline goes | outline 2px solid #00754a; outline-offset 1px |
+| `outline-action` | rgba(0, 117, 74, 0.1) | rgba(0, 117, 74, 0.1); 5% smaller | outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it |
+| `band-action` | #00422c | #00422c; rings of white, #00754a and white, 4px in all | rings of white, #00754a and white, 4px in all |
+| `header-join` | rgba(0, 0, 0, 0.7) | rgba(0, 0, 0, 0.7); 5% smaller | outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it |
+| `header-sign-in` | rgba(0, 0, 0, 0.1) | rgba(0, 0, 0, 0.1); 5% smaller | outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it |
+| `header-link` | fg #00754a | fg #00754a | outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it |
+| `footer-link` | fg #000000 | fg #000000 | outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it |
+| `menu-tab` | no change seen | no change seen | outline 2px solid #00754a; outline-offset 1px |
+
+The filled Join now of the Rewards page did not change under the pointer. Disabled, sold-out and error states were not seen.
 
 ## Do's and Don'ts
 
 ### Do
-- Use House Green (`#00704a`) as the singular primary action and brand color
-- Use fully-rounded pill buttons (`border-radius: 9999px`) — it is the signature shape
-- Use warm off-white backgrounds (`#f1f8f4`, `#fafafa`) instead of clinical pure white
-- Let large, appetizing photography lead the layout; let copy live in negative space
-- Tint shadows and scrims with deep forest green (`rgba(30,57,50,...)`)
-- Use SoDo Sans for UI; reserve Lander/Pike for editorial and wayfinding moments
-- Keep generous whitespace (64–96px section padding) to read premium
-- Use gold (`#cba258`) exclusively for Rewards / loyalty surfaces
+
+- Split a part into a picture and a flat colour of the same height.
+- Use #00754a for what can be pressed and #006242 for a ground.
+- Put text on cream rather than on grey.
+- Give buttons a full round and a thin edge.
 
 ### Don't
-- Don't introduce a foreign accent color (blue, purple) for primary actions — green is the sole brand hue
-- Don't use sharp-cornered buttons — pills are the brand
-- Don't use pure black scrims or shadows — always green-tinted
-- Don't crowd CTAs or photography; density reads as cheap
-- Don't substitute a cold geometric sans for SoDo Sans
-- Don't use gold for anything other than Rewards/loyalty
-- Don't use tight line-height on body copy — the brand is unhurried (1.5+)
-- Don't mix all three typefaces inside a single component
+
+- Don't round the corners of the parts of the home page.
+- Don't set headlines in capitals; only the header has them.
+- Don't use gold or near-black outside the levels of Rewards.
+- Don't use the greens as if they were one.
 
 ## Voice & Tone
 
-Starbucks speaks like a warm, knowledgeable barista who genuinely wants your day to be better — friendly, welcoming, never corporate, never pushy. Copy is conversational and human ("Let's get you to your nearest store"), uses contractions, and leads with the customer's moment rather than the product spec. It celebrates ritual and small joys. It is inclusive and warm without being saccharine.
-
-| Context | Tone |
-|---|---|
-| CTAs | Inviting, action-forward ("Order now", "Join now", "Find a store") |
-| Success messages | Warm, affirming ("Your order's on the way", "You've earned 25 Stars") |
-| Error messages | Gentle, specific, never blaming ("We couldn't find that store — try another zip code") |
-| Onboarding | Welcoming second-person, one idea per screen, celebrates joining |
-| Rewards | Celebratory, generous, makes the customer feel rewarded ("Treat yourself — you've earned it") |
-| Empty states | Encouraging, suggests a next step ("No orders yet — let's find your favorite") |
-| Legal / disclosure | Plain, clear, respectful — never hidden, never dense legalese where avoidable |
-
-**Forbidden phrases.** Avoid cold corporate language ("Submit", "Error occurred", "Invalid input"), pushy hard-sell ("Buy now or miss out"), and anything that breaks the warm-third-place feeling. Prefer "Order" over "Purchase", "Join" over "Register", "We couldn't…" over "Failure".
+Warm and brief, like a note on a board: a title with a wink ("One last toast before they go"), one or two sentences about how a drink tastes or how long it stays, and a plain button: Order now. Conditions of Rewards are long and exact, set small at the end. [Home](https://www.starbucks.com/) · [Rewards](https://www.starbucks.com/rewards)
 
 ## Agent Prompt Guide
 
-### Quick Color Reference
-- Primary CTA: House Green (`#00704a`)
-- CTA Hover: Deep Forest (`#1e3932`)
-- Accent Green: Spring Green (`#00a862`)
-- Background: Warm White (`#f1f8f4`) / `#fafafa`
-- Dark Surface: Deep Forest (`#1e3932`)
-- Heading text: Warm Charcoal (`#1e1e1e`)
-- Body text: Body Gray (`#4a4a4a`)
-- Caption text: Secondary Gray (`#6b6b6b`)
-- Placeholder: Disabled Gray (`#8c8c8c`)
-- Border: Border Gray (`#d4d4d4`)
-- Rewards / Loyalty: Gold (`#cba258`)
-- Success: `#00754a` · Error: `#e75b52` · Warning: `#cba258`
+- Button: `#00754a` edge of 1px and label, no fill, full round, 35px high, 7px 16px, 16px / 600; a 10% green fill on hover, 95% of its size while pressed.
+- Part: 420px high, half picture, half `#f5f1eb` or `#006242`, text centred.
+- Title: SoDo Sans 600, 24px / 33.6px, tracking -0.24px; text 19px / 33.25px.
+- Focus: 2px `#00754a` outline, 2px away, with white between.
 
-### Example Component Prompts
-- "Create a primary button: House Green `#00704a` background, white text, SoDo Sans 14px weight 600 with 0.3px letter-spacing, fully-rounded pill (`border-radius: 9999px`), 12px 24px padding, 44px min-height. Hover: background `#1e3932`."
-- "Build a product card: white bg, 1px `#e8e8e8` border, 16px radius, top full-bleed square image, 16px content padding. Title SoDo Sans 18px weight 600 `#1e1e1e`, price 16px weight 700, green pill 'Add' button. Shadow `0 2px 8px rgba(30,57,50,0.08)`."
-- "Design a Rewards card: gradient `linear-gradient(135deg, #00704a, #1e3932)`, white text, gold `#cba258` star icon, 16px radius, 24px padding, star count 28px weight 700. Shadow `0 4px 16px rgba(30,57,50,0.18)`."
-- "Create a hero section: full-bleed coffee photography, bottom green gradient `linear-gradient(rgba(0,0,0,0), rgba(30,57,50,0.7))`, headline in Lander serif 48px white, white-filled pill CTA with `#00704a` text."
-- "Design a text input: white bg, 1px `#8c8c8c` border, 4px radius, 14px 16px padding, SoDo Sans 16px. Focus: 2px `#00704a` border + `0 0 0 3px rgba(0,112,74,0.15)` ring. Floating label 12px weight 600 `#4a4a4a`."
+## Governance
 
-### Iteration Guide
-1. House Green `#00704a` is the only primary action color — never introduce blue/purple
-2. Buttons, badges, chips, search, toggles are all pills (`border-radius: 9999px`)
-3. Backgrounds are warm off-whites (`#f1f8f4` / `#fafafa`), not pure white
-4. Shadows and scrims are deep-forest-tinted (`rgba(30,57,50,...)`)
-5. SoDo Sans for UI; Lander serif and Pike condensed only for hero/editorial/wayfinding
-6. Gold `#cba258` belongs to Rewards only
-7. Be generous with whitespace — premium reads as space; let photography lead
+### Known Gaps
+
+- The history of the company is missing: about.starbucks.com refused the reading.
+- The page of a single drink, the bag and the app were not read.
+- The pages on a phone were not read.

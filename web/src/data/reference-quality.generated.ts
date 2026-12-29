@@ -8359,30 +8359,25 @@ export const REFERENCE_QUALITY = [
   },
   {
     "id": "netflix",
-    "status": "legacy_snapshot",
-    "verifiedAt": "2026-06-06",
-    "tokensExtractedAt": "2026-06-09",
-    "nextReverifyAt": null,
+    "status": "verified_v2",
+    "verifiedAt": "2026-12-29",
+    "tokensExtractedAt": "2026-12-29",
+    "nextReverifyAt": "2027-06-27",
     "renewedSourceCount": 0,
-    "tokenSource": "prose-derived",
-    "claimCount": 176,
-    "evidenceClaimCount": 0,
-    "evidenceCoverage": 0,
-    "surfaceCount": 0,
-    "sourceCount": 0,
+    "tokenSource": "live-extract",
+    "claimCount": 174,
+    "evidenceClaimCount": 174,
+    "evidenceCoverage": 1,
+    "surfaceCount": 3,
+    "sourceCount": 8,
     "conflictCount": 0,
-    "tier1SourceCount": 1,
-    "componentCount": 15,
+    "tier1SourceCount": 4,
+    "componentCount": 11,
     "interactiveComponentCount": 8,
-    "statedComponentCount": 2,
-    "reasonCodes": [
-      "token_source_unverified",
-      "verification_v2_missing"
-    ],
-    "advisoryCodes": [
-      "motion_value_unsourced"
-    ],
-    "paletteGrounding": 0.308
+    "statedComponentCount": 7,
+    "reasonCodes": [],
+    "advisoryCodes": [],
+    "paletteGrounding": null
   },
   {
     "id": "newspicks",
@@ -8518,30 +8513,25 @@ export const REFERENCE_QUALITY = [
   },
   {
     "id": "nike",
-    "status": "legacy_snapshot",
-    "verifiedAt": "2026-06-06",
-    "tokensExtractedAt": "2026-06-09",
-    "nextReverifyAt": null,
+    "status": "verified_v2",
+    "verifiedAt": "2026-12-29",
+    "tokensExtractedAt": "2026-12-29",
+    "nextReverifyAt": "2027-06-27",
     "renewedSourceCount": 0,
-    "tokenSource": "prose-derived",
-    "claimCount": 163,
-    "evidenceClaimCount": 0,
-    "evidenceCoverage": 0,
-    "surfaceCount": 0,
-    "sourceCount": 0,
+    "tokenSource": "live-extract",
+    "claimCount": 129,
+    "evidenceClaimCount": 129,
+    "evidenceCoverage": 1,
+    "surfaceCount": 3,
+    "sourceCount": 6,
     "conflictCount": 0,
-    "tier1SourceCount": 2,
-    "componentCount": 13,
-    "interactiveComponentCount": 7,
-    "statedComponentCount": 1,
-    "reasonCodes": [
-      "token_source_unverified",
-      "verification_v2_missing"
-    ],
-    "advisoryCodes": [
-      "motion_value_unsourced"
-    ],
-    "paletteGrounding": 0.353
+    "tier1SourceCount": 4,
+    "componentCount": 7,
+    "interactiveComponentCount": 5,
+    "statedComponentCount": 4,
+    "reasonCodes": [],
+    "advisoryCodes": [],
+    "paletteGrounding": null
   },
   {
     "id": "nintendo",
@@ -12040,32 +12030,25 @@ export const REFERENCE_QUALITY = [
   },
   {
     "id": "starbucks",
-    "status": "legacy_snapshot",
-    "verifiedAt": "2026-06-06",
-    "tokensExtractedAt": "2026-06-09",
-    "nextReverifyAt": null,
+    "status": "verified_v2",
+    "verifiedAt": "2026-12-29",
+    "tokensExtractedAt": "2026-12-29",
+    "nextReverifyAt": "2027-06-27",
     "renewedSourceCount": 0,
-    "tokenSource": "prose-derived",
-    "claimCount": 182,
-    "evidenceClaimCount": 0,
-    "evidenceCoverage": 0,
-    "surfaceCount": 0,
-    "sourceCount": 0,
+    "tokenSource": "live-extract",
+    "claimCount": 201,
+    "evidenceClaimCount": 201,
+    "evidenceCoverage": 1,
+    "surfaceCount": 3,
+    "sourceCount": 4,
     "conflictCount": 0,
-    "tier1SourceCount": 1,
-    "componentCount": 17,
-    "interactiveComponentCount": 8,
-    "statedComponentCount": 0,
-    "reasonCodes": [
-      "token_source_unverified",
-      "verification_v2_missing"
-    ],
-    "advisoryCodes": [
-      "palette_grounding_low",
-      "motion_value_unsourced",
-      "component_state_prose_only"
-    ],
-    "paletteGrounding": 0.105
+    "tier1SourceCount": 3,
+    "componentCount": 12,
+    "interactiveComponentCount": 9,
+    "statedComponentCount": 9,
+    "reasonCodes": [],
+    "advisoryCodes": [],
+    "paletteGrounding": null
   },
   {
     "id": "starling",
@@ -14731,9 +14714,9 @@ export const REFERENCE_QUALITY = [
 ] as const satisfies readonly ReferenceQualityEntry[];
 
 export const REFERENCE_QUALITY_COUNTS = {
-  "verified_v2": 454,
+  "verified_v2": 457,
   "partial": 86,
-  "legacy_snapshot": 81,
+  "legacy_snapshot": 78,
   "total": 621
 } as const;
 

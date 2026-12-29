@@ -565,6 +565,113 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | alternative for NanumSquare, hangul | NanumSquareNeo. NAVER's own face of the same NanumSquare name, so the square look stays. It sets a little wider. | measured | measurements/naverpay.nanum-square.json | 2026-12-29 |
 | alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. Almost the same as the developer center on an Apple device. Use it where every device must look alike. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 
+## netflix
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | Netflix Sans | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| colors.primary | #e50914 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| colors.primary-hover | #c11119 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| colors.primary-pressed | #99161d | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| colors.on-primary | #ffffff | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| colors.row-hover | #414141 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| colors.canvas | #000000 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| colors.ink | #ffffff | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| colors.surface | #232323 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| colors.row | #2d2d2d | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| colors.footer | #161616 | computed-style | https://www.netflix.com/login | 2026-12-29 |
+| colors.help-canvas | #ffffff | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| colors.help-ink | #221f1f | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| colors.help-action | #0f0f0f | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| colors.help-footer | #fafafa | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| rounded.control | 4px | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| rounded.card | 8px | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| rounded.panel | 16px | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| rounded.help-field | 2px | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| spacing.xs | 4 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| spacing.sm | 6 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| spacing.md | 12 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| spacing.lg | 16 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| spacing.xl | 24 | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.primary-action | type button; backgroundColor #e50914; textColor #ffffff; rounded 4px; padding 12px 24px; height 56px; typography 24px / 500; hover #c11119; pressed bg #99161d; fg rgba(255, 255, 255, 0.7); focus outline 2px solid #ffffff; outline-offset 2px | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.sign-in | type button; backgroundColor #e50914; textColor #ffffff; rounded 4px; padding 4px 16px; height 32px; typography 14px / 500; hover #c11119; pressed bg #99161d; fg rgba(255, 255, 255, 0.7); focus outline 2px solid #ffffff; outline-offset 2px | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.quiet-action | type button; backgroundColor rgba(128, 128, 128, 0.4); textColor #ffffff; rounded 4px; padding 6px 16px; height 40px; typography 16px / 500; hover rgba(128, 128, 128, 0.3); 3% larger; pressed bg rgba(128, 128, 128, 0.3); fg rgba(255, 255, 255, 0.7); 3% larger; focus outline 2px solid #ffffff; outline-offset 2px | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.email-field | type input; backgroundColor rgba(22, 22, 22, 0.7); textColor #ffffff; border 1px solid rgba(128, 128, 128, 0.7); rounded 4px; padding 24px 16px 8px; height 56px; typography 16px / 400; hover no change seen; focus outline 2px solid #ffffff; outline-offset 2px; the label moves to the top of the field | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.title-card | type card; backgroundColor #232323; textColor #ffffff; rounded 8px; padding 0px; height 252px; hover 1.05 times larger; pressed 1.05 times larger | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.question-row | type button; backgroundColor #2d2d2d; textColor #ffffff; padding 24px; height 84px; typography 24px / 400; hover #414141; pressed #414141; focus outline 2px solid #ffffff; outline-offset 2px | live-state-probe | https://www.netflix.com/ | 2026-12-29 |
+| components.plan-panel | type card; textColor #ffffff; rounded 16px | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| components.help-action | type button; backgroundColor #0f0f0f; textColor #ffffff; rounded 4px; padding 12px 20px; height 48px; typography 16px / 700; hover rgba(0, 0, 0, 0.7); pressed bg rgba(0, 0, 0, 0.5); fg rgba(255, 255, 255, 0.7); focus bg #000000; a 2px #000000 line just outside the edge | live-state-probe | https://help.netflix.com/en | 2026-12-29 |
+| components.help-join | type button; textColor #000000; border 1px solid rgba(182, 182, 182, 0.7); rounded 4px; padding 5px 16px 6px; height 34px; typography 14px / 700; hover bg rgba(128, 128, 128, 0.2); border #000000; pressed bg rgba(128, 128, 128, 0.1); fg rgba(0, 0, 0, 0.7); focus a 2px #000000 line just outside the edge | live-state-probe | https://help.netflix.com/en | 2026-12-29 |
+| components.help-search | type input; backgroundColor #ffffff; textColor #000000; rounded 2px; padding 9px 16px 9px 52px; height 42px; typography 16px / 400; hover no change seen; focus no change seen on the input itself | live-state-probe | https://help.netflix.com/en | 2026-12-29 |
+| components.help-card | type card; backgroundColor #ffffff; border 1px solid rgba(128, 128, 128, 0.4); rounded 8px; padding 12px 12px 0px | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| hero | 56px / 70px, 700 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| heading | 24px, 500 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| question | 24px, 400 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| lead | 20px, 500 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| body | 16px / 24px, 400 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| footer | 14px / 21px, 400 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| note | 12px, 400 | computed-style | https://www.netflix.com/ | 2026-12-29 |
+| form-title | 32px, 700 | computed-style | https://www.netflix.com/login | 2026-12-29 |
+| help-title | 40px / 50px, 800 | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| help-group | 18px / 27px, 700 | computed-style | https://help.netflix.com/en | 2026-12-29 |
+| Netflix Sans | a custom family by Dalton Maag, 2017–2023; availability: exclusive to Netflix | official-doc | https://www.daltonmaag.com/portfolio/custom-fonts/netflix-sans.html | 2026-12-29 |
+| the brand site | opens with a sign-in and a request for an account; not entered | official-doc | https://brand.netflix.com/en/ | 2026-12-29 |
+| a path that does not exist | leads to /NotFound, so the pages read are real pages | control | https://www.netflix.com/zz-nonsense-path | 2026-12-29 |
+| alternative for Netflix Sans, latin | Rubik. The same plain, square-shouldered build, and as dark at all three weights. Its corners are slightly rounded. | measured | measurements/netflix.sans.json | 2026-12-29 |
+| alternative for Netflix Sans, latin | Inter. Almost the same width, so lines keep their length. Text is a little lighter. | measured | measurements/netflix.sans.json | 2026-12-29 |
+
+## nike
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, poster | Nike Futura ND | computed-style | https://www.nike.com/ | 2026-12-29 |
+| face, display | Helvetica Now Display Medium | computed-style | https://www.nike.com/ | 2026-12-29 |
+| face, ui | Helvetica Now Text Medium | computed-style | https://www.nike.com/ | 2026-12-29 |
+| face, body | Helvetica Now Text | computed-style | https://www.nike.com/ | 2026-12-29 |
+| colors.primary | #111111 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| colors.on-primary | #ffffff | computed-style | https://www.nike.com/ | 2026-12-29 |
+| colors.canvas | #ffffff | computed-style | https://www.nike.com/ | 2026-12-29 |
+| colors.ink | #111111 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| colors.muted | #707072 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| colors.surface | #f5f5f5 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| colors.border | #e5e5e5 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| colors.conditions | #ff7334 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| colors.button-hover | #cacacb | live-state-probe | https://www.nike.com/ | 2026-12-29 |
+| colors.icon-hover | #e5e5e5 | live-state-probe | https://www.nike.com/ | 2026-12-29 |
+| colors.sale | #007d48 | computed-style | https://www.nike.com/w/mens-shoes-nik1zy7ok | 2026-12-29 |
+| colors.new | #d33918 | computed-style | https://www.nike.com/w/mens-shoes-nik1zy7ok | 2026-12-29 |
+| rounded.none | 0px | computed-style | https://www.nike.com/ | 2026-12-29 |
+| rounded.menu | 8px | computed-style | https://www.nike.com/ | 2026-12-29 |
+| rounded.search | 24px | computed-style | https://www.nike.com/ | 2026-12-29 |
+| rounded.button | 30px | computed-style | https://www.nike.com/ | 2026-12-29 |
+| spacing.sm | 6 | live-state-probe | https://www.nike.com/ | 2026-12-29 |
+| spacing.lg | 16 | live-state-probe | https://www.nike.com/ | 2026-12-29 |
+| spacing.md | 12 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| spacing.page | 48 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| components.picture-action | type button; backgroundColor #ffffff; textColor #111111; rounded 30px; padding 6px 16px; height 36px; typography 16px / 500; hover #cacacb; pressed #cacacb and a ripple from the point pressed | live-state-probe | https://www.nike.com/ | 2026-12-29 |
+| components.header-link | type button; textColor #111111; padding 0px; height 30px; typography 16px / 500; hover a 2px #111111 line under the word; pressed the same line | live-state-probe | https://www.nike.com/ | 2026-12-29 |
+| components.search-field | type input; backgroundColor #f5f5f5; textColor #111111; rounded 24px; padding 7px 0px 9px 2px; height 36px; typography 16px / 500; hover no change seen; pressed the field grows from 124 to 808px | live-state-probe | https://www.nike.com/ | 2026-12-29 |
+| components.icon-action | type button; textColor #111111; rounded 30px; padding 6px; height 36px; hover #e5e5e5; pressed #e5e5e5 and a ripple from the point pressed | live-state-probe | https://www.nike.com/ | 2026-12-29 |
+| components.product-card | type card; textColor #111111; rounded 0px; padding 0px | computed-style | https://www.nike.com/w/mens-shoes-nik1zy7ok | 2026-12-29 |
+| components.menu-panel | type card; backgroundColor #ffffff; border 1px solid #e5e5e5; rounded 8px; padding 8px 0px | computed-style | https://www.nike.com/ | 2026-12-29 |
+| components.question-row | type button; textColor #111111; padding 30px 0px; height 84px; typography 20px / 500; hover no change seen; pressed no change seen | live-state-probe | https://www.nike.com/membership | 2026-12-29 |
+| poster | 76px / 68.4px, 500 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| heading | 32px / 38.4px, 500 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| title | 24px / 28.8px, 500 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| subtitle | 20px / 24px, 500 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| label | 16px / 24px, 500 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| menu | 14px / 21px, 500 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| note | 12px / 18px, 500 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| lead | 20px / 30px, 400 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| body | 16px / 24px, 400 | computed-style | https://www.nike.com/ | 2026-12-29 |
+| list-title | 24px / 31.2px, 500 | computed-style | https://www.nike.com/w/mens-shoes-nik1zy7ok | 2026-12-29 |
+| Helvetica Now | sold by Monotype in three optical sizes: Micro, Text and Display | official-doc | https://www.monotype.com/fonts/helvetica-now | 2026-12-29 |
+| a path that does not exist | answers 404, so the pages read are real pages | control | https://www.nike.com/zz-nonsense-path | 2026-12-29 |
+| alternative for Nike Futura ND, latin | Barlow. For capitals at 800. One of the narrower faces compared, though 4% wider and lighter than the original. | measured | measurements/nike.futura.json | 2026-12-29 |
+| alternative for Helvetica Now Text Medium, latin | Host Grotesk. The same width to within 1%. The running text can use the same family. | measured | measurements/nike.helvetica-medium.json | 2026-12-29 |
+| alternative for Helvetica Now Text, latin | Host Grotesk. As dark, and 1.5% narrower. Choose it to keep buttons and text in one family. | measured | measurements/nike.helvetica-text.json | 2026-12-29 |
+| alternative for Helvetica Now Text, latin | Inter. Almost the same width, so lines keep their length. Its small letters are 3% larger. | measured | measurements/nike.helvetica-text.json | 2026-12-29 |
+
 ## notion
 
 | Claim | Value | Method | Address | Read |
@@ -746,6 +853,66 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | alternative for Pretendard, hangul | Asta Sans. For tools that take Google Fonts only. A line with a car and a time stays almost as long. | measured | measurements/pretendard.variable.json | 2026-12-29 |
 | alternative for Pretendard, hangul | IBM Plex Sans KR. SOCAR sets its own brand center in it. On a product screen it runs a little wider. | measured | measurements/pretendard.variable.json | 2026-12-29 |
 
+## starbucks
+
+| Claim | Value | Method | Address | Read |
+|---|---|---|---|---|
+| face, sans | SoDoSans | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| colors.primary | #00754a | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| colors.band-hover | #00422c | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| colors.on-primary | #ffffff | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| colors.canvas | #ffffff | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| colors.band | #006242 | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| colors.surface | #f5f1eb | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| colors.ink | #000000 | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| colors.bar | #f9f9f9 | computed-style | https://www.starbucks.com/menu | 2026-12-29 |
+| colors.bar-edge | #edebe9 | computed-style | https://www.starbucks.com/menu | 2026-12-29 |
+| colors.link | #006241 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| colors.rewards-canvas | #fffcf7 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| colors.rewards-surface | #f3e9d9 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| colors.rewards-card | #f1ece4 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| colors.rewards-ink | #2c3d28 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| colors.rewards-text | #474542 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| colors.gold | #cba258 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| colors.reserve | #171717 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| colors.on-reserve | #f7f0e4 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| rounded.pill | 50px | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| rounded.group | 24px | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| rounded.card | 32px | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| rounded.panel | 40px | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| spacing.button-y | 7 | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| spacing.button-x | 16 | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| spacing.lg | 24 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| spacing.xl | 40 | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| components.rewards-primary-action | type button; rounded 50px; padding 7px 16px; backgroundColor #00754a; textColor #ffffff; border 1px solid #00754a; height 35.2px; typography 16px / 600; hover no change seen; pressed no change seen; focus outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it | live-state-probe | https://www.starbucks.com/rewards | 2026-12-29 |
+| components.text-link | type button; textColor #006241; padding 0px; height 18px; typography 14px / 400; hover the underline goes; pressed the underline goes; focus outline 2px solid #00754a; outline-offset 1px | live-state-probe | https://www.starbucks.com/rewards | 2026-12-29 |
+| components.outline-action | type button; rounded 50px; padding 7px 16px; textColor #00754a; border 1px solid #00754a; height 35.2px; typography 16px / 600; hover rgba(0, 117, 74, 0.1); pressed rgba(0, 117, 74, 0.1); 5% smaller; focus outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| components.band-action | type button; backgroundColor #006242; textColor #ffffff; border 2px solid #ffffff; rounded 50px; padding 2px 12px; height 41.3px; typography 19px / 300; hover #00422c; pressed #00422c; rings of white, #00754a and white, 4px in all; focus rings of white, #00754a and white, 4px in all | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| components.header-join | type button; rounded 50px; padding 7px 16px; backgroundColor #000000; textColor #ffffff; border 1px solid #000000; height 32.8px; typography 14px / 600; hover rgba(0, 0, 0, 0.7); pressed rgba(0, 0, 0, 0.7); 5% smaller; focus outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| components.header-sign-in | type button; rounded 50px; padding 7px 16px; border 1px solid rgba(0, 0, 0, 0.87); height 32.8px; typography 14px / 600; hover rgba(0, 0, 0, 0.1); pressed rgba(0, 0, 0, 0.1); 5% smaller; focus outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| components.header-link | type button; padding 0px; height 21px; typography 14px / 700; hover fg #00754a; pressed fg #00754a; focus outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| components.footer-link | type button; padding 8px 0px; height 40px; typography 16px / 400; hover fg #000000; pressed fg #000000; focus outline 2px solid #00754a; outline-offset 2px; a white band of 5px inside it | live-state-probe | https://www.starbucks.com/ | 2026-12-29 |
+| components.menu-tab | type button; padding 16px 0px; height 51.5px; typography 13px / 400; hover no change seen; pressed no change seen; focus outline 2px solid #00754a; outline-offset 1px | live-state-probe | https://www.starbucks.com/menu | 2026-12-29 |
+| components.status-card | type card; backgroundColor #006242; textColor #f7f0e4; rounded 32px; padding 40px 24px 72px | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| components.partner-card | type card; backgroundColor #f1ece4; textColor #474542; rounded 32px; padding 24px | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| components.join-panel | type card; backgroundColor #f3e9d9; textColor #2c3d28; rounded 40px; padding 40px | computed-style | https://www.starbucks.com/rewards | 2026-12-29 |
+| title | 24px / 33.6px, 600, tracking -0.24px | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| lead | 19px / 33.25px, 400, tracking -0.19px | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| body | 16px / 24px, 400, tracking -0.16px | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| action | 16px / 19.2px, 600, tracking -0.16px | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| header-action | 14px / 16.8px, 600, tracking -0.16px | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| header-menu | 14px / 21px, 700, tracking 1.4px | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| note | 14px / 21px, 400, tracking -0.16px | computed-style | https://www.starbucks.com/ | 2026-12-29 |
+| page-title | 28px / 38.78px, 700, tracking -0.16px | computed-style | https://www.starbucks.com/menu | 2026-12-29 |
+| group | 24px / 36px, 700, tracking -0.16px | computed-style | https://www.starbucks.com/menu | 2026-12-29 |
+| item | 19px / 28.5px, 400, tracking -0.16px | computed-style | https://www.starbucks.com/menu | 2026-12-29 |
+| tab | 13px / 19.5px, 400, tracking -0.16px | computed-style | https://www.starbucks.com/menu | 2026-12-29 |
+| creative.starbucks.com | not read: its certificate was refused as invalid | control | https://creative.starbucks.com/ | 2026-12-29 |
+| about.starbucks.com | not used: 403 to a browser that says it is headless | control | https://about.starbucks.com/about-us/ | 2026-12-29 |
+| a path that does not exist | answers 404, so the pages read are real pages | control | https://www.starbucks.com/zz-nonsense-path | 2026-12-29 |
+| alternative for SoDoSans, latin | Plus Jakarta Sans. The same two-storey a and round bowls keep the friendly look. It is 3% narrower and a little lighter. | measured | measurements/starbucks.sodo.json | 2026-12-29 |
+| alternative for SoDoSans, latin | Be Vietnam Pro. As dark, so text keeps its colour. Its a has a single storey and it sets 2% wider. | measured | measurements/starbucks.sodo.json | 2026-12-29 |
+
 ## toss-securities
 
 | Claim | Value | Method | Address | Read |
@@ -885,3 +1052,11 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | yeogi.com, 2026-12-29 | refused: a Cloudflare check (403) instead of the page; the values read there keep their day | http-status | https://www.yeogi.com/ | 2026-12-29 |
 | alternative for Pretendard, hangul | Asta Sans. For tools that take Google Fonts only. Even small text such as a 9px badge keeps almost the same length. | measured | measurements/pretendard.variable.json | 2026-12-29 |
 | alternative for Pretendard, hangul | Noto Sans KR. Larger and wider. One step smaller, it fits the dense screens of Yeogiotte. | measured | measurements/pretendard.variable.json | 2026-12-29 |
+
+## Sites that refused
+
+| Reference | Address | Answer | Day |
+|---|---|---|---|
+| revolut | https://www.revolut.com/ | 403 to a browser that says it is headless; the file is left as it was | 2026-12-29 |
+| openai | https://openai.com/ | 403 to a browser that says it is headless; the file is left as it was | 2026-12-29 |
+| discord | https://discord.com/ | 403 to a browser that says it is headless; the file is left as it was | 2026-12-29 |
