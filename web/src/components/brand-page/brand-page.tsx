@@ -261,7 +261,7 @@ function Parts({ page: { parts, told, type }, t }: { page: BrandPageModel; t: Br
             <dl className="bp-told">{toldLines(t.parts, part).map(({ what, value }) => <div key={what}><dt>{what}</dt><dd>{value}</dd></div>)}</dl>
             <div className="bp-said">
               <small>{t.parts.kind[part.kind]}</small>
-              <small>{t.parts.spec(part.button)}</small>
+              <small>{t.parts.spec({ height: part.button.height, radius: part.button.radius })}</small>
               {part.button.site ? <small>{part.button.site}</small> : null}
             </div>
           </div>

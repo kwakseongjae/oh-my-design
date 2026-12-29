@@ -210,22 +210,34 @@ describe("every brand page", () => {
   const page = (id: string, locale: "en" | "ko" = "en") => pages.find((p) => p.page.id === id && p.page.locale === locale)!.page;
   const linesOf = (id: string, name: string, locale: "en" | "ko" = "en") => { const found = page(id, locale).told.find((p) => p.button.name === name)!; return [...toldLines(BRAND_PAGE_COPY[locale].parts, found).map((l) => `${l.what}: ${l.value}`), BRAND_PAGE_COPY[locale].parts.spec(found.button)]; };
 
-  it("gives a button in numbers when a value its drawing needs is not on record, and draws nothing for it", () => {
+  it("gives a button in numbers when a value its drawing needs is not on record or cannot be drawn, and draws nothing for it", () => {
     expect(linesOf("doda", "register")).toEqual(["Label: #ffffff", "Padding: 0px", "Hovered, Pressed: #ff8340", "48px, corners 8px"]);
     expect(linesOf("sparkful", "button-primary")).toEqual(["Label: #ffffff", "Padding: 14px 28px", "56px, pill"]);
     expect(linesOf("surveycake", "button-primary")).toEqual(["Background: #3dba90", "Label: #ffffff", "corners 4px"]);
     expect(linesOf("mailchimp", "login-secondary", "ko")).toEqual(["글자색: #231e15", "여백: 12px 24px", "43.5px, 알약 모양"]);
     for (const id of ["richart", "emag"]) expect(page(id).told.length, id).toBeGreaterThan(0);
-    let told = 0;
+    // On record, but in a colour space this page does not draw: said as it is written.
+    expect(linesOf("lovable", "header-primary-action")).toEqual(["Background: lab(0 0 0 / 0.88)", "Label: lab(98.2716 0 0)", "Padding: 6px 10px", "32px, corners 8px"]);
+    // A background and no corners is still a button; a clear one under a gradient is not what a visitor sees.
+    expect(linesOf("portone", "hero-cta")).toEqual(["Background: linear-gradient(180deg, #363a44 0%, #030712 100%)", "Label: #ffffff", "49.5px"]);
+    expect(linesOf("dailymotion", "button-gradient")).toEqual(["Label: #0d0d0d", "Padding: 0px 16px", "Hovered: #f682f2", "Pressed: #fde1fc", "40px, corners 6px"]);
+    expect(linesOf("emag", "search-button")).toContain("Line: #0082e6");
+    // The brief's main button is the card's.
+    expect(page("surveycake").told.map((p) => p.kind)).toEqual(["main", "secondary"]);
+    let told = 0, colours = 0;
     for (const { md, page } of pages) for (const { button } of page.told) {
       told++;
       // Every value is in the file, and no state is said in the words of whoever wrote it down.
-      for (const value of [button.fill, button.text]) if (value && value !== "transparent") expect(md, `${page.id} ${button.name}`).toContain(value.toLowerCase());
+      for (const value of [button.fill, button.text, button.border]) if (value && value !== "transparent") expect(md, `${page.id} ${button.name}`).toContain(value.toLowerCase());
       for (const value of [button.radius, button.height, button.padding]) for (const n of value?.match(/[\d.]+/g) ?? []) if (value !== "9999px") expect(md, `${page.id} ${button.name}`).toContain(n);
       for (const { value } of toldLines(BRAND_PAGE_COPY[page.locale].parts, { kind: "button", button })) expect(value, `${page.id} ${button.name}`).not.toMatch(/->|::|undefined|NaN|;/);
       expect(page.parts.some((p) => p.sample.name === button.name), `${page.id} ${button.name}`).toBe(false);
+      // A colour the file gives for it is on the card, however it is written.
+      const { bg, fg } = (REGISTRY.find((r) => r.id === page.id)!.tokens?.components as Record<string, Record<string, unknown>> | undefined)?.[button.name] ?? {};
+      for (const [recorded, shown] of [[bg, button.fill], [fg, button.text]]) if (/^(?:#[0-9a-f]{3,8}|[a-z]+\([^()]+\))$/i.test(String(recorded))) { colours++; expect(shown, `${page.id} ${button.name}`).toBe(recorded); }
     }
     expect(told).toBeGreaterThan(100);
+    expect(colours).toBeGreaterThan(100);
   });
 
   it("shows both main buttons of a file that keeps two, each with what it is for", () => {

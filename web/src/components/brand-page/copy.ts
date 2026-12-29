@@ -39,7 +39,7 @@ export interface BrandPageCopy {
   parts: {
     title: string; kind: Record<PartKind, string>; sample: Record<PartKind, string>; spec: (s: Partial<Pick<ComponentSample, "height" | "border" | "radius">>) => string;
     /** The face a part is seen in; null: the device's own. */ face: (name: string | null) => string; seen: (device: NonNullable<Face["device"]>) => string;
-    /** Of a button given in numbers. */ told: string; value: Record<"fill" | "text" | "padding", string>; state: Record<StateKey, string>; paint: Record<Exclude<keyof Paint, "outlineOffset">, string>;
+    /** Of a button given in numbers. */ told: string; value: Record<"fill" | "text" | "border" | "padding", string>; state: Record<StateKey, string>; paint: Record<Exclude<keyof Paint, "outlineOffset">, string>;
     own: (parts: readonly string[]) => string; ownParts: Record<OwnPart, string>;
   };
   logo: { title: string; copy: CopyLabels; get: string };
@@ -84,7 +84,7 @@ export function toldLines(t: BrandPageCopy["parts"], { button }: ToldPart): { wh
     if (value) states.set(value, (states.get(value) ?? new Set()).add(t.state[key]));
   }
   return [
-    ...(["fill", "text", "padding"] as const).flatMap((key) => (button[key] ? [{ what: t.value[key], value: button[key] }] : [])),
+    ...(["fill", "text", "border", "padding"] as const).flatMap((key) => (button[key] ? [{ what: t.value[key], value: button[key] }] : [])),
     ...[...states].slice(0, 3).map(([value, keys]) => ({ what: [...keys].join(", "), value })),
   ];
 }
@@ -191,7 +191,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       sample: { main: "Continue", secondary: "Cancel", danger: "Delete", button: "Continue", input: "Search", badge: "New", tab: "Home" },
       spec: (s) => [s.height, s.border ? `${s.border.split(/\s/)[0]} line` : !s.radius ? null : isRound(s.radius, s.height) ? "pill" : `corners ${s.radius}`].filter(Boolean).join(", "),
       face: (name) => (name ? `Set in ${name}` : "Set in your device's system font"), seen: (d) => `${d.name} ${d.on === "apple" ? "on Apple devices" : "where the device has it"}, ${d.instead} elsewhere`,
-      told: "Where a button is given only in numbers, a value needed to draw it is not on record.", value: { fill: "Background", text: "Label", padding: "Padding" },
+      told: "Where a button is given only in numbers, a value needed to draw it is not on record or cannot be drawn here.", value: { fill: "Background", text: "Label", border: "Line", padding: "Padding" },
       state: { hover: "Hovered", pressed: "Pressed", active: "Pressed", focus: "Focused", disabled: "Disabled", selected: "Selected", checked: "Checked", error: "Error" },
       paint: { fill: "background", text: "label", border: "line", shadow: "shadow", outline: "outline", opacity: "opacity" },
       own: (p) => `Not recorded, or not possible to draw here, and so this site's own: ${p.join(", ")}.`, ownParts: { face: "typeface", size: "15px text", weight: "weight", padding: "side padding", width: "width" },
@@ -253,7 +253,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       sample: { main: "계속하기", secondary: "취소", danger: "삭제", button: "계속하기", input: "검색", badge: "새 글", tab: "홈" },
       spec: (s) => [s.height, s.border ? `선 ${s.border.split(/\s/)[0]}` : !s.radius ? null : isRound(s.radius, s.height) ? "알약 모양" : `모서리 ${s.radius}`].filter(Boolean).join(", "),
       face: (name) => (name ? `${name} 서체` : "기기의 시스템 서체"), seen: (d) => (d.on === "apple" ? `Apple 기기에서는 ${d.name}, 다른 기기에서는 ${d.instead} 서체` : `기기에 따라 ${d.name} 또는 ${d.instead} 서체`),
-      told: "수치로만 적은 버튼은 그리는 데 필요한 값이 기록에 없는 것입니다.", value: { fill: "배경", text: "글자색", padding: "여백" },
+      told: "수치로만 적은 버튼은 그리는 데 필요한 값이 기록에 없거나, 여기서 그릴 수 없는 값입니다.", value: { fill: "배경", text: "글자색", border: "선", padding: "여백" },
       state: { hover: "올렸을 때", pressed: "눌렀을 때", active: "눌렀을 때", focus: "초점이 왔을 때", disabled: "쓸 수 없을 때", selected: "골랐을 때", checked: "표시했을 때", error: "오류일 때" },
       paint: { fill: "배경", text: "글자", border: "선", shadow: "그림자", outline: "바깥선", opacity: "불투명도" },
       own: (p) => `${p.join(", ")}: 확인되지 않았거나 여기서 그릴 수 없어 이 사이트의 값으로 그렸습니다.`, ownParts: { face: "서체", size: "글자 크기 15px", weight: "굵기", padding: "좌우 여백", width: "너비" },

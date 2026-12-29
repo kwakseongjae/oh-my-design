@@ -85,7 +85,7 @@ export interface WebFaces { sheets: { family: string; href: string }[]; asks: { 
 export interface LogoCard { key: string; picture: LogoPicture; onDark: boolean }
 export type PartKind = "main" | "secondary" | "danger" | "button" | "input" | "badge" | "tab";
 export interface Part { kind: PartKind; sample: ComponentSample; /** Of two main buttons: what the file keeps this one for, or where. */ use?: string }
-/** A button its file records without a value a drawing needs: given in numbers. */
+/** A button that cannot be drawn for one of its values: given in numbers. */
 export interface ToldPart { kind: PartKind; button: ToldButton }
 export interface ScreenShot { key: string; title: string; src: string; masked: boolean }
 export interface ScreensSection { count: number; wide: ScreenShot | null; phones: ScreenShot[]; shot: string | null; signedOut: boolean; masked: boolean; published: boolean }
@@ -166,7 +166,7 @@ export function stripOf(colors: ColorModel): Swatch[] {
 /* ─────────── components ─────────── */
 
 const SECONDARY = /secondary|outline|ghost|tertiary|neutral|subtle|weak/i, DANGER = /danger|destructive|delete/i;
-const buttonKind = (name: string, mainIds: readonly string[] = []): PartKind => (mainIds.includes(name) ? "main" : DANGER.test(name) ? "danger" : SECONDARY.test(name) ? "secondary" : "button");
+const buttonKind = (name: string, mainIds: readonly string[]): PartKind => (mainIds.includes(name) ? "main" : DANGER.test(name) ? "danger" : SECONDARY.test(name) ? "secondary" : "button");
 
 const PARTS = 4;
 /** Up to four parts that show most of a look: the main button, one unlike it, a field; then whatever else is drawable. */
@@ -199,9 +199,9 @@ export function partsOf(components: readonly ComponentSample[], mainIds: readonl
 }
 
 /** The buttons told in numbers, as many as there is room for beside the drawn ones, none twice. */
-const toldBeside = (told: readonly ToldButton[], drawn: number): ToldPart[] => {
+const toldBeside = (told: readonly ToldButton[], drawn: number, mainIds: readonly string[]): ToldPart[] => {
   const said = (b: ToldButton) => JSON.stringify({ ...b, name: "", site: "" });
-  return told.filter((b, i) => told.findIndex((o) => said(o) === said(b)) === i).slice(0, PARTS - drawn).map((button) => ({ kind: buttonKind(button.name), button }));
+  return told.filter((b, i) => told.findIndex((o) => said(o) === said(b)) === i).slice(0, PARTS - drawn).map((button) => ({ kind: buttonKind(button.name, mainIds), button }));
 };
 
 /* ─────────── type ─────────── */
@@ -515,13 +515,13 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),
     points: notes.points.map((p) => ({ title: say(p.title[locale], source), text: say(p.text[locale], source), value: shownValue(placeOf(p.on, source), locale) })),
   } : null;
-  const mains = mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) });
+  const mains = mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }), mainIds = mains.map((b) => b.id);
   const useOf = ({ id, purpose, surface }: MainButton) => (purpose ? (locale === "ko" ? notes?.uses?.[id] : purpose) : surface && SURFACE_WORDS[locale][surface]);
-  const parts = partsOf(recorded.components, mains.map((b) => b.id)).map((p): Part => {
+  const parts = partsOf(recorded.components, mainIds).map((p): Part => {
     const main = mains.length > 1 && mains.find((b) => b.id === p.sample.name), use = main && useOf(main);
     return { ...p, sample: legible(p.sample, copy.parts.sample[p.kind]), ...(use ? { use: use[0].toUpperCase() + use.slice(1) } : {}) };
   });
-  const told = toldBeside(recorded.told, parts.length);
+  const told = toldBeside(recorded.told, parts.length, mainIds);
 
   const shape = shapeOf(recorded.shape, lead?.hex ?? null);
   /** What this page shows, as the claims name it. */
