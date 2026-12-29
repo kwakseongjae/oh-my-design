@@ -41,6 +41,8 @@ export interface BriefSource {
   urls: { page: string; page_ko?: string; raw: string };
   frontmatter: Data;
   sections: { title: string; markdown: string }[];
+  /** The file's values were taken out of its text, not read on a page: no brand colour is chosen from them, here or on the brand page. */
+  fromProse?: boolean;
   /** reference.json's fonts.substitutes: brand face -> script -> measurement. */
   substituteMeasurements?: unknown;
 }
@@ -281,7 +283,7 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     return { line: `${t.button}${where}: ${parts.join(", ")}`, found, missing };
   };
 
-  const lead = leadColor(Object.entries(colors).flatMap(([name, value]) => (typeof value === "string" && HEX.test(value) ? [{ name, value }] : [])));
+  const lead = source.fromProse ? null : leadColor(Object.entries(colors).flatMap(([name, value]) => (typeof value === "string" && HEX.test(value) ? [{ name, value }] : [])));
   const described = buttons.map(describe);
   values.push(...described.flatMap((d) => d.found));
   if (described.length) {

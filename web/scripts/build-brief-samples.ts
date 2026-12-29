@@ -30,7 +30,7 @@ function sourceOf(entry: (typeof REGISTRY)[number]): BriefSource {
     status: quality.status === "legacy_snapshot" ? "legacy" : quality.status, ...(quality.verifiedAt ? { verifiedAt: quality.verifiedAt } : {}),
     urls: { page, raw: `${SITE}/${entry.id}/design.md`, ...(hasKoDetail(entry.country, quality.status) ? { page_ko: `${SITE}/ko/design-systems/${entry.id}` } : {}) },
     frontmatter: (parseV3(markdown) as { frontmatter: Record<string, unknown> }).frontmatter, sections: sectionsOf(markdown),
-    substituteMeasurements: sidecar.fonts?.substitutes, readOn: (path) => sidecar.verification_v2?.claims?.[path]?.captured,
+    fromProse: entry.tokens?.source === "prose-derived", substituteMeasurements: sidecar.fonts?.substitutes, readOn: (path) => sidecar.verification_v2?.claims?.[path]?.captured,
   };
 }
 const sources = new Map(REGISTRY.map((entry) => [entry.id, sourceOf(entry)]));

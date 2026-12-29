@@ -3,7 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { REGISTRY } from "@/data/registry.generated";
 import { hasKoDetail } from "@/lib/i18n/ko-detail";
+import { recordedOf } from "@/lib/brand-page/recorded.server";
 import { briefOf } from "@/lib/mcp/catalog";
+import { loadDetail } from "@/lib/references/detail-loader.server";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { sectionsOf } from "@/lib/mcp/search-data.mjs";
@@ -45,6 +47,19 @@ describe("over the whole catalogue", () => {
     for (const id of ["abema", "airbnb"]) for (const lang of ["en", "ko"] as const) {
       expect(briefOf(id, { lang }).text).not.toContain("word-break: keep-all");
     }
+  });
+
+  it("names as the brand's colour only the one the brand page shows as its main one", () => {
+    let named = 0;
+    for (const { id } of REGISTRY) {
+      const lead = recordedOf(loadDetail(id)!).colors?.lead?.hex, brand = value(id, "brand");
+      if (brand) { named++; expect(brand.toLowerCase(), id).toBe(lead?.toLowerCase()); }
+    }
+    expect(named).toBeGreaterThan(50);
+    // Written down from prose: no brand colour, and the rest of the brief as it was.
+    expect(value("openai", "brand")).toBeUndefined();
+    expect(briefOf("openai").text).not.toMatch(/Brand colour/i);
+    expect(briefOf("openai").values.length).toBeGreaterThan(0);
   });
 
   it("copies every value from the file, at the path it names", () => {
