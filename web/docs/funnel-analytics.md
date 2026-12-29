@@ -147,8 +147,8 @@ no dimension added:
 | `act_handoff` | **add** | dual-fired from export/prompt/install | kind, surface, reference? | canonical deduplicated activation audience |
 | `bld_source_format_view` | **retired 2026-10-13** (add) | — | reference, format | DESIGN.md/Tailwind/CSS/DTCG source tab selected |
 | `bld_source_format_export` | **retired 2026-10-13** (add) | — | reference, format, action | selected source artifact copied/downloaded |
-| `col_view` | add | — | collection, color_family? | collection landing rendered |
-| `col_open` | add | — | collection, origin, color_family? | collection opened from index/directory/related (`builder` origin retired 2026-10-13) |
+| `col_view` | **not sent** (the list has no collection menu since 2026-12-29) | — | collection, color_family? | collection landing rendered |
+| `col_open` | **not sent** since 2026-12-29 | — | collection, origin, color_family? | collection opened from index/directory/related (`builder` origin retired 2026-10-13) |
 | `col_builder_click` | **retired 2026-10-13** (add) | — | collection, color_family | color collection transferred into builder filter |
 | `ref_share_copy` | add | — | reference, location, artifact | detail/evolution share URL copied |
 | `bm_entry` | add | — | origin, experiment_version | Home CLI evidence link opened |

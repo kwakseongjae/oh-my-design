@@ -8,6 +8,7 @@ const PATHS = {
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   down: <path d="M12 4v12m-5-5 5 5 5-5M5 20h14" />,
   link: <path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />,
+  close: <path d="m6 6 12 12M18 6 6 18" />,
   menu: <path d="M4 8h16M4 16h16" />,
 } satisfies Record<string, ReactNode>;
 

@@ -72,11 +72,12 @@ export function fieldOf({ id, category }: { id: string; category: string }): Fie
 }
 
 /** Three companies to show for a field on the list, each with a mark of its own. */
-export const FIELD_FACES: Partial<Record<Field, readonly [string, string, string]>> = {
+export const FIELD_FACES: Record<Field, readonly [string, string, string]> = {
   fintech: ["toss", "kakaobank", "stripe"], ecommerce: ["coupang", "musinsa", "pinkoi"], work: ["notion", "slack", "wanted"], dev: ["github", "vercel", "supabase"],
   ai: ["openai", "claude", "perplexity"], media: ["netflix", "spotify", "tving"], social: ["kakao", "discord", "reddit"], travel: ["airbnb", "yanolja", "myrealtrip"],
   education: ["duolingo", "class101", "inflearn"], automotive: ["kia", "bmw", "hyundai"], healthcare: ["gangnamunni", "goodoc", "nhs"], move: ["uber", "kakaot", "socar"],
   food: ["baemin", "starbucks", "yogiyo"], "design-tools": ["figma", "framer", "miro"], device: ["apple", "samsung", "sony"], marketing: ["mailchimp", "hubspot", "stibee"],
   read: ["ridi", "naverwebtoon", "kakaopage"], news: ["bbc", "theguardian", "wired"], jobs: ["jobkorea", "wantedly", "soomgo"], game: ["nexon", "nintendo", "krafton"],
   telecom: ["softbank", "lguplus", "taiwanmobile"], home: ["ohouse", "zigbang", "dabang"],
+  government: ["gov24", "govuk", "krds"], portal: ["naver", "ibm", "microsoft"], event: ["fever", "frip", "accupass"], rest: ["tumblbug", "octopusenergy", "pinkfong"],
 };
