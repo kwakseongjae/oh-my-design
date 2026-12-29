@@ -269,7 +269,7 @@ Netflix publishes principles about how it works, not about design. Its culture m
 What the pages do, read on 2026-12-29:
 
 1. **The art is the colour.** The interface is black, white and grey; posters bring the rest.
-2. **Red is the way in.** It marks Get Started and Sign In and no other control.
+2. **Red is the way in.** It marks Get Started, Sign In and, on the sign-in page, Continue. No other control that was read has it.
 3. **One thing to do.** The first screen has a single field and a single button.
 
 ### Personas

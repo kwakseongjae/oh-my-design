@@ -19,7 +19,7 @@ typography:
     fontWeight: 500
     lineHeight: 68.4px
     fontFamily: Nike Futura ND, sans-serif
-    use: capitals over a picture
+    use: large capitals, over a picture or on the white page
   heading:
     fontSize: 32px
     fontWeight: 500
@@ -159,7 +159,7 @@ fonts:
         - latin
       evidence:
         - live-surface-use
-      surface: the large capitals over pictures on nike.com
+      surface: the large capitals of nike.com, over pictures and once on white
       platforms:
         - web
       source: https://www.nike.com/
@@ -244,7 +244,7 @@ fonts:
 
 Nike's shop is pictures first. On 2026-12-29 the home page of nike.com opens with one photograph over the full width, two words in heavy capitals set tighter than their own height (76px on a line of 68.4px), a sentence and a small white button. Everything around the pictures is white, near-black (`#111111`) and grey. [Home](https://www.nike.com/)
 
-Three voices of type divide the work. Nike Futura ND shouts, and only over pictures. Helvetica Now in Medium names things: menus, buttons, products, prices. Helvetica Now in Regular explains. Colour outside the pictures is a signal: green for a lower price, red-orange for something new.
+Three voices of type divide the work. Nike Futura ND shouts: in white over pictures, and once in near-black on the white page (Trending). Helvetica Now in Medium names things: menus, buttons, products, prices. Helvetica Now in Regular explains. Colour outside the pictures is a signal: green for a lower price, red-orange for something new.
 
 **Key characteristics:**
 - Full-width pictures with square corners; the controls on them are round
@@ -316,7 +316,7 @@ Text over pictures is `#ffffff`.
 
 | Surface | Latin | Who says so |
 |---|---|---|
-| nike.com, capitals over pictures | Nike Futura ND | drawn by Chromium, 2026-12-29 |
+| nike.com, large capitals | Nike Futura ND | drawn by Chromium, 2026-12-29 |
 | nike.com, titles of 20 to 32px | Helvetica Now Display Medium | the same |
 | nike.com, buttons, menus, products | Helvetica Now Text Medium | the same |
 | nike.com, running text | Helvetica Now Text | the same |
@@ -326,7 +326,7 @@ Text over pictures is `#ffffff`.
 
 | Role | Face | Size | Line height | Weight | Tracking | Use | Read |
 |---|---|---:|---:|---:|---:|---|---|
-| `poster` | Nike Futura ND | 76px | 68.4px | 500 | normal | capitals over a picture | 2026-12-29 |
+| `poster` | Nike Futura ND | 76px | 68.4px | 500 | normal | large capitals, over a picture or on the white page | 2026-12-29 |
 | `heading` | Helvetica Now Display Medium | 32px | 38.4px | 500 | normal | Inside Nike, a large part of the page | 2026-12-29 |
 | `title` | Helvetica Now Display Medium | 24px | 28.8px | 500 | normal | title of a row | 2026-12-29 |
 | `list-title` | Helvetica Now Text Medium | 24px | 31.2px | 500 | normal | title of a product list | 2026-12-29 |
@@ -418,7 +418,7 @@ Disabled, sold-out, loading and error states were not seen.
 ### Do
 
 - Let one picture fill the width and put a white round button on it.
-- Set capitals tight, with a line height of 0.9, and only over pictures.
+- Set capitals tight, with a line height of 0.9: white over a picture, #111111 on the page.
 - Use #111111 for text and icons.
 - Keep green for a lower price and red-orange for news.
 

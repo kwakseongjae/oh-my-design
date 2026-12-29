@@ -91,7 +91,7 @@
    "evidence": [
     "live-surface-use"
    ],
-   "surface": "the large capitals over pictures on nike.com",
+   "surface": "the large capitals of nike.com, over pictures and once on white",
    "platforms": [
     "web"
    ],
@@ -389,7 +389,7 @@
      "fontSize": "76px",
      "fontWeight": 500,
      "lineHeight": "68.4px",
-     "use": "capitals over a picture"
+     "use": "large capitals, over a picture or on the white page"
     }
    }
   },
