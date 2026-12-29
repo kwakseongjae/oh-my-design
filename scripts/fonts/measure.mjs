@@ -35,6 +35,7 @@ import { CANDIDATES, poolFor } from "./candidates.mjs";
 import { TARGETS } from "./targets.mjs";
 import { ensureCandidateFiles, defaultCacheDir } from "./fetch-candidates.mjs";
 import { readFontInfo } from "./sfnt.mjs";
+import { checkRefusal, openUrl } from "../../web/scripts/lib/open-browser.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -236,8 +237,9 @@ export async function openPage(browser, url) {
   page.on("response", (r) => {
     if (/\.(woff2?|otf|ttf)(\?|$)/i.test(r.url()) && !r.url().includes(FONT_ROUTE)) fontResponses.push({ status: r.status(), url: r.url() });
   });
-  const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 90_000 });
+  const resp = await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 90_000 });
   await page.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => {});
+  await checkRefusal(page, resp, url);
   await page.evaluate(() => document.fonts.ready.then(() => true));
   return { context, page, status: resp?.status() ?? null, finalUrl: page.url(), fontResponses };
 }

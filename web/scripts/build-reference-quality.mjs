@@ -84,8 +84,8 @@ function loadDriftConfirmations() {
  *
  * It is two-stage on purpose. A single curl pass reported 127 failures; opening
  * each one in a real browser recovered 95 of them. Publishing the one-stage
- * number would have marked 127 references defective when 22 are. Same lesson as
- * the drift sweep's 403s, one step further: a desktop UA on curl is not enough.
+ * number would have marked 127 references defective when 22 are. A failed
+ * curl is not a dead page.
  */
 function loadDeadSources() {
   const dataDir = join(REPO_ROOT, "data");

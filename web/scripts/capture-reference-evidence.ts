@@ -3,7 +3,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readReferenceSource } from "./lib/reference-source.mjs";
-import { chromium, type Page, type Response as PlaywrightResponse } from "playwright-core";
+import { launchBrowser, openUrl, Refused } from "./lib/open-browser.mjs";
+import type { Page, Response as PlaywrightResponse } from "playwright-core";
 import {
   aggregateReferenceEvidence,
   isLinkDefaultOnlyChange,
@@ -605,7 +606,7 @@ async function captureInteractions(page: Page, surfaceId: string): Promise<{
     const before = new URL(beforeUrl);
     const after = new URL(page.url());
     if (`${after.origin}${after.pathname}${after.search}` !== `${before.origin}${before.pathname}${before.search}`) {
-      await page.goto(beforeUrl, { waitUntil: "domcontentloaded", timeout: 45_000 }).catch(() => null);
+      await openUrl(page, beforeUrl, { waitUntil: "domcontentloaded", timeout: 45_000 }).catch(unlessRefused);
       await page.waitForTimeout(180);
       return;
     }
@@ -720,6 +721,11 @@ const STEP_BUDGET_MS = Number(option("--step-budget-ms") ?? "90000");
 const ROUTE_BUDGET_MS = Number(option("--route-budget-ms") ?? "300000");
 const TOTAL_BUDGET_MS = Number(option("--total-budget-ms") ?? "900000");
 class StepTimeout extends Error {}
+/** A page that fails to load is lived with; a site that refuses is not. */
+function unlessRefused(error: unknown): null {
+  if (error instanceof Refused) throw error;
+  return null;
+}
 function withTimeout<T>(work: Promise<T>, ms: number, label: string): Promise<T> {
   work.catch(() => {});
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -727,11 +733,8 @@ function withTimeout<T>(work: Promise<T>, ms: number, label: string): Promise<T>
   return Promise.race([work, expiry]).finally(() => clearTimeout(timer));
 }
 
-const browser = await chromium.launch({ executablePath: chromePath, headless: true, args: ["--disable-http2"] });
-const context = await browser.newContext({
-  userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36",
-  viewport: { width: 1440, height: 900 },
-});
+const browser = await launchBrowser({ executablePath: chromePath });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const cssByUrl = new Map<string, string>();
 async function collectCss(response: PlaywrightResponse): Promise<void> {
   const contentType = response.headers()["content-type"] ?? "";
@@ -749,8 +752,14 @@ const stateEvidence: Record<string, string[]> = {};
 const interactionEvidence: InteractionEvidence[] = [];
 let discovery = { routes: [] as string[], fontOrLicenseUrls: [] as string[], publicDesignSystemUrls: [] as string[] };
 
-await page.goto(homepage, { waitUntil: "domcontentloaded", timeout: 45_000 });
-await page.waitForTimeout(1_200);
+try {
+  await openUrl(page, homepage, { waitUntil: "domcontentloaded", timeout: 45_000, wait: 1_200 });
+} catch (error) {
+  if (!(error instanceof Refused)) throw error;
+  console.error(`[reference-evidence] ${error.message}; no bundle written`);
+  await browser.close();
+  process.exit(1);
+}
 await dismissObstructions(page);
 await waitForRender(page);
 discovery = await discoverRoutes(page, homepage);
@@ -766,7 +775,7 @@ let currentStep = "navigate";
 async function captureRoute(index: number, url: string) {
   currentStep = "navigate";
   if (index > 0) {
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45_000 }).catch(() => null);
+    await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 45_000 }).catch(unlessRefused);
     await page.waitForTimeout(900);
     await dismissObstructions(page);
     currentStep = "render-wait";
@@ -827,7 +836,7 @@ async function replacePage(url: string): Promise<void> {
   await withTimeout(page.close(), 10_000, "page.close").catch(() => {});
   page = await context.newPage();
   page.on("response", collectCss);
-  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45_000 }).catch(() => null);
+  await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 45_000 }).catch(unlessRefused);
   await page.waitForTimeout(900);
   await dismissObstructions(page);
   await waitForRender(page);
@@ -843,6 +852,8 @@ for (const [index, url] of routeUrls.entries()) {
   try {
     captured = await withTimeout(captureRoute(index, url), ROUTE_BUDGET_MS, url);
   } catch (error) {
+    // The routes after it on the same site are not asked either: openUrl remembers the refusal.
+    if (error instanceof Refused) { skippedRoutes.push({ url, reason: error.message }); continue; }
     if (!(error instanceof StepTimeout)) throw error;
     skippedRoutes.push({ url, reason: `no result within ${ROUTE_BUDGET_MS}ms (stuck at: ${currentStep})` });
     console.error(`[reference-evidence] skipped ${url}: stuck at ${currentStep} past ${ROUTE_BUDGET_MS}ms; replacing the page`);

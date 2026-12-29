@@ -30,9 +30,11 @@
  *            button of a region, newsletter or promo dialog that traps focus. Never an Accept, Confirm or country choice.
  *            Recorded in boot.closed; the scroll video page does not repeat it.)
  *            --browser headless|worker (default headless; worker opens headed Chrome with its own UA and a fresh temporary
- *            profile, never the owner's profile; locale, viewport, Accept-Language and launch args stay the same)
- *            --viewport desktop|phone (default desktop, 1440x1000. phone is 390x844 with touch, a phone user agent and
- *            DPR 2: for a product that is a mobile web. Hover is still read with a mouse pointer; rules behind
+ *            profile, never the owner's profile; locale, viewport and Accept-Language stay the same. It is no second try at a
+ *            site that refused the headless one)
+ *            --viewport desktop|phone (default desktop, 1440x1000. phone is 390x844 with touch and DPR 2, under the
+ *            browser's own user agent: for a product that is a mobile web. A site that picks its phone page by user agent
+ *            serves its desktop page here; open its mobile address instead. Hover is still read with a mouse pointer; rules behind
  *            @media (hover: hover) do not apply on a touch context, and the note in `notes` says so. Recorded in
  *            boot.viewport and boot.device.)
  *            --shots dir (opt-in PNG crops: <key>-rest/hover/pressed/focus.png, 12px padding clamped to the viewport;
@@ -49,8 +51,8 @@
  *            :root (computed) and every one declared in a stylesheet, open shadow roots and adopted sheets included, with
  *            its first selector; the top-15 rendered bg / text / border colours and the text colour inside <p>; the font
  *            family on body / h1 / button, the loaded faces and the @font-face sources; cross-origin sheets it could not read)
- *            --retries 3 --retry-wait 60000 (block/403 policy) · --budget 420000 · --close-timeout 5000 · --help
- *   exit     0 ok · 1 error · 2 usage · 3 budget/signal, partial JSON · 4 blocked or unreachable after the retries (boot.block)
+ *            --retries 3 --retry-wait 60000 (for a page that did not load; a refusal, 403 or a challenge page, ends the reading at once) · --budget 420000 · --close-timeout 5000 · --help
+ *   exit     0 ok · 1 error · 2 usage · 3 budget/signal, partial JSON · 4 refused, or unreachable after the retries (boot.block)
  *
  * METHOD (one load; the order matters)
  *   load "load"+wait → dismiss consent (reject/necessary-only buttons only — never Accept) → tag controls → identity + REST
@@ -129,7 +131,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { chromium } from "playwright-core";
+import { checkRefusal, launchBrowser, openUrl } from "./lib/open-browser.mjs";
 
 // ───────────────────────────── arguments ─────────────────────────────
 const argv = process.argv.slice(2);
@@ -198,23 +200,21 @@ const BUDGET = Number(g.budget ?? 420000);
 const OUT = g.out ?? null;
 const QUIET = !!g.quiet;
 const SUMMARY = !!g.summary;
-// Headless keeps the existing plain desktop UA. Worker uses the headed Chrome's actual UA.
-const REAL_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 const DPR = g.dpr === undefined ? null : Number(g.dpr);
 if (DPR !== null && !(DPR >= 1 && DPR <= 4)) { console.error("--dpr must be a number from 1 to 4"); process.exit(2); }
 // --viewport phone (2026-11-21): a service whose product is a mobile web (queenit's storefront) shows its buttons and
-// prices only at phone width, and many Korean services pick the mobile site by user agent, not by width. The phone
-// context is 390x844 with touch, a phone user agent and DPR 2 (unless --dpr says otherwise). The default stays the
+// prices only at phone width. The phone context is 390x844 with touch and DPR 2 (unless --dpr says otherwise), under the
+// browser's own user agent: many Korean services pick the mobile site by user agent, and those serve their desktop page
+// here, so open the mobile address itself (m.example.com) where there is one. The default stays the
 // 1440x1000 desktop every earlier measurement used; boot.viewport and boot.device record which one a file holds.
 const VIEWPORT_NAME = g.viewport ?? "desktop";
 if (VIEWPORT_NAME !== "desktop" && VIEWPORT_NAME !== "phone") { console.error('--viewport must be "desktop" or "phone"'); process.exit(2); }
 const PHONE = VIEWPORT_NAME === "phone";
-const PHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
 const VIEWPORT = PHONE ? { width: 390, height: 844 } : { width: 1440, height: 1000 };
 const VIEWPORT_LABEL = `${VIEWPORT.width}x${VIEWPORT.height}`;
 const CONTEXT = PHONE
-  ? { viewport: VIEWPORT, deviceScaleFactor: DPR ?? 2, isMobile: true, hasTouch: true, userAgent: PHONE_UA, locale: LOCALE, extraHTTPHeaders: { "Accept-Language": `${LOCALE},${LANG_BASE};q=0.9,en;q=0.8` } }
-  : { viewport: VIEWPORT, ...(DPR ? { deviceScaleFactor: DPR } : {}), ...(BROWSER === "headless" ? { userAgent: REAL_UA } : {}), locale: LOCALE, extraHTTPHeaders: { "Accept-Language": `${LOCALE},${LANG_BASE};q=0.9,en;q=0.8` } };
+  ? { viewport: VIEWPORT, deviceScaleFactor: DPR ?? 2, isMobile: true, hasTouch: true, locale: LOCALE, extraHTTPHeaders: { "Accept-Language": `${LOCALE},${LANG_BASE};q=0.9,en;q=0.8` } }
+  : { viewport: VIEWPORT, ...(DPR ? { deviceScaleFactor: DPR } : {}), locale: LOCALE, extraHTTPHeaders: { "Accept-Language": `${LOCALE},${LANG_BASE};q=0.9,en;q=0.8` } };
 
 // --census (2026-10-29): PROBE_BRIEF items 1–3 in one evaluation, so a sandboxed worker gets them through the capture
 // MCP tool instead of writing its own browser script. Open shadow roots are walked (SBB's Lyne renders in them).
@@ -274,8 +274,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const raceClose = (p) => Promise.race([Promise.resolve(p).catch(() => {}), sleep(CLOSE_TIMEOUT)]);
 const result = {
   tool: "probe-keyboard-states.mjs",
-  boot: { url, locale: LOCALE, viewport: VIEWPORT_LABEL, ...(PHONE ? { device: "phone: touch, mobile viewport, DPR " + (DPR ?? 2) + ", user agent " + PHONE_UA } : {}), loads: 0, startedAt: new Date(T0).toISOString(), settleMinMs: SETTLE_MIN, settleCapMs: SETTLE_CAP, maxTabs: MAX_TABS, tabSettleMs: TAB_SETTLE, cycleAfter: CYCLE_AFTER, maxKids: MAX_KIDS, upDefault: g.up ? Number(g.up) : UP_DEFAULT },
-  controls: {}, walk: [], notes: PHONE ? ["phone viewport: the page was loaded with touch and a phone user agent; hover was read with a mouse pointer, and rules behind @media (hover: hover) do not apply on this context"] : [],
+  boot: { url, locale: LOCALE, viewport: VIEWPORT_LABEL, ...(PHONE ? { device: "phone: touch, mobile viewport, DPR " + (DPR ?? 2) + ", the browser's own user agent" } : {}), loads: 0, startedAt: new Date(T0).toISOString(), settleMinMs: SETTLE_MIN, settleCapMs: SETTLE_CAP, maxTabs: MAX_TABS, tabSettleMs: TAB_SETTLE, cycleAfter: CYCLE_AFTER, maxKids: MAX_KIDS, upDefault: g.up ? Number(g.up) : UP_DEFAULT },
+  controls: {}, walk: [], notes: PHONE ? ["phone viewport: the page was loaded at phone size with touch, under the browser's own user agent, so a site that picks its phone page by user agent served its desktop page; hover was read with a mouse pointer, and rules behind @media (hover: hover) do not apply on this context"] : [],
 };
 if (EVIDENCE) result.boot.browser = BROWSER;
 if (DPR) result.boot.deviceScaleFactor = DPR;
@@ -903,7 +903,7 @@ async function scrollVideo(dir, visual) {
     context.on("page", (p) => { if (p !== pg) p.close().catch(() => {}); });
     video = pg.video();
     if (!video) throw new Error("scroll video recorder unavailable");
-    await evidenceStep("scroll load", (timeout) => pg.goto(url, { waitUntil: "load", timeout }), 45000, loadReserve);
+    await evidenceStep("scroll load", (timeout) => openUrl(pg, url, { waitUntil: "load", timeout }), 45000, loadReserve);
     await evidenceStep("scroll load wait", () => sleep(WAIT), Math.max(0, WAIT) + 1000, consentReserve);
     const consent = await evidenceStep("scroll consent", () => pg.evaluate(consentFn), 5000, consentReserve);
     if (consent) {
@@ -1007,31 +1007,33 @@ async function settleFor(cs) {
 
 async function loadWithRetries() {
   const attempts = [];
-  const blockRe = /access denied|forbidden|just a moment|attention required|captcha|are you (a )?robot|unusual traffic|request blocked|request unsuccessful|비정상적인 접근|접근이 거부|접근 제한/i;
   for (let n = 0; n <= RETRIES; n++) {
     if (n > 0) { result.notes.push(`retry ${n}/${RETRIES} after ${RETRY_WAIT}ms`); await sleep(RETRY_WAIT); }
     const context = await browser.newContext(CONTEXT);
     await context.addInitScript(inPage, { maxKids: MAX_KIDS });
     const pg = await context.newPage();
     result.boot.loads++;
-    let resp = null, gotoError = null;
+    let resp = null, gotoError = null, refused = null;
+    const look = () => checkRefusal(pg, resp, url).catch((e) => { refused = e; });
     try { resp = await pg.goto(url, { waitUntil: "load", timeout: 45000 }); } catch (e) { gotoError = String(e.message || e).split("\n")[0].slice(0, 140); }
-    await sleep(WAIT);
-    const info = await pg.evaluate(() => ({ title: document.title, lang: document.documentElement.lang, href: location.href, text: (document.body?.innerText || "").slice(0, 400), len: (document.body?.innerText || "").length })).catch(() => null);
+    await look();   // before the wait: a challenge gets no time to solve itself
+    if (!refused) { await sleep(WAIT); await look(); }
+    const info = await pg.evaluate(() => ({ title: document.title, lang: document.documentElement.lang, href: location.href, userAgent: navigator.userAgent, webdriver: navigator.webdriver })).catch(() => null);
     const status = resp ? resp.status() : null;
     const chain = [];
     for (let r = resp?.request().redirectedFrom(); r; r = r.redirectedFrom()) chain.unshift(r.url());
-    const blocked = !info || (status !== null && status >= 400) || blockRe.test(info.title) || (info.len < 800 && blockRe.test(info.text));
-    attempts.push({ status, title: info?.title ?? null, gotoError, blocked });
+    const blocked = !info || refused !== null || (status !== null && status >= 400);
+    attempts.push({ status, title: info?.title ?? null, gotoError, blocked, ...(refused ? { refused: refused.message } : {}) });
     if (!blocked) {
-      Object.assign(result.boot, { status, finalUrl: info.href, title: info.title, htmlLang: info.lang, contentLanguage: resp?.headers()["content-language"] ?? null, redirectChain: chain, attempts });
+      Object.assign(result.boot, { status, finalUrl: info.href, userAgent: info.userAgent, webdriver: info.webdriver, title: info.title, htmlLang: info.lang, contentLanguage: resp?.headers()["content-language"] ?? null, redirectChain: chain, attempts });
       context.on("page", (p) => { if (p !== pg) { result.notes.push(`extra page opened: ${p.url()}`); p.close().catch(() => {}); } });
       return pg;
     }
     await raceClose(context.close());
+    if (refused) { console.error(refused.message); break; }
   }
   const last = attempts[attempts.length - 1];
-  result.boot.block = { status: last.status, title: last.title, attempts };
+  result.boot.block = { status: last.status, title: last.title, ...(last.refused ? { refused: last.refused } : {}), attempts };
   await emitAndExit(4);
 }
 
@@ -1275,8 +1277,8 @@ function summaryText() {
 }
 
 async function main() {
-  // chromium.launch owns a fresh temporary profile in both modes; never supply a userDataDir.
-  browser = await chromium.launch({ headless: BROWSER === "headless", ...(process.env.OMD_CHROME_PATH ? { executablePath: process.env.OMD_CHROME_PATH } : { channel: "chrome" }), args: ["--disable-blink-features=AutomationControlled"] });
+  // launchBrowser owns a fresh temporary profile in both modes; never supply a userDataDir.
+  browser = await launchBrowser({ headless: BROWSER === "headless" });
   page = await loadWithRetries();
   const consent = await page.evaluate(consentFn).catch(() => null);
   if (consent) { await sleep(1500); await page.waitForLoadState("load").catch(() => {}); await sleep(Math.min(WAIT, 4000)); }

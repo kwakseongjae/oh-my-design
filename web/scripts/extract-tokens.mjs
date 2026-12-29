@@ -20,14 +20,13 @@
  * adjudicate (legacy-vs-live vs wrong) and assign canonical roles. This script
  * never writes DESIGN.md.
  *
- * Requires global playwright + @projectwallace/css-analyzer:
- *   NODE_PATH=$(npm root -g) node scripts/extract-tokens.mjs stripe
+ * Exits 1 without a result when the site refuses an automated browser or answers with an error page.
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { analyze } from '@projectwallace/css-analyzer'; // web devDependency
+import { checkRefusal, launchBrowser, openUrl } from './lib/open-browser.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REFS = join(__dirname, '..', 'references');
@@ -35,12 +34,6 @@ const REFS = join(__dirname, '..', 'references');
 const id = process.argv[2];
 const asJson = process.argv.includes('--json');
 if (!id) { console.error('usage: extract-tokens.mjs <ref-id> [--json]'); process.exit(1); }
-
-// playwright is large — kept as a GLOBAL install, resolved here (set GLOBAL_ROOT
-// to override). Install once: `npm i -g playwright && npx playwright install chrome`.
-const GROOT = process.env.GLOBAL_ROOT || execSync('npm root -g').toString().trim();
-const pw = await import(pathToFileURL(join(GROOT, 'playwright', 'index.js')).href);
-const chromium = pw.chromium ?? pw.default?.chromium;
 
 function norm(c) { let h = String(c).trim().toLowerCase(); const m = h.match(/rgba?\(([^)]+)\)/); if (m) { const p = m[1].split(',').map(s => parseFloat(s)); if (p.length >= 4 && p[3] < 0.5) return null; const [r, g, b] = p; if ([r, g, b].some(Number.isNaN)) return null; h = '#' + [r, g, b].map(n => Math.round(n).toString(16).padStart(2, '0')).join(''); } if (/^#[0-9a-f]{3}$/.test(h)) h = '#' + h.slice(1).split('').map(x => x + x).join(''); return /^#[0-9a-f]{6}$/.test(h) ? h : null; }
 function hsl(hex) { const r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; const s = mx === mn ? 0 : l > .5 ? (mx - mn) / (2 - mx - mn) : (mx - mn) / (mx + mn); return { s, l }; }
@@ -62,13 +55,22 @@ const homepage = (md.match(/^homepage:\s*"?([^"\n]+)"?/m) || [])[1];
 const ourPrimary = (md.match(/^primary_color:\s*"?(#[0-9a-fA-F]{6})/m) || [])[1]?.toLowerCase();
 if (!homepage) { console.error(`no homepage for ref '${id}'`); process.exit(1); }
 
-const browser = await chromium.launch({ headless: true, args: ['--disable-http2'] });
-const ctx = await browser.newContext({ userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36', viewport: { width: 1440, height: 900 } });
+const browser = await launchBrowser();
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
 const cssChunks = [];
 page.on('response', async r => { const ct = r.headers()['content-type'] || ''; if (ct.includes('css') || r.url().endsWith('.css')) { try { cssChunks.push(await r.text()); } catch {} } });
-await page.goto(homepage, { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {});
-await page.waitForTimeout(1200);
+try {
+  const res = await openUrl(page, homepage, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  if (res?.status() >= 400) throw new Error(`HTTP ${res.status()}`);
+  await page.waitForLoadState('networkidle', { timeout: 45000 }).catch(() => {});
+  await page.waitForTimeout(1200);
+  await checkRefusal(page, res, homepage);
+} catch (error) {
+  console.error(`${id}: ${String(error.message).split('\n')[0]}`);
+  await browser.close();
+  process.exit(1);
+}
 const modalActions = await dismissModals(page);
 await page.waitForTimeout(300);
 const computed = await page.evaluate(() => { const cnt = {}; for (const el of document.querySelectorAll('button,a[class],[class*="btn" i],[class*="cta" i],h1,h2')) { if (el.closest('[role=dialog]')) continue; const s = getComputedStyle(el); for (const c of [s.backgroundColor, s.color]) cnt[c] = (cnt[c] || 0) + 1; } return cnt; });

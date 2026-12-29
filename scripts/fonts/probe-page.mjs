@@ -12,15 +12,16 @@
 // `family` is the name in the page's CSS; `face` is what the font file calls itself. A face with web: false came from this
 // Mac: origin "macos" ships with it, "macos-asset" is a font macOS downloads on demand, "user" was installed by the
 // machine's owner and another reader would not see it. Nothing here says what iOS, Android or Windows draw.
-// The browser is headless Chromium under its own name; --mobile sets a phone's size and user agent.
+// The browser is headless Chromium under its own name; --mobile sets a phone's size and touch, not its name, so a site that
+// picks its phone page by user agent serves the desktop one: give its mobile address. A site that refuses is not read.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { chromium } from "playwright-core";
+import { checkRefusal, openUrl } from "../../web/scripts/lib/open-browser.mjs";
 
-const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true,
-  userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1" };
+const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 const DESKTOP = { viewport: { width: 1440, height: 900 } };
 
 /** Family name -> where this Mac has it from. */
@@ -96,8 +97,9 @@ async function probe(browser, url, { mobile, locale, shot, local }) {
     const page = await context.newPage();
     const files = [];
     page.on("response", (r) => { if (r.request().resourceType() === "font") files.push({ status: r.status(), url: r.url().slice(0, 240) }); });
-    const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    const res = await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
+    await checkRefusal(page, res, url);
     for (let y = 0; y < 8; y++) { await page.mouse.wheel(0, 900); await page.waitForTimeout(250); }
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" })); // a header that shrinks on scroll is read at rest
     await page.waitForTimeout(700);

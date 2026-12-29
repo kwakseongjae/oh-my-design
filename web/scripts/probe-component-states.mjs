@@ -28,6 +28,7 @@
  *
  * 종료 규율(2026-09-29): 결과를 먼저 출력·flush한 뒤에 브라우저를 닫고, 모든 close()는 시간 제한과 경주시키며,
  * 끝은 항상 process.exit다. 멈추면 --budget 뒤에 읽은 것만 출력한다.
+ *   사이트가 자동 브라우저를 거절하면(403, 확인 화면) 그 자리에서 끝낸다: exit 4.
  *   --budget 420000 (전체 예산 ms, 소진 시 exit 3) · --close-timeout 5000 (close() 시간 제한 ms)
  *   멈춘 호출을 보려면: DEBUG=pw:api node scripts/probe-component-states.mjs <url> …
  *
@@ -56,7 +57,7 @@
  *   로드로 여러 컨트롤을 재려면 probe-keyboard-states.mjs를 쓴다.
  *   --max-kids 150 (비교할 후손 수) · --up 3 (비교할 조상 단계)
  */
-import { chromium } from "playwright-core";
+import { launchBrowser, openUrl, Refused } from "./lib/open-browser.mjs";
 
 const argv = process.argv.slice(2);
 const url = argv.find((a) => /^https?:\/\//.test(a));
@@ -98,21 +99,6 @@ const nth = Number(opt("nth", "0"));
 /** 비교할 후손 수와 조상 단계 (2026-09-30, 머리말 "비교 범위"). */
 const maxKids = Number(opt("max-kids", "150"));
 const upLevels = Number(opt("up", "3"));
-const CHROME = process.env.OMD_CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-
-/**
- * 실제 브라우저처럼 보이게 한다.
- *
- * 2026-09-17 측정: 60개 표본에서 10개가 HTTP 403으로 막혔고(coupang, yanolja, woowahan,
- * wanted, tesla, sony, panasonic, china-airlines, inflearn, cgv) **전부 헤드리스 탐지였다.**
- * user-agent와 언어 헤더를 붙이고 자동화 플래그를 끄자 넷을 다시 시도했을 때 넷 다 200으로
- * 돌아왔다. 차단을 "발행 방식 때문에 불가능"으로 분류하면 천장을 실제보다 낮게 잡는다.
- *
- * 이건 우회가 아니라 **공개 페이지를 사람이 보는 것과 같은 조건으로 받는 것**이다. 로그인,
- * 유료 장벽, 접근 제어를 넘지 않는다 — 그런 표면은 애초에 이 카탈로그의 증거가 아니다.
- */
-const REAL_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
-const LAUNCH = { headless: true, args: ["--disable-http2", "--disable-blink-features=AutomationControlled"] };
 /**
  * `--locale`. Hardcoded ko-KR until 2026-09-22, which is wrong for every non-KR
  * surface and actively dangerous on the ones that redirect by language: mi.com,
@@ -121,7 +107,7 @@ const LAUNCH = { headless: true, args: ["--disable-http2", "--disable-blink-feat
  */
 const LOCALE = opt("locale", "ko-KR");
 const LANG_BASE = LOCALE.split("-")[0];
-const CONTEXT = { viewport: { width: 1440, height: 1000 }, userAgent: REAL_UA,
+const CONTEXT = { viewport: { width: 1440, height: 1000 },
   locale: LOCALE,
   extraHTTPHeaders: { "Accept-Language": `${LOCALE},${LANG_BASE};q=0.9,en;q=0.8` } };
 
@@ -133,7 +119,7 @@ function rgbPattern(hex) {
   return `${r},\\s*${g},\\s*${b}`;
 }
 
-const browser = await chromium.launch({ executablePath: CHROME, ...LAUNCH });
+const browser = await launchBrowser();
 
 /**
  * 종료 규율 (2026-09-29). 이 스크립트는 모든 상태를 읽은 **뒤에** `await browser.close()`가 끝나야 결과를
@@ -174,8 +160,7 @@ async function visit(act) {
     window.__omdOne = (sel) => { for (const r of roots()) { const e = r.querySelector(sel); if (e) return e; } return null; };
   });
   const page = await context.newPage();
-  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
-  await page.waitForTimeout(waitMs);
+  await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 45000, wait: waitMs });
 
   // 동의 배너는 숨기기만 하면 포커스 트랩이 남는다 — 대상을 찾기 전에 거부 버튼을 누른다.
   // Sainsbury's(2026-09-26)는 배너를 닫기 전까지 hover·focus가 전부 "변화 없음"으로 읽혔다.
@@ -503,6 +488,7 @@ async function capture(name, fn) {
     await fn(v);
     states[name] = await read(v.frame);
   } catch (err) {
+    if (err instanceof Refused) { console.error(err.message); await finish(4); }
     unmeasured[name] = String(err?.message ?? err).split("\n")[0].slice(0, 96);
   } finally { if (v) await raceClose(v.page.close()); }
 }
