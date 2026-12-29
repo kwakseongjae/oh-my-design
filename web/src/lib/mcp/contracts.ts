@@ -2,6 +2,8 @@ import { z } from "zod";
 import metadata from "./catalog.generated.json";
 import { PKG_VERSION } from "@/data/version.generated";
 import { BRIEF_PURPOSES } from "@/lib/brief/brief";
+import { LOGO_FORMATS, LOGO_KINDS, TERMS } from "@/lib/logo-index.server";
+import { REFERENCE_CATEGORIES } from "@/lib/reference-categories";
 
 export const NOTICE = "Descriptions of public product surfaces for design reference. Not affiliated with or endorsed by the companies named.";
 export const CATALOG = { ...metadata, version: PKG_VERSION };
@@ -27,7 +29,8 @@ export const titles = {
   get_tokens: "Get design tokens with evidence",
   get_component_states: "Get component values and states",
   compare_references: "Compare references side by side",
-  get_logo: "Get a company's logo and its terms",
+  search_logos: "Find logos and icons",
+  get_logo: "Get one company's logo",
   list_screen_types: "List screen types",
   search_screens: "Search product screens",
   get_service_screens: "List a service's screens",
@@ -42,7 +45,8 @@ export const descriptions = {
   get_tokens: "Token values with evidence, and faces with their substitutes. Name groups to keep it small.",
   get_component_states: "Components at rest and their measured hover, pressed and focus values.",
   compare_references: "The same values of 2 to 4 references side by side.",
-  get_logo: "A company's own logo files, their terms and how it asks for removal.",
+  search_logos: "Several companies' logos and icons in one call, by name or by country and category.",
+  get_logo: "One company's logo files by id, with their terms and removal form.",
   list_screen_types: `Types of real product screens, with counts. ${SCREEN_USE}`,
   search_screens: `Find real product screens by type, service or words. ${SCREEN_USE}`,
   get_service_screens: `One service's screens by type. ${SCREEN_USE}`,
@@ -71,6 +75,14 @@ export const inputs = {
   get_tokens: z.object({ id, groups: z.array(z.enum(TOKEN_GROUPS)).min(1).max(TOKEN_GROUPS.length).optional() }).strict(),
   get_component_states: z.object({ id, component: z.string().min(1).max(160).optional(), evidence: z.boolean().optional().describe("Add each value's source, method and date.") }).strict(),
   compare_references: z.object({ ids: z.array(id).min(2).max(4).refine((ids) => new Set(ids).size === ids.length, "Use distinct reference ids."), aspects: z.array(z.enum(ASPECTS)).min(1).max(ASPECTS.length).optional() }).strict(),
+  search_logos: z.object({
+    names: z.array(z.string().max(80)).max(20).optional().describe("In any language."),
+    country: z.array(z.string()).optional(),
+    category: z.array(z.enum(REFERENCE_CATEGORIES)).optional(),
+    kind: z.enum(LOGO_KINDS).optional(),
+    format: z.enum(LOGO_FORMATS).optional(),
+    limit: z.number().int().min(1).max(20).optional(),
+  }).strict(),
   get_logo: z.object({ id }).strict(),
   list_screen_types: z.object({}).strict(),
   search_screens: z.object({
@@ -92,6 +104,11 @@ export const inputs = {
   }).strict(),
 };
 export type ToolName = keyof typeof inputs;
+/**
+ * The tools that hand out companies' marks or pictures of their screens. A second address that serves values only would
+ * leave out exactly these.
+ */
+export const MARK_AND_SCREEN_TOOLS = ["search_logos", "get_logo", "list_screen_types", "search_screens", "get_service_screens", "get_screen_context"] as const satisfies readonly ToolName[];
 export type ToolInput<T extends ToolName> = z.infer<(typeof inputs)[T]>;
 
 const record = z.record(z.string(), z.json());
@@ -138,6 +155,12 @@ export const fontsSchema = z.object({
   safe_defaults: z.record(z.string(), z.array(z.object({ family: z.string(), label: z.literal("safe default (not the brand face)") }))).optional(),
   narrative: z.string().optional(),
 });
+const termsSchema = z.object({
+  status: z.enum(Object.values(TERMS) as [string, ...string[]]),
+  rule: z.string().optional(), rule_url: z.string().optional(), read: z.string().optional(),
+});
+const removalSchema = z.object({ how: z.string(), url: z.string() });
+const companySchema = z.object({ id: z.string(), name: z.string(), display_name_ko: z.string().optional() });
 const common = {
   catalog: z.object({ version: z.string(), reference_ast: z.string(), generated: z.string() }),
   notice: z.literal(NOTICE), absent: z.array(z.string()),
@@ -162,14 +185,30 @@ const referenceOutputs = {
     ...common, references: z.array(summarySchema),
     rows: z.array(z.object({ aspect: z.enum(ASPECTS), path: z.string(), values: z.record(z.string(), valueSchema), absent: z.array(z.string()) })),
   }),
-  get_logo: z.object({
-    ...common, reference: z.object({ id: z.string(), name: z.string(), urls: urlsSchema }),
-    logos: z.array(z.object({
-      variant: z.string(), url: z.string(), format: z.literal("svg"), default: z.boolean(), for_dark_background: z.boolean().optional(),
-      source: z.string(), source_url: z.string().optional(), licence: z.string(), licence_note: z.string().optional(), attribution: z.string().optional(),
+  search_logos: z.object({
+    ...common, total: z.number().int(),
+    companies: z.array(companySchema.extend({
+      asked: z.array(z.string()).optional(), country: z.string(), category: z.string().optional(), page: z.string().optional(),
+      files: z.array(z.object({
+        url: z.string(), kind: z.enum(LOGO_KINDS), format: z.enum(LOGO_FORMATS), width: z.number(), height: z.number(), for_dark_background: z.boolean().optional(),
+        source: z.string(), source_url: z.string().optional(), licence: z.string().optional(), licence_note: z.string().optional(), attribution: z.string().optional(),
+        terms: termsSchema,
+      })),
     })),
-    icon: z.object({ url: z.string(), format: z.string(), width: z.number(), height: z.number(), source_url: z.string(), page_url: z.string(), captured: z.string(), note: z.string() }).optional(),
-    guideline_url: z.string().optional(), withheld: z.string().optional(), ownership: z.string(), removal: z.object({ how: z.string(), url: z.string() }),
+    withheld: z.array(companySchema.extend({ asked: z.array(z.string()).optional(), reason: z.string(), rule_url: z.string() })).optional(),
+    no_file: z.array(companySchema.extend({ asked: z.array(z.string()), held_instead: z.array(z.string()).optional() })).optional(),
+    not_found: z.array(z.object({ asked: z.string(), similar: z.array(companySchema).optional() })).optional(),
+    note: z.string(), ownership: z.string(), removal: removalSchema,
+  }),
+  get_logo: z.object({
+    ...common, reference: z.object({ id: z.string(), name: z.string(), urls: urlsSchema.optional() }),
+    logos: z.array(z.object({
+      variant: z.string(), url: z.string(), format: z.literal("svg"), width: z.number(), height: z.number(), default: z.boolean(), for_dark_background: z.boolean().optional(),
+      source: z.string(), source_url: z.string().optional(), licence: z.string(), licence_note: z.string().optional(), attribution: z.string().optional(),
+      terms: termsSchema,
+    })),
+    icon: z.object({ url: z.string(), format: z.string(), width: z.number(), height: z.number(), source_url: z.string(), page_url: z.string(), captured: z.string(), note: z.string(), terms: termsSchema }).optional(),
+    guideline_url: z.string().optional(), withheld: z.string().optional(), ownership: z.string(), removal: removalSchema,
   }),
 };
 

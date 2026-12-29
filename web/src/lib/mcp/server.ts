@@ -4,7 +4,7 @@ import { after } from "next/server";
 import { briefOf, compareReferences, getComponentStates, getDesignMd, getReference, getTokens, searchReferences } from "./catalog";
 import { CatalogError, descriptions, envelope, errorEnvelope, inputs, outputs, type ToolName } from "./contracts";
 import { getScreenContext, getServiceScreens, listScreenTypes, searchScreens } from "./screens";
-import { getLogo } from "./logo";
+import { getLogo, searchLogos } from "./logo";
 import { countToolCall } from "./operations";
 import { MAX_RESPONSE_BYTES, toolResult } from "./response";
 import { screenImage } from "./screen-image";
@@ -16,7 +16,8 @@ const INSTRUCTIONS = [
   "Usual order: search_references to find an id (ids are exact, a similar name is never substituted), get_design_brief for the few values to start from, then get_tokens, get_component_states or get_design_md only for what the brief does not have. What a brief leaves out is named in not_in_brief; the full file may have it.",
   "Verified references come first in a search; the others say unverified. A value listed under absent, a state under not_measured and a value marked unsourced are what they say: leave out what is not known, never invent it. A face labelled a substitute is not the brand's.",
   "For screens: search_screens, then get_screen_context (image returns the picture). Screens were shot signed out; each names its service, date, rights and how it is taken down, and not_known_for_this_screen says what the data cannot tell. With nothing published these tools answer empty and say so.",
-  "Marks and screens belong to their companies.",
+  "For logos: search_logos once with every company's name, in any language, or with a country and category; get_logo is one company by id. A company under withheld, no_file or not_found has no file here: say so, never draw or guess its logo.",
+  "Marks and screens belong to their companies; read a file's terms before using it.",
 ].join(" ");
 
 /** What the SDK checks a call and its answer against. What a client is told is TOOL_LIST. */
@@ -25,7 +26,7 @@ function definition<T extends ToolName>(tool: T) {
 }
 
 export function createMcpServer(): McpServer {
-  const server = new McpServer({ name: "oh-my-design", version: "2.2.0" }, { capabilities: { tools: {} }, instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "oh-my-design", version: "2.3.0" }, { capabilities: { tools: {} }, instructions: INSTRUCTIONS });
   type Data = Record<string, unknown>;
   async function call(tool: ToolName, run: () => Data | Promise<Data>, ids: readonly string[] = [], extra: (data: Data) => Parameters<typeof toolResult>[2] = () => ({})) {
     after(() => countToolCall(tool, ids));
@@ -46,6 +47,7 @@ export function createMcpServer(): McpServer {
   server.registerTool("get_tokens", definition("get_tokens"), (args) => call("get_tokens", () => getTokens(args), [args.id]));
   server.registerTool("get_component_states", definition("get_component_states"), (args) => call("get_component_states", () => getComponentStates(args), [args.id]));
   server.registerTool("compare_references", definition("compare_references"), (args) => call("compare_references", () => compareReferences(args), args.ids));
+  server.registerTool("search_logos", definition("search_logos"), (args) => call("search_logos", () => searchLogos(args)));
   server.registerTool("get_logo", definition("get_logo"), (args) => call("get_logo", () => getLogo(args), [args.id]));
 
   // Screens: real product screens, each beside its service's measured DESIGN.md. Every result names whose the screen

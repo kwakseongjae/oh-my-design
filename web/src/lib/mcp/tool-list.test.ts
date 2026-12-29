@@ -16,11 +16,11 @@ async function connected(server: McpServer) {
 }
 
 describe("tools/list", () => {
-  it("is what the server sends, and stays a tenth of the 77,275 characters it was with the output contracts in it", async () => {
+  it("is what the server sends, and stays within 8,500 characters (77,275 with the output contracts in it)", async () => {
     const sent = await (await connected(createMcpServer())).listTools();
     expect(sent).toEqual(TOOL_LIST);
     expect(sent.tools.map((t) => t.name)).toEqual(Object.keys(inputs));
-    expect(JSON.stringify(sent).length).toBeLessThanOrEqual(7_727);
+    expect(JSON.stringify(sent).length).toBeLessThanOrEqual(8_500);
   });
 
   it("asks for exactly what the SDK would list from the same contracts, but for the dialect line", async () => {
