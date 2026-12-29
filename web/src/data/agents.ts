@@ -2,8 +2,8 @@
  * The agents a person can hand a design to, in the order the pages show them, and what each one is given once.
  *
  * All nine are shown (owner, 2026-12-29). What a page says about one is only what somebody did: `steps` are written down
- * from a run, never from documentation, and `tested` is the day an agent answered from this server. An agent without
- * steps gets the address to paste and the sentence that nobody here has tried it yet.
+ * from a run, never from documentation, and `tested` is the day an agent answered from this server. One without a day
+ * says so wherever it is offered, steps or not; one without steps gets the address to paste.
  *
  * Names and marks: agent-marks.ts, keyed by the same ids.
  */
@@ -68,7 +68,7 @@ export const AGENTS: readonly Agent[] = [
     action: { en: "Copy the Codex command", ko: "Codex 명령 복사" },
   },
   {
-    id: "chatgpt", tested: { on: "2026-12-29", evidence: "docs/agent-doors/E2E.md" }, way: ADDRESS,
+    id: "chatgpt", tested: null, way: ADDRESS,
     setup: { kind: "address", text: same(MCP_ADDRESS) },
     steps: IN_CHATGPT,
     givenAt: 1,
@@ -123,8 +123,8 @@ export const AGENTS: readonly Agent[] = [
   },
 ];
 
-/** The agent a page starts on: the one that takes a single press. */
-export const FIRST_AGENT: AgentId = "claude";
+/** The agent each page starts on: one that somebody here has connected and seen answer. */
+export const FIRST_AGENT: Readonly<Record<"brand" | "connect", AgentId>> = { brand: "claude-code", connect: "muse" };
 
 /** What one agent is given, for the client: text to copy, or an address to open. */
 export interface Handover { agent: AgentId; what: "command" | "settings" | "address" | "message" | "link"; label: string; text?: string; href?: string }
@@ -133,5 +133,10 @@ export function handoverOf(agent: Agent, locale: PageLocale): Handover {
   return { agent: agent.id, what: setup.kind, label: agent.action[locale], ...(setup.kind === "link" ? { href: setup.href } : { text: setup.text[locale] }) };
 }
 
-/** Said wherever an agent nobody here has connected is offered. */
-export const UNTRIED: Both<string> = { en: "We have not tried this one ourselves yet.", ko: "저희가 아직 직접 연결해 보지 않았습니다." };
+/** Said wherever an agent is offered that has not answered from this server: some were connected, some were not. Null: it has. */
+export function untriedLine({ tested, steps }: Agent, locale: PageLocale): string | null {
+  if (tested) return null;
+  return (steps ? CONNECTED : UNTRIED)[locale];
+}
+const UNTRIED: Both<string> = { en: "We have not tried this one ourselves yet.", ko: "저희가 아직 직접 연결해 보지 않았습니다." };
+const CONNECTED: Both<string> = { en: "We have connected this one, but have not had an answer from it yet.", ko: "연결은 해 봤지만, 아직 답을 받아 보지는 못했습니다." };

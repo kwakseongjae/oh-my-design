@@ -11,7 +11,7 @@ import { CONNECT_PATH, type PageLocale } from "@/components/kit/paths";
 import { RightsNote } from "@/components/kit/rights-note";
 import { TopBar } from "@/components/kit/top-bar";
 import { AGENT_MARKS } from "@/data/agent-marks";
-import { AGENTS, FIRST_AGENT, handoverOf, MCP_ADDRESS, UNTRIED, type Agent } from "@/data/agents";
+import { AGENTS, FIRST_AGENT, handoverOf, MCP_ADDRESS, untriedLine, type Agent } from "@/data/agents";
 import { AgentChooser, CopyAddress, type Choice } from "./controls";
 import { CONNECT_COPY } from "./copy";
 import "@/components/brand-a/chrome.css";
@@ -41,7 +41,7 @@ export function ConnectPage({ locale }: { locale: PageLocale }) {
               <CopyAddress address={MCP_ADDRESS} labels={t.address} />
             </div>
           </section>
-          <AgentChooser choices={choices} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT)} label={t.agents} said={COPY_SAID[locale]} />
+          <AgentChooser choices={choices} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT.connect)} label={t.agents} said={COPY_SAID[locale]} />
           <p className="kit-note">{t.privacy} <Link href={t.privacyLink.href} prefetch={false}>{t.privacyLink.label}</Link></p>
         </div>
       </main>
@@ -53,9 +53,10 @@ export function ConnectPage({ locale }: { locale: PageLocale }) {
 
 function How({ agent, locale }: { agent: Agent; locale: PageLocale }) {
   const { setup, steps, givenAt = 0, note } = agent;
-  const text = setup.kind === "link" ? null : setup.text[locale];
+  const text = setup.kind === "link" ? null : setup.text[locale], untried = untriedLine(agent, locale);
   return (
     <>
+      {untried ? <p>{untried}</p> : null}
       {steps ? (
         <ol style={{ "--n": steps[locale].length } as CSSProperties}>
           {steps[locale].map((step, i) => (
@@ -69,7 +70,6 @@ function How({ agent, locale }: { agent: Agent; locale: PageLocale }) {
         </ol>
       ) : (
         <>
-          <p>{UNTRIED[locale]}</p>
           <p>{CONNECT_COPY[locale].paste[setup.kind]}</p>
           <code>{text}</code>
         </>

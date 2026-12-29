@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import config from "../../../next.config";
 import sitemap from "@/app/sitemap";
 import { AGENT_MARKS } from "@/data/agent-marks";
-import { AGENTS, MCP_ADDRESS, UNTRIED } from "@/data/agents";
+import { AGENTS, MCP_ADDRESS, untriedLine } from "@/data/agents";
 import { ConnectPage } from "./connect-page";
 import { connectMetadata } from "./metadata";
 
@@ -33,7 +33,10 @@ describe("the connect page", () => {
       AGENTS.forEach((agent, i) => {
         const text = panel(html, i);
         expect(text.includes("<ol"), agent.id).toBe(agent.steps !== null);
-        expect(text.includes(UNTRIED[locale]), agent.id).toBe(agent.steps === null);
+        // Said of every agent that has not answered yet, with steps or without.
+        const untried = untriedLine(agent, locale);
+        expect(untried === null || text.includes(untried), agent.id).toBe(true);
+        expect(untried === null, agent.id).toBe(agent.tested !== null);
         if (agent.setup.kind !== "link") expect(text, agent.id).toContain(renderToStaticMarkup(<>{agent.setup.text[locale]}</>));
       });
       expect(html).toContain(`codex mcp add oh-my-design --url ${MCP_ADDRESS}`);

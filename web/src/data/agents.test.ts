@@ -2,12 +2,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { AGENT_MARKS } from "./agent-marks";
-import { AGENTS, FIRST_AGENT, MCP_ADDRESS } from "./agents";
+import { AGENTS, FIRST_AGENT, MCP_ADDRESS, untriedLine } from "./agents";
 
 describe("the agents", () => {
   it("are all nine, each once, with a mark", () => {
     expect(AGENTS.map((a) => a.id).sort()).toEqual(Object.keys(AGENT_MARKS).sort());
-    expect(AGENTS.some((a) => a.id === FIRST_AGENT)).toBe(true);
+    // A page starts on one that has answered.
+    for (const first of Object.values(FIRST_AGENT)) expect(AGENTS.find((a) => a.id === first)?.tested, first).not.toBeNull();
   });
 
   it("point a tested date at a record in the repository that names the agent and the day", () => {
@@ -24,8 +25,9 @@ describe("the agents", () => {
 
   it("have steps only where somebody took them, the same number in both languages", () => {
     expect(AGENTS.filter((a) => a.steps).map((a) => a.id)).toEqual(["claude-code", "codex", "chatgpt", "dots", "muse", "claude"]);
-    // Claude was connected on 2026-12-29 but has not answered yet, so it has steps and no date.
-    expect(AGENTS.filter((a) => a.steps && !a.tested).map((a) => a.id)).toEqual(["claude"]);
+    // Two were connected on 2026-12-29 but have not answered yet: they have steps and no date, and the page says so.
+    expect(AGENTS.filter((a) => a.steps && !a.tested).map((a) => a.id)).toEqual(["chatgpt", "claude"]);
+    for (const a of AGENTS) for (const locale of ["en", "ko"] as const) expect(untriedLine(a, locale) === null, a.id).toBe(a.tested !== null);
     for (const a of AGENTS) {
       if (a.tested) expect(a.steps, a.id).not.toBeNull();
       if (a.steps) expect(a.steps.ko, a.id).toHaveLength(a.steps.en.length);
