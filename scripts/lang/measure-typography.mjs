@@ -91,7 +91,7 @@ for (const [id, url] of sites) {
     rec.chars = rec.rows.reduce((a, r) => a + r.chars, 0);
     rec.readable = (rec.status ?? 0) < 400 && rec.chars >= 50;
   } catch (e) {
-    rec.status ??= e.status ?? null; rec.error = String(e.message ?? e).split("\n")[0]; rec.readable = false;
+    rec.error = String(e.message ?? e).split("\n")[0]; rec.readable = false;
   }
   await context.close();
   writeFileSync(file, JSON.stringify(rec) + "\n");

@@ -9,7 +9,7 @@ oh-my-design publishes DESIGN.md files that describe real companies' live design
 - edit any state, journal or repository file; commit, push or create branches;
 - sign in, register, accept cookies, add to basket, submit forms or download files. Reject consent or close it, never accept;
 - start Chrome, Playwright or any browser yourself. Your sandbox cannot run one. Your only browser is the `probe_page` tool;
-- retry around a block. On a 403, a captcha or a bot wall: wait about 60 seconds and retry once. If it is still blocked, record it as BLOCKED and continue with what you have. Never change user agents or headers to get past it;
+- go round a refusal. When `probe_page` answers REFUSED (a 403, a 429, a challenge page or a captcha), the site refuses an automated browser and is not read: no retry, no other user agent, no second address. Use no value of it, write "refuses an automated browser" and today's date in `verification.md` and in your report, and stop there. Published design documents of the company on another host that serves us may still be read;
 - propose a substitute font, invent a token or fill a gap with a plausible value.
 
 Time box: about 60 minutes. A partial report is better than no report.
@@ -28,7 +28,7 @@ All of these are in your folder:
 
 The order matters. A WAF often starts blocking after browser probes, so read the controls and company pages first.
 
-1. **Nonsense-path control.** Fetch `{{ORIGIN}}/zz-this-does-not-exist` and the real home page with curl. Record status, byte length and `<title>` for both. If curl is blocked or the site is a single-page app, the survey in step 3 renders the real page; say which evidence you used. For any design-system or brand page you find, run the same control on that host. A 200 on a nonsense path means a catch-all, and a catch-all page proves nothing.
+1. **Nonsense-path control.** Fetch `{{ORIGIN}}/zz-this-does-not-exist` and the real home page with curl. Record status, byte length and `<title>` for both. If curl gets no page or the site is a single-page app, the survey in step 3 decides: it either renders the real page or answers REFUSED. Say which evidence you used. For any design-system or brand page you find, run the same control on that host. A 200 on a nonsense path means a catch-all, and a catch-all page proves nothing.
 2. **Company facts from first-party pages you open.** About or company page, history, any rebrand or design writing, an official design-system or brand page, and the legal notice or imprint. From the legal notice, quote the legal entity, its registered address and any parent company verbatim. Then find up to 2 regional press articles about the company or its brand that you actually open, and verify their titles. Search snippets are not sources.
 3. **Survey.** Call `probe_page` with `mode: "survey"`, `id: "{{ID}}"`, `url: "{{URL}}"`, `locale: "{{LOCALE}}"`. The reply text is only the tail of the output. The full data is in `survey.json` in the output folder it prints. Read that file now and state its size in bytes. It holds the interactive elements, and its `census` field holds the custom properties (computed and declared), the top colours, the `<p>` ink and the fonts. **If you cannot read that file, stop here and say so in your final message.** Do not author from the reply tail.
 4. **Separate first-party tokens from framework and embed tokens.** Group custom properties by namespace. Exclude Tailwind defaults, Bootstrap, MUI, WordPress, Font Awesome, consent managers, chat widgets and the like, and say why each group was excluded.
@@ -103,7 +103,7 @@ It must print `claims N · DESIGN.md v3 + reference.json written`, with no `⚠ 
 ## Final message
 
 Your final message is your report. Keep it under 50 lines and include:
-- **Status:** done, partial or blocked, and why.
+- **Status:** done, partial, or refused (the site refuses an automated browser, with the date), and why.
 - **Evidence folders:** the survey and states output folders, and the size of `survey.json`.
 - **Headline:** the single strongest or most surprising claim, with the exact control and value, so that the orchestrator can re-measure it.
 - **Country:** your proposal and the quoted legal entity.

@@ -108,7 +108,7 @@ for (const t of list) {
 }
 await browser.close();
 
-if (argv.includes("--json")) { console.log(JSON.stringify(rows, null, 2)); process.exit(0); }
+if (argv.includes("--json")) { console.log(JSON.stringify(rows, null, 2)); process.exit(); }
 const withLive = rows.filter((r) => r.live !== null);
 const sum = (f) => withLive.reduce((a, r) => a + f(r), 0);
 console.log(`\n라이브 확인된 ${withLive.length}/${rows.length}개`);

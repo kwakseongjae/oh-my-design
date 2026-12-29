@@ -128,7 +128,7 @@ for (const { id, urls, country } of targets) {
 }
 await browser.close();
 
-if (argv.includes("--json")) { console.log(JSON.stringify(rows, null, 2)); process.exit(0); }
+if (argv.includes("--json")) { console.log(JSON.stringify(rows, null, 2)); process.exit(); }
 const tally = {};
 for (const r of rows) tally[r.verdict] = (tally[r.verdict] ?? 0) + 1;
 console.log(`\n표본 ${rows.length}개`);

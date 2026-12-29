@@ -28,8 +28,8 @@
  *
  * 종료 규율(2026-09-29): 결과를 먼저 출력·flush한 뒤에 브라우저를 닫고, 모든 close()는 시간 제한과 경주시키며,
  * 끝은 항상 process.exit다. 멈추면 --budget 뒤에 읽은 것만 출력한다.
- *   사이트가 자동 브라우저를 거절하면(403, 확인 화면) 그 자리에서 끝낸다: exit 4.
- *   --budget 420000 (전체 예산 ms, 소진 시 exit 3) · --close-timeout 5000 (close() 시간 제한 ms)
+ *   사이트가 자동 브라우저를 거절하면(403, 확인 화면) 몇 번째 로드에서든 값 없이 끝낸다: exit 3.
+ *   --budget 420000 (전체 예산 ms, 소진 시 exit 5) · --close-timeout 5000 (close() 시간 제한 ms)
  *   멈춘 호출을 보려면: DEBUG=pw:api node scripts/probe-component-states.mjs <url> …
  *
  * 비교 범위 (2026-09-30, docs/research/2026-09-29-growth/probe-tool-fix.md). 예전에는 요소 자신과 그 ::before/::after만 봤다.
@@ -57,7 +57,7 @@
  *   로드로 여러 컨트롤을 재려면 probe-keyboard-states.mjs를 쓴다.
  *   --max-kids 150 (비교할 후손 수) · --up 3 (비교할 조상 단계)
  */
-import { launchBrowser, openUrl, Refused } from "./lib/open-browser.mjs";
+import { launchBrowser, openUrl, Refused, REFUSED_EXIT } from "./lib/open-browser.mjs";
 
 const argv = process.argv.slice(2);
 const url = argv.find((a) => /^https?:\/\//.test(a));
@@ -128,7 +128,7 @@ const browser = await launchBrowser();
  *   1) 결과를 먼저 출력하고 stdout/stderr를 비운 **다음에** 브라우저를 닫는다 (finish).
  *   2) 모든 close()는 `--close-timeout`(기본 5000ms)과 경주시킨다 — 페이지 close도 포함.
  *   3) 끝은 항상 process.exit — 매달린 브라우저가 이벤트 루프를 붙잡지 못하게 한다.
- *   4) 어디선가 멈추면 `--budget`(기본 420000ms) 뒤에 그때까지 읽은 것만 출력하고 exit 3.
+ *   4) 어디선가 멈추면 `--budget`(기본 420000ms) 뒤에 그때까지 읽은 것만 출력하고 exit 5.
  */
 const CLOSE_TIMEOUT_MS = Number(opt("close-timeout", "5000"));
 const BUDGET_MS = Number(opt("budget", "420000"));
@@ -145,7 +145,7 @@ async function finish(code = 0) {
 const watchdog = setTimeout(() => {
   console.error(`--budget ${BUDGET_MS}ms 소진: 지금까지 읽은 것만 출력한다`);
   report();
-  finish(3);
+  finish(5);
 }, BUDGET_MS);
 
 /** 한 번의 방문에서 한 상태만 읽는다. 상태 오염을 막으려면 새로 여는 편이 확실하다. */
@@ -488,7 +488,7 @@ async function capture(name, fn) {
     await fn(v);
     states[name] = await read(v.frame);
   } catch (err) {
-    if (err instanceof Refused) { console.error(err.message); await finish(4); }
+    if (err instanceof Refused) await finish(REFUSED_EXIT);
     unmeasured[name] = String(err?.message ?? err).split("\n")[0].slice(0, 96);
   } finally { if (v) await raceClose(v.page.close()); }
 }

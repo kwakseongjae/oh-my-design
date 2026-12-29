@@ -16,13 +16,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { chromium } from "playwright-core";
 import { SAMPLES, FONT_ROUTE, alias, openPage, measureFamily, addCandidateFaces, declaredFaces } from "./measure.mjs";
 import { ensureCandidateFiles, defaultCacheDir } from "./fetch-candidates.mjs";
 import { scoreCandidate, applyStackRule, choose, brandWeightRange, MAX_SCORE } from "./score.mjs";
 import { coversWeight } from "./candidates.mjs";
 import { WIDE } from "./candidates.wide.mjs";
 import { TYPE_TARGETS } from "./targets.type.mjs";
+import { launchBrowser, Refused } from "../../web/scripts/lib/open-browser.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 export const RECORDS = path.join(ROOT, "docs/research/2026-12-29-platform/type-100/measurements");
@@ -165,13 +165,13 @@ if (import.meta.url === "file://" + process.argv[1]) {
   const cacheDir = value("--cache") ?? defaultCacheDir();
   const sheetDir = value("--sheet") ?? null;
   if (args.includes("--list")) { console.log(Object.keys(TYPE_TARGETS).join("\n")); process.exit(0); }
-  const browser = await chromium.launch({ headless: true });
+  const browser = await launchBrowser({ bundled: true });
   try {
     for (const key of args) {
       try {
         const r = await compare(key, { cacheDir, sheetDir, browser });
         for (const [s, c] of Object.entries(r.candidates)) console.log(key + " " + s + " [" + c.offered + "] -> " + c.chosen + " | " + c.ranked.filter((x) => x.eligible).slice(0, 9).map((x) => x.family + " " + x.score.toFixed(3) + "/" + x.texture.toFixed(2)).join(", "));
-      } catch (error) { console.log(key + " ERROR " + String(error.message).slice(0, 600)); process.exitCode = 1; }
+      } catch (error) { console.log(key + " ERROR " + String(error.message).slice(0, 600)); if (!(error instanceof Refused)) process.exitCode = 1; }
     }
   } finally { await browser.close(); }
 }
