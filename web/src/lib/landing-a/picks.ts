@@ -32,11 +32,11 @@ export const GEN_UI_PREFERRED_BUTTON: Readonly<Record<string, string>> = {
 
 /**
  * The sizes a sample screen is set in, where a reference names its steps by number or by purpose and the resolver's names
- * (h3, body, body-small) find nothing. Karrot's are SEED V3's: 32px bold is the published step nearest the 34px of SEED v2
- * that stood here before.
+ * (h3, body, body-small) find nothing. Karrot's are SEED V3's own names: the sample is as wide as a phone, and SEED titles
+ * a phone screen with screenTitle (26px bold); 28px and up are for wider screens.
  */
 export const GEN_UI_PREFERRED_TYPE: Readonly<Record<string, TypePick>> = {
-  karrot: { head: "t12Bold", bod: "articleBody", small: "articleNote" },
+  karrot: { head: "screenTitle", bod: "articleBody", small: "articleNote" },
 };
 
 /**

@@ -161,6 +161,7 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | compact-action | 18px / 21px, 500 | computed-style | https://www.banksalad.com/ | 2026-12-29 |
 | footnote | 12px / 18px, 500, tracking -0.06px | computed-style | https://www.banksalad.com/ | 2026-12-29 |
 | one address is gone | banksalad.com/contents answers 404; it was read on 2026-07-12 | computed-style | https://www.banksalad.com/contents | 2026-12-29 |
+| the values of May 2026 | taken out of Layout, Elevation, Motion, Components, Voice, the dos and don'ts and the prompt guide: #04c584, a hover to #10df99, a 2px corner for everything, BM JUA, body text at 500, and chart, table and input colours. They came from a style-sheet bundle read on 2026-05-13 and are on none of the pages read on 2026-07-12, 2026-09-29 and 2026-12-29 | computed-style | https://www.banksalad.com/ | 2026-12-29 |
 | alternative for Pretendard, hangul | IBM Plex Sans KR. For tools that take Google Fonts only. Its clear figures suit screens that compare rates and amounts. It sets a little wider. | measured | measurements/pretendard.variable.json | 2026-12-29 |
 | alternative for Pretendard, hangul | Asta Sans. Nearer in width and darkness. The letters are a touch smaller. | measured | measurements/pretendard.variable.json | 2026-12-29 |
 
@@ -364,6 +365,9 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | components | 54 pages in the V3 index, against 34 names on v2 | official-doc | https://seed-design.io/components/llms.txt | 2026-12-29 |
 | error text of a field | 14px / 400 / 19px, fg.critical #fa342c | official-doc | https://seed-design.io/rootage/components/field.json | 2026-12-29 |
 | the face on Android | the phone's own; Noto Sans KR is SEED's example, not an assignment | official-doc | https://seed-design.io/foundations/typography | 2026-12-29 |
+| motion: durations | d1 50, d2 100, d3 150, d4 200, d5 250, d6 300ms; colour change and press shrink use d3 (was motion-instant 0, -fast 150, -standard 250, -slow 350, -page 300ms, which had no source) | official-doc | https://seed-design.io/llms/foundations/motion.txt | 2026-12-29 |
+| motion: curves | linear, easing 0.35 0 0.35 1, enter 0 0 0.15 1, exit 0.35 0 1 1, enter-expressive 0.03 0.4 0.1 1, exit-expressive 0.35 0 0.95 0.55, pressed-scale as enter (was ease-enter, ease-exit and ease-standard, which had no source, with a ban on springs that SEED does not state) | official-doc | https://seed-design.io/llms/foundations/motion.txt | 2026-12-29 |
+| press shrink | 2px in height: scale (basis - 2) / basis, basis = max(height, width / 4, 24); none when the system reduces motion (was 98% for every card) | official-doc | https://seed-design.io/llms/foundations/feedback/scale.txt | 2026-12-29 |
 | alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. Width, height and darkness are almost the same. SEED itself uses it on Windows. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 | alternative for Apple SD Gothic Neo, hangul | Asta Sans. One of the two nearest faces on Google Fonts. It sets a touch narrower. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 | alternative for Karrot Sans, latin | Noto Sans KR. Its Latin is almost as dark and a little narrower. The slanted stroke ends are lost, so it looks plainer. | measured | measurements/karrot.karrot-sans.json | 2026-12-29 |

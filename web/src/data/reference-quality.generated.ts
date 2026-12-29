@@ -1012,7 +1012,7 @@ export const REFERENCE_QUALITY = [
     "surfaceCount": 6,
     "sourceCount": 12,
     "conflictCount": 0,
-    "tier1SourceCount": 7,
+    "tier1SourceCount": 12,
     "componentCount": 10,
     "interactiveComponentCount": 7,
     "statedComponentCount": 2,
@@ -6067,9 +6067,7 @@ export const REFERENCE_QUALITY = [
     "interactiveComponentCount": 14,
     "statedComponentCount": 12,
     "reasonCodes": [],
-    "advisoryCodes": [
-      "motion_value_unsourced"
-    ],
+    "advisoryCodes": [],
     "paletteGrounding": null
   },
   {
