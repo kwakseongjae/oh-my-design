@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -7,14 +8,11 @@ const read = (path) => readFileSync(resolve(root, path), 'utf8');
 
 const codexSafetyEntrypoints = [
   ['.agents/skills/omd/SKILL.md', 'ROUTER_ONLY_NO_DESIGN_MD_WRITES'],
-  ['.agents/skills/omd-add-reference/SKILL.md', 'CORE_V2_CATALOG_WRITE_BLOCKED'],
-  ['.agents/skills/omd-batch-launch/SKILL.md', 'CORE_V2_CATALOG_WRITE_BLOCKED'],
-  ['.agents/skills/omd-component-harvest/SKILL.md', 'CORE_V2_CATALOG_WRITE_BLOCKED'],
-  ['.agents/skills/omd-migrate/SKILL.md', 'CORE_V2_CATALOG_WRITE_BLOCKED'],
-  ['.agents/skills/omd-token-backfill/SKILL.md', 'CORE_V2_CATALOG_WRITE_BLOCKED'],
   ['.agents/skills/omd-design/SKILL.md', 'CORE_V2_LEGACY_WRITER_BLOCKED'],
   ['.agents/skills/omd-lab-01-designmd-impact/SKILL.md', 'CORE_V2_LEGACY_EXPERIMENT_BLOCKED'],
 ];
+
+const catalogSkills = ['omd-add-reference', 'omd-batch-launch', 'omd-component-harvest', 'omd-migrate', 'omd-token-backfill'];
 
 const sources = {
   learn: read('skills/omd-learn/SKILL.md'),
@@ -29,12 +27,6 @@ const sources = {
   architect: read('agents/omd-design-system-architect.md'),
   auditor: read('agents/omd-a11y-auditor.md'),
   card: read('agents/AGENT.md'),
-  addReferenceCodex: read('.agents/skills/omd-add-reference/SKILL.md'),
-  addReferenceClaude: read('.claude/skills/omd-add-reference/SKILL.md'),
-  batchReferenceClaude: read('.claude/skills/omd-batch-launch/SKILL.md'),
-  tokenBackfillClaude: read('.claude/skills/omd-token-backfill/SKILL.md'),
-  batchReferenceCodex: read('.agents/skills/omd-batch-launch/SKILL.md'),
-  tokenBackfillCodex: read('.agents/skills/omd-token-backfill/SKILL.md'),
 };
 
 describe('Core v2 canonical writer cutover', () => {
@@ -126,24 +118,30 @@ describe('Core v2 canonical writer cutover', () => {
     expect(sources.legacy).not.toContain('[FILL IN]');
     expect(sources.conversation).toMatch(/stay absent from the\s+portable DESIGN\.md/u);
     expect(sources.legacy).toMatch(/stay absent from prescriptive Core fields/u);
-    for (const blockedCatalogWriter of [
-      sources.addReferenceCodex,
-      sources.addReferenceClaude,
-      sources.batchReferenceClaude,
-      sources.tokenBackfillClaude,
-      sources.batchReferenceCodex,
-      sources.tokenBackfillCodex,
-    ]) {
-      expect(blockedCatalogWriter).toContain('CORE_V2_CATALOG_WRITE_BLOCKED');
-      expect(blockedCatalogWriter).not.toContain('[FILL IN]');
-      expect(blockedCatalogWriter).not.toMatch(/omd:\s*0\.1/u);
-    }
-
     for (const [relativePath, marker] of codexSafetyEntrypoints) {
       const candidate = read(relativePath);
       expect(candidate, `${relativePath} must remain fail-closed`).toContain(marker);
       expect(candidate).not.toMatch(/omd:\s*0\.1/u);
       expect(candidate).not.toContain('[FILL IN]');
     }
+  });
+
+  // Catalog writes opened with DESIGN.md v3 (owner 2026-10-13); web/src/lib/references/catalog-writes.test.ts runs them.
+  it('says catalog writes are open in v3 and the older formats are not, the same in both skill trees', () => {
+    const registry = JSON.parse(read('.claude/skills/skill-rules.json')).skills;
+    for (const id of catalogSkills) {
+      const skill = read(`.claude/skills/${id}/SKILL.md`);
+      expect(read(`.agents/skills/${id}/SKILL.md`), id).toBe(skill);
+      expect(skill, id).toContain('Catalog writes are open');
+      expect(skill, id).toContain('LEGACY_CATALOG_FORMAT_BLOCKED');
+      expect(skill, id).not.toMatch(/omd:\s*0\.1|\[FILL IN\]/u);
+      expect(skill, id).toContain(`description: ${JSON.stringify(registry.find((entry) => entry.id === id).description)}`);
+    }
+  });
+
+  it('leaves the old lock only in dated documents', () => {
+    const { status, stdout } = spawnSync('git', ['grep', '-l', 'CORE_V2_CATALOG_WRITE_BLOCKED', '--', '.', ':!docs', ':!test/unit/skills/omd-core-v2-writer-cutover.test.mjs'], { cwd: root, encoding: 'utf8' });
+    expect(stdout).toBe('');
+    expect(status).toBe(1); // git grep: no match, as opposed to failing to run
   });
 });

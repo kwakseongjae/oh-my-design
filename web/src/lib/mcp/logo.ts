@@ -3,7 +3,7 @@
  * a file is the company's own SVG (data/brand-logos.json, each with its source) or the icon its own site declares
  * (data/brand-icons.json). A company whose guideline forbids showing its mark here gets no file, only its guideline.
  */
-import { ICON_BY_ID, LOGO_BY_ID, refusedBy, type LogoVariant } from "@/lib/brand-logos";
+import { ICON_BY_ID, LOGO_BY_ID, refusedBy, type LogoRecord } from "@/lib/brand-logos";
 import { summaryFor } from "./catalog";
 import { envelope, type ToolInput } from "./contracts";
 
@@ -19,8 +19,8 @@ const LICENCES: Record<string, string> = {
 };
 
 /** The recorded licence address when it is a page about using the mark, not the home page or the file itself. */
-function guidelineOf(variants: LogoVariant[]): string | undefined {
-  return variants.map((v) => v.license_url).find((url) => !!url && !/\.svg$|wikimedia\.org|creativecommons\.org/i.test(url) && /logo|brand|guideline|press-kit|mediakit|\/legal\//i.test(new URL(url).pathname));
+function guidelineOf(record: LogoRecord): string | undefined {
+  return [record, ...Object.values(record.variants)].map((v) => v.license_url).find((url) => !!url && !/\.svg$|wikimedia\.org|creativecommons\.org/i.test(url) && /logo|brand|guideline|press-kit|mediakit|\/legal\//i.test(new URL(url).pathname));
 }
 
 export function getLogo({ id }: ToolInput<"get_logo">) {
@@ -28,7 +28,7 @@ export function getLogo({ id }: ToolInput<"get_logo">) {
   const refused = refusedBy(id);
   const record = refused ?? LOGO_BY_ID.get(id);
   const icon = refused ? undefined : ICON_BY_ID.get(id);
-  const guideline_url = record ? guidelineOf(Object.values(record.variants)) : undefined;
+  const guideline_url = record ? guidelineOf(record) : undefined;
   const logos = refused || !record ? [] : Object.entries(record.variants).filter(([, v]) => v.source && v.license).map(([variant, v]) => ({
     variant, url: `${SITE}/${v.ref}`, format: "svg" as const, default: variant === record.default_variant,
     ...(v.dark_bg ? { for_dark_background: true } : {}),

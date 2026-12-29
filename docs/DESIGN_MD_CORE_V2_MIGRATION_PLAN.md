@@ -253,6 +253,9 @@ checkpoints.
 
 ## 8. 440-reference rollout
 
+Record of the plan; the catalog took another way. Since 2026-10-14 every catalog reference is
+DESIGN.md v3 and new ones are written in it. Core v2 stays the format of a project's own system.
+
 The catalog migration is deliberately staged:
 
 ### Wave 0 — fixtures and dogfood

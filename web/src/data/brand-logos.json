@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-10-16",
+  "generated_at": "2026-12-28",
   "note": "Brand-logo SVG collection. Each record cites its SOURCE LIBRARY/official-doc + license (provenance). simpleicons-cdn = hotlinked CC0; stored = web/public/brand-svg/<id>/; none = source-only (no open-library SVG yet). Web-only; not shipped in npm.",
-  "count": 89,
+  "count": 92,
   "counts": {
-    "available": 89,
-    "source_only": 0
+    "available": 91,
+    "source_only": 1
   },
   "records": [
     {
@@ -2094,11 +2094,67 @@
         }
       },
       "default_variant": "symbol"
+    },
+    {
+      "id": "kia",
+      "name": "Kia",
+      "country": "KR",
+      "status": "available",
+      "risk_tier": "med",
+      "variants": {
+        "wordmark": {
+          "ref": "brand-svg/kia/wordmark.svg",
+          "source": "Official brand site (worldwide.kia.com), logo download",
+          "source_url": "https://worldwide.kia.com/ko/brand/our-brand/brand-elements/brand-logo-story",
+          "license": "brand-asset-official",
+          "license_note": "Kia's logo story page offers this file to download as its official brand logo and states no conditions. The terms of its Korean sales site (kia.com/kr) bar using what the site provides for profit without Kia's prior approval.",
+          "license_url": "https://worldwide.kia.com/ko/brand/our-brand/brand-elements/brand-logo-story",
+          "attribution": "Kia Corporation",
+          "usage_note": "공식 브랜드 사이트가 내려받게 해 둔 로고(.svg) · 변형 없음 · 식별용 · 상표는 각 권리자 소유",
+          "source_tier": "official",
+          "risk_tier": "med",
+          "verified_against": "KiaBrandLogo.zip on that page, Black/RGB Color (For Digital)/Logo.svg, stored byte for byte (2026-12-28). It is the 2021 logo the page shows."
+        }
+      },
+      "default_variant": "wordmark"
+    },
+    {
+      "id": "shinhanbank",
+      "name": "Shinhan Bank",
+      "country": "KR",
+      "status": "available",
+      "risk_tier": "med",
+      "variants": {
+        "combined": {
+          "ref": "brand-svg/shinhanbank/combined.svg",
+          "source": "Official mobile site (m.shinhan.com)",
+          "source_url": "https://image.shinhan.com/rib2017/mwWeb/assets/images/logos/shinhan-logo-horizontal.svg",
+          "license": "brand-asset-official",
+          "license_note": "No public third-party logo terms found; official site asset used for identification only. The group's CI page offers its own signatures to download without conditions, but those read Shinhan Financial Group, not the bank.",
+          "license_url": "https://www.shinhangroup.com/kr/about/identity/ci",
+          "attribution": "Shinhan Bank",
+          "usage_note": "공식 모바일 사이트 헤더 로고(.svg) · 변형 없음 · 식별용 · 상표는 각 권리자 소유",
+          "source_tier": "official",
+          "risk_tier": "med",
+          "verified_against": "Header <img> of m.shinhan.com, stored byte for byte (2026-12-28). Same symbol and same #0046FF as the signatures on the group's CI page (shinhangroup.com/kr/about/identity/ci)."
+        }
+      },
+      "default_variant": "combined"
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "country": "US",
+      "status": "source-only",
+      "risk_tier": "high",
+      "license_url": "https://about.google/brand-resource-center/guidance/",
+      "license_note": "Google's brand guidance lets anyone name it in plain text, and use its logo without a request only for teaching, school projects and earned badges. Other uses need a request, so no file is kept (read 2026-12-28).",
+      "variants": {}
     }
   ],
   "source_breakdown": {
     "unit": "variants",
-    "official": 92,
+    "official": 94,
     "Wikimedia Commons": 17
   }
 }

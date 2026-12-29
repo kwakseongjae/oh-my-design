@@ -1,24 +1,18 @@
 ---
 name: omd-token-backfill
-description: "Legacy reference token writer compatibility gate during the DESIGN.md Core v2 catalog cutover."
+description: "Add or correct token values on an existing catalog reference. Writes are open and go through the DESIGN.md v3 writer; only measured or published values are added."
 ---
 
-**Expiry.** This gate is a waiting state, not a policy. It lifts when the
-catalog adoption path lands — the T2-2 writer gate, tracked in
-`docs/OMD_PLAN_2026-09-02.md` §0 "카탈로그 채택 경로" (today: 없다 — the migrated
-bodies sit in `docs/design-md-weight/migrated/` and `web/references/` is still
-legacy). Until a graph-backed Core v2 writer exists and every catalog reader
-accepts its package, this skill refuses catalog writes — all of them, with no
-one-off exception and no plausible fallback.
+# omd:token-backfill — token values of an existing reference
 
-# omd:token-backfill — Core v2 catalog cutover gate
+**Catalog writes are open** in DESIGN.md v3. Tokens live in the Google frontmatter of `DESIGN.md`
+(`colors`, `typography`, `rounded`, `spacing`, `components`) and their evidence in `reference.json`.
+Both are written by the UPDATE path of `omd:add-reference`: `readReferenceSource`, then `writeReference`.
 
-Status: `CORE_V2_CATALOG_WRITE_BLOCKED`.
+## Still refused
 
-Do not add or rewrite YAML `tokens:` blocks. Historical token data remains a
-dual-read migration input; new structured tokens belong in the canonical System
-Graph and must project to a vendor-neutral DESIGN.md Core v2 file.
+`LEGACY_CATALOG_FORMAT_BLOCKED`
 
-Resume only after the catalog graph/evidence package, token closure validator,
-registry and quality readers, and dropped-zero legacy migration are available.
-Until then this skill performs no writes and suggests no plausible fallback.
+- A `tokens:` block in a catalog `DESIGN.md`. That is the OmD 0.1 shape, which is read only.
+- Text patches on a v3 file. `apply-measured-palette` still reads OmD 0.1 text and stops on one.
+- A value without a measurement or a published source. It stays absent.

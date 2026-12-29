@@ -1,27 +1,18 @@
 ---
 name: omd-component-harvest
-description: "Legacy catalog component writer safety gate. Use when component harvesting is requested, but stop before editing until the Core v2 graph-backed catalog writer and readers are available."
+description: "Add or correct component and state values on an existing catalog reference. Writes are open and go through the DESIGN.md v3 writer; only measured values are added."
 ---
 
-**Expiry.** This gate is a waiting state, not a policy. It lifts when the
-catalog adoption path lands — the T2-2 writer gate, tracked in
-`docs/OMD_PLAN_2026-09-02.md` §0 "카탈로그 채택 경로" (today: 없다 — the migrated
-bodies sit in `docs/design-md-weight/migrated/` and `web/references/` is still
-legacy). Until a graph-backed Core v2 writer exists and every catalog reader
-accepts its package, this skill refuses catalog writes — all of them, with no
-one-off exception and no plausible fallback.
+# omd:component-harvest — component values of an existing reference
 
-# omd:component-harvest — catalog write safety gate
+**Catalog writes are open** in DESIGN.md v3. Component and state values go in by the UPDATE path of
+`omd:add-reference`: `readReferenceSource`, then `writeReference`, with the evidence that measured them.
 
-`CORE_V2_CATALOG_WRITE_BLOCKED`
+## Still refused
 
-Do not rewrite a reference section, legacy frontmatter token block, mirror, or
-quality marker. The current public catalog is dual-read source material, while
-all future writers must be graph-backed Core v2. Reusing the retired section and
-frontmatter mutation path would create a new legacy authority and can silently
-lose provenance.
+`LEGACY_CATALOG_FORMAT_BLOCKED`
 
-Report that component harvesting is temporarily read-only. Evidence collection
-may be proposed separately, but no catalog bytes may change until a canonical
-catalog graph/evidence writer, migrated readers, and a provider-free
-`dropped_segments=0` migration gate ship together.
+- Text patches on a v3 file. `apply-state-values` and `apply-primary-tasks` still read OmD 0.1 text and
+  stop on one.
+- A state nobody measured. "Not measured" is not "no change", and the value stays absent.
+- Edits to the `design-md/` mirror or to a quality tier. The tier is computed from the evidence.

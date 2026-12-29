@@ -1,58 +1,64 @@
 ---
 name: omd:add-reference
-description: "Reference catalog authoring compatibility gate. Core v2 cutover가 끝나기 전에는 신규 legacy DESIGN.md 쓰기를 차단하고 안전한 재개 조건을 설명한다."
+description: "레퍼런스 카탈로그에 새 회사를 넣거나 이미 있는 레퍼런스를 고친다. 쓰기는 열려 있고, DESIGN.md v3를 쓰는 길 하나로만 한다. 옛 형식(OmD 0.1, Core v2)으로 쓰는 것은 막는다."
 argument-hint: "<url|id>"
 user-invocable: true
 ---
 
-# omd:add-reference — Core v2 catalog cutover gate
+# omd:add-reference — write the reference catalog
 
-Status: `CORE_V2_CATALOG_WRITE_BLOCKED`.
+**Catalog writes are open.** Every `web/references/<id>/` is DESIGN.md v3 (`spec/design-md-v3.md`,
+owner 2026-10-13; the whole catalog was converted on 2026-10-14): a `DESIGN.md` with Google
+frontmatter and a `reference.json` sidecar. New references have been added in that format since. The
+lock that used to stand here waited for a Core v2 catalog; v3 took its place, so nothing waits for it.
 
-**Scope, narrowed by owner decision 2026-09-16.** This gate blocks writes that
-create a *new* legacy reference or a new Core catalog package. It does **not**
-block refreshing evidence on an **existing** reference — `verification_v2`,
-`.verification.md`, `tokens.components` state values, `## Proof` — because that
-produces no Core package and adds no migration debt; the file stays legacy and
-stays in the same queue. Creating a reference, adding a brand, restoring a legacy
-YAML marker, emitting retired section output, placeholder sentinels, or hand-editing
-generated counts and mirrors all remain refused. Full rationale and the two expiry
-conditions: `.claude/skills/omd-add-reference/SKILL.md`.
+The working target and the order of countries are in `docs/AUTONOMY_LOOP.md` §3, the steps of a batch
+in §4, and who runs each step in `docs/workers/ROLES.md`.
 
+## Still refused
 
-This repository still reads the 440 historical reference files through the
-legacy frontmatter adapter. That makes them valid migration inputs, but it does
-not authorize a new legacy writer. Do not create, update, backfill, or sync a
-`web/references/<id>/DESIGN.md` from this skill.
+`LEGACY_CATALOG_FORMAT_BLOCKED`
 
-When invoked:
+- Writing a catalog file as OmD 0.1 (a `tokens:` block, numbered sections) or as Core v2. v3 is the
+  only format written (spec §12.3); the older two are read only.
+- Patching a v3 file as text. `apply-state-values`, `apply-measured-palette`, `apply-primary-tasks`,
+  `migrate-frontmatters` and `retire-template-motion` were made for OmD 0.1 text and refuse a v3 file
+  until they are ported.
+- Editing the `design-md/` mirror, generated data or public counts by hand.
+- A placeholder, a guessed value or an unlabelled substitute font (`AGENTS.md`, Hard rules).
 
-1. Inspect only. Do not write a reference, token block, generated catalog, or
-   public count.
-2. Explain that project/user-facing DESIGN.md is already single-write Core v2,
-   while reference authoring is paused until the catalog has a graph-backed
-   metadata/evidence package and Core projection compiler.
-3. If research is still useful, save nothing to the catalog. Return a concise
-   proposed source list and the intended reference id in chat only.
-4. Resume writes only after all of these exist and pass together:
-   - Core v2 reference metadata/evidence sidecar schema;
-   - registry, quality, AST, token, and verification readers for that schema;
-   - deterministic graph → portable DESIGN.md projection;
-   - legacy dual-read and Core single-write tests;
-   - migration report with `dropped_segments=0` and unknown facts absent.
+Deleting a reference and merging to main stay with the owner (`docs/AUTONOMY_LOOP.md` §1).
 
-Never work around this gate by restoring a legacy YAML marker, numbered
-13/15/16 sections, placeholder sentinels, or a second authoritative Markdown dialect.
+## CREATE — a new reference
 
-## Write path: DESIGN.md v3 (2026-10-14)
+The work order is `docs/workers/REFERENCE_ORDER_TEMPLATE.md`. Its `front.yaml` and `body.md` keep the
+older shape because that is what the assembler reads. `web/scripts/assemble-reference.mjs` turns them
+into v3 with the sidecar, checks spec §10 with 0 Google lint errors, and writes nothing when a check
+fails. `scripts/workers/land-batch.sh` then brings finished references into the catalog and rebuilds
+the generated data; it leaves out any that is not `verified_v2`.
 
-The catalog is DESIGN.md v3 (`spec/design-md-v3.md`): every `web/references/<id>/` holds a
-Google-frontmatter `DESIGN.md` and a `reference.json` sidecar. Any write this gate permits (an
-evidence refresh on an existing reference) goes through one path: read
-`readReferenceSource(dir).markdown` (the legacy-shaped source), edit it, and write it with
-`scripts/design-md-v3/writer.mjs` `writeReference(dir, text)`, which converts, checks spec §10
-conformance with 0 Google lint errors, and writes the file, the sidecar and the `design-md/` mirror.
-`web/scripts/assemble-reference.mjs` emits v3 the same way. The OmD 0.1 text-patching tools
-(`apply-state-values`, `apply-measured-palette`, `apply-primary-tasks`, `migrate-frontmatters`,
-`retire-template-motion`) refuse v3 files until they are ported. Creating a new reference stays
-refused until the owner lifts this gate.
+## UPDATE — an existing reference
+
+Read `readReferenceSource(dir).markdown` (`web/scripts/lib/reference-source.mjs`, the older shape),
+edit that, and hand it to `writeReference(dir, text)` in `scripts/design-md-v3/writer.mjs`. It converts,
+runs the same checks, and writes the file, the sidecar and the `design-md/` mirror, or nothing. A
+measured value changes only when a new measurement differs.
+
+## First, read the site's own index
+
+Guessing `<brand>.design`, searching `site:<domain>` and searching GitHub all look for a name. None
+asks whether the host publishes an index of its own documentation, and that gap was measured four
+times. Toss publishes an `llms.txt` with 258 links on a **developer** portal no name-guess reaches, and
+our reference documented 2 of the 11 components it lists. Pega's `design.pega.com` was cited correctly
+from the first pass and its index was never opened: 42 published components, 0 documented. KRDS
+publishes 55 and we cited 21. Of ten hosts with an official design-system surface, five publish a
+machine-readable index and none had been read.
+
+The rule and its two traps are written up in `docs/SOURCE_INDEX_BLINDNESS_2026-09-17.md`
+(2026-09-19 section). The short version, because it is the part that is easy to get wrong:
+
+- **A file that passes a content check is not necessarily an index.** Pega's `llms.txt` is
+  real, well-formed, `text/plain`, correctly sized, and Yoast generated it from five SEO
+  pages. It lists zero components out of the 66 its own sitemap publishes.
+- **A large index is not a component index.** Kakao's sitemap is real and has 316 URLs, all
+  of them API documentation.
