@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="342" viewBox="0 0 720 342" role="img" aria-label="크기마다 몇 곳이 쓰나" font-family="'Wanted Sans Variable', 'Wanted Sans', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" lang="ko">
+<style>text{font-variant-numeric:tabular-nums}</style>
+<rect x="0.5" y="0.5" width="719" height="341" rx="16" fill="#ffffff" stroke="#e5e6eb"/>
+<text x="32" y="36" font-size="19" font-weight="700" fill="#13131a" text-anchor="start">크기마다 몇 곳이 쓰나</text>
+<text x="32" y="58" font-size="14" font-weight="400" fill="#5a5a63" text-anchor="start">회색 바탕 전체가 144곳</text>
+<text x="32" y="106" font-size="14" font-weight="600" fill="#5a5a63" text-anchor="start">12px</text>
+<text x="108" y="106" font-size="12" font-weight="400" fill="#13131a" text-anchor="start">한글 본문</text>
+<rect x="242" y="95" width="394.00" height="12" rx="3" fill="#f3f3f8"/>
+<rect x="242" y="95" width="19.15" height="12" rx="3" fill="#3f3f48"/>
+<text x="688" y="106" font-size="15" font-weight="700" fill="#13131a" text-anchor="end">7곳</text>
+<text x="32" y="156" font-size="14" font-weight="600" fill="#5a5a63" text-anchor="start">14px</text>
+<text x="108" y="156" font-size="14" font-weight="400" fill="#13131a" text-anchor="start">한글 본문</text>
+<rect x="242" y="145" width="394.00" height="12" rx="3" fill="#f3f3f8"/>
+<rect x="242" y="145" width="90.29" height="12" rx="3" fill="#3f3f48"/>
+<text x="688" y="156" font-size="15" font-weight="700" fill="#13131a" text-anchor="end">33곳</text>
+<text x="32" y="206" font-size="14" font-weight="600" fill="#5a5a63" text-anchor="start">15px</text>
+<text x="108" y="206" font-size="15" font-weight="400" fill="#13131a" text-anchor="start">한글 본문</text>
+<rect x="242" y="195" width="394.00" height="12" rx="3" fill="#f3f3f8"/>
+<rect x="242" y="195" width="27.36" height="12" rx="3" fill="#3f3f48"/>
+<text x="688" y="206" font-size="15" font-weight="700" fill="#13131a" text-anchor="end">10곳</text>
+<text x="32" y="256" font-size="14" font-weight="600" fill="#5a5a63" text-anchor="start">16px</text>
+<text x="108" y="256" font-size="16" font-weight="400" fill="#13131a" text-anchor="start">한글 본문</text>
+<rect x="242" y="245" width="394.00" height="12" rx="3" fill="#f3f3f8"/>
+<rect x="242" y="245" width="216.15" height="12" rx="3" fill="#6749e2"/>
+<text x="688" y="256" font-size="15" font-weight="700" fill="#13131a" text-anchor="end">79곳</text>
+<text x="32" y="306" font-size="14" font-weight="600" fill="#5a5a63" text-anchor="start">18px</text>
+<text x="108" y="306" font-size="18" font-weight="400" fill="#13131a" text-anchor="start">한글 본문</text>
+<rect x="242" y="295" width="394.00" height="12" rx="3" fill="#f3f3f8"/>
+<rect x="242" y="295" width="16.42" height="12" rx="3" fill="#3f3f48"/>
+<text x="688" y="306" font-size="15" font-weight="700" fill="#13131a" text-anchor="end">6곳</text>
+</svg>
