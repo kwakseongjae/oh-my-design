@@ -145,8 +145,12 @@ describe("every brand page", () => {
     for (const r of rowsOf("hyundai").rows) expect(r.specimen!.weight, String(r.size)).toBe(600); // its file says 400 and 500 of the company's face look like 600
     // NAVER's stylesheet has no weights, only a family for each: its heavy one, at its own weight.
     expect(rowsOf("baemin").alternatives.map((a) => [a.family, a.css.split(",")[0], a.weight])).toEqual([["Gothic A1", '"Gothic A1"', 900], ["Rubik", '"Rubik"', 900], ["NanumSquareNeo", '"NanumSquareNeoHeavy"', 400], ["Pretendard", '"Pretendard Variable"', undefined]]);
-    expect(rowsOf("baemin").alternatives[1].code).toContain('font-family: "Rubik", sans-serif;\nfont-weight: 900;');
-    expect(rowsOf("karrot").alternatives.find((a) => a.family === "NanumHuman")!.css).toContain("NanumHumanBold");
+    const human = rowsOf("karrot").alternatives.find((a) => a.family === "NanumHuman")!;
+    expect(human.css).toContain("NanumHumanBold");
+    // The code to copy is for all the text: the plain family, with what the weights turn into beside it.
+    expect(rowsOf("baemin").alternatives[1].code).toMatch(/font-family: "Rubik", sans-serif;\n\/\* its weights for the brand's: 400 -> 900 \*\/$/);
+    expect(human.code).toMatch(/font-family: "NanumHuman", sans-serif;\n\/\* each weight is a family of its own: .*NanumHumanBold \(700\)/);
+    for (const { page } of pages) for (const a of page.type?.alternatives ?? []) expect(a.code, page.id).not.toContain("font-weight");
   });
 
   it("writes Korean lines on a Korean page where the sizes are in the device's own face", () => {
@@ -164,6 +168,11 @@ describe("every brand page", () => {
     for (const { page } of pages) for (const { name, url } of page.source?.hosts ?? []) expect(new URL(url).hostname.replace(/^www\./, ""), page.id).toBe(name);
     for (const { page } of pages) more += Number((page.source?.more ?? 0) > 0);
     expect(more).toBeGreaterThan(0); // the sentence names three; the rest are counted
+    // In the order they were read: a site that is read again later does not lose its place.
+    for (const { page } of pages.filter(({ page }) => page.locale === "ko")) {
+      const evidence = loadDetail(page.id)!.referenceAst?.evidence, all = [...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].flatMap(({ url }) => (URL.canParse(url) ? [{ name: new URL(url).hostname.replace(/^www\./, ""), url }] : []));
+      expect(page.source?.hosts ?? [], page.id).toEqual([...new Set(all.map((h) => h.name))].slice(0, 3).map((name) => all.find((h) => h.name === name)));
+    }
   });
 
   it("sets a size that names no face in the only face for text, and never in one for code", () => {

@@ -130,7 +130,7 @@ const SECTIONS: QASection[] = [
       },
       {
         q: "한국 브랜드(토스·당근·배민)도 있나요?",
-        a: "네. oh-my-design은 한국 브랜드 디자인 시스템을 핵심으로 다룹니다. 토스·당근(Karrot)·배민·카카오·네이버·쿠팡·무신사·뱅크샐러드·29CM·컬리 등 국내 브랜드의 DESIGN.md를 한국어 문서로 제공합니다. 서구권 브랜드 위주의 영어 카탈로그(getdesign.md 등)에는 대부분 없는 부분이며, 이 한국 브랜드 깊이가 oh-my-design의 가장 큰 차별점입니다.",
+        a: "네. oh-my-design은 한국 브랜드 디자인 시스템을 핵심으로 다룹니다. 토스·당근(Karrot)·배민·카카오·네이버·쿠팡·무신사·뱅크샐러드·29CM·컬리 등 국내 브랜드의 DESIGN.md를 제공합니다. 파일은 영어로 쓰여 있고, 페이지는 한국어로 볼 수 있습니다. 서구권 브랜드 위주의 영어 카탈로그(getdesign.md 등)에는 대부분 없는 부분이며, 이 한국 브랜드 깊이가 oh-my-design의 가장 큰 차별점입니다.",
       },
     ],
   },
@@ -148,7 +148,7 @@ const SECTIONS: QASection[] = [
       },
       {
         q: "MCP server가 따로 있나요?",
-        a: "OmD 자체는 MCP server를 띄우지 않습니다. skill·sub-agent·hook으로 동작하는 게 의도된 아키텍처입니다. 다만 `omd-3d-blender` 같은 일부 sub-agent가 외부 MCP server(blender-mcp 등) 설치를 안내할 수 있습니다.",
+        a: "네. 주소는 https://oh-my-design.kr/api/mcp 이고, 로그인 없이 무료이며 읽기 전용입니다. 쓰던 에이전트에 연결하면 회사 이름으로 색·서체·버튼 값과 로고, 실제 화면을 찾습니다. 연결하는 방법은 https://oh-my-design.kr/ko/connect 에 있습니다. CLI로 설치하는 skill·sub-agent·hook은 이 서버 없이도 동작합니다. 다만 `omd-3d-blender` 같은 일부 sub-agent가 외부 MCP server(blender-mcp 등) 설치를 안내할 수 있습니다.",
       },
       {
         q: "한 번에 화면 여러 개를 멀티턴으로 디자인할 수 있나요?",
