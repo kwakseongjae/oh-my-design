@@ -20,8 +20,8 @@ export interface LogoNote {
   from: string[];
   /** Drawings whose licence asks for their author's name. */
   credits: { author: string; licence: string; url: string }[];
-  /** The rule of a company that asks for its permission first. */
-  rule?: string;
+  /** The company's rule for its logo; `asks`: it wants to be asked for permission before the logo is used. */
+  rule?: { url: string; asks: boolean };
 }
 export interface LogoRow {
   id: string;
@@ -50,11 +50,11 @@ export function logoNote(id: string, locale: PageLocale): LogoNote | null {
   const all = logoEntry(id)?.files ?? [];
   const drawn = all.filter((f) => f.kind !== "app_icon"), files = drawn.length ? drawn : all;
   if (!files.length) return null;
-  const rule = files.find((f) => f.terms.status === TERMS["asks-permission"])?.terms.rule_url;
+  const ruled = files.find((f) => f.terms.status !== TERMS.open && f.terms.rule_url)?.terms;
   return {
     from: [...new Set(files.flatMap((f) => placeOf(id, f, locale) ?? []))],
     credits: files.filter((f) => f.terms.status === TERMS.open && f.attribution && f.licence?.startsWith("CC")).map((f) => ({ author: f.attribution!, licence: f.licence!.split(" on ")[0], url: f.terms.rule_url ?? f.source_url! })),
-    ...(rule ? { rule } : {}),
+    ...(ruled ? { rule: { url: ruled.rule_url!, asks: ruled.status === TERMS["asks-permission"] } } : {}),
   };
 }
 

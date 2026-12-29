@@ -153,11 +153,11 @@ describe("get_logo", () => {
     expect((await logo("11st")).guideline_url).toBe("https://www.11stcorp.com/brand");
   });
 
-  it.each([["line", "https://line.me/ja/logo"], ["cybozu", "https://cybozu.co.jp/logotypes/"], ["loglass", "https://www.loglass.co.jp/press-kit"]])("gives %s's file and says that the company asks for permission first", async (id, guideline) => {
+  it.each([["line", "https://line.me/ja/logo", "company's own, no licence found"], ["cybozu", "https://cybozu.co.jp/logotypes/", "company asks for permission first"], ["loglass", "https://www.loglass.co.jp/press-kit", "company asks for permission first"]])("gives %s's file with its rule", async (id, guideline, status) => {
     const data = await logo(id);
     expect(data).not.toHaveProperty("withheld");
     expect(data.guideline_url).toBe(guideline);
-    expect(data.logos).toMatchObject([{ variant: "combined", default: true, url: `https://oh-my-design.kr/brand-svg/${id}/combined.svg`, terms: { status: "company asks for permission first", rule: expect.any(String), rule_url: expect.stringMatching(/^https:/) } }]);
+    expect(data.logos).toMatchObject([{ variant: "combined", default: true, url: `https://oh-my-design.kr/brand-svg/${id}/combined.svg`, terms: { status, rule: expect.any(String), rule_url: expect.stringMatching(/^https:/) } }]);
   });
 
   it.each([["kintone", "https://cybozu.co.jp/logotypes/"], ["google", "https://about.google/brand-resource-center/guidance/"]])("gives %s's guideline and no file, as the pages do", async (id, guideline) => {

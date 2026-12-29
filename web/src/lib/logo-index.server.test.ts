@@ -40,10 +40,10 @@ describe("the logo index", () => {
     expect(logoEntry("kintone")!.withheld!.reason).toContain("Cybozu");
   });
 
-  it("gives the three the owner decided to show with the rule that asks for permission beside the file", () => {
-    for (const id of ["cybozu", "line", "loglass"]) {
+  it("gives the three the owner decided to show with their rule beside the file", () => {
+    for (const [id, status] of [["cybozu", "asks-permission"], ["line", "own"], ["loglass", "asks-permission"]] as const) {
       expect(logoEntry(id)!.withheld, id).toBeUndefined();
-      expect(logoEntry(id)!.files, id).toMatchObject([{ kind: "combined", format: "svg", terms: { status: TERMS["asks-permission"], rule_url: expect.stringMatching(/^https:/) } }]);
+      expect(logoEntry(id)!.files, id).toMatchObject([{ kind: "combined", format: "svg", terms: { status: TERMS[status], rule: expect.any(String), rule_url: expect.stringMatching(/^https:/) } }]);
     }
   });
 

@@ -37,7 +37,7 @@ export function BrandCard({ brand }: { brand: BrandCardData }) {
     <Link className="kit-card kit-brand" href={brand.href} prefetch={false} data-wide={wide ? true : undefined} style={wide ? ({ "--span": wide.span } as CSSProperties) : undefined}>
       <b lang={brand.nameLang}>{brand.name}</b>
       <small>{brand.kind}</small>
-      {brand.tile ? <><Rings /><CornerTile picture={brand.tile} /></> : null}
+      {brand.tile ? <>{"logo" in brand.tile && brand.tile.logo.flat ? null : <Rings />}<CornerTile picture={brand.tile} /></> : null}
     </Link>
   );
 }

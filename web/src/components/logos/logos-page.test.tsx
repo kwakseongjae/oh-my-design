@@ -28,7 +28,9 @@ describe("the collection of logos", () => {
   it("says where the files come from, who drew them, and whose rule asks for permission", () => {
     expect(row("karrot").note).toEqual({ from: ["daangn.com"], credits: [] });
     expect(row("millie").note.from).toEqual(["millie.co.kr"]); // not the server it keeps the picture on
-    expect(row("line").note.rule).toBe("https://line.me/ja/logo");
+    expect(row("cybozu").note.rule).toEqual({ url: "https://cybozu.co.jp/logotypes/download/", asks: true });
+    // LINE lets its icon be used, unchanged; it asks to be asked only for media.
+    expect(row("line").note.rule).toEqual({ url: "https://line.me/ja/logo", asks: false });
     expect(logoNote("naver", "en")!.from).toContain("Wikimedia Commons");
     // CC BY-SA asks for the author's name.
     expect(logoNote("kkday", "en")!.credits).toMatchObject([{ licence: "CC BY-SA 4.0", url: expect.stringContaining("creativecommons.org") }]);

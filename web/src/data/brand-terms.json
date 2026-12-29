@@ -209,7 +209,7 @@
     },
     {
       "id": "line",
-      "status": "asks-permission",
+      "status": "own",
       "rule": "The brand icon as it is: no change, no effect, no movement, nothing inside its clear space, at least 20px high (40px on a phone). Media use needs an inquiry.",
       "url": "https://line.me/ja/logo",
       "read": "2026-12-29"

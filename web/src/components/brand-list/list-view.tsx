@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BrandCard, CornerTile, Rings } from "@/components/kit/brand-card";
 import { FindField } from "@/components/kit/find-field";
+import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { trackDetailOpen } from "@/lib/design-systems/analytics";
 import type { BrandListModel, ListField, ListGroup, ListRow } from "@/lib/brand-list.server";
 import { LIST_COPY, type ListCopy } from "./copy";
@@ -34,13 +35,21 @@ export function ListView({ list, count }: { list: BrandListModel; count: number 
   useLayoutEffect(() => {
     const read = () => {
       const params = new URLSearchParams(location.search), hash = decodeURIComponent(location.hash.slice(1));
+      const open = fields.some((f) => f.key === hash) ? hash : null;
       setQuery(params.get("q") ?? "");
-      setGroups(list.groups.filter((g) => params.get(g.param) === g.value));
-      setField(fields.some((f) => f.key === hash) ? hash : null);
+      setField(open);
+      // A field opened on a page that came with an older filter is what the person now wants to see.
+      setGroups(open ? [] : list.groups.filter((g) => params.get(g.param) === g.value));
+    };
+    // The browser went to the field while the filtered list still stood above it.
+    const moved = () => {
+      const filtered = root.current?.dataset.view === "group";
+      read();
+      if (filtered) requestAnimationFrame(() => document.querySelector(".ls-field[data-open]")?.scrollIntoView());
     };
     read();
-    addEventListener("hashchange", read);
-    return () => removeEventListener("hashchange", read);
+    addEventListener("hashchange", moved);
+    return () => removeEventListener("hashchange", moved);
   }, [list, fields]);
 
   /* back from a brand: the card one opened stands where it stood */
@@ -103,7 +112,7 @@ export function ListView({ list, count }: { list: BrandListModel; count: number 
         </section>
       ) : picked ? (
         <section>
-          <Heading title={groups.map((g) => g.title).join(", ")} count={t.count(picked.length)} all={t.all} />
+          <Heading title={groups.map((g) => g.title).join(", ")} count={t.count(picked.length)} all={t.all} href={`${catalogPathFor(list.locale)}#fields`} />
           {groups.map((g) => (g.intro ? <p key={g.value} className="ls-intro">{g.intro}</p> : null))}
           {cards(picked)}
         </section>
@@ -126,11 +135,12 @@ export function ListView({ list, count }: { list: BrandListModel; count: number 
   );
 }
 
-function Heading({ title, count, all }: { title: string; count: string; all: string }) {
+/** `href`: from an older address, the page without its filter. */
+function Heading({ title, count, all, href = "#fields" }: { title: string; count: string; all: string; href?: string }) {
   return (
     <div className="ls-head">
       <h2>{title} <span>{count}</span></h2>
-      <a className="kit-pill kit-pill-small" href="#fields">{all}</a>
+      <a className="kit-pill kit-pill-small" href={href}>{all}</a>
     </div>
   );
 }
@@ -223,5 +233,5 @@ function Mini({ row }: { row: ListRow }) {
   if (!tile) return <span className="ls-mini" />;
   if ("colors" in tile) return <span className="ls-mini" style={{ background: tile.colors[0] }} />;
   // eslint-disable-next-line @next/next/no-img-element -- a stored mark, drawn as delivered
-  return <span className="ls-mini" data-ink={tile.logo.onInk} data-flat={tile.logo.flat}><img src={tile.logo.src} alt="" decoding="async" /></span>;
+  return <span className="ls-mini" data-shape={tile.logo.shape} data-ink={tile.logo.onInk} data-flat={tile.logo.flat}><img src={tile.logo.src} alt="" decoding="async" /></span>;
 }

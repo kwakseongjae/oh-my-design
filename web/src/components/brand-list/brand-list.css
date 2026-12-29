@@ -37,7 +37,8 @@
 .ls-mini[data-ink]{background:var(--sq-plate-ink)}
 .ls-mini img{display:block;width:70%;height:70%;object-fit:contain}
 /* LINE asks for 40px at least on a phone */
-.ls-mini[data-flat] img{width:100%;height:100%}
+.ls-mini[data-flat][data-shape="fill"]{border-radius:0;background:none;box-shadow:none}
+.ls-mini[data-flat][data-shape="fill"] img{width:100%;height:100%}
 
 @media (max-width:1000px){
   .ls .kit-panel{--cols:3}

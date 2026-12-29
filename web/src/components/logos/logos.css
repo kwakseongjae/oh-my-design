@@ -13,7 +13,7 @@
 .kit .lg-cell[aria-checked="true"]{color:var(--sq-pick-ink)}
 .lg-mark{display:grid;place-items:center;max-width:100%;border-radius:14px}
 .lg-mark img{display:block;height:44px;max-width:92px;object-fit:contain;transition:transform .35s var(--ease)}
-.lg-mark[data-shape="fill"] img,.lg-show[data-shape="fill"] img{border-radius:11px}
+.lg-mark[data-shape="fill"]:not([data-flat]) img,.lg-show[data-shape="fill"]:not([data-flat]) img{border-radius:11px}
 .lg-mark[data-ink]{padding:12px 14px;background:var(--sq-plate-ink)}
 .lg-mark[data-flat]{padding:6px;background:var(--sq-plate)}
 .lg-cell:hover .lg-mark:not([data-flat]) img{transform:translateY(-3px) scale(1.05)}

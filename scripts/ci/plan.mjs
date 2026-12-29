@@ -93,7 +93,7 @@ export const RULES = [
   // The site
   ['web/__tests__/fixtures/reference-capture/**', 'capture', 'web', 'types'],
   ['web/__tests__/{catalog-integrity,reference-quality,reference-ast-fleet,evidence-integrity}.test.ts', 'catalog', 'web', 'types'],
-  ['web/{__tests__/**,**.test.ts}', 'web', 'types'],
+  ['web/{__tests__/**,**.test.ts,**.test.tsx}', 'web', 'types'],
   ['web/scripts/**', 'core', 'package', 'catalog', 'web', 'types', 'capture', 'site'],
   ['web/src/{lib,data}/**', 'core', 'catalog', 'web', 'types', 'capture', 'site'],
   ['web/public/schema/**', 'core', 'web', 'site'],

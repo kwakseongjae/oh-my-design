@@ -76,6 +76,8 @@
 .kit-tile[data-shape="fill"] img{width:100%;height:100%}
 .kit-tile[data-ink]{background:var(--sq-plate-ink)}
 .kit-tile[data-flat]{box-shadow:none}
+/* and one that draws its own corners keeps them */
+.kit-tile[data-flat][data-shape="fill"]{border-radius:0;background:none}
 /* a wordmark: the tile is as wide as the file and a margin, at least square; the file is always whole */
 .kit-mark[data-wide]{width:min(max(var(--size),calc(var(--size)*(var(--span) + .6))),100%)}
 .kit-mark[data-wide] .kit-tile{padding:0 10px}
@@ -104,7 +106,7 @@
 .kit-lt{position:absolute;right:-20px;bottom:-28px;width:var(--w);height:116px;border-radius:30px;overflow:hidden;background:var(--sq-card);box-shadow:0 0 0 1px var(--sq-ring);transition:transform .45s var(--ease),background-color .3s,box-shadow .3s}
 .kit-lt img{position:absolute;left:24px;top:22px;width:var(--logo,50px);height:50px;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .3s,opacity .3s}
 .kit-lt img.kit-glow{filter:blur(16px) saturate(1.6);opacity:0;transform:scale(1.35)}
-.kit-lt[data-shape="fill"] img:not(.kit-glow){border-radius:13px}
+.kit-lt[data-shape="fill"]:not([data-flat]) img:not(.kit-glow){border-radius:13px}
 .kit-lt[data-ink] img:not(.kit-glow){filter:grayscale(1) invert(1)}
 .kit-lt u{position:absolute;left:24px;top:22px;width:50px;height:50px;border-radius:13px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;text-decoration:none;filter:grayscale(1);opacity:.8;transition:filter .3s,opacity .3s}
 .kit-lt u i:first-child:nth-last-child(odd){grid-column:1/-1}
