@@ -1,12 +1,10 @@
 /**
- * The brand page's sentences that are built from recorded values, in English and Korean: what the colours are, where
- * the values come from, and the text a person hands to an agent. A value that is not recorded leaves its words out.
- * The Korean avoids a particle right after a name or a value, because the right one depends on how it is read.
+ * What the brand page says from values alone, in English and Korean: what the colours are, and when a corner is round. A
+ * value that is not recorded leaves its words out. The Korean avoids a particle right after a name or a value, because
+ * the right one depends on how it is read.
  */
 import type { PageLocale } from "@/components/kit/paths";
 import { colorFamilyForHex, type ColorFamily } from "@/lib/color-family";
-import type { Brief } from "@/lib/brief/brief";
-import { isSystemFace } from "./recorded";
 
 /* ─────────── colours in words ─────────── */
 
@@ -53,68 +51,7 @@ export function colourLine(locale: PageLocale, c: { lead?: string; canvas?: stri
   return lead && page ? `${lead}, with ${page}.` : lead ? `${lead}.` : `${page![0].toUpperCase()}${page!.slice(1)}.`;
 }
 
-/* ─────────── where the values come from ─────────── */
-
-const koDate = (iso: string) => iso.replace(/^(\d+)-0?(\d+)-0?(\d+).*$/, "$1년 $2월 $3일");
-
-export function sourceLine(locale: PageLocale, s: { hosts: readonly string[]; checked: string | null; screens: boolean }): string | null {
-  const shown = s.hosts.slice(0, 3), more = s.hosts.length - shown.length;
-  const parts = locale === "ko"
-    ? [
-        shown.length ? `${shown.join(", ")}${more > 0 ? ` 외 ${more}곳` : ""}에서 확인했습니다.` : null,
-        shown.length && s.checked ? `마지막으로 확인한 날은 ${koDate(s.checked)}입니다.` : null,
-        s.screens ? null : "실제 화면은 아직 모으지 않았습니다.",
-      ]
-    : [
-        shown.length ? `Checked on ${shown.join(", ")}${more > 0 ? ` and ${more} more` : ""}${s.checked ? `, last on ${s.checked}` : ""}.` : null,
-        s.screens ? null : "Its real screens are not collected yet.",
-      ];
-  return parts.filter(Boolean).join(" ") || null;
-}
-
 /* ─────────── a shape in words ─────────── */
 
-export const isRound = (radius: string) => /^(?:999+px|50%)$/.test(radius);
-
-/* ─────────── the text for an agent ─────────── */
-
-export interface ButtonWords {
-  /** Where it stands, when the file has two main buttons. */
-  place: string | null;
-  fill: string;
-  label: string | null;
-  height: string | null;
-  radius: string | null;
-  size: string | null;
-  weight: string | null;
-}
-
-/**
- * What a person pastes into any agent: the values themselves, so it works before anything is connected. The values are
- * the brief's (lib/brief), which names where each one is in the file; the words are plain. A reference nobody has
- * re-checked says so.
- */
-export function agentMessage(locale: PageLocale, m: { name: string; brief: Pick<Brief, "values">; buttons: readonly ButtonWords[]; lead?: string; verified: boolean; raw: string }): string {
-  const value = (role: string) => m.brief.values.find((v) => v.role === role)?.value;
-  const [canvas, text, face, heading, body] = ["canvas", "text", "face", "heading_face", "body_size"].map(value);
-  const ko = locale === "ko";
-  const accent = m.lead && m.lead.toLowerCase() !== text?.toLowerCase() ? m.lead : undefined;
-  const list = (parts: (string | null | undefined | false)[]) => parts.filter(Boolean).join(", ");
-  const lines = [
-    ko ? `${m.name}의 디자인을 이 값으로 기억해 줘.` : `Remember ${m.name}'s design by these values.`,
-    ...(m.verified ? [] : [ko ? "다시 확인하지 않은 값이야." : "These values have not been re-checked."]),
-    ko ? list([canvas && `바탕 ${canvas}`, text && `글자 ${text}`, accent && `강조 ${accent}`]) : list([canvas && `Page ${canvas}`, text && `text ${text}`, accent && `accent ${accent}`]),
-    ...m.buttons.map((b) => {
-      const round = b.radius && isRound(b.radius);
-      return ko
-        ? list([`버튼${b.place ? `(${b.place})` : ""} ${b.fill}`, b.label && `글자 ${b.label}`, b.height && `높이 ${b.height}`, b.radius && (round ? "완전히 둥글게" : `모서리 ${b.radius}`), b.size, b.weight && `굵기 ${b.weight}`])
-        : list([`Button${b.place ? ` (${b.place})` : ""} ${b.fill}`, b.label && `label ${b.label}`, b.height && `height ${b.height}`, b.radius && (round ? "fully round" : `radius ${b.radius}`), b.size, b.weight && `weight ${b.weight}`]);
-    }),
-    ko
-      ? list([body && `본문 ${body}`, face && (isSystemFace(face) ? "글꼴은 기기의 시스템 글꼴" : `글꼴 ${face}`), heading && `제목 글꼴 ${heading}`])
-      : list([body && `Body text ${body}`, face && (isSystemFace(face) ? "in the device's system font" : `face ${face}`), heading && `heading face ${heading}`]),
-    ko ? "여기 없는 값은 확인되지 않은 것이니 지어내지 말고 알려 줘." : "A value that is not here is unknown: tell me, do not make it up.",
-    ko ? `더 필요하면 읽기: ${m.raw}` : `Need more? Read ${m.raw}`,
-  ];
-  return lines.filter((line) => line !== "").map((line) => line[0].toUpperCase() + line.slice(1)).join("\n");
-}
+/** Ends that are fully round, however the file writes them: a pill's radius is any number past half its height. */
+export const isRound = (radius: string, height?: string) => radius === "50%" || parseFloat(radius) >= (height && /px$/.test(height) ? Math.min(100, parseFloat(height) / 2) : 100);

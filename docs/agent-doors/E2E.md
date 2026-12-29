@@ -8,7 +8,9 @@ What was run on this machine against a production build of this branch (`next bu
 | Claude Code 2.1.358, headless, Sonnet 5.6, through MCP | yes, 2 runs | made a sign-up screen; looked at a real screen's picture |
 | Claude Code with no MCP, only curl and `/agents.md` | yes, 1 run | found, read a brief, made a slide |
 | Plain curl | yes | below |
-| Muse, ChatGPT and dots, Pickle, Grok and Grok Bot, Claude on the web and Duet, Cursor, Gemini | **no** | needs an account; the hand tests in the integration research are still the only check |
+| Codex CLI 0.177.3, by hand on 2026-12-29, against the live site | yes, 1 run | chose `search_references`, then `get_design_brief` in Korean, by itself; gave Karrot's colours and said which button height the file does not have; made nothing up |
+| Claude on the web, by hand on 2026-12-29, against the live site | **connected only** | the “Add to Claude” link fills in the name and the address; then Continue, Review and add, Connect. It called `search_references` and stopped at the permission question, so no answer has come back yet |
+| Muse, ChatGPT and dots, Pickle, Grok and Grok Bot, Claude Duet, Cursor, Gemini | **no** | needs an account; the hand tests in the integration research are still the only check |
 | The deployed site (Vercel, its CDN, the rate limit with Redis) | **no** | nothing here has been deployed |
 
 ## 1. Official MCP client

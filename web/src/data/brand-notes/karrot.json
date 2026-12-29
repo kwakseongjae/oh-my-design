@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "흰 바탕과 차분한 회색 위에서, 눌러야 할 곳만 주황입니다.",
+    "en": "On white and quiet gray, only what you press is orange."
+  },
+  "lede": {
+    "ko": "당근 화면에서 가장 먼저 보이는 것은 당근이 아니라, 이웃이 올린 물건입니다.",
+    "en": "The first thing you see on a Karrot screen is not Karrot. It is what a neighbor put up."
+  },
+  "body": [
+    {
+      "ko": "바탕은 희고 글자는 먹색에 가깝습니다. 주황은 눌러야 할 곳에만 나타납니다. 사진과 가격을 훑어 내려가다가도 다음에 할 일을 금방 찾게 됩니다.",
+      "en": "The page is white and the text is close to black. Orange appears only where there is something to press. Even while you scan photos and prices, the next step is easy to find."
+    },
+    {
+      "ko": "꾸밈은 적지만 규칙은 촘촘합니다. 색과 글자, 간격, 모서리까지 당근의 디자인 시스템 SEED가 정해 둡니다. 중고거래와 동네 소식, 모임이 한 앱처럼 보이는 까닭입니다.",
+      "en": "There is little decoration and there are many rules. Karrot's design system, SEED, sets color, type, spacing and corners. That is why secondhand sales, local news and groups feel like one app."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "주황은 누를 곳에만",
+        "en": "Orange only where you press"
+      },
+      "text": {
+        "ko": "큰 버튼과 지금 고른 것에 씁니다. 장식으로는 쓰지 않습니다.",
+        "en": "It marks the main button and what is selected now. It is never decoration."
+      },
+      "on": "colors.primary"
+    },
+    {
+      "title": {
+        "ko": "크기로 나누는 글자",
+        "en": "Type sorted by size"
+      },
+      "text": {
+        "ko": "본문은 {typography.body.fontSize}, 가장 큰 제목은 {typography.h1.fontSize}입니다. 사이의 크기도 모두 정해져 있습니다.",
+        "en": "Body text is {typography.body.fontSize} and the largest heading is {typography.h1.fontSize}. Every size between them is set."
+      },
+      "on": "typography"
+    },
+    {
+      "title": {
+        "ko": "사이트의 버튼은 알약 모양",
+        "en": "Pill buttons on the site"
+      },
+      "text": {
+        "ko": "끝이 완전히 둥글고 높이는 {components.marketing-primary.height}입니다.",
+        "en": "Their ends are fully round and they are {components.marketing-primary.height} tall."
+      },
+      "on": "components.marketing-primary"
+    },
+    {
+      "title": {
+        "ko": "평소에는 납작하게",
+        "en": "Flat at rest"
+      },
+      "text": {
+        "ko": "머리글의 버튼에는 그림자가 없습니다. 검색창과 메뉴처럼 위에 얹히는 것에만 씁니다.",
+        "en": "The buttons in the header have no shadow. Only what lies on top does, like the search field and the menu."
+      },
+      "on": "## Elevation & Depth"
+    }
+  ]
+}

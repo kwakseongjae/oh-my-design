@@ -26,7 +26,7 @@
  */
 
 import { REGISTRY, REGISTRY_BY_ID, type RefEntry } from "@/data/registry.generated";
-import { ICON_BY_ID, ICON_RECORDS, LOGO_BY_ID, LOGO_RECORDS, refusedBy, type LogoRecord } from "@/lib/brand-logos";
+import { asksFirst, ICON_BY_ID, ICON_RECORDS, LOGO_BY_ID, LOGO_RECORDS, type LogoRecord } from "@/lib/brand-logos";
 import { CJK_RE } from "@/lib/landing-a/resolve";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { byPopularity } from "@/lib/popularity";
@@ -73,7 +73,7 @@ function svgLogo(rec: LogoRecord): ArchiveLogo | null {
 /** The logo for a reference, or null (text only). */
 export function logoFor(id: string): ArchiveLogo | null {
   const rec = LOGO_BY_ID.get(id);
-  if (refusedBy(id)) return null;
+  if (asksFirst(id)) return null;
   if (rec) {
     const svg = svgLogo(rec);
     if (svg) return svg;

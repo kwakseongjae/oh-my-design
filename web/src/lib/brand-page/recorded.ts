@@ -128,17 +128,27 @@ export interface ComponentSample {
   readonly states: readonly DrawnState[];
 }
 
+/** Distances, corners and shadows, each list from small to large and without a repeat. */
+export interface ShapeModel {
+  /** In px. */
+  readonly spacing: readonly number[];
+  /** As CSS ("8px", "9999px"). */
+  readonly corners: readonly string[];
+  readonly shadows: readonly { readonly name: string; readonly css: string }[];
+}
+
 export interface Recorded {
   readonly colors: ColorModel | null;
   readonly fonts: readonly FontFace[];
   readonly scale: readonly TypeStep[];
+  readonly shape: ShapeModel;
   /** Every component that can be drawn, in the author's order. */
   readonly components: readonly ComponentSample[];
   /** Web-font stylesheets for the faces above that load. */
   readonly stylesheets: readonly string[];
 }
 
-export const NOTHING_RECORDED: Recorded = { colors: null, fonts: [], scale: [], components: [], stylesheets: [] };
+export const NOTHING_RECORDED: Recorded = { colors: null, fonts: [], scale: [], shape: { spacing: [], corners: [], shadows: [] }, components: [], stylesheets: [] };
 
 /** The device's own interface font, however a file writes it; not a face with a name. */
 export const isSystemFace = (family: string) => /^["']?(?:system\b|system-ui|-apple-system|BlinkMacSystemFont|ui-[a-z-]+|(?:sans-serif|serif|monospace)\s*(?:,|$))/i.test(family.trim());
@@ -398,6 +408,36 @@ export function sampleFor(family: string, page: "en" | "ko" = "en"): { text: str
   if (/\b(?:TC|HK)\b|PingFang TC|JhengHei/i.test(family)) return { text: "永和九年，歲在癸丑", lang: "zh-Hant" };
   if (/\bSC\b|PingFang SC|YaHei/i.test(family)) return { text: "永和九年，岁在癸丑", lang: "zh-Hans" };
   return SAMPLE.en;
+}
+
+/**
+ * Lines to set a scale in, from the largest size to the smallest: words of this site, not of the company. A face for one
+ * script gets lines in that script, so no glyph comes from another face.
+ */
+const LINES: Record<string, readonly string[]> = {
+  en: ["Small things, clear", "Only what matters today", "Found when you need it", "You can change it at any time", "Long text stays easy to read when size and line height fit each other.", "Small text is for dates and notes."],
+  ko: ["작아도 또렷하게", "오늘 볼 것만 골랐습니다", "필요할 때 바로 찾습니다", "고른 값은 언제든 바꿀 수 있습니다", "긴 글도 편하게 읽히도록 크기와 줄 사이를 함께 정합니다.", "작은 글자는 날짜와 설명에 씁니다."],
+  ja: ["小さくても読める", "今日見るものだけ", "必要なときに見つかる", "設定はいつでも変えられます", "長い文章も読みやすいように、大きさと行間を合わせます。", "小さな文字は日付と説明に使います。"],
+  "zh-Hant": ["字小也清楚", "只看今天需要的", "需要時馬上找到", "設定隨時可以更改", "大小與行距互相配合，長文也容易閱讀。", "小字用於日期與說明。"],
+  "zh-Hans": ["字小也清楚", "只看今天需要的", "需要时马上找到", "设置随时可以更改", "大小与行距互相配合，长文也容易阅读。", "小字用于日期与说明。"],
+};
+export const lineFor = (lang: string, index: number): string => (LINES[lang] ?? LINES.en)[Math.min(index, 5)];
+/** A few glyphs that show what a face is like, in its own script first. */
+export const glyphsFor = (lang: string): string => ({ ko: "가나Aa", ja: "あアAa", "zh-Hant": "永字Aa", "zh-Hans": "永字Aa" })[lang] ?? "Aa";
+
+/* ─────────── shape ─────────── */
+
+const px = (css: string) => (css === "50%" ? 1e4 : parseFloat(css) * (/rem|em/.test(css) ? 16 : 1));
+
+export function buildShape(raw: { spacing: readonly unknown[]; rounded: readonly unknown[]; shadows: readonly { name: string; value: unknown }[] }): ShapeModel {
+  const spacing = [...new Set(raw.spacing.flatMap((v) => parsePx(v) ?? []))].sort((a, b) => a - b);
+  // One length per corner: a shape with four different ones is a component's own.
+  const corners = [...new Set(raw.rounded.flatMap((v) => (typeof v === "string" || typeof v === "number" ? recordedRadius(v) ?? [] : [])))].filter((css) => !css.includes(" ")).sort((a, b) => px(a) - px(b));
+  const shadows = raw.shadows.flatMap(({ name, value }) => {
+    const css = typeof value === "string" ? cssShadow(value) : undefined;
+    return css && css !== "none" ? [{ name, css }] : [];
+  });
+  return { spacing, corners, shadows: shadows.filter((s, i) => shadows.findIndex((o) => o.css === s.css) === i) };
 }
 
 /* ─────────── components ─────────── */

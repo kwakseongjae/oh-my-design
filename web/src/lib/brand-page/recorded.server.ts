@@ -20,6 +20,7 @@ import type { ReferenceAstNode } from "@/lib/references/schema";
 import {
   NOTHING_RECORDED,
   buildColorModel,
+  buildShape,
   buildTypeScale,
   firstFamily,
   inAuthorOrder,
@@ -134,6 +135,13 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
   });
   const scale = buildTypeScale(tiers, specimenFor);
 
+  /* distances, corners, shadows */
+  const shape = buildShape({
+    spacing: values(ast.spacing, "spacing").map((v) => v.value),
+    rounded: values(ast.rounded, "rounded").map((v) => v.value),
+    shadows: values(ast.shadows, "shadow"),
+  });
+
   /* components: variants as extractTokens() maps them, in the author's order */
   const componentOrder = keysOf("components");
   const variants = extractTokens(detail).components.flatMap((block) =>
@@ -149,5 +157,5 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
     return sample ? [sample] : [];
   });
 
-  return { colors, fonts, scale, components, stylesheets: [...stylesheets].sort() };
+  return { colors, fonts, scale, shape, components, stylesheets: [...stylesheets].sort() };
 }

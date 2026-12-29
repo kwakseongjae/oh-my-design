@@ -10,7 +10,7 @@ import { KO_DETAIL_IDS, koName } from "@/lib/i18n/ko-detail.server";
 import { detailHrefFor, hasKoDetailShort } from "@/lib/i18n/ko-detail";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { koSummary } from "./ko-summary";
-import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
+import { FIELDS, fieldOf } from "@/data/brand-fields";
 
 const HANGUL = /[가-힣]/;
 const params = (id: string) => ({ params: Promise.resolve({ id }) });
@@ -119,32 +119,32 @@ describe("Korean item page body", () => {
       expect(h1s[0]!.replace(/<[^>]+>/g, "")).toBe(`${name} DESIGN.md`);
       expect(html.match(/id="use"/g)).toHaveLength(1);
       expect(html).toContain("DESIGN.md 복사");
-      expect(html).toContain("내려받기");
+      expect(html).toContain("에이전트에 연결");
       const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
       expect(blocks.length).toBeGreaterThan(0);
       const ld = blocks.flatMap((b) => JSON.parse(b[1]));
       // No FAQPage: its answers are no longer shown on the page as answers.
       expect(ld.map((x: { "@type": string }) => x["@type"])).toEqual(["Article", "BreadcrumbList"]);
       const crumb = ld.find((x: { "@type": string }) => x["@type"] === "BreadcrumbList");
-      expect(crumb.itemListElement.map((i: { name: string }) => i.name)).toEqual(["브랜드", ARCHIVE_COPY.ko.domains[REGISTRY_BY_ID[id].category], name]);
+      expect(crumb.itemListElement.map((i: { name: string }) => i.name)).toEqual(["브랜드", FIELDS[fieldOf(REGISTRY_BY_ID[id])].ko, name]);
       expect(crumb.itemListElement[2].item).toBe(`https://oh-my-design.kr/ko/design-systems/${id}`);
     }
   });
 
-  it("says under the h1 only what the recorded colours say", async () => {
-    const sub = async (id: string) => /class="bp-sub">([^<]+)</.exec(await render(id))?.[1] ?? null;
-    expect(await sub("karrot")).toBe("대표색은 주황입니다. 흰 바탕에 검은 글자를 씁니다.");
+  it("says under the h1 what our notes say, else only what the recorded colours say", async () => {
+    const sub = async (id: string) => /<\/h1><p>([^<]+)<\/p>/.exec(await render(id))?.[1] ?? null;
+    expect(await sub("karrot")).toBe("흰 바탕과 차분한 회색 위에서, 눌러야 할 곳만 주황입니다.");
+    expect(await sub("toss")).toBe("대표색은 파랑입니다. 흰 바탕에 검은 글자를 씁니다.");
     // naver records no single text colour, so the sentence about text is left out.
     expect(await sub("naver")).toBe("대표색은 초록입니다.");
     // Values written from prose are not drawn, and not put into words here either.
     expect(await sub(KO_DETAIL_IDS.find((id) => REGISTRY_BY_ID[id]?.tokens?.source === "prose-derived")!)).toBeNull();
   });
 
-  it("keeps the reference's own words inside a Korean page", async () => {
+  it("speaks Korean around the reference's own values", async () => {
     const html = await render("pixiv");
-    for (const heading of ["내 에이전트에 주기", "버튼과 부품", "글꼴", "DESIGN.md 전문", "비슷한 곳"]) expect(html, heading).toContain(`>${heading}</h2>`);
+    for (const heading of ["타이포그래피", "버튼과 부품", "이렇게 부탁해 보세요", "쓰던 에이전트에 연결하세요", "비슷한 기업"]) expect(html, heading).toContain(`>${heading}</h2>`);
     expect(html).toContain("#0096fa");
-    expect(html).toMatch(/id="design-md"[^>]*lang="en"/);
   });
 
   it("keeps related links among Korean pages", async () => {

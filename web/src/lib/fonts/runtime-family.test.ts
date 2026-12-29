@@ -28,6 +28,13 @@ describe("which face a sample can be set in", () => {
     expect(resolveRuntimeFont("JetBrains Mono").stylesheetHref).toContain("wght@100..800");
   });
 
+  it("takes San Francisco from the device, never from another host", () => {
+    for (const name of ["SF Pro", "SF Pro Display", "SF Pro Text"]) expect(resolveRuntimeFont(name)).toMatchObject({ mode: "system", stylesheetHref: null, cssFamily: expect.stringContaining("-apple-system") });
+    // The rounded and the fixed-width cuts are not the interface face.
+    expect(resolveRuntimeFont("SF Mono").mode).toBe("unavailable");
+    expect(resolveRuntimeFont("SF Pro Rounded").mode).toBe("unavailable");
+  });
+
   it("does not load a modified face as if it were the public one", () => {
     expect(resolveRuntimeFont("NotionInter").mode).toBe("unavailable");
   });

@@ -7,7 +7,7 @@
  */
 import files from "@/data/logo-shapes.json";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
-import { ICON_BY_ID, LOGO_BY_ID, refusedBy, type LogoVariant } from "@/lib/brand-logos";
+import { asksFirst, ICON_BY_ID, LOGO_BY_ID, refusedBy, type LogoVariant } from "@/lib/brand-logos";
 import { luminance } from "@/lib/contrast";
 import { paletteOf } from "@/app/(en)/design-systems/archive-rows.server";
 
@@ -18,6 +18,8 @@ export interface LogoPicture {
   shape: LogoShape;
   /** White artwork the company published for dark grounds: it stands on an ink tile in both schemes. */
   onInk?: true;
+  /** The company allows no effect on its logo, or asks to be asked: flat on white, no shadow, no grey, no movement. */
+  flat?: true;
   /**
    * A wordmark or a lockup, on a tile that grows sideways with it. `ratio`: the file's width over its height. `span`: how
    * wide the file is drawn, in tile heights, so that every company's drawing covers the same area whatever its shape.
@@ -49,6 +51,11 @@ export function variantPicture(name: string, variant: LogoVariant): LogoPicture 
  */
 export function logoPicture(id: string): LogoPicture | null {
   if (refusedBy(id)) return null;
+  const picture = pictureOf(id);
+  return picture && asksFirst(id) ? { ...picture, flat: true } : picture;
+}
+
+function pictureOf(id: string): LogoPicture | null {
   const variants = LOGO_BY_ID.get(id)?.variants ?? {};
   if (variants.symbol) return variantPicture("symbol", variants.symbol);
   const icon = ICON_BY_ID.get(id);

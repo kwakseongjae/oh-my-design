@@ -1,237 +1,292 @@
 /**
- * One brand's page: /design-systems/<id> and /ko/design-systems/<id> (owner-approved mock-ups, 2026-12-28).
+ * One brand's page: /design-systems/<id> and /ko/design-systems/<id> (owner-approved mock-up "B", 2026-12-29).
  *
- * The first screen says who it is and hands the file over (`#use`: Copy DESIGN.md, Download; old /builder?ref= links land
- * there). Then the values that say most, the text for an agent, the logo, the parts, the real screens, the type, the
- * whole file and four brands like it. Every section comes from what the reference records (lib/brand-page/page.server.ts)
- * and is absent when there is nothing to show; the whole file always is.
+ * One centred column. The first screen says who it is and hands the file over (`#use`: copy it, or connect an agent; old
+ * /builder?ref= links land there). Then what the file records, drawn: colours, what we read in it, type, shape, parts,
+ * logo, screens; then what to ask for, the agents, and companies like it. Every section comes from the reference
+ * (lib/brand-page/page.server.ts) and is absent when there is nothing to show. The file itself is copied, not printed.
  */
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { AgentName, AgentTile } from "@/components/kit/agent-mark";
+import { AgentRow, AgentTile } from "@/components/kit/agent-mark";
 import { BrandCard } from "@/components/kit/brand-card";
-import { Icon } from "@/components/kit/icons";
+import { COPY_SAID } from "@/components/kit/copy-said";
 import { Mark } from "@/components/kit/mark";
-import { CONNECT_PATH } from "@/components/kit/paths";
 import { RightsNote } from "@/components/kit/rights-note";
-import { SectionHead } from "@/components/kit/section-head";
-import { ReferenceShareButton } from "@/components/reference-share-button";
 import { screensServicePath } from "@/components/screens/copy";
 import { ScreensNotice } from "@/components/screens/notice";
 import { SCREENS_NOTICE } from "@/components/screens/notice-copy";
 import { AGENT_MARKS } from "@/data/agent-marks";
-import { shownAgents } from "@/data/agents";
-import type { BrandPageModel, LogoSection, Part, ScreensSection, TypeSection } from "@/lib/brand-page/page.server";
-import { isSystemFace, type ComponentSample, type DrawnState, type StateKey } from "@/lib/brand-page/recorded";
-import { LOGO_REMOVAL_URL } from "@/lib/brand-logos";
+import { AGENTS, FIRST_AGENT, handoverOf, MCP_ADDRESS, UNTRIED } from "@/data/agents";
+import type { About, BrandPageModel, Fact, LogoCard, Part, ScreensSection, ShapeSection, ShownFace, TypeSection } from "@/lib/brand-page/page.server";
+import type { ComponentSample, Paint } from "@/lib/brand-page/recorded";
 import { contrastRatio } from "@/lib/contrast";
-import { AgentPanel, type AgentChoice } from "./agent-panel";
-import { BRAND_PAGE_COPY, hasSidePadding, ownLine, typeLines, type BrandPageCopy } from "./copy";
-import { CopyDoc, DocLink, DocProvider, DocToggle, DownloadDoc, FullText } from "./doc";
-import { ColorStrip, LogoDownload, OfficialLink, PageStart } from "./islands";
+import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, hasSidePadding, ownLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
+import { CopyDoc, DocProvider } from "./doc";
+import { AskCopy, CodeCopy, ColorStrip, ConnectPanel, FollowBar, LogoActions, OfficialLink, PageStart } from "./islands";
 import "@/components/brand-a/chrome.css";
 import "@/components/kit/kit.css";
 import "./brand-page.css";
 
+const cols = (wide: number, narrow = 1) => ({ "--cols": wide, "--cols-s": narrow }) as CSSProperties;
+
 export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: string }) {
   const t = BRAND_PAGE_COPY[page.locale];
-  const kind = page.crumbs[1].label;
   return (
     <DocProvider reference={page.id} md={designMd}>
-      <PageStart reference={page.id} stylesheets={page.type || page.parts ? page.stylesheets : []} />
+      <PageStart reference={page.id} stylesheets={page.stylesheets} />
       <div className="kit" lang={page.locale}>
-        <div className="kit-w">
+        <div className="kit-w kit-end">
           <Hero page={page} t={t} />
-          <Facts page={page} t={t} />
-          <Agents page={page} t={t} />
-          {page.logos ? <Logos id={page.id} name={page.name} logos={page.logos} t={t} /> : null}
-          {page.parts ? <Parts parts={page.parts} t={t} /> : null}
-          {page.screens ? <Screens page={page} screens={page.screens} t={t} /> : null}
+          {page.strip.length ? <ColorStrip copied={t.copied} colors={page.strip.map((c) => ({ ...c, copy: t.copyColor(c.label?.replaceAll("\u00ad", "") ?? c.name, c.hex) }))} /> : null}
+          {page.facts.length ? <Facts facts={page.facts} t={t} /> : null}
+          {page.about ? <AboutSection about={page.about} t={t} /> : null}
           {page.type ? <Type type={page.type} t={t} /> : null}
-          <section className="kit-sec" aria-labelledby="md-heading">
-            <SectionHead id="md-heading" title={t.doc.title} lead={t.doc.lead} rest={t.doc.rest(page.kb)} more={<DocToggle labels={{ open: t.doc.open, close: t.doc.close }} />} />
-            <div className="kit-panel bp-one"><FullText /></div>
-          </section>
+          {page.shape ? <Shape shape={page.shape} t={t} /> : null}
+          {page.parts.length ? <Parts parts={page.parts} t={t} /> : null}
+          {page.logos.length ? <Logos page={page} t={t} /> : null}
+          {page.screens ? <Screens page={page} screens={page.screens} t={t} /> : null}
+          <Asks page={page} t={t} />
+          <Connect page={page} t={t} />
           {page.near.length ? (
             <section className="kit-sec" aria-labelledby="related-heading">
-              <SectionHead id="related-heading" title={t.near.title} rest={t.near.rest(kind)} />
-              <div className="kit-panel">{page.near.map((brand) => <BrandCard key={brand.id} brand={brand} />)}</div>
+              <h2 id="related-heading">{t.near}</h2>
+              <div className="kit-panel" style={cols(4, 2)}>{page.near.map((brand) => <BrandCard key={brand.id} brand={brand} />)}</div>
             </section>
           ) : null}
         </div>
+        <FollowBar label={t.use}>
+          <b>{t.h1(page.name)}</b>
+          <a className="kit-pill" href="#connect"><AgentRow ids={["claude", "codex", "dots"]} />{t.connect}</a>
+          <CopyDoc labels={t.copyShort} />
+        </FollowBar>
       </div>
-      <RightsNote locale={page.locale} />
+      <RightsNote locale={page.locale} source={page.source || page.official ? <Source page={page} t={t} /> : undefined} />
     </DocProvider>
   );
 }
 
+/** How much of a line a name takes: a letter of a CJK script is nearly twice as wide as a Latin one. */
+const breadth = (name: string) => [...name].reduce((n, c) => n + (/[\u1100-\uffff]/.test(c) ? 1.8 : 1), 0);
+
 function Hero({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
   return (
-    <section className="bp-hero" style={page.color ? ({ "--c": page.color } as CSSProperties) : undefined}>
-      <nav className="bp-crumb" aria-label={t.trail}>
-        <ol>
-          {page.crumbs.map((c, i) => (
-            <li key={c.href}>
-              {i < page.crumbs.length - 1 ? <Link href={c.href} prefetch={false}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
-            </li>
-          ))}
-        </ol>
-      </nav>
-      {page.picture ? <div className="bp-halo"><Mark picture={{ logo: page.picture }} /></div> : null}
-      {/* The page's one h1. The file's own title, in the full text below, is plain text. */}
-      <h1>{t.h1(page.name)}</h1>
-      {page.line ? <p className="bp-sub">{page.line}</p> : null}
-      <div id="use" className="kit-acts bp-acts" role="group" aria-label={t.use}>
-        <a className="kit-pill kit-pill-primary" href="#give">{t.agents.title}</a>
+    <section className="bp-hero">
+      {page.picture ? <Mark logo={page.picture} /> : null}
+      <h1 data-long={breadth(page.name) > 13 || undefined}>{page.name} <span>DESIGN.md</span></h1>
+      {page.line ? <p>{page.line}</p> : null}
+      <div id="use" className="bp-do" role="group" aria-label={t.use}>
         <CopyDoc labels={t.copyMd} />
-        <DownloadDoc label={t.download} />
+        <a className="kit-pill" href="#connect"><AgentRow ids={["claude", "codex", "dots", "muse"]} />{t.connect}</a>
       </div>
     </section>
   );
 }
 
-function Facts({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
+function Facts({ facts, t }: { facts: readonly Fact[]; t: BrandPageCopy }) {
   return (
-    <section className="kit-sec bp-facts" aria-label={t.h1(page.name)}>
-      {page.strip.length || page.facts.length ? (
-        <div className="kit-panel" style={{ "--cols": Math.min(4, page.facts.length) || 1, "--cols-s": Math.min(2, page.facts.length) || 1 } as CSSProperties}>
-          {page.strip.length ? <ColorStrip copied={t.copied} colors={page.strip.map((c) => ({ ...c, copy: t.copyColor(c.label?.replaceAll("\u00ad", "") ?? null, c.hex) }))} /> : null}
-          {page.facts.map((fact) => {
-            const { value, label } = t.fact(fact.kind, fact.value, fact.place);
-            return (
-              <div key={fact.kind} className="kit-card bp-fact">
-                <strong className="kit-num" data-long={value.length > 15 || undefined}>{fact.kind === "lead" ? <i style={{ background: fact.value }} /> : null}<span>{value}</span></strong>
-                <p>{label}</p>
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
-      <div className="kit-note bp-source">
-        {page.source ? <p>{page.source}</p> : null}
-        <p>
-          {page.official ? <OfficialLink reference={page.id} href={page.official}>{t.official}</OfficialLink> : null}
-          <ReferenceShareButton reference={page.id} location="ref_detail" labels={t.share} path={page.crumbs[2].href} variant="text" />
-        </p>
+    <div className="kit-panel bp-facts" data-n={facts.length}>
+      {facts.map((fact) => {
+        const names = fact.kind === "faces" ? [...new Set(fact.names.map((n) => n || t.system))].join(", ") : "";
+        return (
+          <div key={fact.kind} className="kit-card" data-kind={fact.kind}>
+            <strong data-long={names.length > 34 || undefined}>
+              {fact.kind === "lead" ? <><i style={{ background: fact.hex }} />{fact.hex}</> : fact.kind === "faces" ? names : [fact.size, fact.line].filter(Boolean).join(" / ")}
+            </strong>
+            <small>{t.facts[fact.kind]}</small>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function AboutSection({ about, t }: { about: About; t: BrandPageCopy }) {
+  return (
+    <section className="kit-sec" aria-labelledby="about-heading">
+      <div className="bp-about">
+        <h2 id="about-heading">{about.lede}</h2>
+        {about.body.map((text) => <p key={text}>{text}</p>)}
       </div>
-    </section>
-  );
-}
-
-function Agents({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
-  const connect = CONNECT_PATH[page.locale];
-  const agents = shownAgents();
-  const choices = agents.map((agent): AgentChoice => {
-    const name = AGENT_MARKS[agent.id].name[page.locale];
-    const base = { id: agent.id, name: <AgentName id={agent.id} name={name} />, tile: <AgentTile id={agent.id} />, way: agent.way[page.locale], connect: `${connect}#${agent.id}` };
-    // A coding agent connects with one command and then reads the values itself; any other takes them in the message.
-    if (agent.codes && agent.setup.kind !== "link") {
-      return { ...base, title: agent.setup.kind === "file" ? t.agents.fileFor(name) : t.agents.commandFor(name), text: agent.setup.text[page.locale], command: true, ask: t.agents.askFor(page.name, page.id) };
-    }
-    return { ...base, title: t.agents.messageFor(name), text: page.message, command: false };
-  });
-  // The message works in any chat, so while no agent that takes one is listed it stands under its own name.
-  if (choices.every((c) => c.command)) {
-    choices.unshift({ id: "any", name: t.agents.any, tile: null, way: t.agents.anyWay, title: t.agents.messageForAny, text: page.message, command: false, connect });
-  }
-  return (
-    <section id="give" className="kit-sec" aria-labelledby="give-heading">
-      <SectionHead id="give-heading" title={t.agents.title} lead={t.agents.lead} rest={t.agents.rest} />
-      <AgentPanel reference={page.id} agents={choices} labels={{ list: t.agents.list, ask: t.agents.askLabel, copyText: t.agents.copyText, copyCommand: t.agents.copyCommand, connect: t.agents.connect }} />
-    </section>
-  );
-}
-
-function Logos({ id, name, logos, t }: { id: string; name: string; logos: LogoSection; t: BrandPageCopy }) {
-  if (logos.refused) {
-    return (
-      <section className="kit-sec" aria-labelledby="logo-heading">
-        <SectionHead id="logo-heading" title={t.logo.title} lead={t.logo.refusedLead(name)} rest={t.logo.refusedWhy(logos.by)} more={logos.guideline ? { label: t.logo.guideline, href: logos.guideline, external: true } : undefined} />
-      </section>
-    );
-  }
-  return (
-    <section className="kit-sec" aria-labelledby="logo-heading">
-      <SectionHead id="logo-heading" title={t.logo.title} lead={t.logo.lead(logos.from, logos.icon)} rest={t.logo.rest(logos.icon)} />
-      <div className="kit-panel" style={{ "--cols": logos.cards.length, "--cols-s": 1 } as CSSProperties}>
-        {logos.cards.map((card) => {
-          const label = t.logo.card(card.key, card.onDark);
-          const file = card.picture.src.split("/").pop()!;
+      <div className="kit-panel bp-points" style={cols(2)}>
+        {about.points.map(({ title, text, value }) => {
+          const line = valueLine(t, value);
           return (
-            <div key={card.key + card.onDark} className="kit-card bp-logo">
-              <div className="bp-logo-s" data-dark={card.onDark || undefined}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- the company's file, as delivered */}
-                <img src={card.picture.src} alt={`${name} ${label}`} loading="lazy" decoding="async" />
-              </div>
-              <p>
-                {label}
-                {card.download ? <LogoDownload reference={id} variant={card.key} href={card.picture.src} name={`${id}-${file}`}><Icon name="down" />{card.download}</LogoDownload> : null}
-              </p>
+            <div key={title} className="kit-card">
+              <b>{title}</b>
+              <p>{text}</p>
+              {value.kind === "color" ? <em><u style={{ background: value.hex, color: contrastRatio(value.hex, "#ffffff") >= 4.5 ? "#ffffff" : "#13131a" }}>{value.hex}</u></em>
+                : value.kind === "part" ? <em><Sample part={{ kind: "main", sample: value.sample }} t={t} still /></em>
+                  : line ? <em style={value.kind === "names" && value.css ? { fontFamily: value.css } : undefined}>{line}</em> : null}
             </div>
           );
         })}
       </div>
-      <p className="kit-note">{t.logo.note} <a href={LOGO_REMOVAL_URL} target="_blank" rel="noopener noreferrer">{t.logo.ask}</a></p>
+      <p className="kit-note">{t.ours}</p>
     </section>
   );
 }
 
-function Sample({ part, state, t }: { part: Part; state?: DrawnState; t: BrandPageCopy }) {
-  const s: ComponentSample = part.sample;
-  const p = state?.paint ?? {};
-  // A label the file quotes ("송금하기") is the control's own; otherwise a plain word stands in.
-  const quoted = /["'“”‘’「」]([^"'“”‘’「」]{1,18})["'“”‘’「」]/.exec(s.name)?.[1];
+const roleLine = (t: BrandPageCopy, face: ShownFace) => [...new Set(face.roles.map((r) => t.type.role[r.toLowerCase()] ?? r))].join(", ");
+/** Six columns: how many each of the smaller faces takes, so that every row is full. */
+const FACE_SPAN: Record<number, readonly number[]> = { 1: [6], 2: [3, 3], 3: [2, 2, 2], 4: [3, 3, 3, 3], 5: [2, 2, 2, 3, 3], 6: [2, 2, 2, 2, 2, 2] };
+
+function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
+  const { lead, others, rows, alternatives } = type;
+  const line = rows.length ? t.type.set(type) : null, below = lead ? faceLine(t.type, lead, type) : "";
   return (
-    <span
-      className="bp-sample"
-      data-type={s.type}
-      style={{
-        background: p.fill ?? s.fill, color: p.text ?? s.text, border: p.border ?? s.borderCss, borderRadius: s.radius, height: s.height, padding: s.type === "input" ? undefined : hasSidePadding(s) ? s.padding : undefined,
-        boxShadow: p.shadow ?? s.shadow, outline: p.outline, outlineOffset: p.outlineOffset, opacity: p.opacity, fontFamily: s.family, fontSize: s.fontSize, fontWeight: s.fontWeight,
-      }}
-    >
-      {quoted ?? t.parts.sample[part.kind]}
-    </span>
+    <section className="kit-sec" aria-labelledby="type-heading">
+      <h2 id="type-heading">{t.type.title}</h2>
+      <div className="kit-panel bp-type">
+        {lead ? (
+          <div className="kit-card bp-face">
+            <div>
+              <strong style={lead.live && lead.name ? { fontFamily: lead.live } : undefined}>{lead.name || t.system}</strong>
+              {below ? <p>{below}</p> : null}
+            </div>
+            {lead.live && lead.glyphs ? <div className="bp-glyphs" style={{ fontFamily: lead.live }} aria-hidden="true">{lead.glyphs}</div> : null}
+          </div>
+        ) : null}
+        {others.map((face, i) => (
+          <div key={face.name + face.role} className="kit-card bp-other" style={{ "--span": FACE_SPAN[others.length][i] } as CSSProperties}>
+            <strong>{face.name || t.system}</strong>
+            <small>{roleLine(t, face)}</small>
+          </div>
+        ))}
+        {rows.length ? (
+          <ul className="kit-card bp-sizes">
+            {line ? <li><small>{line}</small></li> : null}
+            {rows.map((r) => (
+              <li key={r.size}>
+                <code>{r.line ? `${r.size} / ${r.line}` : r.size}</code>
+                {r.specimen
+                  ? <span lang={r.specimen.lang} style={{ "--fz": `${r.size}px`, fontFamily: r.specimen.css, fontWeight: r.weight } as CSSProperties}>{r.specimen.text}</span>
+                  : <span className="bp-size"><i style={{ "--fz": `${r.size}px` } as CSSProperties} /><small>{t.type.step(r.name, r.weight)}</small></span>}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+      {alternatives.length ? (
+        <div className="kit-panel bp-alts" style={cols(alternatives.length === 4 ? 2 : alternatives.length)}>
+          <h3>{t.type.alternatives}</h3>
+          {alternatives.map((a) => (
+            <div key={a.family} className="kit-card">
+              <div lang={a.lang} style={{ fontFamily: a.css }}>{a.sample}</div>
+              <strong>{a.family}</strong>
+              {alternativeLine(t.type, a) ? <p>{alternativeLine(t.type, a)}</p> : null}
+              <div className="bp-foot">
+                <small>{[lead && a.instead.includes(lead.name) ? null : t.type.instead(a.instead), ...a.scripts.map((s) => t.type.scripts[s]), a.free ? t.type.free : null].filter(Boolean).join(", ")}</small>
+                {a.code ? <CodeCopy text={a.code} labels={t.type.code} /> : null}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </section>
   );
 }
 
-/** The stage is white. White text on no fill would vanish there, and so would a white control with no edge. */
-const stageFor = (s: ComponentSample): "dark" | "soft" | undefined => {
+function Shape({ shape, t }: { shape: ShapeSection; t: BrandPageCopy }) {
+  const { spacing, corners, shadows } = shape;
+  const cells = [spacing && t.shape.spacing, corners && t.shape.corners, shadows.length ? t.shape.shadows : null].filter((c): c is string => Boolean(c));
+  return (
+    <section className="kit-sec" aria-labelledby="shape-heading">
+      <h2 id="shape-heading">{cells.map((c, i) => (i && t === BRAND_PAGE_COPY.en ? c.toLowerCase() : c)).join(", ")}</h2>
+      <div className="kit-panel bp-shape" style={{ ...cols(cells.length), ...(shape.color ? { "--c": shape.color } : {}) } as CSSProperties} data-pale={shape.pale || !shape.color || undefined} data-deep={shape.deep || !shape.color || undefined}>
+        {spacing ? (
+          <div className="kit-card">
+            <strong>{t.shape.spacing}</strong>
+            <small>{spacingLine(t, spacing)}</small>
+            <div className="bp-steps" aria-hidden="true">{spacing.shown.map((v) => <i key={v} style={{ width: v, height: v }} />)}</div>
+          </div>
+        ) : null}
+        {corners ? (
+          <div className="kit-card">
+            <strong>{t.shape.corners}</strong>
+            <small>{cornerLine(t, corners)}</small>
+            <div className="bp-corners" aria-hidden="true">{corners.shown.map((css) => <i key={css} style={{ borderRadius: css }} data-pill={(css !== "50%" && parseFloat(css) > 40) || undefined} />)}</div>
+          </div>
+        ) : null}
+        {shadows.length ? (
+          <div className="kit-card">
+            <strong>{t.shape.shadows}</strong>
+            <small>{t.shape.kinds(shadows.length)}</small>
+            <div className="bp-shadows" aria-hidden="true">{shadows.map((css) => <i key={css} style={{ boxShadow: css }} />)}</div>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+const VARS: readonly [keyof Paint, string][] = [["fill", "bg"], ["text", "fg"], ["border", "bd"], ["shadow", "sh"], ["outline", "ol"], ["outlineOffset", "oo"], ["opacity", "op"]];
+/** A state's paint as custom properties, so that the real pointer and the real keyboard bring it out (brand-page.css). */
+const vars = (paint: Paint, prefix = "") => Object.fromEntries(VARS.flatMap(([key, name]) => (paint[key] === undefined ? [] : [[`--${prefix}${name}`, paint[key]]])));
+
+/** One part, drawn from its recorded values. It answers the pointer and the keyboard only in the ways the file records. */
+function Sample({ part, t, still = false }: { part: Part; t: BrandPageCopy; still?: boolean }) {
+  const s: ComponentSample = part.sample;
+  const paint = (...keys: string[]) => s.states.find((state) => keys.includes(state.key))?.paint ?? {};
+  const hover = paint("hover"), press = paint("pressed", "active"), focus = paint("focus");
+  // A label the file quotes ("송금하기") is the control's own; otherwise a plain word stands in.
+  const label = /["'“”‘’「」]([^"'“”‘’「」]{1,18})["'“”‘’「」]/.exec(s.name)?.[1] ?? t.parts.sample[part.kind];
+  const props = {
+    className: "bp-pt",
+    "data-type": s.type,
+    style: {
+      ...vars({ fill: s.fill, text: s.text, border: s.borderCss, shadow: s.shadow }), ...vars(hover, "h-"), ...vars(press, "a-"), ...vars(focus, "f-"),
+      ...(focus.shadow && !focus.outline ? { "--f-ol": "none" } : {}),
+      borderRadius: s.radius, height: s.height, padding: s.type !== "input" && hasSidePadding(s) ? s.padding : undefined, fontFamily: s.family, fontSize: s.fontSize, fontWeight: s.fontWeight,
+    } as CSSProperties,
+  };
+  const answers = !still && s.states.some((state) => ["hover", "pressed", "active", "focus"].includes(state.key));
+  return answers ? <button type="button" {...props}>{label}</button> : <span {...props}>{label}</span>;
+}
+
+/** The ground is white. White text on no fill would vanish there, and so would a white control with no edge. */
+const groundFor = (s: ComponentSample): "dark" | "soft" | undefined => {
   const near = (v?: string) => /^#[0-9a-f]{6}$/i.test(v ?? "") && contrastRatio(v!, "#ffffff") < 1.08;
-  const clear = s.fill === undefined || s.fill === "transparent";
+  const alpha = /^(?:rgb|hsl)a?\(.*[,/]\s*([\d.]+)(%?)\s*\)$/.exec(s.fill && s.fill.split(/[,/]/).length > 3 ? s.fill : "");
+  const clear = s.fill === undefined || s.fill === "transparent" || (alpha !== null && Number(alpha[1]) / (alpha[2] ? 100 : 1) < 0.5);
   if (clear && /^#[0-9a-f]{6}$/i.test(s.text ?? "") && contrastRatio(s.text!, "#ffffff") < 1.6) return "dark";
   return near(s.fill) && !s.borderCss && !s.shadow ? "soft" : undefined;
 };
 
-function Parts({ parts, t }: { parts: NonNullable<BrandPageModel["parts"]>; t: BrandPageCopy }) {
-  const drawn = parts.shown.map((part) => {
-    const pointer = part.sample.states.filter((s) => s.key === "hover" || s.key === "pressed");
-    // Rest and at most two more (a field is wide: one): the pointer's when both can be told from rest, else whatever else is recorded.
-    const states = (pointer.length === 2 ? pointer : [...pointer, ...part.sample.states.filter((s) => !pointer.includes(s))]).slice(0, part.sample.type === "input" ? 1 : 2);
-    return { part, states };
-  });
-  const keys = [...new Set(drawn.flatMap((d) => d.states.map((s) => s.key)))] as StateKey[];
+function Parts({ parts, t }: { parts: readonly Part[]; t: BrandPageCopy }) {
+  const own = ownLine(t.parts, parts.map((p) => p.sample));
   return (
     <section className="kit-sec" aria-labelledby="parts-heading">
-      <SectionHead
-        id="parts-heading" title={t.parts.title} lead={keys.length ? t.parts.states(keys) : t.parts.still}
-        rest={ownLine(t.parts, parts.shown.map((p) => p.sample))}
-        more={parts.total ? <DocLink section="Components" label={t.parts.more(parts.total)} /> : undefined}
-      />
-      <div className="kit-panel" style={{ "--cols": drawn.length, "--cols-s": 1 } as CSSProperties}>
-        {drawn.map(({ part, states }) => (
-          <div key={part.sample.name} className="kit-card bp-part">
-            <div className="bp-stage" data-ground={stageFor(part.sample)}>
-              <span className="bp-state"><Sample part={part} t={t} />{states.length ? t.parts.rest : null}</span>
-              {states.map((state) => <span key={state.key} className="bp-state"><Sample part={part} state={state} t={t} />{t.parts.state[state.key]}</span>)}
-            </div>
-            <div className="bp-cap">
-              <h3>{t.parts.kind[part.kind]}</h3>
-              <p className="kit-num">{t.parts.spec(part.sample)}</p>
-              <code>{part.sample.name}</code>
-            </div>
+      <h2 id="parts-heading">{t.parts.title}</h2>
+      <div className="kit-panel" style={cols(parts.length === 4 ? 2 : parts.length)}>
+        {parts.map((part) => (
+          <div key={part.sample.name} className="kit-card bp-plate bp-part" data-ground={groundFor(part.sample)}>
+            <Sample part={part} t={t} />
+            <small>{t.parts.kind[part.kind]}</small>
+            <small>{t.parts.spec(part.sample)}</small>
           </div>
         ))}
+      </div>
+      {own ? <p className="kit-note">{own}</p> : null}
+    </section>
+  );
+}
+
+function Logos({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
+  return (
+    <section className="kit-sec" aria-labelledby="logo-heading">
+      <h2 id="logo-heading">{t.logo.title}</h2>
+      <div className="kit-panel" style={cols(page.logos.length)}>
+        {page.logos.map((card: LogoCard) => {
+          const file = card.picture.src.split("/").pop()!;
+          return (
+            <div key={card.key + card.onDark} className="kit-card bp-plate bp-logo" data-ground={card.onDark ? "dark" : undefined}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- the company's file, as delivered */}
+              <img src={card.picture.src} alt={`${page.name} ${t.logo.card(card.key, card.onDark)}`} loading="lazy" decoding="async" />
+              <LogoActions reference={page.id} variant={card.key} href={card.picture.src} name={`${page.id}-${file}`} labels={t.logo.copy} get={t.logo.get} />
+            </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -242,28 +297,23 @@ function Screens({ page, screens, t }: { page: BrandPageModel; screens: ScreensS
   const notice = SCREENS_NOTICE[page.locale];
   return (
     <section id="screens" className="kit-sec" aria-labelledby="screens-heading">
-      <SectionHead id="screens-heading" title={t.screens.title} lead={t.screens.lead(screens.count)} rest={screens.wide && screens.phones.length ? t.screens.rest : undefined} more={{ label: t.screens.all(screens.count), href: all }} />
-      {screens.wide ? (
-        <div className="kit-panel bp-one">
-          <Link className="kit-card bp-window" href={`${all}?device=desktop#${screens.wide.key}`} prefetch={false}>
-            <span className="bp-bar" aria-hidden="true"><span>{page.name}</span></span>
-            {/* eslint-disable-next-line @next/next/no-img-element -- a still from the image store, through our own path */}
-            <img src={screens.wide.src} alt={t.screens.alt(screens.wide.title)} width={1440} height={900} loading="lazy" decoding="async" />
-          </Link>
-        </div>
-      ) : null}
+      <h2 id="screens-heading">{t.screens.title}</h2>
       {screens.phones.length ? (
-        <ul className="bp-phones" tabIndex={0} aria-label={t.screens.title}>
+        <ul className="bp-shots">
           {screens.phones.map((shot) => (
             <li key={shot.key}>
               <Link href={`${all}#${shot.key}`} prefetch={false}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- a still from the image store, through our own path */}
-                <img src={shot.src} alt={t.screens.alt(shot.title)} width={390} height={760} loading="lazy" decoding="async" />
-                <b lang="ko">{shot.title}</b>
+                <img src={shot.src} alt={t.screens.alt(shot.title)} width={390} height={780} loading="lazy" decoding="async" />
               </Link>
             </li>
           ))}
         </ul>
+      ) : screens.wide ? (
+        <Link className="kit-panel bp-wide" href={`${all}?device=desktop#${screens.wide.key}`} prefetch={false}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a still from the image store, through our own path */}
+          <img src={screens.wide.src} alt={t.screens.alt(screens.wide.title)} width={1440} height={900} loading="lazy" decoding="async" />
+        </Link>
       ) : null}
       {screens.masked ? <p className="kit-note">{notice.masked}.</p> : null}
       {screens.published ? <ScreensNotice t={notice} scope="service" shot={screens.shot ? { from: screens.shot, to: screens.shot } : null} signedOut={screens.signedOut} service={page.id} className="kit-note" /> : null}
@@ -271,40 +321,51 @@ function Screens({ page, screens, t }: { page: BrandPageModel; screens: ScreensS
   );
 }
 
-function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
-  const drawn = type.rows.some((r) => r.specimen);
-  const source = type.faces.find((f) => f.source)?.source;
-  // A size draws in its own face. Where none does, each named face shows itself, and the sizes stand as bars.
-  const faces = drawn ? [] : type.faces.filter((f) => !isSystemFace(f.family));
-  const { lead, rest } = typeLines(t.type, type);
+function Asks({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
   return (
-    <section className="kit-sec" aria-labelledby="type-heading">
-      <SectionHead
-        id="type-heading" title={type.faces.length ? t.type.title : t.type.sizes}
-        lead={lead} rest={rest}
-        more={source ? { label: t.type.get(source.name), href: source.url, external: true } : undefined}
-      />
-      <div className="kit-panel bp-one">
-        <div className="kit-card bp-type">
-          {faces.map((f) => (
-            <div key={f.role + f.family}>
-              <span><b>{t.type.role[f.role] ?? <span lang="en">{f.role}</span>}</b> {[f.license ? t.type.license[f.license] : null, !f.live && faces.some((x) => x.live) ? t.type.noSample : null].filter(Boolean).join(", ")}</span>
-              <strong lang="en" style={f.live ? { fontFamily: f.live, fontSize: 40 } : undefined} data-face={f.live ? undefined : ""}>{f.name}</strong>
-            </div>
-          ))}
-          {type.rows.map((r) => {
-            const tier = t.type.tier(r.name);
-            return (
-              <div key={r.name}>
-                <span className="kit-num"><b lang={tier.lang}>{tier.label}</b> {r.size}px{r.weight ? ` ${t.type.weight(r.weight)}` : ""}</span>
-                {r.specimen
-                  ? <strong lang={r.specimen.lang} style={{ "--fz": `${r.size}px`, fontFamily: r.specimen.css, fontWeight: r.weight, letterSpacing: r.tracking?.css } as CSSProperties}>{r.specimen.text}</strong>
-                  : <i style={{ width: `${Math.max(2, r.share * 100)}%` }} aria-hidden="true" />}
-              </div>
-            );
-          })}
-        </div>
+    <section className="kit-sec" aria-labelledby="ask-heading">
+      <h2 id="ask-heading">{t.ask.title}</h2>
+      <div className="kit-panel" style={cols(page.asks.length)}>
+        {page.asks.map(({ kind, text }) => (
+          <div key={kind} className="kit-card bp-ask">
+            <p>{text}</p>
+            <div className="bp-foot"><small>{t.ask.kind[kind]}</small><AskCopy reference={page.id} kind={kind} text={text} labels={t.ask.copy} /></div>
+          </div>
+        ))}
       </div>
     </section>
+  );
+}
+
+function Connect({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
+  return (
+    <section id="connect" className="kit-sec" aria-labelledby="connect-heading">
+      <h2 id="connect-heading">{t.agents.title}</h2>
+      <div className="kit-panel">
+        <ConnectPanel
+          reference={page.id} address={MCP_ADDRESS} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT)} labels={t.agents} said={COPY_SAID[page.locale]}
+          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} />, untried: a.steps ? null : UNTRIED[page.locale] }))}
+        />
+      </div>
+    </section>
+  );
+}
+
+/** Where the values were read, as one sentence at the foot; the company's own design site is a link in it. */
+function Source({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
+  const { source, official } = page;
+  const own = official ? new URL(official).hostname.replace(/^www\./, "") : null;
+  const named = source?.hosts.includes(own ?? "") ?? false;
+  return (
+    <>
+      {source ? (
+        <>
+          {t.source.before}
+          {source.hosts.map((host, i) => <span key={host}>{i ? t.source.between : ""}{host === own ? <OfficialLink reference={page.id} href={official!}>{host}</OfficialLink> : host}</span>)}
+          {t.source.after(source.more, source.checked)}
+        </>
+      ) : null}
+      {official && !named ? <> <OfficialLink reference={page.id} href={official}>{t.source.official}</OfficialLink></> : null}
+    </>
   );
 }

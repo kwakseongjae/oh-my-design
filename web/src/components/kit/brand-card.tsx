@@ -1,45 +1,42 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { TilePicture } from "@/lib/logo-picture.server";
-import { bestTextOn } from "@/lib/contrast";
-import { Mark } from "./mark";
 
 export interface BrandCardData {
   id: string;
   name: string;
   /** `lang` of the name when it is not the page's. */
   nameLang?: string;
+  /** What people use it for (data/brand-fields.ts). */
   kind: string;
   href: string;
-  /** The reference's own colour: the glow, or the ground of the colour card. */
-  color: string;
-  palette: readonly string[];
   tile: TilePicture | null;
 }
 
-/** A brand on a white card: its kind, up to four of its colours, its mark over a glow of its colour. */
-export function BrandCard({ brand }: { brand: BrandCardData }) {
-  const wide = brand.tile && "logo" in brand.tile ? brand.tile.logo.wide : undefined;
+/** The logo as delivered, or the recorded colours of a company without one, on a tile in the corner of a card. */
+export function CornerTile({ picture }: { picture: TilePicture }) {
+  if ("colors" in picture) return <span className="kit-lt"><u>{picture.colors.map((hex) => <i key={hex} style={{ background: hex }} />)}</u></span>;
+  const { logo } = picture;
   return (
-    <Link className="kit-card kit-brand" href={brand.href} prefetch={false} style={{ "--c": brand.color } as CSSProperties}>
-      <b lang={brand.nameLang}>{brand.name}</b>
-      <small>{brand.kind}</small>
-      <span className="kit-dots" data-beside={wide ? true : undefined} style={wide ? ({ "--span": wide.span } as CSSProperties) : undefined} aria-hidden="true">
-        {brand.palette.slice(0, 4).map((hex) => <i key={hex} style={{ background: hex }} />)}
-      </span>
-      {brand.tile ? <Mark picture={brand.tile} /> : null}
-    </Link>
+    <span className="kit-lt" data-shape={logo.shape} data-ink={logo.onInk} data-flat={logo.flat}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- its own colours as a glow, seen only on approach */}
+      {logo.flat ? null : <img className="kit-glow" src={logo.src} alt="" loading="lazy" decoding="async" />}
+      {/* eslint-disable-next-line @next/next/no-img-element -- a stored mark, drawn as delivered */}
+      <img src={logo.src} alt="" loading="lazy" decoding="async" />
+    </span>
   );
 }
 
-/** The same brand on its own colour, with the value under it. */
-export function ColourCard({ brand }: { brand: BrandCardData }) {
+export const Rings = () => <span className="kit-rings"><i /><i /><i /></span>;
+
+/** A brand on a cell: its name, what it is for, and its logo, grey until somebody comes near. */
+export function BrandCard({ brand }: { brand: BrandCardData }) {
+  const wide = brand.tile && "logo" in brand.tile ? brand.tile.logo.wide : undefined;
   return (
-    <Link className="kit-card kit-colour" href={brand.href} prefetch={false} style={{ "--c": brand.color, "--on": bestTextOn(brand.color) } as CSSProperties}>
-      <span className="kit-colour-s">{brand.tile ? <Mark picture={brand.tile} /> : null}</span>
+    <Link className="kit-card kit-brand" href={brand.href} prefetch={false} data-wide={wide ? true : undefined} style={wide ? ({ "--span": wide.span } as CSSProperties) : undefined}>
       <b lang={brand.nameLang}>{brand.name}</b>
       <small>{brand.kind}</small>
-      <code>{brand.color}</code>
+      {brand.tile ? <><Rings /><CornerTile picture={brand.tile} /></> : null}
     </Link>
   );
 }

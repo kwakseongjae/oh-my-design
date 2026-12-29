@@ -26,6 +26,11 @@ export type FontSubstitute = {
   label: string;
   /** stylesheet to load the substitute (Google Fonts css2 URL when provider is google) */
   cssUrl?: string;
+  /** What it shares with the brand face and what is lost, in a sentence or two; the brand page prints it. */
+  reason?: { en: string; ko: string };
+  licence?: string;
+  /** Where a person gets it. */
+  source?: string;
   metrics?: {
     xHeightRatio?: number;
     avgAdvance?: number;
@@ -45,6 +50,9 @@ type Raw = {
   provider?: unknown;
   label?: unknown;
   cssUrl?: unknown;
+  reason?: { en?: unknown; ko?: unknown };
+  licence?: unknown;
+  source?: unknown;
   metrics?: {
     xHeightRatio?: unknown;
     avgAdvance?: unknown;
@@ -74,6 +82,9 @@ function toSubstitute(r: Raw): FontSubstitute | null {
     provider: r.provider,
     label: r.label,
     ...(typeof r.cssUrl === "string" ? { cssUrl: r.cssUrl } : {}),
+    ...(typeof r.reason?.en === "string" && typeof r.reason.ko === "string" ? { reason: { en: r.reason.en, ko: r.reason.ko } } : {}),
+    ...(typeof r.licence === "string" ? { licence: r.licence } : {}),
+    ...(typeof r.source === "string" ? { source: r.source } : {}),
     metrics: {
       xHeightRatio: m.xHeightRatio,
       avgAdvance: m.avgAdvance,
@@ -92,7 +103,7 @@ const BY_ID: Readonly<Record<string, readonly FontSubstitute[]>> = Object.fromEn
 );
 
 /**
- * Measured substitutes for a reference, one per brand face and script (Latin first), from
+ * Measured substitutes for a reference, per brand face and script, the preferred one first, from
  * src/data/font-substitutes.generated.json (built by scripts/build-registry.mjs from each
  * reference.json). Empty when nothing was measured: show "Substitute: none chosen" then, never
  * another face.

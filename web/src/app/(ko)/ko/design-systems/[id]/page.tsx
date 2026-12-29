@@ -2,7 +2,7 @@
  * Korean item page — /ko/design-systems/<id> (growth plan P2, IA-PLAN Phase 3).
  *
  * Under the (ko) root layout, so the document is <html lang="ko">. It renders the
- * same BrandPage as /design-systems/<id> with Korean words: the DESIGN.md body
+ * same BrandPage as /design-systems/<id> with Korean words: what its button copies
  * is the canonical English file, byte for byte (shared loader), and the summary
  * (the meta / OG / JSON-LD description) is a Korean sentence over values the page
  * shows (ko-summary.ts), never a translation of the English body or editorial.

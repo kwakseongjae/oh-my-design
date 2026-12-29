@@ -2,15 +2,15 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { AGENT_MARKS, shownAgentMark, type AgentId } from "./agent-marks";
+import { AGENT_MARKS, type AgentId } from "./agent-marks";
 
 const PUBLIC = join(__dirname, "../../public");
 const entries = Object.entries(AGENT_MARKS) as [AgentId, (typeof AGENT_MARKS)[AgentId]][];
-const files = entries.flatMap(([, mark]) => [mark, ...(mark.dark ? [mark.dark] : [])]);
+const files = entries.flatMap(([, mark]) => [mark, ...(mark.dark ? [mark.dark] : []), ...(mark.others ?? [])]);
 
 describe("agent marks", () => {
   it("public/agents holds exactly the files the data names", () => {
-    expect(readdirSync(join(PUBLIC, "agents")).map((name) => `agents/${name}`).sort()).toEqual(files.map((f) => f.file).sort());
+    expect(readdirSync(join(PUBLIC, "agents")).map((name) => `agents/${name}`).sort()).toEqual([...new Set(files.map((f) => f.file))].sort());
   });
 
   it("each file has the recorded proportions and nothing that runs or loads", async () => {
@@ -28,10 +28,12 @@ describe("agent marks", () => {
     }
   });
 
-  it("a company that asks for permission first is never drawn, and its rule is on record", () => {
+  it("says where each came from, and keeps the rule of a company that wants to be asked first", () => {
     for (const [id, mark] of entries) {
-      expect(shownAgentMark(id), id).toBe(mark.risk_tier === "high" ? null : mark);
-      if (mark.risk_tier === "high") expect(mark.terms_url, id).toMatch(/^https:/);
+      expect(mark.source_url ?? mark.source_path, id).toBeTruthy();
+      expect(mark.captured, id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (mark.asks_first) expect(mark.terms_url, id).toMatch(/^https:/);
     }
+    expect(entries.filter(([, m]) => m.asks_first).map(([id]) => id).sort()).toEqual(["chatgpt", "claude", "claude-code", "codex", "dots", "muse"]);
   });
 });

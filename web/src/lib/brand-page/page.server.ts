@@ -1,77 +1,112 @@
 /**
  * Everything the brand page shows, for one reference and one language, built on the server from the canonical file.
- * The view (components/brand-page) only lays it out: a part that is null here has no section there.
+ * The view (components/brand-page) only lays it out: a part that is empty here has no section there, and partsPresent()
+ * is the one list of which those are (scripts/brand-gaps.mjs counts with it).
  */
+import { FIELDS, fieldOf } from "@/data/brand-fields";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
-import { domainLabel, ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
 import type { BrandCardData } from "@/components/kit/brand-card";
 import type { PageLocale } from "@/components/kit/paths";
-import { buttonValues, mainButtonsOf } from "@/lib/brief/brief";
-import type { Surface } from "@/lib/brief/main-button";
-import { guidelineOf, ICON_BY_ID, LOGO_BY_ID, refusedBy } from "@/lib/brand-logos";
+import { mainButtonsOf } from "@/lib/brief/brief";
+import { LOGO_BY_ID, refusedBy } from "@/lib/brand-logos";
 import { brandCard } from "@/lib/brand-card.server";
-import { bestTextOn } from "@/lib/contrast";
+import { bestTextOn, contrastRatio } from "@/lib/contrast";
 import { getDesignSystem, getRelatedReferences } from "@/lib/design-systems";
+import { lookupFont } from "@/lib/font-registry";
+import { getSubstitutes, type FontScript, type FontSubstitute } from "@/lib/fonts/substitutes";
 import { NO_COUNTS, type Popularity } from "@/lib/popularity";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
-import { logoPicture, shapeOf, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
+import { logoPicture, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
 import { briefOf, sectionsOf } from "@/lib/mcp/catalog";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
 import { stillOn, type ScreenCard } from "@/lib/screens/model";
 import { screensOf } from "@/lib/screens/source.server";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
-import { isSystemFace, type ColorModel, type ComponentSample, type FontFace, type Swatch, type TypeStep } from "./recorded";
+import { placeOf, say, type NoteSource, type NoteValue } from "./notes";
+import { brandNotes } from "./notes.server";
+import { firstFamily, glyphsFor, isSystemFace, lineFor, sampleFor, type ColorModel, type ComponentSample, type FontFace, type Swatch, type TypeStep } from "./recorded";
 import { editionOf, recordedOf } from "./recorded.server";
 import { colourLabel } from "./colour-words";
-import { agentMessage, colourLine, isRound, sourceLine, type ButtonWords } from "./words";
+import { colourLine } from "./words";
 
-const SITE = "https://oh-my-design.kr";
 type Data = Record<string, unknown>;
 const map = (value: unknown): Data => (value && typeof value === "object" && !Array.isArray(value) ? (value as Data) : {});
 
 /* ─────────── model ─────────── */
 
-/** `label`: the key in plain words, or null when it has none; the page then shows the value alone. */
-export interface StripColor { name: string; label: string | null; hex: string; on: string; lead: boolean }
-export type FactKind = "lead" | "height" | "radius" | "face" | "heading" | "colors" | "sizes" | "components" | "screens";
-export interface Fact { kind: FactKind; value: string; /** Where the button stands, when the file has two main ones. */ place?: string }
-/** `download`: the file type, for a file whose licence and terms are on record (brand-logos.json); a site's icon has neither. */
-export interface LogoCard { key: string; picture: LogoPicture; download: "SVG" | null; onDark: boolean }
-export type LogoSection =
-  /** `by`: the company whose guideline it is (kintone's is Cybozu's). */
-  | { refused: true; by: string; guideline: string | null }
-  /** `from`: the site a file was taken from; for an icon, the page that names it, not the server that sends it. */
-  | { refused: false; from: string; icon: boolean; cards: LogoCard[] };
+/** `label`: the key in plain words, or null when it has none; the page then shows the key itself. */
+export interface StripColor { name: string; label: string | null; hex: string; on: string }
+export type Fact = { kind: "lead"; hex: string } | { kind: "faces"; names: string[] } | { kind: "body"; size: string; line: string | null };
+
+export interface About { lede: string; body: string[]; points: { title: string; text: string; value: NoteValue }[] }
+
+/** What a person may do with a face. Null: nobody has found out. */
+export type FaceTerms = "open" | "device" | "apple" | "paid" | "own" | "mixed" | null;
+export interface ShownFace extends FontFace { roles: string[]; terms: FaceTerms; /** Glyphs in its script, when it loads. */ glyphs?: string }
+/** Another face that can stand in for the brand's own. It is one everywhere it is named: the group it stands in says so. */
+export interface Alternative { family: string; /** The faces it stands in for, as the page names them. */ instead: string[]; css: string; sample: string; lang: string; scripts: FontScript[]; free: boolean; reason: string | null; /** How far its letters are from the brand's, in percent. */ off: { height: number; width: number } | null; code: string | null }
+export interface TypeRow { size: number; line: string | null; name: string; weight?: number; specimen?: { css: string; text: string; lang: string } }
+export interface TypeSection {
+  lead: ShownFace | null;
+  others: ShownFace[];
+  rows: TypeRow[];
+  /** In which face the rows are set, when it is not the large one: other recorded faces, stand-ins, or none that loads. */
+  set: { by: "lead" } | { by: "recorded" | "alternatives"; names: string[] } | { by: "none" };
+  alternatives: Alternative[];
+}
+
+export interface ShapeSection {
+  spacing: { shown: number[]; from: number; to: number } | null;
+  corners: { shown: string[]; from: string; to: string; round: boolean } | null;
+  shadows: string[];
+  /** The brand's colour for the drawings, and whether it would vanish on a white or on a dark cell. */
+  color: string | null; pale: boolean; deep: boolean;
+}
+
+export interface LogoCard { key: string; picture: LogoPicture; onDark: boolean }
 export type PartKind = "main" | "secondary" | "danger" | "button" | "input" | "badge" | "tab";
 export interface Part { kind: PartKind; sample: ComponentSample }
 export interface ScreenShot { key: string; title: string; src: string; masked: boolean }
 export interface ScreensSection { count: number; wide: ScreenShot | null; phones: ScreenShot[]; shot: string | null; signedOut: boolean; masked: boolean; published: boolean }
-export interface TypeRow extends TypeStep { /** Share of the largest size, for the bar of a role whose face does not load. */ share: number }
-export interface TypeSection { rows: TypeRow[]; faces: FontFace[]; more: number }
+export type AskKind = "screen" | "cards" | "slides";
 
 export interface BrandPageModel {
   id: string;
   locale: PageLocale;
   name: string;
-  /** Archive, kind, brand: the visible trail and the BreadcrumbList are this one list. */
+  /** Archive, field, brand: the BreadcrumbList. The page itself shows no trail. */
   crumbs: { label: string; href: string }[];
   picture: LogoPicture | null;
-  color: string | null;
   line: string | null;
   strip: StripColor[];
   facts: Fact[];
-  source: string | null;
-  official: string | null;
-  message: string;
-  logos: LogoSection | null;
-  parts: { shown: Part[]; total: number } | null;
-  screens: ScreensSection | null;
+  about: About | null;
   type: TypeSection | null;
+  shape: ShapeSection | null;
+  parts: Part[];
+  logos: LogoCard[];
+  screens: ScreensSection | null;
+  asks: { kind: AskKind; text: string }[];
+  /** Where the values were read, and the last day somebody looked. */
+  source: { hosts: string[]; more: number; checked: string | null } | null;
+  official: string | null;
   stylesheets: readonly string[];
-  /** Size of the file in KB, as the page says it. */
-  kb: number;
   near: BrandCardData[];
+}
+
+/** Which parts of a brand's page have something to show. The hero's words, the ask, the agents and the like are always there. */
+export const PAGE_PARTS = ["mark", "colours", "lead colour", "body size", "about", "faces", "a face that loads", "sizes", "alternatives", "spacing", "corners", "shadows", "parts", "states", "logo files", "screens"] as const;
+export type PagePart = (typeof PAGE_PARTS)[number];
+export function partsPresent(page: BrandPageModel): Record<PagePart, boolean> {
+  const { type, shape } = page;
+  const faces = type?.lead ? [type.lead, ...type.others] : [];
+  return {
+    mark: page.picture !== null, colours: page.strip.length > 0, "lead colour": page.facts.some((f) => f.kind === "lead"), "body size": page.facts.some((f) => f.kind === "body"), about: page.about !== null,
+    faces: faces.length > 0, "a face that loads": faces.some((f) => f.live), sizes: Boolean(type?.rows.length), alternatives: Boolean(type?.alternatives.length),
+    spacing: Boolean(shape?.spacing), corners: Boolean(shape?.corners), shadows: Boolean(shape?.shadows.length),
+    parts: page.parts.length > 0, states: page.parts.some((p) => p.sample.states.length), "logo files": page.logos.length > 0, screens: page.screens !== null,
+  };
 }
 
 /* ─────────── colours ─────────── */
@@ -104,7 +139,7 @@ export function stripOf(colors: ColorModel): Swatch[] {
 
 const SECONDARY = /secondary|outline|ghost|tertiary|neutral|subtle|weak/i, DANGER = /danger|destructive|delete/i;
 
-/** Up to three parts that show most of a look: the main button, one unlike it, a field; then whatever else is drawable. */
+/** Up to four parts that show most of a look: the main button, one unlike it, a field; then whatever else is drawable. */
 export function partsOf(components: readonly ComponentSample[], mainIds: readonly string[]): Part[] {
   const kindOf = (s: ComponentSample): PartKind | null =>
     s.type === "button" ? (mainIds.includes(s.name) ? "main" : DANGER.test(s.name) ? "danger" : SECONDARY.test(s.name) ? "secondary" : "button")
@@ -119,13 +154,13 @@ export function partsOf(components: readonly ComponentSample[], mainIds: readonl
   const take = (...kinds: PartKind[]) => {
     for (const kind of kinds) {
       const next = parts.find((p) => p.kind === kind && !out.some((o) => looks(o) === looks(p)));
-      if (next && out.length < 3) return void out.push(next);
+      if (next && out.length < 4) return void out.push(next);
     }
   };
   take("main", "button");
   take("secondary", "button", "danger");
   take("input");
-  while (out.length < 3) {
+  while (out.length < 4) {
     const before = out.length;
     take("danger", "button", "secondary", "main", "badge", "tab", "input");
     if (out.length === before) break;
@@ -135,18 +170,126 @@ export function partsOf(components: readonly ComponentSample[], mainIds: readonl
 
 /* ─────────── type ─────────── */
 
-const BODY = /^(?:body|base)(?:[-_ ]?(?:1|m|md|medium|default))?$/i;
+const BODY = /^(?:(?:article)?[-_ ]?body|base)(?:[-_ ]?(?:1|m|md|medium|default))?$/i;
+const BODIES = (scale: readonly TypeStep[]) => scale.filter((s) => BODY.test(s.name));
+const ROWS = 6;
+/** "18.0008px" was computed by a browser; nobody chose the last digits. */
+const tidy = (length: string) => length.replace(/\d+\.\d+/, (n) => String(Math.round(Number(n) * 10) / 10));
 
-/** Four sizes from the largest down, the body text among them. */
-export function typeRows(scale: readonly TypeStep[]): TypeRow[] {
-  const drawn = scale.filter((s) => s.specimen);
-  const from = drawn.length ? drawn : scale;
+/**
+ * Six sizes from the largest down, each once, the body text among them; those whose face loads when there are any.
+ * `weighted`: only sizes with a recorded weight, when they are to be set in another face. Of two steps of one size the
+ * one that records more is shown.
+ */
+export function typeRows(scale: readonly TypeStep[], weighted = false): TypeStep[] {
+  const drawn = scale.filter((s) => s.specimen), heavy = scale.filter((s) => s.weight);
+  const said = (s: TypeStep) => Number(Boolean(s.lineHeight)) + Number(Boolean(s.weight));
+  const from = (drawn.length ? drawn : weighted && heavy.length ? heavy : scale).filter((s, _, all) => all.filter((o) => o.size === s.size).reduce((best, o) => (said(o) > said(best) ? o : best)) === s);
   const last = from.length - 1;
-  const at = from.length <= 4 ? from.map((_, i) => i) : [0, Math.round(last / 3), Math.round((2 * last) / 3), last];
-  const body = from.findIndex((s) => BODY.test(s.name));
-  if (body >= 0 && !at.includes(body)) at[at.findLastIndex((i) => i > at[0])] = body;
-  const max = scale[0]?.size ?? 1;
-  return [...new Set(at)].sort((a, b) => a - b).map((i) => ({ ...from[i], share: from[i].size / max }));
+  const at = from.length <= ROWS ? from.map((_, i) => i) : Array.from({ length: ROWS }, (_, i) => Math.round((i * last) / (ROWS - 1)));
+  const bodySize = BODIES(scale)[0]?.size;
+  const body = from.findIndex((s) => s.size === bodySize);
+  if (body > 0 && !at.includes(body)) at[at.findLastIndex((i) => i > at[0] && i < last)] = body;
+  return [...new Set(at)].sort((a, b) => a - b).map((i) => from[i]);
+}
+
+/** Roles that say where a face is used, not what for: never the large specimen while another is recorded. */
+const PLACE_ROLE = /^(?:ios|macos|android|windows|web|app|brand|fallback|mono|code)$/i;
+const TERMS: Record<string, FaceTerms> = { OFL: "open", "Apache 2.0": "open", System: "device", Proprietary: "paid", "Brand-proprietary": "own", Mixed: "mixed" };
+
+/** The recorded faces, each once with every role it has: the one the product is set in first. */
+function facesOf(fonts: readonly FontFace[], records: Data, locale: PageLocale): { lead: ShownFace | null; others: ShownFace[] } {
+  const faces: ShownFace[] = [];
+  for (const f of fonts) {
+    const record = map(records[f.family]);
+    const name = isSystemFace(f.family) ? "" : String(record.name ?? firstFamily(f.name));
+    const same = faces.find((o) => o.name === name);
+    if (same) { same.roles.push(f.role); continue; }
+    const licence = String(record.licence ?? "");
+    const terms = /^(?:OFL|Apache|MIT)/i.test(licence) ? "open" : /^proprietary/i.test(licence) ? "paid" : /^SF (?:Pro|Compact|Mono)|^San Francisco/i.test(f.family) ? "apple" : isSystemFace(f.family) ? "device" : f.license ? TERMS[f.license] : record.distribution === "none-asserted" ? "own" : null;
+    const edition = name ? editionOf(f.family, name) : undefined;
+    faces.push({ ...f, name, roles: [f.role], terms, ...(edition ? { edition } : {}), ...(f.live ? { glyphs: glyphsFor(sampleFor(f.family, locale).lang) } : {}) });
+  }
+  const named = faces.filter((f) => f.name);
+  const lead = named.find((f) => f.roles.some((r) => !PLACE_ROLE.test(r))) ?? named[0] ?? faces[0] ?? null;
+  return { lead, others: faces.filter((f) => f !== lead) };
+}
+
+const SCRIPT_LANG: Record<FontScript, string> = { latin: "en", hangul: "ko", kana: "ja", "han-hant": "zh-Hant", "han-hans": "zh-Hans" };
+const FAMILY_NAME = (family: string) => family.replace(/ Variable$/, "");
+
+/** How far a stand-in's letters are from the brand's own, in percent, as measured; the worst of its scripts. */
+function offOf(entries: readonly FontSubstitute[]): Alternative["off"] {
+  const part = (s: FontSubstitute, rel: string, abs: string, brand: string) => {
+    const d = s.metrics?.delta ?? {};
+    if (typeof d[rel] === "number") return Math.abs(d[rel]);
+    return typeof d[abs] === "number" && typeof d[brand] === "number" && d[brand] ? Math.abs(d[abs] / d[brand]) : null;
+  };
+  const worst = (list: (number | null)[]) => (list.some((v) => v === null) ? null : Math.round(Math.max(...(list as number[])) * 1000) / 10);
+  const height = worst(entries.map((s) => part(s, "xHeightRatioRelMean", "xHeightRatio", "brandXHeightRatio")));
+  const width = worst(entries.map((s) => part(s, "avgAdvanceRelMean", "avgAdvance", "brandAvgAdvance")));
+  return height === null || width === null ? null : { height, width };
+}
+
+/** Stand-ins for the faces on the page that a visitor cannot use, each once with every script it covers. */
+function alternativesOf(id: string, faces: readonly ShownFace[], locale: PageLocale): Alternative[] {
+  const wanted = new Set(faces.filter((f) => f.terms !== "open").map((f) => f.family));
+  const found = getSubstitutes(id).filter((s) => wanted.has(s.brandFamily) && s.cssUrl);
+  return [...new Set(found.map((s) => s.family))].slice(0, 4).map((family) => {
+    const entries = found.filter((s) => s.family === family);
+    const scripts = [...new Set(entries.map((s) => s.script))];
+    const lang = SCRIPT_LANG[scripts.find((s) => s !== "latin") ?? "latin"];
+    const reasons = [...new Set(entries.flatMap((s) => (s.reason ? [s.reason[locale]] : [])))];
+    const css = `"${family}", sans-serif`;
+    return {
+      family: FAMILY_NAME(family), css, instead: [...new Set(entries.map((s) => faces.find((f) => f.family === s.brandFamily)!.name))], sample: { ko: "송금 1,284", ja: "送金 1,284", "zh-Hant": "轉帳 1,284", "zh-Hans": "转账 1,284" }[lang] ?? "Send 1,284", lang, scripts,
+      free: entries.every((s) => s.provider === "google" || /^(?:OFL|Apache|MIT)/i.test(s.licence ?? "") || TERMS[lookupFont(s.family).license] === "open"),
+      reason: reasons.length ? reasons.join(" ") : null, off: offOf(entries),
+      code: `/* a stand-in for ${entries[0].brandFamily}, not the brand face */\n@import url("${entries[0].cssUrl}");\n\nfont-family: ${css};`,
+    };
+  });
+}
+
+function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Data, locale: PageLocale): TypeSection | null {
+  if (!recorded.fonts.length && !recorded.scale.length) return null;
+  const { lead, others } = facesOf(recorded.fonts, records, locale);
+  const alternatives = alternativesOf(id, lead ? [lead, ...others] : [], locale);
+  const drawn = recorded.scale.some((s) => s.specimen);
+  const standins = !drawn && lead && !lead.live ? alternatives.filter((a) => a.instead.includes(lead.name)) : [];
+  const steps = typeRows(recorded.scale, standins.length > 0);
+  // The product's face does not load here: the sizes are set in its own stand-ins, and the page says so.
+  const standing = standins.length ? { css: [...standins].sort((a, b) => Number(a.lang !== "en") - Number(b.lang !== "en")).map((a) => a.css.split(",")[0]).join(", ") + ", sans-serif", lang: standins.some((a) => a.lang === locale) ? locale : standins[0].lang } : null;
+  const rows = steps.map((s, i): TypeRow => {
+    const set = s.specimen ? { css: s.specimen.css, lang: s.specimen.lang } : standing && s.weight ? standing : null;
+    return { size: s.size, line: s.lineHeight ? tidy(s.lineHeight.label).replace(/px$/, "") : null, name: s.name, ...(s.weight ? { weight: s.weight } : {}), ...(set ? { specimen: { ...set, text: lineFor(set.lang, steps.length < ROWS ? Math.round((i * 5) / Math.max(1, steps.length - 1)) : i) } } : {}) };
+  });
+  const sets = [...new Set(rows.flatMap((r) => (r.specimen ? [r.specimen.css] : [])))];
+  const nameOf = (css: string) => [lead, ...others].find((f) => f?.live === css)?.name ?? "";
+  const set: TypeSection["set"] = !sets.length ? { by: "none" }
+    : standing ? { by: "alternatives", names: standins.map((a) => a.family) }
+      : lead && sets.every((css) => css === lead.live) ? { by: "lead" } : { by: "recorded", names: [...new Set(sets.map(nameOf))] };
+  return { lead, others: others.slice(0, 6), rows, set, alternatives };
+}
+
+/* ─────────── shape ─────────── */
+
+const ROOM = 270;
+const isPill = (css: string) => css !== "50%" && parseFloat(css) > 40;
+
+function shapeOf(shape: ReturnType<typeof recordedOf>["shape"], lead: string | null): ShapeSection | null {
+  const { spacing, corners, shadows } = shape;
+  if (!spacing.length && !corners.length && !shadows.length) return null;
+  // As many squares as stand in the cell side by side, from the smallest; the words give the whole range.
+  let used = 0;
+  const shown = spacing.filter((v) => v <= 72 && (used += v + 7) <= ROOM);
+  const plain = corners.filter((c) => !isPill(c) && c !== "50%"), round = corners.length > plain.length;
+  const some = plain.length <= 6 ? plain : Array.from({ length: 6 }, (_, i) => plain[Math.round((i * (plain.length - 1)) / 5)]);
+  return {
+    spacing: shown.length ? { shown, from: spacing[0], to: spacing[spacing.length - 1] } : null,
+    corners: corners.length ? { shown: [...some.slice(0, round ? 5 : 6), ...(round ? [corners[corners.length - 1]] : [])], from: plain[0] ?? "", to: plain[plain.length - 1] ?? "", round } : null,
+    shadows: shadows.slice(0, 3).map((s) => s.css),
+    color: lead, pale: lead !== null && contrastRatio(lead, "#ffffff") < 1.5, deep: lead !== null && contrastRatio(lead, "#0e0e12") < 1.5,
+  };
 }
 
 /* ─────────── logo ─────────── */
@@ -155,25 +298,16 @@ const hostOf = (url: string) => {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return null; }
 };
 
-function logosOf(id: string): LogoSection | null {
-  const refused = refusedBy(id);
-  if (refused) return { refused: true, by: refused.id, guideline: guidelineOf(refused) ?? null };
-  const record = LOGO_BY_ID.get(id), icon = ICON_BY_ID.get(id);
-  if (record) {
-    const order = ["symbol", "combined", "wordmark"];
-    const variants = Object.entries(record.variants).filter(([, v]) => v.source && v.license).sort(([a], [b]) => order.indexOf(a) - order.indexOf(b));
-    // One company's files can come from two of its sites; the page names both.
-    const from = [...new Set(variants.map(([, v]) => hostOf(v.source_url ?? "")).filter(Boolean))].join(", ");
-    if (from) {
-      const cards: LogoCard[] = variants.map(([key, v]) => ({ key, picture: variantPicture(key, v), download: "SVG", onDark: Boolean(v.dark_bg) }));
-      // On a dark ground too, but only a mark that shows there as it is.
-      const plain = cards.find((c) => c.picture.shape === "plain");
-      if (plain && cards.length < 3 && !cards.some((c) => c.onDark)) cards.push({ ...plain, onDark: true });
-      return { refused: false, from, icon: false, cards };
-    }
-  }
-  if (!icon) return null;
-  return { refused: false, from: hostOf(icon.page_url) ?? icon.host, icon: true, cards: [{ key: "icon", picture: { src: "/" + icon.file, shape: shapeOf(icon.file) }, download: null, onDark: false }] };
+/** The logo files a person can take: those whose source and licence are on record. A site's own icon is not one of them. */
+function logosOf(id: string): LogoCard[] {
+  if (refusedBy(id)) return [];
+  const order = ["symbol", "combined", "wordmark"];
+  const cards: LogoCard[] = Object.entries(LOGO_BY_ID.get(id)?.variants ?? {}).filter(([, v]) => v.source && v.license)
+    .sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).map(([key, v]) => ({ key, picture: variantPicture(key, v), onDark: Boolean(v.dark_bg) }));
+  // On a dark ground too, but only a mark that shows there as it is, and not where the company asks to be asked.
+  const plain = logoPicture(id)?.flat ? undefined : cards.find((c) => c.picture.shape === "plain");
+  if (plain && cards.length < 3 && !cards.some((c) => c.onDark)) cards.push({ ...plain, onDark: true });
+  return cards;
 }
 
 /* ─────────── screens ─────────── */
@@ -197,88 +331,78 @@ function screensSection(id: string): ScreensSection | null {
 
 /* ─────────── page ─────────── */
 
-const PLACE: Record<PageLocale, Record<Surface, string>> = {
-  en: { app: "product", careers: "careers pages", blog: "blog", marketing: "marketing site", corporate: "corporate site", studio: "studio", docs: "documentation", business: "business pages", consumer: "consumer site", game: "game" },
-  ko: { app: "제품 화면", careers: "채용 화면", blog: "블로그", marketing: "홍보 화면", corporate: "회사 소개", studio: "스튜디오", docs: "문서", business: "기업용 화면", consumer: "소비자 화면", game: "게임 화면" },
+/** Card news and slides are asked for once their recipes have passed (owner, 2026-12-29). */
+const ASKS: readonly AskKind[] = ["screen"];
+const ASK: Record<PageLocale, Record<AskKind, (name: string, thing: string) => string>> = {
+  en: { screen: (n, thing) => `Make ${thing} in the style of ${n}`, cards: (n) => `Make a six-page card post with ${n}'s colors and typeface`, slides: (n) => `Make slides that follow ${n}'s DESIGN.md` },
+  ko: { screen: (n, thing) => `${n} 느낌으로 ${thing} 만들어 줘`, cards: (n) => `${n} 색과 서체로 카드뉴스 여섯 장을 만들어 줘`, slides: (n) => `${n} DESIGN.md로 발표 자료를 만들어 줘` },
 };
+
+/** What a file of notes is checked and printed against. */
+export function noteSourceOf(detail: LoadedDetail, recorded = recordedOf(detail)): NoteSource {
+  const structured = Boolean(recorded.colors || recorded.scale.length || recorded.components.length || recorded.fonts.length);
+  return {
+    frontmatter: structured ? map((parseV3(detail.designMd) as { frontmatter: Data } | null)?.frontmatter) : {},
+    headings: new Set(detail.designMd.split("\n").filter((l) => /^#{2,3} /.test(l)).map((l) => l.trim())),
+    recorded,
+  };
+}
 
 export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale, popularity: Popularity = NO_COUNTS): BrandPageModel {
   const { id, designMd } = detail;
-  const entry = REGISTRY_BY_ID[id];
+  const entry = REGISTRY_BY_ID[id], field = FIELDS[fieldOf(entry)];
+  /* Nothing is drawn from a file whose values were written from prose: recordedOf() is empty for it, and so is the page. */
   const recorded = recordedOf(detail, locale);
-  const frontmatter = map((parseV3(designMd) as { frontmatter: Data } | null)?.frontmatter);
-  const brief = briefOf(id, { lang: locale });
-  const value = (role: string) => brief.values.find((v) => v.role === role)?.value;
-  const mains = mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) });
-  const buttons: ButtonWords[] = mains.map((b) => {
-    const v = buttonValues(frontmatter, b);
-    return { ...v, fill: b.fill, place: mains.length > 1 && b.surface ? PLACE[locale][b.surface] : null };
-  });
-
-  /* Nothing drawn from a file whose values were written from prose: recordedOf() is empty for it, and so are the facts. */
-  const structured = Boolean(recorded.colors || recorded.scale.length || recorded.components.length || recorded.fonts.length);
-  const lead = recorded.colors?.lead ?? null;
-  const canvas = structured ? value("canvas") : undefined;
+  const source = noteSourceOf(detail, recorded), { frontmatter } = source;
+  const values = briefOf(id, { lang: locale }).values;
+  const value = (role: string) => (recorded.colors ? values.find((v) => v.role === role)?.value : undefined);
+  const lead = recorded.colors?.lead ?? null, canvas = value("canvas");
   const strip = recorded.colors ? stripOf(recorded.colors) : [];
-  const screens = screensSection(id);
-  const sized = buttons.find((b) => b.height || b.radius);
-  const size = (group: string) => Object.keys(map(frontmatter[group])).length;
-  const faceName = (family: string) => (isSystemFace(family) ? "system" : family);
-  const heading = value("heading_face"), face = value("face");
-  const place = sized?.place ? { place: sized.place } : {};
-  const facts: Fact[] = structured
-    ? [
-        lead ? { kind: "lead" as const, value: lead.hex } : null,
-        sized?.height ? { kind: "height" as const, value: sized.height, ...place } : null,
-        sized?.radius ? { kind: "radius" as const, value: isRound(sized.radius) ? "round" : sized.radius, ...place } : null,
-        // A named face says more than "the system font"; when both are recorded the named one is the heading face.
-        heading && (!face || faceName(face) === "system") ? { kind: "heading" as const, value: heading } : face ? { kind: "face" as const, value: faceName(face) } : null,
-        size("colors") ? { kind: "colors" as const, value: String(size("colors")) } : null,
-        size("typography") ? { kind: "sizes" as const, value: String(size("typography")) } : null,
-        size("components") ? { kind: "components" as const, value: String(size("components")) } : null,
-        screens ? { kind: "screens" as const, value: String(screens.count) } : null,
-      ].filter((f) => f !== null)
-    : [];
 
+  const type = typeOf(id, recorded, map(map(frontmatter.fonts).faces), locale);
+  const faces = type?.lead ? [type.lead, ...type.others].map((f) => f.name) : [];
+  const bodies = BODIES(recorded.scale), body = bodies.find((s) => s.lineHeight) ?? bodies[0];
+  const facts: Fact[] = [
+    ...(lead ? [{ kind: "lead" as const, hex: lead.hex }] : []),
+    ...(faces.length ? [{ kind: "faces" as const, names: faces.slice(0, 2) }] : []),
+    ...(body ? [{ kind: "body" as const, size: `${body.size}px`, line: body.lineHeight ? tidy(body.lineHeight.label) : null }] : []),
+  ];
+
+  const notes = brandNotes(id);
   const evidence = detail.referenceAst?.evidence;
   const hosts = [...new Set([...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].map((s) => hostOf(s.url)).filter((h) => h !== null))];
-  const shown = partsOf(recorded.components, mains.map((b) => b.id));
-  const faces = recorded.fonts.map((f) => {
-    const name = String(map(map(map(frontmatter.fonts).faces)[f.family]).name ?? f.name);
-    const edition = editionOf(f.family, name);
-    return { ...f, name, ...(edition ? { edition } : {}) };
-  });
   const near = getRelatedReferences(id, REGISTRY.length, locale, popularity).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
   const archive = catalogPathFor(locale);
-  const self = locale === "ko" ? `/ko/design-systems/${id}` : `/design-systems/${id}`;
 
   return {
     id, locale, name,
     crumbs: [
       { label: locale === "ko" ? "브랜드" : "Brands", href: archive },
-      { label: domainLabel(ARCHIVE_COPY[locale], entry.category), href: `${archive}?domain=${encodeURIComponent(entry.category)}` },
-      { label: name, href: self },
+      { label: field[locale], href: `${archive}#${fieldOf(entry)}` },
+      { label: name, href: locale === "ko" ? `/ko/design-systems/${id}` : `/design-systems/${id}` },
     ],
     picture: logoPicture(id),
-    color: lead?.hex ?? null,
-    line: structured ? colourLine(locale, { lead: lead?.hex, canvas, text: value("text") }) : null,
+    line: notes?.line ? say(notes.line[locale], source) : colourLine(locale, { lead: lead?.hex, canvas, text: value("text") }),
     strip: strip.map((s, i) => {
       const label = colourLabel(locale, s.name, s.hex, canvas);
       // Two keys can come to the same words; only the first is named, so that no two colours share a name.
       const taken = strip.slice(0, i).some((c) => colourLabel(locale, c.name, c.hex, canvas) === label);
-      return { name: s.name, label: taken ? null : label, hex: s.hex.toLowerCase(), on: bestTextOn(s.hex), lead: s === lead };
+      return { name: s.name, label: taken ? null : label, hex: s.hex.toLowerCase(), on: bestTextOn(s.hex) };
     }),
-    // Rows of four: eight facts, or the four that say most; fewer than four stand side by side.
-    facts: facts.length >= 8 ? facts.slice(0, 8) : facts.slice(0, 4),
-    source: structured ? sourceLine(locale, { hosts, checked: evidence?.checkedAt ?? null, screens: Boolean(screens) }) : null,
-    official: getDesignSystem(id)?.url ?? null,
-    message: agentMessage(locale, { name, brief, buttons, lead: lead?.hex, verified: brief.summary.status === "verified_v2", raw: `${SITE}/${id}/design.md` }),
+    facts,
+    about: notes ? {
+      lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),
+      points: notes.points.map((p) => ({ title: say(p.title[locale], source), text: say(p.text[locale], source), value: placeOf(p.on, source) ?? { kind: "section" } })),
+    } : null,
+    type,
+    shape: shapeOf(recorded.shape, lead?.hex ?? null),
+    parts: partsOf(recorded.components, mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }).map((b) => b.id)),
     logos: logosOf(id),
-    parts: shown.length ? { shown, total: size("components") } : null,
-    screens,
-    type: faces.length || recorded.scale.length ? { rows: typeRows(recorded.scale), faces, more: recorded.scale.length } : null,
-    stylesheets: recorded.stylesheets,
-    kb: Math.round(Buffer.byteLength(designMd) / 1024),
+    screens: screensSection(id),
+    asks: ASKS.map((kind) => ({ kind, text: kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale]) })),
+    source: hosts.length ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), checked: evidence?.checkedAt ?? null } : null,
+    official: getDesignSystem(id)?.url ?? null,
+    stylesheets: [...new Set([...recorded.stylesheets, ...(type?.alternatives ?? []).flatMap((a) => /url\("([^"]+)"\)/.exec(a.code ?? "")?.[1] ?? [])])],
     near,
   };
 }

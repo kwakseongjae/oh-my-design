@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ComponentVariant } from "@/lib/extract-tokens";
 import {
   buildColorModel,
+  buildShape,
   buildTypeScale,
   cssShadow,
   cssValue,
@@ -17,6 +18,16 @@ import {
 
 const none = () => undefined;
 const v = (name: string, fields: Partial<ComponentVariant>): ComponentVariant => ({ name, extras: {}, ...fields });
+
+describe("distances, corners and shadows", () => {
+  it("are what the file records, from small to large, once each", () => {
+    const shape = buildShape({
+      spacing: [16, "4px", 16, 0], rounded: ["9999px", "8px", 4, "8px", "0 8px 8px 0", "50%", "var(--r)"],
+      shadows: [{ name: "flat", value: "none" }, { name: "card", value: "0 2px 8px rgba(0,0,0,.1)" }, { name: "again", value: "0 2px 8px rgba(0,0,0,.1)" }, { name: "sheet", value: "soft top shadow over rgba(0,0,0,0.5) scrim" }],
+    });
+    expect(shape).toEqual({ spacing: [4, 16], corners: ["4px", "8px", "9999px", "50%"], shadows: [{ name: "card", css: "0 2px 8px rgba(0,0,0,.1)" }] });
+  });
+});
 
 describe("colours", () => {
   it("keeps the author's order, draws the primary large and groups the rest by what their keys say", () => {

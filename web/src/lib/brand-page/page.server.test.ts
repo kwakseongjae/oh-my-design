@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { BRAND_PAGE_COPY, ownLine, typeLines } from "@/components/brand-page/copy";
+import { BRAND_PAGE_COPY, ownLine } from "@/components/brand-page/copy";
 import { REGISTRY } from "@/data/registry.generated";
-import { LOGO_BY_ID, refusedBy } from "@/lib/brand-logos";
+import { LOGO_BY_ID, asksFirst, refusedBy } from "@/lib/brand-logos";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { loadDetail } from "@/lib/references/detail-loader.server";
-import { brandPage, partsOf, typeRows } from "./page.server";
-import { isSystemFace, type ComponentSample } from "./recorded";
+import { brandPage, PAGE_PARTS, partsOf, partsPresent, typeRows } from "./page.server";
+import { firstFamily, isSystemFace, type ComponentSample } from "./recorded";
 
 /** Every reference through both pages: what holds for all of them, not for a chosen few. */
 describe("every brand page", () => {
@@ -20,88 +20,112 @@ describe("every brand page", () => {
     for (const { md, page } of pages) {
       for (const c of page.strip) expect(md, `${page.id} ${c.name}`).toContain(c.hex);
       for (const f of page.facts) {
-        if (f.kind === "lead") expect(md, page.id).toContain(f.value.toLowerCase());
-        if (f.kind === "height") expect(md, `${page.id} height`).toContain(String(parseFloat(f.value)));
+        if (f.kind === "lead") expect(md, page.id).toContain(f.hex.toLowerCase());
+        if (f.kind === "body") expect(md, `${page.id} body`).toContain(String(parseFloat(f.size)));
       }
-      for (const hex of page.message.match(/#[0-9a-f]{6}\b/gi) ?? []) expect(md, `${page.id} message ${hex}`).toContain(hex.toLowerCase());
+      for (const r of page.type?.rows ?? []) expect(md, `${page.id} ${r.name}`).toContain(String(r.size));
+      const { spacing, corners } = page.shape ?? {};
+      for (const v of spacing?.shown ?? []) expect(md, `${page.id} spacing`).toContain(String(v));
+      for (const v of corners?.shown ?? []) expect(md, `${page.id} corner ${v}`).toContain(String(parseFloat(v)));
     }
   });
 
-  it("fits its places: ten colours without a repeat, facts in full rows, three parts, four sizes, four brands", () => {
+  it("draws nothing from a file whose values were written from prose", () => {
+    const prose = pages.filter(({ page }) => REGISTRY.find((r) => r.id === page.id)!.tokens?.source === "prose-derived");
+    expect(prose.length).toBeGreaterThan(0);
+    for (const { page } of prose) {
+      const there = partsPresent(page);
+      expect(PAGE_PARTS.filter((part) => there[part] && !["mark", "logo files", "screens", "about"].includes(part)), page.id).toEqual([]);
+      expect([page.line, page.facts, page.stylesheets], page.id).toEqual([null, [], []]);
+    }
+  });
+
+  it("fits its places: ten colours without a repeat, three facts, six sizes, four parts, three logos, four brands", () => {
     for (const { page } of pages) {
       expect(new Set(page.strip.map((c) => c.hex)).size, page.id).toBe(page.strip.length);
-      const names = page.strip.flatMap((c) => (c.label ? [c.label] : []));
+      const names = page.strip.map((c) => c.label ?? c.name);
       expect(new Set(names).size, page.id).toBe(names.length);
       expect(page.strip.length, page.id).toBeLessThanOrEqual(10);
-      expect([0, 1, 2, 3, 4, 8], page.id).toContain(page.facts.length);
-      expect(page.parts?.shown.length ?? 1, page.id).toBeLessThanOrEqual(3);
-      expect(page.type?.rows.length ?? 0, page.id).toBeLessThanOrEqual(4);
+      expect(page.facts.length, page.id).toBeLessThanOrEqual(3);
+      expect(page.parts.length, page.id).toBeLessThanOrEqual(4);
+      expect(page.logos.length, page.id).toBeLessThanOrEqual(3);
+      expect(page.type?.rows.length ?? 0, page.id).toBeLessThanOrEqual(6);
+      expect(new Set(page.type?.rows.map((r) => r.size)).size, page.id).toBe(page.type?.rows.length ?? 0);
+      expect(page.type?.others.length ?? 0, page.id).toBeLessThanOrEqual(6);
+      expect(page.shape?.shadows.length ?? 0, page.id).toBeLessThanOrEqual(3);
       expect(page.near, page.id).toHaveLength(4);
       expect(page.near.some((n) => n.id === page.id), page.id).toBe(false);
+      expect(page.asks.map((a) => a.kind), page.id).toEqual(["screen"]);
     }
   });
 
-  it("draws only logo files that exist, and none where the company refuses", () => {
+  it("draws only logo files that exist, with a licence on record, and none where a company's rule keeps it off", () => {
+    let files = 0;
     for (const { page } of pages) {
-      const cards = page.logos && !page.logos.refused ? page.logos.cards : [];
-      for (const card of cards) expect(existsSync(join(process.cwd(), "public", card.picture.src)), card.picture.src).toBe(true);
-      expect(page.logos?.refused ?? false, page.id).toBe(refusedBy(page.id) !== null);
-      if (refusedBy(page.id)) expect(page.picture, page.id).toBeNull();
-    }
-  });
-
-  it("offers a download only for a logo file whose licence is on record, never for a site's icon", () => {
-    let icons = 0, files = 0;
-    for (const { page } of pages) {
-      if (!page.logos || page.logos.refused) continue;
       const recorded = Object.values(LOGO_BY_ID.get(page.id)?.variants ?? {});
-      for (const card of page.logos.cards) {
-        if (page.logos.icon) { icons++; expect(card.download, page.id).toBeNull(); continue; }
+      for (const card of page.logos) {
         files++;
-        expect(card.download, page.id).toBe("SVG");
+        expect(existsSync(join(process.cwd(), "public", card.picture.src)), card.picture.src).toBe(true);
         expect(recorded.some((v) => v.license && card.picture.src === "/" + v.ref), card.picture.src).toBe(true);
       }
+      if (refusedBy(page.id)) expect([page.picture, page.logos], page.id).toEqual([null, []]);
+      if (page.picture && asksFirst(page.id)) expect(page.picture.flat, page.id).toBe(true);
     }
-    expect(Math.min(icons, files)).toBeGreaterThan(0);
+    expect(files).toBeGreaterThan(0);
   });
 
-  it("says a sample is set in a face only when it is, and names the face that really loads", () => {
+  it("sets a line in the brand's face only when it is, and names any other face that is used instead", () => {
     for (const { page } of pages) {
       if (!page.type) continue;
-      const { rows, faces } = page.type;
-      const t = BRAND_PAGE_COPY[page.locale].type;
-      const { rest = "" } = typeLines(t, page.type);
-      const set = [...new Set(rows.flatMap((r) => (r.specimen ? [r.specimen.css] : [])))];
-      const named = faces.filter((f) => !isSystemFace(f.family));
-      if (rest.includes(t.drawn)) expect([set.length, named.every((f) => f.live === set[0])], page.id).toEqual([1, true]);
-      if (rest.includes(t.bars(1)) || rest.includes(t.bars(2))) expect(named.some((f) => f.live) || set.length > 0, page.id).toBe(false);
-      for (const f of faces) {
+      const { rows, lead, others, set, alternatives } = page.type;
+      const t = BRAND_PAGE_COPY[page.locale].type, line = t.set(page.type);
+      const used = [...new Set(rows.flatMap((r) => (r.specimen ? [r.specimen.css] : [])))];
+      const recorded = [lead, ...others].flatMap((f) => (f?.live ? [f.live] : []));
+      if (set.by === "lead") expect([used.every((css) => css === lead?.live), line], page.id).toEqual([true, null]);
+      if (set.by === "recorded") expect(used.every((css) => recorded.includes(css)), page.id).toBe(true);
+      if (set.by === "alternatives") {
+        // Every face in the stack is one of the measured stand-ins, and the line names each.
+        const stand = used.flatMap((css) => css.split(",").map((f) => f.trim().replace(/"/g, "")).filter((f) => f !== "sans-serif"));
+        for (const family of stand) expect(alternatives.some((a) => firstFamily(a.css) === family), `${page.id} ${family}`).toBe(true);
+        for (const name of set.names) expect(line, page.id).toContain(name);
+        expect(lead!.live, page.id).toBeUndefined();
+      }
+      if (set.by === "none") expect([used, Boolean(line)], page.id).toEqual([[], true]);
+      for (const f of [lead, ...others]) {
+        if (!f) continue;
+        expect(Boolean(f.glyphs), `${page.id} ${f.name}`).toBe(Boolean(f.live));
         if (f.edition) expect(page.stylesheets.some((href) => decodeURIComponent(href).includes(f.edition!.name)), `${page.id} ${f.name}`).toBe(true);
-        // A recorded system font is never dropped beside a named face.
-        if (isSystemFace(f.family) && named.length) expect(rest, page.id).toMatch(page.locale === "ko" ? /시스템 글꼴/ : /system font/);
       }
     }
   });
 
-  it("tells LINE's product font from its brand face, and the edition of the brand face it draws", () => {
-    const line = pages.find(({ page }) => page.id === "line" && page.locale === "ko")!.page;
-    expect(typeLines(BRAND_PAGE_COPY.ko.type, line.type!)).toEqual({ lead: "LINE Seed.", rest: "기본 글꼴은 보는 기기의 시스템 글꼴입니다. LINE Seed의 견본은 Google Fonts에 있는 LINE Seed JP 판입니다." });
+  it("offers a stand-in only for a face a visitor cannot use, with the code that says it is one", () => {
+    const toss = pages.find(({ page }) => page.id === "toss" && page.locale === "ko")!.page.type!;
+    expect(toss.lead).toMatchObject({ name: "Toss Product Sans", terms: "own" });
+    expect(toss.set).toEqual({ by: "alternatives", names: ["IBM Plex Sans", "Pretendard"] });
+    expect(toss.alternatives.map((a) => [a.family, a.scripts, a.free, a.off])).toEqual([["IBM Plex Sans", ["latin"], true, { height: 1.1, width: 0.6 }], ["Pretendard", ["hangul"], true, { height: 0.5, width: 0.9 }]]);
+    for (const { page } of pages) for (const a of page.type?.alternatives ?? []) {
+      expect(a.code, page.id).toContain("not the brand face");
+      expect([page.type!.lead, ...page.type!.others].some((f) => f && f.terms !== "open"), page.id).toBe(true);
+    }
+  });
+
+  it("puts the named face first and keeps the system's beside it", () => {
+    const line = pages.find(({ page }) => page.id === "line" && page.locale === "ko")!.page.type!;
+    expect(line.lead).toMatchObject({ name: "LINE Seed", terms: "open", edition: { name: "LINE Seed JP", from: "Google Fonts" } });
+    expect(line.others.map((f) => [isSystemFace(f.family), f.terms])).toEqual([[true, "device"]]);
     // Pretendard comes from another host under its "Variable" name: the same face, so there is no edition to name.
-    for (const { page } of pages) for (const f of page.type?.faces ?? []) if (/^Pretendard/.test(f.family)) expect(f.edition, page.id).toBeUndefined();
+    for (const { page } of pages) for (const f of page.type ? [page.type.lead, ...page.type.others] : []) if (f && /^Pretendard/.test(f.family)) expect(f.edition, page.id).toBeUndefined();
   });
 
   it("says when a control's label is set in this site's own face", () => {
-    const toss = pages.find(({ page }) => page.id === "toss" && page.locale === "ko")!.page.parts!.shown.map((p) => p.sample);
+    const toss = pages.find(({ page }) => page.id === "toss" && page.locale === "ko")!.page.parts.map((p) => p.sample);
     expect(toss.every((s) => !s.family)).toBe(true);
-    expect(ownLine(BRAND_PAGE_COPY.ko.parts, toss)).toContain("이 사이트의 값입니다: 글꼴");
+    expect(ownLine(BRAND_PAGE_COPY.ko.parts, toss)).toMatch(/^서체.*이 사이트의 값으로 그렸습니다/);
   });
 
-  it("has somewhere to go for the link to the components", () => {
-    for (const { md, page } of pages) if (page.parts?.total) expect(md, page.id).toMatch(/^## components[ \t]*$/m);
-  });
-
-  it("leaves no empty word in the text for an agent", () => {
-    for (const { page } of pages) expect(page.message, page.id).not.toMatch(/undefined|null|NaN|, ,|\n\n|\[FILL IN\]/);
+  it("asks in a whole sentence", () => {
+    for (const { page } of pages) expect(page.asks[0].text, page.id).toMatch(page.locale === "ko" ? /[을를] 만들어 줘$/ : /^Make .+ in the style of .+$/);
   });
 });
 
@@ -115,11 +139,12 @@ describe("choosing what to show", () => {
     expect(kinds).toEqual([["main", "cta"], ["secondary", "ghost-button"], ["input", "search"]]);
   });
 
-  it("spreads four sizes over the scale and keeps the body text among them", () => {
-    const scale = [48, 34, 24, 20, 18, 16, 14, 12].map((size) => ({ name: size === 16 ? "body" : `t${size}`, size }));
-    const rows = typeRows(scale);
-    expect(rows).toHaveLength(4);
-    expect(rows[0].size).toBe(48);
+  it("spreads six sizes over the scale, keeps the body text among them, and takes the fuller of two steps of one size", () => {
+    const scale = [64, 48, 40, 34, 28, 24, 20, 18, 16, 14, 12, 11].map((size) => ({ name: size === 16 ? "body" : `t${size}`, size }));
+    const rows = typeRows([{ name: "said", size: 64, weight: 700 }, ...scale]);
+    expect(rows).toHaveLength(6);
+    expect(rows[0].name).toBe("said");
     expect(rows.map((r) => r.name)).toContain("body");
+    expect(rows.at(-1)!.size).toBe(11);
   });
 });

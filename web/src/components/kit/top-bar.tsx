@@ -17,8 +17,8 @@ const COPY = {
 } as const;
 
 /**
- * The header of the pages of cards (brand and connect pages; the home page follows). The other pages keep SiteHeaderA
- * until each has its own approved mock-up; both take their links from components/site-links.ts. GitHub is in the footer.
+ * The header of the pages of trays (brand, list, logos, connect, home). The other pages keep SiteHeaderA until each has
+ * its own approved mock-up; both take their links from components/site-links.ts. GitHub is in the footer.
  */
 export function TopBar({ locale, section, hrefs }: {
   locale: PageLocale;
@@ -33,7 +33,7 @@ export function TopBar({ locale, section, hrefs }: {
     external ? <a key={key} href={href}>{t[key]}</a> : <Link key={key} href={href} prefetch={false} data-on={key === section || undefined}>{t[key]}</Link>,
   );
   const connect = (
-    <Link className="kit-pill kit-pill-primary kit-pill-small" href={CONNECT_PATH[locale]} prefetch={false} aria-current={section === "connect" ? "page" : undefined}>
+    <Link className="kit-pill kit-pill-small" href={CONNECT_PATH[locale]} prefetch={false} aria-current={section === "connect" ? "page" : undefined}>
       {t.connect}
     </Link>
   );

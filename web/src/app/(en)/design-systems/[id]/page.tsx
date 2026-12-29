@@ -57,7 +57,7 @@ function detailTitle(name: string): string {
  * Answer-first extract — the 2-3 sentence summary Claude/Brave lift and cite.
  * Built from values the page shows (or the reviewed editorial summary), and used
  * as the meta / OG description and the JSON-LD `description`. The line under the h1 is
- * another one, built only from recorded colours (lib/brand-page/words.ts).
+ * another one: from our notes on the brand, else from its recorded colours (lib/brand-page).
  */
 function buildSummary(
   name: string,
@@ -146,8 +146,9 @@ export default async function DesignSystemDetailPage({
   const summary = buildSummary(name, detail);
   const pageUrl = `${SITE_URL}/design-systems/${id}`;
 
-  // Structured data mirrors what the page shows: Article (dateModified feeds
-  // freshness) and BreadcrumbList, the same trail as above the h1.
+  // Article (dateModified feeds freshness; the day is at the foot of the page) and
+  // BreadcrumbList: brands, the field, the brand. The page itself shows no trail
+  // (approved mock-up, 2026-12-29); its links lead to the same places.
   const jsonLd = [
     {
       "@context": "https://schema.org",

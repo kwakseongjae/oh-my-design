@@ -72,6 +72,9 @@ function webFace(name: string): { href: string; family: string } | null {
   return weights ? { href: `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@${weights}&display=swap`, family } : null;
 }
 
+/** San Francisco is not served to anybody, but it is the interface face of every Apple device, which shows it by this name. */
+const APPLE_FACE = /^(?:SF Pro(?: Display| Text)?|San Francisco)$/i;
+
 /**
  * Resolve what the builder can honestly render. Proprietary/unhosted faces are
  * marked unavailable; the preview never substitutes a different typeface.
@@ -79,6 +82,9 @@ function webFace(name: string): { href: string; family: string } | null {
 export function resolveRuntimeFont(family: string): RuntimeFontResolution {
   const requestedFamily = firstFamily(family);
   const info = lookupFont(requestedFamily);
+  if (APPLE_FACE.test(requestedFamily)) {
+    return { requestedFamily, cssFamily: `"${requestedFamily}", -apple-system, BlinkMacSystemFont, sans-serif`, mode: "system", stylesheetHref: null, label: "Rendered with the device's own San Francisco" };
+  }
   if (/^(?:system|system ui(?: stack)?|system-ui)$/i.test(requestedFamily) || info.license === "System") {
     const isSemanticSystem = /^(?:system|system ui(?: stack)?|system-ui)$/i.test(requestedFamily);
     return {

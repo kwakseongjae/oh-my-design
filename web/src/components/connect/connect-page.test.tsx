@@ -2,52 +2,42 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import config from "../../../next.config";
 import sitemap from "@/app/sitemap";
-import { AGENTS, MCP_ADDRESS } from "@/data/agents";
-import { AGENT_MARKS, shownAgentMark } from "@/data/agent-marks";
+import { AGENT_MARKS } from "@/data/agent-marks";
+import { AGENTS, MCP_ADDRESS, UNTRIED } from "@/data/agents";
 import { ConnectPage } from "./connect-page";
 import { connectMetadata } from "./metadata";
 
-const render = (locale: "en" | "ko", agents?: typeof AGENTS) => renderToStaticMarkup(<ConnectPage locale={locale} agents={agents} />);
+const render = (locale: "en" | "ko") => renderToStaticMarkup(<ConnectPage locale={locale} />);
+/** The panel of one agent: everything between its heading's tray and the next. */
+const panel = (html: string, i: number) => html.split('class="kit-panel cn-how"')[i + 1];
 
 describe("the connect page", () => {
-  it("shows a visitor only the agent somebody has run, and says so", () => {
+  it("shows all nine agents, each where a link to it lands, with its mark and one picked", () => {
     for (const locale of ["en", "ko"] as const) {
       const html = render(locale);
       expect(html.match(/<h1[ >]/g)).toHaveLength(1);
-      expect(html).toContain(`claude mcp add --transport http oh-my-design ${MCP_ADDRESS}`);
-      for (const name of ["Cursor", "Codex", "ChatGPT", "Muse", "Grok Bot"]) expect(html, name).not.toContain(name);
-      // One agent: no grid of agents, and no section with nothing in it.
-      expect(html).not.toContain("cn-grid");
-      expect(html).not.toContain('id="talk-heading"');
-      expect(html).toContain(locale === "ko" ? "직접 연결해 본 에이전트만 싣습니다." : "Only agents we have connected ourselves are listed.");
+      expect(html.match(/role="radio"/g)).toHaveLength(9);
+      expect(html.match(/aria-checked="true"/g)).toHaveLength(1);
+      for (const { id } of AGENTS) {
+        expect(html.match(new RegExp(`id="${id}"`, "g")), id).toHaveLength(1);
+        const cell = html.split(`id="${id}"`)[1].split("</button>")[0];
+        expect(cell, id).toContain(`<b>${AGENT_MARKS[id].name[locale]}</b>`);
+        expect(cell, id).toContain(`src="/${AGENT_MARKS[id].file}"`);
+      }
     }
   });
 
-  it("gives every agent of a preview a place its links reach, and drops the sentence that would then be untrue", () => {
-    const html = render("ko", AGENTS);
-    for (const { id } of AGENTS) {
-      expect(html.match(new RegExp(`id="${id}"`, "g")), id).toHaveLength(1);
-      expect(html, id).toContain(`href="#${id}"`);
+  it("gives steps only for an agent somebody connected, and says plainly which ones nobody has", () => {
+    for (const locale of ["en", "ko"] as const) {
+      const html = render(locale);
+      AGENTS.forEach((agent, i) => {
+        const text = panel(html, i);
+        expect(text.includes("<ol"), agent.id).toBe(agent.steps !== null);
+        expect(text.includes(UNTRIED[locale]), agent.id).toBe(agent.steps === null);
+        if (agent.setup.kind !== "link") expect(text, agent.id).toContain(renderToStaticMarkup(<>{agent.setup.text[locale]}</>));
+      });
+      expect(html).toContain(`codex mcp add oh-my-design --url ${MCP_ADDRESS}`);
     }
-    expect(html).not.toContain("직접 연결해 본 에이전트만 싣습니다.");
-  });
-
-  it("shows a company that asks for permission by its name alone: no picture and no empty tile in its place", () => {
-    const html = render("en", AGENTS);
-    for (const { id } of AGENTS) {
-      const card = html.split(`href="#${id}"`)[1].split("</a>")[0];
-      const mark = shownAgentMark(id);
-      expect(card.includes("<img"), id).toBe(mark !== null);
-      expect(card.includes("kit-mark"), id).toBe(mark !== null && mark.kind !== "lockup");
-      if (!mark) expect(card, id).toContain(`<b>${AGENT_MARKS[id].name.en}</b>`);
-    }
-  });
-
-  it("draws no mark a company asks permission for", () => {
-    const pictures = [...render("en", AGENTS).matchAll(/<img[^>]*src="\/(agents\/[^"]+)"/g)].map((m) => m[1]);
-    const allowed = AGENTS.flatMap((a) => { const m = shownAgentMark(a.id); return m ? [m.file, m.dark?.file] : []; });
-    expect(pictures.length).toBeGreaterThan(0);
-    for (const file of pictures) expect(allowed).toContain(file);
   });
 
   it("names its twin, is in the sitemap, and is where /docs/connector goes", async () => {

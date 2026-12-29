@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Page, { generateMetadata } from "./page";
 import { REGISTRY } from "@/data/registry.generated";
@@ -68,53 +69,57 @@ describe("English brand page body", () => {
     expect(html.match(/id="use"/g)).toHaveLength(1);
     const use = html.split('id="use"')[1].split("</div>")[0];
     expect(use).toContain("Copy DESIGN.md");
-    expect(use).toContain("Download");
-    expect(use).toContain('href="#give"');
+    expect(use).toContain('href="#connect"');
+    expect(html.match(/id="connect"/g)).toHaveLength(1);
     const ld = structured(html);
     expect(ld.map((x: { "@type": string }) => x["@type"])).toEqual(["Article", "BreadcrumbList"]);
     expect(ld[0].headline).toBe("Toss DESIGN.md");
     expect(ld[0].description).toBe((await generateMetadata(params("toss"))).description);
   });
 
-  it("shows the same trail to a reader and to a search engine", async () => {
-    const html = await render("toss");
-    const trail = html.split('class="bp-crumb"')[1].split("</nav>")[0];
-    const crumbs = structured(html)[1].itemListElement as { name: string; item: string }[];
-    expect(crumbs.map((c) => c.name)).toEqual(["Brands", "Fintech", "Toss"]);
-    expect([...trail.matchAll(/<li>(?:<a[^>]*>|<span[^>]*>)([^<]+)/g)].map((m) => m[1])).toEqual(crumbs.map((c) => c.name));
-    for (const c of crumbs.slice(0, 2)) expect(trail).toContain(`href="${c.item.replace("https://oh-my-design.kr", "")}"`);
-    expect(crumbs[2].item).toBe("https://oh-my-design.kr/design-systems/toss");
+  it("tells a search engine where the page stands: brands, its field, the brand", async () => {
+    const crumbs = structured(await render("toss"))[1].itemListElement as { name: string; item: string }[];
+    expect(crumbs.map((c) => [c.name, c.item])).toEqual([
+      ["Brands", "https://oh-my-design.kr/design-systems"], ["Finance", "https://oh-my-design.kr/design-systems#fintech"], ["Toss", "https://oh-my-design.kr/design-systems/toss"],
+    ]);
   });
 
-  it("keeps the whole DESIGN.md in the HTML, character for character", async () => {
+  it("hands over the whole DESIGN.md, character for character, and does not print it", async () => {
     for (const id of ["toss", "discord"]) {
-      const html = await render(id);
-      const text = html.split('id="design-md"')[1].split(">").slice(1).join(">").split("</div>")[0]
-        .replace(/<[^>]+>/g, "").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
-      expect(text, id).toBe(loadDetail(id)!.designMd);
+      const element = (await Page(params(id))) as ReactElement<{ children: ReactElement<{ children: ReactElement<{ designMd?: string }>[] }>[] }>;
+      const page = element.props.children[1].props.children[1];
+      expect(page.props.designMd, id).toBe(loadDetail(id)!.designMd);
+      expect(await render(id), id).not.toContain("## Overview");
     }
   });
 
-  it("has no section for what a reference does not record", async () => {
+  it("has no section for what a reference does not record, and still ends in three", async () => {
     const html = await render("discord");
-    for (const id of ["parts-heading", "type-heading", "screens-heading"]) expect(html).not.toContain(`id="${id}"`);
+    expect([...html.matchAll(/<h2 id="([a-z]+)-heading"/g)].map((m) => m[1])).toEqual(["ask", "connect", "related"]);
     expect(html).not.toContain("bp-strip");
-    expect(html).toContain('id="md-heading"');
-    // Its values come from prose nobody re-checked, and the text for an agent says so.
-    expect(html).toContain("These values have not been re-checked.");
+    expect(html).not.toContain("bp-facts");
   });
 
-  it("shows only marks the company allows, and says why another is missing", async () => {
+  it("keeps the order of the approved page when everything is there", async () => {
+    const html = await render("apple");
+    expect([...html.matchAll(/<h2 id="([a-z]+)-heading"/g)].map((m) => m[1])).toEqual(["about", "type", "shape", "parts", "logo", "ask", "connect", "related"]);
+    expect(html).toContain("This is our reading of the file, not the company&#x27;s own words.");
+  });
+
+  it("shows the company's own files, and no community redrawing", async () => {
     expect(await render("11st")).toContain('src="/brand-svg/11st/symbol.svg"');
     const stripe = await render("stripe");
     expect(stripe).not.toMatch(/simpleicons/);
     expect(stripe).toContain('src="/logos/icons/stripe.svg"');
-    for (const id of ["line", "cybozu", "kintone", "loglass"]) {
-      const html = (await render(id)).split('id="related-heading"')[0];
-      const pictures = [...html.matchAll(/<img[^>]*src="([^"]+)"/g)].map((m) => m[1]);
-      expect(pictures.filter((src) => /brand-svg|logos\/icons/.test(src)), id).toEqual([]);
-      expect(html.includes("logo is not shown here."), id).toBe(true);
-    }
+    // A site's icon is not a logo file to take away.
+    expect(stripe).not.toContain('id="logo-heading"');
+  });
+
+  it("offers all nine agents, and says of one nobody here has connected that it is so", async () => {
+    const connect = (await render("toss")).split('id="connect"')[1].split("</section>")[0];
+    expect(connect.match(/role="radio"/g)).toHaveLength(9);
+    expect(connect).toMatch(/aria-checked="true"[^>]*aria-label="Claude"|aria-label="Claude"[^>]*aria-checked="true"/);
+    expect(connect).toContain("https://claude.ai/customize/connectors");
   });
 
   it("offers four brands like it, each a card with a real link", async () => {
@@ -122,7 +127,13 @@ describe("English brand page body", () => {
     const hrefs = [...related.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     expect(hrefs).toHaveLength(4);
     for (const h of hrefs) expect(h).toMatch(/^\/design-systems\/[a-z0-9.-]+$/);
-    expect(related).toContain("Fintech");
+    expect(related.match(/<small>Finance<\/small>/g)).toHaveLength(4);
+  });
+
+  it("says at the foot where the values were read", async () => {
+    const foot = (await render("toss")).split("kit-rights")[1];
+    expect(foot).toMatch(/Read on [\s\S]*toss\.im[\s\S]*, last on \d{4}-\d{2}-\d{2}\./);
+    expect(foot).toContain("Ask for a removal");
   });
 });
 
@@ -139,16 +150,15 @@ describe("the screens section", () => {
     }
   });
 
-  it("shows a desktop window and phones, each linking to the service's own screens page", async () => {
+  it("shows phones, each linking to the service's own screens page", async () => {
     const fx = makeScreensFixture("toss");
     try {
       vi.stubEnv("OMD_SCREENS_DIR", fx.root);
       vi.stubEnv("NODE_ENV", "development");
       const html = await render("toss");
       const section = html.split('id="screens"')[1].split("</section>")[0];
-      expect(section).toContain('href="/screens/toss"');
-      expect(section).toContain("bp-window");
-      expect(section).toContain("bp-phones");
+      expect(section).toMatch(/href="\/screens\/toss#[^"]+"/);
+      expect(section).toContain("bp-shots");
       expect(section).toMatch(/<img[^>]*loading="lazy"/);
       expect(html.match(/<h1[ >]/g)).toHaveLength(1);
     } finally {

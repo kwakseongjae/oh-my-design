@@ -1,74 +1,59 @@
 /* The connect page (components/connect). Shared pieces are in kit/kit.css; roles only, so both schemes come from one rule. */
-.cn-hero{text-align:center;padding:92px 0 84px}
-.cn-hero h1{font-weight:640;font-size:72px;line-height:1.14;letter-spacing:-.038em}
-.kit .cn-hero p{margin:26px auto 34px;font-size:20px;line-height:1.65;letter-spacing:-.012em;color:var(--sq-ink-2);text-wrap:balance}
-.cn-address{display:inline-flex;align-items:center;gap:14px;height:56px;max-width:100%;padding:0 8px 0 24px;border-radius:var(--sq-r-pill);background:var(--sq-code);box-shadow:inset 0 0 0 1px var(--sq-line);font-size:16px;font-weight:500;line-height:1}
-.cn-address .kit-pill{height:40px;font-family:var(--sq-f-ko)}
+.cn-hero{text-align:center;padding:104px 0 64px}
+.kit .cn-hero h1{font-size:72px}
+.kit .cn-hero p{margin-top:20px;font-size:20px;line-height:1.65;color:var(--sq-ink-2);text-wrap:balance}
+.cn-address{display:inline-flex;align-items:center;gap:22px;max-width:100%;margin-top:32px;padding:6px 6px 6px 26px;border-radius:var(--sq-r-pill);background:var(--sq-panel)}
+.kit .cn-address code{font-size:16px}
 
-/* the agents at a glance */
-.cn-agent{display:block;height:158px;padding:19px 20px;--size:64px;transition:box-shadow .2s}
-.cn-agent:hover{box-shadow:inset 0 0 0 1px var(--sq-line)}
-.cn-agent:focus-visible{outline-offset:-3px}
-.cn-agent :is(b,small){position:relative;z-index:2;display:block}
-.cn-agent b{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.015em}
-.cn-agent small{margin-top:3px;font-size:14px;line-height:1.45;color:var(--sq-ink-2)}
-.cn-agent .kit-mark{position:absolute;right:18px;bottom:18px}
-.cn-agent[data-named]{display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:flex-start;--capital:19px}
-.cn-agent[data-named] b{font-size:26px;font-weight:680;line-height:1.15;letter-spacing:-.035em}
-.kit .cn-agent[data-named] small{margin:0}
+/* the agents: pick one */
+.cn-grid{--cols:3;--cols-s:2}
+.kit .cn-agent{position:relative;display:flex;flex-direction:column;align-items:flex-start;height:172px;padding:22px 24px;scroll-margin-top:calc(var(--sq-header-h) + 16px)}
+.cn-agent>:is(b,small){position:relative;z-index:2}
+.cn-agent b{font-size:19px;font-weight:640;letter-spacing:-.022em;line-height:1.4}
+.cn-mark{--size:72px}
+.cn-mark .kit-agent{position:absolute;right:26px;bottom:24px;box-shadow:0 0 0 1px rgba(19,19,26,.07),var(--sq-lift);transition:transform .45s var(--ease)}
+.cn-mark .kit-rings i{--w:72px;--k:13px;right:calc(26px - var(--k));bottom:calc(24px - var(--k));height:calc(72px + var(--k)*2);border-radius:calc(20px + var(--k));-webkit-mask:linear-gradient(to left,#000 45%,transparent);mask:linear-gradient(to left,#000 45%,transparent)}
+.cn-mark .kit-rings i:nth-child(2){--k:29px}
+.cn-mark .kit-rings i:nth-child(3){--k:48px}
+.cn-agent:hover .kit-agent{transform:translateY(-4px)}
+.cn-agent:hover .kit-rings i{transform:scale(1.04)}
+.cn-three{position:absolute;right:18px;bottom:20px;display:flex}
+.cn-three img{display:block;width:62px;height:62px;margin-left:-12px;transition:transform .45s var(--ease)}
+.cn-agent:hover .cn-three img{transform:translateY(-6px)}
+.cn-agent:hover .cn-three img:nth-child(2){transform:translateY(-12px);transition-delay:.04s}
+.cn-agent:hover .cn-three img:nth-child(3){transition-delay:.08s}
 
-/* one agent: the steps, and what to give it */
-.kit .cn-list{grid-template-columns:minmax(0,1fr)}
-.cn-how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);scroll-margin-top:calc(var(--sq-header-h) + 16px)}
-.cn-steps{padding:30px 28px;--size:68px;--capital:18px}
-.cn-steps .kit-agent{margin-bottom:26px;box-shadow:0 0 0 1px var(--sq-tile-edge),var(--sq-tile-shadow)}
-.cn-steps h3:has(.kit-lockup){margin-bottom:12px}
-.cn-steps h3{font-size:25px;font-weight:680;line-height:1.35;letter-spacing:-.03em}
-.kit .cn-steps p{margin-top:6px;font-size:16px;line-height:1.6;color:var(--sq-ink-2)}
-.kit .cn-steps ol{display:grid;gap:11px;margin-top:22px;counter-reset:n}
-.cn-steps li{counter-increment:n;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.55;text-wrap:pretty}
-.cn-steps li::before{content:counter(n);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sq-panel);font-size:13.5px;font-weight:600}
-.cn-steps li b{font-weight:600}
-.cn-give{display:flex;flex-direction:column;gap:12px;padding:26px;border-left:1px solid var(--sq-line-2)}
-.cn-label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;line-height:1.5;color:var(--sq-ink-2)}
-.cn-label .kit-pill{color:var(--sq-ink);padding:0 14px}
-.cn-label .kit-pill svg{width:16px;height:16px}
-.kit p.cn-label{margin-top:10px}
-.kit p.cn-label:first-child{margin-top:0}
-.cn-box{padding:16px 19px;border-radius:18px;background:var(--sq-code);box-shadow:inset 0 0 0 1px var(--sq-line-2);font-size:15px;line-height:1.7;white-space:pre-line;text-wrap:pretty}
-.cn-box[data-mono]{font:500 13.5px/1.75 "SF Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap}
-.cn-box u{text-decoration:none;color:var(--sq-accent-ink)}
-.cn-box.cn-say{margin-left:36px;border-radius:18px 18px 5px 18px;background:var(--sq-primary);color:var(--sq-on-primary);box-shadow:none}
-.cn-part{display:grid;gap:8px;scroll-margin-top:calc(var(--sq-header-h) + 24px)}
-.kit .cn-note{padding:2px 4px 0;font-size:14px;line-height:1.6;color:var(--sq-ink-2)}
-.kit .cn-notes{margin-top:-64px;padding-bottom:64px}
-.kit .cn-notes .kit-note+.kit-note{padding-top:2px}
+/* the one picked: what to give it, and how it went */
+.cn-shown{margin-top:6px;scroll-margin-bottom:24px}
+.cn-how{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.cn-how[hidden]{display:none}
+.cn-how .kit-card{padding:30px}
+.cn-how .kit-agent{--size:60px}
+.kit .cn-how h2{margin:20px 0 22px;font-size:24px;font-weight:650;letter-spacing:-.026em;line-height:1.35;text-align:left}
+.cn-how ol{counter-reset:n}
+.cn-how li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:9px 0;line-height:1.65}
+.cn-how li::before{content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--sq-panel);font-size:14px;font-weight:600}
+.cn-how li b{font-weight:640}
+.cn-how .kit-card code{display:block;margin-top:8px;line-height:1.7;white-space:pre-wrap;color:var(--sq-ink-2);word-break:normal}
+.cn-how .kit-card>p{line-height:1.65}
+.cn-how .kit-card>p+p{margin-top:16px}
+.cn-how .kit-card>small{display:block;margin-top:16px}
 
-@media (max-width:1000px){
-  /* three narrow cards in a row: the rings start below the text */
-  .cn-agent{--echo:.62}
-  .cn-agent .kit-mark>i:nth-child(3){display:none}
+@media (max-width:760px){
+  .cn-hero{padding:52px 6px 32px}
+  .kit .cn-hero h1{font-size:40px}
+  .kit .cn-hero p{font-size:17px;margin-top:12px}
+  .cn-address{gap:10px;padding-left:18px}
+  .kit .cn-address code{font-size:13px}
+  .cn-address .kit-pill{height:44px;padding:0 16px;font-size:15px}
+  .kit .cn-agent{height:148px;padding:17px 18px}
+  .cn-agent b{font-size:17px}
+  .cn-mark{--size:54px}
+  .cn-mark .kit-agent{right:18px;bottom:16px}
+  .cn-mark .kit-rings{display:none}
+  .cn-three{right:10px;bottom:14px}
+  .cn-three img{width:46px;height:46px}
+  .cn-agent:last-child{grid-column:1/-1}
   .cn-how{grid-template-columns:minmax(0,1fr)}
-  .cn-give{border-left:0;border-top:1px solid var(--sq-line-2)}
-}
-@media (max-width:700px){
-  .cn-hero{padding:60px 0 72px}
-  .cn-hero h1{font-size:41px;line-height:1.2;letter-spacing:-.045em}
-  .kit .cn-hero p{margin:18px auto 26px;font-size:17px}
-  .kit .cn-hero p br{display:none}
-  .cn-address{gap:8px;height:52px;padding:0 4px 0 16px;font-size:12.5px}
-  .cn-address .kit-pill{height:44px;padding:0 14px}
-  .cn-agent{height:134px;padding:13px 10px;--size:46px}
-  .cn-agent b{font-size:14.5px;letter-spacing:-.03em}
-  .cn-agent small{font-size:13px}
-  .cn-agent[data-named]{--capital:8.5px}
-  .cn-agent[data-named] b{font-size:19px}
-  .cn-agent .kit-mark{right:12px;bottom:12px}
-  .cn-steps{padding:22px 18px 20px;--size:58px}
-  .cn-steps .kit-agent{margin-bottom:18px}
-  .cn-steps h3{font-size:22px}
-  .cn-give{padding:20px 16px}
-  .cn-label .kit-pill{height:44px}
-  .cn-box.cn-say{margin-left:20px}
-  .kit .cn-notes{margin-top:-44px;padding-bottom:40px}
+  .cn-how .kit-card{padding:22px}
 }

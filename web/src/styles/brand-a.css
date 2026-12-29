@@ -68,20 +68,24 @@
   --sq-term-dim: #a9a6bd;
   --sq-term-acc: var(--sq-p200);
   --sq-term-warn: #f2c879;
-  /* pages of cards (owner, 2026-12-28; components/kit): a grey panel holds white cards */
-  --sq-panel: #f1f1f5;
+  /* pages of trays (owner, 2026-12-29; components/kit): a grey tray holds white cells. No outline at rest; colour belongs to
+     the brand on show, and ours appears only on what a person picked. */
+  --sq-panel: #f3f3f8;
   --sq-card: #ffffff;
-  --sq-ink-3: #6f6f79;
-  --sq-line: #e1e1e8;
-  --sq-line-2: #ededf2;
-  --sq-code: #fafafc;
-  --sq-accent-ink: var(--sq-p700);
-  /* the tile a logo stands on, and the echo of its outline behind it */
-  --sq-tile: linear-gradient(160deg, #ffffff, #f3f3f8);
-  --sq-tile-edge: rgba(19, 19, 26, .1);
-  --sq-tile-shadow: 0 14px 34px -16px rgba(30, 25, 80, .28);
-  --sq-glow: .2;
-  --sq-echo: .2;
+  /* a thing under the pointer: on a cell it takes the tray's tone, on a tray this one */
+  --sq-panel-hover: #e6e6eb;
+  --sq-ring: rgba(19, 19, 26, .13);
+  --sq-lift: 0 1px 2px rgba(20, 20, 60, .05), 0 14px 30px -18px rgba(20, 20, 60, .28);
+  /* the main button */
+  --sq-btn: #13131a;
+  --sq-btn-hover: #34343a;
+  --sq-on-btn: #ffffff;
+  /* picked: this ground and a line inside the edge (--sq-focus). The keyboard's line (--sq-focus) stands outside it. */
+  --sq-pick: #f1efff;
+  --sq-pick-ink: var(--sq-p700);
+  /* the ground of a logo or a part of another company, in both schemes: they were made for white */
+  --sq-plate: #ffffff;
+  --sq-plate-ink: #131318;
   /* resting panels: one soft violet-grey shadow, no outline */
   --sq-shadow-panel: 0 1px 2px rgba(20, 20, 60, .04), 0 16px 40px -16px rgba(40, 30, 120, .16);
   /* status text/icon colours (licence badges, copy feedback). ≥5.4:1 on paper and cell; never fills. */
