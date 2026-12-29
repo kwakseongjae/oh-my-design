@@ -1,7 +1,7 @@
 {
   "line": {
-    "ko": "흰 바탕과 차분한 회색 위에서, 주황은 주요 버튼과 지금 고른 곳에 씁니다.",
-    "en": "On white and quiet greys, orange marks the main button and what is selected."
+    "ko": "흰 바탕과 차분한 회색 위에서, 주황은 이웃을 잇는 버튼에 씁니다.",
+    "en": "On white and quiet greys, orange goes to the button that brings two neighbours together."
   },
   "lede": {
     "ko": "당근 화면에서 가장 먼저 보이는 것은 당근이 아니라, 이웃이 올린 물건입니다.",
@@ -9,8 +9,8 @@
   },
   "body": [
     {
-      "ko": "밝은 화면은 바탕이 희고 글자는 먹색에 가깝습니다. 주황은 주요 버튼과 선택한 곳에 쓰고, 가끔 당근을 알릴 때도 씁니다. 상품 목록에는 사진과 동네 이름이 보입니다.",
-      "en": "In light mode the ground is white and the text nearly black. Orange marks the main button, selections and an occasional brand detail. Listings show photos and neighbourhood names."
+      "ko": "밝은 화면은 바탕이 희고 글자는 먹색에 가깝습니다. 주요 버튼도 대부분의 화면에서는 짙은 회색입니다. 주황 버튼은 채팅처럼 이웃을 잇는 행동에, 한 화면에 하나만 씁니다.",
+      "en": "In light mode the ground is white and the text nearly black. On most screens the main button is dark grey too. The orange one is for an action that connects two neighbours, such as chat, and appears once on a screen."
     },
     {
       "ko": "꾸밈은 적지만 규칙은 촘촘합니다. 색과 글자, 간격, 모서리까지 당근의 디자인 시스템 SEED가 정해 둡니다.",
@@ -20,12 +20,12 @@
   "points": [
     {
       "title": {
-        "ko": "주황은 주요 버튼과 선택 표시에",
-        "en": "Orange for the main button and selections"
+        "ko": "주황은 이웃을 잇는 버튼에",
+        "en": "Orange for what connects neighbours"
       },
       "text": {
-        "ko": "주요 버튼과 지금 고른 것에 씁니다. 장식으로는 쓰지 않습니다.",
-        "en": "It marks the main button and what is selected. It is not used as decoration."
+        "ko": "채팅처럼 이웃과 이어지는 행동에 씁니다. 그 밖의 주요 버튼은 대부분 짙은 회색입니다.",
+        "en": "It is for actions such as chat, where two neighbours meet. Most other main buttons are dark grey."
       },
       "on": "colors.primary"
     },
