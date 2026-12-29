@@ -56,3 +56,36 @@ describe("frontmatter", () => {
     expect(() => parseFrontmatter(VALID.replace("tags:", "tag:"), "post.md")).toThrow(/unknown frontmatter key "tag"/);
   });
 });
+
+describe("article findings and measurements", () => {
+  const answer = "answerValue: 16px\nanswerText: One finding.";
+  const record = [
+    "measured: 2026-08-19", "dataFolder: docs/research/example/",
+    "calculationScript: scripts/blog/count.mjs", "figureScript: figures.py",
+  ].join("\n");
+  const parse = (extra: string) => parseFrontmatter(VALID.replace("tags:", `${extra}\ntags:`), "example.md");
+
+  it("keeps the two groups independent and optional", () => {
+    expect(parse("").data).not.toHaveProperty("answer");
+    expect(parse(answer).data).not.toHaveProperty("measurement");
+    expect(parse(answer + "\nanswerNote: Extra.").data.answer).toEqual({
+      value: "16px", text: "One finding.", note: "Extra.",
+    });
+    expect(parse(record).data).not.toHaveProperty("answer");
+    expect(parse(record).data.measurement).toEqual({
+      date: "2026-08-19", folder: "docs/research/example/",
+      calculation: "scripts/blog/count.mjs", figures: "figures.py",
+    });
+  });
+
+  it.each([
+    "answerNote: Just a note", "answerValue: 16px", "answerText: 16px",
+    answer.replace("16px", '""'), answer.replace("16px", "[16px]"),
+    answer + "\nanswerValue: 14px", "measured: 2026-08-19",
+    record.replace("08-19", "02-30"), record.replace("08-19", "08/19"),
+    record.replace("08-19", "08-21"), record.replace("docs/", "../"),
+    record.replace("figures.py", "https://example.org/x"), record.replace("count.mjs", " "),
+  ])("rejects incomplete or malformed fields (%s)", (extra) => {
+    expect(() => parse(extra)).toThrow(/example\.md/);
+  });
+});

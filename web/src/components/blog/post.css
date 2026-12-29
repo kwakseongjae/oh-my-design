@@ -1,0 +1,101 @@
+/* Direction B. The second row starts at the title, even if the metadata wraps.
+   At 1280 the 960px column can give up 20px without moving into the rail. */
+.kit.post{font-size:17px;letter-spacing:0}
+.post article{max-width:760px;margin:auto;padding:48px 40px 96px}
+.post-meta{margin-bottom:12px;color:var(--sq-ink-2);font-size:14px;line-height:1.5}
+.post-meta>a{display:inline-flex;align-items:center;gap:6px;margin-bottom:24px;font-weight:500}
+.post-meta>a:hover{color:var(--sq-ink)}
+.post-meta svg{width:14px;height:14px}
+.post-meta>div{display:flex;flex-wrap:wrap;gap:0 8px}
+.post-meta span::before{content:"·";margin-right:8px}
+.post .post-content h1{font-size:40px;line-height:1.3;font-weight:760;letter-spacing:0}
+.post-lede{margin-top:16px;font-size:19px;line-height:1.6;color:var(--sq-ink-2)}
+.post-label{font-size:14px;line-height:1.5;font-weight:600;color:var(--sq-ink-2)}
+.post-box{padding:24px;border-radius:var(--sq-r-card);background:var(--sq-band)}
+.post-answer{margin-top:40px;padding:28px}
+.post-answer>p+p{margin-top:8px}
+.post-value{font-size:40px;font-weight:760;line-height:1.2;font-variant-numeric:tabular-nums}
+.post-finding{font-weight:650}
+.post-note{color:var(--sq-ink-2)}
+.post-answer picture{margin-top:24px;background:var(--sq-plate);border-radius:var(--sq-r-ctl);overflow:hidden}
+.post picture{display:block}
+.post picture img{display:block;width:100%;height:auto}
+.post picture+p,.post-body>p:has(>img:only-child)+p{margin:12px 0 40px;color:var(--sq-ink-2);font-size:13px;line-height:1.5}
+/* Two classes on the box: the bundler joins the pair above into :is(), which weighs as much as its heaviest part. */
+.post .post-box.post-answer picture+p{margin-bottom:0}
+
+.post-body{margin-top:48px}
+.post-body p,.post-body :is(ul,ol){margin:20px 0}
+.post-body :is(h2,h3,h4,h5,h6){scroll-margin-top:100px;font-weight:760}
+.post .post-body h2{margin:64px 0 16px;font-size:26px;line-height:1.35;letter-spacing:0;text-align:left}
+.post-body h3{margin:40px 0 8px;font-size:17px;line-height:1.5}
+.post-body :is(h2,h3)+p,.post-body>:first-child{margin-top:0}
+.post-body ul{list-style:disc}
+.post-body ol{list-style:decimal}
+.post-body :is(ul,ol){padding-left:1.4em}
+.post-body li{margin:6px 0}
+.post-body blockquote{color:var(--sq-ink-2);border-left:3px solid var(--sq-guide);padding-left:16px}
+.post-body hr{margin:32px 0}
+.post-body picture,.post-body>p:has(>img:only-child){margin:40px 0 0}
+.post-body p>img{margin:auto}
+.post .post-body a,.post .post-services a,.post .post-answer a{color:var(--sq-ink);text-decoration:underline 1px var(--sq-ink-2);text-underline-offset:3px}
+.post .post-content a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:currentColor}
+.post .post-content code,.post-body pre{font:14px/1.6 var(--sq-f-mono);letter-spacing:0}
+.post-body code,.post-body pre{background:var(--sq-cell);border-radius:var(--sq-r-inner);padding:2px 6px}
+.post-body pre{padding:16px;margin:24px 0;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;tab-size:2}
+.post .post-body pre code{padding:0;background:none}
+.post-table{margin:32px 0;overflow-x:auto;border-radius:var(--sq-r-ctl)}
+.post-table table{width:100%;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;text-align:left;overflow-wrap:break-word}
+.post-table thead{background:var(--sq-cell)}
+.post-table tbody tr:nth-child(even){background:var(--sq-band)}
+.post-table th{font-weight:650;text-align:inherit}
+.post-table :is(th,td){padding:10px 12px;vertical-align:top}
+
+.post-content footer{margin-top:64px}
+.post-box+.post-box{margin-top:24px}
+.post-services ul{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:15px;line-height:1.6}
+.post-record dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin-top:12px;font-size:14px;line-height:1.5}
+.post-record dt{color:var(--sq-ink-2)}
+.post-record dd{word-break:normal}
+.post-connect{font-size:15px;line-height:1.6}
+.post .post-connect a{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--sq-pick-ink);font-weight:650}
+.post-contents{display:none}
+@media(min-width:1280px){
+  .post article{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:60px;max-width:1300px}
+  .post-meta,.post-content{grid-column:2}
+  .post-content{grid-row:2}
+  .post-contents{display:block;grid-area:2/1;align-self:start;position:sticky;top:100px;max-height:calc(100dvh - 120px);overflow-y:auto;padding:4px;margin:-4px}
+  .post-contents ol{display:grid;gap:10px;margin-top:12px;font-size:14px;line-height:1.45;color:var(--sq-ink-2)}
+  .post-contents a{display:block}
+  .post-contents a[aria-current]{color:var(--sq-ink);font-weight:650}
+  .post-contents a:hover{color:var(--sq-ink)}
+  .post-content>:is(h1,.post-answer,.post-lede),.post-body>:not(picture,.post-table),.post-box:not(.post-services){max-width:680px}
+}
+@media(max-width:1279px){
+  .post .post-content h1{font-size:32px}
+}
+@media(max-width:900px){
+  .kit.post{font-size:16px}
+  .post article{padding:32px 16px 72px;max-width:712px}
+  .post-meta>a{min-height:44px;margin:-12px 0 12px}
+  .post .post-content h1{font-size:28px}
+  .post-lede{font-size:17px}
+  .post-answer{margin-top:32px;padding:20px}
+  .post-value{font-size:32px}
+  .post-body{margin-top:40px}
+  .post .post-body h2{font-size:22px;margin:48px 0 12px}
+  .post-table :is(th,td){padding:10px 8px}
+}
+
+/* Leave number columns and short hex codes intact. Long names and prose
+   can wrap before a four-column comparison has to scroll on a phone. */
+@media(max-width:480px){
+  .post-table :is(th,td){padding-inline:5px}
+  .post-table:lang(en) :is(th,td:not([style])){overflow-wrap:anywhere}
+  .post-table code{padding-inline:2px;overflow-wrap:break-word}
+  .post-record dl{column-gap:14px}
+}
+@media(max-width:379px){
+  .post-table :is(th,td){padding-inline:4px}
+  .post-table td:last-child:not([style]){overflow-wrap:anywhere}
+}

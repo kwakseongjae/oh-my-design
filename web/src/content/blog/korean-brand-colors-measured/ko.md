@@ -1,11 +1,16 @@
 ---
 title: "한국 서비스 185곳의 브랜드 컬러를 재 보니, 셋 중 하나쯤은 파랑이었습니다"
-description: "oh-my-design에 검증 레퍼런스로 올라 있는 한국 서비스 185곳의 브랜드 컬러를 hex 컬러 코드로 모아 세었더니, 주 색을 정하는 일곱 가지 방법 모두에서 파랑이 가장 많았습니다(29.5~36.6%)."
+description: "oh-my-design에 검증 레퍼런스로 올라 있는 한국 서비스 185곳의 브랜드 컬러를 hex 컬러 코드로 모았습니다. 분야별로 어떤 색을 많이 쓰는지, 버튼에 흰 글자를 올리면 얼마나 잘 읽히는지 살펴봤습니다."
 date: 2026-11-21
 tags: [data, brand-color, accessibility, korea]
+answerValue: 35.5%
+answerText: 주 색을 하나로 정할 수 있었던 169곳 가운데 60곳(35.5%)이 파랑이었습니다.
+answerNote: 주 색을 정하는 방법을 일곱 가지로 바꿔 세어도 파랑이 늘 가장 많았습니다. 비율은 29.5%에서 36.6% 사이입니다.
+measured: 2026-11-21
+dataFolder: docs/research/2026-11-14-kr-brand-colours/
+calculationScript: compute.py
+figureScript: figures.py
 ---
-
-oh-my-design에 올라 있는 한국 서비스 185곳의 브랜드 컬러 가운데 가장 많은 색은 파랑입니다. 서비스마다 레퍼런스 파일이 주 색(primary)으로 적은 색을 하나씩 골라 셌더니, 주 색을 하나로 정할 수 있었던 169곳 가운데 60곳(35.5%)이 파랑이었습니다. 셋 중 하나쯤입니다.
 
 <picture>
 <source media="(max-width: 639px)" srcset="/blog-assets/korean-brand-colors-measured/figure-wall-narrow.svg" width="360" height="848">
@@ -14,11 +19,11 @@ oh-my-design에 올라 있는 한국 서비스 185곳의 브랜드 컬러 가운
 
 그림: 칸 하나가 서비스 한 곳의 주 색입니다. 색 계열별로 묶으면 파랑이 60칸으로 가장 많습니다(W1).
 
+서비스마다 레퍼런스 파일이 주 색(primary)으로 적은 색을 하나씩 골라 색 계열별로 셌습니다.
+
 185곳은 oh-my-design에 검증 레퍼런스로 올라 있는 한국 서비스입니다. oh-my-design은 실제 서비스의 공개된 웹 화면과 자료에서 색·글꼴·버튼 값을 기록해 서비스마다 DESIGN.md 파일 하나로 모아 둔 아카이브입니다. 한국 서비스 전체에서 뽑은 표본이 아니라 이 아카이브에 올라 있는 곳들입니다.
 
-주 색을 정하는 방법을 일곱 가지로 바꿔 세어도 파랑이 늘 가장 많았습니다. 비율은 29.5%에서 36.6% 사이입니다.
-
-수치는 모두 2026년 11월 21일에 계산했습니다. 표와 계산 스크립트, 레퍼런스별 원본 행은 oh-my-design 공개 저장소의 [`docs/research/2026-11-14-kr-brand-colours/tables.md`](https://github.com/kwakseongjae/oh-my-design/blob/main/docs/research/2026-11-14-kr-brand-colours/tables.md)와 같은 폴더에 있습니다. 괄호 안의 W1, W5 같은 이름은 `tables.md`의 절 이름이고, 세는 방법은 글 끝의 「어떻게 셌나」에 있습니다.
+표와 계산 스크립트, 레퍼런스별 원본 행은 oh-my-design 공개 저장소의 [`docs/research/2026-11-14-kr-brand-colours/tables.md`](https://github.com/kwakseongjae/oh-my-design/blob/main/docs/research/2026-11-14-kr-brand-colours/tables.md)와 같은 폴더에 있습니다. 괄호 안의 W1, W5 같은 이름은 `tables.md`의 절 이름이고, 세는 방법은 글 끝의 「어떻게 셌나」에 있습니다.
 
 ## 파랑 다음은 어떤 색인가
 

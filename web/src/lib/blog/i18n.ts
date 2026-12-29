@@ -21,6 +21,15 @@ export interface BlogChrome {
   otherLanguageBadge: string;
   /** Link that switches the current page to the other locale. */
   switchLocale: string;
+  updated: string;
+  contents: string;
+  answer: string;
+  services: string;
+  measurement: string;
+  measured: string;
+  folder: string;
+  calculation: string;
+  figures: string;
   ctaTitle: string;
   ctaLink: string;
   feedLabel: string;
@@ -39,8 +48,17 @@ export const BLOG_CHROME: Record<PostLocale, BlogChrome> = {
     allPosts: "글 목록",
     otherLanguageBadge: "EN",
     switchLocale: "Read in English",
-    ctaTitle: "직접 해보기",
-    ctaLink: "CLI가 에이전트에게 무엇을 주는지 →",
+    updated: "수정",
+    contents: "차례",
+    answer: "결론",
+    services: "이 글에 나온 서비스",
+    measurement: "측정 기록",
+    measured: "계산한 날",
+    folder: "자료 폴더",
+    calculation: "계산 스크립트",
+    figures: "그림 스크립트",
+    ctaTitle: "에이전트를 연결하면 브랜드별 디자인 값을 바로 불러올 수 있습니다.",
+    ctaLink: "에이전트 연결하기",
     feedLabel: "RSS",
     switchLocaleShort: "EN",
   },
@@ -54,8 +72,17 @@ export const BLOG_CHROME: Record<PostLocale, BlogChrome> = {
     allPosts: "All posts",
     otherLanguageBadge: "KO",
     switchLocale: "한국어로 읽기",
-    ctaTitle: "Try it",
-    ctaLink: "What the CLI gives your agent →",
+    updated: "Updated",
+    contents: "Contents",
+    answer: "Key finding",
+    services: "Services in this article",
+    measurement: "Measurement record",
+    measured: "Calculated",
+    folder: "Data folder",
+    calculation: "Calculation script",
+    figures: "Figure script",
+    ctaTitle: "Your agent can look up design values by brand.",
+    ctaLink: "Connect your agent",
     feedLabel: "RSS",
     switchLocaleShort: "KO",
   },

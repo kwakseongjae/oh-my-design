@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="362" viewBox="0 0 720 362" role="img" aria-label="화면별 본문 크기 비율" font-family="'Wanted Sans Variable', 'Wanted Sans', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" lang="ko">
+<style>text{font-variant-numeric:tabular-nums}</style>
+<rect x="0.5" y="0.5" width="719" height="361" rx="16" fill="#ffffff" stroke="#e5e6eb"/>
+<text x="32" y="36" font-size="19" font-weight="700" fill="#13131a" text-anchor="start">화면별 본문 크기 비율</text>
+<text x="32" y="58" font-size="14" font-weight="400" fill="#5a5a63" text-anchor="start">각 화면에서 해당 크기를 쓴 곳의 비율</text>
+<text x="32" y="115" font-size="15" font-weight="700" fill="#13131a" text-anchor="start">제품 화면</text>
+<text x="32" y="137" font-size="13" font-weight="400" fill="#5a5a63" text-anchor="start">77곳</text>
+<text x="190" y="113" font-size="14" font-weight="550" fill="#13131a" text-anchor="start">16px</text>
+<rect x="236" y="102" width="388.00" height="12" rx="3" fill="#f3f3f8"/>
+<rect x="236" y="102" width="171.32" height="12" rx="3" fill="#6749e2"/>
+<text x="688" y="113" font-size="14" font-weight="650" fill="#13131a" text-anchor="end">44.2%</text>
+<text x="190" y="145" font-size="14" font-weight="550" fill="#13131a" text-anchor="start">14px</text>
+<rect x="236" y="134" width="388.00" height="12" rx="3" fill="#f3f3f8"/>
+<rect x="236" y="134" width="120.94" height="12" rx="3" fill="#3f3f48"/>
+<text x="688" y="145" font-size="14" font-weight="650" fill="#13131a" text-anchor="end">31.2%</text>
+<text x="32" y="209" font-size="15" font-weight="700" fill="#13131a" text-anchor="start">소개 페이지</text>
+<text x="32" y="231" font-size="13" font-weight="400" fill="#5a5a63" text-anchor="start">43곳</text>
+<text x="190" y="207" font-size="14" font-weight="550" fill="#13131a" text-anchor="start">16px</text>
+<rect x="236" y="196" width="388.00" height="12" rx="3" fill="#f3f3f8"/>
+<rect x="236" y="196" width="261.67" height="12" rx="3" fill="#6749e2"/>
+<text x="688" y="207" font-size="14" font-weight="650" fill="#13131a" text-anchor="end">67.4%</text>
+<text x="190" y="239" font-size="14" font-weight="550" fill="#13131a" text-anchor="start">14px</text>
+<rect x="236" y="228" width="388.00" height="12" rx="3" fill="#f3f3f8"/>
+<rect x="236" y="228" width="63.16" height="12" rx="3" fill="#3f3f48"/>
+<text x="688" y="239" font-size="14" font-weight="650" fill="#13131a" text-anchor="end">16.3%</text>
+<text x="32" y="303" font-size="15" font-weight="700" fill="#13131a" text-anchor="start">회사 사이트</text>
+<text x="32" y="325" font-size="13" font-weight="400" fill="#5a5a63" text-anchor="start">13곳</text>
+<text x="190" y="301" font-size="14" font-weight="550" fill="#13131a" text-anchor="start">16px</text>
+<rect x="236" y="290" width="388.00" height="12" rx="3" fill="#f3f3f8"/>
+<rect x="236" y="290" width="298.46" height="12" rx="3" fill="#6749e2"/>
+<text x="688" y="301" font-size="14" font-weight="650" fill="#13131a" text-anchor="end">76.9%</text>
+<text x="190" y="333" font-size="14" font-weight="550" fill="#13131a" text-anchor="start">14px</text>
+<rect x="236" y="322" width="388.00" height="12" rx="3" fill="#f3f3f8"/>
+<text x="688" y="333" font-size="14" font-weight="650" fill="#13131a" text-anchor="end">0.0%</text>
+</svg>
