@@ -182,6 +182,23 @@ describe("every brand page", () => {
     for (const id of ["karrot", "naver", "baemin"]) for (const r of pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.type!.rows) if (r.specimen?.device) expect(r.specimen.text, id).toMatch(/[가-힣]/);
   });
 
+  it("says on which days the values it shows were read, from their own claims", () => {
+    const said = (id: string, locale: "en" | "ko") => { const { source } = pages.find(({ page }) => page.id === id && page.locale === locale)!.page; return BRAND_PAGE_COPY[locale].source.after(source!.more, source!.days); };
+    expect(said("karrot", "ko")).toBe(" 외 3곳에서 2026년 7월 11일부터 12월 29일까지 확인했습니다.");
+    expect(said("karrot", "en")).toBe(" and 3 more, from July 11 to December 29, 2026.");
+    const t = BRAND_PAGE_COPY;
+    expect([t.ko.source.after(0, { from: "2026-07-13", to: "2026-07-13" }), t.en.source.after(0, { from: "2026-07-13", to: "2026-07-13" })]).toEqual(["에서 2026년 7월 13일에 확인했습니다.", " on July 13, 2026."]);
+    expect([t.ko.source.after(0, { from: "2026-12-30", to: "2027-01-02" }), t.en.source.after(0, { from: "2026-12-30", to: "2027-01-02" })]).toEqual(["에서 2026년 12월 30일부터 2027년 1월 2일까지 확인했습니다.", ", from December 30, 2026 to January 2, 2027."]);
+    expect([t.ko.source.after(2, null), t.en.source.after(2, null)]).toEqual([" 외 2곳에서 확인했습니다.", " and 2 more."]);
+    for (const { page } of pages) {
+      const { days } = page.source ?? {}, all = (loadDetail(page.id)!.referenceAst?.evidence?.claims ?? []).map((c) => c.capturedAt);
+      if (days) expect(all.includes(days.from) && all.includes(days.to) && days.from <= days.to, page.id).toBe(true);
+      // Days of the values here, not of all the file: a first colour read on one day has that day in the span.
+      const first = page.strip[0] && loadDetail(page.id)!.referenceAst?.evidence?.claims.find((c) => c.claimPath === `tokens.colors.${page.strip[0].name}`)?.capturedAt;
+      if (first && page.source) expect(days!.from <= first && first <= days!.to, page.id).toBe(true);
+    }
+  });
+
   it("says which site each part was read on", () => {
     const parts = pages.find(({ page }) => page.id === "karrot" && page.locale === "ko")!.page.parts;
     expect(parts.map((p) => [p.kind, p.sample.height, p.sample.site])).toContainEqual(["main", "52px", "seed-design.io"]);

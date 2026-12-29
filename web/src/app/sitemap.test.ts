@@ -5,6 +5,7 @@ import sitemap from "./sitemap";
 import { KO_DETAIL_IDS } from "@/lib/i18n/ko-detail.server";
 import { DOC_LOCALES, DOC_PAGES, docsHref } from "@/lib/docs/locales";
 import { getAllPosts, getPostLocales } from "@/lib/blog/posts";
+import { REFERENCE_VERIFICATION_BY_ID } from "@/data/reference-verification.generated";
 import { blogPostUrl } from "@/lib/site";
 
 describe("reference sitemap", () => {
@@ -20,8 +21,9 @@ describe("reference sitemap", () => {
     expect(toss?.priority).toBe(
       quality.status === "verified_v2" ? 0.85 : quality.status === "partial" ? 0.75 : 0.6,
     );
-    const expectedDate = quality.tokensExtractedAt ?? quality.verifiedAt;
-    expect(toss?.lastModified).toEqual(expectedDate ? new Date(expectedDate) : undefined);
+    // The last day a value of it was read, not the day somebody last looked at the file.
+    const days = Object.values(REFERENCE_VERIFICATION_BY_ID.toss.claims).map((c) => c.captured).sort();
+    expect(toss?.lastModified).toEqual(new Date(days.at(-1)!));
   });
 
   it("lists a Korean page for exactly the Korean-page set, each naming its English pair", () => {

@@ -161,7 +161,7 @@ const EN: R10Copy = {
     items: [
       { cat: "basics", q: "What is a DESIGN.md?", a: "A Markdown file that describes a product's design system (colors, type, radii, components, voice) for a coding agent to read before it builds UI." },
       { cat: "basics", q: "Are these official files from the companies?", a: "No. Each one is an evidence-backed reconstruction made from public product pages and official docs, and its Governance section says so. The designs belong to their companies; the files are for reference." },
-      { cat: "basics", q: "How current are the files?", a: "Each verified file records when it was checked and when it's due again. Toss, for example, was checked on {tossChk} and is due for a recheck on {tossNext}." },
+      { cat: "basics", q: "How current are the files?", a: "Each verified file records when it was checked and when it's due again. Toss, for example, was checked {tossChk} and is due for a recheck on {tossNext}." },
       { cat: "use", q: "Do I need the CLI?", a: "No. You can copy any reference from its page, or fetch it raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>. The CLI adds skills that apply the file inside Claude Code, Codex, OpenCode and Cursor." },
       { cat: "use", q: "What if I already have a DESIGN.md?", a: "If there's a DESIGN.md at the repo root, omd-apply uses it as it is. If not, omd-init drafts one from the closest reference." },
       { cat: "use", q: "How do I upgrade to a new release?", a: "Run <code>npx oh-my-design-cli@latest install-skills</code> again in your project. It refreshes only the files it manages and leaves the ones you edited alone. Then restart your agent." },

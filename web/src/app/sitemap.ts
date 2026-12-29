@@ -4,6 +4,7 @@ import { REGISTRY } from "@/data/registry.generated";
 import iconFiles from "@/data/brand-icons.json";
 import logoFiles from "@/data/brand-logos.json";
 import { ENGLISH_REFERENCE_IDS } from "@/lib/references/editorial";
+import { lastRead } from "@/lib/references/read-days.server";
 import { DOC_LOCALES, DOC_PAGES, docsHref } from "@/lib/docs/locales";
 import { getAllPosts, lastModified } from "@/lib/blog/posts";
 import { getChangelog } from "@/lib/changelog";
@@ -141,7 +142,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const evolutionRoutes: MetadataRoute.Sitemap = ENGLISH_REFERENCE_IDS.map((id) => ({
     url: `${siteUrl}/design-systems/${id}/evolution`,
-    ...newest([REFERENCE_QUALITY_BY_ID[id]?.verifiedAt]),
+    ...newest([lastRead(id)]),
     changeFrequency: "monthly" as const,
     priority: 0.78,
   }));
@@ -169,19 +170,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
         })),
       ];
 
-  // Honest per-reference lastModified and priority from computed quality. A raw
-  // frontmatter date cannot promote trust or crawl priority by itself.
+  // lastModified is the last day a value of the reference was read (lib/references/read-days.server.ts), left out
+  // where no value has one; priority comes from computed quality.
   // A reference with a Korean page (lib/i18n/ko-detail.ts) lists both URLs, each
   // naming the pair (and x-default → English) as xhtml:link alternates, matching
   // the hreflang in both pages' <head>. Others keep a single English entry.
   const referenceRoutes: MetadataRoute.Sitemap = REGISTRY.flatMap(
     ({ id }) => {
       const quality = REFERENCE_QUALITY_BY_ID[id];
-      const modified = quality?.tokensExtractedAt ?? quality?.verifiedAt;
       const priority = quality?.status === "verified_v2" ? 0.85 : quality?.status === "partial" ? 0.75 : 0.6;
       const en = `${siteUrl}/design-systems/${id}`;
       const base = {
-        ...newest([modified]),
+        ...newest([lastRead(id)]),
         changeFrequency: quality?.status === "legacy_snapshot" ? "yearly" as const : "monthly" as const,
         priority,
       };

@@ -11,6 +11,7 @@ import type { Alternative, AskKind, FaceTerms, PartKind, ShapeSection, ShownFace
 import { firstFamily, type ComponentSample, type Face } from "@/lib/brand-page/recorded";
 import { isRound } from "@/lib/brand-page/words";
 import type { FontScript } from "@/lib/fonts/substitutes";
+import type { ReadDays } from "@/lib/references/read-days.server";
 
 export interface BrandPageCopy {
   h1: (name: string) => string;
@@ -44,7 +45,7 @@ export interface BrandPageCopy {
   ask: { title: string; kind: Record<AskKind, string>; copy: CopyLabels };
   agents: { title: string; list: string };
   near: string;
-  source: { before: string; between: string; after: (more: number, checked: string | null) => string; official: string };
+  source: { before: string; between: string; /** What ends the sentence: how many more sites, and the days. */ after: (more: number, days: ReadDays | null) => string; official: string };
 }
 
 type OwnPart = "face" | "size" | "weight" | "padding" | "width";
@@ -105,6 +106,18 @@ const onlyLead = ({ set, lead }: TypeSection) => !set.left && !set.device.length
 
 const list = (names: readonly string[], and: string) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")}${and}${names[names.length - 1]}`);
 
+/* The days are plain numbers in the files, so they are written out here without a time zone in the way. */
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const day = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return { y, m, d }; };
+function enDays({ from, to }: ReadDays): string {
+  const a = day(from), b = day(to), last = `${MONTHS[b.m - 1]} ${b.d}, ${b.y}`;
+  return from === to ? ` on ${last}` : `, from ${MONTHS[a.m - 1]} ${a.d}${a.y === b.y ? "" : `, ${a.y}`} to ${last}`;
+}
+function koDays({ from, to }: ReadDays): string {
+  const a = day(from), b = day(to), first = `${a.y}년 ${a.m}월 ${a.d}일`;
+  return from === to ? `${first}에 ` : `${first}부터 ${a.y === b.y ? "" : `${b.y}년 `}${b.m}월 ${b.d}일까지 `;
+}
+
 export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
   en: {
     h1: (name) => `${name} DESIGN.md`,
@@ -163,7 +176,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     ask: { title: "Ask like this", kind: { screen: "Screen", cards: "Card post", slides: "Slides" }, copy: { copy: "Copy", ...COPY_SAID.en } },
     agents: { title: "Connect the agent you use", list: "Agents" },
     near: "Similar companies",
-    source: { before: "Read on ", between: ", ", after: (more, checked) => `${more ? ` and ${more} more` : ""}${checked ? `, last on ${checked}` : ""}.`, official: "Official design site" },
+    source: { before: "Read on ", between: ", ", after: (more, days) => `${more ? ` and ${more} more` : ""}${days ? enDays(days) : ""}.`, official: "Official design site" },
   },
   ko: {
     h1: (name) => `${name} DESIGN.md`,
@@ -221,7 +234,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     ask: { title: "이렇게 부탁해 보세요", kind: { screen: "화면", cards: "카드뉴스", slides: "PPT" }, copy: { copy: "복사", ...COPY_SAID.ko } },
     agents: { title: "쓰던 에이전트에 연결하세요", list: "에이전트" },
     near: "비슷한 기업",
-    source: { before: "값은 ", between: ", ", after: (more, checked) => `${more ? ` 외 ${more}곳` : ""}에서 확인했습니다.${checked ? ` 마지막으로 본 날은 ${checked.replace(/^(\d+)-0?(\d+)-0?(\d+).*$/, "$1년 $2월 $3일")}입니다.` : ""}`, official: "공식 디자인 사이트" },
+    source: { before: "값은 ", between: ", ", after: (more, days) => `${more ? ` 외 ${more}곳` : ""}에서 ${days ? koDays(days) : ""}확인했습니다.`, official: "공식 디자인 사이트" },
   },
 };
 

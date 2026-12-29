@@ -347,7 +347,7 @@ function Source({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
         <>
           {t.source.before}
           {source.hosts.map(({ name, url }, i) => <span key={name}>{i ? t.source.between : ""}{name === own ? <OfficialLink reference={page.id} href={url}>{name}</OfficialLink> : <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>}</span>)}
-          {t.source.after(source.more, source.checked)}
+          {t.source.after(source.more, source.days)}
         </>
       ) : null}
       {official && !named ? <> <OfficialLink reference={page.id} href={official}>{t.source.official}</OfficialLink></> : null}

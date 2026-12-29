@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Download, ShieldCheck } from "lucide-react";
 import { ENGLISH_REFERENCE_IDS, getReferenceEnglishEditorial } from "@/lib/references/editorial";
+import { daysOf, isoDays } from "@/lib/references/read-days.server";
 import { loadReference } from "@/lib/references/repository.server";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
@@ -49,7 +50,7 @@ export default async function ReferenceEvolutionPage({ params }: { params: Promi
   const loaded = loadReference(id);
   if (!editorial || !loaded || loaded.quality.status !== "verified_v2") notFound();
 
-  const checked = loaded.ast?.evidence?.checkedAt ?? loaded.quality.verifiedAt;
+  const days = daysOf(id);
   // The item page's hand-off block: copy, or connect an agent.
   const usePath = `/design-systems/${id}#use`;
   const pageUrl = `${SITE_URL}/design-systems/${id}/evolution`;
@@ -60,7 +61,7 @@ export default async function ReferenceEvolutionPage({ params }: { params: Promi
     description: editorial.canonicalSummary,
     inLanguage: "en",
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
-    dateModified: checked ?? undefined,
+    dateModified: days?.to,
     citation: loaded.ast?.evidence?.sources.map((source) => source.url) ?? [],
     author: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
   };
@@ -99,7 +100,7 @@ export default async function ReferenceEvolutionPage({ params }: { params: Promi
 
           <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {[
-              ["Checked", checked ?? "Absent"],
+              ["Checked", days ? isoDays(days) : "Absent"],
               ["Claims", `${loaded.quality.evidenceClaimCount}/${loaded.quality.claimCount}`],
               ["Sources", String(loaded.quality.sourceCount)],
               ["Surfaces", String(loaded.quality.surfaceCount)],

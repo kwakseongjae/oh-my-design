@@ -115,7 +115,7 @@ export const EN = {
       ],
       [
         "How current are the files?",
-        "Each verified file records when it was checked and when it's due again. Toss, for example, was checked on {tossChk} and is due for a recheck on {tossNext}."
+        "Each verified file records when it was checked and when it's due again. Toss, for example, was checked {tossChk} and is due for a recheck on {tossNext}."
       ],
       [
         "Does it cost anything or need an API key?",

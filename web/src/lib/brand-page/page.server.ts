@@ -23,6 +23,7 @@ import { logoNote, type LogoNote } from "@/lib/logo-page.server";
 import { logoPicture, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
 import { briefOf, sectionsOf } from "@/lib/mcp/catalog";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
+import { spanOf, type ReadDays } from "@/lib/references/read-days.server";
 import { stillOn, type ScreenCard } from "@/lib/screens/model";
 import { screensOf } from "@/lib/screens/source.server";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
@@ -106,7 +107,7 @@ export interface BrandPageModel {
   screens: ScreensSection | null;
   asks: { kind: AskKind; text: string }[];
   /** Where the values were read, and the last day somebody looked. */
-  source: { hosts: { name: string; url: string }[]; more: number; checked: string | null } | null;
+  source: { hosts: { name: string; url: string }[]; more: number; /** When the values on this page were read, from their own claims. */ days: ReadDays | null } | null;
   official: string | null;
   faces: WebFaces;
   near: BrandCardData[];
@@ -502,6 +503,13 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   const parts = partsOf(recorded.components, mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }).map((b) => b.id))
     .map((p): Part => ({ ...p, sample: legible(p.sample, copy.parts.sample[p.kind]) }));
 
+  const shape = shapeOf(recorded.shape, lead?.hex ?? null);
+  /** What this page shows, as the claims name it. */
+  const shown = [
+    ...strip.map((s) => `colors.${s.name}`), ...(type?.rows ?? []).map((r) => `typography.${r.name}`), ...(body ? [`typography.${body.name}`] : []),
+    ...(shape ? ["spacing", "rounded", "shadow"] : []), ...parts.map((p) => `components.${p.sample.name}`),
+  ].map((path) => `tokens.${path}`);
+
   return {
     id, locale, name,
     crumbs: [
@@ -520,13 +528,13 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     facts,
     about,
     type,
-    shape: shapeOf(recorded.shape, lead?.hex ?? null),
+    shape,
     parts,
     logos: logosOf(id),
     logoNote: duesOf(id, locale),
     screens: screensSection(id),
     asks: ASKS.map((kind) => ({ kind, text: `${kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale])}. ${FROM_US[locale]}` })),
-    source: hosts.length ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), checked: evidence?.checkedAt ?? null } : null,
+    source: hosts.length ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), days: spanOf((evidence?.claims ?? []).filter((c) => shown.some((path) => c.claimPath === path || c.claimPath.startsWith(`${path}.`))).map((c) => c.capturedAt)) } : null,
     official: getDesignSystem(id)?.url ?? null,
     faces: webFaces(id, [
       ...(type?.lead ? [type.lead.glyphs ?? "", type.lead.name].flatMap((text) => (text ? [{ face: faceFor(type.lead!.live, text), weight: 700, text }] : [])) : []),

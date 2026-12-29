@@ -4,6 +4,7 @@ import { loadReference } from "@/lib/references/repository.server";
 import { getReferenceEnglishEditorial } from "@/lib/references/editorial";
 import { siteName } from "@/lib/i18n/display-name";
 import { leadColor } from "@/lib/lead-color";
+import { daysOf, isoDays } from "@/lib/references/read-days.server";
 
 /**
  * /og/reference?id=<id>[&artifact=evolution] — the share card for a catalog
@@ -29,7 +30,8 @@ export async function GET(request: NextRequest) {
   const lead = leadColor([...recorded].sort((a, b) => authored.indexOf(a.name) - authored.indexOf(b.name)))?.value;
   // Hangul display names only on the Korean page's card (?lang=ko); English everywhere else.
   const name = editorial?.name ?? siteName(loaded.entry, request.nextUrl.searchParams.get("lang") === "ko" ? "ko" : "en");
-  const checked = loaded.ast?.evidence?.checkedAt ?? loaded.quality.verifiedAt;
+  // Beside it stands how many claims there are, so it covers all of them.
+  const days = daysOf(id);
 
   return new ImageResponse(
     (
@@ -53,8 +55,8 @@ export async function GET(request: NextRequest) {
               OH-MY-DESIGN / VERIFIED REFERENCE
             </div>
           </div>
-          {checked ? (
-            <div style={{ display: "flex", fontSize: 21, color: "#6f6d78" }}>CHECKED {checked}</div>
+          {days ? (
+            <div style={{ display: "flex", fontSize: 21, color: "#6f6d78" }}>CHECKED {isoDays(days, " TO ")}</div>
           ) : null}
         </div>
 

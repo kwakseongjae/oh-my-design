@@ -44,8 +44,8 @@ const COMMAND = { en: "Paste one command", ko: "명령 한 줄 붙여 넣기" };
 const MESSAGE = { en: "Send a message", ko: "글 보내기" };
 const ADDRESS = { en: "Paste the address", ko: "주소 붙여 넣기" };
 const IN_TERMINAL = {
-  en: ["Run the command once in your terminal.", "In your project, say “make it look like Karrot”."],
-  ko: ["터미널에서 명령을 한 번 실행합니다.", "프로젝트에서 “당근 느낌으로 만들어 줘”라고 말합니다."],
+  en: ["Run the command once in your terminal.", "In your project, say “make it look like Karrot, from oh-my-design”."],
+  ko: ["터미널에서 명령을 한 번 실행합니다.", "프로젝트에서 “oh-my-design에서 당근 느낌으로 만들어 줘”라고 말합니다."],
 };
 
 /** Adding a server to ChatGPT, taken on a Pro account. The buttons were seen in Korean only, so the English says what each does and quotes none. */
@@ -116,8 +116,8 @@ export const AGENTS: readonly Agent[] = [
   {
     id: "pickle", tested: null, way: MESSAGE, steps: null,
     setup: { kind: "message", text: {
-      en: `Open ${AGENTS_PAGE}, read it and remember it. When I name a company's look from now on, find that company's values the way it says and use them. If a value is not there, tell me; do not make it up.`,
-      ko: `${AGENTS_PAGE} 를 열어서 읽고 기억해 줘. 앞으로 내가 “당근 느낌”처럼 회사 이름을 대면, 거기 적힌 방법으로 그 회사의 값을 찾아서 써. 없는 값은 지어내지 말고 알려 줘.`,
+      en: `Open ${AGENTS_PAGE}, read it and remember it. When I say something like “make it look like Karrot, from oh-my-design” from now on, find that company's values the way it says and use them. If a value is not there, tell me; do not make it up.`,
+      ko: `${AGENTS_PAGE} 를 열어서 읽고 기억해 줘. 앞으로 내가 “oh-my-design에서 당근 느낌으로”처럼 회사 이름을 대면, 거기 적힌 방법으로 그 회사의 값을 찾아서 써. 없는 값은 지어내지 말고 알려 줘.`,
     } },
     action: { en: "Copy the message for Pickle", ko: "피클에게 보낼 글 복사" },
   },

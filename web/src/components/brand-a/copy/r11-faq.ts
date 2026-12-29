@@ -82,7 +82,7 @@ const EN: R11Copy = {
       },
       {
         q: "Where do the values come from, and how are they checked?",
-        a: "Each file is an evidence-backed reconstruction made from public product pages and official docs. It isn't an official file from the company (its Governance section says so), and the designs belong to their companies. A value that couldn't be confirmed is left out, not guessed. Each verified file records when it was checked and when it's due again: Toss, for example, was checked on {tossChk} and is due for a recheck on {tossNext}.",
+        a: "Each file is an evidence-backed reconstruction made from public product pages and official docs. It isn't an official file from the company (its Governance section says so), and the designs belong to their companies. A value that couldn't be confirmed is left out, not guessed. Each verified file records when it was checked and when it's due again: Toss, for example, was checked {tossChk} and is due for a recheck on {tossNext}.",
       },
       {
         q: "Can I request a company?",

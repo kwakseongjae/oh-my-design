@@ -135,9 +135,9 @@ describe("English brand page body", () => {
     expect(related.match(/<small>Finance<\/small>/g)).toHaveLength(4);
   });
 
-  it("says under the values where they were read", async () => {
+  it("says under the values where and when they were read", async () => {
     const foot = (await render("toss")).split("bp-source")[1];
-    expect(foot).toMatch(/Read on [\s\S]*toss\.im[\s\S]*, last on \d{4}-\d{2}-\d{2}\./);
+    expect(foot).toMatch(/Read on [\s\S]*toss\.im[\s\S]*, from July 11 to December 29, 2026\./);
   });
 });
 

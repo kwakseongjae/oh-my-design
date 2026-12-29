@@ -23,6 +23,14 @@ describe("the agents", () => {
     }
   });
 
+  it("name oh-my-design in every example of what to say", () => {
+    // The runs show agents finding it when it is named; none shows one finding it by a company's name alone.
+    const said = AGENTS.flatMap((a) => (["en", "ko"] as const).flatMap((l) => [...(a.steps?.[l] ?? []), ...(a.setup.kind === "link" ? [] : [a.setup.text[l]])]));
+    const examples = said.flatMap((text) => text.match(/“[^”]+”/g) ?? []).filter((q) => /당근|Karrot/.test(q));
+    expect(examples.length).toBeGreaterThan(5);
+    for (const q of examples) expect(q).toContain("oh-my-design");
+  });
+
   it("have steps only where somebody took them, the same number in both languages", () => {
     expect(AGENTS.filter((a) => a.steps).map((a) => a.id)).toEqual(["claude-code", "codex", "chatgpt", "dots", "muse", "claude"]);
     // Two were connected on 2026-12-29 but have not answered yet: they have steps and no date, and the page says so.

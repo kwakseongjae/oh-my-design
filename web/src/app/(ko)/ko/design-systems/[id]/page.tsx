@@ -25,6 +25,7 @@ import { brandPage } from "@/lib/brand-page/page.server";
 import { getPopularity } from "@/lib/popularity.server";
 import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
 import { loadDetail } from "@/lib/references/detail-loader.server";
+import { lastRead } from "@/lib/references/read-days.server";
 import { KO_DETAIL_IDS, hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
 import { KO_CATALOG_PATH, enDetailPath, koDetailPath } from "@/lib/i18n/ko-detail";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
@@ -99,6 +100,7 @@ export default async function KoreanDesignSystemPage({
   const enName = REGISTRY_BY_ID[id]?.name;
 
   // Article + BreadcrumbList, as on the English page.
+  const modified = lastRead(id);
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -108,9 +110,7 @@ export default async function KoreanDesignSystemPage({
       description,
       mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
       about: { "@type": "Brand", name, ...(enName && enName !== name ? { alternateName: enName } : {}) },
-      ...(detail.referenceQuality.tokensExtractedAt || detail.referenceQuality.verifiedAt
-        ? { dateModified: detail.referenceQuality.tokensExtractedAt ?? detail.referenceQuality.verifiedAt ?? undefined }
-        : {}),
+      ...(modified ? { dateModified: modified } : {}),
       ...(detail.referenceAst?.evidence?.sources.length
         ? { citation: detail.referenceAst.evidence.sources.map((source) => source.url) }
         : {}),

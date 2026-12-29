@@ -18,7 +18,7 @@ Order: https://oh-my-design.kr/design-systems, in the order the page lists them,
 | colours | 3 | 74 |
 | lead colour | 21 | 152 |
 | body size | 29 | 256 |
-| about | 79 | 600 |
+| about | 78 | 599 |
 | a named face | 12 | 146 |
 | sizes | 4 | 78 |
 | lines | 48 | 464 |
@@ -62,7 +62,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 14 | Hyundai (`hyundai`) | 8 | 6 | 2 | 1 | spacing, states (in words only), logo files |
 | 15 | KakaoBank (`kakaobank`) | 7 | 6 | 1 | · | nothing |
 | 16 | YEOGIEOTTAE (`yeogiotte`) | 9 | 6 | 4 | 3 | logo files |
-| 17 | Notion (`notion`) | 9 | 6 | 4 | 1 | about, logo files |
+| 17 | Notion (`notion`) | 9 | 6 | 4 | 1 | logo files |
 | 18 | SOCAR (`socar`) | 7 | 6 | 3 | 1 | states (in words only) |
 | 19 | Wanted (`wanted`) | 7 | 6 | 1 | 1 | states (in words only) |
 | 20 | Olive Young (`oliveyoung`) | 7 | 6 | 1 | · | lead colour, body size, states (in words only) |
