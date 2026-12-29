@@ -20,13 +20,13 @@
  * adjudicate (legacy-vs-live vs wrong) and assign canonical roles. This script
  * never writes DESIGN.md.
  *
- * Exits 1 without a result when the site refuses an automated browser or answers with an error page.
+ * Ends without a result when the site refuses an automated browser (exit 3) or answers with an error page (exit 1).
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { analyze } from '@projectwallace/css-analyzer'; // web devDependency
-import { checkRefusal, launchBrowser, openUrl } from './lib/open-browser.mjs';
+import { checkRefusal, launchBrowser, openUrl, Refused, REFUSED_EXIT } from './lib/open-browser.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REFS = join(__dirname, '..', 'references');
@@ -67,9 +67,9 @@ try {
   await page.waitForTimeout(1200);
   await checkRefusal(page, res, homepage);
 } catch (error) {
-  console.error(`${id}: ${String(error.message).split('\n')[0]}`);
+  if (!(error instanceof Refused)) console.error(`${id}: ${String(error.message).split('\n')[0]}`);
   await browser.close();
-  process.exit(1);
+  process.exit(error instanceof Refused ? REFUSED_EXIT : 1);
 }
 const modalActions = await dismissModals(page);
 await page.waitForTimeout(300);

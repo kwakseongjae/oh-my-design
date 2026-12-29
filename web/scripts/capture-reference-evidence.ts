@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readReferenceSource } from "./lib/reference-source.mjs";
-import { launchBrowser, openUrl, Refused } from "./lib/open-browser.mjs";
+import { launchBrowser, openUrl, Refused, refusalOf, REFUSED_EXIT } from "./lib/open-browser.mjs";
 import type { Page, Response as PlaywrightResponse } from "playwright-core";
 import {
   aggregateReferenceEvidence,
@@ -756,9 +756,8 @@ try {
   await openUrl(page, homepage, { waitUntil: "domcontentloaded", timeout: 45_000, wait: 1_200 });
 } catch (error) {
   if (!(error instanceof Refused)) throw error;
-  console.error(`[reference-evidence] ${error.message}; no bundle written`);
   await browser.close();
-  process.exit(1);
+  process.exit(REFUSED_EXIT);
 }
 await dismissObstructions(page);
 await waitForRender(page);
@@ -852,8 +851,12 @@ for (const [index, url] of routeUrls.entries()) {
   try {
     captured = await withTimeout(captureRoute(index, url), ROUTE_BUDGET_MS, url);
   } catch (error) {
-    // The routes after it on the same site are not asked either: openUrl remembers the refusal.
-    if (error instanceof Refused) { skippedRoutes.push({ url, reason: error.message }); continue; }
+    // A route on another site (a design system elsewhere) is left out; the site measured here ends the run, below.
+    if (error instanceof Refused) {
+      if (refusalOf(homepage, ...surfaces.map((surface) => surface.url))) break;
+      skippedRoutes.push({ url, reason: error.message });
+      continue;
+    }
     if (!(error instanceof StepTimeout)) throw error;
     skippedRoutes.push({ url, reason: `no result within ${ROUTE_BUDGET_MS}ms (stuck at: ${currentStep})` });
     console.error(`[reference-evidence] skipped ${url}: stuck at ${currentStep} past ${ROUTE_BUDGET_MS}ms; replacing the page`);
@@ -882,6 +885,9 @@ for (const [index, url] of routeUrls.entries()) {
 await withTimeout(browser.close(), 15_000, "browser.close").catch(() => {
   console.error("[reference-evidence] browser.close did not finish in 15s; exiting after the bundle is written");
 });
+
+// A site that refuses in the middle is not read: no bundle, also of the pages it served before.
+if (refusalOf(homepage, ...surfaces.map((surface) => surface.url))) process.exit(REFUSED_EXIT);
 
 for (const [cssUrl, css] of cssByUrl) allFaces.push(...fontSources(css, cssUrl));
 const mergedFaces = new Map<string, FontFaceEvidence>();

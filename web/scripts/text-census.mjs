@@ -14,11 +14,11 @@
  * Roles: `heading` (inside h1–h3 or role=heading), `paragraph` (inside <p>), `interactive` (inside a link, button
  * or field), `other`. Output: { url, finalUrl, status, viewport, roles: { <role>: [{ size, weight, lineHeight,
  * family, chars, elements, tags }] } }, each list sorted by characters, at most 12 entries.
- * A site that refuses, or an error page, leaves no roles but an `error`, and exit 1.
+ * An error page leaves no roles but an `error`, and exit 1; a site that refuses leaves `refused`, and exit 3.
  * compile-evidence.mjs reads the file as `text-census.json` in a capture folder.
  */
 import { writeFileSync } from "node:fs";
-import { launchBrowser, openUrl } from "./lib/open-browser.mjs";
+import { launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "./lib/open-browser.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i === -1 ? fallback : args.splice(i, 2)[1]; };
@@ -72,9 +72,9 @@ export function foldText(rows, limit = 12) {
 
 async function main() {
   const browser = await launchBrowser();
-  const rec = { tool: "text-census.mjs", url, locale, viewport: `${VIEWPORT.width}x${VIEWPORT.height}`, ...(PHONE ? { device: "phone: touch, mobile viewport, DPR 2, the browser's own user agent" } : {}), measuredAt: new Date().toISOString() };
+  const rec = { tool: "text-census.mjs", url, locale, viewport: `${VIEWPORT.width}x${VIEWPORT.height}`, ...(PHONE ? { device: "phone: touch, mobile viewport, DPR 2, a phone user agent that says HeadlessChrome" } : {}), measuredAt: new Date().toISOString() };
   try {
-    const context = await browser.newContext({ viewport: VIEWPORT, ...(PHONE ? { deviceScaleFactor: 2, isMobile: true, hasTouch: true } : {}), locale, extraHTTPHeaders: { "Accept-Language": `${locale},${locale.split("-")[0]};q=0.9,en;q=0.8` } });
+    const context = await browser.newContext({ viewport: VIEWPORT, ...(PHONE ? { deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}), locale, extraHTTPHeaders: { "Accept-Language": `${locale},${locale.split("-")[0]};q=0.9,en;q=0.8` } });
     const page = await context.newPage();
     const res = await openUrl(page, url, { waitUntil: "load", timeout: 45000, wait: 4000 });
     rec.status = res?.status() ?? null; rec.finalUrl = page.url();
@@ -83,10 +83,12 @@ async function main() {
     rec.elements = rows.length; rec.chars = rows.reduce((a, r) => a + r.chars, 0);
     rec.roles = foldText(rows);
   } catch (e) {
-    rec.status ??= e.status ?? null; rec.error = String(e.message ?? e).split("\n")[0];
+    if (e instanceof Refused) rec.refused = e.record;
+    else rec.error = String(e.message ?? e).split("\n")[0];
   }
   await browser.close();
   writeFileSync(out, JSON.stringify(rec, null, 1) + "\n");
+  if (rec.refused) process.exit(REFUSED_EXIT);
   console.log(rec.error ? `text census failed: ${rec.error}` : `text census: status ${rec.status}, ${rec.elements} elements, ${rec.chars} characters, ${Object.entries(rec.roles).map(([k, v]) => `${k} ${v.length}`).join(", ")} size(s) → ${out}`);
   process.exit(rec.error ? 1 : 0);
 }

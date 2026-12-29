@@ -32,7 +32,8 @@ if c.get("hideOverlays"): print("FLAGS+=(--hide-overlays)")
 PY
 )"
 cd "$REPO/web"
-node scripts/probe-keyboard-states.mjs "$URL" --cfg "$CFG" --locale "$LOC" --browser worker --out "$OUT/$ID-out.json" "${FLAGS[@]}" "$@" --quiet --summary 2> "$OUT/$ID.sum" || true
+node scripts/probe-keyboard-states.mjs "$URL" --cfg "$CFG" --locale "$LOC" --browser worker --out "$OUT/$ID-out.json" "${FLAGS[@]}" "$@" --quiet --summary 2> "$OUT/$ID.sum" || CODE=$?
 echo "# $ID · cfg $CFG ${FLAGS[*]} $*"
 head -1 "$OUT/$ID.sum" | cut -c1-200
+[ "${CODE:-0}" != 3 ] || exit 3   # the site refuses an automated browser: the line above says so, and there are no values
 grep -E "^[a-z][a-z0-9-]*: <|NOT FOUND|UNMEASURED|CHANGED|\[self\]|\[label\]|\[descendant\]" "$OUT/$ID.sum" | grep -v "^  focus" | cut -c1-160

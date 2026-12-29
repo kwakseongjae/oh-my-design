@@ -1,50 +1,110 @@
 /**
  * The measuring tools say what they are (2026-12-29). Nine of them had switched off Chrome's automation flag and posed as
  * an ordinary Chrome, and sites that refuse automated readers were read that way without anyone noticing.
+ *
+ * Here: what is handed to the browser, and that no script goes round the one place that hands it over. The tools
+ * themselves, against a server that refuses: scripts/check-refusals.mjs.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { createServer, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
 import { join, resolve } from "node:path";
-import type { Page } from "playwright-core";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { openUrl, refusal, Refused, siteOf } from "../scripts/lib/open-browser.mjs";
+import type { Page, Response } from "playwright-core";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { launchBrowser, openUrl, phoneAgent, refusal, refusalOf, Refused, REFUSED_EXIT, siteOf } from "../scripts/lib/open-browser.mjs";
+
+const handed = vi.hoisted(() => ({ launch: [] as unknown[], context: [] as unknown[], listeners: [] as ((response: unknown) => void)[] }));
+vi.mock("playwright-core", () => ({
+  chromium: {
+    launch: async (options: unknown) => {
+      handed.launch.push(options);
+      return {
+        version: () => "159.0.1.2",
+        newContext: async (context: unknown) => { handed.context.push(context); return { on: (_: string, listener: (response: unknown) => void) => handed.listeners.push(listener) }; },
+      };
+    },
+  },
+}));
+
+beforeEach(() => { handed.launch.length = handed.context.length = handed.listeners.length = 0; vi.spyOn(console, "error").mockImplementation(() => {}); });
+afterEach(() => { process.exitCode = undefined; vi.restoreAllMocks(); });
+
+describe("what the browser is given", () => {
+  it("is a launch with no switch, and nothing else can be passed", async () => {
+    vi.stubEnv("OMD_CHROME_PATH", undefined);
+    await launchBrowser();
+    await launchBrowser({ headless: false, args: ["--disable-blink-features=AutomationControlled"], ignoreDefaultArgs: true } as object);
+    await launchBrowser({ bundled: true });
+    await launchBrowser({ executablePath: "/opt/chrome" });
+    expect(handed.launch).toEqual([{ headless: true, channel: "chrome" }, { headless: false, channel: "chrome" }, { headless: true }, { headless: true, executablePath: "/opt/chrome" }]);
+    vi.unstubAllEnvs();
+  });
+
+  it("never carries a user agent that does not say HeadlessChrome, whatever it is called on the way", async () => {
+    const browser = await launchBrowser();
+    const ordinary = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36";
+    await expect(browser.newContext({ userAgent: ordinary })).rejects.toThrow("says what it is");
+    await expect(browser.newContext({ extraHTTPHeaders: { "User-Agent": ordinary } })).rejects.toThrow("says what it is");
+    expect(handed.context).toEqual([]);
+    await browser.newContext({ userAgent: phoneAgent(browser), locale: "ko-KR" });
+    await browser.newContext();
+    expect(handed.context).toEqual([{ userAgent: expect.stringMatching(/Android.*HeadlessChrome\/159\.0\.0\.0 Mobile/), locale: "ko-KR" }, {}]);
+  });
+});
 
 const ROOT = resolve(__dirname, "../..");
-
 const HIDING: [string, RegExp][] = [
   ["switches off the automation flag", /AutomationControlled|enable-automation|ignoreDefaultArgs/],
   ["patches navigator.webdriver", /defineProperty\([^)]*navigator[^)]*webdriver|navigator\.webdriver\s*=[^=]/],
   ["uses a stealth package", /(?:puppeteer|playwright)-extra|stealth-plugin/],
-  ["sends the user agent of an ordinary browser", /Mozilla\/5\.0 \((?:Macintosh|Windows|X11|Linux|iPhone|iPad)/],
-  ["overrides the browser's user agent", /userAgent:\s*["'`A-Z]|setUserAgent\w*\(|--user-agent|\bdevices\[/],
+  ["sends the user agent of an ordinary browser", /Mozilla\/5\.0 \((?:Macintosh|Windows|X11|Linux|iPhone|iPad)(?![^\n]*HeadlessChrome)/],
+  ["sets a user agent of its own", /\buserAgent:(?!\s*(?:navigator|info)\.userAgent\b|\s*phoneAgent\()|setUserAgent\w*\(|--user-agent|\bdevices\[/],
 ];
 const hidingIn = (code: string) => HIDING.filter(([, pattern]) => pattern.test(code)).map(([what]) => what);
+const LAUNCHES = /\.launch(?:PersistentContext|Server)?\(|connectOverCDP\(/;
 
-const NOT_A_READER = new Set([
-  // Built from web/scripts/capture-reference-evidence.ts, with the whole of Playwright in it.
-  "skills/omd-reference-capture/scripts/capture-reference-evidence.mjs",
-  // Drives the user's own claude.ai window, and reads no site for the catalog.
-  "skills/claude-design/scripts/drive_claude_design.cjs",
-]);
+/** They open a page of ours, or of whoever runs the skill, and no company's site for the catalog. */
+const OWN_PAGES = [
+  "scripts/content/state-reel.mjs", "scripts/readme/record-genui.cjs", "scripts/site-audit/controls.mjs", "scripts/site-audit/designmd-specimen.mjs",
+  "scripts/site-audit/item-hero-stills.mjs", "scripts/site-audit/overflow-sweep.mjs", "web/scripts/blog-covers/render.mjs", "web/scripts/brand-logo.mjs",
+  "web/scripts/hero-posters.mjs", "web/scripts/moa-art/render.mjs", "web/scripts/restraint-measure.mjs", "web/scripts/token-sheet.mjs",
+  "skills/hangul/scripts/render-check.mjs", "skills/omd-3d-hero/scripts/verify.mjs", "skills/omd-brand-look/scripts/browser.mjs",
+  "skills/omd-cjk-type-shader/scripts/verify.mjs", "skills/omd-restraint/scripts/audit.mjs", "skills/omd-shader-hero/scripts/verify.mjs",
+];
+const COLLECTOR = "skills/omd-reference-capture/scripts/capture-reference-evidence.mjs";
+/** Drives the user's own claude.ai window, and still hides. */
+const CLAUDE_DESIGN = "skills/claude-design/scripts/drive_claude_design.cjs";
 
-describe("measuring tools do not hide", () => {
-  const tools = execFileSync("git", ["ls-files", "scripts", "web/scripts", "skills"], { cwd: ROOT, encoding: "utf8" })
-    .split("\n").filter((path) => /\.(?:[cm]?js|ts|py|sh)$/.test(path) && !NOT_A_READER.has(path));
+describe("no script goes round it", () => {
+  const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
+  const tools = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "scripts", "web/scripts", "skills"], { cwd: ROOT, encoding: "utf8" })
+    .split("\n").filter((path) => /\.(?:[cm]?[jt]s|py|sh)$/.test(path) && path !== COLLECTOR && path !== CLAUDE_DESIGN);
 
-  it("no script hides that it is automated", () => {
+  it("by hiding that it is automated", () => {
     expect(tools.length).toBeGreaterThan(200);
-    expect(tools.flatMap((path) => hidingIn(readFileSync(join(ROOT, path), "utf8")).map((what) => `${path} ${what}`))).toEqual([]);
+    expect(tools.some((path) => path.endsWith(".mts"))).toBe(true);
+    expect(tools.flatMap((path) => hidingIn(read(path)).map((what) => `${path} ${what}`))).toEqual([]);
   });
 
-  it("would see each way of hiding", () => {
+  it("by opening a browser of its own", () => {
+    expect(tools.filter((path) => LAUNCHES.test(read(path).replace(/\/\*[\s\S]*?\*\//g, ""))).sort()).toEqual([...OWN_PAGES, "web/scripts/lib/open-browser.mjs"].sort());
+  });
+
+  it("in the collector the skill ships: its own part of the bundle, without Playwright", () => {
+    const parts = read(COLLECTOR).split(/^(?=\/\/ (?:\.\.\/)*(?:web|node_modules)\/\S+$)/m).filter((part) => /^\/\/ (?:\.\.\/)*web\/(?!node_modules)/.test(part));
+    const own = parts.join("");
+    expect(own).toContain("// web/scripts/lib/open-browser.mjs");
+    expect(own).toContain("// web/scripts/capture-reference-evidence.ts");
+    expect(hidingIn(own)).toEqual([]);
+    expect(own.match(new RegExp(LAUNCHES, "g"))).toHaveLength(1);
+  });
+
+  it("and each way of hiding would be seen", () => {
     for (const code of [
       'args: ["--disable-blink-features=AutomationControlled"]',
       'Object.defineProperty(navigator, "webdriver", { get: () => undefined })',
       'import { chromium } from "playwright-extra";',
-      'const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36";',
-      "newContext({ userAgent: UA })",
+      'const agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36";',
+      "newContext({ userAgent: UA })", "newContext({ userAgent: agent })",
       'newContext({ ...devices["iPhone 15"] })',
     ]) expect(hidingIn(code), code).not.toEqual([]);
     expect(hidingIn('{ "User-Agent": "Mozilla/5.0 (compatible; OMDBot/1.0)", userAgent: navigator.userAgent }')).toEqual([]);
@@ -70,29 +130,53 @@ describe("a refusal", () => {
     expect(siteOf("https://one.github.io/")).not.toBe(siteOf("https://two.github.io/"));
   });
 
-  describe("ends the reading", () => {
-    let server: Server, base: string;
-    const asked: string[] = [];
-    beforeAll(async () => {
-      server = createServer((request, response) => { asked.push(request.url ?? ""); response.writeHead(403).end("no"); });
-      await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
-      base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-    });
-    afterAll(() => new Promise((done) => server.close(done)));
+  /** A page whose address after goto() is what the table says; a 403 unless it is served. */
+  const visit = (leadsTo: Record<string, string> = {}, served: string[] = []) => {
+    const went: string[] = [], waited: number[] = [];
+    let now = "about:blank";
+    const page = {
+      url: () => now,
+      goto: async (url: string) => { went.push(url); now = leadsTo[url] ?? url; const status = served.includes(now) ? 200 : 403; return { status: () => status, headers: () => ({}), url: () => now } as unknown as Response; },
+      evaluate: async () => ({ title: "", text: "" }),
+      waitForTimeout: async (ms: number) => { waited.push(ms); },
+    } as unknown as Page;
+    return { page, went, waited };
+  };
 
-    it("before the wait, and without asking the site a second time", async () => {
-      let waited = false;
-      const page = {
-        goto: async (url: string) => { const answer = await fetch(url); return { status: () => answer.status, headers: () => ({}) }; },
-        evaluate: async () => ({ title: "", text: "no" }),
-        waitForTimeout: async () => { waited = true; },
-      } as unknown as Page;
-      const first = await openUrl(page, `${base}/first`, { wait: 5000 }).catch((error: unknown) => error);
-      expect(first).toBeInstanceOf(Refused);
-      expect((first as Refused).message).toBe("127.0.0.1 refuses an automated browser (HTTP 403); its reading ends here");
-      expect(waited).toBe(false);
-      await expect(openUrl(page, `${base}/second`)).rejects.toBeInstanceOf(Refused);
-      expect(asked).toEqual(["/first"]);
+  it("ends the reading before the wait, with one line and exit code 3, and the site is not asked again", async () => {
+    const { page, went, waited } = visit();
+    const error = await openUrl(page, "https://shop.refuses.test/first", { wait: 5000 }).catch((thrown: unknown) => thrown);
+    expect(error).toBeInstanceOf(Refused);
+    expect((error as Refused).message).toMatch(/^shop\.refuses\.test refuses an automated browser \(HTTP 403, \d{4}-\d\d-\d\d\); its reading ends here$/);
+    expect(waited).toEqual([]);
+    await expect(openUrl(page, "https://www.refuses.test/second")).rejects.toBe(error);
+    expect(went).toEqual(["https://shop.refuses.test/first"]);
+    expect(vi.mocked(console.error).mock.calls).toEqual([[(error as Refused).message]]);
+    expect(process.exitCode).toBe(REFUSED_EXIT);
+  });
+
+  it("after a redirect counts for the site that was asked and for the one that refused", async () => {
+    const { page, went } = visit({ "https://asked.test/": "https://login.answers.test/" });
+    await expect(openUrl(page, "https://asked.test/")).rejects.toThrow("login.answers.test refuses an automated browser");
+    await expect(openUrl(page, "https://asked.test/again")).rejects.toBeInstanceOf(Refused);
+    await expect(openUrl(page, "https://answers.test/")).rejects.toBeInstanceOf(Refused);
+    expect(went).toEqual(["https://asked.test/"]);
+    expect(refusalOf("https://asked.test/")?.record).toMatchObject({ sites: ["asked.test", "answers.test"], status: 403 });
+  });
+
+  it("is noticed on any later load of the page, not only on ours, and only on the page itself", async () => {
+    const { page, went } = visit({}, ["https://later.test/", "https://framed.test/"]);
+    const browser = await launchBrowser();
+    await browser.newContext();
+    const answer = (url: string, parentFrame: object | null) => handed.listeners[0]({
+      status: () => 403, headers: () => ({}), url: () => url,
+      request: () => ({ isNavigationRequest: () => true, frame: () => ({ parentFrame: () => parentFrame }), redirectedFrom: () => null, url: () => url }),
     });
+    await openUrl(page, "https://later.test/");
+    answer("https://framed.test/advert", {});
+    expect(refusalOf("https://framed.test/")).toBeNull();
+    answer("https://later.test/reload", null);
+    await expect(openUrl(page, "https://later.test/")).rejects.toBeInstanceOf(Refused);
+    expect(went).toEqual(["https://later.test/"]);
   });
 });

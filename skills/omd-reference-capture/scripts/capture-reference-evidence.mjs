@@ -162277,8 +162277,20 @@ var _electron = import_index.default._electron;
 var _android = import_index.default._android;
 
 // web/scripts/lib/open-browser.mjs
-function launchBrowser({ headless = true, executablePath = process.env.OMD_CHROME_PATH } = {}) {
-  return chromium.launch({ headless, ...executablePath ? { executablePath } : { channel: "chrome" } });
+var REFUSED_EXIT = 3;
+async function launchBrowser({ headless = true, executablePath = process.env.OMD_CHROME_PATH, bundled = false } = {}) {
+  const browser2 = await chromium.launch({ headless, ...bundled ? {} : executablePath ? { executablePath } : { channel: "chrome" } });
+  const newContext = browser2.newContext.bind(browser2);
+  browser2.newContext = async (options2 = {}) => {
+    const header = Object.entries(options2.extraHTTPHeaders ?? {}).find(([name]) => name.toLowerCase() === "user-agent");
+    for (const agent of [options2.userAgent, header?.[1]]) {
+      if (agent !== void 0 && !agent.includes("HeadlessChrome")) throw new Error(`a measuring tool says what it is; this user agent does not: ${agent}`);
+    }
+    const context3 = await newContext(options2);
+    context3.on("response", noticeRefusal);
+    return context3;
+  };
+  return browser2;
 }
 var REFUSING_STATUS = /* @__PURE__ */ new Set([401, 403, 407, 429, 451]);
 var REFUSING_WORDS = /access denied|forbidden|just a moment|attention required|captcha|are you (a )?robot|unusual traffic|request blocked|request unsuccessful|비정상적인 접근|접근이 거부|접근 제한/i;
@@ -162288,32 +162300,56 @@ function refusal({ status = null, headers = {}, title = "", text: text2 = "" }) 
   if (REFUSING_WORDS.test(title) || text2.length < 800 && REFUSING_WORDS.test(text2)) return `a page titled "${title.slice(0, 60)}"`;
   return null;
 }
-var Refused = class extends Error {
-  constructor(url, why, status = null) {
-    super(`${new URL(url).hostname} refuses an automated browser (${why}); its reading ends here`);
-    this.name = "Refused";
-    this.status = status;
-  }
-};
 function siteOf(url) {
   const { hostname } = new URL(url);
-  if (/\.(?:github\.io|notion\.site)$/.test(hostname)) return hostname;
+  if (/\.(?:github\.io|notion\.site)$|^[\d.]+$/.test(hostname)) return hostname;
   const labels = hostname.split(".");
   const [second, top] = labels.slice(-2);
   return labels.slice(/^(ac|co|com|edu|go|gov|ne|net|or|org)$/.test(second) && top?.length === 2 ? -3 : -2).join(".");
 }
+var Refused = class extends Error {
+  /** @param {string} asked @param {string} answered the address that refused, after any redirect */
+  constructor(asked, answered, why, status = null) {
+    const day = (/* @__PURE__ */ new Date()).toLocaleDateString("en-CA");
+    const host = new URL(answered).hostname, from = new URL(asked).hostname;
+    super(`${host} refuses an automated browser (${why}, ${day})${from === host ? "" : `, asked for ${from}`}; its reading ends here`);
+    this.name = "Refused";
+    this.record = { message: this.message, sites: [.../* @__PURE__ */ new Set([siteOf(asked), siteOf(answered)])], status, day };
+  }
+};
 var refused = /* @__PURE__ */ new Map();
+var refusalOf = (...urls) => urls.filter(Boolean).map((url) => refused.get(siteOf(url))).find(Boolean) ?? null;
+function refuse(error) {
+  if (error.record.sites.every((site) => refused.has(site))) return;
+  for (const site of error.record.sites) if (!refused.has(site)) refused.set(site, error);
+  console.error(error.message);
+  process.exitCode = REFUSED_EXIT;
+}
+function noticeRefusal(response2) {
+  try {
+    const request3 = response2.request();
+    if (!request3.isNavigationRequest() || request3.frame().parentFrame()) return;
+    const why = refusal({ status: response2.status(), headers: response2.headers() });
+    if (!why) return;
+    let first = request3;
+    while (first.redirectedFrom()) first = first.redirectedFrom();
+    refuse(new Refused(first.url(), response2.url(), why, response2.status()));
+  } catch {
+  }
+}
 async function checkRefusal(page2, response2, url) {
   const seen = await page2.evaluate(() => ({ title: document.title, text: (document.body?.innerText ?? "").slice(0, 800) })).catch(() => ({}));
   const status = response2?.status() ?? null;
+  const answered = [page2.url(), response2?.url(), url].find((at) => at && /^https?:/.test(at)) ?? url;
   const why = refusal({ status, headers: response2?.headers(), ...seen });
-  if (!why) return;
-  const error = new Refused(url, why, status);
+  if (why) refuse(new Refused(url, answered, why, status));
+  const error = refusalOf(url, answered);
+  if (!error) return;
   refused.set(siteOf(url), error);
   throw error;
 }
 async function openUrl(page2, url, { wait: wait2 = 0, ...options2 } = {}) {
-  const before = refused.get(siteOf(url));
+  const before = refusalOf(url);
   if (before) throw before;
   const response2 = await page2.goto(url, options2);
   await checkRefusal(page2, response2, url);
@@ -163323,9 +163359,8 @@ try {
   await openUrl(page, homepage, { waitUntil: "domcontentloaded", timeout: 45e3, wait: 1200 });
 } catch (error) {
   if (!(error instanceof Refused)) throw error;
-  console.error(`[reference-evidence] ${error.message}; no bundle written`);
   await browser.close();
-  process.exit(1);
+  process.exit(REFUSED_EXIT);
 }
 await dismissObstructions(page);
 await waitForRender(page);
@@ -163408,6 +163443,7 @@ for (const [index, url] of routeUrls.entries()) {
     captured = await withTimeout(captureRoute(index, url), ROUTE_BUDGET_MS, url);
   } catch (error) {
     if (error instanceof Refused) {
+      if (refusalOf(homepage, ...surfaces.map((surface) => surface.url))) break;
       skippedRoutes.push({ url, reason: error.message });
       continue;
     }
@@ -163440,6 +163476,7 @@ for (const [index, url] of routeUrls.entries()) {
 await withTimeout(browser.close(), 15e3, "browser.close").catch(() => {
   console.error("[reference-evidence] browser.close did not finish in 15s; exiting after the bundle is written");
 });
+if (refusalOf(homepage, ...surfaces.map((surface) => surface.url))) process.exit(REFUSED_EXIT);
 for (const [cssUrl, css] of cssByUrl) allFaces.push(...fontSources(css, cssUrl));
 var mergedFaces = /* @__PURE__ */ new Map();
 for (const face of allFaces) {
