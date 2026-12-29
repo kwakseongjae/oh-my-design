@@ -337,10 +337,10 @@
         "captured": "2026-07-11"
       },
       "components.search-input.typography": {
-        "surface_id": "portal-home",
-        "source_id": "portal-live",
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
         "method": "computed-style",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "components.search-input.states": {
         "surface_id": "portal-home",
@@ -456,10 +456,10 @@
         "captured": "2026-07-11"
       },
       "components.serp-tab.typography": {
-        "surface_id": "search-results",
-        "source_id": "search-live",
+        "surface_id": "search-results-2026-12",
+        "source_id": "search-live-2026-12",
         "method": "computed-style",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "components.serp-tab.hover": {
         "surface_id": "search-results",
@@ -522,10 +522,10 @@
         "captured": "2026-07-11"
       },
       "components.filter-chip.typography": {
-        "surface_id": "search-results",
-        "source_id": "search-live",
+        "surface_id": "search-results-2026-12",
+        "source_id": "search-live-2026-12",
         "method": "computed-style",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "components.filter-chip.use": {
         "surface_id": "search-results",
@@ -699,10 +699,10 @@
         "captured": "2026-07-11"
       },
       "components.portal-menu.typography": {
-        "surface_id": "portal-home",
-        "source_id": "portal-live",
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
         "method": "computed-style",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "components.portal-menu.states": {
         "surface_id": "portal-home",
@@ -766,11 +766,11 @@
         "captured": "2026-07-11"
       },
       "components.login-cta.typography": {
-        "surface_id": "portal-home",
-        "source_id": "portal-live",
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
         "method": "computed-style",
         "selector": "home::[data-omd-capture=\"87\"]",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "components.login-cta.shadow": {
         "surface_id": "portal-home",
@@ -955,11 +955,11 @@
         "captured": "2026-07-11"
       },
       "components.service-shortcut.typography": {
-        "surface_id": "portal-home",
-        "source_id": "naver-probe",
-        "method": "live-state-probe",
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
+        "method": "computed-style",
         "selector": "a.link_service 뉴스, span.service_name label",
-        "captured": "2026-09-29"
+        "captured": "2026-12-29"
       },
       "components.service-shortcut.states": {
         "surface_id": "portal-home",
@@ -1158,11 +1158,11 @@
         "captured": "2026-07-11"
       },
       "components.serp-share-button.typography": {
-        "surface_id": "search-results",
-        "source_id": "search-live",
+        "surface_id": "search-results-2026-12",
+        "source_id": "search-live-2026-12",
         "method": "computed-style",
         "selector": "surface-2::[data-omd-capture=\"17\"]",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "components.serp-share-button.hover": {
         "surface_id": "search-results",

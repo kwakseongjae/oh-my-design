@@ -619,8 +619,8 @@ Tier 2 — Press / secondary (WebSearch, 2026-04):
   50 km (US/CA), Canada expansion (2024).
 
 Base DESIGN.md (sections 1–9) is the source for token-level claims including
-Karrot Orange #ff6600, Seed Design system, 4px grid, semantic token architecture,
-shadow levels, and the system-font-only typography decision.
+Karrot Orange #ff6600, Seed Design system, 4px grid, semantic token architecture
+and shadow levels. The typography was read again on 2026-12-29 from SEED itself.
 
 Re-verification status:
 - The 40M+ registered / 20M+ MAU / 1,400+ regions / 227B KRW figures in §11 are
@@ -675,7 +675,7 @@ These controls are measured on `https://www.karrotmarket.com/`, which served an 
 - Radius: 9999px
 - Padding: 4px 12px
 - Height: 36px
-- Font: 14px / 500 / System
+- Font: 14px / 500, the device's own face (San Francisco on a Mac)
 - Hover: a white `::before` overlay at opacity 0.08; the background stays `#ff6600`
 - Pressed: the same overlay at opacity 0.12
 - Focus (keyboard): box-shadow ring `0 0 0 2px #ffffff, 0 0 0 4px #e14d00`, outline none

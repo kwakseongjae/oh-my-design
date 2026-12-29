@@ -181,7 +181,7 @@ components:
     rounded: 0px
     height: 58px
     padding: 17px 0
-    typography: 21px / 700 / System
+    typography: 21px / 700 / Apple SD Gothic Neo
     states: 'autocomplete listbox expansion observed 2026-07-11; keyboard focus measured 2026-09-29 (Tab stop 15, :focus-visible matched) leaves the input and its six ancestors as at rest, with outline none; the 1px #03c75a ring belongs to the search assembly (div#search_area) and is there without focus; hover adds a shadow to that assembly, not to the input; the input is autofocused on load'
     use: Portal-home search query input inside the branded search assembly
   search-submit:
@@ -202,7 +202,7 @@ components:
     textColor: '#8c8c8c'
     rounded: 0px
     padding: 6px 12px 14px
-    typography: 16px / 600 / System
+    typography: 16px / 600 / Apple SD Gothic Neo
     hover: 'fg #595959'
     pressed: 'fg #595959'
     states: 'default #8c8c8c; hover and pressed fg #595959'
@@ -214,7 +214,7 @@ components:
     border: '1px solid #e5e5e5'
     rounded: 18px
     padding: 4px 12px 4px 4px
-    typography: 13px / 400 / System
+    typography: 13px / 400 / Apple SD Gothic Neo
     use: Search-result image/filter chip
   result-card:
     type: card
@@ -247,7 +247,7 @@ components:
     type: listItem
     backgroundColor: transparent
     textColor: '#2e2e2e'
-    typography: 14.7px / 500 / System
+    typography: 14.7px / 500 / Apple SD Gothic Neo
     states: expanded listbox and option observed
     use: Portal content-header overflow menu option
   login-cta:
@@ -258,7 +258,7 @@ components:
     rounded: 4px
     padding: 17px 0px
     size: 380px x 56px
-    typography: 14.7px / 500 / System
+    typography: 14.7px / 500 / Apple SD Gothic Neo
     shadow: 0 2px 4px rgba(3, 199, 90, 0.12)
     hover: shadow 0 2px 4px rgba(3, 199, 90, 0.24); overlay rgba(0, 0, 0, 0.06) via ::before
     pressed: shadow 0 2px 4px rgba(3, 199, 90, 0.24); overlay rgba(0, 0, 0, 0.06) via ::before
@@ -278,7 +278,7 @@ components:
     backgroundColor: transparent
     textColor: rgba(0, 0, 0, 0.5)
     height: 23px
-    typography: 17px / 800 / System
+    typography: 17px / 800
     selected: 'fg #000000'
     hover: underline rgba(0, 0, 0, 0.5)
     pressed: underline rgba(0, 0, 0, 0.5)
@@ -289,7 +289,7 @@ components:
     backgroundColor: transparent
     textColor: '#2e2e2e'
     size: 64px x 68px
-    typography: 13.65px / 500 / System
+    typography: 13.65px / 500 / Apple SD Gothic Neo
     hover: background-position -156px -144px → -104px -144px (icon backdrop tile, span.service_icon::before, in its sprite)
     pressed: background-position -156px -144px → -104px -144px (icon backdrop tile, span.service_icon::before, in its sprite)
     states: 'default captured 2026-07-11 (11 shortcuts, each 64 x 68); on 2026-09-29, with :hover and :active matched, hover and pressed move the icon''s 50 x 50 backdrop tile (span.service_icon::before) in its sprite sheet (sp_main.38ce5a51, 484 x 476) from background-position -156px -144px to -104px -144px, on 뉴스 and on 메일, while the glyph (::after) and the label stay; pixels were not diffed, so how the tile looks is not stated; the state probe does not compare background-position, so the value comes from a separate sprite check (corrected 2026-09-29: earlier text said the icon and label stayed at rest); keyboard focus does not move the tile and draws only the browser default ring (outline auto); font is the label (span.service_name), not the anchor (14.7px / 500)'
@@ -302,7 +302,7 @@ components:
     rounded: 13px
     padding: 0px 5px 0px 7px
     height: 26px
-    typography: 12.6px / 800 / System
+    typography: 12.6px / 800
     states: default captured 2026-07-11 on four items of the news tab (tab interaction captures); no pointer-state sample
     use: Portal-home press subscribe button in the news media tab (btn_subscribe, two characters); tracking -0.4px
   corporate-nav-link:
@@ -321,7 +321,7 @@ components:
     textColor: '#8c8c8c'
     padding: 6px 6px 14px
     height: 41px
-    typography: 13px / 400 / System
+    typography: 13px / 400 / Apple SD Gothic Neo
     hover: 'fg #595959'
     pressed: 'fg #595959'
     states: 'default, hover and pressed sampled 2026-07-11 (surface-2::[data-omd-capture="17"]): fg #8c8c8c to #595959, the hover colour of the ten vertical tabs beside it; focus not sampled'
@@ -592,7 +592,7 @@ Official product motion tokens were not found in the inspected public sources.
 - Radius: 0px
 - Padding: 17px 0
 - Height: 58px
-- Font: 21px / 700 / System
+- Font: 21px / 700 / Apple SD Gothic Neo
 - States: autocomplete listbox expansion observed on 2026-07-11. Keyboard focus (2026-09-29, Tab stop 15, `:focus-visible` matched) leaves the input and all six ancestors as at rest, with `outline: none`: as of 2026-09-29 the field has no focus indicator of its own. Hover and press add a shadow to the surrounding assembly, not to the input.
 - Use: Query field inside the portal's branded search assembly; it is autofocused on load
 
@@ -619,14 +619,14 @@ Official product motion tokens were not found in the inspected public sources.
 - Text: `#8C8C8C`
 - Radius: 0px
 - Padding: 6px 12px 14px
-- Font: 16px / 600 / System
+- Font: 16px / 600 / Apple SD Gothic Neo
 - Hover: fg `#595959`
 - Pressed: fg `#595959`
 - Use: Search vertical/category navigation
 
 **Share Control**
 - Background: transparent
-- Text: `#8C8C8C`, 13px / 400 / System, tracking -0.3px
+- Text: `#8C8C8C`, 13px / 400 / Apple SD Gothic Neo, tracking -0.3px
 - Padding: 6px 6px 14px; height 41px
 - Hover and pressed: fg `#595959`, the vertical tabs' hover colour
 - Use: share control at the end of the vertical-tab row (`a.bt_share`, `role=button`)
@@ -637,7 +637,7 @@ Official product motion tokens were not found in the inspected public sources.
 - Border: 1px solid `#E5E5E5`
 - Radius: 18px
 - Padding: 4px 12px 4px 4px
-- Font: 13px / 400 / System
+- Font: 13px / 400 / Apple SD Gothic Neo
 - Use: Image and result refinement filter
 
 **Result Card**
@@ -663,13 +663,13 @@ Official product motion tokens were not found in the inspected public sources.
 **Overflow Menu**
 - Background: transparent
 - Text: `#2E2E2E`
-- Font: 14.7px / 500 / System
+- Font: 14.7px / 500 / Apple SD Gothic Neo
 - States: expanded listbox and option observed
 - Use: Content-header overflow navigation
 
 **Sign-in CTA**
 - Background: `#03A94D`, darker than NAVER Green; `#03C75A` tints only the shadow
-- Text: `#FFFFFF`, 14.7px / 500 / System, tracking -0.4px
+- Text: `#FFFFFF`, 14.7px / 500 / Apple SD Gothic Neo, tracking -0.4px
 - Border: 1px solid `rgba(0, 0, 0, 0.06)`
 - Radius: 4px; padding 17px 0; 380 × 56px
 - Shadow: `0 2px 4px rgba(3, 199, 90, 0.12)`
@@ -678,21 +678,21 @@ Official product motion tokens were not found in the inspected public sources.
 - Use: `NAVER로그인` on the portal home (measured without signing in)
 
 **Content Tab**
-- Text: `rgba(0, 0, 0, 0.5)` inactive, `#000000` selected; 17px / 800 / System, tracking -0.4px; height 23px
+- Text: `rgba(0, 0, 0, 0.5)` inactive, `#000000` selected; 17px / 800, tracking -0.4px; height 23px
 - Hover and pressed: underline `rgba(0, 0, 0, 0.5)`; the text colour stays
 - Focus: the browser's default ring only
 - Use: content-header tabs (`role=tab`) above the news and content feed
 
 **Service Shortcut**
 - Background: transparent
-- Label: `#2E2E2E`, 13.65px / 500 / System (the anchor is 14.7px / 500)
+- Label: `#2E2E2E`, 13.65px / 500 / Apple SD Gothic Neo (the anchor is 14.7px / 500)
 - Size: 64 × 68px, icon plus label
 - States: on 2026-09-29 hover and pressed (`:hover`, `:active` matched) move the icon's backdrop tile in its sprite sheet from `background-position: -156px -144px` to `-104px -144px`; the glyph and the label stay, and 메일 does the same. Pixels were not compared, so how the tile looks is not stated. Focus does not move the tile and shows only the browser's default ring
 - Use: header service shortcuts (`a.link_service`, e.g. `뉴스`)
 
 **Subscribe Button**
 - Background: transparent
-- Text: `#406CDC`, 12.6px / 800 / System, tracking -0.4px
+- Text: `#406CDC`, 12.6px / 800, tracking -0.4px
 - Border: 1px solid `#E0ECFF`
 - Radius: 13px; padding 0 5px 0 7px; height 26px
 - States: default only

@@ -22,7 +22,7 @@ export const REFERENCE_ENGLISH_EDITORIAL: Readonly<Record<EnglishReferenceId, Re
     id: "baemin",
     name: "Baemin",
     canonicalSummary: "Baemin combines a brighter Baemin 2.0 mint direction with a long-running Korean type culture rooted in neighborhood storefront lettering. The current reference keeps the official WORK app-typeface claim, live baemin.com measurements, Woowa corporate UI, and the public font catalog in separate evidence domains.",
-    evidenceBoundary: "WORK is confirmed for the current app but has no browser-loadable specimen source; web, corporate, catalog, and app typography are not substitutes for one another.",
+    evidenceBoundary: "WORK is confirmed as the title face of the current app and of baemin.com but cannot be installed; web, corporate, catalog, and app typography are not substitutes for one another.",
     keywords: ["Baemin design system", "Baemin mint", "Baemin WORK font", "Korean delivery app design"],
     evolution: [
       {
@@ -85,7 +85,7 @@ export const REFERENCE_ENGLISH_EDITORIAL: Readonly<Record<EnglishReferenceId, Re
     id: "naver",
     name: "NAVER",
     canonicalSummary: "NAVER’s official green connects a dense family of search and discovery services, but the company does not expose one public product design system for every surface. The reference therefore separates portal-home controls, search-results patterns, and the NAVER Corp brand-resource page.",
-    evidenceBoundary: "NAVER Green is an identity constant; portal/search System-first typography and corporate-page InterVariable remain separate surface observations.",
+    evidenceBoundary: "NAVER Green is an identity constant; the device's own face on the portal and in search, and NanumHuman with Inter on the company site, remain separate surface observations.",
     keywords: ["NAVER design system", "NAVER green", "NAVER search UI", "Korean portal design"],
     evolution: [
       {
