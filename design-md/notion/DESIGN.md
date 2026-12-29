@@ -269,17 +269,17 @@ Die Grotesk is by Klim Type Foundry, a variable font of 2025 shaped, as Klim put
 
 | Role | Face | Size | Line height | Weight | Tracking | Use | Read |
 |---|---|---:|---:|---:|---:|---|---|
-| `hero` | Die Grotesk | 80px | 80px | 500 | normal | — | 2026-12-29 |
-| `heading` | Die Grotesk | 54px | 56px | 500 | normal | — | 2026-12-29 |
+| `hero` | Die Grotesk | 80px | 80px | 500 | normal | first headline of a marketing page | 2026-12-29 |
+| `heading` | Die Grotesk | 54px | 56px | 500 | normal | title of a part of a marketing page | 2026-12-29 |
 | `help-title` | Notion Inter | 54px | 56px | 700 | -1.875px | Help Center, page title | 2026-12-29 |
 | `help-heading` | Notion Inter | 32px | 40px | 700 | -0.75px | Help Center, section | 2026-12-29 |
 | `lead` | Die Grotesk | 20px | 30px | 420 | normal | statement beside a picture | 2026-12-29 |
 | `help-group` | Notion Inter | 20px | 28px | 700 | -0.125px | Help Center, group of topics | 2026-12-29 |
-| `body` | Die Grotesk | 16px | 24px | 400 | normal | — | 2026-12-29 |
-| `action` | Die Grotesk | 16px | 24px | 500 | normal | — | 2026-12-29 |
+| `body` | Die Grotesk | 16px | 24px | 400 | normal | menu, cards and running text | 2026-12-29 |
+| `action` | Die Grotesk | 16px | 24px | 500 | normal | button on a marketing page | 2026-12-29 |
 | `help-text` | Notion Inter | 16px | 24px | 400 | normal | Help Center, text | 2026-12-29 |
 | `help-link` | Notion Inter | 15px | 20px | 400 | normal | Help Center, list of articles | 2026-12-29 |
-| `label` | Die Grotesk | 14px | 20px | 420 | normal | — | 2026-12-29 |
+| `label` | Die Grotesk | 14px | 20px | 420 | normal | menu trigger and small controls | 2026-12-29 |
 | `footnote` | Die Grotesk | 12px | 16px | 420 | normal | heads of the footer | 2026-12-29 |
 
 Headlines on the marketing pages are Medium (500), small text is 420, a step between Regular and Medium that only a variable font has.

@@ -694,6 +694,7 @@ Karrot drew its first typeface with Leedotype (이도타입) for the rebrand fro
 - **Brand face:** Karrot Sans, on company and brand pages. No public way to get it was found, and no licence for others. The app has no brand face by design: it is set in the device's own.
 - **Substitute for Karrot Sans, not the brand face:** Noto Sans KR for both scripts, almost as dark. In Hangul it is 1.6% wider and 3% taller, so lines get a little longer, and the lifted strokes and larger first consonants are lost. In Latin it goes the other way, 3.2% narrower, and loses the slanted stroke ends. For more of the hand, NanumHuman: 1.2% narrower and slightly darker. For Latin alone, Radio Canada has the same open letters with slanted ends and runs 4% narrower.
 - **Substitute for the app's Apple SD Gothic Neo, not the brand face:** Pretendard Variable, which is also what SEED itself falls back on. Same width to within half a percent. From Google Fonts only, Asta Sans (1.5% narrower) and IBM Plex Sans KR (2% wider, lighter) are equally near.
+- For the device faces, 400 and 600 were compared, not 700.
 - **Safe default (not the brand face):** none listed; Pretendard, SEED's own second choice, can be installed as it is.
 
 ## Layout

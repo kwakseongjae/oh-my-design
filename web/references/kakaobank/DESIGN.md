@@ -15,41 +15,41 @@ typography:
     lineHeight: 1.3
     letterSpacing: '-0.9px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Current corporate home hero
+    use: Corporate home hero (read 2026-07-12)
   display:
     fontSize: 42px
     fontWeight: 700
     lineHeight: 1.24
     letterSpacing: '-0.84px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Current service page title
+    use: Service page title (read 2026-07-12)
   section:
     fontSize: 32px
     fontWeight: 700
     lineHeight: 1.36
     letterSpacing: '-0.64px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Current public service section heading
+    use: Public service section heading (read 2026-07-12)
   card-title:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 1.44
     letterSpacing: '-0.48px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Current public service and brand-resource card heading
+    use: Public service and brand-resource card heading (read 2026-07-12)
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Current public body and list text
+    use: Public body and list text (read 2026-07-12)
   navigation:
     fontSize: 14px
     fontWeight: 600
     lineHeight: 1.5
     letterSpacing: '-0.14px'
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Current top navigation
+    use: Top navigation (read 2026-07-12)
   service-title:
     fontSize: 26px
     fontWeight: 700
@@ -327,17 +327,17 @@ The site serves the public v1.3.9 variable file from its own domain, unmodified.
 
 | Role | Face | Size | Line height | Weight | Tracking | Use | Read |
 |---|---|---:|---:|---:|---:|---|---|
-| `hero` | Pretendard Variable | 90px | 117px | 800 | -0.9px | Current corporate home hero | 2026-07-12 |
-| `display` | Pretendard Variable | 42px | 52.08px | 700 | -0.84px | Current service page title | 2026-07-12 |
-| `section` | Pretendard Variable | 32px | 43.52px | 700 | -0.64px | Current public service section heading | 2026-07-12 |
+| `hero` | Pretendard Variable | 90px | 117px | 800 | -0.9px | Corporate home hero | 2026-07-12 |
+| `display` | Pretendard Variable | 42px | 52.08px | 700 | -0.84px | Service page title | 2026-07-12 |
+| `section` | Pretendard Variable | 32px | 43.52px | 700 | -0.64px | Public service section heading | 2026-07-12 |
 | `service-title` | Pretendard Variable | 26px | 35.36px | 700 | -0.52px | title of a service on the home page | 2026-12-29 |
-| `card-title` | Pretendard Variable | 24px | 34.56px | 700 | -0.48px | Current public service and brand-resource card heading | 2026-07-12 |
+| `card-title` | Pretendard Variable | 24px | 34.56px | 700 | -0.48px | Public service and brand-resource card heading | 2026-07-12 |
 | `group-title` | Pretendard Variable | 20px | 28.8px | 700 | -0.4px | title of a small group | 2026-12-29 |
-| `body` | Pretendard Variable | 16px | 24px | 400 | normal | Current public body and list text | 2026-07-12 |
+| `body` | Pretendard Variable | 16px | 24px | 400 | normal | Public body and list text | 2026-07-12 |
 | `list-item` | Pretendard Variable | 16px | 24px | 600 | -0.16px | name in a list of links | 2026-12-29 |
 | `running-text` | Pretendard Variable | 16px | 24px | 500 | -0.16px | explanations on the brand page | 2026-12-29 |
 | `compact-action` | Pretendard Variable | 15px | 22.5px | 600 | -0.15px | learn-more button | 2026-12-29 |
-| `navigation` | Pretendard Variable | 14px | 21px | 600 | -0.14px | Current top navigation | 2026-07-12 |
+| `navigation` | Pretendard Variable | 14px | 21px | 600 | -0.14px | Top navigation | 2026-07-12 |
 | `menu-item` | Pretendard Variable | 14px | 20.16px | 500 | normal | links of the full menu | 2026-12-29 |
 
 Tracking grows with size: -1% of the size for text and the 90px headline, -2% for titles. Running text on the brand page is set at 500, not 400.
@@ -354,6 +354,7 @@ Tracking grows with size: -1% of the size for text and the 90px headline, -2% fo
 
 - **Brand face:** Pretendard Variable. Its author publishes it under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard), so it can be installed as itself.
 - **Substitute, not the brand face:** only for tools that take nothing but Google Fonts: Asta Sans, 1% narrower and as dark, which goes up to 800 for the large headline. IBM Plex Sans KR is 2.5% wider and stops at 700.
+- The comparison was made at 400 and 700; the headline at 800 was not compared.
 - **Safe default (not the brand face):** none listed; install Pretendard Variable itself.
 
 ## Layout
@@ -494,8 +495,3 @@ KakaoBank's public voice makes finance feel ordinary and useful. It favors direc
 
 ### Known Gaps
 
-- **Contrast, `top-navigation`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `service-tab`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `brand-spec-row`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `service-pill-tab`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `brand-section-tab`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

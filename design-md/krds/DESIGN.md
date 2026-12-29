@@ -1324,4 +1324,3 @@ KRDS의 보이스는 **공공 서비스 안내 데스크의 화법**입니다 �
 
 ### Known Gaps
 
-- **Contrast, `button-tertiary`.** Text `#1e2124` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

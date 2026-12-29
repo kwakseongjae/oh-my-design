@@ -22,31 +22,31 @@ typography:
     fontWeight: 700
     lineHeight: 1.6
     fontFamily: Noto Sans JP, sans-serif
-    use: Header category button; live metrics, Noto Sans JP live-loaded; Helvetica Neue declared-only
+    use: Header category button; live metrics, Noto Sans JP live-loaded; Helvetica Neue declared-only (read 2026-11-03)
   action:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.6
     fontFamily: Noto Sans JP, sans-serif
-    use: Store-search button and visible More-products label
+    use: Store-search button and visible More-products label (read 2026-11-03)
   product-description:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.6
     fontFamily: Noto Sans JP, sans-serif
-    use: First product description link in the survey
+    use: First product description link in the survey (read 2026-11-03)
   price:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.2
     fontFamily: Noto Sans JP, sans-serif
-    use: Product price link in the survey
+    use: Product price link in the survey (read 2026-11-03)
   footer:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 1.6
     fontFamily: Noto Sans JP, sans-serif
-    use: Footer store-information link
+    use: Footer store-information link (read 2026-11-03)
   corporate-hero:
     fontSize: 38px
     fontWeight: 600

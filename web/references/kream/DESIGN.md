@@ -13,23 +13,23 @@ typography:
     fontSize: 16px
     fontWeight: 400
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Observed default live-commerce text on home and search.
+    use: Observed default live-commerce text on home and search (read 2026-07-13)
   utility:
     fontSize: 13px
     fontWeight: 400
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Observed search-filter control text.
+    use: Observed search-filter control text (read 2026-07-13)
   search:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 1.21
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Observed search input text.
+    use: Observed search input text (read 2026-07-13)
   tab-active:
     fontSize: 16px
     fontWeight: 700
     fontFamily: Pretendard Variable, Asta Sans, sans-serif
-    use: Observed active search-tab label.
+    use: Observed active search-tab label (read 2026-07-13)
 rounded:
   none: 0px
   sm: 6px
@@ -491,9 +491,3 @@ KREAM’s official service explanations are operational and sequential: search o
 
 ### Known Gaps
 
-- **Contrast, `home-tab`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-tab`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-input`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `recovery-button`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `gnb-link`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `sort-trigger`.** Text `#000000cc` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

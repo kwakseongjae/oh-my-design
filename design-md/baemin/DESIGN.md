@@ -477,6 +477,7 @@ Each row stays with the surface it was read on. Baemin publishes no type scale f
 - **Brand face:** Baemin WORK, for titles. No public way to get it was found, and no licence for others.
 - **Substitute, not the brand face:** Gothic A1 at weight 900 for Hangul: 2.2% wider, the same full square, with 21% less ink. NanumSquare Neo Heavy is the other choice, 4% narrower and just as tall. For Latin, Rubik at 900, as dark and as tall with softened corners, 9% narrower. The block-cut diagonal strokes that make WORK recognizable are lost in all of them. The website calls WORK's one file at weight 400 although it is Black, so the 400 of its two headline sizes is not the weight for a stand-in: that is 900, the only weight compared.
 - **For text around it:** Pretendard Variable, which Woowa's own site uses and which matches Apple SD Gothic Neo to within 1%.
+- For the device faces, 400 and 600 were compared, not 700 or 800.
 - **Safe default (not the brand face):** none listed.
 
 ### Values kept in prose

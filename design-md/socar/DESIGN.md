@@ -15,25 +15,25 @@ typography:
     fontWeight: 700
     lineHeight: 1.38
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Large current product heading
+    use: Large product heading (read 2026-07-12)
   h2:
     fontSize: 22px
     fontWeight: 700
     lineHeight: 1.36
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Section heading
+    use: Section heading (read 2026-07-12)
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Product body and list text
+    use: Product body and list text (read 2026-07-12)
   caption:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.57
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Supporting product copy
+    use: Supporting product copy (read 2026-07-12)
   card-name:
     fontSize: 16px
     fontWeight: 600
@@ -260,7 +260,7 @@ What distinguishes SOCAR from other Korean transportation apps (Kakao Mobility's
 
 **Key characteristics:**
 
-- Pretendard / PretendardVariable across the whole site — no custom typeface on web ([live inspect, socar.kr, 2026-05-13](https://www.socar.kr/))
+- Pretendard / PretendardVariable on the product pages read — no custom typeface seen on them ([live inspect, socar.kr, 2026-05-13](https://www.socar.kr/))
 - Body text in `#354153` instead of black — softens the page, signals "we are not a bank"
 - Borders in `#e5e8ef` — a near-imperceptible cool grey
 - Filled inputs use `#f2f3f8` background with `#b4bbcb` placeholder text
@@ -365,7 +365,7 @@ The two sites have two faces, and neither borrows the other's. The case study of
 | Role | Face | Size | Line height | Weight | Tracking | Use | Read |
 |---|---|---:|---:|---:|---:|---|---|
 | `guide-page` | Pretendard | 40px | 50px | 700 | -0.6px | page name of the guide | 2026-12-29 |
-| `h1` | Pretendard | 26px | 35.88px | 700 | normal | Large current product heading | 2026-07-12 |
+| `h1` | Pretendard | 26px | 35.88px | 700 | normal | Large product heading | 2026-07-12 |
 | `guide-lead` | Pretendard | 24px | 34px | 700 | normal | first line of the guide | 2026-12-29 |
 | `h2` | Pretendard | 22px | 29.92px | 700 | normal | Section heading | 2026-07-12 |
 | `offer-title` | Pretendard | 18px | 26px | 600 | normal | title of an offer | 2026-12-29 |
@@ -743,6 +743,3 @@ SOCAR speaks like a service that has done this hundreds of millions of times and
 
 - **Contrast, `primary-action`.** Text `#ffffff` on `#0078ff` measures 4.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `search-action`.** Text `#b4bbcb` on `#f2f3f8` measures 1.74:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-link`.** Text `#354153` on `#00000000` measures 2.03:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-input`.** Text `#354153` on `#00000000` measures 2.03:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-link`.** Text `#697383` on `#00000000` measures 4.38:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

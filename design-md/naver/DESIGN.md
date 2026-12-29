@@ -592,6 +592,7 @@ NAVER has drawn and given away typefaces since 2008, about 150 by its own count,
 - **Brand face:** NanumSquare Neo and NanumHuman, each on its own surface. Both can be installed free of charge. The portal and search have none: they are set in the device's own face.
 - **Substitute for Apple SD Gothic Neo, not the brand face:** Pretendard Variable, the same in width, height and darkness to within 1%. SUIT Variable matches the width and height exactly and sets 2% lighter. From Google Fonts only, IBM Plex Sans KR is nearest (2% wider).
 - **Substitute for NanumHuman, not the brand face, for tools that take Google Fonts only:** IBM Plex Sans KR has the same width and height but sets 13% lighter and loses the slanted, hand-made stroke ends. Noto Sans KR keeps more of the humanist build and is 3% wider.
+- For the device faces, 400 and 600 were compared, not 700 or 800.
 - **Safe default (not the brand face):** none listed; the faces above can be installed.
 
 ## Layout

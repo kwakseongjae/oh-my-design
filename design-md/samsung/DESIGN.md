@@ -352,8 +352,8 @@ Headings ask for Samsung Sharp Sans first, but that face has no Hangul. In a hea
 | `product-name` | SamsungOne Korean | 22px | 30px | 700 | normal | product name in a list | 2026-12-29 |
 | `price` | SamsungOne Korean | 20px | 26px | 700 | normal | price | 2026-12-29 |
 | `lead` | SamsungOne Korean | 18px | 23px | 400 | -0.25px | one line under a product | 2026-12-29 |
-| `body` | SamsungOne Korean | 16px | 21px | 400 | normal | — | 2026-12-29 |
-| `action` | SamsungOne Korean | 14px | 19px | 700 | normal | — | 2026-12-29 |
+| `body` | SamsungOne Korean | 16px | 21px | 400 | normal | text of a product card | 2026-12-29 |
+| `action` | SamsungOne Korean | 14px | 19px | 700 | normal | label of a filled button | 2026-12-29 |
 | `menu-head` | SamsungOne Korean | 12px | 16px | 700 | -0.24px | heads of the footer menu | 2026-12-29 |
 | `legal` | SamsungOne Korean | 11px | 15px | 400 | -0.22px | footer links | 2026-12-29 |
 
@@ -369,7 +369,7 @@ Only two weights are served, 400 and 700. Product and price lines are bold and s
 
 ### Brand face, substitute, safe default
 
-- **Brand faces:** Samsung Sharp Sans for Latin headings, SamsungOne Korean for everything else. No licence for others was found, so neither can be installed.
+- **Brand faces:** Samsung Sharp Sans for Latin headings, SamsungOne Korean for everything else. No licence for others and no download were found, so whether anyone else may use them is not established.
 - **Substitute for Samsung Sharp Sans, not the brand face:** Poppins: the same build from circles with a single-storey a, 1.6% wider and 9% darker. Work Sans is as dark and 1.1% narrower, with a two-storey a.
 - **Substitute for SamsungOne Korean, not the brand face:** Asta Sans for Hangul, 1.3% wider and just as dark; Pretendard Variable, 2.4% wider, has more weights. For Latin, Red Hat Display has the same width and darkness, and Sofia Sans the same squared curves, 3.3% narrower and 15% darker.
 - **Safe default (not the brand face):** none listed.
@@ -574,9 +574,3 @@ Samsung’s official brand story calls its expression bold, genuine, contemporar
 
 ### Known Gaps
 
-- **Contrast, `outlined-cta`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `underlined-cta`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `gnb-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `product-tile`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `icon-label-cta`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `brand-lnb-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
