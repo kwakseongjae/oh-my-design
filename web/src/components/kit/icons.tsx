@@ -7,6 +7,7 @@ const PATHS = {
   copy: <><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" /></>,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   down: <path d="M12 4v12m-5-5 5 5 5-5M5 20h14" />,
+  open: <path d="m6 9 6 6 6-6" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
   menu: <path d="M4 8h16M4 16h16" />,
 } satisfies Record<string, ReactNode>;

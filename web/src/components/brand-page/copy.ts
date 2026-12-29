@@ -23,6 +23,8 @@ export interface BrandPageCopy {
   copied: string;
   facts: { lead: string; faces: string; body: string };
   system: string;
+  /** The closed line that holds the whole file. */
+  full: string;
   ours: string;
   range: (from: string, to: string) => string;
   /** Before a value that does not say by itself what it measures. */
@@ -114,6 +116,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     copyColor: (label, hex) => `Copy ${label} ${hex}`, copied: "Copied",
     facts: { lead: "Main color", faces: "Typeface", body: "Body text" },
     system: "System font",
+    full: "Full DESIGN.md",
     ours: "This is our reading of the file, not the company's own words.",
     range: (from, to) => `${from} to ${to}`,
     field: { letterSpacing: "letter-spacing", lineHeight: "line height", fontWeight: "weight", height: "height", padding: "padding", rounded: "corners" },
@@ -173,6 +176,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     copyColor: (label, hex) => `${label} ${hex} 복사`, copied: "복사됨",
     facts: { lead: "대표색", faces: "서체", body: "본문" },
     system: "시스템 서체",
+    full: "DESIGN.md 전문",
     ours: "회사의 설명이 아니라 저희가 파일을 읽고 쓴 글입니다.",
     range: (from, to) => `${from}에서 ${to}까지`,
     field: { letterSpacing: "자간", lineHeight: "행간", fontWeight: "굵기", height: "높이", padding: "여백", rounded: "모서리" },

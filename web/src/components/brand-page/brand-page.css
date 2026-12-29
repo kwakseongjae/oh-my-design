@@ -125,6 +125,30 @@
 /* in the cell's own margin, so that nothing moves when another agent is picked */
 .bp-connect>small{position:absolute;left:12px;right:12px;bottom:8px}
 
+/* the whole file, behind one closed line */
+.bp-full{margin-top:112px;padding:6px;border-radius:28px;background:var(--sq-panel)}
+.bp-full summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-radius:22px;list-style:none;cursor:pointer}
+.bp-full summary::-webkit-details-marker{display:none}
+.kit .bp-full summary h2{margin:0;font-size:17px;font-weight:600;line-height:1.65;letter-spacing:-.02em;text-align:left}
+.bp-full summary svg{color:var(--sq-ink-2)}
+.bp-full[open] summary svg{transform:rotate(180deg)}
+.bp-full>div{max-height:560px;overflow:auto;overscroll-behavior:contain;padding:32px 36px;border-radius:22px;background:var(--sq-card);color:var(--sq-ink-2);font-size:15px;line-height:1.65;scrollbar-width:thin}
+.bp-full>div>:first-child{margin-top:0}
+.bp-full :is(h3,h4,h5,h6){margin:22px 0 8px;font-size:17px;font-weight:650;line-height:1.4;color:var(--sq-ink)}
+.bp-full h3{font-size:22px}
+.bp-full :is(h5,h6){font-size:15px}
+.bp-full :is(p,ul,ol,pre,table,blockquote){margin:0 0 12px}
+.bp-full :is(ul,ol){padding-left:20px;list-style:disc}
+.bp-full ol{list-style:decimal}
+.bp-full li>:is(ul,ol){margin:0}
+.bp-full a{color:var(--sq-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sq-ring)}
+.bp-full pre{padding:14px 16px;border-radius:12px;background:var(--sq-panel);white-space:pre-wrap}
+.bp-full table{width:100%;border-collapse:collapse;font-size:14px}
+.bp-full :is(th,td){padding:8px 12px 8px 0;border-bottom:1px solid var(--sq-ring);text-align:left;vertical-align:top}
+.bp-full th{font-weight:600;color:var(--sq-ink)}
+.bp-full blockquote{padding-left:16px;border-left:2px solid var(--sq-ring)}
+.bp-full hr{margin:22px 0;border:0;border-top:1px solid var(--sq-ring)}
+
 /* what follows once the first screen is gone */
 .bp-bar{position:fixed;z-index:30;left:50%;bottom:22px;transform:translate(-50%,90px);opacity:0;visibility:hidden;display:flex;align-items:center;gap:8px;padding:7px 7px 7px 18px;border-radius:var(--sq-r-pill);background:color-mix(in srgb,var(--sq-card) 95%,transparent);backdrop-filter:blur(22px);box-shadow:0 0 0 1px var(--sq-ring),0 24px 50px -20px rgba(0,0,0,.4);transition:transform .5s var(--ease),opacity .3s,visibility .5s}
 .bp-bar[data-on]{transform:translate(-50%,0);opacity:1;visibility:visible}
@@ -185,6 +209,9 @@
   .bp-ask{padding:22px}
   .bp-connect{padding:22px 16px}
   .bp-agents{grid-template-columns:repeat(3,minmax(0,1fr));--size:46px}
+  .bp-full{margin-top:72px}
+  .bp-full>div{max-height:420px;padding:24px 20px}
+  .bp-full table{display:block;overflow-x:auto}
   .bp-bar{left:14px;right:14px;bottom:14px;justify-content:space-between;transform:translateY(90px)}
   .bp-bar[data-on]{transform:none}
   .bp-bar b{margin-right:0;flex:1 1 0;min-width:0;font-size:15px}
