@@ -31,16 +31,44 @@ export function cssFontFamily(family?: string): string | undefined {
   return `${quotedFamily(normalized)}, ${SYSTEM_FONT_STACK}`;
 }
 
-function stylesheetFor(name: string): string | null {
-  if (/^Pretendard(?: Variable)?$/i.test(name)) {
-    return "https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
-  }
+/**
+ * The weights Google Fonts serves for each face this site draws in, checked one by one on 2026-12-28. A request outside a
+ * face's own range is refused whole, and the browser then sets the text in the next face without saying so. So a face
+ * that is not in this list counts as one that does not load.
+ */
+const GOOGLE_WEIGHTS: Readonly<Record<string, string>> = {
+  "DM Mono": "300;400;500",
+  "DM Sans": "100..900",
+  "IBM Plex Sans": "100..700",
+  Inconsolata: "200..900",
+  Inter: "100..900",
+  "JetBrains Mono": "100..800",
+  Manrope: "200..800",
+  "Noto Sans": "100..900",
+  "Noto Sans JP": "100..900",
+  "Noto Sans KR": "100..900",
+  "Noto Sans SC": "100..900",
+  "Noto Sans TC": "100..900",
+  "Noto Sans Thai": "100..900",
+  "Open Sans": "300..800",
+  Outfit: "100..900",
+  "Plus Jakarta Sans": "200..800",
+  Poppins: "100;200;300;400;500;600;700;800;900",
+  Roboto: "100..900",
+  "Roboto Mono": "100..700",
+  "Source Code Pro": "200..900",
+  "Space Mono": "400;700",
+  "Work Sans": "100..900",
+};
 
-  const info = lookupFont(name);
-  if (info.installable && info.source?.url.includes("fonts.google.com")) {
-    return `https://fonts.googleapis.com/css2?family=${encodeURIComponent(info.name)}:wght@100..900&display=swap`;
+/** The stylesheet that carries a face, and the family name inside it, which is what CSS has to ask for. */
+function webFace(name: string): { href: string; family: string } | null {
+  if (/^Pretendard(?: Variable)?$/i.test(name)) {
+    return { href: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css", family: "Pretendard Variable" };
   }
-  return null;
+  const family = lookupFont(name).name;
+  const weights = GOOGLE_WEIGHTS[family];
+  return weights ? { href: `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@${weights}&display=swap`, family } : null;
 }
 
 /**
@@ -61,13 +89,13 @@ export function resolveRuntimeFont(family: string): RuntimeFontResolution {
     };
   }
 
-  const stylesheetHref = stylesheetFor(requestedFamily);
-  if (stylesheetHref) {
+  const face = webFace(requestedFamily);
+  if (face) {
     return {
       requestedFamily,
-      cssFamily: cssFontFamily(requestedFamily)!,
+      cssFamily: cssFontFamily(face.family)!,
       mode: "real",
-      stylesheetHref,
+      stylesheetHref: face.href,
       label: "Live webfont loaded in preview",
     };
   }

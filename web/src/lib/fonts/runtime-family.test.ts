@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssFontFamily, resolveRuntimeFont, SYSTEM_FONT_STACK } from "./runtime-family";
 
-describe("builder runtime font resolution", () => {
+describe("which face a sample can be set in", () => {
   it("maps semantic System to a deterministic OS stack", () => {
     expect(cssFontFamily("System")).toBe(SYSTEM_FONT_STACK);
     expect(resolveRuntimeFont("System")).toMatchObject({ mode: "system", cssFamily: SYSTEM_FONT_STACK });
@@ -14,6 +14,25 @@ describe("builder runtime font resolution", () => {
     expect(font.mode).toBe("real");
     expect(font.stylesheetHref).toContain("pretendardvariable-dynamic-subset.css");
     expect(font.cssFamily).toContain('"Pretendard Variable"');
+  });
+
+  it("asks for the family the stylesheet carries, whatever the file calls it", () => {
+    expect(resolveRuntimeFont("Pretendard").cssFamily).toMatch(/^"Pretendard Variable"/);
+  });
+
+  it("asks only for weights the face has: a wider request is refused whole", () => {
+    expect(resolveRuntimeFont("Poppins").stylesheetHref).toContain("Poppins:wght@100;200;300;400;500;600;700;800;900");
+    expect(resolveRuntimeFont("JetBrains Mono").stylesheetHref).toContain("wght@100..800");
+  });
+
+  it("does not load a modified face as if it were the public one", () => {
+    expect(resolveRuntimeFont("NotionInter").mode).toBe("unavailable");
+  });
+
+  it("keeps an explicit stack as it is", () => {
+    expect(cssFontFamily("Pretendard, sans-serif")).toBe("Pretendard, sans-serif");
+    expect(cssFontFamily("LINESeed")).toContain('"LINESeed"');
+    expect(cssFontFamily("system-ui")).toBe(SYSTEM_FONT_STACK);
   });
 
   it("marks a proprietary Toss face unavailable instead of substituting it", () => {
