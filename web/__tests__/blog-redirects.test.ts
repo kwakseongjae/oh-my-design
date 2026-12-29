@@ -38,6 +38,8 @@ describe("blog redirects", () => {
       destination: `${site.BLOG_ORIGIN}/:path*`,
       permanent: true,
     });
+    // One rule for every locale segment: /blog/ja/<slug> lands on /ja/<slug> like /blog/en/<slug>.
+    expect(redirects.filter((rule) => rule.source.startsWith("/blog"))).toHaveLength(2);
   });
 
   it("keeps the pre-existing redirects intact", async () => {

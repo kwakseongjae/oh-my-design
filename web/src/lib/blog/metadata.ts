@@ -2,22 +2,18 @@
  * Metadata builders shared by the four blog routes (index and post, ko and en).
  *
  * hreflang lists only the locales a post actually has: advertising a Korean
- * alternate that 404s is worse than advertising none. x-default points at the
- * canonical locale when it exists, and at the only version otherwise.
+ * alternate that 404s is worse than advertising none. A post's x-default points
+ * at its primary edition (BlogPost.primary: the one its frontmatter names,
+ * otherwise Korean when it exists, then English, then Japanese). An index lists
+ * the published locales only (getBlogLocales), x-default on the first of them.
  */
 
 import type { Metadata } from "next";
 import { BLOG_CHROME } from "./i18n";
-import {
-  CANONICAL_LOCALE,
-  HTML_LANG,
-  OG_LOCALE,
-  POST_LOCALES,
-  type PostLocale,
-} from "./locales";
+import { HTML_LANG, OG_LOCALE, primaryLocale, type PostLocale } from "./locales";
 import { existsSync } from "fs";
 import { join } from "path";
-import { getPost, getPostLocales, lastModified, type BlogPost } from "./posts";
+import { getBlogLocales, getPost, getPostLocales, lastModified, type BlogPost } from "./posts";
 import { DEFAULT_OG_IMAGE, SITE_ORIGIN, blogFeedUrl, blogIndexUrl, blogPostUrl } from "@/lib/site";
 
 const SITE_NAME = "oh-my-design";
@@ -41,11 +37,11 @@ function indexImage(locale: PostLocale) {
 function languageMap(
   locales: PostLocale[],
   url: (locale: PostLocale) => string,
+  xDefault: PostLocale | undefined,
 ): Record<string, string> {
   const languages: Record<string, string> = {};
   for (const locale of locales) languages[HTML_LANG[locale]] = url(locale);
-  const fallback = locales.includes(CANONICAL_LOCALE) ? CANONICAL_LOCALE : locales[0];
-  if (fallback) languages["x-default"] = url(fallback);
+  if (xDefault) languages["x-default"] = url(xDefault);
   return languages;
 }
 
@@ -69,7 +65,7 @@ export function blogIndexMetadata(locale: PostLocale): Metadata {
     description: chrome.indexIntro,
     alternates: {
       canonical: url,
-      languages: languageMap([...POST_LOCALES], blogIndexUrl),
+      languages: languageMap(getBlogLocales(), blogIndexUrl, primaryLocale(getBlogLocales())),
       types: feedAlternate(locale),
     },
     openGraph: {
@@ -102,7 +98,7 @@ export function blogPostMetadata(slug: string, locale: PostLocale): Metadata {
     keywords: post.tags,
     alternates: {
       canonical: url,
-      languages: languageMap(locales, (l) => blogPostUrl(slug, l)),
+      languages: languageMap(locales, (l) => blogPostUrl(slug, l), post.primary),
       types: feedAlternate(post.locale),
     },
     openGraph: {

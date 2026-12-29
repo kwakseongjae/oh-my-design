@@ -2,7 +2,7 @@
  * Cover of the blog home: the home's own field (Asset: the blog field in design.md), as a still.
  */
 export const out = (locale) => "public/blog-assets/cover-home-" + locale + ".png";
-export const titles = { ko: "oh-my-design 블로그", en: "oh-my-design Blog" };
+export const titles = { ko: "oh-my-design 블로그", en: "oh-my-design Blog", ja: "oh-my-designブログ" };
 
 export const pictureCss = `
 .field{position:absolute;inset:0;background:#ffffff}

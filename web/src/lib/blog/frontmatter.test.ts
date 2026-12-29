@@ -52,6 +52,13 @@ describe("frontmatter", () => {
     expect(() => parseFrontmatter(withUpdated("2026-08-19"), "post.md")).toThrow(/earlier than date/);
   });
 
+  it("reads an optional primary edition, and rejects a locale the blog does not have", () => {
+    const withPrimary = (value: string) => VALID.replace("tags:", `primary: ${value}\ntags:`);
+    expect(parseFrontmatter(VALID, "post.md").data).not.toHaveProperty("primary");
+    expect(parseFrontmatter(withPrimary("ja"), "post.md").data.primary).toBe("ja");
+    expect(() => parseFrontmatter(withPrimary("zh"), "post.md")).toThrow("post.md: primary must be one of ko, en, ja — got zh");
+  });
+
   it("rejects a typo'd key instead of dropping it", () => {
     expect(() => parseFrontmatter(VALID.replace("tags:", "tag:"), "post.md")).toThrow(/unknown frontmatter key "tag"/);
   });

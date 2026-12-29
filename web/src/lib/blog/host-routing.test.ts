@@ -42,6 +42,11 @@ describe("routing on the blog host", () => {
     ["/sitemap.xml", { type: "rewrite", pathname: "/blog/sitemap.xml" }],
     ["/feed.xml", { type: "rewrite", pathname: "/blog/feed.xml" }],
     ["/en/feed.xml", { type: "rewrite", pathname: "/blog/en/feed.xml" }],
+    // The Japanese edition sits beside /en.
+    ["/ja", { type: "rewrite", pathname: "/blog/ja" }],
+    ["/ja/some-post", { type: "rewrite", pathname: "/blog/ja/some-post" }],
+    ["/ja/feed.xml", { type: "rewrite", pathname: "/blog/ja/feed.xml" }],
+    ["/blog/ja/some-post", { type: "redirect", pathname: "/ja/some-post" }],
   ];
 
   it.each(cases)("maps %s", (pathname, expected) => {

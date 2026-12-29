@@ -8,6 +8,8 @@
  * shipping a card with an empty title.
  */
 
+import { POST_LOCALES, isPostLocale, type PostLocale } from "./locales";
+
 export interface PostFrontmatter {
   title: string;
   description: string;
@@ -20,10 +22,15 @@ export interface PostFrontmatter {
    */
   updated?: string;
   tags: string[];
+  /**
+   * The post's primary edition, when it is not the first of POST_LOCALES the post has
+   * (lib/blog/locales.ts). The loader checks it against the post's other editions.
+   */
+  primary?: PostLocale;
 }
 
 const REQUIRED_KEYS = ["title", "description", "date", "tags"] as const;
-const OPTIONAL_KEYS = ["updated"] as const;
+const OPTIONAL_KEYS = ["updated", "primary"] as const;
 const ALLOWED_KEYS: readonly string[] = [...REQUIRED_KEYS, ...OPTIONAL_KEYS];
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -84,6 +91,10 @@ export function parseFrontmatter(
   }
   const tags = parsed.tags as string[];
   if (tags.length === 0) fail(source, "tags must not be empty");
+  const primary = parsed.primary as string | undefined;
+  if (primary !== undefined && !isPostLocale(primary)) {
+    fail(source, `primary must be one of ${POST_LOCALES.join(", ")} — got ${primary}`);
+  }
 
   return {
     data: {
@@ -92,6 +103,7 @@ export function parseFrontmatter(
       date,
       ...(updated !== undefined && { updated }),
       tags,
+      ...(primary !== undefined && { primary }),
     },
     body: raw.slice(end + 5).replace(/^\n+/, "").trimEnd(),
   };

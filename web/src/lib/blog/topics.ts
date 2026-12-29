@@ -17,12 +17,12 @@ export interface Topic {
 }
 
 export const TOPICS: readonly Topic[] = [
-  { id: "design-systems", label: { ko: "디자인 시스템", en: "Design systems" }, tags: ["design-systems", "DESIGN.md"] },
-  { id: "color", label: { ko: "컬러", en: "Color" }, tags: ["brand-color", "color"] },
-  { id: "typography", label: { ko: "타이포그래피", en: "Typography" }, tags: ["typography"] },
-  { id: "data", label: { ko: "데이터", en: "Data" }, tags: ["data"] },
-  { id: "ai", label: { ko: "AI", en: "AI" }, tags: ["ai"] },
-  { id: "release", label: { ko: "릴리스", en: "Releases" }, tags: ["release"] },
+  { id: "design-systems", label: { ko: "디자인 시스템", en: "Design systems", ja: "デザインシステム" }, tags: ["design-systems", "DESIGN.md"] },
+  { id: "color", label: { ko: "컬러", en: "Color", ja: "カラー" }, tags: ["brand-color", "color"] },
+  { id: "typography", label: { ko: "타이포그래피", en: "Typography", ja: "タイポグラフィ" }, tags: ["typography"] },
+  { id: "data", label: { ko: "데이터", en: "Data", ja: "データ" }, tags: ["data"] },
+  { id: "ai", label: { ko: "AI", en: "AI", ja: "AI" }, tags: ["ai"] },
+  { id: "release", label: { ko: "릴리스", en: "Releases", ja: "リリース" }, tags: ["release"] },
 ];
 
 /** A post's topics, in the order its tags list them, each once. */

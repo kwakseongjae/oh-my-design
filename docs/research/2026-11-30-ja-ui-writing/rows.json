@@ -1,0 +1,582 @@
+[
+ {
+  "run": "p1-A-r1",
+  "prompt": "fintech landing hero",
+  "file": "layout.tsx",
+  "line": 17,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r1",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 24,
+  "severity": "FYI",
+  "rule": "KW-35",
+  "match": "36% kanji of 532 kanji and hiragana",
+  "source": "UB, MZ (one company guide, Ubie, gives the 3:7 aim; one translation guide, Mozilla, the direction only)"
+ },
+ {
+  "run": "p1-A-r1",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 63,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r1",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 70,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r1",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 92,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r1",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 95,
+  "severity": "FYI",
+  "rule": "KW-02",
+  "match": "ご登録ありがとうございます",
+  "source": "MZ, WP, SH-app (one company guide, SmartHR, and two translation guides)"
+ },
+ {
+  "run": "p1-A-r2",
+  "prompt": "fintech landing hero",
+  "file": "layout.tsx",
+  "line": 7,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r2",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 25,
+  "severity": "FYI",
+  "rule": "KW-35",
+  "match": "37% kanji of 539 kanji and hiragana",
+  "source": "UB, MZ (one company guide, Ubie, gives the 3:7 aim; one translation guide, Mozilla, the direction only)"
+ },
+ {
+  "run": "p1-A-r2",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 27,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r2",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 61,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r2",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 64,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r2",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 74,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r2",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 98,
+  "severity": "FYI",
+  "rule": "KW-02",
+  "match": "ありがとうございます",
+  "source": "MZ, WP, SH-app (one company guide, SmartHR, and two translation guides)"
+ },
+ {
+  "run": "p1-A-r3",
+  "prompt": "fintech landing hero",
+  "file": "layout.tsx",
+  "line": 17,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r3",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 9,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r3",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 9,
+  "severity": "FYI",
+  "rule": "KW-35",
+  "match": "35% kanji of 639 kanji and hiragana",
+  "source": "UB, MZ (one company guide, Ubie, gives the 3:7 aim; one translation guide, Mozilla, the direction only)"
+ },
+ {
+  "run": "p1-A-r3",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 11,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r3",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 12,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r3",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 49,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r3",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 51,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p1-A-r3",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 78,
+  "severity": "FYI",
+  "rule": "KW-02",
+  "match": "ありがとうございます。",
+  "source": "MZ, WP, SH-app (one company guide, SmartHR, and two translation guides)"
+ },
+ {
+  "run": "p1-A-r3",
+  "prompt": "fintech landing hero",
+  "file": "page.tsx",
+  "line": 78,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r1",
+  "prompt": "mobile settings page",
+  "file": "layout.tsx",
+  "line": 6,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r1",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 26,
+  "severity": "FYI",
+  "rule": "KW-35",
+  "match": "34% kanji of 593 kanji and hiragana",
+  "source": "UB, MZ (one company guide, Ubie, gives the 3:7 aim; one translation guide, Mozilla, the direction only)"
+ },
+ {
+  "run": "p2-A-r1",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 27,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r1",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 29,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r1",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 78,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r1",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 81,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r1",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 83,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r1",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 87,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r1",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 90,
+  "severity": "FYI",
+  "rule": "KW-20",
+  "match": "閉じる",
+  "source": "DADS-md (government design system; modal dialogs)"
+ },
+ {
+  "run": "p2-A-r2",
+  "prompt": "mobile settings page",
+  "file": "layout.tsx",
+  "line": 6,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r2",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 29,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r2",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 29,
+  "severity": "FYI",
+  "rule": "KW-35",
+  "match": "37% kanji of 556 kanji and hiragana",
+  "source": "UB, MZ (one company guide, Ubie, gives the 3:7 aim; one translation guide, Mozilla, the direction only)"
+ },
+ {
+  "run": "p2-A-r2",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 31,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r2",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 68,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r2",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 70,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r2",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 74,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r2",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 86,
+  "severity": "FYI",
+  "rule": "KW-20",
+  "match": "閉じる",
+  "source": "DADS-md (government design system; modal dialogs)"
+ },
+ {
+  "run": "p2-A-r2",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 88,
+  "severity": "FYI",
+  "rule": "KW-62",
+  "match": "てもよろしいですか",
+  "source": "MS (translation guide only, Microsoft; for a question asking which action to take)"
+ },
+ {
+  "run": "p2-A-r3",
+  "prompt": "mobile settings page",
+  "file": "layout.tsx",
+  "line": 6,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r3",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 28,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r3",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 28,
+  "severity": "FYI",
+  "rule": "KW-35",
+  "match": "35% kanji of 488 kanji and hiragana",
+  "source": "UB, MZ (one company guide, Ubie, gives the 3:7 aim; one translation guide, Mozilla, the direction only)"
+ },
+ {
+  "run": "p2-A-r3",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 70,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r3",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 72,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r3",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 74,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r3",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 78,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p2-A-r3",
+  "prompt": "mobile settings page",
+  "file": "page.tsx",
+  "line": 91,
+  "severity": "FYI",
+  "rule": "KW-20",
+  "match": "閉じる",
+  "source": "DADS-md (government design system; modal dialogs)"
+ },
+ {
+  "run": "p3-A-r1",
+  "prompt": "SaaS pricing section",
+  "file": "page.tsx",
+  "line": 10,
+  "severity": "FYI",
+  "rule": "KW-35",
+  "match": "44% kanji of 700 kanji and hiragana",
+  "source": "UB, MZ (one company guide, Ubie, gives the 3:7 aim; one translation guide, Mozilla, the direction only)"
+ },
+ {
+  "run": "p3-A-r1",
+  "prompt": "SaaS pricing section",
+  "file": "page.tsx",
+  "line": 30,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p3-A-r1",
+  "prompt": "SaaS pricing section",
+  "file": "page.tsx",
+  "line": 36,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p3-A-r2",
+  "prompt": "SaaS pricing section",
+  "file": "page.tsx",
+  "line": 10,
+  "severity": "FYI",
+  "rule": "KW-35",
+  "match": "40% kanji of 709 kanji and hiragana",
+  "source": "UB, MZ (one company guide, Ubie, gives the 3:7 aim; one translation guide, Mozilla, the direction only)"
+ },
+ {
+  "run": "p3-A-r2",
+  "prompt": "SaaS pricing section",
+  "file": "page.tsx",
+  "line": 37,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p3-A-r2",
+  "prompt": "SaaS pricing section",
+  "file": "page.tsx",
+  "line": 38,
+  "severity": "FYI",
+  "rule": "KW-32",
+  "match": "！",
+  "source": "UB (one company guide, Ubie)"
+ },
+ {
+  "run": "p3-A-r2",
+  "prompt": "SaaS pricing section",
+  "file": "page.tsx",
+  "line": 55,
+  "severity": "FYI",
+  "rule": "KW-32",
+  "match": "！",
+  "source": "UB (one company guide, Ubie)"
+ },
+ {
+  "run": "p3-A-r3",
+  "prompt": "SaaS pricing section",
+  "file": "page.tsx",
+  "line": 10,
+  "severity": "FYI",
+  "rule": "KW-35",
+  "match": "42% kanji of 674 kanji and hiragana",
+  "source": "UB, MZ (one company guide, Ubie, gives the 3:7 aim; one translation guide, Mozilla, the direction only)"
+ },
+ {
+  "run": "p3-A-r3",
+  "prompt": "SaaS pricing section",
+  "file": "page.tsx",
+  "line": 51,
+  "severity": "FYI",
+  "rule": "KW-12",
+  "match": "あなた",
+  "source": "WP 3-5 (translation guide only; where English has you/your)"
+ },
+ {
+  "run": "p3-A-r3",
+  "prompt": "SaaS pricing section",
+  "file": "page.tsx",
+  "line": 55,
+  "severity": "FYI",
+  "rule": "KW-32",
+  "match": "！",
+  "source": "UB (one company guide, Ubie)"
+ }
+]

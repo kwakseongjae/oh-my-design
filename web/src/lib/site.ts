@@ -24,7 +24,7 @@
  *   *Href() — relative to whichever host is rendering. Links *within* the blog.
  */
 
-import { CANONICAL_LOCALE, localeSegment, type PostLocale } from "@/lib/blog/locales";
+import { ROOT_LOCALE, localeSegment, type PostLocale } from "@/lib/blog/locales";
 
 export const SITE_ORIGIN = "https://oh-my-design.kr";
 
@@ -53,17 +53,17 @@ function blogRoot(): string {
 }
 
 /** Absolute URL of the blog index in one locale. */
-export function blogIndexUrl(locale: PostLocale = CANONICAL_LOCALE): string {
+export function blogIndexUrl(locale: PostLocale = ROOT_LOCALE): string {
   return `${blogRoot()}${localeSegment(locale)}`;
 }
 
 /** Absolute URL of one post in one locale. */
-export function blogPostUrl(slug: string, locale: PostLocale = CANONICAL_LOCALE): string {
+export function blogPostUrl(slug: string, locale: PostLocale = ROOT_LOCALE): string {
   return `${blogRoot()}${localeSegment(locale)}/${slug}`;
 }
 
 /** Absolute URL of a blog feed in one locale. */
-export function blogFeedUrl(locale: PostLocale = CANONICAL_LOCALE): string {
+export function blogFeedUrl(locale: PostLocale = ROOT_LOCALE): string {
   return `${blogRoot()}${localeSegment(locale)}/feed.xml`;
 }
 
@@ -73,17 +73,17 @@ function blogBasePath(): string {
 }
 
 /** In-blog link to the index. Relative, so navigation stays client-side. */
-export function blogIndexHref(locale: PostLocale = CANONICAL_LOCALE): string {
+export function blogIndexHref(locale: PostLocale = ROOT_LOCALE): string {
   return `${blogBasePath()}${localeSegment(locale)}` || "/";
 }
 
 /** In-blog link to a post. Relative, so navigation stays client-side. */
-export function blogPostHref(slug: string, locale: PostLocale = CANONICAL_LOCALE): string {
+export function blogPostHref(slug: string, locale: PostLocale = ROOT_LOCALE): string {
   return `${blogBasePath()}${localeSegment(locale)}/${slug}`;
 }
 
 /** In-blog link to the RSS feed. Relative, same host as the page. */
-export function blogFeedHref(locale: PostLocale = CANONICAL_LOCALE): string {
+export function blogFeedHref(locale: PostLocale = ROOT_LOCALE): string {
   return `${blogBasePath()}${localeSegment(locale)}/feed.xml`;
 }
 

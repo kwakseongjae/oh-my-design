@@ -8,7 +8,7 @@ import { Markdown } from "@/components/markdown";
 import { BlogFooter } from "./blog-footer";
 import { BlogHeader } from "./blog-header";
 import { BLOG_CHROME, formatPostDate } from "@/lib/blog/i18n";
-import { OTHER_LOCALE, type PostLocale } from "@/lib/blog/locales";
+import type { PostLocale } from "@/lib/blog/locales";
 import type { BlogPost } from "@/lib/blog/posts";
 import { blogIndexHref, blogPostHref, siteHref } from "@/lib/site";
 import { docsHref } from "@/lib/docs/locales";
@@ -25,10 +25,10 @@ export function BlogPostView({
   availableLocales: PostLocale[];
 }) {
   const chrome = BLOG_CHROME[locale];
-  const other = OTHER_LOCALE[locale];
-  const switchTo = availableLocales.includes(other)
-    ? blogPostHref(post.slug, other)
-    : undefined;
+  const switchTo = availableLocales
+    .filter((l) => l !== locale)
+    .map((l) => ({ locale: l, href: blogPostHref(post.slug, l) }));
+  const japanese = post.locale === "ja";
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -39,12 +39,13 @@ export function BlogPostView({
           Table cells take break-word instead of anywhere (HG-9: "break-word where min-content must
           stay intact"), so a column grows to its longest word and the table's own overflow-x
           wrapper scrolls, rather than splitting 프로|젝트. Scoped to Korean: keep-all would make
-          Chinese or Japanese runs unbreakable.
+          Chinese or Japanese runs unbreakable. A Japanese post takes bp-ja instead (post-ja.css, loaded
+          by the (blog-ja) root layout): its face, size, leading and line breaking.
           A <picture> written into a post is a figure; the paragraph right after it is its caption.
           The space before ${ matters: Tailwind reads a class that touches ${ as one unknown token and writes no rule for it. */}
       <article
         id="main"
-        className={`mx-auto w-full min-w-0 max-w-3xl px-4 pt-12 pb-24 [overflow-wrap:anywhere] sm:px-6 [&_picture]:mt-8 [&_picture]:block [&_picture+p]:mt-3 [&_picture+p]:mb-8 [&_picture+p]:text-[13px] [&_picture+p]:text-muted-foreground ${post.locale === "ko" ? "[word-break:keep-all] [&_td]:[overflow-wrap:break-word] [&_th]:[overflow-wrap:break-word]" : ""}`}
+        className={`mx-auto w-full min-w-0 max-w-3xl px-4 pt-12 pb-24 [overflow-wrap:anywhere] sm:px-6 [&_picture]:mt-8 [&_picture]:block [&_picture+p]:mt-3 [&_picture+p]:mb-8 [&_picture+p]:text-[13px] [&_picture+p]:text-muted-foreground ${post.locale === "ko" ? "[word-break:keep-all] [&_td]:[overflow-wrap:break-word] [&_th]:[overflow-wrap:break-word]" : japanese ? "bp-ja" : ""}`}
         lang={post.locale}
       >
         <Link
@@ -73,7 +74,7 @@ export function BlogPostView({
 
         <h1
           className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl"
-          style={{ fontFamily: "var(--sq-f-en)" }}
+          style={japanese ? undefined : { fontFamily: "var(--sq-f-en)" }}
         >
           {post.title}
         </h1>

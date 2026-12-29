@@ -15,6 +15,7 @@ export function BlogFooter({ locale }: { locale: PostLocale }) {
   return (
     <SiteFooterA
       locale={locale}
+      blogLocale={locale}
       origin={siteHref("")}
       extraLinks={[
         { label: "Blog", href: blogIndexHref(locale) },

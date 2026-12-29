@@ -12,9 +12,9 @@
  *
  *   /                  → rewrite  /blog
  *   /<slug>            → rewrite  /blog/<slug>
- *   /en/<slug>         → rewrite  /blog/en/<slug>      (route lands in B3)
+ *   /en/<slug>         → rewrite  /blog/en/<slug>      (and /ja/<slug>)
  *   /blog, /blog/<...> → redirect /, /<...>            (one address per page)
- *   /feed.xml          → rewrite  /blog/feed.xml       (and /en/feed.xml)
+ *   /feed.xml          → rewrite  /blog/feed.xml       (and /en/feed.xml, /ja/feed.xml)
  *   /sitemap.xml       → rewrite  /blog/sitemap.xml
  *   /robots.txt        → rewrite  /blog/robots.txt
  *   /_next/*, /api/*   → untouched
@@ -28,6 +28,7 @@
  */
 
 import { BLOG_HOST } from "@/lib/site";
+import { POST_LOCALES, localeSegment } from "./locales";
 
 export type BlogHostAction =
   | { type: "rewrite"; pathname: string }
@@ -41,8 +42,7 @@ const BLOG_HOST_DEV = "blog.localhost";
  * asset and passes through; these have blog-specific routes behind them.
  */
 const BLOG_OWNED_FILES = new Set([
-  "/feed.xml",
-  "/en/feed.xml",
+  ...POST_LOCALES.map((locale) => `${localeSegment(locale)}/feed.xml`),
   "/sitemap.xml",
   "/robots.txt",
 ]);

@@ -15,7 +15,7 @@ import { createRequire } from "node:module";
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join, resolve, extname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { coverPage, W, H } from "./frame.mjs";
+import { coverPage, BLOG_NAME, JA_FONT, W, H } from "./frame.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = resolve(here, "../..");
@@ -26,8 +26,13 @@ const ROUTES = {
   "/fonts/": join(webRoot, "public/fonts/"),
   "/styles/": join(webRoot, "src/styles/"),
   "/vendor/": join(webRoot, "src/vendor/"),
+  "/cover-fonts/": join(here, "fonts/"),
 };
-const TYPES = { ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2", ".html": "text/html; charset=utf-8" };
+const TYPES = { ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2", ".ttf": "font/ttf", ".html": "text/html; charset=utf-8" };
+
+// A Japanese cover is set in a subset of Noto Sans JP (frame.mjs); a character outside it would fall back to
+// another face, so it stops the run instead (make a new subset: subset-ja-font.mjs).
+const jaGlyphs = new Set(readFileSync(join(here, "fonts", JA_FONT.glyphs), "utf8").trimEnd());
 
 const only = process.argv.slice(2);
 const specs = [];
@@ -44,6 +49,10 @@ const written = [];
 try {
   for (const spec of specs) {
     for (const locale of Object.keys(spec.titles)) {
+      if (locale === "ja") {
+        const missingGlyphs = [...new Set(spec.titles.ja.replaceAll("|", "") + BLOG_NAME.ja)].filter((c) => !jaGlyphs.has(c));
+        if (missingGlyphs.length) throw new Error(spec.id + "/ja: not in the Japanese subset: " + missingGlyphs.join("") + " (run subset-ja-font.mjs)");
+      }
       const html = coverPage({
         locale,
         title: spec.titles[locale],
