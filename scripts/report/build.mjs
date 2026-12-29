@@ -22,7 +22,7 @@
  * group starts a new block on the answer sheet when it changes. title is the short name used in the reply; ask the question.
  * request is something only the owner can do (a hand test); its results join the reply.
  * figure: { kind: "pair", before, after, caption, phone, tall }  two pictures, labelled 전 / 후
- *         { kind: "new" | "mock" | "now", items: [ { src, caption, phone, tall } ], caption }   새 화면 / 시안 / 지금
+ *         { kind: "new" | "mock" | "now", items: [ { src, caption, phone, tall } ], caption, label }   새 화면 / 시안 / 지금, or label
  * "tall" puts a whole-page picture in a frame that scrolls; "phone" shows a 390px picture at phone width. A picture opens
  * large when pressed.
  * Text fields are plain text; `code` in backticks becomes <code>, [text](https://…) a link. In body, blank lines split paragraphs
@@ -52,7 +52,7 @@ const shot = (src, label, o) => {
   return '<figure class="shot' + (o.phone ? " phone" : "") + '"><button type="button" class="frame' + (o.tall ? " tall" : "") + '" aria-label="' + esc(label) + ' 크게 보기"><img src="' + esc(src) + '" alt="' + esc(label) + '"' + size(path.join(dir, src)) + ' loading="lazy"></button><figcaption>' + esc(label) + "</figcaption></figure>";
 };
 const figure = (f) => {
-  const items = f.kind === "pair" ? [[f.before, "전", f], [f.after, "후", f]] : f.items.map((i) => [i.src, ({ mock: "시안", now: "지금" }[f.kind] ?? "새 화면") + (i.caption ? " · " + i.caption : ""), i]);
+  const items = f.kind === "pair" ? [[f.before, "전", f], [f.after, "후", f]] : f.items.map((i) => [i.src, (f.label ?? { mock: "시안", now: "지금" }[f.kind] ?? "새 화면") + (i.caption ? " · " + i.caption : ""), i]);
   return '<div class="fig"><div class="shots">' + items.map((x) => shot(...x)).join("") + "</div>" + (f.caption ? '<p class="cap">' + t(f.caption) + "</p>" : "") + "</div>";
 };
 

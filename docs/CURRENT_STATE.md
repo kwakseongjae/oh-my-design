@@ -20,10 +20,10 @@
 
 ## 다음
 
-1. **시안 답 대기(12/29 14:15 판):** 브랜드 페이지 가(두 칸, 추천)/나(한 줄), 로고 모음, 홈 첫 화면, 연결 화면, 빼 둔 세 곳(LINE, Cybozu, Loglass). 그린 도구 `scripts/report/mock-pages.mjs`(홈은 `mock-brands.mjs --only e-home`), 그림 `~/.omd-workers/reports/2026-12-28-platform/mock4/`.
+1. **시안 답 대기(12/29 14:15 판):** 브랜드 페이지 가(두 칸, 추천)/나(한 줄), 로고 모음, 홈 첫 화면, 연결 화면, 빼 둔 세 곳(LINE, Cybozu, Loglass), 포스터 · 카드뉴스 · PPT 방향, #179, #180. 그린 도구 `scripts/report/mock-pages.mjs`(홈은 `mock-brands.mjs --only e-home`), 그림 `~/.omd-workers/reports/2026-12-28-platform/mock4/`.
    오너 손이 필요한 것: Claude의 「항상 허용」, Aside의 Computer Use, ChatGPT · Muse · Grok 로그인, 피클(휴대폰).
-2. **합치기 대기:** #179(MCP 로고 검색 `search_logos`, 싣지 않는 곳은 다섯: LINE, Cybozu, Loglass, kintone, Google), #180(구글 서체 11개, 화면이 바뀜). 보고 페이지에 아직 안 올림.
-   도는 것(지시서 `docs/research/2026-12-29-platform/briefs/`): `media-proof`(가지 `research/media`, 결과물 `~/.omd-workers/reports/2026-12-29-media/`). 에이전트 시험 기록: `docs/research/2026-12-29-platform/1-agent-tests.md`(Codex 됨, Claude는 허용 단계).
+2. **합치기 대기:** #179(MCP 로고 검색 `search_logos`, 싣지 않는 곳은 다섯이고, 파일이 있는 것은 LINE, Cybozu, Loglass 셋), #180(구글 서체 11개, 화면이 바뀜).
+   도는 것(지시서 `docs/research/2026-12-29-platform/briefs/`): `media-proof`가 매체별 요약(가지 `feat/media-briefs`, #179 위, 지시서 brief-3). 만들어 본 결과와 결론: `~/.omd-workers/reports/2026-12-29-media/`, 가지 `research/media`의 `2-media.md`. 에이전트 시험 기록: `docs/research/2026-12-29-platform/1-agent-tests.md`(Codex 됨, Claude는 허용 단계).
 3. 승인 뒤 구현 → 프리뷰 → 최종 확인 → 합침. 그다음 폰 메뉴 B, 블로그 글 화면 B, 상위 100곳의 빈칸.
 
 ## 알아 둘 것
