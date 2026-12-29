@@ -15,6 +15,7 @@ const LICENSE_STYLES: Record<FontLicense, { chip: string; label: string }> = {
   "Brand-proprietary":  { chip: "sq-chip-err", label: "Brand-only" },
   System:               { chip: "sq-chip-muted", label: "System" },
   Mixed:                { chip: "sq-chip-mixed", label: "Mixed" },
+  "Own terms":          { chip: "sq-chip-ok", label: "Free · own licence" },
 };
 
 const ROLE_LABELS: Record<string, string> = {
