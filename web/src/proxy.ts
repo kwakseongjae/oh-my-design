@@ -1,16 +1,17 @@
 /**
- * Next 16 proxy (the former `middleware.ts` convention — that filename is
- * deprecated in 16 and having both files is a build error).
+ * Next 16 proxy (the former `middleware.ts` convention: that filename is
+ * deprecated in 16, and having both files is a build error).
  *
- * Sole job: serve the blog on blog.oh-my-design.kr out of this same app. The
- * decision table lives in @/lib/blog/host-routing so it can be unit-tested
- * without an edge runtime; this file only adapts it to NextResponse.
+ * Two jobs. On blog.oh-my-design.kr it maps bare paths onto the /blog routes of
+ * this same app (the decision table is @/lib/blog/host-routing, a pure function
+ * with its own tests). On the main host it sends alternate locale spellings to
+ * their landing, and `/` to the language a visitor chose.
  *
- * Requests on any other host fall straight through, so the main site behaves
- * exactly as it did before this file existed.
+ * Every run is billed, so `config.matcher` below names only those requests.
+ * Until 2026-12-29 it matched every file, and almost every run did nothing.
  */
 
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest, type ProxyConfig } from "next/server";
 import { resolveBlogHostRouting } from "@/lib/blog/host-routing";
 import { LOCALE_COOKIE, LOCALE_PATH_ALIASES, landingRedirectFor } from "@/lib/i18n/site-locales";
 
@@ -63,8 +64,24 @@ function localeRouting(request: NextRequest) {
 }
 
 export const config = {
-  // Framework and API traffic never needs host routing; skipping it here keeps
-  // the proxy off the hot path for assets. Everything else is decided by
-  // resolveBlogHostRouting, which no-ops on the main host.
-  matcher: ["/((?!_next/|api/).*)"],
-};
+  // Next extracts literals at build time. proxy.test.ts checks these against
+  // the locale rules. Blog routing still takes precedence on overlapping paths.
+  matcher: [
+    "/en",
+    "/zh-TW",
+    "/zh-Hant",
+    "/zh-hant",
+    "/zh-Hant-TW",
+    "/zh-hant-tw",
+    "/tw",
+    "/jp",
+    "/kr",
+    { source: "/", has: [{ type: "cookie", key: "omd-lang" }] },
+    {
+      // Mirror host-routing.ts: keep the four blog files and extensionless
+      // routes. Next also uses .rsc for page navigation and segment prefetch.
+      source: "/(feed\\.xml|en/feed\\.xml|sitemap\\.xml|robots\\.txt|(?!_next/|api/|og/|.*\\.(?!rsc$)[a-zA-Z0-9]+$).*)",
+      has: [{ type: "host", value: "blog\\.(?:oh-my-design\\.kr|localhost)" }],
+    },
+  ],
+} satisfies ProxyConfig;
