@@ -570,26 +570,72 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | Claim | Value | Method | Address | Read |
 |---|---|---|---|---|
 | face, sans | Die Grotesk | computed-style | https://www.notion.com/ | 2026-12-29 |
-| face, hangul | Apple SD Gothic Neo | computed-style | https://www.notion.com/ko | 2026-12-29 |
+| face, hangul | -apple-system | computed-style | https://www.notion.com/ko | 2026-12-29 |
 | face, help | NotionInter | computed-style | https://www.notion.com/help | 2026-12-29 |
+| colors.primary | #000000 (was #0075de, the blue of the main button, read 2026-07-13) | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| colors.on-primary | #ffffff | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| colors.surface | #f6f5f4 | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| colors.surface-hover | #dfdcd9 | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| colors.canvas | #ffffff | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| colors.ink | #000000 | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| colors.focus-ring | #78736f | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| colors.plan-layer | #f9f9f8 | computed-style | https://www.notion.com/pricing | 2026-12-29 |
+| colors.help-action | #0075de | live-state-probe | https://www.notion.com/help | 2026-12-29 |
+| colors.help-action-hover | #005bab | live-state-probe | https://www.notion.com/help | 2026-12-29 |
+| colors.help-link | #615d59 | computed-style | https://www.notion.com/help | 2026-12-29 |
+| rounded.pill | 9999px | computed-style | https://www.notion.com/ | 2026-12-29 |
+| rounded.card | 12px | computed-style | https://www.notion.com/ | 2026-12-29 |
+| rounded.help-topic | 4px | computed-style | https://www.notion.com/help | 2026-12-29 |
+| rounded.help-control | 8px | computed-style | https://www.notion.com/help | 2026-12-29 |
+| rounded.help-card | 16px | computed-style | https://www.notion.com/help | 2026-12-29 |
+| spacing.xs | 4 | computed-style | https://www.notion.com/ | 2026-12-29 |
+| spacing.sm | 8 | computed-style | https://www.notion.com/ | 2026-12-29 |
+| spacing.md | 12 | computed-style | https://www.notion.com/ | 2026-12-29 |
+| spacing.lg | 16 | computed-style | https://www.notion.com/ | 2026-12-29 |
+| spacing.xl | 24 | computed-style | https://www.notion.com/help | 2026-12-29 |
+| spacing.2xl | 32 | computed-style | https://www.notion.com/pricing | 2026-12-29 |
+| components.marketing-primary-action | type button; rounded 9999px; backgroundColor #000000; textColor #ffffff; padding 6px 23px; height 44px; typography 16px / 500; hover rgba(0, 0, 0, 0.75); pressed rgba(0, 0, 0, 0.898); focus bg rgba(0, 0, 0, 0.75); outline 2px solid #78736f; outline-offset 2px (was 8px corners, 36 and 38px high, #0075de; hover #005bab, read 2026-07-13) | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| components.marketing-secondary-action | type button; rounded 9999px; backgroundColor #f6f5f4; textColor #000000; padding 6px 23px; height 44px; typography 16px / 500; hover #dfdcd9; pressed #dfdcd9; focus bg #dfdcd9; outline 2px solid #78736f; outline-offset 2px | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| components.header-try | type button; rounded 9999px; padding 4px 12px; height 32px; typography 14px / 500; hover rgba(0, 0, 0, 0.1); pressed rgba(0, 0, 0, 0.1); focus outline 2px solid #78736f; outline-offset 2px | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| components.header-link | type button; rounded 9999px; padding 2px 12px; height 32px; typography 14px / 420; hover #f6f5f4; pressed #f6f5f4; focus outline 2px solid #78736f; outline-offset 2px | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| components.carousel-action | type button; rounded 9999px; backgroundColor #ffffff; border 1px solid rgba(0, 0, 0, 0.1); padding 0px; height 40px; hover #f6f5f4; pressed #f6f5f4; focus bg #f6f5f4; outline 2px solid #78736f; outline-offset 2px | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| components.language-picker | type button; rounded 9999px; backgroundColor #ffffff; border 1px solid rgba(0, 0, 0, 0.1); padding 8px 16px; height 38px; typography 14px / 500; hover #f6f5f4; pressed #f6f5f4; focus bg #f6f5f4; outline 2px solid #78736f; outline-offset 2px | live-state-probe | https://www.notion.com/ | 2026-12-29 |
+| components.picture-card | type card; backgroundColor #f6f5f4; rounded 12px; padding 0px | computed-style | https://www.notion.com/ | 2026-12-29 |
+| components.plan-card | type card; backgroundColor #f9f9f8; rounded 12px; padding 32px 32px 0px | computed-style | https://www.notion.com/pricing | 2026-12-29 |
+| components.docs-primary-action | type button; backgroundColor #0075de; textColor #ffffff; rounded 8px; padding 4px 14px; height 36px; typography 16px / 500; hover #005bab; pressed #005bab; focus bg #005bab; outline 2px solid #0075de; outline-offset 2px | live-state-probe | https://www.notion.com/help | 2026-12-29 |
+| components.docs-secondary-action | type button; backgroundColor #ffffff; border 1px solid rgba(0, 0, 0, 0.1); rounded 8px; padding 4px 14px; height 36px; typography 16px / 500; hover #f6f5f4; pressed #f6f5f4; focus bg #f6f5f4; outline 2px solid #0075de; outline-offset 2px | live-state-probe | https://www.notion.com/help | 2026-12-29 |
+| components.help-topic-link | type button; backgroundColor #f9f9f8; textColor #000000; rounded 4px; padding 4px 16px; height 28px; typography 14px / 400; hover opacity 0.7; pressed opacity 0.7; focus outline 2px solid #0075de; outline-offset 2px | live-state-probe | https://www.notion.com/help | 2026-12-29 |
+| components.help-search | type input; border 1px solid rgba(0, 0, 0, 0.08); rounded 200px; padding 16px 16px 16px 24px; height 56px; typography 16px / 400 | live-state-probe | https://www.notion.com/help | 2026-12-29 |
+| components.help-card | type card; backgroundColor #f6f5f4; rounded 16px; padding 24px | live-state-probe | https://www.notion.com/help | 2026-12-29 |
+| prose.shadow.picture-card | rgba(0,0,0,0.01) 0px 0.175px 1.041px, rgba(0,0,0,0.02) 0px 0.8px 2.925px, rgba(0,0,0,0.027) 0px 2.025px 7.847px, rgba(0,0,0,0.04) 0px 4px 18px | computed-style | https://www.notion.com/ | 2026-12-29 |
+| colors.muted | removed | | | 2026-12-29 |
+| colors.docs-layer | removed | | | 2026-12-29 |
+| colors.primary-hover | removed | | | 2026-12-29 |
+| rounded.docs-input | removed | | | 2026-12-29 |
+| rounded.control | removed | | | 2026-12-29 |
+| components.help-search | removed | | | 2026-12-29 |
 | hero | 80px / 80px, 500 (was 96px / 100px, 600, NotionInter, read 2026-07-13) | computed-style | https://www.notion.com/ | 2026-12-29 |
 | heading | 54px / 56px, 500 (was 54px / 56px, 700, NotionInter, read 2026-07-13) | computed-style | https://www.notion.com/ | 2026-12-29 |
-| lead | 20px / 30px, 420 | computed-style | https://www.notion.com/ | 2026-12-29 |
+| lead | 18px / 28px, 400 (was 20px / 30px, 420: words inside the picture of the app, not a size of the page, read 2026-12-29, corrected the same day) | computed-style | https://www.notion.com/ | 2026-12-29 |
 | body | 16px / 24px, 400 | computed-style | https://www.notion.com/ | 2026-12-29 |
 | action | 16px / 24px, 500 | computed-style | https://www.notion.com/ | 2026-12-29 |
 | label | 14px / 20px, 420 (was 14px / 20px, 500, NotionInter, read 2026-07-13) | computed-style | https://www.notion.com/ | 2026-12-29 |
 | footnote | 12px / 16px, 420 | computed-style | https://www.notion.com/ | 2026-12-29 |
+| card-title | 16px / 24px, 500 | computed-style | https://www.notion.com/ | 2026-12-29 |
 | help-title | 54px / 56px, 700, tracking -1.875px | computed-style | https://www.notion.com/help | 2026-12-29 |
 | help-heading | 32px / 40px, 700, tracking -0.75px | computed-style | https://www.notion.com/help | 2026-12-29 |
 | help-group | 20px / 28px, 700, tracking -0.125px | computed-style | https://www.notion.com/help | 2026-12-29 |
 | help-text | 16px / 24px, 400 | computed-style | https://www.notion.com/help | 2026-12-29 |
 | help-link | 15px / 20px, 400 | computed-style | https://www.notion.com/help | 2026-12-29 |
+| plan-title | 32px / 40px, 700 | computed-style | https://www.notion.com/pricing | 2026-12-29 |
+| plan-note | 13px / 20px, 420 | computed-style | https://www.notion.com/pricing | 2026-12-29 |
 | Die Grotesk | designed "in the long shadow of Helvetica"; Klim's first retail variable font | official-doc | https://klim.co.nz/fonts/die-grotesk/ | 2026-12-29 |
 | the picture of the app on the home page | set in the device's system face (system-ui), 14px / 20px at weight 450; the app itself was not opened | computed-style | https://www.notion.com/ | 2026-12-29 |
+| https://www.notion.com/product | shows the home page; an unknown address on notion.com asks for a sign-in (401), so it proves nothing about a page | computed-style | https://www.notion.com/product | 2026-12-29 |
 | alternative for Die Grotesk, latin | Hanken Grotesk. It shares the plain build and two-storey a of the Helvetica family. It is a little lighter and sets slightly wider. | measured | measurements/notion.die-grotesk.json | 2026-12-29 |
 | alternative for Die Grotesk, latin | Heebo. Almost the same darkness. Its small letters are larger, so one step smaller will do. | measured | measurements/notion.die-grotesk.json | 2026-12-29 |
 | alternative for NotionInter, latin | Inter. The next name in Notion's own font stack. Width and height are almost the same. | measured | measurements/notion.inter.json | 2026-12-29 |
-| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. Almost the same as the Korean page on an Apple device. Pair it with Hanken Grotesk for Latin. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for -apple-system, hangul | Pretendard Variable. Almost the same as the Korean page on an Apple device. Pair it with Hanken Grotesk for Latin. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 
 ## ohouse
 
