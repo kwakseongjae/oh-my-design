@@ -21,13 +21,13 @@ Order: https://oh-my-design.kr/design-systems, in the order the page lists them,
 | about | 92 | 613 |
 | a named face | 15 | 149 |
 | sizes | 7 | 81 |
-| lines | 57 | 473 |
-| – no stand-in | 29 | 171 |
-| – sizes do not name their face | 12 | 130 |
+| lines | 52 | 468 |
+| – no stand-in | 26 | 168 |
+| – sizes do not name their face | 10 | 128 |
 | – no sizes | 7 | 81 |
 | – no face | 9 | 66 |
 | – no weight | 0 | 25 |
-| alternatives | 52 | 443 |
+| alternatives | 46 | 437 |
 | spacing | 13 | 239 |
 | corners | 6 | 77 |
 | shadows | 66 | 495 |
@@ -63,16 +63,16 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 15 | KakaoBank (`kakaobank`) | 7 | 6 | 1 | · | about |
 | 16 | 여기어때 (`yeogiotte`) | 9 | 6 | 4 | 3 | about, logo files |
 | 17 | Notion (`notion`) | 6 | 6 | 2 | 1 | about, logo files |
-| 18 | SOCAR (`socar`) | 7 | 4 | 3 | 1 | about, lines (sizes do not name their face), alternatives, states (in words only) |
+| 18 | SOCAR (`socar`) | 7 | 6 | 3 | 1 | about, states (in words only) |
 | 19 | Wanted (`wanted`) | 7 | 4 | 1 | 1 | about, states (in words only) |
-| 20 | Olive Young (`oliveyoung`) | 7 | 2 | 1 | · | lead colour, body size, about, lines (no stand-in), alternatives, states (in words only) |
-| 21 | Kurly (`kurly`) | 8 | 3 | 3 | · | body size, about, states (in words only) |
-| 22 | Naver Pay (`naverpay`) | 10 | 6 | 1 | · | mark, body size, about, lines (no stand-in), alternatives, states (in words only), logo files |
-| 23 | Musinsa (`musinsa`) | 4 | 2 | 2 | · | about, states (in words only), logo files |
-| 24 | Toss Securities (`toss-securities`) | 5 | 3 | 4 | 2 | about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 20 | Olive Young (`oliveyoung`) | 7 | 6 | 1 | · | lead colour, body size, about, lines (no stand-in), states (in words only) |
+| 21 | Kurly (`kurly`) | 8 | 6 | 3 | · | body size, about, states (in words only) |
+| 22 | Naver Pay (`naverpay`) | 10 | 6 | 1 | · | mark, body size, about, states (in words only), logo files |
+| 23 | Musinsa (`musinsa`) | 4 | 6 | 2 | · | about, states (in words only), logo files |
+| 24 | Toss Securities (`toss-securities`) | 5 | 6 | 4 | 2 | about, states (in words only), logo files |
 | 25 | KREAM (`kream`) | 5 | 3 | 4 | · | about, states (in words only) |
-| 26 | The Pinkfong Company (`pinkfong`) | 4 | 3 | 4 | 1 | body size, about, lines (no stand-in), alternatives, states (in words only), logo files |
-| 27 | Ably (`ably`) | 9 | 6 | 4 | 1 | mark, body size, about, lines (sizes do not name their face), alternatives, logo files |
+| 26 | The Pinkfong Company (`pinkfong`) | 4 | 6 | 4 | 1 | body size, about, states (in words only), logo files |
+| 27 | Ably (`ably`) | 9 | 6 | 4 | 1 | mark, body size, about, logo files |
 | 28 | Netflix (`netflix`) | · | · | · | · | every value (written from prose), about, logo files |
 | 29 | Linear (`linear.app`) | 8 | 4 | 2 | 1 | about, logo files |
 | 30 | TVING (`tving`) | 6 | 4 | 3 | · | lead colour, about, spacing, states (in words only) |

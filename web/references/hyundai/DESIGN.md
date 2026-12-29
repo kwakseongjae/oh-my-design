@@ -16,6 +16,7 @@ typography:
     lineHeight: 58px
     letterSpacing: '-0.4px'
     fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    use: section title of the product home
   body:
     fontSize: 16px
     fontWeight: 400
@@ -28,6 +29,7 @@ typography:
     lineHeight: 18.4px
     letterSpacing: '-0.4px'
     fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+    use: button on a vehicle
   model-hero:
     fontSize: 72px
     fontWeight: 500
@@ -375,7 +377,7 @@ In a car card, the name of a figure is set in Head and the figure itself in Text
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Hyundai Sans, in the cuts Head KR and Text KR. No licence for others was found, so it cannot be installed.
+- **Brand face:** Hyundai Sans, in the cuts Head KR and Text KR. No licence for others and no download were found, so whether anyone else may use it is not established.
 - **Substitute for Head, not the brand face:** at weight 600, Asta Sans for Hangul: 0.5% wider, but 20% lighter. Pretendard Variable is 1.1% wider and 12% lighter, and 700 brings it closer. For Latin, Geist (2.3% wider) or Radio Canada (1.4% wider), both as dark.
 - **Substitute for Text, not the brand face:** at weight 600, Pretendard Variable for Hangul: 0.9% wider and as dark. Asta Sans is 7% lighter. For Latin, Red Hat Display; Heebo has the same width to within 0.1% but is 16% darker at 600, so use 500.
 - **Safe default (not the brand face):** none listed.

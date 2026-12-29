@@ -1106,6 +1106,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.marketing-title.use": {
+        "surface_id": "tossbank-home-2026-12",
+        "source_id": "tossbank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.lead.fontSize": {
         "surface_id": "tossbank-home-2026-12",
         "source_id": "tossbank-home-type",
@@ -1215,6 +1221,12 @@
         "captured": "2026-12-29"
       },
       "typography.navigation.fontFamily": {
+        "surface_id": "tossbank-home-2026-12",
+        "source_id": "tossbank-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.navigation.use": {
         "surface_id": "tossbank-home-2026-12",
         "source_id": "tossbank-home-type",
         "method": "computed-style",
@@ -1388,16 +1400,28 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 81,
+      "warnings": 83,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 10,
+      "unknown-typography-property": 12,
       "extension-component-property": 60,
       "contrast-ratio": 1,
       "orphaned-tokens": 10
     },
     "findings": [
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.marketing-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.navigation.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
       {
         "severity": "warning",
         "rule": null,

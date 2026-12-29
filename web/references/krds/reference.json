@@ -1121,6 +1121,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.display-large.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.display-medium.fontSize": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
@@ -1146,6 +1152,12 @@
         "captured": "2026-12-29"
       },
       "typography.display-medium.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.display-medium.use": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
         "method": "official-doc",
@@ -1181,6 +1193,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.display-small.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.heading-xlarge.fontSize": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
@@ -1206,6 +1224,12 @@
         "captured": "2026-12-29"
       },
       "typography.heading-xlarge.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xlarge.use": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
         "method": "official-doc",
@@ -1241,6 +1265,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.heading-large.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.heading-medium.fontSize": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
@@ -1260,6 +1290,12 @@
         "captured": "2026-12-29"
       },
       "typography.heading-medium.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-medium.use": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
         "method": "official-doc",
@@ -1289,6 +1325,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.heading-small.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.heading-xsmall.fontSize": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
@@ -1308,6 +1350,12 @@
         "captured": "2026-12-29"
       },
       "typography.heading-xsmall.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xsmall.use": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
         "method": "official-doc",
@@ -1337,6 +1385,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.heading-xxsmall.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.body-large.fontSize": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
@@ -1356,6 +1410,12 @@
         "captured": "2026-12-29"
       },
       "typography.body-large.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-large.use": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
         "method": "official-doc",
@@ -1385,6 +1445,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.body-medium.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.body-small.fontSize": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
@@ -1404,6 +1470,12 @@
         "captured": "2026-12-29"
       },
       "typography.body-small.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.use": {
         "surface_id": "krds-type-2026-12",
         "source_id": "krds-type-page",
         "method": "official-doc",
@@ -1432,6 +1504,12 @@
         "source_id": "krds-type-page",
         "method": "official-doc",
         "captured": "2026-12-29"
+      },
+      "typography.body-xsmall.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
       }
     },
     "conflicts": []
@@ -1440,15 +1518,94 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 65,
+      "warnings": 78,
       "infos": 2
     },
     "byRule": {
+      "unknown-typography-property": 13,
       "extension-component-property": 49,
       "contrast-ratio": 1,
       "orphaned-tokens": 15
     },
     "findings": [
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.display-large.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.display-small.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.heading-xlarge.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.heading-large.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.heading-medium.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.heading-small.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.heading-xsmall.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body-large.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body-medium.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body-small.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body-xsmall.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.display-medium.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.heading-xxsmall.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
       {
         "severity": "warning",
         "rule": "broken-ref",

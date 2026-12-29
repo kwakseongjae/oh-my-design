@@ -23,7 +23,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-07-13",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -36,6 +36,12 @@
         "kind": "brand-storefront",
         "url": "https://www.musinsa.com/brand/musinsastandard?gf=A",
         "inspected": "2026-07-12"
+      },
+      {
+        "id": "musinsa-home-2026-12",
+        "kind": "product",
+        "url": "https://www.musinsa.com/main/musinsa/recommend?gf=A",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -50,6 +56,12 @@
         "kind": "product-surface",
         "url": "https://www.musinsa.com/brand/musinsastandard?gf=A",
         "captured": "2026-07-12"
+      },
+      {
+        "id": "musinsa-home-type",
+        "kind": "product-surface",
+        "url": "https://www.musinsa.com/main/musinsa/recommend?gf=A",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -79,12 +91,6 @@
         "captured": "2026-07-12"
       },
       "colors.line": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-12"
-      },
-      "fonts.roles.sans": {
         "surface_id": "home",
         "source_id": "home-live",
         "method": "computed-style",
@@ -691,6 +697,264 @@
         "method": "computed-style",
         "selector": "surface-2::[data-omd-capture=\"40\"]",
         "captured": "2026-07-12"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.row-title.fontSize": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.row-title.fontWeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.row-title.lineHeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.row-title.fontFamily": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.row-title.use": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.fontSize": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.fontWeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.lineHeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.fontFamily": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-item.use": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.deal-line.fontSize": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.deal-line.fontWeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.deal-line.lineHeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.deal-line.fontFamily": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.deal-line.use": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-line.fontSize": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-line.fontWeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-line.lineHeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-line.fontFamily": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-line.use": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontSize": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontWeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.lineHeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontFamily": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.use": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-name.fontSize": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-name.fontWeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-name.lineHeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-name.fontFamily": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-name.use": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-caption.fontSize": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-caption.fontWeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-caption.lineHeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-caption.fontFamily": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-caption.use": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-tag.fontSize": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-tag.fontWeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-tag.lineHeight": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-tag.fontFamily": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-tag.use": {
+        "surface_id": "musinsa-home-2026-12",
+        "source_id": "musinsa-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-07-12"
+      },
+      "typography.nav.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-07-12"
       }
     }
   },
@@ -698,11 +962,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 39,
+      "warnings": 47,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 2,
+      "unknown-typography-property": 10,
       "extension-component-property": 29,
       "contrast-ratio": 4,
       "orphaned-tokens": 4
@@ -718,6 +982,54 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.nav.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.row-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.menu-item.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.deal-line.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-line.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.brand-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-caption.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-tag.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -943,6 +1255,96 @@
         "message": "'line' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Pretendard": {
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.838,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": -0.0079,
+              "avgAdvance": -0.0075,
+              "score": 0.0106,
+              "texture": 0.0398,
+              "inkDensity": 0.2264,
+              "brandInkDensity": 0.2288,
+              "brandXHeightRatio": 0.8459,
+              "brandAvgAdvance": 0.7328,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.kakaobank.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+            }
+          },
+          "reason": {
+            "ko": "구글 폰트만 쓰는 도구에서 고르세요. 무신사처럼 9px에서 13px 글자가 빽빽한 화면에서도 줄 길이가 거의 그대로입니다.",
+            "en": "For tools that take Google Fonts only. Lines stay almost as long even where 9 to 13px text is packed as tightly as at Musinsa."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Pretendard": {
+        "hangul": [
+          {
+            "family": "Noto Sans KR",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+            "metrics": {
+              "xHeightRatio": 0.8815,
+              "avgAdvance": 0.7708,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "humanist",
+              "delta": {
+                "xHeightRatio": 0.0356,
+                "avgAdvance": 0.038,
+                "score": 0.0441,
+                "texture": 0.0409,
+                "inkDensity": 0.2423,
+                "brandInkDensity": 0.2288,
+                "brandXHeightRatio": 0.8459,
+                "brandAvgAdvance": 0.7328,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.kakaobank.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+              }
+            },
+            "reason": {
+              "ko": "아주 작은 글자가 더 크게 보입니다. 5% 넓으니 상품 이름의 줄 수를 확인하세요.",
+              "en": "Very small text looks larger. It is 5% wider, so check how many lines a product name takes."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",
