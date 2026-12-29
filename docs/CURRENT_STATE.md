@@ -20,9 +20,9 @@
 2. **옮기면서 채우기:** 소개 글, 특징 네 칸, 서체와 대안, 색 이름. 많이 찾는 100곳부터.
 3. **dots와 Muse:** 둘 다 화면과 포스터까지 됨(12/29 16:23). 기록 `docs/research/2026-12-29-platform/6-muse-dots-by-hand.md`. 하루 한도 1천 번은 #181로 합침.
 4. **오너 답(17:03): 셋 다 추천대로.** 다음 목표는 `docs/ROADMAP.md` §5(찾게 하기 → 만들게 하기 → 고르게 하기). 방화벽 규칙, 50달러 알림(사이트 멈춤은 끔), #182, #183 끝. **유료 관측:** #183이 운영에 나간 때는 12/29 19:33. 12/30 저녁에 하루치 호출과 요금을 재고(전에는 12시간에 8만 6천 번), 줄었으면 oh-my-design에서만 끈다(오너 승인). **답 대기(12/29-15):** 1번 물음(기록은 위와 같은 폴더), 둘째 글, X와 Threads 첫 글. 피클은 오너가 시험, Grok Bot은 싣기만.
-5. **새 사이트(#178, `feat/brand-pages`):** 출시 차단 셋과 출시 전 열셋은 3ef0e867b로 끝. 남은 것은 brief-16의 「Answers」, 그다음 `fix/footer-contact`(바닥글)와 `feat/support`(문의 페이지, Neon) 합치기, Astra 재검수, 그림 새로, 최종 확인(`9-final-confirm.md`). 접힌 전문은 만들지 않는다. 프리뷰 `oh-my-design-git-feat-brand-pages-kwakseongjaes-projects.vercel.app`.
+5. **새 사이트(#178, `feat/brand-pages`):** 출시 차단 셋과 출시 전 열셋은 3ef0e867b로 끝. 바닥글과 문의 페이지까지 합침. 둘째 검수 뒤 여섯 가지(brief-18)를 site-build가 고치는 중. 그다음 푸시, CI, 프리뷰, 그림 새로, 최종 확인(`9-final-confirm.md`). 접힌 전문은 만들지 않는다. 프리뷰 `oh-my-design-git-feat-brand-pages-kwakseongjaes-projects.vercel.app`.
 6. **type-100:** 서른 곳과 Notion 끝, 여섯 가운데 revolut과 netflix 끝(3aad30e87). 순서는 brief-14(파일이 정본, 메시지가 유실된 적 있음). 소개 글 22곳은 새 사이트 가지에. 측정 도구를 고치는 지시는 brief-17(커밋하지 않음), 기록은 `~/.omd-workers/reports/2026-12-29-workers/honest-browser/record.md`.
-7. **블로그:** 글 화면 B와 첫 글은 승인됨(`blog/article-page`). #178 뒤에 합치고, 내기 직전에 `scripts/blog/kr-type.mjs`로 숫자를 다시 센다. 둘째 글(당근 느낌, Muse와 ChatGPT)은 `blog/agents-karrot`에 완성, 답 대기.
+7. **블로그:** 글 화면 B와 첫 글은 승인됨(`blog/article-page`). 숫자를 다시 세어 `blog/release`(#178 위)에 합쳐 둠. #178 뒤에 PR. 둘째 글(당근 느낌, Muse와 ChatGPT)은 `blog/agents-karrot`에 완성, 답 대기.
 지시서는 `docs/research/2026-12-29-platform/briefs/`, 끝난 소개 글은 `~/.omd-workers/reports/2026-12-28-platform/brand-notes/`. 세운 것: 부탁 글 다섯(brief-5, 가지 `feat/media-briefs`).
 그다음 폰 메뉴 B, 글 화면 B. 상태 기록은 가지 `research/media`(워크트리 `media`)에 있다.
 

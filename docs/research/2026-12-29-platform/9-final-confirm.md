@@ -29,3 +29,15 @@
 
 ## 확인하지 못한 것
 - 실제 조회 수로 정한 순서, 일반 ChatGPT 대화, 블로그 주소의 화면
+
+## 2026-12-29 저녁에 더해진 것 (최종 확인에 반드시 적기)
+- 부품 카드에 읽은 사이트가 한 줄 붙어 시안보다 16px 높다. 기록이 없으면 줄도 없다.
+- 대표색이 없어진 곳 13: dji, eslite, evaair, framer, newspicks, pega, recruit, stripe, syosetu, upbit, xpeng(강조색뿐), intuit, sktelecom(링크색뿐). 목록 카드, 공유 그림, 짧은 요약도 같다.
+- 그릴 부품이 없어진 곳: Richart, SurveyCake, eMAG (brief-18의 3번 뒤에 다시 확인).
+- 값을 읽은 날은 그 값의 기록에서 가져와 「언제부터 언제까지」로 보인다.
+- 연결 화면과 홈의 문장: 「이름만 말해도」가 아니라 oh-my-design을 함께 말하라고 적는다.
+- 시험하지 않은 에이전트에는 그렇다고 적는다. ChatGPT와 Claude는 연결만 해 봤다고 적는다.
+- MCP 서버 2.4.0: 토큰을 짧게 주는 것이 기본이 됐다.
+- Windows와 Android 실기기에서는 보지 않았다.
+- AGENTS.md 117번째 줄: site-build가 낸 문장은 "All nine agents in web/src/data/agents.ts are shown with their steps (owner, 2026-12-29); only those with a tested date are called tested." 오너가 정한다.
+- 출시 뒤로 미룬 것: 11-second-review.md의 S3, S4, L1, N5.
