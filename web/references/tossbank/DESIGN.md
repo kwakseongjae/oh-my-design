@@ -18,11 +18,13 @@ typography:
     fontWeight: 700
     lineHeight: 62.4px
     fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: title of a part of the home page; not a size of the app
   navigation:
     fontSize: 15px
     fontWeight: 500
     lineHeight: 22.5px
     fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: site menu
   docs-body:
     fontSize: 16px
     fontWeight: 400
@@ -366,7 +368,7 @@ Sizes and line heights here are the website's. They are not the steps of TDS, th
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Toss Product Sans. It is not offered to anyone, so it cannot be installed.
+- **Brand face:** Toss Product Sans. Toss does not provide the files ([Apps in Toss](https://developers-apps-in-toss.toss.im/faq.html)).
 - **Substitute, not the brand face:** Pretendard Variable for Hangul: 1.3% wider and almost as dark, so a dense list of accounts keeps its density. Asta Sans, on Google Fonts, is nearer in width (0.3%) and 3% lighter. For Latin, IBM Plex Sans (0.5% wider) or, rounder, Manrope (2.1% wider). The enlarged figures are lost in all of them.
 - **Safe default (not the brand face):** none listed.
 

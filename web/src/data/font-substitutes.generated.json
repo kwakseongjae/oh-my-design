@@ -12,8 +12,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Reddit+Sans",
         "reason": {
-          "ko": "영문의 너비와 굵기가 거의 같고 모양이 둥글고 담백합니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
-          "en": "Almost the same width and darkness in Latin, round and plain. It has no Hangul, so pair it with a Korean face."
+          "ko": "500 이하의 영문에 씁니다. 400과 500에서 재었고 너비와 굵기가 거의 같습니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+          "en": "For Latin up to 500, measured at 400 and 500, with almost the same width and darkness. It has no Hangul, so pair it with a Korean face."
         },
         "metrics": {
           "xHeightRatio": 0.7191,
@@ -53,8 +53,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Asta+Sans",
         "reason": {
-          "ko": "가늘거나 보통인 굵기에서 너비가 거의 같습니다. 더 옅고, 굵어져도 세리프로 바뀌지 않습니다.",
-          "en": "At light and regular weights the width is almost the same. It is lighter, and it never turns into a serif."
+          "ko": "500 이하에 씁니다. 400과 500에서 재었고 너비가 거의 같습니다. 더 옅고, 굵어져도 세리프로 바뀌지 않습니다.",
+          "en": "For weights up to 500, measured at 400 and 500. The width is almost the same. It is lighter, and it never turns into a serif."
         },
         "metrics": {
           "xHeightRatio": 0.838,
@@ -94,8 +94,8 @@
         "licence": "OFL-1.1",
         "source": "https://github.com/wanteddev/wanted-sans/blob/main/OFL.txt",
         "reason": {
-          "ko": "가늘거나 보통인 굵기에 알맞습니다. 둥근 영문이 29CM 로고와 결이 같습니다.",
-          "en": "For light and regular weights. Its round Latin has the feel of the 29CM logo."
+          "ko": "500 이하에 씁니다. 400과 500에서 재었습니다. 둥근 영문이 29CM 로고와 결이 같습니다.",
+          "en": "For weights up to 500, measured at 400 and 500. Its round Latin has the feel of the 29CM logo."
         },
         "metrics": {
           "xHeightRatio": 0.8448,
@@ -135,8 +135,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Hahmlet",
         "reason": {
-          "ko": "굵은 제목에 씁니다. 굵어지며 세리프가 되는 29CM 서체의 모습에 가깝고 글자는 더 넓습니다.",
-          "en": "For bold headlines. It is close to what the 29CM face becomes when heavy, and wider."
+          "ko": "700과 800의 제목에 씁니다. 29CM 서체 800을 이 서체 700과 견주었습니다. 굵어지며 세리프가 되는 모습에 가깝고 글자는 더 넓습니다.",
+          "en": "For headlines at 700 and 800. Its 700 was compared with 800 of the 29CM face. It is close to what that face becomes when heavy, and wider."
         },
         "metrics": {
           "xHeightRatio": 0.8856,
@@ -163,6 +163,90 @@
             "page": "https://www.29cm.co.kr/",
             "measured": "2026-12-29",
             "record": "docs/research/2026-12-29-platform/type-100/measurements/29cm.editorial-serif.json"
+          }
+        }
+      }
+    ],
+    "ably": [
+      {
+        "brandFamily": "Pretendard",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "구글 폰트만 쓰는 도구에서 고르세요. 11px 상품 정보처럼 작은 글자도 줄 길이가 거의 그대로입니다.",
+          "en": "For tools that take Google Fonts only. Small text such as an 11px product line keeps almost the same length."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0079,
+            "avgAdvance": -0.0075,
+            "score": 0.0106,
+            "texture": 0.0398,
+            "inkDensity": 0.2264,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Pretendard",
+        "script": "hangul",
+        "family": "Noto Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+        "reason": {
+          "ko": "에이블리가 셀러 사이트에서 쓰는 서체입니다. 상품 화면에 쓰면 5% 넓어집니다.",
+          "en": "ABLY sets its site for sellers in it. On a product screen it runs 5% wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8815,
+          "avgAdvance": 0.7708,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0356,
+            "avgAdvance": 0.038,
+            "score": 0.0441,
+            "texture": 0.0409,
+            "inkDensity": 0.2423,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
           }
         }
       }
@@ -344,8 +428,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Rubik",
         "reason": {
-          "ko": "가장 굵은 굵기로 쓰면 높이와 진하기가 비슷합니다. 모서리가 둥글고 글자가 더 좁습니다.",
-          "en": "At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower."
+          "ko": "굵기 900으로 쓰세요. 높이와 진하기가 비슷합니다. 모서리가 둥글고 글자가 더 좁습니다.",
+          "en": "Set it at 900. The height and darkness are close. The corners are soft and the letters narrower."
         },
         "metrics": {
           "xHeightRatio": 0.7429,
@@ -385,8 +469,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Gothic+A1",
         "reason": {
-          "ko": "가장 굵은 굵기로 쓰면 네모를 꽉 채우는 느낌이 같습니다. 더 옅고, 블록처럼 잘라 낸 획은 사라집니다.",
-          "en": "At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost."
+          "ko": "굵기 900으로 쓰세요. 네모를 꽉 채우는 느낌이 같고 조금 넓습니다. 더 옅고, 블록처럼 잘라 낸 획은 사라집니다.",
+          "en": "Set it at 900. It fills the square in the same way and runs a little wider. It is lighter, and the block-cut strokes are lost."
         },
         "metrics": {
           "xHeightRatio": 0.9419,
@@ -426,8 +510,8 @@
         "licence": "OFL-1.1",
         "source": "https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko",
         "reason": {
-          "ko": "가장 굵은 굵기로 쓰면 높이가 같고 글자가 네모반듯합니다. 조금 좁습니다.",
-          "en": "At its heaviest weight it is just as tall and nearly as square. It is a little narrower."
+          "ko": "굵기 900으로 쓰세요. 높이가 같고 글자가 네모반듯합니다. 조금 좁습니다.",
+          "en": "Set it at 900. It is just as tall and nearly as square. It is a little narrower."
         },
         "metrics": {
           "xHeightRatio": 0.9313,
@@ -1463,8 +1547,8 @@
         "licence": "OFL-1.1",
         "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
         "reason": {
-          "ko": "손으로 쓴 글씨에서 온 뼈대와 굵기가 닮았습니다. 끝이 살짝 들린 획과 큼직한 첫소리의 표정은 사라집니다.",
-          "en": "It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost."
+          "ko": "영문의 진하기가 거의 같고 글자는 조금 좁습니다. 획 끝의 기울기가 사라져 담백해 보입니다.",
+          "en": "Its Latin is almost as dark and a little narrower. The slanted stroke ends are lost, so it looks plainer."
         },
         "metrics": {
           "xHeightRatio": 0.7409,
@@ -1702,6 +1786,174 @@
         }
       }
     ],
+    "kream": [
+      {
+        "brandFamily": "Pretendard Variable",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "구글 폰트만 쓰는 도구에서 고르세요. 검고 굵은 검색어와 얇은 본문의 차이를 300에서 800까지의 굵기로 낼 수 있습니다.",
+          "en": "For tools that take Google Fonts only. Its weights from 300 to 800 keep the contrast between a bold search word and light text."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0079,
+            "avgAdvance": -0.0075,
+            "score": 0.0106,
+            "texture": 0.0398,
+            "inkDensity": 0.2264,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Pretendard Variable",
+        "script": "hangul",
+        "family": "IBM Plex Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+        "reason": {
+          "ko": "획의 끝이 각져 조금 더 단단해 보입니다. 글자가 조금 넓습니다.",
+          "en": "Its squarer stroke ends look a little harder. It sets a little wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8621,
+          "avgAdvance": 0.7514,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0162,
+            "avgAdvance": 0.0186,
+            "score": 0.021,
+            "texture": 0.0327,
+            "inkDensity": 0.2224,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      }
+    ],
+    "kurly": [
+      {
+        "brandFamily": "Pretendard",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "구글 폰트만 쓰는 도구에서 고르세요. 두 줄로 놓이는 상품 이름의 길이가 거의 그대로입니다.",
+          "en": "For tools that take Google Fonts only. A product name that takes two lines stays almost as long."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0079,
+            "avgAdvance": -0.0075,
+            "score": 0.0106,
+            "texture": 0.0398,
+            "inkDensity": 0.2264,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Pretendard",
+        "script": "hangul",
+        "family": "IBM Plex Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+        "reason": {
+          "ko": "가격 숫자가 더 또렷합니다. 글자가 조금 넓어 상품 이름이 한 줄 늘 수 있습니다.",
+          "en": "Its figures are clearer in prices. It sets a little wider, so a product name may take one more line."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8621,
+          "avgAdvance": 0.7514,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0162,
+            "avgAdvance": 0.0186,
+            "score": 0.021,
+            "texture": 0.0327,
+            "inkDensity": 0.2224,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      }
+    ],
     "linear.app": [
       {
         "brandFamily": "Berkeley Mono",
@@ -1861,6 +2113,90 @@
             "page": "https://www.ryohin-keikaku.jp/",
             "measured": "2026-12-29",
             "record": "docs/research/2026-12-29-platform/type-100/measurements/muji.mb101.json"
+          }
+        }
+      }
+    ],
+    "musinsa": [
+      {
+        "brandFamily": "Pretendard",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "구글 폰트만 쓰는 도구에서 고르세요. 무신사처럼 9px에서 13px 글자가 빽빽한 화면에서도 줄 길이가 거의 그대로입니다.",
+          "en": "For tools that take Google Fonts only. Lines stay almost as long even where 9 to 13px text is packed as tightly as at Musinsa."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0079,
+            "avgAdvance": -0.0075,
+            "score": 0.0106,
+            "texture": 0.0398,
+            "inkDensity": 0.2264,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Pretendard",
+        "script": "hangul",
+        "family": "Noto Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+        "reason": {
+          "ko": "아주 작은 글자가 더 크게 보입니다. 5% 넓으니 상품 이름의 줄 수를 확인하세요.",
+          "en": "Very small text looks larger. It is 5% wider, so check how many lines a product name takes."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8815,
+          "avgAdvance": 0.7708,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0356,
+            "avgAdvance": 0.038,
+            "score": 0.0441,
+            "texture": 0.0409,
+            "inkDensity": 0.2423,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
           }
         }
       }
@@ -2068,6 +2404,131 @@
             "page": "https://www.navercorp.com/main",
             "measured": "2026-12-29",
             "record": "docs/research/2026-12-29-platform/type-100/measurements/naver.nanum-human.json"
+          }
+        }
+      }
+    ],
+    "naverpay": [
+      {
+        "brandFamily": "Apple SD Gothic Neo",
+        "script": "hangul",
+        "family": "Pretendard Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+        "reason": {
+          "ko": "애플 기기에서 보는 개발자센터의 글자와 거의 같습니다. 어느 기기에서나 같은 모습이 필요할 때 씁니다.",
+          "en": "Almost the same as the developer center on an Apple device. Use it where every device must look alike."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8459,
+          "avgAdvance": 0.7328,
+          "weightRange": "45–920, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": -0.0056,
+            "avgAdvance": -0.0032,
+            "score": 0.006,
+            "texture": 0.0167,
+            "inkDensity": 0.2298,
+            "brandInkDensity": 0.2306,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.736,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 15,
+            "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.naver.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "NanumSquare",
+        "script": "hangul",
+        "family": "Noto Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+        "reason": {
+          "ko": "구글 폰트에 있습니다. 너비가 같고 조금 더 진합니다. 네모반듯한 느낌은 줄어듭니다.",
+          "en": "It is on Google Fonts, just as wide and a little darker. Some of the squareness is lost."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8815,
+          "avgAdvance": 0.7708,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": -0.013,
+            "avgAdvance": 0.0022,
+            "score": 0.0051,
+            "texture": 0.0995,
+            "inkDensity": 0.2394,
+            "brandInkDensity": 0.216,
+            "brandXHeightRatio": 0.8945,
+            "brandAvgAdvance": 0.7686,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 700",
+            "sizePx": 20,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.naverfincorp.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/naverpay.nanum-square.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "NanumSquare",
+        "script": "hangul",
+        "family": "NanumSquareNeo",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css",
+        "licence": "OFL-1.1",
+        "source": "https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko",
+        "reason": {
+          "ko": "네이버가 만든 같은 나눔스퀘어 계열이라 네모반듯한 인상이 이어집니다. 글자가 조금 넓습니다.",
+          "en": "NAVER's own face of the same NanumSquare name, so the square look stays. It sets a little wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.9134,
+          "avgAdvance": 0.7969,
+          "weightRange": "300, 400, 700, 800, 900 (static)",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": 0.0189,
+            "avgAdvance": 0.0283,
+            "score": 0.0261,
+            "texture": 0.0431,
+            "inkDensity": 0.2243,
+            "brandInkDensity": 0.216,
+            "brandXHeightRatio": 0.8945,
+            "brandAvgAdvance": 0.7686,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 700",
+            "sizePx": 20,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.naverfincorp.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/naverpay.nanum-square.json"
           }
         }
       }
@@ -2318,6 +2779,252 @@
             "page": "https://www.kakaobank.com/",
             "measured": "2026-12-29",
             "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      }
+    ],
+    "oliveyoung": [
+      {
+        "brandFamily": "CJONLYONENew",
+        "script": "latin",
+        "family": "Be Vietnam Pro",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Be+Vietnam+Pro",
+        "reason": {
+          "ko": "소문자 a가 한 층짜리이고 글자가 둥글고 넓은 점이 같습니다.",
+          "en": "It has the same single-storey a and the same wide, round letters."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7162,
+          "avgAdvance": 0.5059,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700, 800, 900 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": -0.0166,
+            "avgAdvance": 0.0101,
+            "score": 0.0203,
+            "texture": 0.0231,
+            "inkDensity": 0.2441,
+            "brandInkDensity": 0.2368,
+            "brandXHeightRatio": 0.7328,
+            "brandAvgAdvance": 0.4958,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "500, 700",
+            "drawnAt": "500, 700",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0066), chosen among the ties for its build: the same single-storey a and wide, round letters; by texture it would be Geist",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://corp.oliveyoung.com/ko",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/oliveyoung.onlyone.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "CJONLYONENew",
+        "script": "latin",
+        "family": "Inter",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Inter",
+        "reason": {
+          "ko": "너비와 진하기가 거의 똑같습니다. 소문자 a는 두 층입니다.",
+          "en": "Its width and darkness are almost identical. Its a has two storeys."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7457,
+          "avgAdvance": 0.4937,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0129,
+            "avgAdvance": -0.0021,
+            "score": 0.0088,
+            "texture": 0.0115,
+            "inkDensity": 0.2374,
+            "brandInkDensity": 0.2368,
+            "brandXHeightRatio": 0.7328,
+            "brandAvgAdvance": 0.4958,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "500, 700",
+            "drawnAt": "500, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://corp.oliveyoung.com/ko",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/oliveyoung.onlyone.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "CJONLYONENew",
+        "script": "hangul",
+        "family": "Noto Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+        "reason": {
+          "ko": "진하기와 너비가 거의 같습니다. 글자가 조금 더 큽니다.",
+          "en": "Almost the same darkness and width. The letters are a little larger."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8924,
+          "avgAdvance": 0.7711,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "humanist",
+          "delta": {
+            "xHeightRatio": 0.0281,
+            "avgAdvance": 0.0052,
+            "score": 0.0184,
+            "texture": 0.0255,
+            "inkDensity": 0.2982,
+            "brandInkDensity": 0.3019,
+            "brandXHeightRatio": 0.8643,
+            "brandAvgAdvance": 0.7659,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "500, 700",
+            "drawnAt": "500, 700",
+            "sizePx": 16,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://corp.oliveyoung.com/ko",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/oliveyoung.onlyone.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "CJONLYONENew",
+        "script": "hangul",
+        "family": "IBM Plex Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+        "reason": {
+          "ko": "글자 크기가 더 가깝습니다. 조금 좁고 옅습니다.",
+          "en": "Nearer in the size of the letters. It is a little narrower and lighter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8708,
+          "avgAdvance": 0.7514,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0065,
+            "avgAdvance": -0.0145,
+            "score": 0.0143,
+            "texture": 0.0345,
+            "inkDensity": 0.2878,
+            "brandInkDensity": 0.3019,
+            "brandXHeightRatio": 0.8643,
+            "brandAvgAdvance": 0.7659,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "500, 700",
+            "drawnAt": "500, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://corp.oliveyoung.com/ko",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/oliveyoung.onlyone.json"
+          }
+        }
+      }
+    ],
+    "pinkfong": [
+      {
+        "brandFamily": "Apple SD Gothic Neo",
+        "script": "hangul",
+        "family": "Pretendard Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+        "reason": {
+          "ko": "회사 소개 글에 씁니다. 애플 기기에서 보는 더핑크퐁컴퍼니 사이트와 거의 같습니다.",
+          "en": "For company text. It is almost the same as the site of The Pinkfong Company on an Apple device."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8459,
+          "avgAdvance": 0.7328,
+          "weightRange": "45–920, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": -0.0056,
+            "avgAdvance": -0.0032,
+            "score": 0.006,
+            "texture": 0.0167,
+            "inkDensity": 0.2298,
+            "brandInkDensity": 0.2306,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.736,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600",
+            "drawnAt": "400, 600",
+            "sizePx": 15,
+            "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.naver.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Pinkfong Baby Shark Font",
+        "script": "latin",
+        "family": "DM Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/DM+Sans",
+        "metrics": {
+          "xHeightRatio": 0.7086,
+          "avgAdvance": 0.4307,
+          "weightRange": "100–1000, variable wght axis",
+          "classification": "geometric",
+          "delta": {
+            "xHeightRatio": -0.0015,
+            "avgAdvance": 0.033,
+            "score": 0.0424,
+            "texture": 0.0125,
+            "inkDensity": 0.195,
+            "brandInkDensity": 0.1925,
+            "brandXHeightRatio": 0.7101,
+            "brandAvgAdvance": 0.3977,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400",
+            "drawnAt": "400",
+            "sizePx": 48,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.thepinkfongcompany.com/business",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pinkfong.baby-shark.json"
           }
         }
       }
@@ -2735,6 +3442,90 @@
         }
       }
     ],
+    "socar": [
+      {
+        "brandFamily": "Pretendard",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "구글 폰트만 쓰는 도구에서 고르세요. 차 이름과 시간이 한 줄에 놓이는 화면에서도 줄 길이가 거의 그대로입니다.",
+          "en": "For tools that take Google Fonts only. A line with a car and a time stays almost as long."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0079,
+            "avgAdvance": -0.0075,
+            "score": 0.0106,
+            "texture": 0.0398,
+            "inkDensity": 0.2264,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Pretendard",
+        "script": "hangul",
+        "family": "IBM Plex Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+        "reason": {
+          "ko": "쏘카가 브랜드 센터에서 쓰는 서체입니다. 제품 화면에 쓰면 글자가 조금 넓습니다.",
+          "en": "SOCAR sets its own brand center in it. On a product screen it runs a little wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8621,
+          "avgAdvance": 0.7514,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0162,
+            "avgAdvance": 0.0186,
+            "score": 0.021,
+            "texture": 0.0327,
+            "inkDensity": 0.2224,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      }
+    ],
     "toss": [
       {
         "brandFamily": "Toss Product Sans",
@@ -2858,6 +3649,172 @@
             "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
             "measured": "2026-10-20",
             "record": "docs/research/2026-10-20-r11/fonts/toss.measurements.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Toss Product Sans",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "글자 너비가 가장 가깝고 구글 폰트에서 바로 쓸 수 있습니다. 조금 더 옅게 보입니다.",
+          "en": "The nearest in width, and it is on Google Fonts. It looks a little lighter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0135,
+            "avgAdvance": 0.0022,
+            "score": 0.0104,
+            "texture": 0.0318,
+            "inkDensity": 0.2264,
+            "brandInkDensity": 0.2337,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.7231,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600, 700",
+            "drawnAt": "400, 600, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+          }
+        }
+      }
+    ],
+    "toss-securities": [
+      {
+        "brandFamily": "Toss Product Sans",
+        "script": "latin",
+        "family": "IBM Plex Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@100..700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+        "reason": {
+          "ko": "너비와 높이가 거의 같습니다. 획이 더 반듯해서 토스 서체의 부드러움은 조금 줄어듭니다.",
+          "en": "Almost the same width and height. It is squarer and more technical, so some of the softness is lost."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7393,
+          "avgAdvance": 0.4611,
+          "weightRange": "100–700, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0085,
+            "avgAdvance": 0.0021,
+            "score": 0.0074,
+            "texture": 0.0631,
+            "inkDensity": 0.1891,
+            "brandInkDensity": 0.1922,
+            "brandXHeightRatio": 0.7308,
+            "brandAvgAdvance": 0.459,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 600, 700",
+            "drawnAt": "400, 600, 700",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0056), chosen among the ties for its build: the stand-in this face has had since 2026-10-20 (docs/research/2026-10-20-r11/fonts/toss.md): one face, one answer; by texture it would be Pretendard Variable",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Toss Product Sans",
+        "script": "latin",
+        "family": "Manrope",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Manrope",
+        "reason": {
+          "ko": "굵기가 가장 비슷하고 글자가 더 둥급니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+          "en": "The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7501,
+          "avgAdvance": 0.4688,
+          "weightRange": "200–800, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0193,
+            "avgAdvance": 0.0098,
+            "score": 0.0174,
+            "texture": 0.0044,
+            "inkDensity": 0.1926,
+            "brandInkDensity": 0.1922,
+            "brandXHeightRatio": 0.7308,
+            "brandAvgAdvance": 0.459,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 600, 700",
+            "drawnAt": "400, 600, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Toss Product Sans",
+        "script": "hangul",
+        "family": "Pretendard Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+        "reason": {
+          "ko": "너비와 높이, 굵기가 모두 비슷해서 토스 화면의 밀도가 거의 그대로 남습니다. 크게 그린 숫자와 기호의 특징은 사라집니다.",
+          "en": "Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8459,
+          "avgAdvance": 0.7328,
+          "weightRange": "45–920, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": -0.0056,
+            "avgAdvance": 0.0097,
+            "score": 0.0068,
+            "texture": 0.0221,
+            "inkDensity": 0.2288,
+            "brandInkDensity": 0.2337,
+            "brandXHeightRatio": 0.8515,
+            "brandAvgAdvance": 0.7231,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 600, 700",
+            "drawnAt": "400, 600, 700",
+            "sizePx": 16,
+            "rule": "non-Google candidate scores 0.0068 ≤ 0.8 × best Google 0.0104 (Asta Sans)",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
           }
         }
       },
@@ -3065,6 +4022,90 @@
             "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
             "measured": "2026-12-29",
             "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+          }
+        }
+      }
+    ],
+    "wanted": [
+      {
+        "brandFamily": "Pretendard Variable",
+        "script": "hangul",
+        "family": "Asta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Asta+Sans",
+        "reason": {
+          "ko": "구글 폰트만 쓰는 도구에서 고르세요. 몽타주가 정한 크기와 자간을 그대로 써도 줄 길이가 거의 같습니다.",
+          "en": "For tools that take Google Fonts only. With the sizes and tracking of Montage, lines stay almost as long."
+        },
+        "metrics": {
+          "xHeightRatio": 0.838,
+          "avgAdvance": 0.7253,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0079,
+            "avgAdvance": -0.0075,
+            "score": 0.0106,
+            "texture": 0.0398,
+            "inkDensity": 0.2264,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Pretendard Variable",
+        "script": "hangul",
+        "family": "IBM Plex Sans KR",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+        "reason": {
+          "ko": "채용 공고처럼 긴 글에 어울립니다. 글자가 조금 넓어 줄이 먼저 바뀝니다.",
+          "en": "It suits long text such as a job post. It sets a little wider, so lines break sooner."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8621,
+          "avgAdvance": 0.7514,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0162,
+            "avgAdvance": 0.0186,
+            "score": 0.021,
+            "texture": 0.0327,
+            "inkDensity": 0.2224,
+            "brandInkDensity": 0.2288,
+            "brandXHeightRatio": 0.8459,
+            "brandAvgAdvance": 0.7328,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400, 700",
+            "drawnAt": "400, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.kakaobank.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
           }
         }
       }

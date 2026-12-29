@@ -96,7 +96,8 @@
      "fontWeight": 400,
      "lineHeight": "58px",
      "letterSpacing": "-0.4px",
-     "fontFamily": "HyundaiSansHeadKR, sans-serif"
+     "fontFamily": "HyundaiSansHeadKR, sans-serif",
+     "use": "section title of the product home"
     },
     "model-name": {
      "fontSize": "30px",
@@ -130,7 +131,8 @@
      "fontSize": "16px",
      "fontWeight": 500,
      "lineHeight": "18.4px",
-     "letterSpacing": "-0.4px"
+     "letterSpacing": "-0.4px",
+     "use": "button on a vehicle"
     },
     "quick-action": {
      "fontSize": "15px",
@@ -251,5 +253,23 @@
    "method": "computed-style",
    "read": "2026-07-13"
   }
- ]
+ ],
+ "setAt": {
+  "HyundaiSansHeadKR": {
+   "*": {
+    "400": 600,
+    "500": 600
+   }
+  },
+  "HyundaiSansTextKR": {
+   "*": {
+    "400": 600,
+    "500": 600
+   },
+   "Heebo": {
+    "400": 500,
+    "500": 500
+   }
+  }
+ }
 }

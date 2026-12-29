@@ -20,78 +20,78 @@ typography:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 20px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: Category navigation and search field
   meta:
     fontSize: 13px
     fontWeight: 400
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: Measured homepage footer links
   overlay-title:
     fontSize: 16px
     fontWeight: 500
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: Measured white product title inside the hover overlay
   section-title:
     fontSize: 30px
     fontWeight: 600
     lineHeight: 42px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: Home section title
   topic-title:
     fontSize: 18px
     fontWeight: 500
     lineHeight: 25.2px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: Home topic card
   product-title:
     fontSize: 16px
     fontWeight: 500
     lineHeight: 22.4px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: Product title
   menu-heading:
     fontSize: 14px
     fontWeight: 700
     lineHeight: 20px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: Top menu, first entries
   menu-item:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 14px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: Category menu entry
   legal:
     fontSize: 12px
     fontWeight: 500
     lineHeight: 19.2px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: Footer legal line
   about-figure:
     fontSize: 36px
     fontWeight: 600
     lineHeight: 40px
     letterSpacing: 2px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: About page, figures
   about-title:
     fontSize: 26px
     fontWeight: 600
     lineHeight: 28px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: About page, section title
   about-heading:
     fontSize: 18px
     fontWeight: 600
     lineHeight: 28px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: About page, heading
   about-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 28px
-    fontFamily: PingFang TC, Noto Sans TC, sans-serif
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
     use: About page, text
 rounded:
   none: 0px
@@ -199,6 +199,9 @@ fonts:
             provider: other
             label: substitute — not the brand face
             licence: OFL-1.1
+            setAt:
+              '500': 400
+              '600': 700
             why: About the same size, and rounder, so it feels warmer. It has no medium weights.
     Helvetica Neue:
       scripts:

@@ -76,7 +76,7 @@
    "source": "hyundaicard-home-type",
    "method": "computed-style",
    "family": [
-    "Apple SD Gothic Neo, sans-serif",
+    "-apple-system, Apple SD Gothic Neo, sans-serif",
     "hyundaicard-home-2026-12",
     "hyundaicard-home-type",
     "computed-style"
@@ -104,7 +104,8 @@
     "card-title": {
      "fontSize": "16px",
      "fontWeight": 500,
-     "lineHeight": "22px"
+     "lineHeight": "22px",
+     "use": "title of a product card"
     },
     "text": {
      "fontSize": "14px",

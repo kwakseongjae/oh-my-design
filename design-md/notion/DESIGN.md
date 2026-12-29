@@ -13,26 +13,31 @@ typography:
     fontWeight: 500
     lineHeight: 80px
     fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
+    use: first headline of a marketing page
   heading:
     fontSize: 54px
     fontWeight: 500
     lineHeight: 56px
     fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
+    use: title of a part of a marketing page
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
     fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
+    use: menu, cards and running text
   action:
     fontSize: 16px
     fontWeight: 500
     lineHeight: 24px
     fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
+    use: button on a marketing page
   label:
     fontSize: 14px
     fontWeight: 420
     lineHeight: 20px
     fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
+    use: menu trigger and small controls
   lead:
     fontSize: 20px
     fontWeight: 420

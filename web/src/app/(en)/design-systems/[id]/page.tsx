@@ -6,18 +6,20 @@
  */
 
 import { serializeJsonLd } from "@/lib/json-ld";
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import { BrandPage } from "@/components/brand-page/brand-page";
 import { BRAND_PAGE_COPY } from "@/components/brand-page/copy";
 import { TopBar } from "@/components/kit/top-bar";
+import { pageDescription } from "@/lib/brand-page/description";
 import { brandPage } from "@/lib/brand-page/page.server";
 import { getPopularity } from "@/lib/popularity.server";
 import { firstSentence } from "../archive-rows.server";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { getReferenceEnglishEditorial } from "@/lib/references/editorial";
-import { loadDetail, type LoadedDetail } from "@/lib/references/detail-loader.server";
+import { loadDetail } from "@/lib/references/detail-loader.server";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { koDetailPath } from "@/lib/i18n/ko-detail";
 import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
@@ -54,30 +56,14 @@ function detailTitle(name: string): string {
   return head;
 }
 
-/**
- * Answer-first extract — the 2-3 sentence summary Claude/Brave lift and cite.
- * Built from values the page shows (or the reviewed editorial summary), and used
- * as the meta / OG description and the JSON-LD `description`. The line under the h1 is
- * another one: from our notes on the brand, else from its recorded colours (lib/brand-page).
- */
-function buildSummary(
-  name: string,
-  detail: LoadedDetail | null,
-): string {
-  if (!detail) return "";
-  const editorial = getReferenceEnglishEditorial(detail.id);
-  if (editorial) return editorial.canonicalSummary;
-  const facts = [
-    detail.primary ? `${detail.primary} as a documented primary color` : null,
-    detail.fontFamily ? `${detail.fontFamily} for typography${detail.mono ? ` and ${detail.mono} for code` : ""}` : null,
-    detail.radius ? `${detail.radius} corner radius` : null,
-  ].filter(Boolean);
-  const factsSentence = facts.length > 0
-    ? `${name}'s reference documents ${facts.join(", ")}.`
-    : "";
-  const moodSentence = firstSentence(detail.mood).slice(0, 220).trim();
-  return [factsSentence, moodSentence].filter(Boolean).join(" ");
-}
+/** The page's model, asked for by the metadata and by the page; React keeps it for the request. */
+const load = cache(async (id: string) => {
+  const detail = loadDetail(id);
+  if (!detail) return null;
+  const page = brandPage(detail, refName(id), "en", await getPopularity());
+  // The meta, OG and Article description: values the page shows, then what the company is.
+  return { detail, page, description: pageDescription(page, firstSentence(detail.mood)) };
+});
 
 export async function generateStaticParams() {
   return REGISTRY.map(({ id }) => ({ id }));
@@ -89,19 +75,14 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const detail = loadDetail(id);
-  if (!detail) return { title: "Reference not found" };
-  const name = refName(id);
+  const loaded = await load(id);
+  if (!loaded) return { title: "Reference not found" };
+  const name = refName(id), desc = loaded.description;
   const path = `/design-systems/${id}`;
   const editorial = getReferenceEnglishEditorial(id);
-  // "{Name} DESIGN.md" + a short suffix; no site suffix, as before — the brand
-  // and the file name are the part a result needs to show. The answer-first
-  // summary is the description (extractable, and identical to the JSON-LD
-  // description).
+  // "{Name} DESIGN.md" + a short suffix; no site suffix, as before: the brand
+  // and the file name are the part a result needs to show.
   const title = detailTitle(name);
-  const desc =
-    buildSummary(name, detail) ||
-    `${name} DESIGN.md — colors, typography and components for your coding agent.`;
   return {
     title,
     description: desc,
@@ -140,11 +121,9 @@ export default async function DesignSystemDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const detail = loadDetail(id);
-  if (!detail) notFound();
-  const name = refName(id);
-  const page = brandPage(detail, name, "en", await getPopularity());
-  const summary = buildSummary(name, detail);
+  const loaded = await load(id);
+  if (!loaded) notFound();
+  const { detail, page, description } = loaded, name = refName(id);
   const pageUrl = `${SITE_URL}/design-systems/${id}`;
 
   // Article (dateModified feeds freshness; the day is at the foot of the page) and
@@ -156,7 +135,7 @@ export default async function DesignSystemDetailPage({
       "@type": "Article",
       inLanguage: "en",
       headline: BRAND_PAGE_COPY.en.h1(name),
-      description: summary,
+      description,
       mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
       about: { "@type": "Brand", name },
       ...(detail.referenceQuality.tokensExtractedAt || detail.referenceQuality.verifiedAt

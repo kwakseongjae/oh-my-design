@@ -112,7 +112,7 @@
 .kit .kit-note+.kit-note{margin-top:2px}
 
 /* what to ask for */
-.bp-ask{display:flex;flex-direction:column;min-height:206px;padding:26px 28px 24px}
+.bp-ask{display:flex;flex-direction:column;padding:26px 28px 24px}
 .bp-ask p{font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-.02em;text-wrap:pretty}
 
 /* the agents: one to pick, one button */
@@ -181,7 +181,7 @@
   .bp-logo{height:176px}
   .bp-shots{grid-template-columns:repeat(4,62%);gap:10px;margin:0 -14px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
   .bp-wide img{height:226px}
-  .bp-ask{min-height:170px;padding:22px}
+  .bp-ask{padding:22px}
   .bp-connect{padding:22px 16px}
   .bp-agents{grid-template-columns:repeat(3,minmax(0,1fr));--size:46px}
   .bp-bar{left:14px;right:14px;bottom:14px;justify-content:space-between;transform:translateY(90px)}

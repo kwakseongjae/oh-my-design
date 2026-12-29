@@ -47,11 +47,12 @@ describe("the collection of logos", () => {
   it.each(["en", "ko"] as const)("%s: has every company in the HTML and one heading", (locale) => {
     const all = logoRows(locale, NO_COUNTS);
     const html = renderToStaticMarkup(<LogosPage locale={locale} rows={all} />);
-    const grid = html.split('class="kit-panel lg-grid"')[1].split("<aside")[0];
-    const links = [...grid.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-    expect(links).toEqual(all.flatMap((r) => r.href ?? []));
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
     expect(html.match(/role="radio"/g)!.length).toBe(all.length + 5); // and five countries
+    // Without scripts each company still leads to its page here.
+    const links = [...html.matchAll(/<a class="kit-card kit-pick lg-cell" role="radio"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    expect(links).toEqual(all.flatMap((r) => (r.href ? [r.href] : [])));
+    expect(html.match(/<button[^>]*lg-cell/g) ?? []).toHaveLength(all.filter((r) => !r.href).length);
   });
 });
 

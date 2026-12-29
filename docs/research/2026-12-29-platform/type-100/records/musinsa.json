@@ -1,0 +1,149 @@
+{
+ "id": "musinsa",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "musinsa-home-2026-12",
+   "kind": "product",
+   "url": "https://www.musinsa.com/main/musinsa/recommend?gf=A",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "musinsa-home-type",
+   "kind": "product-surface",
+   "url": "https://www.musinsa.com/main/musinsa/recommend?gf=A",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "Pretendard",
+   "musinsa-home-2026-12",
+   "musinsa-home-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Pretendard": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "source": "https://github.com/orioncactus/pretendard",
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "every text of musinsa.com",
+   "platforms": [
+    "web"
+   ],
+   "note": "The stack asks for Pretendard Variable first, which the page does not serve; it serves the static weights 400 to 700."
+  }
+ },
+ "substitutes": {
+  "Pretendard": "pretendard.variable"
+ },
+ "steps": [
+  {
+   "surface": "musinsa-home-2026-12",
+   "source": "musinsa-home-type",
+   "method": "computed-style",
+   "family": [
+    "Pretendard, sans-serif",
+    "musinsa-home-2026-12",
+    "musinsa-home-type",
+    "computed-style"
+   ],
+   "roles": {
+    "row-title": {
+     "fontSize": "20px",
+     "fontWeight": 600,
+     "lineHeight": "26px",
+     "use": "title of a row of products"
+    },
+    "menu-item": {
+     "fontSize": "14px",
+     "fontWeight": 500,
+     "lineHeight": "20px",
+     "use": "links of the top bar"
+    },
+    "deal-line": {
+     "fontSize": "13px",
+     "fontWeight": 600,
+     "lineHeight": "18px",
+     "use": "coupon and sale lines, prices"
+    },
+    "product-line": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "lineHeight": "18px",
+     "use": "time left, names of brands in a list"
+    },
+    "product-name": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "17px",
+     "use": "name of a product"
+    },
+    "brand-name": {
+     "fontSize": "11px",
+     "fontWeight": 600,
+     "lineHeight": "14px",
+     "use": "brand above a product"
+    },
+    "product-caption": {
+     "fontSize": "11px",
+     "fontWeight": 400,
+     "lineHeight": "14px",
+     "use": "captions under small pictures"
+    },
+    "product-tag": {
+     "fontSize": "9px",
+     "fontWeight": 500,
+     "lineHeight": "12px",
+     "use": "coupon, release, exclusive"
+    }
+   }
+  }
+ ],
+ "facts": [],
+ "alternatives": [
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "구글 폰트만 쓰는 도구에서 고르세요. 무신사처럼 9px에서 13px 글자가 빽빽한 화면에서도 줄 길이가 거의 그대로입니다.",
+    "en": "For tools that take Google Fonts only. Lines stay almost as long even where 9 to 13px text is packed as tightly as at Musinsa."
+   }
+  },
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "Noto Sans KR",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "아주 작은 글자가 더 크게 보입니다. 5% 넓으니 상품 이름의 줄 수를 확인하세요.",
+    "en": "Very small text looks larger. It is 5% wider, so check how many lines a product name takes."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Pretendard, sans-serif",
+   "roles": [
+    "body",
+    "nav"
+   ],
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "read": "2026-07-12"
+  }
+ ]
+}

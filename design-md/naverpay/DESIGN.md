@@ -20,60 +20,89 @@ typography:
     fontSize: 32px
     fontWeight: 700
     lineHeight: 1.19
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: 'Design-guide page title (h3.title, #1e1e23, 38px line)'
   guide-subtitle:
     fontSize: 22px
     fontWeight: 700
     lineHeight: 1.27
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: 'Design-guide section title (h4.sub_title, #1e1e23, 28px line)'
   guide-lede:
     fontSize: 15px
     fontWeight: 400
     lineHeight: 1.4
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: 'Design-guide description paragraph (p.description, #1e1e23, 21px line)'
   guide-nav:
     fontSize: 18px
     fontWeight: 500
     lineHeight: 1.33
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: Design-guide side navigation link (24px line); the current item is 700
   top-nav:
     fontSize: 15px
     fontWeight: 400
-    lineHeight: 1.4
-    use: Developer-center top navigation link (21px line); hover and current are 700
+    lineHeight: 21px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: top menu of the developer center; 700 on hover and for the current page
   guide-note:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.46
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: 'Bridge-guide annotation text (p.bridge_guide_text, #404048, 19px line)'
   footer-link:
     fontSize: 14px
     fontWeight: 400
-    lineHeight: 1.43
-    use: Developer-center footer sitemap link (#767678, 20px line)
+    lineHeight: 20px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: footer links of the developer center
   prompt-title:
     fontSize: 22px
     fontWeight: 700
-    lineHeight: 1.36
+    lineHeight: 30px
     letterSpacing: '-0.5px'
-    use: Developer-center home prompt heading (h3.title_prompt, 30px line)
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: heading on the home of the developer center
   corporate-hero:
     fontSize: 53px
     fontWeight: 900
-    lineHeight: 1.11
+    lineHeight: 59px
     letterSpacing: '-1px'
-    use: Naver Financial corporate hero headline in NanumSquare (59px line)
+    fontFamily: NanumSquare, Noto Sans KR, sans-serif
+    use: headline of the company site
   corporate-lede:
     fontSize: 20px
     fontWeight: 600
-    lineHeight: 1.6
+    lineHeight: 32px
     letterSpacing: '-0.5px'
-    use: Naver Financial corporate hero sub-line in NanumSquare (32px line)
+    fontFamily: NanumSquare, sans-serif
+    use: line under that headline
   corporate-section:
     fontSize: 18px
     fontWeight: 900
-    lineHeight: 1.39
-    use: Naver Financial corporate section title in NanumSquare (25px line)
+    lineHeight: 25px
+    fontFamily: NanumSquare, Noto Sans KR, sans-serif
+    use: section title of the company site
+  corporate-news:
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 28px
+    fontFamily: NanumSquare, sans-serif
+    use: title of a news item
+  corporate-menu:
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 21.6px
+    fontFamily: NanumSquare, sans-serif
+    use: main menu
+  corporate-address:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 16.8px
+    fontFamily: NanumSquare, Noto Sans KR, sans-serif
+    use: footer
 rounded:
   hover-pill: 8px
   chip: 10px
@@ -176,7 +205,57 @@ components:
     use: Naver Financial corporate footer family-site select (button.btn_toggle) at surface-3::[data-omd-capture="30"], 168 x 35, letter-spacing -0.3px
 fonts:
   roles:
+    developers: Apple SD Gothic Neo
     corporate: NanumSquare
+  faces:
+    Apple SD Gothic Neo:
+      scripts:
+        - hangul
+      evidence:
+        - live-surface-use
+      surface: the developer center and design guide, on Apple devices
+      platforms:
+        - web
+      source: https://developers.pay.naver.com/
+      distribution: none-asserted
+      note: Apple's system face, with San Francisco for Latin; the page loads no font. Nanum Gothic and Malgun Gothic come later in the stack.
+      substitutes:
+        hangul:
+          family: Pretendard Variable
+          provider: other
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same as the developer center on an Apple device. Use it where every device must look alike.
+    NanumSquare:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: naverfincorp.com, the company site
+      platforms:
+        - web
+      source: https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko
+      distribution: unresolved
+      note: One of NAVER's Nanum fonts. NAVER's licence page opens the Nanum fonts under the Open Font License, but its list names NanumSquare Round and Neo, not this cut.
+      substitutes:
+        hangul:
+          family: Noto Sans KR
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          setAt:
+            '600': 700
+          why: It is on Google Fonts, just as wide and a little darker. Some of the squareness is lost.
+      alternatives:
+        hangul:
+          - family: NanumSquareNeo
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            setAt:
+              '600': 700
+            why: NAVER's own face of the same NanumSquare name, so the square look stays. It sets a little wider.
 ---
 
 # Design System Inspiration of Naver Pay
@@ -261,34 +340,54 @@ The company describes the arc in its own words: a simple payment connected seaml
 
 ## Typography
 
-### Font evidence by class
-- **Live surface-use:** NanumSquare is loaded on the Naver Financial corporate site from its own server (woff, eot and OTF files under /font/) and renders every text role there — navigation, hero, section titles, links and footer. It is scoped to that corporate surface and is not the developer surfaces' face.
-- **Developer center and design guide:** no webfont is loaded. Text computes to the operating system's own stack (Apple's system face first, then Apple SD Gothic Neo, Nanum Gothic and Malgun Gothic), so these surfaces have no brand face to specimen; their sizes and weights are still recorded below.
-- **Official product-use:** none of the pages opened in this pass names a UI typeface for Naver Pay.
-- **Official distributed font assets:** none opened in this pass; no Naver Pay font download or licence page was read.
-- **Declared-only:** NotoSans (Light and Regular faces declared on the corporate site, no visible use) and swiper-icons (the carousel library's embedded icon font).
-- **Unresolved:** a June 2026 reading of the merchant center reported NanumSquareNeo for hero headlines and Pretendard for UI text. That host is outside the capture policy and was not re-observed, so neither face is promoted. NanumSquare's licence was not opened in this pass.
+### Faces by surface and script
 
-### Hierarchy
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| Developer center and design guide | Apple SD Gothic Neo on Apple devices | San Francisco | drawn by Chromium on macOS, 2026-12-29 (the design guide: read 2026-09-30) |
+| the same on other devices | the first the device has: Nanum Gothic or Malgun Gothic | the same | the stack of the page; not seen drawn |
+| The company site, naverfincorp.com | NanumSquare | NanumSquare | drawn 2026-12-29, from its own files |
+| Naver Pay inside the NAVER app, and payment screens | not established | not established | no source read here names a face |
 
-| Role | Surface | Size | Weight | Line height | Notes |
-|------|---------|------|--------|-------------|-------|
-| Guide title | Design guide | 32px | 700 | 38px | `#1e1e23` |
-| Guide section | Design guide | 22px | 700 | 28px | `#1e1e23` |
-| Guide description | Design guide | 15px | 400 | 21px | `#1e1e23` |
-| Guide side nav | Design guide | 18px | 500 (current 700) | 24px | `#404048`, current `#09aa5c` |
-| Top nav | Developer center | 15px | 400 (hover/current 700) | 21px | `#aaaaac` |
-| Guide annotation | Design guide | 13px | 400 | 19px | `#404048` |
-| Prompt heading | Developer center | 22px | 700 | 30px | tracking -0.5px |
-| Footer link | Developer center | 14px | 400 | 20px | `#767678` |
-| Corporate hero | Corporate | 53px | 900 | 59px | NanumSquare, tracking -1px |
-| Corporate sub-line | Corporate | 20px | 600 | 32px | NanumSquare, tracking -0.5px |
-| Corporate section | Corporate | 18px | 900 | 25px | NanumSquare |
+The developer pages ask for `-apple-system, system-ui, helvetica, "Apple SD Gothic Neo", NanumGothic, MalgunGothic` and load no font. NanumSquare belongs to the company site only.
 
-### Principles
-- **Weight carries state.** A navigation link moves from 400 to 700 when hovered or current; colour and fill do the rest.
-- **Quiet UI, loud corporate.** The developer surfaces stay on system text at 13–32px; the corporate site is the one place that sets heavy 900 display type.
-- **Hangul first.** Every captured heading and label is Korean; sizes are tuned for dense Korean text rather than Latin display.
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `corporate-hero` | NanumSquare | 53px | 59px | 900 | -1px | headline of the company site | 2026-12-29 |
+| `guide-title` | device | 32px | 38.08px | 700 | normal | Design-guide page title (h3.title, #1e1e23, 38px line) | 2026-09-30 |
+| `guide-subtitle` | device | 22px | 27.94px | 700 | normal | Design-guide section title (h4.sub_title, #1e1e23, 28px line) | 2026-09-30 |
+| `prompt-title` | device | 22px | 30px | 700 | -0.5px | heading on the home of the developer center | 2026-12-29 |
+| `corporate-lede` | NanumSquare | 20px | 32px | 600 | -0.5px | line under that headline | 2026-12-29 |
+| `corporate-news` | NanumSquare | 20px | 28px | 600 | normal | title of a news item | 2026-12-29 |
+| `guide-nav` | device | 18px | 23.94px | 500 | normal | Design-guide side navigation link (24px line); the current item is 700 | 2026-09-30 |
+| `corporate-section` | NanumSquare | 18px | 25px | 900 | normal | section title of the company site | 2026-12-29 |
+| `corporate-menu` | NanumSquare | 18px | 21.6px | 600 | normal | main menu | 2026-12-29 |
+| `guide-lede` | device | 15px | 21px | 400 | normal | Design-guide description paragraph (p.description, #1e1e23, 21px line) | 2026-09-30 |
+| `top-nav` | device | 15px | 21px | 400 | normal | top menu of the developer center; 700 on hover and for the current page | 2026-12-29 |
+| `footer-link` | device | 14px | 20px | 400 | normal | footer links of the developer center | 2026-12-29 |
+| `corporate-address` | NanumSquare | 14px | 16.8px | 400 | normal | footer | 2026-12-29 |
+| `guide-note` | device | 13px | 18.98px | 400 | normal | Bridge-guide annotation text (p.bridge_guide_text, #404048, 19px line) | 2026-09-30 |
+
+- On the developer pages weight carries the state: a menu link goes from 400 to 700 when it is hovered or current.
+- The company site is where the type gets loud: 53px at 900, with -1px of tracking.
+- NanumSquare has four files. The site calls its Bold 600 and its ExtraBold 900.
+
+| Evidence class | Naver Pay status |
+|---|---|
+| **Official product-use** | none of the pages opened names a face for Naver Pay |
+| **Live surface-use** | the device's face on the developer pages, NanumSquare on the company site |
+| **Official distributed asset** | none by Naver Pay; NanumSquare comes from NAVER's family of Nanum fonts |
+| **Declared-only** | NotoSans and `swiper-icons` on the company site |
+| **Unresolved** | the payment screens; a June 2026 reading of the merchant center reported NanumSquareNeo and Pretendard and was not repeated |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** none for the product. NanumSquare for the company site: NAVER opens its Nanum fonts under the SIL Open Font License 1.1, but the list on [its licence page](https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko) names NanumSquare Round and Neo and not this cut, so check before passing the file on.
+- **Substitute for NanumSquare, not the brand face:** Noto Sans KR, as wide and 11% darker; set it at 700 where the site says 600. NanumSquareNeo, from NAVER's own open family, keeps the square look and sets 3.7% wider.
+- **For the developer pages:** Pretendard Variable, which matches Apple SD Gothic Neo to within 1%.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 

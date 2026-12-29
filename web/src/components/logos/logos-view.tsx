@@ -1,7 +1,7 @@
 "use client";
 
 /** The collection, in the browser: narrow it by name or country, choose a company, take its files. */
-import { useLayoutEffect, useMemo, useState, type MouseEvent } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { centred } from "@/components/kit/centred";
 import { trackLogoDownload } from "@/components/kit/analytics";
@@ -35,16 +35,10 @@ export function LogosView({ locale, rows }: { locale: PageLocale; rows: readonly
     [rows, code, q],
   );
   const picked = visibleLogo(shown, id);
-  const { group, option } = usePick(shown.length, 0, (i) => {
+  const { group, option, link } = usePick(shown.length, 0, (i) => {
     setId(shown[i].id);
     history.replaceState(history.state, "", `#${shown[i].id}`);
   }, shown.indexOf(picked));
-  // The name is a link for a new tab and for search engines; a plain press chooses, like the rest of the tile.
-  const choose = (event: MouseEvent, i: number) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    option(i).onClick();
-  };
 
   return (
     <div className="lg">
@@ -61,12 +55,13 @@ export function LogosView({ locale, rows }: { locale: PageLocale; rows: readonly
       <div className="lg-cols">
         {shown.length ? (
           <div className="kit-panel lg-grid" {...group} aria-labelledby="logos-heading">
-            {shown.map((r, i) => (
-              <div key={r.id} className="kit-card lg-cell">
-                <button {...option(i)} aria-label={r.name} lang={r.nameLang}><Picture row={r} /></button>
-                <span lang={r.nameLang}>{r.href ? <a href={r.href} tabIndex={-1} onClick={(event) => choose(event, i)}>{r.name}</a> : r.name}</span>
-              </div>
-            ))}
+            {shown.map((r, i) => {
+              const cell = <><Picture row={r} /><span lang={r.nameLang}>{r.name}</span></>;
+              // A link to the company's page for whoever has no scripts; with them it shows the files here.
+              return r.href
+                ? <Link key={r.id} className="kit-card kit-pick lg-cell" href={r.href} prefetch={false} {...link(i)}>{cell}</Link>
+                : <button key={r.id} className="kit-card kit-pick lg-cell" {...option(i)}>{cell}</button>;
+            })}
           </div>
         ) : <p className="lg-none" role="status">{t.find.none(query.trim())}</p>}
         {picked ? <Details key={picked.id} row={picked} locale={locale} /> : null}

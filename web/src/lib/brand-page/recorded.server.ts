@@ -108,9 +108,13 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
 
   /*
    * A role is drawn in its own recorded face. A role that names no face takes the reference's face
-   * only when the reference records exactly one; with several, which one it uses is unknown.
+   * only when the reference records exactly one for text; with several, which one it uses is unknown.
+   * A face for code or icons is not one of them, and a size for code takes only that of code.
    */
-  const only = fonts.length === 1 ? fonts[0].family : undefined;
+  const FOR_CODE = /(?:^|-)(?:mono|code)(?:-|$)/i, oneOf = (list: readonly FontFace[]) => (new Set(list.map((f) => f.family)).size === 1 ? list[0].family : undefined);
+  const code = fonts.filter((f) => FOR_CODE.test(f.role));
+  const only = fonts.length === 1 ? fonts[0].family : oneOf(fonts.filter((f) => !code.includes(f) && !/(?:^|-)(?:icons?|emoji|numerals?|numeric)(?:-|$)/i.test(f.role)));
+  const ofCode = fonts.length > 1 ? oneOf(code) : undefined;
   const specimenFor = (stack: string | undefined): Specimen | undefined => {
     const family = stack ? firstFamily(stack) : only;
     if (!family) return undefined;
@@ -130,7 +134,8 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
       lineHeight: canonical(t.lineHeight),
       tracking: canonical(t.tracking),
       use: canonical(t.use),
-      family: canonical(t.family),
+      family: canonical(t.family) ?? (FOR_CODE.test(key) ? ofCode : undefined),
+      ...(FOR_CODE.test(key) && fonts.length > 1 && !ofCode ? { faceless: true } : {}),
     }];
   });
   const scale = buildTypeScale(tiers, specimenFor);

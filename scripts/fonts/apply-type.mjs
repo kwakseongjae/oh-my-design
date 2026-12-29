@@ -8,12 +8,16 @@
 // A record holds what was read, where and when:
 //   surfaces, sources   added to verification_v2 (same id: replaced)
 //   roles               fonts.roles, whole: { role: [family, surface, source, method] }; a bare family keeps the claim it had
-//   faces               fonts.faces entries, merged over what the file has
+//   faces               fonts.faces entries, merged over what the file has; null takes a field away
 //   steps               groups of typography roles read from one place: { surface, source, method, roles }; "family" is
 //                       [fontFamily, surface, source, method] for the steps of the group that name none themselves
 //   values              groups of other front matter values: { group: "colors" | "rounded" | "spacing" | "components", surface,
 //                       source, method, values }; merge: only the named parts of a component were read again.
 //                       group "prose": what the front matter has no place for, such as "shadow.s1"; the body says it too
+//   setAt               { family: { stand-in or "*": { weight on the page: weight it needs } } }, where the file's own weight says less than
+//                       it draws; a measurement that compared two different weights says so by itself
+//   forWeights          { family: { stand-in: [lightest, heaviest] } }: the weights of the brand face a stand-in is for
+//   dropFaces           faces a new reading takes out of fonts.faces
 //   drop                what a new reading replaces: a typography role, or a path such as "colors.primary-hover"
 //   was                 { path: [old value, day it was read] }, for the ledger
 //   substitutes         { family: comparison target }: the measured choice, one per script (compare.mjs)
@@ -99,9 +103,10 @@ export function applyType(id) {
     else throw new Error(id + ": role " + role + " has no reading, old or new");
   }
   const faces = { ...(fonts.faces ?? {}) };
-  for (const [family, face] of Object.entries(record.faces)) faces[family] = orderedFace({ ...(faces[family] ?? {}), ...face });
+  for (const family of record.dropFaces ?? []) delete faces[family];
+  for (const [family, face] of Object.entries(record.faces)) faces[family] = orderedFace(Object.fromEntries(Object.entries({ ...(faces[family] ?? {}), ...face }).filter(([, value]) => value !== null)));
 
-  const measured = { ...(sidecar.fonts?.substitutes ?? {}) };
+  const measured = Object.fromEntries(Object.entries(sidecar.fonts?.substitutes ?? {}).filter(([family]) => !record.dropFaces?.includes(family)));
   for (const [family, targets] of Object.entries(record.substitutes ?? {})) {
     const byScript = chosen(targets);
     if (!Object.keys(byScript).length) continue;
@@ -131,13 +136,22 @@ export function applyType(id) {
   for (const [family, byScript] of Object.entries(alternatives)) for (const script of Object.keys(byScript))
     if (!measured[family]?.[script]) throw new Error(id + ": " + family + " (" + script + ") has alternatives and no measured choice");
   // The file names what a reader needs to choose: the face, its licence and the reason. The measurement stays in reference.json.
-  const named = (r) => ({ family: r.family, provider: r.provider, label: r.label, ...(r.licence ? { licence: r.licence } : {}), ...(r.reason ? { why: r.reason.en } : {}) });
+  // Beside a stand-in stands what a reader would get wrong: the weight it needs, and the weights it is for.
+  const setAt = (of, r) => {
+    const { weights, drawnAt } = r.metrics.delta;
+    const list = (s) => String(s ?? "").split(", ").filter(Boolean).map(Number);
+    const differs = list(weights).map((w, i) => [w, list(drawnAt)[i]]).filter(([w, at]) => at && at !== w);
+    return { ...Object.fromEntries(differs), ...(record.setAt?.[of]?.[r.family] ?? record.setAt?.[of]?.["*"] ?? {}) };
+  };
+  const forWeights = (of, r) => record.forWeights?.[of]?.[r.family] ?? null;
+  const named = (of, r) => ({ family: r.family, provider: r.provider, label: r.label, ...(r.licence ? { licence: r.licence } : {}),
+    ...(forWeights(of, r) ? { forWeights: forWeights(of, r).join("–") } : {}), ...(Object.keys(setAt(of, r)).length ? { setAt: setAt(of, r) } : {}), ...(r.reason ? { why: r.reason.en } : {}) });
   for (const [family, byScript] of Object.entries(measured)) {
     if (!faces[family]) continue;
     const { alternatives: _old, ...face } = faces[family];
     const more = alternatives[family];
-    faces[family] = orderedFace({ ...face, substitutes: Object.fromEntries(Object.entries(byScript).map(([s, r]) => [s, named(r)])),
-      ...(more ? { alternatives: Object.fromEntries(Object.entries(more).sort(latinFirst).map(([s, list]) => [s, list.map(named)])) } : {}) });
+    faces[family] = orderedFace({ ...face, substitutes: Object.fromEntries(Object.entries(byScript).map(([s, r]) => [s, named(family, r)])),
+      ...(more ? { alternatives: Object.fromEntries(Object.entries(more).sort(latinFirst).map(([s, list]) => [s, list.map((r) => named(family, r))])) } : {}) });
   }
   const inRoleOrder = (map) => Object.fromEntries([...new Set([...Object.values(roles), ...Object.keys(map)])].filter((family) => map[family]).map((family) => [family, map[family]]));
 
@@ -173,6 +187,7 @@ export function applyType(id) {
   }
   for (const { surface, source, method, roles: steps, family } of record.steps ?? []) for (const [role, own] of Object.entries(steps)) {
     const { use, ...sizes } = own;
+    if (!use && typography[role]?.use) throw new Error(id + ": " + role + " loses its note on use; write one in the record");
     const step = { ...sizes, ...(family && !own.fontFamily ? { fontFamily: family[0] } : {}), ...(use ? { use } : {}) };
     typography[role] = step;
     unclaim("typography." + role);
@@ -188,12 +203,26 @@ export function applyType(id) {
     claim("typography." + role + ".fontFamily", [surface, source, method]);
     if (day) v.claims["typography." + role + ".fontFamily"].captured = day;
   }
-  // A role set in a measured face lists its stand-ins after it (spec §6.4).
+  // A role lists the company's own faces in the company's order (a page may draw Latin in one and Hangul in another), then
+  // the stand-ins measured for them (spec §6.4). A stand-in that needs another weight than the role's is left out: the same
+  // declaration would call it at the wrong one.
+  const standIns = (family) => [...Object.entries(measured[family] ?? {}), ...Object.entries(alternatives[family] ?? {}).flatMap(([s, list]) => list.filter((r) => forWeights(family, r)).map((r) => [s, r]))].sort(latinFirst);
+  const fits = (family, r, weight) => {
+    if (weight === undefined) return !forWeights(family, r);
+    const range = forWeights(family, r), at = setAt(family, r)[weight];
+    return (!range || (weight >= range[0] && weight <= range[1])) && (!at || at === weight);
+  };
   for (const role of Object.values(typography)) {
     if (!role.fontFamily) continue;
-    const first = role.fontFamily.split(",")[0].trim();
-    const subs = faces[first]?.substitutes;
-    if (subs) role.fontFamily = [first, ...new Set(Object.entries(subs).sort(latinFirst).map(([, s]) => s.family)), role.fontFamily.split(",").at(-1).trim()].join(", ");
+    const names = role.fontFamily.split(",").map((s) => s.trim());
+    const generic = names.pop(), own = [];
+    for (const name of names) {
+      if (own.length && (!(faces[name] || name === "-apple-system") || own.some((o) => standIns(o).some(([, r]) => r.family === name)))) break;
+      own.push(name);
+    }
+    if (!own.some((o) => standIns(o).length)) continue;
+    const weight = role.fontWeight === undefined ? undefined : Number(role.fontWeight);
+    role.fontFamily = [...new Set([...own, ...own.flatMap((o, i) => standIns(o).filter(([s, r], at, all) => !own.slice(0, i).some((e) => standIns(e).some(([t]) => t === s)) && fits(o, r, weight) && !all.slice(0, at).some(([t, first]) => t === s && fits(o, first, weight))).map(([, r]) => r.family)), generic])].join(", ");
   }
   for (const c of Object.values(v.claims)) if (!known.surface.has(c.surface_id) || !known.source.has(c.source_id)) throw new Error(id + ": a claim names an unknown surface or source: " + JSON.stringify(c));
   v.checked = record.checked ?? record.read; // a site that refused the reading keeps the day it was last read
@@ -215,7 +244,7 @@ export function applyType(id) {
 
 /** One line per claim: what, the value, who says so, the address, the day. */
 function ledger() {
-  const lines = ["# Type ledger", "", "One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `records/<id>.json`. Method: official-doc is the company's own page; computed-style is what a page of theirs drew in headless Chromium on macOS on that day (`scripts/fonts/probe-page.mjs`).", ""];
+  const lines = ["# Type ledger", "", "One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `records/<id>.json`. Method: official-doc is the company's own page; computed-style is what a page of theirs drew in headless Chromium on macOS on that day (`scripts/fonts/probe-page.mjs`).", "", "Three habits, from the review of the first ten (2026-12-29): a licence is written with its conditions; an example a company gives is not an assignment; a reading keeps its date and the pages it was made on.", ""];
   for (const file of fs.readdirSync(path.join(HOME, "records")).filter((f) => f.endsWith(".json")).sort()) {
     const r = read(path.join(HOME, "records", file));
     const sidecar = read(path.join(ROOT, "web/references", r.id, "reference.json"));

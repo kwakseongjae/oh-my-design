@@ -16,6 +16,7 @@ import { createRequire } from 'node:module';
 import {
   convertFrontmatter, projectLegacyFrontmatter, restructureBody, proseExtras, renderV3, splitFrontmatter, stripGeneratedProse,
 } from '../../web/scripts/lib/design-md-v3.mjs';
+import { contrastOnKnownGround } from '../../web/scripts/lib/design-md-v3-check.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const require = createRequire(path.join(root, 'web/package.json'));
@@ -48,7 +49,7 @@ function parseArgs(argv) {
 }
 
 function contrastGaps(lint) {
-  return lint.findings.filter((f) => f.rule === 'contrast-ratio').map((f) => {
+  return contrastOnKnownGround(lint).map((f) => {
     const m = /textColor \((#[0-9a-f]+)\) on backgroundColor \((#[0-9a-f]+)\) has contrast ratio ([\d.]+):1/i.exec(f.message);
     const comp = f.path.replace(/^components\./, '');
     return m ? `- **Contrast, \`${comp}\`.** Text \`${m[1]}\` on \`${m[2]}\` measures ${m[3]}:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.` : `- **Contrast, \`${comp}\`.** ${f.message}`;

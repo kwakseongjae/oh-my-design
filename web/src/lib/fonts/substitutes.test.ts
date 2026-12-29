@@ -16,7 +16,8 @@ const ids = readdirSync(REFS, { withFileTypes: true })
   .map((d) => d.name)
   .sort();
 
-type Face = { substitutes?: Record<string, { family: string; provider: string; label: string }> };
+type StandIn = { family: string; provider: string; label: string; forWeights?: string; setAt?: Record<string, number> };
+type Face = { substitutes?: Record<string, StandIn>; alternatives?: Record<string, StandIn[]> };
 type SidecarSub = { family: string; provider: string; label: string; cssUrl?: string; metrics?: { xHeightRatio?: number } };
 
 function frontmatter(id: string): Record<string, unknown> | null {
@@ -107,17 +108,30 @@ describe("substitute records agree between DESIGN.md and reference.json", () => 
     }
   });
 
-  it("a role stack that names a measured face lists its substitutes after it, Latin first (spec §6.4)", () => {
+  it("a role stack lists the company's own faces, then one stand-in per script that the role's weight does not turn into another (spec §6.4)", () => {
+    const fits = (s: StandIn, weight?: number) => {
+      if (weight === undefined) return !s.forWeights;
+      const [from, to] = s.forWeights?.split("–").map(Number) ?? [0, 1000];
+      return weight >= from && weight <= to && (s.setAt?.[weight] ?? weight) === weight;
+    };
     for (const id of ids) {
       const fm = frontmatter(id);
       const faces = ((fm?.fonts as { faces?: Record<string, Face> } | undefined)?.faces) ?? {};
-      for (const role of Object.values((fm?.typography as Record<string, { fontFamily?: string }> | undefined) ?? {})) {
+      for (const role of Object.values((fm?.typography as Record<string, { fontFamily?: string; fontWeight?: number | string }> | undefined) ?? {})) {
         const stack = role?.fontFamily?.split(",").map((f) => f.trim());
-        if (!stack) continue;
-        const subs = faces[stack[0]]?.substitutes;
-        if (!subs) continue;
-        const scripts = Object.keys(subs).sort((a, b) => (a === "latin" ? -1 : b === "latin" ? 1 : a.localeCompare(b)));
-        const expected = [stack[0], ...new Set(scripts.map((s) => subs[s].family))];
+        if (!stack?.some((name) => faces[name]?.substitutes)) continue;
+        const weight = role.fontWeight === undefined ? undefined : Number(role.fontWeight);
+        const standIns = new Map<string, string | null>(); // script -> the face, from the first of the company's faces that has one
+        let own = 0;
+        for (; own < stack.length - 1; own++) {
+          const face = faces[stack[own]];
+          if (own > 0 && (!face || [...standIns.values()].includes(stack[own]))) break;
+          for (const [script, choice] of Object.entries(face?.substitutes ?? {})) {
+            if (!standIns.has(script)) standIns.set(script, [choice, ...(face.alternatives?.[script] ?? []).filter((s) => s.forWeights)].find((s) => fits(s, weight))?.family ?? null);
+          }
+        }
+        const scripts = [...standIns.keys()].sort((a, b) => (a === "latin" ? -1 : b === "latin" ? 1 : a.localeCompare(b)));
+        const expected = [...new Set([...stack.slice(0, own), ...scripts.flatMap((s) => standIns.get(s) ?? [])])];
         expect(stack.slice(0, expected.length), `${id}: ${role.fontFamily}`).toEqual(expected);
       }
     }

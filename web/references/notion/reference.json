@@ -388,6 +388,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.hero.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.heading.fontSize": {
         "surface_id": "notion-home-2026-12",
         "source_id": "notion-home-type",
@@ -407,6 +413,12 @@
         "captured": "2026-12-29"
       },
       "typography.heading.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.use": {
         "surface_id": "notion-home-2026-12",
         "source_id": "notion-home-type",
         "method": "computed-style",
@@ -466,6 +478,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.body.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.action.fontSize": {
         "surface_id": "notion-home-2026-12",
         "source_id": "notion-home-type",
@@ -490,6 +508,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.action.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.label.fontSize": {
         "surface_id": "notion-home-2026-12",
         "source_id": "notion-home-type",
@@ -509,6 +533,12 @@
         "captured": "2026-12-29"
       },
       "typography.label.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.use": {
         "surface_id": "notion-home-2026-12",
         "source_id": "notion-home-type",
         "method": "computed-style",
@@ -718,15 +748,45 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 22,
+      "warnings": 27,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 7,
+      "unknown-typography-property": 12,
       "extension-component-property": 10,
       "orphaned-tokens": 5
     },
     "findings": [
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.hero.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.action.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
       {
         "severity": "warning",
         "rule": null,

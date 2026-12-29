@@ -126,7 +126,7 @@ describe("every brand page", () => {
     // The app keeps the phone's own face, so the large one says where it is used.
     expect(faceLine(t, karrot.lead!, karrot)).toBe("Windows, 웹에 씁니다. 누구나 무료로 쓸 수 있는 서체입니다.");
     expect(line.lead!.placed).toBeUndefined();
-    expect(karrot.others.map((f) => [f.name, roleLine(t, f)])).toEqual([["Apple SD Gothic Neo", "iPhone, Mac"], ["Noto Sans KR", "Android"], ["Karrot Sans", "브랜드"]]);
+    expect(karrot.others.map((f) => [f.name, roleLine(t, f)])).toEqual([["Apple SD Gothic Neo", "iPhone, Mac"], ["Karrot Sans", "브랜드"]]);
     // The registry has one entry for all of San Francisco; Apple's file tells its Korean cut apart.
     expect(typeOf("apple").others.map((f) => f.name)).toContain("SF Pro KR");
     for (const { page } of pages) for (const f of page.type?.others ?? []) expect(roleLine(BRAND_PAGE_COPY[page.locale].type, f), page.id).not.toBe("");
@@ -136,14 +136,44 @@ describe("every brand page", () => {
     for (const { page } of pages) for (const f of page.type ? [page.type.lead, ...page.type.others] : []) if (f && /^Pretendard/.test(f.family)) expect(f.edition, page.id).toBeUndefined();
   });
 
+  it("sets each size in the stand-in meant for its weight, at the weight that needs", () => {
+    const rowsOf = (id: string) => pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.type!;
+    const cm = rowsOf("29cm");
+    expect(cm.rows.filter((r) => r.weight! >= 700).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Hahmlet", sans-serif'));
+    expect(cm.rows.filter((r) => r.weight! <= 500).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Reddit Sans", "Asta Sans", sans-serif'));
+    expect(cm.set).toEqual({ by: "alternatives", names: ["Asta Sans", "Reddit Sans", "Hahmlet"] });
+    for (const r of rowsOf("hyundai").rows) expect(r.specimen!.weight, String(r.size)).toBe(600); // its file says 400 and 500 of the company's face look like 600
+    // NAVER's stylesheet has no weights, only a family for each: its heavy one, at its own weight.
+    expect(rowsOf("baemin").alternatives.map((a) => [a.family, a.css.split(",")[0], a.weight])).toEqual([["Gothic A1", '"Gothic A1"', 900], ["Rubik", '"Rubik"', 900], ["NanumSquareNeo", '"NanumSquareNeoHeavy"', 400], ["Pretendard", '"Pretendard Variable"', undefined]]);
+    expect(rowsOf("baemin").alternatives[1].code).toContain('font-family: "Rubik", sans-serif;\nfont-weight: 900;');
+    expect(rowsOf("karrot").alternatives.find((a) => a.family === "NanumHuman")!.css).toContain("NanumHumanBold");
+  });
+
+  it("writes Korean lines on a Korean page where the sizes are in the device's own face", () => {
+    for (const id of ["karrot", "naver", "baemin"]) for (const r of pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.type!.rows) expect(r.specimen?.text, id).toMatch(/[가-힣]/);
+  });
+
   it("says when a control's label is set in this site's own face", () => {
     const toss = pages.find(({ page }) => page.id === "toss" && page.locale === "ko")!.page.parts.map((p) => p.sample);
     expect(toss.every((s) => !s.family)).toBe(true);
     expect(ownLine(BRAND_PAGE_COPY.ko.parts, toss)).toMatch(/^서체.*이 사이트의 값으로 그렸습니다/);
   });
 
-  it("asks in a whole sentence", () => {
-    for (const { page } of pages) expect(page.asks[0].text, page.id).toMatch(page.locale === "ko" ? /[을를] 만들어 줘$/ : /^Make .+ in the style of .+$/);
+  it("links every site its values were read on, to a page of it", () => {
+    let more = 0;
+    for (const { page } of pages) for (const { name, url } of page.source?.hosts ?? []) expect(new URL(url).hostname.replace(/^www\./, ""), page.id).toBe(name);
+    for (const { page } of pages) more += Number((page.source?.more ?? 0) > 0);
+    expect(more).toBeGreaterThan(0); // the sentence names three; the rest are counted
+  });
+
+  it("sets a size that names no face in the only face for text, and never in one for code", () => {
+    const vercel = pages.find(({ page }) => page.id === "vercel" && page.locale === "en")!.page.type!;
+    expect(vercel.others.map((f) => f.name)).toContain("Geist Mono");
+    for (const { page } of pages) for (const r of page.type?.rows ?? []) if (r.specimen && /(?:^|-)(?:mono|code)(?:-|$)/i.test(r.name)) expect(r.specimen.css, `${page.id} ${r.name}`).toMatch(/mono|code|courier|consol|menlo/i);
+  });
+
+  it("asks in a whole sentence that names us, or an agent has no reason to call our server", () => {
+    for (const { page } of pages) expect(page.asks[0].text, page.id).toMatch(page.locale === "ko" ? /[을를] 만들어 줘\. oh-my-design에서 값을 가져와서 써 줘\.$/ : /^Make .+ in the style of .+\. Take the values from oh-my-design\.$/);
   });
 });
 

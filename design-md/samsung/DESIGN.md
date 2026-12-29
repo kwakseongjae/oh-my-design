@@ -15,29 +15,31 @@ typography:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 32px
-    fontFamily: Samsung Sharp Sans, Poppins, sans-serif
+    fontFamily: Samsung Sharp Sans, SamsungOneKorean, Poppins, Asta Sans, sans-serif
     use: product and campaign titles
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 21px
     fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: text of a product card
   action:
     fontSize: 14px
     fontWeight: 700
     lineHeight: 19px
     fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: label of a filled button
   campaign-title:
     fontSize: 56px
     fontWeight: 700
     lineHeight: 68px
-    fontFamily: Samsung Sharp Sans, Poppins, sans-serif
+    fontFamily: Samsung Sharp Sans, SamsungOneKorean, Poppins, Asta Sans, sans-serif
     use: first headline of samsung.com/sec
   group-title:
     fontSize: 40px
     fontWeight: 700
     lineHeight: 40px
-    fontFamily: Samsung Sharp Sans, Poppins, sans-serif
+    fontFamily: Samsung Sharp Sans, SamsungOneKorean, Poppins, Asta Sans, sans-serif
     use: title of a group of products
   product-name:
     fontSize: 22px

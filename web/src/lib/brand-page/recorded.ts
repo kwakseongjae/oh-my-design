@@ -357,6 +357,8 @@ export interface RecordedTier {
   readonly tracking?: unknown;
   readonly use?: unknown;
   readonly family?: unknown;
+  /** It is set in a face of its own that the file does not name (a size for code beside faces for text). */
+  readonly faceless?: boolean;
 }
 
 /**
@@ -376,7 +378,7 @@ export function buildTypeScale(
       const lineHeight = lineHeightOf(t.lineHeight);
       const tracking = trackingOf(t.tracking);
       const use = typeof t.use === "string" && t.use.trim() ? t.use.trim() : undefined;
-      const specimen = specimenFor(typeof t.family === "string" && t.family.trim() ? t.family : undefined);
+      const specimen = t.faceless ? undefined : specimenFor(typeof t.family === "string" && t.family.trim() ? t.family : undefined);
       return [{
         name: t.key,
         size,
@@ -398,7 +400,7 @@ const SAMPLE = {
 
 /** Sample copy matched to the face's script, so no glyph falls back to another face. The system face has every script. */
 export function sampleFor(family: string, page: "en" | "ko" = "en"): { text: string; lang: string } {
-  if (/^(?:system|system[ -]ui.*)$/i.test(family)) return SAMPLE[page];
+  if (isSystemFace(family)) return SAMPLE[page];
   if (/\b(?:KR|Korean)\b|Pretendard|Nanum|Spoqa|SUIT|Apple SD Gothic|Malgun|Gothic A1|Wanted Sans/i.test(family)) {
     return SAMPLE.ko;
   }

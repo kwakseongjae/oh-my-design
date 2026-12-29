@@ -168,7 +168,8 @@ override defaults. v3 therefore fixes these exact strings:
 - `### Known Gaps` as the last H3 under `## Governance`.
 
 Every reference with a Google lint contrast warning on a measured pair MUST state it under Known Gaps
-as a fact (§9). Other unresolved facts that a consumer would otherwise fill in (unverified spacing scale,
+as a fact (§9). A pair with a see-through colour is not such a pair: the lint reads `transparent` as black, and
+the ratio depends on what lies behind. State none for it. Other unresolved facts that a consumer would otherwise fill in (unverified spacing scale,
 unmeasured states, font licence) SHOULD be listed there too.
 
 ## 5. Omission
@@ -228,6 +229,8 @@ fonts:
           provider: google     # google | other
           label: substitute — not the brand face
           licence: OFL-1.1     # optional
+          forWeights: 300–500  # optional: the weights of the brand face it is for, when it is not for all
+          setAt: { 400: 900 }  # optional: the weight it needs where the page's own number is another
           why: <what it shares with the brand face and what is lost>   # optional
       alternatives:            # optional: further measured faces for the same script, the better first
         hangul:
@@ -250,7 +253,13 @@ fonts:
 - `platforms` takes `ios`, `android`, `macos`, `windows`, `watchos`, `tvos`, `visionos` for the company's software on
   that system, and `web` for its pages on any device. A system face that a page falls to is `web`, and
   `surface` says on which devices. A face without the field makes no claim about platforms.
-- `alternatives` and `platforms` are optional in both directions. A file without them is complete, and a
+- `forWeights` and `setAt` stand on a substitute or an alternative. A file declared as weight 400 may be a
+  Black, and a face may change its nature as it grows heavy; the two fields say which weights were meant and
+  what to set the stand-in at. Which weights were measured is in `reference.json` (`delta.weights`, `delta.drawnAt`).
+- A licence is written with its conditions: who may use the face, for what, and what a copy must carry. An
+  example a company gives ("for instance Noto Sans KR on Android") is not an assignment: it goes in `note`,
+  not in `roles` or `platforms`.
+- `alternatives`, `platforms`, `forWeights` and `setAt` are optional in both directions. A file without them is complete, and a
   reader that does not know them loses nothing it needs: the choice for a script stays in `substitutes`.
 - Script keys: `latin`, `hangul`, `kana`, `han-hans` (Simplified), `han-hant` (Traditional), plus any
   ISO 15924-derived lowercase name a reference needs.
@@ -282,12 +291,16 @@ chosen" in the Typography prose. Never fill layer 2 by eye.
 
 ### 6.4 `fontFamily` stacks
 
-A role's `fontFamily` is a CSS stack: the brand face first, then the chosen substitutes for the
-scripts the role renders, then a generic keyword.
+A role's `fontFamily` is a CSS stack: the company's own faces first, in the company's order, then the chosen
+substitutes for the scripts the role renders, then a generic keyword. A page that draws Latin in one face and
+Hangul or Han in another lists both; `-apple-system` stands first where the page asks for the device's own face,
+because that is what draws Latin there. A substitute with `setAt` for the role's weight, or with `forWeights` that
+leave it out, is not in the stack: the same declaration would call it at the wrong weight.
 
 ```yaml
 fontFamily: "Toss Product Sans, sans-serif"                  # no substitute chosen
 fontFamily: "Brand Sans, Noto Sans KR, Noto Sans, sans-serif" # measured substitutes chosen
+fontFamily: "Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif" # two device faces, then their substitutes
 ```
 
 Safe defaults are not written into the stack; they are for consumers that must install a face. This
@@ -453,10 +466,11 @@ A file is v3-conformant when all of these hold (Phase 2 ships them as `design-md
 2. No `tokens`, `verification_v2`, or catalog key in the frontmatter (§2, §3.4).
 3. Google lint: 0 errors (§9).
 4. Body: one H1; H2s ⊆ §4.2 names, in §4.2 order, unnumbered, no duplicates.
-5. `Known Gaps` exists under `Governance` when the lint has a `contrast-ratio` warning, and states each.
+5. `Known Gaps` exists under `Governance` when the lint has a `contrast-ratio` warning on two opaque colours,
+   and states each.
 6. `fonts.faces.*.evidence` ⊆ the five classes; every `substitutes` entry has a `reference.json`
-   metrics record and the label string; every `fontFamily` stack starts with a `fonts.faces` family
-   or a family named in the role's evidence.
+   metrics record and the label string; every `fontFamily` stack starts with a `fonts.faces` family,
+   `-apple-system`, or a family named in the role's evidence.
 7. `fonts` and `typesetting` lint-silent (§7.2); `typesetting.*.stack` agrees with the typography stacks.
 8. With a sidecar: every claim key resolves (§8.3); `lint.summary` matches a fresh lint of the file.
 

@@ -15,57 +15,59 @@ typography:
     fontWeight: 400
     lineHeight: 58px
     letterSpacing: '-0.4px'
-    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    fontFamily: HyundaiSansHeadKR, sans-serif
+    use: section title of the product home
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.15
-    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+    fontFamily: HyundaiSansTextKR, sans-serif
     use: Observed product-surface text
   action:
     fontSize: 16px
     fontWeight: 500
     lineHeight: 18.4px
     letterSpacing: '-0.4px'
-    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+    fontFamily: HyundaiSansTextKR, sans-serif
+    use: button on a vehicle
   model-hero:
     fontSize: 72px
     fontWeight: 500
     lineHeight: 82px
     letterSpacing: '-0.25px'
-    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    fontFamily: HyundaiSansHeadKR, sans-serif
     use: model name on the first screen
   model-name:
     fontSize: 30px
     fontWeight: 400
     lineHeight: 37px
-    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    fontFamily: HyundaiSansHeadKR, sans-serif
     use: model name on a card
   promo-title:
     fontSize: 24px
     fontWeight: 400
     lineHeight: 36px
     letterSpacing: '-0.4px'
-    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    fontFamily: HyundaiSansHeadKR, sans-serif
     use: title of an event or a section
   spec-label:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 22px
-    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    fontFamily: HyundaiSansHeadKR, sans-serif
     use: 'name of a figure: price, mileage'
   spec-value:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 22px
-    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+    fontFamily: HyundaiSansTextKR, sans-serif
     use: the figure beside it
   quick-action:
     fontSize: 15px
     fontWeight: 500
     lineHeight: 15px
     letterSpacing: '-0.4px'
-    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+    fontFamily: HyundaiSansTextKR, sans-serif
     use: quote, consultation, test drive
   nav:
     fontSize: 16px
@@ -226,12 +228,18 @@ fonts:
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
+          setAt:
+            '400': 600
+            '500': 600
           why: At 600 it is as dark and as even. It sets a little wider.
         hangul:
           family: Asta Sans
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
+          setAt:
+            '400': 600
+            '500': 600
           why: At 600 it is nearest in size and width. It is lighter than the brand face.
       alternatives:
         latin:
@@ -239,12 +247,18 @@ fonts:
             provider: google
             label: substitute — not the brand face
             licence: OFL-1.1
+            setAt:
+              '400': 600
+              '500': 600
             why: At 600 it is nearer in size and width. Its slanted stroke ends make it a little softer.
         hangul:
           - family: Pretendard Variable
             provider: other
             label: substitute — not the brand face
             licence: OFL-1.1
+            setAt:
+              '400': 600
+              '500': 600
             why: At 600 it comes nearer to the darkness of the titles. 700 works too.
     HyundaiSansTextKR:
       name: Hyundai Sans Text KR
@@ -265,12 +279,18 @@ fonts:
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
+          setAt:
+            '400': 600
+            '500': 600
           why: At 600 it is almost as dark. The small letters are a little smaller.
         hangul:
           family: Pretendard Variable
           provider: other
           label: substitute — not the brand face
           licence: OFL-1.1
+          setAt:
+            '400': 600
+            '500': 600
           why: At 600 its size, width and darkness are all almost the same.
       alternatives:
         latin:
@@ -278,12 +298,18 @@ fonts:
             provider: google
             label: substitute — not the brand face
             licence: OFL-1.1
+            setAt:
+              '400': 500
+              '500': 500
             why: Its size and width are almost identical. At 600 it is darker, so 500 suits better.
         hangul:
           - family: Asta Sans
             provider: google
             label: substitute — not the brand face
             licence: OFL-1.1
+            setAt:
+              '400': 600
+              '500': 600
             why: It is on Google Fonts. Even at 600 it is a little lighter and slightly smaller.
 ---
 
@@ -375,7 +401,7 @@ In a car card, the name of a figure is set in Head and the figure itself in Text
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Hyundai Sans, in the cuts Head KR and Text KR. No licence for others was found, so it cannot be installed.
+- **Brand face:** Hyundai Sans, in the cuts Head KR and Text KR. No licence for others and no download were found, so whether anyone else may use it is not established.
 - **Substitute for Head, not the brand face:** at weight 600, Asta Sans for Hangul: 0.5% wider, but 20% lighter. Pretendard Variable is 1.1% wider and 12% lighter, and 700 brings it closer. For Latin, Geist (2.3% wider) or Radio Canada (1.4% wider), both as dark.
 - **Substitute for Text, not the brand face:** at weight 600, Pretendard Variable for Hangul: 0.9% wider and as dark. Asta Sans is 7% lighter. For Latin, Red Hat Display; Heebo has the same width to within 0.1% but is 16% darker at 600, so use 500.
 - **Safe default (not the brand face):** none listed.

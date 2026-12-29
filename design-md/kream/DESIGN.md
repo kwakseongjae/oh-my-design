@@ -12,19 +12,23 @@ typography:
   body:
     fontSize: 16px
     fontWeight: 400
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
     use: Observed default live-commerce text on home and search.
   utility:
     fontSize: 13px
     fontWeight: 400
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
     use: Observed search-filter control text.
   search:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 1.21
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
     use: Observed search input text.
   tab-active:
     fontSize: 16px
     fontWeight: 700
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
     use: Observed active search-tab label.
 rounded:
   none: 0px
@@ -154,6 +158,34 @@ components:
 fonts:
   roles:
     ui: Pretendard Variable
+  faces:
+    Pretendard Variable:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: every text of kream.co.kr
+      platforms:
+        - web
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      note: Read on 2026-07-13, served by KREAM in 92 parts.
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For tools that take Google Fonts only. Its weights from 300 to 800 keep the contrast between a bold search word and light text.
+      alternatives:
+        hangul:
+          - family: IBM Plex Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Its squarer stroke ends look a little harder. It sets a little wider.
 ---
 
 # Design System Inspiration of KREAM
@@ -213,23 +245,41 @@ The collector also saw product-content colors such as `#00cc44` and `#f15746` on
 
 ## Typography
 
-### Evidence classes
+### Faces by surface and script
 
-- **Live computed surface-use and loaded webfont:** visible text on all three supplied KREAM routes resolves first to **Pretendard Variable**. The collector records 1,026 visible uses across headings, body text, buttons, cards, inputs, list items, tabs, and badges; it also records a loaded FontFace match and 92 KREAM-hosted `woff2` subset URLs. `Pretendard Variable` is therefore the sole KREAM UI-family machine token.
-- **Official font documentation and license:** Pretendard’s own documentation describes it as a cross-platform, multilingual neo-grotesque family with variable-font support. Its repository distributes the family under SIL Open Font License 1.1; that license permits commercial use, modification, and redistribution subject to its terms. This is font-author evidence, not KREAM brand-asset evidence. [Pretendard documentation](https://github.com/orioncactus/pretendard/blob/main/packages/pretendard/docs/en/README.md) · [License](https://github.com/orioncactus/pretendard/blob/main/LICENSE)
-- **Declared-only assets:** the bundle declares `HelveticaNeue`, `HelveticaNeueBold`, `NotoSansCJKkr` (including Light and Bold), `Roboto-Bold`, and `Roboto-Light`/`Roboto-Medium`, with legacy KREAM-hosted source URLs but zero visible observed usage. They remain declared-only and are not rendered as KREAM UI families.
-- **System / unresolved:** `Roboto` is classified as a system-stack entry with zero visible uses. No substitution is authorized for any declared-only or system entry.
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| kream.co.kr | Pretendard Variable | Pretendard Variable | read on three pages on 2026-07-13; the site gave a headless browser an empty page (500) on 2026-12-29 |
+| The KREAM app | not established | not established | no source read here names it |
 
-### Measured hierarchy
+In July KREAM served the variable font itself, in 92 parts.
 
-| Role | Size | Weight | Line height | Surface boundary |
-| --- | --- | --- | --- | --- |
-| Default live text | 16px | 400 | normal | Repeated across home and search |
-| Search filter control | 13px | 400 | normal | Search route only |
-| Search input | 24px | 700 | 29px | Search route only |
-| Active search tab | 16px | 700 | normal | Search route only |
-| Header navigation link | 20px | 400 | normal | All three routes |
-| Recovery home button | 13px | 300 | 26px | Recovery route only |
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `search` | Pretendard Variable | 24px | 29.04px | 700 | normal | Observed search input text. | 2026-07-13 |
+| `body` | Pretendard Variable | 16px | not read | 400 | normal | Observed default live-commerce text on home and search. | 2026-07-13 |
+| `tab-active` | Pretendard Variable | 16px | not read | 700 | normal | Observed active search-tab label. | 2026-07-13 |
+| `utility` | Pretendard Variable | 13px | not read | 400 | normal | Observed search-filter control text. | 2026-07-13 |
+
+- These four steps are what the July reading holds; nothing newer could be read.
+- The search page is where the type speaks up: the word searched for stands at 24px / 700.
+- Header links were 20px / 400 and the button of the recovery page 13px / 300 / 26px.
+
+| Evidence class | KREAM status |
+|---|---|
+| **Official product-use** | none named by KREAM |
+| **Live surface-use** | Pretendard Variable for every text (2026-07-13) |
+| **Official distributed asset** | none of its own |
+| **Declared-only** | HelveticaNeue, HelveticaNeueBold, NotoSansCJKkr and three weights of Roboto, with older file addresses |
+| **Unresolved** | the app; the site after July 2026 |
+
+### Brand face, substitute, safe default
+
+- **Face of the site:** Pretendard, which its author publishes under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard). It can be installed as itself.
+- **Substitute, not the brand face:** only for tools that take nothing but Google Fonts: Asta Sans, 1% narrower and as dark, or IBM Plex Sans KR, 2.5% wider with squarer stroke ends.
+- **Safe default (not the brand face):** none listed; install Pretendard itself.
 
 ## Layout
 
