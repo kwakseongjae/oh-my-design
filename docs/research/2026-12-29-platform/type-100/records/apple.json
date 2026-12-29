@@ -47,7 +47,8 @@
    "source": "https://developer.apple.com/fonts/",
    "licence": "Apple's San Francisco licence: only for mock-ups of interfaces for software on Apple's systems",
    "distribution": "none-asserted",
-   "note": "One family with nine weights and optical sizes; the system picks the size cut by itself. Apple offers the download for interface mock-ups only."
+   "note": "One family with nine weights and optical sizes; the system picks the size cut by itself. Apple offers the download for interface mock-ups only.",
+   "platforms": ["ios", "macos", "tvos", "visionos"]
   },
   "SF Pro Display": {
    "scripts": ["latin"],
@@ -56,7 +57,8 @@
    "source": "https://developer.apple.com/fonts/",
    "licence": "Apple's San Francisco licence: only for mock-ups of interfaces for software on Apple's systems",
    "distribution": "none-asserted",
-   "note": "Apple offers the download for interface mock-ups only; it is not a face to install in a product."
+   "note": "Apple offers the download for interface mock-ups only; it is not a face to install in a product.",
+   "platforms": ["web"]
   },
   "SF Pro Text": {
    "scripts": ["latin"],
@@ -65,7 +67,8 @@
    "source": "https://developer.apple.com/fonts/",
    "licence": "Apple's San Francisco licence: only for mock-ups of interfaces for software on Apple's systems",
    "distribution": "none-asserted",
-   "note": "Apple offers the download for interface mock-ups only; it is not a face to install in a product."
+   "note": "Apple offers the download for interface mock-ups only; it is not a face to install in a product.",
+   "platforms": ["web"]
   },
   "SF Pro KR": {
    "scripts": ["hangul"],
@@ -73,7 +76,8 @@
    "surface": "apple.com/kr",
    "source": "https://www.apple.com/kr/",
    "distribution": "none-asserted",
-   "note": "Not among the downloads at developer.apple.com/fonts."
+   "note": "Not among the downloads at developer.apple.com/fonts.",
+   "platforms": ["web"]
   },
   "SF Pro JP": {
    "scripts": ["kana"],
@@ -81,7 +85,8 @@
    "surface": "apple.com/jp",
    "source": "https://www.apple.com/jp/",
    "distribution": "none-asserted",
-   "note": "Not among the downloads at developer.apple.com/fonts."
+   "note": "Not among the downloads at developer.apple.com/fonts.",
+   "platforms": ["web"]
   },
   "SF Pro TC": {
    "scripts": ["han-hant"],
@@ -89,7 +94,8 @@
    "surface": "apple.com/tw",
    "source": "https://www.apple.com/tw/",
    "distribution": "none-asserted",
-   "note": "Not among the downloads at developer.apple.com/fonts."
+   "note": "Not among the downloads at developer.apple.com/fonts.",
+   "platforms": ["web"]
   },
   "SF Pro SC": {
    "scripts": ["han-hans"],
@@ -97,7 +103,8 @@
    "surface": "apple.com.cn",
    "source": "https://www.apple.com.cn/",
    "distribution": "none-asserted",
-   "note": "Not among the downloads at developer.apple.com/fonts."
+   "note": "Not among the downloads at developer.apple.com/fonts.",
+   "platforms": ["web"]
   },
   "SF Mono": {
    "scripts": ["latin"],
@@ -106,7 +113,8 @@
    "source": "https://developer.apple.com/fonts/",
    "licence": "Apple's San Francisco licence: only for mock-ups of interfaces for software on Apple's systems",
    "distribution": "none-asserted",
-   "note": "Apple offers the download for interface mock-ups only; it is not a face to install in a product."
+   "note": "Apple offers the download for interface mock-ups only; it is not a face to install in a product.",
+   "platforms": ["macos", "web"]
   }
  },
  "substitutes": { "SF Pro Text": "apple.sf-text", "SF Pro Display": "apple.sf-display", "SF Pro KR": "apple.sf-kr" },

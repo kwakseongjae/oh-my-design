@@ -15,7 +15,8 @@
    "source": "https://github.com/notofonts/noto-cjk",
    "licence": "OFL-1.1",
    "distribution": "public",
-   "note": "The one face the store loads; its stack puts Helvetica Neue first for Latin."
+   "note": "The one face the store loads; its stack puts Helvetica Neue first for Latin.",
+   "platforms": ["web"]
   },
   "Gothic MB101 DemiBold": {
    "name": "Gothic MB101 (ゴシックMB101)",
@@ -25,7 +26,8 @@
    "source": "https://www.morisawa.co.jp/fonts/specimen/1202",
    "licence": "Commercial, Morisawa Fonts subscription",
    "distribution": "none-asserted",
-   "note": "Served through TypeSquare, cut down to the characters of each page. A company page, not the store."
+   "note": "Served through TypeSquare, cut down to the characters of each page. A company page, not the store.",
+   "platforms": ["web"]
   }
  },
  "substitutes": { "Gothic MB101 DemiBold": "muji.mb101" },

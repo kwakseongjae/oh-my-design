@@ -181,6 +181,8 @@ fonts:
       evidence:
         - live-surface-use
       surface: Chinese text of www.pinkoi.com on Apple devices
+      platforms:
+        - web
       source: https://www.pinkoi.com/
       distribution: none-asserted
       note: Apple's system face. Pinkoi loads no web font and names it after Helvetica Neue and Arial.
@@ -189,12 +191,23 @@ fonts:
           family: Noto Sans TC
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same size and darkness, with the character forms used in Taiwan.
+      alternatives:
+        han-hant:
+          - family: LINE Seed TW
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: About the same size, and rounder, so it feels warmer. It has no medium weights.
     Helvetica Neue:
       scripts:
         - latin
       evidence:
         - live-surface-use
       surface: Latin and digits on Apple devices; first name of every stack
+      platforms:
+        - web
       source: https://www.pinkoi.com/
       distribution: none-asserted
       note: Comes with macOS and iOS. A device without it falls to Helvetica or Arial.
@@ -203,12 +216,23 @@ fonts:
           family: Geist
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: A similar build with flat stroke ends. Its lowercase is a little taller.
+      alternatives:
+        latin:
+          - family: Public Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Close in darkness and proportion, and plainer. It is a little wider.
     Hiragino Kaku Gothic Pro:
       scripts:
         - kana
       evidence:
         - live-surface-use
       surface: Japanese text of jp.pinkoi.com on Apple devices
+      platforms:
+        - web
       source: https://jp.pinkoi.com/
       distribution: none-asserted
       note: Apple's system face; the stack goes on to Meiryo for Windows.
@@ -218,6 +242,8 @@ fonts:
       evidence:
         - declared-only
       surface: Chinese text on Windows
+      platforms:
+        - web
       source: https://www.pinkoi.com/
       distribution: none-asserted
       note: Named in the stack for Windows; not seen drawn, the reading was made on a Mac.

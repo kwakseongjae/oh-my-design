@@ -372,6 +372,9 @@ fonts:
         - official-product-use
         - live-surface-use
       surface: SEED on Windows; the Hangul of daangn.com and business.daangn.com
+      platforms:
+        - windows
+        - web
       source: https://github.com/orioncactus/pretendard
       licence: OFL-1.1
       distribution: public
@@ -383,6 +386,9 @@ fonts:
         - official-product-use
         - live-surface-use
       surface: 'the app on iOS and macOS: SEED asks for the platform''s own face there'
+      platforms:
+        - ios
+        - macos
       source: https://seed-design.io/foundations/typography
       distribution: none-asserted
       note: Apple's system face for Hangul, with San Francisco for Latin; it comes with the device and is not shipped with an app or a page.
@@ -391,12 +397,23 @@ fonts:
           family: Pretendard Variable
           provider: other
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Width, height and darkness are almost the same. SEED itself uses it on Windows.
+      alternatives:
+        hangul:
+          - family: Asta Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: One of the two nearest faces on Google Fonts. It sets a touch narrower.
     Noto Sans KR:
       scripts:
         - hangul
       evidence:
         - official-product-use
       surface: 'the app on Android: SEED asks for the platform''s own face there'
+      platforms:
+        - android
       source: https://seed-design.io/foundations/typography
       licence: OFL-1.1
       distribution: public
@@ -409,6 +426,8 @@ fonts:
         - official-product-use
         - live-surface-use
       surface: 'brand: wordmark, titles and text on about.daangn.com and team.daangn.com'
+      platforms:
+        - web
       source: https://careers.daangn.com/blog/post/%EB%8B%B9%EA%B7%BC-%EB%A6%AC%EB%B8%8C%EB%9E%9C%EB%94%A9-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%B8%8C%EB%9E%9C%EB%93%9C/
       distribution: none-asserted
       note: Made with Leedotype for the rebrand; no download or licence is offered.
@@ -417,15 +436,35 @@ fonts:
           family: Noto Sans KR
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost.
         hangul:
           family: Noto Sans KR
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost.
+      alternatives:
+        latin:
+          - family: Radio Canada
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Open Latin letters with slanted ends, as in Karrot Sans. It has no Hangul, so pair it with a Korean face.
+        hangul:
+          - family: NanumHuman
+            provider: other
+            label: substitute — not the brand face
+            licence: 'NAVER font licence: free, commercial use and redistribution allowed'
+            why: Its strokes keep a trace of the hand, close to the warmth of Karrot Sans. It looks a little darker.
     System:
       name: the system face of each phone (iOS Apple SD Gothic Neo, Android Noto Sans KR)
       evidence:
         - official-product-use
       surface: the Karrot app
+      platforms:
+        - ios
+        - android
       source: https://seed-design.io/foundations/typography
       distribution: none-asserted
       note: SEED puts the platform's own face first and Pretendard behind it, for Windows. Its Android example is Noto Sans KR; makers and settings change it.

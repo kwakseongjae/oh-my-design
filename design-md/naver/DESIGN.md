@@ -357,6 +357,8 @@ fonts:
       evidence:
         - live-surface-use
       surface: portal, search and news on Apple devices
+      platforms:
+        - web
       source: https://www.naver.com/
       distribution: none-asserted
       note: Apple's system face, with San Francisco for Latin. NAVER's stack starts with -apple-system and loads no face for text.
@@ -365,6 +367,20 @@ fonts:
           family: Pretendard Variable
           provider: other
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Width, height and darkness are almost the same, so it comes closest to NAVER as an Apple device shows it.
+      alternatives:
+        hangul:
+          - family: SUIT Variable
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The width and height match exactly. It looks a little lighter.
+          - family: IBM Plex Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest on Google Fonts, and a little wider.
     Malgun Gothic:
       scripts:
         - hangul
@@ -372,6 +388,8 @@ fonts:
       evidence:
         - declared-only
       surface: portal on Windows
+      platforms:
+        - web
       source: https://www.naver.com/
       distribution: none-asserted
       note: The first Hangul face named for Windows in the portal's stack; not seen drawn, the reading was made on a Mac.
@@ -384,6 +402,8 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: tab bar of the mobile home, m.naver.com
+      platforms:
+        - web
       source: https://hangeul.naver.com/font
       licence: OFL-1.1
       distribution: public
@@ -396,6 +416,8 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: Hangul of navercorp.com
+      platforms:
+        - web
       source: https://hangeul.naver.com/font
       licence: 'NAVER font licence: free, commercial use and redistribution allowed'
       distribution: public
@@ -405,6 +427,15 @@ fonts:
           family: IBM Plex Sans KR
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: It also has almost the width and height of NanumHuman, but it is lighter and the slanted stroke ends are lost.
+      alternatives:
+        hangul:
+          - family: Noto Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Its humanist build is like NanumHuman and the darkness is nearer. The letters are a little wider.
     InterVariable:
       name: Inter
       scripts:
@@ -412,6 +443,8 @@ fonts:
       evidence:
         - live-surface-use
       surface: Latin and digits of navercorp.com
+      platforms:
+        - web
       source: https://rsms.me/inter/
       licence: OFL-1.1
       distribution: public
@@ -424,6 +457,8 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: hangeul.naver.com, the Hangul campaign site
+      platforms:
+        - web
       source: https://hangeul.naver.com/font
       licence: OFL-1.1
       distribution: public

@@ -27,7 +27,8 @@
   "Toss Product Sans": {
    "surface": "the Toss app, toss.im, toss.tech, the TDS documentation and every affiliate",
    "source": "https://toss.im/tossfeed/article/beginning-of-tps",
-   "note": "Drawn for Toss by Sandoll, from the second version with Leedotype. Not offered to anyone, partners included; mini apps get it only through TDS components."
+   "note": "Drawn for Toss by Sandoll, from the second version with Leedotype. Not offered to anyone, partners included; mini apps get it only through TDS components.",
+   "platforms": ["ios", "android", "web"]
   },
   "Tossface": {
    "evidence": ["live-surface-use", "official-distributed-asset"],
@@ -35,7 +36,8 @@
    "source": "https://github.com/toss/tossface",
    "distribution": "public",
    "note": "Loaded on the TDS typography page on 2026-12-29; toss.tech declares it and did not load it.",
-   "licence": "Toss's own: free to use and pass on, not to sell or alter"
+   "licence": "Toss's own: free to use and pass on, not to sell or alter",
+   "platforms": ["web"]
   }
  },
  "steps": [

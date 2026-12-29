@@ -256,6 +256,8 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: kakaocorp.com titles and navigation, all text of tech.kakao.com
+      platforms:
+        - web
       source: https://www.kakaocorp.com/page/detail/11571
       licence: OFL-1.1
       distribution: public
@@ -265,10 +267,14 @@ fonts:
           family: Be Vietnam Pro
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The same single-storey a and wide, round letters. Its lowercase is a little shorter.
         hangul:
           family: IBM Plex Sans KR
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same width and height, with straight strokes. It looks lighter and has no enlarged first consonants.
     KakaoSmall:
       name: Kakao Small Sans (카카오 작은글씨)
       scripts:
@@ -279,6 +285,8 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: kakaocorp.com body, captions and controls
+      platforms:
+        - web
       source: https://www.kakaocorp.com/page/detail/11571
       licence: OFL-1.1
       distribution: public
@@ -288,10 +296,14 @@ fonts:
           family: Lexend
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The same single-storey a and open spacing. It is a little narrower and darker.
         hangul:
           family: Noto Sans KR
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same width, height and darkness. The squared ㅎ and ㅊ are lost.
     Pretendard:
       scripts:
         - hangul
@@ -299,6 +311,8 @@ fonts:
       evidence:
         - live-surface-use
       surface: developers.kakao.com
+      platforms:
+        - web
       source: https://github.com/orioncactus/pretendard
       licence: OFL-1.1
       distribution: public
@@ -308,6 +322,10 @@ fonts:
       evidence:
         - official-product-use
       surface: label of the Kakao Login button
+      platforms:
+        - ios
+        - android
+        - web
       source: https://developers.kakao.com/docs/latest/ko/kakaologin/design-guide
       distribution: none-asserted
       note: The guide asks for each OS's default system face at 30Pt (Sp/Dp) and names none.

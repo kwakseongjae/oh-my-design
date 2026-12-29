@@ -293,6 +293,8 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: apple.com, large sizes; the display cut of SF Pro
+      platforms:
+        - web
       source: https://developer.apple.com/fonts/
       licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
       distribution: none-asserted
@@ -302,6 +304,8 @@ fonts:
           family: DM Sans
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At large sizes the width and height are almost the same. Its round letters are closer to a true circle, so it feels a little lighter.
     SF Pro Text:
       scripts:
         - latin
@@ -310,6 +314,8 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: apple.com and developer.apple.com, body and controls; the text cut of SF Pro
+      platforms:
+        - web
       source: https://developer.apple.com/fonts/
       licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
       distribution: none-asserted
@@ -319,12 +325,16 @@ fonts:
           family: Inter
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The same upright build and flat stroke ends, with almost the same width and height. It looks a little darker on screen.
     SF Pro KR:
       scripts:
         - hangul
       evidence:
         - live-surface-use
       surface: apple.com/kr
+      platforms:
+        - web
       source: https://www.apple.com/kr/
       distribution: none-asserted
       note: Not among the downloads at developer.apple.com/fonts.
@@ -333,12 +343,23 @@ fonts:
           family: Asta Sans
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The nearest Hangul at the same size. Apple draws its own small, so this looks clearly wider and lighter.
+      alternatives:
+        hangul:
+          - family: Pretendard Variable
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Its Latin is based on Inter, so the pair feels close to Apple's Latin beside its Hangul. The letters are wider.
     SF Pro JP:
       scripts:
         - kana
       evidence:
         - live-surface-use
       surface: apple.com/jp
+      platforms:
+        - web
       source: https://www.apple.com/jp/
       distribution: none-asserted
       note: Not among the downloads at developer.apple.com/fonts.
@@ -348,6 +369,8 @@ fonts:
       evidence:
         - live-surface-use
       surface: apple.com/tw
+      platforms:
+        - web
       source: https://www.apple.com/tw/
       distribution: none-asserted
       note: Not among the downloads at developer.apple.com/fonts.
@@ -357,6 +380,8 @@ fonts:
       evidence:
         - live-surface-use
       surface: apple.com.cn
+      platforms:
+        - web
       source: https://www.apple.com.cn/
       distribution: none-asserted
       note: Not among the downloads at developer.apple.com/fonts.
@@ -368,6 +393,9 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: code on developer.apple.com, and Xcode
+      platforms:
+        - macos
+        - web
       source: https://developer.apple.com/fonts/
       licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
       distribution: none-asserted
@@ -379,6 +407,11 @@ fonts:
         - official-product-use
         - official-distributed-asset
       surface: the system font of iOS, iPadOS, macOS, tvOS and visionOS
+      platforms:
+        - ios
+        - macos
+        - tvos
+        - visionos
       source: https://developer.apple.com/fonts/
       licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
       distribution: none-asserted

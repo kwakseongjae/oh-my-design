@@ -320,6 +320,10 @@ fonts:
         - official-product-use
         - live-surface-use
       surface: the Toss app, toss.im, toss.tech, the TDS documentation and every affiliate
+      platforms:
+        - ios
+        - android
+        - web
       source: https://toss.im/tossfeed/article/beginning-of-tps
       distribution: none-asserted
       note: Drawn for Toss by Sandoll, from the second version with Leedotype. Not offered to anyone, partners included; mini apps get it only through TDS components.
@@ -328,15 +332,34 @@ fonts:
           family: IBM Plex Sans
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same width and height. It is squarer and more technical, so some of the softness is lost.
         hangul:
           family: Pretendard Variable
           provider: other
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost.
+      alternatives:
+        latin:
+          - family: Manrope
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face.
+        hangul:
+          - family: Asta Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest in width, and it is on Google Fonts. It looks a little lighter.
     Tossface:
       evidence:
         - live-surface-use
         - official-distributed-asset
       surface: emoji, second in the stack of the TDS documentation
+      platforms:
+        - web
       source: https://github.com/toss/tossface
       licence: 'Toss''s own: free to use and pass on, not to sell or alter'
       distribution: public

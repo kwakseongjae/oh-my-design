@@ -164,6 +164,8 @@ fonts:
       evidence:
         - live-surface-use
       surface: the Japanese store, www.muji.com
+      platforms:
+        - web
       source: https://github.com/notofonts/noto-cjk
       licence: OFL-1.1
       distribution: public
@@ -175,6 +177,8 @@ fonts:
       evidence:
         - live-surface-use
       surface: 'ryohin-keikaku.jp, the company site: Regular for text, DemiBold for titles'
+      platforms:
+        - web
       source: https://www.morisawa.co.jp/fonts/specimen/1202
       licence: Commercial, Morisawa Fonts subscription
       distribution: none-asserted
@@ -184,6 +188,20 @@ fonts:
           family: M PLUS 1
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The nearest in darkness. It is plainer, without strokes that swell at the ends.
+      alternatives:
+        kana:
+          - family: Murecho
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest in size, and a little darker.
+          - family: Noto Sans JP
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The face the online store really uses. It is a little lighter, but shop and company pages can share it.
 ---
 
 # Design System Inspiration of MUJI (無印良品)

@@ -4,6 +4,9 @@ import { getPath, parseV3, V3_ORDER } from "./design-md-v3.mjs";
 
 export const V3_FRONTMATTER_KEYS = ["name", "description", "colors", "typography", "rounded", "spacing", "components", "omitted", "fonts", "typesetting"];
 const EVIDENCE_CLASSES = new Set(["official-product-use", "live-surface-use", "official-distributed-asset", "declared-only", "unresolved"]);
+/** Where a face's evidence may place it (spec §6.2). */
+export const PLATFORMS = ["ios", "android", "macos", "windows", "watchos", "tvos", "visionos", "web"];
+const SUBSTITUTE_LABEL = "substitute — not the brand face";
 export const LINT_TOOL = "@google/design.md@0.4.0";
 
 /** Body H2 titles outside fenced code. */
@@ -64,8 +67,22 @@ export function checkV3({ text, sidecar, lint }) {
   for (const [family, face] of Object.entries(fm.fonts?.faces ?? {})) {
     for (const e of face?.evidence ?? []) if (!EVIDENCE_CLASSES.has(e)) problems.push(`fonts.faces.${family}.evidence: '${e}' is not one of the five classes`);
     for (const [script, sub] of Object.entries(face?.substitutes ?? {})) {
-      if (sub?.label !== "substitute — not the brand face") problems.push(`fonts.faces.${family}.substitutes.${script}: missing label`);
+      if (sub?.label !== SUBSTITUTE_LABEL) problems.push(`fonts.faces.${family}.substitutes.${script}: missing label`);
       if (!sidecar?.fonts?.substitutes?.[family]?.[script]?.metrics) problems.push(`fonts.faces.${family}.substitutes.${script}: no measurement in reference.json`);
+    }
+    // Both optional: a file without them is complete.
+    if (face?.platforms !== undefined && !(Array.isArray(face.platforms) && face.platforms.length && face.platforms.every((p) => PLATFORMS.includes(p)))) problems.push(`fonts.faces.${family}.platforms: ${JSON.stringify(face.platforms)} is not a list of ${PLATFORMS.join(", ")}`);
+    for (const [script, list] of Object.entries(face?.alternatives ?? {})) {
+      const where = `fonts.faces.${family}.alternatives.${script}`;
+      if (!face.substitutes?.[script]) problems.push(`${where}: no choice in substitutes`);
+      if (!Array.isArray(list) || !list.length) { problems.push(`${where}: not a list`); continue; }
+      list.forEach((alt, i) => {
+        const record = sidecar?.fonts?.alternatives?.[family]?.[script]?.[i];
+        if (alt?.label !== SUBSTITUTE_LABEL) problems.push(`${where}.${i}: missing label`);
+        for (const field of ["family", "provider", "licence", "why"]) if (typeof alt?.[field] !== "string" || !alt[field]) problems.push(`${where}.${i}: no ${field}`);
+        if (record?.family !== alt?.family || !record?.metrics) problems.push(`${where}.${i}: no measurement of ${alt?.family} in reference.json`);
+        else if (record.reason?.en !== alt.why) problems.push(`${where}.${i}: why differs from reason.en in reference.json`);
+      });
     }
   }
 

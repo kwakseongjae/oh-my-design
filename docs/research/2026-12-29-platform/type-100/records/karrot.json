@@ -57,7 +57,8 @@
    "surface": "the Karrot app",
    "source": "https://seed-design.io/foundations/typography",
    "distribution": "none-asserted",
-   "note": "SEED puts the platform's own face first and Pretendard behind it, for Windows. Its Android example is Noto Sans KR; makers and settings change it."
+   "note": "SEED puts the platform's own face first and Pretendard behind it, for Windows. Its Android example is Noto Sans KR; makers and settings change it.",
+   "platforms": ["ios", "android"]
   },
   "Pretendard Variable": {
    "name": "Pretendard",
@@ -67,7 +68,8 @@
    "source": "https://github.com/orioncactus/pretendard",
    "licence": "OFL-1.1",
    "distribution": "public",
-   "note": "SEED names it for Windows only; daangn.com serves it to everyone and lists it after the system faces."
+   "note": "SEED names it for Windows only; daangn.com serves it to everyone and lists it after the system faces.",
+   "platforms": ["windows", "web"]
   },
   "Apple SD Gothic Neo": {
    "scripts": ["hangul"],
@@ -75,7 +77,8 @@
    "surface": "the app on iOS and macOS: SEED asks for the platform's own face there",
    "source": "https://seed-design.io/foundations/typography",
    "distribution": "none-asserted",
-   "note": "Apple's system face for Hangul, with San Francisco for Latin; it comes with the device and is not shipped with an app or a page."
+   "note": "Apple's system face for Hangul, with San Francisco for Latin; it comes with the device and is not shipped with an app or a page.",
+   "platforms": ["ios", "macos"]
   },
   "Noto Sans KR": {
    "scripts": ["hangul"],
@@ -84,7 +87,8 @@
    "source": "https://seed-design.io/foundations/typography",
    "licence": "OFL-1.1",
    "distribution": "public",
-   "note": "SEED's own example; the default face changes with the phone's maker, Android version and settings."
+   "note": "SEED's own example; the default face changes with the phone's maker, Android version and settings.",
+   "platforms": ["android"]
   },
   "Karrot Sans": {
    "scripts": ["hangul", "latin"],
@@ -92,7 +96,8 @@
    "surface": "brand: wordmark, titles and text on about.daangn.com and team.daangn.com",
    "source": "https://careers.daangn.com/blog/post/%EB%8B%B9%EA%B7%BC-%EB%A6%AC%EB%B8%8C%EB%9E%9C%EB%94%A9-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%B8%8C%EB%9E%9C%EB%93%9C/",
    "distribution": "none-asserted",
-   "note": "Made with Leedotype for the rebrand; no download or licence is offered."
+   "note": "Made with Leedotype for the rebrand; no download or licence is offered.",
+   "platforms": ["web"]
   }
  },
  "substitutes": { "Karrot Sans": "karrot.karrot-sans", "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo" },

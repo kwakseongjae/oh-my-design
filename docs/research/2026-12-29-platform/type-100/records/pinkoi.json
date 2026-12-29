@@ -24,7 +24,8 @@
    "surface": "Chinese text of www.pinkoi.com on Apple devices",
    "source": "https://www.pinkoi.com/",
    "distribution": "none-asserted",
-   "note": "Apple's system face. Pinkoi loads no web font and names it after Helvetica Neue and Arial."
+   "note": "Apple's system face. Pinkoi loads no web font and names it after Helvetica Neue and Arial.",
+   "platforms": ["web"]
   },
   "Helvetica Neue": {
    "scripts": ["latin"],
@@ -32,7 +33,8 @@
    "surface": "Latin and digits on Apple devices; first name of every stack",
    "source": "https://www.pinkoi.com/",
    "distribution": "none-asserted",
-   "note": "Comes with macOS and iOS. A device without it falls to Helvetica or Arial."
+   "note": "Comes with macOS and iOS. A device without it falls to Helvetica or Arial.",
+   "platforms": ["web"]
   },
   "Hiragino Kaku Gothic Pro": {
    "scripts": ["kana"],
@@ -40,7 +42,8 @@
    "surface": "Japanese text of jp.pinkoi.com on Apple devices",
    "source": "https://jp.pinkoi.com/",
    "distribution": "none-asserted",
-   "note": "Apple's system face; the stack goes on to Meiryo for Windows."
+   "note": "Apple's system face; the stack goes on to Meiryo for Windows.",
+   "platforms": ["web"]
   },
   "Microsoft JhengHei": {
    "scripts": ["han-hant"],
@@ -48,7 +51,8 @@
    "surface": "Chinese text on Windows",
    "source": "https://www.pinkoi.com/",
    "distribution": "none-asserted",
-   "note": "Named in the stack for Windows; not seen drawn, the reading was made on a Mac."
+   "note": "Named in the stack for Windows; not seen drawn, the reading was made on a Mac.",
+   "platforms": ["web"]
   }
  },
  "substitutes": { "PingFang TC": "platform.pingfang-tc", "Helvetica Neue": "platform.helvetica-neue" },

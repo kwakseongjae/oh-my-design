@@ -47,7 +47,8 @@
    "surface": "LINE Messenger",
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "distribution": "none-asserted",
-   "note": "LINE Design System for Messenger 3.5 selects the system font of each OS and lists the faces for iOS and for Android."
+   "note": "LINE Design System for Messenger 3.5 selects the system font of each OS and lists the faces for iOS and for Android.",
+   "platforms": ["ios", "android"]
   },
   "SF Pro Text": {
    "scripts": ["latin"],
@@ -55,7 +56,8 @@
    "surface": "Messenger on iOS",
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "distribution": "none-asserted",
-   "note": "With SF Pro Display for large sizes; Light, Regular, Medium, Semibold, Bold and Heavy."
+   "note": "With SF Pro Display for large sizes; Light, Regular, Medium, Semibold, Bold and Heavy.",
+   "platforms": ["ios"]
   },
   "Hiragino Sans": {
    "scripts": ["kana"],
@@ -63,7 +65,8 @@
    "surface": "Messenger on iOS",
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "distribution": "none-asserted",
-   "note": "Weights W3, W6 and W7."
+   "note": "Weights W3, W6 and W7.",
+   "platforms": ["ios"]
   },
   "PingFang": {
    "scripts": ["han-hant", "han-hans"],
@@ -71,7 +74,8 @@
    "surface": "Messenger on iOS",
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "distribution": "none-asserted",
-   "note": "Regular, Medium and Semibold."
+   "note": "Regular, Medium and Semibold.",
+   "platforms": ["ios"]
   },
   "Apple SD Gothic Neo": {
    "scripts": ["hangul"],
@@ -79,7 +83,8 @@
    "surface": "Messenger on iOS",
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "distribution": "none-asserted",
-   "note": "Light, Regular, Medium, Semibold and Bold."
+   "note": "Light, Regular, Medium, Semibold and Bold.",
+   "platforms": ["ios"]
   },
   "Thonburi": {
    "scripts": ["thai"],
@@ -87,7 +92,8 @@
    "surface": "Messenger on iOS",
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "distribution": "none-asserted",
-   "note": "Regular, Bold and Extrabold."
+   "note": "Regular, Bold and Extrabold.",
+   "platforms": ["ios"]
   },
   "Roboto": {
    "scripts": ["latin"],
@@ -96,7 +102,8 @@
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "note": "Regular and Bold.",
    "distribution": "public",
-   "licence": "OFL-1.1"
+   "licence": "OFL-1.1",
+   "platforms": ["android"]
   },
   "Noto Sans CJK JP": {
    "scripts": ["kana"],
@@ -105,7 +112,8 @@
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "note": "Regular and Bold.",
    "distribution": "public",
-   "licence": "OFL-1.1"
+   "licence": "OFL-1.1",
+   "platforms": ["android"]
   },
   "Noto Sans CJK TC": {
    "scripts": ["han-hant"],
@@ -114,7 +122,8 @@
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "note": "Regular and Bold.",
    "distribution": "public",
-   "licence": "OFL-1.1"
+   "licence": "OFL-1.1",
+   "platforms": ["android"]
   },
   "Noto Sans CJK KR": {
    "scripts": ["hangul"],
@@ -123,7 +132,8 @@
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "note": "Regular and Bold.",
    "distribution": "public",
-   "licence": "OFL-1.1"
+   "licence": "OFL-1.1",
+   "platforms": ["android"]
   },
   "Noto Sans CJK Thai": {
    "scripts": ["thai"],
@@ -131,12 +141,14 @@
    "surface": "Messenger on Android",
    "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
    "note": "Regular and Bold. LINE's name for it; Noto publishes its Thai as Noto Sans Thai.",
-   "distribution": "unresolved"
+   "distribution": "unresolved",
+   "platforms": ["android"]
   },
   "LINESeed": {
    "scripts": ["latin"],
    "surface": "headlines of line.me and of the design-system pages",
-   "note": "Drawn with Dalton Maag (Latin) and Sandoll (Hangul); opened to everyone on Hangul Day 2022. Messenger does not use it."
+   "note": "Drawn with Dalton Maag (Latin) and Sandoll (Hangul); opened to everyone on Hangul Day 2022. Messenger does not use it.",
+   "platforms": ["web"]
   },
   "LINESeedJP": {
    "name": "LINE Seed JP",
@@ -146,7 +158,8 @@
    "source": "https://seed.line.me/index_jp.html",
    "licence": "OFL-1.1",
    "distribution": "public",
-   "note": "Also on Google Fonts, in Thin, Regular, Bold and ExtraBold."
+   "note": "Also on Google Fonts, in Thin, Regular, Bold and ExtraBold.",
+   "platforms": ["web"]
   },
   "Arial": {
    "scripts": ["latin"],
@@ -154,7 +167,8 @@
    "surface": "text of line.me",
    "source": "https://line.me/en/",
    "distribution": "none-asserted",
-   "note": "The page asks for \"SFPro\", loads no such file, and falls to Arial; Japanese falls to the face of the reader's system."
+   "note": "The page asks for \"SFPro\", loads no such file, and falls to Arial; Japanese falls to the face of the reader's system.",
+   "platforms": ["web"]
   }
  },
  "steps": [

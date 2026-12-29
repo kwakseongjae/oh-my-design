@@ -24,7 +24,8 @@
    "surface": "titles: the app since Baemin 2.0, and the headlines of baemin.com",
    "source": "https://www.sandoll.co.kr/WORKLOVEPLAY",
    "distribution": "unresolved",
-   "note": "Sandoll lists it as a title face in one weight, Black; baemin.com loads it as weight 400."
+   "note": "Sandoll lists it as a title face in one weight, Black; baemin.com loads it as weight 400.",
+   "platforms": ["ios", "android", "web"]
   },
   "Apple SD Gothic Neo": {
    "scripts": ["hangul"],
@@ -32,7 +33,8 @@
    "surface": "body text of baemin.com on Apple devices",
    "source": "https://www.baemin.com/",
    "distribution": "none-asserted",
-   "note": "Apple's system face, with San Francisco for Latin; the stack goes on to Segoe UI and Roboto."
+   "note": "Apple's system face, with San Francisco for Latin; the stack goes on to Segoe UI and Roboto.",
+   "platforms": ["web"]
   },
   "Spoqa Han Sans Neo": {
    "scripts": ["hangul", "latin"],
@@ -41,7 +43,8 @@
    "source": "https://github.com/spoqa/spoqa-han-sans",
    "licence": "OFL-1.1",
    "distribution": "public",
-   "note": "Baemin hosts its own subset, weights 400, 500 and 700."
+   "note": "Baemin hosts its own subset, weights 400, 500 and 700.",
+   "platforms": ["web"]
   }
  },
  "substitutes": { "BAEMINWORK": "baemin.work", "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo" },

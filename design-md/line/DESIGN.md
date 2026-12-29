@@ -242,6 +242,8 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: headlines of line.me and of the design-system pages
+      platforms:
+        - web
       source: https://seed.line.me/index_en.html
       licence: OFL-1.1
       distribution: public
@@ -251,6 +253,9 @@ fonts:
       evidence:
         - official-product-use
       surface: LINE Messenger
+      platforms:
+        - ios
+        - android
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       distribution: none-asserted
       note: LINE Design System for Messenger 3.5 selects the system font of each OS and lists the faces for iOS and for Android.
@@ -260,6 +265,8 @@ fonts:
       evidence:
         - official-product-use
       surface: Messenger on iOS
+      platforms:
+        - ios
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       distribution: none-asserted
       note: With SF Pro Display for large sizes; Light, Regular, Medium, Semibold, Bold and Heavy.
@@ -269,6 +276,8 @@ fonts:
       evidence:
         - official-product-use
       surface: Messenger on iOS
+      platforms:
+        - ios
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       distribution: none-asserted
       note: Weights W3, W6 and W7.
@@ -279,6 +288,8 @@ fonts:
       evidence:
         - official-product-use
       surface: Messenger on iOS
+      platforms:
+        - ios
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       distribution: none-asserted
       note: Regular, Medium and Semibold.
@@ -288,6 +299,8 @@ fonts:
       evidence:
         - official-product-use
       surface: Messenger on iOS
+      platforms:
+        - ios
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       distribution: none-asserted
       note: Light, Regular, Medium, Semibold and Bold.
@@ -297,6 +310,8 @@ fonts:
       evidence:
         - official-product-use
       surface: Messenger on iOS
+      platforms:
+        - ios
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       distribution: none-asserted
       note: Regular, Bold and Extrabold.
@@ -309,6 +324,8 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: every text of lycorp.co.jp, the company behind LINE
+      platforms:
+        - web
       source: https://seed.line.me/index_jp.html
       licence: OFL-1.1
       distribution: public
@@ -319,6 +336,8 @@ fonts:
       evidence:
         - live-surface-use
       surface: text of line.me
+      platforms:
+        - web
       source: https://line.me/en/
       distribution: none-asserted
       note: The page asks for "SFPro", loads no such file, and falls to Arial; Japanese falls to the face of the reader's system.
@@ -328,6 +347,8 @@ fonts:
       evidence:
         - official-product-use
       surface: Messenger on Android
+      platforms:
+        - android
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       licence: OFL-1.1
       distribution: public
@@ -338,6 +359,8 @@ fonts:
       evidence:
         - official-product-use
       surface: Messenger on Android
+      platforms:
+        - android
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       licence: OFL-1.1
       distribution: public
@@ -348,6 +371,8 @@ fonts:
       evidence:
         - official-product-use
       surface: Messenger on Android
+      platforms:
+        - android
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       licence: OFL-1.1
       distribution: public
@@ -358,6 +383,8 @@ fonts:
       evidence:
         - official-product-use
       surface: Messenger on Android
+      platforms:
+        - android
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       licence: OFL-1.1
       distribution: public
@@ -368,6 +395,8 @@ fonts:
       evidence:
         - official-product-use
       surface: Messenger on Android
+      platforms:
+        - android
       source: https://designsystem.line.me/LDSM/foundation/typography-ex-en/
       distribution: unresolved
       note: Regular and Bold. LINE's name for it; Noto publishes its Thai as Noto Sans Thai.

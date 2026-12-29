@@ -275,6 +275,10 @@ fonts:
         - official-product-use
         - live-surface-use
       surface: 'titles: the app since Baemin 2.0, and the headlines of baemin.com'
+      platforms:
+        - ios
+        - android
+        - web
       source: https://www.sandoll.co.kr/WORKLOVEPLAY
       distribution: unresolved
       note: Sandoll lists it as a title face in one weight, Black; baemin.com loads it as weight 400.
@@ -283,16 +287,29 @@ fonts:
           family: Rubik
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower.
         hangul:
           family: Gothic A1
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost.
+      alternatives:
+        hangul:
+          - family: NanumSquareNeo
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: At its heaviest weight it is just as tall and nearly as square. It is a little narrower.
     Apple SD Gothic Neo:
       scripts:
         - hangul
       evidence:
         - live-surface-use
       surface: body text of baemin.com on Apple devices
+      platforms:
+        - web
       source: https://www.baemin.com/
       distribution: none-asserted
       note: Apple's system face, with San Francisco for Latin; the stack goes on to Segoe UI and Roboto.
@@ -301,6 +318,8 @@ fonts:
           family: Pretendard Variable
           provider: other
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For text, not titles. It is almost the same as the text of the Baemin site on an Apple device.
     Spoqa Han Sans Neo:
       scripts:
         - hangul
@@ -308,6 +327,8 @@ fonts:
       evidence:
         - live-surface-use
       surface: ceo.baemin.com, the site for restaurant owners
+      platforms:
+        - web
       source: https://github.com/spoqa/spoqa-han-sans
       licence: OFL-1.1
       distribution: public

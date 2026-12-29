@@ -32,7 +32,8 @@
    "source": "https://www.kakaocorp.com/page/detail/11571",
    "licence": "OFL-1.1",
    "distribution": "public",
-   "note": "Weights 400, 700 and 800; Kakao gives a zip and no style sheet to link."
+   "note": "Weights 400, 700 and 800; Kakao gives a zip and no style sheet to link.",
+   "platforms": ["web"]
   },
   "KakaoSmall": {
    "name": "Kakao Small Sans (카카오 작은글씨)",
@@ -42,7 +43,8 @@
    "source": "https://www.kakaocorp.com/page/detail/11571",
    "licence": "OFL-1.1",
    "distribution": "public",
-   "note": "Weights 300, 400 and 700; Kakao gives a zip and no style sheet to link."
+   "note": "Weights 300, 400 and 700; Kakao gives a zip and no style sheet to link.",
+   "platforms": ["web"]
   },
   "Pretendard": {
    "scripts": ["hangul", "latin"],
@@ -51,7 +53,8 @@
    "source": "https://github.com/orioncactus/pretendard",
    "licence": "OFL-1.1",
    "distribution": "public",
-   "note": "The documentation site only."
+   "note": "The documentation site only.",
+   "platforms": ["web"]
   },
   "System": {
    "name": "the device's own face, on the Kakao Login button",
@@ -59,7 +62,8 @@
    "surface": "label of the Kakao Login button",
    "source": "https://developers.kakao.com/docs/latest/ko/kakaologin/design-guide",
    "distribution": "none-asserted",
-   "note": "The guide asks for each OS's default system face at 30Pt (Sp/Dp) and names none."
+   "note": "The guide asks for each OS's default system face at 30Pt (Sp/Dp) and names none.",
+   "platforms": ["ios", "android", "web"]
   }
  },
  "substitutes": { "KakaoBig": "kakao.big", "KakaoSmall": "kakao.small" },

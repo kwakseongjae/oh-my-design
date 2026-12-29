@@ -129,6 +129,15 @@ export function applyType(id) {
   }
   for (const [family, byScript] of Object.entries(alternatives)) for (const script of Object.keys(byScript))
     if (!measured[family]?.[script]) throw new Error(id + ": " + family + " (" + script + ") has alternatives and no measured choice");
+  // The file names what a reader needs to choose: the face, its licence and the reason. The measurement stays in reference.json.
+  const named = (r) => ({ family: r.family, provider: r.provider, label: r.label, ...(r.licence ? { licence: r.licence } : {}), ...(r.reason ? { why: r.reason.en } : {}) });
+  for (const [family, byScript] of Object.entries(measured)) {
+    if (!faces[family]) continue;
+    const { alternatives: _old, ...face } = faces[family];
+    const more = alternatives[family];
+    faces[family] = orderedFace({ ...face, substitutes: Object.fromEntries(Object.entries(byScript).map(([s, r]) => [s, named(r)])),
+      ...(more ? { alternatives: Object.fromEntries(Object.entries(more).sort(latinFirst).map(([s, list]) => [s, list.map(named)])) } : {}) });
+  }
   const inRoleOrder = (map) => Object.fromEntries([...new Set([...Object.values(roles), ...Object.keys(map)])].filter((family) => map[family]).map((family) => [family, map[family]]));
 
   const typography = { ...(fm.typography ?? {}) };

@@ -34,7 +34,8 @@
    "source": "https://www.29cm.co.kr/content/29-editorial/about",
    "licence": "https://www.29cm.co.kr/content/29-editorial/about",
    "distribution": "none-asserted",
-   "note": "Free for non-commercial use only: any commercial use needs written permission from Musinsa, and the file may not be changed."
+   "note": "Free for non-commercial use only: any commercial use needs written permission from Musinsa, and the file may not be changed.",
+   "platforms": ["web"]
   }
  },
  "substitutes": { "29CM Editorial": "29cm.editorial-sans" },

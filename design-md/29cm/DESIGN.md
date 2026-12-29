@@ -265,6 +265,8 @@ fonts:
         - live-surface-use
         - official-distributed-asset
       surface: every text of 29cm.co.kr since October 2026
+      platforms:
+        - web
       source: https://www.29cm.co.kr/content/29-editorial/about
       licence: https://www.29cm.co.kr/content/29-editorial/about
       distribution: none-asserted
@@ -274,10 +276,26 @@ fonts:
           family: Reddit Sans
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same width and darkness in Latin, round and plain. It has no Hangul, so pair it with a Korean face.
         hangul:
           family: Asta Sans
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: At light and regular weights the width is almost the same. It is lighter, and it never turns into a serif.
+      alternatives:
+        hangul:
+          - family: Wanted Sans Variable
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: For light and regular weights. Its round Latin has the feel of the 29CM logo.
+          - family: Hahmlet
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: For bold headlines. It is close to what the 29CM face becomes when heavy, and wider.
 ---
 
 # Design System Inspiration of 29CM

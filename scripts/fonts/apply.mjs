@@ -25,7 +25,7 @@ const yaml = createRequire(path.join(ROOT, "web/package.json"))("js-yaml");
 const REFS = path.join(ROOT, "web/references");
 const MIRROR = path.join(ROOT, "design-md");
 const RECORDS = path.join(ROOT, "docs/research/2026-10-20-r11/fonts");
-const FACE_ORDER = ["name", "scripts", "evidence", "surface", "source", "licence", "distribution", "note", "substitutes"];
+const FACE_ORDER = ["name", "scripts", "evidence", "surface", "platforms", "source", "licence", "distribution", "note", "substitutes", "alternatives"];
 
 export function split(text) {
   if (!text.startsWith("---\n")) throw new Error("no frontmatter at byte 0");
@@ -77,7 +77,11 @@ export function applyReference(id) {
     const recs = measuredSubstitutes(target);
     faces[family] = orderedFace({
       ...faces[family],
-      substitutes: Object.fromEntries(Object.entries(recs).map(([s, r]) => [s, { family: r.family, provider: r.provider, label: r.label }])),
+      substitutes: Object.fromEntries(Object.entries(recs).map(([s, r]) => {
+        const now = faces[family].substitutes?.[s];
+        const { licence, why } = now?.family === r.family ? now : {};
+        return [s, { family: r.family, provider: r.provider, label: r.label, ...(licence ? { licence } : {}), ...(why ? { why } : {}) }];
+      })),
     });
     substitutes[family] = Object.fromEntries(Object.entries(recs).map(([s, r]) => [s, sidecarEntry(r, CANDIDATES.find((c) => c.family === r.family)?.cssUrl, sidecarFonts.substitutes?.[family]?.[s])]));
   }

@@ -41,7 +41,8 @@
    "surface": "portal, search and news on Apple devices",
    "source": "https://www.naver.com/",
    "distribution": "none-asserted",
-   "note": "Apple's system face, with San Francisco for Latin. NAVER's stack starts with -apple-system and loads no face for text."
+   "note": "Apple's system face, with San Francisco for Latin. NAVER's stack starts with -apple-system and loads no face for text.",
+   "platforms": ["web"]
   },
   "Malgun Gothic": {
    "scripts": ["hangul", "latin"],
@@ -49,7 +50,8 @@
    "surface": "portal on Windows",
    "source": "https://www.naver.com/",
    "distribution": "none-asserted",
-   "note": "The first Hangul face named for Windows in the portal's stack; not seen drawn, the reading was made on a Mac."
+   "note": "The first Hangul face named for Windows in the portal's stack; not seen drawn, the reading was made on a Mac.",
+   "platforms": ["web"]
   },
   "NanumSquareNeo": {
    "name": "NanumSquare Neo (나눔스퀘어 네오)",
@@ -59,7 +61,8 @@
    "source": "https://hangeul.naver.com/font",
    "licence": "OFL-1.1",
    "distribution": "public",
-   "note": "NAVER calls it its new brand font; the PC home fetches its ExtraBold for the header."
+   "note": "NAVER calls it its new brand font; the PC home fetches its ExtraBold for the header.",
+   "platforms": ["web"]
   },
   "NanumHuman": {
    "name": "NanumHuman (나눔휴먼)",
@@ -69,7 +72,8 @@
    "source": "https://hangeul.naver.com/font",
    "licence": "NAVER font licence: free, commercial use and redistribution allowed",
    "distribution": "public",
-   "note": "Set behind Inter in the stack, so it draws the Hangul and Inter the Latin and digits."
+   "note": "Set behind Inter in the stack, so it draws the Hangul and Inter the Latin and digits.",
+   "platforms": ["web"]
   },
   "InterVariable": {
    "name": "Inter",
@@ -78,7 +82,8 @@
    "surface": "Latin and digits of navercorp.com",
    "source": "https://rsms.me/inter/",
    "licence": "OFL-1.1",
-   "distribution": "public"
+   "distribution": "public",
+   "platforms": ["web"]
   },
   "NanumSquare": {
    "name": "NanumSquare (나눔스퀘어)",
@@ -87,7 +92,8 @@
    "surface": "hangeul.naver.com, the Hangul campaign site",
    "source": "https://hangeul.naver.com/font",
    "licence": "OFL-1.1",
-   "distribution": "public"
+   "distribution": "public",
+   "platforms": ["web"]
   }
  },
  "substitutes": { "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo", "NanumHuman": "naver.nanum-human" },
