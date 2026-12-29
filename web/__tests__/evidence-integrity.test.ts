@@ -272,7 +272,7 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     );
     // 22 -> 21 (2026-11-03): ubie was re-extracted live; the snapshot row describes its old prose palette and
     // no longer applies (reference-quality.mjs uses the snapshot for prose-derived palettes only).
-    // 21 -> 20 (2026-12-29): nike and starbucks were read live; the palette worked out from prose is gone.
+    // 21 -> 20 (2026-12-29): starbucks was read live; its palette worked out from prose is gone.
     expect(low.length).toBe(20);
 
     // A reference can never carry both — they are graded, not stacked.
