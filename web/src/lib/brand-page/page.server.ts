@@ -8,7 +8,8 @@ import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import type { BrandCardData } from "@/components/kit/brand-card";
 import { BRAND_PAGE_COPY, valueLine } from "@/components/brand-page/copy";
 import type { PageLocale } from "@/components/kit/paths";
-import { mainButtonsOf } from "@/lib/brief/brief";
+import { mainButtonsOf, SURFACE_WORDS } from "@/lib/brief/brief";
+import type { MainButton } from "@/lib/brief/main-button";
 import { LOGO_BY_ID, refusedBy } from "@/lib/brand-logos";
 import { brandCard, shortName } from "@/lib/brand-card.server";
 import { bestTextOn, contrastRatio } from "@/lib/contrast";
@@ -83,7 +84,7 @@ export interface WebFaces { sheets: { family: string; href: string }[]; asks: { 
 
 export interface LogoCard { key: string; picture: LogoPicture; onDark: boolean }
 export type PartKind = "main" | "secondary" | "danger" | "button" | "input" | "badge" | "tab";
-export interface Part { kind: PartKind; sample: ComponentSample }
+export interface Part { kind: PartKind; sample: ComponentSample; /** Of two main buttons: what the file keeps this one for, or where. */ use?: string }
 /** A button its file records without a value a drawing needs: given in numbers. */
 export interface ToldPart { kind: PartKind; button: ToldButton }
 export interface ScreenShot { key: string; title: string; src: string; masked: boolean }
@@ -514,8 +515,12 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),
     points: notes.points.map((p) => ({ title: say(p.title[locale], source), text: say(p.text[locale], source), value: shownValue(placeOf(p.on, source), locale) })),
   } : null;
-  const parts = partsOf(recorded.components, mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }).map((b) => b.id))
-    .map((p): Part => ({ ...p, sample: legible(p.sample, copy.parts.sample[p.kind]) }));
+  const mains = mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) });
+  const useOf = ({ id, purpose, surface }: MainButton) => (purpose ? (locale === "ko" ? notes?.uses?.[id] : purpose) : surface && SURFACE_WORDS[locale][surface]);
+  const parts = partsOf(recorded.components, mains.map((b) => b.id)).map((p): Part => {
+    const main = mains.length > 1 && mains.find((b) => b.id === p.sample.name), use = main && useOf(main);
+    return { ...p, sample: legible(p.sample, copy.parts.sample[p.kind]), ...(use ? { use: use[0].toUpperCase() + use.slice(1) } : {}) };
+  });
   const told = toldBeside(recorded.told, parts.length);
 
   const shape = shapeOf(recorded.shape, lead?.hex ?? null);

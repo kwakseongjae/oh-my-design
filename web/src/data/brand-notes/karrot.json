@@ -62,5 +62,9 @@
       },
       "on": "components.search-field"
     }
-  ]
+  ],
+  "uses": {
+    "action-button": "채팅처럼 이웃을 잇는 행동, 글쓰기 같은 핵심 행동에",
+    "action-button-neutral": "대부분의 화면에"
+  }
 }

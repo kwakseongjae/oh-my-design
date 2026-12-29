@@ -228,7 +228,12 @@ describe("every brand page", () => {
     expect(told).toBeGreaterThan(100);
   });
 
-  it("shows both main buttons of a file that keeps two", () => {
+  it("shows both main buttons of a file that keeps two, each with what it is for", () => {
+    const uses = (id: string, locale: "en" | "ko" = "en") => page(id, locale).parts.filter((p) => p.kind === "main").map((p) => p.use);
+    expect(uses("karrot")).toEqual(["For connecting neighbours, such as chat, and core actions, such as posting", "For most screens"]);
+    expect(uses("karrot", "ko")).toEqual(["채팅처럼 이웃을 잇는 행동, 글쓰기 같은 핵심 행동에", "대부분의 화면에"]);
+    expect(uses("notion", "ko")).toEqual(["마케팅 화면", "문서 화면"]);
+    for (const { page } of pages) { const mains = page.parts.filter((p) => p.kind === "main"); if (mains.length > 1) for (const p of mains) expect(p.use, `${page.id} ${page.locale}`).toBeTruthy(); }
     expect(page("karrot", "ko").parts.map((p) => [p.kind, p.sample.fill])).toEqual([["main", "#ff6600"], ["main", "#2a3038"], ["secondary", "transparent"], ["input", undefined]]);
   });
 

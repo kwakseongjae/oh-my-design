@@ -248,6 +248,7 @@ function Parts({ page: { parts, told, type }, t }: { page: BrandPageModel; t: Br
             <div className="bp-said">
               <small>{t.parts.kind[part.kind]}</small>
               <small>{t.parts.spec(part.sample)}</small>
+              {part.use ? <small>{part.use}</small> : null}
               {/* A product's button beside its marketing site's is not one set, so each part says where it was read. */}
               {part.sample.site ? <small>{part.sample.site}</small> : null}
               {face ? <WhenHere needs={part.sample.family!.needs}><small>{face}</small></WhenHere> : null}
