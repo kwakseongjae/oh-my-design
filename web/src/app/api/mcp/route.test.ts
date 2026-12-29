@@ -102,7 +102,7 @@ it("initializes statelessly and lists exactly the thirteen read-only tools with 
   const init = await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "contract-test", version: "1" } });
   expect(init.response.status).toBe(200);
   expect(init.response.headers.has("mcp-session-id")).toBe(false);
-  expect(init.body.result.serverInfo).toEqual({ name: "oh-my-design", version: "2.3.0" });
+  expect(init.body.result.serverInfo).toEqual({ name: "oh-my-design", version: "2.4.0" });
   expect(init.body.result.instructions).toContain("get_design_brief");
   const { body } = await rpc("tools/list");
   expect(body.result.tools.map((item: { name: string }) => item.name)).toEqual(Object.keys(inputs));

@@ -61,7 +61,7 @@ it("answers a token call without groups in the short form: every value, each wit
     const { groups: fullGroups, ...fullRest } = full;
     expect(rest, id).toEqual(fullRest); // the faces, with each measurement once, and what is absent
     expect(marks(lean), id).toBe(marks(full));
-    expect(note).toContain("Name the groups");
+    expect(note).toContain("call get_tokens again with groups");
     const listed = new Map(sources.map((s) => [s.id, s.url]));
     for (const [group, values] of Object.entries(fullGroups)) {
       expect(groups[group].map((v) => [v.path, v.value]), id).toEqual(values.map((v) => [v.path, v.value]));
