@@ -6,6 +6,7 @@ import { blogIndexHref } from "@/lib/site";
 import { ManageConsentButton } from "@/components/manage-consent-button";
 import { fmt, getCopy } from "./copy";
 import { GITHUB_MARK, NPM_URL, THREADS_MARK, THREADS_URL, getChromeCopy, type Mark } from "./copy/r11-chrome";
+import { LocaleLink } from "./locale-switch";
 import { Logo } from "./logo";
 import { DOCS_LOCALE_OF, blogHrefFor, blogLocaleOf, skillsHrefFor } from "@/components/site-links";
 import { GITHUB_URL } from "./site-header";
@@ -87,6 +88,8 @@ export function SiteFooterA({
               <li><Link href={o(skillsHrefFor(locale, docs))} prefetch={false}>{c.nav.skills}</Link></li>
               <li><Link href={o(locale === "ko" ? "/ko/hangul" : "/hangul")} prefetch={false} translate="no">/hangul</Link></li>
               <li><Link href={o(docsHref(docs))} prefetch={false}>{c.nav.docs}</Link></li>
+              <li><Link href={o("/faq")} prefetch={false}>FAQ</Link></li>
+              <li><Link href={o("/what-is-design-md")} prefetch={false} lang="en">What is DESIGN.md?</Link></li>
               <li><Link href={o("/changelog")} prefetch={false}>{t.changelog}</Link></li>
               <li><a href={blogHref}>{t.blog}</a></li>
               {extras.map((l) => (
@@ -107,9 +110,7 @@ export function SiteFooterA({
             <ul>
               {SITE_LOCALES.map((l) => (
                 <li key={l}>
-                  <a href={o(SITE_LOCALE_META[l].path)} lang={SITE_LOCALE_META[l].htmlLang} hrefLang={SITE_LOCALE_META[l].hreflang} aria-current={l === current ? "true" : undefined}>
-                    {SITE_LOCALE_META[l].label}
-                  </a>
+                  <LocaleLink to={l} from={locale} href={o(SITE_LOCALE_META[l].path)} current={l === current} />
                 </li>
               ))}
             </ul>

@@ -31,7 +31,7 @@ export function ConnectPage({ locale }: { locale: PageLocale }) {
   return (
     <>
       <TopBar locale={locale} section="connect" hrefs={CONNECT_PATH} />
-      <div id="main" className="kit" lang={locale}>
+      <main id="main" className="kit" lang={locale}>
         <div className="kit-w kit-end">
           <section className="cn-hero">
             <h1>{t.h1[0]}<br />{t.h1[1]}</h1>
@@ -44,7 +44,7 @@ export function ConnectPage({ locale }: { locale: PageLocale }) {
           <AgentChooser choices={choices} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT)} label={t.agents} said={COPY_SAID[locale]} />
           <p className="kit-note">{t.privacy} <Link href={t.privacyLink.href} prefetch={false}>{t.privacyLink.label}</Link></p>
         </div>
-      </div>
+      </main>
       <RightsNote locale={locale} />
       <SiteFooterA locale={locale} current={locale} />
     </>

@@ -5,10 +5,11 @@
  * section opens by its own address (#food), which CSS alone answers, so it works before and without scripts. Scripts add
  * the search, the older addresses (?region=, ?domain=, ?collection=, ?q=), and the way back to the card one left.
  */
-import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BrandCard, FieldCard } from "@/components/kit/brand-card";
+import { watchHash } from "@/components/kit/use-pick";
 import { FindField } from "@/components/kit/find-field";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { trackDetailOpen } from "@/lib/design-systems/analytics";
@@ -21,6 +22,18 @@ const LEFT_KEY = "omd:brands:left";
 interface Left { at: string; id: string; top: number; t: number }
 const here = () => location.pathname + location.search + location.hash;
 
+/**
+ * One thing at a time, and the address says which: a search looks through every company, a field shows all of its own,
+ * and only without either does an older filter count. The list has one order, so an old ?sort= goes too.
+ */
+export function listAddress(href: string, field: boolean) {
+  const url = new URL(href);
+  url.searchParams.delete("sort");
+  if (field || url.searchParams.get("q")) for (const older of ["region", "domain", "collection"]) url.searchParams.delete(older);
+  return url;
+}
+const readdress = (url: URL) => { if (url.href !== location.href) history.replaceState(history.state, "", url); };
+
 export function ListView({ list, count }: { list: BrandListModel; count: number }) {
   const t = LIST_COPY[list.locale];
   const { rows, fields } = list;
@@ -28,29 +41,20 @@ export function ListView({ list, count }: { list: BrandListModel; count: number 
   const [query, setQuery] = useState("");
   const [field, setField] = useState<string | null>(null);
   const [groups, setGroups] = useState<ListGroup[]>([]);
-  const q = useDeferredValue(query.trim().toLowerCase());
+  const q = query.trim().toLowerCase();
   const root = useRef<HTMLDivElement>(null);
 
   /* the address says what is open; read it before the first paint, and whenever it changes */
-  useLayoutEffect(() => {
-    const read = () => {
-      const params = new URLSearchParams(location.search), hash = decodeURIComponent(location.hash.slice(1));
-      const open = fields.some((f) => f.key === hash) ? hash : null;
-      setQuery(params.get("q") ?? "");
-      setField(open);
-      // A field opened on a page that came with an older filter is what the person now wants to see.
-      setGroups(open ? [] : list.groups.filter((g) => params.get(g.param) === g.value));
-    };
+  useLayoutEffect(() => watchHash((hash) => {
+    const open = fields.some((f) => f.key === hash) ? hash : null;
+    const url = listAddress(location.href, !!open);
+    readdress(url);
+    setQuery(url.searchParams.get("q") ?? "");
+    setField(open);
+    setGroups(list.groups.filter((g) => url.searchParams.get(g.param) === g.value));
     // The browser went to the field while the filtered list still stood above it.
-    const moved = () => {
-      const filtered = root.current?.dataset.view === "group";
-      read();
-      if (filtered) requestAnimationFrame(() => document.querySelector(".ls-field[data-open]")?.scrollIntoView());
-    };
-    read();
-    addEventListener("hashchange", moved);
-    return () => removeEventListener("hashchange", moved);
-  }, [list, fields]);
+    if (open && root.current?.dataset.view === "group") requestAnimationFrame(() => document.querySelector(".ls-field[data-open]")?.scrollIntoView());
+  }), [list, fields]);
 
   /* back from a brand: the card one opened stands where it stood */
   useEffect(() => {
@@ -76,7 +80,8 @@ export function ListView({ list, count }: { list: BrandListModel; count: number 
     const url = new URL(location.href);
     if (value.trim()) url.searchParams.set("q", value.trim());
     else url.searchParams.delete("q");
-    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    readdress(listAddress(url.href, false));
+    if (value.trim()) setGroups([]);
   };
 
   const found = q ? rows.filter((r) => [r.name, r.kind, ...r.terms].some((term) => term.toLowerCase().includes(q))) : [];
@@ -157,23 +162,25 @@ function Find({ t, query, onType, found, suggestions }: { t: ListCopy; query: st
   const input = () => wrap.current?.querySelector("input");
   const q = query.trim();
   const items = q ? found.slice(0, 6) : [];
+  const expanded = open && items.length > 0;
+  const close = () => { setOpen(false); setActive(-1); };
 
   useEffect(() => {
-    const onDown = (event: PointerEvent) => { if (!wrap.current?.contains(event.target as Node)) setOpen(false); };
+    const onDown = (event: PointerEvent) => { if (!wrap.current?.contains(event.target as Node)) close(); };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
   }, []);
 
   const go = (row: ListRow) => {
-    setOpen(false);
+    close();
     trackDetailOpen({ reference: row.id, source: "search-preview" });
     router.push(row.href);
   };
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.nativeEvent.isComposing) return;
-    if (event.key === "Escape") setOpen(false);
+    if (event.key === "Escape") close();
     else if (event.key === "Enter") {
-      if (open && items[active]) { event.preventDefault(); go(items[active]); } else setOpen(false);
+      if (open && items[active]) { event.preventDefault(); go(items[active]); } else close();
     } else if (items.length && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
       event.preventDefault();
       setOpen(true);
@@ -182,20 +189,23 @@ function Find({ t, query, onType, found, suggestions }: { t: ListCopy; query: st
   };
 
   return (
-    <div className="ls-find" ref={wrap}>
+    <div className="ls-find" ref={wrap} onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) close();
+    }}>
       <FindField
-        label={t.find.label} clear={t.find.clear} value={query} role="combobox" aria-expanded={open} aria-controls="ls-found" aria-autocomplete="list"
-        aria-activedescendant={items[active] ? `ls-found-${items[active].id}` : undefined}
+        label={t.find.label} clear={t.find.clear} value={query} role="combobox" aria-expanded={expanded} aria-controls={expanded ? "ls-found" : undefined} aria-autocomplete="list"
+        aria-activedescendant={expanded && items[active] ? `ls-found-${items[active].id}` : undefined}
         onValue={(value) => { onType(value); setActive(-1); setOpen(true); }} onFocus={() => { setActive(-1); setOpen(true); }} onKeyDown={onKeyDown}
       />
       {open ? (
-        <div id="ls-found" className="ls-found">
+        /* Safari gives no focus to what is pressed: without this the list would close before the press counts. */
+        <div className="ls-found" onMouseDown={(event) => event.preventDefault()}>
           {items.length ? (
             <>
-              <ul role="listbox" aria-label={t.find.label}>
+              <ul id="ls-found" role="listbox" aria-label={t.find.label}>
                 {items.map((r, i) => (
                   <li key={r.id} id={`ls-found-${r.id}`} role="option" aria-selected={i === active}>
-                    <Link href={r.href} prefetch={false} tabIndex={-1} onMouseEnter={() => setActive(i)} onClick={() => { setOpen(false); trackDetailOpen({ reference: r.id, source: "search-preview" }); }}>
+                    <Link href={r.href} prefetch={false} tabIndex={-1} onMouseEnter={() => setActive(i)} onClick={() => { close(); trackDetailOpen({ reference: r.id, source: "search-preview" }); }}>
                       <Mini row={r} />
                       <b lang={r.nameLang}>{r.name}</b>
                       <small>{r.kind}</small>
@@ -203,7 +213,7 @@ function Find({ t, query, onType, found, suggestions }: { t: ListCopy; query: st
                   </li>
                 ))}
               </ul>
-              {found.length > items.length ? <button type="button" onClick={() => { setOpen(false); input()?.blur(); }}>{t.find.seeAll(found.length, q)}</button> : null}
+              {found.length > items.length ? <button type="button" onClick={() => { close(); input()?.blur(); }}>{t.find.seeAll(found.length, q)}</button> : null}
             </>
           ) : q ? <p>{t.find.none(q)}</p> : (
             <div>

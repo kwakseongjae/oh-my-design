@@ -38,7 +38,7 @@ export function Home({ home }: { home: HomeModel }) {
   return (
     <>
       <TopBar locale={locale} />
-      <div id="main" className="kit" lang={locale}>
+      <main id="main" className="kit" lang={locale}>
         <Hero home={home} t={t} />
         <div className="kit-w hm">
           <section aria-labelledby="find-heading">
@@ -85,7 +85,7 @@ export function Home({ home }: { home: HomeModel }) {
             <Talk home={home} t={t} />
           </section>
         </div>
-      </div>
+      </main>
       <RightsNote locale={locale} />
       <SiteFooterA locale={locale} current={locale} />
     </>

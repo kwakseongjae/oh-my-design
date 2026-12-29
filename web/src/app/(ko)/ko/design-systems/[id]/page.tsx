@@ -12,6 +12,7 @@
  * no Korean twin.
  */
 
+import { serializeJsonLd } from "@/lib/json-ld";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
@@ -131,10 +132,10 @@ export default async function KoreanDesignSystemPage({
   return (
     <>
       <TopBar locale="ko" section="brands" hrefs={{ en: enDetailPath(id), ko: koDetailPath(id) }} />
-      <div id="main">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <main id="main">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <BrandPage page={page} designMd={detail.designMd} />
-      </div>
+      </main>
       <SiteFooterA locale="ko" current="ko" />
     </>
   );

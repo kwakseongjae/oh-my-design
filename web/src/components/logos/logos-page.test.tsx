@@ -4,6 +4,7 @@ import { REGISTRY_BY_ID } from "@/data/registry.generated";
 import { LOGO_INDEX } from "@/lib/logo-index.server";
 import { logoNote, logoRows } from "@/lib/logo-page.server";
 import { NO_COUNTS } from "@/lib/popularity";
+import { visibleLogo } from "./logos-view";
 import { LogosPage } from "./logos-page";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }), usePathname: () => "/logos" }));
@@ -46,7 +47,17 @@ describe("the collection of logos", () => {
   it.each(["en", "ko"] as const)("%s: has every company in the HTML and one heading", (locale) => {
     const all = logoRows(locale, NO_COUNTS);
     const html = renderToStaticMarkup(<LogosPage locale={locale} rows={all} />);
+    const grid = html.split('class="kit-panel lg-grid"')[1].split("<aside")[0];
+    const links = [...grid.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    expect(links).toEqual(all.flatMap((r) => r.href ?? []));
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
     expect(html.match(/role="radio"/g)!.length).toBe(all.length + 5); // and five countries
   });
+});
+
+it("S7: the file panel follows the visible selection, first match or empty result", () => {
+  const shown = [row("karrot"), row("line")];
+  expect(visibleLogo(shown, "line")).toBe(row("line"));
+  expect(visibleLogo(shown, "toss")).toBe(row("karrot"));
+  expect(visibleLogo([], "toss")).toBeUndefined();
 });

@@ -1,7 +1,7 @@
 "use client";
 
 /** The collection, in the browser: narrow it by name or country, choose a company, take its files. */
-import { useDeferredValue, useLayoutEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { centred } from "@/components/kit/centred";
 import { trackLogoDownload } from "@/components/kit/analytics";
@@ -9,37 +9,42 @@ import { COPY_SAID } from "@/components/kit/copy-said";
 import { FindField } from "@/components/kit/find-field";
 import { LOGO_WORDS, LogoDues } from "@/components/kit/logo-words";
 import type { PageLocale } from "@/components/kit/paths";
-import { usePick } from "@/components/kit/use-pick";
+import { usePick, watchHash } from "@/components/kit/use-pick";
 import { useSvgCopy } from "@/components/kit/svg-copy";
 import type { LogoRow } from "@/lib/logo-page.server";
 import { LOGOS_COPY } from "./copy";
+
+export function visibleLogo(shown: readonly LogoRow[], id: string) {
+  return shown.find((r) => r.id === id) ?? shown[0];
+}
 
 export function LogosView({ locale, rows }: { locale: PageLocale; rows: readonly LogoRow[] }) {
   const t = LOGOS_COPY[locale];
   const chips = Object.entries(t.countries).map(([code, name]) => ({ code, name, count: code === "all" ? rows.length : rows.filter((r) => r.country === code).length }));
   const country = usePick(chips.length, 0);
   const [query, setQuery] = useState("");
-  const q = useDeferredValue(query.trim().toLowerCase());
-  const [id, setId] = useState(rows[0].id);
+  const q = query.trim().toLowerCase();
+  const [id, setId] = useState("");
 
   /* #karrot opens the page on that company */
-  useLayoutEffect(() => {
-    const read = () => { const hash = decodeURIComponent(location.hash.slice(1)); if (rows.some((r) => r.id === hash)) setId(hash); };
-    read();
-    addEventListener("hashchange", read);
-    return () => removeEventListener("hashchange", read);
-  }, [rows]);
+  useLayoutEffect(() => watchHash(setId), []);
 
   const { code } = chips[country.at];
   const shown = useMemo(
     () => rows.filter((r) => (code === "all" || r.country === code) && (!q || [r.name, ...r.terms].some((term) => term.toLowerCase().includes(q)))),
     [rows, code, q],
   );
+  const picked = visibleLogo(shown, id);
   const { group, option } = usePick(shown.length, 0, (i) => {
     setId(shown[i].id);
     history.replaceState(history.state, "", `#${shown[i].id}`);
-  }, shown.findIndex((r) => r.id === id));
-  const picked = rows.find((r) => r.id === id)!;
+  }, shown.indexOf(picked));
+  // The name is a link for a new tab and for search engines; a plain press chooses, like the rest of the tile.
+  const choose = (event: MouseEvent, i: number) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    option(i).onClick();
+  };
 
   return (
     <div className="lg">
@@ -57,14 +62,14 @@ export function LogosView({ locale, rows }: { locale: PageLocale; rows: readonly
         {shown.length ? (
           <div className="kit-panel lg-grid" {...group} aria-labelledby="logos-heading">
             {shown.map((r, i) => (
-              <button key={r.id} className="kit-card kit-pick lg-cell" {...option(i)}>
-                <Picture row={r} />
-                <span lang={r.nameLang}>{r.name}</span>
-              </button>
+              <div key={r.id} className="kit-card lg-cell">
+                <button {...option(i)} aria-label={r.name} lang={r.nameLang}><Picture row={r} /></button>
+                <span lang={r.nameLang}>{r.href ? <a href={r.href} tabIndex={-1} onClick={(event) => choose(event, i)}>{r.name}</a> : r.name}</span>
+              </div>
             ))}
           </div>
         ) : <p className="lg-none" role="status">{t.find.none(query.trim())}</p>}
-        <Details key={picked.id} row={picked} locale={locale} />
+        {picked ? <Details key={picked.id} row={picked} locale={locale} /> : null}
       </div>
     </div>
   );

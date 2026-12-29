@@ -13,7 +13,7 @@ export function LogosPage({ locale, rows }: { locale: PageLocale; rows: readonly
   return (
     <>
       <TopBar locale={locale} section="logos" hrefs={LOGOS_PATH} />
-      <div id="main" className="kit" lang={locale}><LogosView locale={locale} rows={rows} /></div>
+      <main id="main" className="kit" lang={locale}><LogosView locale={locale} rows={rows} /></main>
       <RightsNote locale={locale} />
       <SiteFooterA locale={locale} current={locale} />
     </>

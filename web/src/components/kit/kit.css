@@ -7,6 +7,7 @@
 :where(.kit) :where(h1,h2,h3,p,ul,ol,li){margin:0;padding:0}
 :where(.kit) :where(ul,ol){list-style:none}
 .kit a{color:inherit;text-decoration:none}
+.kit .sq-skip{color:var(--sq-paper)}
 :where(.kit) :where(button){all:unset;box-sizing:border-box;cursor:pointer}
 :where(.kit) :where(svg){width:18px;height:18px;flex:none}
 .kit small{font-size:14px;line-height:1.5;color:var(--sq-ink-2);letter-spacing:0}

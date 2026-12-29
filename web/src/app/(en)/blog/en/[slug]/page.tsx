@@ -2,6 +2,7 @@
  * /blog/en/[slug] — post detail in English.
  */
 
+import { serializeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogPostView } from "@/components/blog/post-view";
@@ -31,7 +32,7 @@ export default async function BlogPostEnPage({ params }: { params: Promise<{ slu
   return (
     <>
       {jsonLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       )}
       <BlogPostView post={post} locale="en" availableLocales={getPostLocales(slug)} />
     </>

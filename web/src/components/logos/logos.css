@@ -7,10 +7,15 @@
 .lg-chips{margin-bottom:18px}
 .lg-cols{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:24px;align-items:start}
 .lg-grid{--cols:6}
-.kit .lg-cell{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;height:136px;padding:18px 10px 14px;border-radius:20px;font-size:14px;font-weight:560;line-height:1.5;color:var(--sq-ink-2);text-align:center}
+.kit .lg-cell{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;height:136px;padding:18px 10px 14px;border-radius:20px;font-size:14px;font-weight:560;line-height:1.5;color:var(--sq-ink-2);text-align:center;transition:background-color .2s}
 .lg-cell>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kit .lg-cell:not([aria-checked="true"]):hover{background:var(--sq-card);color:var(--sq-ink)}
-.kit .lg-cell[aria-checked="true"]{color:var(--sq-pick-ink)}
+/* The radio covers the tile except for the name. The same link is in the panel in the Tab order. */
+.lg-cell button::after{content:"";position:absolute;inset:0}
+.lg-cell a{position:relative}
+.kit .lg-cell:hover{color:var(--sq-ink)}
+.kit .lg-cell:has([aria-checked="true"]){background:var(--sq-pick);color:var(--sq-pick-ink);box-shadow:inset 0 0 0 1.5px var(--sq-focus)}
+.kit .lg-cell button:focus-visible{outline:none}
+.kit .lg-cell:has(button:focus-visible){outline:2px solid var(--sq-focus);outline-offset:2px;z-index:1}
 .lg-mark{display:grid;place-items:center;max-width:100%;border-radius:14px}
 .lg-mark img{display:block;height:44px;max-width:92px;object-fit:contain;transition:transform .35s var(--ease)}
 .lg-mark[data-shape="fill"]:not([data-flat]) img,.lg-show[data-shape="fill"]:not([data-flat]) img{border-radius:11px}
