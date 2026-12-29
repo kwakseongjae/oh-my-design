@@ -48,9 +48,10 @@ for (const locale of POST_LOCALES) {
         <BlogPostView post={post} locale={locale} availableLocales={getPostLocales(post.slug)} />,
       );
       const data = post.slug.startsWith("korean-");
-      for (const key of ["post-answer", "post-services", "post-record"]) {
+      for (const key of ["post-answer", "post-record"]) {
         expect(html.includes(`post-box ${key}`)).toBe(data);
       }
+      expect(html.includes("post-box post-services")).toBe(renderArticle({ ...post, locale }).services.length > 0);
       if (data) {
         const { answer, measurement } = post;
         expect(answer?.value).toBe(post.slug.includes("body-text") ? "16px" : "35.5%");
