@@ -19,7 +19,7 @@
  * avatar (`type: "github"`: nothing records that the org is the brand's own), never a
  * favicon service or a platform's default icon as a stored file, never a keycap glyph or
  * an initial. A record whose guideline forbids gallery or decorated use
- * (`risk_tier: "high"`: LINE, Cybozu, Loglass) shows no logo at all, as landing-a/caps.ts
+ * (`risk_tier: "high"`: LINE, Cybozu, Loglass, Google) shows no logo at all, as landing-a/caps.ts
  * already refuses it; its favicon and icon are the same protected mark, so neither is shown.
  * A product whose mark falls under such a company's guideline (lib/brand-logos.ts: kintone) is
  * treated the same.

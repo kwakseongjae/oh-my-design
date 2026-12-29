@@ -5,7 +5,7 @@
   "fields": {
     "id": "directory name under .claude/skills/",
     "name": "frontmatter name — the invocation form this channel accepts (omd:apply, not omd-apply)",
-    "published": "path to the npm source under skills/, or false for repo-local skills (write gates, tooling)",
+    "published": "path to the npm source under skills/, or false for repo-local skills (catalog authoring, tooling)",
     "agent": "matching subagent definition under .claude/agents/, when one exists",
     "role": "hand-authored — orchestrator routing role; only the omd-orchestrator graph carries these"
   },
@@ -48,7 +48,7 @@
       "id": "omd-add-reference",
       "name": "omd:add-reference",
       "path": ".claude/skills/omd-add-reference/SKILL.md",
-      "description": "Reference catalog authoring compatibility gate. Core v2 cutover가 끝나기 전에는 신규 legacy DESIGN.md 쓰기를 차단하고 안전한 재개 조건을 설명한다.",
+      "description": "레퍼런스 카탈로그에 새 회사를 넣거나 이미 있는 레퍼런스를 고친다. 쓰기는 열려 있고, DESIGN.md v3를 쓰는 길 하나로만 한다. 옛 형식(OmD 0.1, Core v2)으로 쓰는 것은 막는다.",
       "published": false,
       "user_invocable": true,
       "argument_hint": "<url|id>"
@@ -78,7 +78,7 @@
       "id": "omd-batch-launch",
       "name": "omd:batch-launch",
       "path": ".claude/skills/omd-batch-launch/SKILL.md",
-      "description": "Reference batch writer compatibility gate during the DESIGN.md Core v2 catalog cutover.",
+      "description": "Add several references in one batch. Catalog writes are open in DESIGN.md v3; counts and promotion follow only what has landed.",
       "published": false,
       "user_invocable": true,
       "argument_hint": "[category|theme]"
@@ -102,7 +102,7 @@
       "id": "omd-component-harvest",
       "name": "omd-component-harvest",
       "path": ".claude/skills/omd-component-harvest/SKILL.md",
-      "description": "Legacy catalog component writer safety gate. Use when component harvesting is requested, but stop before editing until the Core v2 graph-backed catalog writer and readers are available.",
+      "description": "Add or correct component and state values on an existing catalog reference. Writes are open and go through the DESIGN.md v3 writer; only measured values are added.",
       "published": false
     },
     {
@@ -238,7 +238,7 @@
       "id": "omd-migrate",
       "name": "omd:migrate",
       "path": ".claude/skills/omd-migrate/SKILL.md",
-      "description": "Legacy deep-reference writer safety gate. Use for old brand migration requests only to prevent retired section/frontmatter writes until the Core v2 catalog migration pipeline is authoritative.",
+      "description": "For requests to migrate a catalog reference to the current format. That migration is finished: every reference is DESIGN.md v3, so the request is an update through omd:add-reference.",
       "published": false,
       "user_invocable": true,
       "argument_hint": "<brand-id>"
@@ -315,7 +315,7 @@
       "id": "omd-token-backfill",
       "name": "omd-token-backfill",
       "path": ".claude/skills/omd-token-backfill/SKILL.md",
-      "description": "Legacy reference token writer compatibility gate during the DESIGN.md Core v2 catalog cutover.",
+      "description": "Add or correct token values on an existing catalog reference. Writes are open and go through the DESIGN.md v3 writer; only measured or published values are added.",
       "published": false
     },
     {

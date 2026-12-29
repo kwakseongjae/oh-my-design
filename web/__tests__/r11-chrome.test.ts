@@ -44,9 +44,9 @@ describe("catalog showcase: the pick list", () => {
     }
   });
 
-  it("never shows LINE, Cybozu or Loglass (high risk: no grid, no motion, ask first)", () => {
+  it("never shows LINE, Cybozu, Loglass or Google (high risk: no grid, no motion, ask first)", () => {
     const high = RECS.filter((r) => r.risk_tier === "high").map((r) => r.id);
-    expect(high.sort()).toEqual(["cybozu", "line", "loglass"]);
+    expect(high.sort()).toEqual(["cybozu", "google", "line", "loglass"]);
     for (const id of high) expect(PICKS.some((p) => p.id === id), id).toBe(false);
   });
 

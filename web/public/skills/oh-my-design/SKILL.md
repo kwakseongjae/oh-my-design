@@ -20,7 +20,7 @@ Words can be a company, a kind of product, a mood or a colour, in English, Korea
 - With MCP: `get_design_brief` with the id, and `for` set to what you are making (`web`, `slides`, `poster`, `print`, `message`).
 - Without it: open `https://oh-my-design.kr/<id>/brief.md` (`?lang=ko` for Korean labels).
 
-Keep the brief in view while you work. Fetch more only for something the brief lacks and you need: `get_tokens` with a group, `get_component_states`, `get_screen_context` for a real screen (with `image` for the picture), `get_logo`; or, without MCP, `https://oh-my-design.kr/<id>/design.md`.
+Keep the brief in view while you work. Fetch more only for something the brief lacks and you need: `get_tokens` with a group, `get_component_states`, `get_screen_context` for a real screen (with `image` for the picture), `search_logos` for one or many companies' logos; or, without MCP, `https://oh-my-design.kr/<id>/design.md`.
 
 ## 3. Make
 

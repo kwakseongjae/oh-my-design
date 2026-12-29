@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-10-16",
+  "generated_at": "2026-12-28",
   "note": "Brand-logo SVG collection. Each record cites its SOURCE LIBRARY/official-doc + license (provenance). simpleicons-cdn = hotlinked CC0; stored = web/public/brand-svg/<id>/; none = source-only (no open-library SVG yet). Web-only; not shipped in npm.",
-  "count": 89,
+  "count": 92,
   "counts": {
-    "available": 89,
-    "source_only": 0
+    "available": 91,
+    "source_only": 1
   },
   "records": [
     {
@@ -17,6 +17,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/banksalad/symbol.svg",
+          "width": 34,
+          "height": 34,
           "source": "Official site (banksalad.com)",
           "source_url": "https://banksalad.com",
           "license": "brand-asset-official",
@@ -35,6 +37,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/channeltalk/combined.svg",
+          "width": 162.95,
+          "height": 32,
           "source": "Official site (channel.io)",
           "source_url": "https://channel.io",
           "license": "brand-asset-official",
@@ -43,6 +47,8 @@
         },
         "symbol": {
           "ref": "brand-svg/channeltalk/symbol.svg",
+          "width": 32,
+          "height": 32,
           "source": "Official site (channel.io)",
           "source_url": "https://channel.io",
           "license": "brand-asset-official",
@@ -63,6 +69,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/class101/symbol.svg",
+          "width": 41,
+          "height": 33,
           "source": "Official site (class101.net)",
           "source_url": "https://class101.net",
           "license": "brand-asset-official",
@@ -73,6 +81,8 @@
         },
         "wordmark": {
           "ref": "brand-svg/class101/wordmark.svg",
+          "width": 168,
+          "height": 32,
           "source": "Official site (class101.net)",
           "source_url": "https://class101.net",
           "license": "brand-asset-official",
@@ -93,6 +103,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/coupang/wordmark.svg",
+          "width": 86.59,
+          "height": 19.64,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3ACoupang%20logo.svg",
           "license": "PD",
@@ -113,6 +125,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/gmarket/wordmark.svg",
+          "width": 326,
+          "height": 85,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AGmarket%20logo.svg",
           "license": "PD",
@@ -123,6 +137,8 @@
         },
         "symbol": {
           "ref": "brand-svg/gmarket/symbol.svg",
+          "width": 32,
+          "height": 32,
           "source": "Official site (gmarket.co.kr)",
           "source_url": "https://gds.gmarket.co.kr/brand/logos",
           "license": "brand-asset-official",
@@ -143,6 +159,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/hyundaicard/wordmark.svg",
+          "width": 720,
+          "height": 143.27,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AHyundai%20Card%20logo.svg",
           "license": "PD",
@@ -163,6 +181,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/kakao/wordmark.svg",
+          "width": 74,
+          "height": 24,
           "source": "Official site (kakaocorp.com)",
           "source_url": "https://www.kakaocorp.com",
           "license": "brand-asset-official",
@@ -181,6 +201,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/kakaobank/symbol.svg",
+          "width": 64,
+          "height": 80,
           "source": "Official site (kakaobank.com)",
           "source_url": "https://www.kakaobank.com",
           "license": "brand-asset-official",
@@ -191,6 +213,8 @@
         },
         "combined": {
           "ref": "brand-svg/kakaobank/combined.svg",
+          "width": 211,
+          "height": 40,
           "source": "Official site (kakaobank.com)",
           "source_url": "https://www.kakaobank.com",
           "license": "brand-asset-official",
@@ -211,6 +235,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/kakaopay/wordmark.svg",
+          "width": 92,
+          "height": 22,
           "dark_bg": true,
           "source": "Official site (kakaopay.com)",
           "source_url": "https://www.kakaopay.com",
@@ -230,6 +256,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/kakaot/combined.svg",
+          "width": 96.89,
+          "height": 31.22,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AKakao%20T%20logo.svg",
           "license": "PD",
@@ -250,6 +278,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/karrot/combined.svg",
+          "width": 203,
+          "height": 114,
           "source": "Official site (daangn.com)",
           "source_url": "https://www.daangn.com",
           "license": "brand-asset-official",
@@ -258,6 +288,8 @@
         },
         "symbol": {
           "ref": "brand-svg/karrot/symbol.svg",
+          "width": 58.47,
+          "height": 100,
           "source": "Official site (daangn.com)",
           "source_url": "https://www.daangn.com",
           "license": "brand-asset-official",
@@ -277,6 +309,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/kream/wordmark.svg",
+          "width": 120,
+          "height": 24,
           "source": "Official site (kream.co.kr)",
           "source_url": "https://kream.co.kr",
           "license": "brand-asset-official",
@@ -295,6 +329,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/kurly/wordmark.svg",
+          "width": 82,
+          "height": 42,
           "source": "Official site (kurly.com)",
           "source_url": "https://www.kurly.com",
           "license": "brand-asset-official",
@@ -313,6 +349,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/melon/combined.svg",
+          "width": 114,
+          "height": 72,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AMelon%20App%20logo.svg",
           "license": "CC-BY-SA-4.0",
@@ -333,6 +371,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/naver/wordmark.svg",
+          "width": 521.08,
+          "height": 100,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3ANaver%20Logotype.svg",
           "license": "PD",
@@ -353,6 +393,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/nexon/symbol.svg",
+          "width": 304.31,
+          "height": 304.26,
           "source": "Official site (nexon.com)",
           "source_url": "https://www.nexon.com",
           "license": "brand-asset-official",
@@ -363,6 +405,8 @@
         },
         "combined": {
           "ref": "brand-svg/nexon/combined.svg",
+          "width": 1000,
+          "height": 304.26,
           "source": "Official site (nexon.com)",
           "source_url": "https://www.nexon.com",
           "license": "brand-asset-official",
@@ -383,6 +427,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/ohou/symbol.svg",
+          "width": 480,
+          "height": 480,
           "source": "Official site (ohou.se)",
           "source_url": "https://www.ohou.se",
           "license": "brand-asset-official",
@@ -393,6 +439,8 @@
         },
         "combined": {
           "ref": "brand-svg/ohou/combined.svg",
+          "width": 481,
+          "height": 136,
           "source": "Official site (ohou.se)",
           "source_url": "https://www.ohou.se",
           "license": "brand-asset-official",
@@ -413,6 +461,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/oliveyoung/wordmark.svg",
+          "width": 181.18,
+          "height": 29.7,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AOlive%20Young%20Logo.svg",
           "license": "PD",
@@ -433,6 +483,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/ridi/wordmark.svg",
+          "width": 66,
+          "height": 25,
           "source": "Official site (ridibooks.com)",
           "source_url": "https://ridibooks.com",
           "license": "brand-asset-official",
@@ -451,6 +503,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/socar/combined.svg",
+          "width": 101,
+          "height": 22,
           "source": "Official site (socar.kr)",
           "source_url": "https://www.socar.kr",
           "license": "brand-asset-official",
@@ -471,6 +525,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/toss/wordmark.svg",
+          "width": 656.3,
+          "height": 200,
           "source": "Official site (toss.im)",
           "source_url": "https://toss.im",
           "license": "brand-asset-official",
@@ -479,6 +535,8 @@
         },
         "symbol": {
           "ref": "brand-svg/toss/symbol.svg",
+          "width": 1208,
+          "height": 1125,
           "source": "Official brand center (brand.toss.im)",
           "source_url": "https://static.toss.im/logos/svg/logo-toss-symbol.svg",
           "license": "brand-asset-official",
@@ -499,6 +557,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/tving/wordmark.svg",
+          "width": 425.68,
+          "height": 104.44,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3ATVING%20logo.svg",
           "license": "PD",
@@ -519,6 +579,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/upbit/wordmark.svg",
+          "width": 278.5,
+          "height": 63.78,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AUPbit%20Logo.svg",
           "license": "PD",
@@ -539,6 +601,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/upstage/wordmark.svg",
+          "width": 500,
+          "height": 162,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AUpstage%20Logo%20Purple.svg",
           "license": "PD",
@@ -549,6 +613,8 @@
         },
         "symbol": {
           "ref": "brand-svg/upstage/symbol.svg",
+          "width": 56,
+          "height": 66,
           "source": "Official site (upstage.ai)",
           "source_url": "https://www.upstage.ai/resources/brand-resource-center",
           "license": "brand-asset-official",
@@ -569,6 +635,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/wanted/combined.svg",
+          "width": 4744,
+          "height": 1356,
           "source": "Official site (wanted.co.kr)",
           "source_url": "https://www.wanted.co.kr/brandcenter/",
           "license": "brand-asset-official",
@@ -589,6 +657,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/watcha/wordmark.svg",
+          "width": 1033,
+          "height": 400,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AWatcha%20logo.svg",
           "license": "PD",
@@ -609,6 +679,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/yanolja/combined.svg",
+          "width": 1100,
+          "height": 253,
           "source": "Official site (yanoljagroup.com)",
           "source_url": "https://www.yanoljagroup.com",
           "license": "brand-asset-official",
@@ -629,6 +701,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/104/wordmark.svg",
+          "width": 34,
+          "height": 16,
           "source": "Official corporate site (corp.104.com.tw)",
           "source_url": "https://corp.104.com.tw/",
           "license": "brand-asset-official",
@@ -652,6 +726,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/91app/wordmark.svg",
+          "width": 120,
+          "height": 35,
           "source": "Official site (91app.com)",
           "source_url": "https://91app.com",
           "license": "brand-asset-official",
@@ -670,6 +746,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/acer/wordmark.svg",
+          "width": 83,
+          "height": 20,
           "source": "Official site (acer.com)",
           "source_url": "https://images.acer.com/is/content/acer/acer-4",
           "license": "brand-asset-official",
@@ -693,6 +771,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/adata/wordmark.svg",
+          "width": 107.82,
+          "height": 15,
           "dark_bg": true,
           "source": "Official site (adata.com)",
           "source_url": "https://www.adata.com",
@@ -714,6 +794,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/appier/wordmark.svg",
+          "width": 84,
+          "height": 36,
           "source": "Official site (appier.com)",
           "source_url": "https://www.appier.com",
           "license": "brand-asset-official",
@@ -732,6 +814,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/asrock/wordmark.svg",
+          "width": 814.96,
+          "height": 170.08,
           "source": "Official site (asrock.com)",
           "source_url": "https://www.asrock.com",
           "license": "brand-asset-official",
@@ -752,6 +836,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/asus/wordmark.svg",
+          "width": 400,
+          "height": 84,
           "source": "Official site (asus.com)",
           "source_url": "https://www.asus.com",
           "license": "brand-asset-official",
@@ -770,6 +856,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/benq/wordmark.svg",
+          "width": 369.78,
+          "height": 111.01,
           "source": "Official site (benq.com)",
           "source_url": "https://www.benq.com",
           "license": "brand-asset-official",
@@ -790,6 +878,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/cakeresume/combined.svg",
+          "width": 112,
+          "height": 32,
           "source": "Official site (cake.me)",
           "source_url": "https://www.cake.me",
           "license": "brand-asset-official",
@@ -800,6 +890,8 @@
         },
         "symbol": {
           "ref": "brand-svg/cakeresume/symbol.svg",
+          "width": 17.04,
+          "height": 17.04,
           "source": "Official site (cake.me)",
           "source_url": "https://www.cake.me",
           "license": "brand-asset-official",
@@ -820,6 +912,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/china-airlines/symbol.svg",
+          "width": 72,
+          "height": 72,
           "source": "Official site (china-airlines.com)",
           "source_url": "https://www.china-airlines.com/tw/zh",
           "license": "brand-asset-official",
@@ -843,6 +937,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/dcard/combined.svg",
+          "width": 723,
+          "height": 272,
           "dark_bg": true,
           "source": "Official site (dcard.tw)",
           "source_url": "https://www.dcard.tw",
@@ -862,6 +958,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/eslite/combined.svg",
+          "width": 199,
+          "height": 30,
           "source": "Official corporate site (eslitecorp.com)",
           "source_url": "https://www.eslitecorp.com/eslite/img/themeImg/logo_b.svg",
           "license": "brand-asset-official",
@@ -875,6 +973,8 @@
         },
         "wordmark": {
           "ref": "brand-svg/eslite/wordmark.svg",
+          "width": 151.3,
+          "height": 30,
           "source": "Official corporate site (eslitecorp.com)",
           "source_url": "https://www.eslitecorp.com/eslite/img/themeImg/logo_title_b.svg",
           "license": "brand-asset-official",
@@ -898,6 +998,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/evaair/wordmark.svg",
+          "width": 600,
+          "height": 95,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File:Logo_EVA_Air.svg",
           "license": "PD",
@@ -921,6 +1023,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/familymart-tw/combined.svg",
+          "width": 592.12,
+          "height": 86.15,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File:FamilyMart_Logo_(2016-).svg",
           "license": "PD",
@@ -944,6 +1048,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/gigabyte/wordmark.svg",
+          "width": 160,
+          "height": 20.92,
           "source": "Official site (gigabyte.com)",
           "source_url": "https://www.gigabyte.com",
           "license": "brand-asset-official",
@@ -962,6 +1068,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/gogolook/wordmark.svg",
+          "width": 157,
+          "height": 36,
           "dark_bg": true,
           "source": "Official site (gogolook.com)",
           "source_url": "https://gogolook.com",
@@ -971,6 +1079,8 @@
         },
         "symbol": {
           "ref": "brand-svg/gogolook/symbol.svg",
+          "width": 40,
+          "height": 40,
           "source": "Official site (gogolook.com)",
           "source_url": "https://gogolook.com",
           "license": "brand-asset-official",
@@ -991,6 +1101,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/gogoro/wordmark.svg",
+          "width": 100,
+          "height": 28,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AGogoro.svg",
           "license": "PD",
@@ -1011,6 +1123,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/hahow/combined.svg",
+          "width": 200,
+          "height": 48,
           "source": "Official site (hahow.in)",
           "source_url": "https://hahow.in",
           "license": "brand-asset-official",
@@ -1019,6 +1133,8 @@
         },
         "symbol": {
           "ref": "brand-svg/hahow/symbol.svg",
+          "width": 16,
+          "height": 16,
           "source": "Official site (hahow.in)",
           "source_url": "https://hahow.in",
           "license": "brand-asset-official",
@@ -1039,6 +1155,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/htc/wordmark.svg",
+          "width": 48,
+          "height": 16,
           "source": "Official site (htc.com)",
           "source_url": "https://www.htc.com",
           "license": "brand-asset-official",
@@ -1057,6 +1175,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/kkbox/wordmark.svg",
+          "width": 786,
+          "height": 164,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AKKBOX%20logo.svg",
           "license": "PD",
@@ -1077,6 +1197,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/kkday/wordmark.svg",
+          "width": 110,
+          "height": 44,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AKKday%20Logo.svg",
           "license": "CC-BY-SA-4.0",
@@ -1097,6 +1219,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/mediatek/combined.svg",
+          "width": 158,
+          "height": 40,
           "source": "Official site (mediatek.com)",
           "source_url": "https://www.mediatek.com",
           "license": "brand-asset-official",
@@ -1117,6 +1241,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/pinkoi/wordmark.svg",
+          "width": 82,
+          "height": 24,
           "source": "Pinkoi (official CDN)",
           "source_url": "https://en.pinkoi.com/event/brandRefresh",
           "license": "proprietary-fair-use",
@@ -1126,6 +1252,8 @@
         },
         "symbol": {
           "ref": "brand-svg/pinkoi/symbol.svg",
+          "width": 1080,
+          "height": 1080,
           "source": "Official site (pinkoi.com)",
           "source_url": "https://www.pinkoi.com",
           "license": "brand-asset-official",
@@ -1146,6 +1274,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/poya/wordmark.svg",
+          "width": 123.38,
+          "height": 20.82,
           "source": "Official site (poya.com.tw)",
           "source_url": "https://www.poya.com.tw/images/logo.svg",
           "license": "brand-asset-official",
@@ -1169,6 +1299,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/qnap/combined.svg",
+          "width": 643,
+          "height": 121,
           "source": "Wikimedia Commons",
           "source_url": "https://commons.wikimedia.org/wiki/File%3AQnap%20Logo%202004.svg",
           "license": "PD",
@@ -1189,6 +1321,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/synology/wordmark.svg",
+          "width": 300,
+          "height": 79.84,
           "source": "Official site (synology.com)",
           "source_url": "https://www.synology.com",
           "license": "brand-asset-official",
@@ -1209,6 +1343,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/thsr/combined.svg",
+          "width": 249,
+          "height": 100,
           "source": "Official site (thsrc.com.tw)",
           "source_url": "https://www.thsrc.com.tw/Common/assets/img/logo/logo.svg",
           "license": "brand-asset-official",
@@ -1232,6 +1368,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/transcend/combined.svg",
+          "width": 202,
+          "height": 38,
           "source": "Official site (transcend-info.com)",
           "source_url": "https://www.transcend-info.com",
           "license": "brand-asset-official",
@@ -1252,6 +1390,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/udn/symbol.svg",
+          "width": 50,
+          "height": 50,
           "source": "Official site (udn.com)",
           "source_url": "https://udn.com/static/img/logo.svg",
           "license": "brand-asset-official",
@@ -1265,6 +1405,8 @@
         },
         "wordmark": {
           "ref": "brand-svg/udn/wordmark.svg",
+          "width": 211.85,
+          "height": 50,
           "source": "Official site (udn.com)",
           "source_url": "https://udn.com/static/img/logo_name.svg",
           "license": "brand-asset-official",
@@ -1288,6 +1430,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/base/symbol.svg",
+          "width": 39,
+          "height": 43,
           "source": "Official site (thebase.com)",
           "source_url": "https://thebase.com/static-asset/base-footer-logo.zwgoMNR-.svg",
           "license": "brand-asset-official",
@@ -1301,6 +1445,8 @@
         },
         "combined": {
           "ref": "brand-svg/base/combined.svg",
+          "width": 90,
+          "height": 28,
           "source": "Official site (thebase.com)",
           "source_url": "https://thebase.com/static-asset/base-header-logo-sm.Dy8cLu_s.svg",
           "license": "brand-asset-official",
@@ -1324,6 +1470,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/booth/combined.svg",
+          "width": 112,
+          "height": 40,
           "source": "Official site (booth.pm)",
           "source_url": "https://asset.booth.pm/assets/booth_logo-cd38e1da31e93676b081bd8f0aca2805f758f514c8e95dc3f1a8aac5e58dffec.svg",
           "license": "brand-asset-official",
@@ -1347,6 +1495,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/caddi/combined.svg",
+          "width": 102,
+          "height": 35,
           "dark_bg": true,
           "source": "Official site (caddi.com)",
           "source_url": "https://caddi.com/ja-jp/",
@@ -1371,6 +1521,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/chatwork/combined.svg",
+          "width": 256,
+          "height": 52,
           "source": "Official site (go.chatwork.com)",
           "source_url": "https://go.chatwork.com/ja/image/common/cw_logo_hz_color.svg",
           "license": "brand-asset-official",
@@ -1394,6 +1546,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/coconala/combined.svg",
+          "width": 189,
+          "height": 33,
           "source": "Official site (coconala.com)",
           "source_url": "https://d377jvr5bdab5d.cloudfront.net/_ccui/coconala-logo.DZW7uiIk.svg",
           "license": "brand-asset-official",
@@ -1417,6 +1571,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/crowdworks/combined.svg",
+          "width": 120,
+          "height": 40,
           "source": "Official site (crowdworks.jp)",
           "source_url": "https://crowdworks.jp/",
           "license": "brand-asset-official",
@@ -1440,6 +1596,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/cybozu/combined.svg",
+          "width": 378.15,
+          "height": 349.11,
           "source": "Official site (cybozu.co.jp)",
           "source_url": "https://cybozu.co.jp/assets/img/logo.svg",
           "license": "brand-asset-official",
@@ -1463,6 +1621,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/folio/wordmark.svg",
+          "width": 58,
+          "height": 32,
           "source": "Official site (folio-sec.com)",
           "source_url": "https://folio-sec.com/static/top/_next/static/media/logo.c6181782.svg",
           "license": "brand-asset-official",
@@ -1486,6 +1646,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/freee/combined.svg",
+          "width": 120,
+          "height": 46.35,
           "source": "Official site (freee.co.jp)",
           "source_url": "https://www.freee.co.jp/static/1f4f72049d0c1690b533cb60cbe6468f/logo.svg",
           "license": "brand-asset-official",
@@ -1509,6 +1671,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/hatena/combined.svg",
+          "width": 170,
+          "height": 36,
           "source": "Official site (hatena.co.jp)",
           "source_url": "https://hatena.co.jp/_next/static/media/Hatena-logo.2e876sh5y3bs8.svg",
           "license": "brand-asset-official",
@@ -1532,6 +1696,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/jal/combined.svg",
+          "width": 220,
+          "height": 20,
           "source": "Official site (jal.co.jp)",
           "source_url": "https://www.jal.co.jp/sites/copyright/img/other/logo/logo_jal_353-32.svg",
           "license": "brand-asset-official",
@@ -1555,6 +1721,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/line/combined.svg",
+          "width": 319.74,
+          "height": 319.74,
           "source": "Official logo guideline (line.me/ja/logo)",
           "source_url": "https://line.me/static/logo/ai/LINE_Brand_icon_RGB.ai",
           "license": "brand-asset-official",
@@ -1578,6 +1746,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/loglass/combined.svg",
+          "width": 404,
+          "height": 85,
           "source": "Official site (loglass.jp) + press kit",
           "source_url": "https://loglass.jp/images/logos/loglass_horizontal.svg",
           "license": "brand-asset-official",
@@ -1601,6 +1771,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/mercari/wordmark.svg",
+          "width": 448.7,
+          "height": 90,
           "source": "Official site (about.mercari.com)",
           "source_url": "https://about.mercari.com/images/common/mercari_logo.svg",
           "license": "brand-asset-official",
@@ -1614,6 +1786,8 @@
         },
         "symbol": {
           "ref": "brand-svg/mercari/symbol.svg",
+          "width": 46.5,
+          "height": 46.6,
           "source": "Official site (jp.mercari.com)",
           "source_url": "https://jp.mercari.com/",
           "license": "brand-asset-official",
@@ -1637,6 +1811,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/mixi/combined.svg",
+          "width": 66,
+          "height": 32,
           "source": "Official site (mixi.co.jp)",
           "source_url": "https://mixi.co.jp/app/themes/mixi/assets/img/logo-main.svg",
           "license": "brand-asset-official",
@@ -1660,6 +1836,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/newspicks/combined.svg",
+          "width": 80,
+          "height": 80,
           "source": "Official parent-company site (uzabase.com)",
           "source_url": "https://www.uzabase.com/images/service/news-picks_logo_sp.svg",
           "license": "brand-asset-official",
@@ -1683,6 +1861,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/nulab/wordmark.svg",
+          "width": 84,
+          "height": 26,
           "source": "Official brand guidelines (nulab.com/logos)",
           "source_url": "https://nulab.com/images/logo/nulab_logo_color.svg",
           "license": "brand-asset-official",
@@ -1706,6 +1886,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/pairs/combined.svg",
+          "width": 80,
+          "height": 28,
           "source": "Official site (pairs.lv)",
           "source_url": "https://www.pairs.lv/",
           "license": "brand-asset-official",
@@ -1729,6 +1911,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/panasonic/wordmark.svg",
+          "width": 183,
+          "height": 28,
           "source": "Official site (panasonic.jp)",
           "source_url": "https://panasonic.jp/etc.clientlibs/panasonic-aem-frontend/clientlibs/clientlib-site/resources/images/logo.svg",
           "license": "brand-asset-official",
@@ -1752,6 +1936,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/pixiv/wordmark.svg",
+          "width": 82,
+          "height": 34,
           "source": "Official CDN (s.pximg.net)",
           "source_url": "https://s.pximg.net/soy/pixiv-web-next//_static/newLogo2025.svg",
           "license": "brand-asset-official",
@@ -1775,10 +1961,12 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/qiita/symbol.svg",
+          "width": 306,
+          "height": 306,
           "source": "Official media kit (help.qiita.com)",
           "source_url": "https://help.qiita.com/images/design_guideline/qiita-icon-ai.zip",
           "license": "brand-asset-official",
-          "license_note": "Qiita media kit: free for non-commercial use (personal study, research, OSS, community talks); commercial use requires prior contact with Qiita Inc. Follow the guideline.",
+          "license_note": "Qiita guideline (read 2026-12-29): naming Qiita beside other services, on the web or in documents, needs no prior contact, commercial or not; use in a product logo, an advertisement or goods, or anything that suggests a partnership, needs prior contact with Qiita Inc.",
           "license_url": "https://help.qiita.com/ja/articles/others-brand-guideline",
           "attribution": "Qiita Inc.",
           "usage_note": "공식 미디어킷 아이콘(.ai→SVG 포맷 변환) · 비영리 자유/영리 사전 연락 · 식별용 · 상표는 각 권리자 소유",
@@ -1788,10 +1976,12 @@
         },
         "wordmark": {
           "ref": "brand-svg/qiita/wordmark.svg",
+          "width": 653,
+          "height": 208.33,
           "source": "Official media kit (help.qiita.com)",
           "source_url": "https://help.qiita.com/images/design_guideline/qiita-ai.zip",
           "license": "brand-asset-official",
-          "license_note": "Qiita media kit: free for non-commercial use; commercial use requires prior contact with Qiita Inc.",
+          "license_note": "Qiita guideline (read 2026-12-29): naming Qiita beside other services, on the web or in documents, needs no prior contact, commercial or not; use in a product logo, an advertisement or goods, or anything that suggests a partnership, needs prior contact with Qiita Inc.",
           "license_url": "https://help.qiita.com/ja/articles/others-brand-guideline",
           "attribution": "Qiita Inc.",
           "usage_note": "공식 미디어킷 로고(.ai→SVG 포맷 변환) · 식별용 · 상표는 각 권리자 소유",
@@ -1811,6 +2001,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/recruit/combined.svg",
+          "width": 467,
+          "height": 60,
           "source": "Official site (recruit.co.jp)",
           "source_url": "https://www.recruit.co.jp/_app/assets/others/recruit-brand-logo.svg",
           "license": "brand-asset-official",
@@ -1834,6 +2026,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/sakura-internet/combined.svg",
+          "width": 218,
+          "height": 50,
           "source": "Official site (sakura.ad.jp)",
           "source_url": "https://www.sakura.ad.jp/assets/images/logo.svg",
           "license": "brand-asset-official",
@@ -1847,6 +2041,8 @@
         },
         "symbol": {
           "ref": "brand-svg/sakura-internet/symbol.svg",
+          "width": 64,
+          "height": 64,
           "source": "Official corporate site (sakura.ad.jp/corporate)",
           "source_url": "https://www.sakura.ad.jp/corporate/wp-content/themes/sakura-corporate/assets/images/favicon.svg",
           "license": "brand-asset-official",
@@ -1870,6 +2066,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/serendie/combined.svg",
+          "width": 190,
+          "height": 343,
           "source": "Official site (mitsubishielectric.co.jp/serendie)",
           "source_url": "https://www.mitsubishielectric.co.jp/global/sharehouse/serendie/img/view-logo-sp.svg",
           "license": "brand-asset-official",
@@ -1883,6 +2081,8 @@
         },
         "wordmark": {
           "ref": "brand-svg/serendie/wordmark.svg",
+          "width": 418,
+          "height": 80,
           "source": "Official design system site (serendie.design)",
           "source_url": "https://serendie.design/",
           "license": "brand-asset-official",
@@ -1906,6 +2106,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/smartbank/combined.svg",
+          "width": 281,
+          "height": 40,
           "source": "Official site (smartbank.co.jp)",
           "source_url": "https://smartbank.co.jp/common/header-logo.svg",
           "license": "brand-asset-official",
@@ -1929,6 +2131,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/smarthr/combined.svg",
+          "width": 140,
+          "height": 26,
           "source": "Official site (smarthr.jp)",
           "source_url": "https://smarthr.jp/_astro/SmartHR_Logo.BP8K-tat.svg",
           "license": "brand-asset-official",
@@ -1952,6 +2156,8 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/softbank/combined.svg",
+          "width": 403,
+          "height": 60,
           "source": "Official site (softbank.jp)",
           "source_url": "https://www.softbank.jp/site/set/data/top/img/shared/2026/logo-sb-black.svg",
           "license": "brand-asset-official",
@@ -1975,6 +2181,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/sony/wordmark.svg",
+          "width": 100,
+          "height": 18,
           "dark_bg": true,
           "source": "Official site (sony.co.jp)",
           "source_url": "https://www.sony.co.jp/",
@@ -1999,6 +2207,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/toyota/wordmark.svg",
+          "width": 136,
+          "height": 24,
           "source": "Official corporate site (global.toyota)",
           "source_url": "https://global.toyota/pages/contents/image/globaltoyota_logo.svg",
           "license": "brand-asset-official",
@@ -2022,6 +2232,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/zenn/symbol.svg",
+          "width": 88.3,
+          "height": 88.3,
           "source": "Official media kit (zenn.dev/mediakit)",
           "source_url": "https://static.zenn.studio/images/mediakit/zenn-logo.zip",
           "license": "brand-asset-official",
@@ -2045,6 +2257,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/11st/symbol.svg",
+          "width": 468,
+          "height": 200,
           "source": "Official brand page (11stcorp.com/brand) — 11STREET IDENTITY for screen",
           "source_url": "https://www.11stcorp.com/resources/guide/11STREET_IDENTITY_SCREEN.zip",
           "license": "brand-asset-official",
@@ -2068,6 +2282,8 @@
       "variants": {
         "wordmark": {
           "ref": "brand-svg/samsung/wordmark.svg",
+          "width": 120,
+          "height": 19,
           "source": "Official site (samsung.com)",
           "source_url": "https://www.samsung.com/sec/",
           "license": "brand-asset-official",
@@ -2086,6 +2302,8 @@
       "variants": {
         "symbol": {
           "ref": "brand-svg/apple/symbol.svg",
+          "width": 12.98,
+          "height": 15.94,
           "source": "Official site (apple.com)",
           "source_url": "https://www.apple.com/",
           "license": "brand-asset-official",
@@ -2094,11 +2312,71 @@
         }
       },
       "default_variant": "symbol"
+    },
+    {
+      "id": "kia",
+      "name": "Kia",
+      "country": "KR",
+      "status": "available",
+      "risk_tier": "med",
+      "variants": {
+        "wordmark": {
+          "ref": "brand-svg/kia/wordmark.svg",
+          "width": 699.3,
+          "height": 256.4,
+          "source": "Official brand site (worldwide.kia.com), logo download",
+          "source_url": "https://worldwide.kia.com/ko/brand/our-brand/brand-elements/brand-logo-story",
+          "license": "brand-asset-official",
+          "license_note": "Kia's logo story page offers this file to download as its official brand logo and states no conditions. The terms of its Korean sales site (kia.com/kr) bar using what the site provides for profit without Kia's prior approval.",
+          "license_url": "https://worldwide.kia.com/ko/brand/our-brand/brand-elements/brand-logo-story",
+          "attribution": "Kia Corporation",
+          "usage_note": "공식 브랜드 사이트가 내려받게 해 둔 로고(.svg) · 변형 없음 · 식별용 · 상표는 각 권리자 소유",
+          "source_tier": "official",
+          "risk_tier": "med",
+          "verified_against": "KiaBrandLogo.zip on that page, Black/RGB Color (For Digital)/Logo.svg, stored byte for byte (2026-12-28). It is the 2021 logo the page shows."
+        }
+      },
+      "default_variant": "wordmark"
+    },
+    {
+      "id": "shinhanbank",
+      "name": "Shinhan Bank",
+      "country": "KR",
+      "status": "available",
+      "risk_tier": "med",
+      "variants": {
+        "combined": {
+          "ref": "brand-svg/shinhanbank/combined.svg",
+          "width": 103,
+          "height": 24,
+          "source": "Official mobile site (m.shinhan.com)",
+          "source_url": "https://image.shinhan.com/rib2017/mwWeb/assets/images/logos/shinhan-logo-horizontal.svg",
+          "license": "brand-asset-official",
+          "license_note": "No public third-party logo terms found; official site asset used for identification only. The group's CI page offers its own signatures to download without conditions, but those read Shinhan Financial Group, not the bank.",
+          "license_url": "https://www.shinhangroup.com/kr/about/identity/ci",
+          "attribution": "Shinhan Bank",
+          "usage_note": "공식 모바일 사이트 헤더 로고(.svg) · 변형 없음 · 식별용 · 상표는 각 권리자 소유",
+          "source_tier": "official",
+          "risk_tier": "med",
+          "verified_against": "Header <img> of m.shinhan.com, stored byte for byte (2026-12-28). Same symbol and same #0046FF as the signatures on the group's CI page (shinhangroup.com/kr/about/identity/ci)."
+        }
+      },
+      "default_variant": "combined"
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "country": "US",
+      "status": "source-only",
+      "risk_tier": "high",
+      "license_url": "https://about.google/brand-resource-center/guidance/",
+      "license_note": "Google's brand guidance lets anyone name it in plain text, and use its logo without a request only for teaching, school projects and earned badges. Other uses need a request, so no file is kept (read 2026-12-28).",
+      "variants": {}
     }
   ],
   "source_breakdown": {
     "unit": "variants",
-    "official": 92,
+    "official": 94,
     "Wikimedia Commons": 17
   }
 }

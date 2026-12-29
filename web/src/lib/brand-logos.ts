@@ -8,6 +8,9 @@ import iconCollection from "@/data/brand-icons.json";
 
 export interface LogoVariant {
   ref: string;
+  /** The drawing's own size, from its viewBox (scripts/logo-sizes.mjs). An SVG scales: it says the proportions. */
+  width: number;
+  height: number;
   source?: string;
   source_url?: string;
   license?: string;
@@ -18,7 +21,12 @@ export interface LogoVariant {
 }
 export interface LogoRecord {
   id: string;
+  name: string;
+  country: string;
   risk_tier?: string;
+  /** On the record itself only when no file is kept (`variants` is empty): the rule that is the reason. */
+  license_url?: string;
+  license_note?: string;
   default_variant?: string;
   variants: Record<string, LogoVariant>;
 }
@@ -28,7 +36,7 @@ export const LOGO_REMOVAL_URL = "https://github.com/kwakseongjae/oh-my-design/is
 
 /** The recorded licence address when it is a page about using the mark, not the home page or the file itself. */
 export function guidelineOf(record: LogoRecord): string | undefined {
-  return Object.values(record.variants).map((v) => v.license_url).find((url) => !!url && !/\.svg$|wikimedia\.org|creativecommons\.org/i.test(url) && /logo|brand|guideline|press-kit|mediakit|\/legal\//i.test(new URL(url).pathname));
+  return [record, ...Object.values(record.variants)].map((v) => v.license_url).find((url) => !!url && !/\.svg$|wikimedia\.org|creativecommons\.org/i.test(url) && /logo|brand|guideline|press-kit|mediakit|\/legal\//i.test(new URL(url).pathname));
 }
 
 export const LOGO_RECORDS = (logoCollection as unknown as { records: LogoRecord[] }).records;
