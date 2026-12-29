@@ -96,7 +96,7 @@ p{margin:0 0 12px;max-width:66ch}.lede{font-size:18px;color:var(--ink2)}ul{margi
 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--p)}code{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--band);border-radius:5px;padding:1px 5px}
 button,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--p);outline-offset:3px}
 .b{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--p);color:var(--on);font-weight:650;cursor:pointer}.b.line{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}.b.small{padding:0 16px;font-size:15px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.acts[hidden]{display:none}
 .grp{font-size:18px;margin:28px 0 4px}.grp:first-child{margin-top:0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6px 28px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.row a{font-weight:680;font-size:17px}.row p{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--ink2)}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
@@ -120,10 +120,10 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}th,td{t
 @media(max-width:960px){.w{grid-template-columns:minmax(0,1fr);padding:28px 18px 120px}h1{font-size:32px}h2{font-size:23px}.grp{font-size:17px}.row{grid-template-columns:minmax(0,1fr);padding:16px 0}.row .picks{margin-top:4px}.side{position:static;margin-top:40px}.dec{margin-top:64px}.kt div{grid-template-columns:minmax(0,1fr)}.shot.phone{flex:0 1 calc(50% - 8px)}.bar{display:flex;position:fixed;inset:auto 0 0 0;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);align-items:center;justify-content:space-between;gap:12px;font-weight:620}}
 </style></head><body>
 <div class="w">
-<div class="top"><h1>${esc(d.title)}</h1><p class="lede">${t(d.lede)}</p><div class="acts"><button type="button" class="b" id="all">추천대로 모두 고르기</button><button type="button" class="b line" id="clear">모두 지우기</button></div></div>
+<div class="top"><h1>${esc(d.title)}</h1><p class="lede">${t(d.lede)}</p><div class="acts"${D.length ? "" : " hidden"}><button type="button" class="b" id="all">추천대로 모두 고르기</button><button type="button" class="b line" id="clear">모두 지우기</button></div></div>
 <main>
 ${sheet}${board}${R?.last ? "" : request}${approvals}${details}${R?.last ? request : ""}${look}
-<section id="status" class="dec"><h2>한 일과 다음</h2><p class="cap">${t(d.basis)}</p>${kt([...(d.done ?? []), ...(d.running ?? [])])}<h3>답을 받으면 하는 순서</h3>${kt(d.next ?? [])}</section>
+<section id="status" class="dec"><h2>한 일과 다음</h2><p class="cap">${t(d.basis)}</p>${kt([...(d.done ?? []), ...(d.running ?? [])])}<h3>${D.length ? "답을 받으면 하는 순서" : "다음 순서"}</h3>${kt(d.next ?? [])}</section>
 <section id="goals" class="dec"><h2>목표와 남은 일</h2><div class="nums">${(d.numbers ?? []).map((n) => "<div><b>" + esc(n.v) + "</b>" + esc(n.k) + "<br><span>" + t(n.d) + "</span></div>").join("")}</div>${d.goals ? "<table><tr>" + d.goals.head.map((h) => "<th>" + esc(h) + "</th>").join("") + "</tr>" + d.goals.rows.map((r) => "<tr>" + r.map((c) => "<td>" + t(c) + "</td>").join("") + "</tr>").join("") + "</table>" : ""}${kt(d.rules ?? [])}</section>
 </main>
 <aside class="side" id="answer"><h2>보내실 답</h2><p id="reply"></p><label for="memo">덧붙일 말</label><textarea id="memo"></textarea><button type="button" class="b" data-reply>답 복사</button></aside>
@@ -136,7 +136,7 @@ const P=${payload},$=(s)=>document.querySelector(s),$$=(s)=>[...document.querySe
 let S={p:{},t:{},m:""};
 const fit=(x)=>{const s={p:{},t:{},m:String(x?.m??"")};for(const c of P.D)if(c.o.some((o)=>o.k===x?.p?.[c.id]))s.p[c.id]=x.p[c.id];$$("[data-t]").forEach((e)=>{if([...e.options].some((o)=>o.value&&o.value===x?.t?.[e.dataset.t]))s.t[e.dataset.t]=x.t[e.dataset.t]});return s};
 const text=()=>{const l=[P.head];for(const c of P.D){const o=c.o.find((o)=>o.k===S.p[c.id]);if(o)l.push(c.n+". "+c.title+": "+o.k+(o.t&&o.t!==o.k?" ("+o.t+")":""))}const r=Object.entries(S.t);if(r.length)l.push(P.rl+": "+r.map((x)=>x.join(" ")).join(", "));if(S.m.trim())l.push("덧붙임: "+S.m.trim());return l};
-const draw=()=>{$$("[data-d]").forEach((b)=>b.setAttribute("aria-pressed",S.p[b.dataset.d]===b.dataset.o));$$("[data-t]").forEach((e)=>{e.value=S.t[e.dataset.t]??""});if($("#memo").value!==S.m)$("#memo").value=S.m;const l=text(),n=Object.keys(S.p).length;$("#reply").textContent=l.length>1?l.join("\\n"):"고르시면 여기에 답 글이 만들어집니다.";$("#count").textContent=P.D.length+"개 중 "+n+"개 고름"};
+const draw=()=>{$$("[data-d]").forEach((b)=>b.setAttribute("aria-pressed",S.p[b.dataset.d]===b.dataset.o));$$("[data-t]").forEach((e)=>{e.value=S.t[e.dataset.t]??""});if($("#memo").value!==S.m)$("#memo").value=S.m;const l=text(),n=Object.keys(S.p).length;$("#reply").textContent=l.length>1?l.join("\\n"):"고르시면 여기에 답 글이 만들어집니다.";$("#count").textContent=P.D.length?P.D.length+"개 중 "+n+"개 고름":"보내실 답"};
 const save=()=>{try{localStorage.setItem(P.key,JSON.stringify(S))}catch{}draw()};
 const copy=async(b,s)=>{const was=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent="복사했습니다"}catch{const r=document.createRange(),e=b.matches("[data-reply]")?$("#reply"):b.previousElementSibling;r.selectNodeContents(e);getSelection().removeAllRanges();getSelection().addRange(r);e.scrollIntoView({block:"center"});b.textContent="글을 골라 두었으니 직접 복사해 주세요"}setTimeout(()=>{b.textContent=was},2400)};
 document.addEventListener("click",(e)=>{const p=e.target.closest("[data-d]"),c=e.target.closest("[data-copy]"),r=e.target.closest("[data-reply]"),f=e.target.closest(".frame"),y=e.target.closest("[data-try]");

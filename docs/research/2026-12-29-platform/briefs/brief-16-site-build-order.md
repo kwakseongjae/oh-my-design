@@ -24,8 +24,8 @@ S1, S2, S3, S4, S8, S9, L4. (S12 is done with your number 3.)
 - **Sources that the closing sentence cannot reach:** leave it; the closed full-text line will hold them.
 - **ChatGPT:** if only a dot was asked, ChatGPT is not tested. Its `tested` is null until somebody asks a normal ChatGPT chat.
 
-## 4. Last, as a commit of its own
-The closed full-text line (look: `~/.omd-workers/reports/2026-12-28-platform/v7/fulltext-*.jpg`). The owner has not answered yet; it must be possible to leave it out.
+## 4. The full text
+The owner answered (19:30): no full text on the page, not even behind a closed line. Do not build it. The strip above the footer goes (branch fix/footer-contact), /support comes from branch feat/support.
 
 ## When you are done
 One message: the commit, what changed on the screen since 92e796a6, what you did unasked, what you could not prove. New pictures at 1440 and 390, before (oh-my-design.kr) and after, whole pages, without a coloured frame.
