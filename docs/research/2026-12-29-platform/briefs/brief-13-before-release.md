@@ -1,0 +1,14 @@
+# Before the new pages ship: what search engines and assistants would lose
+
+From Astra's audit of 2026-12-29 (`~/.omd-workers/reports/2026-12-29-workers/seo-astra/report.md`, sections 2 and 4), checked by the main session against the live site. Branch feat/brand-pages. Do these after the merge and the full tests you are in now, as one or two commits.
+
+1. **A colour the page does not show must not be in its description or its Article.** Live, nine English descriptions name a "documented primary color" that the body has nowhere: dabang, renault, bilibili, intercom, gangnamunni, revolut, replicate, warp, superhuman (I checked dabang, revolut and replicate). `detail.primary` comes from the catalogue field, not from the page's model. Take the values of the description and the JSON-LD from the same model the page draws, or leave them out. Test over all 621, both languages: every hex, px and typeface in the description is in the visible HTML.
+2. **The number says what it measures.** Toss: "6px" in the description and 16px on the button; Apple: 8px and 980px. Name the part ("buttons 16px"), or leave it out.
+3. `ko-summary.ts:44` still promises a download. The page copies and connects. Fix the sentence; look for the same promise elsewhere (en, ja, zh-tw, metadata, llms).
+4. **Sources as links.** The foot names up to three hosts as plain words. Each host becomes a link to the page the values were read on (the reference records it), and every URL in the Article's `citation` is reachable from the page. If that is more than fits the sentence, say so and stop: it would need a drawing.
+5. **`lastModified: now`** in `app/sitemap.ts` (some fifteen places) makes every deploy look like new content. Use the date the page's own content changed where the repository knows it; otherwise leave the field out. No `now`.
+6. **Links that need no script.** On /logos the grid is buttons, so only the first company's page is linked in the HTML. Give each company a real link to its brand page without changing the look. On the home, the FAQ, /what-is-design-md and the docs had direct links from the old page: keep them reachable from the new one (footer is enough).
+7. **Home and list metadata** still describe the previous pages (`components/brand-a/metadata.ts`, `r11-archive.ts`). Write what the new pages do, and say in the description that it is DESIGN.md of real services in Korea, Japan and Taiwan as well as worldwide. H1s and titles stay as approved.
+8. Report which of the four landings (/, /ko, /ja, /zh-tw) still show the old page, and what a visitor sees when they switch language.
+
+Not to do: FAQPage markup, new brand URLs, title changes, showing the full text. A closed line that opens the full DESIGN.md at the foot of the brand page is being asked of the owner; build it only when I say so.
