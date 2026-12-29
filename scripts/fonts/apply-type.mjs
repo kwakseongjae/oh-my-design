@@ -146,7 +146,12 @@ export function applyType(id) {
   for (const what of record.drop ?? []) {
     const [group, ...rest] = what.split(".");
     if (rest.length) { delete groups[group][rest.join(".")]; unclaim(what); }
-    else { delete typography[what]; unclaim("typography." + what); unprose("typography." + what); }
+    else {
+      delete typography[what];
+      unclaim("typography." + what);
+      unprose("typography." + what);
+      if (sidecar.migration?.numeric) sidecar.migration.numeric = sidecar.migration.numeric.filter((p) => !p.startsWith("typography." + what + "."));
+    }
   }
   for (const { group, surface, source, method, values, merge } of record.values ?? []) for (const [key, value] of Object.entries(values)) {
     if (group === "prose") {
@@ -222,7 +227,7 @@ function ledger() {
     }
     const was = (key) => (r.was?.[key] ? " (was " + r.was[key][0] + ", read " + r.was[key][1] + ")" : "");
     for (const g of r.values ?? []) for (const [key, value] of Object.entries(g.values)) lines.push("| " + g.group + "." + key + " | " + (typeof value !== "object" ? value : Object.entries(value).filter(([k]) => k !== "use" && k !== "states").map(([k, v]) => k + " " + v).join("; ")) + was(g.group + "." + key) + " | " + g.method + " | " + url(g.source) + " | " + r.read + " |");
-    for (const what of (r.drop ?? []).filter((d) => d.includes("."))) lines.push("| " + what + " | removed" + was(what) + " | | | " + r.read + " |");
+    for (const what of (r.drop ?? []).filter((d) => d.includes(".") || r.was?.[d])) lines.push("| " + what + " | removed" + was(what) + " | | | " + r.read + " |");
     for (const s of r.steps ?? []) for (const [role, step] of Object.entries(s.roles)) lines.push("| " + role + " | " + [step.fontSize, step.lineHeight].filter(Boolean).join(" / ") + (step.fontWeight ? ", " + step.fontWeight : "") + (step.letterSpacing ? ", tracking " + step.letterSpacing : "") + " | " + s.method + " | " + url(s.source) + " | " + r.read + " |");
     for (const f of r.facts ?? []) lines.push("| " + f.claim + " | " + f.value + " | " + (f.method ?? "official-doc") + " | " + f.url + " | " + (f.read ?? r.read) + " |");
     for (const a of r.alternatives ?? []) lines.push("| alternative for " + a.for + ", " + a.script + " | " + a.family + (a.atSize ? " at " + a.atSize + " of the size" : "") + ". " + a.reason.en + " | measured | measurements/" + a.target + ".json | " + r.read + " |");

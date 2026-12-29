@@ -226,6 +226,12 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | components.snackbar | type toast; backgroundColor #2a3038; textColor #ffffff; rounded 8px; height 44px; padding 10px; typography 14px / 400 / 19px; action fg #ff6600, 14px / 700 / 19px (was SEED v2, names of states only, read 2026-07-11) | official-doc | https://seed-design.io/rootage/components/snackbar.json | 2026-12-29 |
 | colors.primary-hover | removed (was #ff9e66, read 2026-07-11) | | | 2026-12-29 |
 | components.box-button | removed (was SEED v2, #ff6f0f, hover and pressed #ff9e66, read 2026-09-17) | | | 2026-12-29 |
+| h1 | removed (was 48px / 135%, 700, read 2026-07-11) | | | 2026-12-29 |
+| h2 | removed (was 42px / 135%, 700, read 2026-07-11) | | | 2026-12-29 |
+| h3 | removed (was 34px / 135%, 700, read 2026-07-11) | | | 2026-12-29 |
+| title | removed (was 24px / 135%, 700, read 2026-07-11) | | | 2026-12-29 |
+| body | removed (was 16px / 150%, 400, read 2026-07-11) | | | 2026-12-29 |
+| body-small | removed (was 14px / 150%, 400, read 2026-07-11) | | | 2026-12-29 |
 | t1 | 11px / 15px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
 | t2 | 12px / 16px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
 | t3 | 13px / 18px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
@@ -240,6 +246,7 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | t12 | 32px / 42px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
 | t13 | 40px / 52px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
 | t14 | 48px / 60px | official-doc | https://seed-design.io/llms/foundations/typography.txt | 2026-12-29 |
+| t12Bold | 32px / 42px, 700 | official-doc | https://seed-design.io/rootage/components/typography.json | 2026-12-29 |
 | screenTitle | 26px / 35px, 700 | official-doc | https://seed-design.io/rootage/components/typography.json | 2026-12-29 |
 | articleBody | 16px / 24px, 400 | official-doc | https://seed-design.io/rootage/components/typography.json | 2026-12-29 |
 | articleNote | 14px / 22px, 400 | official-doc | https://seed-design.io/rootage/components/typography.json | 2026-12-29 |

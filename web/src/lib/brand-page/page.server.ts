@@ -205,7 +205,7 @@ const PLACE_ROLE = /^(?:ios|macos|android|windows|web|app|brand|corporate|campai
 const DEVICE_ROLE = /^(?:ios|macos|android|windows)(?:-|$)/i, LANGUAGE_ROLE = /(?:^|-)(?:korean|japanese|chinese|thai|latin)$/i;
 /** Faces that come with a device: nobody installs or licenses them for a page. */
 const DEVICE_FACE = /^(?:Apple SD Gothic Neo|PingFang|Hiragino|Thonburi|Heiti|Malgun Gothic|Microsoft (?:JhengHei|YaHei)|Yu Gothic|Meiryo|Segoe UI|Arial)\b/i;
-const TERMS: Record<string, FaceTerms> = { OFL: "open", "Apache 2.0": "open", System: "device", Proprietary: "paid", "Brand-proprietary": "own", Mixed: "mixed" };
+const TERMS: Record<string, FaceTerms> = { OFL: "open", "Apache 2.0": "open", System: "device", "Own terms": "open", Proprietary: "paid", "Brand-proprietary": "own", Mixed: "mixed" };
 const sameFace = (a: string, b: string) => { const plain = (s: string) => s.toLowerCase().replace(/variable|[\s_-]+/g, ""); return plain(a) === plain(b); };
 
 /** The recorded faces, each once with every role it has: the one the product is set in first. */

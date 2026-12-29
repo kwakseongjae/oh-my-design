@@ -13,9 +13,10 @@ import { namedSection } from "./references/sections";
  *   - "Proprietary"       → commercial license required (foundry source available)
  *   - "Brand-proprietary" → custom typeface, NOT publicly distributed
  *   - "System"            → pre-installed on the OS, no separate install
+ *   - "Own terms"         → free to use and share under a licence of its own, not an open-source one
  */
 
-export type FontLicense = "OFL" | "Apache 2.0" | "Proprietary" | "Brand-proprietary" | "System" | "Mixed";
+export type FontLicense = "OFL" | "Apache 2.0" | "Proprietary" | "Brand-proprietary" | "System" | "Mixed" | "Own terms";
 
 export interface FontInfo {
   name: string;
@@ -259,7 +260,7 @@ const FONT_REGISTRY: Record<string, FontInfo> = {
   "BAEMINWORK": { name: "BAEMINWORK", license: "Brand-proprietary", installable: false, source: { name: "Official Baemin 2.0 announcement", url: "https://www.woowahan.com/report/detail/975?page=1" }, notes: "Current Baemin app typeface (WORK), officially introduced in July 2025. Metadata is shown without a substitute live specimen." },
   "Cal Sans": { name: "Cal Sans", license: "OFL", installable: true, source: { name: "GitHub · calcom/font", url: "https://github.com/calcom/font" }, notes: "Cal.com's open-source display font." },
   "D-DIN": { name: "D-DIN", license: "OFL", installable: true, source: { name: "GitHub · datto", url: "https://github.com/datto/d-din" }, notes: "Open-source DIN clone, used by SpaceX." },
-  "Tossface": { name: "Tossface", license: "OFL", installable: true, source: { name: "toss.im/tossface", url: "https://toss.im/tossface" }, notes: "Toss's open-source emoji font (3,500+ emojis). Source on GitHub: toss/tossface." },
+  "Tossface": { name: "Tossface", license: "Own terms", installable: true, source: { name: "GitHub · toss/tossface", url: "https://github.com/toss/tossface" }, notes: "Toss's emoji font (3,500+ emojis). Free to use and share under Toss's own licence; selling or altering it is not allowed." },
   "Dammit Sans": { name: "Dammit Sans", license: "OFL", installable: true, source: { name: "GitHub · getsentry", url: "https://github.com/getsentry/dammit" }, notes: "Sentry's open-source brand font." },
 
   // ─────────── Brand-typeface (Vercel/Klim/Displaay/Dinamo etc., commercial license) ───────────

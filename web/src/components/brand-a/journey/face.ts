@@ -80,8 +80,9 @@ export function faceFor(s: { readonly famT: Claimed | null; readonly famD: Claim
       ? { mode: "real", k: fam.k, family, css: `var(${open.cssVar}), ${page}` }
       : { mode: "uncovered", k: fam.k, family, css: page };
   }
-  // proprietary (or not self-hosted): a measured substitute for this script, never one chosen by eye
-  const sub = subs.find((x) => x.script === script);
+  // proprietary (or not self-hosted): the substitute measured against this very face for this script. A reference holds
+  // substitutes for several of its faces; one measured against another says nothing about this one.
+  const sub = subs.find((x) => x.brandFamily === family && x.script === script);
   if (sub) {
     const host = SUB_FACES[sub.family];
     if (host?.scripts.includes(script)) return { mode: "substitute", k: fam.k, family, sub: sub.family, css: `var(${host.cssVar}), ${page}` };

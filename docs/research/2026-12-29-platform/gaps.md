@@ -46,7 +46,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 |---:|---|---:|---:|---:|---:|---|
 | 1 | Toss (`toss`) | 10 | 6 | 3 | · | states (in words only) |
 | 2 | Apple (`apple`) | 9 | 6 | 2 | · | nothing |
-| 3 | Karrot (`karrot`) | 10 | 5 | 4 | 3 | nothing |
+| 3 | Karrot (`karrot`) | 10 | 6 | 4 | 3 | nothing |
 | 4 | KRDS (`krds`) | 10 | 6 | 4 | 2 | about, lines (no stand-in), alternatives, logo files |
 | 5 | Kakao (`kakao`) | 9 | 4 | 4 | · | lead colour |
 | 6 | Samsung (`samsung`) | 8 | 3 | 3 | · | about, lines (no stand-in), alternatives |
