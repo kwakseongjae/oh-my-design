@@ -21,7 +21,7 @@
 3. **dots와 Muse:** 둘 다 화면과 포스터까지 됨(12/29 16:23). 기록 `docs/research/2026-12-29-platform/6-muse-dots-by-hand.md`. 하루 한도 1천 번은 #181로 합침.
 4. **오너 답(17:03): 셋 다 추천대로.** 다음 목표는 `docs/ROADMAP.md` §5(찾게 하기 → 만들게 하기 → 고르게 하기). 방화벽 규칙, 50달러 알림(사이트 멈춤은 끔), #182 끝. 피클은 오너가 시험, Grok Bot은 싣기만. **답 대기(판 `12/29-12`):** 전문을 접힌 줄로, 글 화면과 첫 글, X의 말, #183 머지, 유료 관측, 문의 페이지 시안(`mock-support.mjs`), 피클 시험.
 5. **새 사이트(#178, `feat/brand-pages`):** 프리뷰 `oh-my-design-git-feat-brand-pages-kwakseongjaes-projects.vercel.app`(eb2dd8f2, CI 통과). Astra 검수에서 출시 차단 3, 출시 전 13: 순서와 결정은 brief-15. site-build가 B1~B3부터 고치는 중, 조작 쪽은 `fix/pages-controls`(b0a7439f)로 끝나 합치기만 남음. 그다음 brief-13, 접힌 줄은 마지막 커밋. 끝나면 그림을 새로 찍어 최종 확인.
-6. **type-100:** 서른 곳 끝. 남은 순서는 brief-14(지시는 이 파일이 정본, 메시지가 유실된 적 있음). 1번 가운데 처음 열 곳은 0f8267f4a. 1·2번이 끝나면 Neon의 소개 글 14곳(`brand-notes/next/`)을 Astra가 대조.
+6. **type-100:** 서른 곳 끝. 남은 순서는 brief-14(지시는 이 파일이 정본, 메시지가 유실된 적 있음). 1번 가운데 처음 열 곳은 0f8267f4a. 소개 글 21곳은 Astra 대조를 마치고 `fix/pages-controls`에 있다(기록 `notes-check/`). Notion만 자료를 다시 읽은 뒤.
 7. **블로그:** 글 화면 B와 첫 글은 `blog/article-page`(프리뷰 있음, 보고 페이지 2번에서 답 대기). #178 뒤에 합치고, 내기 직전에 `scripts/blog/kr-type.mjs`로 숫자를 다시 센다.
 지시서는 `docs/research/2026-12-29-platform/briefs/`, 끝난 소개 글은 `~/.omd-workers/reports/2026-12-28-platform/brand-notes/`. 세운 것: 부탁 글 다섯(brief-5, 가지 `feat/media-briefs`).
 그다음 폰 메뉴 B, 글 화면 B. 상태 기록은 가지 `research/media`(워크트리 `media`)에 있다.
