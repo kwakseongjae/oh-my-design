@@ -170,7 +170,7 @@
   .kit-sec{padding-top:80px}
   .kit-panel{border-radius:26px;grid-template-columns:repeat(var(--cols-s,1),minmax(0,1fr))}
   .kit-card{border-radius:20px}
-  .kit .kit-agent-cell{height:148px;padding:17px 18px}
+  .kit .kit-agent-cell{height:164px;padding:17px 18px}
   .kit-agent-cell b{font-size:17px}
   .kit-agent-corner{--size:54px}
   .kit-agent-corner .kit-agent{right:18px;bottom:16px}
