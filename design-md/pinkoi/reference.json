@@ -768,6 +768,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.section-title.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.section-title.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
@@ -787,6 +793,12 @@
         "captured": "2026-12-29"
       },
       "typography.topic-title.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.topic-title.fontFamily": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
         "method": "computed-style",
@@ -816,6 +828,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.product-title.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.product-title.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
@@ -835,6 +853,12 @@
         "captured": "2026-12-29"
       },
       "typography.menu-heading.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-heading.fontFamily": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
         "method": "computed-style",
@@ -864,6 +888,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.control.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.control.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
@@ -888,6 +918,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.menu-item.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.menu-item.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
@@ -907,6 +943,12 @@
         "captured": "2026-12-29"
       },
       "typography.legal.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.fontFamily": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
         "method": "computed-style",
@@ -942,6 +984,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.about-figure.fontFamily": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.about-figure.use": {
         "surface_id": "about",
         "source_id": "about-live",
@@ -961,6 +1009,12 @@
         "captured": "2026-12-29"
       },
       "typography.about-title.lineHeight": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.about-title.fontFamily": {
         "surface_id": "about",
         "source_id": "about-live",
         "method": "computed-style",
@@ -990,6 +1044,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.about-heading.fontFamily": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.about-heading.use": {
         "surface_id": "about",
         "source_id": "about-live",
@@ -1014,9 +1074,27 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.about-body.fontFamily": {
+        "surface_id": "about",
+        "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.about-body.use": {
         "surface_id": "about",
         "source_id": "about-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.meta.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.overlay-title.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
         "method": "computed-style",
         "captured": "2026-12-29"
       }
@@ -1315,6 +1393,8 @@
           "provider": "google",
           "label": "substitute — not the brand face",
           "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Noto+Sans+TC",
           "metrics": {
             "xHeightRatio": 0.9162,
             "avgAdvance": 1,
@@ -1341,6 +1421,10 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.pingfang-tc.json"
             }
+          },
+          "reason": {
+            "ko": "글자 크기와 굵기가 거의 같고 대만에서 쓰는 자형을 따릅니다.",
+            "en": "Almost the same size and darkness, with the character forms used in Taiwan."
           }
         }
       },
@@ -1350,6 +1434,8 @@
           "provider": "google",
           "label": "substitute — not the brand face",
           "cssUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Geist",
           "metrics": {
             "xHeightRatio": 0.7465,
             "avgAdvance": 0.4731,
@@ -1376,8 +1462,99 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.helvetica-neue.json"
             }
+          },
+          "reason": {
+            "ko": "획 끝이 평평한 뼈대가 닮았습니다. 소문자의 키가 조금 높습니다.",
+            "en": "A similar build with flat stroke ends. Its lowercase is a little taller."
           }
         }
+      }
+    },
+    "alternatives": {
+      "PingFang TC": {
+        "han-hant": [
+          {
+            "family": "LINE Seed TW",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "licence": "OFL-1.1",
+            "source": "https://seed.line.me/index_tw.html",
+            "metrics": {
+              "xHeightRatio": 0.9031,
+              "avgAdvance": 1,
+              "weightRange": "100, 400, 700, 800 (static)",
+              "classification": "geometric",
+              "delta": {
+                "xHeightRatio": -0.0122,
+                "avgAdvance": 0,
+                "score": 0.0814,
+                "texture": 0.0578,
+                "inkDensity": 0.3245,
+                "brandInkDensity": 0.3183,
+                "brandXHeightRatio": 0.9153,
+                "brandAvgAdvance": 1,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "永和九年歲在書體國語設計",
+                "weights": "400, 500, 600",
+                "drawnAt": "400, 400, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.pinkoi.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.pingfang-tc.json"
+              }
+            },
+            "reason": {
+              "ko": "글자 크기가 비슷하고 더 둥글어 따뜻해 보입니다. 중간 굵기가 없습니다.",
+              "en": "About the same size, and rounder, so it feels warmer. It has no medium weights."
+            }
+          }
+        ]
+      },
+      "Helvetica Neue": {
+        "latin": [
+          {
+            "family": "Public Sans",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Public+Sans",
+            "metrics": {
+              "xHeightRatio": 0.7151,
+              "avgAdvance": 0.4771,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "grotesk",
+              "delta": {
+                "xHeightRatio": -0.009,
+                "avgAdvance": 0.0106,
+                "score": 0.0124,
+                "texture": 0.0355,
+                "inkDensity": 0.2032,
+                "brandInkDensity": 0.2069,
+                "brandXHeightRatio": 0.7241,
+                "brandAvgAdvance": 0.4665,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "400, 500, 700",
+                "drawnAt": "400, 500, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.pinkoi.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.helvetica-neue.json"
+              }
+            },
+            "reason": {
+              "ko": "굵기와 비례가 가깝고 더 담담합니다. 조금 넓습니다.",
+              "en": "Close in darkness and proportion, and plainer. It is a little wider."
+            }
+          }
+        ]
       }
     }
   },

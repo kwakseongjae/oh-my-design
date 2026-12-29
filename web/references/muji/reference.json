@@ -635,6 +635,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.corporate-hero.fontFamily": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.corporate-hero.use": {
         "surface_id": "ryohin-corporate",
         "source_id": "ryohin-live",
@@ -660,6 +666,12 @@
         "captured": "2026-12-29"
       },
       "typography.corporate-title.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-title.fontFamily": {
         "surface_id": "ryohin-corporate",
         "source_id": "ryohin-live",
         "method": "computed-style",
@@ -695,6 +707,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.corporate-heading.fontFamily": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.corporate-heading.use": {
         "surface_id": "ryohin-corporate",
         "source_id": "ryohin-live",
@@ -720,6 +738,12 @@
         "captured": "2026-12-29"
       },
       "typography.corporate-subheading.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-subheading.fontFamily": {
         "surface_id": "ryohin-corporate",
         "source_id": "ryohin-live",
         "method": "computed-style",
@@ -755,6 +779,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.corporate-news.fontFamily": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.corporate-news.use": {
         "surface_id": "ryohin-corporate",
         "source_id": "ryohin-live",
@@ -780,6 +810,12 @@
         "captured": "2026-12-29"
       },
       "typography.corporate-body.letterSpacing": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.fontFamily": {
         "surface_id": "ryohin-corporate",
         "source_id": "ryohin-live",
         "method": "computed-style",
@@ -815,6 +851,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.corporate-menu.fontFamily": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.corporate-menu.use": {
         "surface_id": "ryohin-corporate",
         "source_id": "ryohin-live",
@@ -845,11 +887,47 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.corporate-label.fontFamily": {
+        "surface_id": "ryohin-corporate",
+        "source_id": "ryohin-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.corporate-label.use": {
         "surface_id": "ryohin-corporate",
         "source_id": "ryohin-live",
         "method": "computed-style",
         "captured": "2026-12-29"
+      },
+      "typography.navigation.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-11-03"
+      },
+      "typography.action.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-11-03"
+      },
+      "typography.product-description.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-11-03"
+      },
+      "typography.price.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-11-03"
+      },
+      "typography.footer.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-11-03"
       }
     }
   },
@@ -1123,6 +1201,8 @@
           "provider": "google",
           "label": "substitute — not the brand face",
           "cssUrl": "https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/M+PLUS+1",
           "metrics": {
             "xHeightRatio": 0.8675,
             "avgAdvance": 1,
@@ -1149,8 +1229,96 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/muji.mb101.json"
             }
+          },
+          "reason": {
+            "ko": "굵기가 가장 비슷합니다. 획 끝이 도톰해지는 맛은 없고 더 담백합니다.",
+            "en": "The nearest in darkness. It is plainer, without strokes that swell at the ends."
           }
         }
+      }
+    },
+    "alternatives": {
+      "Gothic MB101 DemiBold": {
+        "kana": [
+          {
+            "family": "Murecho",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Murecho:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Murecho",
+            "metrics": {
+              "xHeightRatio": 0.877,
+              "avgAdvance": 1,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "humanist",
+              "delta": {
+                "xHeightRatio": -0.0196,
+                "avgAdvance": 0,
+                "score": 0.0085,
+                "texture": 0.0276,
+                "inkDensity": 0.388,
+                "brandInkDensity": 0.3743,
+                "brandXHeightRatio": 0.8966,
+                "brandAvgAdvance": 1,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "感じ良い暮らしと社会の実現に貢献する",
+                "weights": "600",
+                "drawnAt": "600",
+                "sizePx": 26,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.ryohin-keikaku.jp/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/muji.mb101.json"
+              }
+            },
+            "reason": {
+              "ko": "글자 크기가 가장 가깝고 조금 더 진합니다.",
+              "en": "The nearest in size, and a little darker."
+            }
+          },
+          {
+            "family": "Noto Sans JP",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Noto+Sans+JP",
+            "metrics": {
+              "xHeightRatio": 0.8746,
+              "avgAdvance": 1,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "humanist",
+              "delta": {
+                "xHeightRatio": -0.022,
+                "avgAdvance": 0,
+                "score": 0.0096,
+                "texture": 0.0616,
+                "inkDensity": 0.3371,
+                "brandInkDensity": 0.3743,
+                "brandXHeightRatio": 0.8966,
+                "brandAvgAdvance": 1,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "感じ良い暮らしと社会の実現に貢献する",
+                "weights": "600",
+                "drawnAt": "600",
+                "sizePx": 26,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.ryohin-keikaku.jp/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/muji.mb101.json"
+              }
+            },
+            "reason": {
+              "ko": "온라인 스토어가 실제로 쓰는 서체입니다. 조금 옅지만 스토어와 회사 사이트를 한 벌로 맞출 수 있습니다.",
+              "en": "The face the online store really uses. It is a little lighter, but shop and company pages can share it."
+            }
+          }
+        ]
       }
     }
   },

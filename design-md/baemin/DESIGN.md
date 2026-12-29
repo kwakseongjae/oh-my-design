@@ -17,6 +17,7 @@ typography:
     fontSize: 60px
     fontWeight: 800
     lineHeight: 84px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   baemin-heading:
     fontSize: 24px
     fontWeight: 700
@@ -24,31 +25,37 @@ typography:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 22.4px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   corporate-heading:
     fontSize: 40px
     fontWeight: 700
     lineHeight: 52px
     letterSpacing: '-1.2px'
+    fontFamily: Pretendard Variable, sans-serif
   corporate-card-title:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 36px
     letterSpacing: '-0.4px'
+    fontFamily: Pretendard Variable, sans-serif
   corporate-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
     letterSpacing: '-0.32px'
+    fontFamily: Pretendard Variable, sans-serif
   corporate-label:
     fontSize: 14px
     fontWeight: 700
     lineHeight: 21px
     letterSpacing: '-0.32px'
+    fontFamily: Pretendard Variable, sans-serif
   catalog-title:
     fontSize: 48px
     fontWeight: 700
     lineHeight: 64.8px
     letterSpacing: '-0.32px'
+    fontFamily: Pretendard Variable, sans-serif
   work-display:
     fontSize: 72px
     fontWeight: 400
@@ -68,16 +75,19 @@ typography:
     fontWeight: 600
     lineHeight: 29px
     letterSpacing: '-0.1px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: baemin.com text
   baemin-link:
     fontSize: 30px
     fontWeight: 700
     lineHeight: 39px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: baemin.com sister sites
   baemin-small:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 19.6px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: baemin.com footer
   owners-title:
     fontSize: 16px

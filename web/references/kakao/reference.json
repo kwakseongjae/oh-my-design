@@ -1452,6 +1452,18 @@
         "source_id": "kakao-developers-live",
         "method": "computed-style",
         "captured": "2026-12-29"
+      },
+      "typography.title.fontFamily": {
+        "surface_id": "corp-home",
+        "source_id": "corp-home-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "corp-home",
+        "source_id": "corp-home-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
       }
     },
     "conflicts": []
@@ -1925,6 +1937,8 @@
           "provider": "google",
           "label": "substitute — not the brand face",
           "cssUrl": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Be+Vietnam+Pro",
           "metrics": {
             "xHeightRatio": 0.7162,
             "avgAdvance": 0.5001,
@@ -1951,6 +1965,10 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/kakao.big.json"
             }
+          },
+          "reason": {
+            "ko": "한 층으로 그린 a와 넓고 둥근 글자가 닮았습니다. 소문자의 키는 조금 낮습니다.",
+            "en": "The same single-storey a and wide, round letters. Its lowercase is a little shorter."
           }
         },
         "hangul": {
@@ -1958,6 +1976,8 @@
           "provider": "google",
           "label": "substitute — not the brand face",
           "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
           "metrics": {
             "xHeightRatio": 0.8621,
             "avgAdvance": 0.7514,
@@ -1984,6 +2004,10 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/kakao.big.json"
             }
+          },
+          "reason": {
+            "ko": "너비와 높이가 거의 같고 획이 곧습니다. 더 옅게 보이고, 크게 그린 첫소리는 없습니다.",
+            "en": "Almost the same width and height, with straight strokes. It looks lighter and has no enlarged first consonants."
           }
         }
       },
@@ -1993,6 +2017,8 @@
           "provider": "google",
           "label": "substitute — not the brand face",
           "cssUrl": "https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Lexend",
           "metrics": {
             "xHeightRatio": 0.7504,
             "avgAdvance": 0.5022,
@@ -2019,6 +2045,10 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/kakao.small.json"
             }
+          },
+          "reason": {
+            "ko": "한 층으로 그린 a와 넉넉한 글자 사이가 닮았습니다. 조금 좁고 진합니다.",
+            "en": "The same single-storey a and open spacing. It is a little narrower and darker."
           }
         },
         "hangul": {
@@ -2026,6 +2056,8 @@
           "provider": "google",
           "label": "substitute — not the brand face",
           "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
           "metrics": {
             "xHeightRatio": 0.8815,
             "avgAdvance": 0.7708,
@@ -2052,6 +2084,10 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/kakao.small.json"
             }
+          },
+          "reason": {
+            "ko": "너비와 높이, 굵기가 거의 같습니다. 각지게 다듬은 ㅎ과 ㅊ은 사라집니다.",
+            "en": "Almost the same width, height and darkness. The squared ㅎ and ㅊ are lost."
           }
         }
       }

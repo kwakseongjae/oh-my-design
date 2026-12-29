@@ -2615,6 +2615,12 @@
               "measured": "2026-10-20",
               "record": "docs/research/2026-10-20-r11/fonts/toss.measurements.json"
             }
+          },
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+          "reason": {
+            "ko": "너비와 높이가 거의 같습니다. 획이 더 반듯해서 토스 서체의 부드러움은 조금 줄어듭니다.",
+            "en": "Almost the same width and height. It is squarer and more technical, so some of the softness is lost."
           }
         },
         "hangul": {
@@ -2649,8 +2655,100 @@
               "measured": "2026-10-20",
               "record": "docs/research/2026-10-20-r11/fonts/toss.measurements.json"
             }
+          },
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "reason": {
+            "ko": "너비와 높이, 굵기가 모두 비슷해서 토스 화면의 밀도가 거의 그대로 남습니다. 크게 그린 숫자와 기호의 특징은 사라집니다.",
+            "en": "Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost."
           }
         }
+      }
+    },
+    "alternatives": {
+      "Toss Product Sans": {
+        "latin": [
+          {
+            "family": "Manrope",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Manrope",
+            "metrics": {
+              "xHeightRatio": 0.7501,
+              "avgAdvance": 0.4688,
+              "weightRange": "200–800, variable wght axis",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": 0.0193,
+                "avgAdvance": 0.0098,
+                "score": 0.0174,
+                "texture": 0.0044,
+                "inkDensity": 0.1926,
+                "brandInkDensity": 0.1922,
+                "brandXHeightRatio": 0.7308,
+                "brandAvgAdvance": 0.459,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "400, 600, 700",
+                "drawnAt": "400, 600, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+              }
+            },
+            "reason": {
+              "ko": "굵기가 가장 비슷하고 글자가 더 둥급니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+              "en": "The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face."
+            }
+          }
+        ],
+        "hangul": [
+          {
+            "family": "Asta Sans",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Asta+Sans",
+            "metrics": {
+              "xHeightRatio": 0.838,
+              "avgAdvance": 0.7253,
+              "weightRange": "300–800, variable wght axis",
+              "classification": "grotesk",
+              "delta": {
+                "xHeightRatio": -0.0135,
+                "avgAdvance": 0.0022,
+                "score": 0.0104,
+                "texture": 0.0318,
+                "inkDensity": 0.2264,
+                "brandInkDensity": 0.2337,
+                "brandXHeightRatio": 0.8515,
+                "brandAvgAdvance": 0.7231,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 600, 700",
+                "drawnAt": "400, 600, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/toss.product-sans.json"
+              }
+            },
+            "reason": {
+              "ko": "글자 너비가 가장 가깝고 구글 폰트에서 바로 쓸 수 있습니다. 조금 더 옅게 보입니다.",
+              "en": "The nearest in width, and it is on Google Fonts. It looks a little lighter."
+            }
+          }
+        ]
       }
     }
   },

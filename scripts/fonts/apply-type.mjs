@@ -11,12 +11,14 @@
 //   faces               fonts.faces entries, merged over what the file has
 //   steps               groups of typography roles read from one place: { surface, source, method, roles }; "family" is
 //                       [fontFamily, surface, source, method] for the steps of the group that name none themselves
-//   values              groups of other front matter values: { group: "colors" | "components", surface, source, method, values }
+//   values              groups of other front matter values: { group: "colors" | "components", surface, source, method, values };
+//                       merge: only the named parts of a component were read again
 //   drop                what a new reading replaces: a typography role, or a path such as "colors.primary-hover"
 //   was                 { path: [old value, day it was read] }, for the ledger
 //   substitutes         { family: comparison target }: the measured choice, one per script (compare.mjs)
 //   alternatives        the one to three faces recommended per script, the measured choice first, with the reason in both
-//                       languages; atSize: only at another size, so it stays in the prose
+//                       languages; atSize: only at another size, so it stays in the prose; prose: a relative, not a stand-in
+//   families            { fontFamily, roles, surface, source, method, read }: the face of steps read before, with its own day
 // The body of DESIGN.md is written by hand and left alone. catalog.verified stays: only the type was read again.
 import fs from "node:fs";
 import path from "node:path";
@@ -116,7 +118,7 @@ export function applyType(id) {
   // The other faces recommended for a script, in order, beside the measured choice; each with its reason.
   const alternatives = {};
   for (const a of record.alternatives ?? []) {
-    if (a.atSize) continue;
+    if (a.atSize || a.prose) continue;
     const where = id + ": " + a.family + " for " + a.for + " (" + a.script + ")";
     if (!a.reason?.ko || !a.reason?.en) throw new Error(where + " has no reason in both languages");
     if (/[—–:]/.test(a.reason.ko)) throw new Error(where + ": a colon or a dash in the Korean reason");
@@ -136,9 +138,9 @@ export function applyType(id) {
     if (rest.length) { delete groups[group][rest.join(".")]; unclaim(what); }
     else { delete typography[what]; unclaim("typography." + what); unprose("typography." + what); }
   }
-  for (const { group, surface, source, method, values } of record.values ?? []) for (const [key, value] of Object.entries(values)) {
-    groups[group][key] = value;
-    unclaim(group + "." + key);
+  for (const { group, surface, source, method, values, merge } of record.values ?? []) for (const [key, value] of Object.entries(values)) {
+    groups[group][key] = merge ? { ...groups[group][key], ...value } : value;
+    if (!merge) unclaim(group + "." + key);
     if (typeof value === "string") claim(group + "." + key, [surface, source, method]);
     else for (const leaf of Object.keys(value)) claim(group + "." + key + "." + leaf, [surface, source, method]);
   }
@@ -150,6 +152,14 @@ export function applyType(id) {
     unprose("typography." + role);
     // Every value needs one, the note on its use too, or the reference stops counting as verified.
     for (const key of Object.keys(step)) claim("typography." + role + "." + key, key === "fontFamily" && !own.fontFamily ? family.slice(1) : [surface, source, method]);
+  }
+  for (const { fontFamily, roles: named, surface, source, method, read: day } of record.families ?? []) for (const role of named) {
+    if (!typography[role]) throw new Error(id + ": no step " + role + " to give a face");
+    const { use, fontFamily: _, ...sizes } = typography[role];
+    typography[role] = { ...sizes, fontFamily, ...(use ? { use } : {}) };
+    delete v.claims["typography." + role + ".fontFamily"]; // re-added last, so that a second run changes nothing
+    claim("typography." + role + ".fontFamily", [surface, source, method]);
+    if (day) v.claims["typography." + role + ".fontFamily"].captured = day;
   }
   // A role set in a measured face lists its stand-ins after it (spec §6.4).
   for (const role of Object.values(typography)) {
@@ -193,7 +203,7 @@ function ledger() {
     for (const what of (r.drop ?? []).filter((d) => d.includes("."))) lines.push("| " + what + " | removed" + was(what) + " | | | " + r.read + " |");
     for (const s of r.steps ?? []) for (const [role, step] of Object.entries(s.roles)) lines.push("| " + role + " | " + [step.fontSize, step.lineHeight].filter(Boolean).join(" / ") + (step.fontWeight ? ", " + step.fontWeight : "") + (step.letterSpacing ? ", tracking " + step.letterSpacing : "") + " | " + s.method + " | " + url(s.source) + " | " + r.read + " |");
     for (const f of r.facts ?? []) lines.push("| " + f.claim + " | " + f.value + " | " + (f.method ?? "official-doc") + " | " + f.url + " | " + (f.read ?? r.read) + " |");
-    for (const a of r.alternatives ?? []) lines.push("| alternative for " + a.for + ", " + a.script + " | " + a.family + (a.atSize ? " at " + a.atSize + " of the size" : "") + ". " + (a.reason?.en ?? a.why) + " | measured | measurements/" + a.target + ".json | " + r.read + " |");
+    for (const a of r.alternatives ?? []) lines.push("| alternative for " + a.for + ", " + a.script + " | " + a.family + (a.atSize ? " at " + a.atSize + " of the size" : "") + ". " + a.reason.en + " | measured | measurements/" + a.target + ".json | " + r.read + " |");
     lines.push("");
   }
   return lines.join("\n");

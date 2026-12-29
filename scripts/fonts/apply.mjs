@@ -50,8 +50,10 @@ function measuredSubstitutes(target) {
   return Object.fromEntries(entries);
 }
 
-function sidecarEntry(rec, cssUrl) {
-  return { family: rec.family, provider: rec.provider, label: rec.label, ...(cssUrl ? { cssUrl } : {}), metrics: rec.metrics };
+/** `now`: the entry in the file. What apply-type.mjs adds to a choice (where to get it, the reason) stays with that choice. */
+function sidecarEntry(rec, cssUrl, now) {
+  const { licence, source, reason } = now?.family === rec.family ? now : {};
+  return { family: rec.family, provider: rec.provider, label: rec.label, ...(cssUrl ? { cssUrl } : {}), metrics: rec.metrics, ...(licence ? { licence } : {}), ...(source ? { source } : {}), ...(reason ? { reason } : {}) };
 }
 
 export function applyReference(id) {
@@ -77,7 +79,7 @@ export function applyReference(id) {
       ...faces[family],
       substitutes: Object.fromEntries(Object.entries(recs).map(([s, r]) => [s, { family: r.family, provider: r.provider, label: r.label }])),
     });
-    substitutes[family] = Object.fromEntries(Object.entries(recs).map(([s, r]) => [s, sidecarEntry(r, CANDIDATES.find((c) => c.family === r.family)?.cssUrl)]));
+    substitutes[family] = Object.fromEntries(Object.entries(recs).map(([s, r]) => [s, sidecarEntry(r, CANDIDATES.find((c) => c.family === r.family)?.cssUrl, sidecarFonts.substitutes?.[family]?.[s])]));
   }
   if (Object.keys(faces).length) {
     // `fonts` keeps its key order: roles, faces, safeDefaults (spec §6.2).

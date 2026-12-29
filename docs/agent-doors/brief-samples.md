@@ -216,9 +216,9 @@ Full file: https://oh-my-design.kr/29cm/design.md
 Values checked 2026-07-11 by oh-my-design on public screens. Not made or approved by the company.
 
 - Canvas: #ffffff (canvas)
-- Text: #000000 (foreground)
+- Text: #1f1f1f (foreground)
 - Buttons: see components in the full file
-- Brand colour: #000000 (primary)
+- Brand colour: #1f1f1f (primary)
 - Face: 29CM Editorial (not installable). Reddit Sans (latin), Asta Sans (hangul): substitute, not the brand face
 - Body text: 16px (body)
 

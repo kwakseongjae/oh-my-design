@@ -17,23 +17,27 @@ typography:
     fontWeight: 700
     lineHeight: 24px
     letterSpacing: '-0.4px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: naver.com search field
   portal-ui:
     fontSize: 14.7px
     fontWeight: 500
     lineHeight: 17.85px
     letterSpacing: '-0.4px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   search-tab:
     fontSize: 16px
     fontWeight: 600
     lineHeight: 21px
     letterSpacing: '-0.3px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: search result tabs
   search-title:
     fontSize: 18px
     fontWeight: 600
     lineHeight: 24px
     letterSpacing: '-0.3px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: search block title
   corporate-tab:
     fontSize: 20px
@@ -47,30 +51,35 @@ typography:
     fontWeight: 800
     lineHeight: 23px
     letterSpacing: '-0.4px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: naver.com section tabs
   portal-title:
     fontSize: 15.75px
     fontWeight: 800
     lineHeight: 22px
     letterSpacing: '-0.4px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: naver.com block title
   portal-headline:
     fontSize: 14.7px
     fontWeight: 500
     lineHeight: 20px
     letterSpacing: '-0.4px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: naver.com headline
   portal-body:
     fontSize: 13.65px
     fontWeight: 500
     lineHeight: 20px
     letterSpacing: '-0.4px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: naver.com shortcuts and lists, the most used size
   portal-label:
     fontSize: 12px
     fontWeight: 600
     lineHeight: 17.85px
     letterSpacing: '-0.4px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: naver.com table heads
   mobile-tab:
     fontSize: 16px
@@ -84,42 +93,49 @@ typography:
     fontWeight: 700
     lineHeight: 25.6px
     letterSpacing: '-0.5px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: m.naver.com lead story
   mobile-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 23.47px
     letterSpacing: '-0.5px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: m.naver.com story line
   mobile-meta:
     fontSize: 13.87px
     fontWeight: 400
     lineHeight: 19px
     letterSpacing: '-0.3px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: m.naver.com source and time
   search-link:
     fontSize: 19px
     fontWeight: 400
     lineHeight: 27px
     letterSpacing: '-0.3px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: search result link; the matched word is 700
   search-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
     letterSpacing: '-0.3px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: search result text; the matched word is 700
   search-meta:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 19px
     letterSpacing: '-0.3px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: search result source and side links
   search-caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16px
     letterSpacing: '-0.3px'
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: search labels
   corporate-title:
     fontSize: 32px

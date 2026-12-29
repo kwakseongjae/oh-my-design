@@ -51,10 +51,7 @@
    "note": "Named in the stack for Windows; not seen drawn, the reading was made on a Mac."
   }
  },
- "substitutes": {
-  "PingFang TC": "platform.pingfang-tc",
-  "Helvetica Neue": "platform.helvetica-neue"
- },
+ "substitutes": { "PingFang TC": "platform.pingfang-tc", "Helvetica Neue": "platform.helvetica-neue" },
  "steps": [
   {
    "surface": "home-2026-12",
@@ -68,7 +65,8 @@
     "control": { "fontSize": "14px", "fontWeight": 400, "lineHeight": "20px", "use": "Category navigation and search field" },
     "menu-item": { "fontSize": "13px", "fontWeight": 400, "lineHeight": "14px", "use": "Category menu entry" },
     "legal": { "fontSize": "12px", "fontWeight": 500, "lineHeight": "19.2px", "use": "Footer legal line" }
-   }
+   },
+   "family": ["PingFang TC, sans-serif", "home-2026-12", "home-live-2026-12", "computed-style"]
   },
   {
    "surface": "about",
@@ -79,17 +77,63 @@
     "about-title": { "fontSize": "26px", "fontWeight": 600, "lineHeight": "28px", "use": "About page, section title" },
     "about-heading": { "fontSize": "18px", "fontWeight": 600, "lineHeight": "28px", "use": "About page, heading" },
     "about-body": { "fontSize": "16px", "fontWeight": 400, "lineHeight": "28px", "use": "About page, text" }
-   }
+   },
+   "family": ["PingFang TC, sans-serif", "about", "about-live", "computed-style"]
   }
  ],
  "facts": [
-  { "claim": "web fonts", "value": "none loaded for text on www.pinkoi.com or jp.pinkoi.com", "url": "https://www.pinkoi.com/", "method": "computed-style" }
+  {
+   "claim": "web fonts",
+   "value": "none loaded for text on www.pinkoi.com or jp.pinkoi.com",
+   "url": "https://www.pinkoi.com/",
+   "method": "computed-style"
+  }
  ],
  "alternatives": [
-  { "for": "PingFang TC", "script": "han-hant", "family": "Noto Sans TC", "target": "platform.pingfang-tc", "why": "the same size in the square to within 0.1% and 2.5% darker, with the forms Taiwan prescribes" },
-  { "for": "PingFang TC", "script": "han-hant", "family": "LINE Seed TW", "target": "platform.pingfang-tc", "why": "for a warmer voice: rounder and simpler, equal in size; it lacks 500 and 600" },
-  { "for": "Helvetica Neue", "script": "latin", "family": "Geist", "target": "platform.helvetica-neue", "why": "a neo-grotesque with the same flat stroke ends, 1.4% wider, x-height 3% taller" },
-  { "for": "Helvetica Neue", "script": "latin", "family": "Public Sans", "target": "platform.helvetica-neue", "why": "nearest in darkness and proportion, 2% wider, a plainer American grotesque" },
-  { "for": "Hiragino Kaku Gothic Pro", "script": "kana", "family": "IBM Plex Sans JP", "target": "platform.hiragino-pron", "why": "equal in size and 2% darker; measured against Hiragino Kaku Gothic ProN, the same design with newer character forms" }
+  {
+   "for": "PingFang TC",
+   "script": "han-hant",
+   "family": "Noto Sans TC",
+   "target": "platform.pingfang-tc",
+   "reason": { "ko": "글자 크기와 굵기가 거의 같고 대만에서 쓰는 자형을 따릅니다.", "en": "Almost the same size and darkness, with the character forms used in Taiwan." }
+  },
+  {
+   "for": "PingFang TC",
+   "script": "han-hant",
+   "family": "LINE Seed TW",
+   "target": "platform.pingfang-tc",
+   "reason": { "ko": "글자 크기가 비슷하고 더 둥글어 따뜻해 보입니다. 중간 굵기가 없습니다.", "en": "About the same size, and rounder, so it feels warmer. It has no medium weights." }
+  },
+  {
+   "for": "Helvetica Neue",
+   "script": "latin",
+   "family": "Geist",
+   "target": "platform.helvetica-neue",
+   "reason": { "ko": "획 끝이 평평한 뼈대가 닮았습니다. 소문자의 키가 조금 높습니다.", "en": "A similar build with flat stroke ends. Its lowercase is a little taller." }
+  },
+  {
+   "for": "Helvetica Neue",
+   "script": "latin",
+   "family": "Public Sans",
+   "target": "platform.helvetica-neue",
+   "reason": { "ko": "굵기와 비례가 가깝고 더 담담합니다. 조금 넓습니다.", "en": "Close in darkness and proportion, and plainer. It is a little wider." }
+  },
+  {
+   "for": "Hiragino Kaku Gothic Pro",
+   "script": "kana",
+   "family": "IBM Plex Sans JP",
+   "target": "platform.hiragino-pron",
+   "prose": true,
+   "reason": { "en": "equal in size and 2% darker; measured against Hiragino Kaku Gothic ProN, the same design with newer character forms" }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "PingFang TC, sans-serif",
+   "roles": ["meta", "overlay-title"],
+   "surface": "home-2026-12",
+   "source": "home-live-2026-12",
+   "method": "computed-style"
+  }
  ]
 }

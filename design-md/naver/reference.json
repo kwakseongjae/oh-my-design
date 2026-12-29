@@ -1259,6 +1259,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.portal-search.fontFamily": {
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.portal-search.use": {
         "surface_id": "portal-home-2026-12",
         "source_id": "portal-live-2026-12",
@@ -1284,6 +1290,12 @@
         "captured": "2026-12-29"
       },
       "typography.portal-tab.letterSpacing": {
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.portal-tab.fontFamily": {
         "surface_id": "portal-home-2026-12",
         "source_id": "portal-live-2026-12",
         "method": "computed-style",
@@ -1319,6 +1331,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.portal-title.fontFamily": {
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.portal-title.use": {
         "surface_id": "portal-home-2026-12",
         "source_id": "portal-live-2026-12",
@@ -1344,6 +1362,12 @@
         "captured": "2026-12-29"
       },
       "typography.portal-headline.letterSpacing": {
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.portal-headline.fontFamily": {
         "surface_id": "portal-home-2026-12",
         "source_id": "portal-live-2026-12",
         "method": "computed-style",
@@ -1379,6 +1403,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.portal-body.fontFamily": {
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.portal-body.use": {
         "surface_id": "portal-home-2026-12",
         "source_id": "portal-live-2026-12",
@@ -1404,6 +1434,12 @@
         "captured": "2026-12-29"
       },
       "typography.portal-label.letterSpacing": {
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.portal-label.fontFamily": {
         "surface_id": "portal-home-2026-12",
         "source_id": "portal-live-2026-12",
         "method": "computed-style",
@@ -1475,6 +1511,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.mobile-headline.fontFamily": {
+        "surface_id": "portal-mobile",
+        "source_id": "portal-mobile-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.mobile-headline.use": {
         "surface_id": "portal-mobile",
         "source_id": "portal-mobile-live",
@@ -1500,6 +1542,12 @@
         "captured": "2026-12-29"
       },
       "typography.mobile-body.letterSpacing": {
+        "surface_id": "portal-mobile",
+        "source_id": "portal-mobile-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.mobile-body.fontFamily": {
         "surface_id": "portal-mobile",
         "source_id": "portal-mobile-live",
         "method": "computed-style",
@@ -1535,6 +1583,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.mobile-meta.fontFamily": {
+        "surface_id": "portal-mobile",
+        "source_id": "portal-mobile-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.mobile-meta.use": {
         "surface_id": "portal-mobile",
         "source_id": "portal-mobile-live",
@@ -1560,6 +1614,12 @@
         "captured": "2026-12-29"
       },
       "typography.search-tab.letterSpacing": {
+        "surface_id": "search-results-2026-12",
+        "source_id": "search-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.search-tab.fontFamily": {
         "surface_id": "search-results-2026-12",
         "source_id": "search-live-2026-12",
         "method": "computed-style",
@@ -1595,6 +1655,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.search-title.fontFamily": {
+        "surface_id": "search-results-2026-12",
+        "source_id": "search-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.search-title.use": {
         "surface_id": "search-results-2026-12",
         "source_id": "search-live-2026-12",
@@ -1620,6 +1686,12 @@
         "captured": "2026-12-29"
       },
       "typography.search-link.letterSpacing": {
+        "surface_id": "search-results-2026-12",
+        "source_id": "search-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.search-link.fontFamily": {
         "surface_id": "search-results-2026-12",
         "source_id": "search-live-2026-12",
         "method": "computed-style",
@@ -1655,6 +1727,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.search-body.fontFamily": {
+        "surface_id": "search-results-2026-12",
+        "source_id": "search-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.search-body.use": {
         "surface_id": "search-results-2026-12",
         "source_id": "search-live-2026-12",
@@ -1685,6 +1763,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.search-meta.fontFamily": {
+        "surface_id": "search-results-2026-12",
+        "source_id": "search-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.search-meta.use": {
         "surface_id": "search-results-2026-12",
         "source_id": "search-live-2026-12",
@@ -1710,6 +1794,12 @@
         "captured": "2026-12-29"
       },
       "typography.search-caption.letterSpacing": {
+        "surface_id": "search-results-2026-12",
+        "source_id": "search-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.search-caption.fontFamily": {
         "surface_id": "search-results-2026-12",
         "source_id": "search-live-2026-12",
         "method": "computed-style",
@@ -1964,6 +2054,12 @@
       "typography.corporate-caption.use": {
         "surface_id": "corporate-home",
         "source_id": "corporate-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.portal-ui.fontFamily": {
+        "surface_id": "portal-home-2026-12",
+        "source_id": "portal-live-2026-12",
         "method": "computed-style",
         "captured": "2026-12-29"
       }
@@ -2673,6 +2769,8 @@
           "provider": "other",
           "label": "substitute — not the brand face",
           "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
           "metrics": {
             "xHeightRatio": 0.8459,
             "avgAdvance": 0.7328,
@@ -2699,6 +2797,10 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
             }
+          },
+          "reason": {
+            "ko": "너비와 높이, 굵기가 거의 같아서 애플 기기에서 보는 네이버와 가장 비슷합니다.",
+            "en": "Width, height and darkness are almost the same, so it comes closest to NAVER as an Apple device shows it."
           }
         }
       },
@@ -2708,6 +2810,8 @@
           "provider": "google",
           "label": "substitute — not the brand face",
           "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
           "metrics": {
             "xHeightRatio": 0.8561,
             "avgAdvance": 0.892,
@@ -2734,8 +2838,139 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/naver.nanum-human.json"
             }
+          },
+          "reason": {
+            "ko": "나눔휴먼과도 너비와 높이가 거의 같지만 더 옅고, 비스듬하게 다듬은 획 끝은 사라집니다.",
+            "en": "It also has almost the width and height of NanumHuman, but it is lighter and the slanted stroke ends are lost."
           }
         }
+      }
+    },
+    "alternatives": {
+      "Apple SD Gothic Neo": {
+        "hangul": [
+          {
+            "family": "SUIT Variable",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@v2.0.5/fonts/variable/woff2/SUIT-Variable.css",
+            "licence": "OFL-1.1",
+            "source": "https://github.com/sun-typeface/SUIT/blob/main/LICENSE",
+            "metrics": {
+              "xHeightRatio": 0.8525,
+              "avgAdvance": 0.736,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "not stated by a first-party source",
+              "delta": {
+                "xHeightRatio": 0.001,
+                "avgAdvance": 0,
+                "score": 0.0013,
+                "texture": 0.0175,
+                "inkDensity": 0.2252,
+                "brandInkDensity": 0.2306,
+                "brandXHeightRatio": 0.8515,
+                "brandAvgAdvance": 0.736,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 600",
+                "drawnAt": "400, 600",
+                "sizePx": 15,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.naver.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+              }
+            },
+            "reason": {
+              "ko": "너비와 높이가 꼭 맞습니다. 조금 더 옅게 보입니다.",
+              "en": "The width and height match exactly. It looks a little lighter."
+            }
+          },
+          {
+            "family": "IBM Plex Sans KR",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+            "metrics": {
+              "xHeightRatio": 0.8621,
+              "avgAdvance": 0.7514,
+              "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": 0.0106,
+                "avgAdvance": 0.0154,
+                "score": 0.0149,
+                "texture": 0.0548,
+                "inkDensity": 0.2234,
+                "brandInkDensity": 0.2306,
+                "brandXHeightRatio": 0.8515,
+                "brandAvgAdvance": 0.736,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 600",
+                "drawnAt": "400, 600",
+                "sizePx": 15,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.naver.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+              }
+            },
+            "reason": {
+              "ko": "구글 폰트에 있는 서체 가운데 가장 가깝고 조금 넓습니다.",
+              "en": "The nearest on Google Fonts, and a little wider."
+            }
+          }
+        ]
+      },
+      "NanumHuman": {
+        "hangul": [
+          {
+            "family": "Noto Sans KR",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+            "metrics": {
+              "xHeightRatio": 0.8752,
+              "avgAdvance": 0.92,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "humanist",
+              "delta": {
+                "xHeightRatio": 0.0117,
+                "avgAdvance": 0.027,
+                "score": 0.0242,
+                "texture": 0.061,
+                "inkDensity": 0.2404,
+                "brandInkDensity": 0.2578,
+                "brandXHeightRatio": 0.8635,
+                "brandAvgAdvance": 0.893,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "네이버의서비스와기술을한눈에소개",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 18,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.navercorp.com/main",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/naver.nanum-human.json"
+              }
+            },
+            "reason": {
+              "ko": "손글씨에서 온 뼈대가 나눔휴먼과 닮았고 굵기도 더 가깝습니다. 글자는 조금 넓습니다.",
+              "en": "Its humanist build is like NanumHuman and the darkness is nearer. The letters are a little wider."
+            }
+          }
+        ]
       }
     }
   },

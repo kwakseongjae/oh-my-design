@@ -30,11 +30,13 @@ function sidecar(id: string): { fonts?: { substitutes?: Record<string, Record<st
 }
 
 describe("getSubstitutes", () => {
-  it("returns the measured Toss substitutes, Latin first, each labelled and loadable", () => {
+  it("returns the measured Toss substitutes, Latin first, the choice before the others, each labelled and loadable", () => {
     const subs = getSubstitutes("toss");
     expect(subs.map((s) => [s.brandFamily, s.script, s.family, s.provider])).toEqual([
       ["Toss Product Sans", "latin", "IBM Plex Sans", "google"],
+      ["Toss Product Sans", "latin", "Manrope", "google"],
       ["Toss Product Sans", "hangul", "Pretendard Variable", "other"],
+      ["Toss Product Sans", "hangul", "Asta Sans", "google"],
     ]);
     for (const s of subs) {
       expect(s.label).toBe(LABEL);

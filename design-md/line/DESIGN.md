@@ -16,63 +16,78 @@ typography:
   marketing-hero:
     fontSize: 70px
     fontWeight: 700
+    fontFamily: LINESeed, sans-serif
     use: Public line.me Life on LINE heading
   marketing-service:
     fontSize: 60px
     fontWeight: 700
     lineHeight: 1.334
+    fontFamily: LINESeed, sans-serif
     use: Public line.me Messenger and Services headings
   heading-1:
     fontSize: 24px
     fontWeight: 900
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger heading 1; Heavy
   heading-2:
     fontSize: 17px
     fontWeight: 700
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger heading 2; Bold
   title-1:
     fontSize: 23px
     fontWeight: 700
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger title 1; Bold
   title-3:
     fontSize: 16px
     fontWeight: 500
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger title 3; Medium or Semibold
   body-1:
     fontSize: 16px
     fontWeight: 400
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger body 1; Regular
   body-2:
     fontSize: 14px
     fontWeight: 400
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger body 2; Regular
   body-4:
     fontSize: 12px
     fontWeight: 400
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger body 4, the smallest recommended; Regular
   heading-3:
     fontSize: 14px
     fontWeight: 700
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger heading 3; Bold
   heading-4:
     fontSize: 13px
     fontWeight: 400
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger heading 4; Regular
   title-2:
     fontSize: 19px
     fontWeight: 600
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger title 2; Semibold or Bold
   title-4:
     fontSize: 15px
     fontWeight: 500
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger title 4; Medium or Semibold
   title-5:
     fontSize: 14px
     fontWeight: 500
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger title 5; Medium or Semibold
   body-3:
     fontSize: 13px
     fontWeight: 400
+    fontFamily: SF Pro Text, Roboto, sans-serif
     use: Messenger body 3; Regular
   corporate-heading:
     fontSize: 24px
@@ -113,21 +128,25 @@ typography:
     fontSize: 40px
     fontWeight: 700
     lineHeight: 48px
+    fontFamily: Arial, sans-serif
     use: line.me service title
   marketing-product:
     fontSize: 22px
     fontWeight: 700
     lineHeight: 26px
+    fontFamily: Arial, sans-serif
     use: line.me product name
   marketing-lead:
     fontSize: 20px
     fontWeight: 400
     lineHeight: 32px
+    fontFamily: Arial, sans-serif
     use: line.me introduction
   marketing-body:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 20.01px
+    fontFamily: Arial, sans-serif
     use: line.me description
 rounded:
   button: 5px

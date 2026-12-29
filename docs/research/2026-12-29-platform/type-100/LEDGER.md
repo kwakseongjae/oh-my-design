@@ -7,6 +7,22 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | Claim | Value | Method | Address | Read |
 |---|---|---|---|---|
 | face, sans | 29CM Editorial | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| colors.primary | #1f1f1f (was #000000, read 2026-07-11) | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.foreground | #1f1f1f (was #000000, read 2026-07-11) | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.canvas | #ffffff | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.muted | #6a6a6a (was #5d5d5d, read 2026-07-11) | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.ink-tertiary | #8a8a8a (was #474747, read 2026-07-11) | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.accent | #ff4800 | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.focus-outline | #375fff | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.surface | #f7f7f7 | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.control-fill | #f0f0f0 | computed-style | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| colors.border | #dddddd | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
+| colors.ink-secondary | #303033 | computed-style | https://www.29cm.co.kr/29magazine | 2026-12-29 |
+| components.ghost-outline | textColor #1f1f1f; hover no visible change (measured 2026-12-29); pressed bg #f0f0f0; focus outline 1px #375fff, offset 2px (authored, not the browser ring) — measured 2026-12-29 (was text #000000, pressed #f4f4f4 with #474747, read 2026-09-29) | live-state-probe | https://www.29cm.co.kr/ | 2026-12-29 |
+| components.nav-display-link | textColor #1f1f1f (was text #000000, read 2026-07-11) | live-state-probe | https://www.29cm.co.kr/ | 2026-12-29 |
+| components.period-chip | backgroundColor #f0f0f0; textColor #6a6a6a; selected bg #1f1f1f, fg #ffffff, weight 500 (the chip of the period in the URL: 실시간 for period=HOURLY); hover no visible change (measured 2026-12-29); pressed fg #8a8a8a (label); focus outline 1px #375fff, offset 1px (authored) — measured 2026-12-29 (was fill rgba(93,93,93,0.08), label #474747, selected #000000, pressed #5d5d5d, read 2026-09-29) | live-state-probe | https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 | 2026-12-29 |
+| components.buy-cta | backgroundColor #1f1f1f (was fill #000000, read 2026-09-29) | computed-style | https://www.29cm.co.kr/products/3970725 | 2026-12-29 |
+| components.carousel-control | backgroundColor rgba(0,0,0,0.38) (was fill rgba(0,0,0,0.5), read 2026-07-11) | computed-style | https://www.29cm.co.kr/products/3970725 | 2026-12-29 |
 | nav-display | 40px / 48px, 700 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
 | nav-scrolled | 24px / 29px, 700 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
 | nav-category | 16px / 22.4px, 600 | computed-style | https://www.29cm.co.kr/ | 2026-12-29 |
@@ -27,10 +43,10 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | 29CM Editorial: weights | 300 to 800; 300 is a plain sans, strokes gain ends as it grows, 800 is a serif | official-doc | https://www.29cm.co.kr/content/29-editorial/about | 2026-12-29 |
 | 29CM Editorial: licence | free for non-profit use; commercial use, changes and paid distribution need prior written permission | official-doc | https://www.29cm.co.kr/content/29-editorial/about | 2026-12-29 |
 | announced | 2026-10-07, in use from 2026-10-09; developed by 29CM | press | https://www.etnews.com/20261007000099 | 2026-12-29 |
-| alternative for 29CM Editorial, hangul | Asta Sans. for 300 to 600: the same width, a plain grotesque; 16% lighter, and it stays a sans at every weight | measured | measurements/29cm.editorial-sans.json | 2026-12-29 |
-| alternative for 29CM Editorial, hangul | Wanted Sans Variable. for 300 to 600: a little nearer in darkness, with round geometric Latin like the 29CM logo | measured | measurements/29cm.editorial-sans.json | 2026-12-29 |
-| alternative for 29CM Editorial, hangul | Hahmlet. for 700 and 800: a sturdy low-contrast serif as dark as the original, 9% wider | measured | measurements/29cm.editorial-serif.json | 2026-12-29 |
-| alternative for 29CM Editorial, latin | Reddit Sans. the same width and nearly the same darkness, round and plain | measured | measurements/29cm.editorial-sans.json | 2026-12-29 |
+| alternative for 29CM Editorial, hangul | Asta Sans. At light and regular weights the width is almost the same. It is lighter, and it never turns into a serif. | measured | measurements/29cm.editorial-sans.json | 2026-12-29 |
+| alternative for 29CM Editorial, hangul | Wanted Sans Variable. For light and regular weights. Its round Latin has the feel of the 29CM logo. | measured | measurements/29cm.editorial-sans.json | 2026-12-29 |
+| alternative for 29CM Editorial, hangul | Hahmlet. For bold headlines. It is close to what the 29CM face becomes when heavy, and wider. | measured | measurements/29cm.editorial-serif.json | 2026-12-29 |
+| alternative for 29CM Editorial, latin | Reddit Sans. Almost the same width and darkness in Latin, round and plain. It has no Hangul, so pair it with a Korean face. | measured | measurements/29cm.editorial-sans.json | 2026-12-29 |
 
 ## apple
 
@@ -108,10 +124,10 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | owners-body | 14px / 19.6px, 500, tracking -0.28px | computed-style | https://ceo.baemin.com/ | 2026-12-29 |
 | owners-label | 12px / 15.6px, 500, tracking -0.24px | computed-style | https://ceo.baemin.com/ | 2026-12-29 |
 | WORK: made by | Sandoll, from letters Baemin's designers drew; a title face, weight Black, 2,780 Hangul, 95 Latin and 967 symbols; released 2026 with LOVE (condensed) and PLAY (colour) | official-doc | https://www.sandoll.co.kr/WORKLOVEPLAY | 2026-12-29 |
-| alternative for BAEMINWORK, hangul | Gothic A1. at 900, the same width and fill of the square; 21% less ink, and none of the block-cut strokes | measured | measurements/baemin.work.json | 2026-12-29 |
-| alternative for BAEMINWORK, hangul | NanumSquareNeo. at 900, the same height and nearly as square, 4% narrower | measured | measurements/baemin.work.json | 2026-12-29 |
-| alternative for BAEMINWORK, latin | Rubik. at 900, as dark and as tall, with softened corners; 9% narrower | measured | measurements/baemin.work.json | 2026-12-29 |
-| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. the same width, height and darkness to within 1%; Baemin's company site uses it | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for BAEMINWORK, hangul | Gothic A1. At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost. | measured | measurements/baemin.work.json | 2026-12-29 |
+| alternative for BAEMINWORK, hangul | NanumSquareNeo. At its heaviest weight it is just as tall and nearly as square. It is a little narrower. | measured | measurements/baemin.work.json | 2026-12-29 |
+| alternative for BAEMINWORK, latin | Rubik. At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower. | measured | measurements/baemin.work.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. For text, not titles. It is almost the same as the text of the Baemin site on an Apple device. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
 
 ## kakao
 
@@ -137,10 +153,10 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | docs-label | 14px / 20px, 400 | computed-style | https://developers.kakao.com/ | 2026-12-29 |
 | Kakao Big Sans, Kakao Small Sans: licence | OFL-1.1, free for personal and commercial use; page dated 2025-05-29, press release 2025-06-17 | official-doc | https://www.kakaocorp.com/page/detail/11571 | 2026-12-29 |
 | what each is for | Big for titles, Small for body and captions; first consonants enlarged so that ㅋㅋ and ㅇㅇ read alone; ligatures tidy text emoticons | official-doc | https://www.kakaocorp.com/page/detail/11594 | 2026-12-29 |
-| alternative for KakaoBig, hangul | IBM Plex Sans KR. the same width and height with straight, engineered strokes; 16% lighter, and no enlarged first consonants | measured | measurements/kakao.big.json | 2026-12-29 |
-| alternative for KakaoBig, latin | Be Vietnam Pro. the same single-storey a and wide round letters, a shorter x-height | measured | measurements/kakao.big.json | 2026-12-29 |
-| alternative for KakaoSmall, hangul | Noto Sans KR. equal in width, height and darkness; the squared ㅎ and ㅊ are lost | measured | measurements/kakao.small.json | 2026-12-29 |
-| alternative for KakaoSmall, latin | Lexend. the same single-storey a and as open a set, 6% narrower and a little darker | measured | measurements/kakao.small.json | 2026-12-29 |
+| alternative for KakaoBig, hangul | IBM Plex Sans KR. Almost the same width and height, with straight strokes. It looks lighter and has no enlarged first consonants. | measured | measurements/kakao.big.json | 2026-12-29 |
+| alternative for KakaoBig, latin | Be Vietnam Pro. The same single-storey a and wide, round letters. Its lowercase is a little shorter. | measured | measurements/kakao.big.json | 2026-12-29 |
+| alternative for KakaoSmall, hangul | Noto Sans KR. Almost the same width, height and darkness. The squared ㅎ and ㅊ are lost. | measured | measurements/kakao.small.json | 2026-12-29 |
+| alternative for KakaoSmall, latin | Lexend. The same single-storey a and open spacing. It is a little narrower and darker. | measured | measurements/kakao.small.json | 2026-12-29 |
 
 ## karrot
 
@@ -276,9 +292,9 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | corporate-label | 12px / 19.2px, 400, tracking 0.6px | computed-style | https://www.ryohin-keikaku.jp/ | 2026-12-29 |
 | Gothic MB101 | Morisawa: a gothic in the traditional line, with strength in the ends of its strokes, friendly and trustworthy | official-doc | https://www.morisawa.co.jp/fonts/specimen/1202 | 2026-12-29 |
 | muji.com on this day | refused the headless browser (ERR_HTTP2_PROTOCOL_ERROR); not read again, the values of 2026-11-03 stand | not read | https://www.muji.com/jp/ja/store | 2026-12-29 |
-| alternative for Gothic MB101 DemiBold, kana | M PLUS 1. at 600, as dark as the original and 3% lower; plainer, without the swelling stroke ends | measured | measurements/muji.mb101.json | 2026-12-29 |
-| alternative for Gothic MB101 DemiBold, kana | Murecho. at 600, the nearest in size and a little darker | measured | measurements/muji.mb101.json | 2026-12-29 |
-| alternative for Gothic MB101 DemiBold, kana | Noto Sans JP. the store's own face: 10% lighter at the same weight, and one family for shop and company | measured | measurements/muji.mb101.json | 2026-12-29 |
+| alternative for Gothic MB101 DemiBold, kana | M PLUS 1. The nearest in darkness. It is plainer, without strokes that swell at the ends. | measured | measurements/muji.mb101.json | 2026-12-29 |
+| alternative for Gothic MB101 DemiBold, kana | Murecho. The nearest in size, and a little darker. | measured | measurements/muji.mb101.json | 2026-12-29 |
+| alternative for Gothic MB101 DemiBold, kana | Noto Sans JP. The face the online store really uses. It is a little lighter, but shop and company pages can share it. | measured | measurements/muji.mb101.json | 2026-12-29 |
 
 ## naver
 
@@ -316,11 +332,11 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | NAVER's typefaces: licence | free for everyone, commercial use included; the files may be bundled, changed and passed on, not sold by themselves; the licence text is OFL-1.1 | official-doc | https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko | 2026-12-29 |
 | NanumSquare Neo | "네이버의 새로운 브랜드 폰트" | official-doc | https://hangeul.naver.com/font | 2026-12-29 |
 | NanumHuman weights | Extra Light, Light, Regular, Bold, Extra Bold, Heavy | official-doc | https://hangeul.naver.com/fonts/search?f=nanum | 2026-12-29 |
-| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. the same width, height and darkness to within 1% | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
-| alternative for Apple SD Gothic Neo, hangul | SUIT Variable. identical in width and height, 2% lighter | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
-| alternative for Apple SD Gothic Neo, hangul | IBM Plex Sans KR. the nearest by score on Google Fonts, 2% wider | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
-| alternative for NanumHuman, hangul | IBM Plex Sans KR. the same width and height; 13% lighter and without the slanted, hand-made ends | measured | measurements/naver.nanum-human.json | 2026-12-29 |
-| alternative for NanumHuman, hangul | Noto Sans KR. nearer in darkness and more humanist, 3% wider | measured | measurements/naver.nanum-human.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | Pretendard Variable. Width, height and darkness are almost the same, so it comes closest to NAVER as an Apple device shows it. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | SUIT Variable. The width and height match exactly. It looks a little lighter. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for Apple SD Gothic Neo, hangul | IBM Plex Sans KR. The nearest on Google Fonts, and a little wider. | measured | measurements/platform.apple-sd-gothic-neo.json | 2026-12-29 |
+| alternative for NanumHuman, hangul | IBM Plex Sans KR. It also has almost the width and height of NanumHuman, but it is lighter and the slanted stroke ends are lost. | measured | measurements/naver.nanum-human.json | 2026-12-29 |
+| alternative for NanumHuman, hangul | Noto Sans KR. Its humanist build is like NanumHuman and the darkness is nearer. The letters are a little wider. | measured | measurements/naver.nanum-human.json | 2026-12-29 |
 
 ## pinkoi
 
@@ -342,10 +358,10 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | about-heading | 18px / 28px, 600 | computed-style | https://www.pinkoi.com/about | 2026-12-29 |
 | about-body | 16px / 28px, 400 | computed-style | https://www.pinkoi.com/about | 2026-12-29 |
 | web fonts | none loaded for text on www.pinkoi.com or jp.pinkoi.com | computed-style | https://www.pinkoi.com/ | 2026-12-29 |
-| alternative for PingFang TC, han-hant | Noto Sans TC. the same size in the square to within 0.1% and 2.5% darker, with the forms Taiwan prescribes | measured | measurements/platform.pingfang-tc.json | 2026-12-29 |
-| alternative for PingFang TC, han-hant | LINE Seed TW. for a warmer voice: rounder and simpler, equal in size; it lacks 500 and 600 | measured | measurements/platform.pingfang-tc.json | 2026-12-29 |
-| alternative for Helvetica Neue, latin | Geist. a neo-grotesque with the same flat stroke ends, 1.4% wider, x-height 3% taller | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
-| alternative for Helvetica Neue, latin | Public Sans. nearest in darkness and proportion, 2% wider, a plainer American grotesque | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
+| alternative for PingFang TC, han-hant | Noto Sans TC. Almost the same size and darkness, with the character forms used in Taiwan. | measured | measurements/platform.pingfang-tc.json | 2026-12-29 |
+| alternative for PingFang TC, han-hant | LINE Seed TW. About the same size, and rounder, so it feels warmer. It has no medium weights. | measured | measurements/platform.pingfang-tc.json | 2026-12-29 |
+| alternative for Helvetica Neue, latin | Geist. A similar build with flat stroke ends. Its lowercase is a little taller. | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
+| alternative for Helvetica Neue, latin | Public Sans. Close in darkness and proportion, and plainer. It is a little wider. | measured | measurements/platform.helvetica-neue.json | 2026-12-29 |
 | alternative for Hiragino Kaku Gothic Pro, kana | IBM Plex Sans JP. equal in size and 2% darker; measured against Hiragino Kaku Gothic ProN, the same design with newer character forms | measured | measurements/platform.hiragino-pron.json | 2026-12-29 |
 
 ## toss
@@ -384,7 +400,7 @@ One line per claim, written by `scripts/fonts/apply-type.mjs --ledger` from `rec
 | Toss Product Sans: made by | begun in summer 2020 with Sandoll, seven weights in the first version; from the second version with Leedotype; before it, SF on iPhone and Malgun Gothic on Windows | official-doc | https://toss.im/tossfeed/article/beginning-of-tps | 2026-12-29 |
 | Toss Product Sans: licence | "폰트는 별도로 제공하지 않아요"; available only through TDS components | official-doc | https://developers-apps-in-toss.toss.im/faq.html | 2026-12-29 |
 | Tossface: licence | Toss's own licence, not OFL: free to use, study and redistribute; not to be sold by itself or modified without leave | official-doc | https://github.com/toss/tossface/blob/main/LICENSE | 2026-12-29 |
-| alternative for Toss Product Sans, latin | IBM Plex Sans. width and x-height within 1.2%; squarer and more technical, so some of the softness is lost | measured | measurements/toss.product-sans.json | 2026-12-29 |
-| alternative for Toss Product Sans, latin | Manrope. nearest in darkness, and rounder; 2% wider | measured | measurements/toss.product-sans.json | 2026-12-29 |
-| alternative for Toss Product Sans, hangul | Pretendard Variable. width within 1.3% and height within 0.7%, nearly as dark | measured | measurements/toss.product-sans.json | 2026-12-29 |
-| alternative for Toss Product Sans, hangul | Asta Sans. nearest of all in width (0.3%), and on Google Fonts | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, latin | IBM Plex Sans. Almost the same width and height. It is squarer and more technical, so some of the softness is lost. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, latin | Manrope. The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, hangul | Pretendard Variable. Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost. | measured | measurements/toss.product-sans.json | 2026-12-29 |
+| alternative for Toss Product Sans, hangul | Asta Sans. The nearest in width, and it is on Google Fonts. It looks a little lighter. | measured | measurements/toss.product-sans.json | 2026-12-29 |

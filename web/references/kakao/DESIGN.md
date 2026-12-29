@@ -31,6 +31,7 @@ typography:
     fontSize: 28px
     fontWeight: 700
     lineHeight: 42px
+    fontFamily: KakaoSmall, Lexend, Noto Sans KR, sans-serif
   nav:
     fontSize: 17px
     fontWeight: 400
@@ -41,6 +42,7 @@ typography:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 21px
+    fontFamily: KakaoSmall, Lexend, Noto Sans KR, sans-serif
   body-readable:
     fontSize: 14px
     fontWeight: 400

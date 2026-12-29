@@ -1,17 +1,12 @@
 {
  "id": "muji",
  "read": "2026-12-29",
- "surfaces": [
-  { "id": "ryohin-corporate", "kind": "corporate", "url": "https://www.ryohin-keikaku.jp/", "inspected": "2026-12-29" }
- ],
+ "surfaces": [{ "id": "ryohin-corporate", "kind": "corporate", "url": "https://www.ryohin-keikaku.jp/", "inspected": "2026-12-29" }],
  "sources": [
   { "id": "ryohin-live", "kind": "product-surface", "url": "https://www.ryohin-keikaku.jp/", "captured": "2026-12-29" },
   { "id": "morisawa-mb101", "kind": "official-doc", "url": "https://www.morisawa.co.jp/fonts/specimen/1202", "captured": "2026-12-29" }
  ],
- "roles": {
-  "sans": "Noto Sans JP",
-  "corporate": ["Gothic MB101 DemiBold", "ryohin-corporate", "ryohin-live", "computed-style"]
- },
+ "roles": { "sans": "Noto Sans JP", "corporate": [ "Gothic MB101 DemiBold", "ryohin-corporate", "ryohin-live", "computed-style" ] },
  "faces": {
   "Noto Sans JP": {
    "scripts": ["kana", "latin"],
@@ -33,9 +28,7 @@
    "note": "Served through TypeSquare, cut down to the characters of each page. A company page, not the store."
   }
  },
- "substitutes": {
-  "Gothic MB101 DemiBold": "muji.mb101"
- },
+ "substitutes": { "Gothic MB101 DemiBold": "muji.mb101" },
  "steps": [
   {
    "surface": "ryohin-corporate",
@@ -46,20 +39,82 @@
     "corporate-title": { "fontSize": "32px", "fontWeight": 600, "lineHeight": "51.2px", "letterSpacing": "1.6px", "use": "Company site, page title" },
     "corporate-heading": { "fontSize": "26px", "fontWeight": 600, "lineHeight": "41.6px", "letterSpacing": "1.3px", "use": "Company site, section title" },
     "corporate-subheading": { "fontSize": "18px", "fontWeight": 600, "lineHeight": "28.8px", "letterSpacing": "0.9px", "use": "Company site, card title" },
-    "corporate-news": { "fontSize": "16px", "fontWeight": 400, "lineHeight": "25.6px", "letterSpacing": "0.8px", "use": "Company site, news line" },
-    "corporate-body": { "fontSize": "14px", "fontWeight": 400, "lineHeight": "28px", "letterSpacing": "0.7px", "use": "Company site, text" },
+    "corporate-news": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "25.6px",
+     "letterSpacing": "0.8px",
+     "fontFamily": "Gothic MB101 Regular, sans-serif",
+     "use": "Company site, news line"
+    },
+    "corporate-body": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "28px",
+     "letterSpacing": "0.7px",
+     "fontFamily": "Gothic MB101 Regular, sans-serif",
+     "use": "Company site, text"
+    },
     "corporate-menu": { "fontSize": "14px", "fontWeight": 600, "lineHeight": "22.4px", "letterSpacing": "0.7px", "use": "Company site, menu" },
-    "corporate-label": { "fontSize": "12px", "fontWeight": 400, "lineHeight": "19.2px", "letterSpacing": "0.6px", "use": "Company site, small links" }
-   }
+    "corporate-label": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "19.2px",
+     "letterSpacing": "0.6px",
+     "fontFamily": "Gothic MB101 Regular, sans-serif",
+     "use": "Company site, small links"
+    }
+   },
+   "family": ["Gothic MB101 DemiBold, sans-serif", "ryohin-corporate", "ryohin-live", "computed-style"]
   }
  ],
  "facts": [
-  { "claim": "Gothic MB101", "value": "Morisawa: a gothic in the traditional line, with strength in the ends of its strokes, friendly and trustworthy", "url": "https://www.morisawa.co.jp/fonts/specimen/1202" },
-  { "claim": "muji.com on this day", "value": "refused the headless browser (ERR_HTTP2_PROTOCOL_ERROR); not read again, the values of 2026-11-03 stand", "url": "https://www.muji.com/jp/ja/store", "method": "not read" }
+  {
+   "claim": "Gothic MB101",
+   "value": "Morisawa: a gothic in the traditional line, with strength in the ends of its strokes, friendly and trustworthy",
+   "url": "https://www.morisawa.co.jp/fonts/specimen/1202"
+  },
+  {
+   "claim": "muji.com on this day",
+   "value": "refused the headless browser (ERR_HTTP2_PROTOCOL_ERROR); not read again, the values of 2026-11-03 stand",
+   "url": "https://www.muji.com/jp/ja/store",
+   "method": "not read"
+  }
  ],
  "alternatives": [
-  { "for": "Gothic MB101 DemiBold", "script": "kana", "family": "M PLUS 1", "target": "muji.mb101", "why": "at 600, as dark as the original and 3% lower; plainer, without the swelling stroke ends" },
-  { "for": "Gothic MB101 DemiBold", "script": "kana", "family": "Murecho", "target": "muji.mb101", "why": "at 600, the nearest in size and a little darker" },
-  { "for": "Gothic MB101 DemiBold", "script": "kana", "family": "Noto Sans JP", "target": "muji.mb101", "why": "the store's own face: 10% lighter at the same weight, and one family for shop and company" }
+  {
+   "for": "Gothic MB101 DemiBold",
+   "script": "kana",
+   "family": "M PLUS 1",
+   "target": "muji.mb101",
+   "reason": { "ko": "굵기가 가장 비슷합니다. 획 끝이 도톰해지는 맛은 없고 더 담백합니다.", "en": "The nearest in darkness. It is plainer, without strokes that swell at the ends." }
+  },
+  {
+   "for": "Gothic MB101 DemiBold",
+   "script": "kana",
+   "family": "Murecho",
+   "target": "muji.mb101",
+   "reason": { "ko": "글자 크기가 가장 가깝고 조금 더 진합니다.", "en": "The nearest in size, and a little darker." }
+  },
+  {
+   "for": "Gothic MB101 DemiBold",
+   "script": "kana",
+   "family": "Noto Sans JP",
+   "target": "muji.mb101",
+   "reason": {
+    "ko": "온라인 스토어가 실제로 쓰는 서체입니다. 조금 옅지만 스토어와 회사 사이트를 한 벌로 맞출 수 있습니다.",
+    "en": "The face the online store really uses. It is a little lighter, but shop and company pages can share it."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Noto Sans JP, sans-serif",
+   "roles": ["navigation", "action", "product-description", "price", "footer"],
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "read": "2026-11-03"
+  }
  ]
 }

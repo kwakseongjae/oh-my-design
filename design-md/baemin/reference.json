@@ -1367,6 +1367,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.baemin-body.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.baemin-body.use": {
         "surface_id": "baemin-home-2026-12",
         "source_id": "baemin-live-2026-12",
@@ -1391,6 +1397,12 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
+      "typography.baemin-link.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "typography.baemin-link.use": {
         "surface_id": "baemin-home-2026-12",
         "source_id": "baemin-live-2026-12",
@@ -1410,6 +1422,12 @@
         "captured": "2026-12-29"
       },
       "typography.baemin-small.lineHeight": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-small.fontFamily": {
         "surface_id": "baemin-home-2026-12",
         "source_id": "baemin-live-2026-12",
         "method": "computed-style",
@@ -1528,6 +1546,48 @@
         "source_id": "baemin-owners-live",
         "method": "computed-style",
         "captured": "2026-12-29"
+      },
+      "typography.baemin-hero.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.baemin-button.fontFamily": {
+        "surface_id": "baemin-home-2026-12",
+        "source_id": "baemin-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.fontFamily": {
+        "surface_id": "woowa-home",
+        "source_id": "woowa-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
+      },
+      "typography.corporate-card-title.fontFamily": {
+        "surface_id": "woowa-home",
+        "source_id": "woowa-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
+      },
+      "typography.corporate-body.fontFamily": {
+        "surface_id": "woowa-home",
+        "source_id": "woowa-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
+      },
+      "typography.corporate-label.fontFamily": {
+        "surface_id": "woowa-home",
+        "source_id": "woowa-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
+      },
+      "typography.catalog-title.fontFamily": {
+        "surface_id": "font-catalog",
+        "source_id": "font-catalog-live",
+        "method": "computed-style",
+        "captured": "2026-07-11"
       }
     },
     "conflicts": []
@@ -2012,6 +2072,8 @@
           "provider": "google",
           "label": "substitute — not the brand face",
           "cssUrl": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Rubik",
           "metrics": {
             "xHeightRatio": 0.7429,
             "avgAdvance": 0.5335,
@@ -2038,6 +2100,10 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/baemin.work.json"
             }
+          },
+          "reason": {
+            "ko": "가장 굵은 굵기로 쓰면 높이와 진하기가 비슷합니다. 모서리가 둥글고 글자가 더 좁습니다.",
+            "en": "At its heaviest weight the height and darkness are close. The corners are soft and the letters narrower."
           }
         },
         "hangul": {
@@ -2045,6 +2111,8 @@
           "provider": "google",
           "label": "substitute — not the brand face",
           "cssUrl": "https://fonts.googleapis.com/css2?family=Gothic+A1:wght@100;200;300;400;500;600;700;800;900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Gothic+A1",
           "metrics": {
             "xHeightRatio": 0.9419,
             "avgAdvance": 0.8534,
@@ -2071,6 +2139,10 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/baemin.work.json"
             }
+          },
+          "reason": {
+            "ko": "가장 굵은 굵기로 쓰면 네모를 꽉 채우는 느낌이 같습니다. 더 옅고, 블록처럼 잘라 낸 획은 사라집니다.",
+            "en": "At its heaviest weight it fills the square in the same way. It is lighter, and the block-cut strokes are lost."
           }
         }
       },
@@ -2080,6 +2152,8 @@
           "provider": "other",
           "label": "substitute — not the brand face",
           "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
           "metrics": {
             "xHeightRatio": 0.8459,
             "avgAdvance": 0.7328,
@@ -2106,8 +2180,57 @@
               "measured": "2026-12-29",
               "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
             }
+          },
+          "reason": {
+            "ko": "제목이 아니라 본문에 씁니다. 애플 기기에서 보는 배민 사이트의 본문과 거의 같습니다.",
+            "en": "For text, not titles. It is almost the same as the text of the Baemin site on an Apple device."
           }
         }
+      }
+    },
+    "alternatives": {
+      "BAEMINWORK": {
+        "hangul": [
+          {
+            "family": "NanumSquareNeo",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css",
+            "licence": "OFL-1.1",
+            "source": "https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko",
+            "metrics": {
+              "xHeightRatio": 0.9313,
+              "avgAdvance": 0.7984,
+              "weightRange": "300, 400, 700, 800, 900 (static)",
+              "classification": "not stated by a first-party source",
+              "delta": {
+                "xHeightRatio": 0.003,
+                "avgAdvance": -0.0366,
+                "score": 0.0232,
+                "texture": 0.1075,
+                "inkDensity": 0.4331,
+                "brandInkDensity": 0.5254,
+                "brandXHeightRatio": 0.9283,
+                "brandAvgAdvance": 0.835,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400",
+                "drawnAt": "900",
+                "sizePx": 40,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.baemin.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/baemin.work.json"
+              }
+            },
+            "reason": {
+              "ko": "가장 굵은 굵기로 쓰면 높이가 같고 글자가 네모반듯합니다. 조금 좁습니다.",
+              "en": "At its heaviest weight it is just as tall and nearly as square. It is a little narrower."
+            }
+          }
+        ]
       }
     }
   },

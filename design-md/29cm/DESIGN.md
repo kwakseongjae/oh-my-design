@@ -1,15 +1,17 @@
 ---
 name: 29CM
 colors:
-  primary: '#000000'
-  foreground: '#000000'
+  primary: '#1f1f1f'
+  foreground: '#1f1f1f'
   canvas: '#ffffff'
-  muted: '#5d5d5d'
+  muted: '#6a6a6a'
   ink-secondary: '#303033'
-  ink-tertiary: '#474747'
+  ink-tertiary: '#8a8a8a'
   accent: '#ff4800'
   border: '#dddddd'
   focus-outline: '#375fff'
+  surface: '#f7f7f7'
+  control-fill: '#f0f0f0'
 typography:
   nav-display:
     fontSize: 40px
@@ -134,20 +136,20 @@ components:
   ghost-outline:
     type: button
     backgroundColor: '#ffffff'
-    textColor: '#000000'
+    textColor: '#1f1f1f'
     border: '1px solid #dddddd'
     rounded: 4px
     padding: 16px 16px 16px 20px
     height: 52px
     typography: 14px / 700
-    hover: no visible change (measured 2026-09-29)
-    pressed: 'bg #f4f4f4 fg #474747'
-    focus: 'outline 1px #375fff, offset 2px (authored, not the browser ring) — measured 2026-09-29'
-    states: default on home and magazine (2026-07-11); pressed first seen on the product outline CTA, then measured on the home '더보기' itself on 2026-09-17 and 2026-09-29; hover and keyboard focus measured 2026-09-29
+    hover: no visible change (measured 2026-12-29)
+    pressed: 'bg #f0f0f0'
+    focus: 'outline 1px #375fff, offset 2px (authored, not the browser ring) — measured 2026-12-29'
+    states: 'rest, hover, pressed and keyboard focus measured on the home ''더보기'' on 2026-12-29, after the October redesign: the text and the pressed fill changed, the shape did not'
     use: Editorial more and brand-home action
   carousel-control:
     type: button
-    backgroundColor: rgba(0,0,0,0.5)
+    backgroundColor: rgba(0,0,0,0.38)
     textColor: '#ffffff'
     rounded: 9999px
     padding: 14px
@@ -183,7 +185,7 @@ components:
   nav-display-link:
     type: tab
     backgroundColor: transparent
-    textColor: '#000000'
+    textColor: '#1f1f1f'
     height: 48px
     typography: 40px / 700 / 29CM Editorial
     hover: '::before (parent) bar #000000, height 0→6px under the link; text colour unchanged'
@@ -193,17 +195,17 @@ components:
     use: Desktop editorial navigation (BEST, Showcase, 29Magazine …)
   period-chip:
     type: button
-    backgroundColor: rgba(93,93,93,0.08)
-    textColor: '#474747'
+    backgroundColor: '#f0f0f0'
+    textColor: '#6a6a6a'
     rounded: 10px
     padding: 0px 10px
     height: 32px
     typography: 13px / 400 / 29CM Editorial (label span)
-    selected: 'bg #000000, fg #ffffff (the chip of the period in the URL: 실시간 for period=HOURLY)'
-    hover: no visible change (measured 2026-09-29)
-    pressed: 'fg #5d5d5d (label)'
-    focus: 'outline 1px #375fff, offset 1px (authored) — measured 2026-09-29'
-    states: unselected and selected captured 2026-07-11 (30px tall, padding 6px 10px then) and again in the 2026-09-29 survey (32px, padding 0 10px); hover, pressed and keyboard focus measured 2026-09-29 on '일간'
+    selected: 'bg #1f1f1f, fg #ffffff, weight 500 (the chip of the period in the URL: 실시간 for period=HOURLY)'
+    hover: no visible change (measured 2026-12-29)
+    pressed: 'fg #8a8a8a (label)'
+    focus: 'outline 1px #375fff, offset 1px (authored) — measured 2026-12-29'
+    states: 'rest, selected, hover, pressed and keyboard focus measured 2026-12-29 on ''일간'', after the October redesign: the greys changed, the shape did not'
     use: BEST ranking period chips (실시간, 일간, 주간, 월간)
   product-image-link:
     type: card
@@ -216,7 +218,7 @@ components:
     use: Image link of a BEST product item, inside product-grid-item (the rank badge is its label)
   buy-cta:
     type: button
-    backgroundColor: '#000000'
+    backgroundColor: '#1f1f1f'
     textColor: '#ffffff'
     rounded: 4px
     padding: 12px 18px
@@ -284,15 +286,15 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Across the current homepage, BEST catalog, 29Magazine, Showcase, and a public product-detail page, 29CM presents itself as a taste-led select shop and turns commerce into an editorial browsing experience. Large photography and oversized black navigation lead; product metadata is deliberately compact so curation and shopping efficiency coexist. The common canvas is `#ffffff`, the dominant ink is `#000000`, and the recurring neutral text colors are `#5d5d5d`, `#303033`, and `#474747`. The only repeated chromatic accent found in the captured commerce surfaces is the orange-red sale text `#ff4800`.
+Across the current homepage, BEST catalog, 29Magazine, Showcase, and a public product-detail page, 29CM presents itself as a taste-led select shop and turns commerce into an editorial browsing experience. Large photography and oversized near-black navigation lead; product metadata is deliberately compact so curation and shopping efficiency coexist. The common canvas is `#ffffff`, the dominant ink is `#1f1f1f`, and the recurring neutral text colors are `#6a6a6a` and `#8a8a8a`, with `#303033` in the magazine. Before the redesign of October 2026 the ink was pure black. The only repeated chromatic accent found in the captured commerce surfaces is the orange-red sale text `#ff4800`.
 
-The desktop home navigation is materially larger than the previous reference described: the captured link is `40px` at weight `700` with a `60px` line height. 29Magazine lead titles use `23px/600`, while BEST product metadata compresses to an `11px/700` brand, `12px/400` name, `13px/700` discount and price, and `10px/500` flags. This scale contrast—not a single three-step type ramp—is the current signature.
+The desktop home navigation is materially larger than the previous reference described: the captured link is `40px` at weight `700` with a `48px` line height. 29Magazine lead titles use `23px/600`, while BEST product metadata compresses to an `11px/700` brand, `12px/400` name, `13px/700` discount and price, and `10px/500` flags. This scale contrast—not a single three-step type ramp—is the current signature.
 
 Since October 2026 every page is set in the company's own 29CM Editorial, a face that is a sans serif when light and a serif when heavy; the capture of July 2026 still showed Pretendard Variable. `campton` and `swiper-icons` appeared in font declarations but had zero observed usage. The captured surfaces remain mostly flat, but they are not radius-free: an editorial outline action uses 4px corners, product cards use 4px, a 10px chip radius exists, and product-gallery controls are fully round at 9999px.
 
 **Observed characteristics:**
 - Five public surfaces reconciled in one capture: storefront, BEST, 29Magazine, Showcase, and product detail
-- `#000000` and `#ffffff` dominate; `#ff4800` is sale text, not a filled pill
+- `#1f1f1f` and `#ffffff` dominate; `#ff4800` is sale text, not a filled pill
 - Primary family: 29CM Editorial, sans serif at 300 and serif at 800 (Pretendard Variable until October 2026)
 - 40px/700 desktop editorial navigation and 23px/600 magazine story title
 - Compact commerce metadata from 10px to 13px
@@ -320,7 +322,7 @@ Across those surfaces, curation is expressed structurally rather than through a 
 Official published design or brand principles were not located in this verification pass. The following are clearly labeled implementation inferences from the captured UI, not 29CM-authored principles:
 
 1. **Separate editorial and commerce density.** Large navigation and story titles coexist with compact product metadata.
-2. **Use color sparingly.** Black and white structure the surface; `#ff4800` identifies current sale information.
+2. **Use color sparingly.** Near-black and white structure the surface; `#ff4800` identifies current sale information.
 3. **Let component geometry follow function.** Story items are square-edged, product items use small corners, and gallery controls are fully round.
 4. **Require observed usage before promoting a resource.** 29CM Editorial is canonical because it loads and draws the text; Pretendard Variable, still declared, no longer does.
 
@@ -331,11 +333,15 @@ No current first-party persona definitions were verified. Observable task contex
 ## Colors
 
 ### Core
-- **Primary / foreground** — `#000000`: navigation, product text, headings, and primary ink.
+Read again on 2026-12-29, after the redesign of October 2026. The greys moved; the accent, the border and the focus color did not.
+
+- **Primary / foreground** — `#1f1f1f`: navigation, product names and prices, the filled button and the selected chip. It was `#000000` until October. Pure black is still used for category links and section titles.
 - **Canvas** — `#ffffff`: page and control surfaces.
-- **Muted** — `#5d5d5d`: repeatedly observed secondary copy; some instances render with alpha.
+- **Muted** — `#6a6a6a`: filters, chip labels and secondary copy (was `#5d5d5d`).
 - **Secondary ink** — `#303033`: magazine and product-detail copy.
-- **Tertiary ink** — `#474747`: catalog and product-detail supporting copy.
+- **Tertiary ink** — `#8a8a8a`: review counts and icons on product cards (the third grey was `#474747`, darker).
+- **Surface** — `#f7f7f7`: ground behind product images.
+- **Control fill** — `#f0f0f0`: chips at rest and the outline button when pressed.
 - **Border** — `#dddddd`: live outline-button and quantity-control border.
 - **Accent** — `#ff4800`: current discount percentage text on BEST and product-detail surfaces.
 - **Focus outline** — `#375fff`: authored 1px keyboard-focus outline on the ghost outline action (offset 2px) and the BEST period chips (offset 1px), measured 2026-09-29. Nav links, product image links and the quantity input show the browser's default ring instead, so this is not a site-wide focus rule.
@@ -438,20 +444,20 @@ The evidence set records static default and pseudo-state snapshots only. Do not 
 ### Ghost Outline
 - Type: button
 - Background: `#ffffff`
-- Text: `#000000`
+- Text: `#1f1f1f`
 - Border: `1px solid #dddddd`
 - Radius: 4px
 - Padding: 16px 16px 16px 20px
 - Height: 52px
 - Font: 14px at weight 700
-- Hover: no visible change (measured 2026-09-29)
-- Pressed: background `#f4f4f4`, text `#474747` (first seen on the product outline action in July; measured on the home 더보기 itself on 2026-09-17 and 2026-09-29)
-- Focus: authored outline 1px `#375fff`, offset 2px (measured 2026-09-29)
+- Hover: no visible change (measured 2026-12-29)
+- Pressed: background `#f0f0f0`, text unchanged (measured 2026-12-29; until October `#f4f4f4` with `#474747` text)
+- Focus: authored outline 1px `#375fff`, offset 2px (measured 2026-12-29)
 - Use: editorial more action and brand-home action
 
 ### Carousel Control
 - Type: button
-- Background: `rgba(0,0,0,0.5)`
+- Background: `rgba(0,0,0,0.38)`
 - Text: `#ffffff`
 - Border: none observed
 - Radius: 9999px
@@ -492,17 +498,17 @@ The evidence set records static default and pseudo-state snapshots only. Do not 
 
 ### Desktop Navigation Link
 - Type: navigation link
-- Text: `#000000`, 40px at weight 700, 48px link box, no fill
+- Text: `#1f1f1f`, 40px at weight 700, 48px link box, no fill
 - Hover and pressed: the parent's `::before` draws a 6px `#000000` bar under the link; the text colour does not change. Read on 2026-09-29 in the scrolled header, where the same link renders 24px / 700 and the bar is 116px wide
 - Focus: the browser's default ring (not brand), measured 2026-09-29; the bar is not drawn on focus
 - Use: BEST, Showcase, 29Magazine and the other desktop navigation entries
 
 ### Period Chip
 - Type: button
-- Background: `rgba(93,93,93,0.08)`; label `#474747`, 13px at weight 400
-- Radius: 10px; 32px tall with 0 10px padding on 2026-09-29 (30px tall with 6px 10px padding in the July capture)
-- Selected: background `#000000`, text `#ffffff` — the chip of the period in the URL (실시간 for period=HOURLY)
-- Hover: no visible change. Pressed: the label turns `#5d5d5d`. Focus: authored outline 1px `#375fff`, offset 1px (all measured 2026-09-29)
+- Background: `#f0f0f0`; label `#6a6a6a`, 13px at weight 400
+- Radius: 10px; 32px tall with 0 10px padding
+- Selected: background `#1f1f1f`, text `#ffffff` at weight 500 — the chip of the period in the URL (실시간 for period=HOURLY)
+- Hover: no visible change. Pressed: the label turns `#8a8a8a`. Focus: authored outline 1px `#375fff`, offset 1px (all measured 2026-12-29)
 - Use: BEST ranking period chips (실시간, 일간, 주간, 월간)
 
 ### Product Image Link
@@ -512,7 +518,7 @@ The evidence set records static default and pseudo-state snapshots only. Do not 
 
 ### Buy CTA
 - Type: button
-- Background: `#000000`; Text: `#ffffff`; Radius: 4px; Padding: 12px 18px; Height: 44px; Font: 14px at weight 700
+- Background: `#1f1f1f`; Text: `#ffffff`; Radius: 4px; Padding: 12px 18px; Height: 44px; Font: 14px at weight 700
 - States: default only. It is a purchase action and was never pressed
 - Use: 바로 구매하기 on the product page, beside the 44px outline 장바구니 담기
 
@@ -547,9 +553,9 @@ Current live evidence supersedes the prior pink accent, `#c4c4c4` outline, 22px/
 | State | Verified treatment |
 |---|---|
 | Default | Captured for buttons, list items, and the product quantity input |
-| Hover | Measured 2026-09-29: no visible change on the ghost outline, period chip, product image link and quantity input; the carousel control darkens to `rgba(0,0,0,0.9)`; desktop navigation draws a 6px black bar |
+| Hover | Measured 2026-09-29, the ghost outline and the period chip again on 2026-12-29: no visible change on the ghost outline, period chip, product image link and quantity input; the carousel control darkens to `rgba(0,0,0,0.9)`; desktop navigation draws a 6px black bar |
 | Focus | Measured 2026-09-29: authored 1px `#375fff` outline on the ghost outline and period chips; the browser's default ring on navigation links, product image links and the quantity input; carousel focus not measured |
-| Pressed | Measured 2026-09-29: ghost outline `#f4f4f4` / `#474747`, period chip label `#5d5d5d`, carousel `#27272a`; no change on the product image link |
+| Pressed | Ghost outline `#f0f0f0`, period chip label `#8a8a8a` (2026-12-29); carousel `#27272a`, no change on the product image link (2026-09-29) |
 | Disabled | Captured on product-gallery controls: `rgba(93,93,93,0.4)` with a half-transparent white icon |
 | Sale | `#ff4800` text, transparent background, 0px radius |
 | Empty | Not captured — a dedicated public empty-state capture is required |
@@ -563,7 +569,7 @@ Pseudo-state evidence records visual variants available without executing state-
 
 ### Do
 - Set text in `29CM Editorial` where its non-commercial licence allows it, and in the labeled substitutes everywhere else.
-- Keep `#000000` and `#ffffff` as structural colors and `#ff4800` for observed sale text.
+- Keep `#1f1f1f` and `#ffffff` as structural colors and `#ff4800` for observed sale text.
 - Reproduce the 40px/700 navigation, 23px/600 editorial title, and compact 10–13px product metadata as distinct roles.
 - Use `#dddddd` for the verified outline and quantity borders.
 - Preserve list-item semantics for product grids and editorial story collections.
@@ -589,13 +595,14 @@ These observations establish interface examples, not a complete official writing
 
 ### Quick token reference
 - Canvas: `#ffffff`
-- Foreground and primary: `#000000`
-- Muted: `#5d5d5d`
-- Secondary and tertiary ink: `#303033`, `#474747`
+- Foreground and primary: `#1f1f1f`
+- Muted: `#6a6a6a`
+- Secondary and tertiary ink: `#303033`, `#8a8a8a`
+- Surface and control fill: `#f7f7f7`, `#f0f0f0`
 - Sale accent: `#ff4800`
 - Border: `#dddddd`
 - Font: `29CM Editorial` (non-commercial licence); substitutes Asta Sans and Reddit Sans
-- Navigation: 40px / 700 / 60px
+- Navigation: 40px / 700 / 48px
 - Editorial title: 23px / 600 / 29.9px
 - Product brand: 11px / 700
 - Product name: 12px / 400
@@ -603,9 +610,9 @@ These observations establish interface examples, not a complete official writing
 - Product flag: 10px / 500
 
 ### Construction prompts
-- “Build a 29CM ghost action with a white background, black 14px/700 text, 1px `#dddddd` border, 4px radius, 52px height, and 16px 16px 16px 20px padding.”
+- “Build a 29CM ghost action with a white background, `#1f1f1f` 14px/700 text, 1px `#dddddd` border, 4px radius, 52px height, and 16px 16px 16px 20px padding.”
 - “Build a BEST product list item with image, 11px/700 brand, 12px/400 product name, transparent `#ff4800` 13px/700 discount text, 13px/700 price, and 10px/500 shipping flag.”
-- “Build a product-gallery control at 52px square with `rgba(0,0,0,0.5)` background, white icon, 14px padding, and 9999px radius. Hover darkens it to `rgba(0,0,0,0.9)`, pressed is `#27272a`, and disabled is `rgba(93,93,93,0.4)` with a half-transparent white icon; no focus style was measured.”
+- “Build a product-gallery control at 52px square with `rgba(0,0,0,0.38)` background, white icon, 14px padding, and 9999px radius. Hover darkens it to `rgba(0,0,0,0.9)`, pressed is `#27272a`, and disabled is `rgba(93,93,93,0.4)` with a half-transparent white icon; no focus style was measured.”
 - “Build a quantity input at 36px height with white background, black 16px/500 text, 1px `#dddddd` border, and 0px radius.”
 
 Use the exact component evidence before extrapolating. If a requested state, viewport, or pattern is absent, mark it for capture rather than filling it with a generic commerce convention.
@@ -616,5 +623,4 @@ Use the exact component evidence before extrapolating. If a requested state, vie
 
 ### Known Gaps
 
-- **Contrast, `nav-display-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `period-chip`.** Text `#474747` on `#5d5d5d14` measures 1.41:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast, `nav-display-link`.** Text `#1f1f1f` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

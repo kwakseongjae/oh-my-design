@@ -21,74 +21,87 @@ typography:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.6
+    fontFamily: Noto Sans JP, sans-serif
     use: Header category button; live metrics, Noto Sans JP live-loaded; Helvetica Neue declared-only
   action:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.6
+    fontFamily: Noto Sans JP, sans-serif
     use: Store-search button and visible More-products label
   product-description:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.6
+    fontFamily: Noto Sans JP, sans-serif
     use: First product description link in the survey
   price:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.2
+    fontFamily: Noto Sans JP, sans-serif
     use: Product price link in the survey
   footer:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 1.6
+    fontFamily: Noto Sans JP, sans-serif
     use: Footer store-information link
   corporate-hero:
     fontSize: 38px
     fontWeight: 600
     lineHeight: 54px
     letterSpacing: 5.7px
+    fontFamily: Gothic MB101 DemiBold, M PLUS 1, sans-serif
     use: Company site, first statement
   corporate-title:
     fontSize: 32px
     fontWeight: 600
     lineHeight: 51.2px
     letterSpacing: 1.6px
+    fontFamily: Gothic MB101 DemiBold, M PLUS 1, sans-serif
     use: Company site, page title
   corporate-heading:
     fontSize: 26px
     fontWeight: 600
     lineHeight: 41.6px
     letterSpacing: 1.3px
+    fontFamily: Gothic MB101 DemiBold, M PLUS 1, sans-serif
     use: Company site, section title
   corporate-subheading:
     fontSize: 18px
     fontWeight: 600
     lineHeight: 28.8px
     letterSpacing: 0.9px
+    fontFamily: Gothic MB101 DemiBold, M PLUS 1, sans-serif
     use: Company site, card title
   corporate-news:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 25.6px
     letterSpacing: 0.8px
+    fontFamily: Gothic MB101 Regular, sans-serif
     use: Company site, news line
   corporate-body:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 28px
     letterSpacing: 0.7px
+    fontFamily: Gothic MB101 Regular, sans-serif
     use: Company site, text
   corporate-menu:
     fontSize: 14px
     fontWeight: 600
     lineHeight: 22.4px
     letterSpacing: 0.7px
+    fontFamily: Gothic MB101 DemiBold, M PLUS 1, sans-serif
     use: Company site, menu
   corporate-label:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 19.2px
     letterSpacing: 0.6px
+    fontFamily: Gothic MB101 Regular, sans-serif
     use: Company site, small links
 rounded:
   none: 0px
