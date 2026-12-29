@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { centred } from "./centred";
 import type { TilePicture } from "@/lib/logo-picture.server";
 
 export interface BrandCardData {
@@ -22,7 +23,7 @@ export function CornerTile({ picture }: { picture: TilePicture }) {
       {/* eslint-disable-next-line @next/next/no-img-element -- its own colours as a glow, seen only on approach */}
       {logo.flat ? null : <img className="kit-glow" src={logo.src} alt="" loading="lazy" decoding="async" />}
       {/* eslint-disable-next-line @next/next/no-img-element -- a stored mark, drawn as delivered */}
-      <img src={logo.src} alt="" loading="lazy" decoding="async" />
+      <img src={logo.src} alt="" loading="lazy" decoding="async" style={centred(logo.shift)} />
     </span>
   );
 }

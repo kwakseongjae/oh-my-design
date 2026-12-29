@@ -9,7 +9,7 @@ import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BrandCard, CornerTile, Rings } from "@/components/kit/brand-card";
-import { Icon } from "@/components/kit/icons";
+import { FindField } from "@/components/kit/find-field";
 import { trackDetailOpen } from "@/lib/design-systems/analytics";
 import type { BrandListModel, ListField, ListGroup, ListRow } from "@/lib/brand-list.server";
 import { LIST_COPY, type ListCopy } from "./copy";
@@ -89,7 +89,7 @@ export function ListView({ list, count }: { list: BrandListModel; count: number 
 
   return (
     <div ref={root} className="ls" data-view={q ? "search" : picked ? "group" : field ? "field" : undefined} onClick={opened}>
-      <div className="ls-top">
+      <div className="kit-head ls-top">
         <div>
           <h1>{t.h1}</h1>
           <p>{t.sub(count)}</p>
@@ -148,28 +148,21 @@ function FieldCard({ field, count, on }: { field: ListField; count: string; on: 
 
 /**
  * The search field: while typing, the first six matches as links, and a last row that closes the list over the page of all
- * matches. Empty and focused, a few things to try. Arrow keys move, Enter opens, Escape or a press outside closes; "/"
- * reaches it from anywhere on the page.
+ * matches. Empty and focused, a few things to try. Arrow keys move, Enter opens, Escape or a press outside closes.
  */
 function Find({ t, query, onType, found, suggestions }: { t: ListCopy; query: string; onType: (q: string) => void; found: readonly ListRow[]; suggestions: readonly string[] }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const wrap = useRef<HTMLDivElement>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const input = () => wrap.current?.querySelector("input");
   const q = query.trim();
   const items = q ? found.slice(0, 6) : [];
 
   useEffect(() => {
-    const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey || (event.target as Element).closest?.("input,textarea,select,[contenteditable]")) return;
-      event.preventDefault();
-      input.current?.focus();
-    };
     const onDown = (event: PointerEvent) => { if (!wrap.current?.contains(event.target as Node)) setOpen(false); };
-    document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
-    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+    return () => document.removeEventListener("pointerdown", onDown);
   }, []);
 
   const go = (row: ListRow) => {
@@ -191,15 +184,11 @@ function Find({ t, query, onType, found, suggestions }: { t: ListCopy; query: st
 
   return (
     <div className="ls-find" ref={wrap}>
-      <label>
-        <Icon name="search" />
-        <input
-          ref={input} type="search" role="combobox" aria-label={t.find.label} aria-expanded={open} aria-controls="ls-found" aria-autocomplete="list"
-          aria-activedescendant={items[active] ? `ls-found-${items[active].id}` : undefined} placeholder={t.find.placeholder} autoComplete="off" spellCheck={false} value={query}
-          onChange={(event) => { onType(event.target.value); setActive(-1); setOpen(true); }} onFocus={() => { setActive(-1); setOpen(true); }} onKeyDown={onKeyDown}
-        />
-        {query ? <button type="button" aria-label={t.find.clear} onClick={() => { onType(""); input.current?.focus(); }}><Icon name="close" /></button> : <kbd aria-hidden="true">/</kbd>}
-      </label>
+      <FindField
+        label={t.find.label} clear={t.find.clear} value={query} role="combobox" aria-expanded={open} aria-controls="ls-found" aria-autocomplete="list"
+        aria-activedescendant={items[active] ? `ls-found-${items[active].id}` : undefined}
+        onValue={(value) => { onType(value); setActive(-1); setOpen(true); }} onFocus={() => { setActive(-1); setOpen(true); }} onKeyDown={onKeyDown}
+      />
       {open ? (
         <div id="ls-found" className="ls-found">
           {items.length ? (
@@ -215,12 +204,12 @@ function Find({ t, query, onType, found, suggestions }: { t: ListCopy; query: st
                   </li>
                 ))}
               </ul>
-              {found.length > items.length ? <button type="button" onClick={() => { setOpen(false); input.current?.blur(); }}>{t.find.seeAll(found.length, q)}</button> : null}
+              {found.length > items.length ? <button type="button" onClick={() => { setOpen(false); input()?.blur(); }}>{t.find.seeAll(found.length, q)}</button> : null}
             </>
           ) : q ? <p>{t.find.none(q)}</p> : (
             <div>
               <small>{t.find.suggest}</small>
-              {suggestions.map((s) => <button key={s} type="button" onClick={() => { onType(s); input.current?.focus(); }}>{s}</button>)}
+              {suggestions.map((s) => <button key={s} type="button" onClick={() => { onType(s); input()?.focus(); }}>{s}</button>)}
             </div>
           )}
         </div>
@@ -234,5 +223,5 @@ function Mini({ row }: { row: ListRow }) {
   if (!tile) return <span className="ls-mini" />;
   if ("colors" in tile) return <span className="ls-mini" style={{ background: tile.colors[0] }} />;
   // eslint-disable-next-line @next/next/no-img-element -- a stored mark, drawn as delivered
-  return <span className="ls-mini" data-ink={tile.logo.onInk}><img src={tile.logo.src} alt="" decoding="async" /></span>;
+  return <span className="ls-mini" data-ink={tile.logo.onInk} data-flat={tile.logo.flat}><img src={tile.logo.src} alt="" decoding="async" /></span>;
 }

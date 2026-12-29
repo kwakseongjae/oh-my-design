@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { centred } from "./centred";
 import type { LogoPicture } from "@/lib/logo-picture.server";
 
 /**
@@ -13,7 +14,7 @@ export function Mark({ logo }: { logo: LogoPicture }) {
       {logo.flat ? null : <><i /><i /><i /><i /></>}
       <span className="kit-tile" data-shape={logo.shape} data-ink={logo.onInk} data-flat={logo.flat}>
         {/* eslint-disable-next-line @next/next/no-img-element -- a stored mark, drawn as delivered */}
-        <img src={logo.src} alt="" decoding="async" />
+        <img src={logo.src} alt="" decoding="async" style={centred(logo.shift)} />
       </span>
     </span>
   );

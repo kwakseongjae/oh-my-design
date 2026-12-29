@@ -35,6 +35,27 @@
 .kit .kit-pill-primary:hover{background:var(--sq-btn-hover)}
 .kit .kit-pill-small{height:38px;padding:0 15px;font-size:14px}
 
+/* the search field, and a choice in a row of choices */
+.kit-find{display:flex;align-items:center;gap:12px;height:56px;padding:0 22px;border-radius:var(--sq-r-pill);background:var(--sq-panel);color:var(--sq-ink-2);font-size:16px;cursor:text;transition:background-color .2s}
+.kit-find:hover{background:var(--sq-panel-hover)}
+.kit-find:focus-within{background:var(--sq-card);color:var(--sq-ink);box-shadow:inset 0 0 0 1.5px var(--sq-focus)}
+.kit-find input{all:unset;flex:1;min-width:0;color:var(--sq-ink);cursor:text}
+.kit .kit-find input:focus-visible{outline:none}
+.kit-find input::placeholder{color:var(--sq-ink-2);opacity:1}
+.kit-find input::-webkit-search-cancel-button{display:none}
+.kit-find kbd{font:500 13px/1 var(--sq-f-mono)}
+.kit-find button{display:grid;place-items:center;width:36px;height:36px;margin-right:-12px;border-radius:var(--sq-r-pill)}
+.kit-find button:hover{background:var(--sq-panel)}
+.kit-chips{display:flex;flex-wrap:wrap;gap:6px}
+.kit-chips button{height:40px;padding:0 17px;border-radius:var(--sq-r-pill);background:var(--sq-panel);font-size:15px;font-weight:560;letter-spacing:-.01em;line-height:1}
+.kit .kit-chips button:not([aria-checked="true"]):hover{background:var(--sq-panel-hover)}
+.kit .kit-chips small{margin-left:6px;color:inherit;opacity:.78}
+
+/* the head of a page that lists companies: its name, one line, the search field */
+.kit-head{display:flex;justify-content:space-between;align-items:end;gap:40px}
+.kit .kit-head p{margin-top:14px;font-size:19px;color:var(--sq-ink-2)}
+.kit-head>:last-child{flex:none;width:372px}
+
 /* the tray and its cells */
 .kit-panel{background:var(--sq-panel);border-radius:30px;padding:6px;display:grid;gap:6px;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr))}
 .kit-panel+.kit-panel{margin-top:6px}
@@ -127,6 +148,11 @@
   .kit h2{font-size:25px;text-align:left;margin-bottom:18px}
   .kit .kit-note{text-align:left}
   .kit-w{padding:0 14px}
+  .kit-head{display:block}
+  .kit .kit-head p{font-size:17px}
+  .kit-head>:last-child{width:auto;margin-top:22px}
+  .kit-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:3px 14px}
+  .kit-chips button{flex:none}
   .kit-end{padding-bottom:120px}
   .kit-sec{padding-top:80px}
   .kit-panel{border-radius:26px;grid-template-columns:repeat(var(--cols-s,1),minmax(0,1fr))}

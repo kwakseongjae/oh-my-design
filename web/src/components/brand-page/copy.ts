@@ -39,7 +39,7 @@ export interface BrandPageCopy {
     title: string; kind: Record<PartKind, string>; sample: Record<PartKind, string>; spec: (s: ComponentSample) => string;
     own: (parts: readonly string[]) => string; ownParts: Record<OwnPart, string>;
   };
-  logo: { title: string; card: (key: string, onDark: boolean) => string; copy: CopyLabels; get: string };
+  logo: { title: string; copy: CopyLabels; get: string };
   screens: { title: string; alt: (title: string) => string };
   ask: { title: string; kind: Record<AskKind, string>; copy: CopyLabels };
   agents: { title: string; list: string; other: string };
@@ -137,7 +137,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       spec: (s) => [s.height, s.border ? `${s.border.split(/\s/)[0]} line` : isRound(s.radius, s.height) ? "pill" : `corners ${s.radius}`].filter(Boolean).join(", "),
       own: (p) => `Not recorded, or not possible to draw here, and so this site's own: ${p.join(", ")}.`, ownParts: { face: "typeface", size: "15px text", weight: "weight", padding: "side padding" },
     },
-    logo: { title: "Logo", card: (key, onDark) => (onDark ? "on a dark ground" : key === "symbol" ? "symbol" : key === "combined" ? "symbol and name" : "name"), copy: { copy: "SVG", ...COPY_SAID.en }, get: "Download" },
+    logo: { title: "Logo", copy: { copy: "SVG", ...COPY_SAID.en }, get: "Download" },
     screens: { title: "Real screens", alt: (t) => `${t}, as it first opens` },
     ask: { title: "Ask like this", kind: { screen: "Screen", cards: "Card post", slides: "Slides" }, copy: { copy: "Copy", ...COPY_SAID.en } },
     agents: { title: "Connect the agent you use", list: "Agents", other: "Copy the address for another agent" },
@@ -180,7 +180,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       spec: (s) => [s.height, s.border ? `선 ${s.border.split(/\s/)[0]}` : isRound(s.radius, s.height) ? "알약 모양" : `모서리 ${s.radius}`].filter(Boolean).join(", "),
       own: (p) => `${p.join(", ")}: 확인되지 않았거나 여기서 그릴 수 없어 이 사이트의 값으로 그렸습니다.`, ownParts: { face: "서체", size: "글자 크기 15px", weight: "굵기", padding: "좌우 여백" },
     },
-    logo: { title: "로고", card: (key, onDark) => (onDark ? "어두운 바탕의 로고" : key === "symbol" ? "심볼" : key === "combined" ? "심볼과 이름" : "이름 로고"), copy: { copy: "SVG", ...COPY_SAID.ko }, get: "받기" },
+    logo: { title: "로고", copy: { copy: "SVG", ...COPY_SAID.ko }, get: "받기" },
     screens: { title: "실제 화면", alt: (t) => `${t} 첫 화면` },
     ask: { title: "이렇게 부탁해 보세요", kind: { screen: "화면", cards: "카드뉴스", slides: "PPT" }, copy: { copy: "복사", ...COPY_SAID.ko } },
     agents: { title: "쓰던 에이전트에 연결하세요", list: "에이전트", other: "다른 에이전트에 줄 주소 복사" },

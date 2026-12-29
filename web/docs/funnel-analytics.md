@@ -85,7 +85,7 @@ act_handoff         {kind, surface, reference?}    export/prompt/install handoff
 ds_agent_pick       {reference, agent}             choose an agent in "Connect the agent you use" (2026-12-28)
 ds_agent_copy       {reference, agent, what}       hand it over: command, settings, address, message, or link (opened)
 ds_ask_copy         {reference, kind}              copy the words of "Ask like this" (2026-12-29)
-ds_logo_download    {reference, variant, how}      take a logo: how = copy (its SVG) or file
+ds_logo_download    {reference, variant, how, location}  take a logo: how = copy (its SVG) or file; location = ref_detail or logos
 ```
 The connect page (`/connect`, `/ko/connect`, 2026-12-28) belongs to no reference:
 ```
@@ -137,7 +137,7 @@ no dimension added:
 | `ds_agent_pick` | add 2026-12-28 | — | reference, agent | an agent is chosen on the brand page |
 | `ds_agent_copy` | add 2026-12-28 | — | reference, agent, what | what that agent needs is copied, or its own page opened (`what=link`) |
 | `ds_ask_copy` | add 2026-12-29 | — | reference, kind | the example request is copied |
-| `ds_logo_download` | add 2026-12-28 | — | reference, variant, how | a logo is taken: its SVG copied or the file downloaded |
+| `ds_logo_download` | add 2026-12-28 | — | reference, variant, how, location | a logo is taken: its SVG copied or the file downloaded |
 | `conn_copy` | add 2026-12-28 | — | agent, what | the server's address, or the text for one agent, is copied on /connect |
 | `conn_open` | add 2026-12-28 | — | agent | a vendor's page for adding the server is opened from /connect |
 | `ds_philosophy_toggle` | rename | `philosophy_toggle` | reference, on | philosophy section toggled |

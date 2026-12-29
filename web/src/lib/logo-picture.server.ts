@@ -25,6 +25,8 @@ export interface LogoPicture {
    * wide the file is drawn, in tile heights, so that every company's drawing covers the same area whatever its shape.
    */
   wide?: { ratio: number; span: number };
+  /** How far right of its middle the file's drawing stands, as a share of its width: some files keep an empty side. */
+  shift?: number;
 }
 export type TilePicture = { logo: LogoPicture } | { colors: readonly string[] };
 
@@ -40,9 +42,12 @@ function wideOf(file: string): LogoPicture["wide"] {
   return { ratio, span: Number(((height * ratio) / down).toFixed(3)) };
 }
 
+export const shiftOf = (file: string): number | undefined => (files.proportions as Record<string, number[]>)[file]?.[3];
+
 export function variantPicture(name: string, variant: LogoVariant): LogoPicture {
   const wide = name === "symbol" ? undefined : wideOf(variant.ref);
-  return { src: "/" + variant.ref, shape: shapeOf(variant.ref), ...(variant.dark_bg ? { onInk: true } : {}), ...(wide ? { wide } : {}) };
+  const shift = shiftOf(variant.ref);
+  return { src: "/" + variant.ref, shape: shapeOf(variant.ref), ...(variant.dark_bg ? { onInk: true } : {}), ...(wide ? { wide } : {}), ...(shift ? { shift } : {}) };
 }
 
 /**

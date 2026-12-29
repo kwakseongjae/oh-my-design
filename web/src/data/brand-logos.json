@@ -419,7 +419,7 @@
       "default_variant": "symbol"
     },
     {
-      "id": "ohou",
+      "id": "ohouse",
       "name": "오늘의집",
       "country": "KR",
       "status": "available",
@@ -1593,6 +1593,7 @@
       "country": "JP",
       "status": "available",
       "risk_tier": "high",
+      "shown": "2026-12-29",
       "variants": {
         "combined": {
           "ref": "brand-svg/cybozu/combined.svg",
@@ -1718,6 +1719,7 @@
       "country": "JP",
       "status": "available",
       "risk_tier": "high",
+      "shown": "2026-12-29",
       "variants": {
         "combined": {
           "ref": "brand-svg/line/combined.svg",
@@ -1743,6 +1745,7 @@
       "country": "JP",
       "status": "available",
       "risk_tier": "high",
+      "shown": "2026-12-29",
       "variants": {
         "combined": {
           "ref": "brand-svg/loglass/combined.svg",

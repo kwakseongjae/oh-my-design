@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "note": "What each company says about showing its mark, one record per reference id. status: asks-permission (its rule asks for permission first; url is the rule), own (its own mark: no open licence, and no permission rule was found or its rules do not ask for one), not-checked (not known; rule says how far the look went). A company without a record has not been looked at. rule is a summary in our words, not legal advice; read is the day of the look; url is left out where none was recorded. The look of 2026-12-28 covered the icons of the hundred most installed references; Netflix's and Microsoft's pages did not open on a second try. Kept apart from brand-icons.json because scripts/harvest-brand-icons.mjs rewrites that file whole. Read by lib/logo-index.server.ts.",
-  "count": 63,
+  "count": 66,
   "records": [
     {
       "id": "29cm",
@@ -59,6 +59,13 @@
       "status": "own",
       "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
       "read": "2026-12-28"
+    },
+    {
+      "id": "cybozu",
+      "status": "asks-permission",
+      "rule": "Use on a website needs its secondary-use agreement and a review; no combining with another mark, no use inside a sentence.",
+      "url": "https://cybozu.co.jp/logotypes/download/",
+      "read": "2026-12-29"
     },
     {
       "id": "datarize",
@@ -201,6 +208,13 @@
       "read": "2026-12-28"
     },
     {
+      "id": "line",
+      "status": "asks-permission",
+      "rule": "The brand icon as it is: no change, no effect, no movement, nothing inside its clear space, at least 20px high (40px on a phone). Media use needs an inquiry.",
+      "url": "https://line.me/ja/logo",
+      "read": "2026-12-29"
+    },
+    {
       "id": "linear.app",
       "status": "own",
       "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
@@ -211,6 +225,13 @@
       "status": "not-checked",
       "rule": "One search found no brand rules; its general terms were not read.",
       "read": "2026-12-28"
+    },
+    {
+      "id": "loglass",
+      "status": "asks-permission",
+      "rule": "Contact it before web, print or media use; the horizontal logo, unchanged.",
+      "url": "https://www.loglass.co.jp/press-kit",
+      "read": "2026-10-20"
     },
     {
       "id": "microsoft",

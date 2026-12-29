@@ -1,8 +1,7 @@
 /* The list of brands (components/brand-list). Trays, brand and field cards are in kit/kit.css; roles only. */
 .ls{max-width:1240px;margin:0 auto;padding:0 24px 130px}
-.ls-top{display:flex;justify-content:space-between;align-items:end;gap:40px;padding:92px 0 48px}
+.ls-top{padding:92px 0 48px}
 .kit .ls h1{font-size:72px}
-.kit .ls-top p{margin-top:14px;font-size:19px;color:var(--sq-ink-2)}
 .kit .ls h2{margin-bottom:18px;font-size:26px;text-align:left}
 .ls h2 span{margin-left:6px;color:var(--sq-ink-2);font-weight:520}
 .ls-fields{padding-top:76px;scroll-margin-top:0}
@@ -21,17 +20,7 @@
 .ls-fields .kit-card:nth-child(4n+1):nth-last-child(2),.ls-fields .kit-card:nth-child(4n+2):last-child{grid-column:span 2}
 
 /* search */
-.ls-find{position:relative;flex:none;width:372px}
-.ls-find label{display:flex;align-items:center;gap:12px;height:56px;padding:0 22px;border-radius:var(--sq-r-pill);background:var(--sq-panel);color:var(--sq-ink-2);font-size:16px;cursor:text;transition:background-color .2s}
-.ls-find label:hover{background:var(--sq-panel-hover)}
-.ls-find label:focus-within{background:var(--sq-card);color:var(--sq-ink);box-shadow:inset 0 0 0 1.5px var(--sq-focus)}
-.ls-find input{all:unset;flex:1;min-width:0;color:var(--sq-ink);cursor:text}
-.kit .ls-find input:focus-visible{outline:none}
-.ls-find input::placeholder{color:var(--sq-ink-2);opacity:1}
-.ls-find input::-webkit-search-cancel-button{display:none}
-.ls-find kbd{font:500 13px/1 var(--sq-f-mono)}
-.ls-find label button{display:grid;place-items:center;width:36px;height:36px;margin-right:-12px;border-radius:var(--sq-r-pill)}
-.ls-find label button:hover{background:var(--sq-panel)}
+.ls-find{position:relative}
 .ls-found{position:absolute;z-index:10;top:calc(100% + 8px);left:0;right:0;padding:6px;border-radius:26px;background:var(--sq-card);box-shadow:0 0 0 1px var(--sq-ring),0 24px 50px -20px rgba(0,0,0,.4)}
 .ls-found li a{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 14px 6px 8px;border-radius:20px;font-size:16px}
 .ls-found li[aria-selected="true"] a{background:var(--sq-panel)}
@@ -44,9 +33,11 @@
 .ls-found>div small{flex:1 0 100%;margin-bottom:4px}
 .ls-found>div button{height:38px;padding:0 15px;border-radius:var(--sq-r-pill);background:var(--sq-panel);font-size:14px;font-weight:600}
 .ls-found>div button:hover{background:var(--sq-panel-hover)}
-.ls-mini{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--sq-plate);box-shadow:0 0 0 1px rgba(19,19,26,.08);overflow:hidden}
+.ls-mini{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sq-plate);box-shadow:0 0 0 1px rgba(19,19,26,.08);overflow:hidden}
 .ls-mini[data-ink]{background:var(--sq-plate-ink)}
 .ls-mini img{display:block;width:70%;height:70%;object-fit:contain}
+/* LINE asks for 40px at least on a phone */
+.ls-mini[data-flat] img{width:100%;height:100%}
 
 @media (max-width:1000px){
   .ls .kit-panel{--cols:3}
@@ -54,10 +45,8 @@
 }
 @media (max-width:760px){
   .ls{padding:0 14px 90px}
-  .ls-top{display:block;padding:44px 4px 30px}
+  .ls-top{padding:44px 4px 30px}
   .kit .ls h1{font-size:42px}
-  .kit .ls-top p{font-size:17px}
   .kit .ls h2{font-size:25px}
-  .ls-find{width:auto;margin-top:22px}
   .ls-fields{padding-top:56px}
 }

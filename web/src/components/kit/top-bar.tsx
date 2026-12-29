@@ -12,8 +12,8 @@ import "./kit.css";
 import "./top-bar.css";
 
 const COPY = {
-  en: { brands: "Brands", screens: "Screens", skills: "Skills", docs: "Docs", blog: "Blog", connect: "Connect an agent", find: "Find a brand", menu: "Menu" },
-  ko: { brands: "브랜드", screens: "화면", skills: "스킬", docs: "문서", blog: "블로그", connect: "에이전트 연결", find: "브랜드 찾기", menu: "메뉴" },
+  en: { brands: "Brands", logos: "Logos", screens: "Screens", skills: "Skills", docs: "Docs", blog: "Blog", connect: "Connect an agent", find: "Find a brand", menu: "Menu" },
+  ko: { brands: "브랜드", logos: "로고", screens: "화면", skills: "스킬", docs: "문서", blog: "블로그", connect: "에이전트 연결", find: "브랜드 찾기", menu: "메뉴" },
 } as const;
 
 /**
@@ -23,7 +23,7 @@ const COPY = {
 export function TopBar({ locale, section, hrefs }: {
   locale: PageLocale;
   /** The section this page belongs to. */
-  section?: "brands" | "connect";
+  section?: "brands" | "logos" | "connect";
   /** This page in both languages; a page that exists only in English names only that. */
   hrefs: { en: string; ko?: string };
 }) {

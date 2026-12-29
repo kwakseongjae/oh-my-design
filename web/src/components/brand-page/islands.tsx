@@ -5,12 +5,14 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { CopyButton, type CopyLabels } from "@/components/brand-a/copy-button";
 import { HandoverButton } from "@/components/kit/handover";
 import { Icon } from "@/components/kit/icons";
+import { trackLogoDownload } from "@/components/kit/analytics";
+import { useSvgCopy } from "@/components/kit/svg-copy";
 import { usePick } from "@/components/kit/use-pick";
 import type { Handover } from "@/data/agents";
 import { copyText } from "@/lib/clipboard";
 import { trackDetailView, trackExternalClick } from "@/lib/design-systems/analytics";
 import type { StripColor } from "@/lib/brand-page/page.server";
-import { trackAgentCopy, trackAgentPick, trackAskCopy, trackLogoDownload } from "./analytics";
+import { trackAgentCopy, trackAgentPick, trackAskCopy } from "./analytics";
 
 /** Counts the visit once, and loads the web fonts the samples are set in after the page is up. */
 export function PageStart({ reference, stylesheets }: { reference: string; stylesheets: readonly string[] }) {
@@ -124,26 +126,11 @@ export function CodeCopy({ text, labels }: { text: string; labels: CopyLabels })
 
 /** A logo file's two ways out: its SVG as text, and the file. */
 export function LogoActions({ reference, variant, href, name, labels, get }: { reference: string; variant: string; href: string; name: string; labels: CopyLabels; get: string }) {
-  const [state, setState] = useState<"idle" | "ok" | "fail">("idle");
-  const copy = async () => {
-    const svg = fetch(href).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))));
-    const ok = await (async () => {
-      try {
-        // Handed over as a promise: Safari allows a press to copy only what it is promised at once.
-        await navigator.clipboard.write([new ClipboardItem({ "text/plain": svg.then((text) => new Blob([text], { type: "text/plain" })) })]);
-        return true;
-      } catch {
-        return svg.then((text) => copyText(text), () => false);
-      }
-    })();
-    if (ok) trackLogoDownload({ reference, variant, how: "copy" });
-    setState(ok ? "ok" : "fail");
-    setTimeout(() => setState("idle"), 1600);
-  };
+  const { state, copy } = useSvgCopy(href, () => trackLogoDownload({ reference, variant, how: "copy", location: "ref_detail" }));
   return (
     <div className="bp-out">
       <button type="button" onClick={copy}><Icon name={state === "ok" ? "check" : "copy"} /><span aria-live="polite">{state === "ok" ? labels.copied : state === "fail" ? labels.failed : labels.copy}</span></button>
-      <a href={href} download={name} onClick={() => trackLogoDownload({ reference, variant, how: "file" })}><Icon name="down" />{get}</a>
+      <a href={href} download={name} onClick={() => trackLogoDownload({ reference, variant, how: "file", location: "ref_detail" })}><Icon name="down" />{get}</a>
     </div>
   );
 }

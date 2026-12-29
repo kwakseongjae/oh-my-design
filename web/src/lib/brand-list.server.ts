@@ -35,9 +35,13 @@ function baseOrder(locale: PageLocale): string[] {
   return REGISTRY.map((r) => r.id).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, "en"));
 }
 
+/** Every reference, the most used first. */
+export function rankedIds(locale: PageLocale, popularity: Popularity): string[] {
+  return baseOrder(locale).sort(byPopularity(popularity)); // a stable sort: ties keep the base order
+}
+
 export function brandList(locale: PageLocale, popularity: Popularity): BrandListModel {
-  const popular = byPopularity(popularity);
-  const ids = baseOrder(locale).map((id, i) => ({ id, i })).sort((a, b) => popular(a.id, b.id) || a.i - b.i).map(({ id }) => id);
+  const ids = rankedIds(locale, popularity);
   const rows = ids.map((id): ListRow => {
     const entry = REGISTRY_BY_ID[id], card = brandCard(id, locale);
     return { ...card, field: fieldOf(entry), terms: [...new Set([id, entry.name, entry.displayName, ...(SEARCH_ALIASES[id] ?? []), summaryOf(id)])].filter((t) => t && t !== card.name) };

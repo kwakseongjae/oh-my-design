@@ -7,7 +7,8 @@
  *   plain  any other mark on nothing
  *   blank  nothing opaque, or nothing that shows on white: not drawn on a light tile
  * and, for a wordmark or a lockup, its proportions: the file's width over its height, and how much of each the drawing
- * fills. Some files carry an empty margin, and a card gives every wordmark the same area, not the same height.
+ * fills. Some files carry an empty margin, and a card gives every wordmark the same area, not the same height; a margin on
+ * one side only is recorded too, so that a page can put the drawing in the middle.
  * Reads the two collections (src/data/brand-logos.json, brand-icons.json), draws each file small and counts pixels.
  * A person runs it after adding a logo; src/lib/logo-picture.server.test.ts fails while a file has no entry.
  *
@@ -65,7 +66,9 @@ async function proportionsOf(file) {
     const x = i % info.width, y = Math.floor(i / info.width);
     left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
   }
-  return [width / height, (right - left + 1) / info.width, (bottom - top + 1) / info.height].map((n) => Number(n.toFixed(3)));
+  // Where the drawing's middle is, as a share of the file's width right of the file's own, when that is enough to be seen.
+  const off = (left + right + 1) / 2 / info.width - 0.5;
+  return [width / height, (right - left + 1) / info.width, (bottom - top + 1) / info.height, ...(Math.abs(off) >= 0.03 ? [off] : [])].map((n) => Number(n.toFixed(3)));
 }
 
 const shapes = {}, proportions = {};

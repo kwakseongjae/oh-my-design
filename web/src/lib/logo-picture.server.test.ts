@@ -19,13 +19,12 @@ describe("logo pictures", () => {
     expect(blank).toEqual(forDark);
   });
 
-  it("draws no mark of a company whose guideline forbids it, only its colours", () => {
-    for (const id of ["line", "cybozu", "loglass", "kintone"]) {
-      expect(logoPicture(id), id).toBeNull();
-      const tile = tileFor(id);
-      if (tile) expect(tile, id).toHaveProperty("colors");
-    }
-    expect(tileFor("line")).toHaveProperty("colors");
+  it("draws a company that asks first only by the owner's decision, and then with no effect of ours", () => {
+    for (const id of ["line", "cybozu", "loglass"]) expect(logoPicture(id), id).toMatchObject({ flat: true });
+    // The decision is about Cybozu's own mark; its product kintone, under the same rule, keeps its colours.
+    expect(logoPicture("kintone")).toBeNull();
+    expect(tileFor("kintone")).toHaveProperty("colors");
+    expect(logoPicture("karrot")).not.toHaveProperty("flat");
   });
 
   it("every picture is a stored file, and no reference gets a remote favicon or our own logo", () => {
@@ -40,7 +39,7 @@ describe("logo pictures", () => {
 
   it("a company with any file that may be shown has it on its card, never its colours", () => {
     for (const record of LOGO_RECORDS) {
-      if (record.risk_tier === "high") continue;
+      if (record.risk_tier === "high" && !record.shown) continue;
       expect(tileFor(record.id), record.id).toEqual({ logo: logoPicture(record.id) });
       expect(logoPicture(record.id), record.id).not.toBeNull();
     }

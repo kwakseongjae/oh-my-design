@@ -2,6 +2,7 @@
  * The site's own links, for every header: where each goes, and in which order. SiteHeaderA and the header of the pages of
  * cards (kit/top-bar.tsx) both read this list, so a page moves from one to the other by changing the component only.
  */
+import { LOGOS_PATH } from "@/components/kit/paths";
 import { SCREENS_PATH } from "@/components/screens/copy";
 import type { PostLocale } from "@/lib/blog/locales";
 import { docsHref, type DocsLocale } from "@/lib/docs/locales";
@@ -40,7 +41,7 @@ export function blogHrefFor(locale: SiteLocale): string {
   return BLOG_ON_SUBDOMAIN ? blogIndexUrl(l) : blogIndexHref(l);
 }
 
-export type SiteLinkKey = "brands" | "screens" | "skills" | "docs" | "blog";
+export type SiteLinkKey = "brands" | "logos" | "screens" | "skills" | "docs" | "blog";
 export interface SiteLink {
   key: SiteLinkKey;
   href: string;
@@ -52,7 +53,8 @@ export function siteLinks(locale: SiteLocale, { origin = "", docsLocale }: { ori
   const docs = docsLocale ?? DOCS_LOCALE_OF[locale];
   return [
     { key: "brands", href: `${origin}${catalogPathFor(locale)}` },
-    // The screens gallery, once published: English and Korean only (it has no Japanese or Chinese page).
+    // The logos and the screens gallery (once published): English and Korean only, they have no Japanese or Chinese page.
+    ...(locale === "en" || locale === "ko" ? [{ key: "logos" as const, href: `${origin}${LOGOS_PATH[locale]}` }] : []),
     ...((locale === "en" || locale === "ko") && screensPublished() ? [{ key: "screens" as const, href: `${origin}${SCREENS_PATH[locale]}` }] : []),
     { key: "skills", href: `${origin}${skillsHrefFor(locale, docs)}` },
     { key: "docs", href: `${origin}${docsHref(docs)}` },

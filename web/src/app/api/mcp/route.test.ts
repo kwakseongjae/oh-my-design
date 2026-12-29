@@ -153,7 +153,14 @@ describe("get_logo", () => {
     expect((await logo("11st")).guideline_url).toBe("https://www.11stcorp.com/brand");
   });
 
-  it.each([["line", "https://line.me/ja/logo"], ["cybozu", "https://cybozu.co.jp/logotypes/"], ["kintone", "https://cybozu.co.jp/logotypes/"], ["google", "https://about.google/brand-resource-center/guidance/"]])("gives %s's guideline and no file, as the archive does", async (id, guideline) => {
+  it.each([["line", "https://line.me/ja/logo"], ["cybozu", "https://cybozu.co.jp/logotypes/"], ["loglass", "https://www.loglass.co.jp/press-kit"]])("gives %s's file and says that the company asks for permission first", async (id, guideline) => {
+    const data = await logo(id);
+    expect(data).not.toHaveProperty("withheld");
+    expect(data.guideline_url).toBe(guideline);
+    expect(data.logos).toMatchObject([{ variant: "combined", default: true, url: `https://oh-my-design.kr/brand-svg/${id}/combined.svg`, terms: { status: "company asks for permission first", rule: expect.any(String), rule_url: expect.stringMatching(/^https:/) } }]);
+  });
+
+  it.each([["kintone", "https://cybozu.co.jp/logotypes/"], ["google", "https://about.google/brand-resource-center/guidance/"]])("gives %s's guideline and no file, as the pages do", async (id, guideline) => {
     const data = await logo(id);
     expect(data.logos).toEqual([]);
     expect(data).not.toHaveProperty("icon");
@@ -205,9 +212,9 @@ describe("search_logos", () => {
   });
 
   it("gives every name its own outcome: withheld, known without a file, or not found", async () => {
-    const data = await search({ names: ["LINE", "하나은행", "Oracle", "토스증", "Notion"], format: "svg" });
+    const data = await search({ names: ["구글", "하나은행", "Oracle", "토스증", "Notion"], format: "svg" });
     expect(data.companies).toEqual([]);
-    expect(data.withheld).toMatchObject([{ asked: ["LINE"], id: "line", rule_url: "https://line.me/ja/logo" }]);
+    expect(data.withheld).toMatchObject([{ asked: ["구글"], id: "google", rule_url: "https://about.google/brand-resource-center/guidance/" }]);
     expect(data.no_file).toMatchObject([{ asked: ["하나은행"], id: "hana" }, { asked: ["Notion"], id: "notion", held_instead: ["app_icon png"] }]);
     expect(data.not_found![0]).toEqual({ asked: "Oracle" });
     expect(ids(data.not_found![1].similar!)).toContain("toss-securities");
@@ -233,7 +240,7 @@ describe("search_logos", () => {
       ...withheld.map((e) => getLogo({ id: e.id })),
     ];
     for (const { id } of withheld) expect(JSON.stringify(answers)).not.toMatch(new RegExp(`(brand-svg|logos/icons)/${id}[/.]`));
-    expect(ids(searchLogos({ country: ["JP"] }).withheld!).sort()).toEqual(["cybozu", "kintone", "line", "loglass"]);
+    expect(ids(searchLogos({ country: ["JP"] }).withheld!)).toEqual(["kintone"]);
   });
 
   it("stays small enough for its text to be the whole answer when nothing is narrowed", () => {

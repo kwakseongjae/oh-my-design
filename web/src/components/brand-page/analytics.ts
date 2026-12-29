@@ -18,7 +18,3 @@ export function trackAgentCopy(args: { reference: string; agent: AgentId | "any"
 export function trackAskCopy(args: { reference: string; kind: string }) {
   event("ds_ask_copy", args);
 }
-
-export function trackLogoDownload(args: { reference: string; variant: string; how: "copy" | "file" }) {
-  event("ds_logo_download", args);
-}

@@ -31,13 +31,20 @@ describe("the logo index", () => {
 
   it("withholds the companies whose rule keeps their mark off this site, with the rule and no file", () => {
     const withheld = LOGO_INDEX.filter((e) => e.withheld);
-    expect(ids(withheld).sort()).toEqual(["cybozu", "google", "kintone", "line", "loglass"]);
+    expect(ids(withheld).sort()).toEqual(["google", "kintone"]);
     for (const e of withheld) {
       expect(e.files).toEqual([]);
       expect(e.withheld!.reason.length).toBeGreaterThan(40);
       expect(e.withheld!.rule_url).toMatch(/^https:/);
     }
     expect(logoEntry("kintone")!.withheld!.reason).toContain("Cybozu");
+  });
+
+  it("gives the three the owner decided to show with the rule that asks for permission beside the file", () => {
+    for (const id of ["cybozu", "line", "loglass"]) {
+      expect(logoEntry(id)!.withheld, id).toBeUndefined();
+      expect(logoEntry(id)!.files, id).toMatchObject([{ kind: "combined", format: "svg", terms: { status: TERMS["asks-permission"], rule_url: expect.stringMatching(/^https:/) } }]);
+    }
   });
 
   it("says about each file only what was read", () => {
@@ -57,7 +64,6 @@ describe("the logo index", () => {
 
   it("joins a collection record to its reference, and keeps the companies that have none", () => {
     expect(logoEntry("ohouse")!.files.map((f) => f.kind)).toEqual(["symbol", "combined", "app_icon"]);
-    expect(logoEntry("ohou")).toBeUndefined();
     expect(logoEntry("asus")).toMatchObject({ name: "ASUS", country: "TW" });
     expect(logoEntry("asus")).not.toHaveProperty("category");
   });

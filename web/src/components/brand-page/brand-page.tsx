@@ -23,6 +23,8 @@ import type { ComponentSample, Paint } from "@/lib/brand-page/recorded";
 import { contrastRatio } from "@/lib/contrast";
 import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, hasSidePadding, ownLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
 import { CopyDoc, DocProvider } from "./doc";
+import { centred } from "@/components/kit/centred";
+import { LOGO_WORDS, LogoDues } from "@/components/kit/logo-words";
 import { AskCopy, CodeCopy, ColorStrip, ConnectPanel, FollowBar, LogoActions, OfficialLink, PageStart } from "./islands";
 import "@/components/brand-a/chrome.css";
 import "@/components/kit/kit.css";
@@ -282,12 +284,13 @@ function Logos({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
           return (
             <div key={card.key + card.onDark} className="kit-card bp-plate bp-logo" data-ground={card.onDark ? "dark" : undefined}>
               {/* eslint-disable-next-line @next/next/no-img-element -- the company's file, as delivered */}
-              <img src={card.picture.src} alt={`${page.name} ${t.logo.card(card.key, card.onDark)}`} loading="lazy" decoding="async" />
+              <img src={card.picture.src} alt={`${page.name} ${LOGO_WORDS[page.locale].kind(card.key, card.onDark)}`} loading="lazy" decoding="async" style={centred(card.picture.shift)} />
               <LogoActions reference={page.id} variant={card.key} href={card.picture.src} name={`${page.id}-${file}`} labels={t.logo.copy} get={t.logo.get} />
             </div>
           );
         })}
       </div>
+      {page.logoNote ? <p className="kit-note"><LogoDues note={page.logoNote} locale={page.locale} /></p> : null}
     </section>
   );
 }

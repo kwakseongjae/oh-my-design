@@ -17,6 +17,7 @@ import { getSubstitutes, type FontScript, type FontSubstitute } from "@/lib/font
 import { NO_COUNTS, type Popularity } from "@/lib/popularity";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
+import { logoNote, type LogoNote } from "@/lib/logo-page.server";
 import { logoPicture, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
 import { briefOf, sectionsOf } from "@/lib/mcp/catalog";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
@@ -86,6 +87,8 @@ export interface BrandPageModel {
   shape: ShapeSection | null;
   parts: Part[];
   logos: LogoCard[];
+  /** Who drew them, and the rule of a company that asks first; null when neither is owed. */
+  logoNote: LogoNote | null;
   screens: ScreensSection | null;
   asks: { kind: AskKind; text: string }[];
   /** Where the values were read, and the last day somebody looked. */
@@ -310,6 +313,11 @@ function logosOf(id: string): LogoCard[] {
   return cards;
 }
 
+function duesOf(id: string, locale: PageLocale): LogoNote | null {
+  const note = logosOf(id).length ? logoNote(id, locale) : null;
+  return note && (note.rule || note.credits.length) ? note : null;
+}
+
 /* ─────────── screens ─────────── */
 
 function screensSection(id: string): ScreensSection | null {
@@ -398,6 +406,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     shape: shapeOf(recorded.shape, lead?.hex ?? null),
     parts: partsOf(recorded.components, mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }).map((b) => b.id)),
     logos: logosOf(id),
+    logoNote: duesOf(id, locale),
     screens: screensSection(id),
     asks: ASKS.map((kind) => ({ kind, text: kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale]) })),
     source: hosts.length ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), checked: evidence?.checkedAt ?? null } : null,
