@@ -105,15 +105,15 @@ export const REFERENCE_ENGLISH_EDITORIAL: Readonly<Record<EnglishReferenceId, Re
   karrot: {
     id: "karrot",
     name: "Karrot",
-    canonicalSummary: "Karrot uses warm orange accents and restrained chrome to keep neighborhood content and human relationships dominant. The reference treats SEED v2 as the canonical product-system source while preserving the public marketing site as a separate source for its font stack and CTA geometry.",
-    evidenceBoundary: "SEED product primary #ff6f0f and marketing CTA #ff6600 are both valid, but neither replaces the other outside its documented surface.",
+    canonicalSummary: "Karrot uses warm orange accents and restrained chrome to keep neighborhood content and human relationships dominant. The reference takes its product colors, type and buttons from SEED, now in its third version, and keeps the public marketing site as a separate source for its own controls.",
+    evidenceBoundary: "SEED V3 and the marketing site now share one orange, #ff6600. Button geometry still differs: SEED documents the product, and the pill buttons are measured on the site.",
     keywords: ["Karrot design system", "SEED design system", "Karrot orange", "hyperlocal app UI"],
     evolution: [
       {
         claim: "tokens.colors.primary",
-        before: "#ff6600 universal primary",
-        after: "#ff6f0f SEED product primary",
-        reason: "The current product token now comes from official SEED v2; #ff6600 remains only as a measured marketing CTA.",
+        before: "#ff6f0f from SEED v2",
+        after: "#ff6600 from SEED V3, carrot-600",
+        reason: "SEED rebuilt its colors for contrast in V3. The brand role moved to carrot-600, and daangn.com serves the same value.",
       },
       {
         claim: "tokens.components",

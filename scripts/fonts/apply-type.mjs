@@ -9,10 +9,14 @@
 //   surfaces, sources   added to verification_v2 (same id: replaced)
 //   roles               fonts.roles, whole: { role: [family, surface, source, method] }; a bare family keeps the claim it had
 //   faces               fonts.faces entries, merged over what the file has
-//   steps               groups of typography roles read from one place: { surface, source, method, roles }
-//   drop                typography roles that a new reading replaces
+//   steps               groups of typography roles read from one place: { surface, source, method, roles }; "family" is
+//                       [fontFamily, surface, source, method] for the steps of the group that name none themselves
+//   values              groups of other front matter values: { group: "colors" | "components", surface, source, method, values }
+//   drop                what a new reading replaces: a typography role, or a path such as "colors.primary-hover"
+//   was                 { path: [old value, day it was read] }, for the ledger
 //   substitutes         { family: comparison target }: the measured choice, one per script (compare.mjs)
-//   alternatives        the one to three faces recommended per script, with the reason; the prose says the same
+//   alternatives        the one to three faces recommended per script, the measured choice first, with the reason in both
+//                       languages; atSize: only at another size, so it stays in the prose
 // The body of DESIGN.md is written by hand and left alone. catalog.verified stays: only the type was read again.
 import fs from "node:fs";
 import path from "node:path";
@@ -28,34 +32,39 @@ const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const byId = (list, more) => [...list.map((x) => more.find((m) => m.id === x.id) ?? x), ...more.filter((m) => !list.some((x) => x.id === m.id))];
 const latinFirst = ([a], [b]) => (a === "latin" ? -1 : b === "latin" ? 1 : a.localeCompare(b));
 
-/** The reference.json record of a comparison's choice, one per script; a script with no choice gets none. */
+/** The reference.json record of one measured face: what it is, where a person gets it, how far off it is. */
+function measuredFace(key, script, family) {
+  const m = read(path.join(HOME, "measurements", key + ".json"));
+  const result = m.candidates[script];
+  const row = result?.ranked.find((r) => r.family === family);
+  if (!row) return null;
+  const pool = WIDE.find((c) => c.family === family);
+  const brand = m.brand.weights[m.weights[0]][script];
+  return {
+    family: row.family, provider: row.provider, label: LABEL, ...(pool.cssUrl ? { cssUrl: pool.cssUrl } : {}),
+    licence: pool.licence, source: row.provider === "google" ? "https://fonts.google.com/specimen/" + family.replaceAll(" ", "+") : pool.licenceSource,
+    metrics: {
+      xHeightRatio: row.xHeightRatio, avgAdvance: row.avgAdvance,
+      weightRange: pool.weights.variable ? pool.weights.min + "–" + pool.weights.max + ", variable wght axis" : pool.weights.list.join(", ") + " (static)",
+      classification: row.class ?? "not stated by a first-party source",
+      delta: {
+        xHeightRatio: Math.round((row.xHeightRatio - brand.xHeightRatio) * 1e4) / 1e4, avgAdvance: Math.round((row.avgAdvance - brand.avgAdvance) * 1e4) / 1e4,
+        score: row.score, texture: row.texture, inkDensity: row.inkDensity, brandInkDensity: brand.inkDensity, brandXHeightRatio: brand.xHeightRatio, brandAvgAdvance: brand.avgAdvance,
+        brandClassification: m.class?.value ?? "not stated by a first-party source",
+        definition: script === "latin" ? "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em" : "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+        sample: m.samples[script], weights: m.weights.join(", "), drawnAt: row.drawnAt.join(", "), sizePx: m.sizePx, rule: family === result.chosen ? result.rule : "another choice within the tolerance, offered for its build", tool: m.tool, page: m.page, measured: m.measured.slice(0, 10),
+        record: "docs/research/2026-12-29-platform/type-100/measurements/" + key + ".json",
+      },
+    },
+  };
+}
+
+/** A comparison's choice, one per script; a script with no choice gets none. */
 function chosen(targets) {
   const out = {};
-  for (const key of [targets].flat()) {
-    const m = read(path.join(HOME, "measurements", key + ".json"));
-    for (const [script, result] of Object.entries(m.candidates)) {
-      const row = result.ranked.find((r) => r.family === result.chosen);
-      if (!row) continue;
-      const pool = WIDE.find((c) => c.family === row.family);
-      const brand = m.brand.weights[m.weights[0]][script];
-      out[script] = {
-        family: row.family, provider: row.provider, label: LABEL, ...(pool.cssUrl ? { cssUrl: pool.cssUrl } : {}),
-        metrics: {
-          xHeightRatio: row.xHeightRatio, avgAdvance: row.avgAdvance,
-          weightRange: pool.weights.variable ? pool.weights.min + "–" + pool.weights.max + ", variable wght axis" : pool.weights.list.join(", ") + " (static)",
-          classification: row.class ?? "not stated by a first-party source",
-          delta: {
-            xHeightRatio: Math.round((row.xHeightRatio - brand.xHeightRatio) * 1e4) / 1e4, avgAdvance: Math.round((row.avgAdvance - brand.avgAdvance) * 1e4) / 1e4,
-            score: row.score, texture: row.texture, inkDensity: row.inkDensity, brandInkDensity: brand.inkDensity, brandXHeightRatio: brand.xHeightRatio, brandAvgAdvance: brand.avgAdvance,
-            brandClassification: m.class?.value ?? "not stated by a first-party source",
-            definition: script === "latin" ? "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em" : "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
-            sample: m.samples[script], weights: m.weights.join(", "), drawnAt: row.drawnAt.join(", "), sizePx: m.sizePx, rule: result.rule, tool: m.tool, page: m.page, measured: m.measured.slice(0, 10),
-            record: "docs/research/2026-12-29-platform/type-100/measurements/" + key + ".json",
-          },
-        },
-      };
-    }
-  }
+  for (const key of [targets].flat())
+    for (const [script, result] of Object.entries(read(path.join(HOME, "measurements", key + ".json")).candidates))
+      if (result.chosen) out[script] = measuredFace(key, script, result.chosen);
   return Object.fromEntries(Object.entries(out).sort(latinFirst));
 }
 
@@ -104,14 +113,43 @@ export function applyType(id) {
     if (row.score > MAX_SCORE && !a.atSize) throw new Error(id + ": " + a.family + " scores " + row.score + ", past the tolerance, and no size is given for it");
   }
 
+  // The other faces recommended for a script, in order, beside the measured choice; each with its reason.
+  const alternatives = {};
+  for (const a of record.alternatives ?? []) {
+    if (a.atSize) continue;
+    const where = id + ": " + a.family + " for " + a.for + " (" + a.script + ")";
+    if (!a.reason?.ko || !a.reason?.en) throw new Error(where + " has no reason in both languages");
+    if (/[—–:]/.test(a.reason.ko)) throw new Error(where + ": a colon or a dash in the Korean reason");
+    const face = measuredFace(a.target, a.script, a.family);
+    const choice = measured[a.for]?.[a.script];
+    if (choice?.family === a.family) measured[a.for][a.script] = { ...choice, licence: face.licence, source: face.source, reason: a.reason };
+    else ((alternatives[a.for] ??= {})[a.script] ??= []).push({ ...face, reason: a.reason });
+  }
+  for (const [family, byScript] of Object.entries(alternatives)) for (const script of Object.keys(byScript))
+    if (!measured[family]?.[script]) throw new Error(id + ": " + family + " (" + script + ") has alternatives and no measured choice");
+  const inRoleOrder = (map) => Object.fromEntries([...new Set([...Object.values(roles), ...Object.keys(map)])].filter((family) => map[family]).map((family) => [family, map[family]]));
+
   const typography = { ...(fm.typography ?? {}) };
-  for (const role of record.drop ?? []) { delete typography[role]; unclaim("typography." + role); unprose("typography." + role); }
-  for (const { surface, source, method, roles: steps } of record.steps ?? []) for (const [role, step] of Object.entries(steps)) {
+  const groups = { colors: { ...(fm.colors ?? {}) }, components: { ...(fm.components ?? {}) } };
+  for (const what of record.drop ?? []) {
+    const [group, ...rest] = what.split(".");
+    if (rest.length) { delete groups[group][rest.join(".")]; unclaim(what); }
+    else { delete typography[what]; unclaim("typography." + what); unprose("typography." + what); }
+  }
+  for (const { group, surface, source, method, values } of record.values ?? []) for (const [key, value] of Object.entries(values)) {
+    groups[group][key] = value;
+    unclaim(group + "." + key);
+    if (typeof value === "string") claim(group + "." + key, [surface, source, method]);
+    else for (const leaf of Object.keys(value)) claim(group + "." + key + "." + leaf, [surface, source, method]);
+  }
+  for (const { surface, source, method, roles: steps, family } of record.steps ?? []) for (const [role, own] of Object.entries(steps)) {
+    const { use, ...sizes } = own;
+    const step = { ...sizes, ...(family && !own.fontFamily ? { fontFamily: family[0] } : {}), ...(use ? { use } : {}) };
     typography[role] = step;
     unclaim("typography." + role);
     unprose("typography." + role);
     // Every value needs one, the note on its use too, or the reference stops counting as verified.
-    for (const key of Object.keys(step)) claim("typography." + role + "." + key, [surface, source, method]);
+    for (const key of Object.keys(step)) claim("typography." + role + "." + key, key === "fontFamily" && !own.fontFamily ? family.slice(1) : [surface, source, method]);
   }
   // A role set in a measured face lists its stand-ins after it (spec §6.4).
   for (const role of Object.values(typography)) {
@@ -126,13 +164,14 @@ export function applyType(id) {
   const next = {};
   for (const key of ["name", "description", "colors", "typography", "rounded", "spacing", "components", "omitted", "fonts", "typesetting"]) {
     if (key === "typography") next.typography = typography;
+    else if (groups[key] && Object.keys(groups[key]).length) next[key] = groups[key];
     else if (key === "fonts") next.fonts = { roles, faces, ...(fonts.safeDefaults ? { safeDefaults: fonts.safeDefaults } : {}), ...Object.fromEntries(Object.entries(fonts).filter(([k]) => !["roles", "faces", "safeDefaults"].includes(k))) };
     else if (fm[key] !== undefined) next[key] = fm[key];
   }
   const design = "---\n" + dump(next) + "---\n" + body;
   const lint = runLint(design);
   const { migration, fonts: _f, lint: _l, ...rest } = sidecar;
-  const nextSidecar = { ...rest, lint: lintRecord(lint), ...(Object.keys(measured).length ? { fonts: { ...(sidecar.fonts ?? {}), substitutes: measured } } : {}), ...(migration ? { migration } : {}) };
+  const nextSidecar = { ...rest, lint: lintRecord(lint), ...(Object.keys(measured).length ? { fonts: { substitutes: inRoleOrder(measured), ...(Object.keys(alternatives).length ? { alternatives: inRoleOrder(alternatives) } : {}) } } : {}), ...(migration ? { migration } : {}) };
   const text = JSON.stringify(nextSidecar, null, 2) + "\n";
   return { id, files, design, sidecar: text, changed: design !== before.design || text !== before.sidecar, problems: checkV3({ text: design, sidecar: nextSidecar, lint }), steps: Object.keys(typography).length };
 }
@@ -149,9 +188,12 @@ function ledger() {
       const c = sidecar.verification_v2.claims["fonts.roles." + role]; // a face not read again keeps its own day
       lines.push("| face, " + role + " | " + [value].flat()[0] + " | " + c.method + " | " + url(c.source_id) + " | " + c.captured + " |");
     }
+    const was = (key) => (r.was?.[key] ? " (was " + r.was[key][0] + ", read " + r.was[key][1] + ")" : "");
+    for (const g of r.values ?? []) for (const [key, value] of Object.entries(g.values)) lines.push("| " + g.group + "." + key + " | " + (typeof value === "string" ? value : Object.entries(value).filter(([k]) => k !== "use" && k !== "states").map(([k, v]) => k + " " + v).join("; ")) + was(g.group + "." + key) + " | " + g.method + " | " + url(g.source) + " | " + r.read + " |");
+    for (const what of (r.drop ?? []).filter((d) => d.includes("."))) lines.push("| " + what + " | removed" + was(what) + " | | | " + r.read + " |");
     for (const s of r.steps ?? []) for (const [role, step] of Object.entries(s.roles)) lines.push("| " + role + " | " + [step.fontSize, step.lineHeight].filter(Boolean).join(" / ") + (step.fontWeight ? ", " + step.fontWeight : "") + (step.letterSpacing ? ", tracking " + step.letterSpacing : "") + " | " + s.method + " | " + url(s.source) + " | " + r.read + " |");
     for (const f of r.facts ?? []) lines.push("| " + f.claim + " | " + f.value + " | " + (f.method ?? "official-doc") + " | " + f.url + " | " + (f.read ?? r.read) + " |");
-    for (const a of r.alternatives ?? []) lines.push("| alternative for " + a.for + ", " + a.script + " | " + a.family + (a.atSize ? " at " + a.atSize + " of the size" : "") + ": " + a.why + " | measured | measurements/" + a.target + ".json | " + r.read + " |");
+    for (const a of r.alternatives ?? []) lines.push("| alternative for " + a.for + ", " + a.script + " | " + a.family + (a.atSize ? " at " + a.atSize + " of the size" : "") + ". " + (a.reason?.en ?? a.why) + " | measured | measurements/" + a.target + ".json | " + r.read + " |");
     lines.push("");
   }
   return lines.join("\n");

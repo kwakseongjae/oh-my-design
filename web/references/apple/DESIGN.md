@@ -18,166 +18,203 @@ typography:
     fontWeight: 600
     lineHeight: 60px
     letterSpacing: '-0.28px'
+    fontFamily: SF Pro Display, DM Sans, sans-serif
   section:
     fontSize: 40px
     fontWeight: 600
     lineHeight: 44px
+    fontFamily: SF Pro Display, DM Sans, sans-serif
   tile-heading:
     fontSize: 28px
     fontWeight: 400
     lineHeight: 32px
     letterSpacing: 0.196px
+    fontFamily: SF Pro Display, DM Sans, sans-serif
   body:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 25px
     letterSpacing: '-0.374px'
+    fontFamily: SF Pro Text, Inter, sans-serif
+    use: developer.apple.com body text
   body-small:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 18.0008px
     letterSpacing: '-0.224px'
+    fontFamily: SF Pro Text, Inter, sans-serif
   caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16.0005px
     letterSpacing: '-0.12px'
+    fontFamily: SF Pro Text, Inter, sans-serif
   ios-large-title:
     fontSize: 34px
     fontWeight: 400
     lineHeight: 41px
     letterSpacing: 0.4px
+    fontFamily: SF Pro, sans-serif
   ios-title-1:
     fontSize: 28px
     fontWeight: 400
     lineHeight: 34px
     letterSpacing: 0.38px
+    fontFamily: SF Pro, sans-serif
   ios-title-2:
     fontSize: 22px
     fontWeight: 400
     lineHeight: 28px
     letterSpacing: '-0.26px'
+    fontFamily: SF Pro, sans-serif
   ios-title-3:
     fontSize: 20px
     fontWeight: 400
     lineHeight: 25px
     letterSpacing: '-0.45px'
+    fontFamily: SF Pro, sans-serif
   ios-headline:
     fontSize: 17px
     fontWeight: 600
     lineHeight: 22px
     letterSpacing: '-0.43px'
+    fontFamily: SF Pro, sans-serif
   ios-body:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 22px
     letterSpacing: '-0.43px'
+    fontFamily: SF Pro, sans-serif
   ios-callout:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 21px
     letterSpacing: '-0.31px'
+    fontFamily: SF Pro, sans-serif
   ios-subhead:
     fontSize: 15px
     fontWeight: 400
     lineHeight: 20px
     letterSpacing: '-0.23px'
+    fontFamily: SF Pro, sans-serif
   ios-footnote:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 18px
     letterSpacing: '-0.08px'
+    fontFamily: SF Pro, sans-serif
   ios-caption-1:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16px
     letterSpacing: 0px
+    fontFamily: SF Pro, sans-serif
   ios-caption-2:
     fontSize: 11px
     fontWeight: 400
     lineHeight: 13px
     letterSpacing: 0.06px
+    fontFamily: SF Pro, sans-serif
   mac-large-title:
     fontSize: 26px
     fontWeight: 400
     lineHeight: 32px
+    fontFamily: SF Pro, sans-serif
   mac-title-1:
     fontSize: 22px
     fontWeight: 400
     lineHeight: 26px
+    fontFamily: SF Pro, sans-serif
   mac-title-2:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 22px
+    fontFamily: SF Pro, sans-serif
   mac-title-3:
     fontSize: 15px
     fontWeight: 400
     lineHeight: 20px
+    fontFamily: SF Pro, sans-serif
   mac-headline:
     fontSize: 13px
     fontWeight: 700
     lineHeight: 16px
+    fontFamily: SF Pro, sans-serif
   mac-body:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 16px
+    fontFamily: SF Pro, sans-serif
   mac-callout:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 15px
+    fontFamily: SF Pro, sans-serif
   mac-subheadline:
     fontSize: 11px
     fontWeight: 400
     lineHeight: 14px
+    fontFamily: SF Pro, sans-serif
   mac-footnote:
     fontSize: 10px
     fontWeight: 400
     lineHeight: 13px
+    fontFamily: SF Pro, sans-serif
   mac-caption-1:
     fontSize: 10px
     fontWeight: 400
     lineHeight: 13px
+    fontFamily: SF Pro, sans-serif
   mac-caption-2:
     fontSize: 10px
     fontWeight: 500
     lineHeight: 13px
+    fontFamily: SF Pro, sans-serif
   tile-copy:
     fontSize: 21px
     fontWeight: 400
     lineHeight: 25px
     letterSpacing: 0.23px
+    fontFamily: SF Pro Display, DM Sans, sans-serif
   link:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 20px
     letterSpacing: '-0.37px'
+    fontFamily: SF Pro Text, Inter, sans-serif
   korean-tile-heading:
     fontSize: 28px
     fontWeight: 400
     lineHeight: 35px
     letterSpacing: 0.2px
+    fontFamily: SF Pro KR, Asta Sans, sans-serif
   korean-tile-copy:
     fontSize: 21px
     fontWeight: 400
     lineHeight: 27px
     letterSpacing: 0.23px
+    fontFamily: SF Pro KR, Asta Sans, sans-serif
   korean-link:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 20px
+    fontFamily: SF Pro KR, Asta Sans, sans-serif
   korean-caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16px
+    fontFamily: SF Pro KR, Asta Sans, sans-serif
   japanese-tile-copy:
     fontSize: 21px
     fontWeight: 400
     lineHeight: 26px
     letterSpacing: 0.23px
+    fontFamily: SF Pro JP, sans-serif
   japanese-caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 17px
+    fontFamily: SF Pro JP, sans-serif
 rounded:
   control: 8px
   docs-card: 18px
@@ -240,6 +277,8 @@ fonts:
   roles:
     display: SF Pro Display
     text: SF Pro Text
+    ios: SF Pro
+    macos: SF Pro
     korean: SF Pro KR
     japanese: SF Pro JP
     traditional-chinese: SF Pro TC
@@ -333,6 +372,17 @@ fonts:
       licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
       distribution: none-asserted
       note: Apple offers the download for interface mock-ups only; it is not a face to install in a product.
+    SF Pro:
+      scripts:
+        - latin
+      evidence:
+        - official-product-use
+        - official-distributed-asset
+      surface: the system font of iOS, iPadOS, macOS, tvOS and visionOS
+      source: https://developer.apple.com/fonts/
+      licence: 'Apple''s San Francisco licence: only for mock-ups of interfaces for software on Apple''s systems'
+      distribution: none-asserted
+      note: One family with nine weights and optical sizes; the system picks the size cut by itself. Apple offers the download for interface mock-ups only.
 ---
 
 # Design System Inspiration of Apple

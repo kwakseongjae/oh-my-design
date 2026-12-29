@@ -3,11 +3,11 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 454,
-  "sources": 4107,
+  "sources": 4111,
   "sources_by_kind": {
     "brand-asset": 284,
     "license": 142,
-    "official-doc": 1981,
+    "official-doc": 1985,
     "product-surface": 1700
   },
   "references": {
@@ -11536,6 +11536,12 @@
           "host": "www.karrotmarket.com"
         },
         {
+          "id": "seed-action-button-spec",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
           "id": "seed-box-button",
           "kind": "official-doc",
           "captured": "2026-07-11",
@@ -11546,6 +11552,24 @@
           "kind": "official-doc",
           "captured": "2026-09-17",
           "host": "v2.seed-design.io"
+        },
+        {
+          "id": "seed-color-roles",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-fonts-page",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-palette",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
         },
         {
           "id": "seed-rootage-typography",

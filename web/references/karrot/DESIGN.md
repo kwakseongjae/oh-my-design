@@ -1,21 +1,24 @@
 ---
 name: Karrot
 colors:
-  primary: '#ff6f0f'
-  primary-hover: '#ff9e66'
-  primary-pressed: '#ff9e66'
+  primary: '#ff6600'
+  primary-pressed: '#e14d00'
   marketing: '#ff6600'
   canvas: '#ffffff'
-  background: '#f2f3f6'
-  surface: '#f7f8fa'
-  foreground: '#212124'
+  background: '#f3f4f5'
+  surface: '#f7f8f9'
+  foreground: '#1a1c20'
   muted: '#868b94'
   on-primary: '#ffffff'
-  hairline: '#eaebee'
-  brand-tint: '#fff5f0'
-  error: '#fa2314'
-  info: '#009ceb'
-  success: '#1aa174'
+  hairline: '#efefef'
+  brand-tint: '#fff2ec'
+  error: '#fa342c'
+  info: '#217cf9'
+  success: '#079171'
+  foreground-muted: '#555d6d'
+  neutral-solid: '#2a3038'
+  warning: '#9b7821'
+  focus-ring: '#5e98fe'
 typography:
   h1:
     fontSize: 48px
@@ -38,79 +41,100 @@ typography:
   t1:
     fontSize: 11px
     lineHeight: 15px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t2:
     fontSize: 12px
     lineHeight: 16px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t3:
     fontSize: 13px
     lineHeight: 18px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t4:
     fontSize: 14px
     lineHeight: 19px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t5:
     fontSize: 16px
     lineHeight: 22px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t6:
     fontSize: 18px
     lineHeight: 24px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t7:
     fontSize: 20px
     lineHeight: 27px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t8:
     fontSize: 22px
     lineHeight: 30px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t9:
     fontSize: 24px
     lineHeight: 32px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t10:
     fontSize: 26px
     lineHeight: 35px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t11:
     fontSize: 28px
     lineHeight: 38px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t12:
     fontSize: 32px
     lineHeight: 42px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t13:
     fontSize: 40px
     lineHeight: 52px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   t14:
     fontSize: 48px
     lineHeight: 60px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
   screenTitle:
     fontSize: 26px
     fontWeight: 700
     lineHeight: 35px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: 'SEED: the main title of a screen'
   articleBody:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: 'SEED: body text of a post or article'
   articleNote:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 22px
+    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
     use: 'SEED: notes and secondary lists, not running text'
   web-section:
     fontSize: 20px
     fontWeight: 700
     lineHeight: 27px
+    fontFamily: Pretendard Variable, sans-serif
     use: daangn.com section title
   web-item:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 22px
+    fontFamily: Pretendard Variable, sans-serif
     use: daangn.com item title
   web-label:
     fontSize: 14px
     fontWeight: 500
     lineHeight: 19px
+    fontFamily: Pretendard Variable, sans-serif
     use: daangn.com navigation and labels
   web-meta:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 18px
+    fontFamily: Pretendard Variable, sans-serif
     use: daangn.com counts and secondary lines
   brand-hero:
     fontSize: 64px
@@ -163,15 +187,6 @@ components:
     focus: 'ring 0 0 0 2px #ffffff, 0 0 0 4px #e14d00'
     states: 'default on two public surfaces (2026-07-11); hover, pressed and keyboard focus-visible measured 2026-09-29 with :hover, :active and :focus-visible matched; the fill never changes, so a background-only reading sees no change (corrected 2026-09-29: earlier text said hover not captured)'
     use: Karrot marketing-site CTA
-  box-button:
-    type: button
-    backgroundColor: '#ff6f0f'
-    textColor: '#ffffff'
-    hover: '#ff9e66'
-    pressed: '#ff9e66'
-    disabled: 'bg #dcdee3 fg #adb1ba'
-    states: 'primary, primary-low, secondary, danger, disabled, hover, keyboard. Pressed and hover share one background by design — SEED declares both as #ff9e66. Size and type scale are not promoted: the official preview renders one size and the reference documents five'
-    use: SEED action with five documented sizes
   text-field:
     type: input
     states: outlined, underlined, focused, disabled, readonly, required, invalid
@@ -304,6 +319,42 @@ components:
     typography: 16px / 400 / 24px
     states: rest identical across the captured keyword links (2026-07-11, captures 8 to 39 checked); no pointer-state or focus sample, so none is declared
     use: Keyword text links listed under the search pill (ikea and siblings)
+  action-button:
+    type: button
+    backgroundColor: '#ff6600'
+    textColor: '#ffffff'
+    rounded: 12px
+    height: 52px
+    padding: 14px 20px
+    typography: 18px / 700 / 24px
+    pressed: 'bg #e14d00'
+    disabled: 'bg #f3f4f5 fg #d1d3d8'
+    states: enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined
+    use: 'SEED Action Button, Brand Solid at size large: the primary action of a screen, one per screen'
+  action-button-neutral:
+    type: button
+    backgroundColor: '#2a3038'
+    textColor: '#ffffff'
+    rounded: 12px
+    height: 52px
+    padding: 14px 20px
+    typography: 18px / 700 / 24px
+    pressed: 'bg #555d6d'
+    disabled: 'bg #f3f4f5 fg #d1d3d8'
+    states: enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined
+    use: 'SEED Action Button, Neutral Solid at size large: the call to action on most screens'
+  action-button-weak:
+    type: button
+    backgroundColor: '#f3f4f5'
+    textColor: '#1a1c20'
+    rounded: 12px
+    height: 52px
+    padding: 14px 20px
+    typography: 18px / 700 / 24px
+    pressed: 'bg #eeeff1'
+    disabled: 'bg #f3f4f5 fg #d1d3d8'
+    states: enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined
+    use: 'SEED Action Button, Neutral Weak at size large: every action that is not the call to action'
 fonts:
   roles:
     sans: System
@@ -386,14 +437,14 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Karrot is a hyperlocal platform built around the idea that technology should make neighborhood relationships feel more human, not more anonymous. Its design keeps community content dominant through warm orange accents, calm neutrals, direct language, and light interface chrome. Two related but non-identical public surfaces express that identity: the current SEED v2 product system defines semantic Primary as carrot-500 (`#ff6f0f`), while the public Karrot marketing site renders its CTA orange as `#ff6600`. Keeping those values separate preserves both product-system truth and the recognizable warmth of the brand.
+Karrot is a hyperlocal platform built around the idea that technology should make neighborhood relationships feel more human, not more anonymous. Its design keeps community content dominant through warm orange accents, calm neutrals, direct language, and light interface chrome. Two related but non-identical public surfaces express that identity: SEED, now in its third version, defines the brand colour as carrot-600 (`#ff6600`), and the public Karrot marketing site paints its call to action in the same orange. Until V3 the product used a slightly yellower carrot, `#ff6f0f`.
 
 SEED is the canonical source for product-system colors, type roles, and component behavior. The public karrotmarket.com pages are evidence for the karrotmarket.com controls in §4 only; that host served an English-language surface in both captures (a US feed, Manhattan listings, on 2026-09-29), not the Korean daangn.com service. Both use warm neutrals, direct hierarchy, and restrained ornament so neighborhood content remains dominant.
 
 **Key Characteristics:**
-- SEED semantic Primary: `#ff6f0f`; current marketing CTA: `#ff6600`
+- One orange, `#ff6600`, for SEED's brand role and the marketing CTA; pressed it turns darker, `#e14d00`
 - The device's own face in the app (Apple SD Gothic Neo on iOS), Pretendard on Windows and on daangn.com, Karrot Sans for the brand
-- Official SEED semantic roles backed by the open-source `global.css`
+- Colours named by role (`bg`, `fg`, `stroke`) over a seven-hue, ten-step palette, light and dark, all published
 - Components documented as behavior/state contracts, with marketing geometry kept surface-specific
 
 ### Primary tasks
@@ -434,23 +485,88 @@ These are official product and stakeholder contexts, not invented demographic pe
 
 ## Colors
 
-### SEED v2 product semantics
-- **Primary** (`#ff6f0f`): `--seed-semantic-color-primary`, mapped to carrot-500.
-- **Primary Hover / Pressed** (`#ff9e66`): current light-theme state mapping.
-- **Canvas** (`#ffffff`): gray-00 and `paper-default`.
-- **Background** (`#f2f3f6`): gray-100 and `paper-background`.
-- **Surface** (`#f7f8fa`): gray-50 and `paper-contents`.
-- **Foreground** (`#212124`): gray-900 and `ink-text`.
-- **Muted** (`#868b94`): gray-600 and `ink-text-low`.
-- **Hairline** (`#eaebee`): gray-200 and `divider-2`.
-- **Brand Tint** (`#fff5f0`): carrot-50 and `paper-accent`.
-- **Danger** (`#fa2314`): red-600.
-- **Accent / Info** (`#009ceb`): blue-500.
-- **Success** (`#1aa174`): green-500.
+### SEED roles, current
 
-### Marketing web exception
-- **Marketing CTA** (`#ff6600`): computed background on both inspected Karrot public pages. Do not label it carrot-500 or substitute it for SEED Primary.
-- **Marketing focus ring** (`#e14d00`): outer ring of the keyboard focus on the header pills (`0 0 0 2px #ffffff, 0 0 0 4px #e14d00`) and the 2px focus ring of the search pill, measured 2026-09-29. It is neither SEED Primary nor the marketing CTA orange.
+Published at seed-design.io/foundations/color (read 2026-12-29). A colour is named by where it goes, `bg`, `fg` or `stroke`, then by its role. The same values are live as `--seed-color-*` on seed-design.io and on daangn.com.
+
+| Front matter | SEED token | Light | Dark |
+|---|---|---|---|
+| `primary` | `bg.brand-solid` | `#ff6600` carrot-600 | `#ff6600` carrot-700 |
+| `primary-pressed` | `bg.brand-solid-pressed` | `#e14d00` carrot-700 | `#ff9e65` carrot-800 |
+| `canvas` | `bg.layer-default` | `#ffffff` gray-00 | `#16171b` gray-100 |
+| `background` | `bg.layer-basement` | `#f3f4f5` gray-200 | `#000000` gray-00 |
+| `surface` | `bg.neutral-muted` | `#f7f8f9` gray-100 | `#1d2025` gray-200 |
+| `foreground` | `fg.neutral` | `#1a1c20` gray-1000 | `#f3f4f5` gray-1000 |
+| `foreground-muted` | `fg.neutral-muted` | `#555d6d` gray-800 | `#dcdee3` gray-800 |
+| `muted` | `fg.neutral-subtle` | `#868b94` gray-700 | `#b0b3ba` gray-700 |
+| `on-primary` | `fg.on-brand-solid` | `#ffffff` static-white | `#ffffff` static-white |
+| `hairline` | `stroke.neutral-muted` | `#00000010` static-black-alpha-300 | `#ffffff17` static-white-alpha-100 |
+| `brand-tint` | `bg.brand-weak` | `#fff2ec` carrot-100 | `#31241f` carrot-100 |
+| `neutral-solid` | `bg.neutral-solid` | `#2a3038` gray-900 | `#f3f4f5` gray-1000 |
+| `error` | `fg.critical` | `#fa342c` red-700 | `#ff6e60` red-700 |
+| `info` | `fg.informative` | `#217cf9` blue-700 | `#41a2f9` blue-700 |
+| `success` | `fg.positive` | `#079171` green-700 | `#22b27f` green-700 |
+| `warning` | `fg.warning` | `#9b7821` yellow-700 | `#ca901c` yellow-700 |
+| `focus-ring` | `stroke.focus-ring` | `#5e98fe` blue-600 | `#1e82eb` blue-600 |
+
+`hairline` is published as black at 6% (`#00000010`); the front matter holds what that paints on the white canvas, `#efefef`. On another ground use the token.
+
+Pairs worth knowing, in light theme: a solid fill takes white text, except `bg.warning-solid` (`#fbdc65`), which takes near-black. SEED shows `bg.critical-weak` (`#fdf0f0`) with `fg.critical-contrast` (`#921708`), and the other roles have the same two tokens. An outlined control is drawn with `stroke.neutral-weak` (`#000f3323`); `stroke.neutral-muted` only divides, and is too faint to draw a shape. Disabled is `#f3f4f5` with `#d1d3d8`.
+
+### Palette
+
+Seven hues in ten steps. Each step has the same visual contrast in every hue, so two hues at one step carry equal weight. Use a role where there is one; the palette is for the cases no role covers. In dark mode the same step points to another value.
+
+Light theme. `gray-00` is `#ffffff`.
+
+| Step | gray | carrot | red | yellow | green | blue | purple |
+|---:|---|---|---|---|---|---|---|
+| 100 | `#f7f8f9` | `#fff2ec` | `#fdf0f0` | `#fff7de` | `#edfaf6` | `#eff6ff` | `#f5f3fe` |
+| 200 | `#f3f4f5` | `#ffe8db` | `#fde7e7` | `#fdefb9` | `#d9f6e9` | `#e2edfc` | `#efeafe` |
+| 300 | `#eeeff1` | `#ffd5c0` | `#fed4d2` | `#fbdc65` | `#b9e9d2` | `#cbdffa` | `#e1d8ff` |
+| 400 | `#dcdee3` | `#ffb999` | `#feb7b3` | `#e9c647` | `#7ddcb3` | `#aacefd` | `#d0c0ff` |
+| 500 | `#d1d3d8` | `#ff9364` | `#fe928d` | `#d4ab28` | `#42c593` | `#85b8fd` | `#b8a1ff` |
+| 600 | `#b0b3ba` | `#ff6600` | `#fc6a66` | `#c49725` | `#10ab7d` | `#5e98fe` | `#9f84fb` |
+| 700 | `#868b94` | `#e14d00` | `#fa342c` | `#9b7821` | `#079171` | `#217cf9` | `#8969ea` |
+| 800 | `#555d6d` | `#b93901` | `#ca1d13` | `#755b22` | `#00745f` | `#135fcd` | `#6d50cb` |
+| 900 | `#2a3038` | `#862b00` | `#921708` | `#4f3e1f` | `#075445` | `#0b4596` | `#50379b` |
+| 1000 | `#1a1c20` | `#471601` | `#4a1209` | `#2c2512` | `#0a2b24` | `#032451` | `#29175d` |
+
+Dark theme. `gray-00` is `#000000`.
+
+| Step | gray | carrot | red | yellow | green | blue | purple |
+|---:|---|---|---|---|---|---|---|
+| 100 | `#16171b` | `#31241f` | `#322323` | `#302819` | `#202926` | `#202742` | `#28213b` |
+| 200 | `#1d2025` | `#4b291c` | `#4f2624` | `#413218` | `#20362e` | `#1e3352` | `#3b2873` |
+| 300 | `#2b2e35` | `#6b311c` | `#742826` | `#543e15` | `#20493b` | `#1a4275` | `#443081` |
+| 400 | `#393d46` | `#923600` | `#a12621` | `#714e15` | `#19604c` | `#0f559e` | `#5a3bb1` |
+| 500 | `#5b606a` | `#bd4201` | `#ca2319` | `#91601b` | `#117956` | `#1964d8` | `#764fd9` |
+| 600 | `#868b94` | `#e65200` | `#f73526` | `#b6720d` | `#1b946d` | `#1e82eb` | `#8e6bee` |
+| 700 | `#b0b3ba` | `#ff6600` | `#ff6e60` | `#ca901c` | `#22b27f` | `#41a2f9` | `#a78df0` |
+| 800 | `#dcdee3` | `#ff9e65` | `#ffa299` | `#dab156` | `#35ce9a` | `#83bcf9` | `#beadf2` |
+| 900 | `#e9eaec` | `#eecebc` | `#f8c5c3` | `#e5d49b` | `#93e5c0` | `#b9d7fb` | `#d9cefa` |
+| 1000 | `#f3f4f5` | `#f4eeea` | `#fdf2f2` | `#f7f0cd` | `#d4f6ef` | `#e5f0fe` | `#f0edfc` |
+
+### What moved from SEED v2
+
+SEED rebuilt its colours in V3 for contrast. Until 2026-12-29 this file held the v2 values, which v2.seed-design.io still shows.
+
+| | v2 | Now |
+|---|---|---|
+| Primary | `#ff6f0f` carrot-500 | `#ff6600` carrot-600 |
+| Primary, pressed | `#ff9e66`, lighter | `#e14d00` carrot-700, darker |
+| Primary, hover | `#ff9e66` | none defined |
+| Text | `#212124` | `#1a1c20` |
+| Background | `#f2f3f6` | `#f3f4f5` |
+| Surface | `#f7f8fa` | `#f7f8f9` |
+| Divider | `#eaebee` | `#00000010`, black at 6% |
+| Brand tint | `#fff5f0` | `#fff2ec` |
+| Error, info, success | `#fa2314`, `#009ceb`, `#1aa174` | `#fa342c`, `#217cf9`, `#079171` |
+
+### karrotmarket.com
+
+- **Marketing CTA** (`#ff6600`): computed on both inspected pages on 2026-07-11. It is now the same value as SEED's brand colour.
+- **Focus ring** (`#e14d00`): outer ring of the keyboard focus on the header pills (`0 0 0 2px #ffffff, 0 0 0 4px #e14d00`) and the 2px ring of the search pill, measured 2026-09-29. It equals carrot-700.
 
 ## Typography
 
@@ -541,7 +657,7 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 
 ### Grid & Container
 - Marketing pages use responsive full-width sections and a centered content column.
-- SEED components define their own layout constraints; for example, Box Button keeps a 16px mobile edge inset.
+- SEED keeps 16px between content and the edge of the screen (`global-gutter`).
 
 ### Whitespace Philosophy
 - Keep content dominant and chrome quiet.
@@ -557,7 +673,7 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 
 #### Observed and documented behavior
 - Public marketing controls render as compact 36px pills in the header and larger 40–48px CTAs deeper in the page.
-- SEED Box Button documents five sizes and requires a 16px mobile edge inset.
+- SEED Action Button comes in four sizes, 32, 36, 40 and 52px high, and fills its container or hugs its label.
 - SEED Tabs supports `hug` and `fill`; fill is limited to five stable top-level items, while hug is recommended for six or more or variable categories.
 - Text Field labels and descriptions may wrap; the input value itself remains one line and clips horizontally.
 
@@ -656,12 +772,12 @@ Interpretive claims (editorial, not documented Karrot statements):
 ---
 
 **Verified:** 2026-07-11 (CAP0 evidence v1 + SEED v2 source reconciliation)
-**Tier 1 sources:** https://www.karrotmarket.com/ (marketing live DOM); https://www.karrotmarket.com/about/ (second public surface); https://v2.seed-design.io/foundation/color/palette/ and https://v2.seed-design.io/foundation/typography/ (official SEED); https://github.com/daangn/seed-design/blob/fb4459e90f84e049112395964319b163f980b821/packages/stylesheet/global.css (official token source).
+**Tier 1 sources:** https://www.karrotmarket.com/ (marketing live DOM); https://www.karrotmarket.com/about/ (second public surface); https://seed-design.io/foundations/color/color-role, https://seed-design.io/foundations/color/palette and https://seed-design.io/foundations/typography (official SEED, current); https://v2.seed-design.io/foundation/color/palette/ and https://v2.seed-design.io/foundation/typography/ (SEED v2); https://github.com/daangn/seed-design/blob/fb4459e90f84e049112395964319b163f980b821/packages/stylesheet/global.css (official token source).
 **Tier 2 sources:** https://getdesign.md/karrot and https://styles.refero.design/?q=Karrot were attempted; neither yielded an importable Karrot claim in this run.
 **Tier 2 (Philosophy/founders):** Crunchbase (Karrot + Kim Jae-hyun + Kim Yong-hyun profiles), KED Global ($180M unicorn 2021), Korea Herald (Canada 2M), ZoomInfo (HQ Gangnam), KoreaTechDesk.
 **Style ref:** `toss` (KR neighbor tone, retained).
 **Conflicts unresolved:** none
-**Resolved drift:** current SEED product Primary is `#ff6f0f`; current marketing-web CTA `#ff6600` is retained as a separate surface token. The prior 26px maximum was removed. On 2026-12-29 the current SEED scale (t1 to t14), Pretendard and Karrot Sans were read from the sources and added.
+**Resolved drift:** SEED moved from v2 to V3. On 2026-12-29 its colours (Primary `#ff6f0f` to `#ff6600`, text `#212124` to `#1a1c20`), its scale (t1 to t14) and its Action Button were read from seed-design.io, and Pretendard and Karrot Sans were added. Text Field, Tabs and Snackbar below still come from the v2 pages.
 
 ## Components
 
@@ -727,9 +843,28 @@ These controls are measured on `https://www.karrotmarket.com/`, which served an 
 
 ### SEED Product Components
 
-**Box Button**
-- States: primary, primary-low, secondary, danger, disabled, hover, keyboard
-- Use: Action component with xsmall through xlarge sizes; medium is the documented default
+**Action Button** (read 2026-12-29; it replaced v2's Box Button)
+
+| Size | Height, at least | Radius | Padding | Label |
+|---|---:|---:|---|---|
+| xsmall | 32px | full | 6px 14px | 13 / 18px 700 |
+| small | 36px | 8px | 8px 14px | 14 / 19px 700 |
+| medium | 40px | 8px | 10px 16px | 14 / 19px 700 |
+| large | 52px | 12px | 14px 20px | 18 / 24px 700 |
+
+| Variant | Fill | Label | Pressed | For |
+|---|---|---|---|---|
+| Brand Solid | `#ff6600` | `#ffffff` | `#e14d00` | what connects two neighbours, such as chat; once on a screen |
+| Neutral Solid | `#2a3038` | `#ffffff` | `#555d6d` | the call to action on most screens; once on a screen |
+| Neutral Weak | `#f3f4f5` | `#1a1c20` | `#eeeff1` | everything that is not the call to action |
+| Critical Solid | `#fa342c` | `#ffffff` | `#ca1d13` | what cannot be undone |
+| Brand Outline | none, 1px `#000f3323` | `#ff6600` | `#00000007` | a lesser action, never beside a solid one |
+| Neutral Outline | none, 1px `#000f3323` | `#1a1c20` | `#00000007` | the least of them |
+| Ghost | none | `#1a1c20` | `#00000007` | text and icon only |
+
+- Disabled: fill `#f3f4f5`, label `#d1d3d8`; the outlines and Ghost keep their empty fill. Loading keeps the pressed fill and shows a ring
+- A press also shrinks the button for a moment. SEED defines no hover
+- Labels say what will happen, as a verb: `시작하기`, not `다음`. Never four buttons in a row, and three are discouraged
 
 **Text Field**
 - States: outlined, underlined, focused, disabled, readonly, required, invalid
@@ -787,13 +922,13 @@ Sliders, Text Fields — and each variant above is its own documented component.
 ## Do's and Don'ts
 
 ### Do
-- Use SEED Primary `#ff6f0f` for product-system work.
+- Use `#ff6600` for the brand and for the one action that connects two neighbours; use Neutral Solid `#2a3038` for most other calls to action.
 - Set product text in SEED's stack: the platform's own face first, Pretendard where that is Malgun Gothic.
 - Follow each SEED component's documented states and accessibility behavior.
-- Keep marketing `#ff6600` explicitly scoped to the observed public website.
+- Darken the orange when pressed, to `#e14d00`; V3 no longer lightens it.
 
 ### Don't
-- Don't relabel marketing `#ff6600` as SEED carrot-500.
+- Don't use the v2 orange `#ff6f0f` or its light hover `#ff9e66` in new work.
 - Don't set product text in Karrot Sans, and don't call its substitute by its name.
 - Don't reuse the retired 26px maximum; current SEED heading roles reach 48px.
 - Don't turn the karrotmarket.com listing card into native-app cards or sheets; it is a measured web-feed component, and native-app geometry remains unmeasured.
@@ -829,21 +964,20 @@ Karrot speaks like a trustworthy neighbor who just moved in next door: warm, pla
 ## Agent Prompt Guide
 
 ### Quick Color Reference
-- Product Primary: `#ff6f0f`
-- Product Hover / Pressed: `#ff9e66`
-- Marketing CTA only: `#ff6600`
-- Canvas: `#ffffff`; Background: `#f2f3f6`; Surface: `#f7f8fa`
-- Foreground: `#212124`; Muted: `#868b94`; Hairline: `#eaebee`
-- Danger: `#fa2314`; Accent: `#009ceb`; Success: `#1aa174`
+- Brand and marketing CTA: `#ff6600`; pressed: `#e14d00`; tint: `#fff2ec`
+- Neutral call to action: `#2a3038`
+- Canvas: `#ffffff`; Background: `#f3f4f5`; Surface: `#f7f8f9`
+- Text: `#1a1c20`, then `#555d6d`, then `#868b94`; Divider: `#00000010`, which is `#efefef` on white
+- Error: `#fa342c`; Info: `#217cf9`; Success: `#079171`; Warning: `#9b7821`
 
 ### Example Component Prompts
-- "Build a SEED primary action using semantic Primary `#ff6f0f`; use the Box Button's documented size and state contract rather than inventing geometry."
+- "Build a SEED Brand Solid button: `#ff6600`, white 18px/700 label, at least 52px high, 12px radius, 14px 20px padding; pressed `#e14d00`; disabled `#f3f4f5` with a `#d1d3d8` label."
 - "Build a Karrot marketing header CTA with observed `#ff6600`, white text, 14px/500 in the device's own face, 36px height, and full-pill radius."
 - "Create a SEED text field with outlined and underlined variants, explicit label, error message, focused, readonly, required, invalid, and disabled states."
 
 ### Iteration Guide
 1. Choose the target surface first: SEED product system or Karrot marketing web.
-2. Keep `#ff6f0f` and `#ff6600` distinct.
+2. Take every colour from a SEED role; use the palette only where no role fits.
 3. Start from `--seed-font-family` and load Pretendard for Windows; keep Karrot Sans, or its labeled substitute, for brand pages.
 4. Use only the 4/8/12/16/64 spacing observations as canonical shared values.
 5. Source component behavior from the current SEED page for that component.
@@ -855,7 +989,7 @@ Karrot speaks like a trustworthy neighbor who just moved in next door: warm, pla
 ### Known Gaps
 
 - **Contrast, `marketing-primary`.** Text `#ffffff` on `#ff6600` measures 2.94:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `box-button`.** Text `#ffffff` on `#ff6f0f` measures 2.79:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast, `action-button`.** Text `#ffffff` on `#ff6600` measures 2.94:1, below the WCAG AA 4.5:1 minimum for normal-size text. SEED checks its pairs by APCA instead. Recorded as published, not adjusted.
 - **Contrast, `marketing-secondary`.** Text `#1a1c20` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `marketing-ghost`.** Text `#1a1c20` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `flag-menu-button`.** Text `#1a1c20` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
