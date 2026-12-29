@@ -1,13 +1,15 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { after } from "next/server";
 import { errorEnvelope } from "@/lib/mcp/contracts";
-import { clientIp, countNonMcpGet, mcpRateLimit, originAllowed } from "@/lib/mcp/operations";
+import { clientIp, countNonMcpGet, MAX_REQUESTS_DAY, mcpRateLimit, originAllowed } from "@/lib/mcp/operations";
 import { MAX_RESPONSE_BYTES, toolResult } from "@/lib/mcp/response";
 import { createMcpServer } from "@/lib/mcp/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
+/** Said to an agent that can still get its answer another way. */
+const DAY_SPENT = `This address has used its ${MAX_REQUESTS_DAY.toLocaleString("en-US")} calls for today; they start again at 00:00 UTC. Every reference stays readable at https://oh-my-design.kr/<id>/design.md`;
 
 function httpError(status: number, message: string, headers?: HeadersInit): Response {
   return Response.json({ jsonrpc: "2.0", id: null, ...errorEnvelope("transport_error", message), error: { code: -32000, message } }, { status, headers });
@@ -55,7 +57,7 @@ async function handle(request: Request): Promise<Response> {
     return httpError(429, message, headers);
   };
   const rate = await mcpRateLimit(ip);
-  if (!rate.ok) return limited(rate.retryAfterSec);
+  if (!rate.ok) return limited(rate.retryAfterSec, rate.day && DAY_SPENT);
   if (request.method === "OPTIONS") {
     headers.set("access-control-allow-methods", "GET, POST, DELETE, OPTIONS");
     headers.set("access-control-allow-headers", "content-type, mcp-protocol-version, mcp-session-id, last-event-id, mcp-method, mcp-name");
@@ -71,7 +73,7 @@ async function handle(request: Request): Promise<Response> {
   const { messages, pictures } = await asksFor(request.clone());
   if (messages > 1) {
     const batch = await mcpRateLimit(ip, messages - 1);
-    if (!batch.ok) return limited(batch.retryAfterSec);
+    if (!batch.ok) return limited(batch.retryAfterSec, batch.day && DAY_SPENT);
   }
   if (pictures > 1) return httpError(400, "Ask for one picture per request.", headers);
   if (pictures) {

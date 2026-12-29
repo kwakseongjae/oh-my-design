@@ -13,11 +13,10 @@ export const MAX_REQUESTS = 600;
 /** Pictures (get_screen_context, image) are counted a second time, on their own: each is a read from the image store. */
 export const MAX_PICTURES = 60;
 /**
- * The same address over one UTC day. The minute alone let 864,000 calls a day through. A task takes about ten calls, so this
- * is five thousand tasks from one address: far above what a person or a busy app does, and a stop for a script left running.
+ * The same address over one UTC day (owner, 2026-12-29). A task takes about ten calls, so this is about a hundred tasks.
+ * Pictures need no day of their own: each one is a call too. People behind one shared address share this as well.
  */
-export const MAX_REQUESTS_DAY = 50_000;
-export const MAX_PICTURES_DAY = 5_000;
+export const MAX_REQUESTS_DAY = 1_000;
 
 // Both counts and their expiry are atomic, so an interrupted request cannot leave a permanent key, and cost one command.
 const RATE_SCRIPT = `
@@ -32,7 +31,7 @@ const DAY_SECONDS = 24 * 60 * 60;
 const untilMidnight = () => DAY_SECONDS - (Math.floor(Date.now() / 1000) % DAY_SECONDS);
 
 /** `calls`: how many to count, one unless a batch brought more. Only an expiring keyed digest reaches Redis, never the IP address itself. */
-export async function mcpRateLimit(ip: string, calls = 1, kind: "calls" | "pictures" = "calls", redis: Pick<Redis, "eval"> | null = getRedis()): Promise<{ ok: boolean; retryAfterSec: number }> {
+export async function mcpRateLimit(ip: string, calls = 1, kind: "calls" | "pictures" = "calls", redis: Pick<Redis, "eval"> | null = getRedis()): Promise<{ ok: boolean; retryAfterSec: number; day?: true }> {
   if (!redis) return { ok: true, retryAfterSec: 0 };
   try {
     const secret = process.env.OMD_KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -40,7 +39,7 @@ export async function mcpRateLimit(ip: string, calls = 1, kind: "calls" | "pictu
     const digest = createHmac("sha256", secret).update(`${dayBucket()}:${ip}`).digest("hex");
     const pictures = kind === "pictures", key = `omd:mcp:v2:rate:${pictures ? "pictures:" : ""}`;
     const [count, ttl, today] = await redis.eval(RATE_SCRIPT, [key + digest, `${key}day:${digest}`], [WINDOW_SECONDS, calls, DAY_SECONDS]) as [number, number, number];
-    if (today > (pictures ? MAX_PICTURES_DAY : MAX_REQUESTS_DAY)) return { ok: false, retryAfterSec: untilMidnight() };
+    if (!pictures && today > MAX_REQUESTS_DAY) return { ok: false, retryAfterSec: untilMidnight(), day: true };
     const ok = count <= (pictures ? MAX_PICTURES : MAX_REQUESTS);
     return { ok, retryAfterSec: ok ? 0 : Math.max(1, ttl) };
   } catch {

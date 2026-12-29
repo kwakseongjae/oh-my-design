@@ -512,7 +512,10 @@ it("stops an address for the rest of the UTC day once it has spent the day's cal
     const [day] = [...mocks.windows.keys()].filter((key) => key.includes(":day:"));
     mocks.windows.set(day, MAX_REQUESTS_DAY - 1);
     expect((await mcpRateLimit("203.0.113.10")).ok).toBe(true);
-    expect(await mcpRateLimit("203.0.113.10")).toEqual({ ok: false, retryAfterSec: 3600 });
+    expect(await mcpRateLimit("203.0.113.10")).toEqual({ ok: false, retryAfterSec: 3600, day: true });
+    const over = await rpc("tools/list", undefined, { "x-forwarded-for": "203.0.113.10" });
+    expect(over.response.status).toBe(429);
+    expect(MAX_REQUESTS_DAY).toBe(1000);
     expect((await mcpRateLimit("203.0.113.11")).ok).toBe(true);
     vi.setSystemTime(new Date("2026-12-30T00:00:01Z"));
     expect((await mcpRateLimit("203.0.113.10")).ok).toBe(true);
