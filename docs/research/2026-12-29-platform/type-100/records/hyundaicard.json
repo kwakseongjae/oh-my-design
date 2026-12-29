@@ -76,7 +76,7 @@
    "source": "hyundaicard-home-type",
    "method": "computed-style",
    "family": [
-    "Apple SD Gothic Neo, sans-serif",
+    "-apple-system, Apple SD Gothic Neo, sans-serif",
     "hyundaicard-home-2026-12",
     "hyundaicard-home-type",
     "computed-style"

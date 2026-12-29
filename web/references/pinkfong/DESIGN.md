@@ -10,13 +10,13 @@ typography:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 25.144px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: links and dates
   corporate-heading:
     fontSize: 38px
     fontWeight: 700
     lineHeight: 59.717px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: title of a business
   brand-display:
     fontSize: 48px
@@ -28,43 +28,43 @@ typography:
     fontSize: 50px
     fontWeight: 700
     lineHeight: 70px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: first line of the home page
   corporate-part:
     fontSize: 35px
     fontWeight: 700
     lineHeight: 55.0025px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: content, partnership, products
   corporate-menu:
     fontSize: 30px
     fontWeight: 700
     lineHeight: 64px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: open menu
   corporate-lead:
     fontSize: 22px
     fontWeight: 400
     lineHeight: 34.573px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: introduction of the company
   corporate-text:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 26.7155px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: text on the home page
   corporate-legal:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 22.001px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: footer
   corporate-item:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 37.716px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: title of a work
 rounded:
   none: 0px

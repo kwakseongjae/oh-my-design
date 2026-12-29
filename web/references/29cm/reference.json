@@ -456,30 +456,6 @@
         "method": "live-inspect",
         "captured": "2026-07-11"
       },
-      "typography.body.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.body.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.body.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.body.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
       "components.ghost-outline.hover": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
@@ -1545,11 +1521,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 86,
+      "warnings": 85,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 18,
+      "unknown-typography-property": 17,
       "extension-component-property": 58,
       "contrast-ratio": 1,
       "orphaned-tokens": 9
@@ -1565,12 +1541,6 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.editorial-title.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.body.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -2111,8 +2081,8 @@
             }
           },
           "reason": {
-            "ko": "영문의 너비와 굵기가 거의 같고 모양이 둥글고 담백합니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
-            "en": "Almost the same width and darkness in Latin, round and plain. It has no Hangul, so pair it with a Korean face."
+            "ko": "500 이하의 영문에 씁니다. 400과 500에서 재었고 너비와 굵기가 거의 같습니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+            "en": "For Latin up to 500, measured at 400 and 500, with almost the same width and darkness. It has no Hangul, so pair it with a Korean face."
           }
         },
         "hangul": {
@@ -2150,8 +2120,8 @@
             }
           },
           "reason": {
-            "ko": "가늘거나 보통인 굵기에서 너비가 거의 같습니다. 더 옅고, 굵어져도 세리프로 바뀌지 않습니다.",
-            "en": "At light and regular weights the width is almost the same. It is lighter, and it never turns into a serif."
+            "ko": "500 이하에 씁니다. 400과 500에서 재었고 너비가 거의 같습니다. 더 옅고, 굵어져도 세리프로 바뀌지 않습니다.",
+            "en": "For weights up to 500, measured at 400 and 500. The width is almost the same. It is lighter, and it never turns into a serif."
           }
         }
       }
@@ -2194,8 +2164,8 @@
               }
             },
             "reason": {
-              "ko": "가늘거나 보통인 굵기에 알맞습니다. 둥근 영문이 29CM 로고와 결이 같습니다.",
-              "en": "For light and regular weights. Its round Latin has the feel of the 29CM logo."
+              "ko": "500 이하에 씁니다. 400과 500에서 재었습니다. 둥근 영문이 29CM 로고와 결이 같습니다.",
+              "en": "For weights up to 500, measured at 400 and 500. Its round Latin has the feel of the 29CM logo."
             }
           },
           {
@@ -2233,8 +2203,8 @@
               }
             },
             "reason": {
-              "ko": "굵은 제목에 씁니다. 굵어지며 세리프가 되는 29CM 서체의 모습에 가깝고 글자는 더 넓습니다.",
-              "en": "For bold headlines. It is close to what the 29CM face becomes when heavy, and wider."
+              "ko": "700과 800의 제목에 씁니다. 29CM 서체 800을 이 서체 700과 견주었습니다. 굵어지며 세리프가 되는 모습에 가깝고 글자는 더 넓습니다.",
+              "en": "For headlines at 700 and 800. Its 700 was compared with 800 of the 29CM face. It is close to what that face becomes when heavy, and wider."
             }
           }
         ]
@@ -2254,7 +2224,6 @@
     "numeric": [
       "typography.nav-display.fontSize",
       "typography.editorial-title.fontSize",
-      "typography.body.fontSize",
       "typography.product-brand.fontSize",
       "typography.product-name.fontSize",
       "typography.product-price.fontSize",

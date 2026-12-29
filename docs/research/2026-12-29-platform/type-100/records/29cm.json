@@ -2,43 +2,101 @@
  "id": "29cm",
  "read": "2026-12-29",
  "surfaces": [
-  { "id": "home-2026-12", "kind": "storefront", "url": "https://www.29cm.co.kr/", "inspected": "2026-12-29" },
+  {
+   "id": "home-2026-12",
+   "kind": "storefront",
+   "url": "https://www.29cm.co.kr/",
+   "inspected": "2026-12-29"
+  },
   {
    "id": "best-2026-12",
    "kind": "catalog",
    "url": "https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30",
    "inspected": "2026-12-29"
   },
-  { "id": "magazine-2026-12", "kind": "editorial", "url": "https://www.29cm.co.kr/29magazine", "inspected": "2026-12-29" },
-  { "id": "product-2026-12", "kind": "product-detail", "url": "https://www.29cm.co.kr/products/3970725", "inspected": "2026-12-29" },
-  { "id": "editorial-face", "kind": "brand", "url": "https://www.29cm.co.kr/content/29-editorial/about", "inspected": "2026-12-29" }
+  {
+   "id": "magazine-2026-12",
+   "kind": "editorial",
+   "url": "https://www.29cm.co.kr/29magazine",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "product-2026-12",
+   "kind": "product-detail",
+   "url": "https://www.29cm.co.kr/products/3970725",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "editorial-face",
+   "kind": "brand",
+   "url": "https://www.29cm.co.kr/content/29-editorial/about",
+   "inspected": "2026-12-29"
+  }
  ],
  "sources": [
-  { "id": "home-live-2026-12", "kind": "product-surface", "url": "https://www.29cm.co.kr/", "captured": "2026-12-29" },
+  {
+   "id": "home-live-2026-12",
+   "kind": "product-surface",
+   "url": "https://www.29cm.co.kr/",
+   "captured": "2026-12-29"
+  },
   {
    "id": "best-live-2026-12",
    "kind": "product-surface",
    "url": "https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30",
    "captured": "2026-12-29"
   },
-  { "id": "magazine-live-2026-12", "kind": "product-surface", "url": "https://www.29cm.co.kr/29magazine", "captured": "2026-12-29" },
-  { "id": "product-live-2026-12", "kind": "product-surface", "url": "https://www.29cm.co.kr/products/3970725", "captured": "2026-12-29" },
-  { "id": "editorial-face-page", "kind": "official-doc", "url": "https://www.29cm.co.kr/content/29-editorial/about", "captured": "2026-12-29" }
+  {
+   "id": "magazine-live-2026-12",
+   "kind": "product-surface",
+   "url": "https://www.29cm.co.kr/29magazine",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "product-live-2026-12",
+   "kind": "product-surface",
+   "url": "https://www.29cm.co.kr/products/3970725",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "editorial-face-page",
+   "kind": "official-doc",
+   "url": "https://www.29cm.co.kr/content/29-editorial/about",
+   "captured": "2026-12-29"
+  }
  ],
- "roles": { "sans": [ "29CM Editorial", "home-2026-12", "home-live-2026-12", "computed-style" ] },
+ "roles": {
+  "sans": [
+   "29CM Editorial",
+   "home-2026-12",
+   "home-live-2026-12",
+   "computed-style"
+  ]
+ },
  "faces": {
   "29CM Editorial": {
-   "scripts": ["hangul", "latin"],
-   "evidence": ["official-product-use", "live-surface-use", "official-distributed-asset"],
-   "surface": "every text of 29cm.co.kr since October 2026",
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use",
+    "official-distributed-asset"
+   ],
+   "surface": "every text of the home page, the BEST ranking, a 29Magazine list and one product page (2026-12-29)",
    "source": "https://www.29cm.co.kr/content/29-editorial/about",
    "licence": "https://www.29cm.co.kr/content/29-editorial/about",
    "distribution": "none-asserted",
    "note": "Free for non-commercial use only: any commercial use needs written permission from Musinsa, and the file may not be changed.",
-   "platforms": ["web"]
+   "platforms": [
+    "web"
+   ]
   }
  },
- "substitutes": { "29CM Editorial": "29cm.editorial-sans" },
+ "substitutes": {
+  "29CM Editorial": "29cm.editorial-sans"
+ },
  "steps": [
   {
    "surface": "home-2026-12",
@@ -59,8 +117,20 @@
      "fontFamily": "29CM Editorial, sans-serif",
      "use": "Main menu once the page is scrolled"
     },
-    "nav-category": { "fontSize": "16px", "fontWeight": 600, "lineHeight": "22.4px", "fontFamily": "29CM Editorial, sans-serif", "use": "Category menu" },
-    "section-title": { "fontSize": "22px", "fontWeight": 700, "lineHeight": "29.92px", "fontFamily": "29CM Editorial, sans-serif", "use": "Home story title" },
+    "nav-category": {
+     "fontSize": "16px",
+     "fontWeight": 600,
+     "lineHeight": "22.4px",
+     "fontFamily": "29CM Editorial, sans-serif",
+     "use": "Category menu"
+    },
+    "section-title": {
+     "fontSize": "22px",
+     "fontWeight": 700,
+     "lineHeight": "29.92px",
+     "fontFamily": "29CM Editorial, sans-serif",
+     "use": "Home story title"
+    },
     "section-lead": {
      "fontSize": "15px",
      "fontWeight": 400,
@@ -68,10 +138,34 @@
      "fontFamily": "29CM Editorial, sans-serif",
      "use": "Line under a home story title"
     },
-    "product-brand": { "fontSize": "11px", "fontWeight": 700, "lineHeight": "14.96px", "fontFamily": "29CM Editorial, sans-serif", "use": "Product-card brand" },
-    "product-name": { "fontSize": "12px", "fontWeight": 400, "lineHeight": "16.32px", "fontFamily": "29CM Editorial, sans-serif", "use": "Product-card item name" },
-    "product-price": { "fontSize": "13px", "fontWeight": 700, "lineHeight": "18.2px", "fontFamily": "29CM Editorial, sans-serif", "use": "Price and discount" },
-    "caption": { "fontSize": "10px", "fontWeight": 500, "lineHeight": "12px", "fontFamily": "29CM Editorial, sans-serif", "use": "Shipping and product flags" }
+    "product-brand": {
+     "fontSize": "11px",
+     "fontWeight": 700,
+     "lineHeight": "14.96px",
+     "fontFamily": "29CM Editorial, sans-serif",
+     "use": "Product-card brand"
+    },
+    "product-name": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "16.32px",
+     "fontFamily": "29CM Editorial, sans-serif",
+     "use": "Product-card item name"
+    },
+    "product-price": {
+     "fontSize": "13px",
+     "fontWeight": 700,
+     "lineHeight": "18.2px",
+     "fontFamily": "29CM Editorial, sans-serif",
+     "use": "Price and discount"
+    },
+    "caption": {
+     "fontSize": "10px",
+     "fontWeight": 500,
+     "lineHeight": "12px",
+     "fontFamily": "29CM Editorial, sans-serif",
+     "use": "Shipping and product flags"
+    }
    }
   },
   {
@@ -79,8 +173,20 @@
    "source": "magazine-live-2026-12",
    "method": "computed-style",
    "roles": {
-    "editorial-title": { "fontSize": "23px", "fontWeight": 600, "lineHeight": "29.9px", "fontFamily": "29CM Editorial, sans-serif", "use": "29Magazine story title" },
-    "editorial-excerpt": { "fontSize": "14px", "fontWeight": 400, "lineHeight": "23.8px", "fontFamily": "29CM Editorial, sans-serif", "use": "29Magazine story line" }
+    "editorial-title": {
+     "fontSize": "23px",
+     "fontWeight": 600,
+     "lineHeight": "29.9px",
+     "fontFamily": "29CM Editorial, sans-serif",
+     "use": "29Magazine story title"
+    },
+    "editorial-excerpt": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "23.8px",
+     "fontFamily": "29CM Editorial, sans-serif",
+     "use": "29Magazine story line"
+    }
    }
   },
   {
@@ -88,8 +194,20 @@
    "source": "best-live-2026-12",
    "method": "computed-style",
    "roles": {
-    "page-title": { "fontSize": "28px", "fontWeight": 700, "lineHeight": "38.08px", "fontFamily": "29CM Editorial, sans-serif", "use": "BEST page title" },
-    "list-brand": { "fontSize": "12px", "fontWeight": 700, "lineHeight": "16.32px", "fontFamily": "29CM Editorial, sans-serif", "use": "Brand in the BEST ranking" },
+    "page-title": {
+     "fontSize": "28px",
+     "fontWeight": 700,
+     "lineHeight": "38.08px",
+     "fontFamily": "29CM Editorial, sans-serif",
+     "use": "BEST page title"
+    },
+    "list-brand": {
+     "fontSize": "12px",
+     "fontWeight": 700,
+     "lineHeight": "16.32px",
+     "fontFamily": "29CM Editorial, sans-serif",
+     "use": "Brand in the BEST ranking"
+    },
     "list-name": {
      "fontSize": "13px",
      "fontWeight": 400,
@@ -140,7 +258,7 @@
    "url": "https://www.29cm.co.kr/content/29-editorial/about"
   },
   {
-   "claim": "announced",
+   "claim": "announced, by a press article",
    "value": "2026-10-07, in use from 2026-10-09; developed by 29CM",
    "url": "https://www.etnews.com/20261007000099",
    "method": "press"
@@ -153,8 +271,8 @@
    "family": "Asta Sans",
    "target": "29cm.editorial-sans",
    "reason": {
-    "ko": "가늘거나 보통인 굵기에서 너비가 거의 같습니다. 더 옅고, 굵어져도 세리프로 바뀌지 않습니다.",
-    "en": "At light and regular weights the width is almost the same. It is lighter, and it never turns into a serif."
+    "ko": "500 이하에 씁니다. 400과 500에서 재었고 너비가 거의 같습니다. 더 옅고, 굵어져도 세리프로 바뀌지 않습니다.",
+    "en": "For weights up to 500, measured at 400 and 500. The width is almost the same. It is lighter, and it never turns into a serif."
    }
   },
   {
@@ -162,7 +280,10 @@
    "script": "hangul",
    "family": "Wanted Sans Variable",
    "target": "29cm.editorial-sans",
-   "reason": { "ko": "가늘거나 보통인 굵기에 알맞습니다. 둥근 영문이 29CM 로고와 결이 같습니다.", "en": "For light and regular weights. Its round Latin has the feel of the 29CM logo." }
+   "reason": {
+    "ko": "500 이하에 씁니다. 400과 500에서 재었습니다. 둥근 영문이 29CM 로고와 결이 같습니다.",
+    "en": "For weights up to 500, measured at 400 and 500. Its round Latin has the feel of the 29CM logo."
+   }
   },
   {
    "for": "29CM Editorial",
@@ -170,8 +291,8 @@
    "family": "Hahmlet",
    "target": "29cm.editorial-serif",
    "reason": {
-    "ko": "굵은 제목에 씁니다. 굵어지며 세리프가 되는 29CM 서체의 모습에 가깝고 글자는 더 넓습니다.",
-    "en": "For bold headlines. It is close to what the 29CM face becomes when heavy, and wider."
+    "ko": "700과 800의 제목에 씁니다. 29CM 서체 800을 이 서체 700과 견주었습니다. 굵어지며 세리프가 되는 모습에 가깝고 글자는 더 넓습니다.",
+    "en": "For headlines at 700 and 800. Its 700 was compared with 800 of the 29CM face. It is close to what that face becomes when heavy, and wider."
    }
   },
   {
@@ -180,8 +301,8 @@
    "family": "Reddit Sans",
    "target": "29cm.editorial-sans",
    "reason": {
-    "ko": "영문의 너비와 굵기가 거의 같고 모양이 둥글고 담백합니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
-    "en": "Almost the same width and darkness in Latin, round and plain. It has no Hangul, so pair it with a Korean face."
+    "ko": "500 이하의 영문에 씁니다. 400과 500에서 재었고 너비와 굵기가 거의 같습니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+    "en": "For Latin up to 500, measured at 400 and 500, with almost the same width and darkness. It has no Hangul, so pair it with a Korean face."
    }
   }
  ],
@@ -203,13 +324,23 @@
     "control-fill": "#f0f0f0"
    }
   },
-  { "group": "colors", "surface": "home-2026-12", "source": "home-live-2026-12", "method": "computed-style", "values": { "border": "#dddddd" } },
+  {
+   "group": "colors",
+   "surface": "home-2026-12",
+   "source": "home-live-2026-12",
+   "method": "computed-style",
+   "values": {
+    "border": "#dddddd"
+   }
+  },
   {
    "group": "colors",
    "surface": "magazine-2026-12",
    "source": "magazine-live-2026-12",
    "method": "computed-style",
-   "values": { "ink-secondary": "#303033" }
+   "values": {
+    "ink-secondary": "#303033"
+   }
   },
   {
    "group": "components",
@@ -223,9 +354,11 @@
      "hover": "no visible change (measured 2026-12-29)",
      "pressed": "bg #f0f0f0",
      "focus": "outline 1px #375fff, offset 2px (authored, not the browser ring) — measured 2026-12-29",
-     "states": "rest, hover, pressed and keyboard focus measured on the home '더보기' on 2026-12-29, after the October redesign: the text and the pressed fill changed, the shape did not"
+     "states": "rest, hover, pressed and keyboard focus measured on the home '더보기' on 2026-12-29, against the readings before the new face: the text and the pressed fill changed, the shape did not"
     },
-    "nav-display-link": { "textColor": "#1f1f1f" }
+    "nav-display-link": {
+     "textColor": "#1f1f1f"
+    }
    }
   },
   {
@@ -242,7 +375,7 @@
      "hover": "no visible change (measured 2026-12-29)",
      "pressed": "fg #8a8a8a (label)",
      "focus": "outline 1px #375fff, offset 1px (authored) — measured 2026-12-29",
-     "states": "rest, selected, hover, pressed and keyboard focus measured 2026-12-29 on '일간', after the October redesign: the greys changed, the shape did not"
+     "states": "rest, selected, hover, pressed and keyboard focus measured 2026-12-29 on '일간', against the readings before the new face: the greys changed, the shape did not"
     }
    }
   },
@@ -252,18 +385,86 @@
    "surface": "product-2026-12",
    "source": "product-live-2026-12",
    "method": "computed-style",
-   "values": { "buy-cta": { "backgroundColor": "#1f1f1f" }, "carousel-control": { "backgroundColor": "rgba(0,0,0,0.38)" } }
+   "values": {
+    "buy-cta": {
+     "backgroundColor": "#1f1f1f"
+    },
+    "carousel-control": {
+     "backgroundColor": "rgba(0,0,0,0.38)"
+    }
+   }
   }
  ],
  "was": {
-  "colors.primary": ["#000000", "2026-07-11"],
-  "colors.foreground": ["#000000", "2026-07-11"],
-  "colors.muted": ["#5d5d5d", "2026-07-11"],
-  "colors.ink-tertiary": ["#474747", "2026-07-11"],
-  "components.ghost-outline": ["text #000000, pressed #f4f4f4 with #474747", "2026-09-29"],
-  "components.nav-display-link": ["text #000000", "2026-07-11"],
-  "components.period-chip": ["fill rgba(93,93,93,0.08), label #474747, selected #000000, pressed #5d5d5d", "2026-09-29"],
-  "components.buy-cta": ["fill #000000", "2026-09-29"],
-  "components.carousel-control": ["fill rgba(0,0,0,0.5)", "2026-07-11"]
- }
+  "colors.primary": [
+   "#000000",
+   "2026-07-11"
+  ],
+  "colors.foreground": [
+   "#000000",
+   "2026-07-11"
+  ],
+  "colors.muted": [
+   "#5d5d5d",
+   "2026-07-11"
+  ],
+  "colors.ink-tertiary": [
+   "#474747",
+   "2026-07-11"
+  ],
+  "components.ghost-outline": [
+   "text #000000, pressed #f4f4f4 with #474747",
+   "2026-09-29"
+  ],
+  "components.nav-display-link": [
+   "text #000000",
+   "2026-07-11"
+  ],
+  "components.period-chip": [
+   "fill rgba(93,93,93,0.08), label #474747, selected #000000, pressed #5d5d5d",
+   "2026-09-29"
+  ],
+  "components.buy-cta": [
+   "fill #000000",
+   "2026-09-29"
+  ],
+  "components.carousel-control": [
+   "fill rgba(0,0,0,0.5)",
+   "2026-07-11"
+  ],
+  "body": [
+   "16px / 1.5, 400",
+   "2026-07-11"
+  ]
+ },
+ "forWeights": {
+  "29CM Editorial": {
+   "Asta Sans": [
+    300,
+    500
+   ],
+   "Wanted Sans Variable": [
+    300,
+    500
+   ],
+   "Reddit Sans": [
+    300,
+    500
+   ],
+   "Hahmlet": [
+    700,
+    800
+   ]
+  }
+ },
+ "setAt": {
+  "29CM Editorial": {
+   "Hahmlet": {
+    "800": 700
+   }
+  }
+ },
+ "drop": [
+  "body"
+ ]
 }

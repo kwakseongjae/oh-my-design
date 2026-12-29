@@ -361,7 +361,7 @@ fonts:
       platforms:
         - web
       source: https://github.com/toss/tossface
-      licence: 'Toss''s own: free to use and pass on, not to sell or alter'
+      licence: 'Toss''s own licence: free to use and pass on. A copy that is bundled or passed on must carry the copyright notice and the whole licence text; the font may not be sold by itself, and only permitted changes are allowed'
       distribution: public
       note: Loaded on the TDS typography page on 2026-12-29; toss.tech declares it and did not load it.
   safeDefaults:
@@ -543,13 +543,13 @@ It holds all 11,172 Hangul syllables. Toss does not hand it out: it tells partne
 |---|---|
 | **Official product-use** | Toss Product Sans for the app, the affiliates and print |
 | **Live surface-use** | Toss Product Sans on toss.im, toss.tech and the TDS documentation; Tossface loaded on the documentation, for emoji |
-| **Official distributed asset** | Tossface, from github.com/toss/tossface under Toss's own licence: free to use and pass on, not to sell or alter. Toss Product Sans is not distributed |
+| **Official distributed asset** | Tossface, from github.com/toss/tossface under [Toss's own licence](https://raw.githubusercontent.com/toss/tossface/main/LICENSE): free to use and pass on, if a bundled or redistributed copy carries the copyright notice and the whole licence text; the font may not be sold by itself, and only changes the licence permits are allowed. Toss Product Sans is not distributed |
 | **Declared-only** | SF Pro KR and other system faces further down the stack |
 | **Unresolved** | The numeric weights behind TDS's weight names |
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Toss Product Sans. Toss does not hand it out, so a project outside Toss cannot install it.
+- **Brand face:** Toss Product Sans. Toss answers partners that it does not provide the font separately (Apps in Toss FAQ), and no public way to get it was found.
 - **Substitute for Latin, not the brand face:** IBM Plex Sans, 0.5% wider with an x-height 1.2% taller, a little squarer and more technical. For a softer page take Manrope: nearly the same darkness, 2% wider and rounder.
 - **Substitute for Hangul, not the brand face:** Pretendard Variable, 1.3% wider, 0.7% lower and 2% lighter. It is not on Google Fonts; there Asta Sans is nearest, with the same width to 0.3% and 3% lighter. IBM Plex Sans KR is more than twice as far off as Asta Sans.
 - **Figures, in any of them:** fixed width (`font-variant-numeric: tabular-nums`) where numbers are compared or change live, proportional for one large amount, as Toss does.
@@ -714,7 +714,7 @@ Toss Product Sans was designed with Korean text, numbers, and symbols as one pro
 
 - **Contrast, `tds-button`.** Text `#ffffff` on `#3182f6` measures 3.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Elevation and motion.** No shadow, duration, or easing value is verified as a product token.
-- **Font licence.** Toss does not provide Toss Product Sans to outside projects (Apps in Toss FAQ, read 2026-12-29). Tossface, the emoji face, is free to use and pass on under Toss's own licence, which forbids selling or altering it.
+- **Font licence.** Toss does not provide Toss Product Sans to outside projects (Apps in Toss FAQ, read 2026-12-29). Tossface, the emoji face, is free to use under Toss's own licence. Whoever bundles or redistributes it must include the copyright notice and the whole licence text; selling the font by itself is forbidden, and so are changes the licence does not permit.
 - **Spacing and radius scale.** The official TDS documentation publishes no spacing scale and no radius tokens (foundation pages checked 2026-10-13). The `spacing` xs–xxl and `rounded` sm/md values are clusters measured on the TDS documentation pages, kept because they are sourced to that capture; they are not TDS tokens. The button radii are the rendered official Button component, whose page states no radius or height.
 - **Button pressed and focus.** The TDS Button page names `--button-pressed-opacity` and `--button-pressed-background-color` without values and states no focus ring. The `pressed` and `focus` values come from the 2026-09-17 computed-style capture of that page, not from the documentation text.
 - **Coverage.** Four of 43 published TDS components are measured; marketing CTA hover states were not captured.

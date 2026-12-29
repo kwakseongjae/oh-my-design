@@ -114,7 +114,7 @@
    "source": "pinkfong-home-type",
    "method": "computed-style",
    "family": [
-    "Apple SD Gothic Neo, sans-serif",
+    "-apple-system, Apple SD Gothic Neo, sans-serif",
     "pinkfong-home-2026-12",
     "pinkfong-home-type",
     "computed-style"
@@ -169,7 +169,7 @@
    "source": "pinkfong-business-type",
    "method": "computed-style",
    "family": [
-    "Apple SD Gothic Neo, sans-serif",
+    "-apple-system, Apple SD Gothic Neo, sans-serif",
     "pinkfong-business-2026-12",
     "pinkfong-business-type",
     "computed-style"

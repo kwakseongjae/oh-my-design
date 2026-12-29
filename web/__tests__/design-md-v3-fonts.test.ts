@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkV3, PLATFORMS } from "../scripts/lib/design-md-v3-check.mjs";
+import { checkV3, contrastOnKnownGround, PLATFORMS } from "../scripts/lib/design-md-v3-check.mjs";
 import { parseV3 } from "../scripts/lib/design-md-v3.mjs";
 import { buildBrief } from "@/lib/brief/brief";
 
@@ -41,5 +41,16 @@ describe("optional font fields", () => {
 
   it("knows only the platforms of the spec", () => {
     expect(check({ platforms: ["phone"] }, sidecar()).join()).toContain(PLATFORMS.join(", "));
+  });
+});
+
+describe("contrast warnings", () => {
+  const pair = (fg: string, bg: string) => ({ rule: "contrast-ratio", path: "components.chip", message: `textColor (${fg}) on backgroundColor (${bg}) has contrast ratio 1.27:1, below WCAG AA minimum of 4.5:1.` });
+  const report = (...findings: object[]) => ({ summary: { errors: 0, warnings: findings.length, infos: 0 }, findings });
+
+  it("asks a file to state a pair of two opaque colours, and says nothing of one it can see through", () => {
+    expect(contrastOnKnownGround(report(pair("#1f1f1f", "#00000000"), pair("#00000080", "#ffffff"), pair("#ffffff", "#ff6600")))).toEqual([pair("#ffffff", "#ff6600")]);
+    expect(checkV3({ text: file({}), sidecar: undefined, lint: report(pair("#1f1f1f", "#00000000")) })).toEqual([]);
+    expect(checkV3({ text: file({}), sidecar: undefined, lint: report(pair("#ffffff", "#ff6600")) }).join()).toContain("contrast");
   });
 });

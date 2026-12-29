@@ -27,6 +27,15 @@ export function v3Section(body, name) {
   return "";
 }
 
+/**
+ * The lint's contrast warnings that say something: both colours opaque. It reads `transparent` as black
+ * (#00000000) and ignores alpha, so a pair with a see-through colour has a ratio nobody ever sees; what
+ * lies behind it is not in the file.
+ */
+export function contrastOnKnownGround(lint) {
+  return lint.findings.filter((f) => f.rule === "contrast-ratio" && !/\(#[0-9a-f]{6}(?!ff)[0-9a-f]{2}\)/i.test(f.message));
+}
+
 export function checkV3({ text, sidecar, lint }) {
   const problems = [];
   const parsed = parseV3(text);
@@ -53,7 +62,7 @@ export function checkV3({ text, sidecar, lint }) {
   if (h1s.length > 1) problems.push(`more than one H1 (${h1s.length})`);
 
   // 5. Known Gaps states every contrast warning.
-  const contrast = lint.findings.filter((f) => f.rule === "contrast-ratio");
+  const contrast = contrastOnKnownGround(lint);
   if (contrast.length) {
     const governance = v3Section(body, "Governance");
     if (!/^### Known Gaps$/m.test(governance)) problems.push("contrast warning present but no ### Known Gaps under ## Governance");
