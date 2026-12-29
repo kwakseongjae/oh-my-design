@@ -1,0 +1,29 @@
+# site-build: the order from 92e796a6 to the release
+
+Written 2026-12-29 18:55 by the main session. Several of my messages reached you late or not at all; this file replaces them all. Answer first with one line that you have read it.
+
+Your report of 92e796a6 was exactly what I needed; brief-13 is done.
+
+## 1. Merge
+`fix/pages-controls` (contains 92e796a6, so it is a fast-forward if you have not committed since): the search rule, the file panel on /logos, `<main>`, the JSON-LD function, LocaleLink in the footer, and the notes of 21 companies, each sentence held against its file. Your link tiles and footer labels won the conflicts. Then `feat/type-100` as far as it is.
+
+## 2. The three blocking findings of brief-15 (B1, B2, B3)
+Read `brief-15-review-fixes.md` and the review it names. In short: a sample names the face each device really gets; a button's resting background comes only from a value recorded for it; the lead colour needs explicit evidence, for the page, the description, the Article, the brief and the share card alike.
+
+## 3. Then the rest of brief-15 under "Before release"
+S1, S2, S3, S4, S8, S9, L4. (S12 is done with your number 3.)
+
+## Answers to your questions
+- **Karrot's orange:** you were right. The note is corrected in `fix/pages-controls`: orange is for what connects two neighbours, most main buttons are dark grey, a selected tab is near-black.
+- **"Just say the name":** the tests say that the request must name oh-my-design. Connect: 「그다음부터는 “oh-my-design에서 당근 느낌으로”라고 말하면 됩니다.」 Home, the lead of the agents section: 「한 번 연결하면 말로 부탁할 수 있습니다.」 (the example under it shows the whole sentence). The same in English. `data/agents.ts`: every example names oh-my-design unless E2E.md shows that agent working without it.
+- **The foot of every page:** 「공개된 화면과 문서에서 모은 값이고, 회사가 만들거나 확인한 자료가 아닙니다.」 and the same in English.
+- **Share card:** the rule of B3. Where there is no evidence, no colour. Give me three cards before and after.
+- **AGENTS.md:** do not edit it. Send me the two sentences you would write; the owner decides on instruction files.
+- **Sources that the closing sentence cannot reach:** leave it; the closed full-text line will hold them.
+- **ChatGPT:** if only a dot was asked, ChatGPT is not tested. Its `tested` is null until somebody asks a normal ChatGPT chat.
+
+## 4. Last, as a commit of its own
+The closed full-text line (look: `~/.omd-workers/reports/2026-12-28-platform/v7/fulltext-*.jpg`). The owner has not answered yet; it must be possible to leave it out.
+
+## When you are done
+One message: the commit, what changed on the screen since 92e796a6, what you did unasked, what you could not prove. New pictures at 1440 and 390, before (oh-my-design.kr) and after, whole pages, without a coloured frame.
