@@ -1,0 +1,19 @@
+/* The support page (components/support). Shared pieces are in kit/kit.css; roles only, so both schemes come from one rule. */
+.su-hero{text-align:center;padding:104px 0 64px}
+.kit .su-hero h1{font-size:72px}
+.kit .su-hero p{margin-top:20px;font-size:20px;line-height:1.65;color:var(--sq-ink-2);text-wrap:balance}
+
+.su-cells{--cols:3}
+.su-cells .kit-card{display:flex;flex-direction:column;padding:28px 28px 26px;min-height:236px}
+.kit .su-cells h2{font-size:20px;font-weight:640;letter-spacing:-.024em;line-height:1.4;text-align:left;margin:0 0 8px}
+.su-cells p{font-size:16px;line-height:1.65;color:var(--sq-ink-2)}
+.su-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:22px}
+
+@media (max-width:760px){
+  .su-hero{padding:52px 6px 32px}
+  .kit .su-hero h1{font-size:40px}
+  .kit .su-hero p{font-size:17px;margin-top:12px}
+  .su-cells{--cols-s:1}
+  .su-cells .kit-card{min-height:0;padding:22px}
+  .kit .su-cells h2{font-size:18px}
+}

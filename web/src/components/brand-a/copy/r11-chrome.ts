@@ -68,6 +68,7 @@ export interface ChromeCopy {
     lang: string;
     changelog: string;
     blog: string;
+    support: string;
     license: string;
     /** Accessible names of the icon links. */
     github: string;
@@ -99,6 +100,7 @@ const EN: ChromeCopy = {
     lang: "Language",
     changelog: "Changelog",
     blog: "Blog",
+    support: "Contact",
     license: "License",
     github: "oh-my-design on GitHub",
     threads: "@daon_k on Threads",
@@ -124,6 +126,7 @@ const KO: ChromeCopy = {
     lang: "언어",
     changelog: "변경 기록",
     blog: "블로그",
+    support: "문의하기",
     license: "라이선스",
     github: "GitHub의 oh-my-design 저장소",
     threads: "Threads의 @daon_k",
@@ -149,6 +152,7 @@ const JA: ChromeCopy = {
     lang: "言語",
     changelog: "変更履歴",
     blog: "ブログ",
+    support: "お問い合わせ",
     license: "ライセンス",
     github: "GitHub の oh-my-design リポジトリ",
     threads: "Threads の @daon_k",
@@ -174,6 +178,7 @@ const ZH_TW: ChromeCopy = {
     lang: "語言",
     changelog: "更新紀錄",
     blog: "部落格",
+    support: "聯絡我們",
     license: "授權條款",
     github: "GitHub 上的 oh-my-design 儲存庫",
     threads: "Threads 上的 @daon_k",

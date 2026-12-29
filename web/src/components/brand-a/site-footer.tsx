@@ -10,6 +10,7 @@ import { CONTACT_EMAIL, GITHUB_MARK, NPM_URL, THREADS_MARK, THREADS_URL, X_MARK,
 import { LocaleLink } from "./locale-switch";
 import { Logo } from "./logo";
 import { DOCS_LOCALE_OF, blogHrefFor, blogLocaleOf, skillsHrefFor } from "@/components/site-links";
+import { SUPPORT_PATH } from "@/components/kit/paths";
 import { GITHUB_URL } from "./site-header";
 import "./chrome.css";
 
@@ -110,6 +111,7 @@ export function SiteFooterA({
               {extras.map((l) => (
                 <li key={l.href}><a href={l.href}>{l.label}</a></li>
               ))}
+              <li><Link href={o(locale === "ko" ? SUPPORT_PATH.ko : SUPPORT_PATH.en)} prefetch={false}>{t.support}</Link></li>
             </ul>
           </nav>
           <nav className="sq-foot-col" aria-labelledby="sq-foot-oss">
