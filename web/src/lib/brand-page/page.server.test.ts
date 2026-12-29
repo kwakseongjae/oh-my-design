@@ -143,7 +143,10 @@ describe("every brand page", () => {
     expect(cm.rows.filter((r) => r.weight! <= 500).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Reddit Sans", "Asta Sans", sans-serif'));
     expect(cm.set).toEqual({ by: "alternatives", names: ["Asta Sans", "Reddit Sans", "Hahmlet"] });
     for (const r of rowsOf("hyundai").rows) expect(r.specimen!.weight, String(r.size)).toBe(600); // its file says 400 and 500 of the company's face look like 600
-    expect(rowsOf("baemin").alternatives.map((a) => [a.family, a.weight])).toEqual([["Gothic A1", 900], ["Rubik", 900], ["NanumSquareNeo", 900], ["Pretendard", undefined]]);
+    // NAVER's stylesheet has no weights, only a family for each: its heavy one, at its own weight.
+    expect(rowsOf("baemin").alternatives.map((a) => [a.family, a.css.split(",")[0], a.weight])).toEqual([["Gothic A1", '"Gothic A1"', 900], ["Rubik", '"Rubik"', 900], ["NanumSquareNeo", '"NanumSquareNeoHeavy"', 400], ["Pretendard", '"Pretendard Variable"', undefined]]);
+    expect(rowsOf("baemin").alternatives[1].code).toContain('font-family: "Rubik", sans-serif;\nfont-weight: 900;');
+    expect(rowsOf("karrot").alternatives.find((a) => a.family === "NanumHuman")!.css).toContain("NanumHumanBold");
   });
 
   it("writes Korean lines on a Korean page where the sizes are in the device's own face", () => {
