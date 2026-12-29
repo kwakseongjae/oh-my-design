@@ -5,7 +5,7 @@
  * primary or main, or when a Do/Don't or prompt line gives the primary action's colour and exactly one filled button
  * has it. Then the file must not contradict that: a line naming another colour for the primary action, a line
  * forbidding this one, or a second button with an equal claim. Two claims on two named surfaces are both given, each
- * with its surface. In every other case there is no main button, which is not the same as the file having no buttons.
+ * with its surface; so are two buttons the file allows once a screen, each with what it is for. In every other case there is no main button, which is not the same as the file having no buttons.
  *
  * Every choice over the catalogue, with the words that justify it: docs/agent-doors/main-buttons.md.
  */
@@ -14,7 +14,11 @@ const map = (value: unknown): Data => (value && typeof value === "object" && !Ar
 const HEX6 = /^#[0-9a-f]{6}$/i;
 
 export type Surface = "app" | "careers" | "blog" | "marketing" | "corporate" | "studio" | "docs" | "business" | "consumer" | "game";
-export interface MainButton { id: string; fill: string; surface: Surface | null; /** The file's own words. */ because: string }
+export interface MainButton { id: string; fill: string; surface: Surface | null; /** What the file keeps it for, beside its other main button. */ purpose?: string; /** The file's own words. */ because: string }
+
+/** "Neutral Solid: for most screens; one per screen": a main button that is not for everything. */
+const PURPOSE = /:\s*(for [^;]+);.*\bone per screen\b/i;
+const EVERYDAY = /\bmost screens\b/i;
 
 /** A button whose name says it is another kind of control or a lesser action. */
 const OTHER_KIND = /secondary|tertiary|outline|ghost|text|link|nav|tab|menu|icon|close|toggle|chip|trigger|arrow|carousel|slider|map|language|locale|search|gnb|filter|sort|footer|cookie|consent|skip|disabled|danger|destructive|delete|cancel|inverse|neutral|soft|tint|weak|social|error/;
@@ -111,6 +115,13 @@ export function mainButtons(frontmatter: Data, sections: readonly { title: strin
     const fill = String(c.backgroundColor ?? "");
     return c.type === "button" && HEX6.test(fill) && !isCanvas(fill, canvas ?? "#ffffff") ? [{ id, fill, c }] : [];
   });
+  // Two such buttons are both main, and one given alone would be painted on every action. The everyday one comes first.
+  const kept = filled.flatMap(({ id, fill, c }) => {
+    const purpose = PURPOSE.exec(String(c.use ?? ""))?.[1];
+    return purpose ? [{ id, fill, surface: null, purpose, because: `use: ${purpose}` }] : [];
+  });
+  if (kept.length === 2 && !same(kept[0].fill, kept[1].fill)) return kept.sort((a, b) => Number(EVERYDAY.test(b.purpose)) - Number(EVERYDAY.test(a.purpose)));
+
   const claims = filled.flatMap(({ id, fill, c }) => {
     if (OTHER_KIND.test(id) || GRADIENT.test(`${id} ${c.use}`)) return [];
     const use = prose(c.use);

@@ -279,6 +279,9 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | components.action-button | type button; backgroundColor #ff6600; textColor #ffffff; rounded 12px; height 52px; padding 14px 20px; typography 18px / 700 / 24px; pressed bg #e14d00; disabled bg #f3f4f5 fg #d1d3d8 | official-doc | https://seed-design.io/rootage/components/action-button.json | 2026-12-29 |
 | components.action-button-neutral | type button; backgroundColor #2a3038; textColor #ffffff; rounded 12px; height 52px; padding 14px 20px; typography 18px / 700 / 24px; pressed bg #555d6d; disabled bg #f3f4f5 fg #d1d3d8 | official-doc | https://seed-design.io/rootage/components/action-button.json | 2026-12-29 |
 | components.action-button-weak | type button; backgroundColor #f3f4f5; textColor #1a1c20; rounded 12px; height 52px; padding 14px 20px; typography 18px / 700 / 24px; pressed bg #eeeff1; disabled bg #f3f4f5 fg #d1d3d8 | official-doc | https://seed-design.io/rootage/components/action-button.json | 2026-12-29 |
+| components.action-button |  | official-doc | https://seed-design.io/llms/components/action-button.txt | 2026-12-29 |
+| components.action-button-neutral |  | official-doc | https://seed-design.io/llms/components/action-button.txt | 2026-12-29 |
+| components.action-button-weak |  | official-doc | https://seed-design.io/llms/components/action-button.txt | 2026-12-29 |
 | colors.hairline | #efefef (was #eaebee, read 2026-07-11) | official-doc-composited-on-canvas | https://seed-design.io/llms/foundations/color/color-role.txt | 2026-12-29 |
 | rounded.r0_5 | 2px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
 | rounded.r1 | 4px | official-doc | https://seed-design.io/llms/foundations/radius.txt | 2026-12-29 |
@@ -1060,3 +1063,9 @@ Three habits, from the review of the first ten (2026-12-29): a licence is writte
 | revolut | https://www.revolut.com/ | 403 to a browser that says it is headless; the file is left as it was | 2026-12-29 |
 | openai | https://openai.com/ | 403 to a browser that says it is headless; the file is left as it was | 2026-12-29 |
 | discord | https://discord.com/ | 403 to a browser that says it is headless; the file is left as it was | 2026-12-29 |
+
+## Open
+
+| Reference | What is to be decided | Address | Read |
+|---|---|---|---|
+| riiid | The company changed its name from 뤼이드 (Riiid) to 소크라 AI (Socra AI) on 2025-09-01. The file keeps 뤼이드 until the owner decides; a new name also needs a new reading. | https://corp.socra.ai/stories/25 | 2026-12-29 |

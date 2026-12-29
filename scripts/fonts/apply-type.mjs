@@ -264,6 +264,8 @@ function ledger() {
   }
   lines.push("## Sites that refused", "", "| Reference | Address | Answer | Day |", "|---|---|---|---|");
   for (const r of read(path.join(HOME, "refused.json"))) lines.push("| " + [r.id, r.url, r.answer, r.read].join(" | ") + " |");
+  lines.push("", "## Open", "", "| Reference | What is to be decided | Address | Read |", "|---|---|---|---|");
+  for (const r of read(path.join(HOME, "open.json"))) lines.push("| " + [r.id, r.what, r.url, r.read].join(" | ") + " |");
   lines.push("");
   return lines.join("\n");
 }

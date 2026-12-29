@@ -106,7 +106,8 @@ describe("the main button", () => {
     ["ocado", "button-primary #4d216d"], // seen only as the chat launcher, but the file calls it "the purple primary button"
     ["toss", "tds-button #3182f6"],
     ["linear.app", "primary-action #e5e5e6"],
-    ["karrot", "action-button #ff6600"], // SEED V3; the marketing site's pill has the same orange since
+    // SEED allows each once a screen. The orange alone, as the brief had it until 2026-12-29, was painted on every action.
+    ["karrot", "action-button-neutral #2a3038 for most screens + action-button #ff6600 for connecting neighbours, such as chat, and core actions, such as posting"],
     ["gov24", ""], ["samsungfire", ""], // signing in
     ["plaid", ""], ["maicoin", ""], ["renault", ""], ["mustit", ""], // two colours claim it, and the file does not settle it
     ["smarthr", ""], // the rules give another colour to the primary action
@@ -193,6 +194,22 @@ describe("the main button", () => {
     expect(pick({ "hero-primary": button(), "footer-band-primary-cta": button(red), "header-primary": button(red) })).toBe("");
     expect(pick({ "hero-primary": button(), "button-primary": button(red) })).toBe("button-primary");
     expect(pick({ "hero-cta": button({ use: "Highest-emphasis CTA" }), "button-primary": button(red) })).toBe("");
+  });
+
+  it("gives both buttons of one screen, each with what it is for, and the everyday one first", () => {
+    const brand = button({ use: "Brand Solid: for what connects people; one per screen" });
+    const neutral = button({ ...red, use: "Neutral Solid: for most screens; one per screen advised" });
+    expect(pick({ "action-button": brand, "action-button-neutral": neutral })).toBe("action-button-neutral action-button");
+    expect(pick({ "action-button": brand, "action-button-neutral": { ...neutral, use: "Neutral Solid" } })).toBe("");
+    const both = buildBrief(source({ components: { "action-button": brand, "action-button-neutral": neutral } }));
+    expect(both.values).toContainEqual({ role: "button_use", path: "components.action-button.use", value: "for what connects people" });
+    expect(both.text).toContain("- Main button for what connects people (action-button): fill #112233");
+    expect(buildBrief(source({ components: { "action-button": brand, "action-button-neutral": neutral } }), { lang: "ko" }).text).toContain("- 대표 버튼(action-button, for what connects people): 배경 #112233");
+  });
+
+  it("gives Karrot's two buttons in every form: a longer brief would drop both", () => {
+    for (const lang of ["en", "ko"] as const) for (const purpose of [undefined, ...BRIEF_PURPOSES])
+      expect(briefOf("karrot", { lang, for: purpose }).values.filter((v) => v.role === "button_use").map((v) => v.path)).toEqual(["components.action-button-neutral.use", "components.action-button.use"]);
   });
 
   it("gives two buttons together or not at all", () => {

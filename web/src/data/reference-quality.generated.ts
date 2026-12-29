@@ -6060,7 +6060,7 @@ export const REFERENCE_QUALITY = [
     "evidenceClaimCount": 355,
     "evidenceCoverage": 1,
     "surfaceCount": 10,
-    "sourceCount": 26,
+    "sourceCount": 27,
     "conflictCount": 0,
     "tier1SourceCount": 8,
     "componentCount": 18,
