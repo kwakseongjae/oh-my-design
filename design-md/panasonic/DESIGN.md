@@ -1,5 +1,5 @@
 ---
-name: パナソニック
+name: Panasonic
 colors:
   canvas: '#f2f2f2'
   foreground: '#1a1a1a'
@@ -50,7 +50,7 @@ fonts:
     ui: Noto Sans
 ---
 
-# Design System Inspiration of パナソニック
+# Design System Inspiration of Panasonic
 
 ## Overview
 

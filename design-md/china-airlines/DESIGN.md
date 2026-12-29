@@ -1,5 +1,5 @@
 ---
-name: 中華航空
+name: China Airlines
 colors:
   canvas: '#ffffff'
   ink: '#17181c'
@@ -69,7 +69,7 @@ components:
     use: Public search dialog shell; `home::div[role=dialog]`
 ---
 
-# 中華航空 — Design Reference
+# China Airlines — Design Reference
 
 ## Overview
 

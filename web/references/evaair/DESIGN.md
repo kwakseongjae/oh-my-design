@@ -1,5 +1,5 @@
 ---
-name: 長榮航空
+name: EVA Air
 colors:
   canvas: '#ffffff'
   foreground: '#000000'
@@ -80,7 +80,7 @@ components:
     use: Public footer list row; selector home::li.footer-listItem.
 ---
 
-# Design System Inspiration of 長榮航空
+# Design System Inspiration of EVA Air
 
 ## Overview
 

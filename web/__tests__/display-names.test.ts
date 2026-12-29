@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
+import { archiveRow } from "@/app/(en)/design-systems/archive-rows.server";
+import { refMatchesQuery, searchHaystack } from "@/lib/search-aliases";
+import { companiesNamed } from "@/lib/logo-index.server";
+import { koName } from "@/lib/i18n/ko-detail.server";
 import { capData, getLandingData } from "@/lib/landing-a/data.server";
 import { getAllDesignSystems, getRelatedReferences } from "@/lib/design-systems";
 import { toCardInfo } from "@/lib/collections";
@@ -60,5 +64,34 @@ describe("Korean display names are scoped to Korean pages", () => {
     // the Korean page asks for Hangul and gets it
     expect(getRelatedReferences("toss", 24, "ko").some((r) => HANGUL_RE.test(r.name))).toBe(true);
     expect(capData("toss", "ko")?.n).toBe("토스");
+  });
+});
+
+/**
+ * Owner, 2026-12-29: a company whose record had only its kana or Han name gets its own English name, from its own site
+ * (catalog.name_source), on the English and Korean pages. The local one stays in catalog.name_local: search finds it, and
+ * the Japanese and Taiwanese landing pages still show it.
+ */
+describe("a company that writes its name in kana or Han is shown by its English name", () => {
+  const LOCAL = REGISTRY.filter((r) => r.localName);
+
+  it("no name is left in kana or Han alone", () => {
+    expect(LOCAL).toHaveLength(17);
+    expect(REGISTRY.filter((r) => /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(r.name) && !/[a-z]/i.test(r.name)).map((r) => r.id)).toEqual([]);
+  });
+
+  it.each(LOCAL.map((r) => [r.id, r.name, r.localName!]))("%s is %s, and %s finds it", (id, name, local) => {
+    const r = REGISTRY_BY_ID[id];
+    for (const page of [siteName(r, "en"), siteName(r, "ko"), koName(id)]) expect(page).toBe(name);
+    for (const page of [siteName(r, "ja"), siteName(r, "zh-tw")]) expect(page).toBe(local);
+    for (const query of [name, local]) expect(refMatchesQuery(r, query), query).toBe(true);
+    for (const locale of ["en", "ko"] as const) expect(archiveRow(r, locale, {})).toMatchObject({ name, terms: expect.arrayContaining([local]) });
+  });
+
+  it("ソニー and 宏碁 lead to Sony and Acer in the search box and in the logo search", () => {
+    for (const [query, id] of [["ソニー", "sony"], ["宏碁", "acer"]]) {
+      expect(REGISTRY.filter((r) => searchHaystack(r).includes(query)).map((r) => r.id)).toEqual([id]);
+      expect(companiesNamed(query).exact.map((e) => e.id)).toEqual([id]);
+    }
   });
 });

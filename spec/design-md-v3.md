@@ -386,6 +386,8 @@ routing them through Core v2.
     "id": "stripe", "name": "Stripe", "country": "US", "category": "fintech",
     "homepage": "https://stripe.com", "primary_color": "#635bff",
     "logo": { "type": "simpleicons", "slug": "stripe" }, "verified": "2026-07-13", "ds": { … }
+    // optional: "name_local" (kana or Han, where "name" is the company's own English name; search reads both),
+    // with the page the English spelling was read on ("name_source") and the day ("name_checked")
   },
   "tokens": {             // legacy token metadata that is not a token
     "source": "reconciled", "extracted": "2026-07-13", "note": "…", "components_harvested": true

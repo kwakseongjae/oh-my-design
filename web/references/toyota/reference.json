@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "toyota",
-    "name": "トヨタ",
+    "name": "Toyota",
+    "name_local": "トヨタ",
+    "name_source": "https://global.toyota/en/",
+    "name_checked": "2026-12-29",
     "country": "JP",
     "category": "automotive",
     "homepage": "https://global.toyota/en/",

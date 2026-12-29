@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "sakura-internet",
-    "name": "さくらインターネット",
+    "name": "SAKURA internet",
+    "name_local": "さくらインターネット",
+    "name_source": "https://www.sakura.ad.jp/corporate/en/",
+    "name_checked": "2026-12-29",
     "country": "JP",
     "category": "backend-devops",
     "homepage": "https://www.sakura.ad.jp/",

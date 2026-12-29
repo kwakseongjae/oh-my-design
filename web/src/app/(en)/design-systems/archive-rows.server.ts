@@ -29,7 +29,7 @@ import { REGISTRY, REGISTRY_BY_ID, type RefEntry } from "@/data/registry.generat
 import { ICON_BY_ID, ICON_RECORDS, LOGO_BY_ID, LOGO_RECORDS, refusedBy, type LogoRecord } from "@/lib/brand-logos";
 import { CJK_RE } from "@/lib/landing-a/resolve";
 import { loadDetail } from "@/lib/references/detail-loader.server";
-import { SEARCH_ALIASES } from "@/lib/search-aliases";
+import { otherNames } from "@/lib/search-aliases";
 import { hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
 import { detailHrefFor } from "@/lib/i18n/ko-detail";
 
@@ -286,7 +286,7 @@ export function archiveRow(
     id: r.id,
     name,
     nameLang: nameLang(name, r.country),
-    terms: [r.name, r.displayName, ...(SEARCH_ALIASES[r.id] ?? [])].filter((s, i, all) => !!s && s !== name && all.indexOf(s) === i),
+    terms: [r.name, r.displayName, ...otherNames(r)].filter((s, i, all) => !!s && s !== name && all.indexOf(s) === i),
     href: detailHrefFor(locale, r.id, hasKoDetailId(r.id)),
     summary,
     summaryLang: textLang(summary, r.country),

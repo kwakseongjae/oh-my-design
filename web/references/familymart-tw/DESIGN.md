@@ -1,5 +1,5 @@
 ---
-name: 全家便利商店
+name: Taiwan FamilyMart
 colors:
   brand-green: '#00b347'
   canvas: '#ffffff'
@@ -42,7 +42,7 @@ components:
     use: Static current-section navigation row at home::li.main-menu__menu--active
 ---
 
-# Design System Inspiration of 全家便利商店
+# Design System Inspiration of Taiwan FamilyMart
 
 ## Overview
 

@@ -1,5 +1,5 @@
 ---
-name: ソニー
+name: Sony
 colors:
   primary: '#000000'
   canvas: '#ffffff'
@@ -35,7 +35,7 @@ fonts:
     display: SST W20 Bold
 ---
 
-# Design System Inspiration of ソニー
+# Design System Inspiration of Sony
 
 ## Overview
 

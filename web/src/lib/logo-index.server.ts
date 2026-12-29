@@ -8,7 +8,7 @@ import termsData from "@/data/brand-terms.json";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { guidelineOf, ICON_BY_ID, LOGO_BY_ID, LOGO_RECORDS, refusedBy, type LogoRecord } from "@/lib/brand-logos";
 import { hasHangul } from "@/lib/mcp/search-data.mjs";
-import { SEARCH_ALIASES } from "@/lib/search-aliases";
+import { otherNames } from "@/lib/search-aliases";
 
 export const LOGO_KINDS = ["symbol", "wordmark", "combined", "app_icon"] as const;
 export const LOGO_FORMATS = ["svg", "png", "webp", "avif"] as const;
@@ -164,7 +164,7 @@ const isCjk = (text: string) => /[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=
 const KEYS = new Map(ENTRIES.map((e) => {
   const own = new Set([e.id]);
   const near = new Set(NOT_ITS_NAME[e.id]);
-  for (const alias of SEARCH_ALIASES[e.id] ?? []) if (!near.has(alias)) own.add(alias);
+  for (const alias of otherNames(REGISTRY_BY_ID[e.id] ?? e)) if (!near.has(alias)) own.add(alias);
   for (const name of [e.name, REGISTRY_BY_ID[e.id]?.displayName ?? ""]) {
     const [outside, ...inside] = name.split(/[()（）]/);
     own.add(name).add(outside);

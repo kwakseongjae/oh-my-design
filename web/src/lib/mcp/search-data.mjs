@@ -27,7 +27,7 @@ export function sectionsOf(markdown) {
 }
 
 /**
- * @param {{ id: string; name: string; displayName: string; country: string; category: string }} entry
+ * @param {{ id: string; name: string; displayName: string; localName?: string; country: string; category: string }} entry
  * @param {string} [overview] The Overview section, including its heading.
  * @returns {Record<string, string>}
  */
@@ -35,6 +35,7 @@ export function searchFields(entry, overview) {
   const fields = {
     id: entry.id, name: entry.name,
     display_name_ko: hasHangul(entry.displayName) ? entry.displayName : "",
+    name_local: entry.localName ?? "",
     country: entry.country, category: entry.category,
   };
   if (overview !== undefined) {

@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "teamlab",
-    "name": "チームラボ",
+    "name": "teamLab",
+    "name_local": "チームラボ",
+    "name_source": "https://www.team-lab.com/en/",
+    "name_checked": "2026-12-29",
     "country": "JP",
     "category": "design-tools",
     "homepage": "https://www.team-lab.com/",
