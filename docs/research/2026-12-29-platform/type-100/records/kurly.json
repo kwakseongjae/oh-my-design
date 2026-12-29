@@ -1,0 +1,144 @@
+{
+ "id": "kurly",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "kurly-home-2026-12",
+   "kind": "product",
+   "url": "https://www.kurly.com/main",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "kurly-home-type",
+   "kind": "product-surface",
+   "url": "https://www.kurly.com/main",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "Pretendard",
+   "kurly-home-2026-12",
+   "kurly-home-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Pretendard": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "source": "https://github.com/orioncactus/pretendard",
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "every text of kurly.com",
+   "platforms": [
+    "web"
+   ],
+   "note": "Kurly serves its own cut of the static weights 400 to 700. The few Han characters fall to the device's face."
+  }
+ },
+ "substitutes": {
+  "Pretendard": "pretendard.variable"
+ },
+ "steps": [
+  {
+   "surface": "kurly-home-2026-12",
+   "source": "kurly-home-type",
+   "method": "computed-style",
+   "family": [
+    "Pretendard, sans-serif",
+    "kurly-home-2026-12",
+    "kurly-home-type",
+    "computed-style"
+   ],
+   "roles": {
+    "collection-name": {
+     "fontSize": "28px",
+     "fontWeight": 600,
+     "lineHeight": "36px",
+     "use": "title of a row of products"
+    },
+    "product-price": {
+     "fontSize": "16px",
+     "fontWeight": 700,
+     "lineHeight": "22px",
+     "use": "price and discount"
+    },
+    "product-name": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "22px",
+     "use": "name of a product"
+    },
+    "cart-action": {
+     "fontSize": "14px",
+     "fontWeight": 600,
+     "lineHeight": "20px",
+     "use": "add to cart, coupon"
+    },
+    "product-note": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "use": "short description, price before the discount"
+    },
+    "review-count": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "lineHeight": "18px",
+     "use": "number of reviews"
+    },
+    "product-tag": {
+     "fontSize": "12px",
+     "fontWeight": 600,
+     "lineHeight": "16px",
+     "use": "Kurly Only, advertisement"
+    }
+   }
+  }
+ ],
+ "facts": [],
+ "alternatives": [
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "구글 폰트만 쓰는 도구에서 고르세요. 두 줄로 놓이는 상품 이름의 길이가 거의 그대로입니다.",
+    "en": "For tools that take Google Fonts only. A product name that takes two lines stays almost as long."
+   }
+  },
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "IBM Plex Sans KR",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "가격 숫자가 더 또렷합니다. 글자가 조금 넓어 상품 이름이 한 줄 늘 수 있습니다.",
+    "en": "Its figures are clearer in prices. It sets a little wider, so a product name may take one more line."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Pretendard, sans-serif",
+   "roles": [
+    "utility",
+    "category-tab",
+    "input"
+   ],
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "read": "2026-07-13"
+  }
+ ]
+}

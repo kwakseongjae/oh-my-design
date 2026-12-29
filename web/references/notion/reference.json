@@ -21,7 +21,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-07-13",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -40,6 +40,24 @@
         "kind": "documentation-chrome",
         "url": "https://www.notion.com/ko/help",
         "inspected": "2026-07-13"
+      },
+      {
+        "id": "notion-home-2026-12",
+        "kind": "marketing",
+        "url": "https://www.notion.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "notion-home-ko-2026-12",
+        "kind": "marketing",
+        "url": "https://www.notion.com/ko",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "notion-help-2026-12",
+        "kind": "documentation",
+        "url": "https://www.notion.com/help",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -84,6 +102,24 @@
         "kind": "brand-asset",
         "url": "https://www.notion.com/front-static/fonts/NotionInter-Regular.woff2",
         "captured": "2026-07-13"
+      },
+      {
+        "id": "notion-home-type",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "notion-home-ko-type",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/ko",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "notion-help-type",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/help",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -119,144 +155,6 @@
         "captured": "2026-07-13"
       },
       "colors.primary-hover": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "fonts.roles.sans": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.letterSpacing": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.heading.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.heading.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.heading.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.heading.letterSpacing": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.heading.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.label.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.label.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.label.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.label.use": {
         "surface_id": "home",
         "source_id": "home-live",
         "method": "live-inspect",
@@ -447,6 +345,402 @@
         "source_id": "help-live",
         "method": "live-inspect",
         "captured": "2026-07-13"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.hangul": {
+        "surface_id": "notion-home-ko-2026-12",
+        "source_id": "notion-home-ko-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.help": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.fontSize": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.fontWeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.lineHeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.letterSpacing": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.fontFamily": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.fontSize": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.fontWeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.lineHeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.letterSpacing": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.fontFamily": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.fontSize": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.fontWeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.lineHeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.letterSpacing": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.fontFamily": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-text.fontSize": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-text.fontWeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-text.lineHeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-text.fontFamily": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-text.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-link.fontSize": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-link.fontWeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-link.lineHeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-link.fontFamily": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-link.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       }
     }
   },
@@ -454,11 +748,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 20,
+      "warnings": 27,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 5,
+      "unknown-typography-property": 12,
       "extension-component-property": 10,
       "orphaned-tokens": 5
     },
@@ -491,6 +785,48 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.lead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.footnote.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-group.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-link.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -584,6 +920,178 @@
         "message": "'docs-layer' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Die Grotesk": {
+        "latin": {
+          "family": "Hanken Grotesk",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Hanken+Grotesk",
+          "metrics": {
+            "xHeightRatio": 0.7073,
+            "avgAdvance": 0.4641,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": -0.005,
+              "avgAdvance": 0.0199,
+              "score": 0.0196,
+              "texture": 0.1452,
+              "inkDensity": 0.1928,
+              "brandInkDensity": 0.2182,
+              "brandXHeightRatio": 0.7123,
+              "brandAvgAdvance": 0.4442,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 500",
+              "drawnAt": "400, 500",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0084), chosen among the ties for its build: a plain grotesque with a two-storey a and level stroke ends, as in the Helvetica that Die Grotesk is drawn after; by texture it would be Cabin",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.notion.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/notion.die-grotesk.json"
+            }
+          },
+          "reason": {
+            "ko": "헬베티카 계열의 담백한 뼈대와 두 층짜리 a가 닮았습니다. 조금 옅고 글자가 살짝 넓습니다.",
+            "en": "It shares the plain build and two-storey a of the Helvetica family. It is a little lighter and sets slightly wider."
+          }
+        }
+      },
+      "Apple SD Gothic Neo": {
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8459,
+            "avgAdvance": 0.7328,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0056,
+              "avgAdvance": -0.0032,
+              "score": 0.006,
+              "texture": 0.0167,
+              "inkDensity": 0.2298,
+              "brandInkDensity": 0.2306,
+              "brandXHeightRatio": 0.8515,
+              "brandAvgAdvance": 0.736,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 15,
+              "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.naver.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+            }
+          },
+          "reason": {
+            "ko": "애플 기기에서 보는 한국어 페이지와 거의 같습니다. 영문은 Hanken Grotesk과 함께 쓰세요.",
+            "en": "Almost the same as the Korean page on an Apple device. Pair it with Hanken Grotesk for Latin."
+          }
+        }
+      },
+      "NotionInter": {
+        "latin": {
+          "family": "Inter",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Inter",
+          "metrics": {
+            "xHeightRatio": 0.7457,
+            "avgAdvance": 0.4891,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": -0.0043,
+              "avgAdvance": -0.003,
+              "score": 0.0052,
+              "texture": 0.024,
+              "inkDensity": 0.2053,
+              "brandInkDensity": 0.1977,
+              "brandXHeightRatio": 0.75,
+              "brandAvgAdvance": 0.4921,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0052), chosen among the ties for its build: the page's own stack names Inter right after NotionInter; by texture it would be Geist",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.notion.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/notion.inter.json"
+            }
+          },
+          "reason": {
+            "ko": "노션의 글꼴 목록에서 바로 다음에 오는 서체입니다. 너비와 높이도 거의 같습니다.",
+            "en": "The next name in Notion's own font stack. Width and height are almost the same."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Die Grotesk": {
+        "latin": [
+          {
+            "family": "Heebo",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Heebo",
+            "metrics": {
+              "xHeightRatio": 0.7431,
+              "avgAdvance": 0.4595,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "grotesk",
+              "delta": {
+                "xHeightRatio": 0.0308,
+                "avgAdvance": 0.0153,
+                "score": 0.0286,
+                "texture": 0.0536,
+                "inkDensity": 0.2127,
+                "brandInkDensity": 0.2182,
+                "brandXHeightRatio": 0.7123,
+                "brandAvgAdvance": 0.4442,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "400, 500",
+                "drawnAt": "400, 500",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.notion.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/notion.die-grotesk.json"
+              }
+            },
+            "reason": {
+              "ko": "진하기가 거의 같습니다. 소문자가 더 커서 한 단계 작게 써도 됩니다.",
+              "en": "Almost the same darkness. Its small letters are larger, so one step smaller will do."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

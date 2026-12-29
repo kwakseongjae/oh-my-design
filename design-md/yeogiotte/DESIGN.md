@@ -14,28 +14,106 @@ typography:
   display-large:
     fontSize: 32px
     fontWeight: 700
-    lineHeight: 1.1875
-    use: Highest display hierarchy
+    lineHeight: 38px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 800
   display-medium:
     fontSize: 24px
     fontWeight: 700
-    lineHeight: 1.1667
-    use: Page-level display hierarchy
+    lineHeight: 28px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 800
   title-large:
     fontSize: 18px
     fontWeight: 700
-    lineHeight: 1.1111
-    use: Large component or section title
+    lineHeight: 20px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 800
   body-medium:
     fontSize: 14px
     fontWeight: 400
-    lineHeight: 1.4286
-    use: Multiline product body
+    lineHeight: 20px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 500 and 700; 17px line height on a single line
   caption-large:
     fontSize: 12px
     fontWeight: 400
-    lineHeight: 1.3333
-    use: Multiline caption
+    lineHeight: 16px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 500 and 700; 14px line height on a single line
+  display-small:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 24px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 800
+  title-medium:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 24px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 500; 19px line height on a single line
+  body-large:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 18px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 500 and 700
+  body-small:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 500 and 700; 16px line height on a single line
+  caption-medium:
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 13px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 500 and 700
+  caption-small:
+    fontSize: 10px
+    fontWeight: 400
+    lineHeight: 12px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 500 and 700
+  badge:
+    fontSize: 9px
+    fontWeight: 600
+    lineHeight: 11px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: also 700
+  ui-16:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 19px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+  ui-15:
+    fontSize: 15px
+    fontWeight: 600
+    lineHeight: 18px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: 22px line height on two lines or more
+  ui-14:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 17px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+  ui-13:
+    fontSize: 13px
+    fontWeight: 600
+    lineHeight: 16px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+  ui-12:
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 14px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+  ui-11:
+    fontSize: 11px
+    fontWeight: 600
+    lineHeight: 13px
+    fontFamily: Pretendard, Asta Sans, sans-serif
 rounded:
   xs: 2px
   sm: 4px
@@ -186,6 +264,35 @@ components:
 fonts:
   roles:
     sans: Pretendard
+  faces:
+    Pretendard:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: 'Hangul, Latin and digits alike: the one face YDS allows'
+      platforms:
+        - web
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      note: The Design Library names one face for the product and makes no difference between platforms; it was seen drawn on the web.
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For tools that take Google Fonts only. Even small text such as a 9px badge keeps almost the same length.
+      alternatives:
+        hangul:
+          - family: Noto Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Larger and wider. One step smaller, it fits the dense screens of Yeogiotte.
 ---
 
 # Design System Inspiration of 여기어때 (GoodChoice)
@@ -258,19 +365,57 @@ YDS와 live product를 함께 읽으면 여기어때의 차별점은 특정 장�
 
 ## Typography
 
-### Font evidence boundary
+### 화면과 문자별 서체
 
-| Evidence class | Resolution |
+| 화면 | 한글 | 영문과 숫자 | 근거 |
+|---|---|---|---|
+| YDS가 정한 제품 화면 | Pretendard | Pretendard | [여기어때 Design Library](https://designlibrary.yeogi.com/foudations/typography), 2026-12-29에 읽음 |
+| yeogi.com | Pretendard | Pretendard | 2026-07-11에 확인. 2026-12-29에는 사이트가 열리지 않았습니다(403) |
+
+YDS는 국문, 영문, 숫자에 모두 Pretendard를 쓰고, 정해진 스타일과 서체 밖의 사용을 금지합니다.
+
+### 공식 크기
+
+| 이름 | 서체 | 크기 | 행간 | 굵기 | 자간 | 메모 | 읽은 날 |
+|---|---|---:|---:|---:|---:|---|---|
+| `display-large` | Pretendard | 32px | 38px | 700 | normal | also 800 | 2026-12-29 |
+| `display-medium` | Pretendard | 24px | 28px | 700 | normal | also 800 | 2026-12-29 |
+| `display-small` | Pretendard | 20px | 24px | 700 | normal | also 800 | 2026-12-29 |
+| `title-large` | Pretendard | 18px | 20px | 700 | normal | also 800 | 2026-12-29 |
+| `title-medium` | Pretendard | 16px | 24px | 700 | normal | also 500; 19px line height on a single line | 2026-12-29 |
+| `ui-16` | Pretendard | 16px | 19px | 600 | normal | — | 2026-12-29 |
+| `body-large` | Pretendard | 15px | 18px | 400 | normal | also 500 and 700 | 2026-12-29 |
+| `ui-15` | Pretendard | 15px | 18px | 600 | normal | 22px line height on two lines or more | 2026-12-29 |
+| `body-medium` | Pretendard | 14px | 20px | 400 | normal | also 500 and 700; 17px line height on a single line | 2026-12-29 |
+| `ui-14` | Pretendard | 14px | 17px | 600 | normal | — | 2026-12-29 |
+| `body-small` | Pretendard | 13px | 20px | 400 | normal | also 500 and 700; 16px line height on a single line | 2026-12-29 |
+| `ui-13` | Pretendard | 13px | 16px | 600 | normal | — | 2026-12-29 |
+| `caption-large` | Pretendard | 12px | 16px | 400 | normal | also 500 and 700; 14px line height on a single line | 2026-12-29 |
+| `ui-12` | Pretendard | 12px | 14px | 600 | normal | — | 2026-12-29 |
+| `caption-medium` | Pretendard | 11px | 13px | 400 | normal | also 500 and 700 | 2026-12-29 |
+| `ui-11` | Pretendard | 11px | 13px | 600 | normal | — | 2026-12-29 |
+| `caption-small` | Pretendard | 10px | 12px | 400 | normal | also 500 and 700 | 2026-12-29 |
+| `badge` | Pretendard | 9px | 11px | 600 | normal | also 700 | 2026-12-29 |
+
+- 두 줄 이상이면 여러 줄용 행간을 씁니다. 표의 행간은 여러 줄일 때이고, 한 줄일 때는 메모에 적었습니다. Body Large는 두 경우 모두 18px로 적혀 있습니다.
+- 자간은 따로 정하지 않습니다.
+- 줄은 단어 단위로 바꿉니다.
+- 밑줄은 링크에, 취소선은 할인 전 가격에만 씁니다.
+- UI Typo는 굵기가 600 하나이고, 10px 단계도 있습니다.
+
+| Evidence class | 상태 |
 |---|---|
-| Official product-use | YDS 6.0 typography foundation이 `Pretendard` 사용을 명시합니다. |
-| Live surface-use | 홈·숙소 결과·Design Library에서 loaded Pretendard가 560개 요소에 관찰됐습니다. |
-| Official distributed asset | 별도의 여기어때 전용 제품 서체 배포 근거는 확인되지 않았습니다. |
-| Declared-only | 다른 family 선언은 visible usage 없이는 승격하지 않습니다. |
-| Unresolved | 공개 foundation 밖의 native-app 전용 family는 검증 전까지 미확정입니다. |
+| **Official product-use** | YDS가 Pretendard를 유일한 서체로 정합니다 |
+| **Live surface-use** | 2026-07-11에 yeogi.com과 Design Library의 560개 요소에서 확인했습니다 |
+| **Official distributed asset** | 여기어때만의 서체는 찾지 못했습니다. Pretendard는 공개 서체입니다 |
+| **Declared-only** | Poppins와 Inter. Design Library 사이트에만 있습니다 |
+| **Unresolved** | 앱 화면에서 실제로 그려지는 서체 |
 
-Specimen availability is separate from family truth and requires a loadable, licensed source.
+### Brand face, substitute, safe default
 
-국문·영문·숫자 모두 **Pretendard**를 사용합니다. 공식 scale은 Display Large 32/38부터 Badge 9/11까지 이어지고, UI Typo는 16·15·14·13·12·11·10px의 Semibold 계층을 제공합니다. Letter spacing은 별도값을 지정하지 않으며, 두 줄 이상은 multiline role을 사용합니다. Underline은 링크, strikethrough는 가격 원가에 한정합니다.
+- **Brand face:** Pretendard. SIL Open Font License 1.1로 공개되어 그대로 설치해 쓸 수 있습니다(github.com/orioncactus/pretendard).
+- **Substitute, not the brand face:** 구글 폰트만 쓰는 도구에서는 Asta Sans가 가장 가깝습니다(너비 -1.0%, 진하기 -1%). Noto Sans KR은 5.2% 넓고 4.2% 커서 한 단계 작은 크기로 쓰면 맞습니다.
+- **Safe default (not the brand face):** none listed; Pretendard를 그대로 설치하세요.
 
 ## Layout
 

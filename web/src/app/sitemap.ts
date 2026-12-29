@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { REGISTRY } from "@/data/registry.generated";
+import iconFiles from "@/data/brand-icons.json";
+import logoFiles from "@/data/brand-logos.json";
 import { ENGLISH_REFERENCE_IDS } from "@/lib/references/editorial";
 import { DOC_LOCALES, DOC_PAGES, docsHref } from "@/lib/docs/locales";
-import { getAllPosts } from "@/lib/blog/posts";
+import { getAllPosts, lastModified } from "@/lib/blog/posts";
+import { getChangelog } from "@/lib/changelog";
 import { BLOG_ON_SUBDOMAIN, blogIndexUrl, blogPostUrl } from "@/lib/site";
 import { LANDING_LANGUAGE_ALTERNATES, SITE_LOCALES, SITE_LOCALE_META } from "@/lib/i18n/site-locales";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
@@ -14,6 +17,7 @@ import { CONNECT_LANGUAGES } from "@/components/connect/metadata";
 import { CONNECT_PATH, LOGOS_PATH } from "@/components/kit/paths";
 import { LOGOS_LANGUAGES } from "@/components/logos/metadata";
 import { SCREENS_PATH, screensServicePath } from "@/components/screens/copy";
+import { publicManifest } from "@/lib/screens/public.server";
 import { screensPublished } from "@/lib/screens/source.server";
 import { screenServiceIds } from "@/lib/screens/gallery.server";
 
@@ -40,75 +44,80 @@ const absolute = (languages: Readonly<Record<string, string>>): Record<string, s
 const CONNECT_ALTERNATES = absolute(CONNECT_LANGUAGES);
 const LOGOS_ALTERNATES = absolute(LOGOS_LANGUAGES);
 
+/** The newest of some days, or nothing at all: a field left out says less than a wrong one. */
+const newest = (days: readonly (string | null | undefined)[]): { lastModified?: Date } => {
+  const last = days.filter((d): d is string => Boolean(d)).sort().at(-1);
+  return last ? { lastModified: new Date(last) } : {};
+};
+
+/**
+ * `lastModified` is the day a page's own content last changed, from the data it shows. Pages of plain words have none on
+ * record and say none: a build is not a change (every deployment used to make the whole site look new).
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // A list changes when a company joins it.
+  const listed = newest(REGISTRY.map((r) => r.added));
 
   const staticRoutes: MetadataRoute.Sitemap = [
     // The four landing locales name each other (and x-default) as hreflang
     // alternates, here as xhtml:link and in each page's <head>.
     ...SITE_LOCALES.map((l) => ({
       url: SITE_LOCALE_META[l].path === "/" ? siteUrl : `${siteUrl}${SITE_LOCALE_META[l].path}`,
-      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: l === "en" ? 1 : 0.95,
       alternates: { languages: LANDING_ALTERNATES_ABS },
     })),
     {
       url: `${siteUrl}/design-systems`,
-      lastModified: now,
+      ...listed,
       changeFrequency: "weekly",
       priority: 0.9,
       alternates: { languages: ARCHIVE_ALTERNATES },
     },
     {
       url: `${siteUrl}${KO_CATALOG_PATH}`,
-      lastModified: now,
+      ...listed,
       changeFrequency: "weekly",
       priority: 0.88,
       alternates: { languages: ARCHIVE_ALTERNATES },
     },
     ...[HANGUL_PATH.ko, HANGUL_PATH.en].map((path) => ({
       url: `${siteUrl}${path}`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.85,
       alternates: { languages: HANGUL_ALTERNATES },
     })),
     ...[CONNECT_PATH.en, CONNECT_PATH.ko].map((path) => ({
       url: `${siteUrl}${path}`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.85,
       alternates: { languages: CONNECT_ALTERNATES },
     })),
     ...[LOGOS_PATH.en, LOGOS_PATH.ko].map((path) => ({
       url: `${siteUrl}${path}`,
-      lastModified: now,
+      ...newest([logoFiles.generated_at, iconFiles.generated_at]),
       changeFrequency: "monthly" as const,
       priority: 0.85,
       alternates: { languages: LOGOS_ALTERNATES },
     })),
     {
       url: `${siteUrl}/faq`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${siteUrl}/what-is-design-md`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${siteUrl}/changelog`,
-      lastModified: now,
+      ...newest(getChangelog().map((e) => e.date)),
       changeFrequency: "weekly",
       priority: 0.7,
     },
     {
       url: `${siteUrl}/alternatives`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -117,7 +126,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cliDocsRoutes: MetadataRoute.Sitemap = DOC_LOCALES.flatMap((locale) =>
     DOC_PAGES.map((page) => ({
       url: `${siteUrl}${docsHref(locale, page)}`,
-      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: page === "overview" ? 0.94 : 0.82,
     })),
@@ -125,9 +133,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const evolutionRoutes: MetadataRoute.Sitemap = ENGLISH_REFERENCE_IDS.map((id) => ({
     url: `${siteUrl}/design-systems/${id}/evolution`,
-    lastModified: REFERENCE_QUALITY_BY_ID[id]?.verifiedAt
-      ? new Date(REFERENCE_QUALITY_BY_ID[id].verifiedAt!)
-      : now,
+    ...newest([REFERENCE_QUALITY_BY_ID[id]?.verifiedAt]),
     changeFrequency: "monthly" as const,
     priority: 0.78,
   }));
@@ -140,7 +146,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     : [
         {
           url: blogIndexUrl(),
-          lastModified: now,
+          ...newest(getAllPosts().map(lastModified)),
           changeFrequency: "weekly" as const,
           priority: 0.75,
         },
@@ -167,7 +173,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const priority = quality?.status === "verified_v2" ? 0.85 : quality?.status === "partial" ? 0.75 : 0.6;
       const en = `${siteUrl}/design-systems/${id}`;
       const base = {
-        lastModified: modified ? new Date(modified) : now,
+        ...newest([modified]),
         changeFrequency: quality?.status === "legacy_snapshot" ? "yearly" as const : "monthly" as const,
         priority,
       };
@@ -187,7 +193,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const screensRoutes: MetadataRoute.Sitemap = screensPublished()
     ? [SCREENS_PATH.en, SCREENS_PATH.ko].map((path) => ({
         url: `${siteUrl}${path}`,
-        lastModified: now,
+        ...newest([publicManifest()?.generated]),
         changeFrequency: "monthly" as const,
         priority: 0.8,
         alternates: screensAlternates,
@@ -199,7 +205,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         const en = `${siteUrl}${screensServicePath("en", id)}`;
         const ko = `${siteUrl}${screensServicePath("ko", id)}`;
         const alternates = { languages: { en, ko, "x-default": en } };
-        return [en, ko].map((url) => ({ url, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6, alternates }));
+        return [en, ko].map((url) => ({ url, ...newest([publicManifest()?.services.find((s) => s.slug === id)?.shot]), changeFrequency: "monthly" as const, priority: 0.6, alternates }));
       })
     : [];
 

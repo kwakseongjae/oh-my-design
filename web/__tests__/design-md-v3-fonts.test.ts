@@ -26,7 +26,7 @@ describe("optional font fields", () => {
   it("changes nothing for a reader that does not know them", () => {
     const read = (face: object) => {
       const { frontmatter } = parseV3(file(face)) as { frontmatter: Record<string, unknown> };
-      return buildBrief({ id: "acme", name: "Acme", status: "verified_v2", verifiedAt: "2026-12-29", urls: { page: "p", raw: "r" }, frontmatter, sections: [], substituteMeasurements: sidecar().fonts.substitutes }).text;
+      return buildBrief({ id: "acme", country: "US", name: "Acme", status: "verified_v2", verifiedAt: "2026-12-29", urls: { page: "p", raw: "r" }, frontmatter, sections: [], substituteMeasurements: sidecar().fonts.substitutes }).text;
     };
     expect(read({ substitutes: { hangul: choice }, alternatives: { hangul: [more] } })).toBe(read({ substitutes: { hangul: choice } }));
   });

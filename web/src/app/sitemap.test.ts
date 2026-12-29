@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { REGISTRY } from "@/data/registry.generated";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import sitemap from "./sitemap";
@@ -21,7 +21,7 @@ describe("reference sitemap", () => {
       quality.status === "verified_v2" ? 0.85 : quality.status === "partial" ? 0.75 : 0.6,
     );
     const expectedDate = quality.tokensExtractedAt ?? quality.verifiedAt;
-    expect(toss?.lastModified).toEqual(expectedDate ? new Date(expectedDate) : expect.any(Date));
+    expect(toss?.lastModified).toEqual(expectedDate ? new Date(expectedDate) : undefined);
   });
 
   it("lists a Korean page for exactly the Korean-page set, each naming its English pair", () => {
@@ -74,6 +74,22 @@ describe("reference sitemap", () => {
         expect(urls.has(`https://oh-my-design.kr${docsHref(locale, page)}`)).toBe(true);
       }
     }
+  });
+});
+
+describe("the day a page last changed", () => {
+  afterEach(() => vi.useRealTimers());
+
+  it("comes from what the page shows, never from the build", () => {
+    const today = sitemap();
+    vi.useFakeTimers({ now: new Date("2031-05-05T00:00:00Z") });
+    expect(sitemap()).toEqual(today);
+    const at = (path: string) => today.find((r) => r.url === `https://oh-my-design.kr${path}`)!;
+    const newest = REGISTRY.map((r) => r.added ?? "").sort().at(-1)!;
+    for (const path of ["/design-systems", "/ko/design-systems"]) expect(at(path).lastModified, path).toEqual(new Date(newest));
+    for (const path of ["/logos", "/changelog"]) expect(at(path).lastModified, path).toBeInstanceOf(Date);
+    // plain words have no day on record, and say none
+    for (const path of ["/ko", "/faq", "/connect", "/docs/en", "/hangul"]) expect(at(path), path).not.toHaveProperty("lastModified");
   });
 });
 

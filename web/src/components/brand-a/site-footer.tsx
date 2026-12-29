@@ -11,6 +11,11 @@ import { DOCS_LOCALE_OF, blogHrefFor, blogLocaleOf, skillsHrefFor } from "@/comp
 import { GITHUB_URL } from "./site-header";
 import "./chrome.css";
 
+/** What the file is, and the questions about it: the old home answered them itself. Both pages are written in Korean, and the English footer says so. */
+const IN_KOREAN: readonly { path: string; label: Partial<Record<SiteLocale, string>> }[] = [
+  { path: "/what-is-design-md", label: { en: "What is DESIGN.md? (Korean)", ko: "DESIGN.md란?" } },
+  { path: "/faq", label: { en: "FAQ (Korean)", ko: "자주 묻는 질문" } },
+];
 const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 
 function MarkIcon({ mark }: { mark: Mark }) {
@@ -87,6 +92,7 @@ export function SiteFooterA({
               <li><Link href={o(skillsHrefFor(locale, docs))} prefetch={false}>{c.nav.skills}</Link></li>
               <li><Link href={o(locale === "ko" ? "/ko/hangul" : "/hangul")} prefetch={false} translate="no">/hangul</Link></li>
               <li><Link href={o(docsHref(docs))} prefetch={false}>{c.nav.docs}</Link></li>
+              {IN_KOREAN.map(({ path, label }) => label[locale] ? <li key={path}><Link href={o(path)} prefetch={false} hrefLang="ko">{label[locale]}</Link></li> : null)}
               <li><Link href={o("/changelog")} prefetch={false}>{t.changelog}</Link></li>
               <li><a href={blogHref}>{t.blog}</a></li>
               {extras.map((l) => (

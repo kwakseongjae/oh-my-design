@@ -28,7 +28,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-29",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -47,6 +47,12 @@
         "kind": "official-doc",
         "url": "https://www.samsung.com/sec/about-us/brand-identity/",
         "inspected": "2026-07-13"
+      },
+      {
+        "id": "samsung-home-2026-12",
+        "kind": "product",
+        "url": "https://www.samsung.com/sec/",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -103,6 +109,12 @@
         "kind": "product-surface",
         "url": "https://www.samsung.com/sec/",
         "captured": "2026-09-29"
+      },
+      {
+        "id": "samsung-home-type",
+        "kind": "product-surface",
+        "url": "https://www.samsung.com/sec/",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -161,90 +173,6 @@
         "method": "live-state-probe",
         "selector": "a.nv00-gnb-v4__l0-menu-link 모바일 at :hover, :active and :focus-visible",
         "captured": "2026-09-29"
-      },
-      "fonts.roles.display": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "fontfaceset-and-computed-style",
-        "captured": "2026-07-13"
-      },
-      "fonts.roles.ui": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "fontfaceset-and-computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.display.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "fontfaceset-and-computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.display.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "fontfaceset-and-computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.display.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "fontfaceset-and-computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.display.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "fontfaceset-and-computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.body.fontSize": {
-        "surface_id": "ai-products",
-        "source_id": "ai-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.fontWeight": {
-        "surface_id": "ai-products",
-        "source_id": "ai-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.lineHeight": {
-        "surface_id": "ai-products",
-        "source_id": "ai-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.use": {
-        "surface_id": "ai-products",
-        "source_id": "ai-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
       },
       "spacing.nav-inline": {
         "surface_id": "home",
@@ -1015,6 +943,336 @@
         "method": "computed-style",
         "selector": "surface-3::[data-omd-capture=\"20\"]",
         "captured": "2026-07-13"
+      },
+      "fonts.roles.display": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.ui": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.campaign-title.fontSize": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.campaign-title.fontWeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.campaign-title.lineHeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.campaign-title.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.campaign-title.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.fontSize": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.fontWeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.lineHeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.group-title.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display.fontSize": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display.fontWeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display.lineHeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontSize": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontWeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.lineHeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.price.fontSize": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.price.fontWeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.price.lineHeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.price.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.price.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontSize": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontWeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.lineHeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.letterSpacing": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontSize": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontWeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.lineHeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontSize": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontWeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.lineHeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-head.fontSize": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-head.fontWeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-head.lineHeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-head.letterSpacing": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-head.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.menu-head.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.fontSize": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.fontWeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.lineHeight": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.letterSpacing": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.fontFamily": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.legal.use": {
+        "surface_id": "samsung-home-2026-12",
+        "source_id": "samsung-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       }
     }
   },
@@ -1022,11 +1280,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 67,
+      "warnings": 74,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 3,
+      "unknown-typography-property": 10,
       "extension-component-property": 51,
       "contrast-ratio": 6,
       "orphaned-tokens": 7
@@ -1048,6 +1306,48 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.action.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.campaign-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.group-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.price.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.lead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.menu-head.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.legal.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1435,6 +1735,260 @@
         "message": "'gnb-active' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Samsung Sharp Sans": {
+        "latin": {
+          "family": "Poppins",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Poppins",
+          "metrics": {
+            "xHeightRatio": 0.7949,
+            "avgAdvance": 0.5275,
+            "weightRange": "100, 200, 300, 400, 500, 600, 700, 800, 900 (static)",
+            "classification": "geometric",
+            "delta": {
+              "xHeightRatio": -0.0065,
+              "avgAdvance": 0.0081,
+              "score": 0.0109,
+              "texture": 0.0895,
+              "inkDensity": 0.3384,
+              "brandInkDensity": 0.3106,
+              "brandXHeightRatio": 0.8014,
+              "brandAvgAdvance": 0.5194,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "700",
+              "drawnAt": "700",
+              "sizePx": 24,
+              "rule": "within 0.015 of the best score (0.0109), chosen among the ties for its build: the same geometric build: round bowls and a single-storey a; by texture it would be Noto Sans",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.samsung.com/sec/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/samsung.sharp-sans.json"
+            }
+          },
+          "reason": {
+            "ko": "똑같이 동그라미에서 나온 뼈대이고, 소문자 a도 한 층짜리입니다. 조금 더 진하고 넓습니다.",
+            "en": "The same build from circles, with a single-storey a. It is a little darker and wider."
+          }
+        }
+      },
+      "SamsungOneKorean": {
+        "latin": {
+          "family": "Red Hat Display",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Red+Hat+Display",
+          "metrics": {
+            "xHeightRatio": 0.7157,
+            "avgAdvance": 0.4531,
+            "weightRange": "300–900, variable wght axis",
+            "classification": "geometric",
+            "delta": {
+              "xHeightRatio": -0.0219,
+              "avgAdvance": -0.0013,
+              "score": 0.021,
+              "texture": 0.0273,
+              "inkDensity": 0.1803,
+              "brandInkDensity": 0.1738,
+              "brandXHeightRatio": 0.7376,
+              "brandAvgAdvance": 0.4544,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.samsung.com/sec/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/samsung.one-korean.json"
+            }
+          },
+          "reason": {
+            "ko": "굵기와 너비가 거의 같습니다. 글자가 조금 더 둥급니다.",
+            "en": "Nearly the same darkness and width. The letters are a little rounder."
+          }
+        },
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.838,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": 0.0078,
+              "avgAdvance": 0.0094,
+              "score": 0.0132,
+              "texture": 0.0266,
+              "inkDensity": 0.2264,
+              "brandInkDensity": 0.2251,
+              "brandXHeightRatio": 0.8302,
+              "brandAvgAdvance": 0.7159,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.samsung.com/sec/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/samsung.one-korean.json"
+            }
+          },
+          "reason": {
+            "ko": "글자의 크기와 굵기가 거의 같습니다.",
+            "en": "Almost the same size and darkness."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Samsung Sharp Sans": {
+        "latin": [
+          {
+            "family": "Work Sans",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Work+Sans",
+            "metrics": {
+              "xHeightRatio": 0.7576,
+              "avgAdvance": 0.5135,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": -0.0438,
+                "avgAdvance": -0.0059,
+                "score": 0.0269,
+                "texture": 0.0238,
+                "inkDensity": 0.3032,
+                "brandInkDensity": 0.3106,
+                "brandXHeightRatio": 0.8014,
+                "brandAvgAdvance": 0.5194,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "700",
+                "drawnAt": "700",
+                "sizePx": 24,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.samsung.com/sec/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/samsung.sharp-sans.json"
+              }
+            },
+            "reason": {
+              "ko": "굵기와 너비는 거의 같지만 a가 두 층이라 표정이 덜 둥급니다.",
+              "en": "Almost the same darkness and width. Its two-storey a makes it less round."
+            }
+          }
+        ]
+      },
+      "SamsungOneKorean": {
+        "latin": [
+          {
+            "family": "Sofia Sans",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@1..1000&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Sofia+Sans",
+            "metrics": {
+              "xHeightRatio": 0.745,
+              "avgAdvance": 0.4393,
+              "weightRange": "1–1000, variable wght axis",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": 0.0074,
+                "avgAdvance": -0.0151,
+                "score": 0.0167,
+                "texture": 0.0853,
+                "inkDensity": 0.2006,
+                "brandInkDensity": 0.1738,
+                "brandXHeightRatio": 0.7376,
+                "brandAvgAdvance": 0.4544,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.samsung.com/sec/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/samsung.one-korean.json"
+              }
+            },
+            "reason": {
+              "ko": "네모나게 다듬은 곡선과 좁은 폭이 닮았습니다. 조금 더 진합니다.",
+              "en": "It shares the squared-off curves and the narrow set. It is a little darker."
+            }
+          }
+        ],
+        "hangul": [
+          {
+            "family": "Pretendard Variable",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+            "licence": "OFL-1.1",
+            "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+            "metrics": {
+              "xHeightRatio": 0.8459,
+              "avgAdvance": 0.7328,
+              "weightRange": "45–920, variable wght axis",
+              "classification": "not stated by a first-party source",
+              "delta": {
+                "xHeightRatio": 0.0157,
+                "avgAdvance": 0.0169,
+                "score": 0.0241,
+                "texture": 0.041,
+                "inkDensity": 0.2288,
+                "brandInkDensity": 0.2251,
+                "brandXHeightRatio": 0.8302,
+                "brandAvgAdvance": 0.7159,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.samsung.com/sec/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/samsung.one-korean.json"
+              }
+            },
+            "reason": {
+              "ko": "굵기 종류가 훨씬 많고 줄 길이도 비슷합니다. 글자가 조금 더 큽니다.",
+              "en": "It offers many more weights and lines run about as long. The letters are a little larger."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

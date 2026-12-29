@@ -14,13 +14,44 @@ typography:
     fontWeight: 400
     lineHeight: 20
     letterSpacing: '-0.56px'
+    fontFamily: Montserrat, sans-serif
     use: Storefront home body and navigation text
   corporate-display:
     fontSize: 25.2px
     fontWeight: 700
     lineHeight: 35.28
     letterSpacing: 0px
+    fontFamily: CJONLYONENew, Be Vietnam Pro, Noto Sans KR, sans-serif
     use: Corporate home display copy
+  corporate-section:
+    fontSize: 48px
+    fontWeight: 700
+    lineHeight: 48px
+    fontFamily: CJONLYONENew, Be Vietnam Pro, Noto Sans KR, sans-serif
+    use: section title of the company site
+  corporate-card:
+    fontSize: 24px
+    fontWeight: 600
+    lineHeight: 33.6px
+    fontFamily: CJONLYONENew, Be Vietnam Pro, Noto Sans KR, sans-serif
+    use: title of a news card
+  corporate-lead:
+    fontSize: 20px
+    fontWeight: 500
+    lineHeight: 34px
+    fontFamily: CJONLYONENew, Be Vietnam Pro, Noto Sans KR, sans-serif
+    use: introduction
+  corporate-label:
+    fontSize: 16px
+    fontWeight: 500
+    fontFamily: CJONLYONENew, Be Vietnam Pro, Noto Sans KR, sans-serif
+    use: labels and menu
+  corporate-small:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 21px
+    fontFamily: CJONLYONENew, Be Vietnam Pro, Noto Sans KR, sans-serif
+    use: links of the full menu
 rounded:
   outline-control: 4px
   search-field: 5px
@@ -117,6 +148,58 @@ fonts:
   roles:
     storefront: Montserrat
     corporate: CJONLYONENew
+  faces:
+    Montserrat:
+      scripts:
+        - latin
+      evidence:
+        - live-surface-use
+      surface: Latin letters and digits of the shop, oliveyoung.co.kr
+      platforms:
+        - web
+      source: https://fonts.google.com/specimen/Montserrat
+      licence: OFL-1.1
+      distribution: public
+      note: 'Read on 2026-07-13. It has no Hangul: by the order of the stack, Korean text of the shop falls to the system face on Apple devices and to Noto Sans CJK KR, which the shop serves, elsewhere.'
+    CJONLYONENew:
+      name: CJ ONLYONE New
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: the company site, corp.oliveyoung.com
+      platforms:
+        - web
+      source: https://corp.oliveyoung.com/ko
+      distribution: none-asserted
+      note: The face of the CJ group, served from its own domain in six weights. No licence for others was found.
+      substitutes:
+        latin:
+          family: Be Vietnam Pro
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: It has the same single-storey a and the same wide, round letters.
+        hangul:
+          family: Noto Sans KR
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same darkness and width. The letters are a little larger.
+      alternatives:
+        latin:
+          - family: Inter
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Its width and darkness are almost identical. Its a has two storeys.
+        hangul:
+          - family: IBM Plex Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Nearer in the size of the letters. It is a little narrower and lighter.
 ---
 
 # Olive Young — Design Reference
@@ -182,21 +265,47 @@ The source bundle also contains isolated browser/vendor-like blues, reds, and ot
 
 ## Typography
 
-### Evidence classes
+### Faces by surface and script
 
-- **Live storefront use — Montserrat.** `Montserrat` is loaded with high confidence, has 528 visible uses across storefront body, list, menu, tab, button, and heading roles, and is corroborated by six Olive Young-hosted WOFF/WOFF2 sources. The observed home stack begins `Montserrat, -apple-system, NotoSansCJKkr, AppleSDGothicNeo, Roboto, …`; only the loaded Montserrat family is represented as the storefront family token.
-- **Live corporate use — CJONLYONENew.** `CJONLYONENew` is loaded with high confidence on the corporate home (176 visible uses) and is backed by six `corp.oliveyoung.com` WOFF2 assets. The captured corporate stack lists it first, before Pretendard and Korean system fallbacks. It is a corporate-surface family token, not evidence of storefront use.
-- **Loaded but not promoted.** `NotoSansCJKkr` has only three recorded visible uses on the storefront and stays a loaded fallback observation rather than a general primary family token. `Arial` is system-resolved in the one captured search input and is not an Olive Young font asset.
-- **Declared-only assets.** CJONLYONENewJP, CJONLYONENewOrigin, Dovemayo-Medium, Nanum Myeongjo, Noto Sans KR, OY Greta Sans, Pretendard, and PretendardJP have declared `@font-face` sources but zero recorded visible use in this bundle. They remain declared-only; no specimen or token substitutes them.
-- **Licence boundary.** First-party pages and the supplied bundle establish delivery of the corporate and storefront webfont files, but this update found no first-party standalone licence granting downstream reuse of CJONLYONENew or Montserrat assets. Asset delivery is not a redistribution licence.
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| The shop, oliveyoung.co.kr | not Montserrat, which has no Hangul: the device's face, by the order of the stack | Montserrat | read 2026-07-13; the shop refused the reading of 2026-12-29 (a bot check, 403) |
+| The company site, corp.oliveyoung.com | CJ ONLYONE New | CJ ONLYONE New | drawn 2026-12-29, from its own files |
+| The Olive Young app | not established | not established | no source read here names it |
 
-### Measured styles
+The shop's stack begins `Montserrat, -apple-system, NotoSansCJKkr, AppleSDGothicNeo, Roboto`. So Montserrat gives the shop its digits and Latin letters, while Korean text falls to Apple's system face or, elsewhere, to Noto Sans CJK KR, which the shop serves.
 
-| Scope | Family | Size | Weight | Line height | Tracking | Evidence boundary |
-|---|---|---:|---:|---:|---:|---|
-| Storefront body/navigation | Montserrat | 14px | 400 | 20px | -0.56px | repeated `home` text/list/menu/tab samples |
-| Storefront carousel pagination | Montserrat | 14px | 700 | 24px | normal | `home::[data-omd-capture="174"]` and `"175"` |
-| Corporate display copy | CJONLYONENew | 25.2px | 700 | 35.28px | normal | repeated `surface-2` body samples |
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `corporate-section` | CJ ONLYONE New | 48px | 48px | 700 | normal | section title of the company site | 2026-12-29 |
+| `corporate-display` | CJ ONLYONE New | 25.2px | 35.28px | 700 | 0px | Corporate home display copy | 2026-07-13 |
+| `corporate-card` | CJ ONLYONE New | 24px | 33.6px | 600 | normal | title of a news card | 2026-12-29 |
+| `corporate-lead` | CJ ONLYONE New | 20px | 34px | 500 | normal | introduction | 2026-12-29 |
+| `corporate-label` | CJ ONLYONE New | 16px | not read | 500 | normal | labels and menu | 2026-12-29 |
+| `storefront-body` | Montserrat | 14px | 20px | 400 | -0.56px | Storefront home body and navigation text | 2026-07-13 |
+| `corporate-small` | CJ ONLYONE New | 14px | 21px | 500 | normal | links of the full menu | 2026-12-29 |
+
+- On the shop, text is set at 14px with -0.56px of tracking, which is -4%: tight, and Montserrat is a wide face.
+- The company site goes from 48px section titles to 14px links and holds 500 as its reading weight.
+- The shop's cart, menu and pagination use Montserrat 700; their sizes are listed with the components.
+
+| Evidence class | Olive Young status |
+|---|---|
+| **Official product-use** | none named by Olive Young for the shop |
+| **Live surface-use** | Montserrat on the shop (2026-07-13), CJ ONLYONE New on the company site (2026-12-29) |
+| **Official distributed asset** | none offered to others by the pages read |
+| **Declared-only** | CJONLYONENewJP, CJONLYONENewOrigin, OY Greta Sans, Pretendard, PretendardJP, Nanum Myeongjo; on the shop in July also Dovemayo and Noto Sans KR |
+| **Unresolved** | the app; what OY Greta Sans is for |
+
+### Brand face, substitute, safe default
+
+- **Brand faces:** Montserrat for the shop's Latin and digits, on Google Fonts under the SIL Open Font License 1.1. CJ ONLYONE New (`CJONLYONENew`) for company text; no official download or licence for others was found, so whether anyone else may use it is not established.
+- **Substitute for its Latin, not the brand face:** Be Vietnam Pro, with the same single-storey a and round, wide letters, 2% wider. Inter matches the width and the darkness almost exactly, with a two-storey a.
+- **Substitute for its Hangul, not the brand face:** Noto Sans KR, 0.7% wider and as dark, with letters 3% larger, or IBM Plex Sans KR, 1.9% narrower and 5% lighter.
+- **For Hangul on the shop:** Pretendard Variable, which matches Apple SD Gothic Neo to within 1%.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 

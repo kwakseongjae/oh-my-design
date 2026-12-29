@@ -3,21 +3,23 @@
  *
  * Under the (ko) root layout, so the document is <html lang="ko">. It renders the
  * same BrandPage as /design-systems/<id> with Korean words: what its button copies
- * is the canonical English file, byte for byte (shared loader), and the summary
- * (the meta / OG / JSON-LD description) is a Korean sentence over values the page
- * shows (ko-summary.ts), never a translation of the English body or editorial.
+ * is the canonical English file, byte for byte (shared loader), and the meta, OG and
+ * Article description is a Korean sentence over values the page shows
+ * (lib/brand-page/description.ts), never a translation of the English body or editorial.
  *
  * Scope: every Korean reference plus every verified one (lib/i18n/ko-detail.ts).
  * Anything else 404s here (dynamicParams = false) and its English page declares
  * no Korean twin.
  */
 
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import { BrandPage } from "@/components/brand-page/brand-page";
 import { BRAND_PAGE_COPY } from "@/components/brand-page/copy";
 import { TopBar } from "@/components/kit/top-bar";
+import { pageDescription } from "@/lib/brand-page/description";
 import { brandPage } from "@/lib/brand-page/page.server";
 import { getPopularity } from "@/lib/popularity.server";
 import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
@@ -25,29 +27,25 @@ import { loadDetail } from "@/lib/references/detail-loader.server";
 import { KO_DETAIL_IDS, hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
 import { KO_CATALOG_PATH, enDetailPath, koDetailPath } from "@/lib/i18n/ko-detail";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
-import { koDescription, koDetailTitle, koSummary } from "./ko-summary";
 
 const SITE_URL = "https://oh-my-design.kr";
 
 export const dynamicParams = false;
 
+/** "{표시명} DESIGN.md — 색상·타이포그래피·컴포넌트" (owner decision 3, 2026-10-20). */
+const koDetailTitle = (name: string) => `${name} DESIGN.md — 색상·타이포그래피·컴포넌트`;
+
 export async function generateStaticParams() {
   return KO_DETAIL_IDS.map((id) => ({ id }));
 }
 
-function load(id: string) {
-  if (!hasKoDetailId(id)) return null;
-  const detail = loadDetail(id);
+/** The page's model, asked for by the metadata and by the page; React keeps it for the request. */
+const load = cache(async (id: string) => {
+  const detail = hasKoDetailId(id) ? loadDetail(id) : null;
   if (!detail) return null;
-  const name = koName(id);
-  const summary = koSummary(name, {
-    primary: detail.primary,
-    fontFamily: detail.fontFamily,
-    mono: detail.mono,
-    radius: detail.radius,
-  });
-  return { detail, name, summary };
-}
+  const name = koName(id), page = brandPage(detail, name, "ko", await getPopularity());
+  return { detail, name, page, description: pageDescription(page) };
+});
 
 export async function generateMetadata({
   params,
@@ -55,13 +53,12 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const page = load(id);
-  if (!page) return { title: "레퍼런스를 찾을 수 없어요" };
-  const { name, summary } = page;
+  const loaded = await load(id);
+  if (!loaded) return { title: "레퍼런스를 찾을 수 없습니다" };
+  const { name, description } = loaded;
   const path = koDetailPath(id);
   const en = enDetailPath(id);
   const title = koDetailTitle(name);
-  const description = koDescription(name, summary);
   return {
     title,
     description,
@@ -94,10 +91,9 @@ export default async function KoreanDesignSystemPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const loaded = load(id);
+  const loaded = await load(id);
   if (!loaded) notFound();
-  const { detail, name, summary } = loaded;
-  const page = brandPage(detail, name, "ko", await getPopularity());
+  const { detail, name, page, description } = loaded;
   const pageUrl = `${SITE_URL}${koDetailPath(id)}`;
   const enName = REGISTRY_BY_ID[id]?.name;
 
@@ -108,7 +104,7 @@ export default async function KoreanDesignSystemPage({
       "@type": "Article",
       inLanguage: "ko",
       headline: BRAND_PAGE_COPY.ko.h1(name),
-      description: summary,
+      description,
       mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
       about: { "@type": "Brand", name, ...(enName && enName !== name ? { alternateName: enName } : {}) },
       ...(detail.referenceQuality.tokensExtractedAt || detail.referenceQuality.verifiedAt

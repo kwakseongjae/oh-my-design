@@ -1,0 +1,291 @@
+{
+ "id": "notion",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "notion-home-2026-12",
+   "kind": "marketing",
+   "url": "https://www.notion.com/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "notion-home-ko-2026-12",
+   "kind": "marketing",
+   "url": "https://www.notion.com/ko",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "notion-help-2026-12",
+   "kind": "documentation",
+   "url": "https://www.notion.com/help",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "notion-home-type",
+   "kind": "product-surface",
+   "url": "https://www.notion.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "notion-home-ko-type",
+   "kind": "product-surface",
+   "url": "https://www.notion.com/ko",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "notion-help-type",
+   "kind": "product-surface",
+   "url": "https://www.notion.com/help",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "Die Grotesk",
+   "notion-home-2026-12",
+   "notion-home-type",
+   "computed-style"
+  ],
+  "hangul": [
+   "Apple SD Gothic Neo",
+   "notion-home-ko-2026-12",
+   "notion-home-ko-type",
+   "computed-style"
+  ],
+  "help": [
+   "NotionInter",
+   "notion-help-2026-12",
+   "notion-help-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Die Grotesk": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "headlines and text of the marketing pages of notion.com",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://klim.co.nz/fonts/die-grotesk/",
+   "licence": "commercial, sold by Klim Type Foundry",
+   "distribution": "commercial",
+   "note": "Klim's reading of Helvetica, a variable font of 2025. Notion names it nowhere; it was read from the page."
+  },
+  "Apple SD Gothic Neo": {
+   "scripts": [
+    "hangul"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "Hangul on notion.com/ko, on Apple devices",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.notion.com/ko",
+   "distribution": "none-asserted",
+   "note": "Die Grotesk has no Hangul and the stack names no Korean face, so each device draws its own; this is Apple's."
+  },
+  "NotionInter": {
+   "name": "Notion Inter",
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "the Help Center and the cookie panel of notion.com",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.notion.com/help",
+   "distribution": "none-asserted",
+   "note": "The stack names Inter right after it, and the measured letters are almost Inter's. It set the whole site on 2026-07-13."
+  }
+ },
+ "substitutes": {
+  "Die Grotesk": "notion.die-grotesk",
+  "NotionInter": "notion.inter",
+  "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo"
+ },
+ "steps": [
+  {
+   "surface": "notion-home-2026-12",
+   "source": "notion-home-type",
+   "method": "computed-style",
+   "family": [
+    "Die Grotesk, sans-serif",
+    "notion-home-2026-12",
+    "notion-home-type",
+    "computed-style"
+   ],
+   "roles": {
+    "hero": {
+     "fontSize": "80px",
+     "fontWeight": 500,
+     "lineHeight": "80px",
+     "use": "first headline of a marketing page"
+    },
+    "heading": {
+     "fontSize": "54px",
+     "fontWeight": 500,
+     "lineHeight": "56px",
+     "use": "title of a part of a marketing page"
+    },
+    "lead": {
+     "fontSize": "20px",
+     "fontWeight": 420,
+     "lineHeight": "30px",
+     "use": "statement beside a picture"
+    },
+    "body": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "24px",
+     "use": "menu, cards and running text"
+    },
+    "action": {
+     "fontSize": "16px",
+     "fontWeight": 500,
+     "lineHeight": "24px",
+     "use": "button on a marketing page"
+    },
+    "label": {
+     "fontSize": "14px",
+     "fontWeight": 420,
+     "lineHeight": "20px",
+     "use": "menu trigger and small controls"
+    },
+    "footnote": {
+     "fontSize": "12px",
+     "fontWeight": 420,
+     "lineHeight": "16px",
+     "use": "heads of the footer"
+    }
+   }
+  },
+  {
+   "surface": "notion-help-2026-12",
+   "source": "notion-help-type",
+   "method": "computed-style",
+   "family": [
+    "NotionInter, sans-serif",
+    "notion-help-2026-12",
+    "notion-help-type",
+    "computed-style"
+   ],
+   "roles": {
+    "help-title": {
+     "fontSize": "54px",
+     "fontWeight": 700,
+     "lineHeight": "56px",
+     "letterSpacing": "-1.875px",
+     "use": "Help Center, page title"
+    },
+    "help-heading": {
+     "fontSize": "32px",
+     "fontWeight": 700,
+     "lineHeight": "40px",
+     "letterSpacing": "-0.75px",
+     "use": "Help Center, section"
+    },
+    "help-group": {
+     "fontSize": "20px",
+     "fontWeight": 700,
+     "lineHeight": "28px",
+     "letterSpacing": "-0.125px",
+     "use": "Help Center, group of topics"
+    },
+    "help-text": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "24px",
+     "use": "Help Center, text"
+    },
+    "help-link": {
+     "fontSize": "15px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "use": "Help Center, list of articles"
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Die Grotesk",
+   "value": "designed \"in the long shadow of Helvetica\"; Klim's first retail variable font",
+   "url": "https://klim.co.nz/fonts/die-grotesk/"
+  },
+  {
+   "claim": "the picture of the app on the home page",
+   "value": "set in the device's system face (system-ui), 14px / 20px at weight 450; the app itself was not opened",
+   "url": "https://www.notion.com/",
+   "method": "computed-style"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "Die Grotesk",
+   "script": "latin",
+   "family": "Hanken Grotesk",
+   "target": "notion.die-grotesk",
+   "reason": {
+    "ko": "헬베티카 계열의 담백한 뼈대와 두 층짜리 a가 닮았습니다. 조금 옅고 글자가 살짝 넓습니다.",
+    "en": "It shares the plain build and two-storey a of the Helvetica family. It is a little lighter and sets slightly wider."
+   }
+  },
+  {
+   "for": "Die Grotesk",
+   "script": "latin",
+   "family": "Heebo",
+   "target": "notion.die-grotesk",
+   "reason": {
+    "ko": "진하기가 거의 같습니다. 소문자가 더 커서 한 단계 작게 써도 됩니다.",
+    "en": "Almost the same darkness. Its small letters are larger, so one step smaller will do."
+   }
+  },
+  {
+   "for": "NotionInter",
+   "script": "latin",
+   "family": "Inter",
+   "target": "notion.inter",
+   "reason": {
+    "ko": "노션의 글꼴 목록에서 바로 다음에 오는 서체입니다. 너비와 높이도 거의 같습니다.",
+    "en": "The next name in Notion's own font stack. Width and height are almost the same."
+   }
+  },
+  {
+   "for": "Apple SD Gothic Neo",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "platform.apple-sd-gothic-neo",
+   "reason": {
+    "ko": "애플 기기에서 보는 한국어 페이지와 거의 같습니다. 영문은 Hanken Grotesk과 함께 쓰세요.",
+    "en": "Almost the same as the Korean page on an Apple device. Pair it with Hanken Grotesk for Latin."
+   }
+  }
+ ],
+ "families": [],
+ "was": {
+  "hero": [
+   "96px / 100px, 600, NotionInter",
+   "2026-07-13"
+  ],
+  "heading": [
+   "54px / 56px, 700, NotionInter",
+   "2026-07-13"
+  ],
+  "label": [
+   "14px / 20px, 500, NotionInter",
+   "2026-07-13"
+  ]
+ }
+}

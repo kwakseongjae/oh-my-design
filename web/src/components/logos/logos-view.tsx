@@ -35,7 +35,7 @@ export function LogosView({ locale, rows }: { locale: PageLocale; rows: readonly
     () => rows.filter((r) => (code === "all" || r.country === code) && (!q || [r.name, ...r.terms].some((term) => term.toLowerCase().includes(q)))),
     [rows, code, q],
   );
-  const { group, option } = usePick(shown.length, 0, (i) => {
+  const { group, option, link } = usePick(shown.length, 0, (i) => {
     setId(shown[i].id);
     history.replaceState(history.state, "", `#${shown[i].id}`);
   }, shown.findIndex((r) => r.id === id));
@@ -56,12 +56,13 @@ export function LogosView({ locale, rows }: { locale: PageLocale; rows: readonly
       <div className="lg-cols">
         {shown.length ? (
           <div className="kit-panel lg-grid" {...group} aria-labelledby="logos-heading">
-            {shown.map((r, i) => (
-              <button key={r.id} className="kit-card kit-pick lg-cell" {...option(i)}>
-                <Picture row={r} />
-                <span lang={r.nameLang}>{r.name}</span>
-              </button>
-            ))}
+            {shown.map((r, i) => {
+              const cell = <><Picture row={r} /><span lang={r.nameLang}>{r.name}</span></>;
+              // A link to the company's page for whoever has no scripts; with them it shows the files here.
+              return r.href
+                ? <Link key={r.id} className="kit-card kit-pick lg-cell" href={r.href} prefetch={false} {...link(i)}>{cell}</Link>
+                : <button key={r.id} className="kit-card kit-pick lg-cell" {...option(i)}>{cell}</button>;
+            })}
           </div>
         ) : <p className="lg-none" role="status">{t.find.none(query.trim())}</p>}
         <Details key={picked.id} row={picked} locale={locale} />

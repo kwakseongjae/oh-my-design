@@ -48,5 +48,9 @@ describe("the collection of logos", () => {
     const html = renderToStaticMarkup(<LogosPage locale={locale} rows={all} />);
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
     expect(html.match(/role="radio"/g)!.length).toBe(all.length + 5); // and five countries
+    // Without scripts each company still leads to its page here.
+    const links = [...html.matchAll(/<a class="kit-card kit-pick lg-cell" role="radio"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    expect(links).toEqual(all.flatMap((r) => (r.href ? [r.href] : [])));
+    expect(html.match(/<button[^>]*lg-cell/g) ?? []).toHaveLength(all.filter((r) => !r.href).length);
   });
 });

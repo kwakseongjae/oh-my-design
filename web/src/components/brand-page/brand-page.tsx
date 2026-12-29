@@ -320,17 +320,17 @@ function Connect({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
   );
 }
 
-/** Where the values were read, as one sentence at the foot; the company's own design site is a link in it. */
+/** Where the values were read, as one sentence at the foot: each site is a link to the page of it that was read. */
 function Source({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
   const { source, official } = page;
   const own = official ? new URL(official).hostname.replace(/^www\./, "") : null;
-  const named = source?.hosts.includes(own ?? "") ?? false;
+  const named = source?.hosts.some((h) => h.name === own) ?? false;
   return (
     <>
       {source ? (
         <>
           {t.source.before}
-          {source.hosts.map((host, i) => <span key={host}>{i ? t.source.between : ""}{host === own ? <OfficialLink reference={page.id} href={official!}>{host}</OfficialLink> : host}</span>)}
+          {source.hosts.map(({ name, url }, i) => <span key={name}>{i ? t.source.between : ""}{name === own ? <OfficialLink reference={page.id} href={url}>{name}</OfficialLink> : <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>}</span>)}
           {t.source.after(source.more, source.checked)}
         </>
       ) : null}

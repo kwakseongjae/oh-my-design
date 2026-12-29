@@ -468,7 +468,7 @@ Each row stays with the surface it was read on. Baemin publishes no type scale f
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Baemin WORK, for titles. No licence or download was found, so it cannot be installed.
+- **Brand face:** Baemin WORK, for titles. No licence for others and no download were found, so whether anyone else may use it is not established.
 - **Substitute, not the brand face:** Gothic A1 at weight 900 for Hangul: the same width and the same full square, with 21% less ink. NanumSquare Neo Heavy is the other choice, 4% narrower and just as tall. For Latin, Rubik at 900, as dark and as tall with softened corners, 9% narrower. The block-cut diagonal strokes that make WORK recognizable are lost in all of them. Any lighter weight is a different picture.
 - **For text around it:** Pretendard Variable, which Woowa's own site uses and which matches Apple SD Gothic Neo to within 1%.
 - **Safe default (not the brand face):** none listed.
@@ -620,7 +620,7 @@ Live state probe, 2026-10-16 (`https://www.woowahan.com/fonts`), `catalog-fill-b
 ## Do's and Don'ts
 
 ### Do
-- Use WORK for Baemin titles and headlines, and say that it cannot be installed; set text in Pretendard or the device's own face.
+- Use WORK for Baemin titles and headlines, and say that no licence for others was found; set text in Pretendard or the device's own face.
 - Keep public-web and corporate type metrics attached to their measured surfaces.
 - Treat Hanna, Jua, Dohyeon, Euljiro, and Kkubulim as official brand assets with their own historical character.
 - Name each component by its source surface.

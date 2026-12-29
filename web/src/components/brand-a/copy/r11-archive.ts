@@ -25,7 +25,7 @@ const EN: ArchiveCopy = {
   meta: {
     title: (n) => `DESIGN.md Archive — ${n} Real-Company Design Systems`,
     description: (n) =>
-      `Browse ${n} real-company design systems as DESIGN.md files: colors, typography and components your coding agent can follow, filtered by region and domain.`,
+      `Find the DESIGN.md of ${n} real companies by name or field: services of Korea, Japan and Taiwan as well as worldwide. See their colors, typography and buttons, then copy the file or connect your agent.`,
   },
   regions: { all: "All", KR: "Korea", JP: "Japan", TW: "Taiwan", CN: "China", other: "Other" },
   domains: {
@@ -51,7 +51,7 @@ const KO: ArchiveCopy = {
   meta: {
     title: (n) => `DESIGN.md 아카이브 — 기업 ${n}곳의 디자인 시스템`,
     description: (n) =>
-      `기업 ${n}곳의 디자인 시스템을 DESIGN.md로 둘러보세요. 지역과 분야로 골라 색상·글꼴·컴포넌트를 코딩 에이전트에 바로 건넬 수 있어요.`,
+      `기업 ${n}곳의 DESIGN.md를 이름이나 분야로 찾아보세요. 한국, 일본, 대만은 물론 전 세계 서비스의 색, 서체, 버튼을 보고 파일을 복사하거나 쓰던 에이전트에 연결할 수 있습니다.`,
   },
   regions: { all: "전체", KR: "한국", JP: "일본", TW: "대만", CN: "중국", other: "기타" },
   domains: {

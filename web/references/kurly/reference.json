@@ -23,7 +23,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-10-16",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -42,6 +42,12 @@
         "kind": "commerce-collection",
         "url": "https://www.kurly.com/collections/market-newproduct",
         "inspected": "2026-07-13"
+      },
+      {
+        "id": "kurly-home-2026-12",
+        "kind": "product",
+        "url": "https://www.kurly.com/main",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -86,6 +92,12 @@
         "kind": "product-surface",
         "url": "https://www.kurly.com/collections/market-newproduct",
         "captured": "2026-10-16"
+      },
+      {
+        "id": "kurly-home-type",
+        "kind": "product-surface",
+        "url": "https://www.kurly.com/main",
+        "captured": "2026-12-29"
       }
     ],
     "claims": {
@@ -134,12 +146,6 @@
       "colors.control-muted": {
         "surface_id": "new-products",
         "source_id": "collection-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "fonts.roles.sans": {
-        "surface_id": "home",
-        "source_id": "home-live",
         "method": "computed-style",
         "captured": "2026-07-13"
       },
@@ -660,6 +666,240 @@
         "method": "computed-style",
         "selector": "div.kpds_126comag.kpds_126coma9.kpds_ldmw17oq \"\" (20 x 20) via probe-component-states.mjs --match #ffffff matched on radius, padding, font-size, fg; locale ko-KR",
         "captured": "2026-10-16"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.collection-name.fontSize": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.collection-name.fontWeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.collection-name.lineHeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.collection-name.fontFamily": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.collection-name.use": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-price.fontSize": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-price.fontWeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-price.lineHeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-price.fontFamily": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-price.use": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontSize": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontWeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.lineHeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontFamily": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.use": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.cart-action.fontSize": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.cart-action.fontWeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.cart-action.lineHeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.cart-action.fontFamily": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.cart-action.use": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-note.fontSize": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-note.fontWeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-note.lineHeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-note.fontFamily": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-note.use": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.review-count.fontSize": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.review-count.fontWeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.review-count.lineHeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.review-count.fontFamily": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.review-count.use": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-tag.fontSize": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-tag.fontWeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-tag.lineHeight": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-tag.fontFamily": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-tag.use": {
+        "surface_id": "kurly-home-2026-12",
+        "source_id": "kurly-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.utility.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-07-13"
+      },
+      "typography.category-tab.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-07-13"
+      },
+      "typography.input.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-07-13"
       }
     },
     "conflicts": []
@@ -668,11 +908,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 40,
+      "warnings": 47,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 3,
+      "unknown-typography-property": 10,
       "extension-component-property": 27,
       "contrast-ratio": 3,
       "orphaned-tokens": 7
@@ -694,6 +934,48 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.input.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.collection-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-price.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.cart-action.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-note.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.review-count.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-tag.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -919,6 +1201,96 @@
         "message": "'control-muted' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Pretendard": {
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.838,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": -0.0079,
+              "avgAdvance": -0.0075,
+              "score": 0.0106,
+              "texture": 0.0398,
+              "inkDensity": 0.2264,
+              "brandInkDensity": 0.2288,
+              "brandXHeightRatio": 0.8459,
+              "brandAvgAdvance": 0.7328,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.kakaobank.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+            }
+          },
+          "reason": {
+            "ko": "구글 폰트만 쓰는 도구에서 고르세요. 두 줄로 놓이는 상품 이름의 길이가 거의 그대로입니다.",
+            "en": "For tools that take Google Fonts only. A product name that takes two lines stays almost as long."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Pretendard": {
+        "hangul": [
+          {
+            "family": "IBM Plex Sans KR",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+            "metrics": {
+              "xHeightRatio": 0.8621,
+              "avgAdvance": 0.7514,
+              "weightRange": "100, 200, 300, 400, 500, 600, 700 (static)",
+              "classification": "neo-grotesk",
+              "delta": {
+                "xHeightRatio": 0.0162,
+                "avgAdvance": 0.0186,
+                "score": 0.021,
+                "texture": 0.0327,
+                "inkDensity": 0.2224,
+                "brandInkDensity": 0.2288,
+                "brandXHeightRatio": 0.8459,
+                "brandAvgAdvance": 0.7328,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.kakaobank.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+              }
+            },
+            "reason": {
+              "ko": "가격 숫자가 더 또렷합니다. 글자가 조금 넓어 상품 이름이 한 줄 늘 수 있습니다.",
+              "en": "Its figures are clearer in prices. It sets a little wider, so a product name may take one more line."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

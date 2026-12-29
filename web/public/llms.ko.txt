@@ -51,7 +51,7 @@ Cursor 2.4+는 `.cursor/skills/`에서 호환 OmD Agent Skills 32개를 읽고, 
 
 구형 Cursor에서 `--cursor-rule-only`(rule + 카탈로그 호환 모드)를 쓴다면 다음 중 하나로 프로젝트 DESIGN.md를 만듭니다.
 
-1. https://oh-my-design.kr/design-systems/<id> 레퍼런스 페이지(원문은 https://oh-my-design.kr/<id>/design.md)에서 `DESIGN.md`를 프로젝트 루트에 내려받거나,
+1. https://oh-my-design.kr/design-systems/<id> 레퍼런스 페이지에서 `DESIGN.md`를 복사해(원문은 https://oh-my-design.kr/<id>/design.md) 프로젝트 루트에 저장하거나,
 2. Cursor에게 `Read .claude/data/references/toss/DESIGN.md and create a root DESIGN.md for this product using confirmed values only. Keep unknown facts absent.`라고 요청합니다.
 
 이후 `@DESIGN.md를 읽고 동작은 유지한 채 홈 화면을 다시 디자인해줘`라고 요청합니다. rule의 우선순위는 `DESIGN.md` → `.omd/preferences.md`의 대기 중 교정 → 프레임워크 기본값입니다.

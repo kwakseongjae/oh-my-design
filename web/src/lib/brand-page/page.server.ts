@@ -92,7 +92,7 @@ export interface BrandPageModel {
   screens: ScreensSection | null;
   asks: { kind: AskKind; text: string }[];
   /** Where the values were read, and the last day somebody looked. */
-  source: { hosts: string[]; more: number; checked: string | null } | null;
+  source: { hosts: { name: string; url: string }[]; more: number; checked: string | null } | null;
   official: string | null;
   stylesheets: readonly string[];
   near: BrandCardData[];
@@ -267,7 +267,7 @@ function alternativesOf(id: string, faces: readonly ShownFace[], locale: PageLoc
     const css = `"${family}", sans-serif`;
     return {
       family: FAMILY_NAME(family), css, instead: [...new Set(entries.map((s) => faces.find((f) => f.family === s.brandFamily)!.name))], sample: { ko: "가격 1,284", ja: "価格 1,284", "zh-Hant": "價格 1,284", "zh-Hans": "价格 1,284" }[lang] ?? "Price 1,284", lang, scripts,
-      free: entries.every((s) => s.provider === "google" || /^(?:OFL|Apache|MIT)/i.test(s.licence ?? "") || TERMS[lookupFont(s.family).license] === "open"),
+      free: entries.every((s) => s.provider === "google" || /^(?:OFL|Apache|MIT)|\bfree\b/i.test(s.licence ?? "") || TERMS[lookupFont(s.family).license] === "open"),
       reason: reasons.length ? reasons.join(" ") : null, off: offOf(entries),
       code: `/* a stand-in for ${entries[0].brandFamily}, not the brand face */\n@import url("${entries[0].cssUrl}");\n\nfont-family: ${css};`,
     };
@@ -366,6 +366,8 @@ function screensSection(id: string): ScreensSection | null {
 
 /* ─────────── page ─────────── */
 
+/** Without our name an agent has no reason to call this server (Muse, 2026-12-29), so every request ends with it. */
+const FROM_US: Record<PageLocale, string> = { en: "Take the values from oh-my-design.", ko: "oh-my-design에서 값을 가져와서 써 줘." };
 /** Card news and slides are asked for once their recipes have passed (owner, 2026-12-29). */
 const ASKS: readonly AskKind[] = ["screen"];
 const ASK: Record<PageLocale, Record<AskKind, (name: string, thing: string) => string>> = {
@@ -409,7 +411,8 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
 
   const notes = brandNotes(id);
   const evidence = detail.referenceAst?.evidence;
-  const hosts = [...new Set([...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].map((s) => hostOf(s.url)).filter((h) => h !== null))];
+  // Each site once, with the page of it that was read first.
+  const hosts = [...new Map([...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].reverse().flatMap((s) => { const name = hostOf(s.url); return name ? [[name, s.url] as const] : []; })).entries()].reverse().map(([name, url]) => ({ name, url }));
   const near = getRelatedReferences(id, REGISTRY.length, locale, popularity).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
   const archive = catalogPathFor(locale);
 
@@ -439,7 +442,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     logos: logosOf(id),
     logoNote: duesOf(id, locale),
     screens: screensSection(id),
-    asks: ASKS.map((kind) => ({ kind, text: kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale]) })),
+    asks: ASKS.map((kind) => ({ kind, text: `${kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale])}. ${FROM_US[locale]}` })),
     source: hosts.length ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), checked: evidence?.checkedAt ?? null } : null,
     official: getDesignSystem(id)?.url ?? null,
     stylesheets: [...new Set([...recorded.stylesheets, ...(type?.alternatives ?? []).flatMap((a) => /url\("([^"]+)"\)/.exec(a.code ?? "")?.[1] ?? [])])],

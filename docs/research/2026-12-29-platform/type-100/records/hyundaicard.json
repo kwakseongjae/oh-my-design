@@ -1,0 +1,200 @@
+{
+ "id": "hyundaicard",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "hyundaicard-home-2026-12",
+   "kind": "product",
+   "url": "https://www.hyundaicard.com/index.jsp",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "hyundaicard-home-type",
+   "kind": "product-surface",
+   "url": "https://www.hyundaicard.com/index.jsp",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "display": [
+   "YouandiNewKr",
+   "hyundaicard-home-2026-12",
+   "hyundaicard-home-type",
+   "computed-style"
+  ],
+  "text": [
+   "Apple SD Gothic Neo",
+   "hyundaicard-home-2026-12",
+   "hyundaicard-home-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "YouandiNewKr": {
+   "name": "Youandi New (유앤아이 New)",
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
+   "surface": "headlines and the main menu of hyundaicard.com; brand and company documents",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://newsroom.hyundaicard.com/front/board/Hyundai-Card-branding-through-typeface?country=en",
+   "distribution": "none-asserted",
+   "note": "The renewal of 2021. The site serves its Title cut, in weights 300 to 800."
+  },
+  "Apple SD Gothic Neo": {
+   "scripts": [
+    "hangul"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "text, product names and buttons of hyundaicard.com on Apple devices",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.hyundaicard.com/index.jsp",
+   "distribution": "none-asserted",
+   "note": "Apple's system face, with San Francisco for Latin. The stack goes on to Spoqa Han Sans Neo, which the site serves, and to Malgun Gothic."
+  }
+ },
+ "substitutes": {
+  "YouandiNewKr": "hyundaicard.youandi-new",
+  "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo"
+ },
+ "steps": [
+  {
+   "surface": "hyundaicard-home-2026-12",
+   "source": "hyundaicard-home-type",
+   "method": "computed-style",
+   "family": [
+    "Apple SD Gothic Neo, sans-serif",
+    "hyundaicard-home-2026-12",
+    "hyundaicard-home-type",
+    "computed-style"
+   ],
+   "roles": {
+    "hero": {
+     "fontSize": "40px",
+     "fontWeight": 600,
+     "lineHeight": "52px",
+     "fontFamily": "YouandiNewKr, sans-serif",
+     "use": "headline of a group of cards"
+    },
+    "panel-title": {
+     "fontSize": "20px",
+     "fontWeight": 700,
+     "lineHeight": "26px",
+     "use": "title of a panel"
+    },
+    "text-strong": {
+     "fontSize": "16px",
+     "fontWeight": 700,
+     "lineHeight": "22px",
+     "use": "event titles and notices"
+    },
+    "card-title": {
+     "fontSize": "16px",
+     "fontWeight": 500,
+     "lineHeight": "22px",
+     "use": "title of a product card"
+    },
+    "text": {
+     "fontSize": "14px",
+     "fontWeight": 500,
+     "lineHeight": "20px",
+     "use": "running text and small actions"
+    },
+    "caption": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "16px",
+     "use": "phone numbers and notes"
+    }
+   }
+  }
+ ],
+ "facts": [],
+ "alternatives": [
+  {
+   "for": "YouandiNewKr",
+   "script": "latin",
+   "family": "Saira",
+   "target": "hyundaicard.youandi-new",
+   "reason": {
+    "ko": "카드처럼 모서리를 둥글린 네모꼴 영문이 닮았습니다. 소문자 a는 두 층입니다.",
+    "en": "It shares the letters drawn as rounded rectangles, like a card. Its a has two storeys."
+   }
+  },
+  {
+   "for": "YouandiNewKr",
+   "script": "latin",
+   "family": "Oxanium",
+   "target": "hyundaicard.youandi-new",
+   "reason": {
+    "ko": "네모꼴이 더 분명하고 너비가 거의 같습니다. 모서리를 깎아 더 기계적으로 보입니다.",
+    "en": "More plainly square and nearly as wide. Its cut corners look more mechanical."
+   }
+  },
+  {
+   "for": "YouandiNewKr",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "hyundaicard.youandi-new",
+   "reason": {
+    "ko": "크기와 너비가 가장 가깝습니다. 획이 더 가늘고 자음의 네모난 표정은 사라집니다.",
+    "en": "Nearest in size and width. The strokes are thinner and the squared consonants are lost."
+   }
+  },
+  {
+   "for": "YouandiNewKr",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "hyundaicard.youandi-new",
+   "reason": {
+    "ko": "조금 더 진해서 제목에 힘이 있습니다. 네모난 표정은 역시 사라집니다.",
+    "en": "A little darker, so titles keep their weight. The squared look is lost here too."
+   }
+  },
+  {
+   "for": "Apple SD Gothic Neo",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "platform.apple-sd-gothic-neo",
+   "reason": {
+    "ko": "본문에 씁니다. 애플 기기에서 보는 현대카드 사이트의 본문과 거의 같습니다.",
+    "en": "For text. It is almost the same as the text of the Hyundai Card site on an Apple device."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "YouandiNewKr, sans-serif",
+   "roles": [
+    "corporate-hero"
+   ],
+   "surface": "corporate-ceh",
+   "source": "collector-ceh",
+   "method": "computed-style",
+   "read": "2026-07-13"
+  },
+  {
+   "fontFamily": "YouandiNewKr, sans-serif",
+   "roles": [
+    "nav"
+   ],
+   "surface": "home",
+   "source": "collector-home",
+   "method": "computed-style-fontfaceset-source",
+   "read": "2026-07-13"
+  }
+ ]
+}

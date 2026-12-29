@@ -5,7 +5,7 @@
  "family": "Toss Product Sans",
  "page": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
  "status": 200,
- "measured": "2026-12-29T06:19:56.673Z",
+ "measured": "2026-12-29T08:26:13.423Z",
  "sizePx": 16,
  "weights": [
   400,
@@ -114,8 +114,8 @@
  "candidates": {
   "latin": {
    "offered": 75,
-   "chosen": "Pretendard Variable",
-   "rule": "non-Google candidate scores 0.0122 ≤ 0.8 × best Google 0.0174 (Manrope)",
+   "chosen": "IBM Plex Sans",
+   "rule": "within 0.015 of the best score (0.0056), chosen among the ties for its build: the stand-in this face has had since 2026-10-20 (docs/research/2026-10-20-r11/fonts/toss.md): one face, one answer; by texture it would be Pretendard Variable",
    "ranked": [
     { "family": "Manrope", "provider": "google", "eligible": true, "score": 0.0174, "advance": 0.0223, "xHeight": 0.0162, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0044, "xHeightRatio": 0.7501, "avgAdvance": 0.4688, "inkDensity": 0.1926, "drawnAt": [ 400, 600, 700 ] },
     { "family": "Figtree", "provider": "google", "eligible": true, "score": 0.0166, "advance": 0.0078, "xHeight": 0.0326, "weightMiss": 0, "class": "geometric", "texture": 0.0108, "xHeightRatio": 0.7143, "avgAdvance": 0.4639, "inkDensity": 0.1929, "drawnAt": [ 400, 600, 700 ] },

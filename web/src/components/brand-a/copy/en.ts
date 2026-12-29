@@ -5,7 +5,7 @@
 export const EN = {
   "htmlLang": "en",
   "title": "oh-my-design: real design systems for CJK screens",
-  "desc": "{total} DESIGN.md files from real companies, {cjk} of them Korean, Taiwanese, Japanese or Chinese. Verified values point back to the page they were read from.",
+  "desc": "Give your AI agent the design of real services: the DESIGN.md of {total} companies in Korea, Japan, Taiwan and around the world, with colors, typefaces and buttons, and their logos and real screens.",
   "nav": {
     "archive": "Archive",
     "skills": "Skills",
@@ -111,7 +111,7 @@ export const EN = {
       ],
       [
         "Do I need the CLI?",
-        "No. You can copy, download or fetch any reference raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>. The CLI adds skills that apply the file inside Claude Code, Codex, OpenCode and Cursor."
+        "No. You can copy any reference from its page, or fetch it raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>. The CLI adds skills that apply the file inside Claude Code, Codex, OpenCode and Cursor."
       ],
       [
         "How current are the files?",

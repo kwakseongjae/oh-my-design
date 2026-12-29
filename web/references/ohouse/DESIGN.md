@@ -13,30 +13,35 @@ typography:
     fontWeight: 400
     lineHeight: 30
     letterSpacing: '-0.3px'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
     use: Observed h1 on the consumer home
   body:
     fontSize: 15px
     fontWeight: 400
     lineHeight: 15
     letterSpacing: '-0.3px'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
     use: Observed list, card, and text content on the consumer home
   body-lg:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24
     letterSpacing: '-0.3px'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
     use: Observed body content on the consumer home
   action:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 20
     letterSpacing: '-0.3px'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
     use: Observed text action on the consumer home
   compact-action:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 18
     letterSpacing: '-0.3px'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
     use: Observed compact blue action
 rounded:
   square: 0px
@@ -177,10 +182,27 @@ fonts:
         - latin
       evidence:
         - live-surface-use
+      surface: every text of ohou.se
+      platforms:
+        - web
       source: https://github.com/orioncactus/pretendard
       licence: OFL-1.1
       distribution: public
       note: Ohouse serves its own dynamic subsets of Pretendard Variable from assets.ohou.se.
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For tools that take Google Fonts only. Lines stay almost as long in small, dense 15px text like the text of Ohouse.
+      alternatives:
+        hangul:
+          - family: IBM Plex Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Its stroke ends are a little squarer. It sets wider, so a card may need one more line.
 ---
 
 # Design System Inspiration of Ohouse (오늘의집)
@@ -252,23 +274,40 @@ The values below are representative computed values from the populated consumer-
 
 ## Typography
 
-### Font evidence classes
+### Faces by surface and script
 
-- **Live computed and loaded product UI:** `Pretendard Variable`. It is the first computed family on 286 captured home elements across headings, body text, cards, buttons, badges, and input; the collector also matched it in `document.fonts` and recorded 92 Ohouse-hosted dynamic-subset sources under `assets.ohou.se`.
-- **Official font distribution and license:** Pretendard’s maintainer documents `Pretendard Variable` dynamic subsets and its SIL Open Font License 1.1 terms. This is font-project evidence, not an assertion that Ohouse commissioned or owns the face. ([Pretendard documentation](https://github.com/orioncactus/pretendard/blob/main/packages/pretendard/docs/en/README.md), [license](https://github.com/orioncactus/pretendard/blob/main/LICENSE))
-- **Declared-only fallbacks/assets:** `Noto Sans KR`, `Open Sans`, `FontAwesome`, and `OhouseIcon` have `@font-face` declarations but no visible matched usage in the capture. They are not UI-family tokens.
-- **Unresolved:** `Times` appeared on two text elements without a matching loaded FontFace or system mapping; it is not a UI-family token.
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| ohou.se | Pretendard Variable | Pretendard Variable | read 2026-07-13; the site refused the reading of 2026-12-29 (403) |
+| The Ohouse app | not established | not established | no source read here names it |
 
-### Observed hierarchy
+On 2026-07-13 the face was loaded from 92 files of its own under `assets.ohou.se` and set 286 elements of the home page: headings, text, cards, buttons, badges and the search field.
 
-| Role | Family | Size | Weight | Line height | Tracking | Capture scope |
-|------|--------|------|--------|-------------|----------|---------------|
-| Home h1 | Pretendard Variable | 30px | 400 | 30px | -0.3px | 10 elements, home |
-| Body/list/card | Pretendard Variable | 15px | 400 | 15px | -0.3px | 113 combined elements, home |
-| Body large | Pretendard Variable | 16px | 400 | 24px | -0.3px | 7 elements, home |
-| Body large emphasis | Pretendard Variable | 16px | 700 | 24px | -0.3px | 7 elements, home |
-| Text action | Pretendard Variable | 16px | 700 | 20px | -0.3px | 6 elements, home |
-| Compact action | Pretendard Variable | 14px | 400 | 18px | -0.3px | 1 element, home |
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `display` | Pretendard Variable | 30px | 30px | 400 | -0.3px | Observed h1 on the consumer home | 2026-07-13 |
+| `body-lg` | Pretendard Variable | 16px | 24px | 400 | -0.3px | Observed body content on the consumer home | 2026-07-13 |
+| `action` | Pretendard Variable | 16px | 20px | 700 | -0.3px | Observed text action on the consumer home | 2026-07-13 |
+| `body` | Pretendard Variable | 15px | 15px | 400 | -0.3px | Observed list, card, and text content on the consumer home | 2026-07-13 |
+| `compact-action` | Pretendard Variable | 14px | 18px | 400 | -0.3px | Observed compact blue action | 2026-07-13 |
+
+Everything is set at -0.3px tracking. The body line is as tall as the text itself (15px on 15px), because most of it is a single line in a card; running text takes 24px on 16px.
+
+| Evidence class | Ohouse status |
+|---|---|
+| **Official product-use** | not found |
+| **Live surface-use** | Pretendard Variable for every text |
+| **Official distributed asset** | none of its own; Pretendard is public ([documentation](https://github.com/orioncactus/pretendard/blob/main/packages/pretendard/docs/en/README.md), [licence](https://github.com/orioncactus/pretendard/blob/main/LICENSE)) |
+| **Declared-only** | Noto Sans KR, Open Sans, FontAwesome, OhouseIcon |
+| **Unresolved** | the app |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** Pretendard Variable, under the SIL Open Font License 1.1. It can be installed as itself.
+- **Substitute, not the brand face:** only for tools that take nothing but Google Fonts: Asta Sans, 1% narrower and as dark, so lines in a small card stay as long. IBM Plex Sans KR is 2.5% wider and may add a line to a card.
+- **Safe default (not the brand face):** none listed; install Pretendard Variable itself.
 
 ## Layout
 

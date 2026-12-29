@@ -55,7 +55,8 @@ describe("getSubstitutes", () => {
   });
 
   it("returns nothing where no substitute was measured or none is needed", () => {
-    for (const id of ["kakaobank", "banksalad", "freee", "104", "line", "pixiv", "stripe", "eslite", "no-such-reference"]) {
+    // KakaoBank and Banksalad left this list on 2026-12-29: Pretendard is free, but tools that take Google Fonts only need one
+    for (const id of ["freee", "104", "line", "pixiv", "stripe", "eslite", "no-such-reference"]) {
       expect(getSubstitutes(id), id).toEqual([]);
     }
   });
