@@ -24,7 +24,9 @@ describe("brands to look at next", () => {
     expect(ko.every((id) => REGISTRY_BY_ID[id].country === "KR")).toBe(true);
   });
 
-  it("falls back to the nearest colour when nothing is counted, the same list every time", () => {
+  it("keeps the order last seen when nothing is counted, then the nearest colour, the same list every time", () => {
+    expect(["x", "karrot", "toss"].sort(byPopularity({ installs: {}, views: {} }))).toEqual(["toss", "karrot", "x"]);
+    expect(getRelatedReferences("karrot", 3, "ko").map((r) => r.id)).toEqual(["29cm", "oliveyoung", "kurly"]);
     expect(getRelatedReferences("karrot", 6)).toEqual(getRelatedReferences("karrot", 6, "en", { installs: {}, views: {} }));
     expect(getRelatedReferences("karrot", 6)).toHaveLength(6);
   });
