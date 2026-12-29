@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "china-airlines",
-    "name": "中華航空",
+    "name": "China Airlines",
+    "name_local": "中華航空",
+    "name_source": "https://apps.apple.com/tw/app/china-airlines-app/id1093021450",
+    "name_checked": "2026-12-29",
     "country": "TW",
     "category": "consumer-tech",
     "homepage": "https://www.china-airlines.com/",

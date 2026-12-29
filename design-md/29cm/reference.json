@@ -22,7 +22,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-29",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -53,6 +53,36 @@
         "kind": "product-detail",
         "url": "https://www.29cm.co.kr/products/3970725",
         "inspected": "2026-07-11"
+      },
+      {
+        "id": "home-2026-12",
+        "kind": "storefront",
+        "url": "https://www.29cm.co.kr/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "best-2026-12",
+        "kind": "catalog",
+        "url": "https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "magazine-2026-12",
+        "kind": "editorial",
+        "url": "https://www.29cm.co.kr/29magazine",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "product-2026-12",
+        "kind": "product-detail",
+        "url": "https://www.29cm.co.kr/products/3970725",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "editorial-face",
+        "kind": "brand",
+        "url": "https://www.29cm.co.kr/content/29-editorial/about",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -103,62 +133,44 @@
         "kind": "product-surface",
         "url": "https://www.29cm.co.kr/products/3970725",
         "captured": "2026-09-29"
+      },
+      {
+        "id": "home-live-2026-12",
+        "kind": "product-surface",
+        "url": "https://www.29cm.co.kr/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "best-live-2026-12",
+        "kind": "product-surface",
+        "url": "https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "magazine-live-2026-12",
+        "kind": "product-surface",
+        "url": "https://www.29cm.co.kr/29magazine",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "product-live-2026-12",
+        "kind": "product-surface",
+        "url": "https://www.29cm.co.kr/products/3970725",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "editorial-face-page",
+        "kind": "official-doc",
+        "url": "https://www.29cm.co.kr/content/29-editorial/about",
+        "captured": "2026-12-29"
       }
     ],
     "claims": {
-      "colors.accent": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "colors.border": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "colors.canvas": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "colors.foreground": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "colors.ink-secondary": {
-        "surface_id": "magazine",
-        "source_id": "magazine-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "colors.ink-tertiary": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "colors.muted": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "colors.primary": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
       "components.carousel-control.backgroundColor": {
-        "surface_id": "product",
-        "source_id": "product-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
       "components.carousel-control.textColor": {
         "surface_id": "product",
@@ -234,11 +246,10 @@
         "captured": "2026-07-11"
       },
       "components.ghost-outline.pressed": {
-        "surface_id": "home",
-        "source_id": "29cm-probe",
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
         "method": "live-state-probe",
-        "selector": "button.relative.flex 더보기 at :active",
-        "captured": "2026-09-29"
+        "captured": "2026-12-29"
       },
       "components.ghost-outline.backgroundColor": {
         "surface_id": "home",
@@ -253,10 +264,10 @@
         "captured": "2026-07-11"
       },
       "components.ghost-outline.textColor": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.ghost-outline.typography": {
         "surface_id": "home",
@@ -283,11 +294,10 @@
         "captured": "2026-07-11"
       },
       "components.ghost-outline.states": {
-        "surface_id": "home",
-        "source_id": "29cm-probe",
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
         "method": "live-state-probe",
-        "selector": "button.relative.flex 더보기",
-        "captured": "2026-09-29"
+        "captured": "2026-12-29"
       },
       "components.ghost-outline.type": {
         "surface_id": "home",
@@ -446,200 +456,17 @@
         "method": "live-inspect",
         "captured": "2026-07-11"
       },
-      "typography.body.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.body.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.body.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.body.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.caption.lineHeight": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.caption.fontSize": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.caption.use": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.caption.fontWeight": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.editorial-title.lineHeight": {
-        "surface_id": "magazine",
-        "source_id": "magazine-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.editorial-title.fontSize": {
-        "surface_id": "magazine",
-        "source_id": "magazine-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.editorial-title.use": {
-        "surface_id": "magazine",
-        "source_id": "magazine-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.editorial-title.fontWeight": {
-        "surface_id": "magazine",
-        "source_id": "magazine-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "fonts.roles.sans": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.nav-display.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.nav-display.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.nav-display.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.nav-display.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-brand.lineHeight": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-brand.fontSize": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-brand.use": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-brand.fontWeight": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-name.lineHeight": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-name.fontSize": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-name.use": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-name.fontWeight": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-price.lineHeight": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-price.fontSize": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-price.use": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "typography.product-price.fontWeight": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "live-inspect",
-        "captured": "2026-07-11"
-      },
-      "colors.focus-outline": {
-        "surface_id": "home",
-        "source_id": "29cm-probe",
-        "method": "live-state-probe",
-        "selector": "button.relative.flex 더보기 at :focus-visible, Tab stop 77 (also the BEST period chip 일간, Tab stop 39)",
-        "captured": "2026-09-29"
-      },
       "components.ghost-outline.hover": {
-        "surface_id": "home",
-        "source_id": "29cm-probe",
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
         "method": "live-state-probe",
-        "selector": "button.relative.flex 더보기 at :hover",
-        "captured": "2026-09-29"
+        "captured": "2026-12-29"
       },
       "components.ghost-outline.focus": {
-        "surface_id": "home",
-        "source_id": "29cm-probe",
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
         "method": "live-state-probe",
-        "selector": "button.relative.flex 더보기 at :focus-visible, Tab stop 77",
-        "captured": "2026-09-29"
+        "captured": "2026-12-29"
       },
       "components.carousel-control.hover": {
         "surface_id": "product",
@@ -691,11 +518,10 @@
         "captured": "2026-07-11"
       },
       "components.nav-display-link.textColor": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"4\"]",
-        "captured": "2026-07-11"
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.nav-display-link.height": {
         "surface_id": "home",
@@ -705,11 +531,10 @@
         "captured": "2026-07-11"
       },
       "components.nav-display-link.typography": {
-        "surface_id": "home",
-        "source_id": "home-live",
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
         "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"4\"]",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "components.nav-display-link.hover": {
         "surface_id": "home",
@@ -754,18 +579,16 @@
         "captured": "2026-07-11"
       },
       "components.period-chip.backgroundColor": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "computed-style",
-        "selector": "surface-2::[data-omd-capture=\"34\"]",
-        "captured": "2026-07-11"
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.period-chip.textColor": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "computed-style",
-        "selector": "surface-2::[data-omd-capture=\"34\"]",
-        "captured": "2026-07-11"
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.period-chip.rounded": {
         "surface_id": "best",
@@ -789,46 +612,40 @@
         "captured": "2026-09-29"
       },
       "components.period-chip.typography": {
-        "surface_id": "best",
-        "source_id": "29cm-probe-best",
-        "method": "live-state-probe",
-        "selector": "button.focus-visible:outline 일간, rest at page top; label span.text-m.text-secondary",
-        "captured": "2026-09-29"
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
       "components.period-chip.selected": {
-        "surface_id": "best",
-        "source_id": "best-live",
-        "method": "computed-style",
-        "selector": "surface-2::[data-omd-capture=\"33\"]",
-        "captured": "2026-07-11"
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.period-chip.hover": {
-        "surface_id": "best",
-        "source_id": "29cm-probe-best",
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
         "method": "live-state-probe",
-        "selector": "button.focus-visible:outline 일간 at :hover",
-        "captured": "2026-09-29"
+        "captured": "2026-12-29"
       },
       "components.period-chip.pressed": {
-        "surface_id": "best",
-        "source_id": "29cm-probe-best",
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
         "method": "live-state-probe",
-        "selector": "button.focus-visible:outline 일간 at :active",
-        "captured": "2026-09-29"
+        "captured": "2026-12-29"
       },
       "components.period-chip.focus": {
-        "surface_id": "best",
-        "source_id": "29cm-probe-best",
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
         "method": "live-state-probe",
-        "selector": "button.focus-visible:outline 일간 at :focus-visible, Tab stop 39",
-        "captured": "2026-09-29"
+        "captured": "2026-12-29"
       },
       "components.period-chip.states": {
-        "surface_id": "best",
-        "source_id": "29cm-probe-best",
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
         "method": "live-state-probe",
-        "selector": "button.focus-visible:outline 일간, rest at page top; label span.text-m.text-secondary",
-        "captured": "2026-09-29"
+        "captured": "2026-12-29"
       },
       "components.period-chip.use": {
         "surface_id": "best",
@@ -901,11 +718,10 @@
         "captured": "2026-07-11"
       },
       "components.buy-cta.backgroundColor": {
-        "surface_id": "product",
-        "source_id": "product-live",
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
         "method": "computed-style",
-        "selector": "surface-5::[data-omd-capture=\"29\"]",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "components.buy-cta.textColor": {
         "surface_id": "product",
@@ -1116,6 +932,588 @@
         "method": "computed-style",
         "selector": "surface-3::[data-omd-capture=\"13\"]",
         "captured": "2026-07-11"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.primary": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.foreground": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.canvas": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.muted": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.ink-tertiary": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.accent": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.focus-outline": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.surface": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.control-fill": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.border": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.ink-secondary": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-display.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-display.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-display.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-display.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-display.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-scrolled.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-scrolled.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-scrolled.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-scrolled.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-scrolled.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-category.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-category.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-category.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-category.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.nav-category.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-title.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-title.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-title.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-title.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-title.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-lead.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-lead.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-lead.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-lead.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section-lead.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-brand.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-brand.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-brand.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-brand.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-brand.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-name.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-price.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-price.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-price.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-price.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-price.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.editorial-title.fontSize": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.editorial-title.fontWeight": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.editorial-title.lineHeight": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.editorial-title.fontFamily": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.editorial-title.use": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.editorial-excerpt.fontSize": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.editorial-excerpt.fontWeight": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.editorial-excerpt.lineHeight": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.editorial-excerpt.fontFamily": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.editorial-excerpt.use": {
+        "surface_id": "magazine-2026-12",
+        "source_id": "magazine-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.page-title.fontSize": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.page-title.fontWeight": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.page-title.lineHeight": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.page-title.fontFamily": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.page-title.use": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-brand.fontSize": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-brand.fontWeight": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-brand.lineHeight": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-brand.fontFamily": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-brand.use": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-name.fontSize": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-name.fontWeight": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-name.lineHeight": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-name.fontFamily": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-name.use": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-filter.fontSize": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-filter.fontWeight": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-filter.lineHeight": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-filter.fontFamily": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.list-filter.use": {
+        "surface_id": "best-2026-12",
+        "source_id": "best-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-title.fontSize": {
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-title.fontWeight": {
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-title.lineHeight": {
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-title.fontFamily": {
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-title.use": {
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-table.fontSize": {
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-table.fontWeight": {
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-table.lineHeight": {
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-table.fontFamily": {
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.product-table.use": {
+        "surface_id": "product-2026-12",
+        "source_id": "product-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       }
     }
   },
@@ -1123,14 +1521,14 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 75,
+      "warnings": 85,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 7,
+      "unknown-typography-property": 17,
       "extension-component-property": 58,
-      "contrast-ratio": 2,
-      "orphaned-tokens": 8
+      "contrast-ratio": 1,
+      "orphaned-tokens": 9
     },
     "findings": [
       {
@@ -1143,12 +1541,6 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.editorial-title.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.body.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1173,6 +1565,72 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.caption.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.nav-scrolled.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.nav-category.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.section-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.section-lead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.editorial-excerpt.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.page-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.list-brand.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.list-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.list-filter.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-table.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1527,13 +1985,7 @@
         "severity": "warning",
         "rule": "contrast-ratio",
         "path": "components.nav-display-link",
-        "message": "textColor (#000000) on backgroundColor (#00000000) has contrast ratio 1.00:1, below WCAG AA minimum of 4.5:1."
-      },
-      {
-        "severity": "warning",
-        "rule": "contrast-ratio",
-        "path": "components.period-chip",
-        "message": "textColor (#474747) on backgroundColor (#5d5d5d14) has contrast ratio 1.41:1, below WCAG AA minimum of 4.5:1."
+        "message": "textColor (#1f1f1f) on backgroundColor (#00000000) has contrast ratio 1.27:1, below WCAG AA minimum of 4.5:1."
       },
       {
         "severity": "warning",
@@ -1582,8 +2034,182 @@
         "rule": "orphaned-tokens",
         "path": "colors.focus-outline",
         "message": "'focus-outline' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.control-fill",
+        "message": "'control-fill' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "29CM Editorial": {
+        "latin": {
+          "family": "Reddit Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@200..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Reddit+Sans",
+          "metrics": {
+            "xHeightRatio": 0.7191,
+            "avgAdvance": 0.4618,
+            "weightRange": "200–900, variable wght axis",
+            "classification": "humanist",
+            "delta": {
+              "xHeightRatio": 0.0183,
+              "avgAdvance": -0.0008,
+              "score": 0.0119,
+              "texture": 0.0189,
+              "inkDensity": 0.2034,
+              "brandInkDensity": 0.2113,
+              "brandXHeightRatio": 0.7008,
+              "brandAvgAdvance": 0.4626,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 500",
+              "drawnAt": "400, 500",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.29cm.co.kr/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/29cm.editorial-sans.json"
+            }
+          },
+          "reason": {
+            "ko": "500 이하의 영문에 씁니다. 400과 500에서 재었고 너비와 굵기가 거의 같습니다. 한글이 없어 한글 서체와 함께 써야 합니다.",
+            "en": "For Latin up to 500, measured at 400 and 500, with almost the same width and darkness. It has no Hangul, so pair it with a Korean face."
+          }
+        },
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.838,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": -0.0264,
+              "avgAdvance": 0.0028,
+              "score": 0.0137,
+              "texture": 0.0744,
+              "inkDensity": 0.2264,
+              "brandInkDensity": 0.2682,
+              "brandXHeightRatio": 0.8644,
+              "brandAvgAdvance": 0.7225,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 500",
+              "drawnAt": "400, 500",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.29cm.co.kr/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/29cm.editorial-sans.json"
+            }
+          },
+          "reason": {
+            "ko": "500 이하에 씁니다. 400과 500에서 재었고 너비가 거의 같습니다. 더 옅고, 굵어져도 세리프로 바뀌지 않습니다.",
+            "en": "For weights up to 500, measured at 400 and 500. The width is almost the same. It is lighter, and it never turns into a serif."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "29CM Editorial": {
+        "hangul": [
+          {
+            "family": "Wanted Sans Variable",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css",
+            "licence": "OFL-1.1",
+            "source": "https://github.com/wanteddev/wanted-sans/blob/main/OFL.txt",
+            "metrics": {
+              "xHeightRatio": 0.8448,
+              "avgAdvance": 0.7326,
+              "weightRange": "400–1000, variable wght axis",
+              "classification": "not stated by a first-party source",
+              "delta": {
+                "xHeightRatio": -0.0196,
+                "avgAdvance": 0.0101,
+                "score": 0.0144,
+                "texture": 0.0654,
+                "inkDensity": 0.2293,
+                "brandInkDensity": 0.2682,
+                "brandXHeightRatio": 0.8644,
+                "brandAvgAdvance": 0.7225,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 500",
+                "drawnAt": "400, 500",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.29cm.co.kr/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/29cm.editorial-sans.json"
+              }
+            },
+            "reason": {
+              "ko": "500 이하에 씁니다. 400과 500에서 재었습니다. 둥근 영문이 29CM 로고와 결이 같습니다.",
+              "en": "For weights up to 500, measured at 400 and 500. Its round Latin has the feel of the 29CM logo."
+            }
+          },
+          {
+            "family": "Hahmlet",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Hahmlet",
+            "metrics": {
+              "xHeightRatio": 0.8856,
+              "avgAdvance": 0.786,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "serif transitional",
+              "delta": {
+                "xHeightRatio": 0.0099,
+                "avgAdvance": 0.0635,
+                "score": 0.0483,
+                "texture": 0.0694,
+                "inkDensity": 0.3581,
+                "brandInkDensity": 0.3731,
+                "brandXHeightRatio": 0.8757,
+                "brandAvgAdvance": 0.7225,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "800",
+                "drawnAt": "700",
+                "sizePx": 24,
+                "rule": "best Google Fonts candidate",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.29cm.co.kr/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/29cm.editorial-serif.json"
+              }
+            },
+            "reason": {
+              "ko": "700과 800의 제목에 씁니다. 29CM 서체 800을 이 서체 700과 견주었습니다. 굵어지며 세리프가 되는 모습에 가깝고 글자는 더 넓습니다.",
+              "en": "For headlines at 700 and 800. Its 700 was compared with 800 of the 29CM face. It is close to what that face becomes when heavy, and wider."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",
@@ -1598,7 +2224,6 @@
     "numeric": [
       "typography.nav-display.fontSize",
       "typography.editorial-title.fontSize",
-      "typography.body.fontSize",
       "typography.product-brand.fontSize",
       "typography.product-name.fontSize",
       "typography.product-price.fontSize",

@@ -10,14 +10,15 @@
  *
  *   node scripts/text-census.mjs <url> --out <file.json> [--locale ko-KR]
  *
- * One headless page load (Chrome, 1440x1000, the probe's desktop user agent), no clicks, no scrolling.
+ * One headless page load (Chrome under its own name, 1440x1000), no clicks, no scrolling.
  * Roles: `heading` (inside h1–h3 or role=heading), `paragraph` (inside <p>), `interactive` (inside a link, button
  * or field), `other`. Output: { url, finalUrl, status, viewport, roles: { <role>: [{ size, weight, lineHeight,
  * family, chars, elements, tags }] } }, each list sorted by characters, at most 12 entries.
+ * An error page leaves no roles but an `error`, and exit 1; a site that refuses leaves `refused`, and exit 3.
  * compile-evidence.mjs reads the file as `text-census.json` in a capture folder.
  */
 import { writeFileSync } from "node:fs";
-import { chromium } from "playwright-core";
+import { launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "./lib/open-browser.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i === -1 ? fallback : args.splice(i, 2)[1]; };
@@ -26,10 +27,8 @@ if (viewportName !== "desktop" && viewportName !== "phone") { console.error('--v
 // The same two contexts as probe-keyboard-states.mjs --viewport, so a survey and its text census describe one surface.
 const PHONE = viewportName === "phone";
 const VIEWPORT = PHONE ? { width: 390, height: 844 } : { width: 1440, height: 1000 };
-const PHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
 const url = args[0];
 if (!url || !out) { console.error("usage: text-census.mjs <url> --out <file.json> [--locale ko-KR] [--viewport desktop|phone]"); process.exit(2); }
-const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
 /** Runs in the page: one record per element that directly holds visible text. */
 function readText() {
@@ -72,22 +71,24 @@ export function foldText(rows, limit = 12) {
 }
 
 async function main() {
-  const browser = await chromium.launch({ headless: true, ...(process.env.OMD_CHROME_PATH ? { executablePath: process.env.OMD_CHROME_PATH } : { channel: "chrome" }), args: ["--disable-blink-features=AutomationControlled"] });
-  const rec = { tool: "text-census.mjs", url, locale, viewport: `${VIEWPORT.width}x${VIEWPORT.height}`, ...(PHONE ? { device: "phone: touch, mobile viewport, DPR 2, user agent " + PHONE_UA } : {}), measuredAt: new Date().toISOString() };
+  const browser = await launchBrowser();
+  const rec = { tool: "text-census.mjs", url, locale, viewport: `${VIEWPORT.width}x${VIEWPORT.height}`, ...(PHONE ? { device: "phone: touch, mobile viewport, DPR 2, a phone user agent that says HeadlessChrome" } : {}), measuredAt: new Date().toISOString() };
   try {
-    const context = await browser.newContext({ viewport: VIEWPORT, ...(PHONE ? { deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: PHONE_UA } : { userAgent: UA }), locale, extraHTTPHeaders: { "Accept-Language": `${locale},${locale.split("-")[0]};q=0.9,en;q=0.8` } });
+    const context = await browser.newContext({ viewport: VIEWPORT, ...(PHONE ? { deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}), locale, extraHTTPHeaders: { "Accept-Language": `${locale},${locale.split("-")[0]};q=0.9,en;q=0.8` } });
     const page = await context.newPage();
-    const res = await page.goto(url, { waitUntil: "load", timeout: 45000 });
+    const res = await openUrl(page, url, { waitUntil: "load", timeout: 45000, wait: 4000 });
     rec.status = res?.status() ?? null; rec.finalUrl = page.url();
-    await page.waitForTimeout(4000);
+    if (rec.status >= 400) throw new Error(`HTTP ${rec.status}`);
     const rows = await page.evaluate(readText);
     rec.elements = rows.length; rec.chars = rows.reduce((a, r) => a + r.chars, 0);
     rec.roles = foldText(rows);
   } catch (e) {
-    rec.error = String(e.message ?? e).split("\n")[0];
+    if (e instanceof Refused) rec.refused = e.record;
+    else rec.error = String(e.message ?? e).split("\n")[0];
   }
   await browser.close();
   writeFileSync(out, JSON.stringify(rec, null, 1) + "\n");
+  if (rec.refused) process.exit(REFUSED_EXIT);
   console.log(rec.error ? `text census failed: ${rec.error}` : `text census: status ${rec.status}, ${rec.elements} elements, ${rec.chars} characters, ${Object.entries(rec.roles).map(([k, v]) => `${k} ${v.length}`).join(", ")} size(s) → ${out}`);
   process.exit(rec.error ? 1 : 0);
 }

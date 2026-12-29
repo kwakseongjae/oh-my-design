@@ -1,5 +1,5 @@
 ---
-name: トヨタ
+name: Toyota
 colors:
   primary: '#034f6d'
   foreground: '#212121'
@@ -48,7 +48,7 @@ fonts:
     ui: toyotatext_rg
 ---
 
-# Design System Inspiration of トヨタ
+# Design System Inspiration of Toyota
 
 ## Overview
 

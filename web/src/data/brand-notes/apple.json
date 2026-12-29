@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "웹에서는 제품 사진에 무대를 내주고, 버튼과 링크를 파랗게 표시합니다.",
+    "en": "On the web the stage belongs to the product photograph. Buttons and links stand out in blue."
+  },
+  "lede": {
+    "ko": "Apple의 화면은 제품이 말하게 두고, 디자인은 한 걸음 물러나 있습니다.",
+    "en": "Apple lets the product speak and keeps the design one step back."
+  },
+  "body": [
+    {
+      "ko": "희거나 옅은 회색이거나 검은 바탕에 큰 제목과 제품 사진이 놓입니다. 채운 버튼과 링크는 서로 다른 파랑을 씁니다.",
+      "en": "Large headlines and product photographs sit on white, pale grey or black. Filled buttons and links use different blues."
+    },
+    {
+      "ko": "웹의 영문 글자도 크기에 따라 서체를 바꿉니다. 큰 제목은 SF Pro Display, 본문은 SF Pro Text입니다. Apple 기기에서는 내용 위에 놓인 버튼과 메뉴에 유리처럼 비치는 Liquid Glass를 씁니다.",
+      "en": "On the web the Latin typeface changes with size. Large titles use SF Pro Display and body text uses SF Pro Text. On Apple devices translucent Liquid Glass sits above the content on controls and navigation."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "버튼과 링크의 파랑",
+        "en": "Blue for buttons and links"
+      },
+      "text": {
+        "ko": "웹에서 채운 버튼에 쓰는 파랑입니다. 링크는 어두운 바탕에서 더 밝은 파랑을 씁니다.",
+        "en": "This blue fills buttons on the web. Links use a brighter blue on dark backgrounds."
+      },
+      "on": "colors.primary"
+    },
+    {
+      "title": {
+        "ko": "크기마다 다른 서체",
+        "en": "A face for each size"
+      },
+      "text": {
+        "ko": "웹에서 큰 영문 제목은 SF Pro Display, 버튼 글자는 SF Pro Text입니다.",
+        "en": "On the web large Latin titles use SF Pro Display and button labels use SF Pro Text."
+      },
+      "on": "fonts.roles.display"
+    },
+    {
+      "title": {
+        "ko": "개발자 사이트의 본문은 {typography.body.fontSize}",
+        "en": "{typography.body.fontSize} for body text on the developer site"
+      },
+      "text": {
+        "ko": "영문 자간은 살짝 좁힙니다.",
+        "en": "Latin letters sit slightly closer together."
+      },
+      "on": "typography.body.letterSpacing"
+    },
+    {
+      "title": {
+        "ko": "홈페이지 버튼은 알약 모양",
+        "en": "Pill buttons on the homepage"
+      },
+      "text": {
+        "ko": "홈페이지의 큰 버튼은 높이 {components.marketing-primary.height}, 작은 상품 타일의 버튼은 {components.marketing-compact.height}입니다.",
+        "en": "The large homepage button is {components.marketing-primary.height} high and the compact product tile button is {components.marketing-compact.height}."
+      },
+      "on": "components.marketing-primary"
+    }
+  ]
+}

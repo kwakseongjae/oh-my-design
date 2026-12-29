@@ -43,6 +43,7 @@ const GOOGLE_WEIGHTS: Readonly<Record<string, string>> = {
   Inconsolata: "200..900",
   Inter: "100..900",
   "JetBrains Mono": "100..800",
+  "LINE Seed JP": "100;400;700;800",
   Manrope: "200..800",
   "Noto Sans": "100..900",
   "Noto Sans JP": "100..900",
@@ -61,15 +62,18 @@ const GOOGLE_WEIGHTS: Readonly<Record<string, string>> = {
   "Work Sans": "100..900",
 };
 
-/** The stylesheet that carries a face, and the family name inside it, which is what CSS has to ask for. */
-function webFace(name: string): { href: string; family: string } | null {
+/** The one stylesheet a face is loaded from, and the family name inside it, which is what CSS has to ask for. */
+export function webFace(name: string): { href: string; family: string } | null {
   if (/^Pretendard(?: Variable)?$/i.test(name)) {
-    return { href: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css", family: "Pretendard Variable" };
+    return { href: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css", family: "Pretendard Variable" };
   }
   const family = lookupFont(name).name;
   const weights = GOOGLE_WEIGHTS[family];
   return weights ? { href: `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@${weights}&display=swap`, family } : null;
 }
+
+/** San Francisco is not served to anybody, but it is the interface face of every Apple device, which shows it by this name. */
+const APPLE_FACE = /^(?:SF Pro(?: Display| Text)?|San Francisco)$/i;
 
 /**
  * Resolve what the builder can honestly render. Proprietary/unhosted faces are
@@ -78,6 +82,9 @@ function webFace(name: string): { href: string; family: string } | null {
 export function resolveRuntimeFont(family: string): RuntimeFontResolution {
   const requestedFamily = firstFamily(family);
   const info = lookupFont(requestedFamily);
+  if (APPLE_FACE.test(requestedFamily)) {
+    return { requestedFamily, cssFamily: `"${requestedFamily}", -apple-system, BlinkMacSystemFont, sans-serif`, mode: "system", stylesheetHref: null, label: "Rendered with the device's own San Francisco" };
+  }
   if (/^(?:system|system ui(?: stack)?|system-ui)$/i.test(requestedFamily) || info.license === "System") {
     const isSemanticSystem = /^(?:system|system ui(?: stack)?|system-ui)$/i.test(requestedFamily);
     return {

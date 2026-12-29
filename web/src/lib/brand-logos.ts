@@ -1,7 +1,6 @@
 /**
- * The logo collection (data/brand-logos.json) and the one rule about which marks this site may show. Shared by the
- * archive (app/(en)/design-systems/archive-rows.server.ts) and the get_logo tool (lib/mcp/logo.ts), so a company whose
- * guideline forbids it is refused in both.
+ * The logo collection (data/brand-logos.json) and the one rule about which marks this site shows. The pages
+ * (lib/logo-picture.server.ts) and the logo tools (lib/logo-index.server.ts) both ask it, so a mark is shown, or not, in both.
  */
 import logoCollection from "@/data/brand-logos.json";
 import iconCollection from "@/data/brand-icons.json";
@@ -23,7 +22,10 @@ export interface LogoRecord {
   id: string;
   name: string;
   country: string;
+  /** "high": the company asks for its permission first, or allows no effect on its logo. */
   risk_tier?: string;
+  /** The day the owner decided to show such a logo here all the same, flat and unchanged. The rule stays on the record. */
+  shown?: string;
   /** On the record itself only when no file is kept (`variants` is empty): the rule that is the reason. */
   license_url?: string;
   license_note?: string;
@@ -68,8 +70,14 @@ export const ICON_BY_ID = new Map(ICON_RECORDS.map((r) => [r.id, r]));
  */
 const UNDER_HIGH_RISK: Record<string, string> = { kintone: "cybozu" };
 
-/** The record of the company whose guideline forbids showing this reference's mark here, or null. */
-export function refusedBy(id: string): LogoRecord | null {
+/** The record of the company whose guideline asks for its permission first, for this reference's mark, or null. */
+export function asksFirst(id: string): LogoRecord | null {
   for (const record of [LOGO_BY_ID.get(id), LOGO_BY_ID.get(UNDER_HIGH_RISK[id])]) if (record?.risk_tier === "high") return record;
   return null;
+}
+
+/** The same record while its mark is not shown here. A decision covers the company's own mark, not another product's. */
+export function refusedBy(id: string): LogoRecord | null {
+  const record = asksFirst(id);
+  return record && !(record.id === id && record.shown) ? record : null;
 }

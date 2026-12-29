@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "납작한 채용 카드에 모서리가 둥근 사진을 얹고, 파랑으로 동작과 선택을 표시합니다.",
+    "en": "Flat job cards pair rounded photos with blue for actions and selections."
+  },
+  "lede": {
+    "ko": "원티드는 카드를 상자로 감싸지 않고 직무 이름과 회사 정보를 함께 놓습니다.",
+    "en": "Wanted leaves job cards unboxed and pairs role titles with company details."
+  },
+  "body": [
+    {
+      "ko": "직무 이름은 짙은 먹색으로, 회사와 지역은 연한 회색으로 놓습니다. 카드 바깥에는 상자도 그림자도 없습니다. 세로형 목록에서는 모서리가 둥근 사진 아래에 글자를 놓습니다.",
+      "en": "Role titles sit in dark charcoal while company and location step back in light grey. Cards carry no box or shadow. In vertical listings, text sits below each photo with rounded corners."
+    },
+    {
+      "ko": "자체 디자인 시스템 Montage가 버튼과 목록의 규칙을 묶습니다. 외곽선 버튼은 바깥 선 대신 안쪽 그림자로 얇게 감쌉니다.",
+      "en": "Its Montage design system ties buttons and listings together. Outline buttons use thin inner shadows instead of borders."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "사진만 커지는 납작한 카드",
+        "en": "Cards where only the photo zooms"
+      },
+      "text": {
+        "ko": "세로형 채용 카드에 마우스를 올리면 카드가 들리지 않고 사진만 조금 커집니다. 가로형 카드에서는 숨겨 둔 북마크 버튼이 나타납니다.",
+        "en": "Hovering a vertical job card leaves it still and zooms only the photo. Horizontal home cards also reveal a hidden bookmark button."
+      },
+      "on": "components.job-card"
+    },
+    {
+      "title": {
+        "ko": "색 대신 막으로 어둡게",
+        "en": "Darkening with a tint layer"
+      },
+      "text": {
+        "ko": "파란 탐색하기 버튼의 높이는 {components.explore-cta.height}입니다. 탐색하기와 필터 버튼에 마우스를 올리거나 누르면 바탕색은 그대로 두고 어두운 막만 짙어집니다.",
+        "en": "The blue Explore button stands {components.explore-cta.height} high. Hovering or pressing Explore or a filter button darkens an overlay while the base colour stays the same."
+      },
+      "on": "components.explore-cta"
+    },
+    {
+      "title": {
+        "ko": "안쪽 그림자로 그린 선",
+        "en": "Inner shadows instead of borders"
+      },
+      "text": {
+        "ko": "모서리 {rounded.control}의 필터와 상단 계정 버튼은 바깥 테두리 대신 안쪽 그림자를 씁니다. 키보드로 고르면 파란 테두리가 뜹니다.",
+        "en": "Filter and header account buttons with {rounded.control} corners use an inner shadow instead of a border. Keyboard focus adds a blue outline."
+      },
+      "on": "components.filter-button"
+    },
+    {
+      "title": {
+        "ko": "공고에 맞춘 네 글자 크기",
+        "en": "Four compact sizes for listings"
+      },
+      "text": {
+        "ko": "Pretendard Variable로 제목과 직무 이름, 본문과 부가 정보를 나눕니다. 직무 이름은 {typography.subtitle.fontSize}입니다.",
+        "en": "Pretendard Variable sets section titles, job names, body text and small details. Job titles sit at {typography.subtitle.fontSize}."
+      },
+      "on": "fonts.roles.ui"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+ "id": "socar",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "socar-home-2026-12",
+   "kind": "product",
+   "url": "https://www.socar.kr/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "socar-guide-2026-12",
+   "kind": "product",
+   "url": "https://www.socar.kr/guide",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "socar-home-type",
+   "kind": "product-surface",
+   "url": "https://www.socar.kr/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "socar-guide-type",
+   "kind": "product-surface",
+   "url": "https://www.socar.kr/guide",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "product": [
+   "Pretendard",
+   "socar-home-2026-12",
+   "socar-home-type",
+   "computed-style"
+  ],
+  "brand-center": "IBM Plex Sans KR"
+ },
+ "faces": {
+  "Pretendard": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "source": "https://github.com/orioncactus/pretendard",
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "every text of socar.kr",
+   "platforms": [
+    "web"
+   ]
+  },
+  "IBM Plex Sans KR": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "the brand center, design.socar.kr",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "note": "Read on 2026-07-12. Not a face of the product."
+  }
+ },
+ "substitutes": {
+  "Pretendard": "pretendard.variable"
+ },
+ "steps": [
+  {
+   "surface": "socar-home-2026-12",
+   "source": "socar-home-type",
+   "method": "computed-style",
+   "family": [
+    "Pretendard, sans-serif",
+    "socar-home-2026-12",
+    "socar-home-type",
+    "computed-style"
+   ],
+   "roles": {
+    "card-name": {
+     "fontSize": "16px",
+     "fontWeight": 600,
+     "lineHeight": "24px",
+     "use": "name of a place or a service"
+    },
+    "offer-title": {
+     "fontSize": "18px",
+     "fontWeight": 600,
+     "lineHeight": "26px",
+     "use": "title of an offer"
+    },
+    "card-note": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "use": "one line under a card name"
+    },
+    "tag": {
+     "fontSize": "10px",
+     "fontWeight": 600,
+     "lineHeight": "16px",
+     "use": "small label such as popular"
+    }
+   }
+  },
+  {
+   "surface": "socar-guide-2026-12",
+   "source": "socar-guide-type",
+   "method": "computed-style",
+   "family": [
+    "Pretendard, sans-serif",
+    "socar-guide-2026-12",
+    "socar-guide-type",
+    "computed-style"
+   ],
+   "roles": {
+    "guide-page": {
+     "fontSize": "40px",
+     "fontWeight": 700,
+     "lineHeight": "50px",
+     "letterSpacing": "-0.6px",
+     "use": "page name of the guide"
+    },
+    "guide-lead": {
+     "fontSize": "24px",
+     "fontWeight": 700,
+     "lineHeight": "34px",
+     "use": "first line of the guide"
+    }
+   }
+  }
+ ],
+ "facts": [],
+ "alternatives": [
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "구글 폰트만 쓰는 도구에서 고르세요. 차 이름과 시간이 한 줄에 놓이는 화면에서도 줄 길이가 거의 그대로입니다.",
+    "en": "For tools that take Google Fonts only. A line with a car and a time stays almost as long."
+   }
+  },
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "IBM Plex Sans KR",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "쏘카가 브랜드 센터에서 쓰는 서체입니다. 제품 화면에 쓰면 글자가 조금 넓습니다.",
+    "en": "SOCAR sets its own brand center in it. On a product screen it runs a little wider."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Pretendard, sans-serif",
+   "roles": [
+    "h1",
+    "h2",
+    "body",
+    "caption"
+   ],
+   "surface": "home",
+   "source": "home-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  }
+ ]
+}

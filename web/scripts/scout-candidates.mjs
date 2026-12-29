@@ -19,7 +19,7 @@
  * usage: node scripts/scout-candidates.mjs <json-file> [--locale ja-JP]
  *        json-file: [{"id":"x","url":"https://…"}, …]
  */
-import { chromium } from "playwright-core";
+import { launchBrowser, openUrl } from "./lib/open-browser.mjs";
 import { readFileSync } from "node:fs";
 
 const file = process.argv[2];
@@ -29,15 +29,13 @@ const LOCALE = li > 0 ? process.argv[li + 1] : "ja-JP";
 const LANG = LOCALE.split("-")[0];
 const CANDIDATES = JSON.parse(readFileSync(file, "utf-8"));
 
-const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 /** 프레임워크 접두사 — 이 아래의 변수는 브랜드 것이 아니다.
  *  `fa`(Font Awesome)는 2026-09-22 회차 1에서 빠져 있었다. crowdworks의 `own=196` 중
  *  17개가 아이콘 폰트였고, **도구가 아니라 읽는 쪽이 잡았다.** 목록은 고치지만,
  *  위임 판정의 기준은 여전히 "숫자를 읽었나"가 아니라 "이름을 봤나"다. */
 const FW = /^(tw|tailwind|bs|mui|mat|chakra|el|ion|ant|next|nuxt|vp|vt|docusaurus|md|ifm|ring|sl|shiki|astro|radix|ck|van|arco|semi|swiper|atcb|wp|fx|page|mantine|swal|vc|fa|q|n|t|v|g|s)$/;
 
-const browser = await chromium.launch({ headless: true, channel: "chrome",
-  args: ["--disable-blink-features=AutomationControlled"] }).catch(() => chromium.launch({ headless: true }));
+const browser = await launchBrowser();
 
 const READ = () => {
   const cs = getComputedStyle(document.documentElement);
@@ -62,12 +60,11 @@ const READ = () => {
 };
 
 async function visit(url, wait) {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, userAgent: UA,
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 },
     locale: LOCALE, extraHTTPHeaders: { "accept-language": `${LOCALE},${LANG};q=0.9` }, colorScheme: "light" });
   const page = await ctx.newPage();
   try {
-    const r = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 40000 });
-    await page.waitForTimeout(wait);
+    const r = await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 40000, wait });
     const d = await page.evaluate(READ);
     return { status: r?.status(), final: page.url(), ...d };
   } finally { await ctx.close(); }
@@ -90,8 +87,8 @@ for (const { id, url } of CANDIDATES) {
     rows.push({ id, ...home, own, fw, catchAll, redirected });
     console.log(`${id.padEnd(12)} ${home.status} vars=${String(home.n).padStart(4)} own=${String(own).padStart(4)} fw=${String(fw).padStart(3)} ctrl=${String(home.ctrl).padStart(3)} lang=${(home.lang || "-").padEnd(6)} ${catchAll.padEnd(9)} ${home.font.slice(0, 14).padEnd(15)} ns=${home.ns.map(([k, v]) => `--${k}*${v}`).join(" ").padEnd(34)} wf=${home.webfonts.join(",").slice(0, 34)}${redirected ? "  ⟶ " + new URL(home.final).host : ""}`);
   } catch (e) {
-    rows.push({ id, error: String(e.message).split("\n")[0].slice(0, 50) });
-    console.log(`${id.padEnd(12)} ERR ${String(e.message).split("\n")[0].slice(0, 56)}`);
+    rows.push({ id, error: String(e.message).split("\n")[0].slice(0, 120) });
+    console.log(`${id.padEnd(12)} ERR ${String(e.message).split("\n")[0].slice(0, 120)}`);
   }
 }
 console.log("\n" + JSON.stringify(rows.map(r => r.error ? { id: r.id, error: r.error }

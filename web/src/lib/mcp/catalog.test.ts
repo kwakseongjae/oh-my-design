@@ -7,6 +7,7 @@ import { REFERENCE_QUALITY, REFERENCE_QUALITY_BY_ID } from "@/data/reference-qua
 import { readReferenceSource } from "../../../scripts/lib/reference-source.mjs";
 import { compareReferences, getComponentStates, getDesignMd, getTokens, sectionsOf, summaryFor } from "./catalog";
 import { CATALOG, TOKEN_GROUPS } from "./contracts";
+import { TOKENS_SHORT } from "./lean";
 import { MAX_RESPONSE_BYTES, toolResult } from "./response";
 import { TEXT_JSON_LIMIT, textOf } from "./text";
 
@@ -48,6 +49,37 @@ it("leaves the source of each value out of component answers unless asked, and n
     if (note) { expect(note).toContain("evidence: true"); left += JSON.stringify(lean).length; whole += JSON.stringify(full).length; }
   }
   expect(left / whole).toBeLessThan(0.35);
+});
+
+it("answers a token call without groups in the short form: every value, each with a source that the answer lists, and the same marks", () => {
+  const marks = (data: unknown) => JSON.stringify(data).match(/"status":"unsourced"|"trust":"unverified"|substitute — not the brand face/g)?.length ?? 0;
+  let short = 0;
+  let whole = 0;
+  for (const { id } of REGISTRY) {
+    const full = getTokens({ id, groups: [...TOKEN_GROUPS] });
+    const lean = getTokens({ id }) as ReturnType<typeof getTokens> & { sources: { id: string; url: string }[]; short_form: string; omitted_for_size?: string[] };
+    const { groups, sources, short_form: note, ...rest } = lean;
+    const { groups: fullGroups, ...fullRest } = full;
+    expect(rest, id).toEqual(fullRest); // the faces, with each measurement once, and what is absent
+    expect(marks(lean), id).toBe(marks(full));
+    expect(note).toContain("call get_tokens again with groups");
+    const listed = new Map(sources.map((s) => [s.id, s.url]));
+    for (const [group, values] of Object.entries(fullGroups)) {
+      expect(groups[group].map((v) => [v.path, v.value]), id).toEqual(values.map((v) => [v.path, v.value]));
+      values.forEach((value, i) => {
+        const said = groups[group][i] as { source?: string; evidence?: unknown };
+        if (value.evidence.status === "unsourced") expect([value.path, said.source, said.evidence], id).toEqual([value.path, undefined, value.evidence]);
+        else expect([value.path, listed.get(said.source!)], id).toEqual([value.path, (value.evidence.source as { url: string }).url]);
+      });
+    }
+    short += JSON.stringify(lean).length; whole += JSON.stringify(full).length;
+  }
+  expect(TOKENS_SHORT).toMatch(/a value without one says unsourced, and asking again does not give it a source/);
+  expect(short / whole).toBeLessThan(0.5);
+});
+
+it("says in the text which groups were left out for size", () => {
+  expect(textOf({ omitted_for_size: ["typography"], groups: { colors: "x".repeat(TEXT_JSON_LIMIT) } })).toContain("Not in this answer because of its size: typography. Ask for it by name in groups.");
 });
 
 it("counts only evidenced states, omits missing sections and keeps siblings of absent groups", () => {

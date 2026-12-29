@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "초록은 주요 버튼에 두고, 나머지는 대화에 자리를 내줍니다.",
+    "en": "Green marks the main button and the rest of the room goes to the conversation."
+  },
+  "lede": {
+    "ko": "LINE은 대화가 먼저 보이도록 나머지를 조용하게 둡니다.",
+    "en": "LINE keeps everything else quiet so that the conversation comes first."
+  },
+  "body": [
+    {
+      "ko": "초록은 LINE을 알아보게 하고 가장 중요한 행동을 알려 줍니다. 메신저 안에서는 기기의 서체로 글자를 작게 씁니다.",
+      "en": "Green says LINE and marks the main action. Inside the messenger the type is compact and uses the phone's own face."
+    },
+    {
+      "ko": "바깥을 향한 사이트는 표정이 다릅니다. 첫 영문 제목은 LINE Seed로 {typography.marketing-hero.fontSize}까지 키우고 일상 사진을 곁들입니다. 두 화면을 이어 주는 것은 같은 초록과 곧은 말투입니다.",
+      "en": "The public site has another face. Its first Latin headline uses LINE Seed at up to {typography.marketing-hero.fontSize}, alongside everyday photographs. The same green and the same direct tone tie the two together."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "알아보게 하는 초록",
+        "en": "A green you recognise"
+      },
+      "text": {
+        "ko": "LINE을 나타내고 메신저의 주요 버튼에 씁니다.",
+        "en": "It stands for LINE and marks the main button in Messenger."
+      },
+      "on": "colors.primary"
+    },
+    {
+      "title": {
+        "ko": "대화가 먼저",
+        "en": "Chat comes first"
+      },
+      "text": {
+        "ko": "LINE이 직접 밝힌 디자인 원칙입니다. 새 기능도 대화를 돕는 쪽으로 만듭니다.",
+        "en": "One of LINE's own design principles: a new feature should help people talk."
+      },
+      "on": "## Overview"
+    },
+    {
+      "title": {
+        "ko": "누구나 받을 수 있는 서체",
+        "en": "A typeface anyone can get"
+      },
+      "text": {
+        "ko": "홍보 사이트의 큰 영문 제목은 공식으로 나눠 주는 LINE Seed입니다.",
+        "en": "Large Latin headlines on the public site use LINE Seed, which the company gives out."
+      },
+      "on": "fonts.roles.display"
+    },
+    {
+      "title": {
+        "ko": "메신저의 중간 크기 버튼",
+        "en": "A medium button in Messenger"
+      },
+      "text": {
+        "ko": "주요 사각 버튼의 높이는 {components.box-button-primary.height}, 모서리는 {rounded.button}입니다.",
+        "en": "The primary box button is {components.box-button-primary.height} high with {rounded.button} corners."
+      },
+      "on": "components.box-button-primary"
+    }
+  ]
+}

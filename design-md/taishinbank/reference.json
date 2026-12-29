@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "taishinbank",
-    "name": "台新銀行",
+    "name": "Taishin Bank",
+    "name_local": "台新銀行",
+    "name_source": "https://www.taishinbank.com.tw/TSB/en/about-us/brief-introduction-to-the-bank/",
+    "name_checked": "2026-12-29",
     "country": "TW",
     "category": "fintech",
     "homepage": "https://www.taishinbank.com.tw/",

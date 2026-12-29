@@ -1,5 +1,5 @@
 ---
-name: 宏碁
+name: Acer
 colors:
   primary: '#80c343'
   brand-green: '#40810c'
@@ -77,13 +77,13 @@ fonts:
     ui: Noto Sans
 ---
 
-# Design System Inspiration of 宏碁
+# Design System Inspiration of Acer
 
 ## Overview
 
 ### Visual Theme & Atmosphere
 
-宏碁 (Acer) is a Taiwan-founded technology company whose public portfolio spans computers, displays, and newer businesses, while its corporate mission is to break barriers between people and technology. The captured public web language is practical rather than ornamental: a white canvas, near-black reading text, green action emphasis, sans-serif hierarchy, and deliberately simple geometry. The bright `#80c343` fill and darker `#40810c` text green make calls to action easy to identify against otherwise quiet surfaces; large headings create product-story scale without adding decorative effects. Acer’s current corporate evolution also ties technology to sustainable innovation, including its Conscious Technology direction and Vero product line. That strategic context explains the green emphasis, but it is not evidence that every product UI uses one shared component system.
+Acer (宏碁) is a Taiwan-founded technology company whose public portfolio spans computers, displays, and newer businesses, while its corporate mission is to break barriers between people and technology. The captured public web language is practical rather than ornamental: a white canvas, near-black reading text, green action emphasis, sans-serif hierarchy, and deliberately simple geometry. The bright `#80c343` fill and darker `#40810c` text green make calls to action easy to identify against otherwise quiet surfaces; large headings create product-story scale without adding decorative effects. Acer’s current corporate evolution also ties technology to sustainable innovation, including its Conscious Technology direction and Vero product line. That strategic context explains the green emphasis, but it is not evidence that every product UI uses one shared component system.
 
 **Key Characteristics:**
 - A measured public-web action pair of `#80c343` fill and `#222222` text.

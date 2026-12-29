@@ -96,7 +96,7 @@ const KO: R10Copy = {
       { cat: "basics", q: "DESIGN.md가 뭔가요?", a: "제품의 디자인 시스템(색, 글꼴, 모서리, 컴포넌트, 말투)을 적은 마크다운 파일이에요. 코딩 에이전트가 UI를 만들기 전에 읽어요." },
       { cat: "basics", q: "회사가 직접 만든 공식 파일인가요?", a: "아니에요. 공개된 제품 화면과 공식 문서를 근거로 OmD가 재구성한 파일이고, 각 파일의 Governance 섹션에도 그렇게 적혀 있어요. 디자인은 각 회사의 것이고, 파일은 참고용이에요." },
       { cat: "basics", q: "파일은 얼마나 최신인가요?", a: "검증된 파일마다 확인한 날짜와 다음 재확인 날짜가 적혀 있어요. 예를 들어 토스는 {tossChk}에 확인했고 {tossNext}에 다시 확인해요." },
-      { cat: "use", q: "CLI가 꼭 있어야 하나요?", a: "아니요. 어떤 레퍼런스든 복사하거나 내려받을 수 있고, <code>oh-my-design.kr/&lt;id&gt;/design.md</code>에서 원문을 바로 받을 수도 있어요. CLI는 Claude Code, Codex, OpenCode, Cursor 안에서 이 파일을 적용하는 스킬을 더해 줘요." },
+      { cat: "use", q: "CLI가 꼭 있어야 하나요?", a: "아니요. 어떤 레퍼런스든 페이지에서 복사할 수 있고, <code>oh-my-design.kr/&lt;id&gt;/design.md</code>에서 원문을 바로 받을 수도 있어요. CLI는 Claude Code, Codex, OpenCode, Cursor 안에서 이 파일을 적용하는 스킬을 더해 줘요." },
       { cat: "use", q: "이미 DESIGN.md가 있으면요?", a: "저장소 루트에 DESIGN.md가 있으면 omd-apply가 그 파일을 그대로 써요. 없으면 omd-init이 레퍼런스 가운데 가장 가까운 것으로 시작안을 만들어요." },
       { cat: "use", q: "새 버전이 나오면 어떻게 올리나요?", a: "프로젝트에서 <code>npx oh-my-design-cli@latest install-skills</code>를 다시 실행하세요. 관리 표시가 붙은 파일만 새로 고치고, 직접 고친 파일은 건드리지 않아요. 그다음 에이전트를 다시 시작하면 돼요." },
       { cat: "cost", q: "비용이 들거나 API 키가 필요한가요?", a: "CLI는 MIT 라이선스이고, 핵심 워크플로에는 API 키가 필요 없어요. 추론은 지금 쓰는 코딩 에이전트 안에서 이뤄져요." },
@@ -106,7 +106,7 @@ const KO: R10Copy = {
   },
   band: {
     h2: "마음에 드는 회사의 DESIGN.md부터 열어 보세요",
-    p: "회사마다 페이지에서 바로 복사하거나 내려받아 에이전트에게 건넬 수 있어요.",
+    p: "회사마다 페이지에서 바로 복사하거나, 쓰던 에이전트에 연결해 건넬 수 있어요.",
     cta: "아카이브 열기",
   },
 };
@@ -161,8 +161,8 @@ const EN: R10Copy = {
     items: [
       { cat: "basics", q: "What is a DESIGN.md?", a: "A Markdown file that describes a product's design system (colors, type, radii, components, voice) for a coding agent to read before it builds UI." },
       { cat: "basics", q: "Are these official files from the companies?", a: "No. Each one is an evidence-backed reconstruction made from public product pages and official docs, and its Governance section says so. The designs belong to their companies; the files are for reference." },
-      { cat: "basics", q: "How current are the files?", a: "Each verified file records when it was checked and when it's due again. Toss, for example, was checked on {tossChk} and is due for a recheck on {tossNext}." },
-      { cat: "use", q: "Do I need the CLI?", a: "No. You can copy, download or fetch any reference raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>. The CLI adds skills that apply the file inside Claude Code, Codex, OpenCode and Cursor." },
+      { cat: "basics", q: "How current are the files?", a: "Each verified file records when it was checked and when it's due again. Toss, for example, was checked {tossChk} and is due for a recheck on {tossNext}." },
+      { cat: "use", q: "Do I need the CLI?", a: "No. You can copy any reference from its page, or fetch it raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>. The CLI adds skills that apply the file inside Claude Code, Codex, OpenCode and Cursor." },
       { cat: "use", q: "What if I already have a DESIGN.md?", a: "If there's a DESIGN.md at the repo root, omd-apply uses it as it is. If not, omd-init drafts one from the closest reference." },
       { cat: "use", q: "How do I upgrade to a new release?", a: "Run <code>npx oh-my-design-cli@latest install-skills</code> again in your project. It refreshes only the files it manages and leaves the ones you edited alone. Then restart your agent." },
       { cat: "cost", q: "Does it cost anything or need an API key?", a: "The CLI is MIT-licensed, and its core workflows need no API key. Inference stays inside the coding agent you already use." },
@@ -172,7 +172,7 @@ const EN: R10Copy = {
   },
   band: {
     h2: "Start with a company whose screens you like",
-    p: "Every company's page lets you copy or download its file and hand it to your agent.",
+    p: "Every company's page lets you copy its file or connect the agent you use.",
     cta: "Open the archive",
   },
 };
@@ -228,7 +228,7 @@ const JA: R10Copy = {
       { cat: "basics", q: "DESIGN.mdとは？", a: "製品のデザインシステム（色、書体、角丸、コンポーネント、トーン）を記したMarkdownファイルです。コーディングエージェントがUIを作る前に読みます。" },
       { cat: "basics", q: "各社の公式ファイルですか？", a: "いいえ。公開されている製品画面と公式ドキュメントを根拠にOmDが再構成したもので、各ファイルのGovernanceセクションにもそう明記しています。デザインは各社のものであり、ファイルは参考用です。" },
       { cat: "basics", q: "ファイルはどのくらい新しいですか？", a: "検証済みのファイルには、確認日と次回の再確認日が記録されています。たとえばTossは{tossChk}に確認し、{tossNext}に再確認する予定です。" },
-      { cat: "use", q: "CLIは必須ですか？", a: "いいえ。どのリファレンスもコピー・ダウンロードでき、<code>oh-my-design.kr/&lt;id&gt;/design.md</code> から原文を直接取得することもできます。CLIを入れると、Claude Code、Codex、OpenCode、Cursorでこのファイルを適用するスキルが加わります。" },
+      { cat: "use", q: "CLIは必須ですか？", a: "いいえ。どのリファレンスもページからコピーでき、<code>oh-my-design.kr/&lt;id&gt;/design.md</code> から原文を直接取得することもできます。CLIを入れると、Claude Code、Codex、OpenCode、Cursorでこのファイルを適用するスキルが加わります。" },
       { cat: "use", q: "すでにDESIGN.mdがある場合は？", a: "リポジトリのルートにDESIGN.mdがあれば、omd-applyはそれをそのまま使います。なければ、omd-initがリファレンスの中から最も近いものをもとに下書きを作ります。" },
       { cat: "use", q: "新しいバージョンにはどう更新しますか？", a: "プロジェクトで <code>npx oh-my-design-cli@latest install-skills</code> をもう一度実行してください。管理対象のファイルだけを更新し、ご自身で編集したファイルには触れません。そのあとエージェントを再起動します。" },
       { cat: "cost", q: "費用やAPIキーは必要ですか？", a: "CLIはMITライセンスで、主要なワークフローにAPIキーは不要です。推論はお使いのコーディングエージェントの中で行われます。" },
@@ -238,7 +238,7 @@ const JA: R10Copy = {
   },
   band: {
     h2: "好きな会社のDESIGN.mdから開いてみましょう",
-    p: "各社のページから、そのままコピーやダウンロードをしてエージェントに渡せます。",
+    p: "各社のページからそのままコピーしたり、お使いのエージェントにつないだりできます。",
     cta: "アーカイブを開く",
   },
 };
@@ -294,7 +294,7 @@ const ZH_TW: R10Copy = {
       { cat: "basics", q: "DESIGN.md 是什麼？", a: "描述產品設計系統（色彩、字型、圓角、元件、語氣）的 Markdown 檔案，讓 AI 程式助理在動手做 UI 之前先讀。" },
       { cat: "basics", q: "這些是企業官方提供的檔案嗎？", a: "不是。每份都是 OmD 根據公開的產品頁面與官方文件重建而成，檔案的 Governance 段落也這樣寫明。設計屬於各家企業，檔案僅供參考。" },
       { cat: "basics", q: "檔案有多新？", a: "每份已驗證檔案都記錄了檢查日期與下次複查日期。例如 Toss 在 {tossChk} 檢查過，預定 {tossNext} 複查。" },
-      { cat: "use", q: "一定要用 CLI 嗎？", a: "不用。任何參考都可以複製、下載，或直接從 <code>oh-my-design.kr/&lt;id&gt;/design.md</code> 取得原始檔。CLI 則會加上在 Claude Code、Codex、OpenCode 與 Cursor 中套用這份檔案的技能。" },
+      { cat: "use", q: "一定要用 CLI 嗎？", a: "不用。任何參考都可以在頁面上複製，或直接從 <code>oh-my-design.kr/&lt;id&gt;/design.md</code> 取得原始檔。CLI 則會加上在 Claude Code、Codex、OpenCode 與 Cursor 中套用這份檔案的技能。" },
       { cat: "use", q: "已經有 DESIGN.md 了怎麼辦？", a: "如果儲存庫根目錄有 DESIGN.md，omd-apply 會直接使用。沒有的話，omd-init 會從參考中挑最接近的一份，幫你起個草稿。" },
       { cat: "use", q: "新版本推出時要怎麼更新？", a: "在專案裡再執行一次 <code>npx oh-my-design-cli@latest install-skills</code>。它只會更新自己管理的檔案，你改過的檔案不會動。接著重新啟動 AI 程式助理即可。" },
       { cat: "cost", q: "需要付費或 API 金鑰嗎？", a: "CLI 採 MIT 授權，核心工作流程不需要 API 金鑰，推論都在你原本使用的 AI 程式助理裡進行。" },
@@ -304,7 +304,7 @@ const ZH_TW: R10Copy = {
   },
   band: {
     h2: "從你喜歡的那家公司的 DESIGN.md 開始",
-    p: "每家公司的頁面都能直接複製或下載檔案，交給你的 AI 程式助理。",
+    p: "每家公司的頁面都能直接複製檔案，或連接你正在使用的 AI 程式助理。",
     cta: "打開典藏",
   },
 };

@@ -67,7 +67,7 @@ function makeTokens(): ParsedTokens {
 //
 // Every wizard input that is expected to alter the builder step-3 preview
 // must be observable in the ParsedTokens that applyOverrides returns. The
-// preview renderer (ReferencePreview → CardsSection / FormsSection / etc.)
+// preview renderer (removed 2026-12-28; the brand page draws components now)
 // consumes these fields directly, so asserting them covers the user-visible
 // result without booting a DOM. If a future change silently drops one of
 // these dimensions, the matching case fails.

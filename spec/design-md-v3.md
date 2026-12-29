@@ -168,7 +168,8 @@ override defaults. v3 therefore fixes these exact strings:
 - `### Known Gaps` as the last H3 under `## Governance`.
 
 Every reference with a Google lint contrast warning on a measured pair MUST state it under Known Gaps
-as a fact (§9). Other unresolved facts that a consumer would otherwise fill in (unverified spacing scale,
+as a fact (§9). A pair with a see-through colour is not such a pair: the lint reads `transparent` as black, and
+the ratio depends on what lies behind. State none for it. Other unresolved facts that a consumer would otherwise fill in (unverified spacing scale,
 unmeasured states, font licence) SHOULD be listed there too.
 
 ## 5. Omission
@@ -217,6 +218,7 @@ fonts:
       scripts: [hangul, latin] # scripts the face is evidenced to cover
       evidence: [official-product-use, live-surface-use]
       surface: <surface id or label>   # optional, when the evidence is surface-specific
+      platforms: [ios, web]    # optional: where the evidence places the face
       source: <url>            # first-party or foundry source
       licence: <SPDX id, licence name, or licence URL>
       distribution: public | none-asserted | unresolved
@@ -226,6 +228,17 @@ fonts:
           family: Noto Sans KR
           provider: google     # google | other
           label: substitute — not the brand face
+          licence: OFL-1.1     # optional
+          forWeights: 300–500  # optional: the weights of the brand face it is for, when it is not for all
+          setAt: { 400: 900 }  # optional: the weight it needs where the page's own number is another
+          why: <what it shares with the brand face and what is lost>   # optional
+      alternatives:            # optional: further measured faces for the same script, the better first
+        hangul:
+          - family: Asta Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: <what it shares and what is lost>
   safeDefaults:                # layer 3
     hangul: [Noto Sans KR]
     latin: [Noto Sans]
@@ -237,6 +250,17 @@ fonts:
 - `licence` records what a source states. A licence is never paraphrased into a category.
 - `distribution: none-asserted` means no official source grants redistribution; `unresolved` means the
   question is open; `public` means an official download exists.
+- `platforms` takes `ios`, `android`, `macos`, `windows`, `watchos`, `tvos`, `visionos` for the company's software on
+  that system, and `web` for its pages on any device. A system face that a page falls to is `web`, and
+  `surface` says on which devices. A face without the field makes no claim about platforms.
+- `forWeights` and `setAt` stand on a substitute or an alternative. A file declared as weight 400 may be a
+  Black, and a face may change its nature as it grows heavy; the two fields say which weights were meant and
+  what to set the stand-in at. Which weights were measured is in `reference.json` (`delta.weights`, `delta.drawnAt`).
+- A licence is written with its conditions: who may use the face, for what, and what a copy must carry. An
+  example a company gives ("for instance Noto Sans KR on Android") is not an assignment: it goes in `note`,
+  not in `roles` or `platforms`.
+- `alternatives`, `platforms`, `forWeights` and `setAt` are optional in both directions. A file without them is complete, and a
+  reader that does not know them loses nothing it needs: the choice for a script stays in `substitutes`.
 - Script keys: `latin`, `hangul`, `kana`, `han-hans` (Simplified), `han-hant` (Traditional), plus any
   ISO 15924-derived lowercase name a reference needs.
 - The map is lint-silent: Google's `token-like-ignored` rule (§7.2) never fires on it because it has no
@@ -256,17 +280,27 @@ evidence and lives in `reference.json` (`fonts.substitutes.<family>.<script>.met
 | `classification` | grotesk, neo-grotesk, humanist, geometric, slab, serif, rounded |
 | `delta` | per-metric difference from the brand face, and the sample string and tool used |
 
+A script may have further faces in `alternatives`: one or two that serve another need, such as a warmer
+voice or Google Fonts only. Each is measured like the choice, stays within the same tolerance, and has
+its licence and its reason (`why`). Its measurement is in `reference.json` under
+`fonts.alternatives.<family>.<script>`, a list in the same order, with `reason.en` (the same sentence as
+`why`) and `reason.ko`. A script has `alternatives` only when it has a `substitutes` choice.
+
 If no measurement exists, **no substitute is chosen**: omit `substitutes`, and say "Substitute: none
 chosen" in the Typography prose. Never fill layer 2 by eye.
 
 ### 6.4 `fontFamily` stacks
 
-A role's `fontFamily` is a CSS stack: the brand face first, then the chosen substitutes for the
-scripts the role renders, then a generic keyword.
+A role's `fontFamily` is a CSS stack: the company's own faces first, in the company's order, then the chosen
+substitutes for the scripts the role renders, then a generic keyword. A page that draws Latin in one face and
+Hangul or Han in another lists both; `-apple-system` stands first where the page asks for the device's own face,
+because that is what draws Latin there. A substitute with `setAt` for the role's weight, or with `forWeights` that
+leave it out, is not in the stack: the same declaration would call it at the wrong weight.
 
 ```yaml
 fontFamily: "Toss Product Sans, sans-serif"                  # no substitute chosen
 fontFamily: "Brand Sans, Noto Sans KR, Noto Sans, sans-serif" # measured substitutes chosen
+fontFamily: "Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif" # two device faces, then their substitutes
 ```
 
 Safe defaults are not written into the stack; they are for consumers that must install a face. This
@@ -365,6 +399,10 @@ routing them through Core v2.
     "id": "stripe", "name": "Stripe", "country": "US", "category": "fintech",
     "homepage": "https://stripe.com", "primary_color": "#635bff",
     "logo": { "type": "simpleicons", "slug": "stripe" }, "verified": "2026-07-13", "ds": { … }
+    // optional: "name_local" (kana or Han, where "name" is the company's own English name; search reads both),
+    // with the page the English spelling was read on ("name_source") and the day ("name_checked");
+    // "display_name_kr" (the company's own Hangul spelling, for the Korean pages and for search), with
+    // "display_name_kr_source" and "display_name_kr_checked"
   },
   "tokens": {             // legacy token metadata that is not a token
     "source": "reconciled", "extracted": "2026-07-13", "note": "…", "components_harvested": true
@@ -375,7 +413,9 @@ routing them through Core v2.
     "claims": { "colors.foreground": { "surface_id": "docs-home", "source_id": "docs-home-live", "method": "live-inspect", "captured": "2026-07-13" } }
   },
   "fonts": {              // optional: layer-2 measurement records (§6.3)
-    "substitutes": { "<family>": { "<script>": { "family": "…", "metrics": { … } } } }
+    "substitutes": { "<family>": { "<script>": { "family": "…", "metrics": { … } } } },
+    "alternatives": { "<family>": { "<script>": [ { "family": "…", "licence": "…", "source": "…",
+      "reason": { "en": "…", "ko": "…" }, "metrics": { … } } ] } }   // optional (§6.3)
   },
   "lint": {               // F3 sidecar: Google lint result for this exact DESIGN.md
     "tool": "@google/design.md@0.4.0",
@@ -428,10 +468,11 @@ A file is v3-conformant when all of these hold (Phase 2 ships them as `design-md
 2. No `tokens`, `verification_v2`, or catalog key in the frontmatter (§2, §3.4).
 3. Google lint: 0 errors (§9).
 4. Body: one H1; H2s ⊆ §4.2 names, in §4.2 order, unnumbered, no duplicates.
-5. `Known Gaps` exists under `Governance` when the lint has a `contrast-ratio` warning, and states each.
+5. `Known Gaps` exists under `Governance` when the lint has a `contrast-ratio` warning on two opaque colours,
+   and states each.
 6. `fonts.faces.*.evidence` ⊆ the five classes; every `substitutes` entry has a `reference.json`
-   metrics record and the label string; every `fontFamily` stack starts with a `fonts.faces` family
-   or a family named in the role's evidence.
+   metrics record and the label string; every `fontFamily` stack starts with a `fonts.faces` family,
+   `-apple-system`, or a family named in the role's evidence.
 7. `fonts` and `typesetting` lint-silent (§7.2); `typesetting.*.stack` agrees with the typography stacks.
 8. With a sidecar: every claim key resolves (§8.3); `lint.summary` matches a fresh lint of the file.
 

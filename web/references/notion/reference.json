@@ -6,72 +6,60 @@
     "country": "US",
     "category": "productivity",
     "homepage": "https://www.notion.so",
-    "primary_color": "#0075de",
+    "primary_color": "#000000",
     "logo": {
       "type": "simpleicons",
       "slug": "notion"
     },
-    "verified": "2026-07-13"
+    "verified": "2026-12-29"
   },
   "tokens": {
     "source": "live-extract",
-    "extracted": "2026-07-13",
+    "extracted": "2026-12-29",
     "components_harvested": true
   },
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-07-13",
+    "checked": "2026-12-29",
     "surfaces": [
       {
-        "id": "home",
+        "id": "notion-home-2026-12",
+        "kind": "marketing",
+        "url": "https://www.notion.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "notion-home-ko-2026-12",
         "kind": "marketing",
         "url": "https://www.notion.com/ko",
-        "inspected": "2026-07-13"
+        "inspected": "2026-12-29"
       },
       {
-        "id": "product",
-        "kind": "public-product-marketing",
-        "url": "https://www.notion.com/ko/product",
-        "inspected": "2026-07-13"
+        "id": "notion-help-2026-12",
+        "kind": "documentation",
+        "url": "https://www.notion.com/help",
+        "inspected": "2026-12-29"
       },
       {
-        "id": "help",
-        "kind": "documentation-chrome",
-        "url": "https://www.notion.com/ko/help",
-        "inspected": "2026-07-13"
+        "id": "notion-pricing-2026-12",
+        "kind": "marketing",
+        "url": "https://www.notion.com/pricing",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
       {
-        "id": "home-live",
-        "kind": "product-surface",
-        "url": "https://www.notion.com/ko",
-        "captured": "2026-07-13"
-      },
-      {
-        "id": "product-live",
-        "kind": "product-surface",
-        "url": "https://www.notion.com/ko/product",
-        "captured": "2026-07-13"
-      },
-      {
-        "id": "help-live",
-        "kind": "product-surface",
-        "url": "https://www.notion.com/ko/help",
-        "captured": "2026-07-13"
-      },
-      {
         "id": "about",
         "kind": "official-doc",
         "url": "https://www.notion.com/about",
-        "captured": "2026-07-13"
+        "captured": "2026-12-29"
       },
       {
         "id": "careers",
         "kind": "official-doc",
         "url": "https://www.notion.com/careers",
-        "captured": "2026-07-13"
+        "captured": "2026-12-29"
       },
       {
         "id": "ai-story",
@@ -80,373 +68,1369 @@
         "captured": "2026-07-13"
       },
       {
-        "id": "notioninter-assets",
-        "kind": "brand-asset",
-        "url": "https://www.notion.com/front-static/fonts/NotionInter-Regular.woff2",
-        "captured": "2026-07-13"
+        "id": "notion-home-type",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "notion-home-ko-type",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/ko",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "notion-help-type",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/help",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "notion-home-controls",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "notion-pricing",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/pricing",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "notion-help-controls",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/help",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
     "claims": {
+      "fonts.roles.sans": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.hangul": {
+        "surface_id": "notion-home-ko-2026-12",
+        "source_id": "notion-home-ko-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.help": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
       "colors.primary": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "colors.on-primary": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "colors.surface": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "colors.surface-hover": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "colors.canvas": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "colors.ink": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
-      "colors.muted": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+      "colors.focus-ring": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
-      "colors.docs-layer": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+      "colors.plan-layer": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
-      "colors.primary-hover": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+      "colors.help-action": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
-      "fonts.roles.sans": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+      "colors.help-action-hover": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
-      "typography.hero.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.letterSpacing": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.heading.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.heading.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.heading.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.heading.letterSpacing": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.heading.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.body.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.action.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.label.fontSize": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.label.fontWeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.label.lineHeight": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.label.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "spacing.xs": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "spacing.sm": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "spacing.md": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "spacing.lg": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "spacing.xl": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "rounded.control": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "rounded.card": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "rounded.docs-input": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+      "colors.help-link": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
       "rounded.pill": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
-      "prose:shadow.floating-action": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+      "rounded.card": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
-      "components.marketing-primary-action.hover": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+      "rounded.help-topic": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
-      "components.marketing-primary-action.pressed": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+      "rounded.help-control": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
-      "components.marketing-primary-action.focus": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+      "rounded.help-card": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "spacing.xs": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "spacing.sm": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "spacing.md": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "spacing.lg": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "spacing.xl": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "spacing.2xl": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
       "components.marketing-primary-action.type": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "components.marketing-primary-action.backgroundColor": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "components.marketing-primary-action.textColor": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.marketing-primary-action.rounded": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-primary-action.backgroundColor": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-primary-action.textColor": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.marketing-primary-action.padding": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.marketing-primary-action.height": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.marketing-primary-action.typography": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
-      "components.marketing-primary-action.states": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+      "components.marketing-primary-action.hover": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-primary-action.pressed": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-primary-action.focus": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.marketing-primary-action.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.type": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.rounded": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.backgroundColor": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.textColor": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.padding": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.height": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.typography": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.hover": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.pressed": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.focus": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.marketing-secondary-action.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-try.type": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-try.rounded": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-try.padding": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-try.height": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-try.typography": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-try.hover": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-try.pressed": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-try.focus": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-try.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-link.type": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-link.rounded": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-link.padding": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-link.height": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-link.typography": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-link.hover": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-link.pressed": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-link.focus": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.header-link.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.carousel-action.type": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.carousel-action.rounded": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.carousel-action.backgroundColor": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.carousel-action.border": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.carousel-action.padding": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.carousel-action.height": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.carousel-action.hover": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.carousel-action.pressed": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.carousel-action.focus": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.carousel-action.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.type": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.rounded": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.backgroundColor": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.border": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.padding": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.height": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.typography": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.hover": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.pressed": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.focus": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.language-picker.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.picture-card.type": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.picture-card.backgroundColor": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.picture-card.rounded": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.picture-card.padding": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.picture-card.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.plan-card.type": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.plan-card.backgroundColor": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.plan-card.rounded": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.plan-card.padding": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.plan-card.use": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.type": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.backgroundColor": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.textColor": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.rounded": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.padding": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.height": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.typography": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.hover": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.pressed": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.focus": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-primary-action.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.type": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.backgroundColor": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.border": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.rounded": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.padding": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.height": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.typography": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.hover": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.pressed": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.focus": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.docs-secondary-action.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.type": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.backgroundColor": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.textColor": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.rounded": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.padding": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.height": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.typography": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.hover": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.pressed": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.focus": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-topic-link.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.help-search.type": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "components.help-search.textColor": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.help-search.border": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.help-search.rounded": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.help-search.padding": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.help-search.height": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.help-search.typography": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "components.help-search.states": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
       },
       "components.help-search.use": {
-        "surface_id": "help",
-        "source_id": "help-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-search.states": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.type": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.backgroundColor": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.rounded": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.padding": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "components.help-card.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-controls",
+        "method": "live-state-probe",
+        "captured": "2026-12-29"
+      },
+      "prose:shadow.picture-card": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-controls",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.heading.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.lead.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.action.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.label.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footnote.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.card-title.fontSize": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.card-title.fontWeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.card-title.lineHeight": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.card-title.fontFamily": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.card-title.use": {
+        "surface_id": "notion-home-2026-12",
+        "source_id": "notion-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.fontSize": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.fontWeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.lineHeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.letterSpacing": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.fontFamily": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-title.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.fontSize": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.fontWeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.lineHeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.letterSpacing": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.fontFamily": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-heading.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.fontSize": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.fontWeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.lineHeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.letterSpacing": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.fontFamily": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-group.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-text.fontSize": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-text.fontWeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-text.lineHeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-text.fontFamily": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-text.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-link.fontSize": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-link.fontWeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-link.lineHeight": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-link.fontFamily": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.help-link.use": {
+        "surface_id": "notion-help-2026-12",
+        "source_id": "notion-help-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.plan-title.fontSize": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.plan-title.fontWeight": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.plan-title.lineHeight": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.plan-title.fontFamily": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.plan-title.use": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.plan-note.fontSize": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.plan-note.fontWeight": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.plan-note.lineHeight": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.plan-note.fontFamily": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.plan-note.use": {
+        "surface_id": "notion-pricing-2026-12",
+        "source_id": "notion-pricing",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       }
     }
   },
@@ -454,13 +1438,13 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 20,
+      "warnings": 81,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 5,
-      "extension-component-property": 10,
-      "orphaned-tokens": 5
+      "unknown-typography-property": 15,
+      "extension-component-property": 58,
+      "orphaned-tokens": 8
     },
     "findings": [
       {
@@ -495,21 +1479,69 @@
       },
       {
         "severity": "warning",
+        "rule": null,
+        "path": "typography.lead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.footnote.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-group.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help-link.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.card-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.plan-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.plan-note.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
         "rule": "broken-ref",
         "path": "components.marketing-primary-action.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.marketing-primary-action.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.marketing-primary-action.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -532,6 +1564,306 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
+        "path": "components.marketing-primary-action.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.marketing-secondary-action.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.marketing-secondary-action.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.marketing-secondary-action.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.marketing-secondary-action.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.marketing-secondary-action.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.header-try.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.header-try.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.header-try.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.header-try.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.header-try.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.header-link.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.header-link.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.header-link.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.header-link.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.header-link.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.carousel-action.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.carousel-action.border",
+        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.carousel-action.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.carousel-action.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.carousel-action.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.carousel-action.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.language-picker.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.language-picker.border",
+        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.language-picker.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.language-picker.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.language-picker.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.language-picker.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.picture-card.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.picture-card.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.plan-card.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.plan-card.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-primary-action.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-primary-action.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-primary-action.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-primary-action.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-primary-action.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-secondary-action.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-secondary-action.border",
+        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-secondary-action.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-secondary-action.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-secondary-action.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.docs-secondary-action.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-topic-link.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-topic-link.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-topic-link.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-topic-link.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-topic-link.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-card.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.help-card.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
         "path": "components.help-search.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -544,20 +1876,14 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.help-search.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.help-search.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
-        "rule": "orphaned-tokens",
-        "path": "colors.primary-hover",
-        "message": "'primary-hover' is defined but never referenced by any component."
+        "rule": "broken-ref",
+        "path": "components.help-search.states",
+        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -574,16 +1900,212 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.muted",
-        "message": "'muted' is defined but never referenced by any component."
+        "path": "colors.surface-hover",
+        "message": "'surface-hover' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.docs-layer",
-        "message": "'docs-layer' is defined but never referenced by any component."
+        "path": "colors.focus-ring",
+        "message": "'focus-ring' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.plan-layer",
+        "message": "'plan-layer' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.help-action",
+        "message": "'help-action' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.help-action-hover",
+        "message": "'help-action-hover' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.help-link",
+        "message": "'help-link' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Die Grotesk": {
+        "latin": {
+          "family": "Hanken Grotesk",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Hanken+Grotesk",
+          "metrics": {
+            "xHeightRatio": 0.7073,
+            "avgAdvance": 0.4641,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": -0.005,
+              "avgAdvance": 0.0199,
+              "score": 0.0196,
+              "texture": 0.1452,
+              "inkDensity": 0.1928,
+              "brandInkDensity": 0.2182,
+              "brandXHeightRatio": 0.7123,
+              "brandAvgAdvance": 0.4442,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 500",
+              "drawnAt": "400, 500",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0084), chosen among the ties for its build: a plain grotesque with a two-storey a and level stroke ends, as in the Helvetica that Die Grotesk is drawn after; by texture it would be Cabin",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.notion.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/notion.die-grotesk.json"
+            }
+          },
+          "reason": {
+            "ko": "헬베티카 계열의 담백한 뼈대와 두 층짜리 a가 닮았습니다. 조금 옅고 글자가 살짝 넓습니다.",
+            "en": "It shares the plain build and two-storey a of the Helvetica family. It is a little lighter and sets slightly wider."
+          }
+        }
+      },
+      "-apple-system": {
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8459,
+            "avgAdvance": 0.7328,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0056,
+              "avgAdvance": -0.0032,
+              "score": 0.006,
+              "texture": 0.0167,
+              "inkDensity": 0.2298,
+              "brandInkDensity": 0.2306,
+              "brandXHeightRatio": 0.8515,
+              "brandAvgAdvance": 0.736,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 15,
+              "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.naver.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+            }
+          },
+          "reason": {
+            "ko": "애플 기기에서 보는 한국어 페이지와 거의 같습니다. 영문은 Hanken Grotesk과 함께 쓰세요.",
+            "en": "Almost the same as the Korean page on an Apple device. Pair it with Hanken Grotesk for Latin."
+          }
+        }
+      },
+      "NotionInter": {
+        "latin": {
+          "family": "Inter",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Inter",
+          "metrics": {
+            "xHeightRatio": 0.7457,
+            "avgAdvance": 0.4891,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": -0.0043,
+              "avgAdvance": -0.003,
+              "score": 0.0052,
+              "texture": 0.024,
+              "inkDensity": 0.2053,
+              "brandInkDensity": 0.1977,
+              "brandXHeightRatio": 0.75,
+              "brandAvgAdvance": 0.4921,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 16,
+              "rule": "within 0.015 of the best score (0.0052), chosen among the ties for its build: the page's own stack names Inter right after NotionInter; by texture it would be Geist",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.notion.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/notion.inter.json"
+            }
+          },
+          "reason": {
+            "ko": "노션의 글꼴 목록에서 바로 다음에 오는 서체입니다. 너비와 높이도 거의 같습니다.",
+            "en": "The next name in Notion's own font stack. Width and height are almost the same."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Die Grotesk": {
+        "latin": [
+          {
+            "family": "Heebo",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Heebo",
+            "metrics": {
+              "xHeightRatio": 0.7431,
+              "avgAdvance": 0.4595,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "grotesk",
+              "delta": {
+                "xHeightRatio": 0.0308,
+                "avgAdvance": 0.0153,
+                "score": 0.0286,
+                "texture": 0.0536,
+                "inkDensity": 0.2127,
+                "brandInkDensity": 0.2182,
+                "brandXHeightRatio": 0.7123,
+                "brandAvgAdvance": 0.4442,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "400, 500",
+                "drawnAt": "400, 500",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.notion.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/notion.die-grotesk.json"
+              }
+            },
+            "reason": {
+              "ko": "진하기가 거의 같습니다. 소문자가 더 커서 한 단계 작게 써도 됩니다.",
+              "en": "Almost the same darkness. Its small letters are larger, so one step smaller will do."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",
@@ -591,24 +2113,23 @@
     "overlay": null,
     "prose": [
       {
-        "path": "shadow.floating-action",
+        "path": "shadow.picture-card",
         "value": "rgba(0,0,0,0.01) 0px 0.175px 1.041px, rgba(0,0,0,0.02) 0px 0.8px 2.925px, rgba(0,0,0,0.027) 0px 2.025px 7.847px, rgba(0,0,0,0.04) 0px 4px 18px"
       }
     ],
     "numeric": [
       "typography.hero.fontSize",
-      "typography.hero.letterSpacing",
       "typography.heading.fontSize",
-      "typography.heading.letterSpacing",
       "typography.body.fontSize",
       "typography.action.fontSize",
       "typography.label.fontSize",
-      "rounded.docs-input",
-      "rounded.control",
       "rounded.card",
       "rounded.pill",
       "components.marketing-primary-action.rounded",
-      "components.help-search.rounded"
+      "components.help-search.rounded",
+      "rounded.help-topic",
+      "rounded.help-control",
+      "rounded.help-card"
     ],
     "order": {
       "tokens": [

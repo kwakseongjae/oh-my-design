@@ -29,7 +29,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-18",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -96,6 +96,12 @@
         "kind": "design-system",
         "url": "https://www.krds.go.kr/html/site/component/component_06_04.html",
         "inspected": "2026-05-08"
+      },
+      {
+        "id": "krds-type-2026-12",
+        "kind": "design-system",
+        "url": "https://www.krds.go.kr/html/site/style/style_03.html",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -170,6 +176,12 @@
         "kind": "official-doc",
         "url": "https://www.krds.go.kr/html/site/component/component_summary.html",
         "captured": "2026-09-18"
+      },
+      {
+        "id": "krds-type-page",
+        "kind": "official-doc",
+        "url": "https://www.krds.go.kr/html/site/style/style_03.html",
+        "captured": "2026-12-29"
       }
     ],
     "claims": {
@@ -1073,299 +1085,431 @@
         "method": "official-doc",
         "captured": "2026-05-08"
       },
-      "typography.body-large.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+      "fonts.roles.sans": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-large.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-large.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-large.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-medium.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-medium.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-medium.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-medium.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-small.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-small.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-small.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-small.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-xsmall.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-xsmall.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-xsmall.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-xsmall.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.display-large.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "typography.display-large.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.display-large.letterSpacing": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.display-large.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "typography.display-large.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
-      "typography.display-small.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+      "typography.display-large.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
+      },
+      "typography.display-large.letterSpacing": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.display-large.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.display-large.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.display-medium.fontSize": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.display-medium.fontWeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.display-medium.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.display-medium.letterSpacing": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.display-medium.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.display-medium.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
       },
       "typography.display-small.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.display-small.letterSpacing": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.display-small.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "typography.display-small.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
-      "fonts.roles.sans": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+      "typography.display-small.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
-      "typography.heading-large.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+      "typography.display-small.letterSpacing": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
-      "typography.heading-large.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+      "typography.display-small.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
-      "typography.heading-large.letterSpacing": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+      "typography.display-small.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-large.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-large.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-medium.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-medium.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-medium.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-medium.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-small.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-small.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-small.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-small.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-xlarge.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "typography.heading-xlarge.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-xlarge.letterSpacing": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-xlarge.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "typography.heading-xlarge.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
-      "typography.heading-xsmall.lineHeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+      "typography.heading-xlarge.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xlarge.letterSpacing": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xlarge.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xlarge.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-large.fontSize": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-large.fontWeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-large.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-large.letterSpacing": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-large.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-large.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-medium.fontSize": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-medium.fontWeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-medium.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-medium.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-medium.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-small.fontSize": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-small.fontWeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-small.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-small.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-small.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
       },
       "typography.heading-xsmall.fontSize": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.heading-xsmall.use": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
-        "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
       },
       "typography.heading-xsmall.fontWeight": {
-        "surface_id": "typography",
-        "source_id": "type-doc",
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
         "method": "official-doc",
-        "captured": "2026-07-11"
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xsmall.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xsmall.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xsmall.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xxsmall.fontSize": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xxsmall.fontWeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xxsmall.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xxsmall.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.heading-xxsmall.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-large.fontSize": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-large.fontWeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-large.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-large.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-large.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-medium.fontSize": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-medium.fontWeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-medium.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-medium.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-medium.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.fontSize": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.fontWeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-xsmall.fontSize": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-xsmall.fontWeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-xsmall.lineHeight": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-xsmall.fontFamily": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.body-xsmall.use": {
+        "surface_id": "krds-type-2026-12",
+        "source_id": "krds-type-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
       }
     },
     "conflicts": []
@@ -1374,11 +1518,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 76,
+      "warnings": 78,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 11,
+      "unknown-typography-property": 13,
       "extension-component-property": 49,
       "contrast-ratio": 1,
       "orphaned-tokens": 15
@@ -1448,6 +1592,18 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.body-xsmall.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.display-medium.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.heading-xxsmall.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1841,6 +1997,96 @@
         "message": "'information' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Pretendard GOV": {
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.838,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": -0.0079,
+              "avgAdvance": -0.0155,
+              "score": 0.0172,
+              "texture": 0.0332,
+              "inkDensity": 0.2255,
+              "brandInkDensity": 0.2255,
+              "brandXHeightRatio": 0.8459,
+              "brandAvgAdvance": 0.7408,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 17,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.krds.go.kr/html/site/index.html",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.gov.json"
+            }
+          },
+          "reason": {
+            "ko": "구글 폰트에 있는 서체 가운데 너비와 굵기가 가장 가까운 편입니다. 글자가 조금 작습니다.",
+            "en": "Among the nearest on Google Fonts in width and darkness. The letters are a little smaller."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Pretendard GOV": {
+        "hangul": [
+          {
+            "family": "Noto Sans KR",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+            "metrics": {
+              "xHeightRatio": 0.8815,
+              "avgAdvance": 0.7708,
+              "weightRange": "100–900, variable wght axis",
+              "classification": "humanist",
+              "delta": {
+                "xHeightRatio": 0.0356,
+                "avgAdvance": 0.03,
+                "score": 0.037,
+                "texture": 0.0485,
+                "inkDensity": 0.2414,
+                "brandInkDensity": 0.2255,
+                "brandXHeightRatio": 0.8459,
+                "brandAvgAdvance": 0.7408,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 17,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.krds.go.kr/html/site/index.html",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.gov.json"
+              }
+            },
+            "reason": {
+              "ko": "KRDS가 다른 서체로 직접 추천하는 노토 산스입니다. 글자가 더 크고 넓어서 16px로 써도 됩니다.",
+              "en": "Noto Sans is one of the faces KRDS itself recommends. It is larger and wider, so 16px is enough."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

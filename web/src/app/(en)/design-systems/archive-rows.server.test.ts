@@ -4,10 +4,10 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import logoCollection from "@/data/brand-logos.json";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
-import { KO_DETAIL_IDS } from "@/lib/i18n/ko-detail.server";
+import { recordedOf } from "@/lib/brand-page/recorded.server";
+import { loadDetail } from "@/lib/references/detail-loader.server";
 import {
   archiveRegion,
-  archiveRow,
   firstSentence,
   ICON_RECORDS,
   logoCoverage,
@@ -187,41 +187,26 @@ describe("archive rows", () => {
   it("maps registry countries onto the six region chips", () => {
     expect(["KR", "JP", "TW", "CN", "US", "UK"].map(archiveRegion)).toEqual(["KR", "JP", "TW", "CN", "other", "other"]);
   });
-
-  it("names the brand in English on /design-systems and by the Hangul displayName on /ko", () => {
-    const en = archiveRow(REGISTRY_BY_ID.toss, "en", { toss: 12 });
-    const ko = archiveRow(REGISTRY_BY_ID.toss, "ko", {});
-    expect(en).toMatchObject({ name: "Toss", href: "/design-systems/toss", installs: 12, region: "KR", domain: "fintech" });
-    expect(ko).toMatchObject({ name: "토스", href: "/ko/design-systems/toss", installs: 0, views: 0, country: "KR" });
-    expect(en.terms).toContain("토스");
-  });
-
-  it("links a reference without a Korean page to its English page from /ko", () => {
-    const koPages = new Set<string>(KO_DETAIL_IDS);
-    const foreign = REGISTRY.find((r) => !koPages.has(r.id));
-    expect(foreign).toBeDefined();
-    expect(archiveRow(foreign!, "ko", {}).href).toBe(`/design-systems/${foreign!.id}`);
-  });
 });
 
 describe("archive card palette", () => {
-  it("uses only the reference's own hex tokens, primary first, at most five", () => {
+  it("uses only colours that pass the page's own check of the evidence, the main one first, at most five", () => {
     for (const r of REGISTRY) {
       const pal = paletteOf(r);
-      const own = new Set([r.primaryColor, ...Object.values(r.tokens?.colors ?? {})].map((v) => String(v).toLowerCase()));
+      const shown = recordedOf(loadDetail(r.id)!).colors;
+      const own = new Set([...(shown?.lead ? [shown.lead] : []), ...(shown?.groups ?? []).flatMap((g) => g.swatches), ...(shown?.ramps ?? []).flatMap((r) => r.steps)].map((s) => s.hex.toLowerCase()));
       expect(pal.length).toBeLessThanOrEqual(5);
       for (const c of pal) {
         expect(c).toMatch(/^#[0-9a-f]{6}$/);
-        expect(own.has(c)).toBe(true);
+        expect(own.has(c), `${r.id} ${c}`).toBe(true);
       }
-      if (/^#[0-9a-f]{6}$/i.test(r.primaryColor)) expect(pal[0]).toBe(r.primaryColor.toLowerCase());
+      if (shown?.lead && /^#[0-9a-f]{6}$/i.test(shown.lead.hex)) expect(pal[0], r.id).toBe(shown.lead.hex.toLowerCase());
     }
   });
 
   it("prefers distinct hues over shades of one colour", () => {
     const pal = paletteOf({
-      primaryColor: "#3182f6",
-      tokens: { colors: { a: "#3182f6", b: "#2272eb", c: "#f04452", d: "#ffffff", e: "#191f28", f: "#1b64da" } },
+      tokens: { colors: { primary: "#3182f6", b: "#2272eb", c: "#f04452", d: "#ffffff", e: "#191f28", f: "#1b64da" } },
     } as never);
     expect(pal.slice(0, 2)).toEqual(["#3182f6", "#f04452"]);
     expect(pal).toContain("#191f28");

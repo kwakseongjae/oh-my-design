@@ -407,7 +407,6 @@ async function run(site) {
   const browser = await chromium.launch({ channel: "chrome" });
   const context = await browser.newContext({
     viewport: VIEWPORT, deviceScaleFactor: 1, locale: site.locale, colorScheme: "dark",
-    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
   });
   await context.addInitScript(() => {
     const HOVER = new Set(["mouseenter", "mouseover", "pointerenter", "pointerover", "mousemove"]);

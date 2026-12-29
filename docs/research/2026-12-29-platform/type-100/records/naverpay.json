@@ -1,0 +1,217 @@
+{
+ "id": "naverpay",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "naverpay-developers-2026-12",
+   "kind": "product",
+   "url": "https://developers.pay.naver.com/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "naverpay-corp-2026-12",
+   "kind": "corporate",
+   "url": "https://www.naverfincorp.com/",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "naverpay-developers-type",
+   "kind": "product-surface",
+   "url": "https://developers.pay.naver.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "naverpay-corp-type",
+   "kind": "product-surface",
+   "url": "https://www.naverfincorp.com/",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "developers": [
+   "Apple SD Gothic Neo",
+   "naverpay-developers-2026-12",
+   "naverpay-developers-type",
+   "computed-style"
+  ],
+  "corporate": [
+   "NanumSquare",
+   "naverpay-corp-2026-12",
+   "naverpay-corp-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Apple SD Gothic Neo": {
+   "scripts": [
+    "hangul"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "the developer center and design guide, on Apple devices",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://developers.pay.naver.com/",
+   "distribution": "none-asserted",
+   "note": "Apple's system face, with San Francisco for Latin; the page loads no font. Nanum Gothic and Malgun Gothic come later in the stack."
+  },
+  "NanumSquare": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "naverfincorp.com, the company site",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko",
+   "distribution": "unresolved",
+   "note": "One of NAVER's Nanum fonts. NAVER's licence page opens the Nanum fonts under the Open Font License, but its list names NanumSquare Round and Neo, not this cut."
+  }
+ },
+ "substitutes": {
+  "NanumSquare": "naverpay.nanum-square",
+  "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo"
+ },
+ "steps": [
+  {
+   "surface": "naverpay-corp-2026-12",
+   "source": "naverpay-corp-type",
+   "method": "computed-style",
+   "family": [
+    "NanumSquare, sans-serif",
+    "naverpay-corp-2026-12",
+    "naverpay-corp-type",
+    "computed-style"
+   ],
+   "roles": {
+    "corporate-hero": {
+     "fontSize": "53px",
+     "fontWeight": 900,
+     "lineHeight": "59px",
+     "letterSpacing": "-1px",
+     "use": "headline of the company site"
+    },
+    "corporate-lede": {
+     "fontSize": "20px",
+     "fontWeight": 600,
+     "lineHeight": "32px",
+     "letterSpacing": "-0.5px",
+     "use": "line under that headline"
+    },
+    "corporate-section": {
+     "fontSize": "18px",
+     "fontWeight": 900,
+     "lineHeight": "25px",
+     "use": "section title of the company site"
+    },
+    "corporate-news": {
+     "fontSize": "20px",
+     "fontWeight": 600,
+     "lineHeight": "28px",
+     "use": "title of a news item"
+    },
+    "corporate-menu": {
+     "fontSize": "18px",
+     "fontWeight": 600,
+     "lineHeight": "21.6px",
+     "use": "main menu"
+    },
+    "corporate-address": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "16.8px",
+     "use": "footer"
+    }
+   }
+  },
+  {
+   "surface": "naverpay-developers-2026-12",
+   "source": "naverpay-developers-type",
+   "method": "computed-style",
+   "family": [
+    "-apple-system, Apple SD Gothic Neo, sans-serif",
+    "naverpay-developers-2026-12",
+    "naverpay-developers-type",
+    "computed-style"
+   ],
+   "roles": {
+    "top-nav": {
+     "fontSize": "15px",
+     "fontWeight": 400,
+     "lineHeight": "21px",
+     "use": "top menu of the developer center; 700 on hover and for the current page"
+    },
+    "footer-link": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "use": "footer links of the developer center"
+    },
+    "prompt-title": {
+     "fontSize": "22px",
+     "fontWeight": 700,
+     "lineHeight": "30px",
+     "letterSpacing": "-0.5px",
+     "use": "heading on the home of the developer center"
+    }
+   }
+  }
+ ],
+ "facts": [],
+ "alternatives": [
+  {
+   "for": "NanumSquare",
+   "script": "hangul",
+   "family": "Noto Sans KR",
+   "target": "naverpay.nanum-square",
+   "reason": {
+    "ko": "구글 폰트에 있습니다. 너비가 같고 조금 더 진합니다. 네모반듯한 느낌은 줄어듭니다.",
+    "en": "It is on Google Fonts, just as wide and a little darker. Some of the squareness is lost."
+   }
+  },
+  {
+   "for": "NanumSquare",
+   "script": "hangul",
+   "family": "NanumSquareNeo",
+   "target": "naverpay.nanum-square",
+   "reason": {
+    "ko": "네이버가 만든 같은 나눔스퀘어 계열이라 네모반듯한 인상이 이어집니다. 글자가 조금 넓습니다.",
+    "en": "NAVER's own face of the same NanumSquare name, so the square look stays. It sets a little wider."
+   }
+  },
+  {
+   "for": "Apple SD Gothic Neo",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "platform.apple-sd-gothic-neo",
+   "reason": {
+    "ko": "애플 기기에서 보는 개발자센터의 글자와 거의 같습니다. 어느 기기에서나 같은 모습이 필요할 때 씁니다.",
+    "en": "Almost the same as the developer center on an Apple device. Use it where every device must look alike."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "-apple-system, Apple SD Gothic Neo, sans-serif",
+   "roles": [
+    "guide-title",
+    "guide-subtitle",
+    "guide-lede",
+    "guide-nav",
+    "guide-note"
+   ],
+   "surface": "surface-2",
+   "source": "surface-surface-2",
+   "method": "computed-style",
+   "read": "2026-09-30"
+  }
+ ]
+}

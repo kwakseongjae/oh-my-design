@@ -209,11 +209,14 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     // 147 -> 146 (2026-11-14): jobplanet, re-verified.
     // 146 -> 145 (2026-11-21): peoplefund, re-verified (its earlier motion table sits under "Earlier record").
     // 145 -> 144 (2026-11-22): queenit, re-verified at the phone viewport (its earlier motion table sits under "Earlier record").
-    expect(flagged.length).toBe(144);
+    // 144 -> 143 (2026-12-29): karrot, SEED V3's published durations and curves in place of invented ones.
+    // 143 -> 142 (2026-12-29): netflix, read for the first time; its timings for hover previews had no source.
+    // 142 -> 140 (2026-12-29): nike and starbucks, read for the first time.
+    expect(flagged.length).toBe(140);
 
     // The two references that handle this correctly must stay off the worklist,
     // otherwise the advisory punishes the behaviour it is meant to produce.
-    expect(flagged).not.toContain("banksalad");  // quarantines the synthetic table, keeps its one real observation
+    expect(flagged).not.toContain("banksalad");  // keeps its one real observation, with its place in the capture
     expect(flagged).not.toContain("toss");       // states the absence instead of filling it
 
     // And the pattern case must stay on it.
@@ -269,7 +272,8 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     );
     // 22 -> 21 (2026-11-03): ubie was re-extracted live; the snapshot row describes its old prose palette and
     // no longer applies (reference-quality.mjs uses the snapshot for prose-derived palettes only).
-    expect(low.length).toBe(21);
+    // 21 -> 20 (2026-12-29): starbucks was read live; its palette worked out from prose is gone.
+    expect(low.length).toBe(20);
 
     // A reference can never carry both — they are graded, not stacked.
     expect(contradicted.filter((id) => low.includes(id))).toEqual([]);

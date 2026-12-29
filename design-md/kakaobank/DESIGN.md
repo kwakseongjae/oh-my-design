@@ -14,36 +14,83 @@ typography:
     fontWeight: 800
     lineHeight: 1.3
     letterSpacing: '-0.9px'
-    use: Current corporate home hero
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: Corporate home hero (read 2026-07-12)
   display:
     fontSize: 42px
     fontWeight: 700
     lineHeight: 1.24
     letterSpacing: '-0.84px'
-    use: Current service page title
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: Service page title (read 2026-07-12)
   section:
     fontSize: 32px
     fontWeight: 700
     lineHeight: 1.36
     letterSpacing: '-0.64px'
-    use: Current public service section heading
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: Public service section heading (read 2026-07-12)
   card-title:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 1.44
     letterSpacing: '-0.48px'
-    use: Current public service and brand-resource card heading
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: Public service and brand-resource card heading (read 2026-07-12)
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
-    use: Current public body and list text
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: Public body and list text (read 2026-07-12)
   navigation:
     fontSize: 14px
     fontWeight: 600
     lineHeight: 1.5
     letterSpacing: '-0.14px'
-    use: Current top navigation
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: Top navigation (read 2026-07-12)
+  service-title:
+    fontSize: 26px
+    fontWeight: 700
+    lineHeight: 35.36px
+    letterSpacing: '-0.52px'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: title of a service on the home page
+  group-title:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 28.8px
+    letterSpacing: '-0.4px'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: title of a small group
+  list-item:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 24px
+    letterSpacing: '-0.16px'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: name in a list of links
+  compact-action:
+    fontSize: 15px
+    fontWeight: 600
+    lineHeight: 22.5px
+    letterSpacing: '-0.15px'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: learn-more button
+  menu-item:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 20.16px
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: links of the full menu
+  running-text:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 24px
+    letterSpacing: '-0.16px'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: explanations on the brand page
 rounded:
   action: 6px
   section: 16px
@@ -181,10 +228,27 @@ fonts:
       evidence:
         - official-product-use
         - live-surface-use
+      surface: every text of kakaobank.com
+      platforms:
+        - web
       source: https://github.com/orioncactus/pretendard
       licence: OFL-1.1
       distribution: public
       note: KakaoBank serves the public Pretendard v1.3.9 variable file unmodified.
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For tools that take Google Fonts only. It goes up to weight 800, so the very large, heavy headline of KakaoBank stays possible.
+      alternatives:
+        hangul:
+          - family: IBM Plex Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: It suits text. Its heaviest weight is 700, so the large headline becomes a little lighter.
 ---
 
 # Design System Inspiration of KakaoBank (카카오뱅크)
@@ -250,29 +314,47 @@ The keyboard focus ring is a different blue, `#007bff` (`rgb(0, 123, 255)`), dra
 
 ## Typography
 
-### Font evidence boundary
+### Faces by surface and script
 
-| Evidence class | Resolution |
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| kakaobank.com | Pretendard Variable | Pretendard Variable | drawn 2026-12-29 on the home and brand pages |
+| The KakaoBank app | not established | not established | no source read here names it |
+
+The site serves the public v1.3.9 variable file from its own domain, unmodified. Its brand page forbids changing the letters of the wordmark; that is a drawing, not this face.
+
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `hero` | Pretendard Variable | 90px | 117px | 800 | -0.9px | Corporate home hero | 2026-07-12 |
+| `display` | Pretendard Variable | 42px | 52.08px | 700 | -0.84px | Service page title | 2026-07-12 |
+| `section` | Pretendard Variable | 32px | 43.52px | 700 | -0.64px | Public service section heading | 2026-07-12 |
+| `service-title` | Pretendard Variable | 26px | 35.36px | 700 | -0.52px | title of a service on the home page | 2026-12-29 |
+| `card-title` | Pretendard Variable | 24px | 34.56px | 700 | -0.48px | Public service and brand-resource card heading | 2026-07-12 |
+| `group-title` | Pretendard Variable | 20px | 28.8px | 700 | -0.4px | title of a small group | 2026-12-29 |
+| `body` | Pretendard Variable | 16px | 24px | 400 | normal | Public body and list text | 2026-07-12 |
+| `list-item` | Pretendard Variable | 16px | 24px | 600 | -0.16px | name in a list of links | 2026-12-29 |
+| `running-text` | Pretendard Variable | 16px | 24px | 500 | -0.16px | explanations on the brand page | 2026-12-29 |
+| `compact-action` | Pretendard Variable | 15px | 22.5px | 600 | -0.15px | learn-more button | 2026-12-29 |
+| `navigation` | Pretendard Variable | 14px | 21px | 600 | -0.14px | Top navigation | 2026-07-12 |
+| `menu-item` | Pretendard Variable | 14px | 20.16px | 500 | normal | links of the full menu | 2026-12-29 |
+
+Tracking grows with size: -1% of the size for text and the 90px headline, -2% for titles. Running text on the brand page is set at 500, not 400.
+
+| Evidence class | KakaoBank status |
 |---|---|
-| Official product-use | KakaoBank's current public home, service, and brand-resource pages establish Pretendard Variable. |
-| Live surface-use | Pretendard Variable loaded/high across 645 visible elements from KakaoBank's first-party WOFF2. |
-| Official distributed asset | The public webfont is first-party delivered; the KakaoBank wordmark remains a protected identity asset rather than a font. |
-| Declared-only | `swiper-icons` was declared with zero visible text use. |
-| Unresolved | Native iOS/Android banking flows and device-specific typography remain unresolved. |
-
-| Role | Size | Weight | Line height | Tracking |
-|---|---:|---:|---:|---:|
-| Corporate hero | 90px | 800 | 117px | -0.9px |
-| Service display | 42px | 700 | 52.08px | -0.84px |
-| Section heading | 32px | 700 | 43.52px | -0.64px |
-| Card heading | 24px | 700 | 34.56px | -0.48px |
-| Body/list | 16px | 400 | 24px | normal |
-| Top navigation | 14px | 600 | 21px | -0.14px |
+| **Official product-use** | not stated in words; the bank's own site is set in it throughout |
+| **Live surface-use** | Pretendard Variable for every text |
+| **Official distributed asset** | none of its own; Pretendard is public |
+| **Declared-only** | `swiper-icons` |
+| **Unresolved** | the app on iOS and Android |
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Pretendard Variable. Its author publishes it under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard), and KakaoBank serves the public v1.3.9 variable file unmodified, so it can be installed as itself.
-- **Substitute:** none needed; the brand face is installable.
+- **Brand face:** Pretendard Variable. Its author publishes it under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard), so it can be installed as itself.
+- **Substitute, not the brand face:** only for tools that take nothing but Google Fonts: Asta Sans, 1% narrower and as dark, which goes up to 800 for the large headline. IBM Plex Sans KR is 2.5% wider and stops at 700.
+- The comparison was made at 400 and 700; the headline at 800 was not compared.
 - **Safe default (not the brand face):** none listed; install Pretendard Variable itself.
 
 ## Layout
@@ -413,8 +495,3 @@ KakaoBank's public voice makes finance feel ordinary and useful. It favors direc
 
 ### Known Gaps
 
-- **Contrast, `top-navigation`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `service-tab`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `brand-spec-row`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `service-pill-tab`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `brand-section-tab`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

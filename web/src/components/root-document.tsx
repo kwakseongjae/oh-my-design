@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/json-ld";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AnalyticsInit } from "@/components/analytics-init";
@@ -6,6 +7,7 @@ import { VercelAnalytics } from "@/components/vercel-analytics";
 import { GA_ID } from "@/lib/gtag";
 import { EEA_REGION_CODES } from "@/lib/eea";
 import { SITE_ORIGIN } from "@/lib/site";
+import { deviceScheme } from "@/lib/color-scheme";
 import { PUBLIC_SKILL_COUNT, REFERENCE_COUNT, SKILL_COUNT, SUBAGENT_COUNT } from "@/lib/catalog-count";
 import { REFERENCE_QUALITY_COUNTS } from "@/data/reference-quality.generated";
 import pkg from "../../../package.json" with { type: "json" };
@@ -94,13 +96,14 @@ export function RootDocument({
     <html
       lang={lang}
       data-scroll-behavior="smooth"
+      data-scheme={deviceScheme()}
       suppressHydrationWarning
       className={`${className} h-full antialiased`}
     >
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(SITE_JSON_LD) }}
         />
       </head>
       <body className="min-h-full flex flex-col">

@@ -3,7 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { REGISTRY } from "@/data/registry.generated";
 import { hasKoDetail } from "@/lib/i18n/ko-detail";
+import { recordedOf } from "@/lib/brand-page/recorded.server";
 import { briefOf } from "@/lib/mcp/catalog";
+import { loadDetail } from "@/lib/references/detail-loader.server";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { sectionsOf } from "@/lib/mcp/search-data.mjs";
@@ -47,6 +49,19 @@ describe("over the whole catalogue", () => {
     }
   });
 
+  it("names as the brand's colour only the one the brand page shows as its main one", () => {
+    let named = 0;
+    for (const { id } of REGISTRY) {
+      const lead = recordedOf(loadDetail(id)!).colors?.lead?.hex, brand = value(id, "brand");
+      if (brand) { named++; expect(brand.toLowerCase(), id).toBe(lead?.toLowerCase()); }
+    }
+    expect(named).toBeGreaterThan(50);
+    // Written down from prose: no brand colour, and the rest of the brief as it was.
+    expect(value("openai", "brand")).toBeUndefined();
+    expect(briefOf("openai").text).not.toMatch(/Brand colour/i);
+    expect(briefOf("openai").values.length).toBeGreaterThan(0);
+  });
+
   it("copies every value from the file, at the path it names", () => {
     for (const { id } of REGISTRY) {
       const frontmatter = frontmatterOf(id);
@@ -56,6 +71,14 @@ describe("over the whole catalogue", () => {
         else expect(fileOf(id), `${id} ${v.path}`).toContain(v.value);
       }
     }
+  });
+
+  it("names the days its own values were read, not the day of the last look at another part of the file", () => {
+    const dated = (days: Record<string, string>) => buildBrief(source({ colors: { canvas: "#ffffff", foreground: "#111111" } }, { verifiedAt: "2026-01-01", readOn: (path) => days[path] })).text;
+    expect(dated({ "colors.canvas": "2026-07-12", "colors.foreground": "2026-07-12", "fonts.roles.ui": "2026-12-29" })).toContain("Values checked 2026-07-12 by");
+    expect(dated({ "colors.canvas": "2026-07-12", "colors.foreground": "2026-12-29" })).toContain("Values checked 2026-07-12 to 2026-12-29 by");
+    expect(dated({})).toContain("Values checked 2026-01-01 by");
+    expect(briefOf("wanted").text).toMatch(/Values checked 2026-07-12 (?:to \S+ )?by/);
   });
 
   it("gives the same values in Korean and for every purpose", () => {
@@ -87,7 +110,8 @@ describe("the main button", () => {
     ["cybozu", ""], // the primary CTA measured is kintone's; the company's own is teal
     ["wrtn", ""], // the primary action of the recording panel
     ["zepeto", ""], // Studio's primary button; the web lobby's main action is another colour
-    ["netflix", "button-primary #FFFFFF in the product + button-cta #E50914 on the marketing site"],
+    ["netflix", "primary-action #e50914"],
+    ["notion", "marketing-primary-action #000000 on the marketing site + docs-primary-action #0075de in the documentation"],
     ["adyen", ""], // a header CTA in green; nothing in the file says primary or main but a variable's name
     ["drdiary", ""], // "the only filled action captured" is not a claim about the company
     ["dealicious", "recruit-pill #222222"], // "Primary action: #222222", and one button has it
@@ -97,10 +121,12 @@ describe("the main button", () => {
     ["ocado", "button-primary #4d216d"], // seen only as the chat launcher, but the file calls it "the purple primary button"
     ["toss", "tds-button #3182f6"],
     ["linear.app", "primary-action #e5e5e6"],
-    ["karrot", "box-button #ff6f0f in the product + marketing-primary #ff6600 on the marketing site"],
+    // SEED allows each once a screen. The orange alone, as the brief had it until 2026-12-29, was painted on every action.
+    ["karrot", "action-button-neutral #2a3038 for most screens + action-button #ff6600 for connecting neighbours, such as chat, and core actions, such as posting"],
     ["gov24", ""], ["samsungfire", ""], // signing in
     ["plaid", ""], ["maicoin", ""], ["renault", ""], ["mustit", ""], // two colours claim it, and the file does not settle it
-    ["banksalad", ""], ["smarthr", ""], // the rules give another colour to the primary action
+    ["smarthr", ""], // the rules give another colour to the primary action
+    ["banksalad", "primary-action #06a96c"], // its rules named a withdrawn green until 2026-12-29
     ["airbnb", ""], ["stripe", ""],
     ["monzo", ""], ["note", ""], ["epidemicsound", ""], // signing up, and only the name says primary
     ["studio", "button-primary #222222"], // "Start For Free"; signup is only in its address
@@ -185,6 +211,22 @@ describe("the main button", () => {
     expect(pick({ "hero-cta": button({ use: "Highest-emphasis CTA" }), "button-primary": button(red) })).toBe("");
   });
 
+  it("gives both buttons of one screen, each with what it is for, and the everyday one first", () => {
+    const brand = button({ use: "Brand Solid: for what connects people; one per screen" });
+    const neutral = button({ ...red, use: "Neutral Solid: for most screens; one per screen advised" });
+    expect(pick({ "action-button": brand, "action-button-neutral": neutral })).toBe("action-button-neutral action-button");
+    expect(pick({ "action-button": brand, "action-button-neutral": { ...neutral, use: "Neutral Solid" } })).toBe("");
+    const both = buildBrief(source({ components: { "action-button": brand, "action-button-neutral": neutral } }));
+    expect(both.values).toContainEqual({ role: "button_use", path: "components.action-button.use", value: "for what connects people" });
+    expect(both.text).toContain("- Main button for what connects people (action-button): fill #112233");
+    expect(buildBrief(source({ components: { "action-button": brand, "action-button-neutral": neutral } }), { lang: "ko" }).text).toContain("- 대표 버튼(action-button, for what connects people): 배경 #112233");
+  });
+
+  it("gives Karrot's two buttons in every form: a longer brief would drop both", () => {
+    for (const lang of ["en", "ko"] as const) for (const purpose of [undefined, ...BRIEF_PURPOSES])
+      expect(briefOf("karrot", { lang, for: purpose }).values.filter((v) => v.role === "button_use").map((v) => v.path)).toEqual(["components.action-button-neutral.use", "components.action-button.use"]);
+  });
+
   it("gives two buttons together or not at all", () => {
     const components = { "marketing-primary": button(), "app-primary": button(red) };
     expect(buildBrief(source({ components })).text.match(/^- Main button/gm)).toHaveLength(2);
@@ -231,10 +273,10 @@ describe("colours, faces and rules", () => {
 
   it("names a substitute only when it was measured, and only with its label", () => {
     const { text } = briefOf("toss");
-    expect(text).toContain("Toss Product Sans (not installable)");
+    expect(text).toContain("Toss Product Sans (no open licence found)");
     expect(text).toMatch(/IBM Plex Sans \(latin\), Pretendard Variable \(hangul\): substitute, not the brand face/);
     const unmeasured = buildBrief(source({ fonts: { roles: { ui: "Brand" }, faces: { Brand: { distribution: "none-asserted", substitutes: { latin: { family: "Inter" } } } } } }));
-    expect(unmeasured.text).toContain("Brand (not installable)");
+    expect(unmeasured.text).toContain("Brand (no open licence found)");
     expect(unmeasured.text).not.toContain("Inter");
   });
 

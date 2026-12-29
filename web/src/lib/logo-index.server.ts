@@ -8,7 +8,7 @@ import termsData from "@/data/brand-terms.json";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { guidelineOf, ICON_BY_ID, LOGO_BY_ID, LOGO_RECORDS, refusedBy, type LogoRecord } from "@/lib/brand-logos";
 import { hasHangul } from "@/lib/mcp/search-data.mjs";
-import { SEARCH_ALIASES } from "@/lib/search-aliases";
+import { otherNames } from "@/lib/search-aliases";
 
 export const LOGO_KINDS = ["symbol", "wordmark", "combined", "app_icon"] as const;
 export const LOGO_FORMATS = ["svg", "png", "webp", "avif"] as const;
@@ -82,10 +82,6 @@ function companyTerms(id: string): LogoTerms | undefined {
   return known && { status: TERMS[known.status], rule: known.rule, ...(known.url ? { rule_url: known.url } : {}), read: known.read };
 }
 
-/** Collection ids that are not the registry's id for the same company: "ohou" is ohou.se, the reference "ohouse". */
-const REFERENCE_OF: Record<string, string> = { ohou: "ohouse" };
-const recordFor = (id: string) => LOGO_BY_ID.get(id) ?? LOGO_RECORDS.find((r) => REFERENCE_OF[r.id] === id);
-
 function svgFiles(id: string, record: LogoRecord): LogoFile[] {
   const guideline = guidelineOf(record);
   return Object.entries(record.variants).filter(([, v]) => v.source && v.license).map(([kind, v]) => ({
@@ -111,7 +107,7 @@ function iconFile(id: string): LogoFile[] {
 
 function entryOf(id: string): LogoEntry {
   const reference = REGISTRY_BY_ID[id];
-  const record = recordFor(id);
+  const record = LOGO_BY_ID.get(id);
   const refused = refusedBy(id);
   return {
     id,
@@ -130,7 +126,7 @@ function reasonOf(refused: LogoRecord, id: string): string {
 }
 
 /** Every reference, held or not, and the companies the collection holds without one. */
-const ENTRIES: readonly LogoEntry[] = [...REGISTRY.map((r) => r.id), ...LOGO_RECORDS.map((r) => r.id).filter((id) => !REGISTRY_BY_ID[id] && !REFERENCE_OF[id])].map(entryOf);
+const ENTRIES: readonly LogoEntry[] = [...REGISTRY.map((r) => r.id), ...LOGO_RECORDS.map((r) => r.id).filter((id) => !REGISTRY_BY_ID[id])].map(entryOf);
 const ENTRY_BY_ID = new Map(ENTRIES.map((e) => [e.id, e]));
 
 /** One entry per company with something to show or a reason not to: what the logo page lists. */
@@ -164,7 +160,7 @@ const isCjk = (text: string) => /[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=
 const KEYS = new Map(ENTRIES.map((e) => {
   const own = new Set([e.id]);
   const near = new Set(NOT_ITS_NAME[e.id]);
-  for (const alias of SEARCH_ALIASES[e.id] ?? []) if (!near.has(alias)) own.add(alias);
+  for (const alias of otherNames(REGISTRY_BY_ID[e.id] ?? e)) if (!near.has(alias)) own.add(alias);
   for (const name of [e.name, REGISTRY_BY_ID[e.id]?.displayName ?? ""]) {
     const [outside, ...inside] = name.split(/[()（）]/);
     own.add(name).add(outside);

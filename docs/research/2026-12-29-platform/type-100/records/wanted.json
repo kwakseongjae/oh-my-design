@@ -1,0 +1,237 @@
+{
+ "id": "wanted",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "montage-type-2026-12",
+   "kind": "design-system",
+   "url": "https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "montage-site-2026-12",
+   "kind": "design-system",
+   "url": "https://montage.wanted.co.kr/docs/foundations",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "montage-type-page",
+   "kind": "official-doc",
+   "url": "https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "montage-site-type",
+   "kind": "product-surface",
+   "url": "https://montage.wanted.co.kr/docs/foundations",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "ui": [
+   "Pretendard Variable",
+   "montage-site-2026-12",
+   "montage-site-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Pretendard Variable": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "source": "https://github.com/orioncactus/pretendard",
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
+   "surface": "wanted.co.kr and Montage, the design system",
+   "platforms": [
+    "web"
+   ],
+   "note": "First in the stack of Montage, before Pretendard JP Variable."
+  }
+ },
+ "substitutes": {
+  "Pretendard Variable": "pretendard.variable"
+ },
+ "steps": [
+  {
+   "surface": "montage-type-2026-12",
+   "source": "montage-type-page",
+   "method": "official-doc",
+   "family": [
+    "Pretendard Variable, sans-serif",
+    "montage-site-2026-12",
+    "montage-site-type",
+    "computed-style"
+   ],
+   "roles": {
+    "display1": {
+     "fontSize": "56px",
+     "lineHeight": "72px",
+     "letterSpacing": "-0.0319em"
+    },
+    "display2": {
+     "fontSize": "40px",
+     "lineHeight": "52px",
+     "letterSpacing": "-0.0282em"
+    },
+    "display3": {
+     "fontSize": "36px",
+     "lineHeight": "48px",
+     "letterSpacing": "-0.027em"
+    },
+    "title1": {
+     "fontSize": "32px",
+     "lineHeight": "44px",
+     "letterSpacing": "-0.0253em"
+    },
+    "title2": {
+     "fontSize": "28px",
+     "lineHeight": "38px",
+     "letterSpacing": "-0.0236em"
+    },
+    "title3": {
+     "fontSize": "24px",
+     "lineHeight": "32px",
+     "letterSpacing": "-0.023em"
+    },
+    "heading1": {
+     "fontSize": "22px",
+     "lineHeight": "30px",
+     "letterSpacing": "-0.0194em"
+    },
+    "heading2": {
+     "fontSize": "20px",
+     "lineHeight": "28px",
+     "letterSpacing": "-0.012em"
+    },
+    "headline1": {
+     "fontSize": "18px",
+     "lineHeight": "26px",
+     "letterSpacing": "-0.002em"
+    },
+    "headline2": {
+     "fontSize": "17px",
+     "lineHeight": "26px",
+     "letterSpacing": "0em"
+    },
+    "body1-normal": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "letterSpacing": "0.0057em"
+    },
+    "body1-reading": {
+     "fontSize": "16px",
+     "lineHeight": "26px",
+     "letterSpacing": "0.0057em"
+    },
+    "body2-normal": {
+     "fontSize": "15px",
+     "lineHeight": "22px",
+     "letterSpacing": "0.0096em"
+    },
+    "body2-reading": {
+     "fontSize": "15px",
+     "lineHeight": "24px",
+     "letterSpacing": "0.0096em"
+    },
+    "label1-normal": {
+     "fontSize": "14px",
+     "lineHeight": "20px",
+     "letterSpacing": "0.0145em"
+    },
+    "label1-reading": {
+     "fontSize": "14px",
+     "lineHeight": "22px",
+     "letterSpacing": "0.0145em"
+    },
+    "label2": {
+     "fontSize": "13px",
+     "lineHeight": "18px",
+     "letterSpacing": "0.0194em"
+    },
+    "caption1": {
+     "fontSize": "12px",
+     "lineHeight": "16px",
+     "letterSpacing": "0.0252em"
+    },
+    "caption2": {
+     "fontSize": "11px",
+     "lineHeight": "14px",
+     "letterSpacing": "0.0311em"
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "wanted.co.kr, 2026-12-29",
+   "value": "refused: 403 from its delivery network; the values read there keep their day",
+   "url": "https://www.wanted.co.kr/",
+   "method": "http-status"
+  },
+  {
+   "claim": "how a style is asked for",
+   "value": "typographyStyle(variant, weight), for example ('title1', 'bold'): the weight is chosen apart from the step",
+   "url": "https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style"
+  },
+  {
+   "claim": "Wanted Sans",
+   "value": "Wanted Lab's own open face (OFL 1.1); Montage's site declares it and draws no text in it",
+   "url": "https://github.com/wanteddev/wanted-sans"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "Pretendard Variable",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "구글 폰트만 쓰는 도구에서 고르세요. 몽타주가 정한 크기와 자간을 그대로 써도 줄 길이가 거의 같습니다.",
+    "en": "For tools that take Google Fonts only. With the sizes and tracking of Montage, lines stay almost as long."
+   }
+  },
+  {
+   "for": "Pretendard Variable",
+   "script": "hangul",
+   "family": "IBM Plex Sans KR",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "채용 공고처럼 긴 글에 어울립니다. 글자가 조금 넓어 줄이 먼저 바뀝니다.",
+    "en": "It suits long text such as a job post. It sets a little wider, so lines break sooner."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Pretendard Variable, sans-serif",
+   "roles": [
+    "heading",
+    "subtitle",
+    "caption"
+   ],
+   "surface": "jobs",
+   "source": "jobs-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  },
+  {
+   "fontFamily": "Pretendard Variable, sans-serif",
+   "roles": [
+    "body"
+   ],
+   "surface": "home",
+   "source": "home-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  }
+ ]
+}

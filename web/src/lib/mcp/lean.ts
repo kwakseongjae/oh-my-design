@@ -25,3 +25,27 @@ export function withoutEvidence<T extends object>(data: T): T & { evidence_left_
   const lean = strip(data) as T;
   return left ? { ...lean, evidence_left_out: EVIDENCE_LEFT_OUT } : lean;
 }
+
+export const TOKENS_SHORT = "Short form. A value whose source is recorded carries its id, listed in sources; a value without one says unsourced, and asking again does not give it a source. Each stand-in's measurements are once, in fonts.substitutes. For the full form, with the method, date and page of each sourced value beside it, call get_tokens again with groups, for example groups: [\"colors\"].";
+
+type Evidence = { status?: string; source?: unknown };
+type TokenValue = { evidence?: Evidence; substitutes?: { family: string; script: string; label: string }[] };
+/**
+ * A token answer that names no group: every value, with the id of its source instead of the block about it, and a
+ * stand-in by family, script and label only. An unsourced value keeps the block that says so.
+ */
+export function shortTokens<V extends TokenValue, T extends { groups: Record<string, V[]> }>(data: T) {
+  const sources = new Map<string, Json>();
+  const short = (value: V) => {
+    const { evidence, substitutes, ...rest } = value;
+    const source = isMap(evidence?.source) ? evidence.source : undefined;
+    const known = evidence?.status !== "unsourced" && typeof source?.id === "string" ? source.id : undefined;
+    if (known) sources.set(known, source!);
+    return {
+      ...rest, ...(known ? { source: known } : { evidence }),
+      ...(substitutes ? { substitutes: substitutes.map(({ family, script, label }) => ({ family, script, label })) } : {}),
+    };
+  };
+  const groups = Object.fromEntries(Object.entries(data.groups).map(([name, values]) => [name, values.map(short)]));
+  return { ...data, groups, sources: [...sources.values()], short_form: TOKENS_SHORT };
+}

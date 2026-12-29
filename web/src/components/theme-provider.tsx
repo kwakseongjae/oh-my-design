@@ -4,9 +4,8 @@ import { MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
- * Site-wide client provider. The site is light only (owner, 2026-10-16): no theme
- * switcher, no `.dark` class, `color-scheme: light` on <html> (globals.css), so an OS
- * dark preference never bleeds into form controls or scrollbars. next-themes went with it.
+ * Site-wide client provider. There is no theme switcher and no `.dark` class: whether a page may follow the device
+ * into the dark is decided when the site is built (lib/color-scheme.ts), and CSS does the rest (styles/dark.css).
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   return (

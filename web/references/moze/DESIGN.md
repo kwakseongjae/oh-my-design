@@ -347,8 +347,6 @@ Taiwanese savers, iOS power users). Names are illustrative; they do not refer to
 Interpretive claims (e.g., "beauty is a feature", "one gradient, one action", "elevate with light not weight")
 are editorial readings connecting MOZE's observed design to its positioning, not directly sourced MOZE statements.
 -->
-</content>
-</invoke>
 
 ## Components
 

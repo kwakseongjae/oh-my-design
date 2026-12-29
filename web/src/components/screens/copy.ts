@@ -1,7 +1,7 @@
 /**
- * Words of the /screens gallery and of the landing section that leads to it, in English and Korean (합니다체, plain).
+ * Words of the /screens gallery, in English and Korean (합니다체, plain).
  * The screens' own titles stay as shot (Korean). No country in a title or description: the country is a filter.
- * Plain strings and formatters only: the gallery and the wall are client components.
+ * Plain strings and formatters only: the gallery is a client component.
  */
 
 import type { Device } from "@/lib/screens/model";
@@ -97,27 +97,40 @@ const KO: GalleryCopy = {
 
 export const GALLERY_COPY: Record<ScreensLocale, GalleryCopy> = { en: EN, ko: KO };
 
-/** The landing's screens section (components/screens/landing-section.tsx). */
-export interface LandingScreensCopy {
-  h2: string;
-  intro: (services: number, screens: number) => string;
-  cta: string;
-  /** A wall still's accessible name: the service, then the screen's title as shot. */
-  tile: (name: string, title: string) => string;
+/** A tile and the large view of a screen (components/screens/screen-dialog.tsx). Titles, types and states are the walk's
+ *  own Korean words: the Korean page shows them as written, the English page names the state and keeps the title. */
+export interface ScreenViewCopy {
+  openStill: (title: string) => string;
+  stateName: (state: string) => string;
+  counter: (i: number, n: number) => string;
+  prev: string;
+  next: string;
+  close: string;
+  fullAlt: (title: string) => string;
+  /** The image's alt when there is no full page and the first-viewport still is shown. */
+  stillAlt: (title: string) => string;
 }
 
-export const LANDING_SCREENS_COPY: Record<ScreensLocale, LandingScreensCopy> = {
+export const SCREEN_VIEW_COPY: Record<ScreensLocale, ScreenViewCopy> = {
   en: {
-    h2: "See the real screens too",
-    intro: (n, s) => `${s === 1 ? "1 screen" : `${s} screens`} from ${n === 1 ? "1 service" : `${n} services`}. Each screen leads straight to that company's DESIGN.md.`,
-    cta: "See product screens",
-    tile: (name, title) => `${name}, ${title}`,
+    openStill: (title) => `Open ${title}`,
+    stateName: (state) => (state === "빈 상태" ? "Empty state" : state),
+    counter: (i, n) => `${i} / ${n}`,
+    prev: "Previous screen",
+    next: "Next screen",
+    close: "Close",
+    fullAlt: (title) => `Full page of ${title}`,
+    stillAlt: (title) => `${title}, as it first opens`,
   },
   ko: {
-    h2: "실제 화면도 함께 봅니다",
-    intro: (n, s) => `서비스 ${n}곳의 화면 ${s}개를 모았습니다. 화면에서 그 회사의 DESIGN.md로 바로 이어집니다.`,
-    cta: "서비스 화면 보기",
-    tile: (name, title) => `${name}, ${title}`,
+    openStill: (title) => `${title} 크게 보기`,
+    stateName: (state) => state,
+    counter: (i, n) => `${i} / ${n}`,
+    prev: "이전 화면",
+    next: "다음 화면",
+    close: "닫기",
+    fullAlt: (title) => `${title} 전체 화면`,
+    stillAlt: (title) => `${title} 첫 화면`,
   },
 };
 

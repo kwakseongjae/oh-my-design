@@ -1,5 +1,5 @@
 ---
-name: リクルート
+name: Recruit
 colors:
   foreground: '#2d3133'
   muted: '#51656f'
@@ -48,7 +48,7 @@ fonts:
     latin-heading: Graphik Web
 ---
 
-# Design System Inspiration of リクルート
+# Design System Inspiration of Recruit
 
 ## Overview
 

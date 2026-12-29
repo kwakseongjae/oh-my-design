@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "acer",
-    "name": "宏碁",
+    "name": "Acer",
+    "name_local": "宏碁",
+    "name_source": "https://news.acer.com/",
+    "name_checked": "2026-12-29",
     "country": "TW",
     "category": "consumer-tech",
     "homepage": "https://www.acer.com/",

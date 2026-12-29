@@ -374,7 +374,7 @@ const en: BaseDictionary = {
     partsTitle: "The archive and the CLI",
     archive: {
       name: "The archive",
-      body: "Each DESIGN.md describes one company's colors, type, spacing, components and voice; verified files also note where each value was read. Open one, then copy it, download it, or fetch the raw file from `oh-my-design.kr/<id>/design.md`. You don't need the CLI for any of this.",
+      body: "Each DESIGN.md describes one company's colors, type, spacing, components and voice; verified files also note where each value was read. Open one, then copy it, connect your agent, or fetch the raw file from `oh-my-design.kr/<id>/design.md`. You don't need the CLI for any of this.",
       action: "Open the archive",
     },
     cli: {
@@ -437,7 +437,7 @@ const en: BaseDictionary = {
       { name: "Cursor", body: "Installs 32 native Agent Skills, a small DESIGN.md bootstrap rule and the shared catalog. Use `--cursor-rule-only` only for older clients.", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
     ],
     rawTitle: "Use a DESIGN.md without the CLI",
-    rawBody: "Every file in the archive is plain Markdown. Copy or download it from its page, or fetch it by URL. Agents can read these without a browser.",
+    rawBody: "Every file in the archive is plain Markdown. Copy it from its page, or fetch it by URL. Agents can read these without a browser.",
     rawLinks: rawLinks(
       { href: "/llms.txt", description: "An index of these docs and the archive, for agents." },
       "One company's DESIGN.md as raw Markdown. The link opens Toss.",
@@ -731,7 +731,7 @@ const ko: BaseDictionary = {
     partsTitle: "아카이브와 CLI",
     archive: {
       name: "아카이브",
-      body: "DESIGN.md 하나에 한 회사의 색, 글꼴, 간격, 컴포넌트, 말투가 담겨 있어요. 검증된 파일에는 값마다 어디서 읽었는지도 적혀 있어요. 파일을 열어 복사하거나 내려받으면 되고, `oh-my-design.kr/<id>/design.md`에서 원본을 바로 가져올 수도 있어요. 여기까지는 CLI가 없어도 돼요.",
+      body: "DESIGN.md 하나에 한 회사의 색, 글꼴, 간격, 컴포넌트, 말투가 담겨 있어요. 검증된 파일에는 값마다 어디서 읽었는지도 적혀 있어요. 파일을 열어 복사하거나 쓰던 에이전트에 연결하면 되고, `oh-my-design.kr/<id>/design.md`에서 원본을 바로 가져올 수도 있어요. 여기까지는 CLI가 없어도 돼요.",
       action: "아카이브 열기",
     },
     cli: {
@@ -794,7 +794,7 @@ const ko: BaseDictionary = {
       { name: "Cursor", body: "네이티브 Agent Skills 32개, 작은 DESIGN.md 부트스트랩 규칙, 공유 카탈로그를 설치해요. 오래된 클라이언트에서만 `--cursor-rule-only`를 쓰세요.", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
     ],
     rawTitle: "CLI 없이 DESIGN.md 쓰기",
-    rawBody: "아카이브의 파일은 모두 평범한 Markdown이에요. 파일 페이지에서 복사하거나 내려받아도 되고, 주소로 바로 가져와도 돼요. 에이전트도 브라우저 없이 읽을 수 있어요.",
+    rawBody: "아카이브의 파일은 모두 평범한 Markdown이에요. 파일 페이지에서 복사해도 되고, 주소로 바로 가져와도 돼요. 에이전트도 브라우저 없이 읽을 수 있어요.",
     rawLinks: rawLinks(
       { href: "/llms.ko.txt", description: "에이전트가 읽는 한국어 문서·아카이브 목차예요." },
       "회사 하나의 DESIGN.md 원본 Markdown이에요. 링크는 토스 파일을 열어요.",
@@ -1088,7 +1088,7 @@ const ja: BaseDictionary = {
     partsTitle: "アーカイブと CLI",
     archive: {
       name: "アーカイブ",
-      body: "各 DESIGN.md には1社分の色、書体、余白、コンポーネント、トーンが書かれています。検証済みのファイルには、値ごとに読み取った場所も記録されています。ファイルを開いてコピーやダウンロードができるほか、`oh-my-design.kr/<id>/design.md` から原文を直接取得できます。ここまでは CLI なしで使えます。",
+      body: "各 DESIGN.md には1社分の色、書体、余白、コンポーネント、トーンが書かれています。検証済みのファイルには、値ごとに読み取った場所も記録されています。ファイルを開いてコピーしたり、お使いのエージェントにつないだりできるほか、`oh-my-design.kr/<id>/design.md` から原文を直接取得できます。ここまでは CLI なしで使えます。",
       action: "アーカイブを開く",
     },
     cli: {
@@ -1151,7 +1151,7 @@ const ja: BaseDictionary = {
       { name: "Cursor", body: "ネイティブの Agent Skills 32 個、DESIGN.md 用の小さなブートストラップルール、共有カタログをインストールします。`--cursor-rule-only` は古いクライアントでのみ使ってください。", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
     ],
     rawTitle: "CLI なしで DESIGN.md を使う",
-    rawBody: "アーカイブのファイルはすべてプレーンな Markdown です。ファイルのページからコピーやダウンロードができ、URL を指定すれば直接取得できます。エージェントもブラウザなしで読めます。",
+    rawBody: "アーカイブのファイルはすべてプレーンな Markdown です。ファイルのページからコピーでき、URL を指定すれば直接取得できます。エージェントもブラウザなしで読めます。",
     rawLinks: rawLinks(
       { href: "/llms.ja.txt", description: "エージェントが読むための、日本語のドキュメントとアーカイブの目次です。" },
       "1社分の DESIGN.md を、Markdown の原文のまま取得できます。リンク先は Toss のファイルです。",
@@ -1397,7 +1397,7 @@ const zhCn: BaseDictionary = {
     partsTitle: "资料库与 CLI",
     archive: {
       name: "资料库",
-      body: "每份 DESIGN.md 记录一家公司的颜色、字体、间距、组件和语气；经过验证的文件还会标明每个值的出处。打开文件后可以复制或下载，也可以直接从 `oh-my-design.kr/<id>/design.md` 获取原始文件。以上操作都不需要 CLI。",
+      body: "每份 DESIGN.md 记录一家公司的颜色、字体、间距、组件和语气；经过验证的文件还会标明每个值的出处。打开文件后可以复制，或连接你正在用的 AI 编程助手，也可以直接从 `oh-my-design.kr/<id>/design.md` 获取原始文件。以上操作都不需要 CLI。",
       action: "打开资料库",
     },
     cli: {
@@ -1460,7 +1460,7 @@ const zhCn: BaseDictionary = {
       { name: "Cursor", body: "安装原生 Agent Skills 32 个、一条精简的 DESIGN.md 引导规则和共享参考目录。仅在旧版客户端上使用 `--cursor-rule-only`。", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
     ],
     rawTitle: "不安装 CLI 也能用 DESIGN.md",
-    rawBody: "资料库里的文件都是普通的 Markdown。可以在文件页面复制或下载，也可以直接用 URL 获取。AI 编程助手不需要浏览器也能读取。",
+    rawBody: "资料库里的文件都是普通的 Markdown。可以在文件页面复制，也可以直接用 URL 获取。AI 编程助手不需要浏览器也能读取。",
     rawLinks: rawLinks(
       { href: "/llms.zh-cn.txt", description: "供 AI 编程助手读取的简体中文文档与资料库索引。" },
       "一家公司的 DESIGN.md 原始 Markdown。这个链接打开的是 Toss 的文件。",
@@ -1706,7 +1706,7 @@ const zhTw: BaseDictionary = {
     partsTitle: "典藏與 CLI",
     archive: {
       name: "典藏",
-      body: "一份 DESIGN.md 記錄一家企業的色彩、字型、間距、元件與語氣；經過驗證的檔案還會為每個數值註明出處。打開任一份就能複製或下載，也可以從 `oh-my-design.kr/<id>/design.md` 直接取得原始檔。這些都不需要 CLI。",
+      body: "一份 DESIGN.md 記錄一家企業的色彩、字型、間距、元件與語氣；經過驗證的檔案還會為每個數值註明出處。打開任一份就能複製，或連接你正在使用的 AI 程式助理，也可以從 `oh-my-design.kr/<id>/design.md` 直接取得原始檔。這些都不需要 CLI。",
       action: "瀏覽典藏",
     },
     cli: {
@@ -1769,7 +1769,7 @@ const zhTw: BaseDictionary = {
       { name: "Cursor", body: "安裝內容：原生 Agent Skills 32 個、精簡的 DESIGN.md 啟動規則，以及共用參考庫。只有舊版用戶端才需要 `--cursor-rule-only`。", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
     ],
     rawTitle: "不安裝 CLI，直接使用 DESIGN.md",
-    rawBody: "典藏中的檔案都是一般的 Markdown。可以在檔案頁面複製或下載，也能直接用網址取得。AI 程式助理不必開瀏覽器也能讀取。",
+    rawBody: "典藏中的檔案都是一般的 Markdown。可以在檔案頁面複製，也能直接用網址取得。AI 程式助理不必開瀏覽器也能讀取。",
     rawLinks: rawLinks(
       { href: "/llms.zh-tw.txt", description: "給 AI 程式助理讀的繁體中文索引，涵蓋這份文件與典藏。" },
       "單一企業 DESIGN.md 的原始 Markdown。此連結會開啟 Toss 的檔案。",

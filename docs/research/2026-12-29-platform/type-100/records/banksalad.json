@@ -1,0 +1,159 @@
+{
+ "id": "banksalad",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "banksalad-home-2026-12",
+   "kind": "marketing",
+   "url": "https://www.banksalad.com/",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "banksalad-home-type",
+   "kind": "product-surface",
+   "url": "https://www.banksalad.com/",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "Pretendard",
+   "banksalad-home-2026-12",
+   "banksalad-home-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Pretendard": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "source": "https://github.com/orioncactus/pretendard",
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "every text of banksalad.com",
+   "platforms": [
+    "web"
+   ]
+  }
+ },
+ "substitutes": {
+  "Pretendard": "pretendard.variable"
+ },
+ "steps": [
+  {
+   "surface": "banksalad-home-2026-12",
+   "source": "banksalad-home-type",
+   "method": "computed-style",
+   "family": [
+    "Pretendard, sans-serif",
+    "banksalad-home-2026-12",
+    "banksalad-home-type",
+    "computed-style"
+   ],
+   "roles": {
+    "hero": {
+     "fontSize": "52px",
+     "fontWeight": 700,
+     "lineHeight": "60px",
+     "letterSpacing": "0.5px",
+     "use": "first headline of banksalad.com"
+    },
+    "statement": {
+     "fontSize": "28px",
+     "fontWeight": 500,
+     "lineHeight": "38px",
+     "use": "one-line statement between parts of the page"
+    },
+    "compact-action": {
+     "fontSize": "18px",
+     "fontWeight": 500,
+     "lineHeight": "21px",
+     "use": "filled button on the home page"
+    },
+    "footnote": {
+     "fontSize": "12px",
+     "fontWeight": 500,
+     "lineHeight": "18px",
+     "letterSpacing": "-0.06px",
+     "use": "footer and company details"
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "one address is gone",
+   "value": "banksalad.com/contents answers 404; it was read on 2026-07-12",
+   "url": "https://www.banksalad.com/contents",
+   "method": "computed-style"
+  },
+  {
+   "claim": "the values of May 2026",
+   "value": "taken out of Layout, Elevation, Motion, Components, Voice, the dos and don'ts and the prompt guide: #04c584, a hover to #10df99, a 2px corner for everything, BM JUA, body text at 500, and chart, table and input colours. They came from a style-sheet bundle read on 2026-05-13 and are on none of the pages read on 2026-07-12, 2026-09-29 and 2026-12-29",
+   "url": "https://www.banksalad.com/",
+   "method": "computed-style"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "IBM Plex Sans KR",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "구글 폰트만 쓰는 도구에서 고르세요. 숫자가 또렷해 금리와 금액을 비교하는 화면에 어울립니다. 글자가 조금 넓습니다.",
+    "en": "For tools that take Google Fonts only. Its clear figures suit screens that compare rates and amounts. It sets a little wider."
+   }
+  },
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "너비와 굵기가 더 가깝습니다. 글자가 아주 조금 작습니다.",
+    "en": "Nearer in width and darkness. The letters are a touch smaller."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Pretendard, sans-serif",
+   "roles": [
+    "heading"
+   ],
+   "surface": "loan",
+   "source": "loan-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  },
+  {
+   "fontFamily": "Pretendard, sans-serif",
+   "roles": [
+    "body",
+    "label"
+   ],
+   "surface": "home",
+   "source": "home-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  },
+  {
+   "fontFamily": "Pretendard, sans-serif",
+   "roles": [
+    "caption"
+   ],
+   "surface": "card",
+   "source": "card-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  }
+ ]
+}

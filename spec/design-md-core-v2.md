@@ -152,6 +152,12 @@ needed by the target surfaces. An officially known but unavailable font keeps it
 metadata and loses only its live specimen. A system or fallback stack MUST NOT be
 presented as the brand face.
 
+A document MAY say on which platforms a face is used, and MAY offer further measured
+faces for a script beside its chosen substitute, each with its label, license, reason,
+and where its measurement is recorded. Both are optional: a document without them is
+complete, and a consumer that does not know them MAY ignore them. The field names are
+in `design-md-v3.md` §6.2, as `platforms` and `alternatives`.
+
 Assets distinguish project-owned, official, licensed sourced, generated original,
 and unresolved items. Logo, image, icon, font, and illustration claims include source
 and license status in the graph. A low-quality generic asset is not an acceptable

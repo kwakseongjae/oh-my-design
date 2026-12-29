@@ -1,0 +1,191 @@
+{
+ "id": "ably",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "ably-team-2026-12",
+   "kind": "corporate",
+   "url": "https://ably.team/",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ably-team-type",
+   "kind": "product-surface",
+   "url": "https://ably.team/",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "consumer": "Pretendard",
+  "corporate": [
+   "Pretendard",
+   "ably-team-2026-12",
+   "ably-team-type",
+   "computed-style"
+  ],
+  "seller": "Noto Sans Korean"
+ },
+ "faces": {
+  "Pretendard": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "source": "https://github.com/orioncactus/pretendard",
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "the mobile shop m.a-bly.com and the company site ably.team",
+   "platforms": [
+    "web"
+   ]
+  },
+  "Noto Sans Korean": {
+   "name": "Noto Sans KR",
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "Seller Square, the site for sellers",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://fonts.google.com/noto/specimen/Noto+Sans+KR",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "note": "Read on 2026-07-12 under the older name Noto Sans Korean."
+  }
+ },
+ "substitutes": {
+  "Pretendard": "pretendard.variable"
+ },
+ "steps": [
+  {
+   "surface": "ably-team-2026-12",
+   "source": "ably-team-type",
+   "method": "computed-style",
+   "family": [
+    "Pretendard, sans-serif",
+    "ably-team-2026-12",
+    "ably-team-type",
+    "computed-style"
+   ],
+   "roles": {
+    "corporate-display": {
+     "fontSize": "48px",
+     "fontWeight": 600,
+     "lineHeight": "64px",
+     "letterSpacing": "-0.3px",
+     "use": "headline of the company site"
+    },
+    "corporate-section": {
+     "fontSize": "40px",
+     "fontWeight": 600,
+     "lineHeight": "56px",
+     "letterSpacing": "-0.3px",
+     "use": "section title of the company site"
+    },
+    "corporate-list": {
+     "fontSize": "18px",
+     "fontWeight": 400,
+     "lineHeight": "28px",
+     "letterSpacing": "0.3px",
+     "use": "list of benefits"
+    },
+    "corporate-text": {
+     "fontSize": "18px",
+     "fontWeight": 400,
+     "lineHeight": "24px",
+     "letterSpacing": "-0.3px",
+     "use": "line under a headline"
+    },
+    "corporate-menu": {
+     "fontSize": "16px",
+     "fontWeight": 600,
+     "lineHeight": "20px",
+     "letterSpacing": "-0.3px",
+     "use": "main menu"
+    },
+    "corporate-legal": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "letterSpacing": "-0.3px",
+     "use": "footer"
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "m.a-bly.com, 2026-12-29",
+   "value": "refused: a waiting page of a bot check (403); the values read there keep their day",
+   "url": "https://m.a-bly.com/",
+   "method": "http-status"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "구글 폰트만 쓰는 도구에서 고르세요. 11px 상품 정보처럼 작은 글자도 줄 길이가 거의 그대로입니다.",
+    "en": "For tools that take Google Fonts only. Small text such as an 11px product line keeps almost the same length."
+   }
+  },
+  {
+   "for": "Pretendard",
+   "script": "hangul",
+   "family": "Noto Sans KR",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "에이블리가 셀러 사이트에서 쓰는 서체입니다. 상품 화면에 쓰면 5% 넓어집니다.",
+    "en": "ABLY sets its site for sellers in it. On a product screen it runs 5% wider."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Pretendard, sans-serif",
+   "roles": [
+    "consumer-label",
+    "consumer-compact",
+    "consumer-meta"
+   ],
+   "surface": "consumer",
+   "source": "consumer-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  },
+  {
+   "fontFamily": "Pretendard, sans-serif",
+   "roles": [
+    "corporate-card",
+    "corporate-body"
+   ],
+   "surface": "team",
+   "source": "team-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  },
+  {
+   "fontFamily": "Noto Sans Korean, sans-serif",
+   "roles": [
+    "seller-body"
+   ],
+   "surface": "seller",
+   "source": "seller-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  }
+ ]
+}

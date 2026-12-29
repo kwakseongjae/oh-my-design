@@ -1,0 +1,66 @@
+{
+ "schema": 2,
+ "target": "apple.sf-sc",
+ "reference": "apple",
+ "family": "SF Pro SC",
+ "page": "https://www.apple.com.cn/",
+ "status": 200,
+ "measured": "2026-12-29T06:21:31.713Z",
+ "sizePx": 17,
+ "weights": [
+  400,
+  600
+ ],
+ "genres": [
+  "sans"
+ ],
+ "class": null,
+ "platformFace": null,
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "han-hans": "永和九年岁在书体国语设计"
+ },
+ "brand": {
+  "weightRange": "100, 200, 300, 400, 500, 600 (6 static weights; intermediate weights snap to them, no wght axis)",
+  "weights": {
+   "400": {
+    "han-hans": {
+     "inkDensity": 0.2376,
+     "xHeightRatio": 0.8088,
+     "avgAdvance": 0.887,
+     "inkTop": 0.7638,
+     "inkBottom": 0.0451,
+     "inkWidth": 0.7867,
+     "syllableAdvance": 0.887,
+     "drawnBy": [
+      "SFProPingFangSC-Regular"
+     ]
+    }
+   },
+   "600": {
+    "han-hans": {
+     "inkDensity": 0.3281,
+     "xHeightRatio": 0.8198,
+     "avgAdvance": 0.887,
+     "inkTop": 0.7704,
+     "inkBottom": 0.0494,
+     "inkWidth": 0.8004,
+     "syllableAdvance": 0.887,
+     "drawnBy": [
+      "SFProPingFangSC-Semibold"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "han-hans": {
+   "offered": 1,
+   "chosen": null,
+   "rule": "best score 0.1128 exceeds tolerance 0.1",
+   "ranked": [
+    { "family": "Noto Sans SC", "provider": "google", "eligible": true, "score": 0.1128, "advance": 0.1274, "xHeight": 0.1264, "weightMiss": 0, "class": "humanist", "texture": 0.1513, "xHeightRatio": 0.9099, "avgAdvance": 1, "inkDensity": 0.2785, "drawnAt": [ 400, 600 ] }
+   ]
+  }
+ }
+}

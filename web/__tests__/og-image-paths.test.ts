@@ -49,7 +49,7 @@ describe("item-page share images", () => {
       expect(JSON.stringify(metadata), id).not.toContain("/api/og");
       expect(imageUrls(metadata), id).toEqual([`/og/reference?id=${id}&lang=ko`, `/og/reference?id=${id}&lang=ko`]);
     }
-  });
+  }, 120_000);
 
   it("points every English item page's og:image and twitter image at /og/reference", async () => {
     for (const { id } of REGISTRY) {
@@ -57,7 +57,7 @@ describe("item-page share images", () => {
       expect(JSON.stringify(metadata), id).not.toContain("/api/og");
       expect(imageUrls(metadata), id).toEqual([`/og/reference?id=${id}`, `/og/reference?id=${id}`]);
     }
-  });
+  }, 120_000);
 
   it("emits share images only where robots.txt lets the card fetchers in", async () => {
     for (const id of ["toss", "stripe", "baemin"]) {

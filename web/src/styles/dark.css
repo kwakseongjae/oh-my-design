@@ -1,0 +1,49 @@
+/*
+ * The dark form of the roles in brand-a.css (owner, 2026-12-28; replaces "light only" of 2026-10-16).
+ *
+ * It follows the device: there is no control on the page. It is also behind one build switch, because some pages
+ * have no dark form yet: RootDocument writes data-scheme="device" on <html> only when the site is built with
+ * OMD_DARK=1 (lib/color-scheme.ts). Production does not set it, so nothing here matches and every page stays light.
+ *
+ * Only roles are given a second value. A component that reads a step of the ramp directly (--sq-p50, --sq-n900 …)
+ * stays light in the dark and has to move to a role before the switch can go.
+ *
+ * Contrast (WCAG 2.x, on the hex values): ink on paper 18.2, ink-2 on paper 8.0, on the tray 7.2, on a tray under the
+ * pointer 6.2; pick-ink on pick 10.5; the main button's label 17.0; white on primary 5.1.
+ */
+@media (prefers-color-scheme: dark) {
+  html[data-scheme="device"] {
+    color-scheme: dark;
+
+    --sq-paper: #0a0a0d;
+    --sq-card: #0e0e12;
+    --sq-panel: #18181d;
+    --sq-panel-hover: #25252a;
+    --sq-cell: #1c1c21;
+    --sq-band: #0f0f12;
+    --sq-ink: #f5f5f8;
+    --sq-ink-2: #a4a4ae;
+    --sq-ink-link: #c9c9d1;
+    --sq-icon: #8b8b96;
+    --sq-guide: #3a3a42;
+    --sq-guide-2: #2a2a31;
+    --sq-ring: rgba(255, 255, 255, .15);
+    --sq-lift: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 30px -18px rgba(0, 0, 0, .8);
+    --sq-btn: #f5f5f8;
+    --sq-btn-hover: #d5d5d8;
+    --sq-on-btn: #13131a;
+    --sq-pick: #201c3d;
+    --sq-pick-ink: #cfcbff;
+
+    --sq-primary: #6f52ec;
+    --sq-primary-hover: #6749e2;
+    --sq-primary-press: #5437c1;
+    --sq-focus: #9c95ff;
+    --sq-tint: #1b1830;
+    --sq-ok: #5fd08f;
+    --sq-warn: #f2c879;
+    --sq-err: #ff8f86;
+
+    --sq-shadow-panel: 0 0 0 1px rgba(255, 255, 255, .1), 0 16px 40px -16px rgba(0, 0, 0, .8);
+  }
+}

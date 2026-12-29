@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "evaair",
-    "name": "長榮航空",
+    "name": "EVA Air",
+    "name_local": "長榮航空",
+    "name_source": "https://apps.apple.com/tw/app/eva-air/id443099960",
+    "name_checked": "2026-12-29",
     "country": "TW",
     "category": "consumer-tech",
     "homepage": "https://www.evaair.com/",

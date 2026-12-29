@@ -2,8 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "gangnamunni",
-    "name": "강남언니",
-    "display_name_kr": "Gangnamunni (강남언니)",
+    "name": "Unni",
+    "display_name_kr": "강남언니",
+    "name_source": "https://apps.apple.com/us/app/unni-book-korea-beauty-clinic/id1035105027",
+    "name_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.gangnamunni.com",

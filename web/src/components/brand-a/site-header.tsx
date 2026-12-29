@@ -1,12 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SITE_LOCALE_META, type SiteLocale } from "@/lib/i18n/site-locales";
-import { catalogPathFor } from "@/lib/i18n/ko-detail";
-import { docsHref, type DocsLocale } from "@/lib/docs/locales";
-import { screensPublished } from "@/lib/screens/source.server";
-import { SCREENS_NAV_LABEL, SCREENS_PATH } from "@/components/screens/copy";
-import { BLOG_ON_SUBDOMAIN, blogIndexHref, blogIndexUrl } from "@/lib/site";
-import type { PostLocale } from "@/lib/blog/locales";
+import type { DocsLocale } from "@/lib/docs/locales";
+import { SCREENS_NAV_LABEL } from "@/components/screens/copy";
+import { blogLocaleOf, siteLinks, type SiteLinkKey } from "@/components/site-links";
+import { blogIndexHref } from "@/lib/site";
 import { getCopy } from "./copy";
 import { getChromeCopy } from "./copy/r11-chrome";
 import { LocaleSwitch } from "./locale-switch";
@@ -15,36 +13,6 @@ import { StarPill } from "./star-pill";
 import "./chrome.css";
 
 export const GITHUB_URL = "https://github.com/kwakseongjae/oh-my-design";
-
-/**
- * The docs locale each site locale reads (round 11 #29). The docs have five locales
- * (lib/docs/locales.ts) and every site locale is one of them; zh-cn has no site locale.
- */
-export const DOCS_LOCALE_OF: Readonly<Record<SiteLocale, DocsLocale>> = {
-  en: "en",
-  ko: "ko",
-  ja: "ja",
-  "zh-tw": "zh-tw",
-};
-
-/** Where the header's and footer's "Skills" link goes: the docs skills page in that locale. */
-export function skillsHrefFor(locale: SiteLocale, docsLocale?: DocsLocale): string {
-  return docsHref(docsLocale ?? DOCS_LOCALE_OF[locale], "skills");
-}
-
-/** The blog's language for a site locale: the blog is ko + en, so Korean pages read the Korean blog and the others the English one. */
-export function blogLocaleOf(locale: SiteLocale): PostLocale {
-  return locale === "ko" ? "ko" : "en";
-}
-
-/**
- * Where the header's and footer's "Blog" link goes: the blog's home in that language. Absolute once the
- * blog has its own host, so the link works from the main site; a path on this host until then.
- */
-export function blogHrefFor(locale: SiteLocale): string {
-  const l = blogLocaleOf(locale);
-  return BLOG_ON_SUBDOMAIN ? blogIndexUrl(l) : blogIndexHref(l);
-}
 
 /**
  * Site-wide header (concept A). `locale` picks the nav copy and docs link;
@@ -79,15 +47,12 @@ export function SiteHeaderA({
   skipTo = "#main",
   stars,
   localeHrefs,
-  twins = false,
   docsLocale,
   section,
 }: {
   /** The site section this page belongs to, marked in the nav (the blog's pages). */
   section?: "blog";
-  /** Language-switch targets read from the page's hreflang alternates (a shared layout's header). */
-  twins?: boolean;
-  /** Language-switch targets when this page has translated twins (the item page). */
+  /** Language-switch targets when this page has a translation. */
   localeHrefs?: Partial<Record<SiteLocale, string>>;
   /** Skip-link target; the docs' main region is #docs-content. */
   skipTo?: string;
@@ -106,28 +71,24 @@ export function SiteHeaderA({
   docsLocale?: DocsLocale;
 }) {
   const t = getCopy(locale).nav;
-  const blogLabel = getChromeCopy(locale).foot.blog;
   const meta = SITE_LOCALE_META[locale];
-  const docs = docsLocale ?? DOCS_LOCALE_OF[locale];
-  // The screens gallery, once published: English and Korean only (it has no Japanese or Chinese page).
-  const screens = (locale === "en" || locale === "ko") && screensPublished() ? locale : null;
-  const links = (
-    <>
-      <Link href={`${origin}${catalogPathFor(locale)}`} prefetch={false}>{t.archive}</Link>
-      {screens ? (
-        <Link href={`${origin}${SCREENS_PATH[screens]}`} prefetch={false}>
-          {SCREENS_NAV_LABEL[screens]}
-        </Link>
-      ) : null}
-      <Link href={`${origin}${skillsHrefFor(locale, docs)}`} prefetch={false}>{t.skills}</Link>
-      <Link href={`${origin}${docsHref(docs)}`} prefetch={false}>{t.docs}</Link>
-      {section === "blog" ? (
-        // on the blog itself the link stays relative, so it never leaves the host the blog is served from
-        <a href={blogIndexHref(blogLocaleOf(locale))} aria-current="page">{blogLabel}</a>
-      ) : (
-        <a href={blogHrefFor(locale)}>{blogLabel}</a>
-      )}
-    </>
+  const labels: Record<SiteLinkKey, string> = {
+    brands: t.archive,
+    logos: locale === "ko" ? "로고" : "Logos",
+    screens: locale === "ko" ? SCREENS_NAV_LABEL.ko : SCREENS_NAV_LABEL.en,
+    skills: t.skills,
+    docs: t.docs,
+    blog: getChromeCopy(locale).foot.blog,
+  };
+  const links = siteLinks(locale, { origin, docsLocale }).map(({ key, href, external }) =>
+    key === "blog" && section === "blog" ? (
+      // on the blog itself the link stays relative, so it never leaves the host the blog is served from
+      <a key={key} href={blogIndexHref(blogLocaleOf(locale))} aria-current="page">{labels[key]}</a>
+    ) : external ? (
+      <a key={key} href={href}>{labels[key]}</a>
+    ) : (
+      <Link key={key} href={href} prefetch={false}>{labels[key]}</Link>
+    ),
   );
   return (
     <header className="sq-root sq-top" lang={meta.htmlLang}>
@@ -139,7 +100,7 @@ export function SiteHeaderA({
         <nav className="sq-menu" aria-label="Main">{links}</nav>
         <div className="sq-tools">
           {extra}
-          {locales ? <LocaleSwitch current={current} t={t} origin={origin} hrefs={localeHrefs} twins={twins} /> : null}
+          {locales ? <LocaleSwitch current={current} t={t} origin={origin} hrefs={localeHrefs} /> : null}
           <StarPill stars={stars} label={t.github} />
         </div>
       </div>

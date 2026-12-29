@@ -22,7 +22,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-30",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -41,6 +41,18 @@
         "kind": "corporate",
         "url": "https://www.naverfincorp.com/",
         "inspected": "2026-09-30"
+      },
+      {
+        "id": "naverpay-developers-2026-12",
+        "kind": "product",
+        "url": "https://developers.pay.naver.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "naverpay-corp-2026-12",
+        "kind": "corporate",
+        "url": "https://www.naverfincorp.com/",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -79,6 +91,18 @@
         "kind": "official-doc",
         "url": "https://www.naverfincorp.com/introduce/introduceView",
         "captured": "2026-09-30"
+      },
+      {
+        "id": "naverpay-developers-type",
+        "kind": "product-surface",
+        "url": "https://developers.pay.naver.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "naverpay-corp-type",
+        "kind": "product-surface",
+        "url": "https://www.naverfincorp.com/",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -790,139 +814,6 @@
         "selector": "home::[data-omd-capture=\"3\"]",
         "captured": "2026-09-30"
       },
-      "typography.corporate-hero.lineHeight": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::h2",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-hero.fontSize": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::h2",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-hero.letterSpacing": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::h2",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-hero.use": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::h2",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-hero.fontWeight": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::h2",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-lede.lineHeight": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::p",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-lede.fontSize": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::p",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-lede.letterSpacing": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::p",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-lede.use": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::p",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-lede.fontWeight": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::p",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-section.lineHeight": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::h3",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-section.fontSize": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::h3",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-section.use": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::h3",
-        "captured": "2026-09-30"
-      },
-      "typography.corporate-section.fontWeight": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::h3",
-        "captured": "2026-09-30"
-      },
-      "fonts.roles.corporate": {
-        "surface_id": "surface-3",
-        "source_id": "surface-surface-3",
-        "method": "computed-style",
-        "selector": "surface-3::body",
-        "captured": "2026-09-30"
-      },
-      "typography.footer-link.lineHeight": {
-        "surface_id": "home",
-        "source_id": "surface-home",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"16\"]",
-        "captured": "2026-09-30"
-      },
-      "typography.footer-link.fontSize": {
-        "surface_id": "home",
-        "source_id": "surface-home",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"16\"]",
-        "captured": "2026-09-30"
-      },
-      "typography.footer-link.use": {
-        "surface_id": "home",
-        "source_id": "surface-home",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"16\"]",
-        "captured": "2026-09-30"
-      },
-      "typography.footer-link.fontWeight": {
-        "surface_id": "home",
-        "source_id": "surface-home",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"16\"]",
-        "captured": "2026-09-30"
-      },
       "typography.guide-lede.lineHeight": {
         "surface_id": "surface-2",
         "source_id": "surface-surface-2",
@@ -1063,67 +954,334 @@
         "selector": "surface-2::h3",
         "captured": "2026-09-30"
       },
-      "typography.prompt-title.lineHeight": {
-        "surface_id": "home",
-        "source_id": "surface-home",
+      "fonts.roles.developers": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
         "method": "computed-style",
-        "selector": "home::h3",
-        "captured": "2026-09-30"
+        "captured": "2026-12-29"
       },
-      "typography.prompt-title.fontSize": {
-        "surface_id": "home",
-        "source_id": "surface-home",
+      "fonts.roles.corporate": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
         "method": "computed-style",
-        "selector": "home::h3",
-        "captured": "2026-09-30"
+        "captured": "2026-12-29"
       },
-      "typography.prompt-title.letterSpacing": {
-        "surface_id": "home",
-        "source_id": "surface-home",
+      "typography.corporate-hero.fontSize": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
         "method": "computed-style",
-        "selector": "home::h3",
-        "captured": "2026-09-30"
+        "captured": "2026-12-29"
       },
-      "typography.prompt-title.use": {
-        "surface_id": "home",
-        "source_id": "surface-home",
+      "typography.corporate-hero.fontWeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
         "method": "computed-style",
-        "selector": "home::h3",
-        "captured": "2026-09-30"
+        "captured": "2026-12-29"
       },
-      "typography.prompt-title.fontWeight": {
-        "surface_id": "home",
-        "source_id": "surface-home",
+      "typography.corporate-hero.lineHeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
         "method": "computed-style",
-        "selector": "home::h3",
-        "captured": "2026-09-30"
+        "captured": "2026-12-29"
       },
-      "typography.top-nav.lineHeight": {
-        "surface_id": "home",
-        "source_id": "surface-home",
+      "typography.corporate-hero.letterSpacing": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
         "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"3\"]",
-        "captured": "2026-09-30"
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.fontFamily": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.use": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lede.fontSize": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lede.fontWeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lede.lineHeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lede.letterSpacing": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lede.fontFamily": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lede.use": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.fontSize": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.fontWeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.lineHeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.fontFamily": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-section.use": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-news.fontSize": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-news.fontWeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-news.lineHeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-news.fontFamily": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-news.use": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontSize": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontWeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.lineHeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontFamily": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.use": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-address.fontSize": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-address.fontWeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-address.lineHeight": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-address.fontFamily": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-address.use": {
+        "surface_id": "naverpay-corp-2026-12",
+        "source_id": "naverpay-corp-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       },
       "typography.top-nav.fontSize": {
-        "surface_id": "home",
-        "source_id": "surface-home",
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
         "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"3\"]",
-        "captured": "2026-09-30"
-      },
-      "typography.top-nav.use": {
-        "surface_id": "home",
-        "source_id": "surface-home",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"3\"]",
-        "captured": "2026-09-30"
+        "captured": "2026-12-29"
       },
       "typography.top-nav.fontWeight": {
-        "surface_id": "home",
-        "source_id": "surface-home",
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
         "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"3\"]",
+        "captured": "2026-12-29"
+      },
+      "typography.top-nav.lineHeight": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.top-nav.fontFamily": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.top-nav.use": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footer-link.fontSize": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footer-link.fontWeight": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footer-link.lineHeight": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footer-link.fontFamily": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.footer-link.use": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.prompt-title.fontSize": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.prompt-title.fontWeight": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.prompt-title.lineHeight": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.prompt-title.letterSpacing": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.prompt-title.fontFamily": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.prompt-title.use": {
+        "surface_id": "naverpay-developers-2026-12",
+        "source_id": "naverpay-developers-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.guide-title.fontFamily": {
+        "surface_id": "surface-2",
+        "source_id": "surface-surface-2",
+        "method": "computed-style",
+        "captured": "2026-09-30"
+      },
+      "typography.guide-subtitle.fontFamily": {
+        "surface_id": "surface-2",
+        "source_id": "surface-surface-2",
+        "method": "computed-style",
+        "captured": "2026-09-30"
+      },
+      "typography.guide-lede.fontFamily": {
+        "surface_id": "surface-2",
+        "source_id": "surface-surface-2",
+        "method": "computed-style",
+        "captured": "2026-09-30"
+      },
+      "typography.guide-nav.fontFamily": {
+        "surface_id": "surface-2",
+        "source_id": "surface-surface-2",
+        "method": "computed-style",
+        "captured": "2026-09-30"
+      },
+      "typography.guide-note.fontFamily": {
+        "surface_id": "surface-2",
+        "source_id": "surface-surface-2",
+        "method": "computed-style",
         "captured": "2026-09-30"
       }
     }
@@ -1132,11 +1290,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 59,
+      "warnings": 62,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 11,
+      "unknown-typography-property": 14,
       "extension-component-property": 36,
       "orphaned-tokens": 12
     },
@@ -1205,6 +1363,24 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.corporate-section.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-news.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-menu.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-address.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1496,6 +1672,137 @@
         "message": "'corporate-link' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Apple SD Gothic Neo": {
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8459,
+            "avgAdvance": 0.7328,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0056,
+              "avgAdvance": -0.0032,
+              "score": 0.006,
+              "texture": 0.0167,
+              "inkDensity": 0.2298,
+              "brandInkDensity": 0.2306,
+              "brandXHeightRatio": 0.8515,
+              "brandAvgAdvance": 0.736,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 15,
+              "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.naver.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+            }
+          },
+          "reason": {
+            "ko": "애플 기기에서 보는 개발자센터의 글자와 거의 같습니다. 어느 기기에서나 같은 모습이 필요할 때 씁니다.",
+            "en": "Almost the same as the developer center on an Apple device. Use it where every device must look alike."
+          }
+        }
+      },
+      "NanumSquare": {
+        "hangul": {
+          "family": "Noto Sans KR",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+          "metrics": {
+            "xHeightRatio": 0.8815,
+            "avgAdvance": 0.7708,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "humanist",
+            "delta": {
+              "xHeightRatio": -0.013,
+              "avgAdvance": 0.0022,
+              "score": 0.0051,
+              "texture": 0.0995,
+              "inkDensity": 0.2394,
+              "brandInkDensity": 0.216,
+              "brandXHeightRatio": 0.8945,
+              "brandAvgAdvance": 0.7686,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600",
+              "drawnAt": "400, 700",
+              "sizePx": 20,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.naverfincorp.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/naverpay.nanum-square.json"
+            }
+          },
+          "reason": {
+            "ko": "구글 폰트에 있습니다. 너비가 같고 조금 더 진합니다. 네모반듯한 느낌은 줄어듭니다.",
+            "en": "It is on Google Fonts, just as wide and a little darker. Some of the squareness is lost."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "NanumSquare": {
+        "hangul": [
+          {
+            "family": "NanumSquareNeo",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css",
+            "licence": "OFL-1.1",
+            "source": "https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko",
+            "metrics": {
+              "xHeightRatio": 0.9134,
+              "avgAdvance": 0.7969,
+              "weightRange": "300, 400, 700, 800, 900 (static)",
+              "classification": "not stated by a first-party source",
+              "delta": {
+                "xHeightRatio": 0.0189,
+                "avgAdvance": 0.0283,
+                "score": 0.0261,
+                "texture": 0.0431,
+                "inkDensity": 0.2243,
+                "brandInkDensity": 0.216,
+                "brandXHeightRatio": 0.8945,
+                "brandAvgAdvance": 0.7686,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 600",
+                "drawnAt": "400, 700",
+                "sizePx": 20,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.naverfincorp.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/naverpay.nanum-square.json"
+              }
+            },
+            "reason": {
+              "ko": "네이버가 만든 같은 나눔스퀘어 계열이라 네모반듯한 인상이 이어집니다. 글자가 조금 넓습니다.",
+              "en": "NAVER's own face of the same NanumSquare name, so the square look stays. It sets a little wider."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

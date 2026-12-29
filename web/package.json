@@ -25,7 +25,7 @@
     "capture:reference": "node --no-warnings --experimental-strip-types scripts/capture-reference-evidence.ts",
     "capture:create-batch": "node --no-warnings --experimental-strip-types scripts/capture-create-batch.ts",
     "create:batch": "node --no-warnings --experimental-strip-types scripts/run-create-batch.ts",
-    "capture:fixture:check": "node --no-warnings --experimental-strip-types scripts/check-reference-capture-fixture.ts",
+    "capture:fixture:check": "node --no-warnings --experimental-strip-types scripts/check-reference-capture-fixture.ts && node scripts/check-refusals.mjs",
     "check:reference-pipeline": "node scripts/generate.mjs --check",
     "check:reference-pipeline:reverify": "node scripts/generate.mjs --reverify",
     "build-search-descriptors": "node --env-file-if-exists=.env.local scripts/build-search-descriptors.mjs",

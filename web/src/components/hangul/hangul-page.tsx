@@ -1,5 +1,6 @@
 import { SiteFooterA } from "@/components/brand-a/site-footer";
-import { SiteHeaderA, skillsHrefFor } from "@/components/brand-a/site-header";
+import { SiteHeaderA } from "@/components/brand-a/site-header";
+import { skillsHrefFor } from "@/components/site-links";
 import { CopyButton } from "@/components/brand-a/copy-button";
 import { pretendard } from "@/components/brand-a/journey/faces";
 import { getPost } from "@/lib/blog/posts";

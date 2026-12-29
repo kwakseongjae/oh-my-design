@@ -14,8 +14,10 @@
  *
  * Writes <dir>/<id>/: baseline/{measure,values}.json, run-N/call-M/{cfg,states}.json + summary.txt,
  * run-N/values.json, result.json.
- * <dir> defaults to ~/.omd-workers/t1-stability. A blocked page (probe exit 4) is recorded as blocked and is not
- * retried another way. An unmeasured state is reported as unmeasured, never as a change.
+ * <dir> defaults to ~/.omd-workers/t1-stability. A site that refuses an automated browser (probe exit 3) gets no further
+ * call, in this run or a later one; the result carries the refusal, and this script exits 3. A page that did not load
+ * (exit 4) is `unreachable`: a failure of the network, tried again in the next run. An unmeasured state is reported as
+ * unmeasured, never as a change.
  *
  * --prior <dir> is the <dir> of an earlier re-measurement. Its last run of this id stands in as "the run before" for
  * run 1, so the result carries two comparisons: against the capture (often taken in a window: another pixel ratio,
@@ -30,6 +32,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileControl, measureSpec, mergeControls, resolveColourSpaces, valuesOf } from "../../web/scripts/compile-evidence.mjs";
 import { diffValues } from "../../web/scripts/diff-values.mjs";
+import { REFUSED_EXIT, siteOf } from "../../web/scripts/lib/open-browser.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const MAIN = path.dirname(execFileSync("git", ["-C", REPO, "rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" }).trim());
@@ -75,7 +78,8 @@ writeFileSync(path.join(out, "baseline/values.json"), JSON.stringify(base.values
 
 // One entry per states call of the session: its own cfg, and the url and locale its states.json recorded.
 const calls = session.map((st) => path.join(evDir, st)).filter((f) => existsSync(path.join(f, "states.json")) && existsSync(path.join(f, "cfg.json")))
-  .map((f) => ({ cfg: read(path.join(f, "cfg.json")), boot: read(path.join(f, "states.json")).boot ?? {} }));
+  .map((f) => ({ cfg: read(path.join(f, "cfg.json")), boot: read(path.join(f, "states.json")).boot ?? {} }))
+  .map((call) => ({ ...call, url: call.boot.url ?? base.spec.url }));
 const result = { id, url: base.spec.url, locale: base.spec.locale, baseline: session, controls: base.spec.controls.length, calls: calls.length, runs: [] };
 let previous = null;
 if (priorRoot) {
@@ -83,24 +87,32 @@ if (priorRoot) {
   const last = existsSync(pdir) ? readdirSync(pdir).filter((n) => /^run-\d+$/.test(n) && existsSync(path.join(pdir, n, "values.json"))).sort((a, b) => a.slice(4) - b.slice(4)).at(-1) : null;
   if (last) { previous = read(path.join(pdir, last, "values.json")); result.prior = path.join(pdir, last); }
 }
-for (let k = 1; k <= runs; k += 1) {
+/** Sites that refused, with what they answered. */
+const refused = new Map();
+const gone = (call) => refused.has(siteOf(call.url));
+for (let k = 1; k <= runs && !calls.every(gone); k += 1) {
   const dir = path.join(out, `run-${k}`);
   const started = new Date().toISOString();
-  const exits = [], dirs = [];
-  calls.forEach((call, j) => {
+  const exits = [], measured = [];
+  for (const [j, call] of calls.entries()) {
+    if (gone(call)) { exits.push("not asked"); continue; }
     const cdir = path.join(dir, `call-${j + 1}`);
     mkdirSync(cdir, { recursive: true });
     writeFileSync(path.join(cdir, "cfg.json"), JSON.stringify(call.cfg, null, 1) + "\n");
-    const flags = [call.boot.url ?? base.spec.url, "--cfg", path.join(cdir, "cfg.json"), "--locale", call.boot.locale ?? base.spec.locale ?? "ko-KR",
+    const flags = [call.url, "--cfg", path.join(cdir, "cfg.json"), "--locale", call.boot.locale ?? base.spec.locale ?? "ko-KR",
       "--browser", "headless", "--out", path.join(cdir, "states.json"), "--quiet", "--summary"];
     if (call.cfg.close?.length) flags.push("--close", call.cfg.close.join(","));
     if (call.cfg.hideOverlays) flags.push("--hide-overlays");
     const p = spawnSync(process.execPath, [path.join(REPO, "web/scripts/probe-keyboard-states.mjs"), ...flags], { cwd: path.join(REPO, "web"), encoding: "utf8", timeout: 12 * 60e3 });
     writeFileSync(path.join(cdir, "summary.txt"), (p.stdout ?? "") + (p.stderr ?? ""));
     exits.push(p.status);
-    if (p.status !== 4 && existsSync(path.join(cdir, "states.json"))) dirs.push(cdir);
-  });
-  const run = { run: k, started, exits, blocked: exits.every((e) => e === 4) };
+    const states = path.join(cdir, "states.json");
+    if (p.status === REFUSED_EXIT) { const { refused: said } = JSON.parse(readFileSync(states, "utf8")).boot; for (const site of [siteOf(call.url), ...said.sites]) refused.set(site, said); }
+    else if (p.status !== 4 && existsSync(states)) measured.push({ call, cdir });
+  }
+  // What a site gave before it refused in the same run is left out with the rest of it.
+  const dirs = measured.filter(({ call }) => !gone(call)).map(({ cdir }) => cdir);
+  const run = { run: k, started, exits, blocked: calls.some(gone), unreachable: exits.every((e) => e === 4) };
   if (dirs.length) {
     const now = compile(dirs);
     writeFileSync(path.join(dir, "values.json"), JSON.stringify(now.values, null, 1) + "\n");
@@ -111,6 +123,11 @@ for (let k = 1; k <= runs; k += 1) {
   }
   result.runs.push(run);
   const b = run.againstBaseline, pv = run.againstPrevious;
-  console.log(`${id} run ${k}: ` + (run.blocked ? "BLOCKED" : b ? `${b.same}/${b.compared} agree with the baseline, ${b.changed.length} changed, ${b.unmeasured.length} unmeasured on one side, ${b.missing.length} control(s) missing` : `no measurement (exits ${exits.join(",")})`) + (pv ? `; ${pv.same}/${pv.compared} agree with the ${k === 1 ? "last headless run" : "run before"}` : ""));
+  console.log(`${id} run ${k}: ` + (run.blocked && !dirs.length ? "REFUSED" : run.unreachable ? "UNREACHABLE" : b ? `${b.same}/${b.compared} agree with the baseline, ${b.changed.length} changed, ${b.unmeasured.length} unmeasured on one side, ${b.missing.length} control(s) missing` : `no measurement (exits ${exits.join(",")})`) + (pv ? `; ${pv.same}/${pv.compared} agree with the ${k === 1 ? "last headless run" : "run before"}` : ""));
+}
+if (refused.size) {
+  result.refused = [...new Set(refused.values())];
+  for (const { message } of result.refused) console.log(`${id}: ${message}`);
+  process.exitCode = REFUSED_EXIT;
 }
 writeFileSync(path.join(out, "result.json"), JSON.stringify(result, null, 1) + "\n");

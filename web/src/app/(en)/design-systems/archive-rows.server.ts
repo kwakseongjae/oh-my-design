@@ -1,7 +1,7 @@
 /**
- * Server half of the DESIGN.md archive (round 11, W6) and the item hero's logo.
- * Reads the registry, the quality table, the logo collection and the canonical
- * files here, so the client views receive plain rows (lib/client-registry-boundary.test.ts).
+ * What the site says of a reference beside its file, read on the server: a small logo (the screens gallery), its name, one
+ * sentence, its region and its colours. The list of brands is lib/brand-list.server.ts, whose cards take their pictures
+ * from lib/logo-picture.server.ts.
  *
  * Logos are genuine or absent (owner rule, round 11 #16):
  *   1. the official SVG in data/brand-logos.json (every variant cites its source);
@@ -26,12 +26,10 @@
  */
 
 import { REGISTRY, REGISTRY_BY_ID, type RefEntry } from "@/data/registry.generated";
-import { ICON_BY_ID, ICON_RECORDS, LOGO_BY_ID, LOGO_RECORDS, refusedBy, type LogoRecord } from "@/lib/brand-logos";
+import { asksFirst, ICON_BY_ID, ICON_RECORDS, LOGO_BY_ID, LOGO_RECORDS, type LogoRecord } from "@/lib/brand-logos";
 import { CJK_RE } from "@/lib/landing-a/resolve";
+import { leadColor } from "@/lib/lead-color";
 import { loadDetail } from "@/lib/references/detail-loader.server";
-import { SEARCH_ALIASES } from "@/lib/search-aliases";
-import { hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
-import { detailHrefFor } from "@/lib/i18n/ko-detail";
 
 /* ─────────── logos ─────────── */
 
@@ -72,7 +70,7 @@ function svgLogo(rec: LogoRecord): ArchiveLogo | null {
 /** The logo for a reference, or null (text only). */
 export function logoFor(id: string): ArchiveLogo | null {
   const rec = LOGO_BY_ID.get(id);
-  if (refusedBy(id)) return null;
+  if (asksFirst(id)) return null;
   if (rec) {
     const svg = svgLogo(rec);
     if (svg) return svg;
@@ -211,14 +209,15 @@ function hsl(hex: string): { h: number; s: number; l: number; c: number } {
 
 /**
  * The card swatches (owner, 2026-11-02: cards too plain): only the reference's
- * own colour tokens, never a derived or invented value. The primary colour first,
+ * own colour tokens, never a derived or invented value, and none from a file whose
+ * values were written from prose: its page shows none either. The main colour first,
  * then the most chromatic tokens whose hue differs from those already picked,
  * then the darkest and lightest neutrals if room is left. At most five.
  */
-export function paletteOf(r: Pick<RefEntry, "primaryColor" | "tokens">): string[] {
-  const all = [r.primaryColor, ...Object.values(r.tokens?.colors ?? {})]
-    .filter((v): v is string => typeof v === "string" && HEX6.test(v))
-    .map((v) => v.toLowerCase())
+export function paletteOf(r: Pick<RefEntry, "tokens">): string[] {
+  if (r.tokens?.source === "prose-derived") return [];
+  const recorded = Object.entries(r.tokens?.colors ?? {}).flatMap(([name, value]) => (typeof value === "string" && HEX6.test(value) ? [{ name, hex: value.toLowerCase() }] : []));
+  const all = recorded.map((c) => c.hex)
     .filter((v, i, list) => list.indexOf(v) === i);
   const picked: string[] = [];
   const near = (a: string, b: string) => {
@@ -226,7 +225,8 @@ export function paletteOf(r: Pick<RefEntry, "primaryColor" | "tokens">): string[
     const dh = Math.min(Math.abs(x.h - y.h), 360 - Math.abs(x.h - y.h));
     return dh < 20 && Math.abs(x.l - y.l) < 0.15;
   };
-  if (r.primaryColor && HEX6.test(r.primaryColor)) picked.push(r.primaryColor.toLowerCase());
+  const lead = leadColor(recorded);
+  if (lead) picked.push(lead.hex);
   for (const v of [...all].sort((a, b) => hsl(b).c - hsl(a).c)) {
     if (picked.length >= 5) break;
     if (hsl(v).c < 0.12 || picked.includes(v) || picked.some((p) => hsl(p).c >= 0.12 && near(p, v))) continue;
@@ -239,77 +239,9 @@ export function paletteOf(r: Pick<RefEntry, "primaryColor" | "tokens">): string[
   return picked;
 }
 
-/* ─────────── rows ─────────── */
-
-export type ArchiveLocale = "en" | "ko";
-
-/** One archive card. Serializable: it crosses into the client view as a prop. */
-export interface ArchiveRow {
-  id: string;
-  name: string;
-  nameLang: string;
-  /** Other names the search matches (registry name/displayName, aliases). Never displayed. */
-  terms: string[];
-  href: string;
-  summary: string;
-  summaryLang: string;
-  /** Registry category slug; the label comes from copy/r11-archive.ts. */
-  domain: string;
-  /** Registry country; drives the region filter, not shown on the card. */
-  country: string;
-  region: ArchiveRegion;
-  /** When the reference was last checked against the live site (registry `verified`), for the update sort. */
-  updated: string;
-  logo: ArchiveLogo | null;
-  /** copy + download + install counters; 0 = unknown or none, hidden. The default sort. */
-  installs: number;
-  /** GA4 page views of the item pages, last 30 days; 0 = unknown or none. Sort only, never shown. */
-  views: number;
-  /** Up to five of the reference's own colour tokens for the card swatches (see `paletteOf`). */
-  palette: string[];
-}
+/* ─────────── names ─────────── */
 
 /** The English page's brand name — the same function as the item page's title and h1. */
 export function enName(r: RefEntry): string {
   return r.name || r.displayName || r.id.replace(/\.(app|ai)$/, "").replace(/^./, (c) => c.toUpperCase());
-}
-
-export function archiveRow(
-  r: RefEntry,
-  locale: ArchiveLocale,
-  installs: Record<string, number>,
-  views: Record<string, number> = {},
-): ArchiveRow {
-  const name = locale === "ko" ? koName(r.id) : enName(r);
-  const summary = summaryOf(r.id);
-  return {
-    id: r.id,
-    name,
-    nameLang: nameLang(name, r.country),
-    terms: [r.name, r.displayName, ...(SEARCH_ALIASES[r.id] ?? [])].filter((s, i, all) => !!s && s !== name && all.indexOf(s) === i),
-    href: detailHrefFor(locale, r.id, hasKoDetailId(r.id)),
-    summary,
-    summaryLang: textLang(summary, r.country),
-    domain: r.category,
-    country: r.country,
-    region: archiveRegion(r.country),
-    updated: r.verified ?? "",
-    logo: logoFor(r.id),
-    installs: installs[r.id] ?? 0,
-    views: views[r.id] ?? 0,
-    palette: paletteOf(r),
-  };
-}
-
-/**
- * The archive's default order (owner, 2026-11-02: "설치 수 기준으로 정렬"): installs
- * first, the number each card shows; then 30-day page views; then the order the
- * rows came in. Computed once on the server so the client, the SSR markup and the
- * JSON-LD list agree. Without KV or GA4 data it is the incoming order.
- */
-export function defaultOrder(rows: ArchiveRow[]): ArchiveRow[] {
-  return rows
-    .map((row, i) => ({ row, i }))
-    .sort((a, b) => b.row.installs - a.row.installs || b.row.views - a.row.views || a.i - b.i)
-    .map((x) => x.row);
 }

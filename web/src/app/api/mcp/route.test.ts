@@ -102,7 +102,7 @@ it("initializes statelessly and lists exactly the thirteen read-only tools with 
   const init = await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "contract-test", version: "1" } });
   expect(init.response.status).toBe(200);
   expect(init.response.headers.has("mcp-session-id")).toBe(false);
-  expect(init.body.result.serverInfo).toEqual({ name: "oh-my-design", version: "2.3.0" });
+  expect(init.body.result.serverInfo).toEqual({ name: "oh-my-design", version: "2.4.0" });
   expect(init.body.result.instructions).toContain("get_design_brief");
   const { body } = await rpc("tools/list");
   expect(body.result.tools.map((item: { name: string }) => item.name)).toEqual(Object.keys(inputs));
@@ -152,7 +152,14 @@ describe("get_logo", () => {
     expect((await logo("11st")).guideline_url).toBe("https://www.11stcorp.com/brand");
   });
 
-  it.each([["line", "https://line.me/ja/logo"], ["cybozu", "https://cybozu.co.jp/logotypes/"], ["kintone", "https://cybozu.co.jp/logotypes/"], ["google", "https://about.google/brand-resource-center/guidance/"]])("gives %s's guideline and no file, as the archive does", async (id, guideline) => {
+  it.each([["line", "https://line.me/ja/logo", "company's own, no licence found"], ["cybozu", "https://cybozu.co.jp/logotypes/", "company asks for permission first"], ["loglass", "https://www.loglass.co.jp/press-kit", "company asks for permission first"]])("gives %s's file with its rule", async (id, guideline, status) => {
+    const data = await logo(id);
+    expect(data).not.toHaveProperty("withheld");
+    expect(data.guideline_url).toBe(guideline);
+    expect(data.logos).toMatchObject([{ variant: "combined", default: true, url: `https://oh-my-design.kr/brand-svg/${id}/combined.svg`, terms: { status, rule: expect.any(String), rule_url: expect.stringMatching(/^https:/) } }]);
+  });
+
+  it.each([["kintone", "https://cybozu.co.jp/logotypes/"], ["google", "https://about.google/brand-resource-center/guidance/"]])("gives %s's guideline and no file, as the pages do", async (id, guideline) => {
     const data = await logo(id);
     expect(data.logos).toEqual([]);
     expect(data).not.toHaveProperty("icon");
@@ -204,9 +211,9 @@ describe("search_logos", () => {
   });
 
   it("gives every name its own outcome: withheld, known without a file, or not found", async () => {
-    const data = await search({ names: ["LINE", "하나은행", "Oracle", "토스증", "Notion"], format: "svg" });
+    const data = await search({ names: ["구글", "하나은행", "Oracle", "토스증", "Notion"], format: "svg" });
     expect(data.companies).toEqual([]);
-    expect(data.withheld).toMatchObject([{ asked: ["LINE"], id: "line", rule_url: "https://line.me/ja/logo" }]);
+    expect(data.withheld).toMatchObject([{ asked: ["구글"], id: "google", rule_url: "https://about.google/brand-resource-center/guidance/" }]);
     expect(data.no_file).toMatchObject([{ asked: ["하나은행"], id: "hana" }, { asked: ["Notion"], id: "notion", held_instead: ["app_icon png"] }]);
     expect(data.not_found![0]).toEqual({ asked: "Oracle" });
     expect(ids(data.not_found![1].similar!)).toContain("toss-securities");
@@ -232,7 +239,7 @@ describe("search_logos", () => {
       ...withheld.map((e) => getLogo({ id: e.id })),
     ];
     for (const { id } of withheld) expect(JSON.stringify(answers)).not.toMatch(new RegExp(`(brand-svg|logos/icons)/${id}[/.]`));
-    expect(ids(searchLogos({ country: ["JP"] }).withheld!).sort()).toEqual(["cybozu", "kintone", "line", "loglass"]);
+    expect(ids(searchLogos({ country: ["JP"] }).withheld!)).toEqual(["kintone"]);
   });
 
   it("stays small enough for its text to be the whole answer when nothing is narrowed", () => {
@@ -373,7 +380,7 @@ it("passes font evidence classes through and attaches measured, per-script subst
   expect(result.isError).not.toBe(true);
   const data = outputs.get_tokens.parse(result.structuredContent);
   expect(data.fonts?.faces?.["Toss Product Sans"].evidence).toEqual(["official-product-use", "live-surface-use"]);
-  expect(data.fonts?.faces?.Tossface.evidence).toEqual(["declared-only"]);
+  expect(data.fonts?.faces?.Tossface.evidence).toEqual(["live-surface-use", "official-distributed-asset"]);
   expect(data.fonts?.substitutes?.map((item) => item.script)).toEqual(["latin", "hangul"]);
   for (const substitute of data.fonts?.substitutes ?? []) {
     expect(substitute.label).toBe("substitute — not the brand face");
@@ -382,23 +389,34 @@ it("passes font evidence classes through and attaches measured, per-script subst
   expect(data.fonts?.safe_defaults?.hangul[0].label).toBe("safe default (not the brand face)");
   const family = data.groups.typography.find((value) => value.path === "typography.h1.fontFamily")!;
   expect(family.substitutes).toHaveLength(2);
+  // Karrot's site is set in Pretendard, which also stands in for another of its faces: named alone it is no substitute.
+  const karrot = outputs.get_tokens.parse((await tool("get_tokens", { id: "karrot", groups: ["typography"] })).structuredContent);
+  const web = karrot.groups.typography.find((value) => value.path === "fonts.roles.web")!;
+  expect(web.value).toBe("Pretendard Variable");
+  expect(web).not.toHaveProperty("substitutes");
 });
 
-it("answers the default toss token request in a fraction of the budget, naming the group it left out", async () => {
+it("answers the default toss token request whole, in a short form, and a named group in full", async () => {
   const result = await tool("get_tokens", { id: "toss" });
   expect(result.isError).not.toBe(true);
   const data = outputs.get_tokens.parse(result.structuredContent);
   expect(data.groups.colors.length).toBeGreaterThan(0);
-  expect(data.omitted_for_size).toEqual(["typography"]);
-  // Left out is not absent: the file has the group, and asking for it by name returns it whole.
-  expect(data.absent).not.toContain("typography");
+  expect(data.groups.typography.length).toBeGreaterThan(100);
+  expect(data).not.toHaveProperty("omitted_for_size");
+  // Each value names its source, which the answer lists once; a stand-in's measurements are once too, beside the faces.
+  const primary = data.groups.colors.find((value) => value.path === "colors.primary")!;
+  expect(primary).not.toHaveProperty("evidence");
+  expect(data.sources!.map((source) => source.id)).toContain(primary.source);
+  expect(data.groups.typography.find((value) => value.path === "typography.h1.fontFamily")!.substitutes).toEqual([
+    { family: "IBM Plex Sans", script: "latin", label: "substitute — not the brand face" },
+    { family: "Pretendard Variable", script: "hangul", label: "substitute — not the brand face" },
+  ]);
+  expect(data.fonts?.substitutes?.every((item) => typeof item.metrics.xHeightRatio === "number")).toBe(true);
   expect(data.absent).toEqual(expect.arrayContaining(["shadow", "motion"]));
   expect(Buffer.byteLength(JSON.stringify(result))).toBeLessThan(64 * 1024);
   const typography = outputs.get_tokens.parse((await tool("get_tokens", { id: "toss", groups: ["typography"] })).structuredContent);
-  expect(typography.groups.typography.length).toBeGreaterThan(0);
-  expect(typography).not.toHaveProperty("omitted_for_size");
-  // An ordinary reference still answers with every group it has.
-  expect(outputs.get_tokens.parse((await tool("get_tokens", { id: "karrot" })).structuredContent)).not.toHaveProperty("omitted_for_size");
+  expect(typography.groups.typography.every((value) => value.evidence?.method && value.evidence.captured)).toBe(true);
+  expect(typography).not.toHaveProperty("short_form");
 });
 
 describe("a client that reads only the text", () => {
@@ -426,7 +444,7 @@ describe("a client that reads only the text", () => {
   });
 
   it("gets aligned values and named gaps from a comparison", async () => {
-    expect(await textOnly("get_tokens", { id: "toss" })).toContain("Not in this answer because of its size: typography.");
+    expect(await textOnly("get_tokens", { id: "toss" })).toContain("the source id of each sourced value and long prose are in structuredContent");
     const text = await textOnly("compare_references", { ids: ["toss", "sixt"], aspects: ["colors"] });
     expect(text).toMatch(/colors\.primary: toss=#3182f6 \| absent in sixt/);
     expect(text).toMatch(/colors\.brand-orange: sixt=#ff5000 \| absent in toss/);

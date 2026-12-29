@@ -9,7 +9,7 @@ import { detailHrefFor, hasKoDetail, type QualityStatus } from "@/lib/i18n/ko-de
 import type { SiteLocale } from "@/lib/i18n/site-locales";
 import { contrast } from "./contrast";
 import { capData } from "./data.server";
-import { GEN_UI_PREFERRED_BUTTON } from "./picks";
+import { GEN_UI_PREFERRED_BUTTON, GEN_UI_PREFERRED_TYPE } from "./picks";
 import { getProp } from "./props";
 import { num, resolveSlots, type ButtonSlot, type Claimed, type ResolvedSlots, type TokensLike, type TypeSlot } from "./resolve";
 
@@ -198,7 +198,7 @@ export type CardSlot = (typeof CARD_SLOTS)[number];
 const slotsOf = (id: string): ResolvedSlots | null => {
   const r = REGISTRY_BY_ID[id];
   if (!r) return null;
-  return resolveSlots(r.tokens as TokensLike, REFERENCE_VERIFICATION_BY_ID[id], { preferButton: CHAT_PREFERRED_BUTTON[id] ?? GEN_UI_PREFERRED_BUTTON[id] });
+  return resolveSlots(r.tokens as TokensLike, REFERENCE_VERIFICATION_BY_ID[id], { preferButton: CHAT_PREFERRED_BUTTON[id] ?? GEN_UI_PREFERRED_BUTTON[id], preferType: GEN_UI_PREFERRED_TYPE[id] });
 };
 
 /** The button reads as the primary action: the resolver's own top rank (preferred component or a primary/cta name). */

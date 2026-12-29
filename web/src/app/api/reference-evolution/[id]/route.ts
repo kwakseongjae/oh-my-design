@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { daysOf, isoDays } from "@/lib/references/read-days.server";
 import { loadReference } from "@/lib/references/repository.server";
 import { getReferenceEnglishEditorial } from "@/lib/references/editorial";
 
@@ -13,7 +14,7 @@ export async function GET(
     return new NextResponse("Evolution artifact not available", { status: 404 });
   }
 
-  const checked = loaded.ast?.evidence?.checkedAt ?? loaded.quality.verifiedAt ?? "not recorded";
+  const days = daysOf(id);
   const sections = editorial.evolution.map((change) => [
     `## ${change.claim}`,
     "",
@@ -26,7 +27,7 @@ export async function GET(
     "",
     editorial.canonicalSummary,
     "",
-    `- Checked: ${checked}`,
+    `- Checked: ${days ? isoDays(days) : "not recorded"}`,
     `- Evidence: ${loaded.quality.evidenceClaimCount}/${loaded.quality.claimCount} claims`,
     `- Sources: ${loaded.quality.sourceCount}`,
     `- Surfaces: ${loaded.quality.surfaceCount}`,

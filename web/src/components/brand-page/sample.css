@@ -1,0 +1,15 @@
+/* One recorded part, drawn live (brand-page/sample.tsx), and the plate it stands on. */
+/* a plate: white in both schemes, dark for what was drawn for a dark ground */
+.kit .bp-plate{background:var(--sq-plate);color:#13131a;--sq-focus:var(--sq-p600)}
+.kit .bp-plate small{color:#5a5a63}
+.kit .bp-plate[data-ground="soft"]{background:#efeff4}
+.kit .bp-plate[data-ground="dark"]{background:var(--sq-plate-ink);color:#f5f5f8;--sq-focus:var(--sq-p400)}
+.kit .bp-plate[data-ground="dark"] small{color:#a4a4ae}
+
+/* it answers the pointer and the keyboard as the file records it */
+.bp-pt{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:0 16px;font-size:15px;font-weight:600;line-height:1.2;letter-spacing:0;white-space:nowrap;background:var(--bg,transparent);color:var(--fg,#13131a);border:var(--bd,0 solid);box-shadow:var(--sh,none);transition:background-color .15s,box-shadow .15s,opacity .15s}
+.bp-pt[data-type="input"]{width:min(300px,100%);justify-content:flex-start;padding:0 20px;font-weight:400}
+.bp-pt-room{margin:0 16px}
+button.bp-pt:hover{background:var(--h-bg,var(--bg,transparent));color:var(--h-fg,var(--fg,#13131a));border:var(--h-bd,var(--bd,0 solid));box-shadow:var(--h-sh,var(--sh,none));outline:var(--h-ol,none);outline-offset:var(--h-oo,0);opacity:var(--h-op,1)}
+.kit button.bp-pt:focus-visible{background:var(--f-bg,var(--bg,transparent));color:var(--f-fg,var(--fg,#13131a));border:var(--f-bd,var(--bd,0 solid));box-shadow:var(--f-sh,var(--sh,none));outline:var(--f-ol,2px solid var(--sq-focus));outline-offset:var(--f-oo,3px);opacity:var(--f-op,1)}
+button.bp-pt:active{background:var(--a-bg,var(--h-bg,var(--bg,transparent)));color:var(--a-fg,var(--h-fg,var(--fg,#13131a)));border:var(--a-bd,var(--h-bd,var(--bd,0 solid)));box-shadow:var(--a-sh,var(--h-sh,var(--sh,none)));opacity:var(--a-op,var(--h-op,1))}

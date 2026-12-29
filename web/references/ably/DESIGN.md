@@ -16,47 +16,83 @@ typography:
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: '-0.4px'
-    use: Current mobile consumer labels
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Mobile consumer labels (read 2026-07-12)
   consumer-compact:
     fontSize: 12px
     fontWeight: 600
     lineHeight: 1.33
     letterSpacing: '-0.2px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
     use: Mobile-web app-entry label as captured 2026-07-12; the rebuilt control measured 2026-09-29 renders a 10px / 400 label
   consumer-meta:
     fontSize: 11px
     fontWeight: 400
     lineHeight: 1.27
-    use: Current mobile consumer metadata
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Mobile consumer metadata (read 2026-07-12)
   corporate-display:
     fontSize: 48px
     fontWeight: 600
-    lineHeight: 1.33
+    lineHeight: 64px
     letterSpacing: '-0.3px'
-    use: Current ABLY Team display heading
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: headline of the company site
   corporate-section:
     fontSize: 40px
     fontWeight: 600
-    lineHeight: 1.4
+    lineHeight: 56px
     letterSpacing: '-0.3px'
-    use: Current ABLY Team repeated section heading
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: section title of the company site
   corporate-card:
     fontSize: 24px
     fontWeight: 600
     lineHeight: 1.33
     letterSpacing: '-0.3px'
-    use: Current ABLY Team card heading
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: ABLY Team card heading (read 2026-07-12)
   corporate-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: '-0.3px'
-    use: Current ABLY Team body and card copy
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: ABLY Team body and card copy (read 2026-07-12)
   seller-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.6
-    use: Current Seller Square body and navigation text
+    fontFamily: Noto Sans Korean, sans-serif
+    use: Seller Square body and navigation text (read 2026-07-12)
+  corporate-list:
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 28px
+    letterSpacing: 0.3px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: list of benefits
+  corporate-text:
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: '-0.3px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: line under a headline
+  corporate-menu:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 20px
+    letterSpacing: '-0.3px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: main menu
+  corporate-legal:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: '-0.3px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: footer
 rounded:
   corporate-control: 12px
   pill: 24px
@@ -209,6 +245,47 @@ fonts:
     consumer: Pretendard
     corporate: Pretendard
     seller: Noto Sans Korean
+  faces:
+    Pretendard:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: the mobile shop m.a-bly.com and the company site ably.team
+      platforms:
+        - web
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For tools that take Google Fonts only. Small text such as an 11px product line keeps almost the same length.
+      alternatives:
+        hangul:
+          - family: Noto Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: ABLY sets its site for sellers in it. On a product screen it runs 5% wider.
+    Noto Sans Korean:
+      name: Noto Sans KR
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: Seller Square, the site for sellers
+      platforms:
+        - web
+      source: https://fonts.google.com/noto/specimen/Noto+Sans+KR
+      licence: OFL-1.1
+      distribution: public
+      note: Read on 2026-07-12 under the older name Noto Sans Korean.
 ---
 
 # Design System Inspiration of Ably (에이블리)
@@ -273,28 +350,52 @@ Older hot-deal pink, discount red, shipping mint, success, error, link, tab, and
 
 ## Typography
 
-### Font evidence boundary
+### Faces by surface and script
 
-| Evidence class | Resolution |
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| The mobile shop, m.a-bly.com | Pretendard | Pretendard | read 2026-07-12; the shop refused the reading of 2026-12-29 (a bot check, 403) |
+| The company site, ably.team | Pretendard | Pretendard | drawn 2026-12-29; also read 2026-07-12 |
+| Seller Square, for sellers | Noto Sans KR (`Noto Sans Korean`) | Noto Sans KR | read 2026-07-12 |
+| The ABLY app | not established | not established | no source read here names it |
+
+Pretendard is the face a shopper and an applicant see; a seller sees Noto Sans KR. Keep each to its own site.
+
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `corporate-display` | Pretendard | 48px | 64px | 600 | -0.3px | headline of the company site | 2026-12-29 |
+| `corporate-section` | Pretendard | 40px | 56px | 600 | -0.3px | section title of the company site | 2026-12-29 |
+| `corporate-card` | Pretendard | 24px | 31.92px | 600 | -0.3px | ABLY Team card heading | 2026-07-12 |
+| `corporate-list` | Pretendard | 18px | 28px | 400 | 0.3px | list of benefits | 2026-12-29 |
+| `corporate-text` | Pretendard | 18px | 24px | 400 | -0.3px | line under a headline | 2026-12-29 |
+| `consumer-label` | Pretendard | 16px | 20px | 600 | -0.4px | Mobile consumer labels | 2026-07-12 |
+| `corporate-body` | Pretendard | 16px | 24px | 400 | -0.3px | ABLY Team body and card copy | 2026-07-12 |
+| `seller-body` | Noto Sans KR | 16px | 25.6px | 400 | normal | Seller Square body and navigation text | 2026-07-12 |
+| `corporate-menu` | Pretendard | 16px | 20px | 600 | -0.3px | main menu | 2026-12-29 |
+| `consumer-compact` | Pretendard | 12px | 15.96px | 600 | -0.2px | Mobile-web app-entry label as captured 2026-07-12; the rebuilt control measured 2026-09-29 renders a 10px / 400 label | 2026-07-12 |
+| `corporate-legal` | Pretendard | 12px | 20px | 400 | -0.3px | footer | 2026-12-29 |
+| `consumer-meta` | Pretendard | 11px | 13.97px | 400 | normal | Mobile consumer metadata | 2026-07-12 |
+
+- The shop sets 11 to 16px, tight at the labels (-0.4px at 16px).
+- The company site is set at 600 for anything that heads something, always with -0.3px of tracking; only the list of benefits is opened, +0.3px.
+- `corporate-card` and `corporate-body` are the July readings.
+
+| Evidence class | ABLY status |
 |---|---|
-| Official product-use | Consumer mobile web establishes Pretendard; ABLY Team establishes Pretendard; Seller Square establishes Noto Sans Korean. |
-| Live surface-use | `__Pretendard_a4ae19` loaded/high with 85 consumer uses; Pretendard loaded/high with 117 corporate uses; Noto Sans Korean loaded/high with 119 seller uses. |
-| Official distributed asset | Pretendard is loaded from first-party and public distribution paths; Noto Sans Korean is delivered on Seller Square. Neither is an ABLY-exclusive font. |
-| Declared-only | Pretendard fallback, Black Tie, Font Awesome, Glyphicons, and other vendor icon families had zero visible text use. |
-| Unresolved | Native iOS/Android consumer typography and campaign-specific type remain unresolved. |
+| **Official product-use** | none named by ABLY |
+| **Live surface-use** | Pretendard on the company site (2026-12-29) and the shop (2026-07-12), Noto Sans KR on Seller Square (2026-07-12) |
+| **Official distributed asset** | none of its own |
+| **Declared-only** | `swiper-icons`; Black Tie, Font Awesome and Glyphicons on Seller Square in July |
+| **Unresolved** | the app; the shop and Seller Square after July 2026 |
 
-| Domain/role | Family | Size | Weight | Line height | Tracking |
-|---|---|---:|---:|---:|---:|
-| Consumer label | Pretendard | 16px | 600 | 20px | -0.4px |
-| Consumer compact action (July 2026-07-12; the rebuilt control renders a 10px / 400 label) | Pretendard | 12px | 600 | 16px | -0.2px |
-| Consumer metadata | Pretendard | 11px | 400 | 14px | normal |
-| Team display | Pretendard | 48px | 600 | 64px | -0.3px |
-| Team section | Pretendard | 40px | 600 | 56px | -0.3px |
-| Team card title | Pretendard | 24px | 600 | 32px | -0.3px |
-| Team body | Pretendard | 16px | 400 | 24px | -0.3px |
-| Seller body | Noto Sans Korean | 16px | 400 | 25.6px | normal |
+### Brand face, substitute, safe default
 
-Do not render Noto Sans Korean as the consumer app font or Pretendard as Seller Square truth. Surface ownership matters more than visual similarity.
+- **Face of the shop and the company site:** Pretendard, which its author publishes under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard). It can be installed as itself.
+- **Face of Seller Square:** Noto Sans KR, on Google Fonts under the same licence.
+- **Substitute for Pretendard, not the brand face:** only for tools that take nothing but Google Fonts: Asta Sans, 1% narrower and as dark. Noto Sans KR runs 5% wider and would mix up the two sites.
+- **Safe default (not the brand face):** none listed; install Pretendard itself.
 
 ## Layout
 
@@ -437,6 +538,3 @@ ABLY's official voice is energetic, friendly, and direct. Consumer and product s
 - **Contrast, `corporate-primary`.** Text `#ffffff` on `#ff5160` measures 3.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `corporate-soft-action`.** Text `#ff5160` on `#fff2ea` measures 2.90:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `seller-primary`.** Text `#ffffff` on `#ff5160` measures 3.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `team-nav-link`.** Text `#1f1f1f` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `team-story-card`.** Text `#1f1f1f` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `seller-nav-link`.** Text `#1f1f1f` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

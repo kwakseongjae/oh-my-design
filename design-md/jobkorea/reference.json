@@ -3,6 +3,9 @@
   "catalog": {
     "id": "jobkorea",
     "name": "JobKorea",
+    "display_name_kr": "잡코리아",
+    "display_name_kr_source": "https://apps.apple.com/kr/app/%EC%9E%A1%EC%BD%94%EB%A6%AC%EC%95%84-ai-%EC%BB%A4%EB%A6%AC%EC%96%B4-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%B7%A8%EC%97%85-%EC%9D%B4%EC%A7%81-%EC%A7%81%EC%9E%A5-%EC%B1%84%EC%9A%A9/id569092652?platform=watch",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.jobkorea.co.kr",

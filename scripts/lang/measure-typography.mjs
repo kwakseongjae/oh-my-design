@@ -10,22 +10,18 @@
  * locale the page is requested in and the characters that count as the script's text.
  * Writes <dir>/raw/<id>.json per site (skipped when it exists, unless --force).
  *
- * One headless page load per site (Chrome, 1440x1000, the catalog probe's desktop user agent). After the load
+ * One headless page load per site (Chrome under its own name, 1440x1000). After the load
  * settles, every visible element that directly holds text in the script is read: font stack, size, weight,
  * style, line-height, letter-spacing, word-break, line-break, overflow-wrap, text-wrap, font-feature-settings,
  * text-spacing-trim, text-autospace, text-align. Elements are weighted by how many characters of the script they
  * hold, because a property set on a footer link says less than one set on every paragraph.
  *
- * Not done: no consent click, no scrolling, no sign-in, no second surface. A page that answers 4xx/5xx, or shows
- * fewer than 50 characters of the script, is recorded as unreadable and not retried another way.
+ * Not done: no consent click, no scrolling, no sign-in, no second surface. A site that refuses an automated browser,
+ * a page that answers 4xx/5xx, or one that shows fewer than 50 characters of the script, is recorded as unreadable and not retried another way.
  */
-import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const { chromium } = createRequire(path.join(REPO, "web/package.json"))("playwright-core");
+import { launchBrowser, openUrl } from "../../web/scripts/lib/open-browser.mjs";
 
 const LANGS = {
   ja: { locale: "ja-JP", accept: "ja-JP,ja;q=0.9,en;q=0.8", chars: "[\\u3040-\\u30ff\\u3400-\\u9fff\\uff66-\\uff9f]" },
@@ -33,7 +29,6 @@ const LANGS = {
   "zh-CN": { locale: "zh-CN", accept: "zh-CN,zh;q=0.9,en;q=0.8", chars: "[\\u3400-\\u9fff]" },
   ko: { locale: "ko-KR", accept: "ko-KR,ko;q=0.9,en;q=0.8", chars: "[\\uac00-\\ud7a3]" },
 };
-const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i === -1 ? fallback : args.splice(i, 2)[1]; };
@@ -81,17 +76,16 @@ function readPage(charClass) {
     supports: { spacingTrim: CSS.supports("text-spacing-trim", "trim-start"), autospace: CSS.supports("text-autospace", "no-autospace") } };
 }
 
-const browser = await chromium.launch({ headless: true, ...(process.env.OMD_CHROME_PATH ? { executablePath: process.env.OMD_CHROME_PATH } : { channel: "chrome" }), args: ["--disable-blink-features=AutomationControlled"] });
+const browser = await launchBrowser();
 for (const [id, url] of sites) {
   const file = path.join(out, "raw", `${id}.json`);
   if (existsSync(file) && !force) { console.log(`skip ${id}`); continue; }
   const rec = { id, url, lang, measuredAt: new Date().toISOString(), viewport: "1440x1000", browser: `headless Chrome ${browser.version()}` };
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, userAgent: UA, locale: L.locale, extraHTTPHeaders: { "Accept-Language": L.accept } });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: L.locale, extraHTTPHeaders: { "Accept-Language": L.accept } });
   const page = await context.newPage();
   try {
-    const res = await page.goto(url, { waitUntil: "load", timeout: 45000 });
+    const res = await openUrl(page, url, { waitUntil: "load", timeout: 45000, wait: 4000 });
     rec.status = res?.status() ?? null; rec.finalUrl = page.url();
-    await page.waitForTimeout(4000);
     await page.evaluate(() => document.fonts.ready).catch(() => {});
     Object.assign(rec, await page.evaluate(readPage, L.chars));
     rec.chars = rec.rows.reduce((a, r) => a + r.chars, 0);

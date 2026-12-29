@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "첫 화면은 어둡고, 예금자보호 대상 상품은 흰 표로 보여 줍니다.",
+    "en": "The home opens dark, and a white table lists products covered by deposit protection."
+  },
+  "lede": {
+    "ko": "토스뱅크 사이트는 홍보 화면과 상품 공시 화면의 얼굴을 분명히 나눕니다.",
+    "en": "Toss Bank gives its campaign home and its disclosure pages two separate looks."
+  },
+  "body": [
+    {
+      "ko": "첫 화면은 어두운 바탕에 큰 문장과 반투명 흰 버튼을 올렸습니다. 아래 기사 카드에는 그림자를 쓰지 않았습니다.",
+      "en": "The home opens dark with a large headline and a translucent white button. Article cards underneath sit flat without shadows."
+    },
+    {
+      "ko": "상품 공시와 예금자보호 대상 상품 화면은 흰 바탕입니다. 두 화면에 작은 테두리 버튼을 쓰고, 보호 대상 상품 표에는 가는 회색 선을 씁니다. 홈과 두 문서 화면 모두 Toss Product Sans를 씁니다.",
+      "en": "Disclosures and the list of protected products have white backgrounds. Both have small outline buttons, and thin grey lines divide the table of protected products. The home page and both document pages use Toss Product Sans."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "브랜드와 화면의 다른 파랑",
+        "en": "Two blues for brand and site"
+      },
+      "text": {
+        "ko": "그룹의 공식 파랑은 토스 블루 {colors.brand}입니다. 웹사이트 링크와 마우스를 올린 메뉴에는 다른 파랑을 씁니다.",
+        "en": "The group’s official blue is Toss Blue {colors.brand}. Site links and menu items under the pointer use a different blue."
+      },
+      "on": "colors.brand"
+    },
+    {
+      "title": {
+        "ko": "어두운 바탕의 반투명 버튼",
+        "en": "A translucent button on dark"
+      },
+      "text": {
+        "ko": "첫 화면의 자세히 보기 버튼은 높이 {components.pill-action.height}입니다. 마우스를 올리면 선명한 흰색으로 채워집니다.",
+        "en": "The Learn More button on the home page is {components.pill-action.height} high. Hovering turns it solid white."
+      },
+      "on": "components.pill-action"
+    },
+    {
+      "title": {
+        "ko": "들리면서 파래지는 카드",
+        "en": "Cards that rise and turn blue"
+      },
+      "text": {
+        "ko": "모서리 {rounded.compact} 카드에는 그림자가 없습니다. 마우스를 올리면 카드가 위로 뜨고 그라데이션이 바뀌며 제목이 파래집니다.",
+        "en": "Article cards with {rounded.compact} corners cast no shadow. Hovering lifts the card, changes the gradient and turns the title blue."
+      },
+      "on": "components.article-card"
+    },
+    {
+      "title": {
+        "ko": "보호 대상 상품을 담는 흰 표",
+        "en": "A white table of protected products"
+      },
+      "text": {
+        "ko": "예금자보호 대상 상품 표는 옅은 회색 머리글과 흰 행을 가는 선으로 나눕니다. 행 높이는 {components.data-table.height}로 일정합니다.",
+        "en": "The table of protected products pairs pale grey headers with white rows inside thin lines. Every row is {components.data-table.height} tall."
+      },
+      "on": "components.data-table"
+    }
+  ]
+}

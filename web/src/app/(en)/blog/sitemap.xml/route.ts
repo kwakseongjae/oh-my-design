@@ -9,11 +9,11 @@
 
 import { blogIndexUrl, blogPostUrl } from "@/lib/site";
 import { HTML_LANG, POST_LOCALES, type PostLocale } from "@/lib/blog/locales";
-import { getAllPosts, getPost, getPostLocales, lastModified } from "@/lib/blog/posts";
+import { getAllPosts, getPost, getPostLocales, lastModified, listPosts } from "@/lib/blog/posts";
 
 interface Entry {
   url: string;
-  lastModified: string;
+  lastModified?: string;
   alternates: Array<{ locale: PostLocale; url: string }>;
 }
 
@@ -26,14 +26,11 @@ function renderEntry({ url, lastModified, alternates }: Entry): string {
     .join("\n");
   return `  <url>
     <loc>${url}</loc>
-    <lastmod>${lastModified}</lastmod>
-${links}
+${lastModified ? `    <lastmod>${lastModified}</lastmod>\n` : ""}${links}
   </url>`;
 }
 
 export function GET() {
-  const today = new Date().toISOString().slice(0, 10);
-
   const indexAlternates = POST_LOCALES.map((locale) => ({
     locale,
     url: blogIndexUrl(locale),
@@ -41,7 +38,8 @@ export function GET() {
 
   const entries: Entry[] = POST_LOCALES.map((locale) => ({
     url: blogIndexUrl(locale),
-    lastModified: today,
+    // the index changes with its newest post; a build is not a change
+    lastModified: listPosts(locale).map(lastModified).sort().at(-1),
     alternates: indexAlternates,
   }));
 

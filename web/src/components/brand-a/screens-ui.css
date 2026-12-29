@@ -1,6 +1,5 @@
-/* The item page's Screens tab's shared pieces (item-screens.css): the width switch, the swatch, the type chip, the
-   round icon button and the full-page dialog (components/item/screen-dialog.tsx); and the rights and takedown lines
-   that the /screens gallery (screens-gallery.css) shows as well.
+/* Shared pieces of the /screens gallery and a service's screens page: the device switch, the type chip, the round icon
+   button, the large view (components/screens/screen-dialog.tsx), and the rights and takedown lines.
    Tokens: --sq-* (styles/brand-a.css); no new colours. Prefix sq-scr- (the landing's catalog showcase owns sq-sc-). */
 
 /* which width leads: a tab group (14) holding two 32-tall segments, 40 in all */
@@ -11,7 +10,6 @@
 .sq-scr-seg button:focus-visible{outline:2px solid var(--sq-focus);outline-offset:2px}
 .sq-scr-seg button[aria-pressed="true"]{background:var(--sq-paper);color:var(--sq-ink);box-shadow:inset 0 0 0 1px var(--sq-guide-2)}
 .sq-scr-chip{display:inline-flex;align-items:center;flex-shrink:0;min-height:32px;padding:0 12px;border-radius:var(--sq-r-pill);background:var(--sq-cell);font-size:14px;font-weight:600;color:var(--sq-ink-2);white-space:nowrap}
-.sq-scr-sw{flex-shrink:0;display:inline-block;width:16px;height:16px;border-radius:var(--sq-r-pill);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sq-ink) 14%,transparent)}
 /* the full page: the popup of components/ui/dialog, sized here (unlayered rules win over its utilities) */
 .sq-scr-dlg{display:flex;flex-direction:column;width:min(992px,calc(100vw - 32px));max-width:none;height:calc(100dvh - 48px);padding:0;gap:0;border-radius:var(--sq-r-card);background:var(--sq-paper);color:var(--sq-ink);overflow:hidden;font-family:var(--sq-f-ko);font-size:15px}
 .sq-scr-dlg[data-lead="narrow"]{width:min(430px,calc(100vw - 32px))}

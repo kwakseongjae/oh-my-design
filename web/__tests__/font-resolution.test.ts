@@ -43,11 +43,10 @@ describe("font resolution — no silent Inter fallback", () => {
     const legacy = extractLegacyReferenceDetail("baemin", loaded!.markdown);
     const projection = projectAstReferenceDetail(loaded!.ast!, legacy);
 
-    expect(projection.detail.fontFamily).toBe("BAEMINWORK");
+    expect(projection.detail.fontFamily).toBe("Apple SD Gothic Neo");
     expect(projection.detail.mono).toBeUndefined();
-    expect(projection.detail.brandFont).toBeUndefined();
-    expect(projection.contract.foundations.uiFont?.value).toBe("BAEMINWORK");
-    expect(resolveRuntimeFont(projection.detail.fontFamily)).toMatchObject({
+    expect(projection.contract.foundations.brandFont?.value).toBe("BAEMINWORK");
+    expect(resolveRuntimeFont("BAEMINWORK")).toMatchObject({
       mode: "unavailable",
       cssFamily: "inherit",
     });
@@ -63,7 +62,8 @@ describe("font resolution — no silent Inter fallback", () => {
       referenceAst: projection.contract,
     });
     const canon = tokens.typography.fonts.map((f) => canonicalFontName(f.raw));
-    expect(canon).toEqual(["BAEMINWORK"]);
+    // WORK for titles, the device's face on baemin.com, Spoqa Han Sans Neo on the owners' site (type read 2026-12-29).
+    expect([...canon].sort()).toEqual(["Apple SD Gothic Neo", "BAEMINWORK", "Spoqa Han Sans Neo"]);
     expect(tokens.typography.hierarchy).toHaveLength(8);
   });
 

@@ -90,7 +90,7 @@ function weightRangeText(c) {
 }
 
 export function brandWeightRange(brand) {
-  const declared = (brand.declared ?? []).map((d) => d.weight);
+  const declared = [...new Set((brand.declared ?? []).map((d) => d.weight))];
   const axis = (brand.weightProbe?.intermediate ?? []).every((p) => p.distinctFromNeighbours);
   const statics = declared.filter((w) => !/\s/.test(w));
   if (axis) return `${declared.join(", ")} declared; intermediate weights render distinctly (variable wght axis)`;

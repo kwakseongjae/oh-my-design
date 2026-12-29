@@ -1,0 +1,303 @@
+{
+ "id": "pinkoi",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "home-2026-12",
+   "kind": "product-surface",
+   "url": "https://www.pinkoi.com/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "about",
+   "kind": "corporate",
+   "url": "https://www.pinkoi.com/about",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "home-ja",
+   "kind": "product-surface",
+   "url": "https://jp.pinkoi.com/",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "home-live-2026-12",
+   "kind": "product-surface",
+   "url": "https://www.pinkoi.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "about-live",
+   "kind": "product-surface",
+   "url": "https://www.pinkoi.com/about",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "home-ja-live",
+   "kind": "product-surface",
+   "url": "https://jp.pinkoi.com/",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "PingFang TC",
+   "home-2026-12",
+   "home-live-2026-12",
+   "computed-style"
+  ],
+  "latin": [
+   "Helvetica Neue",
+   "home-2026-12",
+   "home-live-2026-12",
+   "computed-style"
+  ],
+  "japanese": [
+   "Hiragino Kaku Gothic Pro",
+   "home-ja",
+   "home-ja-live",
+   "computed-style"
+  ],
+  "windows": [
+   "Microsoft JhengHei",
+   "home-2026-12",
+   "home-live-2026-12",
+   "declared-stack"
+  ]
+ },
+ "faces": {
+  "PingFang TC": {
+   "scripts": [
+    "han-hant"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "Chinese text of www.pinkoi.com on Apple devices",
+   "source": "https://www.pinkoi.com/",
+   "distribution": "none-asserted",
+   "note": "Apple's system face. Pinkoi loads no web font and names it after Helvetica Neue and Arial.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "Helvetica Neue": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "Latin and digits on Apple devices; first name of every stack",
+   "source": "https://www.pinkoi.com/",
+   "distribution": "none-asserted",
+   "note": "Comes with macOS and iOS. A device without it falls to Helvetica or Arial.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "Hiragino Kaku Gothic Pro": {
+   "scripts": [
+    "kana"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "Japanese text of jp.pinkoi.com on Apple devices",
+   "source": "https://jp.pinkoi.com/",
+   "distribution": "none-asserted",
+   "note": "Apple's system face; the stack goes on to Meiryo for Windows.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "Microsoft JhengHei": {
+   "scripts": [
+    "han-hant"
+   ],
+   "evidence": [
+    "declared-only"
+   ],
+   "surface": "Chinese text on Windows",
+   "source": "https://www.pinkoi.com/",
+   "distribution": "none-asserted",
+   "note": "Named in the stack for Windows; not seen drawn, the reading was made on a Mac.",
+   "platforms": [
+    "web"
+   ]
+  }
+ },
+ "substitutes": {
+  "PingFang TC": "platform.pingfang-tc",
+  "Helvetica Neue": "platform.helvetica-neue"
+ },
+ "steps": [
+  {
+   "surface": "home-2026-12",
+   "source": "home-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "section-title": {
+     "fontSize": "30px",
+     "fontWeight": 600,
+     "lineHeight": "42px",
+     "use": "Home section title"
+    },
+    "topic-title": {
+     "fontSize": "18px",
+     "fontWeight": 500,
+     "lineHeight": "25.2px",
+     "use": "Home topic card"
+    },
+    "product-title": {
+     "fontSize": "16px",
+     "fontWeight": 500,
+     "lineHeight": "22.4px",
+     "use": "Product title"
+    },
+    "menu-heading": {
+     "fontSize": "14px",
+     "fontWeight": 700,
+     "lineHeight": "20px",
+     "use": "Top menu, first entries"
+    },
+    "control": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "use": "Category navigation and search field"
+    },
+    "menu-item": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "lineHeight": "14px",
+     "use": "Category menu entry"
+    },
+    "legal": {
+     "fontSize": "12px",
+     "fontWeight": 500,
+     "lineHeight": "19.2px",
+     "use": "Footer legal line"
+    }
+   },
+   "family": [
+    "Helvetica Neue, PingFang TC, sans-serif",
+    "home-2026-12",
+    "home-live-2026-12",
+    "computed-style"
+   ]
+  },
+  {
+   "surface": "about",
+   "source": "about-live",
+   "method": "computed-style",
+   "roles": {
+    "about-figure": {
+     "fontSize": "36px",
+     "fontWeight": 600,
+     "lineHeight": "40px",
+     "letterSpacing": "2px",
+     "use": "About page, figures"
+    },
+    "about-title": {
+     "fontSize": "26px",
+     "fontWeight": 600,
+     "lineHeight": "28px",
+     "use": "About page, section title"
+    },
+    "about-heading": {
+     "fontSize": "18px",
+     "fontWeight": 600,
+     "lineHeight": "28px",
+     "use": "About page, heading"
+    },
+    "about-body": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "28px",
+     "use": "About page, text"
+    }
+   },
+   "family": [
+    "Helvetica Neue, PingFang TC, sans-serif",
+    "about",
+    "about-live",
+    "computed-style"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "web fonts",
+   "value": "none loaded for text on www.pinkoi.com or jp.pinkoi.com",
+   "url": "https://www.pinkoi.com/",
+   "method": "computed-style"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "PingFang TC",
+   "script": "han-hant",
+   "family": "Noto Sans TC",
+   "target": "platform.pingfang-tc",
+   "reason": {
+    "ko": "글자 크기와 굵기가 거의 같고 대만에서 쓰는 자형을 따릅니다.",
+    "en": "Almost the same size and darkness, with the character forms used in Taiwan."
+   }
+  },
+  {
+   "for": "PingFang TC",
+   "script": "han-hant",
+   "family": "LINE Seed TW",
+   "target": "platform.pingfang-tc",
+   "reason": {
+    "ko": "글자 크기가 비슷하고 더 둥글어 따뜻해 보입니다. 중간 굵기가 없습니다.",
+    "en": "About the same size, and rounder, so it feels warmer. It has no medium weights."
+   }
+  },
+  {
+   "for": "Helvetica Neue",
+   "script": "latin",
+   "family": "Geist",
+   "target": "platform.helvetica-neue",
+   "reason": {
+    "ko": "획 끝이 평평한 뼈대가 닮았습니다. 소문자의 키가 조금 높습니다.",
+    "en": "A similar build with flat stroke ends. Its lowercase is a little taller."
+   }
+  },
+  {
+   "for": "Helvetica Neue",
+   "script": "latin",
+   "family": "Public Sans",
+   "target": "platform.helvetica-neue",
+   "reason": {
+    "ko": "굵기와 비례가 가깝고 더 담담합니다. 조금 넓습니다.",
+    "en": "Close in darkness and proportion, and plainer. It is a little wider."
+   }
+  },
+  {
+   "for": "Hiragino Kaku Gothic Pro",
+   "script": "kana",
+   "family": "IBM Plex Sans JP",
+   "target": "platform.hiragino-pron",
+   "prose": true,
+   "reason": {
+    "en": "equal in size and 2% darker; measured against Hiragino Kaku Gothic ProN, the same design with newer character forms"
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Helvetica Neue, PingFang TC, sans-serif",
+   "roles": [
+    "meta",
+    "overlay-title"
+   ],
+   "surface": "home-2026-12",
+   "source": "home-live-2026-12",
+   "method": "computed-style"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "흑백 화면에 할인만 주황으로 표시합니다.",
+    "en": "A black and white shop where only the discount is orange."
+  },
+  "lede": {
+    "ko": "29CM는 물건을 파는 잡지처럼 보입니다.",
+    "en": "29CM looks like a magazine that happens to sell things."
+  },
+  "body": [
+    {
+      "ko": "큰 사진과 굵은 먹색 메뉴가 먼저 나오고, BEST 목록의 상품 이름과 가격은 작게 물러나 있습니다. 읽을거리와 살 거리는 글자 크기로 구분합니다.",
+      "en": "Large photographs and a heavy, nearly black menu come first. Product names and prices on BEST stay small. Type size sets stories apart from shopping details."
+    },
+    {
+      "ko": "색은 거의 쓰지 않습니다. 흰 바탕과 검은 글자 사이에서 할인만 주황으로 보입니다.",
+      "en": "There is hardly any colour. Between white ground and black text, only a discount is orange."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "주황은 할인에만",
+        "en": "Orange is for the discount"
+      },
+      "text": {
+        "ko": "BEST 목록과 상품 화면에서 되풀이되는 강조색은 이 주황 하나입니다.",
+        "en": "This orange is the only recurring accent on BEST and product pages."
+      },
+      "on": "colors.accent"
+    },
+    {
+      "title": {
+        "ko": "크기 차이로 나누기",
+        "en": "Size does the sorting"
+      },
+      "text": {
+        "ko": "데스크톱 화면 맨 위의 주 메뉴는 {typography.nav-display.fontSize}, BEST 목록의 상품 이름은 {typography.product-name.fontSize}입니다.",
+        "en": "At the top of the desktop page the main menu is {typography.nav-display.fontSize} and a product name on BEST is {typography.product-name.fontSize}."
+      },
+      "on": "typography.nav-display.fontSize"
+    },
+    {
+      "title": {
+        "ko": "거의 각진 모서리",
+        "en": "Corners almost square"
+      },
+      "text": {
+        "ko": "BEST 목록에서 상품 카드의 모서리는 {rounded.md}만 둥급니다.",
+        "en": "Product cards on BEST are rounded by just {rounded.md}."
+      },
+      "on": "rounded.md"
+    },
+    {
+      "title": {
+        "ko": "굵을수록 달라지는 서체",
+        "en": "A typeface that changes with weight"
+      },
+      "text": {
+        "ko": "2026년 10월에 나온 29CM Editorial입니다. 가늘면 반듯하고, 굵어지면 획 끝이 비스듬해집니다.",
+        "en": "29CM Editorial first appeared in October 2026. It is plain when light and gains slanted stroke ends as it grows heavier."
+      },
+      "on": "fonts.roles.sans"
+    }
+  ]
+}

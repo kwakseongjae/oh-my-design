@@ -202,6 +202,10 @@ describe("journey faces", () => {
     const sub = { brandFamily: "Toss Product Sans", script: "hangul" as const, family: "Example Sans KR", provider: "google" as const, label: "substitute — not the brand face", cssUrl: "https://fonts.googleapis.com/css2?family=Example+Sans+KR" };
     expect(face("toss", "ko", [sub])).toMatchObject({ mode: "substitute", sub: "Example Sans KR", css: '"Example Sans KR", var(--sq-f-ko)' });
     expect(face("toss", "en", [sub]).mode).toBe("none");
+    // a substitute for another of the company's faces is not one for this face
+    const other = { ...sub, brandFamily: "Tossface", family: "Another Sans KR" };
+    expect(face("toss", "ko", [other]).mode).toBe("none");
+    expect(face("toss", "ko", [other, sub])).toMatchObject({ sub: "Example Sans KR" });
     expect(face("toss", "ko", [{ ...sub, cssUrl: undefined }]).mode).toBe("none");
   });
 });

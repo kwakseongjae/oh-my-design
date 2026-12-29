@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "104",
-    "name": "104人力銀行",
+    "name": "104 Job Bank",
+    "name_local": "104人力銀行",
+    "name_source": "https://corp.104.com.tw/en/about104/milestones/",
+    "name_checked": "2026-12-29",
     "country": "TW",
     "category": "productivity",
     "homepage": "https://www.104.com.tw/",

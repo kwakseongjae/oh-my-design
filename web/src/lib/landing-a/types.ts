@@ -1,3 +1,4 @@
+import type { ReadDays } from "@/lib/references/read-days.server";
 import type { ResolvedSlots } from "./resolve";
 
 export type RegionCC = "KR" | "JP" | "TW";
@@ -12,7 +13,8 @@ export interface LandingFacts {
   readonly cjkPct: number;
   readonly skills: number;
   readonly legacyProse: number;
-  readonly tossChk: string;
+  /** When the values of the file in the FAQ's example were read. */
+  readonly tossRead: ReadDays | null;
   readonly tossNext: string;
 }
 
@@ -29,7 +31,6 @@ export interface CapData {
   readonly s: "v" | "p" | "l";
   readonly role: string | null;
   readonly hex: string | null;
-  readonly chk: string | null;
   readonly sf: number;
   readonly rk: string | null;
   readonly rv: number | null;
@@ -80,7 +81,6 @@ export interface GenSpec extends ResolvedSlots {
     readonly sf: number;
     readonly src: number;
     readonly t1: number;
-    readonly chk: string;
     readonly next: string;
   };
 }

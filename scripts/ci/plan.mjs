@@ -37,6 +37,7 @@ export const RULES = [
   ['docs/{CLI_V2_AUTOPILOT_CONTRACT,OMD_2_0_LUNA_MAX_RELEASE_PLAN}.md', 'bench'],
   ['docs/design-excellence/**', 'core', 'package'],
   ['docs/drafts/**', 'core', 'web'],
+  ['docs/agent-doors/E2E.md', 'web'], // agents.test.ts: an agent marked as tested has its record
   ['docs/design-md-weight/{migrated,golden-samples}/**', 'core', 'web'],
   ['docs/research/{2026-10-14-referral,2026-10-20-r11}/**', 'core', 'web'],
   ['CHANGELOG.md', 'package', 'web', 'site'],
@@ -74,6 +75,7 @@ export const RULES = [
   ['{src,bin}/**', 'core', 'package', 'bench', 'web'],
   ['{tsup.config.ts,tsconfig.json,vitest.config.ts}', 'core', 'package', 'bench'],
   ['skills/*/SKILL.md', 'core', 'package', 'bench', 'web', 'site'],
+  ['skills/omd-reference-capture/**', 'core', 'package', 'bench', 'web', 'capture'],
   ['skills/**', 'core', 'package', 'bench', 'web'],
   ['agents/**', 'core', 'package', 'bench', 'site'],
   ['.claude/{hooks/**,settings.json}', 'core', 'package', 'bench'],
@@ -84,7 +86,8 @@ export const RULES = [
   ['scripts/gen-llms-full.cjs', 'core', 'site'],
   ['scripts/{analytics,activation,execution}/**', 'core'],
   ['scripts/{lang,fonts,design-md-v3,hangul}/**', 'core', 'web', 'types'],
-  ['scripts/{growth,workers,content,readme,site-audit,t1,collection-r4,bench}/**'],
+  ['scripts/{workers,t1}/**', 'web', 'capture'], // they read other people's sites: open-browser.test.ts, check-refusals.mjs
+  ['scripts/{growth,content,readme,site-audit,collection-r4,bench}/**'],
   ['scripts/ci/**', ...CHECKS],
   ['scripts/**', 'core', 'package', 'bench', 'catalog', 'web'],
   ['config/**', 'capture', 'web'],
@@ -92,7 +95,7 @@ export const RULES = [
   // The site
   ['web/__tests__/fixtures/reference-capture/**', 'capture', 'web', 'types'],
   ['web/__tests__/{catalog-integrity,reference-quality,reference-ast-fleet,evidence-integrity}.test.ts', 'catalog', 'web', 'types'],
-  ['web/{__tests__/**,**.test.ts}', 'web', 'types'],
+  ['web/{__tests__/**,**.test.ts,**.test.tsx}', 'web', 'types'],
   ['web/scripts/**', 'core', 'package', 'catalog', 'web', 'types', 'capture', 'site'],
   ['web/src/{lib,data}/**', 'core', 'catalog', 'web', 'types', 'capture', 'site'],
   ['web/public/schema/**', 'core', 'web', 'site'],

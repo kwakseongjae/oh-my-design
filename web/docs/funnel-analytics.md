@@ -82,7 +82,19 @@ ds_detail_view      {reference, channel}           open a reference page
 ds_export           {reference, channel}           copy/download the canonical .md as-is
 act_install_copy    {reference, surface}           (if a directory install CTA exists)
 act_handoff         {kind, surface, reference?}    export/prompt/install handoff
+ds_agent_pick       {reference, agent}             choose an agent in "Connect the agent you use" (2026-12-28)
+ds_agent_copy       {reference, agent, what}       hand it over: command, settings, address, message, or link (opened)
+ds_ask_copy         {reference, kind}              copy the words of "Ask like this" (2026-12-29)
+ds_logo_download    {reference, variant, how, location}  take a logo: how = copy (its SVG) or file; location = ref_detail or logos
 ```
+The connect page (`/connect`, `/ko/connect`, 2026-12-28) belongs to no reference:
+```
+conn_copy           {agent, what}                  copy the address, or what one agent needs
+conn_open           {agent}                        open the vendor's own page with our address filled in
+```
+`agent` = an id in `src/data/agents.ts` or `any`; `what = message | command | ask` on the brand page, and
+`address | message | command | file | values` on the connect page. Copying a message hands over a few
+values, not the file, so it is not an `act_handoff` and does not move the public install count.
 `channel` on `ds_detail_view` = bucketed referrer enum (`direct|search|social|ai|referral|internal`), NOT the raw referrer.
 
 **Item-page placement (2026-10-01, IA decision D2).** Landing rows and search
@@ -119,9 +131,15 @@ no dimension added:
 | `bld_search` | **retired 2026-10-13** (rename+fix) | `search_reference` | query_len_bucket, has_results | search in builder (**no raw query**) |
 | `bld_category_filter` | **retired 2026-10-13** (rename) | `category_filter` | category | category chip toggled |
 | `ds_detail_view` | keep+fix | `ds_detail_view` | reference, channel | detail page mounts (**referrer→enum**) |
-| `ds_export` | rename+merge | `ds_copy_md`, `ds_download_md` | reference, channel | copy/download canonical .md |
+| `ds_export` | rename+merge | `ds_copy_md`, `ds_download_md` | reference, channel | copy canonical .md (`channel=download` has no button since 2026-12-29) |
 | `ds_external_click` | keep | `ds_external_click` | reference, destination | outbound to official DS |
-| `ds_md_view_toggle` | merge | `ds_view_toggle`, `md_view_toggle` | reference, view | rendered/raw toggle |
+| `ds_md_view_toggle` | merge | `ds_view_toggle`, `md_view_toggle` | reference, view | not sent since 2026-12-29: the page no longer shows the file |
+| `ds_agent_pick` | add 2026-12-28 | — | reference, agent | an agent is chosen on the brand page |
+| `ds_agent_copy` | add 2026-12-28 | — | reference, agent, what | what that agent needs is copied, or its own page opened (`what=link`) |
+| `ds_ask_copy` | add 2026-12-29 | — | reference, kind | the example request is copied |
+| `ds_logo_download` | add 2026-12-28 | — | reference, variant, how, location | a logo is taken: its SVG copied or the file downloaded |
+| `conn_copy` | add 2026-12-28 | — | agent, what | the server's address, or the text for one agent, is copied on /connect |
+| `conn_open` | add 2026-12-28 | — | agent | a vendor's page for adding the server is opened from /connect |
 | `ds_philosophy_toggle` | rename | `philosophy_toggle` | reference, on | philosophy section toggled |
 | `act_prompt_copy` | rename | `prompt_copy` | reference, surface | copy the agent prompt |
 | `ds_browse` | merge | `browse_ds_directory`, `browse_open`, `hot_filter` | filter | directory browse / filter |
@@ -129,8 +147,8 @@ no dimension added:
 | `act_handoff` | **add** | dual-fired from export/prompt/install | kind, surface, reference? | canonical deduplicated activation audience |
 | `bld_source_format_view` | **retired 2026-10-13** (add) | — | reference, format | DESIGN.md/Tailwind/CSS/DTCG source tab selected |
 | `bld_source_format_export` | **retired 2026-10-13** (add) | — | reference, format, action | selected source artifact copied/downloaded |
-| `col_view` | add | — | collection, color_family? | collection landing rendered |
-| `col_open` | add | — | collection, origin, color_family? | collection opened from index/directory/related (`builder` origin retired 2026-10-13) |
+| `col_view` | **not sent** (the list has no collection menu since 2026-12-29) | — | collection, color_family? | collection landing rendered |
+| `col_open` | **not sent** since 2026-12-29 | — | collection, origin, color_family? | collection opened from index/directory/related (`builder` origin retired 2026-10-13) |
 | `col_builder_click` | **retired 2026-10-13** (add) | — | collection, color_family | color collection transferred into builder filter |
 | `ref_share_copy` | add | — | reference, location, artifact | detail/evolution share URL copied |
 | `bm_entry` | add | — | origin, experiment_version | Home CLI evidence link opened |
