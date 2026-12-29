@@ -15,6 +15,7 @@
 
 import type { ComponentType, ComponentVariant } from "@/lib/extract-tokens";
 import type { FontLicense } from "@/lib/font-registry";
+import { leadColor } from "@/lib/lead-color";
 
 /* ─────────── model ─────────── */
 
@@ -42,10 +43,19 @@ export interface ColorGroup {
 }
 
 export interface ColorModel {
-  /** The brand colour drawn large: the `primary` / `brand` key, else `accent`. Never chosen by hue. */
+  /** The main colour, when the file names one (lib/lead-color.ts). */
   readonly lead: Swatch | null;
   readonly groups: readonly ColorGroup[];
   readonly ramps: readonly Ramp[];
+}
+
+/** How a sample asks for its face. It is shown once every web face it needs is here (components/brand-page/faces.tsx). */
+export interface Face {
+  readonly css: string;
+  /** The web faces in it, by the name their stylesheet gives them. */
+  readonly needs: readonly string[];
+  /** Set when the face comes with a device: which face, on what, and the web face every other device shows. */
+  readonly device?: { readonly name: string; readonly on: "apple" | "some"; readonly instead: string };
 }
 
 export interface FontFace {
@@ -58,17 +68,13 @@ export interface FontFace {
   /** Only when the font registry has a record of the face; an unknown face claims no licence. */
   readonly license?: FontLicense;
   readonly source?: { readonly name: string; readonly url: string; readonly installable: boolean };
-  /** CSS font-family when this face loads in the browser (open web font or the OS face it names). */
-  readonly live?: string;
-  /** Comes with some operating systems and has no web font: it shows as itself only on a device that has it. */
-  readonly device?: true;
+  /** How it is drawn here; absent when it is not. */
+  readonly live?: Face;
   /** Set when what loads goes by another name than the recorded face ("LINE Seed" loads as LINE Seed JP): which, and from where. */
   readonly edition?: { readonly name: string; readonly from: string };
 }
 
-export interface Specimen {
-  /** CSS font-family of a face that loads. */
-  readonly css: string;
+export interface Specimen extends Face {
   readonly text: string;
   readonly lang: string;
 }
@@ -82,7 +88,9 @@ export interface TypeStep {
   /** Letter-spacing; `css` only when the reference records a unit. */
   readonly tracking?: { readonly css?: string; readonly label: string };
   readonly use?: string;
-  /** Present only when the role's own face loads. */
+  /** The family it is set in, when the file says which. */
+  readonly face?: string;
+  /** Present only when that face is drawn here. */
   readonly specimen?: Specimen;
 }
 
@@ -122,8 +130,10 @@ export interface ComponentSample {
   readonly font?: string;
   readonly fontSize?: number;
   readonly fontWeight?: number;
-  /** CSS family for the label, only when the face the component records (or the reference's one face) loads. */
-  readonly family?: string;
+  /** For the label: the face the component records, or the reference's one face, when it is drawn here. */
+  readonly family?: Face;
+  /** The site it was read on. */
+  readonly site?: string;
   /** The states whose recorded value can be drawn and looks different from rest. */
   readonly states: readonly DrawnState[];
 }
@@ -144,11 +154,9 @@ export interface Recorded {
   readonly shape: ShapeModel;
   /** Every component that can be drawn, in the author's order. */
   readonly components: readonly ComponentSample[];
-  /** Web-font stylesheets for the faces above that load. */
-  readonly stylesheets: readonly string[];
 }
 
-export const NOTHING_RECORDED: Recorded = { colors: null, fonts: [], scale: [], shape: { spacing: [], corners: [], shadows: [] }, components: [], stylesheets: [] };
+export const NOTHING_RECORDED: Recorded = { colors: null, fonts: [], scale: [], shape: { spacing: [], corners: [], shadows: [] }, components: [] };
 
 /** The device's own interface font, however a file writes it; not a face with a name. */
 export const isSystemFace = (family: string) => /^["']?(?:system\b|system-ui|-apple-system|BlinkMacSystemFont|ui-[a-z-]+|(?:sans-serif|serif|monospace)\s*(?:,|$))/i.test(family.trim());
@@ -185,16 +193,17 @@ export function firstColor(raw?: string): string | undefined {
   return m ? m[1] : undefined;
 }
 
-/** A gradient the variant's own prose records ("radial gradient #64cedb to #15a6b7"). */
-function recordedGradient(v: ComponentVariant): string | undefined {
-  const text = [v.bg, v.use, ...Object.values(v.extras ?? {})].filter(Boolean).join(" ");
-  if (!/gradient/i.test(text)) return undefined;
-  const hexes = text.match(/#[0-9a-fA-F]{6}/g);
-  if (!hexes || hexes.length < 2) return undefined;
-  return /radial/i.test(text)
-    ? `radial-gradient(circle at 30% 30%, ${hexes[0]}, ${hexes[1]})`
-    : `linear-gradient(135deg, ${hexes[0]}, ${hexes[1]})`;
+/** A recorded fill that is one whole CSS gradient, as it is recorded: its angle, every stop and every position. */
+export function cssGradient(raw?: string): string | undefined {
+  const v = raw?.replace(/`/g, "").trim() ?? "";
+  if (!/^(?:repeating-)?(?:linear|radial|conic)-gradient\(.*\)$/i.test(v)) return undefined;
+  const rest = v.slice(v.indexOf("(") + 1, -1).replace(new RegExp(COLOR, "gi"), " ");
+  // Only the words of the syntax, and no bracket left open or shut: a description of a gradient is not one.
+  return !/[()]/.test(rest) && (rest.match(/[a-z]+/gi) ?? []).every((word) => /^(?:to|top|right|bottom|left|center|at|from|in|circle|ellipse|closest|farthest|side|corner|deg|turn|rad|grad|px|transparent)$/i.test(word)) ? v : undefined;
 }
+
+/** What a control stands on at rest: only the value recorded for its background, never one read out of a state or a description. */
+const restingFill = (raw?: string) => (/gradient/i.test(raw ?? "") ? cssGradient(raw) : firstColor(raw));
 
 /** A recorded radius as CSS, or undefined. Never a default. */
 export function recordedRadius(raw?: string | number): string | undefined {
@@ -212,6 +221,12 @@ export function recordedRadius(raw?: string | number): string | undefined {
     .map((tok) => (/^\d+(?:\.\d+)?$/.test(tok) ? `${tok}px` : tok))
     .join(" ");
   return /^[\d.]+(px|rem|em|%)?(\s+[\d.]+(px|rem|em|%)?){0,3}$/.test(out) ? out : undefined;
+}
+
+/** A recorded padding as CSS: one to four lengths. "0px 16px" keeps its zero: that is a value too. */
+export function recordedPadding(raw?: string): string | undefined {
+  const v = cssValue(raw)?.split(/\s+/).map((part) => (/^\d+(?:\.\d+)?$/.test(part) ? `${part}px` : part)).join(" ");
+  return v && /^\d*\.?\d+(?:px|rem|em|%)(?:\s+\d*\.?\d+(?:px|rem|em|%)){0,3}$/.test(v) ? v : undefined;
 }
 
 export function recordedLength(raw?: string): string | undefined {
@@ -281,9 +296,6 @@ const BRAND_KEY = /^(?:primary|brand|accent)(?:[-_]|$)|(?:^|[-_])brand(?:[-_]|$)
 const SURFACE_KEY =
   /(?:^|[-_])(?:canvas|background|bg|backdrop|surface|elevated|layer|card|sheet|panel|foreground|fg|text|body|heading|title|label|muted|subtle|disabled|placeholder|border|hairline|divider|outline|stroke|line|separator|ink|paper|white|black|overlay|scrim|neutral|gray|grey)(?:[-_]|$)/i;
 const RAMP_KEY = /^([a-z]+(?:[-_][a-z]+)*?)[-_]?(\d{1,4})$/i;
-/** Suffixes that mark a variant of the brand colour, not the brand colour itself. */
-const VARIANT_SUFFIX =
-  /^(?:hover|hovered|press|pressed|active|focus|focused|disabled|faded|light|lighter|lightest|dark|darker|darkest|deep|soft|subtle|weak|strong|ui|tint|shade|muted|bg|background|surface|text|fg|on|container|variant|alt|\d+)$/i;
 const HEX = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
 function groupOf(name: string): ColorGroupKey {
@@ -292,16 +304,6 @@ function groupOf(name: string): ColorGroupKey {
   if (BRAND_KEY.test(name)) return "brand";
   if (SURFACE_KEY.test(name)) return "surface";
   return "other";
-}
-
-function pickLead(brand: readonly Swatch[]): Swatch | null {
-  const exact = brand.find((s) => /^(?:primary|brand)$/i.test(s.name));
-  if (exact) return exact;
-  const named = brand.find((s) => {
-    const m = s.name.match(/^(?:primary|brand)[-_](.+)$/i);
-    return m ? !VARIANT_SUFFIX.test(m[1]) : false;
-  });
-  return named ?? brand.find((s) => /^accent$/i.test(s.name)) ?? null;
 }
 
 const GROUP_ORDER: readonly ColorGroupKey[] = ["brand", "surface", "status", "other"];
@@ -339,7 +341,7 @@ export function buildColorModel(colors: readonly Swatch[]): ColorModel | null {
     if (!grouped.has(key)) grouped.set(key, []);
     grouped.get(key)!.push({ name: c.name, hex: c.hex });
   }
-  const lead = pickLead(grouped.get("brand") ?? []);
+  const lead = leadColor(grouped.get("brand") ?? []);
   const groups = GROUP_ORDER.flatMap((key) => {
     const swatches = (grouped.get(key) ?? []).filter((s) => s !== lead);
     return swatches.length ? [{ key, swatches }] : [];
@@ -356,19 +358,18 @@ export interface RecordedTier {
   readonly lineHeight?: unknown;
   readonly tracking?: unknown;
   readonly use?: unknown;
+  /** The recorded stack; absent when the file does not say which face it is set in. */
   readonly family?: unknown;
-  /** It is set in a face of its own that the file does not name (a size for code beside faces for text). */
-  readonly faceless?: boolean;
 }
 
 /**
  * Every recorded role with a size, largest first (ties keep the reference's order). Weight, line
  * height and tracking appear only when recorded. `specimenFor` returns a specimen only for a face
- * that loads; a role without one keeps its metrics.
+ * that is drawn here; a role without one keeps its metrics.
  */
 export function buildTypeScale(
   tiers: readonly RecordedTier[],
-  specimenFor: (family: string | undefined) => Specimen | undefined,
+  specimenFor: (stack: string) => Specimen | undefined,
 ): TypeStep[] {
   return tiers
     .flatMap((t) => {
@@ -378,7 +379,8 @@ export function buildTypeScale(
       const lineHeight = lineHeightOf(t.lineHeight);
       const tracking = trackingOf(t.tracking);
       const use = typeof t.use === "string" && t.use.trim() ? t.use.trim() : undefined;
-      const specimen = t.faceless ? undefined : specimenFor(typeof t.family === "string" && t.family.trim() ? t.family : undefined);
+      const stack = typeof t.family === "string" && t.family.trim() ? t.family : undefined;
+      const specimen = stack ? specimenFor(stack) : undefined;
       return [{
         name: t.key,
         size,
@@ -386,6 +388,7 @@ export function buildTypeScale(
         ...(lineHeight ? { lineHeight } : {}),
         ...(tracking ? { tracking } : {}),
         ...(use ? { use } : {}),
+        ...(stack ? { face: firstFamily(stack) } : {}),
         // A specimen needs a recorded weight: drawing a role at a weight it does not record would be a guess.
         ...(specimen && weight ? { specimen } : {}),
       } satisfies TypeStep];
@@ -513,7 +516,8 @@ export function paintOf(key: StateKey, recorded: string, rest: Paint): Paint | n
     return { shadow: [css, ...kept].join(", ") };
   }
   let paint: Paint = {};
-  for (const clause of clausesOf(value)) {
+  // "bg #f3f4f5 fg #d1d3d8" is two clauses too.
+  for (const clause of clausesOf(value.replace(/(?<=\w) (?=fg:? #)/gi, ", "))) {
     const read = CLAUSES.map(([re, make]) => ({ m: clause.match(re), make })).find(({ m }) => m);
     if (!read?.m) return null;
     paint = { ...paint, ...read.make(read.m, rest) };
@@ -559,11 +563,11 @@ function statesOf(v: ComponentVariant, rest: Paint): DrawnState[] {
 export function sampleOf(
   type: ComponentType,
   v: ComponentVariant,
-  familyFor: (family: string | undefined) => string | undefined,
+  familyFor: (family: string | undefined) => Face | undefined,
 ): ComponentSample | null {
   const radius = recordedRadius(v.radius);
   if (!radius) return null;
-  const fill = firstColor(v.bg) ?? recordedGradient(v);
+  const fill = restingFill(v.bg);
   const text = firstColor(v.fg);
   // An outline counts only when it has a width ("0px #d4dee9" draws nothing) and is plain CSS.
   const rawBorder = cssValue(v.border);
@@ -591,7 +595,7 @@ export function sampleOf(
     ...(border ? { border, borderCss: withStyle(border) } : {}),
     radius,
     ...(recordedLength(v.height) ? { height: recordedLength(v.height) } : {}),
-    ...(cssValue(v.padding) ? { padding: cssValue(v.padding) } : {}),
+    ...(recordedPadding(v.padding) ? { padding: recordedPadding(v.padding) } : {}),
     ...(shadow ? { shadow } : {}),
     ...(v.font?.trim() ? { font: v.font.replace(/`/g, "").trim() } : {}),
     ...(font.size ? { fontSize: font.size } : {}),

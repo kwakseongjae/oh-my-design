@@ -10,7 +10,7 @@ export interface HomeCopy {
   connect: string;
   find: { h2: string; more: string; /** After the names of a few companies. */ lead: (n: number) => string; rest: (c: { KR: number; JP: number; TW: number }) => string; label: string; clear: string };
   fields: { h2: string; more: string; lead: (n: number) => string; rest: string; count: (n: number) => string };
-  example: { h2: string; lead: (name: string) => string; rest: string; logo: [string, string]; color: [string, string]; type: string; parts: [string, string]; screens: [string, string]; file: [string, string]; states: { rest: string; hover: string; pressed: string } };
+  example: { h2: string; lead: (name: string) => string; rest: string; logo: [string, string]; color: [string, string]; type: string; parts: [string, string]; screens: [string, string]; file: [string, string]; states: { rest: string; hover: string; pressed: string; disabled: string } };
   screens: { h2: string; more: string; lead: (services: number, shots: number, korean: boolean) => string; rest: string; alt: (name: string, type: string) => string };
   agents: Head & { example: string; me: string; steps: readonly [readonly [string, string], readonly [string, string], readonly [null, string]]; said: (v: { fill: string; height: string }) => string; made: { title: readonly [string, string]; place: string; fields: readonly [string, string]; button: string } };
 }
@@ -28,7 +28,7 @@ export const HOME_COPY: Record<PageLocale, HomeCopy> = {
     example: {
       h2: "All of it from one place", lead: (name) => `Open ${name} and this is what you get.`, rest: "What we could not confirm is left out.",
       logo: ["Logo", "SVG files, and where they came from"], color: ["Color", "Values with their roles"], type: "Typography", parts: ["Buttons and parts", "And how they change when pressed"],
-      screens: ["Real screens", "From the home to an empty result"], file: ["DESIGN.md", "All of the above in one file"], states: { rest: "At rest", hover: "Hovered", pressed: "Pressed" },
+      screens: ["Real screens", "From the home to an empty result"], file: ["DESIGN.md", "All of the above in one file"], states: { rest: "At rest", hover: "Hovered", pressed: "Pressed", disabled: "Disabled" },
     },
     screens: { h2: "Real screens", more: "See the screens", lead: (n, s, korean) => `${s} screens of ${n} ${korean ? "Korean " : ""}services.`, rest: "Home, search, detail and empty pages, side by side.", alt: (name, type) => `${name}, ${type}` },
     agents: {
@@ -50,7 +50,7 @@ export const HOME_COPY: Record<PageLocale, HomeCopy> = {
     example: {
       h2: "한 곳에서 모두 꺼냅니다", lead: (name) => `${name}을 열면 이런 것이 나옵니다.`, rest: "확인하지 못한 값은 비워 둡니다.",
       logo: ["로고", "SVG 파일과 받은 곳"], color: ["색", "역할과 함께 적힌 값"], type: "타이포그래피", parts: ["버튼과 부품", "상태마다 달라지는 값까지"],
-      screens: ["실제 화면", "홈부터 빈 화면까지"], file: ["DESIGN.md", "위의 모두를 글 하나로"], states: { rest: "평소", hover: "올렸을 때", pressed: "눌렀을 때" },
+      screens: ["실제 화면", "홈부터 빈 화면까지"], file: ["DESIGN.md", "위의 모두를 글 하나로"], states: { rest: "평소", hover: "올렸을 때", pressed: "눌렀을 때", disabled: "쓸 수 없을 때" },
     },
     screens: { h2: "실제 화면", more: "화면 보기", lead: (n, s, korean) => `${korean ? "한국 " : ""}서비스 ${n}곳, ${s}장.`, rest: "홈, 검색, 상세, 빈 화면을 나란히 봅니다.", alt: (name, type) => `${name} ${type} 화면` },
     agents: {

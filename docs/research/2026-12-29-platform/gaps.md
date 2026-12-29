@@ -16,29 +16,29 @@ Order: https://oh-my-design.kr/design-systems, in the order the page lists them,
 |---|---:|---:|
 | mark | 13 | 188 |
 | colours | 6 | 77 |
-| lead colour | 20 | 138 |
+| lead colour | 24 | 155 |
 | body size | 32 | 259 |
-| about | 92 | 613 |
+| about | 79 | 600 |
 | a named face | 15 | 149 |
 | sizes | 7 | 81 |
-| lines | 52 | 469 |
-| – no stand-in | 26 | 168 |
-| – sizes do not name their face | 10 | 129 |
+| lines | 51 | 465 |
+| – no stand-in | 24 | 153 |
+| – sizes do not name their face | 11 | 139 |
 | – no sizes | 7 | 81 |
 | – no face | 9 | 66 |
-| – no weight | 0 | 25 |
+| – no weight | 0 | 26 |
 | alternatives | 46 | 437 |
 | spacing | 13 | 239 |
 | corners | 6 | 77 |
 | shadows | 66 | 495 |
-| parts | 11 | 150 |
+| parts | 11 | 153 |
 | states | 69 | 401 |
 | – in words only | 58 | 303 |
 | – none | 11 | 98 |
 | logo files | 73 | 539 |
 | screens | 90 | 609 |
 | **every value (written from prose)** | 6 | 77 |
-| **nothing missing** (screens and shadows aside) | 2 | 2 |
+| **nothing missing** (screens and shadows aside) | 4 | 4 |
 
 The numbers in the rows are how many the page shows: of ten colours, six sizes, four parts.
 
@@ -49,24 +49,24 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 1 | Toss (`toss`) | 10 | 6 | 3 | · | states (in words only) |
 | 2 | Apple (`apple`) | 9 | 6 | 2 | · | nothing |
 | 3 | Karrot (`karrot`) | 10 | 6 | 4 | 3 | nothing |
-| 4 | KRDS (`krds`) | 10 | 6 | 4 | 2 | about, lines (no stand-in), logo files |
-| 5 | Kakao (`kakao`) | 9 | 4 | 4 | · | lead colour |
-| 6 | Samsung (`samsung`) | 8 | 6 | 3 | · | about |
+| 4 | KRDS (`krds`) | 10 | 6 | 4 | 2 | lines (no stand-in), logo files |
+| 5 | Kakao (`kakao`) | 9 | 6 | 4 | · | lead colour |
+| 6 | Samsung (`samsung`) | 8 | 6 | 3 | · | nothing |
 | 7 | Baemin (`baemin`) | 10 | 6 | 4 | · | body size, states (in words only), logo files |
 | 8 | Naver (`naver`) | 10 | 6 | 4 | · | body size, states (in words only) |
-| 9 | Hyundai Card (`hyundaicard`) | 4 | 4 | 1 | · | lead colour, body size, about, states (in words only) |
+| 9 | Hyundai Card (`hyundaicard`) | 4 | 6 | 1 | · | lead colour, body size, states (in words only) |
 | 10 | 29CM (`29cm`) | 10 | 6 | 4 | · | body size, logo files |
-| 11 | Banksalad (`banksalad`) | 7 | 6 | 4 | · | about, states (in words only) |
-| 12 | Toss Bank (`tossbank`) | 10 | 6 | 3 | · | body size, about, states (in words only), logo files |
-| 13 | Ohouse (`ohouse`) | 6 | 4 | 3 | 1 | lead colour, about |
-| 14 | Hyundai (`hyundai`) | 8 | 6 | 2 | 1 | about, spacing, states (in words only), logo files |
-| 15 | KakaoBank (`kakaobank`) | 7 | 6 | 1 | · | about |
-| 16 | 여기어때 (`yeogiotte`) | 9 | 6 | 4 | 3 | about, logo files |
+| 11 | Banksalad (`banksalad`) | 7 | 6 | 4 | · | states (in words only) |
+| 12 | Toss Bank (`tossbank`) | 10 | 6 | 3 | · | body size, states (in words only), logo files |
+| 13 | Ohouse (`ohouse`) | 6 | 4 | 3 | 1 | lead colour |
+| 14 | Hyundai (`hyundai`) | 8 | 6 | 2 | 1 | spacing, states (in words only), logo files |
+| 15 | KakaoBank (`kakaobank`) | 7 | 6 | 1 | · | nothing |
+| 16 | YEOGIEOTTAE (`yeogiotte`) | 9 | 6 | 4 | 3 | logo files |
 | 17 | Notion (`notion`) | 6 | 6 | 2 | 1 | about, logo files |
-| 18 | SOCAR (`socar`) | 7 | 6 | 3 | 1 | about, states (in words only) |
-| 19 | Wanted (`wanted`) | 7 | 4 | 1 | 1 | about, states (in words only) |
-| 20 | Olive Young (`oliveyoung`) | 7 | 6 | 1 | · | lead colour, body size, about, lines (no stand-in), states (in words only) |
-| 21 | Kurly (`kurly`) | 8 | 6 | 3 | · | body size, about, states (in words only) |
+| 18 | SOCAR (`socar`) | 7 | 6 | 3 | 1 | states (in words only) |
+| 19 | Wanted (`wanted`) | 7 | 6 | 1 | 1 | states (in words only) |
+| 20 | Olive Young (`oliveyoung`) | 7 | 6 | 1 | · | lead colour, body size, states (in words only) |
+| 21 | Kurly (`kurly`) | 8 | 6 | 3 | · | body size, states (in words only) |
 | 22 | Naver Pay (`naverpay`) | 10 | 6 | 1 | · | mark, body size, about, states (in words only), logo files |
 | 23 | Musinsa (`musinsa`) | 4 | 6 | 2 | · | about, states (in words only), logo files |
 | 24 | Toss Securities (`toss-securities`) | 5 | 6 | 4 | 2 | about, states (in words only), logo files |
@@ -74,7 +74,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 26 | The Pinkfong Company (`pinkfong`) | 4 | 6 | 4 | 1 | body size, about, states (in words only), logo files |
 | 27 | Ably (`ably`) | 9 | 6 | 4 | 1 | mark, body size, about, logo files |
 | 28 | Netflix (`netflix`) | · | · | · | · | every value (written from prose), about, logo files |
-| 29 | Linear (`linear.app`) | 8 | 4 | 2 | 1 | about, logo files |
+| 29 | Linear (`linear.app`) | 8 | 5 | 2 | 1 | about, logo files |
 | 30 | TVING (`tving`) | 6 | 4 | 3 | · | lead colour, about, spacing, states (in words only) |
 | 31 | LikeLion (`likelion`) | 7 | 3 | 4 | · | about, a named face, lines (no face), alternatives, spacing, states (in words only), logo files |
 | 32 | Channel Talk (`channeltalk`) | 7 | 4 | 4 | · | body size, about, lines (sizes do not name their face) |
@@ -85,7 +85,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 37 | ZIGZAG (`zigzag`) | 6 | 3 | 4 | · | mark, lead colour, about, a named face, lines (no face), alternatives, states (in words only), logo files |
 | 38 | Kia (`kia`) | 9 | 6 | 4 | 2 | about, lines (no stand-in), alternatives, states (in words only) |
 | 39 | Claude (Anthropic) (`claude`) | 8 | 4 | 1 | · | about, lines (no stand-in), alternatives, states (none), logo files |
-| 40 | SK텔레콤 (`sktelecom`) | 7 | 3 | 2 | · | mark, about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 40 | SK텔레콤 (`sktelecom`) | 7 | 3 | 2 | · | mark, lead colour, about, lines (no stand-in), alternatives, states (in words only), logo files |
 | 41 | Starbucks (`starbucks`) | · | · | · | · | every value (written from prose), about, logo files |
 | 42 | Spotify (`spotify`) | 5 | 2 | 4 | · | about, lines (no stand-in), alternatives, spacing, states (in words only), logo files |
 | 43 | Duolingo (`duolingo`) | 10 | 3 | · | 2 | body size, about, lines (no stand-in), alternatives, parts, states (in words only), logo files |
@@ -95,16 +95,16 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 47 | Millie (`millie`) | 5 | 4 | 4 | · | lead colour, about, spacing, states (in words only), logo files |
 | 48 | NHN Cloud (`nhncloud`) | 5 | 3 | 4 | 1 | about, logo files |
 | 49 | flex (`flex`) | 4 | 4 | 4 | · | lead colour, body size, about, states (in words only), logo files |
-| 50 | Microsoft (`microsoft`) | 10 | 6 | 1 | · | about, lines (no stand-in), states (in words only), logo files |
-| 51 | MUJI (`muji`) | 8 | 3 | 1 | · | body size, about, logo files |
+| 50 | Microsoft (`microsoft`) | 10 | 6 | 1 | · | about, lines (sizes do not name their face), states (in words only), logo files |
+| 51 | MUJI (`muji`) | 8 | 6 | 1 | · | body size, about, logo files |
 | 52 | OpenAI (`openai`) | · | · | · | · | every value (written from prose), about, logo files |
 | 53 | Elice (`elice`) | 10 | 6 | 4 | 1 | about, lines (sizes do not name their face), alternatives, logo files |
 | 54 | Tesla (`tesla`) | 6 | · | 4 | 1 | mark, body size, about, sizes, lines (no sizes), alternatives, states (in words only), logo files |
 | 55 | KakaoPage (`kakaopage`) | 5 | 3 | 1 | · | about, a named face, lines (no face), alternatives, states (in words only), logo files |
 | 56 | Hana Bank (`hana`) | 10 | 6 | 3 | · | mark, about, lines (no stand-in), alternatives, states (in words only), logo files |
 | 57 | Remember (`remember`) | 7 | 2 | 4 | · | lead colour, about, states (in words only), logo files |
-| 58 | Woori Bank (`wooribank`) | 7 | 2 | 3 | · | mark, body size, about, a named face, lines (no face), alternatives, states (in words only), logo files |
-| 59 | Upbit (`upbit`) | 10 | 2 | 2 | · | about, a named face, lines (no face), alternatives, states (in words only) |
+| 58 | Woori Bank (`wooribank`) | 7 | 2 | 3 | · | mark, lead colour, body size, about, a named face, lines (no face), alternatives, states (in words only), logo files |
+| 59 | Upbit (`upbit`) | 10 | 2 | 2 | · | lead colour, about, a named face, lines (no face), alternatives, states (in words only) |
 | 60 | Pinterest (`pinterest`) | 7 | 3 | 4 | · | body size, about, lines (no stand-in), alternatives, states (in words only), logo files |
 | 61 | Kyobo Book Centre (`kyobobook`) | 10 | 6 | 4 | · | about, lines (sizes do not name their face), alternatives, logo files |
 | 62 | CatchTable (`catchtable`) | 7 | 4 | 4 | · | body size, about, lines (no stand-in), alternatives, states (in words only), logo files |
@@ -132,7 +132,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 84 | Coinone (`coinone`) | 9 | 1 | 4 | · | body size, about, lines (no stand-in), alternatives, logo files |
 | 85 | goorm (`goorm`) | 10 | 5 | 4 | 2 | about, lines (sizes do not name their face), states (in words only), logo files |
 | 86 | KB Pay (`kbpay`) | 10 | 6 | 4 | · | mark, about, lines (no stand-in), alternatives, logo files |
-| 87 | Stripe (`stripe`) | 9 | 2 | 2 | · | about, a named face, lines (no face), alternatives, states (in words only), logo files |
+| 87 | Stripe (`stripe`) | 9 | 2 | 2 | · | lead colour, about, a named face, lines (no face), alternatives, states (in words only), logo files |
 | 88 | Alan (`alan`) | 10 | 2 | 2 | · | body size, about, lines (no stand-in), alternatives, spacing, logo files |
 | 89 | ElevenLabs (`elevenlabs`) | 5 | 3 | · | · | about, lines (sizes do not name their face), alternatives, parts, states (none), logo files |
 | 90 | Timee (`timee`) | 10 | 6 | 4 | 3 | mark, about, states (in words only), logo files |
@@ -152,7 +152,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 104 | Nintendo (`nintendo`) | 10 | 5 | 3 | · | about, lines (no stand-in), alternatives, states (in words only), logo files |
 | 105 | Wise (`wise`) | 7 | 3 | · | · | about, lines (sizes do not name their face), alternatives, parts, states (none), logo files |
 | 106 | Codeit (`codeit`) | 10 | 6 | 4 | · | mark, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
-| 107 | Laftel (`laftel`) | 9 | 1 | · | · | about, spacing, parts, states (in words only), logo files |
+| 107 | Laftel (`laftel`) | 9 | 6 | · | · | about, lines (no weight), spacing, parts, states (in words only), logo files |
 | 108 | Watcha (`watcha`) | 10 | 4 | 1 | · | body size, about |
 | 109 | Supabase (`supabase`) | 1 | 3 | · | · | about, lines (sizes do not name their face), parts, states (none), logo files |
 | 110 | Alipay (`alipay`) | 7 | 3 | · | 1 | mark, about, a named face, alternatives, spacing, parts, states (none), logo files |
@@ -161,7 +161,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 113 | Triple (`triple`) | · | · | · | · | every value (written from prose), mark, about, logo files |
 | 114 | Cathay (`cathay`) | 10 | 5 | 1 | 3 | mark, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 115 | FuriosaAI (`furiosaai`) | 10 | 5 | 4 | 1 | about, lines (no stand-in), alternatives, logo files |
-| 116 | ClickHouse (`clickhouse`) | 9 | 1 | · | · | about, alternatives, parts, states (none), logo files |
+| 116 | ClickHouse (`clickhouse`) | 9 | 5 | · | · | about, alternatives, parts, states (none), logo files |
 | 117 | FLO (`flo`) | · | · | · | · | every value (written from prose), about, logo files |
 | 118 | CJ ONSTYLE (`cjonstyle`) | 10 | 6 | 4 | · | mark, about, states (in words only), logo files |
 | 119 | Slack (`slack`) | · | · | · | · | every value (written from prose), about, logo files |
@@ -171,7 +171,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 123 | 42dot (`42dot`) | 10 | 6 | 4 | · | about, lines (no stand-in), alternatives, logo files |
 | 124 | JANDI (`jandi`) | 6 | 3 | 3 | · | body size, about, states (in words only), logo files |
 | 125 | Saramin (`saramin`) | 10 | 6 | 4 | 2 | mark, about, logo files |
-| 126 | 강남언니 (`gangnamunni`) | 5 | 3 | 3 | · | lead colour, about, lines (no stand-in), alternatives, logo files |
+| 126 | Unni (`gangnamunni`) | 5 | 3 | 3 | · | lead colour, about, lines (no stand-in), alternatives, logo files |
 | 127 | SSG.COM (`ssg`) | 10 | 6 | 3 | · | mark, about, states (in words only), logo files |
 | 128 | 3o3 (`3o3`) | 10 | 6 | 4 | · | mark, about, logo files |
 | 129 | IICOMBINED (`iicombined`) | 7 | 6 | 3 | · | about, lines (no stand-in), alternatives, states (in words only), logo files |
@@ -182,7 +182,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 134 | Heydealer (`heydealer`) | 5 | 6 | 4 | 3 | about, lines (no stand-in), alternatives, states (in words only), logo files |
 | 135 | NHN (`nhn`) | 8 | 3 | 2 | · | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 136 | Headspace (`headspace`) | 10 | 3 | 3 | 1 | mark, body size, about, lines (no stand-in), alternatives, spacing, logo files |
-| 137 | GitHub (`github`) | 10 | 1 | 4 | 3 | about, alternatives, logo files |
+| 137 | GitHub (`github`) | 10 | 6 | 4 | 3 | about, alternatives, logo files |
 | 138 | Lezhin Comics (`lezhin`) | 10 | 6 | · | 2 | about, parts, states (in words only), logo files |
 | 139 | NVIDIA (`nvidia`) | · | · | · | · | every value (written from prose), mark, about, logo files |
 | 140 | Payhere (`payhere`) | 10 | 6 | 4 | 3 | about, states (in words only), logo files |
@@ -191,7 +191,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 143 | Gmarket (`gmarket`) | 10 | 6 | 1 | · | about, lines (sizes do not name their face), alternatives, states (in words only) |
 | 144 | 다방 (`dabang`) | 6 | 2 | 4 | · | lead colour, about, logo files |
 | 145 | Classting (`classting`) | 10 | 6 | · | 3 | about, parts, states (none), logo files |
-| 146 | Asana (`asana`) | 10 | 6 | 4 | · | about, lines (no stand-in), alternatives, logo files |
+| 146 | Asana (`asana`) | 10 | 6 | 4 | · | about, lines (sizes do not name their face), alternatives, logo files |
 | 147 | SpaceX (`spacex`) | 3 | · | 2 | · | mark, body size, about, sizes, lines (no sizes), states (in words only), logo files |
 | 148 | Adyen (`adyen`) | 10 | · | 1 | · | body size, about, sizes, lines (no sizes), alternatives, spacing, logo files |
 | 149 | CGV (`cgv`) | 6 | 3 | 4 | · | mark, lead colour, about, states (in words only), logo files |
@@ -210,7 +210,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 162 | Ollama (`ollama`) | 6 | 4 | · | · | lead colour, about, a named face, alternatives, parts, states (none), logo files |
 | 163 | Finda (`finda`) | 10 | 6 | 4 | · | about, lines (sizes do not name their face), alternatives, logo files |
 | 164 | Cloudflare (`cloudflare`) | 10 | 6 | 3 | 3 | about, logo files |
-| 165 | Framer (`framer`) | 5 | 1 | 1 | 1 | body size, about, lines (sizes do not name their face), alternatives, states (none), logo files |
+| 165 | Framer (`framer`) | 5 | 1 | 1 | 1 | lead colour, body size, about, lines (sizes do not name their face), alternatives, states (none), logo files |
 | 166 | Hashicorp (`hashicorp`) | 10 | 4 | · | 1 | mark, about, lines (sizes do not name their face), alternatives, parts, states (none), logo files |
 | 167 | Wadiz (`wadiz`) | · | · | · | · | every value (written from prose), about, logo files |
 | 168 | Scatter Lab (`scatterlab`) | 10 | 6 | 3 | 1 | mark, about, lines (sizes do not name their face), states (in words only), logo files |
@@ -255,7 +255,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 207 | POZAlabs (`pozalabs`) | 7 | 6 | 1 | · | about, lines (sizes do not name their face), alternatives, logo files |
 | 208 | Mercury (`mercury`) | 10 | 1 | 2 | · | body size, about, lines (no stand-in), alternatives, logo files |
 | 209 | VoltAgent (`voltagent`) | · | · | · | · | every value (written from prose), mark, about, logo files |
-| 210 | Snapchat (`snapchat`) | 9 | 4 | 4 | 1 | about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 210 | Snapchat (`snapchat`) | 9 | 4 | 4 | 1 | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 211 | Expo (`expo`) | 9 | 5 | 2 | · | about, states (in words only), logo files |
 | 212 | Bithumb (`bithumb`) | 10 | 5 | 2 | 1 | about, lines (no stand-in), alternatives, states (in words only), logo files |
 | 213 | Lovable (`lovable`) | 4 | 6 | · | · | mark, lead colour, about, lines (no stand-in), alternatives, parts, states (in words only), logo files |
@@ -265,7 +265,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 217 | TellingMe (`tellingme`) | 8 | 4 | 2 | 1 | body size, about, lines (no stand-in), alternatives, logo files |
 | 218 | Wavve (`wavve`) | 7 | 4 | 1 | · | lead colour, body size, about, states (in words only), logo files |
 | 219 | Moreh (`moreh`) | 10 | 6 | 4 | · | about, logo files |
-| 220 | Pinkoi (`pinkoi`) | 10 | 6 | 2 | · | body size, about, lines (sizes do not name their face) |
+| 220 | Pinkoi (`pinkoi`) | 10 | 6 | 2 | · | body size, about |
 | 221 | Too Good To Go (`toogoodtogo`) | 10 | 2 | 1 | · | mark, lead colour, about, lines (no stand-in), alternatives, spacing, logo files |
 | 222 | Cake (`cakeresume`) | · | · | · | · | every value (written from prose), about |
 | 223 | POSTYPE (`postype`) | 10 | 6 | 4 | · | about, lines (no stand-in), alternatives, logo files |
@@ -281,7 +281,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 233 | SmartHR (`smarthr`) | 10 | 6 | 3 | · | body size, about, a named face, lines (no face), alternatives |
 | 234 | Uniqlo (`uniqlo`) | · | · | · | · | every value (written from prose), mark, about, logo files |
 | 235 | Omnichat (`omnichat`) | 10 | 6 | 4 | 2 | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
-| 236 | Fourdesire (`sparkful`) | 10 | 6 | 2 | · | about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 236 | Fourdesire (`sparkful`) | 10 | 6 | 1 | · | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 237 | Cookpad (`cookpad`) | 10 | 3 | 2 | 1 | about, lines (no stand-in), alternatives, logo files |
 | 238 | Typed (Business Canvas) (`typed`) | 10 | 6 | 1 | 2 | mark, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 239 | RIDI (`ridi`) | 10 | 3 | · | 1 | lead colour, body size, about, spacing, parts, states (in words only) |
@@ -308,9 +308,9 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 260 | ProtoPie (`protopie`) | 9 | 6 | 2 | · | about, lines (sizes do not name their face), alternatives, logo files |
 | 261 | PayPal (`paypal`) | 10 | 2 | 1 | · | body size, about, lines (no stand-in), alternatives, spacing, states (in words only), logo files |
 | 262 | ING (`ing`) | 10 | 1 | 1 | · | mark, body size, about, lines (no stand-in), alternatives, spacing, states (in words only), logo files |
-| 263 | DJI (`dji`) | 10 | 4 | 1 | · | body size, about, logo files |
+| 263 | DJI (`dji`) | 10 | 4 | 1 | · | lead colour, body size, about, logo files |
 | 264 | IKEA (`ikea`) | 10 | 2 | · | · | mark, body size, about, lines (no stand-in), alternatives, spacing, parts, states (in words only), logo files |
-| 265 | Pega UX Design System (`pega`) | 6 | 2 | 2 | · | mark, about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 265 | Pega UX Design System (`pega`) | 6 | 2 | 2 | · | mark, lead colour, about, lines (no stand-in), alternatives, states (in words only), logo files |
 | 266 | Klarna (`klarna`) | 10 | 2 | 1 | · | about, lines (no stand-in), alternatives, spacing, logo files |
 | 267 | Team Sparta (`teamsparta`) | 10 | 6 | 4 | · | mark, body size, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 268 | PAYCO (`payco`) | · | · | · | · | every value (written from prose), about, logo files |
@@ -328,14 +328,14 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 280 | Sentry (`sentry`) | · | · | · | · | every value (written from prose), mark, about, logo files |
 | 281 | Spoon (`spoon`) | · | · | · | · | every value (written from prose), about, logo files |
 | 282 | Spoqa (`spoqa`) | 10 | 5 | 3 | · | about, lines (no stand-in), alternatives, states (in words only), logo files |
-| 283 | Zapier (`zapier`) | 8 | 1 | 3 | · | about, alternatives, states (in words only), logo files |
+| 283 | Zapier (`zapier`) | 8 | 5 | 3 | · | about, alternatives, states (in words only), logo files |
 | 284 | Return Zero (`returnzero`) | 9 | 6 | 4 | · | mark, about, logo files |
-| 285 | Zoom (`zoom`) | 10 | 6 | 4 | 2 | about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 285 | Zoom (`zoom`) | 10 | 6 | 4 | 2 | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 286 | AmazingTalker (`amazingtalker`) | 10 | 6 | 1 | 3 | mark, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 287 | Toyota (`toyota`) | 3 | 4 | · | · | about, lines (no stand-in), alternatives, parts, states (none) |
 | 288 | Samsung Medical Center (`samsunghospital`) | 10 | 4 | 2 | · | mark, about, lines (no stand-in), alternatives, spacing, logo files |
 | 289 | GOV.UK (`govuk`) | 10 | 6 | 3 | 3 | about, lines (no stand-in), alternatives, states (in words only), logo files |
-| 290 | eslite (`eslite`) | 5 | 2 | 1 | · | about, a named face, lines (no face), alternatives |
+| 290 | eslite (`eslite`) | 5 | 2 | 1 | · | lead colour, about, a named face, lines (no face), alternatives |
 | 291 | maum.ai (ex-MindsLab) (`maum-ai`) | 10 | 6 | 3 | 2 | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 292 | Wisetracker (`wisetracker`) | 10 | 6 | 3 | 1 | body size, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 293 | Gogolook (`gogolook`) | · | · | · | · | every value (written from prose), about |
@@ -363,7 +363,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 315 | Mastercard (`mastercard`) | · | · | · | · | every value (written from prose), about, logo files |
 | 316 | W Concept (`wconcept`) | · | · | · | · | every value (written from prose), about, logo files |
 | 317 | Financial Times (`ft`) | 10 | 6 | 2 | · | mark, about, lines (no weight), alternatives, logo files |
-| 318 | Greenvines (`greenvines`) | 10 | 6 | 4 | · | about, lines (no stand-in), alternatives, states (none), logo files |
+| 318 | Greenvines (`greenvines`) | 10 | 6 | 4 | · | about, lines (sizes do not name their face), alternatives, states (none), logo files |
 | 319 | PIXNET (`pixnet`) | 10 | 4 | · | 3 | mark, about, lines (sizes do not name their face), alternatives, parts, states (none), logo files |
 | 320 | Dable (`dable`) | 10 | 6 | 4 | · | about, lines (sizes do not name their face), states (in words only), logo files |
 | 321 | Humanscape (`humanscape`) | 10 | 6 | 1 | · | about, logo files |
@@ -376,7 +376,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 328 | Appier (`appier`) | · | · | · | · | every value (written from prose), about |
 | 329 | SAKURA internet (`sakura-internet`) | 6 | 2 | 1 | 1 | about, lines (sizes do not name their face), alternatives, states (none) |
 | 330 | Mintlify (`mintlify`) | · | · | · | · | every value (written from prose), mark, about, logo files |
-| 331 | 카카오게임즈 (`kakaogames`) | 3 | 3 | · | · | lead colour, body size, about, lines (no stand-in), alternatives, parts, states (none), logo files |
+| 331 | Kakao Games (`kakaogames`) | 3 | 3 | · | · | lead colour, body size, about, lines (no stand-in), alternatives, parts, states (none), logo files |
 | 332 | Samsung Fire & Marine Insurance (`samsungfire`) | 10 | 4 | 3 | · | mark, body size, about, lines (no stand-in), alternatives, spacing, states (in words only), logo files |
 | 333 | Government24 (`gov24`) | 9 | 3 | 2 | · | about, lines (no stand-in), alternatives, logo files |
 | 334 | Fugle (`fugle`) | · | · | · | · | every value (written from prose), about, logo files |
@@ -396,8 +396,8 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 348 | Qonto (`qonto`) | 10 | 6 | 1 | · | about, lines (no weight), alternatives, spacing, logo files |
 | 349 | DeepSeek (`deepseek`) | 10 | 2 | · | · | about, lines (no weight), parts, states (in words only), logo files |
 | 350 | Workday (`workday`) | 10 | 4 | 4 | 1 | mark, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
-| 351 | Zara (`zara`) | 10 | 1 | 2 | · | lead colour, body size, about, lines (no stand-in), alternatives, spacing, logo files |
-| 352 | 숲 (`soop`) | 5 | 2 | 4 | · | about, states (in words only), logo files |
+| 351 | Zara (`zara`) | 10 | 1 | 2 | · | lead colour, body size, about, lines (sizes do not name their face), alternatives, spacing, logo files |
+| 352 | SOOP (`soop`) | 5 | 2 | 4 | · | about, states (in words only), logo files |
 | 353 | Everytime (`everytime`) | 9 | 2 | 1 | · | mark, body size, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 354 | Rakuten (`rakuten`) | 10 | 5 | 4 | · | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 355 | Cal.com (`cal`) | · | · | · | · | every value (written from prose), about, logo files |
@@ -420,7 +420,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 372 | PortOne (`portone`) | 10 | 6 | 3 | · | about, lines (sizes do not name their face), alternatives, logo files |
 | 373 | 91APP (`91app`) | · | · | · | · | every value (written from prose), about |
 | 374 | Taobao (`taobao`) | 10 | 4 | 1 | · | about, a named face, lines (no face), alternatives, spacing, states (in words only), logo files |
-| 375 | NRISE (WIPPY) (`nrise`) | 10 | 6 | 4 | 1 | mark, about, states (in words only), logo files |
+| 375 | NRISE (WIPPY) (`nrise`) | 10 | 6 | 4 | 1 | mark, about, logo files |
 | 376 | BBVA (`bbva`) | 6 | 2 | 2 | · | about, lines (no stand-in), alternatives, spacing, logo files |
 | 377 | Rayark (`rayark`) | · | · | · | · | every value (written from prose), mark, about, logo files |
 | 378 | Cubo Ai (`cuboai`) | 10 | 6 | 2 | 1 | mark, about, lines (no stand-in), alternatives, states (in words only), logo files |
@@ -438,8 +438,8 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 390 | NHS website (`nhs`) | 10 | 5 | 2 | · | about, lines (no weight), alternatives, spacing, logo files |
 | 391 | Dell (`dell`) | · | · | · | · | every value (written from prose), about, logo files |
 | 392 | GMO Pepabo (Inhouse) (`pepabo`) | 10 | 6 | 4 | 2 | body size, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
-| 393 | NS (`ns`) | 10 | 2 | 2 | · | about, lines (no stand-in), alternatives, spacing, logo files |
-| 394 | ABEMA (`abema`) | 10 | 6 | 4 | 2 | about, lines (no stand-in), alternatives, logo files |
+| 393 | NS (`ns`) | 10 | 2 | 2 | · | lead colour, about, lines (no stand-in), alternatives, spacing, logo files |
+| 394 | ABEMA (`abema`) | 10 | 6 | 4 | 2 | about, lines (sizes do not name their face), alternatives, logo files |
 | 395 | Bito (`bito`) | 10 | 3 | · | · | about, lines (sizes do not name their face), alternatives, parts, states (in words only), logo files |
 | 396 | HP (`hp`) | · | · | · | · | every value (written from prose), mark, about, logo files |
 | 397 | Deliveroo (`deliveroo`) | 10 | 6 | 4 | 2 | mark, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
@@ -480,13 +480,13 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 432 | Dropbox (`dropbox`) | 10 | 6 | 3 | · | mark, about, lines (no stand-in), alternatives, states (none), logo files |
 | 433 | Selectstar (`selectstar`) | 10 | 6 | 4 | 3 | about, lines (sizes do not name their face), states (in words only), logo files |
 | 434 | The Verge (`theverge`) | · | · | · | · | every value (written from prose), about, logo files |
-| 435 | Cash App (`cashapp`) | 10 | 6 | 3 | · | about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 435 | Cash App (`cashapp`) | 10 | 6 | 3 | · | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 436 | Intercom (`intercom`) | · | · | · | · | every value (written from prose), mark, about, logo files |
 | 437 | Pairs (`pairs`) | 10 | 6 | 3 | · | about, lines (no weight), spacing, states (in words only) |
 | 438 | 17LIVE (`17live`) | · | · | · | · | every value (written from prose), mark, about, logo files |
-| 439 | Sendbird (`sendbird`) | 10 | 5 | 2 | · | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
+| 439 | Sendbird (`sendbird`) | 10 | 5 | 2 | · | about, alternatives, states (in words only), logo files |
 | 440 | Studysapuri (`studysapuri`) | 10 | 6 | 2 | · | mark, about, lines (no weight), spacing, logo files |
-| 441 | 원스토어 (`onestore`) | 4 | 1 | 2 | · | lead colour, about, a named face, lines (no face), alternatives, spacing, states (in words only), logo files |
+| 441 | ONEstore (`onestore`) | 4 | 1 | 2 | · | lead colour, about, a named face, lines (no face), alternatives, spacing, states (in words only), logo files |
 | 442 | ZOZOTOWN (`zozotown`) | 10 | 5 | · | 2 | mark, body size, about, a named face, lines (no face), alternatives, spacing, parts, states (in words only), logo files |
 | 443 | Gogoro (`gogoro`) | · | · | · | · | every value (written from prose), about |
 | 444 | MOZE (`moze`) | 10 | 5 | 1 | 2 | about, lines (sizes do not name their face), states (in words only), logo files |
@@ -508,15 +508,15 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 460 | Oura (`oura`) | 10 | 1 | 1 | · | body size, about, lines (no stand-in), alternatives, spacing, logo files |
 | 461 | Vinted (`vinted`) | 10 | 2 | 1 | · | about, lines (no stand-in), alternatives, spacing, logo files |
 | 462 | Bigin (`bigin`) | 10 | 6 | 3 | 3 | about, lines (no stand-in), alternatives, states (in words only), logo files |
-| 463 | Intuit QuickBooks (`intuit`) | 5 | 2 | · | · | about, lines (no stand-in), alternatives, parts, states (none), logo files |
-| 464 | Farfetch (`farfetch`) | 7 | 4 | 3 | · | mark, body size, about, lines (no stand-in), alternatives, states (in words only), logo files |
-| 465 | Mega Bank (`megabank`) | 10 | 3 | 3 | · | mark, about, a named face, lines (no face), alternatives, spacing, logo files |
+| 463 | Intuit QuickBooks (`intuit`) | 5 | 2 | · | · | lead colour, about, lines (no stand-in), alternatives, parts, states (none), logo files |
+| 464 | Farfetch (`farfetch`) | 7 | 4 | 3 | · | mark, body size, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
+| 465 | Mega Bank (`megabank`) | 10 | 3 | 2 | · | mark, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 466 | Fujitsu (`fujitsu`) | 10 | 3 | 4 | · | mark, body size, about, lines (no stand-in), alternatives, spacing, logo files |
 | 467 | Goodoc (`goodoc`) | 10 | 2 | 1 | · | body size, about, alternatives, spacing, logo files |
 | 468 | Odoo (`odoo`) | 10 | 2 | 3 | · | mark, body size, about, lines (sizes do not name their face), alternatives, spacing, logo files |
 | 469 | Yourator (`yourator`) | 10 | 6 | 1 | 3 | mark, about, lines (sizes do not name their face), alternatives, states (none), logo files |
 | 470 | JKOPay (`jkopay`) | · | · | · | · | every value (written from prose), mark, about, logo files |
-| 471 | Richart (`richart`) | 10 | 6 | 1 | 3 | mark, about, lines (sizes do not name their face), alternatives, states (none), logo files |
+| 471 | Richart (`richart`) | 10 | 6 | · | 3 | mark, about, lines (sizes do not name their face), alternatives, parts, states (none), logo files |
 | 472 | Sansan (`sansan`) | · | · | · | · | every value (written from prose), about, logo files |
 | 473 | E.SUN Bank (`esunbank`) | 10 | 6 | 3 | 1 | about, lines (sizes do not name their face), states (in words only), logo files |
 | 474 | Loom (`loom`) | 10 | 5 | 4 | 2 | about, lines (no stand-in), alternatives, logo files |
@@ -524,8 +524,8 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 476 | Chatwork (`chatwork`) | 7 | 6 | 2 | · | about, lines (no weight), alternatives, spacing |
 | 477 | EasyWallet (`easywallet`) | 10 | 6 | 4 | 2 | mark, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 478 | Fever (`fever`) | 10 | 2 | 2 | · | about, lines (no stand-in), alternatives, spacing, logo files |
-| 479 | SIXT (`sixt`) | 10 | 3 | 2 | · | mark, about, lines (no stand-in), alternatives, spacing, logo files |
-| 480 | Squarespace (`squarespace`) | 7 | 6 | 4 | · | body size, about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 479 | SIXT (`sixt`) | 10 | 3 | 2 | · | mark, about, alternatives, spacing, logo files |
+| 480 | Squarespace (`squarespace`) | 7 | 6 | 4 | · | body size, about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 481 | Mynavi (`mynavi`) | 5 | 2 | 1 | · | mark, lead colour, about, states (none), logo files |
 | 482 | BOOTH (`booth`) | 10 | 1 | 2 | · | about, lines (no stand-in), alternatives, spacing |
 | 483 | CrowdWorks (`crowdworks`) | 10 | 6 | 4 | · | body size, about, lines (no weight), states (in words only) |
@@ -533,9 +533,9 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 485 | FunNow (`funnow`) | 10 | 6 | 4 | · | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
 | 486 | KKday (`kkday`) | 10 | 6 | 1 | 3 | about, a named face, lines (no face), alternatives |
 | 487 | Ragic (`ragic`) | 10 | 6 | 2 | 3 | mark, about, lines (sizes do not name their face), states (in words only), logo files |
-| 488 | SurveyCake (`surveycake`) | 10 | 6 | 1 | 3 | about, lines (sizes do not name their face), alternatives, states (in words only), logo files |
+| 488 | SurveyCake (`surveycake`) | 10 | 6 | · | 3 | about, lines (sizes do not name their face), alternatives, parts, states (in words only), logo files |
 | 489 | Taishin Bank (`taishinbank`) | 3 | 1 | · | · | mark, lead colour, about, a named face, lines (no face), alternatives, spacing, parts, states (none), logo files |
-| 490 | Blinkist (`blinkist`) | 10 | 2 | 1 | · | mark, about, lines (no stand-in), alternatives, spacing, logo files |
+| 490 | Blinkist (`blinkist`) | 10 | 2 | 1 | · | mark, lead colour, about, lines (no stand-in), alternatives, spacing, logo files |
 | 491 | Chunghwa Telecom (`chunghwa`) | 10 | 5 | 3 | 1 | about, lines (sizes do not name their face), states (in words only), logo files |
 | 492 | Replicate (`replicate`) | · | · | · | · | every value (written from prose), about, logo files |
 | 493 | NIO (`nio`) | 8 | 2 | · | · | body size, about, lines (no stand-in), alternatives, spacing, parts, states (in words only), logo files |
@@ -548,10 +548,10 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 500 | Jeju Air (`jejuair`) | 10 | 3 | · | · | mark, body size, about, lines (no stand-in), alternatives, parts, states (in words only), logo files |
 | 501 | TADA (`tada`) | · | · | · | · | every value (written from prose), about, logo files |
 | 502 | Woori Card (`wooricard`) | 10 | 3 | 2 | · | mark, body size, about, lines (no stand-in), alternatives, spacing, logo files |
-| 503 | Recruit (`recruit`) | 7 | 2 | · | · | about, lines (no stand-in), alternatives, parts, states (none) |
+| 503 | Recruit (`recruit`) | 7 | 2 | · | · | lead colour, about, lines (no stand-in), alternatives, parts, states (none) |
 | 504 | AEON (`aeon`) | 4 | 4 | · | · | mark, body size, about, lines (sizes do not name their face), alternatives, spacing, parts, states (in words only), logo files |
 | 505 | 104 Job Bank (`104`) | 10 | 2 | 2 | 2 | about, a named face, lines (no face), alternatives |
-| 506 | EVA Air (`evaair`) | 5 | 3 | 2 | 1 | about, a named face, lines (no face), alternatives, states (none) |
+| 506 | EVA Air (`evaair`) | 5 | 3 | 2 | 1 | lead colour, about, a named face, lines (no face), alternatives, states (none) |
 | 507 | First Bank (`firstbank`) | 10 | 3 | 1 | · | body size, about, spacing, logo files |
 | 508 | PatternFly (`patternfly`) | 4 | 2 | 1 | · | about, lines (no stand-in), alternatives, states (none), logo files |
 | 509 | DeepL (`deepl`) | 10 | 2 | 3 | · | body size, about, lines (no stand-in), alternatives, spacing, logo files |
@@ -564,7 +564,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 516 | udn (`udn`) | 6 | 3 | 2 | · | about, states (in words only) |
 | 517 | Asleep (`asleep`) | 9 | 5 | 2 | 1 | about, states (in words only), logo files |
 | 518 | Hanatour (`hanatour`) | 10 | 3 | 2 | · | mark, about, logo files |
-| 519 | STORES (`stores`) | 10 | 5 | 3 | · | about, lines (no stand-in), alternatives, states (none), logo files |
+| 519 | STORES (`stores`) | 10 | 5 | 3 | · | about, lines (sizes do not name their face), alternatives, states (none), logo files |
 | 520 | Taiwan Mobile (`taiwanmobile`) | 10 | 6 | 2 | 1 | about, lines (sizes do not name their face), states (in words only), logo files |
 | 521 | Dr.Cha (Autopedia) (`autopedia`) | 5 | 5 | 3 | · | mark, about, states (in words only), logo files |
 | 522 | SIONIC AI (`sionic`) | 10 | 6 | 4 | · | mark, about, states (in words only), logo files |
@@ -572,7 +572,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 524 | WPS Office (`wps`) | 10 | 6 | 2 | · | mark, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 525 | National Health Insurance Service (`nhis`) | 8 | 3 | 2 | · | mark, lead colour, body size, about, lines (no stand-in), alternatives, spacing, logo files |
 | 526 | Hankyung (`hankyung`) | 10 | 6 | 2 | · | mark, about, spacing, states (in words only), logo files |
-| 527 | Bahamut (`bahamut`) | 10 | 4 | 2 | 1 | mark, about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 527 | Bahamut (`bahamut`) | 10 | 4 | 2 | 1 | mark, about, alternatives, states (in words only), logo files |
 | 528 | Typeform (`typeform`) | 10 | 1 | 2 | · | body size, about, lines (no stand-in), alternatives, spacing, logo files |
 | 529 | 42Maru (`42maru`) | 10 | 5 | 2 | · | mark, about, lines (no stand-in), alternatives, spacing, logo files |
 | 530 | Bolt (`bolt`) | 10 | 2 | 3 | · | lead colour, body size, about, spacing, logo files |
@@ -583,13 +583,13 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 535 | Hong Kong International Airport (`hkairport`) | 10 | 4 | · | · | mark, body size, about, lines (no stand-in), alternatives, parts, states (in words only), logo files |
 | 536 | Dailymotion (`dailymotion`) | 10 | 2 | 1 | · | lead colour, body size, about, lines (no stand-in), alternatives, spacing, logo files |
 | 537 | Ecosia (`ecosia`) | 10 | 2 | 1 | · | mark, about, lines (sizes do not name their face), alternatives, spacing, logo files |
-| 538 | Epidemic Sound (`epidemicsound`) | 10 | 2 | 2 | · | body size, about, lines (sizes do not name their face), alternatives, spacing, logo files |
+| 538 | Epidemic Sound (`epidemicsound`) | 10 | 2 | 2 | · | lead colour, body size, about, lines (sizes do not name their face), alternatives, spacing, logo files |
 | 539 | Just Eat (`justeat`) | 10 | 3 | 1 | · | mark, body size, about, lines (no stand-in), alternatives, logo files |
 | 540 | Nissan (`nissan`) | 10 | 2 | 1 | · | body size, about, lines (no stand-in), alternatives, spacing, logo files |
 | 541 | Vocus (`vocus`) | 10 | 6 | 4 | · | body size, about, states (in words only), logo files |
 | 542 | ZA Bank (`zabank`) | 10 | 3 | 2 | · | body size, about, lines (no stand-in), alternatives, logo files |
 | 543 | China Airlines (`china-airlines`) | 9 | 2 | 2 | 1 | about, a named face, lines (no face), alternatives, states (none) |
-| 544 | NewsPicks (`newspicks`) | 10 | 6 | 4 | · | about, a named face, lines (no face), alternatives, spacing |
+| 544 | NewsPicks (`newspicks`) | 10 | 6 | 4 | · | lead colour, about, a named face, lines (no face), alternatives, spacing |
 | 545 | Storytel (`storytel`) | 10 | 1 | 1 | · | body size, about, lines (no stand-in), alternatives, spacing, logo files |
 | 546 | Zalando (`zalando`) | 10 | 3 | 2 | · | about, lines (no stand-in), alternatives, spacing, logo files |
 | 547 | Celonis (`celonis`) | 10 | 2 | 1 | · | mark, lead colour, about, spacing, states (in words only), logo files |
@@ -609,13 +609,13 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 561 | Hyundai Hmall (`hmall`) | 10 | 2 | 2 | · | mark, body size, about, spacing, logo files |
 | 562 | Visit Korea (`visitkorea`) | 10 | 6 | 1 | · | mark, about, lines (no stand-in), alternatives, spacing, states (in words only), logo files |
 | 563 | Weibo (`weibo`) | 10 | 6 | 2 | · | mark, about, a named face, lines (no face), alternatives, logo files |
-| 564 | XPeng (`xpeng`) | 8 | 2 | 1 | · | body size, about, lines (no stand-in), alternatives, states (in words only), logo files |
+| 564 | XPeng (`xpeng`) | 8 | 2 | 1 | · | lead colour, body size, about, lines (no stand-in), alternatives, states (in words only), logo files |
 | 565 | BYD (`byd`) | 4 | 3 | 1 | · | mark, lead colour, body size, about, lines (no stand-in), alternatives, logo files |
 | 566 | 피터팬의 좋은방 구하기 (`peterpanz`) | 8 | 2 | 4 | · | mark, body size, about, lines (sizes do not name their face), alternatives, spacing, logo files |
 | 567 | Rakuten Securities (`rakutensec`) | 10 | 3 | 2 | · | body size, about, a named face, lines (no face), alternatives, logo files |
 | 568 | Serendie (`serendie`) | 8 | 5 | 1 | · | about, lines (sizes do not name their face), alternatives |
-| 569 | Daiwa Securities (`daiwa`) | 10 | 4 | 4 | · | body size, about, a named face, lines (no face), alternatives, spacing, logo files |
-| 570 | doda (`doda`) | 10 | 2 | 2 | · | body size, about, a named face, lines (no face), alternatives, spacing, logo files |
+| 569 | Daiwa Securities (`daiwa`) | 10 | 4 | 2 | · | body size, about, a named face, lines (no face), alternatives, spacing, states (in words only), logo files |
+| 570 | doda (`doda`) | 10 | 2 | 1 | · | body size, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 571 | Kodansha (`kodansha`) | 10 | 2 | 1 | · | mark, body size, about, lines (no stand-in), alternatives, spacing, logo files |
 | 572 | Mizuho Bank (`mizuho`) | 10 | 2 | 4 | · | mark, body size, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 573 | Tokyo Metropolitan Government (`tokyo-metropolitan`) | 10 | 2 | 2 | · | about, states (in words only), logo files |
@@ -639,13 +639,13 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 591 | Avanza (`avanza`) | 10 | 2 | 2 | · | about, lines (sizes do not name their face), alternatives, spacing, logo files |
 | 592 | China Times (中時新聞網) (`chinatimes`) | 10 | 6 | 4 | · | mark, body size, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 593 | Digital X (`digitalx`) | 10 | 2 | 1 | · | body size, about, logo files |
-| 594 | eMAG (`emag`) | 10 | 3 | 1 | · | body size, about, spacing, states (in words only), logo files |
+| 594 | eMAG (`emag`) | 10 | 3 | · | · | body size, about, spacing, parts, states (in words only), logo files |
 | 595 | Kaonavi (`kaonavi`) | 10 | 3 | 4 | · | body size, about, lines (sizes do not name their face), logo files |
 | 596 | Korea Expressway Corporation (`koexpressway`) | 10 | 6 | 2 | · | mark, lead colour, body size, about, lines (no stand-in), alternatives, spacing, states (in words only), logo files |
 | 597 | SBI Securities (`sbisec`) | 9 | 3 | 3 | · | body size, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 598 | Shueisha (`shueisha`) | 9 | 3 | 2 | · | mark, about, spacing, states (in words only), logo files |
 | 599 | Subaru (`subaru`) | 10 | 4 | 1 | · | about, a named face, lines (no face), alternatives, logo files |
-| 600 | Taiwan Railway (`railway`) | 10 | 3 | 3 | · | mark, body size, about, a named face, lines (no face), alternatives, spacing, logo files |
+| 600 | Taiwan Railway (`railway`) | 10 | 3 | 2 | · | mark, body size, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 601 | Tigerair Taiwan (`tigerair`) | 7 | 2 | 1 | · | mark, body size, about, spacing, states (in words only), logo files |
 | 602 | Toyo Keizai Online (`toyokeizai`) | 8 | 4 | 3 | · | mark, body size, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 603 | U-NEXT (`unext`) | 7 | 2 | 2 | · | mark, lead colour, body size, about, a named face, lines (no face), alternatives, logo files |
@@ -660,7 +660,7 @@ The numbers in the rows are how many the page shows: of ten colours, six sizes, 
 | 612 | Nan Shan Life (`nanshanlife`) | 10 | 2 | 3 | · | mark, body size, about, lines (sizes do not name their face), alternatives, logo files |
 | 613 | PARKnSHOP (`parknshop`) | 10 | 2 | 3 | · | mark, body size, about, spacing, logo files |
 | 614 | Rakus (`rakus`) | 10 | 6 | 2 | · | mark, about, lines (sizes do not name their face), spacing, states (in words only), logo files |
-| 615 | Shosetsuka ni Narou (小説家になろう) (`syosetu`) | 10 | 3 | 2 | · | mark, body size, about, a named face, lines (no face), alternatives, spacing, logo files |
+| 615 | Shosetsuka ni Narou (小説家になろう) (`syosetu`) | 10 | 3 | 2 | · | mark, lead colour, body size, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 616 | trivago (`trivago`) | 10 | 1 | 2 | · | body size, about, a named face, lines (no face), alternatives, spacing, logo files |
 | 617 | TVer (`tver`) | 10 | 4 | 1 | · | mark, lead colour, body size, about, a named face, lines (no face), alternatives, spacing, states (in words only), logo files |
 | 618 | Demae-can (`demaecan`) | 10 | 2 | 2 | · | body size, about, logo files |

@@ -2,8 +2,8 @@ import { ImageResponse } from "next/og";
 import { NextRequest, NextResponse } from "next/server";
 import { loadReference } from "@/lib/references/repository.server";
 import { getReferenceEnglishEditorial } from "@/lib/references/editorial";
-import { projectActiveReference } from "@/lib/references/consumer-adapter";
 import { siteName } from "@/lib/i18n/display-name";
+import { leadColor } from "@/lib/lead-color";
 
 /**
  * /og/reference?id=<id>[&artifact=evolution] — the share card for a catalog
@@ -19,22 +19,14 @@ export async function GET(request: NextRequest) {
   if (!loaded) return new NextResponse("Reference not found", { status: 404 });
 
   const editorial = getReferenceEnglishEditorial(id);
-  const projection = projectActiveReference(loaded);
   const evolution = request.nextUrl.searchParams.get("artifact") === "evolution" && editorial
     ? editorial.evolution[0]
     : null;
-  const colors = loaded.ast
-    ? Object.values(loaded.ast.tokens.colors)
-        .filter((value) => value.origin === "frontmatter" && value.confidence === "high")
-        .map((value) => value.value)
-        .filter((value, index, all) => all.indexOf(value) === index)
-        .slice(0, 6)
-    : [projection.detail.primary, projection.detail.background, projection.detail.foreground]
-        .filter((value, index, all): value is string => Boolean(value) && all.indexOf(value) === index)
-        .slice(0, 6);
-  const primary = loaded.ast?.tokens.colors.primary?.value
-    ?? loaded.ast?.identity.brandColor.value
-    ?? projection.detail.primary;
+  // Only the colours the page shows, and the main one only where the file names it (lib/lead-color.ts).
+  const recorded = Object.entries(loaded.ast?.tokens.colors ?? {}).filter(([, value]) => value.origin === "frontmatter" && value.confidence === "high").map(([name, { value }]) => ({ name, value }));
+  const colors = [...new Set(recorded.map((c) => c.value))].slice(0, 6);
+  const authored = Object.keys(loaded.entry.tokens?.colors ?? {});
+  const lead = leadColor([...recorded].sort((a, b) => authored.indexOf(a.name) - authored.indexOf(b.name)))?.value;
   // Hangul display names only on the Korean page's card (?lang=ko); English everywhere else.
   const name = editorial?.name ?? siteName(loaded.entry, request.nextUrl.searchParams.get("lang") === "ko" ? "ko" : "en");
   const checked = loaded.ast?.evidence?.checkedAt ?? loaded.quality.verifiedAt;
@@ -56,7 +48,7 @@ export async function GET(request: NextRequest) {
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ display: "flex", width: 18, height: 18, borderRadius: 9999, background: primary }} />
+            {lead ? <div style={{ display: "flex", width: 18, height: 18, borderRadius: 9999, background: lead }} /> : null}
             <div style={{ display: "flex", fontSize: 22, fontWeight: 600, letterSpacing: "0.06em", color: "#7c5cfc" }}>
               OH-MY-DESIGN / VERIFIED REFERENCE
             </div>

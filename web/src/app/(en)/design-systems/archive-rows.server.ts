@@ -28,6 +28,7 @@
 import { REGISTRY, REGISTRY_BY_ID, type RefEntry } from "@/data/registry.generated";
 import { asksFirst, ICON_BY_ID, ICON_RECORDS, LOGO_BY_ID, LOGO_RECORDS, type LogoRecord } from "@/lib/brand-logos";
 import { CJK_RE } from "@/lib/landing-a/resolve";
+import { leadColor } from "@/lib/lead-color";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 
 /* ─────────── logos ─────────── */
@@ -208,14 +209,15 @@ function hsl(hex: string): { h: number; s: number; l: number; c: number } {
 
 /**
  * The card swatches (owner, 2026-11-02: cards too plain): only the reference's
- * own colour tokens, never a derived or invented value. The primary colour first,
+ * own colour tokens, never a derived or invented value, and none from a file whose
+ * values were written from prose: its page shows none either. The main colour first,
  * then the most chromatic tokens whose hue differs from those already picked,
  * then the darkest and lightest neutrals if room is left. At most five.
  */
-export function paletteOf(r: Pick<RefEntry, "primaryColor" | "tokens">): string[] {
-  const all = [r.primaryColor, ...Object.values(r.tokens?.colors ?? {})]
-    .filter((v): v is string => typeof v === "string" && HEX6.test(v))
-    .map((v) => v.toLowerCase())
+export function paletteOf(r: Pick<RefEntry, "tokens">): string[] {
+  if (r.tokens?.source === "prose-derived") return [];
+  const recorded = Object.entries(r.tokens?.colors ?? {}).flatMap(([name, value]) => (typeof value === "string" && HEX6.test(value) ? [{ name, hex: value.toLowerCase() }] : []));
+  const all = recorded.map((c) => c.hex)
     .filter((v, i, list) => list.indexOf(v) === i);
   const picked: string[] = [];
   const near = (a: string, b: string) => {
@@ -223,7 +225,8 @@ export function paletteOf(r: Pick<RefEntry, "primaryColor" | "tokens">): string[
     const dh = Math.min(Math.abs(x.h - y.h), 360 - Math.abs(x.h - y.h));
     return dh < 20 && Math.abs(x.l - y.l) < 0.15;
   };
-  if (r.primaryColor && HEX6.test(r.primaryColor)) picked.push(r.primaryColor.toLowerCase());
+  const lead = leadColor(recorded);
+  if (lead) picked.push(lead.hex);
   for (const v of [...all].sort((a, b) => hsl(b).c - hsl(a).c)) {
     if (picked.length >= 5) break;
     if (hsl(v).c < 0.12 || picked.includes(v) || picked.some((p) => hsl(p).c >= 0.12 && near(p, v))) continue;

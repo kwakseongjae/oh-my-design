@@ -17,11 +17,12 @@ import { screensServicePath } from "@/components/screens/copy";
 import { ScreensNotice } from "@/components/screens/notice";
 import { SCREENS_NOTICE } from "@/components/screens/notice-copy";
 import { AGENT_MARKS } from "@/data/agent-marks";
-import { AGENTS, FIRST_AGENT, handoverOf, UNTRIED } from "@/data/agents";
+import { AGENTS, FIRST_AGENT, handoverOf, untriedLine } from "@/data/agents";
 import type { About, BrandPageModel, Fact, LogoCard, Part, ScreensSection, ShapeSection, TypeSection } from "@/lib/brand-page/page.server";
 import { contrastRatio } from "@/lib/contrast";
 import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, roleLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
 import { CopyDoc, DocProvider } from "./doc";
+import { Faces, InFace, WhenHere } from "./faces";
 import { groundFor, Sample } from "./sample";
 import { centred } from "@/components/kit/centred";
 import { LOGO_WORDS, LogoDues } from "@/components/kit/logo-words";
@@ -38,7 +39,8 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
   const values = Boolean(page.strip.length || page.facts.length || page.type || page.shape || page.parts.length);
   return (
     <DocProvider reference={page.id} md={designMd}>
-      <PageStart reference={page.id} stylesheets={page.stylesheets} />
+      <PageStart reference={page.id} />
+      <Faces faces={page.faces}>
       <div className="kit" lang={page.locale}>
         <div className="kit-w kit-end">
           <Hero page={page} t={t} />
@@ -65,6 +67,7 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
           <CopyDoc labels={t.copyShort} />
         </FollowBar>
       </div>
+      </Faces>
       <RightsNote locale={page.locale} values={values} source={(values && page.source) || page.official ? <Source page={values ? page : { ...page, source: null }} t={t} /> : undefined} />
     </DocProvider>
   );
@@ -121,7 +124,7 @@ function AboutSection({ about, t }: { about: About; t: BrandPageCopy }) {
               <p>{text}</p>
               {value.kind === "color" ? <em><u style={{ background: value.hex, color: contrastRatio(value.hex, "#ffffff") >= 4.5 ? "#ffffff" : "#13131a" }}>{value.hex}</u></em>
                 : value.kind === "part" ? <em><Sample sample={value.sample} word={t.parts.sample.main} still /></em>
-                  : line ? <em style={value.kind === "names" && value.css ? { fontFamily: value.css } : undefined}>{line}</em> : null}
+                  : line ? <InFace as="em" face={value.kind === "names" ? value.face : undefined}>{line}</InFace> : null}
             </div>
           );
         })}
@@ -144,10 +147,10 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
         {lead ? (
           <div className="kit-card bp-face">
             <div>
-              <strong style={lead.live && lead.name ? { fontFamily: lead.live } : undefined}>{lead.name || t.system}</strong>
+              <InFace as="strong" face={lead.name ? lead.live : undefined}>{lead.name || t.system}</InFace>
               {below ? <p>{below}</p> : null}
             </div>
-            {lead.live && lead.glyphs ? <div className="bp-glyphs" style={{ fontFamily: lead.live }} aria-hidden="true">{lead.glyphs}</div> : null}
+            {lead.live && lead.glyphs ? <InFace as="div" face={lead.live} only className="bp-glyphs" aria-hidden="true">{lead.glyphs}</InFace> : null}
           </div>
         ) : null}
         {others.map((face, i) => (
@@ -158,15 +161,20 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
         ))}
         {rows.length ? (
           <ul className="kit-card bp-sizes">
-            {line ? <li><small>{line}</small></li> : null}
-            {rows.map((r) => (
-              <li key={r.size}>
-                <code>{r.line ? `${r.size} / ${r.line}` : r.size}</code>
-                {r.specimen
-                  ? <span lang={r.specimen.lang} style={{ "--fz": `${r.size}px`, fontFamily: r.specimen.css, fontWeight: r.specimen.weight ?? r.weight } as CSSProperties}>{r.specimen.text}</span>
-                  : <span className="bp-size"><i style={{ "--fz": `${r.size}px` } as CSSProperties} /><small>{t.type.step(r.name, r.weight)}</small></span>}
-              </li>
-            ))}
+            {line ? <li><WhenHere needs={rows.flatMap((r) => r.specimen?.needs ?? [])} otherwise={<small>{t.type.onlySizes}</small>}><small>{line}</small></WhenHere></li> : null}
+            {rows.map((r) => {
+              const numbers = <span className="bp-size" data-room={r.specimen ? true : undefined} style={{ "--fz": `${r.size}px` } as CSSProperties}><i /><small>{t.type.step(r.name, r.weight)}</small></span>;
+              return (
+                <li key={r.size}>
+                  <code>{r.line ? `${r.size} / ${r.line}` : r.size}</code>
+                  {r.specimen ? (
+                    <WhenHere needs={r.specimen.needs} otherwise={numbers}>
+                      <span lang={r.specimen.lang} style={{ "--fz": `${r.size}px`, fontFamily: r.specimen.css, fontWeight: r.specimen.weight ?? r.weight } as CSSProperties}>{r.specimen.text}</span>
+                    </WhenHere>
+                  ) : numbers}
+                </li>
+              );
+            })}
           </ul>
         ) : null}
       </div>
@@ -175,7 +183,7 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
           <h3>{t.type.alternatives}</h3>
           {alternatives.map((a) => (
             <div key={a.family} className="kit-card">
-              <div lang={a.lang} style={{ fontFamily: a.css, fontWeight: a.weight }}>{a.sample}</div>
+              <InFace as="div" face={a} only lang={a.lang} style={{ fontWeight: a.weight }}>{a.sample}</InFace>
               <strong>{a.family}</strong>
               {alternativeLine(t.type, a) ? <p>{alternativeLine(t.type, a)}</p> : null}
               <div className="bp-foot">
@@ -224,7 +232,7 @@ function Shape({ shape, t }: { shape: ShapeSection; t: BrandPageCopy }) {
 }
 
 function Parts({ parts, t }: { parts: readonly Part[]; t: BrandPageCopy }) {
-  const own = ownLine(t.parts, parts.map((p) => p.sample));
+  const samples = parts.map((p) => p.sample), own = ownLine(t.parts, samples), plain = ownLine(t.parts, samples, false);
   return (
     <section className="kit-sec" aria-labelledby="parts-heading">
       <h2 id="parts-heading">{t.parts.title}</h2>
@@ -232,12 +240,16 @@ function Parts({ parts, t }: { parts: readonly Part[]; t: BrandPageCopy }) {
         {parts.map((part) => (
           <div key={part.sample.name} className="kit-card bp-plate bp-part" data-ground={groundFor(part.sample)}>
             <Sample sample={part.sample} word={t.parts.sample[part.kind]} />
-            <small>{t.parts.kind[part.kind]}</small>
-            <small>{t.parts.spec(part.sample)}</small>
+            <div className="bp-said">
+              <small>{t.parts.kind[part.kind]}</small>
+              <small>{t.parts.spec(part.sample)}</small>
+              {/* A product's button beside its marketing site's is not one set, so each part says where it was read. */}
+              {part.sample.site ? <small>{part.sample.site}</small> : null}
+            </div>
           </div>
         ))}
       </div>
-      {own ? <p className="kit-note">{own}</p> : null}
+      <WhenHere needs={samples.flatMap((s) => s.family?.needs ?? [])} otherwise={plain ? <p className="kit-note">{plain}</p> : null}>{own ? <p className="kit-note">{own}</p> : null}</WhenHere>
     </section>
   );
 }
@@ -314,8 +326,8 @@ function Connect({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
       <h2 id="connect-heading">{t.agents.title}</h2>
       <div className="kit-panel">
         <ConnectPanel
-          reference={page.id} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT)} label={t.agents.list} said={COPY_SAID[page.locale]}
-          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} />, untried: a.steps ? null : UNTRIED[page.locale] }))}
+          reference={page.id} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT.brand)} label={t.agents.list} said={COPY_SAID[page.locale]}
+          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} />, untried: untriedLine(a, page.locale) }))}
         />
       </div>
     </section>

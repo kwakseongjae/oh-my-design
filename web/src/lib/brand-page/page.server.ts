@@ -13,6 +13,7 @@ import { brandCard, shortName } from "@/lib/brand-card.server";
 import { bestTextOn, contrastRatio } from "@/lib/contrast";
 import { getDesignSystem, getRelatedReferences } from "@/lib/design-systems";
 import { lookupFont } from "@/lib/font-registry";
+import { webFace } from "@/lib/fonts/runtime-family";
 import { getSubstitutes, type FontScript, type FontSubstitute } from "@/lib/fonts/substitutes";
 import { NO_COUNTS, type Popularity } from "@/lib/popularity";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
@@ -26,7 +27,8 @@ import { screensOf } from "@/lib/screens/source.server";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { placeOf, say, type NoteSource, type NoteValue } from "./notes";
 import { brandNotes } from "./notes.server";
-import { firstFamily, glyphsFor, isSystemFace, lineFor, sampleFor, type ColorModel, type ComponentSample, type FontFace, type Swatch, type TypeStep } from "./recorded";
+import { plainName, SCRIPT_LANG } from "./faces.server";
+import { firstFamily, glyphsFor, isSystemFace, lineFor, sampleFor, type ColorModel, type ComponentSample, type Face, type FontFace, type Swatch, type TypeStep } from "./recorded";
 import { editionOf, recordedOf } from "./recorded.server";
 import { colourLabel } from "./colour-words";
 import { colourLine } from "./words";
@@ -46,14 +48,18 @@ export interface About { lede: string; body: string[]; points: { title: string; 
 export type FaceTerms = "open" | "device" | "apple" | "paid" | "own" | "mixed" | null;
 export interface ShownFace extends FontFace { roles: string[]; /** The systems its file places it on: "ios", "android", "web". */ platforms: string[]; terms: FaceTerms; /** Its file says only where it is used, not that it is the main face: the page says where. */ placed?: true; /** Glyphs in its script, when it loads. */ glyphs?: string }
 /** Another face that can stand in for the brand's own. It is one everywhere it is named: the group it stands in says so. */
-export interface Alternative { family: string; /** The faces it stands in for, as the page names them. */ instead: string[]; css: string; sample: string; /** The weight the sample is set in, where its file says which it needs. */ weight?: number; lang: string; scripts: FontScript[]; free: boolean; reason: string | null; /** How far its letters are from the brand's, in percent. */ off: { height: number; width: number } | null; code: string | null }
-export interface TypeRow { size: number; line: string | null; name: string; weight?: number; /** `weight`: the one a stand-in needs to look like the recorded one. */ specimen?: { css: string; text: string; lang: string; weight?: number } }
+export interface Alternative extends Face { family: string; /** The faces it stands in for, as the page names them. */ instead: string[]; sample: string; /** The weight the sample is set in, where its file says which it needs. */ weight?: number; lang: string; scripts: FontScript[]; free: boolean; reason: string | null; /** How far its letters are from the brand's, in percent. */ off: { height: number; width: number } | null; code: string | null }
+export interface TypeRow { size: number; line: string | null; name: string; weight?: number; /** `weight`: the one a stand-in needs to look like the recorded one. */ specimen?: Face & { text: string; lang: string; weight?: number } }
 export interface TypeSection {
   lead: ShownFace | null;
   others: ShownFace[];
   rows: TypeRow[];
-  /** In which face the rows are set, when it is not the large one: other recorded faces, stand-ins, or none that loads. */
-  set: { by: "lead" } | { by: "recorded" | "alternatives"; names: string[] } | { by: "none" };
+  /**
+   * In which faces the rows are set. `web`: those every visitor sees ("" for the device's own); `device`: faces that some
+   * devices show in place of those, `partly` when not in every drawn row; `standins`: per face that is not drawn here, what
+   * its rows are set in; `left`: how many rows show their size alone.
+   */
+  set: { web: string[]; device: { names: string[]; on: "apple" | "some"; partly: boolean }[]; standins: { face: string; names: string[] }[]; left: number };
   alternatives: Alternative[];
 }
 
@@ -64,6 +70,9 @@ export interface ShapeSection {
   /** The brand's colour for the drawings, and whether it would vanish on a white or on a dark cell. */
   color: string | null; pale: boolean; deep: boolean;
 }
+
+/** One web face: the family its stylesheet names, and a weight and letters the page really asks it for. */
+export interface WebFace { family: string; href: string; weight: number; text: string }
 
 export interface LogoCard { key: string; picture: LogoPicture; onDark: boolean }
 export type PartKind = "main" | "secondary" | "danger" | "button" | "input" | "badge" | "tab";
@@ -94,7 +103,8 @@ export interface BrandPageModel {
   /** Where the values were read, and the last day somebody looked. */
   source: { hosts: { name: string; url: string }[]; more: number; checked: string | null } | null;
   official: string | null;
-  stylesheets: readonly string[];
+  /** The web faces the page draws in, each with its one stylesheet, and the letters that show it is here. */
+  faces: readonly WebFace[];
   near: BrandCardData[];
 }
 
@@ -183,14 +193,12 @@ const ROWS = 6;
 const tidy = (length: string) => length.replace(/\d+\.\d+/, (n) => String(Math.round(Number(n) * 10) / 10));
 
 /**
- * Six sizes from the largest down, each once, the body text among them; those whose face loads when there are any.
- * `weighted`: only sizes with a recorded weight, when they are to be set in another face. Of two steps of one size the
- * one that records more is shown.
+ * Six sizes from the largest down, each once, the body text among them. Of two steps of one size the one that records more
+ * is shown. Whether a size can be drawn does not matter here: one that cannot be keeps its place, and shows its numbers.
  */
-export function typeRows(scale: readonly TypeStep[], weighted = false): TypeStep[] {
-  const drawn = scale.filter((s) => s.specimen), heavy = scale.filter((s) => s.weight);
-  const said = (s: TypeStep) => Number(Boolean(s.lineHeight)) + Number(Boolean(s.weight));
-  const from = (drawn.length ? drawn : weighted && heavy.length ? heavy : scale).filter((s, _, all) => all.filter((o) => o.size === s.size).reduce((best, o) => (said(o) > said(best) ? o : best)) === s);
+export function typeRows(scale: readonly TypeStep[]): TypeStep[] {
+  const said = (s: TypeStep) => Number(Boolean(s.weight)) * 3 + Number(Boolean(s.lineHeight)) * 2 + Number(Boolean(s.specimen));
+  const from = scale.filter((s, _, all) => all.filter((o) => o.size === s.size).reduce((best, o) => (said(o) > said(best) ? o : best)) === s);
   const last = from.length - 1;
   const at = from.length <= ROWS ? from.map((_, i) => i) : Array.from({ length: ROWS }, (_, i) => Math.round((i * last) / (ROWS - 1)));
   const bodySize = BODIES(scale)[0]?.size;
@@ -234,8 +242,6 @@ function facesOf(fonts: readonly FontFace[], records: Data, locale: PageLocale):
   return { lead, others: shown.filter((f) => f !== lead).sort((a, b) => oneLanguage(a) - oneLanguage(b)) };
 }
 
-const SCRIPT_LANG: Record<FontScript, string> = { latin: "en", hangul: "ko", kana: "ja", "han-hant": "zh-Hant", "han-hans": "zh-Hans" };
-const FAMILY_NAME = (family: string) => family.replace(/ Variable$/, "");
 
 /** How far a stand-in's letters are from the brand's own, in percent, as measured; the worst of its scripts. */
 function offOf(entries: readonly FontSubstitute[]): Alternative["off"] {
@@ -288,11 +294,11 @@ function alternativesOf(id: string, faces: readonly ShownFace[], records: Data, 
     const lang = SCRIPT_LANG[scripts.find((s) => s !== "latin") ?? "latin"];
     const reasons = [...new Set(entries.flatMap((s) => (s.reason ? [s.reason[locale]] : [])))];
     const { sample, instead } = weightsOf(records, entries[0]), cut = cutOf(family, sample);
-    const css = `"${cut ?? family}", sans-serif`;
+    const drawn = cut ?? family;
     // The code is for all the text, so it sets no weight; what the weights turn into stands beside it.
     const said = [...(instead.length ? [`its weights for the brand's: ${instead.join(", ")}`] : []), ...(cut ? [`each weight is a family of its own: ${Object.entries(CUTS[family]).map(([w, name]) => `${name} (${w})`).join(", ")}`] : [])];
     return {
-      family: FAMILY_NAME(family), css, instead: [...new Set(entries.map((s) => faces.find((f) => f.family === s.brandFamily)!.name))], sample: { ko: "가격 1,284", ja: "価格 1,284", "zh-Hant": "價格 1,284", "zh-Hans": "价格 1,284" }[lang] ?? "Price 1,284", lang, scripts,
+      family: plainName(family), css: `"${drawn}"`, needs: [drawn], instead: [...new Set(entries.map((s) => faces.find((f) => f.family === s.brandFamily)!.name))], sample: { ko: "가격 1,284", ja: "価格 1,284", "zh-Hant": "價格 1,284", "zh-Hans": "价格 1,284" }[lang] ?? "Price 1,284", lang, scripts,
       ...(cut ? { weight: 400 } : sample === 600 ? {} : { weight: sample }),
       free: entries.every((s) => s.provider === "google" || /^(?:OFL|Apache|MIT)|\bfree\b/i.test(s.licence ?? "") || TERMS[lookupFont(s.family).license] === "open"),
       reason: reasons.length ? reasons.join(" ") : null, off: offOf(entries),
@@ -310,32 +316,57 @@ const firstChoices = (id: string, face: ShownFace | undefined): string[] => {
 function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Data, locale: PageLocale): TypeSection | null {
   if (!recorded.fonts.length && !recorded.scale.length) return null;
   const { lead, others } = facesOf(recorded.fonts, records, locale);
-  const alternatives = alternativesOf(id, lead ? [lead, ...others] : [], records, locale);
-  const drawn = recorded.scale.some((s) => s.specimen);
-  const standins = !drawn && lead && !lead.live ? alternatives.filter((a) => a.instead.includes(lead.name) && firstChoices(id, lead).map(FAMILY_NAME).includes(a.family)) : [];
-  const steps = typeRows(recorded.scale, standins.length > 0);
-  // The product's face does not load here: the sizes are set in its own stand-ins, and the page says so.
-  const offered = standins.length ? getSubstitutes(id).filter((s) => s.brandFamily === lead!.family && alternatives.some((a) => a.family === FAMILY_NAME(s.family))) : [];
-  const standing = (weight: number) => {
+  const named = lead ? [lead, ...others] : [], alternatives = alternativesOf(id, named, records, locale);
+  const nameOf = (family: string) => (isSystemFace(family) ? "" : named.find((f) => f.family === family)?.name ?? plainName(family));
+
+  /** What stands in for a face that is not drawn here, at one weight: of those offered under the sizes, the ones meant for it. */
+  const standing = (face: string, weight: number) => {
+    const offered = getSubstitutes(id).filter((s) => s.brandFamily === face && alternatives.some((a) => a.family === plainName(s.family)));
     // For each script the first choice that is meant for this weight; one that needs another weight than the rest is left out.
     const fit = [...new Set(offered.map((s) => s.script))].flatMap((script) => offered.filter((s) => s.script === script).filter((s, i) => i === 0 || weightsOf(records, s).some).find((s) => weightsOf(records, s).fits(weight)) ?? []);
-    const used = alternatives.filter((a) => fit.some((s) => FAMILY_NAME(s.family) === a.family)), own = used.find((a) => a.lang === locale) ?? used[0];
+    const used = alternatives.filter((a) => fit.some((s) => plainName(s.family) === a.family)), own = used.find((a) => a.lang === locale) ?? used[0];
     if (!own) return null;
-    const at = (a: Alternative) => weightsOf(records, fit.find((s) => FAMILY_NAME(s.family) === a.family)!).at(weight), drawn = used.filter((a) => at(a) === at(own));
-    return { names: drawn.map((a) => a.family), css: [...drawn].sort((a, b) => Number(a.lang !== "en") - Number(b.lang !== "en")).map((a) => a.css.split(",")[0]).join(", ") + ", sans-serif", lang: own.lang, ...(at(own) === weight ? {} : { weight: at(own) }) };
+    const at = (a: Alternative) => weightsOf(records, fit.find((s) => plainName(s.family) === a.family)!).at(weight), drawn = used.filter((a) => at(a) === at(own)).sort((a, b) => Number(a.lang !== "en") - Number(b.lang !== "en"));
+    return { names: used.filter((a) => drawn.includes(a)).map((a) => a.family), face: { css: drawn.map((a) => a.css).join(", "), needs: drawn.flatMap((a) => a.needs), lang: own.lang, ...(at(own) === weight ? {} : { weight: at(own) }) } };
   };
-  const names = new Set<string>();
+
+  const steps = typeRows(recorded.scale), web = new Set<string>(), standins = new Map<string, Set<string>>(), devices = new Map<"apple" | "some", { names: Set<string>; rows: number }>();
   const rows = steps.map((s, i): TypeRow => {
-    const { names: by = [], ...set } = s.specimen ? { css: s.specimen.css, lang: s.specimen.lang } : (standins.length && s.weight && standing(s.weight)) || { css: "", lang: "" };
-    by.forEach((n) => names.add(n));
-    return { size: s.size, line: s.lineHeight ? tidy(s.lineHeight.label).replace(/px$/, "") : null, name: s.name, ...(s.weight ? { weight: s.weight } : {}), ...(set.css ? { specimen: { ...set, text: lineFor(set.lang, steps.length < ROWS ? Math.round((i * 5) / Math.max(1, steps.length - 1)) : i) } } : {}) };
+    const stood = !s.specimen && s.face && s.weight ? standing(s.face, s.weight) : null, set = s.specimen ?? stood?.face;
+    if (stood) for (const name of stood.names) standins.set(s.face!, (standins.get(s.face!) ?? new Set()).add(name));
+    if (s.specimen) web.add(s.specimen.device?.instead ?? nameOf(s.face!));
+    const device = s.specimen?.device;
+    if (device) {
+      const kind = devices.get(device.on) ?? { names: new Set<string>(), rows: 0 };
+      devices.set(device.on, { names: kind.names.add(device.name), rows: kind.rows + 1 });
+    }
+    return {
+      size: s.size, line: s.lineHeight ? tidy(s.lineHeight.label).replace(/px$/, "") : null, name: s.name, ...(s.weight ? { weight: s.weight } : {}),
+      ...(set ? { specimen: { css: set.css, needs: set.needs, ...(device ? { device } : {}), lang: set.lang, ...(stood?.face.weight ? { weight: stood.face.weight } : {}), text: lineFor(set.lang, steps.length < ROWS ? Math.round((i * 5) / Math.max(1, steps.length - 1)) : i) } } : {}),
+    };
   });
-  const sets = [...new Set(rows.flatMap((r) => (r.specimen ? [r.specimen.css] : [])))];
-  const nameOf = (css: string) => [lead, ...others].find((f) => f?.live === css)?.name ?? (isSystemFace(css) ? "" : FAMILY_NAME(firstFamily(css)));
-  const set: TypeSection["set"] = !sets.length ? { by: "none" }
-    : names.size ? { by: "alternatives", names: alternatives.map((a) => a.family).filter((n) => names.has(n)) }
-      : lead && sets.every((css) => css === lead.live) ? { by: "lead" } : { by: "recorded", names: [...new Set(sets.map(nameOf))] };
-  return { lead, others: others.slice(0, 6), rows, set, alternatives };
+  const drawn = rows.filter((r) => r.specimen).length;
+  return {
+    lead, others: others.slice(0, 6), rows, alternatives,
+    set: {
+      web: [...web], device: [...devices].map(([on, { names, rows: n }]) => ({ names: [...names], on, partly: n < drawn })),
+      standins: [...standins].map(([face, names]) => ({ face: nameOf(face), names: alternatives.map((a) => a.family).filter((n) => names.has(n)) })), left: rows.length - drawn,
+    },
+  };
+}
+
+/** Where a face is loaded from: one address for each, whoever names it. */
+function hrefOf(id: string, family: string): string {
+  const href = webFace(family)?.href ?? getSubstitutes(id).find((s) => s.family === family || Object.values(CUTS[s.family] ?? {}).includes(family))?.cssUrl;
+  if (!href) throw new Error(`${id}: nothing loads ${family}`);
+  return href;
+}
+
+/** The web faces among what a page draws, each once. */
+function webFaces(id: string, drawn: readonly { face?: Face; weight?: number; text: string }[]): WebFace[] {
+  const out = new Map<string, WebFace>();
+  for (const { face, weight = 400, text } of drawn) for (const family of face?.needs ?? []) if (!out.has(family)) out.set(family, { family, href: hrefOf(id, family), weight, text });
+  return [...out.values()];
 }
 
 /* ─────────── shape ─────────── */
@@ -455,6 +486,12 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   const near = getRelatedReferences(id, REGISTRY.length, locale, popularity).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
   const archive = catalogPathFor(locale);
 
+  const about: About | null = notes ? {
+    lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),
+    points: notes.points.map((p) => ({ title: say(p.title[locale], source), text: say(p.text[locale], source), value: shownValue(placeOf(p.on, source), locale) })),
+  } : null;
+  const parts = partsOf(recorded.components, mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }).map((b) => b.id));
+
   return {
     id, locale, name,
     crumbs: [
@@ -471,20 +508,23 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
       return { name: s.name, label: taken ? null : label, hex: s.hex.toLowerCase(), on: bestTextOn(s.hex) };
     }),
     facts,
-    about: notes ? {
-      lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),
-      points: notes.points.map((p) => ({ title: say(p.title[locale], source), text: say(p.text[locale], source), value: shownValue(placeOf(p.on, source), locale) })),
-    } : null,
+    about,
     type,
     shape: shapeOf(recorded.shape, lead?.hex ?? null),
-    parts: partsOf(recorded.components, mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }).map((b) => b.id)),
+    parts,
     logos: logosOf(id),
     logoNote: duesOf(id, locale),
     screens: screensSection(id),
     asks: ASKS.map((kind) => ({ kind, text: `${kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale])}. ${FROM_US[locale]}` })),
     source: hosts.length ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), checked: evidence?.checkedAt ?? null } : null,
     official: getDesignSystem(id)?.url ?? null,
-    stylesheets: [...new Set([...recorded.stylesheets, ...(type?.alternatives ?? []).flatMap((a) => /url\("([^"]+)"\)/.exec(a.code ?? "")?.[1] ?? [])])],
+    faces: webFaces(id, [
+      { face: type?.lead?.live, weight: 700, text: type?.lead?.glyphs ?? "Aa" },
+      ...(type?.rows ?? []).flatMap((r) => (r.specimen ? [{ face: r.specimen, weight: r.specimen.weight ?? r.weight, text: r.specimen.text }] : [])),
+      ...(type?.alternatives ?? []).map((a) => ({ face: a, weight: a.weight ?? 600, text: a.sample })),
+      ...[...parts.map((p) => p.sample), ...(about?.points ?? []).flatMap((p) => (p.value.kind === "part" ? [p.value.sample] : []))].map((s) => ({ face: s.family, weight: s.fontWeight, text: "Aa" })),
+      ...(about?.points ?? []).flatMap((p) => (p.value.kind === "names" ? [{ face: p.value.face, weight: 600, text: "Aa" }] : [])),
+    ]),
     near,
   };
 }

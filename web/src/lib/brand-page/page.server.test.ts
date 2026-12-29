@@ -7,7 +7,7 @@ import { LOGO_BY_ID, asksFirst, refusedBy } from "@/lib/brand-logos";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { brandPage, PAGE_PARTS, partsOf, partsPresent, typeRows } from "./page.server";
-import { firstFamily, isSystemFace, type ComponentSample } from "./recorded";
+import { isSystemFace, type ComponentSample } from "./recorded";
 
 /** Every reference through both pages: what holds for all of them, not for a chosen few. */
 describe("every brand page", () => {
@@ -36,7 +36,7 @@ describe("every brand page", () => {
     for (const { page } of prose) {
       const there = partsPresent(page);
       expect(PAGE_PARTS.filter((part) => there[part] && !["mark", "logo files", "screens", "about"].includes(part)), page.id).toEqual([]);
-      expect([page.line, page.facts, page.stylesheets], page.id).toEqual([null, [], []]);
+      expect([page.line, page.facts, page.faces], page.id).toEqual([null, [], []]);
     }
   });
 
@@ -74,40 +74,55 @@ describe("every brand page", () => {
     expect(files).toBeGreaterThan(0);
   });
 
-  it("sets a line in the brand's face only when it is, and names any other face that is used instead", () => {
+  it("names every face its lines are set in, and nothing it does not draw", () => {
     for (const { page } of pages) {
       if (!page.type) continue;
-      const { rows, lead, others, set, alternatives } = page.type;
-      const t = BRAND_PAGE_COPY[page.locale].type, line = t.set(page.type);
-      const used = [...new Set(rows.flatMap((r) => (r.specimen ? [r.specimen.css] : [])))];
-      if (set.by === "lead") expect([used.every((css) => css === lead?.live), line], page.id).toEqual([true, null]);
-      if (set.by === "recorded") {
-        // A size may name a face the list of faces does not have; the line names it all the same, and nothing else.
-        expect(set.names, page.id).toHaveLength(used.length);
-        for (const [i, css] of used.entries()) if (!set.names[i]) expect(isSystemFace(css), page.id).toBe(true);
-        for (const name of set.names.filter(Boolean)) expect(line, page.id).toContain(name);
+      const { rows, lead, others, set, alternatives } = page.type, t = BRAND_PAGE_COPY[page.locale].type, line = t.set(page.type) ?? "", said = line + (lead ? `${lead.name} ${faceLine(t, lead, page.type)}` : "");
+      const here = new Map(page.faces.map((f) => [f.family, f.href]));
+      expect(set.left, page.id).toBe(rows.filter((r) => !r.specimen).length);
+      for (const r of rows) {
+        if (!r.specimen) continue;
+        // The web faces in it are loaded here, and each is named, by what the page calls it.
+        for (const family of r.specimen.needs) expect(here.has(family), `${page.id} ${family}`).toBe(true);
+        const stood = alternatives.filter((a) => r.specimen!.needs.includes(a.needs[0]) && set.standins.some((s) => s.names.includes(a.family)));
+        const names = r.specimen.device ? [r.specimen.device.name, r.specimen.device.instead] : r.specimen.needs.length ? (stood.length ? stood.map((a) => a.family) : set.web.filter(Boolean)) : [];
+        for (const name of names) expect(said, `${page.id} ${page.locale} ${name}`).toContain(name);
+        if (!r.specimen.needs.length) expect(isSystemFace(r.specimen.css), page.id).toBe(true);
       }
-      if (set.by === "alternatives") {
-        // Every face in the stack is one of the measured stand-ins, and the line names each.
-        const stand = used.flatMap((css) => css.split(",").map((f) => f.trim().replace(/"/g, "")).filter((f) => f !== "sans-serif"));
-        for (const family of stand) expect(alternatives.some((a) => firstFamily(a.css) === family), `${page.id} ${family}`).toBe(true);
-        for (const name of set.names) expect(line, page.id).toContain(name);
-        expect(lead!.live, page.id).toBeUndefined();
-      }
-      if (set.by === "none") expect([used, Boolean(line)], page.id).toEqual([[], true]);
+      if (set.left) expect(line, page.id).not.toBe("");
+      // A large face that is not drawn says so by itself, whatever the lines are set in.
+      if (lead && !lead.live && lead.name) expect(said, page.id).toMatch(/cannot be drawn here|그릴 수 없/);
       for (const f of [lead, ...others]) {
         if (!f) continue;
         expect(Boolean(f.glyphs), `${page.id} ${f.name}`).toBe(Boolean(f.live));
-        if (f.edition) expect(page.stylesheets.some((href) => decodeURIComponent(href).includes(f.edition!.name)), `${page.id} ${f.name}`).toBe(true);
       }
+      // One address for a face, and only faces something on the page is set in.
+      expect(new Set(page.faces.map((f) => f.family)).size, page.id).toBe(page.faces.length);
+      const used = [lead?.live, ...rows.map((r) => r.specimen), ...alternatives, ...page.parts.map((p) => p.sample.family), ...(page.about?.points ?? []).map((p) => (p.value.kind === "names" ? p.value.face : p.value.kind === "part" ? p.value.sample.family : undefined))].flatMap((f) => f?.needs ?? []);
+      expect(new Set(page.faces.map((f) => f.family)), page.id).toEqual(new Set(used));
     }
+    // Pretendard has one address on every page.
+    expect(new Set(pages.flatMap(({ page }) => page.faces.filter((f) => f.family === "Pretendard Variable").map((f) => f.href))).size).toBe(1);
+  });
+
+  it("says what a visitor sees on any device where the face comes with some", () => {
+    const line = (id: string, locale: "en" | "ko") => { const { type } = pages.find(({ page }) => page.id === id && page.locale === locale)!.page; return BRAND_PAGE_COPY[locale].type.set(type!); };
+    expect(line("naver", "ko")).toBe("아래 글은 Apple 기기에서는 Apple SD Gothic Neo 서체로, 다른 기기에서는 Pretendard 서체로 보입니다. 나머지는 크기만 보여 줍니다.");
+    expect(line("karrot", "ko")).toBe("아래 글은 Pretendard 서체로 그렸습니다. Apple 기기에서는 일부가 Apple SD Gothic Neo 서체로 보입니다. 여기서 그릴 수 없는 서체는 대신 쓸 수 있는 Noto Sans KR 서체로 그렸습니다. 나머지는 크기만 보여 줍니다.");
+    expect(line("591", "en")).toBe("The lines below show in Arial on devices that have it, and in Noto Sans on others.");
+    expect(line("toss", "ko")).toMatch(/^이 서체는 여기서 그릴 수 없어서, 아래 글은 대신 쓸 수 있는 Pretendard, IBM Plex Sans 서체로 그렸습니다\./);
+  });
+
+  it("keeps the sizes it cannot draw, as numbers", () => {
+    // Ten sizes are recorded and one names a face and a weight: six are shown, not one.
+    for (const [id, n] of [["laftel", 6], ["kakao", 6]] as const) expect(pages.find(({ page }) => page.id === id)!.page.type!.rows, id).toHaveLength(n);
   });
 
   it("offers a stand-in only for a face a visitor cannot use, with the code that says it is one", () => {
     const toss = pages.find(({ page }) => page.id === "toss" && page.locale === "ko")!.page.type!;
     expect(toss.lead).toMatchObject({ name: "Toss Product Sans", terms: "own" });
     // The lines take the first choice for each script; the further ones are offered after them, the page's own script first.
-    expect(toss.set).toEqual({ by: "alternatives", names: ["Pretendard", "IBM Plex Sans"] });
+    expect(toss.set).toEqual({ web: [], device: [], standins: [{ face: "Toss Product Sans", names: ["Pretendard", "IBM Plex Sans"] }], left: 3 });
     expect(toss.alternatives.map((a) => [a.family, a.scripts, a.free])).toEqual([["Pretendard", ["hangul"], true], ["IBM Plex Sans", ["latin"], true], ["Asta Sans", ["hangul"], true], ["Manrope", ["latin"], true]]);
     for (const a of toss.alternatives) { expect(a.reason, a.family).toMatch(/[가-힣]/); expect(a.off!.width, a.family).toBeLessThan(8); }
     for (const { page } of pages) for (const a of page.type?.alternatives ?? []) {
@@ -139,9 +154,9 @@ describe("every brand page", () => {
   it("sets each size in the stand-in meant for its weight, at the weight that needs", () => {
     const rowsOf = (id: string) => pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.type!;
     const cm = rowsOf("29cm");
-    expect(cm.rows.filter((r) => r.weight! >= 700).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Hahmlet", sans-serif'));
-    expect(cm.rows.filter((r) => r.weight! <= 500).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Reddit Sans", "Asta Sans", sans-serif'));
-    expect(cm.set).toEqual({ by: "alternatives", names: ["Asta Sans", "Reddit Sans", "Hahmlet"] });
+    expect(cm.rows.filter((r) => r.weight! >= 700).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Hahmlet"'));
+    expect(cm.rows.filter((r) => r.weight! <= 500).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Reddit Sans", "Asta Sans"'));
+    expect(cm.set).toEqual({ web: [], device: [], standins: [{ face: "29CM Editorial", names: ["Asta Sans", "Reddit Sans", "Hahmlet"] }], left: 0 });
     for (const r of rowsOf("hyundai").rows) expect(r.specimen!.weight, String(r.size)).toBe(600); // its file says 400 and 500 of the company's face look like 600
     // NAVER's stylesheet has no weights, only a family for each: its heavy one, at its own weight.
     expect(rowsOf("baemin").alternatives.map((a) => [a.family, a.css.split(",")[0], a.weight])).toEqual([["Gothic A1", '"Gothic A1"', 900], ["Rubik", '"Rubik"', 900], ["NanumSquareNeo", '"NanumSquareNeoHeavy"', 400], ["Pretendard", '"Pretendard Variable"', undefined]]);
@@ -154,7 +169,15 @@ describe("every brand page", () => {
   });
 
   it("writes Korean lines on a Korean page where the sizes are in the device's own face", () => {
-    for (const id of ["karrot", "naver", "baemin"]) for (const r of pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.type!.rows) expect(r.specimen?.text, id).toMatch(/[가-힣]/);
+    for (const id of ["karrot", "naver", "baemin"]) for (const r of pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.type!.rows) if (r.specimen?.device) expect(r.specimen.text, id).toMatch(/[가-힣]/);
+  });
+
+  it("says which site each part was read on", () => {
+    const parts = pages.find(({ page }) => page.id === "karrot" && page.locale === "ko")!.page.parts;
+    expect(parts.map((p) => [p.kind, p.sample.height, p.sample.site])).toContainEqual(["main", "52px", "seed-design.io"]);
+    expect(parts.map((p) => [p.kind, p.sample.height, p.sample.site])).toContainEqual(["secondary", "36px", "karrotmarket.com"]);
+    // A verified reference records a place for each value it has checked.
+    for (const { page } of pages) for (const { sample } of page.parts) if (sample.site) expect(sample.site, page.id).toMatch(/^[\w.-]+\.\w+$/);
   });
 
   it("says when a control's label is set in this site's own face", () => {

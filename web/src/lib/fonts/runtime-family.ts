@@ -62,10 +62,10 @@ const GOOGLE_WEIGHTS: Readonly<Record<string, string>> = {
   "Work Sans": "100..900",
 };
 
-/** The stylesheet that carries a face, and the family name inside it, which is what CSS has to ask for. */
-function webFace(name: string): { href: string; family: string } | null {
+/** The one stylesheet a face is loaded from, and the family name inside it, which is what CSS has to ask for. */
+export function webFace(name: string): { href: string; family: string } | null {
   if (/^Pretendard(?: Variable)?$/i.test(name)) {
-    return { href: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css", family: "Pretendard Variable" };
+    return { href: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css", family: "Pretendard Variable" };
   }
   const family = lookupFont(name).name;
   const weights = GOOGLE_WEIGHTS[family];

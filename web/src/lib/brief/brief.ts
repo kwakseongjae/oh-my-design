@@ -10,6 +10,7 @@
  * docs/agent-doors/ (web/scripts/build-brief-samples.ts).
  */
 import { contrastRatio } from "../contrast.ts";
+import { leadColor } from "../lead-color.ts";
 import { isMeasuredSubstitute } from "../mcp/substitutes.ts";
 import { mainButtons, type MainButton, type Surface } from "./main-button.ts";
 
@@ -278,7 +279,7 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     return { line: `${t.button}${where}: ${parts.join(", ")}`, found, missing };
   };
 
-  const primary = colors.primary;
+  const lead = leadColor(Object.entries(colors).flatMap(([name, value]) => (typeof value === "string" && HEX.test(value) ? [{ name, value }] : [])));
   const described = buttons.map(describe);
   values.push(...described.flatMap((d) => d.found));
   if (described.length) {
@@ -289,10 +290,10 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     notInBrief.push("main_button");
     if (Object.values(components).some(isButton)) lines.button = t.otherButtons;
   }
-  if (typeof primary === "string" && HEX.test(primary) && !buttons.some((b) => b.fill.toLowerCase() === primary.toLowerCase())) {
+  if (lead && !buttons.some((b) => b.fill.toLowerCase() === lead.value.toLowerCase())) {
     // Another button may carry it: then say which.
-    const carrier = Object.entries(components).find(([id, c]) => !buttons.some((b) => b.id === id) && map(c).type === "button" && /button|cta|action/.test(id) && !/secondary|outline|ghost|link|disabled/.test(id) && String(map(c).backgroundColor).toLowerCase() === primary.toLowerCase())?.[0];
-    lines.brand = `${t.brand}: ${add("brand", "colors.primary", primary)} (primary)${buttons.length ? `; ${carrier ? t.fills(carrier) : t.notButton}` : ""}`;
+    const carrier = Object.entries(components).find(([id, c]) => !buttons.some((b) => b.id === id) && map(c).type === "button" && /button|cta|action/.test(id) && !/secondary|outline|ghost|link|disabled/.test(id) && String(map(c).backgroundColor).toLowerCase() === lead.value.toLowerCase())?.[0];
+    lines.brand = `${t.brand}: ${add("brand", `colors.${lead.name}`, lead.value)} (${lead.name})${buttons.length ? `; ${carrier ? t.fills(carrier) : t.notButton}` : ""}`;
   }
 
   const face = faceFor(source, FACE_ROLES);

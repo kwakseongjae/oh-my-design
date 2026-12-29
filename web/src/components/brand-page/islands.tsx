@@ -14,18 +14,9 @@ import { trackDetailView, trackExternalClick } from "@/lib/design-systems/analyt
 import type { StripColor } from "@/lib/brand-page/page.server";
 import { trackAgentCopy, trackAgentPick, trackAskCopy } from "./analytics";
 
-/** Counts the visit once, and loads the web fonts the samples are set in after the page is up. */
-export function PageStart({ reference, stylesheets }: { reference: string; stylesheets: readonly string[] }) {
+/** Counts the visit once. */
+export function PageStart({ reference }: { reference: string }) {
   useEffect(() => trackDetailView({ reference, referrer: document.referrer }), [reference]);
-  const hrefs = stylesheets.join("|");
-  useEffect(() => {
-    const links = (hrefs ? hrefs.split("|") : []).map((href) => {
-      const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href });
-      document.head.appendChild(link);
-      return link;
-    });
-    return () => links.forEach((link) => link.remove());
-  }, [hrefs]);
   return null;
 }
 

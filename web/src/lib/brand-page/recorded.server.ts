@@ -17,6 +17,7 @@ import { lookupFont } from "@/lib/font-registry";
 import { resolveRuntimeFont } from "@/lib/fonts/runtime-family";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
 import type { ReferenceAstNode } from "@/lib/references/schema";
+import { faceOf } from "./faces.server";
 import {
   NOTHING_RECORDED,
   buildColorModel,
@@ -24,9 +25,9 @@ import {
   buildTypeScale,
   firstFamily,
   inAuthorOrder,
-  isSystemFace,
   sampleFor,
   sampleOf,
+  type Face,
   type FontFace,
   type Recorded,
   type RecordedTier,
@@ -69,13 +70,8 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
       return value === undefined || value === null ? [] : [{ name, value }];
     });
 
-  const stylesheets = new Set<string>();
-  const loads = (family: string) => {
-    const r = resolveRuntimeFont(family);
-    if (r.mode === "unavailable") return undefined;
-    if (r.stylesheetHref) stylesheets.add(r.stylesheetHref);
-    return r.cssFamily;
-  };
+  const drawn = (stack: string): (Face & { lang: string }) | undefined => faceOf(detail.id, stack, lang);
+  const plain = ({ css, needs, device }: Face): Face => ({ css, needs, ...(device ? { device } : {}) });
 
   /* colours */
   const colors = buildColorModel(
@@ -93,16 +89,14 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
     const info = lookupFont(family);
     // lookupFont() guesses "Brand-proprietary" for a face it has no record of; that guess is not shown.
     const known = !info.notes?.startsWith("Not in the OMD font registry");
-    const live = loads(family);
-    const device = resolveRuntimeFont(family).mode === "system" && !isSystemFace(family);
+    const live = drawn(family);
     return [{
       role,
       family,
       name: known ? info.name || family : family,
       ...(known ? { license: info.license } : {}),
       ...(known && info.source ? { source: { ...info.source, installable: info.installable } } : {}),
-      ...(live ? { live } : {}),
-      ...(device ? { device } : {}),
+      ...(live ? { live: plain(live) } : {}),
     } satisfies FontFace];
   });
 
@@ -115,11 +109,9 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
   const code = fonts.filter((f) => FOR_CODE.test(f.role));
   const only = fonts.length === 1 ? fonts[0].family : oneOf(fonts.filter((f) => !code.includes(f) && !/(?:^|-)(?:icons?|emoji|numerals?|numeric)(?:-|$)/i.test(f.role)));
   const ofCode = fonts.length > 1 ? oneOf(code) : undefined;
-  const specimenFor = (stack: string | undefined): Specimen | undefined => {
-    const family = stack ? firstFamily(stack) : only;
-    if (!family) return undefined;
-    const css = loads(family);
-    return css ? { css, ...sampleFor(family, lang) } : undefined;
+  const specimenFor = (stack: string): Specimen | undefined => {
+    const face = drawn(stack);
+    return face ? { ...plain(face), ...sampleFor(firstFamily(stack), lang) } : undefined;
   };
 
   /* type scale */
@@ -134,8 +126,7 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
       lineHeight: canonical(t.lineHeight),
       tracking: canonical(t.tracking),
       use: canonical(t.use),
-      family: canonical(t.family) ?? (FOR_CODE.test(key) ? ofCode : undefined),
-      ...(FOR_CODE.test(key) && fonts.length > 1 && !ofCode ? { faceless: true } : {}),
+      family: canonical(t.family) ?? (FOR_CODE.test(key) && fonts.length > 1 ? ofCode : only),
     }];
   });
   const scale = buildTypeScale(tiers, specimenFor);
@@ -154,13 +145,21 @@ export function recordedOf(detail: Detail, lang: "en" | "ko" = "en"): Recorded {
   );
   const rank = new Map(componentOrder.map((k, i) => [k, i]));
   variants.sort((a, b) => (rank.get(a.variant.name) ?? 1e6) - (rank.get(b.variant.name) ?? 1e6));
+  /* the site a part was read on, from the claim of its own values */
+  const { claims = [], surfaces = [] } = detail.referenceAst?.evidence ?? {};
+  const siteOf = (name: string) => {
+    const at = claims.filter((c) => c.claimPath.startsWith(`tokens.components.${name}.`)), claim = at.find((c) => /\.(?:bg|height)$/.test(c.claimPath)) ?? at[0];
+    const url = surfaces.find((s) => s.id === claim?.surfaceId)?.url;
+    return url && URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, "") : undefined;
+  };
   const components = variants.flatMap(({ type, variant }) => {
-    const sample = sampleOf(type, variant, (family) => {
-      const face = family ? firstFamily(family) : only;
-      return face ? loads(face) : undefined;
+    const sample = sampleOf(type, variant, (stack) => {
+      const face = stack || only ? drawn((stack || only)!) : undefined;
+      return face ? plain(face) : undefined;
     });
-    return sample ? [sample] : [];
+    const site = siteOf(variant.name);
+    return sample ? [{ ...sample, ...(site ? { site } : {}) }] : [];
   });
 
-  return { colors, fonts, scale, shape, components, stylesheets: [...stylesheets].sort() };
+  return { colors, fonts, scale, shape, components };
 }

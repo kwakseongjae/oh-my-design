@@ -4,6 +4,8 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import logoCollection from "@/data/brand-logos.json";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
+import { recordedOf } from "@/lib/brand-page/recorded.server";
+import { loadDetail } from "@/lib/references/detail-loader.server";
 import {
   archiveRegion,
   firstSentence,
@@ -188,23 +190,23 @@ describe("archive rows", () => {
 });
 
 describe("archive card palette", () => {
-  it("uses only the reference's own hex tokens, primary first, at most five", () => {
+  it("uses only colours that pass the page's own check of the evidence, the main one first, at most five", () => {
     for (const r of REGISTRY) {
       const pal = paletteOf(r);
-      const own = new Set([r.primaryColor, ...Object.values(r.tokens?.colors ?? {})].map((v) => String(v).toLowerCase()));
+      const shown = recordedOf(loadDetail(r.id)!).colors;
+      const own = new Set([...(shown?.lead ? [shown.lead] : []), ...(shown?.groups ?? []).flatMap((g) => g.swatches), ...(shown?.ramps ?? []).flatMap((r) => r.steps)].map((s) => s.hex.toLowerCase()));
       expect(pal.length).toBeLessThanOrEqual(5);
       for (const c of pal) {
         expect(c).toMatch(/^#[0-9a-f]{6}$/);
-        expect(own.has(c)).toBe(true);
+        expect(own.has(c), `${r.id} ${c}`).toBe(true);
       }
-      if (/^#[0-9a-f]{6}$/i.test(r.primaryColor)) expect(pal[0]).toBe(r.primaryColor.toLowerCase());
+      if (shown?.lead && /^#[0-9a-f]{6}$/i.test(shown.lead.hex)) expect(pal[0], r.id).toBe(shown.lead.hex.toLowerCase());
     }
   });
 
   it("prefers distinct hues over shades of one colour", () => {
     const pal = paletteOf({
-      primaryColor: "#3182f6",
-      tokens: { colors: { a: "#3182f6", b: "#2272eb", c: "#f04452", d: "#ffffff", e: "#191f28", f: "#1b64da" } },
+      tokens: { colors: { primary: "#3182f6", b: "#2272eb", c: "#f04452", d: "#ffffff", e: "#191f28", f: "#1b64da" } },
     } as never);
     expect(pal.slice(0, 2)).toEqual(["#3182f6", "#f04452"]);
     expect(pal).toContain("#191f28");

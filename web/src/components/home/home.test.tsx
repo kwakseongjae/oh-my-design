@@ -58,7 +58,10 @@ describe("the home page", () => {
     const { designMd } = loadDetail("karrot")!;
     for (const { html, home } of pages) {
       expect(designMd.startsWith(home.file)).toBe(true);
-      const button = home.example.parts.map((p) => p.sample).find((s) => s.type === "button")!;
+      const button = home.button!;
+      // The states and the talk are one control, the company's own large button, not its marketing site's.
+      expect([button.height, button.site]).toEqual(["52px", "seed-design.io"]);
+      expect(html).not.toContain("height:36px");
       const said = /class="hm-it">([^<]+)</.exec(html)![1];
       expect(said).toContain(button.fill);
       expect(said).toContain(button.height);

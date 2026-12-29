@@ -62,6 +62,7 @@
 .bp-sizes li>span{font-size:var(--fz);line-height:1.32;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* a size whose face does not load here: a line of its height, never words in another face */
 .bp-sizes li>.bp-size{display:flex;align-items:center;gap:18px;letter-spacing:0;font-size:14px;min-height:30px}
+.bp-sizes li>.bp-size[data-room]{min-height:max(30px,calc(var(--fz)*1.32))}
 .bp-size i{flex:0 1 auto;width:calc(var(--fz)*9);height:calc(var(--fz)*.72);border-radius:min(calc(var(--fz)*.18),10px);background:var(--sq-panel)}
 .bp-size small{flex:none}
 .bp-alts h3{grid-column:1/-1;padding:16px 22px 10px;font-size:18px;font-weight:640;letter-spacing:-.02em;line-height:1.7}
@@ -90,9 +91,9 @@
 }
 
 /* parts: they answer the pointer and the keyboard as the file records it */
-.bp-part{height:184px;display:grid;place-items:center;padding:0 16px 34px}
-.bp-part>small{position:absolute;left:24px;bottom:18px}
-.bp-part>small+small{left:auto;right:24px}
+.bp-part{height:200px;display:grid;place-items:center;padding:0 16px 52px}
+.bp-said{position:absolute;inset:auto 24px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+.bp-said small:nth-child(3){flex-basis:100%;overflow-wrap:anywhere}
 /* logo */
 .bp-logo{height:220px;display:grid;place-items:center}
 .bp-logo img{display:block;height:76px;max-width:64%;object-fit:contain}
@@ -177,7 +178,7 @@
   .bp-shape .kit-card{height:auto;min-height:200px}
   .bp-shape .kit-card>div{padding-top:20px}
   .bp-shape .kit-card>.bp-shadows{min-height:130px;padding-top:0}
-  .bp-part{height:172px}
+  .bp-part{height:188px}
   .bp-logo{height:176px}
   .bp-shots{grid-template-columns:repeat(4,62%);gap:10px;margin:0 -14px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
   .bp-wide img{height:226px}

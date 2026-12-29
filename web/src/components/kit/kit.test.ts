@@ -25,7 +25,7 @@ describe("the kit", () => {
   });
 
   it("a company without a logo here gets its recorded colours", () => {
-    const html = renderToStaticMarkup(createElement(BrandCard, { brand: brand("kintone") }));
+    const html = renderToStaticMarkup(createElement(BrandCard, { brand: brand("ably") }));
     expect(html).not.toContain("<img");
     expect(html).toMatch(/kit-lt"><u><i style="background:#/);
   });
