@@ -1,5 +1,7 @@
 # 15행 무작위 표본 대조 검증 (`check.md`)
 
+> **다시 셈 (2026-12-29 저녁).** 열여덟 곳의 자료를 새로 읽은 뒤 다시 셌다. 표본(144곳), 16px(79곳), 행간 1.5(62곳)는 그대로다. 당근은 SEED의 `articleBody`, 네이버는 검색 결과의 `search-body`를 본문으로 고르고, 29CM는 본문 역할이 없어 빠졌다. 바뀐 숫자는 `tables.md`가 정본이고, 아래 대조 기록에는 처음 셌을 때의 숫자(자간 23곳, 소개 페이지 43곳)가 남아 있다.
+
 - **추출 방식**: `scripts/blog/kr-type.mjs`의 고정 시드(`seed = 20261229`, Mulberry32 + Fisher-Yates)로 KR 검증 187행 중 15행 추출.
 - **대조 방법**: 각 레퍼런스의 `web/references/<id>/DESIGN.md`와 `reference.json`(`verification_v2.checked`, `surfaces[].kind`)을 직접 열어 `rows.csv` 수치와 줄 단위로 대조.
 

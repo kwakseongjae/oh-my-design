@@ -1,36 +1,36 @@
 id,korean_name,field,surface_class,surface_raw,body_token_path,font_size_px,line_height_raw,line_height_ratio,line_height_conversion,letter_spacing_raw,letter_spacing_em,weight,typeface,heading_token_path,heading_size_px,heading_to_body_ratio,smallest_token_path,smallest_size_px,date_checked,omission_reason
 11st,11번가,ecommerce,product,product-home,typography.body,14,1.5,1.5,ratio,,,400,Noto Sans KR,,,,typography.price-struck,13,2026-07-13,letter_spacing_unknown; heading_unknown
-29cm,29CM,ecommerce,product,storefront,typography.body,16,1.5,1.5,ratio,,,400,Pretendard Variable,typography.nav-display,40,2.5,typography.caption,10,2026-09-29,letter_spacing_unknown
+29cm,29CM,ecommerce,,,,,,,,,,,,,,,typography.caption,10,2026-12-29,no_body_role(roles:nav-display|editorial-title|product-brand|product-name|product-price|caption|...)
 3o3,삼쩜삼,fintech,marketing,marketing,typography.body,16,1.6,1.6,ratio,,,400,,typography.featured-title,33,2.063,typography.chip,14,2026-10-16,letter_spacing_unknown; typeface_unknown
 42dot,포티투닷,automotive,corporate,corporate,typography.body,10.8,1.5,1.5,ratio,-0.054px,-0.005,400,Asta Sans,typography.page-title,32.4,3,typography.pill-label,9.45,2026-09-30,
 42maru,포티투마루,ai,product,product-surface,typography.body,16,,,,,,300,Nunito Sans,typography.heading,20,1.25,typography.button-sm,10.24,2026-11-13,line_height_unknown; letter_spacing_unknown
 8percent,에잇퍼센트,fintech,product,product,typography.body,14,1.15,1.15,ratio,,,400,Pretendard,typography.section,24,1.714,typography.badge,10,2026-09-30,letter_spacing_unknown
-ably,Ably (에이블리),ecommerce,product,seller-platform,typography.seller-body,16,1.6,1.6,ratio,,,400,Noto Sans Korean,,,,typography.consumer-meta,11,2026-10-16,letter_spacing_unknown; heading_different_surface_class
+ably,Ably (에이블리),ecommerce,product,seller-platform,typography.seller-body,16,1.6,1.6,ratio,,,400,"Noto Sans Korean, sans-serif",,,,typography.consumer-meta,11,2026-12-29,letter_spacing_unknown; heading_different_surface_class
 airbridge,에어브릿지,marketing,marketing,marketing,typography.body,16,1.63,1.63,ratio,,,400,Pretendard Variable,typography.display-hero,72,4.5,typography.caption,12,2026-09-30,letter_spacing_unknown
-baemin,배달의민족,consumer-tech,corporate,corporate,typography.corporate-body,16,24px,1.5,px_to_ratio,-0.32px,-0.02,400,BAEMINWORK,typography.corporate-heading,40,2.5,typography.corporate-label,14,2026-10-16,
-banksalad,Banksalad,fintech,marketing-product,marketing-product,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,,,,typography.caption,14,2026-09-29,letter_spacing_unknown; heading_different_surface_class
-bithumb,Bithumb,fintech,product,product-surface,typography.body,14,,,,,,400,Bithumb Trading Sans,,,,typography.chip-active,13,2026-11-03,line_height_unknown; letter_spacing_unknown; heading_unknown
+baemin,배달의민족,consumer-tech,corporate,corporate,typography.corporate-body,16,24px,1.5,px_to_ratio,-0.32px,-0.02,400,"Pretendard Variable, sans-serif",typography.corporate-heading,40,2.5,typography.owners-label,12,2026-12-29,
+banksalad,뱅크샐러드,fintech,marketing-product,marketing-product,typography.body,16,1.5,1.5,ratio,,,400,"Pretendard, Asta Sans, sans-serif",,,,typography.footnote,12,2026-12-29,letter_spacing_unknown; heading_different_surface_class
+bithumb,빗썸,fintech,product,product-surface,typography.body,14,,,,,,400,Bithumb Trading Sans,,,,typography.chip-active,13,2026-11-03,line_height_unknown; letter_spacing_unknown; heading_unknown
 brandi,브랜디,ecommerce,,,,,,,,,,,,,,,typography.badge,13,2026-10-16,no_body_role(roles:product-action|option|badge)
 bunjang,번개장터,ecommerce,,,,,,,,,,,,,,,typography.footer-business-link,14,2026-11-06,no_body_role(roles:price|navigation-label|search-input|login-label|app-nudge-label|load-more-label|...)
 buzzvil,버즈빌,marketing,corporate,corporate,typography.body,18,1.64,1.64,ratio,-0.18px,-0.01,400,Pretendard,typography.display-about,76,4.222,typography.caption,12,2026-09-30,
 cafe24,카페24,ecommerce,marketing,marketing,typography.body,18,1.5,1.5,ratio,,,400,Pretendard,typography.display,48,2.667,typography.small,13,2026-10-16,letter_spacing_unknown
 catchtable,캐치테이블,consumer-tech,product,consumer-product,typography.consumer-body,16,1.5,1.5,ratio,,,400,Pretendard Std Variable,typography.consumer-title,20,1.25,typography.search-control,15,2026-07-13,letter_spacing_unknown
 cgv,CGV,consumer-tech,marketing-product,marketing-product,typography.body,14,1.4,1.4,ratio,-0.2px,-0.0143,400,Pretendard,typography.display,22,1.571,typography.body,14,2026-07-13,
-channeltalk,Channel Talk,saas,marketing-product,marketing-product,typography.marketing-body,18,1.56,1.56,ratio,-0.18px,-0.01,400,Pretendard,typography.marketing-heading,44,2.444,typography.marketing-tab,16,2026-10-16,
+channeltalk,채널톡,saas,marketing-product,marketing-product,typography.marketing-body,18,1.56,1.56,ratio,-0.18px,-0.01,400,Pretendard,typography.marketing-heading,44,2.444,typography.marketing-tab,16,2026-10-16,
 cjonstyle,CJ온스타일,ecommerce,marketing,marketing,typography.body,16,1.5,1.5,ratio,-0.25px,-0.0156,400,Pretendard,typography.module-title,26,1.625,typography.fine,11,2026-09-30,
 class101,클래스101,education,product,product,typography.body,18,1.67,1.67,ratio,,,400,Pretendard Variable,typography.page-title,28,1.556,typography.control,16,2026-07-13,letter_spacing_unknown
-classting,Classting,education,product,product-surface,typography.body,16,1.5,1.5,ratio,,,400,Noto Sans KR,typography.hero,100,6.25,typography.label,14,2026-11-03,letter_spacing_unknown
+classting,클래스팅,education,product,product-surface,typography.body,16,1.5,1.5,ratio,,,400,Noto Sans KR,typography.hero,100,6.25,typography.label,14,2026-11-03,letter_spacing_unknown
 classum,Classum (클라썸),education,marketing,public-marketing,typography.marketing-body,14,1.43,1.43,ratio,,,400,Pretendard Variable,typography.marketing-heading,52,3.714,typography.marketing-body,14,2026-10-16,letter_spacing_unknown
 codeit,코드잇,education,marketing,marketing,typography.body,16,,,,-0.3px,-0.0187,400,SpoqaHanSansNeo,typography.hero,68,4.25,typography.button-sm,13,2026-10-16,line_height_unknown
-coinone,Coinone,fintech,,,,,,,,,,,,,,,typography.home-control,13,2026-10-16,no_body_role(roles:home-control|trading-tab)
+coinone,코인원,fintech,,,,,,,,,,,,,,,typography.home-control,13,2026-10-16,no_body_role(roles:home-control|trading-tab)
 corca,코르카,ai,,,,,,,,,,,,,,,typography.story-topic,13,2026-11-03,no_body_role(roles:action|nav|card-wrapper|service-name|story-topic)
 coupang,쿠팡,ecommerce,product,commerce,typography.body,16,1.5,1.5,ratio,,,400,,,,,typography.utility-small,11,2026-10-16,letter_spacing_unknown; typeface_unknown; heading_unknown
 dabang,Dabang (다방),consumer-tech,product,product-surface,typography.body,14,24px,1.7143,px_to_ratio,,,400,Pretendard Variable,typography.section-title,20,1.429,typography.body,14,2026-10-16,letter_spacing_unknown
 danawa,다나와,ecommerce,product,product,typography.body,12,,,,,,400,Pretendard,typography.section,21,1.75,typography.badge,12,2026-09-30,line_height_unknown; letter_spacing_unknown
 datarize,데이터라이즈,marketing,marketing,editorial,typography.body,16,24,1.5,bare_px_to_ratio,,,400,Pretendard,typography.display-hero,64,4,typography.nav,15,2026-10-16,letter_spacing_unknown
 dealicious,신상마켓 (딜리셔스),ecommerce,corporate,corporate,typography.body,16,1.5,1.5,ratio,,,400,Roboto,typography.display-hero,60,3.75,typography.fine,14,2026-09-30,letter_spacing_unknown
-digitalx,Digital X,fintech,,,,,,,,,,,,,,,typography.button-compact,14,2026-11-03,no_body_role(roles:button-compact|button-hero|navigation)
-douzone,Douzone Bizon,saas,,,,,,,,,,,,,,,typography.utility,13,2026-11-03,no_body_role(roles:navigation|utility|hero-link)
+digitalx,디지털엑스,fintech,,,,,,,,,,,,,,,typography.button-compact,14,2026-11-03,no_body_role(roles:button-compact|button-hero|navigation)
+douzone,더존비즈온,saas,,,,,,,,,,,,,,,typography.utility,13,2026-11-03,no_body_role(roles:navigation|utility|hero-link)
 drdiary,닥터다이어리,healthcare,marketing,marketing,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,typography.hero,64,4,typography.body,16,2026-10-16,letter_spacing_unknown
 drnow,Dr.Now (닥터나우),healthcare,product,product-surface,typography.body-15,15,22px,1.4667,px_to_ratio,,,400,Pretendard,typography.h-32,32,2.133,typography.caption,12,2026-11-03,letter_spacing_unknown
 elice,엘리스,education,marketing,marketing,typography.body,16,1.5,1.5,ratio,,,500,Pretendard,typography.section,40,2.5,typography.badge,11,2026-10-16,letter_spacing_unknown
@@ -39,72 +39,72 @@ finda,핀다,fintech,marketing,marketing,typography.body,16,1.75,1.75,ratio,-0.1
 flex,flex,saas,,,,,,,,,,,,,,,typography.navigation,14,2026-10-16,no_body_role(roles:about-display|about-display-inverse|body-emphasis|navigation)
 frip,프립,consumer-tech,product,product-surface,typography.body,14,1.5,1.5,ratio,,,400,SUIT,,,,typography.navigation-label,10,2026-11-03,letter_spacing_unknown; heading_unknown
 furiosaai,퓨리오사AI,ai,marketing,marketing,typography.body,16,1.6,1.6,ratio,,,400,ABC Favorit,typography.form-heading,30,1.875,typography.notice-body,12,2026-10-16,letter_spacing_unknown
-gangnamunni,Gangnamunni (강남언니),consumer-tech,product,product,typography.body,16,24px,1.5,px_to_ratio,,,400,PretendardVariable,typography.title,20,1.25,typography.label,14,2026-07-13,letter_spacing_unknown
+gangnamunni,강남언니,consumer-tech,product,product,typography.body,16,24px,1.5,px_to_ratio,,,400,PretendardVariable,typography.title,20,1.25,typography.label,14,2026-07-13,letter_spacing_unknown
 gaudiolab,가우디오랩,ai,product,product-surface,typography.body,16,1.5,1.5,ratio,,,400,Roboto,,,,typography.nav,14,2026-11-03,letter_spacing_unknown; heading_unknown
 genesis,제네시스,automotive,product,product-surface,typography.body,15,,,,,,400,GenesisSansTextKr,typography.heading,40,2.667,typography.caption,12,2026-11-13,line_height_unknown; letter_spacing_unknown
 genie,지니,consumer-tech,product,product-home,typography.body,12,1.5,1.5,ratio,,,400,,typography.section-title,18,1.5,typography.button-sm,11,2026-10-16,letter_spacing_unknown; typeface_unknown
 gmarket,지마켓,ecommerce,product,product-surface,typography.body,16,,,,,,400,Noto Sans KR,typography.section-compact,24,1.5,typography.meta,12,2026-11-03,line_height_unknown; letter_spacing_unknown
-goodoc,Goodoc,healthcare,,,,,,,,,,,,,,,typography.action,14,2026-11-03,no_body_role(roles:action|navigation|input|card-title)
+goodoc,굿닥,healthcare,,,,,,,,,,,,,,,typography.action,14,2026-11-03,no_body_role(roles:action|navigation|input|card-title)
 goorm,구름,education,marketing,marketing,typography.body,16,,,,,,400,Pretendard,typography.card-title,20,1.25,typography.button,14,2026-10-16,line_height_unknown; letter_spacing_unknown
-gov24,Government24,government,product,product-surface,typography.body,17,,,,,,400,Pretendard GOV,,,,typography.small,15,2026-11-03,line_height_unknown; letter_spacing_unknown; heading_unknown
+gov24,정부24,government,product,product-surface,typography.body,17,,,,,,400,Pretendard GOV,,,,typography.small,15,2026-11-03,line_height_unknown; letter_spacing_unknown; heading_unknown
 greencar,그린카,automotive,corporate,corporate,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,typography.section,36,2.25,typography.badge,16,2026-10-16,letter_spacing_unknown
 greeting,그리팅,saas,marketing,marketing,typography.body,14,1.5,1.5,ratio,,,400,Pretendard Regular,typography.display-hero,60,4.286,typography.fine,11,2026-09-30,letter_spacing_unknown
 hackle,핵클,developer-tools,marketing,marketing,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,typography.display-hero,46,2.875,typography.caption,12,2026-09-30,letter_spacing_unknown
 hana,하나은행,fintech,marketing,marketing,typography.body,12,1.5,1.5,ratio,,,400,NotoSans_Regular,typography.hero,38,3.167,typography.body,12,2026-10-16,letter_spacing_unknown
-hanatour,Hanatour,consumer-tech,product,product-surface,typography.body,16,,,,,,400,Pretendard,typography.heading,30,1.875,typography.navigation,15,2026-11-03,line_height_unknown; letter_spacing_unknown
+hanatour,하나투어,consumer-tech,product,product-surface,typography.body,16,,,,,,400,Pretendard,typography.heading,30,1.875,typography.navigation,15,2026-11-03,line_height_unknown; letter_spacing_unknown
 hankyung,한국경제,consumer-tech,product,product-surface,typography.body,12,,,,,,400,Noto Sans KR,typography.heading,20,1.667,typography.body,12,2026-11-13,line_height_unknown; letter_spacing_unknown
 heydealer,헤이딜러,consumer-tech,marketing,marketing,typography.body,15,1.6,1.6,ratio,-0.195px,-0.013,400,spoqaHanSansNeo,typography.page-title,28,1.867,typography.fine,12,2026-09-30,
 hmall,현대Hmall,ecommerce,,,,,,,,,,,,,,,typography.button,14,2026-11-10,no_body_role(roles:button|nav)
 humanscape,휴먼스케이프,healthcare,corporate,corporate,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,typography.heading,32,2,typography.fine,12,2026-09-30,letter_spacing_unknown
 hwahae,화해,consumer-tech,product,product-web,typography.body,16,1.5,1.5,ratio,,,400,Pretendard Variable,typography.section,18,1.125,typography.caption,12,2026-10-16,letter_spacing_unknown
 hyperconnect,하이퍼커넥트,consumer-tech,,,,,,,,,,,,,,,typography.caption,12,2026-09-30,no_body_role(roles:hero|section|hero-body|nav|card-title|caption|...)
-hyundai,현대자동차,automotive,product,product,typography.body,16,1.15,1.15,ratio,,,400,HyundaiSansTextKR,typography.display-h2,44,2.75,typography.action,16,2026-10-16,letter_spacing_unknown
-hyundaicard,Hyundai Card,fintech,,,,,,,,,,,,,,,typography.card-title,16,2026-10-16,no_body_role(roles:hero|corporate-hero|nav|card-title)
+hyundai,현대자동차,automotive,product,product,typography.body,16,1.15,1.15,ratio,,,400,"HyundaiSansTextKR, sans-serif",typography.display-h2,44,2.75,typography.quick-action,15,2026-12-29,letter_spacing_unknown
+hyundaicard,현대카드,fintech,,,,,,,,,,,,,,,typography.caption,12,2026-12-29,no_body_role(roles:hero|corporate-hero|nav|card-title|panel-title|text-strong|...)
 idus,아이디어스 (백패커),ecommerce,product,product,typography.body,14,1.5,1.5,ratio,,,400,"-apple-system, ""system-ui"", ""Malgun Gothic"", ""맑은 고딕"", helvetica, ""Apple SD Gothic Neo"", sans-serif",typography.section-title,20,1.429,typography.micro,10,2026-10-16,letter_spacing_unknown
 iicombined,아이아이컴바인드,ecommerce,product,product-home,typography.body,16,1.5,1.5,ratio,,,400,gentleSansRegularKo,typography.section,17,1.063,typography.meta,11,2026-09-30,letter_spacing_unknown
 imweb,아임웹,saas,marketing,marketing,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,typography.display,48,3,typography.button,14,2026-10-16,letter_spacing_unknown
 inflearn,인프런,education,product,product-home,typography.product-body,16,1.5,1.5,ratio,,,400,Pretendard,,,,typography.course-badge,11,2026-10-16,letter_spacing_unknown; heading_unknown
 jandi,잔디,productivity,,,,,,,,,,,,,,,typography.nav-action,14,2026-10-16,no_body_role(roles:hero|section|nav-action)
-jejuair,Jeju Air,consumer-tech,,,,,,,,,,,,,,,typography.input,14,2026-11-03,no_body_role(roles:navigation|booking-tab|input|service-label)
+jejuair,제주항공,consumer-tech,,,,,,,,,,,,,,,typography.input,14,2026-11-03,no_body_role(roles:navigation|booking-tab|input|service-label)
 jobplanet,잡플래닛,consumer-tech,product,product-surface,typography.body,13,1.5,1.5,ratio,,,400,Pretendard Variable,typography.heading,22,1.692,typography.body,13,2026-11-14,letter_spacing_unknown
-kakao,카카오,consumer-tech,marketing,marketing,typography.body,14,21px,1.5,px_to_ratio,,,400,KakaoSmall,typography.heading,30,2.143,typography.caption,12,2026-10-16,letter_spacing_unknown
-kakaobank,카카오뱅크,fintech,corporate,corporate-product,typography.body,16,1.5,1.5,ratio,,,400,Pretendard Variable,typography.hero,90,5.625,typography.navigation,14,2026-09-29,letter_spacing_unknown
+kakao,카카오,consumer-tech,marketing,marketing,typography.body,14,21px,1.5,px_to_ratio,,,400,"KakaoSmall, Lexend, Noto Sans KR, sans-serif",typography.title,28,2,typography.caption,12,2026-12-29,letter_spacing_unknown
+kakaobank,카카오뱅크,fintech,corporate,corporate-product,typography.body,16,1.5,1.5,ratio,,,400,"Pretendard Variable, Asta Sans, sans-serif",typography.hero,90,5.625,typography.menu-item,14,2026-12-29,letter_spacing_unknown
 kakaogames,카카오게임즈,consumer-tech,,,,,,,,,,,,,,,typography.footer,14,2026-07-13,no_body_role(roles:hero|section-title|footer)
 kakaopage,카카오페이지,consumer-tech,product,product-web,typography.body,16,1.4,1.4,ratio,,,400,,typography.section-title,16,1,typography.small-heading,12,2026-09-30,letter_spacing_unknown; typeface_unknown
 kakaopay,카카오페이,fintech,product,product,typography.body,14,1.15,1.15,ratio,0px,0,400,Noto Sans KR,typography.hero,63,4.5,typography.body,14,2026-09-30,
-kakaot,Kakao T,consumer-tech,,,,,,,,,,,,,,,typography.news-category,12,2026-11-03,no_body_role(roles:label|navigation|news-category)
-karrot,당근,consumer-tech,design-system,design-system,typography.body,16,150%,1.5,pct_to_ratio,,,400,System,typography.h1,48,3,typography.body-small,14,2026-09-29,letter_spacing_unknown
+kakaot,카카오 T,consumer-tech,,,,,,,,,,,,,,,typography.news-category,12,2026-11-03,no_body_role(roles:label|navigation|news-category)
+karrot,당근,consumer-tech,design-system,design-system,typography.articleBody,16,24px,1.5,px_to_ratio,,,400,"-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif",,,,typography.t1,11,2026-12-29,letter_spacing_unknown; heading_different_surface_class
 kb-kookmin,KB국민은행,fintech,product,public-product-web,typography.body,14,21px,1.5,px_to_ratio,,,400,,typography.section-heading,20,1.429,typography.body,14,2026-07-14,letter_spacing_unknown; typeface_unknown
-kbank,K bank,fintech,product,public-product-web,typography.body,16,normal,,normal_omitted,,,400,Pretendard K Edition,typography.product-display,44,2.75,typography.body,16,2026-07-13,line_height_normal; letter_spacing_unknown
+kbank,케이뱅크,fintech,product,public-product-web,typography.body,16,normal,,normal_omitted,,,400,Pretendard K Edition,typography.product-display,44,2.75,typography.body,16,2026-07-13,line_height_normal; letter_spacing_unknown
 kbinsurance,KB손해보험,fintech,,,,,,,,,,,,,,,typography.button,13,2026-11-09,no_body_role(roles:button|navigation|card-title|service-label)
 kbpay,KB페이,fintech,marketing,marketing,typography.body,15,1.47,1.47,ratio,,,400,KBFGText,typography.display,32,2.133,typography.caption,12,2026-10-16,letter_spacing_unknown
 kbs,KBS,consumer-tech,product,product-surface,typography.body,16,,,,,,400,Noto Sans,typography.hero,48,3,typography.hero-action,12,2026-11-03,line_height_unknown; letter_spacing_unknown
 kcd,한국신용데이터 (캐시노트),fintech,corporate,corporate,typography.body,16,1.63,1.63,ratio,,,400,Pretendard,typography.display,52,3.25,typography.fine,13,2026-09-30,letter_spacing_unknown
 kia,기아,automotive,marketing,marketing,typography.body,16,,,,,,400,Kia Signature Regular,typography.section,42,2.625,typography.fine,12,2026-10-16,line_height_unknown; letter_spacing_unknown
-kiwoom,Kiwoom Securities,fintech,,,,,,,,,,,,,,,typography.research,14,2026-11-03,no_body_role(roles:navigation|action|search|research)
+kiwoom,키움증권,fintech,,,,,,,,,,,,,,,typography.research,14,2026-11-03,no_body_role(roles:navigation|action|search|research)
 kmong,크몽,consumer-tech,product,public-marketplace,typography.marketplace-body,16,1.5,1.5,ratio,,,400,Pretendard,typography.hero,40,2.5,typography.header-action,14,2026-07-13,letter_spacing_unknown
 koexpressway,한국도로공사,consumer-tech,,,,,,,,,,,,,,,typography.scroll,14,2026-11-12,no_body_role(roles:scroll|footer|control|disclosure|service|notice|...)
-krafton,KRAFTON,consumer-tech,product,product-surface,typography.body,14,1.7,1.7,ratio,,,400,Noto Sans,typography.games-heading,60,4.286,typography.footer-link,13,2026-11-03,letter_spacing_unknown
-krds,KRDS,government,design-system,design-system,typography.body-medium,17,1.5,1.5,ratio,,,400,Pretendard GOV,typography.heading-xlarge,40,2.353,typography.body-xsmall,13,2026-09-18,letter_spacing_unknown
-kream,KREAM,ecommerce,product,commerce-home,typography.body,16,,,,,,400,Pretendard Variable,,,,typography.utility,13,2026-10-16,line_height_unknown; letter_spacing_unknown; heading_unknown
-kurly,컬리,ecommerce,,,,,,,,,,,,,,,typography.utility,14,2026-10-16,no_body_role(roles:utility|category-tab|input)
+krafton,크래프톤,consumer-tech,product,product-surface,typography.body,14,1.7,1.7,ratio,,,400,Noto Sans,typography.games-heading,60,4.286,typography.footer-link,13,2026-11-03,letter_spacing_unknown
+krds,KRDS,government,design-system,design-system,typography.body-medium,17,1.5,1.5,ratio,,,400,"Pretendard GOV, Asta Sans, sans-serif",typography.heading-xlarge,40,2.353,typography.body-xsmall,13,2026-12-29,letter_spacing_unknown
+kream,KREAM,ecommerce,product,commerce-home,typography.body,16,,,,,,400,"Pretendard Variable, Asta Sans, sans-serif",,,,typography.utility,13,2026-10-16,line_height_unknown; letter_spacing_unknown; heading_unknown
+kurly,컬리,ecommerce,,,,,,,,,,,,,,,typography.product-tag,12,2026-12-29,no_body_role(roles:utility|category-tab|input|collection-name|product-price|product-name|...)
 kyobobook,교보문고,ecommerce,product,product,typography.body,16,1.5,1.5,ratio,-0.16px,-0.01,400,Pretendard,typography.title,24,1.5,typography.fine,10,2026-10-16,
-laftel,Laftel,consumer-tech,product,product-surface,typography.base,16,1.5,1.5,ratio,,,,Pretendard,typography.title-xxl,40,2.5,typography.text-xxs,12,2026-11-03,letter_spacing_unknown; weight_unknown
+laftel,라프텔,consumer-tech,product,product-surface,typography.base,16,1.5,1.5,ratio,,,,Pretendard,typography.title-xxl,40,2.5,typography.text-xxs,12,2026-11-03,letter_spacing_unknown; weight_unknown
 laundrygo,런드리고,consumer-tech,marketing,marketing,typography.body,16,1.4,1.4,ratio,,,400,Pretendard,typography.display-hero,62,3.875,typography.legal,14,2026-10-16,letter_spacing_unknown
 lemonbase,레몬베이스,saas,marketing,marketing,typography.body,14,1.57,1.57,ratio,,,400,Pretendard Regular,typography.hero,56,4,typography.body,14,2026-09-30,letter_spacing_unknown
-lezhin,Lezhin Comics,consumer-tech,product,product-surface,typography.body,14,1.5,1.5,ratio,,,400,Pretendard Variable,typography.title,18,1.286,typography.caption-small,12,2026-11-03,letter_spacing_unknown
+lezhin,레진코믹스,consumer-tech,product,product-surface,typography.body,14,1.5,1.5,ratio,,,400,Pretendard Variable,typography.title,18,1.286,typography.caption-small,12,2026-11-03,letter_spacing_unknown
 lguplus,LG유플러스,consumer-tech,product,public-service-home,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,,,,typography.body,16,2026-10-16,letter_spacing_unknown; heading_unknown
 likelion,멋쟁이사자처럼,education,marketing-product,marketing-course-catalog,typography.body,16,1.5,1.5,ratio,,,400,,typography.section-heading,32,2,typography.body,16,2026-10-16,letter_spacing_unknown; typeface_unknown
 liner,라이너,ai,marketing,marketing,typography.body,16,1.5,1.5,ratio,,,400,Pretendard Variable,typography.display-hero,72,4.5,typography.fine,12,2026-10-16,letter_spacing_unknown
 lotteon,롯데ON,ecommerce,product,storefront,typography.body,14,1.29,1.29,ratio,,,500,Pretendard,typography.home-heading,22,1.571,typography.body,14,2026-10-16,letter_spacing_unknown
 makinarocks,마키나락스,ai,marketing,marketing,typography.body,16,25.6,1.6,bare_px_to_ratio,-0.16px,-0.01,400,Pretendard,typography.display-hero,64,4,typography.body,16,2026-10-16,
-marpple-shop,Marpple Shop,ecommerce,product,product-surface,typography.body,14,,,,,,400,Pretendard,typography.heading,24,1.714,typography.button,13,2026-11-04,line_height_unknown; letter_spacing_unknown
+marpple-shop,마플샵,ecommerce,product,product-surface,typography.body,14,,,,,,400,Pretendard,typography.heading,24,1.714,typography.button,13,2026-11-04,line_height_unknown; letter_spacing_unknown
 maum-ai,마음AI (구 마인즈랩),ai,marketing,marketing,typography.body,16,1.25,1.25,ratio,,,500,Pretendard,typography.display-hero,72,4.5,typography.caption,14,2026-09-30,letter_spacing_unknown
 medibloc,메디블록,healthcare,marketing,marketing,typography.body,16,1.5,1.5,ratio,,,400,,typography.display-hero,60,3.75,typography.caption,14,2026-10-01,letter_spacing_unknown; typeface_unknown
 megabox,메가박스,consumer-tech,product,public-product-web,typography.body,15,22.5px,1.5,px_to_ratio,,,400,NanumBarunGothic,typography.section-title,28,1.867,typography.body,15,2026-10-16,letter_spacing_unknown
-megastudy,Megastudy,education,,,,,,,,,,,,,,,typography.utility,14,2026-11-03,no_body_role(roles:navigation|utility|category)
+megastudy,메가스터디,education,,,,,,,,,,,,,,,typography.utility,14,2026-11-03,no_body_role(roles:navigation|utility|category)
 megazone,메가존클라우드,backend-devops,,,,,,,,,,,,,,,typography.category,16,2026-11-10,no_body_role(roles:action|navigation|service-link|category|resource-label|case-title)
-melon,Melon,consumer-tech,product,product-surface,typography.body,12,,,,,,400,Pretendard,typography.heading,15,1.25,typography.metadata,11,2026-11-03,line_height_unknown; letter_spacing_unknown
+melon,멜론,consumer-tech,product,product-surface,typography.body,12,,,,,,400,Pretendard,typography.heading,15,1.25,typography.metadata,11,2026-11-03,line_height_unknown; letter_spacing_unknown
 mildang,밀당 (아이헤이트플라잉버그스),education,marketing,marketing,typography.body,15,1.6,1.6,ratio,-0.4px,-0.0267,400,Pretendard,typography.section,51.84,3.456,typography.caption,12,2026-09-30,
 millie,밀리의서재,education,product,product-surface,typography.body,14,1.7143,1.7143,ratio,,,400,Pretendard Variable,typography.heading,28,2,typography.utility,12,2026-07-13,letter_spacing_unknown
 miricanvas,미리캔버스,design-tools,,,,,,,,,,,,,,,typography.ui,14,2026-10-16,no_body_role(roles:display-hero|page-title|subsection|section|ui)
@@ -112,11 +112,11 @@ modetour,모두투어,consumer-tech,product,product-surface,typography.body,22,,
 modusign,모두싸인,saas,marketing,marketing,typography.body,16,1.6,1.6,ratio,-0.4px,-0.025,400,Pretendard,typography.display-hero,72,4.5,typography.button-sm,14,2026-09-30,
 moin,모인,fintech,,,,,,,,,,,,,,,typography.amount-label,14,2026-11-03,no_body_role(roles:amount|button|exchange-action|nav|amount-label)
 moreh,모레,backend-devops,marketing,marketing,typography.body,16,1.5,1.5,ratio,,,400,Inter,typography.display-hero,93.6,5.85,typography.eyebrow,11,2026-10-16,letter_spacing_unknown
-munpia,Munpia,consumer-tech,,,,,,,,,,,,,,,typography.label,13,2026-11-03,no_body_role(roles:button|navigation|input|label)
-musinsa,무신사,ecommerce,product,storefront,typography.body,14,1.5,1.5,ratio,0px,0,400,Pretendard,,,,typography.body,14,2026-07-13,heading_unknown
+munpia,문피아,consumer-tech,,,,,,,,,,,,,,,typography.label,13,2026-11-03,no_body_role(roles:button|navigation|input|label)
+musinsa,무신사,ecommerce,product,storefront,typography.body,14,1.5,1.5,ratio,0px,0,400,"Pretendard, Asta Sans, sans-serif",,,,typography.product-tag,9,2026-12-29,heading_unknown
 myrealtrip,마이리얼트립,consumer-tech,product,product,typography.body,14,21px,1.5,px_to_ratio,,,400,Pretendard,,,,typography.body,14,2026-10-16,letter_spacing_unknown; heading_unknown
-naver,네이버,consumer-tech,,,,,,,,,,,,,,,typography.portal-ui,14.7,2026-10-16,no_body_role(roles:portal-search|portal-ui|search-tab|search-title|corporate-tab)
-naverpay,네이버페이,fintech,,,,,,,,,,,,,,,typography.guide-note,13,2026-09-30,no_body_role(roles:guide-title|guide-subtitle|guide-lede|guide-nav|top-nav|guide-note|...)
+naver,네이버,consumer-tech,product,product,typography.search-body,16,24px,1.5,px_to_ratio,-0.3px,-0.0187,400,"-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif",,,,typography.corporate-caption,12,2026-12-29,heading_different_surface_class
+naverpay,네이버페이,fintech,,,,,,,,,,,,,,,typography.guide-note,13,2026-12-29,no_body_role(roles:guide-title|guide-subtitle|guide-lede|guide-nav|top-nav|guide-note|...)
 naverwebtoon,네이버웹툰,consumer-tech,,,,,,,,,,,,,,,typography.tag,14,2026-10-16,no_body_role(roles:brand-title|section-title|tab|tag)
 ncsoft,엔씨소프트,consumer-tech,,,,,,,,,,,,,,,typography.legal,10,2026-10-16,no_body_role(roles:media-hero|media-hero-sm|section|nav|display|display-xl|...)
 nexon,넥슨,consumer-tech,product,game-portal,typography.body,12,,,,,,400,,typography.section,24,2,typography.body,12,2026-10-16,line_height_unknown; letter_spacing_unknown; typeface_unknown
@@ -124,14 +124,14 @@ nhis,국민건강보험공단,healthcare,,,,,,,,,,,,,,,typography.utility,15,202
 nhn,NHN,saas,corporate,corporate,typography.body,16,1.5,1.5,ratio,,,400,Pretendard Variable,typography.title,20,1.25,typography.label,14,2026-10-16,letter_spacing_unknown
 nhncloud,NHN Cloud,backend-devops,marketing,marketing,typography.body,16,,,,,,400,Pretendard Variable,,,,typography.cta,15,2026-09-19,line_height_unknown; letter_spacing_unknown; heading_unknown
 nota,노타,ai,,,,,,,,,,,,,,,typography.tag,11.5,2026-09-30,no_body_role(roles:display-hero|display-section|eyebrow|list|card-title|nav|...)
-ohouse,오늘의집,consumer-tech,product,product,typography.body,15,15,1,bare_px_to_ratio,-0.3px,-0.02,400,Pretendard Variable,typography.display,30,2,typography.compact-action,14,2026-09-29,
-oliveyoung,Olive Young (올리브영),ecommerce,product,storefront,typography.storefront-body,14,20,1.4286,bare_px_to_ratio,-0.56px,-0.04,400,Montserrat,,,,typography.storefront-body,14,2026-07-13,heading_different_surface_class
+ohouse,오늘의집,consumer-tech,product,product,typography.body,15,15,1,bare_px_to_ratio,-0.3px,-0.02,400,"Pretendard Variable, Asta Sans, sans-serif",typography.display,30,2,typography.compact-action,14,2026-09-29,
+oliveyoung,Olive Young (올리브영),ecommerce,product,storefront,typography.storefront-body,14,20,1.4286,bare_px_to_ratio,-0.56px,-0.04,400,"Montserrat, sans-serif",,,,typography.corporate-small,14,2026-12-29,heading_different_surface_class
 onestore,원스토어,ecommerce,product,product-storefront,typography.body,15,1.46,1.46,ratio,,,400,,,,,typography.body,15,2026-10-16,letter_spacing_unknown; typeface_unknown; heading_unknown
 payhere,페이히어,fintech,marketing,marketing,typography.body,16,1,1,ratio,,,400,Noto Sans KR,typography.section,44,2.75,typography.caption,12,2026-10-16,letter_spacing_unknown
 peoplefund,크플,fintech,product,product-surface,typography.body,16,1.5,1.5,ratio,,,400,,typography.display,41,2.563,typography.caption,13,2026-11-21,letter_spacing_unknown; typeface_unknown
 peterpanz,피터팬의 좋은방 구하기,consumer-tech,,,,,,,,,,,,,,,typography.account,14,2026-11-06,no_body_role(roles:control|navigation|account)
 petfriends,펫프렌즈,ecommerce,,,,,,,,,,,,,,,typography.hint,10,2026-09-30,no_body_role(roles:section-title|list-title|search|keyword|tab-selected|tab|...)
-pinkfong,더핑크퐁컴퍼니,consumer-tech,marketing,marketing,typography.corporate-body,16,1.5715,1.5715,ratio,,,400,Spoqa Han Sans Neo,typography.corporate-heading,38,2.375,typography.corporate-body,16,2026-10-16,letter_spacing_unknown
+pinkfong,더핑크퐁컴퍼니,consumer-tech,corporate,corporate,typography.corporate-body,16,25.144px,1.5715,px_to_ratio,,,400,"-apple-system, Pretendard Variable, sans-serif",typography.corporate-hero,50,3.125,typography.corporate-legal,14,2026-12-29,letter_spacing_unknown
 portone,포트원,fintech,corporate,corporate,typography.body,17,1.5,1.5,ratio,,,,Pretendard Variable,,,,typography.caption,13,2026-09-30,letter_spacing_unknown; weight_unknown; heading_different_surface_class
 postype,포스타입,consumer-tech,product,product,typography.body,16,1.5,1.5,ratio,,,400,Postype Sans-serif KR,typography.heading,32,2,typography.chip,11,2026-09-30,letter_spacing_unknown
 pozalabs,포자랩스,ai,marketing,marketing,typography.body,16,1.5,1.5,ratio,,,400,Pretendard Variable,typography.display-hero,129.6,8.1,typography.label,14,2026-09-30,letter_spacing_unknown
@@ -141,10 +141,10 @@ quotabook,쿼타북,fintech,,,,,,,,,,,,,,,typography.legal,14,2026-09-30,no_body
 rebellions,리벨리온,ai,marketing,marketing,typography.body,16,1.4,1.4,ratio,,,400,Pretendard,typography.section,52.9,3.306,typography.caption,14,2026-09-30,letter_spacing_unknown
 remember,리멤버,productivity,product,product,typography.body,16,1.45,1.45,ratio,,,400,Pretendard,typography.heading,20,1.25,typography.body,16,2026-10-16,letter_spacing_unknown
 returnzero,리턴제로,ai,marketing,marketing,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,typography.display,42,2.625,typography.pill,12,2026-10-16,letter_spacing_unknown
-ridi,RIDI,consumer-tech,,,,,,,,,,,,,,,typography.account,14,2026-11-03,no_body_role(roles:nav|selected|title|author|account|search)
+ridi,리디,consumer-tech,,,,,,,,,,,,,,,typography.account,14,2026-11-03,no_body_role(roles:nav|selected|title|author|account|search)
 ringle,링글,education,marketing,marketing,typography.body,14,1.6,1.6,ratio,-0.35px,-0.025,500,Pretendard JP Medium,typography.display-hero,50,3.571,typography.caption,10,2026-09-30,
 saltlux,솔트룩스,ai,product,product-surface,typography.body,18,,,,,,400,Pretendard,typography.heading,40,2.222,typography.caption,13,2026-11-13,line_height_unknown; letter_spacing_unknown
-samsung,삼성전자,consumer-tech,product,public-product,typography.body,16,21.2798,1.33,bare_px_to_ratio,,,400,SamsungOneKorean,,,,typography.action,14,2026-09-29,letter_spacing_unknown; heading_different_surface_class
+samsung,삼성전자,consumer-tech,product,product,typography.body,16,21px,1.3125,px_to_ratio,,,400,"SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif",typography.display,24,1.5,typography.legal,11,2026-12-29,letter_spacing_unknown
 samsungfire,삼성화재,fintech,,,,,,,,,,,,,,,typography.caption,14,2026-11-12,no_body_role(roles:service-label|caption|control-shell|action-title|navigation)
 samsunghospital,삼성서울병원,healthcare,product,product-surface,typography.body,12,,,,,,400,NanumBarunGothic,,,,typography.body,12,2026-11-09,line_height_unknown; letter_spacing_unknown; heading_unknown
 sandoll,산돌,design-tools,corporate,corporate,typography.body,16,1.8,1.8,ratio,,,400,SDGretaSans-eRg,typography.section,34,2.125,typography.caption,12,2026-10-16,letter_spacing_unknown
@@ -153,9 +153,9 @@ scatterlab,스캐터랩,ai,corporate,corporate,typography.body,16,1.5,1.5,ratio,
 shiftee,시프티,saas,marketing,marketing,typography.body,15,1.5,1.5,ratio,-0.24px,-0.016,400,Noto Sans KR,typography.display-hero,58,3.867,typography.footer-heading,12,2026-09-30,
 shiftup,시프트업,consumer-tech,corporate,corporate,typography.body,16,1.6,1.6,ratio,,,400,Pretendard,typography.display,50,3.125,typography.body,16,2026-09-30,letter_spacing_unknown
 shinhanbank,신한은행,fintech,product,product-surface,typography.banking-body,14,17.5px,1.25,px_to_ratio,-0.28px,-0.02,400,Spoqa,,,,typography.banking-body,14,2026-10-16,heading_different_surface_class
-shinhancard,Shinhan Card,fintech,product,product-web,typography.body,14,1.71,1.71,ratio,-0.28px,-0.02,400,Digital One Shinhan,typography.display,32,2.286,typography.compact,12,2026-10-16,
+shinhancard,신한카드,fintech,product,product-web,typography.body,14,1.71,1.71,ratio,-0.28px,-0.02,400,Digital One Shinhan,typography.display,32,2.286,typography.compact,12,2026-10-16,
 sktelecom,SK텔레콤,consumer-tech,product,product-surface,typography.body,15,27,1.8,bare_px_to_ratio,,,600,SKT Sans Text,typography.display,24,1.6,typography.body,15,2026-10-16,letter_spacing_unknown
-socar,쏘카,consumer-tech,marketing-product,marketing-product,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,typography.h1,26,1.625,typography.caption,14,2026-10-16,letter_spacing_unknown
+socar,쏘카,consumer-tech,marketing-product,marketing-product,typography.body,16,1.5,1.5,ratio,,,400,"Pretendard, Asta Sans, sans-serif",typography.h1,26,1.625,typography.tag,10,2026-12-29,letter_spacing_unknown
 soomgo,숨고,consumer-tech,product,product,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,typography.title,20,1.25,typography.badge,12,2026-09-30,letter_spacing_unknown
 soop,숲,consumer-tech,product,public-product-home,typography.body,14,16.8px,1.2,px_to_ratio,,,400,Pretendard,typography.list-title,15,1.071,typography.body,14,2026-07-14,letter_spacing_unknown
 ssg,쓱닷컴,ecommerce,product,product,typography.body,16,1.5,1.5,ratio,,,400,Pretendard,typography.title,30,1.875,typography.body-legacy,12,2026-10-16,letter_spacing_unknown
@@ -165,24 +165,24 @@ tabling,테이블링,consumer-tech,product,product,typography.body,14,,,,,,400,P
 teamsparta,팀스파르타 (스파르타코딩클럽),education,,,,,,,,,,,,,,,typography.caption,12,2026-10-16,no_body_role(roles:hero|stat|display-band|step-number|section|section-sm|...)
 tellingme,텔링미,consumer-tech,,,,,,,,,,,,,,,typography.navigation,12,2026-11-03,no_body_role(roles:hero|headline|subhead|button|navigation)
 tmap,티맵모빌리티,automotive,marketing,marketing,typography.body,16,1.4,1.4,ratio,-0.32px,-0.02,400,Pretendard,typography.hero,44.16,2.76,typography.chip,13.44,2026-10-16,
-toss,토스,fintech,design-system,design-system,typography.body,16,24px,1.5,px_to_ratio,,,400,"Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif",typography.h1,36,2.25,typography.st13,11,2026-10-13,letter_spacing_unknown
-toss-securities,Toss Securities (토스증권),fintech,product,public-web-trading,typography.body,16,23.2px,1.45,px_to_ratio,,,400,Toss Product Sans,,,,typography.compact,13,2026-10-16,letter_spacing_unknown; heading_different_surface_class
-tossbank,토스뱅크,fintech,documentation,documentation,typography.docs-body,16,1.5,1.5,ratio,,,400,Toss Product Sans,,,,typography.docs-utility,11,2026-09-29,letter_spacing_unknown; heading_different_surface_class
+toss,토스,fintech,design-system,design-system,typography.body,16,24px,1.5,px_to_ratio,,,400,"Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif",typography.h1,36,2.25,typography.st13,11,2026-12-29,letter_spacing_unknown
+toss-securities,Toss Securities (토스증권),fintech,product,public-web-trading,typography.body,16,23.2px,1.45,px_to_ratio,,,400,"Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif",,,,typography.change,12,2026-12-29,letter_spacing_unknown; heading_different_surface_class
+tossbank,토스뱅크,fintech,documentation,documentation,typography.docs-body,16,1.5,1.5,ratio,,,400,"Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif",,,,typography.docs-utility,11,2026-12-29,letter_spacing_unknown; heading_different_surface_class
 tving,TVING (티빙),consumer-tech,product,streaming-home,typography.body,16.5,1.15,1.15,ratio,,,400,Pretendard,typography.heading,22,1.334,typography.compact,13.2,2026-07-13,letter_spacing_unknown
-upbit,Upbit,fintech,marketing,marketing,typography.body,14,21px,1.5,px_to_ratio,,,400,,,,,typography.dense,12,2026-10-16,letter_spacing_unknown; typeface_unknown; heading_unknown
+upbit,업비트,fintech,marketing,marketing,typography.body,14,21px,1.5,px_to_ratio,,,400,,,,,typography.dense,12,2026-10-16,letter_spacing_unknown; typeface_unknown; heading_unknown
 upstage,업스테이지,ai,marketing,marketing,typography.body,18,1.6,1.6,ratio,,,400,Geist,typography.section-heading,48,2.667,typography.action,16,2026-10-16,letter_spacing_unknown
 visitkorea,대한민국 구석구석,consumer-tech,product,product-surface,typography.body,16,,,,,,400,Pretendard GOV,typography.heading,26,1.625,typography.button-sm,13,2026-11-13,line_height_unknown; letter_spacing_unknown
 vuno,뷰노,healthcare,marketing,marketing,typography.body,16,1.15,1.15,ratio,,,400,NANUMSQUARE,typography.display-hero,60,3.75,typography.breadcrumb,13,2026-09-30,letter_spacing_unknown
-wanted,원티드,productivity,product,product-home,typography.body,14,1.43,1.43,ratio,,,400,Pretendard Variable,typography.heading,22,1.571,typography.caption,12,2026-09-29,letter_spacing_unknown
-watcha,Watcha,consumer-tech,,,,,,,,,,,,,,,typography.caption,12,2026-11-03,no_body_role(roles:label|navigation|hero-action|caption)
-wavve,Wavve,consumer-tech,,,,,,,,,,,,,,,typography.feature-link,14,2026-11-03,no_body_role(roles:navigation|weekday|feature-link|more-link)
+wanted,원티드,productivity,product,product-home,typography.body,14,1.43,1.43,ratio,,,400,"Pretendard Variable, Asta Sans, sans-serif",typography.heading,22,1.571,typography.caption2,11,2026-12-29,letter_spacing_unknown
+watcha,왓챠,consumer-tech,,,,,,,,,,,,,,,typography.caption,12,2026-11-03,no_body_role(roles:label|navigation|hero-action|caption)
+wavve,웨이브,consumer-tech,,,,,,,,,,,,,,,typography.feature-link,14,2026-11-03,no_body_role(roles:navigation|weekday|feature-link|more-link)
 weverse,위버스,consumer-tech,product,product-home,typography.body,13,,,,,,400,Pretendard,typography.list-title,16,1.231,typography.badge,11,2026-09-30,line_height_unknown; letter_spacing_unknown
 wooribank,우리은행,fintech,product,public-product-web,typography.legacy-body,14,20px,1.4286,px_to_ratio,-1px,-0.0714,400,,typography.public-home-title,24,1.714,typography.legacy-body,14,2026-10-16,typeface_unknown
 wooricard,우리카드,fintech,,,,,,,,,,,,,,,typography.action,16,2026-11-06,no_body_role(roles:navigation|action|card-title|card-copy)
 wrtn,뤼튼,ai,product,product-web,typography.body,16,,,,,,400,Pretendard,typography.page-title,20,1.25,typography.caption,12,2026-10-16,line_height_unknown; letter_spacing_unknown
 yanolja,야놀자,consumer-tech,product,product,typography.body,16,1.19,1.19,ratio,,,400,Pretendard,typography.display,32,2,typography.badge,12,2026-10-16,letter_spacing_unknown
-yeogiotte,여기어때 (GoodChoice),consumer-tech,design-system,design-system,typography.body-medium,14,1.4286,1.4286,ratio,,,400,Pretendard,typography.display-large,32,2.286,typography.caption-large,12,2026-09-29,letter_spacing_unknown
-yogiyo,Yogiyo,consumer-tech,,,,,,,,,,,,,,,typography.footer,12,2026-11-03,no_body_role(roles:control|header-action|category|footer)
+yeogiotte,여기어때,consumer-tech,design-system,design-system,typography.body-medium,14,20px,1.4286,px_to_ratio,,,400,"Pretendard, Asta Sans, sans-serif",typography.display-large,32,2.286,typography.badge,9,2026-12-29,letter_spacing_unknown
+yogiyo,요기요,consumer-tech,,,,,,,,,,,,,,,typography.footer,12,2026-11-03,no_body_role(roles:control|header-action|category|footer)
 zepeto,제페토,consumer-tech,marketing-product,marketing-product,typography.body,17,1.41,1.41,ratio,,,400,-apple-system,typography.card-title,28,1.647,typography.menu,14,2026-09-30,letter_spacing_unknown
 zigbang,Zigbang (직방),consumer-tech,,,,,,,,,,,,,,,typography.footer-link,12,2026-11-03,no_body_role(roles:category|header-action|card-container|card-title|more-label|footer-link)
 zigzag,지그재그,ecommerce,product,product-home,typography.body,16,normal,,normal_omitted,,,400,,typography.heading,32,2,typography.metadata,14,2026-10-16,line_height_normal; letter_spacing_unknown; typeface_unknown

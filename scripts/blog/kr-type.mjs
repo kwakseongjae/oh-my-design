@@ -37,7 +37,9 @@ export const BODY_ROLE_ORDER = [
   "body-medium",
   "body-md",
   "paragraph",
+  "articleBody", // karrot: SEED's text of a post
   "product-body",
+  "search-body", // naver: the text of a search result, the product's own page
   "consumer-body",
   "marketplace-body",
   "storefront-body",
@@ -66,6 +68,8 @@ export const ALT_ORDER_STRICT = [
 // and accepts adjacent prose roles (`body-emphasis`, `guide-lede`, `card-copy`, `hero-body`).
 export const ALT_ORDER_BROAD = [
   "product-body",
+  "articleBody",
+  "search-body",
   "consumer-body",
   "marketplace-body",
   "storefront-body",
