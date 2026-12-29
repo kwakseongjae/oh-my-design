@@ -325,7 +325,7 @@ function tokensOf(id: string, groups: readonly (typeof TOKEN_GROUPS[number])[], 
 export function briefOf(id: string, options: { lang?: BriefLang; for?: BriefPurpose } = {}): Brief & { summary: Summary } {
   const { summary, frontmatter, sections, sidecar } = load(id);
   const brief = buildBrief({
-    id, name: summary.name, nameKo: summary.display_name_ko, status: summary.status, verifiedAt: summary.verified_at, urls: summary.urls,
+    id, country: summary.country, name: summary.name, nameKo: summary.display_name_ko, status: summary.status, verifiedAt: summary.verified_at, urls: summary.urls,
     frontmatter, sections, substituteMeasurements: map(sidecar.fonts).substitutes,
   }, options);
   return { ...brief, summary };
