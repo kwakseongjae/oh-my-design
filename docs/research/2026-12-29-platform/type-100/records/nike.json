@@ -1,0 +1,520 @@
+{
+ "surfaces": [
+  {
+   "id": "home",
+   "kind": "marketing",
+   "url": "https://www.nike.com/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "shoes",
+   "kind": "product",
+   "url": "https://www.nike.com/w/mens-shoes-nik1zy7ok",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "membership",
+   "kind": "marketing",
+   "url": "https://www.nike.com/membership",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "home-live",
+   "kind": "product-surface",
+   "url": "https://www.nike.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "home-controls",
+   "kind": "product-surface",
+   "url": "https://www.nike.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "shoes-live",
+   "kind": "product-surface",
+   "url": "https://www.nike.com/w/mens-shoes-nik1zy7ok",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "membership-live",
+   "kind": "product-surface",
+   "url": "https://www.nike.com/membership",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "about",
+   "kind": "official-doc",
+   "url": "https://about.nike.com/en",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "monotype",
+   "kind": "official-doc",
+   "url": "https://www.monotype.com/fonts/helvetica-now",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "poster": [
+   "Nike Futura ND",
+   "home",
+   "home-live",
+   "computed-style"
+  ],
+  "display": [
+   "Helvetica Now Display Medium",
+   "home",
+   "home-live",
+   "computed-style"
+  ],
+  "ui": [
+   "Helvetica Now Text Medium",
+   "home",
+   "home-live",
+   "computed-style"
+  ],
+  "body": [
+   "Helvetica Now Text",
+   "home",
+   "home-live",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Nike Futura ND": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "the large capitals over pictures on nike.com",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.nike.com/",
+   "distribution": "none-asserted",
+   "note": "One weight. The name is the one in the style sheet of the site; who drew this cut was not established."
+  },
+  "Helvetica Now Display Medium": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "titles of the parts of a page, 20 to 32px",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.monotype.com/fonts/helvetica-now",
+   "distribution": "commercial",
+   "note": "Monotype sells the Helvetica Now family. Whether Nike uses the retail cut was not established.",
+   "licence": "commercial, sold by Monotype"
+  },
+  "Helvetica Now Text Medium": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "buttons, menus, product names and prices",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.monotype.com/fonts/helvetica-now",
+   "distribution": "commercial",
+   "note": "Monotype sells the Helvetica Now family. Whether Nike uses the retail cut was not established.",
+   "licence": "commercial, sold by Monotype"
+  },
+  "Helvetica Now Text": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "running text",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.monotype.com/fonts/helvetica-now",
+   "distribution": "commercial",
+   "note": "Monotype sells the Helvetica Now family. Whether Nike uses the retail cut was not established.",
+   "licence": "commercial, sold by Monotype"
+  }
+ },
+ "substitutes": {
+  "Nike Futura ND": "nike.futura",
+  "Helvetica Now Text Medium": "nike.helvetica-medium",
+  "Helvetica Now Text": "nike.helvetica-text"
+ },
+ "setAt": {
+  "Nike Futura ND": {
+   "*": {
+    "500": 800
+   }
+  }
+ },
+ "alternatives": [
+  {
+   "for": "Nike Futura ND",
+   "script": "latin",
+   "family": "Barlow",
+   "target": "nike.futura",
+   "reason": {
+    "ko": "800 굵기의 대문자 제목에 쓰세요. 비교한 서체 가운데 좁은 편이지만 원래 서체보다 4% 넓고 옅습니다.",
+    "en": "For capitals at 800. One of the narrower faces compared, though 4% wider and lighter than the original."
+   }
+  },
+  {
+   "for": "Helvetica Now Text Medium",
+   "script": "latin",
+   "family": "Host Grotesk",
+   "target": "nike.helvetica-medium",
+   "reason": {
+    "ko": "너비가 1% 안에서 같습니다. 본문도 같은 서체로 맞출 수 있습니다.",
+    "en": "The same width to within 1%. The running text can use the same family."
+   }
+  },
+  {
+   "for": "Helvetica Now Text",
+   "script": "latin",
+   "family": "Host Grotesk",
+   "target": "nike.helvetica-text",
+   "reason": {
+    "ko": "진하기가 같고 너비는 1.5% 좁습니다. 버튼과 본문을 한 서체로 묶을 때 고르세요.",
+    "en": "As dark, and 1.5% narrower. Choose it to keep buttons and text in one family."
+   }
+  },
+  {
+   "for": "Helvetica Now Text",
+   "script": "latin",
+   "family": "Inter",
+   "target": "nike.helvetica-text",
+   "reason": {
+    "ko": "너비가 거의 같아 줄 길이가 남습니다. 소문자는 3% 큽니다.",
+    "en": "Almost the same width, so lines keep their length. Its small letters are 3% larger."
+   }
+  }
+ ],
+ "values": [
+  {
+   "group": "colors",
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "values": {
+    "primary": "#111111",
+    "on-primary": "#ffffff",
+    "canvas": "#ffffff",
+    "ink": "#111111",
+    "muted": "#707072",
+    "surface": "#f5f5f5",
+    "border": "#e5e5e5",
+    "conditions": "#ff7334"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "home",
+   "source": "home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "button-hover": "#cacacb",
+    "icon-hover": "#e5e5e5"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "shoes",
+   "source": "shoes-live",
+   "method": "computed-style",
+   "values": {
+    "sale": "#007d48",
+    "new": "#d33918"
+   }
+  },
+  {
+   "group": "rounded",
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "values": {
+    "none": "0px",
+    "menu": "8px",
+    "search": "24px",
+    "button": "30px"
+   }
+  },
+  {
+   "group": "spacing",
+   "surface": "home",
+   "source": "home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "sm": 6,
+    "lg": 16
+   }
+  },
+  {
+   "group": "spacing",
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "values": {
+    "md": 12,
+    "page": 48
+   }
+  },
+  {
+   "group": "components",
+   "surface": "home",
+   "source": "home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "picture-action": {
+     "type": "button",
+     "backgroundColor": "#ffffff",
+     "textColor": "#111111",
+     "rounded": "30px",
+     "padding": "6px 16px",
+     "height": "36px",
+     "typography": "16px / 500",
+     "hover": "#cacacb",
+     "pressed": "#cacacb and a ripple from the point pressed",
+     "use": "Shop, on the pictures of the home page, 71.1px wide. The main button of the page."
+    },
+    "header-link": {
+     "type": "button",
+     "textColor": "#111111",
+     "padding": "0px",
+     "height": "30px",
+     "typography": "16px / 500",
+     "hover": "a 2px #111111 line under the word",
+     "pressed": "the same line",
+     "use": "Men, Women, Kids and the others in the header."
+    },
+    "search-field": {
+     "type": "input",
+     "backgroundColor": "#f5f5f5",
+     "textColor": "#111111",
+     "rounded": "24px",
+     "padding": "7px 0px 9px 2px",
+     "height": "36px",
+     "typography": "16px / 500",
+     "hover": "no change seen",
+     "pressed": "the field grows from 124 to 808px",
+     "use": "Search in the header. Nothing was typed."
+    },
+    "icon-action": {
+     "type": "button",
+     "textColor": "#111111",
+     "rounded": "30px",
+     "padding": "6px",
+     "height": "36px",
+     "hover": "#e5e5e5",
+     "pressed": "#e5e5e5 and a ripple from the point pressed",
+     "use": "The bag in the header, 36 by 36px."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "shoes",
+   "source": "shoes-live",
+   "method": "computed-style",
+   "values": {
+    "product-card": {
+     "type": "card",
+     "textColor": "#111111",
+     "rounded": "0px",
+     "padding": "0px",
+     "use": "A shoe in the list, 348 by 568px: picture, a line in colour, name, kind and price at 16px. No edge and no shadow."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "values": {
+    "menu-panel": {
+     "type": "card",
+     "backgroundColor": "#ffffff",
+     "border": "1px solid #e5e5e5",
+     "rounded": "8px",
+     "padding": "8px 0px",
+     "use": "The small menu for the country at the foot of the page, 202px wide, with a soft shadow."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "membership",
+   "source": "membership-live",
+   "method": "live-state-probe",
+   "values": {
+    "question-row": {
+     "type": "button",
+     "textColor": "#111111",
+     "padding": "30px 0px",
+     "height": "84px",
+     "typography": "20px / 500",
+     "hover": "no change seen",
+     "pressed": "no change seen",
+     "use": "What is Nike Membership? and the questions after it, 1344px wide with a 1px #e5e5e5 line. Not opened."
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "family": [
+    "Nike Futura ND, sans-serif",
+    "home",
+    "home-live",
+    "computed-style"
+   ],
+   "roles": {
+    "poster": {
+     "fontSize": "76px",
+     "fontWeight": 500,
+     "lineHeight": "68.4px",
+     "use": "capitals over a picture"
+    }
+   }
+  },
+  {
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "family": [
+    "Helvetica Now Display Medium, sans-serif",
+    "home",
+    "home-live",
+    "computed-style"
+   ],
+   "roles": {
+    "heading": {
+     "fontSize": "32px",
+     "fontWeight": 500,
+     "lineHeight": "38.4px",
+     "use": "Inside Nike, a large part of the page"
+    },
+    "title": {
+     "fontSize": "24px",
+     "fontWeight": 500,
+     "lineHeight": "28.8px",
+     "use": "title of a row"
+    },
+    "subtitle": {
+     "fontSize": "20px",
+     "fontWeight": 500,
+     "lineHeight": "24px",
+     "use": "head of a column in the menu"
+    }
+   }
+  },
+  {
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "family": [
+    "Helvetica Now Text Medium, sans-serif",
+    "home",
+    "home-live",
+    "computed-style"
+   ],
+   "roles": {
+    "label": {
+     "fontSize": "16px",
+     "fontWeight": 500,
+     "lineHeight": "24px",
+     "use": "buttons, product names and prices"
+    },
+    "menu": {
+     "fontSize": "14px",
+     "fontWeight": 500,
+     "lineHeight": "21px",
+     "use": "links in the menu and the footer"
+    },
+    "note": {
+     "fontSize": "12px",
+     "fontWeight": 500,
+     "lineHeight": "18px",
+     "use": "small links"
+    }
+   }
+  },
+  {
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "family": [
+    "Helvetica Now Text, sans-serif",
+    "home",
+    "home-live",
+    "computed-style"
+   ],
+   "roles": {
+    "lead": {
+     "fontSize": "20px",
+     "fontWeight": 400,
+     "lineHeight": "30px",
+     "use": "introduction of a part"
+    },
+    "body": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "24px",
+     "use": "running text"
+    }
+   }
+  },
+  {
+   "surface": "shoes",
+   "source": "shoes-live",
+   "method": "computed-style",
+   "family": [
+    "Helvetica Now Text Medium, sans-serif",
+    "shoes",
+    "shoes-live",
+    "computed-style"
+   ],
+   "roles": {
+    "list-title": {
+     "fontSize": "24px",
+     "fontWeight": 500,
+     "lineHeight": "31.2px",
+     "use": "title of a product list"
+    }
+   }
+  }
+ ],
+ "drop": [],
+ "families": [],
+ "facts": [
+  {
+   "claim": "Helvetica Now",
+   "value": "sold by Monotype in three optical sizes: Micro, Text and Display",
+   "url": "https://www.monotype.com/fonts/helvetica-now"
+  },
+  {
+   "claim": "a path that does not exist",
+   "value": "answers 404, so the pages read are real pages",
+   "url": "https://www.nike.com/zz-nonsense-path",
+   "method": "control"
+  }
+ ],
+ "id": "nike",
+ "read": "2026-12-29"
+}

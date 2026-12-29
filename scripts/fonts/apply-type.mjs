@@ -262,6 +262,9 @@ function ledger() {
     for (const a of r.alternatives ?? []) lines.push("| alternative for " + a.for + ", " + a.script + " | " + a.family + (a.atSize ? " at " + a.atSize + " of the size" : "") + ". " + a.reason.en + " | measured | measurements/" + a.target + ".json | " + r.read + " |");
     lines.push("");
   }
+  lines.push("## Sites that refused", "", "| Reference | Address | Answer | Day |", "|---|---|---|---|");
+  for (const r of read(path.join(HOME, "refused.json"))) lines.push("| " + [r.id, r.url, r.answer, r.read].join(" | ") + " |");
+  lines.push("");
   return lines.join("\n");
 }
 

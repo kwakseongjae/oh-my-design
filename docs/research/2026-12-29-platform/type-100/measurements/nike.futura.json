@@ -1,0 +1,80 @@
+{
+ "schema": 2,
+ "target": "nike.futura",
+ "reference": "nike",
+ "family": "Nike Futura ND",
+ "page": "https://www.nike.com/",
+ "status": 200,
+ "measured": "2026-12-29T10:20:11.782Z",
+ "sizePx": 76,
+ "weights": [
+  400
+ ],
+ "drawAt": {
+  "400": 800
+ },
+ "genres": [
+  "display",
+  "sans"
+ ],
+ "class": null,
+ "platformFace": null,
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "latin": "The quick brown fox jumps over the lazy dog"
+ },
+ "brand": {
+  "weightRange": "400, normal (2 static weights; intermediate weights snap to them, no wght axis)",
+  "weights": {
+   "400": {
+    "latin": {
+     "inkDensity": 0.3886,
+     "xHeightRatio": 0.7003,
+     "avgAdvance": 0.4408,
+     "capHeight": 0.754,
+     "xHeight": 0.528,
+     "ascender": 0.825,
+     "descender": 0.2334,
+     "digitAdvance": 0.5105,
+     "digitsTabularByDefault": false,
+     "drawnBy": [
+      "Nike-Futura-ND-L-CnXBd"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "latin": {
+   "offered": 67,
+   "chosen": "Barlow",
+   "rule": "within 0.015 of the best score (0.0328), chosen among the ties for its build: the narrowest of the tie, and the poster face is a narrow one; by texture it would be Commissioner",
+   "ranked": [
+    { "family": "Commissioner", "provider": "google", "eligible": true, "score": 0.0423, "advance": 0.0765, "xHeight": 0.0104, "weightMiss": 0, "class": "humanist", "texture": 0.108, "xHeightRatio": 0.7075, "avgAdvance": 0.4745, "inkDensity": 0.3466, "drawnAt": [ 800 ] },
+    { "family": "Barlow", "provider": "google", "eligible": true, "score": 0.0409, "advance": 0.0385, "xHeight": 0.0557, "weightMiss": 0, "class": null, "texture": 0.1496, "xHeightRatio": 0.7393, "avgAdvance": 0.4578, "inkDensity": 0.3305, "drawnAt": [ 800 ] },
+    { "family": "Outfit", "provider": "google", "eligible": true, "score": 0.0446, "advance": 0.0775, "xHeight": 0.0151, "weightMiss": 0, "class": "geometric", "texture": 0.1589, "xHeightRatio": 0.6897, "avgAdvance": 0.475, "inkDensity": 0.3268, "drawnAt": [ 800 ] },
+    { "family": "Lato", "provider": "google", "eligible": true, "score": 0.0341, "advance": 0.0554, "xHeight": 0.0166, "weightMiss": 0, "class": "humanist", "texture": 0.2272, "xHeightRatio": 0.7119, "avgAdvance": 0.4652, "inkDensity": 0.3003, "drawnAt": [ 800 ] },
+    { "family": "Gantari", "provider": "google", "eligible": true, "score": 0.0387, "advance": 0.0737, "xHeight": 0.0048, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.2364, "xHeightRatio": 0.7036, "avgAdvance": 0.4733, "inkDensity": 0.2967, "drawnAt": [ 800 ] },
+    { "family": "Urbanist", "provider": "google", "eligible": true, "score": 0.0465, "advance": 0.0772, "xHeight": 0.0203, "weightMiss": 0, "class": "geometric", "texture": 0.2594, "xHeightRatio": 0.7144, "avgAdvance": 0.4749, "inkDensity": 0.2878, "drawnAt": [ 800 ] },
+    { "family": "Sofia Sans", "provider": "google", "eligible": true, "score": 0.0407, "advance": 0.0201, "xHeight": 0.0788, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.2754, "xHeightRatio": 0.7555, "avgAdvance": 0.4497, "inkDensity": 0.2816, "drawnAt": [ 800 ] },
+    { "family": "DM Sans", "provider": "google", "eligible": true, "score": 0.0328, "advance": 0.0564, "xHeight": 0.0119, "weightMiss": 0, "class": "geometric", "texture": 0.276, "xHeightRatio": 0.7086, "avgAdvance": 0.4657, "inkDensity": 0.2813, "drawnAt": [ 800 ] },
+    { "family": "Hanken Grotesk", "provider": "google", "eligible": true, "score": 0.0395, "advance": 0.0713, "xHeight": 0.0101, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.3062, "xHeightRatio": 0.7073, "avgAdvance": 0.4723, "inkDensity": 0.2696, "drawnAt": [ 800 ] },
+    { "family": "Host Grotesk", "provider": "google", "eligible": true, "score": 0.0501, "advance": 0.091, "xHeight": 0.0119, "weightMiss": 0, "class": "grotesk", "texture": 0.2813, "xHeightRatio": 0.7086, "avgAdvance": 0.481, "inkDensity": 0.2793, "drawnAt": [ 800 ] },
+    { "family": "Roboto", "provider": "google", "eligible": true, "score": 0.0538, "advance": 0.06, "xHeight": 0.0612, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.215, "xHeightRatio": 0.7431, "avgAdvance": 0.4673, "inkDensity": 0.305, "drawnAt": [ 800 ] },
+    { "family": "Figtree", "provider": "google", "eligible": true, "score": 0.0556, "advance": 0.0959, "xHeight": 0.0198, "weightMiss": 0, "class": "geometric", "texture": 0.2164, "xHeightRatio": 0.7141, "avgAdvance": 0.4831, "inkDensity": 0.3045, "drawnAt": [ 800 ] },
+    { "family": "Inter", "provider": "google", "eligible": true, "score": 0.0557, "advance": 0.102, "xHeight": 0.0121, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.1692, "xHeightRatio": 0.7087, "avgAdvance": 0.4858, "inkDensity": 0.3229, "drawnAt": [ 800 ] },
+    { "family": "Heebo", "provider": "google", "eligible": true, "score": 0.0561, "advance": 0.0646, "xHeight": 0.0612, "weightMiss": 0, "class": "grotesk", "texture": 0.1857, "xHeightRatio": 0.7431, "avgAdvance": 0.4693, "inkDensity": 0.3164, "drawnAt": [ 800 ] },
+    { "family": "Source Sans 3", "provider": "google", "eligible": true, "score": 0.0562, "advance": 0.0403, "xHeight": 0.0927, "weightMiss": 0, "class": "humanist", "texture": 0.2322, "xHeightRatio": 0.7652, "avgAdvance": 0.4586, "inkDensity": 0.2983, "drawnAt": [ 800 ] },
+    { "family": "Albert Sans", "provider": "google", "eligible": true, "score": 0.0602, "advance": 0.1048, "xHeight": 0.02, "weightMiss": 0, "class": "geometric", "texture": 0.2731, "xHeightRatio": 0.7143, "avgAdvance": 0.487, "inkDensity": 0.2825, "drawnAt": [ 800 ] },
+    { "family": "Funnel Sans", "provider": "google", "eligible": true, "score": 0.0608, "advance": 0.0767, "xHeight": 0.0578, "weightMiss": 0, "class": "grotesk", "texture": 0.2521, "xHeightRatio": 0.7407, "avgAdvance": 0.4746, "inkDensity": 0.2906, "drawnAt": [ 800 ] },
+    { "family": "Nunito Sans", "provider": "google", "eligible": true, "score": 0.0623, "advance": 0.1196, "xHeight": 0.0063, "weightMiss": 0, "class": "rounded", "texture": 0.3, "xHeightRatio": 0.6958, "avgAdvance": 0.4936, "inkDensity": 0.272, "drawnAt": [ 800 ] },
+    { "family": "Assistant", "provider": "google", "eligible": true, "score": 0.0637, "advance": 0.0509, "xHeight": 0.0985, "weightMiss": 0, "class": "geometric", "texture": 0.1922, "xHeightRatio": 0.7692, "avgAdvance": 0.4633, "inkDensity": 0.3139, "drawnAt": [ 800 ] },
+    { "family": "Public Sans", "provider": "google", "eligible": true, "score": 0.0655, "advance": 0.1145, "xHeight": 0.0212, "weightMiss": 0, "class": "grotesk", "texture": 0.2088, "xHeightRatio": 0.7151, "avgAdvance": 0.4913, "inkDensity": 0.3075, "drawnAt": [ 800 ] },
+    { "family": "NanumHuman", "provider": "other", "eligible": true, "score": 0.0662, "advance": 0.0835, "xHeight": 0.0629, "weightMiss": 0, "class": null, "texture": 0.332, "xHeightRatio": 0.7443, "avgAdvance": 0.4777, "inkDensity": 0.2596, "drawnAt": [ 800 ] },
+    { "family": "Reddit Sans", "provider": "google", "eligible": true, "score": 0.0679, "advance": 0.1032, "xHeight": 0.0421, "weightMiss": 0, "class": "humanist", "texture": 0.2298, "xHeightRatio": 0.7297, "avgAdvance": 0.4863, "inkDensity": 0.2993, "drawnAt": [ 800 ] },
+    { "family": "Libre Franklin", "provider": "google", "eligible": true, "score": 0.0686, "advance": 0.1216, "xHeight": 0.02, "weightMiss": 0, "class": "grotesk", "texture": 0.1674, "xHeightRatio": 0.7143, "avgAdvance": 0.4944, "inkDensity": 0.3235, "drawnAt": [ 800 ] },
+    { "family": "Fira Sans", "provider": "google", "eligible": true, "score": 0.0713, "advance": 0.0685, "xHeight": 0.0952, "weightMiss": 0, "class": "humanist", "texture": 0.1036, "xHeightRatio": 0.7669, "avgAdvance": 0.471, "inkDensity": 0.3483, "drawnAt": [ 800 ] }
+   ]
+  }
+ }
+}

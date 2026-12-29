@@ -2533,6 +2533,256 @@
         }
       }
     ],
+    "netflix": [
+      {
+        "brandFamily": "Netflix Sans",
+        "script": "latin",
+        "family": "Rubik",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Rubik",
+        "reason": {
+          "ko": "어깨가 반듯한 담백한 뼈대가 닮았고, 세 굵기 모두 진하기가 비슷합니다. 모서리가 살짝 둥급니다.",
+          "en": "The same plain, square-shouldered build, and as dark at all three weights. Its corners are slightly rounded."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7429,
+          "avgAdvance": 0.4782,
+          "weightRange": "300–900, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0073,
+            "avgAdvance": 0.0076,
+            "score": 0.0163,
+            "texture": 0.0205,
+            "inkDensity": 0.2095,
+            "brandInkDensity": 0.2063,
+            "brandXHeightRatio": 0.7356,
+            "brandAvgAdvance": 0.4706,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 500, 700",
+            "drawnAt": "400, 500, 700",
+            "sizePx": 24,
+            "rule": "within 0.015 of the best score (0.0077), chosen among the ties for its build: the same plain, square-shouldered build and as dark at all three weights; its corners are a little rounded; by texture it would be Spoqa Han Sans Neo",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.netflix.com/kr-en/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/netflix.sans.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Netflix Sans",
+        "script": "latin",
+        "family": "Inter",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Inter",
+        "reason": {
+          "ko": "너비가 거의 같아 줄 길이가 그대로 남습니다. 본문은 조금 옅습니다.",
+          "en": "Almost the same width, so lines keep their length. Text is a little lighter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7272,
+          "avgAdvance": 0.4698,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": -0.0084,
+            "avgAdvance": -0.0008,
+            "score": 0.0103,
+            "texture": 0.0687,
+            "inkDensity": 0.2006,
+            "brandInkDensity": 0.2063,
+            "brandXHeightRatio": 0.7356,
+            "brandAvgAdvance": 0.4706,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 500, 700",
+            "drawnAt": "400, 500, 700",
+            "sizePx": 24,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.netflix.com/kr-en/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/netflix.sans.json"
+          }
+        }
+      }
+    ],
+    "nike": [
+      {
+        "brandFamily": "Nike Futura ND",
+        "script": "latin",
+        "family": "Barlow",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Barlow:wght@100;200;300;400;500;600;700;800;900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Barlow",
+        "reason": {
+          "ko": "800 굵기의 대문자 제목에 쓰세요. 비교한 서체 가운데 좁은 편이지만 원래 서체보다 4% 넓고 옅습니다.",
+          "en": "For capitals at 800. One of the narrower faces compared, though 4% wider and lighter than the original."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7393,
+          "avgAdvance": 0.4578,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700, 800, 900 (static)",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": 0.039,
+            "avgAdvance": 0.017,
+            "score": 0.0409,
+            "texture": 0.1496,
+            "inkDensity": 0.3305,
+            "brandInkDensity": 0.3886,
+            "brandXHeightRatio": 0.7003,
+            "brandAvgAdvance": 0.4408,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400",
+            "drawnAt": "800",
+            "sizePx": 76,
+            "rule": "within 0.015 of the best score (0.0328), chosen among the ties for its build: the narrowest of the tie, and the poster face is a narrow one; by texture it would be Commissioner",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.nike.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/nike.futura.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Helvetica Now Text Medium",
+        "script": "latin",
+        "family": "Host Grotesk",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Host+Grotesk",
+        "reason": {
+          "ko": "너비가 1% 안에서 같습니다. 본문도 같은 서체로 맞출 수 있습니다.",
+          "en": "The same width to within 1%. The running text can use the same family."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7086,
+          "avgAdvance": 0.481,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0161,
+            "avgAdvance": -0.0039,
+            "score": 0.0127,
+            "texture": 0.0359,
+            "inkDensity": 0.2392,
+            "brandInkDensity": 0.2481,
+            "brandXHeightRatio": 0.7247,
+            "brandAvgAdvance": 0.4849,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400",
+            "drawnAt": "500",
+            "sizePx": 16,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.nike.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/nike.helvetica-medium.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Helvetica Now Text",
+        "script": "latin",
+        "family": "Host Grotesk",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Host+Grotesk",
+        "reason": {
+          "ko": "진하기가 같고 너비는 1.5% 좁습니다. 버튼과 본문을 한 서체로 묶을 때 고르세요.",
+          "en": "As dark, and 1.5% narrower. Choose it to keep buttons and text in one family."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7086,
+          "avgAdvance": 0.481,
+          "weightRange": "300–800, variable wght axis",
+          "classification": "grotesk",
+          "delta": {
+            "xHeightRatio": -0.0161,
+            "avgAdvance": -0.0072,
+            "score": 0.016,
+            "texture": 0.0041,
+            "inkDensity": 0.2036,
+            "brandInkDensity": 0.2028,
+            "brandXHeightRatio": 0.7247,
+            "brandAvgAdvance": 0.4882,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400",
+            "drawnAt": "400",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0122), chosen among the ties for its build: the choice for the Medium of the same family too: one family for both weights; by texture it would be Epilogue",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.nike.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/nike.helvetica-text.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "Helvetica Now Text",
+        "script": "latin",
+        "family": "Inter",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Inter",
+        "reason": {
+          "ko": "너비가 거의 같아 줄 길이가 남습니다. 소문자는 3% 큽니다.",
+          "en": "Almost the same width, so lines keep their length. Its small letters are 3% larger."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7457,
+          "avgAdvance": 0.4891,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.021,
+            "avgAdvance": 0.0009,
+            "score": 0.0122,
+            "texture": 0.0121,
+            "inkDensity": 0.2053,
+            "brandInkDensity": 0.2028,
+            "brandXHeightRatio": 0.7247,
+            "brandAvgAdvance": 0.4882,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400",
+            "drawnAt": "400",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.nike.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/nike.helvetica-text.json"
+          }
+        }
+      }
+    ],
     "notion": [
       {
         "brandFamily": "Die Grotesk",
@@ -3522,6 +3772,90 @@
             "page": "https://www.kakaobank.com/",
             "measured": "2026-12-29",
             "record": "docs/research/2026-12-29-platform/type-100/measurements/pretendard.variable.json"
+          }
+        }
+      }
+    ],
+    "starbucks": [
+      {
+        "brandFamily": "SoDoSans",
+        "script": "latin",
+        "family": "Plus Jakarta Sans",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Plus+Jakarta+Sans",
+        "reason": {
+          "ko": "두 층짜리 a와 둥근 속공간이 닮아 부드러운 인상이 남습니다. 너비가 3% 좁고 조금 옅습니다.",
+          "en": "The same two-storey a and round bowls keep the friendly look. It is 3% narrower and a little lighter."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7195,
+          "avgAdvance": 0.4772,
+          "weightRange": "200–800, variable wght axis",
+          "classification": "geometric",
+          "delta": {
+            "xHeightRatio": 0.0125,
+            "avgAdvance": -0.0126,
+            "score": 0.0169,
+            "texture": 0.0542,
+            "inkDensity": 0.1973,
+            "brandInkDensity": 0.2136,
+            "brandXHeightRatio": 0.707,
+            "brandAvgAdvance": 0.4898,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 600, 700",
+            "drawnAt": "400, 600, 700",
+            "sizePx": 16,
+            "rule": "within 0.015 of the best score (0.0127), chosen among the ties for its build: the same two-storey a and round bowls; the nearest by texture has a single-storey a; by texture it would be Be Vietnam Pro",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.starbucks.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/starbucks.sodo.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "SoDoSans",
+        "script": "latin",
+        "family": "Be Vietnam Pro",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Be+Vietnam+Pro",
+        "reason": {
+          "ko": "진하기가 같아 본문 색이 그대로입니다. 소문자 a가 한 층짜리이고 너비가 2% 넓습니다.",
+          "en": "As dark, so text keeps its colour. Its a has a single storey and it sets 2% wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7162,
+          "avgAdvance": 0.5001,
+          "weightRange": "100, 200, 300, 400, 500, 600, 700, 800, 900 (static)",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0092,
+            "avgAdvance": 0.0103,
+            "score": 0.0146,
+            "texture": 0.034,
+            "inkDensity": 0.2142,
+            "brandInkDensity": 0.2136,
+            "brandXHeightRatio": 0.707,
+            "brandAvgAdvance": 0.4898,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400, 600, 700",
+            "drawnAt": "400, 600, 700",
+            "sizePx": 16,
+            "rule": "another choice within the tolerance, offered for its build",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.starbucks.com/",
+            "measured": "2026-12-29",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/starbucks.sodo.json"
           }
         }
       }

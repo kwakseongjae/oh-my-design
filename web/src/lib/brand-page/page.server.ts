@@ -6,6 +6,7 @@
 import { FIELDS, fieldOf } from "@/data/brand-fields";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import type { BrandCardData } from "@/components/kit/brand-card";
+import { BRAND_PAGE_COPY, valueLine } from "@/components/brand-page/copy";
 import type { PageLocale } from "@/components/kit/paths";
 import { mainButtonsOf } from "@/lib/brief/brief";
 import { LOGO_BY_ID, refusedBy } from "@/lib/brand-logos";
@@ -28,7 +29,7 @@ import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { placeOf, say, type NoteSource, type NoteValue } from "./notes";
 import { brandNotes } from "./notes.server";
 import { plainName, SCRIPT_LANG } from "./faces.server";
-import { firstFamily, glyphsFor, isSystemFace, lineFor, sampleFor, type ColorModel, type ComponentSample, type Face, type FontFace, type Swatch, type TypeStep } from "./recorded";
+import { faceFor, firstFamily, glyphsFor, isSystemFace, labelOf, lineFor, sampleFor, type ColorModel, type ComponentSample, type Face, type FontFace, type Swatch, type TypeStep } from "./recorded";
 import { editionOf, recordedOf } from "./recorded.server";
 import { colourLabel } from "./colour-words";
 import { colourLine } from "./words";
@@ -71,8 +72,12 @@ export interface ShapeSection {
   color: string | null; pale: boolean; deep: boolean;
 }
 
-/** One web face: the family its stylesheet names, and a weight and letters the page really asks it for. */
-export interface WebFace { family: string; href: string; weight: number; text: string }
+/**
+ * The web faces a page draws in, each with its one stylesheet, and every text it sets in them, at its weight. A face comes in
+ * many files, one for each weight and each few hundred letters, so only the texts tell which of them have to arrive; faces
+ * that share a text (one for Latin, one for Hangul) are asked together.
+ */
+export interface WebFaces { sheets: { family: string; href: string }[]; asks: { needs: readonly string[]; weight: number; text: string }[] }
 
 export interface LogoCard { key: string; picture: LogoPicture; onDark: boolean }
 export type PartKind = "main" | "secondary" | "danger" | "button" | "input" | "badge" | "tab";
@@ -103,8 +108,7 @@ export interface BrandPageModel {
   /** Where the values were read, and the last day somebody looked. */
   source: { hosts: { name: string; url: string }[]; more: number; checked: string | null } | null;
   official: string | null;
-  /** The web faces the page draws in, each with its one stylesheet, and the letters that show it is here. */
-  faces: readonly WebFace[];
+  faces: WebFaces;
   near: BrandCardData[];
 }
 
@@ -334,7 +338,7 @@ function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Da
   const rows = steps.map((s, i): TypeRow => {
     const stood = !s.specimen && s.face && s.weight ? standing(s.face, s.weight) : null, set = s.specimen ?? stood?.face;
     if (stood) for (const name of stood.names) standins.set(s.face!, (standins.get(s.face!) ?? new Set()).add(name));
-    if (s.specimen) web.add(s.specimen.device?.instead ?? nameOf(s.face!));
+    if (s.specimen) web.add(s.specimen.another ?? s.specimen.device?.instead ?? nameOf(s.face!));
     const device = s.specimen?.device;
     if (device) {
       const kind = devices.get(device.on) ?? { names: new Set<string>(), rows: 0 };
@@ -362,11 +366,16 @@ function hrefOf(id: string, family: string): string {
   return href;
 }
 
-/** The web faces among what a page draws, each once. */
-function webFaces(id: string, drawn: readonly { face?: Face; weight?: number; text: string }[]): WebFace[] {
-  const out = new Map<string, WebFace>();
-  for (const { face, weight = 400, text } of drawn) for (const family of face?.needs ?? []) if (!out.has(family)) out.set(family, { family, href: hrefOf(id, family), weight, text });
-  return [...out.values()];
+/** What a control's label asks its face for (sample.css says the weights of one that records none). */
+export const labelled = (s: ComponentSample, word: string) => ({ face: s.family, weight: s.fontWeight ?? (s.type === "input" ? 400 : 600), text: labelOf(s, word) });
+/** A control whose label its face cannot set is drawn in the page's own, and the page says so. */
+const legible = (s: ComponentSample, word: string): ComponentSample => (faceFor(s.family, labelOf(s, word)) ? s : { ...s, family: undefined });
+
+export function webFaces(id: string, drawn: readonly { face?: Face; weight?: number; text: string }[]): WebFaces {
+  const asks = new Map<string, WebFaces["asks"][number]>();
+  for (const { face, weight = 400, text } of drawn) if (face?.needs.length) asks.set([weight, text, ...face.needs].join("|"), { needs: face.needs, weight, text });
+  const families = new Set([...asks.values()].flatMap((a) => a.needs));
+  return { sheets: [...families].map((family) => ({ family, href: hrefOf(id, family) })), asks: [...asks.values()] };
 }
 
 /* ─────────── shape ─────────── */
@@ -455,11 +464,11 @@ export function noteSourceOf(detail: LoadedDetail, recorded = recordedOf(detail)
 
 /** What a point shows of its place: of several faces the first two, called as the page calls them. */
 const shownValue = (value: NoteValue | null, locale: PageLocale): NoteValue =>
-  value?.kind === "names" ? { ...value, names: value.names.slice(0, 2).map((n) => shortName(n, locale)) } : value ?? { kind: "section" };
+  value?.kind === "part" ? { ...value, sample: legible(value.sample, BRAND_PAGE_COPY[locale].parts.sample.main) } : value?.kind === "names" ? { ...value, names: value.names.slice(0, 2).map((n) => shortName(n, locale)) } : value ?? { kind: "section" };
 
 export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale, popularity: Popularity = NO_COUNTS): BrandPageModel {
   const { id, designMd } = detail;
-  const entry = REGISTRY_BY_ID[id], field = FIELDS[fieldOf(entry)];
+  const entry = REGISTRY_BY_ID[id], field = FIELDS[fieldOf(entry)], copy = BRAND_PAGE_COPY[locale];
   /* Nothing is drawn from a file whose values were written from prose: recordedOf() is empty for it, and so is the page. */
   const recorded = recordedOf(detail, locale);
   const source = noteSourceOf(detail, recorded), { frontmatter } = source;
@@ -490,7 +499,8 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),
     points: notes.points.map((p) => ({ title: say(p.title[locale], source), text: say(p.text[locale], source), value: shownValue(placeOf(p.on, source), locale) })),
   } : null;
-  const parts = partsOf(recorded.components, mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }).map((b) => b.id));
+  const parts = partsOf(recorded.components, mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }).map((b) => b.id))
+    .map((p): Part => ({ ...p, sample: legible(p.sample, copy.parts.sample[p.kind]) }));
 
   return {
     id, locale, name,
@@ -519,11 +529,14 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     source: hosts.length ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), checked: evidence?.checkedAt ?? null } : null,
     official: getDesignSystem(id)?.url ?? null,
     faces: webFaces(id, [
-      { face: type?.lead?.live, weight: 700, text: type?.lead?.glyphs ?? "Aa" },
+      ...(type?.lead ? [type.lead.glyphs ?? "", type.lead.name].flatMap((text) => (text ? [{ face: faceFor(type.lead!.live, text), weight: 700, text }] : [])) : []),
       ...(type?.rows ?? []).flatMap((r) => (r.specimen ? [{ face: r.specimen, weight: r.specimen.weight ?? r.weight, text: r.specimen.text }] : [])),
       ...(type?.alternatives ?? []).map((a) => ({ face: a, weight: a.weight ?? 600, text: a.sample })),
-      ...[...parts.map((p) => p.sample), ...(about?.points ?? []).flatMap((p) => (p.value.kind === "part" ? [p.value.sample] : []))].map((s) => ({ face: s.family, weight: s.fontWeight, text: "Aa" })),
-      ...(about?.points ?? []).flatMap((p) => (p.value.kind === "names" ? [{ face: p.value.face, weight: 600, text: "Aa" }] : [])),
+      ...parts.map((p) => labelled(p.sample, copy.parts.sample[p.kind])),
+      ...(about?.points ?? []).flatMap(({ value: v }) => {
+        const line = v.kind === "names" ? valueLine(copy, v) : null;
+        return v.kind === "part" ? [labelled(v.sample, copy.parts.sample.main)] : v.kind === "names" && line ? [{ face: faceFor(v.face, line), weight: 600, text: line }] : [];
+      }),
     ]),
     near,
   };

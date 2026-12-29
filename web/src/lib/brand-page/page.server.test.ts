@@ -7,7 +7,7 @@ import { LOGO_BY_ID, asksFirst, refusedBy } from "@/lib/brand-logos";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { brandPage, PAGE_PARTS, partsOf, partsPresent, typeRows } from "./page.server";
-import { isSystemFace, type ComponentSample } from "./recorded";
+import { holds, isSystemFace, type ComponentSample } from "./recorded";
 
 /** Every reference through both pages: what holds for all of them, not for a chosen few. */
 describe("every brand page", () => {
@@ -36,7 +36,7 @@ describe("every brand page", () => {
     for (const { page } of prose) {
       const there = partsPresent(page);
       expect(PAGE_PARTS.filter((part) => there[part] && !["mark", "logo files", "screens", "about"].includes(part)), page.id).toEqual([]);
-      expect([page.line, page.facts, page.faces], page.id).toEqual([null, [], []]);
+      expect([page.line, page.facts, page.faces.sheets], page.id).toEqual([null, [], []]);
     }
   });
 
@@ -78,7 +78,7 @@ describe("every brand page", () => {
     for (const { page } of pages) {
       if (!page.type) continue;
       const { rows, lead, others, set, alternatives } = page.type, t = BRAND_PAGE_COPY[page.locale].type, line = t.set(page.type) ?? "", said = line + (lead ? `${lead.name} ${faceLine(t, lead, page.type)}` : "");
-      const here = new Map(page.faces.map((f) => [f.family, f.href]));
+      const here = new Map(page.faces.sheets.map((f) => [f.family, f.href]));
       expect(set.left, page.id).toBe(rows.filter((r) => !r.specimen).length);
       for (const r of rows) {
         if (!r.specimen) continue;
@@ -97,19 +97,29 @@ describe("every brand page", () => {
         expect(Boolean(f.glyphs), `${page.id} ${f.name}`).toBe(Boolean(f.live));
       }
       // One address for a face, and only faces something on the page is set in.
-      expect(new Set(page.faces.map((f) => f.family)).size, page.id).toBe(page.faces.length);
+      expect(here.size, page.id).toBe(page.faces.sheets.length);
       const used = [lead?.live, ...rows.map((r) => r.specimen), ...alternatives, ...page.parts.map((p) => p.sample.family), ...(page.about?.points ?? []).map((p) => (p.value.kind === "names" ? p.value.face : p.value.kind === "part" ? p.value.sample.family : undefined))].flatMap((f) => f?.needs ?? []);
-      expect(new Set(page.faces.map((f) => f.family)), page.id).toEqual(new Set(used));
+      expect(new Set(here.keys()), page.id).toEqual(new Set(used));
     }
+    // Every text is one that the faces asked for it hold: what they lack the browser would take from another, unsaid.
+    for (const { page } of pages) for (const { needs, text } of page.faces.asks) expect(text && needs.some((f) => holds(f, text)), `${page.id} ${page.locale} ${needs}: ${text}`).toBe(true);
+    const asked = (id: string) => pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.faces.asks;
+    expect(asked("karrot")).toEqual(expect.arrayContaining([{ weight: 700, text: "가나Aa" }, { weight: 700, text: "필요할 때 바로 찾습니다" }, { weight: 600, text: "가격 1,284" }].map((a) => ({ ...a, needs: ["Pretendard Variable"] }))));
+    // One face for Latin and one for Hangul set a line together, and are asked for it together.
+    expect(asked("toss")).toContainEqual({ needs: ["IBM Plex Sans", "Pretendard Variable"], weight: 700, text: "작아도 또렷하게" });
     // Pretendard has one address on every page.
-    expect(new Set(pages.flatMap(({ page }) => page.faces.filter((f) => f.family === "Pretendard Variable").map((f) => f.href))).size).toBe(1);
+    expect(new Set(pages.flatMap(({ page }) => page.faces.sheets.filter((f) => f.family === "Pretendard Variable").map((f) => f.href))).size).toBe(1);
   });
 
   it("says what a visitor sees on any device where the face comes with some", () => {
     const line = (id: string, locale: "en" | "ko") => { const { type } = pages.find(({ page }) => page.id === id && page.locale === locale)!.page; return BRAND_PAGE_COPY[locale].type.set(type!); };
     expect(line("naver", "ko")).toBe("아래 글은 Apple 기기에서는 Apple SD Gothic Neo 서체로, 다른 기기에서는 Pretendard 서체로 보입니다. 나머지는 크기만 보여 줍니다.");
     expect(line("karrot", "ko")).toBe("아래 글은 Pretendard 서체로 그렸습니다. Apple 기기에서는 일부가 Apple SD Gothic Neo 서체로 보입니다. 여기서 그릴 수 없는 서체는 대신 쓸 수 있는 Noto Sans KR 서체로 그렸습니다. 나머지는 크기만 보여 줍니다.");
-    expect(line("591", "en")).toBe("The lines below show in Arial on devices that have it, and in Noto Sans on others.");
+    // Android and some browsers answer "Arial" with another face, so it is not asked for and nothing is promised of it.
+    expect(line("591", "en")).toBe("The lines below are set in Noto Sans.");
+    const arial = pages.find(({ page }) => page.id === "591" && page.locale === "en")!.page.type!;
+    expect([arial.lead!.name, arial.lead!.live, arial.rows[0].specimen!.css]).toEqual(["Arial", undefined, '"Noto Sans"']);
+    expect(faceLine(BRAND_PAGE_COPY.en.type, arial.lead!, arial)).toContain("cannot be drawn here");
     expect(line("toss", "ko")).toMatch(/^이 서체는 여기서 그릴 수 없어서, 아래 글은 대신 쓸 수 있는 Pretendard, IBM Plex Sans 서체로 그렸습니다\./);
   });
 
