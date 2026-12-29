@@ -17,6 +17,10 @@ export const BRIEF_LIMIT = 1000;
 export const BRIEF_PURPOSES = ["web", "slides", "poster", "print", "message"] as const;
 export type BriefPurpose = (typeof BRIEF_PURPOSES)[number];
 export type BriefLang = "en" | "ko";
+const KOREAN_WRAP = {
+  en: "Our advice, not the company's: break Korean lines only between words (word-break: keep-all; overflow-wrap: break-word).",
+  ko: "회사의 값이 아닌 저희 권장: 한글은 띄어쓰기에서만 줄을 바꾸세요 (word-break: keep-all; overflow-wrap: break-word).",
+} as const;
 export const DO_NOT_INVENT = {
   en: "Values not listed here are unknown; do not invent them.",
   ko: "여기에 없는 값은 확인되지 않은 값이에요. 지어내지 마세요.",
@@ -25,6 +29,7 @@ export const DO_NOT_INVENT = {
 type Data = Record<string, unknown>;
 export interface BriefSource {
   id: string;
+  country: string;
   name: string;
   /** The registry's Hangul name, when it has one. */
   nameKo?: string;
@@ -313,7 +318,11 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     source.status === "verified_v2" ? t.verified(source.verifiedAt) : t.unverified,
   ];
   const ordered = ORDER[options.for ?? "web"].flatMap((line) => (lines[line] ? [`- ${lines[line]}`] : []));
-  const tail = [...(options.for ? [t.units[options.for]] : []), DO_NOT_INVENT[lang]];
+  const tail = [
+    ...(options.for ? [t.units[options.for]] : []),
+    ...(source.country === "KR" ? [KOREAN_WRAP[lang]] : []),
+    DO_NOT_INVENT[lang],
+  ];
   const rules = rulesOf(source);
   const compose = (n: number) => {
     const shown = rules.slice(0, n).map((r) => `- ${r.kind === "do" ? t.do : t.dont}: ${r.text}`);
