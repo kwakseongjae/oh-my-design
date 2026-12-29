@@ -497,6 +497,21 @@
    "claim": "the face on Android",
    "value": "the phone's own; Noto Sans KR is SEED's example, not an assignment",
    "url": "https://seed-design.io/foundations/typography"
+  },
+  {
+   "claim": "motion: durations",
+   "value": "d1 50, d2 100, d3 150, d4 200, d5 250, d6 300ms; colour change and press shrink use d3 (was motion-instant 0, -fast 150, -standard 250, -slow 350, -page 300ms, which had no source)",
+   "url": "https://seed-design.io/llms/foundations/motion.txt"
+  },
+  {
+   "claim": "motion: curves",
+   "value": "linear, easing 0.35 0 0.35 1, enter 0 0 0.15 1, exit 0.35 0 1 1, enter-expressive 0.03 0.4 0.1 1, exit-expressive 0.35 0 0.95 0.55, pressed-scale as enter (was ease-enter, ease-exit and ease-standard, which had no source, with a ban on springs that SEED does not state)",
+   "url": "https://seed-design.io/llms/foundations/motion.txt"
+  },
+  {
+   "claim": "press shrink",
+   "value": "2px in height: scale (basis - 2) / basis, basis = max(height, width / 4, 24); none when the system reduces motion (was 98% for every card)",
+   "url": "https://seed-design.io/llms/foundations/feedback/scale.txt"
   }
  ],
  "alternatives": [

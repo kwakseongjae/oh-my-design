@@ -100,7 +100,8 @@ describe("the main button", () => {
     ["karrot", "action-button #ff6600"], // SEED V3; the marketing site's pill has the same orange since
     ["gov24", ""], ["samsungfire", ""], // signing in
     ["plaid", ""], ["maicoin", ""], ["renault", ""], ["mustit", ""], // two colours claim it, and the file does not settle it
-    ["banksalad", ""], ["smarthr", ""], // the rules give another colour to the primary action
+    ["smarthr", ""], // the rules give another colour to the primary action
+    ["banksalad", "primary-action #06a96c"], // its rules named a withdrawn green until 2026-12-29
     ["airbnb", ""], ["stripe", ""],
     ["monzo", ""], ["note", ""], ["epidemicsound", ""], // signing up, and only the name says primary
     ["studio", "button-primary #222222"], // "Start For Free"; signup is only in its address

@@ -768,34 +768,36 @@ The header controls on karrotmarket.com are flat at rest (`box-shadow: none`). T
 
 ## Motion & Easing
 
-**Durations** (named, not raw milliseconds):
+Published by SEED V3 ([motion](https://seed-design.io/llms/foundations/motion.txt), [feedback](https://seed-design.io/llms/foundations/feedback.txt), [press scale](https://seed-design.io/llms/foundations/feedback/scale.txt)), read 2026-12-29.
 
-| Token | Value | Use |
+SEED splits motion by size. Micro motion, such as a button press or a field taking focus, lasts 0.2 seconds or less. Macro motion, such as a page change, a dialog or a sheet, lasts longer.
+
+| Duration token | Value |
+|---|---|
+| `$duration.d1` | 50ms |
+| `$duration.d2` | 100ms |
+| `$duration.d3` | 150ms |
+| `$duration.d4` | 200ms |
+| `$duration.d5` | 250ms |
+| `$duration.d6` | 300ms |
+| `$duration.color-transition` | `d3`, 150ms |
+| `$duration.pressed-scale` | `d3`, 150ms |
+
+| Curve token | Value | SEED uses it for |
 |---|---|---|
-| `motion-instant` | 0ms | Toggle flips, checkbox state changes |
-| `motion-fast` | 150ms | Hover, focus, button press overlays, inline flash success |
-| `motion-standard` | 250ms | The default — card taps, tab switches, bottom-sheet reveals |
-| `motion-slow` | 350ms | Emphasized transitions — full-sheet presentations, success screens |
-| `motion-page` | 300ms | Native-style push/pop between routes |
+| `$timing-function.linear` | `cubic-bezier(0, 0, 1, 1)` | not said |
+| `$timing-function.easing` | `cubic-bezier(0.35, 0, 0.35, 1)` | functional micro motion: a click, a field taking focus |
+| `$timing-function.enter` | `cubic-bezier(0, 0, 0.15, 1)` | a dialog or sheet appearing |
+| `$timing-function.exit` | `cubic-bezier(0.35, 0, 1, 1)` | a dialog or sheet leaving |
+| `$timing-function.enter-expressive` | `cubic-bezier(0.03, 0.4, 0.1, 1)` | an entrance that needs stress |
+| `$timing-function.exit-expressive` | `cubic-bezier(0.35, 0, 0.95, 0.55)` | an exit that needs stress |
+| `$timing-function.pressed-scale` | `cubic-bezier(0, 0, 0.15, 1)` | the shrink under a finger |
 
-Measured on the web (2026-09-29): the karrotmarket.com header pills transition `background-color, box-shadow, border-color, color, transform` over 0.2s with `cubic-bezier(0.4, 0, 0.2, 1)`.
+**What a press does.** The colour of the surface changes, on everything that can be pressed, and the element shrinks as well where its shape allows. Both take the same 150ms, so that they read as one answer. The shrink is a distance and not a fixed ratio: with `basis = max(height, width ÷ 4, 24)`, the scale is `(basis - 2) ÷ basis`, from the centre, and nothing around it moves. A 120 × 48px button goes to 0.958, a 375 × 60px list row to 0.979. Links inside a sentence do not shrink.
 
-**Easings:**
+**Reduced motion.** With the system's setting on, the shrink does not happen; the change of colour stays.
 
-| Token | Curve | Use |
-|---|---|---|
-| `ease-enter` | `cubic-bezier(0.0, 0.0, 0.2, 1)` | Sheets, toasts, screen pushes appearing |
-| `ease-exit` | `cubic-bezier(0.4, 0.0, 1, 1)` | Dismissals, pops, toast auto-close |
-| `ease-standard` | `cubic-bezier(0.4, 0.0, 0.2, 1)` | Two-way transitions — expandable cards, tab content |
-
-**Spring stance.** **Spring and overshoot easings are forbidden across Karrot surfaces.** The brand is a neighborhood marketplace between strangers; playful bounce undermines the calm trust the rest of the system works to establish. Money and goods change hands on this app — a button that wobbles on press reads as toy-like, and a success card that springs in reads as celebratory in a way Karrot deliberately isn't. The one licensed exception is the native-platform pull-to-refresh indicator, which inherits the OS's default spring because overriding it would feel *more* jarring than accepting it. Every other motion uses `ease-enter`, `ease-exit`, or `ease-standard`.
-
-**Signature motions.**
-
-1. **Listing-card tap.** Card compresses to 98% scale on press (`motion-fast / ease-standard`), releases on tap-up before navigation begins. Feedback is immediate; the route transition follows on `motion-page / ease-enter`. On the karrotmarket.com web card no press compression was observed: pressed only keeps the hover image zoom (scale 1.05, 2026-09-29).
-2. **Bottom-sheet presentation.** Sheets rise from `y+40px` with `motion-standard / ease-enter` and a synchronized backdrop fade from `rgba(0,0,0,0)` to `rgba(0,0,0,0.5)` (`bg-overlay-muted`). Dismissal uses `motion-fast / ease-exit` — leaving is lighter than entering.
-3. **Neighborhood switch.** When the user changes their 동 (neighborhood), the listings feed cross-fades over `motion-slow` rather than sliding — sliding would imply geographic direction, which is misleading (Korean neighborhoods aren't ordered on an axis).
-4. **Reduce motion.** Under `prefers-reduced-motion: reduce`, all `motion-*` tokens collapse to `motion-instant`. No exceptions. Cross-fades replace slides. Pull-to-refresh indicator simplifies to a static spinner. The app stays fully usable; just less kinetic.
+**Measured on the web** (2026-09-29): the header pills of karrotmarket.com move `background-color, box-shadow, border-color, color, transform` over 0.2s with `cubic-bezier(0.4, 0, 0.2, 1)`, and the picture of a listing card grows to 1.05 under the pointer and stays so when pressed. That site does not use SEED's curves.
 
 <!--
 OmD v0.1 Sources — Philosophy Layer (sections 10–15)
@@ -849,9 +851,6 @@ Interpretive claims (editorial, not documented Karrot statements):
   design, not a sourced brand statement.
 - The characterization of the Karrot orange as "fresh carrot, not corporate
   orange, not alarm orange" (§11) — editorial framing based on observed usage.
-- The spring-forbidden stance (§15) — derived from the overall brand posture
-  (trust between strangers, calm neutrality) as expressed in base §6 Shadow
-  Philosophy and §7 Do's/Don'ts; not a documented Seed Design rule.
 -->
 
 ---
