@@ -4,7 +4,7 @@
 
 ## 지금 (2026-12-29 17:00)
 
-**첫 답(13:47)에서 아직 살아 있는 것** (원문: `docs/archive/state/CURRENT_STATE-2026-12-29-afternoon.md`): 브랜드 페이지의 일은 DESIGN.md를 잘 내주고 에이전트에게 잘 넘기는 것, 글은 펼치지 않고 복사만. 허락이 필요한 로고도 모두 로고로(흑백도 됨), 요청이 오면 내린다. 레퍼런스 확충과 MCP 고도화. 피클, Muse, dots에 실제로 연결해 시험. 한중일 자료가 많다는 느낌을 은근히. README와 소개 글도 고쳐도 된다.
+**첫 답에서 살아 있는 것** (원문: `docs/archive/state/CURRENT_STATE-2026-12-29-afternoon.md`): 브랜드 페이지의 일은 DESIGN.md를 잘 내주고 에이전트에게 잘 넘기는 것, 글은 펼치지 않고 복사만. 허락이 필요한 로고도 모두 로고로(흑백도 됨), 요청이 오면 내린다. 레퍼런스 확충과 MCP 고도화. 피클, Muse, dots에 실제로 연결해 시험. 한중일 자료가 많다는 느낌을 은근히. README와 소개 글도 고쳐도 된다.
 
 보고 페이지(지금 계정): https://claude.ai/artifact/SAbWM1iLc5GLYTwVLgYFFH (slug `cbcb6cec-045c-4ee0-832f-d5f300a2885c`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
 
@@ -19,11 +19,11 @@
 1. **구현(지금):** `feat/brand-pages`(#178, 워크트리 `brand-pages`)에서 브랜드 페이지 나, 분야별 목록, 로고 모음, 연결 화면, 홈 첫 화면, 고름과 초점 표현, 로고 셋을 한 번에. 시안 도구 `scripts/report/mock-brand.mjs`(홈은 `mock-brands.mjs --only e-home`), 시안 파일 `~/.omd-workers/reports/2026-12-28-platform/mock5/`. 프리뷰와 전후 그림으로 최종 확인을 받은 뒤 합친다.
 2. **옮기면서 채우기:** 소개 글(우리가 읽은 디자인), 특징 네 칸, 서체와 대안, 색 이름. 많이 찾는 100곳부터.
 3. **dots와 Muse:** 둘 다 화면과 포스터까지 됨(12/29 16:23). 기록 `docs/research/2026-12-29-platform/6-muse-dots-by-hand.md`. 하루 한도 1천 번은 #181로 합침.
-4. **방화벽 규칙 넣음(12/29 16:53, 1분 900번).** 답 대기(보고 페이지 판 `12/29-7`): 요금 알림 금액, 다음 큰 목표, #182. `proxy.ts`가 정지 파일마다 도는 것을 찾아 Astra가 고침(`fix/proxy-scope`), 호스팅 비교도 Astra(둘 다 `2026-12-29-workers/`).
-5. **워커(오너 12/29: Astra와 Neon도 적극).** 끝남: 소개 글 14곳(Neon, `brand-notes/next/`, type-100의 새 값과 대조한 뒤 넣는다), 서체 대조(`8-type-review.md`), 공개 목록 초안(`7-public-listing.md`). #182 줄바꿈 안내는 초안 PR.
+4. **오너 답(17:03): 셋 다 추천대로.** 다음 목표는 `docs/ROADMAP.md` §5(찾게 하기 → 만들게 하기 → 고르게 하기). 방화벽 규칙과 50달러 알림(사이트 멈춤은 끔) 설정함, #182 합치고 운영 확인. 피클은 앱뿐이라 오너가 시험, Grok Bot은 싣기만. 블로그와 검색, AI 답변, X에 힘을 준다. **답 대기(판 `12/29-9`):** X의 말(영어 추천), 유료 관측 끄기, 피클 시험. 도는 워커(`2026-12-29-workers/`): seo-astra(가장 급한 것은 새 사이트가 잃는 것), kr-type(Neon, 첫 글의 표, 가지 `blog/kr-type`), proxy-scope(Astra, `fix/proxy-scope`). 호스팅은 남기로 권함(`hosting/hosting.md`).
+5. **워커(오너 12/29: Astra와 Neon도 적극).** 끝남: 소개 글 14곳(Neon, `brand-notes/next/`, type-100의 새 값과 대조한 뒤 넣는다), 서체 대조(`8-type-review.md`), 공개 목록 초안(`7-public-listing.md`).
 6. **가지:** `feat/brand-pages`(169e7003, 푸시 전)는 홈까지 구현, 전체 시험과 빌드가 남음. `feat/type-100`(b1ffd796, 푸시 전)은 대조에서 나온 15건 고치는 중. type-100을 brand-pages에 넣은 뒤 프리뷰.
-도는 것(지시서 `docs/research/2026-12-29-platform/briefs/`): `site-build`가 브랜드 페이지 나와 목록, 로고, 연결, 홈(brief-7), `type-100`이 100곳의 서체와 대안(brief-4). 소개 글은 본 세션이 쓴다(`~/.omd-workers/reports/2026-12-28-platform/brand-notes/`, 여덟 곳 끝). 세운 것: 부탁 글 다섯(brief-5, 가지 `feat/media-briefs`, 매체별 요약은 끝남). 주간 한도가 75%라 옮기기를 먼저 한다.
-그다음 폰 메뉴 B, 블로그 글 화면 B. 상태 기록은 가지 `research/media`(워크트리 `media`)에 있다.
+지시서는 `docs/research/2026-12-29-platform/briefs/`, 끝난 소개 글은 `~/.omd-workers/reports/2026-12-28-platform/brand-notes/`. 세운 것: 부탁 글 다섯(brief-5, 가지 `feat/media-briefs`).
+그다음 폰 메뉴 B, 글 화면 B. 상태 기록은 가지 `research/media`(워크트리 `media`)에 있다.
 
 ## 알아 둘 것
 
