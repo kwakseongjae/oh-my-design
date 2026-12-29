@@ -187,7 +187,7 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
               <strong>{a.family}</strong>
               {alternativeLine(t.type, a) ? <p>{alternativeLine(t.type, a)}</p> : null}
               <div className="bp-foot">
-                <small>{[lead && a.instead.includes(lead.name) ? null : t.type.instead(a.instead), ...a.scripts.map((s) => t.type.scripts[s]), a.free ? t.type.free : null].filter(Boolean).join(", ")}</small>
+                <small>{[lead && a.instead.includes(lead.name) ? null : t.type.instead(a.instead.map((n) => n || t.system)), ...a.scripts.map((s) => t.type.scripts[s]), a.free ? t.type.free : null].filter(Boolean).join(", ")}</small>
                 {a.code ? <CodeCopy text={a.code} labels={t.type.code} /> : null}
               </div>
             </div>

@@ -131,13 +131,13 @@ function Hero({ home, t }: { home: HomeModel; t: HomeCopy }) {
   );
 }
 
-/** One control as it looks at rest and in up to two of its states, drawn still: only the looks its file records. */
+/** One control as it looks at rest, hovered and pressed, drawn still: only the looks its file records. */
 function looksOf(sample: ComponentSample | null): { key: keyof HomeCopy["example"]["states"]; sample: ComponentSample }[] {
   const has = (s: ComponentSample, ...keys: string[]) => s.states.find((state) => keys.includes(state.key))?.paint;
   if (!sample) return [];
   const look = (paint: ReturnType<typeof has>): ComponentSample => ({ ...sample, ...(paint?.fill ? { fill: paint.fill } : {}), ...(paint?.text ? { text: paint.text } : {}), states: [] });
-  const states = [["hover", has(sample, "hover")], ["pressed", has(sample, "pressed", "active")], ["disabled", has(sample, "disabled")]] as const;
-  return [{ key: "rest", sample: look(undefined) }, ...states.flatMap(([key, paint]) => (paint ? [{ key, sample: look(paint) }] : [])).slice(0, 2)];
+  const states = [["hover", has(sample, "hover")], ["pressed", has(sample, "pressed", "active")]] as const;
+  return [{ key: "rest", sample: look(undefined) }, ...states.flatMap(([key, paint]) => (paint ? [{ key, sample: look(paint) }] : []))];
 }
 
 function Example({ home, t }: { home: HomeModel; t: HomeCopy }) {

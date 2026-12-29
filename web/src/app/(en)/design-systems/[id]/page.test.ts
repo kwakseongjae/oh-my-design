@@ -123,6 +123,10 @@ describe("English brand page body", () => {
     expect(connect).toContain("claude mcp add");
   });
 
+  it("names the device's own face where a stand-in is for that", async () => {
+    expect(await render("notion")).toContain("<small>for System font, Hangul, free</small>");
+  });
+
   it("offers four brands like it, each a card with a real link", async () => {
     const related = (await render("toss")).split('id="related-heading"')[1].split("</section>")[0];
     const hrefs = [...related.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);

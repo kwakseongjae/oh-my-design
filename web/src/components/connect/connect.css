@@ -18,7 +18,7 @@
 .cn-how li b{font-weight:640}
 .cn-how .kit-card code{display:block;margin-top:8px;line-height:1.7;white-space:pre-wrap;color:var(--sq-ink-2);word-break:normal}
 .cn-how .kit-card>p{line-height:1.65}
-.cn-how .kit-card>p+p{margin-top:16px}
+.cn-how .kit-card>p+p,.cn-how .kit-card>p+ol{margin-top:16px}
 .cn-how .kit-card>small{display:block;margin-top:16px}
 
 @media (max-width:760px){
