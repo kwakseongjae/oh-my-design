@@ -134,7 +134,7 @@
 .bp-bar[data-on]{transform:translate(-50%,0);opacity:1;visibility:visible}
 .bp-bar b{margin-right:14px;max-width:340px;overflow:hidden;text-overflow:ellipsis;font-size:16px;font-weight:620;letter-spacing:-.015em;white-space:nowrap}
 .kit .bp-bar .kit-pill{height:44px}
-.bp-bar .kit-agents{--size:24px}
+.bp-bar .kit-agents{--size:26px}
 
 @media (max-width:1040px){
   .bp-glyphs{font-size:88px}

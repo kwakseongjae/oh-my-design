@@ -24,6 +24,8 @@ export interface AgentMark extends AgentMarkFile {
   kind: "symbol" | "app-icon" | "figure";
   /** The company's own version for dark backgrounds, where it publishes one. */
   dark?: AgentMarkFile;
+  /** The same mark without a ground, where the company publishes it: for a row of marks that overlap. */
+  bare?: AgentMarkFile & { source_url: string };
   /** More of the same kind, where the company shows the product as several. */
   others?: readonly AgentMarkFile[];
   /** The company's page about the mark, the file's address, and the place inside it when that file is an archive or an app. */
@@ -104,6 +106,7 @@ export const AGENT_MARKS: Record<AgentId, AgentMark> = {
   muse: {
     name: { en: "Muse", ko: "Muse" },
     kind: "app-icon", file: "agents/muse.jpg", width: 512, height: 512,
+    bare: { file: "agents/muse-squiggle.svg", width: 100, height: 100, source_url: "https://muse.ai/images/favicon/app-squiggle.svg" },
     page_url: "https://apps.apple.com/us/app/muse-from-meta/id6760173601",
     source_url: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/93/12/34/93123493-6c45-4597-fb82-2ac462a0cf41/HatchAppIconPublic-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg",
     captured: "2026-12-28", asks_first: true,

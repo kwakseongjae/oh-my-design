@@ -64,7 +64,7 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
         </div>
         <FollowBar label={t.use}>
           <b>{t.h1(page.name)}</b>
-          <a className="kit-pill" href="#connect"><AgentRow ids={["claude", "codex", "dots"]} />{t.connect}</a>
+          <a className="kit-pill" href="#connect"><AgentRow />{t.connect}</a>
           <CopyDoc labels={t.copyShort} />
         </FollowBar>
       </div>
@@ -84,7 +84,7 @@ function Hero({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
       {page.line ? <p>{page.line}</p> : null}
       <div id="use" className="bp-do" role="group" aria-label={t.use}>
         <CopyDoc labels={t.copyMd} />
-        <a className="kit-pill" href="#connect"><AgentRow ids={["claude", "codex", "dots", "muse"]} />{t.connect}</a>
+        <a className="kit-pill" href="#connect"><AgentRow />{t.connect}</a>
       </div>
     </section>
   );

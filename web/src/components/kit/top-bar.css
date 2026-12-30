@@ -13,7 +13,7 @@
 .kit-top-icon,.kit-top-more summary{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--sq-r-pill);cursor:pointer}
 .kit-top-icon:hover,.kit-top-more summary:hover{background:var(--sq-panel)}
 .kit-top-icon svg{width:19px;height:19px}
-.kit-top .kit-agents{--size:22px}
+.kit-top .kit-agents{--size:25px}
 .kit-top-tools>.kit-pill{padding-left:14px}
 .kit-top .sq-lp-btn{color:var(--sq-ink);font-weight:400;margin-right:6px}
 .kit-top .sq-lp-btn>svg:first-child{display:none}

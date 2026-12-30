@@ -40,7 +40,7 @@ export function TopBar({ locale, section, hrefs, origin = "" }: {
   );
   const connect = (
     <Link className="kit-pill kit-pill-small" href={origin + CONNECT_PATH[locale]} prefetch={false} aria-current={section === "connect" ? "page" : undefined}>
-      <AgentRow ids={["muse", "dots", "claude-code"]} />{t.connect}
+      <AgentRow />{t.connect}
     </Link>
   );
   return (
