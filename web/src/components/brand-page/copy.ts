@@ -39,7 +39,7 @@ export interface BrandPageCopy {
   };
   shape: { spacing: string; corners: string; shadows: string; pill: string; kinds: (n: number) => string };
   /** The sections of a filled reference (record.tsx). */
-  record: { colours: string; role: Record<RoleKey, string>; /** One letter, to show a text colour as text. */ letter: string; parts: string; note: string; /** While the faces are on their way, and where they do not come. */ waiting: string };
+  record: { colours: string; role: Record<RoleKey, string>; /** One letter, to show a text colour as text. */ letter: string; parts: string; note: string; /** While the faces are on their way, and where they do not come. */ waiting: string; /** Where a logo stands and no genuine file of it is kept. */ noLogo: string };
   parts: {
     title: string; kind: Record<PartKind, string>; sample: Record<PartKind, string>; spec: (s: Partial<Pick<ComponentSample, "height" | "border" | "radius">>) => string;
     /** The face a part is seen in; null: the device's own. */ face: (name: string | null) => string; seen: (device: NonNullable<Face["device"]>) => string;
@@ -213,7 +213,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       scripts: { latin: "Latin letters and digits", hangul: "Hangul", kana: "Kana", "han-hans": "Simplified Chinese", "han-hant": "Traditional Chinese" }, free: "free", code: { copy: "Copy install code", ...COPY_SAID.en },
     },
     shape: { spacing: "Spacing", corners: "Corners", shadows: "Shadows", pill: "pill", kinds: (n) => (n === 1 ? "One" : n === 2 ? "Two" : n === 3 ? "Three" : String(n)) },
-    record: { colours: "Colours", role: { grounds: "Grounds", text: "Text", lines: "Lines", accents: "Accents", status: "Status" }, letter: "A", parts: "What its screens are made of", note: "Drawn from the values in the file. The words, pictures and icons in them are ours, not the company's.", waiting: "Words whose typeface has not arrived are set in this site's own." },
+    record: { colours: "Colours", role: { grounds: "Grounds", text: "Text", lines: "Lines", accents: "Accents", status: "Status" }, letter: "A", parts: "What its screens are made of", note: "Drawn from the values in the file. The words, pictures and icons in them are ours, not the company's.", waiting: "Words whose typeface has not arrived are set in this site's own.", noLogo: "Where a logo stands and we have no file of it, the place is empty." },
     parts: {
       title: "Buttons and parts",
       kind: { main: "Main button", secondary: "Second button", danger: "Delete button", button: "Button", input: "Field", badge: "Badge", tab: "Tab" },
@@ -282,7 +282,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       scripts: { latin: "영문과 숫자", hangul: "한글", kana: "가나", "han-hans": "중국어 간체", "han-hant": "중국어 번체" }, free: "무료", code: { copy: "설치 코드 복사", ...COPY_SAID.ko },
     },
     shape: { spacing: "간격", corners: "모서리", shadows: "그림자", pill: "알약 모양", kinds: (n) => (n === 1 ? "한 가지" : n === 2 ? "두 가지" : n === 3 ? "세 가지" : `${n}가지`) },
-    record: { colours: "색", role: { grounds: "바탕", text: "글자", lines: "선", accents: "강조", status: "상태" }, letter: "가", parts: "화면을 이루는 부품", note: "파일에 적힌 값으로 그렸습니다. 안에 든 글과 사진, 아이콘은 회사의 것이 아니라 저희가 넣은 것입니다.", waiting: "서체가 아직 오지 않은 글은 이 사이트의 서체로 보입니다." },
+    record: { colours: "색", role: { grounds: "바탕", text: "글자", lines: "선", accents: "강조", status: "상태" }, letter: "가", parts: "화면을 이루는 부품", note: "파일에 적힌 값으로 그렸습니다. 안에 든 글과 사진, 아이콘은 회사의 것이 아니라 저희가 넣은 것입니다.", waiting: "서체가 아직 오지 않은 글은 이 사이트의 서체로 보입니다.", noLogo: "로고 파일이 없는 자리는 비워 두었습니다." },
     parts: {
       title: "버튼과 부품",
       kind: { main: "기본 버튼", secondary: "보조 버튼", danger: "삭제 버튼", button: "버튼", input: "입력칸", badge: "배지", tab: "탭" },

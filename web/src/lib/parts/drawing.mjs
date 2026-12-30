@@ -123,11 +123,14 @@ export function drawing(inside, given, kept) {
         if (m?.logo) return `<i style="${styled("display:block")}"></i>`;
         return `<i style="${styled(`background:${n.ink ? color(n.ink) : "#8b93a1"}`, "border-radius:999px;transform:scale(.5);display:block;opacity:.6")}"></i>`;
       }
+      if (n.plate) css.push("position:relative", "z-index:-2");
       if (n.grid) { css.push("display:grid", `grid-template-columns:repeat(${n.grid[0]},1fr)`, `grid-auto-rows:${r1(n.h / n.grid[1])}px`, "overflow:hidden"); const cell = `display:flex;align-items:center;justify-content:center;${n.ruled ? `box-shadow:0 0 0 .5px ${color(n.ruled)}` : ""}`; return `<div style="${styled()}">${n.children.map((k) => Array.from({ length: k.n ?? 1 }, (_, i) => `<div style="${cell}">${walk({ ...k, n: undefined }, n, false, i)}</div>`).join("")).join("")}</div>`; }
       css.push("display:flex", `flex-direction:${row ? "row" : "column"}`, row || n.centred ? "align-items:center" : "align-items:flex-start"); if (n.centred && row) css.push("justify-content:center"); if (n.pad) css.push(`padding:${n.pad}`); if (n.gap) css.push(`gap:${n.gap}px`); if (["row", "column"].includes(n.kind) && !n.stands && !inRow && !n.inset) css.push("width:100%");
       let under = "";
+      // An empty box as large as the picture is what the picture lies on: over it, nothing of the picture would be seen.
+      const plate = n.kind === "picture" ? n.children.find((k) => k.kind === "box" && k.fill && !k.children.length && k.h >= n.h * 0.8 && (k.w === "full" || n.w === "full" || k.w >= n.w * 0.8)) : undefined;
       if (n.kind === "picture") {
-        const m = n.mark, own = m && pictureFor(n), pale = lettersOn(n).some(light), ground = n.ground && color(n.ground); if (!own || own.other) lack(m ? `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}` : `picture (${n.of})`, n);
+        const m = n.mark, own = m && pictureFor(n), pale = lettersOn(n).some(light), ground = plate ? "transparent" : n.ground && color(n.ground); if (!own || own.other) lack(m ? `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}` : `picture (${n.of})`, n);
         // The picture lies under what stands on it, and is darker where the letters on it are light.
         css.push("position:relative", "isolation:isolate", "overflow:hidden", `background:${ground ?? (pale ? "#6d7480" : m?.kind === "logo" ? "transparent" : "#c9ced8")}`);
         // A cut-out keeps clear of the letters at the top or the foot of its place, and its own ground, a touch off white, goes.
@@ -135,7 +138,7 @@ export function drawing(inside, given, kept) {
         if (own) under = `<img src="/stock/${own.name}.webp" width="${own.width}" height="${own.height}" loading="lazy" alt="" style="position:absolute;top:${room[0]}px;left:0;z-index:-1;width:100%;height:${room[0] + room[1] ? `calc(100% - ${room[0] + room[1]}px)` : "100%"};object-fit:${own.plain ? "contain;mix-blend-mode:multiply;filter:brightness(1.06)" : `cover${pale ? ";filter:brightness(.62)" : ""}`}">`;
         else if (m?.kind === "logo") { css.push("align-items:center", "justify-content:center"); const wide = m.shape === "wide", name = look.ko ? look.slots?.[m.shows] ?? m.shows : m.shows[0].toUpperCase() + m.shows.slice(1), em = [...name].reduce((w, c) => w + (c > "\u1100" ? 0.95 : 0.66), 0); if (!wide) css.push("background:#dfe3ea"); under = wide ? `<b style="font:700 ${r1(Math.min(12, n.h * 0.6, n.w > 0 ? n.w / em : 12))}px/1 ${look.face.replace(/"/g, "'")};color:#8b93a1;white-space:nowrap">${esc(name)}</b>` : ""; }
       }
-      const kids = n.children.map((k) => walk(k, n, false, turn)); if (n.apart) kids.splice(n.apart, 0, '<i style="flex:1"></i>'); if (n.apart && !row) css.push(n.h ? `height:${n.h}px` : "height:100%");
+      const kids = n.children.map((k) => walk(k === plate ? { ...k, plate: true } : k, n, false, turn)); if (n.apart) kids.splice(n.apart, 0, '<i style="flex:1"></i>'); if (n.apart && !row) css.push(n.h ? `height:${n.h}px` : "height:100%");
       return `<div style="${styled()}">${under}${kids.join("")}</div>`;
     })();
     return !n.n || again ? once : once + Array.from({ length: n.n - 1 }, (_, k) => walk(n, parent, true, k + 1)).join("");

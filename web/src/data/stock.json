@@ -242,6 +242,14 @@
       "kind": "drawing",
       "width": 320,
       "height": 320
+    },
+    {
+      "name": "sparkle",
+      "words": ["ai", "search", "sign", "sparkle", "assistant"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 568,
+      "height": 320
     }
   ]
 }

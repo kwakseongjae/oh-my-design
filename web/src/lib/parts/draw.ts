@@ -24,7 +24,7 @@ export interface PartLook {
 }
 
 /** Null when the list has no size, or says something the drawing does not know. */
-export function drawPart(part: Part, look: PartLook): { html: string; width: number; height: number } | null {
+export function drawPart(part: Part, look: PartLook): { html: string; width: number; height: number; /** A logo stands in it that no kept file has. */ noLogo: boolean } | null {
   const drawn = drawing(part.inside, { ...look, part: part.name }, { icons: icons.icons, stock: stock.pictures });
-  return drawn && { html: drawn.html, width: drawn.width, height: drawn.height };
+  return drawn && { html: drawn.html, width: drawn.width, height: drawn.height, noLogo: drawn.without.some((w: string) => w.startsWith("logo (")) };
 }
