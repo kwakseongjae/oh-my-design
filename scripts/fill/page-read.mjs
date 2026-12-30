@@ -12,7 +12,7 @@ const AT = Object.fromEntries(STYLES.map((name, i) => [name, i])), SIDES = ["top
 const r1 = (n) => Math.round(n * 10) / 10, r2 = (n) => Math.round(n * 100) / 100, px = (v) => parseFloat(v) || 0;
 const rgba = (c) => { const m = /rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[,/ ]+([\d.]+))?\)/.exec(c ?? ""); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
-const say = (c) => { const v = rgba(c); return !v || v[3] === 0 ? null : v[3] === 1 ? hex((Math.round(v[0]) << 16) | (Math.round(v[1]) << 8) | Math.round(v[2])) : `rgba(${v.map((n) => r1(n * 100) / 100).join(", ")})`; };
+const say = (c) => { const v = rgba(c); return !v || v[3] === 0 ? null : v[3] === 1 ? hex((Math.round(v[0]) << 16) | (Math.round(v[1]) << 8) | Math.round(v[2])) : `rgba(${v.map((n) => Math.round(n * 1000) / 1000).join(", ")})`; };
 const cross = (a, b) => { if (!a) return b; if (!b) return a; const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]); return [x, y, Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - x), Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - y)]; };
 const area = (b) => b[2] * b[3], ICON = 64, CELL = 4, IMAGE = -1;
 
@@ -193,10 +193,17 @@ function standing(items) {
 }
 
 /** The parts worth a look, more than will be kept: which of them the page is recognised by is for a reader with the picture. */
+/** Parts asked for by the class a published system gives them: one of every dress (fill, line, corner, height), the first shown, which is the system's plain example. */
+export function findNamed(els, classes) {
+  const shown = els.filter((e) => e.shown && !e.pseudo), found = [];
+  for (const name of classes) { const by = new Map(); for (const el of shown) if ((el.attrs.class ?? "").split(/\s+/).includes(name) && el.vis[2] > 14 && el.vis[3] > 12) fold(by, [fillOf(el), lineOf(el), radiusOf(el), Math.round(el.vis[3] / 3)].join("|"), () => []).push(el);
+    for (const items of [...by.values()].slice(0, 10)) found.push({ kind: name, el: items[0], n: items.length, f: items[0].vis }); }
+  return found;
+}
 export function findParts(els, page) {
   const vw = page.width, shown = els.filter((e) => e.shown && !e.pseudo), found = [], text = new Map(), words = (el) => text.get(el) ?? text.set(el, wordsIn(el)).get(el);
   /** A field, a search or a row of tabs is cut with the box, line or label around it, when that is hardly larger. */
-  const around = (el) => { let best = el; for (let e = el.parent, i = 0; e && i < 5; e = e.parent, i++) { if (!e.shown || e.vis[3] > Math.max(el.vis[3] * 1.7, el.vis[3] + 26) || e.vis[2] > vw * 0.995 && !paints(e)) break; if (lineOf(e) || radiusOf(e) || shadowOf(e) || (fillOf(e) && fillOf(e) !== e.on) || words(e).length > words(best).length) best = e; } return best; };
+  const around = (el) => { let best = el; const most = Math.max(el.vis[3] * 1.7, el.vis[3] + 26, paints(el) ? 0 : 76); for (let e = el.parent, i = 0; e && i < 5; e = e.parent, i++) { if (!e.shown || e.vis[3] > most || e.vis[2] > vw * 0.995 && !paints(e)) break; if (lineOf(e) || radiusOf(e) || shadowOf(e) || (fillOf(e) && fillOf(e) !== e.on) || words(e).length > words(best).length) best = e; } return best; };
   const offer = (kind, found_, n = 1, more = {}) => {
     const el = ["field", "search"].includes(kind) ? around(found_) : found_, f = el.vis, same = (p) => Math.abs(p.f[0] - f[0]) < 3 && Math.abs(p.f[1] - f[1]) < 3 && Math.abs(p.f[2] - f[2]) < 3 && Math.abs(p.f[3] - f[3]) < 3;
     if (f[2] < 14 || f[3] < 12 || f[3] > 1500 || f[1] > page.height - 10 || found.some(same) || (/바로가기|skip to/i.test(words(el)) && f[3] < 60 && f[1] < 40)) return;

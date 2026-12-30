@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 455,
-  "sources": 4168,
+  "sources": 4174,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
-    "official-doc": 1999,
-    "product-surface": 1744
+    "official-doc": 2004,
+    "product-surface": 1745
   },
   "references": {
     "1111": {
@@ -11502,9 +11502,15 @@
       ]
     },
     "karrot": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "claims": 0,
       "sources": [
+        {
+          "id": "company-live",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
+          "host": "about.daangn.com"
+        },
         {
           "id": "daangn-company-live",
           "kind": "product-surface",
@@ -11569,6 +11575,36 @@
           "id": "seed-component-index-v3",
           "kind": "official-doc",
           "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-design-css-3-7-1-base-css",
+          "kind": "official-doc",
+          "captured": "2026-12-30",
+          "host": "cdn.jsdelivr.net"
+        },
+        {
+          "id": "seed-design-io-rootage-3-6-2-chip-json",
+          "kind": "official-doc",
+          "captured": "2026-12-30",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-design-io-rootage-3-6-2-color-json",
+          "kind": "official-doc",
+          "captured": "2026-12-30",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-design-io-rootage-3-6-2-list-item-json",
+          "kind": "official-doc",
+          "captured": "2026-12-30",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-design-io-rootage-3-6-2-typography-json",
+          "kind": "official-doc",
+          "captured": "2026-12-30",
           "host": "seed-design.io"
         },
         {

@@ -137,8 +137,8 @@ function plain(node) {
 export function insideOf(part) {
   const frame = [0, 0, part.w, part.h], t = part.tree, root = { kind: "box", box: frame, ...Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => t[k] && near(t.box[2], part.w, 3)).map((k) => [k, t[k]])), corner: t.radius ?? t.cut?.radius, on: part.on };
   let items = joinText(itemsOf(t, frame).filter((i) => (i.opacity ?? 1) > 0.05));
-  // A fill like the one it lies on is not seen.
-  const under = (i) => items.filter((h) => h !== i && h.kind === "box" && h.fill && h.z < i.z && over(h.box, i.box) > area(i.box) * 0.95).sort((a, b) => b.z - a.z)[0]?.fill ?? t.fill ?? part.on;
+  // A fill like the one it lies on is not seen; on a picture every fill is.
+  const under = (i) => { const h = items.filter((h) => h !== i && (h.kind === "box" && h.fill || h.kind === "picture") && h.z < i.z && over(h.box, i.box) > area(i.box) * 0.95).sort((a, b) => b.z - a.z)[0]; return h ? (h.kind === "picture" ? null : h.fill) : t.fill ?? part.on; };
   items = items.filter((i) => !(i.kind === "box" && !i.line && !i.shadow && !i.gradient && i.fill === under(i)));
   if (t.picture) items.unshift({ kind: "picture", of: t.picture, box: frame, z: t.z, corner: t.radius, ground: t.ground, tone: t.tone, shape: t.shape, ink: t.ink });
   // A box as large as the part itself is the part.
@@ -197,7 +197,7 @@ const FILL = { title: "제목이 놓이는 자리로 두 줄까지 이어질 수
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 /** look: { color(name) → CSS, type(name) → { family, size, weight, line, track } }: the file's own tokens, and nothing else. */
 export function drawInside(root, look) {
-  const color = (v) => look.color(v) ?? v, paint = (v) => v.replace(/[a-z][a-z0-9-]*(?![\w(])/g, (w) => look.color(w) ?? w);
+  const color = (v) => look.color(v) ?? v, paint = (v) => v.replace(/[a-z][a-zA-Z0-9-]*(?![\w(])/g, (w) => look.color(w) ?? w);
   return (function walk(n, parent, again, turn = 0) {
     const row = n.kind === "row" || n.flow === "row", inRow = parent && (parent.kind === "row" || parent.flow === "row"), css = ["box-sizing:border-box", "min-width:0"];
     if (n.w === "full") css.push(inRow ? "flex:1 1 0" : "width:100%"); else if (n.w) css.push(`width:${n.w}px`, "flex:none"); if (n.h) css.push(["box"].includes(n.kind) ? `min-height:${n.h}px` : `height:${n.h}px`);

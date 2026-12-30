@@ -19,6 +19,10 @@ colors:
   neutral-solid: '#2a3038'
   warning: '#9b7821'
   focus-ring: '#5e98fe'
+  tile-tint: '#ecf0fd'
+  placeholder: '#b0b3ba'
+  disabled: '#d1d3d8'
+  company-line: '#eaebee'
 typography:
   t1:
     fontSize: 11px
@@ -151,6 +155,107 @@ typography:
     lineHeight: 42px
     fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: 'SEED: t12 in its bold weight, a large title; from the sm breakpoint up'
+  brand-phone-figure:
+    fontSize: 42px
+    fontWeight: 700
+    lineHeight: 42px
+    letterSpacing: '-0.6px'
+    fontFamily: Karrot Sans, Noto Sans KR, sans-serif
+    use: large figure on the company site on a phone
+  brand-phone-title:
+    fontSize: 28px
+    fontWeight: 700
+    lineHeight: 42px
+    letterSpacing: '-0.6px'
+    fontFamily: Karrot Sans, Noto Sans KR, sans-serif
+    use: section title of the company site on a phone
+  t9Bold:
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 32px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: heading over the listings, US web
+  brand-phone-statement:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 30px
+    letterSpacing: '-0.6px'
+    fontFamily: Karrot Sans, Noto Sans KR, sans-serif
+    use: statement on the company site on a phone
+  t6Bold:
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 24px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: large buttons, category tabs
+  brand-card-title:
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 28px
+    letterSpacing: '-0.6px'
+    fontFamily: Karrot Sans, Noto Sans KR, sans-serif
+    use: title in a card or tile of the company site
+  t5Bold:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 22px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: price of a listing, medium tabs
+  t5Medium:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 22px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: label above a field
+  t5Regular:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 22px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: title of a list row, text in a field
+  t4Bold:
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 19px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: small and medium buttons, small tabs
+  t4Medium:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 19px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: chips, plain links in the top bar
+  t4Regular:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 19px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: title of a listing, text of a notice, help under a field
+  brand-note:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: '-0.6px'
+    fontFamily: Karrot Sans, Noto Sans KR, sans-serif
+    use: small text of the company site
+  t3Regular:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 18px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: second line of a list row
+  t2Regular:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: distance and neighbourhood of a listing
+  t1Bold:
+    fontSize: 11px
+    fontWeight: 700
+    lineHeight: 15px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: size tag on a photo, manner temperature
 rounded:
   sm: 6px
   md: 8px
@@ -202,7 +307,6 @@ components:
     hover: 'overlay #ffffff at 0.08 via ::before; bg stays #ff6600'
     pressed: 'overlay #ffffff at 0.12 via ::before; bg stays #ff6600'
     focus: 'ring 0 0 0 2px #ffffff, 0 0 0 4px #e14d00'
-    states: 'default on two public surfaces (2026-07-11); hover, pressed and keyboard focus-visible measured 2026-09-29 with :hover, :active and :focus-visible matched; the fill never changes, so a background-only reading sees no change (corrected 2026-09-29: earlier text said hover not captured)'
     use: Karrot marketing-site CTA
   text-field:
     type: input
@@ -253,7 +357,6 @@ components:
     hover: 'overlay #eeeff1 at 0.24 via ::before'
     pressed: 'overlay #eeeff1 at 0.36 via ::before'
     focus: 'ring 0 0 0 2px #ffffff, 0 0 0 4px #e14d00'
-    states: 'rest on both public surfaces in the 2026-07-11 capture and unchanged on 2026-09-29; hover, pressed and keyboard focus-visible measured 2026-09-29 with :hover, :active and :focus-visible matched; the fill stays transparent while a #eeeff1 ::before overlay carries hover and pressed; focus is a box-shadow ring with outline none'
     use: karrotmarket.com header outlined pill (About us)
   marketing-ghost:
     type: button
@@ -263,7 +366,7 @@ components:
     padding: 4px 12px
     height: 36px
     typography: 14px / 500 / 20px
-    states: rest on both public surfaces in the 2026-07-11 capture; no hover, pressed or focus sample exists, so none is declared
+    states: read at rest only
     use: karrotmarket.com header ghost pill (Sign In)
   flag-menu-button:
     type: button
@@ -275,7 +378,6 @@ components:
     typography: 14px / 400 / 14px
     hover: 'bg #f3f4f5'
     pressed: 'bg #f3f4f5'
-    states: 'rest, hover and pressed sampled on the home surface (2026-07-11): hover and pressed both fill #f3f4f5, the value the location chip also records; the about-page capture caught this control already at #f3f4f5, so rest is taken from home; opens a two-item menu (dialog-open); focus not sampled, and the control was not re-probed on 2026-09-29'
     use: karrotmarket.com header 40px circle showing a flag emoji; opens the flag menu
   flag-menu:
     type: card
@@ -307,7 +409,6 @@ components:
     typography: 14px / 500 / 16.8px
     hover: 'bg #f3f4f5'
     pressed: 'bg #f3f4f5'
-    states: 'rest, hover and pressed sampled (2026-07-11): hover and pressed both fill #f3f4f5, matching the flag button; keyboard focus not recorded'
     use: Location chip inside the search pill (area and radius, Manhattan · 30mi on 2026-09-29)
   search-field:
     type: input
@@ -320,7 +421,6 @@ components:
     hover: 'ring 0 0 0 2px #1a1c20 (unchanged)'
     pressed: 'ring 0 0 0 2px #e14d00 (mouse-down focuses the field)'
     focus: 'ring 0 0 0 2px #e14d00'
-    states: rest, hover, pressed and keyboard focus-visible measured 2026-09-29 with :hover, :active and :focus-visible matched; bg, radius, height and shadow belong to the 60px wrapper that carries the ring, fg and font to the input, whose values the 2026-07-11 capture records identically; hover changes nothing; pressed is the mouse-focus ring, not a separate :active style; the input itself keeps outline none
     use: 'karrotmarket.com search pill: a combobox input inside a ring-bearing wrapper'
   listing-card:
     type: card
@@ -331,7 +431,6 @@ components:
     typography: 16px / 700
     hover: image scale(1.05)
     pressed: image scale(1.05)
-    states: 'hover and pressed measured 2026-09-29 with :hover and :active matched: the inner image scales to 1.05 and nothing else moves or recolours; keyboard focus shows only the browser default ring (outline auto), so no focus value is declared; fg and font are the title label, not the anchor (#2a3038 14px / 400); the 2026-07-11 capture holds 60 list items of the same 187 x 255 size'
     use: karrotmarket.com listing card link in the home feed (web only)
   footer-link:
     type: button
@@ -341,7 +440,6 @@ components:
     typography: 16px / 400
     hover: 'underline #555d6d'
     pressed: 'underline #555d6d'
-    states: 'hover and pressed measured 2026-09-29 with :hover and :active matched (the Accept-only consent panel covering the link was hidden for the pointer pass): an underline appears; keyboard focus shows only the browser default ring (outline auto), so no focus value is declared; fg and font are the visible label, not the anchor (#2a3038 14px / 400)'
     use: karrotmarket.com footer text link (About Karrot)
   category-link:
     type: button
@@ -351,7 +449,6 @@ components:
     typography: 16px / 500
     hover: 'overlay (label span) #eeeff1 opacity 0→0.32; fg #1a1c20 unchanged'
     pressed: 'overlay (label span) #eeeff1 opacity 0→0.48; fg #1a1c20 unchanged'
-    states: 'hover and pressed measured 2026-09-29 with :hover and :active matched: a #eeeff1 ::before overlay on the label span (99.4 x 48px) goes from opacity 0 to 0.32 on hover and 0.48 on pressed while the label stays #1a1c20, the About us overlay mechanism at higher opacities; the same on a second load and on the sibling Electronics & Appliances (corrected 2026-09-29: earlier text said no visible change, from a read that compared pseudo-elements on the anchor only); keyboard focus shows only the browser default ring (outline auto), so no focus value is declared; fg and font are the visible label, not the anchor (#2a3038 14px / 400)'
     use: karrotmarket.com category link in the home feed (Furniture and siblings)
   search-keyword-link:
     type: button
@@ -359,7 +456,7 @@ components:
     textColor: '#1a1c20'
     height: 18px
     typography: 16px / 400 / 24px
-    states: rest identical across the captured keyword links (2026-07-11, captures 8 to 39 checked); no pointer-state or focus sample, so none is declared
+    states: read at rest only
     use: Keyword text links listed under the search pill (ikea and siblings)
   action-button:
     type: button
@@ -397,6 +494,23 @@ components:
     disabled: 'bg #f3f4f5 fg #d1d3d8'
     states: enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined
     use: 'SEED Action Button, Neutral Weak at size large: every action that is not the call to action'
+  seed-chip:
+    type: toggle
+    backgroundColor: rgba(20, 39, 59, 0.05)
+    textColor: '#1a1c20'
+    rounded: 9999px
+    height: 36px
+    pressed: bg rgba(0, 15, 45, 0.067)
+    selected: 'bg #2a3038, fg #ffffff'
+    use: 'SEED Chip, solid, at size medium: filters and choices'
+  seed-list-item:
+    type: listItem
+    backgroundColor: transparent
+    textColor: '#1a1c20'
+    padding: 12px 16px
+    pressed: bg rgba(0, 0, 0, 0.027)
+    disabled: 'fg #d1d3d8'
+    use: 'SEED List Item: one row, as wide as the screen'
 fonts:
   roles:
     sans: System
@@ -505,15 +619,17 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Karrot is a hyperlocal platform built around the idea that technology should make neighborhood relationships feel more human, not more anonymous. Its design keeps community content dominant through warm orange accents, calm neutrals, direct language, and light interface chrome. Two related but non-identical public surfaces express that identity: SEED, now in its third version, defines the brand colour as carrot-600 (`#ff6600`), and the public Karrot marketing site paints its call to action in the same orange. Until V3 the product used a slightly yellower carrot, `#ff6f0f`.
+White pages, small charcoal type, and one orange kept for the thing you can do next.
 
-SEED is the canonical source for product-system colors, type roles, and component behavior. The public karrotmarket.com pages are evidence for the karrotmarket.com controls in §4 only; that host served an English-language surface in both captures (a US feed, Manhattan listings, on 2026-09-29), not the Korean daangn.com service. Both use warm neutrals, direct hierarchy, and restrained ornament so neighborhood content remains dominant.
+Listings lie straight on the white page: a square photo with small corners, then price, title and place, with no frame and no shadow. Charcoal does nearly all the work, from headings and prices to the outline of the search bar and the chip one has chosen. Orange stays with the logo and the button that sells, chats or downloads. Grey fills are so pale that they only just part a chip or a notice from the page. The company's own site slows down: headings large in its own typeface, big photos of neighbours, and tiles in pale tints.
 
-**Key Characteristics:**
-- One orange, `#ff6600`, for SEED's brand role and the marketing CTA. Pressed, SEED's button darkens to `#e14d00` in the light theme; the button of karrotmarket.com lays white at 12% over the orange and uses `#e14d00` for its focus ring
-- The device's own face in the app (Apple SD Gothic Neo on iOS), Pretendard on Windows and on daangn.com, Karrot Sans for the brand
-- Colours named by role (`bg`, `fg`, `stroke`) over a seven-hue, ten-step palette, light and dark, all published
-- Components documented as behavior/state contracts, with marketing geometry kept surface-specific
+- What is chosen turns charcoal, not orange: a chosen chip is filled dark, a chosen tab has a dark line under it.
+- In a listing the price comes first, right under the photo and in bold. The place closes it, small and grey.
+- The manner temperature has a colour scale of its own: ten steps from grey over orange to red.
+- Outlines and grey fills are see-through black or navy, not solid grey.
+- Two typefaces, each with its place: the device's own in the product, Karrot Sans leading on the company's pages.
+
+This is our reading of the screens, not the company's own words.
 
 ### Primary tasks
 
@@ -552,6 +668,55 @@ These are official product and stakeholder contexts, not invented demographic pe
 - **A person entering a new neighborhood:** needs recognizable local cues and low-pressure participation before the product asks for deeper commitment.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of every page, bar and card
+- `background` (`#f3f4f5`): plain notice, size tag on a photo, the lesser button, a disabled field
+- `rgba(20, 39, 59, 0.05)`: chip that is not chosen, app panel of the US web
+- `neutral-solid` (`#2a3038`): chosen chip, snackbar, the main button of most screens
+- `brand-tint` (`#fff2ec`): list row that is pointed out
+- `tile-tint` (`#ecf0fd`): tile with a figure on the company site
+
+**Text**
+- `foreground` (`#1a1c20`): headings, prices, titles, icons; outline of the search bar; line under the chosen tab
+- `foreground-muted` (`#555d6d`): distance and neighbourhood, footer links, prompt of the search bar
+- `muted` (`#868b94`): second line of a list row, help under a field, tabs that are not chosen
+- `placeholder` (`#b0b3ba`): prompt inside an empty field
+- `disabled` (`#d1d3d8`): letters and icons of what cannot be used now
+- `on-primary` (`#ffffff`): letters on orange and on charcoal
+
+**Lines**
+- `rgba(0, 15, 51, 0.137)`: outline of buttons, fields and chips that have no fill
+- `rgba(0, 0, 0, 0.063)`: line between sections and under a row of tabs; too faint for an outline
+- `company-line` (`#eaebee`): outline of cards and lines between figures on the company site
+- `focus-ring` (`#5e98fe`): ring of SEED around what the keyboard is on
+
+**Accents**
+- `primary` (`#ff6600`): logo, Sell and app buttons, the one main action of a screen
+- `primary-pressed` (`#e14d00`): the orange button while it is pressed
+
+**Status**
+- `error` (`#fa342c`): errors, and what cannot be undone
+- `warning` (`#9b7821`): warnings
+- `success` (`#079171`): something done or confirmed
+- `info` (`#217cf9`): helpful information
+
+### Manner temperature
+
+Published by SEED for the badge beside a name: ten levels, each with a fill and a letter colour.
+
+- Level 1: fill `#f1f2f3`, letters `#757b85`
+- Level 2: fill `#f8f4ec`, letters `#ab863f`
+- Level 3: fill `#fff5e5`, letters `#e08a00`
+- Level 4: fill `#fff3e5`, letters `#f57e00`
+- Level 5: fill `#fff1e5`, letters `#ff7300`
+- Level 6: fill `#fff0e5`, letters `#ff6600`
+- Level 7: fill `#ffefe5`, letters `#ff5100`
+- Level 8: fill `#ffeee5`, letters `#ff3300`
+- Level 9: fill `#fdeded`, letters `#e82c45`
+- Level 10: fill `#ffebee`, letters `#cb0123`
 
 ### SEED roles, current
 
@@ -615,26 +780,10 @@ Dark theme. `gray-00` is `#000000`.
 | 900 | `#e9eaec` | `#eecebc` | `#f8c5c3` | `#e5d49b` | `#93e5c0` | `#b9d7fb` | `#d9cefa` |
 | 1000 | `#f3f4f5` | `#f4eeea` | `#fdf2f2` | `#f7f0cd` | `#d4f6ef` | `#e5f0fe` | `#f0edfc` |
 
-### What moved from SEED v2
-
-SEED rebuilt its colours in V3 for contrast. Until 2026-12-29 this file held the v2 values, which v2.seed-design.io still shows.
-
-| | v2 | Now |
-|---|---|---|
-| Primary | `#ff6f0f` carrot-500 | `#ff6600` carrot-600 |
-| Primary, pressed | `#ff9e66`, lighter | `#e14d00` carrot-700, darker |
-| Primary, hover | `#ff9e66` | none defined |
-| Text | `#212124` | `#1a1c20` |
-| Background | `#f2f3f6` | `#f3f4f5` |
-| Surface | `#f7f8fa` | `#f7f8f9` |
-| Divider | `#eaebee` | `#00000010`, black at 6% |
-| Brand tint | `#fff5f0` | `#fff2ec` |
-| Error, info, success | `#fa2314`, `#009ceb`, `#1aa174` | `#fa342c`, `#217cf9`, `#079171` |
-
 ### karrotmarket.com
 
-- **Marketing CTA** (`#ff6600`): computed on both inspected pages on 2026-07-11. It is now the same value as SEED's brand colour.
-- **Focus ring** (`#e14d00`): outer ring of the keyboard focus on the header pills (`0 0 0 2px #ffffff, 0 0 0 4px #e14d00`) and the 2px ring of the search pill, measured 2026-09-29. It equals carrot-700.
+- **Marketing CTA** (`#ff6600`): the same value as SEED's brand colour.
+- **Focus ring** (`#e14d00`): outer ring of the keyboard focus on the header pills (`0 0 0 2px #ffffff, 0 0 0 4px #e14d00`) and the 2px ring of the search pill. It equals carrot-700.
 
 ## Typography
 
@@ -669,10 +818,6 @@ Published at seed-design.io/foundations/typography (read 2026-12-29). Each size 
 - Named styles: `screenTitle` 26 / 35px 700, `articleBody` 16 / 24px 400, `articleNote` 14 / 22px 400. SEED asks for these before the numbered steps.
 - Medium does not weigh the same everywhere: SEED warns that Android draws Hangul 500 a little heavier than iOS.
 
-### Sizes that came from SEED v2
-
-v2 named its sizes by role, and this file carried six of them until 2026-12-29. In V3, H1 (48px) is `t14`, Title 1 (24px) `t9`, Body L1 (16px) `t5` or `articleBody`, and Body L2 (14px) `t4` or `articleNote`. H2 (42px) and H3 (34px) have no twin: the nearest steps are `t13` (40px) and `t12` (32px). v2.seed-design.io still shows the old set.
-
 ### Measured on the web
 
 daangn.com sets SEED's steps: section titles 20 / 27px 700, item titles 16 / 22px 700, navigation and labels 14 / 19px 500, counts 13 / 18px 400. The company site has a larger scale of its own in Karrot Sans: 64 / 84px, 42 / 58px and 28 / 44px at 700, body 16 / 28px at 400, with -0.6px tracking below the first headline.
@@ -698,6 +843,19 @@ Karrot drew its first typeface with Leedotype (이도타입) for the rebrand fro
 - **Safe default (not the brand face):** none listed; Pretendard, SEED's own second choice, can be installed as it is.
 
 ## Layout
+
+### Columns and margins
+
+- www.karrotmarket.com, 1440 wide: content 1408px; 16px from the edge; pictures covered 42% of the page when it was read
+- www.karrotmarket.com, 390 wide: content 358px; 16px from the edge; pictures covered 49% of the page when it was read
+- about.daangn.com, 1440 wide: content 1152px; 144px from the edge; 96px between blocks
+- about.daangn.com, 390 wide: content 342px; 24px from the edge; 96px between blocks
+
+### Pictures
+
+- Photo, in Listing, US web: Taken by the sellers, cropped square, with small corners and no frame.
+- Photo, in Neighbour's story, company site: Neighbours at home or in the street, in daylight; from edge to edge on a phone, with 16px corners on a desktop.
+- Icon, in List row, SEED; Top bar, US web: One colour, drawn in outline; the logo is the only one in two colours.
 
 ### Spacing System
 
@@ -767,6 +925,14 @@ The order of layers is fixed: the page, then a bottom sheet or menu sheet, then 
 
 The header controls on karrotmarket.com are flat at rest (`box-shadow: none`). Two measured exceptions are component-local: the search pill wrapper (two soft shadows plus a 2px ring, 2026-09-29) and the flag menu popover (an inset hairline plus two soft shadows, 2026-07-11). Keyboard focus on the header pills is also drawn with box-shadow.
 
+### Values kept in prose
+
+Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
+
+- `shadow.s1`: `0px 1px 4px 0px #00000014`
+- `shadow.s2`: `0px 2px 10px 0px #0000001a`
+- `shadow.s3`: `0px 4px 16px 0px #0000001f`
+
 ## Motion & Easing
 
 Published by SEED V3 ([motion](https://seed-design.io/llms/foundations/motion.txt), [feedback](https://seed-design.io/llms/foundations/feedback.txt), [press scale](https://seed-design.io/llms/foundations/feedback/scale.txt)), read 2026-12-29.
@@ -800,75 +966,132 @@ SEED splits motion by size. Micro motion, such as a button press or a field taki
 
 **Measured on the web** (2026-09-29): the header pills of karrotmarket.com move `background-color, box-shadow, border-color, color, transform` over 0.2s with `cubic-bezier(0.4, 0, 0.2, 1)`, and the picture of a listing card grows to 1.05 under the pointer and stays so when pressed. That site does not use SEED's curves.
 
-<!--
-OmD v0.1 Sources — Philosophy Layer (sections 10–15)
-
-Tier 1 — Direct verification (WebFetch, 2026-04):
-- https://www.karrotmarket.com — live English microcopy: "Buy and sell for free with locals",
-  "Welcome to your new neighborhood buy & sell", "It's easier in the apps",
-  "Download the Karrot app", category labels, CTAs, footer taxonomy.
-- https://about.daangn.com — corporate site confirms mission tagline
-  "동네를 여는 문, 당근", full mission statement "로컬의 모든 것을 연결해,
-  동네의 숨은 가치를 깨워요", Jan-2025 metrics (40M+ registered users,
-  20M+ MAU, 1,400+ regions, 227B KRW funding).
-- https://medium.com/daangn — engineering publication confirms
-  "로컬의 모든 것을 연결해 동네의 숨은 가치를 기술로 깨우는" as the tech-focused
-  mission variant; 4.3K followers; categories (Engineering, AI/ML, Data, Search).
-
-Tier 2 — Press / secondary (WebSearch, 2026-04):
-- https://www.crunchbase.com/organization/daangn-market — confirms 2015 founding,
-  co-founders Kim Yong-hyun and Kim Jae-hyun, both ex-Kakao.
-- https://www.kedglobal.com/korean-startups/newsView/ked202407040005 —
-  confirms initial 6 km transaction radius, later 10 km (KR/JP) and up to
-  50 km (US/CA), Canada expansion (2024).
-
-Base DESIGN.md (sections 1–9) is the source for token-level claims including
-Karrot Orange #ff6600, Seed Design system, 4px grid, semantic token architecture
-and shadow levels. The typography was read again on 2026-12-29 from SEED itself.
-
-Re-verification status:
-- The 40M+ registered / 20M+ MAU / 1,400+ regions / 227B KRW figures in §11 are
-  carried from about.daangn.com as of the retrieval date. Numbers may drift;
-  re-verify before quoting publicly. <!-- source: about.daangn.com, 2026-04,
-  not independently cross-checked against financial filings -->
-- The 6 km / 10 km / 50 km radius progression is widely reported in press
-  (KED Global, Crunchbase, TechCrunch 2020/2021). Current product-level radius
-  may differ; verify before using as a design constraint.
-
-Not independently verified — widely documented public facts:
-- Karrot (Danggeun Market Inc.) founded 2015 in Pangyo by Kim Yong-hyun and
-  Kim Jae-hyun, both formerly at Kakao Corp.
-- Korean "동네" (neighborhood / dong) is a real administrative unit; the
-  characterization of nationwide Korean e-commerce incumbents is general
-  industry knowledge, not a sourced Karrot statement.
-
-Personas (§13) are fictional archetypes informed by publicly described Karrot
-user segments (KR urban young adult, KR secondary-city student, NA expat,
-KR retiree 동네생활 user). Any resemblance to specific individuals is unintended.
-
-Interpretive claims (editorial, not documented Karrot statements):
-- "Orange is the accent because the brand is supposed to feel like one warm
-  thing in an otherwise neutral room" (§11 closing) — editorial reading of the
-  design, not a sourced brand statement.
-- The characterization of the Karrot orange as "fresh carrot, not corporate
-  orange, not alarm orange" (§11) — editorial framing based on observed usage.
--->
-
----
-
-**Verified:** 2026-07-11 (CAP0 evidence v1 + SEED v2 source reconciliation)
-**Tier 1 sources:** https://www.karrotmarket.com/ (marketing live DOM); https://www.karrotmarket.com/about/ (second public surface); https://seed-design.io/foundations/color/color-role, https://seed-design.io/foundations/color/palette and https://seed-design.io/foundations/typography (official SEED, current); https://v2.seed-design.io/foundation/color/palette/ and https://v2.seed-design.io/foundation/typography/ (SEED v2); https://github.com/daangn/seed-design/blob/fb4459e90f84e049112395964319b163f980b821/packages/stylesheet/global.css (official token source).
-**Tier 2 sources:** https://getdesign.md/karrot and https://styles.refero.design/?q=Karrot were attempted; neither yielded an importable Karrot claim in this run.
-**Tier 2 (Philosophy/founders):** Crunchbase (Karrot + Kim Jae-hyun + Kim Yong-hyun profiles), KED Global ($180M unicorn 2021), Korea Herald (Canada 2M), ZoomInfo (HQ Gangnam), KoreaTechDesk.
-**Style ref:** `toss` (KR neighbor tone, retained).
-**Conflicts unresolved:** none
-**Resolved drift:** SEED moved from v2 to V3. On 2026-12-29 its colours (Primary `#ff6f0f` to `#ff6600`, text `#212124` to `#1a1c20`), its scale (t1 to t14) and its Action Button were read from seed-design.io, and Pretendard and Karrot Sans were added. The radius and spacing scales, the shadows, Text Field, Tabs, Snackbar and the list of components followed on the same day.
-
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+
+### Top bar, US web
+
+Logo on the left; on the right a plain link, the orange button, an outlined button and the country.
+
+- part: 1440px × 64px · pad 0px 16px · gap 6px · pushed apart after 1 · row · fill canvas
+  - picture (drawing): 80px × 30.4px
+  - text "Sign In": t4Medium · foreground
+  - box: 71.5px × 36px · content in the middle · gap 4px · row · fill primary · corner round · 19.9px after the one before
+    - icon: 11px × 11px
+    - text "Sell": t4Bold · canvas
+  - box: 109.7px × 36px · content in the middle · gap 4px · row · line 1px solid rgba(0, 15, 51, 0.137) · corner round
+    - icon: 13px × 13px
+    - text "About us": t4Bold · foreground
+  - box: 40px × 40px · content in the middle · row · line 1px solid rgba(0, 15, 51, 0.137) · corner round
+    - text "🇺🇸": t6Bold line 18px · foreground
+
+### Search bar, US web
+
+Place and distance on the left, then the field, then a round button. The outline is charcoal at rest too.
+
+- part: 744px × 60px · pad 0px 16px · gap 16px · pushed apart after 4 · row · fill canvas · corner round · shadow rgba(0, 0, 0, 0.1) 0px 2px 10px 0px, rgb(26, 28, 32) 0px 0px 0px 2px
+  - icon: 14px × 15px
+  - text (place and distance): t4Medium line 16.8px · foreground · 4px after the one before
+  - rule: 1px × 20px · rgba(0, 15, 51, 0.137)
+  - text "What are you looking for?": 18px/400 line 20px · foreground-muted
+  - box: 36px × 36px · content in the middle · row · fill background · corner round
+    - icon: 15px × 14.5px
+
+### Category tab, US web
+
+One of a row over the listings. The chosen one has the grey fill `background`; the others have none. 7 stand beside each other, 4px apart.
+
+- part: 119.2px × 52px · content in the middle · row · corner 12px
+  - text (category): t6Bold · foreground
+
+### Listing, US web
+
+One thing for sale. Clothes and shoes have a size tag on the photo; other things have none. 7 stand beside each other, 16px apart.
+
+- part: 187.4px × 252.4px
+  - picture (photo): full × 187.4px · corner 6px · pad 8px 134.2px 159.4px 8px · row
+    - box: 45.2px × 20px · content in the middle · row · fill background · corner 4px
+      - text (size): t1Bold · foreground-muted
+  - text (price): t5Bold · foreground · 8px after the one before
+  - text (item name): t4Regular · foreground
+  - text (distance and place): t2Regular · foreground-muted
+
+### List row, SEED
+
+A setting, a person or a choice, as wide as the screen. The icons on both sides can be left out.
+
+- part: 360px × 66px · pad 0px 16px · gap 12px · pushed apart after 2 · row
+  - icon: 21px × 21px
+  - column: gap 2px
+    - text (row name): t5Regular · foreground
+    - text (second line): t3Regular · muted
+  - icon: 17px × 17px
+
+### Chip, SEED
+
+Filters and choices in a row, 8px apart. This is the medium size; small is 32px high, large 40px.
+
+- part: 106.2px × 36px · content in the middle · row · fill rgba(20, 39, 59, 0.05) · corner round
+  - text (choice): t4Medium · foreground
+
+### Chosen chip, SEED
+
+The same chip once it is chosen: dark fill, white letters.
+
+- part: 109.6px × 36px · content in the middle · row · fill neutral-solid · corner round
+  - text (choice): t4Medium · canvas
+
+### Text field, SEED
+
+Label, box and help, 8px apart. The box takes the width of its column.
+
+- part: 152px × 128px · pad 0px 0px 19px · gap 8px
+  - text (label): t5Medium · foreground · set in 2px
+  - box: full × 52px · pad 15px 16px · corner 12px · shadow rgba(0, 15, 51, 0.137) 0px 0px 0px 1px inset
+    - text (prompt): t5Regular · placeholder
+  - text (help): t4Regular · muted · set in 2px
+
+### Notice, SEED
+
+A hint inside the page. Blue, green, yellow and red versions pair a pale fill with dark letters of the same hue.
+
+- part: 316px × 85px · pad 0px 14px · pushed apart · row · fill background · corner 10px
+  - text (notice): t4Regular · foreground · 3 lines
+  - icon: 8px × 13px
+
+### Manner temperature, SEED
+
+How neighbours rated someone, beside the name. Its ten colours are listed under Colors.
+
+- part: 51.1px × 20px · content in the middle · row · fill #fff3e5 · corner round
+  - text (temperature): t1Bold · #f57e00
+
+### Figure, company site
+
+One figure about the company, with a thin line below. On a desktop the figures stand in tiles with pale tints.
+
+- part: 342px × 171px · pad top 46px bottom 37.5px · gap 22px · line 0 | 0 | 1px solid company-line | 0
+  - text (figure): brand-phone-figure · foreground
+  - text (what is counted): brand-body line 24px · foreground
+
+### Neighbour's story, company site
+
+A tall picture from edge to edge, a short text and a charcoal button. This is the phone version.
+
+- part: 390px × 874px · pad 0px 0px 60px · gap 24px
+  - picture (film): full × 580px
+  - text (story title): 20px/700 line 30px track -0.6px · foreground · set in 24px 24px
+  - text (story text): 14px/400 line 24px track -0.6px · foreground · 4 lines · set in 24px 24px · 8px after the one before
+  - box: 207.3px × 50px · content in the middle · gap 8px · row · fill foreground · corner round · set in 24px 158.7px · 26.5px after the one before
+    - text (link to the story): 16px/400 · canvas
+    - icon: 15px × 14.5px
 
 ### Marketing Web
 
-These controls are measured on `https://www.karrotmarket.com/`, which served an English-language surface in both captures (a US feed, Manhattan listings, on 2026-09-29). Rest values of the header pills, flag menu, location chip, search input and keyword links come from the 2026-07-11 capture. The search wrapper, the listing card and the text links, and every hover, pressed and keyboard-focus value dated 2026-09-29, come from a targeted live probe with `:hover`, `:active` and `:focus-visible` confirmed. Nothing here is measured on the Korean daangn.com service.
+The controls of karrotmarket.com, Karrot's site outside Korea.
 
 **Primary CTA**
 - Background: `#ff6600`
@@ -880,7 +1103,6 @@ These controls are measured on `https://www.karrotmarket.com/`, which served an 
 - Hover: a white `::before` overlay at opacity 0.08; the background stays `#ff6600`
 - Pressed: the same overlay at opacity 0.12
 - Focus (keyboard): box-shadow ring `0 0 0 2px #ffffff, 0 0 0 4px #e14d00`, outline none
-- States: default observed on two public surfaces (2026-07-11); hover, pressed and keyboard focus measured 2026-09-29. The 2026-07-11 capture holds no state frame for this button, and its style dump records no pseudo-elements, so it could not have seen the overlay; the background colour itself never changes.
 - Use: Header-level marketing action
 
 **Outlined Pill (About us)**
@@ -984,10 +1206,9 @@ These controls are measured on `https://www.karrotmarket.com/`, which served an 
 - It stays for four seconds, longer for a long text, and waits while it is touched. One at a time; the next one queues
 - One sentence takes no full stop, two or more take one each
 
-### Published component roster (54 published, four read here)
+### Published component roster
 
-SEED V3 lists **54 components** in its own index at `https://seed-design.io/components/llms.txt` (read 2026-12-29).
-Action Button, Text Input, Tabs and Snackbar are described above. For the others this reference gives the name only. Of the v2 names, Box Button became Action Button and Action Sheet became Menu Sheet.
+SEED V3 lists 54 components in [its own index](https://seed-design.io/components/llms.txt). Action Button, Text Field, Tabs, Snackbar, List row, Chip, Notice (Callout) and Manner Temp Badge are described here; for the others this reference gives the name only.
 
 Accordion, Action Button, Alert Dialog, Attachment Input, Avatar, Badge, Bottom Navigation, Bottom Sheet, Callout, Checkbox, Chip, Content Placeholder, Contextual Floating Button, Date Picker, Dialog, Divider, Field, Floating Action Button, Footer, Help Bubble, Identity Placeholder, Image Frame, Input Button, List, Manner Temp & Manner Temp Badge, Menu, Menu Sheet, Notification Badge, Page Banner, Pagination, Progress Circle, Quantity Picker, Radio, Reaction Button, Result Section, Scroll Fog, Search Bar, Segmented Control, Segmented Text Input, Select, Select Box, Side Navigation, Side Panel, Skeleton, Slider, Snackbar, Switch, Table Pagination, Tabs, Tag Group, Text Input & Textarea, Time Picker, Top Navigation, Wheel Picker
 
