@@ -6,17 +6,17 @@
 
 **첫 답에서 살아 있는 것**(원문: `…-2026-12-29-afternoon.md`): 브랜드 페이지의 일은 DESIGN.md를 잘 내주고 에이전트에게 잘 넘기는 것, 글은 펼치지 않고 복사만. 허락이 필요한 로고도 모두 로고로(흑백도 됨), 요청이 오면 내린다. 레퍼런스 확충과 MCP 고도화. 한중일 자료가 많다는 느낌을 은근히. README와 소개 글도 고쳐도 된다.
 
-보고 페이지(지금 계정): https://claude.ai/artifact/3qRwrY5kYAH14EzrpEBhea (slug `16f55a05-c710-4c8c-a442-a579e53691a3`, 판 `12/30-22`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
+보고 페이지(지금 계정): https://claude.ai/artifact/3qRwrY5kYAH14EzrpEBhea (slug `16f55a05-c710-4c8c-a442-a579e53691a3`, 판 `12/30-23`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
 
 **12/30에 나간 것:** #189, #190, #186(619곳), #191. 앞선 답(열셋째, 열넷째)의 원문은 `docs/archive/state/CURRENT_STATE-2026-12-30-2005.md`. OpenAI 한도는 **더 묻지 않는다**.
 
-**열다섯째 말씀(20:33):** 「어플 중심인 플랫폼은 어떻게 할지 고민 … 스크린샷같은것도 쫌 찍어서 실제화면쪽 레퍼런스도 확충 … 디자인 시스템 문서나 실제 designmd가 공유돼있는지 아티클 … 레포 … 토큰만 녹이지말고, 정적으로 … 빌딩하거나 라이브러리를 활용」 → 모델 없는 도구 셋(가지 `feat/find-sources`, `scripts/fill/`): `sources.mjs`(회사가 공개한 자료 찾기), `official.mjs`(토큰 파일 읽기, 당근 부품 106개), `app-read.swift`(앱 화면 읽기). 100곳 결과 `~/.omd-workers/reports/2026-12-30-ten/sources/`. 새 순서는 `docs/research/2026-12-30-ten/CONTRACT.md` 끝. 도는 것: fill-builder(`feat/fill-references`, 네이버·삼성은 시안 승인 뒤에 레퍼런스에 쓴다 → 당근을 SEED로, 가지 정리와 시험).
+**열다섯째 말씀(20:33):** 「어플 중심인 플랫폼은 어떻게 할지 고민 … 스크린샷같은것도 쫌 찍어서 실제화면쪽 레퍼런스도 확충 … 디자인 시스템 문서나 실제 designmd가 공유돼있는지 아티클 … 레포 … 토큰만 녹이지말고, 정적으로 … 빌딩하거나 라이브러리를 활용」 → 모델 없는 도구 셋(가지 `feat/find-sources`, `scripts/fill/`): `sources.mjs`(회사가 공개한 자료 찾기), `official.mjs`(토큰 파일 읽기, 당근 부품 106개), `app-read.swift`(앱 화면 읽기). 100곳 결과 `~/.omd-workers/reports/2026-12-30-ten/sources/`. 새 순서는 `docs/research/2026-12-30-ten/CONTRACT.md` 끝. 도는 것: fill-builder(`feat/fill-references`, 네이버·삼성은 시안 승인 뒤에 레퍼런스에 쓴다 → 당근을 SEED로). 에이전트가 부품을 이름으로 받는 것은 그 위의 `feat/mcp-parts`.
 
 **오너 답 대기 다섯(보고 페이지):** 새로 채운 브랜드 페이지 시안 가/나(`scripts/report/mock-parts.mjs`) · 행사를 31일 18시에 열기 · 아이폰으로 앱 화면을 찍어 「앱에서 잰 값」으로 적기 · #192 합치기 · 안내 페이지 가/나.
 **글은 올리지도 예약하지도 지우지도 않는다. 준비만 하고 오너가 직접 올린다**(12/30 16:23). 첫 글, 붕어빵 글, X 글, 피클은 오너가 한다.
 앞서 승인된 것(`…-2026-12-30-1625.md`): 열두 느낌, OpenAI, 12/31 저녁에 열기, 하루 30달러, 붕어빵 골목, 둘째 블로그 글(내기 전에 보여 준다), #186 합치고 104 내리기(예시가 바뀐 화면을 보여 준 뒤).
 
-**행사:** `docs/research/2026-12-30-newyear/plan.md`와 `styles.md`. 화면 완성(프리뷰에서 됨). Astra 검수 FAIL → newyear-page가 고치는 중(`newyear/review/fixes-2.md`), 다시 검수. 12/31 낮 프리뷰, 오너 확인 뒤 저녁에 열기. 옷은 바꾸지 않는다. `OMD_OPENAI_API_KEY`는 운영과 프리뷰, `NEWYEAR_OPEN=1`은 프리뷰에만(12/30 16:57).
+**행사:** `docs/research/2026-12-30-newyear/plan.md`와 `styles.md`. 화면 완성(프리뷰에서 됨). Astra 검수 FAIL → newyear-page가 고치는 중(`newyear/review/fixes-2.md`), 다시 검수. 12/31 낮 프리뷰, 오너 확인 뒤 저녁에 열기. `OMD_OPENAI_API_KEY`는 운영과 프리뷰, `NEWYEAR_OPEN=1`은 프리뷰에만(12/30 16:57).
 
 **열린 PR:** #188 행사(닫힌 채) · #192 눌림 모습(약 50곳, 전후 그림 올림, CI 초록) · #165 #166 #168 일본어(폰 메뉴 B 뒤) · #129 충돌 · #102.
 
@@ -31,7 +31,7 @@
 6. **검색:** #190과 #191 나감. 남은 것은 `/what-is-design-md`(영어 주소에 한국어 글)와 없는 페이지 안내. 새 공유 그림은 `web/scripts/build-share-cards.mjs`.
 7. **블로그:** 둘째 글 완성(`blog/agents-karrot`). 보여 주고 낸다.
 지시서는 `docs/research/2026-12-29-platform/briefs/`, 끝난 소개 글은 `~/.omd-workers/reports/2026-12-28-platform/brand-notes/`. 세운 것: 부탁 글 다섯(brief-5, 가지 `feat/media-briefs`).
-그다음 폰 메뉴 B, 글 화면 B. 상태 기록: 가지 `research/media`.
+그다음 폰 메뉴 B, 글 화면 B.
 
 ## 알아 둘 것
 
