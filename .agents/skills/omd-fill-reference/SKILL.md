@@ -60,14 +60,14 @@ The look, the reading and the sweeps belong together: another address, width or 
 - **titles**: a title that stands in the file already, and not from here, is refused. Give the part another, or `moves` the old section first. The record keeps a list of the sections written here; only those are replaced or taken out by a later run.
 - A name the file has stays. A system that names its own steps (`t4Bold`) keeps its names.
 
-The compiler refuses a pointer that leads nowhere, a name for a value that has one, a size that stands there in two faces, a word of the day, a mark without a maker, a list that does not read back to the letter, a reading of another sweep, values of one field from two files, and any change nobody named.
+The compiler refuses a pointer that leads nowhere, a name for a value that has one, a size that stands there in two faces, a word of the day, a mark without a maker, a list that does not read back to the letter, a reading of another sweep, values of one field from two files, a colour typed into a sentence, a title or a name, the ground of a product shot that was not read, and any change nobody named.
 In the evidence every published value cites its own file and all its pointers. What a thing is and what it is for (`type`, `use`) are marked `editorial`: they are our words. A stack of faces is the one that was read; one that is in the file is kept only when the company's own faces are the same in the same order.
 
 ## What is left to judgement
 - Everything has a Korean, without backticks. The Korean of a word for a value is a value that reads as a real one (`36.5°C`, `$25`), never the one that stood there.
 - The page draws the lists with the same code as the sheet (`web/src/lib/parts`), in pictures of our own chosen by the words of the list (`web/src/data/stock.json`). `file.mjs` says what has nothing to show: a picture that is missing is made, not replaced by a poor one.
 - Look at `parts.png` before `--write`. A part that draws badly is a wrong sweep or a wrong choice, not a detail: take another example, or leave it out.
-- Say what was seen, and on which page. "Never", "only" and "every" are usually wrong; `file.mjs` lists such sentences, to be held against the pictures and the states once more.
+- Say what was seen, and on which page. "Never", "only" and "every" are usually wrong; `file.mjs` lists such sentences, and those with a size in them, to be held against the pictures and the states once more. A control seen at rest may look otherwise in use: read its states before you say what colour it is.
 - Two sources that differ both stand, each with its kind of page and its day.
 - Cuts and stills show other people's photos, posts and names. The sheet blurs photos and names by itself; look whether something is left. None of it goes into a commit.
 
