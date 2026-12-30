@@ -30,9 +30,15 @@ No logos, no company characters. The four Korean lines were searched on 12/30 an
 
 "Three or more stickers" drew one person twice, hence "exactly one".
 
+극장 간판 has its people at the top and its words at the bottom, so it has a prompt of its own:
+
+> Image 1 shows a finished style: a hand-painted cinema billboard. Make a new picture in exactly that style: the same oil paint and visible brushwork, the same red sky with warm streaks, the same dramatic side light and the same dark green painted area. Do not take any person from image 1. The people in the new picture are only those in image 2, a photo: paint them as the stars of the billboard, large, close together, heads and shoulders, smiling. Keep them recognisable: same face, hair, clothes, the same number of people; keep the breed and fur of animals. Leave a narrow band of plain red sky above the heads. The people end in rough brush strokes at 60 percent of the height; the lower 40 percent is only the plain dark green painted board. Absolutely no text, letters, numbers, logos or borders.
+
+What the visitor's greeting replaces: the biggest line of every look. LINE's second bubble, Linear's three to-dos and the film's upper line have a default and can be edited at the end. Names are printed only by 토스, 옛날 연하장 and 극장 간판.
+
 ## Measured on OpenRouter, 12/30
 
-`google/gemini-nano-banana-3`, `provider: {zdr: true, data_collection: 'deny', allow_fallbacks: false}`, 4:5, 1K, two input pictures: ten runs, all answered. 14.6 to 34.7 s, median 19 s; 0.046 to 0.078 USD, mean 0.056. The picture itself is 0.034; the rest is the model thinking (1,450 to 5,400 tokens), and `reasoning.effort` low or minimal did not lower it. The answer has no field that says where the picture was kept.
+`google/gemini-nano-banana-3`, `provider: {zdr: true, data_collection: 'deny', allow_fallbacks: false}`, 4:5, 1K, two input pictures: eleven runs, all answered, every look that uses AI at least once. 14.6 to 34.7 s, median 19 s; 0.046 to 0.078 USD, mean 0.056. The picture itself is 0.034; the rest is the model thinking (1,450 to 5,400 tokens), and `reasoning.effort` low or minimal did not lower it. The answer has no field that says where the picture was kept.
 
 ## Prompts of the first samples
 
