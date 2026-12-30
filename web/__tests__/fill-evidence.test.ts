@@ -14,7 +14,7 @@ import { hashOf, lookOf, pagesOf, screensOf } from "../../scripts/fill/look.mjs"
 import * as official from "../../scripts/fill/official.mjs";
 import { publishedOf } from "../../scripts/fill/published.mjs";
 import * as sweeping from "../../scripts/fill/sweep.mjs";
-import { prepare, sameFile, sourceOf, stackFor } from "../../scripts/fill/write.mjs";
+import { prepare, sameFile, sourceOf, stackFor, stacksOf } from "../../scripts/fill/write.mjs";
 import { parseV3 } from "../scripts/lib/design-md-v3.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 import { fromLines, linesOf } from "../src/lib/parts/list.mjs";
@@ -121,6 +121,11 @@ describe("a stack of faces", () => {
     expect(stackFor("Brand Text, Windows Face, sans-serif", { kind: "screen" }, stacks, { ...known, "Windows Face": { evidence: ["declared-only"] } })).toBe(stacks[1]);
     expect(of("Old Face, New Face, serif")).toBe("Old Face, New Face, serif"); expect(of("Brand Sans, Brand Text, Dotum, Gulim")).toBe(stacks[0]); expect(of("New Face, Dotum, Gulim, Batang")).toBeNull(); // older sweeps kept four faces
   });
+  it("that an earlier run wrote for one page is not given to another", () => {
+    const LIVE = "new sans, new sans Fallback, system-ui, sans-serif", SIGN_IN = "New Sans, New Sans Fallback", OLD = "Old Sans, sans-serif", claim = (method: string, source_id = "live-live") => ({ method, source_id, surface_id: "live", captured: "2026-12-31" }), claims = { "tokens.typography.tab.size": claim("computed-style"), "tokens.typography.tab.use": claim("editorial"), "tokens.typography.body.size": claim("computed-style", "home-july"), "tokens.typography.body.use": claim("editorial") };
+    const file = { tokens: { typography: { tab: { family: LIVE }, body: { family: OLD }, note: {} } }, verification_v2: { claims } }, stacks = stacksOf(file); expect(stacks).toEqual([OLD]); // of "body" only the words are ours
+    expect(stackFor(SIGN_IN, { kind: "screen", whole: true }, stacks, {})).toBe(SIGN_IN); expect(stackFor(SIGN_IN, { kind: "screen", whole: true }, [OLD, LIVE], {})).toBe(LIVE); // what the second run said
+  });
   it("of four faces is whole when the page was read whole, and is asked for again when nobody says so", () => {
     const step = { family: "Example Sans, Helvetica, Arial, Verdana", size: 19, weight: 600, line: 27, track: 0 }, made = (page: object) => { folder({ page }); const file = join(home, "read/look.json"), look = JSON.parse(readFileSync(file, "utf8")); writeFileSync(file, JSON.stringify({ ...look, steps: [{ at: "t1", ...step, share: 1, on: ["form"] }] })); const c = compile({ type: [{ at: "t1", name: "madeUp8", use: ko("a title") }] }); expect(c.wrong).toEqual([]); const out = prepare("karrot", c) as Any; folder(); return out; };
     const whole = made({}); expect(whole.problems).toEqual([]); expect(whole.text).toContain(step.family); expect(made({ stacks: undefined }).problems.join()).toContain("cut short");
@@ -131,6 +136,10 @@ describe("a stack of faces", () => {
 describe("a colour is from a page that was read", () => {
   const colour = { colors: [{ at: "c1", name: "made-up-green", role: "accent", use: ko("the button") }] };
   it("cites the address the page had in the end", () => { folder({ page: { url: "https://made-up.example/final" } }); expect(compile(colour)).toMatchObject({ wrong: [], colors: [{ from: { url: "https://made-up.example/final" } }] }); folder(); });
+  it("also when only a bar that stays in place has it", () => {
+    const bar = { ...card(2, 390, 74, 0, "Choose"), tree: { box: [0, 0, 390, 74], z: 1, fill: "#1e3932", children: [{ box: [16, 24, 100, 21], z: 2, text: { family: "Pretendard", size: 14, weight: 400, line: 21, track: 0, color: "rgba(255, 255, 255, 0.7)", on: "#1e3932", runs: [[16, 24, 100, 21, "Choose", 2]] } }] } }; folder({ parts: [bar] });
+    const at = (value: string) => compile({ colors: [{ at: `form:${value}`, name: "bar-green", role: "surface", use: ko("the bar") }] }); expect(at("#1e3932")).toMatchObject({ wrong: [], colors: [{ value: "#1e3932", from: { url } }] }); expect(at("rgba(255, 255, 255, 0.7)").wrong).toEqual([]); expect(at("#1e3933").wrong.join()).toContain("was not read there"); folder();
+  });
   it.each([
     ["another address", { plan: { url: "https://new.example/" } }], ["another width", { plan: { viewport: "desktop" } }], ["another kind of page", { plan: { kind: "corporate" }, page: { kind: "product" } }], ["an address that was not read then", { page: { asked: "https://old.example/" } }],
   ])("refuses a sweep of %s under the same name", (_, how) => { folder(how); expect(compile(colour).wrong.join("\n")).toMatch(/^form/m); folder(); });
@@ -194,6 +203,17 @@ describe("a state in words", () => {
   });
 });
 
+describe("a sentence in the front matter", () => {
+  const components = () => sourceOf("karrot").fm.tokens.components as Record<string, Any>, name = Object.keys(components()).find((k) => components()[k].use?.length > 60 && components()[k].states)!, NEW = "The button of the made-up form.", move = (at: string, more: object = { on: "form", put: NEW }) => prepare("karrot", compile({ moves: [{ at, ...more }] })) as Any;
+  it("is moved to the evidence, word for word, and the new one says where it was seen", () => {
+    const old = components()[name].use, made = move(`components.${name}.use`); expect(made.problems).toEqual([]); expect(made.moved).toContainEqual({ what: `\`${name}\`, use`, text: old }); expect((parseV3(made.made.designMd) as Any).frontmatter.components[name].use).toBe(NEW);
+    const side = JSON.parse(made.made.sidecarJson).verification_v2, claim = side.claims[`components.${name}.use`]; expect(claim).toMatchObject({ method: "editorial", captured: "2026-12-30" }); expect(claim.selector).toBeUndefined(); expect(side.surfaces.find((s: Any) => s.id === claim.surface_id).url).toBe(url);
+  });
+  it("is done when it stands there already", () => { const kept = components()[name].use; expect(move(`components.${name}.use`, { on: "form", put: kept }).moved).toEqual([]); });
+  it.each([["a value", "components.NAME.textColor"], ["a part that is not there", "components.nobody.use"], ["something that is no field", "components.NAME.colour"], ["another corner of the file", "tokens.note"]])("is a sentence, not %s", (_, at) => expect(move(at.replace("NAME", name)).problems.length).toBeGreaterThan(0));
+  it("does not go without a new one, without a page, or for a colour nobody read", () => { const at = `components.${name}.use`; for (const more of [{ on: "form" }, { put: NEW }, { on: "nowhere", put: NEW }, { on: "form", put: "It is #987654." }]) expect([more, move(at, more).problems.length > 0]).toEqual([more, true]); });
+});
+
 const cutOf = (body: string, heading: string) => body.slice(body.indexOf(heading)).split(/\n(?=##? )|\n(?=### )/)[0];
 describe("a section of the file", () => {
   const kream = sourceOf("kream").body, first = (title: string, more: object[] = []) => prepare("kream", { ...compile({ parts: [{ ...reading.parts[0], title: ko(title) }, ...more] }), id: "kream" }) as Any;
@@ -201,6 +221,33 @@ describe("a section of the file", () => {
   it("is ours by the list in the record alone, not by a sentence in it", () => { const own = cutOf(sourceOf("karrot").body, "### Visual Theme & Atmosphere"); expect(own).toContain("This is our reading of the screens"); const made = prepare("karrot", compile(), { record: "" }) as Any; expect(made.moved.map((m: Any) => m.what)).toContain("Visual Theme & Atmosphere"); });
   it("does not stand there twice", () => expect(first("One card", [{ ...reading.parts[0], name: "another", title: ko("One card") }]).problems.join("\n")).toContain("One card"));
   it("is new where no other has its title", () => { const made = first("One card"); expect(made.problems.filter((p: string) => /stands|twice/.test(p))).toEqual([]); });
+});
+
+describe("a part that does not fill its frame", () => {
+  const words = (x: number, y: number) => ({ box: [x, y, 60, 18], z: 3, text: { family: "Pretendard, sans-serif", size: 14, weight: 700, line: 18, track: 0, color: "#111111", on: "#ffffff", own: true, runs: [[x, y, 60, 18, "Book now", 3]] } }), SHADE = "rgba(0, 120, 255, 0.2) 0px 4px 12px 0px";
+  const said = (w: number, h: number, tree: object) => toLines(insideOf({ id: 1, kind: "stays in place", n: 1, x: 0, y: 0, w, h, on: "#ffffff", tree: { z: 1, ...tree } }));
+  it("keeps its ground, its corner and its shadow", () => { const bar = said(760, 54, { box: [24, 0, 712, 54], fill: "#ffffff", radius: 999, shadow: SHADE, children: [words(330, 18)] }); expect(bar[0]).toMatch(/^- part: 760px × 54px/); expect(bar[0]).not.toMatch(/fill|shadow|corner/); expect(bar[1]).toContain("712px × 54px"); for (const field of ["fill #ffffff", "corner round", `shadow ${SHADE}`]) expect(bar[1]).toContain(field); });
+  it("does not lend them to the room around it", () => { const sheet = said(390, 844, { box: [0, 544, 390, 300], fill: "#fcfcfc", radius: "12 12 0 0", children: [words(20, 560)] }); expect(sheet[0]).not.toContain("fill"); expect(sheet[1]).toContain("× 300px"); expect(sheet[1]).toContain("fill #fcfcfc"); expect(said(390, 72, { box: [20, 4, 350, 48], fill: "rgba(51, 55, 63, 0.9)", radius: 16, children: [words(40, 20)] }).join()).toContain("fill rgba(51, 55, 63, 0.9)"); });
+  it("and one that does has them as before", () => { const card = said(200, 60, { box: [0, 0, 200, 60], fill: "#eeeeee", radius: 8, children: [words(20, 20)] }); expect(card).toHaveLength(2); expect(card[0]).toContain("fill #eeeeee · corner 8px"); });
+});
+
+describe("the Korean of what a picture shows", () => {
+  it("goes with a logo of others, whose name is drawn, and with no photo", () => {
+    const shot = { id: 1, kind: "card", n: 1, x: 0, y: 0, w: 100, h: 200, on: "#ffffff", tree: { box: [0, 0, 100, 200], z: 1, fill: "#fafafa", children: [{ box: [10, 10, 80, 80], z: 2, picture: "photo" }, { box: [10, 110, 80, 80], z: 3, picture: "photo" }] } }; folder({ parts: [shot] });
+    const c = compile({ parts: [{ ...reading.parts[0], marks: { 1: { shows: { en: "shoes on grey", ko: "신발" }, by: "users" }, 2: { shows: { en: "bank emblem", ko: "은행 문장" }, kind: "logo", by: "the press" } } }] }); folder(); expect(c.wrong).toEqual([]); expect(c.parts[0].slots).toEqual({ "bank emblem": "은행 문장" });
+  });
+});
+
+describe("a gradient over a colour", () => {
+  const box = (more: object, over: object[] = []) => toLines(insideOf({ id: 1, kind: "button", n: 1, x: 0, y: 0, w: 294, h: 52, on: "#ffffff", tree: { box: [0, 0, 294, 52], z: 1, ...more, children: [...over, { box: [110, 16, 70, 20], z: 9, text: { family: "Pretendard, sans-serif", size: 16, weight: 700, line: 20, track: 0, color: "#ffffff", on: "#ff2487", own: true, runs: [[110, 16, 70, 20, "Join now", 9]] } }] } })), fills = (lines: string[]) => lines.join(" · ").match(/fill (?:[^·]+)/g)!.map((f) => f.trim());
+  const RED = "linear-gradient(to right, rgb(255, 36, 135), rgb(255, 21, 60))";
+  it("is the one ground that is seen when it hides the colour", () => { const lines = box({ fill: "#f8fafc", gradient: RED }); expect(fills(lines)).toEqual([`fill ${RED}`]); expect(linesOf(fromLines(lines).root)).toEqual(lines); });
+  it("has the colour in it where it lets it through", () => { expect(fills(box({ fill: "#191919", gradient: "linear-gradient(rgb(38, 38, 38) 0px, rgba(38, 38, 38, 0) 52px, rgba(38, 38, 38, 0) 100%)" }))).toEqual(["fill linear-gradient(rgb(38, 38, 38) 0px, rgb(25, 25, 25) 52px, rgb(25, 25, 25) 100%)"]); expect(fills(box({ fill: "#000000", gradient: "linear-gradient(rgba(255, 255, 255, 0.5), transparent)" }))).toEqual(["fill linear-gradient(rgb(128, 128, 128), rgb(0, 0, 0))"]); });
+  it("of several layers lets the colour through the lowest alone, and is left as it is where the mixing is not known", () => {
+    const top = "radial-gradient(rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0))"; expect(fills(box({ fill: "#000000", gradient: `${top}, linear-gradient(90deg, rgba(255, 255, 255, 0.5) 10%, rgb(1, 2, 3))` }))).toEqual([`fill ${top}, linear-gradient(90deg, rgb(128, 128, 128) 10%, rgb(1, 2, 3))`]); expect(fills(box({ fill: "rgba(0, 0, 0, 0.5)", gradient: "linear-gradient(rgba(0, 0, 0, 0.5), rgb(9, 9, 9))" }))).toEqual(["fill linear-gradient(rgba(0, 0, 0, 0.75), rgb(9, 9, 9))"]);
+    expect(fills(box({ fill: "#000000", gradient: "linear-gradient(to right in oklab, rgb(1, 2, 3), rgb(4, 5, 6))" }))).toHaveLength(1); expect(fills(box({ fill: "#000000", gradient: "linear-gradient(to right in oklab, rgba(1, 2, 3, 0.5), rgb(4, 5, 6))" }))).toHaveLength(2); // both stand, and the file is refused
+  });
+  it("is not seen under a box as large that hides it", () => expect(fills(box({ gradient: RED }, [{ box: [0, 0, 294, 52], z: 2, fill: "#0a7f3f" }]))).toEqual(["fill #0a7f3f"]));
 });
 
 describe("a text with words of another look", () => {

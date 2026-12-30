@@ -43,7 +43,7 @@ const GENERIC = /^(?:serif|sans-serif|monospace|system-ui|ui-(?:serif|sans-serif
  * stack that is in the file already is taken when the company's own faces in it are those of the page, in the same order; if none
  * is, the page's own stack stands. A face the file has as declared only, never seen drawn, may be missing there. Null when the reading was cut short and nothing in the file fits it:
  * the first sweeps kept four faces, and only one that says it kept them all is believed about a stack of four.
- * stacks: those in the file; known: fonts.faces of the file.
+ * stacks: those the file has from elsewhere; known: fonts.faces of the file.
  */
 export function stackFor(family, from, stacks, known) {
   const read = listOf(family), low = (list) => list.map((f) => f.toLowerCase()), same = (a, b) => low(a).join() === low(b).join(); if (from?.kind === "published") return stacks.find((s) => same(listOf(s), read)) ?? read.join(", ");
@@ -88,6 +88,14 @@ function sections(c) {
   ].filter(([, , lines]) => lines.length).map(([section, heading, lines]) => [section, heading, `${heading}\n\n${lines.join("\n").trim()}`]);
 }
 
+/**
+ * The stacks of faces a file has from elsewhere. What a run of this script wrote is what one page asks for: no other page takes it
+ * over, or a second run would say something else than the first.
+ */
+export function stacksOf({ tokens, verification_v2: { claims } }) {
+  const here = (name) => { const [use, size] = ["use", "size"].map((k) => claims[`tokens.typography.${name}.${k}`]); return use?.method === "editorial" && use.source_id === size?.source_id && use.captured === size.captured; };
+  return Object.entries(tokens.typography ?? {}).filter(([name]) => !here(name)).map(([, t]) => t?.family).filter((stack) => typeof stack === "string");
+}
 /** One published file, in whatever version, or one page. */
 export const sameFile = (a, b) => { const [x, y] = [a, b].map((url) => url.replace(/@\d[^/]*(?=\/)|(?<=\/blob\/)[^/]+/, "")); return x === y; };
 
@@ -122,7 +130,7 @@ export function prepare(id, c, { record } = {}) {
   const cited = (key, id) => Object.values(v2.claims).some((x) => x[key] === id), left = new Set(); for (const [list, key, day] of [["surfaces", "surface_id", "inspected"], ["sources", "source_id", "captured"]]) v2[list] = v2[list].filter((x) => { const stays = !(places.has(`${x.url} ${x[day]}`) || loose.has(`${list} ${x.id}`)) || cited(key, x.id); if (!stays) left.add(`${list} ${x.id}`); return stays; });
 
   /* values: a name that is there already with this value keeps its claim */
-  const stacks = Object.values(before.fm.tokens.typography ?? {}).map((t) => t?.family).filter((stack) => typeof stack === "string"), known = parseV3(readFileSync(join(dir, "DESIGN.md"), "utf8")).frontmatter.fonts?.faces ?? {}, untouched = [];
+  const stacks = stacksOf(before.fm), known = parseV3(readFileSync(join(dir, "DESIGN.md"), "utf8")).frontmatter.fonts?.faces ?? {}, untouched = [];
   for (const x of c.colors) if (x.token && tokens.colors?.[x.name] === undefined) { (tokens.colors ??= {})[x.name] = x.value; claim(`colors.${x.name}`, x.from); named.add(`colors.${x.name}`); }
   for (const { t, old, ours, given } of steps) {
     if (!ours) { if (!old.use) { old.use = t.use.en; editorial(`typography.${t.name}.use`, t.from); named.add(`typography.${t.name}.use`); } continue; } if (t.line === "normal") { problems.push(`${t.name}: a line height of "normal" is no value; leave the step out or take one that has a line height`); continue; }
@@ -139,13 +147,16 @@ export function prepare(id, c, { record } = {}) {
 
   /* what only tells how something was measured goes over to the evidence */
   const over = (what, text) => moved.push({ what, text }), take = (from, to, what, put) => { const lines = body.split("\n"), gone = lines.splice(from, to - from, ...(put ? [put] : [])); went.push(...gone); if (put) came.push(...put.split("\n")); over(what, gone.join("\n").trim()); body = lines.join("\n"); };
+  // A sentence in the front matter goes the same way as one in the body: the old one word for word to the evidence, and the claim of the new one says that it is ours and which page bears it out.
+  const SENTENCES = { components: ["use", "states"], typography: ["use"] }, sentence = (m) => /^(components|typography)\.(.+)\.(\w+)$/.exec(m.at ?? "");
+  for (const m of c.moves) { const [path, group, name, k] = sentence(m) ?? []; if (!path) continue; const old = tokens[group]?.[name]?.[k]; if (!SENTENCES[group].includes(k)) problems.push(`${path} is a value, not a sentence: only ${SENTENCES[group].join(" and ")} can be written anew`); else if (typeof old !== "string") problems.push(`there is no ${path} to move`); else if (!m.put?.trim() || !m.from) problems.push(`${path} needs new words ("put") and the page that bears them out ("on")`); else if (old !== m.put) { over(`\`${name}\`, ${k}`, old); tokens[group][name][k] = m.put; editorial(path, m.from); named.add(path); } }
   // The account of a control's states: the states themselves are fields beside it. Where there are none, a few words of ours stay.
   const STATES = ["hover", "pressed", "active", "focus", "disabled", "selected", "checked"]; for (const [name, x] of Object.entries(tokens.components ?? {})) { if (String(x.states ?? "").length <= LONG_STATES || !AUDIT.test(x.states)) continue; const has = STATES.some((k) => x[k]); if (!has && !c.short[name]) { problems.push(`${name}: its states stand only in a long account; give a few words for it under "short"`); continue; } over(`\`${name}\`, states`, x.states); named.add(`components.${name}.states`); if (has) { delete x.states; delete v2.claims[`tokens.components.${name}.states`]; } else x.states = c.short[name]; }
   // A second run finds things moved already: what stands in the evidence, or has its new words in the file, is done.
   const kept = record ?? (existsSync(join(dir, ".verification.md")) ? readFileSync(join(dir, ".verification.md"), "utf8") : ""), mine = signedIn(kept), done = (at, put) => (put ? body.includes(put) : kept.includes(/^#/.test(at) ? `### From: ${at.replace(/^#+ /, "")}\n` : at));
   // New words for an old line can hold only the colours that are in the file.
   const colours = (text) => String(text).toLowerCase().match(/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/g) ?? [], there = new Set(colours(JSON.stringify(before))); for (const { put } of c.moves) for (const v of colours(put ?? "")) if (!there.has(v)) problems.push(`"${put.slice(0, 50)}" has ${v}, which the file does not have`);
-  for (const m of c.moves) { const { at, put } = typeof m === "string" ? { at: m } : m; if (done(at, put)) continue; if (/^#/.test(at)) { const s = cutOut(body, at); if (s) take(s.from, s.to, at.replace(/^#+ /, ""), put); else problems.push(`there is no "${at}" to move`); continue; } const lines = body.split("\n"), hits = lines.flatMap((l, i) => (l.startsWith(at) ? [i] : [])); if (hits.length !== 1) problems.push(`"${at.slice(0, 50)}" begins ${hits.length} lines`); else take(hits[0], hits[0] + 1, "a line", put); }
+  for (const m of c.moves) { if (sentence(m)) continue; const { at, put } = typeof m === "string" ? { at: m } : m; if (done(at, put)) continue; if (/^#/.test(at)) { const s = cutOut(body, at); if (s) take(s.from, s.to, at.replace(/^#+ /, ""), put); else problems.push(`there is no "${at}" to move`); continue; } const lines = body.split("\n"), hits = lines.flatMap((l, i) => (l.startsWith(at) ? [i] : [])); if (hits.length !== 1) problems.push(`"${at.slice(0, 50)}" begins ${hits.length} lines`); else take(hits[0], hits[0] + 1, "a line", put); }
   { const s = cutOut(body, "### Visual Theme & Atmosphere"); if (s && !mine.has("Overview › Visual Theme & Atmosphere")) take(s.from, s.to, "Visual Theme & Atmosphere"); }
   for (let i; (i = body.split("\n").findIndex((l) => /^- (?:Pointer s|S)tates: /.test(l) && l.length > LONG_LINE && AUDIT.test(l))) >= 0;) { const lines = body.split("\n"), name = lines.slice(0, i).reverse().find((l) => /^\*\*|^###/.test(l)) ?? ""; take(i, i + 1, `${name.replace(/[*#]/g, "").trim()}, states`); }
   for (let i; (i = body.split("\n").findIndex((l) => /^\*\*Verified:\*\*/.test(l))) >= 0;) { const lines = body.split("\n"); let from = i, to = i; while (from > 0 && (!lines[from - 1].trim() || lines[from - 1].trim() === "---")) from--; while (to < lines.length && !/^#/.test(lines[to])) to++; take(from + 1, to, "how it was verified"); }

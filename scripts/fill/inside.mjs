@@ -18,8 +18,8 @@ const bounds = (list) => { const x = Math.min(...list.map((b) => b[0])), y = Mat
 const SLOTS = [["length", /^\d{1,2}:\d\d$/], ["date", /^.{0,8}(?:초|분|시간|일|주|개월|년) 전$|^\d{4}\.\s?\d|^\d{1,2}\.\d{1,2}\.?(?:\s|$)/], ["price", /^[월\s]*[\d,.]+\s?(?:원|만원)/], ["rate", /^[+\-▲▼]?\s?[\d.,]+\s?%$/], ["address", /^[a-z0-9.\-]+\.[a-z]{2,}(?:\s|\/|$)/i], ["number", /^[\d.,+\-°/:() ]+$/]];
 const slotOf = (words) => SLOTS.find(([, test]) => test.test(words.trim()))?.[0];
 
-/** Everything of a tree that paints, flat, in the part's own frame. */
-function itemsOf(tree, frame) {
+/** Everything of a tree that paints, flat, in the part's own frame. `whole`: the tree fills the frame, and its own paint is the part's. */
+function itemsOf(tree, frame, whole) {
   const out = []; let ids = 0;
   (function walk(n, opacity, top, path) {
     const at = [...path, ids++], from = out.length;
@@ -35,7 +35,7 @@ function itemsOf(tree, frame) {
     }
     for (const i of out.slice(from)) i.path = at;
     for (const c of n.children ?? []) walk(c, o, false, at);
-  })(tree, 1, true, []);
+  })(tree, 1, whole, []);
   return out;
 }
 
@@ -65,7 +65,7 @@ function joinText(items) {
 function dress(items) {
   const gone = new Set(), alike = (a, b) => [0, 1, 2, 3].every((i) => near(a.box[i], b.box[i], 1.2)), clear = (c) => /rgba/.test(c ?? "");
   for (const p of items.filter((i) => i.kind === "picture")) for (const b of items) if (b.kind === "box" && !gone.has(b) && alike(p, b)) { gone.add(b); if (b.z < p.z) p.fill ??= clear(b.fill) ? undefined : b.fill; p.line ??= b.line; p.shadow ??= b.shadow; p.corner ??= b.corner; }
-  const boxes = items.filter((i) => i.kind === "box" && !gone.has(i)); for (const a of boxes) for (const b of boxes) if (a !== b && a.z < b.z && !gone.has(a) && !gone.has(b) && alike(a, b)) { const [stay, go] = clear(b.fill) || !b.fill ? [a, b] : [b, a]; gone.add(go); for (const k of ["fill", "line", "shadow", "gradient", "corner"]) stay[k] ??= go[k]; }
+  const boxes = items.filter((i) => i.kind === "box" && !gone.has(i)); for (const a of boxes) for (const b of boxes) if (a !== b && a.z < b.z && !gone.has(a) && !gone.has(b) && alike(a, b)) { const [stay, go] = clear(b.fill) || !b.fill ? [a, b] : [b, a]; gone.add(go); for (const k of /* under a fill that hides it nothing of the ground is seen */ stay === b ? ["line", "shadow", "corner"] : ["fill", "line", "shadow", "gradient", "corner"]) stay[k] ??= go[k]; }
   return items.filter((i) => !gone.has(i));
 }
 /** Who holds whom: the smallest painted box or picture under an item that holds nearly all of it. */
@@ -151,17 +151,32 @@ function plain(node) {
   return node;
 }
 
+/** A colour as [r, g, b, a], or null. */
+const rgbaOf = (c) => { const hex = /^#(..)(..)(..)$/.exec(c), m = /^rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)$/.exec(c); return c === "transparent" ? [0, 0, 0, 0] : hex ? [...hex.slice(1).map((v) => parseInt(v, 16)), 1] : m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
+/**
+ * A gradient with the colour it lies on in it: what is seen. One that hides the colour stays as it is. Where it lets it through,
+ * each stop is laid over the colour; between two stops that comes to the same, because the browser mixes them with their
+ * transparency. Null when a stop is written in a way this does not know, or the stops are mixed in another space.
+ */
+function laidOver(gradient, fill) {
+  const layers = gradient.split(/, (?![^(]*(?:\([^()]*\)[^()]*)*\))/), low = layers.pop(), under = rgbaOf(fill), STOP = /rgba?\([^)]*\)|\btransparent\b|#[0-9a-f]{6}\b/gi, stops = (low.match(STOP) ?? []).map(rgbaOf), rest = low.replace(STOP, "");
+  if (/\b(?:color|oklch|oklab|lch|lab|hwb|hsl)a?\([^)]*\//i.test(rest) || !under || stops.includes(null)) return null; if (stops.every((s) => s[3] === 1)) return gradient; if (/\b(?:color|oklch|oklab|lch|lab|hwb|hsl)a?\(| in [a-z]/i.test(rest)) return null;
+  return [...layers, low.replace(STOP, (c) => { const [r, g, b, a] = rgbaOf(c), all = a + under[3] * (1 - a), mix = [r, g, b].map((v, i) => Math.round(all ? (v * a + under[i] * under[3] * (1 - a)) / all : 0)); return all > 0.999 ? `rgb(${mix.join(", ")})` : `rgba(${mix.join(", ")}, ${Math.round(all * 1000) / 1000})`; })].join(", ");
+}
+
 export function insideOf(part) {
-  const frame = [0, 0, part.w, part.h], t = part.tree, root = { kind: "box", box: frame, ...Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => t[k] && near(t.box[2], part.w, 3)).map((k) => [k, t[k]])), corner: t.radius ?? t.cut?.radius, on: part.on };
-  let items = joinText(itemsOf(t, frame).filter((i) => (i.opacity ?? 1) > 0.05));
+  // The tree is the part when it fills its frame. A bar that is narrower than the room it stands in, or a sheet at its foot, is a box in it.
+  const frame = [0, 0, part.w, part.h], t = part.tree, whole = frame.every((v, i) => near(t.box[i], v, 3)), root = { kind: "box", box: frame, ...(whole ? { ...Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => t[k]).map((k) => [k, t[k]])), corner: t.radius ?? t.cut?.radius } : {}), on: part.on };
+  let items = joinText(itemsOf(t, frame, whole).filter((i) => (i.opacity ?? 1) > 0.05));
   // A fill like the one it lies on is not seen; on a picture every fill is.
-  const under = (i) => { const h = items.filter((h) => h !== i && (h.kind === "box" && h.fill || h.kind === "picture") && h.z < i.z && over(h.box, i.box) > area(i.box) * 0.95).sort((a, b) => b.z - a.z)[0]; return h ? (h.kind === "picture" ? null : h.fill) : t.fill ?? part.on; };
+  const under = (i) => { const h = items.filter((h) => h !== i && (h.kind === "box" && h.fill || h.kind === "picture") && h.z < i.z && over(h.box, i.box) > area(i.box) * 0.95).sort((a, b) => b.z - a.z)[0]; return h ? (h.kind === "picture" ? null : h.fill) : root.fill ?? part.on; };
   items = items.filter((i) => !(i.kind === "box" && !i.line && !i.shadow && !i.gradient && i.fill === under(i)));
-  if (t.picture) items.unshift({ kind: "picture", of: t.picture, box: frame, z: t.z, corner: t.radius, ground: t.ground, tone: t.tone, shape: t.shape, ink: t.ink });
+  if (t.picture && whole) items.unshift({ kind: "picture", of: t.picture, box: frame, z: t.z, corner: t.radius, ground: t.ground, tone: t.tone, shape: t.shape, ink: t.ink });
   // A box as large as the part itself is the part.
-  const same = items.find((i) => i.kind === "box" && near(i.box[2], part.w, 2) && near(i.box[3], part.h, 2)); if (same && !root.fill) { Object.assign(root, Object.fromEntries(["fill", "line", "shadow", "gradient", "corner"].filter((k) => same[k]).map((k) => [k, same[k]]))); items = items.filter((i) => i !== same); }
+  const same = items.find((i) => i.kind === "box" && near(i.box[2], part.w, 2) && near(i.box[3], part.h, 2)); if (same && !root.fill) { if (same.fill && !/rgba/.test(same.fill)) delete root.gradient; Object.assign(root, Object.fromEntries(["fill", "line", "shadow", "gradient", "corner"].filter((k) => same[k]).map((k) => [k, same[k]]))); items = items.filter((i) => i !== same); }
   if (!items.length) return root;
   const roots = nest(dress(items)), inner = inside(roots, frame); Object.assign(root, { flow: inner.flow, children: inner.children }); space(root, frame); repeat(root); plain(root);
+  (function seen(n) { const g = n.fill && n.gradient && laidOver(n.gradient, n.fill); if (g) { n.gradient = g; delete n.fill; } n.children?.forEach(seen); n.over?.forEach(seen); })(root);
   // The largest letters are the title; short ones a name; long ones text.
   const texts = []; (function all(n) { if (n.kind === "text") texts.push(n); n.children?.forEach(all); n.over?.forEach(all); })(root); const weight = (x) => x.type.size * 100 + x.type.weight, top = Math.max(0, ...texts.filter((x) => !x.own && !slotOf(x.words)).map(weight));
   for (const x of texts) { const form = slotOf(x.words); if (x.own && !form) x.say = (x.many ?? [x.words.trim()]).slice(0, 12).join(" | "); else x.slot = form ?? (weight(x) === top ? "title" : x.rows > 1 || x.words.trim().length > 16 ? "text" : "name"); }
