@@ -5,6 +5,7 @@ import { SiteFooterA } from "@/components/brand-a/site-footer";
 import { SITE_LOCALES } from "@/lib/i18n/site-locales";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { FAQ_PATH } from "@/components/kit/paths";
 import { FIELDS } from "@/data/brand-fields";
 import { GO_LINKS } from "@/data/go-links";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
@@ -97,7 +98,7 @@ describe("kit navigation", () => {
   it("brief 13.6: the footer links to the FAQ, introduction and localized docs", () => {
     for (const locale of ["en", "ko"] as const) {
       const footer = html[locale].split("<footer")[1];
-      for (const href of ["/faq", "/what-is-design-md", `/docs/${locale}`]) expect(footer).toContain(`href="${href}"`);
+      for (const href of [FAQ_PATH[locale], "/what-is-design-md", `/docs/${locale}`]) expect(footer).toContain(`href="${href}"`);
     }
   });
 

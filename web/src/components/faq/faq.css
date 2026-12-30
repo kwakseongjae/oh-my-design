@@ -1,0 +1,21 @@
+/* The questions (components/faq). Shared pieces are in kit/kit.css; roles only, so both schemes come from one rule. */
+.kit .fq-h1{padding:104px 0 20px;font-size:72px;text-align:center}
+.fq-group{padding-top:56px}
+.kit .fq-group h2{margin:0 0 16px 6px;font-size:24px;text-align:left}
+.fq-group details{padding:0 28px}
+.fq-group details+details{border-top:1px solid var(--sq-panel)}
+.fq-group summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:18px;font-weight:620;letter-spacing:-.018em;line-height:1.45;cursor:pointer;list-style:none}
+.fq-group summary::-webkit-details-marker{display:none}
+.kit .fq-group summary:focus-visible{outline-offset:-3px;border-radius:12px}
+.fq-group summary svg{color:var(--sq-ink-2);transition:rotate .2s}
+.fq-group [open] summary svg{rotate:180deg}
+.fq-group p{max-width:760px;padding-bottom:26px;font-size:16px;color:var(--sq-ink-2)}
+.fq-group p a{color:var(--sq-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+@media (max-width:760px){
+  .kit .fq-h1{padding:52px 0 8px;font-size:40px}
+  .fq-group{padding-top:36px}
+  .kit .fq-group h2{margin-bottom:12px;font-size:20px}
+  .fq-group details{padding:0 20px}
+  .fq-group summary{padding:18px 0;font-size:17px}
+}

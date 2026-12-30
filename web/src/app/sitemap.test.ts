@@ -91,7 +91,7 @@ describe("the day a page last changed", () => {
     for (const path of ["/design-systems", "/ko/design-systems"]) expect(at(path).lastModified, path).toEqual(new Date(newest));
     for (const path of ["/logos", "/changelog"]) expect(at(path).lastModified, path).toBeInstanceOf(Date);
     // plain words have no day on record, and say none
-    for (const path of ["/ko", "/faq", "/connect", "/docs/en", "/hangul"]) expect(at(path), path).not.toHaveProperty("lastModified");
+    for (const path of ["/ko", "/faq", "/ko/faq", "/connect", "/docs/en", "/hangul"]) expect(at(path), path).not.toHaveProperty("lastModified");
   });
 });
 
