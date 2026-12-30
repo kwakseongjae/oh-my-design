@@ -65,6 +65,9 @@ async function linksOf(context, url) {
   } catch (e) { return { status: 0, url, links: [], error: String(e.message ?? e).slice(0, 90) }; } finally { await page.close(); }
 }
 
+/** An hour holds 5,000 questions to GitHub; near the end of them this waits for the next hour instead of finding nothing. */
+async function room() { const c = (await gh("rate_limit"))?.resources?.core; if (c && c.remaining < 250) { console.log("GitHub: waiting until", new Date(c.reset * 1000).toLocaleTimeString()); await wait(c.reset * 1000 - Date.now() + 5000); } }
+
 export async function find(context, id, { name, display_name_kr: local, homepage, country }) {
   const t0 = Date.now(), finds = new Map(), leads = [], notes = [], claims = new Map(), keep = (f) => { const k = f.url.replace(/[#?].*$/, "").replace(/\/$/, "").toLowerCase(); const old = finds.get(k); if (!old) finds.set(k, f); else if (!old.via.includes(f.via)) old.via += "; " + f.via; };
   const home = site(hostOf(homepage)), own = new Set([home]);
@@ -102,13 +105,14 @@ export async function find(context, id, { name, display_name_kr: local, homepage
       for (const f of ["/DESIGN.md", "/design.md", "/llms.txt"]) { const r = await get(root + f); if (r.status === 200 && !r.refused && !/text\/html/.test(r.type) && !/^\s*</.test(r.text) && !(open && r.text === control.text)) { keep({ kind: "agent-file", url: r.url, title: r.text.split("\n")[0].slice(0, 80), via: "file" }); break; } }
     }
   }
+  await room();
   const file = join(out, id + ".search.json"), searched = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
   for (const u of searched.own ?? []) { const k = kindOf(u.replace(/^https?:\/\//, "")); if (k && own.has(site(hostOf(u))) && !/devtalk|forum|community|\/(news|blog)\//.test(u)) keep({ kind: k, url: u, title: "", via: "search limited to its own sites" }); }
   for (const u of searched.about ?? []) if (!own.has(site(hostOf(u)))) leads.push({ kind: "article", url: u, why: "search" });
   // GitHub: an organisation counts when GitHub has verified the company's domain for it, or when the company links to it and the
   // two carry the same name. Anybody can write a company's address in a profile, so that alone makes a lead.
   const words = [...new Set([...own].map((s) => s.split(".")[0]).concat(id.replace(/[^a-z0-9]/g, "")))].filter((w) => w.length > 2), seen = new Set();
-  for (const login of [...linked.keys(), ...(await Promise.all(words.slice(0, 4).map((w) => gh("search/users?per_page=6&q=" + encodeURIComponent(w + " in:login type:org"), true)))).flatMap((r) => (r?.items ?? []).map((u) => u.login.toLowerCase()))]) {
+  for (const login of [...linked.keys(), ...(await Promise.all(words.slice(0, 3).map((w) => gh("search/users?per_page=3&q=" + encodeURIComponent(w + " in:login type:org"), true)))).flatMap((r) => (r?.items ?? []).map((u) => u.login.toLowerCase()))]) {
     if (seen.has(login)) continue; seen.add(login); const o = await gh("users/" + login); if (!o) continue;
     const names = own.has(site(hostOf(/^https?:/.test(o.blog ?? "") ? o.blog : "https://" + (o.blog || "none.invalid")))), verified = names && (await gh("orgs/" + login))?.is_verified === true, alike = words.some((w) => login.includes(w) || w.includes(login));
     if (verified) orgs.set(login, "verified by GitHub for " + site(hostOf(o.blog))); else if (linked.has(login) && (alike || names)) orgs.set(login, "linked from " + linked.get(login)); else if (names && alike) claims.set(login, o);
