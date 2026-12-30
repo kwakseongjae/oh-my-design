@@ -49,7 +49,7 @@ export async function lucide(name) {
   if (kept.has(name)) return kept.get(name); const list = LIST.exec(sourceOf(name) ?? "")?.[1]; if (!list) return null;
   // The list is written as JavaScript: names without quotes, and commas after the last one.
   const nodes = JSON.parse(list.replace(/([{,]\s*)([a-zA-Z][\w-]*): (?=")/g, '$1"$2": ').replace(/,(\s*[\]}])/g, "$1")), shapes = [];
-  for (const [tag, { key, ...attributes }] of nodes) { const svg = `<${tag}${Object.entries(attributes).map(([k, v]) => ` ${k}="${v}"`).join("")}/>`, box = await placeOf(svg); shapes.push({ svg, box, closed: box[2] > 0 && box[3] > 0 && (tag === "path" ? comesBack(attributes.d) : ["circle", "ellipse", "rect", "polygon"].includes(tag)) }); } // a dot is a line of no length
+  for (const [tag, attributes] of nodes) { const svg = `<${tag}${Object.entries(attributes).filter(([k]) => k !== "key").map(([k, v]) => ` ${k}="${v}"`).join("")}/>`, box = await placeOf(svg); shapes.push({ svg, box, closed: box[2] > 0 && box[3] > 0 && (tag === "path" ? comesBack(attributes.d) : ["circle", "ellipse", "rect", "polygon"].includes(tag)) }); } // a dot is a line of no length
   const lies = (a, b) => a !== b && a.box[0] >= b.box[0] - 0.3 && a.box[1] >= b.box[1] - 0.3 && a.box[0] + a.box[2] <= b.box[0] + b.box[2] + 0.3 && a.box[1] + a.box[3] <= b.box[1] + b.box[3] + 0.3;
   const icon = { box: await placeOf(shapes.map((s) => s.svg).join("")), shapes: shapes.map((s) => ({ svg: s.svg, as: shapes.some((o) => o.closed && lies(s, o) && !(s.closed && lies(o, s))) ? (s.closed ? "hole" : "cut") : s.closed ? "solid" : "line" })) };
   kept.set(name, icon); return icon;

@@ -587,7 +587,7 @@ Everything needed to choose in one narrow card: photo, colours, storage, price, 
     - icon (star, fill): 12.5px × 12px · #ffaa4e
     - text (number): 13px/700 line 13px track -0.26px · foreground · some words 400
   - text (colour name): list-meta · foreground
-  - box: 21.7px × 21.7px · line 1px solid foreground · corner round · 4.4px after the one before
+  - box: 21.7px × 21.7px · content in the middle · row · line 1px solid foreground · corner round · 4.4px after the one before
     - box: 15.7px × 15.7px · fill #3b4e47 (changes with the content) · line 1px solid rgba(0, 0, 0, 0.2) · corner round
   - row: gap 15px · right · 11.9px after the one before
     - text "256GB": list-meta line 10.83px · foreground

@@ -769,7 +769,7 @@ Tabs, a bar with one headline, a grid of newspaper logos and a pager in one whit
       - text "게임 | 경제": portal-tab · rgba(0, 0, 0, 0.5)
   - box: 790px × 50px · pad 0px 20px · gap 12px · pushed apart after 6 · row · fill surface-raised · corner 4px · set in 20px 20px
     - text "전체언론사": portal-row line 26px · portal-ink
-    - icon (chevron-down, bold): 8px × 5px · #404040 · 5px after the one before
+    - icon (own shape): 8px × 5px · #404040 · 5px after the one before
     - rule: 1px × 12px · rgba(0, 0, 0, 0.15)
     - text (news agency): portal-row line 26px · portal-ink
     - box: 3px × 3px · fill rgba(0, 0, 0, 0.15) · corner 1.5px · 5.9px after the one before
@@ -808,10 +808,10 @@ A search word in a white bar with a blue outline, over the news that explains it
   - box: full × 52px · pad 0px 218.2px 0px 18px · gap 8px · row · fill canvas · corner 12px · shadow rgb(50, 131, 253) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.04) 0px 0px 6px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px
     - icon (search, bold): 15px × 15px · portal-blue
     - text (search word): 16px/700 line 36px track -0.3px · portal-ink
-    - icon (own shape): 15px × 14.5px · 6px after the one before
+    - icon (own shape): 15px × 14.5px · rise · 6px after the one before
   - row: gap 17px · set in 18px 8px
     - text (text): feed-text · portal-ink · some words muted · 2 lines
-    - picture (photo: two people up close, square, by the press): 64px × 64px · corner 12px
+    - picture (photo: faces of two people, square, by the press): 64px × 64px · corner 12px
 
 ### Feed card
 

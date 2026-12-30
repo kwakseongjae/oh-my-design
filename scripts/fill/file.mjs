@@ -26,7 +26,8 @@ const split = (text) => { const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(tex
 async function cutInk(png, w, [x, y, bw, bh], room = 2) { const sharp = createRequire(join(WEB, "package.json"))("sharp"), { width, height } = await sharp(png).metadata(), k = width / w, left = Math.max(0, Math.floor((x - room) * k)), top = Math.max(0, Math.floor((y - room) * k)); return inkOf(png, [left, top, Math.min(width - left, Math.ceil((bw + 2 * room) * k)), Math.min(height - top, Math.ceil((bh + 2 * room) * k))]); }
 /** The weight of every icon a reading names. Icons of one ink and one height in a part come from one set: the middle weight of theirs is that of all, unless one is filled. */
 async function weighAll(home, list) {
-  const found = []; for (const x of list) found.push({ ...x, ...(x.name ? await weigh(x.name, await cutInk(join(home, x.cut), x.w, x.box), x.said) : (await cutInk(join(home, x.cut), x.w, x.box, -2)) && { problem: "something is drawn there" }) });
+  const ink = (x, room) => cutInk(join(home, x.cut), x.w, x.box, room), seen = async (x) => (x.said.none ? (await ink(x, -2)) && { problem: "something is drawn there" } : x.name ? weigh(x.name, await ink(x), x.said) : { ink: (await ink(x))?.colour });
+  const found = []; for (const x of list) found.push({ ...x, ...(await seen(x)) });
   const lines = WEIGHTS.filter((w) => w !== "fill"), like = (a, b) => a.part === b.part && a.ink === b.ink && Math.abs(a.box[3] - b.box[3]) <= 4 && [a, b].every((x) => lines.includes(x.weight));
   return Object.fromEntries(found.map((x) => { const set = found.filter((o) => like(o, x)).map((o) => lines.indexOf(o.weight)).sort((a, b) => a - b); return [x.key, x.problem ? { problem: x.problem } : { weight: set.length > 2 ? lines[set[set.length >> 1]] : x.weight, ink: x.ink }]; }));
 }
@@ -70,5 +71,5 @@ if (process.argv[1]?.endsWith("fill/file.mjs")) {
   if (process.argv.includes("--write")) put(id, c, result);
   console.log(`${process.argv.includes("--write") ? "written" : "dry run"}: ${gone.length} lines go, ${come.length} come, ${result.moved.length} passages to the evidence; new places: ${result.added.join(", ") || "none"}`);
   for (const w of without) console.log(`${id}: nothing to show for ${w}`);
-  console.log(`${id}: ${JSON.stringify(count(before))} → ${JSON.stringify(count(after))}; higher or lower than the site by px: ${over.filter(([, v]) => Math.abs(v) > 2).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}`); process.exit(0);
+  console.log(`${id}: ${JSON.stringify(count(before))} → ${JSON.stringify(count(after))}; higher or lower than the site by px: ${over.filter(([, v]) => Math.abs(v) > 1).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}`); process.exit(0);
 }
