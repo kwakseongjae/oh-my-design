@@ -17,9 +17,9 @@ describe("a part that somebody else wrote", () => {
     for (const word of words) { const { names } = madeOf(draw("text (author): body · brand", { slots: { author: word } })!.html); expect(names.filter((n) => !PLAIN.test(n)), word).toEqual([]); }
   });
   it("cannot fetch anything, close a style or cover the page through a value", () => {
-    const wild = ["#fff;position:fixed;inset:0", "url(https://elsewhere.example/x.png)", '#fff"><script>alert(1)</script>', "#fff}body{display:none", "image-set('https://elsewhere.example/x.png' 1x)", "#fff/*", "\\75rl(x)"];
+    const wild = ["#fff;position:fixed;inset:0", "url(https://elsewhere.example/x.png)", '#fff"><script>alert(1)</script>', "#fff}body{display:none", "image-set('https://elsewhere.example/x.png' 1x)", "#fff/*", "\\75rl(x)", 'src("https://elsewhere.example/x.png")', "cross-fade(src(//elsewhere.example/a), red)"];
     for (const value of wild) {
-      for (const line of [`box: 10px × 10px · fill ${value}`, `box: 10px × 10px · shadow 0 0 4px ${value}`, `box: 10px × 10px · corner ${value}`, `box: 10px × 10px · line 1px solid ${value}`, `text "a": body · ${value}`]) {
+      for (const line of [`box: 10px × 10px · fill ${value}`, `box: 10px × 10px · shadow 0 0 4px ${value}`, `box: 10px × 10px · corner ${value}`, `box: 10px × 10px · line 1px solid ${value}`, `text "a": body · ${value}`, `text "a b c": body · brand · first words ${value}`, `text "a b c": body · brand · last words 700 ${value}`, `text "a": ${value}`, `text "a": 14px/400 line ${value}`, `box: 10px × 10px · pad ${value}`, `box: 10px × 10px · gap ${value}`, `icon (heart, line): 10px × 10px · ${value}`, `icon (${value}, line): 10px × 10px · brand`, `logo (${value}): 10px × 10px`, `picture (photo: ${value}, square, by users): 10px × 10px`, `picture (photo: fruit, square, by users): 10px × 10px · ground ${value}`]) {
         const html = draw(line)?.html ?? ""; const { names, styles } = madeOf(html);
         expect(names.filter((n) => !PLAIN.test(n)), line).toEqual([]); expect(styles, line).not.toMatch(/elsewhere|position:fixed|display:none|75rl/);
       }

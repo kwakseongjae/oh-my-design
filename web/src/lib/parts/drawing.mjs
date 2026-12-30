@@ -76,7 +76,7 @@ export function logoFiles(record) {
  * other value goes into a style, so one that could end it, open another or fetch something is not a value. A list with such
  * a one is not drawn at all; a colour or a step with such a one is as if it were not there.
  */
-const WILD = /[;{}<>\\@]|\/\*|url\s*\(|image-set|expression\s*\(|javascript:/i;
+const WILD = /[;{}<>\\@]|\/\*|url\s*\(|\bsrc\s*\(|\bimage\s*\(|image-set|cross-fade|element\s*\(|expression\s*\(|javascript:/i;
 const tame = (n) => Object.entries(n).every(([key, v]) => (key === "children" ? v.every(tame) : key === "say" || key === "slot" || key === "of" ? true : v && typeof v === "object" && !Array.isArray(v) ? tame(v) : typeof v !== "string" || !WILD.test(v)));
 const tamed = (map) => Object.fromEntries(Object.entries(map).filter(([, v]) => typeof v !== "string" || !WILD.test(v)));
 
