@@ -1,0 +1,113 @@
+/** The visitor's photo, on their own device: opened, made small, and for 배민 turned into dots. */
+import { newCanvas, type Picture } from "./draw";
+import { WIDTH } from "./poster";
+
+/** What leaves the device is at most this long. */
+export const SENT_SIDE = 1536;
+/** The server turns away a photo whose short side is under this once it is 1024 long. */
+const SMALLEST = 256;
+
+export type PhotoFault = "not_picture" | "too_small";
+export class PhotoError extends Error {
+  constructor(readonly fault: PhotoFault) { super(`newyear: ${fault}`); }
+}
+
+export interface Photo {
+  canvas: HTMLCanvasElement;
+  /** Drawn again, so nothing the camera wrote beside the picture is in it: no place, no time. */
+  jpeg: Blob;
+}
+
+export const jpegOf = (canvas: HTMLCanvasElement, quality: number): Promise<Blob> =>
+  new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new PhotoError("not_picture"))), "image/jpeg", quality));
+
+type Opened = { source: CanvasImageSource; width: number; height: number; done: () => void };
+
+/** As the browser opens it, upright. */
+function open(file: Blob): Promise<Opened> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), image = new Image(), done = () => URL.revokeObjectURL(url);
+    image.onload = () => resolve({ source: image, width: image.naturalWidth, height: image.naturalHeight, done });
+    image.onerror = () => { done(); reject(new PhotoError("not_picture")); };
+    image.src = url;
+  });
+}
+
+const HEIF = /^....ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1)/;
+interface HeifImage { get_width(): number; get_height(): number; display(into: ImageData, done: (filled: ImageData | null) => void): void; free?(): void }
+type Heif = { HeifDecoder: new () => { decode(bytes: Uint8Array): HeifImage[] } };
+type Libheif = (options: { locateFile: (name: string) => string }) => Promise<Heif>;
+
+let heif: Promise<Heif> | undefined;
+/** libheif 1.23 (LGPL 3, unchanged, public/vendor/libheif), fetched only for an iPhone photo in a browser that cannot open one. */
+function loadHeif(): Promise<Heif> {
+  heif ??= new Promise<Heif>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "/vendor/libheif/libheif.js";
+    script.onload = () => (window as unknown as { libheif: Libheif }).libheif({ locateFile: (name) => `/vendor/libheif/${name}` }).then(resolve, reject);
+    script.onerror = () => { script.remove(); reject(new Error("newyear: no libheif")); };
+    document.head.append(script);
+  });
+  heif.catch(() => { heif = undefined; });
+  return heif;
+}
+
+async function openHeif(file: Blob): Promise<Opened> {
+  const { HeifDecoder } = await loadHeif(), [image] = new HeifDecoder().decode(new Uint8Array(await file.arrayBuffer()));
+  if (!image) throw new PhotoError("not_picture");
+  const width = image.get_width(), height = image.get_height(), [canvas, context] = newCanvas(width, height), pixels = context.createImageData(width, height);
+  await new Promise<void>((resolve, reject) => image.display(pixels, (filled) => (filled ? resolve() : reject(new PhotoError("not_picture")))));
+  image.free?.();
+  context.putImageData(pixels, 0, 0);
+  return { source: canvas, width, height, done: () => { canvas.width = canvas.height = 0; } };
+}
+
+export async function readPhoto(file: Blob): Promise<Photo> {
+  const opened = await open(file).catch(async (error) => {
+    const start = String.fromCharCode(...new Uint8Array(await file.slice(0, 12).arrayBuffer()));
+    if (!HEIF.test(start)) throw error;
+    return openHeif(file);
+  });
+  try {
+    const { source, width, height } = opened, long = Math.max(width, height);
+    if (!long || (Math.min(width, height) * Math.min(1, 1024 / long)) < SMALLEST) throw new PhotoError("too_small");
+    const scale = Math.min(1, SENT_SIDE / long), [canvas, context] = newCanvas(Math.round(width * scale), Math.round(height * scale));
+    // What is see-through becomes white, not black.
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.imageSmoothingQuality = "high";
+    context.drawImage(source, 0, 0, canvas.width, canvas.height);
+    return { canvas, jpeg: await jpegOf(canvas, 0.88) };
+  } finally {
+    opened.done();
+  }
+}
+
+/** Half a period of the dots, in the poster's own pixels. */
+const DOTS = { height: 790, period: 7.5, scale: 2, ink: [20, 24, 24] };
+
+/** The photo as dots of one ink on nothing, for the lower part of the 배민 poster. */
+export function halftone({ canvas: photo }: Photo): Picture {
+  const { height, period, scale, ink } = DOTS, w = WIDTH * scale, h = height * scale, [canvas, context] = newCanvas(w, h);
+  const fit = Math.max(w / photo.width, h / photo.height);
+  context.imageSmoothingQuality = "high";
+  // Faces are in the upper part of a photo that is taller than its place.
+  context.drawImage(photo, (w - photo.width * fit) / 2, (h - photo.height * fit) * 0.12, photo.width * fit, photo.height * fit);
+  const pixels = context.getImageData(0, 0, w, h), { data } = pixels, turn = (Math.PI * 2) / (period * scale) * Math.SQRT1_2;
+  // The two waves run at 45 degrees, so each is looked up by x + y or by how far x is from y.
+  const wave = new Float32Array(w + h);
+  for (let i = 0; i < wave.length; i++) wave[i] = Math.cos(i * turn) / 4;
+  // How much ink a grey takes against the wave, in steps finer than the eye.
+  const grey = new Float32Array(256);
+  for (let i = 0; i < 256; i++) grey[i] = 1 - Math.min(1, Math.max(0, (i / 255 - 0.08) / 0.8)) ** 0.86;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const at = (y * w + x) * 4, light = (data[at] * 77 + data[at + 1] * 151 + data[at + 2] * 28) >> 8;
+      const cover = 1 / (1 + Math.exp(-(grey[light] - (wave[x + y] + wave[Math.abs(x - y)] + 0.5)) * 13));
+      [data[at], data[at + 1], data[at + 2]] = ink;
+      data[at + 3] = cover * 255;
+    }
+  }
+  context.putImageData(pixels, 0, 0);
+  return canvas;
+}
