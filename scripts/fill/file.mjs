@@ -11,7 +11,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { lucide } from "../../web/scripts/lib/lucide.mjs";
 import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
-import { drawing } from "../../web/src/lib/parts/drawing.mjs";
+import { drawing, logoFiles } from "../../web/src/lib/parts/drawing.mjs";
 import { fromLines, marksOf, WEIGHTS } from "../../web/src/lib/parts/list.mjs";
 import { compile } from "./compile.mjs";
 import { inkOf, weigh } from "./icons.mjs";
@@ -36,7 +36,7 @@ async function weighAll(home, list) {
 const DATA = (name) => JSON.parse(readFileSync(join(WEB, "src/data", name), "utf8")), GENERIC = /^(?:sans-serif|serif|monospace|system-ui|-apple-system)$/;
 export async function drawnWith(id, file) {
   const icons = {}; for (const p of file.parts) for (const { mark } of marksOf(p.root)) { const name = mark?.icon ?? mark?.app; if (name) icons[name] ??= await lucide(name); }
-  const variants = DATA("brand-logos.json").records.find((r) => r.id === id)?.variants ?? {}, logo = Object.fromEntries(Object.entries(variants).filter(([, v]) => !v.dark_bg).map(([kind, v]) => [kind, { src: `/${v.ref}`, width: v.width, height: v.height }]));
+  const logo = logoFiles(DATA("brand-logos.json").records.find((r) => r.id === id));
   const typography = Object.fromEntries(file.type.map((t) => [t.name, { fontSize: `${t.size}px`, fontWeight: t.weight, lineHeight: t.line === undefined ? undefined : `${t.line}px`, letterSpacing: `${t.track}px`, fontFamily: `${t.family.split(",").map((f) => f.trim().replace(/["']/g, "")).map((f) => (GENERIC.test(f) ? f : `'${f}'`)).join(",")},Pretendard,sans-serif` }]));
   return { look: { brand: id, colors: Object.fromEntries(file.colors.map((c) => [c.name, c.value])), typography, face: "Pretendard, sans-serif", ko: true, logo }, kept: { icons, stock: DATA("stock.json").pictures } };
 }

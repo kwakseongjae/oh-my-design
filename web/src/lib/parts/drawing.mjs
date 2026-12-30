@@ -51,6 +51,13 @@ export function fitting(mark, ground, stock) {
   return stock.filter((s) => (drawn ? s.kind === "drawing" : s.kind !== "drawing" && (shot ? s.plain : !s.plain || pale(ground)))).map((s) => ({ s, words: new Set(s.words.flatMap((w) => w.split(" ")).map(single)) })).filter(({ words }) => thing.length && thing.every((w) => words.has(w))).map(({ s, words }) => ({ name: s.name, plain: s.plain, width: s.width ?? 800, height: s.height ?? 800, near: rest.filter((w) => words.has(w)).length })).sort((a, b) => b.near - a.near);
 }
 
+/** A company's logo files by kind, out of its record in data/brand-logos.json: those of the collection, then those of its editions elsewhere. */
+export function logoFiles(record) {
+  const files = {};
+  for (const [kind, v] of [record?.variants, record?.elsewhere].flatMap((of) => Object.entries(of ?? {}))) if (!v.dark_bg) (files[kind] ??= []).push({ src: `/${v.ref}`, width: v.width, height: v.height });
+  return files;
+}
+
 /* ─────────── the drawing ─────────── */
 
 /**
@@ -110,7 +117,7 @@ export function drawing(inside, given, kept) {
         if (icon && m.app) return `<i style="${styled(`background:${color(m.ground)}`, `color:${color(m.ink)}`, "display:flex;align-items:center;justify-content:center")}">${iconSvg(icon, m.weight, id, "width:54%;height:54%")}</i>`;
         if (icon) return `<i style="${styled(n.ink && `color:${color(n.ink)}`, "display:block")}">${iconSvg(icon, m.weight, id)}</i>`;
         // A company's file stands only where its proportions are those of the logo that was measured: another cut of it is another logo.
-        const file = m?.logo && look.logo?.[m.logo]; if (file && Math.abs(file.width / file.height / (n.w / n.h) - 1) < 0.15) return n.ink ? `<i style="${styled(`background:${color(n.ink)}`, `-webkit-mask:url('${file.src}') center/contain no-repeat`, `mask:url('${file.src}') center/contain no-repeat`, "display:block")}"></i>` : `<i style="${styled("display:block")}"><img src="${esc(file.src)}" width="${Math.round(n.w)}" height="${Math.round(n.h)}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:contain"></i>`;
+        const file = m?.logo && (look.logo?.[m.logo] ?? []).filter((f) => Math.abs(f.width / f.height / (n.w / n.h) - 1) < 0.15).sort((a, b) => Math.abs(a.width / a.height - n.w / n.h) - Math.abs(b.width / b.height - n.w / n.h))[0]; if (file) return n.ink ? `<i style="${styled(`background:${color(n.ink)}`, `-webkit-mask:url('${file.src}') center/contain no-repeat`, `mask:url('${file.src}') center/contain no-repeat`, "display:block")}"></i>` : `<i style="${styled("display:block")}"><img src="${esc(file.src)}" width="${Math.round(n.w)}" height="${Math.round(n.h)}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:contain"></i>`;
         lack(m?.logo ? `logo (${m.logo})` : name ? `icon (${name})` : m?.own ? "a sign of its own shape" : "an icon without a name", n);
         // Another cut of a logo is another logo: without the file of its proportions the place stays empty, and `without` names it.
         if (m?.logo) return `<i style="${styled("display:block")}"></i>`;

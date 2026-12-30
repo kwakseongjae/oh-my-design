@@ -18,7 +18,7 @@ export interface PartLook {
   /** For a text whose size is not one of the steps: a ready CSS list too. */
   face: string;
   ko: boolean;
-  logo: Partial<Record<"wordmark" | "symbol" | "combined", LogoFile>>;
+  logo: Partial<Record<"wordmark" | "symbol" | "combined", LogoFile[]>>;
   /** The Korean of the words in round brackets. One with a digit in it is a value ("36.5°C") and stands in English too. */
   slots?: Record<string, string>;
 }
