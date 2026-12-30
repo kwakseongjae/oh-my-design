@@ -6,7 +6,7 @@
 
 **첫 답에서 살아 있는 것**(원문: `…-2026-12-29-afternoon.md`): 브랜드 페이지의 일은 DESIGN.md를 잘 내주고 에이전트에게 잘 넘기는 것, 글은 펼치지 않고 복사만. 허락이 필요한 로고도 모두 로고로(흑백도 됨), 요청이 오면 내린다. 레퍼런스 확충과 MCP 고도화. 한중일 자료가 많다는 느낌을 은근히. README와 소개 글도 고쳐도 된다.
 
-보고 페이지(지금 계정): https://claude.ai/artifact/3qRwrY5kYAH14EzrpEBhea (slug `16f55a05-c710-4c8c-a442-a579e53691a3`, 판 `12/30-21`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
+보고 페이지(지금 계정): https://claude.ai/artifact/3qRwrY5kYAH14EzrpEBhea (slug `16f55a05-c710-4c8c-a442-a579e53691a3`, 판 `12/30-22`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
 
 **12/30에 나간 것:** #189, #190, #186(619곳), #191. 앞선 답(열셋째, 열넷째)의 원문은 `docs/archive/state/CURRENT_STATE-2026-12-30-2005.md`. OpenAI 한도는 **더 묻지 않는다**.
 
