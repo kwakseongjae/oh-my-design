@@ -8,6 +8,7 @@ import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { brandPage, PAGE_PARTS, partsOf, partsPresent, typeRows } from "./page.server";
 import { holds, isSystemFace, type ComponentSample } from "./recorded";
+import { recordedOf } from "./recorded.server";
 
 /** Every reference through both pages: what holds for all of them, not for a chosen few. */
 describe("every brand page", () => {
@@ -293,15 +294,17 @@ describe("every brand page", () => {
     // An address made up to test a site is not where anything was read.
     for (const { page } of pages) for (const { url } of page.source?.hosts ?? []) expect(url, page.id).not.toMatch(/does-not-exist/);
     for (const { page } of pages) {
-      const evidence = loadDetail(page.id)!.referenceAst?.evidence, records = [...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])];
-      // Where the claims in reference.json say a value was read: the page it was measured on, or the document it was taken from.
-      const claimed = new Set((evidence?.claims ?? []).map((c) => (c.method.startsWith("computed-style") ? evidence!.surfaces.find((s) => s.id === c.surfaceId) : evidence!.sources.find((s) => s.id === c.sourceId))!.url));
-      const hosts = page.source?.hosts ?? [];
-      for (const { name, url } of hosts) expect(claimed.has(url), `${page.id} ${name}`).toBe(true);
+      const detail = loadDetail(page.id)!, evidence = detail.referenceAst?.evidence;
+      // What a reader sees on the page, as the claims in reference.json name it. The body size among the facts can be a step the list of sizes leaves out.
+      const body = page.facts.find((f) => f.kind === "body"), scale = recordedOf(detail, page.locale).scale;
+      const steps = [...(page.type?.rows ?? []).map((r) => r.name), ...(body ? scale.filter((s) => `${s.size}px` === body.size && !page.type?.rows.some((r) => r.name === s.name)).map((s) => s.name) : [])];
+      const seen = [...page.strip.map((c) => `colors.${c.name}`), ...steps.map((name) => `typography.${name}`), ...(page.shape ? ["spacing", "rounded", "shadow"] : []), ...page.parts.map((p) => `components.${p.sample.name}`), ...page.told.map((p) => `components.${p.button.name}`)];
+      // Where a claim says its value was read: the page it was measured on, or the document it was taken from.
+      const at = new Set((evidence?.claims ?? []).filter((c) => seen.some((path) => `${c.claimPath}.`.startsWith(`tokens.${path}.`))).map((c) => (c.method.startsWith("computed-style") ? evidence!.surfaces.find((s) => s.id === c.surfaceId) : evidence!.sources.find((s) => s.id === c.sourceId))!.url));
       // In the order they were read: a site that is read again later does not lose its place.
-      const places = hosts.map(({ url }) => records.findIndex((r) => r.url === url));
-      expect(places, page.id).toEqual([...places].sort((a, b) => a - b));
-      expect(hosts.length === 3 || !page.source?.more, page.id).toBe(true);
+      const all = [...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].flatMap(({ url }) => (at.has(url) && !url.includes("/zz-") ? [{ name: new URL(url).hostname.replace(/^www\./, ""), url }] : [])), names = [...new Set(all.map((h) => h.name))];
+      expect(page.source?.hosts ?? [], page.id).toEqual(names.slice(0, 3).map((name) => all.find((h) => h.name === name)));
+      expect(page.source?.more ?? 0, page.id).toBe(Math.max(0, names.length - 3));
     }
     const named = (id: string) => { const { hosts, more } = pages.find(({ page }) => page.id === id && page.locale === "en")!.page.source!; return [...hosts.map((h) => h.name), more]; };
     expect(named("evaair")).toEqual(["evaair.com", 0]); // github.com is on file for the licence of a face
