@@ -86,7 +86,7 @@ export default function PrivacyKoPage() {
           <ul className="ml-4 list-disc space-y-1">
             <li>Google LLC (Google Analytics, Search Console) — 이용 통계 및 검색 성과 분석</li>
             <li>Vercel, Inc. — 웹사이트 호스팅 및 쿠키 없는 페이지 조회 통계(Web Analytics)</li>
-            <li>Upstash, Inc. — 인기 레퍼런스 집계(개인정보 미포함)</li>
+            <li>Upstash, Inc. — 인기 레퍼런스 집계(개인정보 미포함){event ? ", 새해 포스터 행사의 하루 장수 세기(제13조)" : null}</li>
             {event ? <li>OpenAI — 새해 포스터 그리기(동의하고 보내신 사진 한 장)</li> : null}
           </ul>
         </Section>
@@ -104,7 +104,7 @@ export default function PrivacyKoPage() {
             <li><strong className="font-medium text-foreground">거부 방법 및 효과:</strong> EU·영국·스위스 외 지역은 배너의 &lsquo;Decline&rsquo; 또는 브라우저 설정·옵트아웃으로 거부 가능하며, 거부 시 분석 데이터가 수집되지 않습니다.</li>
           </ul>
           <p className="mt-2">Upstash, Inc.(인기 집계 호스팅)는 이벤트명과 레퍼런스
-            ID만 저장하므로 개인정보를 국외로 이전하지 않습니다.</p>
+            ID만 저장하므로 개인정보를 국외로 이전하지 않습니다.{event ? " 다만 새해 포스터 행사에서는 하루 장수를 세는 값도 저장합니다(제13조)." : null}</p>
           {event ? (
             <>
               <p className="mt-2">새해 포스터 행사에서는 동의하고 보내신 사진이 국외로 이전됩니다.</p>
@@ -128,7 +128,7 @@ export default function PrivacyKoPage() {
 
         <Section n={7} title="개인정보의 파기">
           <p>보유 기간이 경과한 개인정보는 지체 없이 파기합니다. 자체 카운터는
-            개인정보를 보유하지 않습니다.</p>
+            개인정보를 보유하지 않습니다.{event ? " 새해 포스터 행사에서 하루 장수를 세는 값은 다음에 오는 오전 9시에 지워집니다(제13조)." : null}</p>
         </Section>
 
         <Section n={8} title="쿠키 등 자동 수집 장치의 설치·운영 및 거부">
@@ -139,6 +139,10 @@ export default function PrivacyKoPage() {
           <p>Vercel Web Analytics는 쿠키를 설치하지 않으며, 방문 구분에 쓰는 요청
             해시는 Vercel이 24시간 후 폐기합니다. 배너에서 거부하면 이 집계도
             중단됩니다.</p>
+          {event ? (
+            <p>새해 포스터 행사 페이지는 쿠키 <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">ny</code>를 저장합니다.
+              하루 장수를 세는 데만 쓰고, 다음에 오는 오전 9시에 지워집니다(제13조).</p>
+          ) : null}
           <p>이미 동의하셨더라도 언제든{" "}
             <ManageConsentButton label="분석 동의 설정 다시 열기" />
             를 통해 철회(처리정지)할 수 있습니다.</p>
@@ -181,6 +185,13 @@ export default function PrivacyKoPage() {
               보냅니다. 저희는 사진과 포스터를 저장하지 않습니다. OpenAI는 나쁜 쓰임을
               막으려고 최대 30일 보관할 수 있고, 법에 따라 더 오래 보관할 수도 있습니다.
               배민 느낌은 사진을 보내지 않습니다.</p>
+            <p>AI로 그리는 포스터는 한 브라우저에서 하루 세 장까지 만들 수 있어 장수를 셉니다.
+              행사 페이지를 열면 임의의 번호를 담은 쿠키 <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">ny</code>를
+              브라우저에 저장합니다. AI로 그리는 포스터를 요청하시면 이 번호와 IP 주소를 각각
+              원래 값이 드러나지 않는 값(키 기반 해시)으로 바꾸고, Upstash에서 그 값별로 장수와
+              요청 횟수를 셉니다. 쿠키가 없으면 번호 대신 IP 주소와 브라우저 정보(User-Agent)를
+              합쳐 바꾼 값을 씁니다. IP 주소 자체와 사진은 저장하지 않습니다. 쿠키와 이 기록은
+              한국 시간으로 다음에 오는 오전 9시에 지워집니다.</p>
           </Section>
         ) : null}
 

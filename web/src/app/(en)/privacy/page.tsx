@@ -100,6 +100,13 @@ export default function PrivacyPage() {
             a hash of the request that it discards after 24 hours. Choosing Decline
             turns it off as well.
           </p>
+          {event ? (
+            <p>
+              The New Year poster event sets one more cookie, <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">ny</code>: a
+              random number, used only to count your posters of the day and deleted at the next 9:00 a.m.,
+              Korean time. The event has counters of its own; see &ldquo;New Year poster event&rdquo; below.
+            </p>
+          ) : null}
         </Section>
 
         <Section title="Who processes the data">
@@ -148,6 +155,15 @@ export default function PrivacyPage() {
               the poster. OpenAI may keep them for up to 30 days to prevent misuse, and longer where
               the law requires it. The Baemin look does not send your photo.
             </p>
+            <p>
+              One browser can make three AI posters a day, so we count them. Opening the event page puts a
+              cookie, <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">ny</code>, with a random number in your browser. When you
+              ask for an AI poster, we turn that number and your IP address each into a value that does not
+              show the original (a keyed digest), and count posters and requests under those values at
+              Upstash. Without the cookie, we use a value made from your IP address and browser details
+              (User-Agent) together instead of the number. We store neither the IP address itself nor the
+              photo. The cookie and these counts are deleted at the next 9:00 a.m., Korean time.
+            </p>
           </Section>
         ) : null}
 
@@ -175,6 +191,7 @@ export default function PrivacyPage() {
           <p>
             Google Analytics keeps event data for up to 14 months.
             Our own counters keep only running totals, with no personal data.
+            {event ? " What the New Year poster event counts for each visitor is deleted at the next 9:00 a.m., Korean time." : null}
           </p>
         </Section>
 

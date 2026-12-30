@@ -34,7 +34,7 @@ describe("while the event is closed", () => {
   });
   it("the privacy pages do not speak of it", () => {
     const [en, ko] = privacy();
-    for (const text of [en, ko]) expect(text).not.toMatch(/OpenAI|New Year|새해/);
+    for (const text of [en, ko]) expect(text).not.toMatch(/OpenAI|New Year|새해|\bny\b|제13조\)|장수/);
     expect([en.includes("Last updated: December 28, 2026"), ko.includes("시행일자: 2026년 12월 28일")]).toEqual([true, true]);
     expect(numbers(ko)).toEqual(Array.from({ length: 13 }, (_, i) => i + 1));
   });
@@ -52,6 +52,21 @@ describe("while it is open", () => {
       "OpenAI — 새해 포스터 그리기", "이전받는 자(수탁자): OpenAI", "이전 항목: 고르신 사진 한 장", "시행일자: 2026년 12월 31일",
     ]) expect(ko.replace(/제(\d+)조 \((.+?)\)/g, "제$1조 ( $2 )").replace(/ +/g, " ")).toContain(said);
     for (const said of ["The New Year poster event is open until 9:00 a.m. on January 8, Korean time.", "The Baemin look does not send your photo.", "we also use OpenAI , in the United States", "Last updated: December 31, 2026"]) expect(en).toContain(said);
+  });
+  it("they say how the posters of a day are counted, by what and until when, wherever counters or cookies are spoken of", () => {
+    const [en, ko] = privacy();
+    for (const said of [
+      "AI로 그리는 포스터는 한 브라우저에서 하루 세 장까지 만들 수 있어 장수를 셉니다. 행사 페이지를 열면 임의의 번호를 담은 쿠키 ny 를 브라우저에 저장합니다. AI로 그리는 포스터를 요청하시면 이 번호와 IP 주소를 각각 원래 값이 드러나지 않는 값(키 기반 해시)으로 바꾸고, Upstash에서 그 값별로 장수와 요청 횟수를 셉니다. 쿠키가 없으면 번호 대신 IP 주소와 브라우저 정보(User-Agent)를 합쳐 바꾼 값을 씁니다. IP 주소 자체와 사진은 저장하지 않습니다. 쿠키와 이 기록은 한국 시간으로 다음에 오는 오전 9시에 지워집니다.",
+      "인기 레퍼런스 집계(개인정보 미포함), 새해 포스터 행사의 하루 장수 세기(제13조)",
+      "국외로 이전하지 않습니다. 다만 새해 포스터 행사에서는 하루 장수를 세는 값도 저장합니다(제13조).",
+      "보유하지 않습니다. 새해 포스터 행사에서 하루 장수를 세는 값은 다음에 오는 오전 9시에 지워집니다(제13조).",
+      "새해 포스터 행사 페이지는 쿠키 ny 를 저장합니다. 하루 장수를 세는 데만 쓰고, 다음에 오는 오전 9시에 지워집니다(제13조).",
+    ]) expect(ko).toContain(said);
+    for (const said of [
+      "The New Year poster event sets one more cookie, ny : a random number, used only to count your posters of the day and deleted at the next 9:00 a.m., Korean time.",
+      "count posters and requests under those values at Upstash", "We store neither the IP address itself nor the photo.",
+      "with no personal data. What the New Year poster event counts for each visitor is deleted at the next 9:00 a.m., Korean time.",
+    ]) expect(en).toContain(said);
   });
   it("it has its own title and picture, and the notice is shared under its own title", async () => {
     const { title, openGraph, alternates } = generateMetadata();

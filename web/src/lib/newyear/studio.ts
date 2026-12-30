@@ -85,7 +85,11 @@ export function createStudio(tools: Tools) {
     tools.told.failed(trouble.code, change.look ?? view.look);
     lead("trouble", { ...change, trouble });
   };
-  const close = () => { if (!view.over) set({ over: true }); };
+  const close = () => {
+    if (view.over) return;
+    withdraw();
+    set({ over: true });
+  };
   const watch = () => { if (isOver(new Date())) close(); };
   const enquire = () => {
     watch();
@@ -150,7 +154,7 @@ export function createStudio(tools: Tools) {
       set({ step: "done", poster: { look: at, picture } });
     } catch (error) {
       if (view.turned !== mine) return;
-      if (error instanceof CalledOff) return lead("photo");
+      if (error instanceof CalledOff) return view.over ? fail({ code: "over" }, { look: at }) : lead("photo");
       fail(error instanceof TroubleError ? error.trouble : { code: "undrawn" }, { look: at });
     }
   }

@@ -531,6 +531,30 @@ describe("the end of the event", () => {
     await settled();
     expect(studio.view()).toMatchObject({ over: true, step: "photo", look: "baemin" });
   });
+  it("takes back what still waits: 라인 at the bot check does not go out once 토스 has said so", async () => {
+    const come: (() => void)[] = [], server = vi.fn<typeof fetch>(async () => Response.json({ code: "over" }, { status: 404 })), transport = atTheDoor(server);
+    vi.stubGlobal("fetch", async (address: string, request: RequestInit) => { await new Promise<void>((resolve) => { come.push(resolve); }); return transport(address, { ...request }); });
+    const { studio, tools, choose, go, failed } = visit();
+    tools.ask.mockImplementation(askPainting);
+    await choose("A");
+    studio.tick(BOTH);
+    void studio.make("toss");
+    await settled();
+    // 토스 has left, and its answer comes while 라인 waits.
+    let reply!: (response: Response) => void;
+    server.mockImplementationOnce(() => new Promise((resolve) => { reply = resolve; }));
+    come[0]();
+    await settled();
+    go(-1);
+    void studio.make("line");
+    await settled();
+    reply(Response.json({ code: "over" }, { status: 404 }));
+    await settled();
+    expect(studio.view()).toMatchObject({ over: true, step: "trouble", trouble: { code: "over" } });
+    come[1]();
+    await settled();
+    expect([server.mock.calls.length, failed]).toEqual([1, ["over"]]);
+  });
   it("what was painted before it can still be seen", async () => {
     const { studio, choose, answer, go, shown } = visit();
     await choose("A");
