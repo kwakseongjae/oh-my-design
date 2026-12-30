@@ -12,12 +12,12 @@ export const PER_ADDRESS_TRIES = 120;
 /**
  * Held before each call, in millionths of a dollar. A call whose cost is not known stays counted at all of it. What a call costs:
  *   the picture out  1,248 tokens at 30 = 37,440: OpenAI's calculator for medium at 1024 x 1280, and what was measured
- *   the prompt         210 tokens at  5 =  1,050: the longest took 208
+ *   the prompt         210 tokens at  5 =  1,050: the longest took about 208
  *   the sample       1,280 tokens at  8 = 10,240: five are 1024 x 1280, five 768 x 1024, 토스's is 819 x 1024
  *   the photo        1,024 tokens at  8 =  8,192: neither side is over 1024
- * together 56,922 at the most. A picture that goes in takes one token for each 32 x 32 patch: OpenAI does not say so for this
- * model, but it gives the cost of all eleven looks as measured (50,528 to 54,864). So this is no ceiling, and the hold has
- * room for another 5,300 tokens.
+ * together 56,922 at the most. A picture that goes in takes one token for each 32 x 32 patch: that is what the one call whose
+ * tokens were written down took (토스, 1,600), and it fits what the other ten looks cost (50,528 to 54,864). OpenAI does not say so
+ * for this model, so this is no ceiling. The hold has room for another 5,300 tokens.
  */
 export const HOLD = 100_000;
 /** This many failures of unknown cost within the seconds, over all visitors, stop new calls for as many seconds. */

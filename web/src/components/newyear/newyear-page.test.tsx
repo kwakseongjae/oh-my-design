@@ -75,7 +75,7 @@ describe("the consents", () => {
     expect(html.match(/type="checkbox"/g)).toHaveLength(2);
     expect(html).not.toContain('checked=""');
     expect(html).toContain("저와 사진 속 모두가 만 19세 이상이고, 모두 동의했어요.");
-    expect(html).toContain("사진을 AI로 그리려고 미국 OpenAI로 보내요. 저희는 남기지 않고 OpenAI는 최대 30일, 법에 따라 더 보관해요.");
+    expect(html).toContain("사진을 AI로 그리려고 미국의 OpenAI로 보내요. 저희는 남기지 않고, OpenAI는 최대 30일, 법에 따라 더 오래 보관할 수 있어요.");
     expect(html).toContain('href="/2027/notice"');
     expect([[false, false], [true, false], [false, true], [true, true]].map(([people, abroad]) => ready(step("toss", { people, abroad })))).toEqual([false, false, false, true]);
   });

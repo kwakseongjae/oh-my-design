@@ -1,6 +1,8 @@
 /** What the page asks of /api/newyear. */
 import type { PaintedLook } from "./looks";
 
+const ADDRESS = "/api/newyear";
+
 /** The two ticks: everybody in the photo is grown up and agrees; it goes abroad. */
 export interface Consent { people: boolean; abroad: boolean }
 export const agreed = ({ people, abroad }: Consent): boolean => people && abroad;
@@ -38,7 +40,7 @@ export async function troubleOf(response: Response): Promise<Trouble> {
 /** What would stop a painting now, before a photo is chosen. Nothing known is no trouble: the painting itself will tell. */
 export async function askState(): Promise<Trouble | null> {
   try {
-    const response = await fetch("/api/newyear", { cache: "no-store" }), copy = response.clone(), trouble = await troubleOf(response);
+    const response = await fetch(ADDRESS, { cache: "no-store" }), copy = response.clone(), trouble = await troubleOf(response);
     if (!response.ok) return trouble;
     return (await copy.json()).code === "open" ? null : trouble;
   } catch {
@@ -50,17 +52,20 @@ export async function askState(): Promise<Trouble | null> {
 export const stillStops = (found: Trouble | null, now = new Date()): Trouble | null =>
   found && ["day_full", "device_full", "event_full", "over", "closed"].includes(found.code) && !(found.opensAt && new Date(found.opensAt) <= now) ? found : null;
 
-/** What a send wants to hear when it goes out, by its signal. */
-const leaving = new WeakMap<AbortSignal, () => void>();
+/** The sends that have not left, by their signal, and what they want to hear when they do. */
+const waiting = new Map<AbortSignal, () => void>();
 /**
- * The browser's own fetch, which tells a send of ours that it goes out now, or keeps it here when it was stopped. It has to lie
- * under the bot check: that one holds a request back until its scripts have come, and copies it before the last of them.
+ * The browser's own fetch, which tells a send of ours that it goes out now, or keeps it here when it was taken back. It has to
+ * lie under the bot check: that one holds a request back until its scripts have come, and copies it before the last of them.
  */
 export const atTheDoor = (transport: typeof fetch): typeof fetch => async (address, request) => {
-  const leaves = request?.signal && leaving.get(request.signal);
-  if (leaves) {
-    request.signal!.throwIfAborted();
-    leaves();
+  const made = address instanceof Request ? address : undefined, method = request?.method ?? made?.method, signal = request?.signal ?? made?.signal;
+  if (method === "POST" && String(made?.url ?? address).split("?")[0].endsWith(ADDRESS)) {
+    signal?.throwIfAborted();
+    // Made anew on the way it has another signal: then it could be any of those that wait, and without one it is nobody's.
+    const known = signal && waiting.get(signal), leaves = known ? [known] : [...waiting.values()];
+    if (!leaves.length) throw new DOMException("newyear: taken back", "AbortError");
+    leaves.forEach((leave) => leave());
   }
   return transport(address, request);
 };
@@ -79,16 +84,16 @@ export async function askPainting(look: PaintedLook, photo: Blob, consent: Conse
   form.set("consentPeople", "1");
   form.set("consentAbroad", "1");
   let sent = false, end!: (error: Error) => void;
-  leaving.set(stop.signal, () => { sent = true; });
+  waiting.set(stop.signal, () => { sent = true; });
   const noAnswer = () => new TroubleError({ code: sent ? "lost" : "unloaded" });
-  const ended = new Promise<never>((_, reject) => { end = (error) => { reject(error); stop.abort(); }; });
+  const ended = new Promise<never>((_, reject) => { end = (error) => { waiting.delete(stop.signal); reject(error); stop.abort(); }; });
   const callOff = () => { if (!sent) end(new CalledOff()); };
   withdrawn.addEventListener("abort", callOff);
   const timers = [setTimeout(() => { if (!sent) end(noAnswer()); }, START_MS), setTimeout(() => end(noAnswer()), WHOLE_MS)];
   const send = async () => {
     let response: Response;
     try {
-      response = await fetch("/api/newyear", { method: "POST", signal: stop.signal, body: form });
+      response = await fetch(ADDRESS, { method: "POST", signal: stop.signal, body: form });
       if (response.ok) return await response.blob();
     } catch {
       throw noAnswer();
@@ -99,6 +104,7 @@ export async function askPainting(look: PaintedLook, photo: Blob, consent: Conse
     return await Promise.race([send(), ended]);
   } finally {
     timers.forEach(clearTimeout);
+    waiting.delete(stop.signal);
     withdrawn.removeEventListener("abort", callOff);
     // The bot check may hold the request much longer, but not the photo.
     form.delete("photo");

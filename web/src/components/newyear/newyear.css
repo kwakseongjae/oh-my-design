@@ -135,7 +135,7 @@
   .ny-foot .ny-fine{margin-top:11px}
   .ny-two{display:flex;flex-direction:column;padding:0 20px}
   .ny-side{flex:1;display:flex;flex-direction:column}
-  .ny-photo img{height:250px;border-radius:18px}
+  .ny-photo img{height:228px;border-radius:18px}
   .ny-side>[role="radiogroup"]{margin-top:16px}
   .ny-thumbs,.ny-chips,.ny-mini{margin:-6px -20px;padding:6px 20px}
   .ny-thumbs{margin-bottom:8px}

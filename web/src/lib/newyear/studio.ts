@@ -72,7 +72,8 @@ export function createStudio(tools: Tools) {
     listeners.forEach((tell) => tell());
   };
   const lead = (step: Step, change: Partial<View> = {}) => set({ ...change, step, turned: view.turned + 1 });
-  const home = () => lead("first", { work: null, poster: null });
+  /** Whoever comes next stands there, so nothing of this photo goes out any more. */
+  const home = () => { withdraw(); lead("first", { work: null, poster: null }); };
   const fail = (trouble: Trouble, change: Partial<View> = {}) => {
     tools.told.failed(trouble.code, change.look ?? view.look);
     lead("trouble", { ...change, trouble, over: view.over || trouble.code === "over" });

@@ -83,6 +83,35 @@ describe("what goes out", () => {
       await vi.advanceTimersByTimeAsync(0);
       expect(server).not.toHaveBeenCalled();
     });
+    describe("and it makes the request anew", () => {
+      const anew = (script: Promise<unknown>, server: typeof fetch): typeof fetch => { const transport = atTheDoor(server); return async (address, request) => { const made = new Request(`https://oh-my-design.kr${address}`, request); await script; return transport(made); }; };
+      it("it is known by its address: what it has cost is not called unsent", async () => {
+        const server = vi.fn<typeof fetch>(() => new Promise(() => {}));
+        vi.stubGlobal("fetch", anew(Promise.resolve(), server));
+        const asked = expect(ask()).rejects.toMatchObject({ trouble: { code: "lost" } });
+        await vi.advanceTimersByTimeAsync(20_000);
+        expect(server).toHaveBeenCalledTimes(1);
+        await vi.advanceTimersByTimeAsync(80_000);
+        await asked;
+      });
+      it("taken back, it does not leave either", async () => {
+        const server = vi.fn<typeof fetch>(), { script, come } = held(), taken = new AbortController();
+        vi.stubGlobal("fetch", anew(script, server));
+        const asked = expect(ask(taken.signal)).rejects.toBeInstanceOf(CalledOff);
+        taken.abort();
+        await asked;
+        come();
+        await vi.advanceTimersByTimeAsync(0);
+        expect(server).not.toHaveBeenCalled();
+      });
+    });
+    it("the door lets everything else through, and nothing of ours that nobody waits for", async () => {
+      const server = vi.fn<typeof fetch>(async () => new Response()), door = atTheDoor(server);
+      await door("/api/newyear");
+      await door("/_next/data", { method: "POST" });
+      await expect(door("/api/newyear", { method: "POST" })).rejects.toThrow("taken back");
+      expect(server).toHaveBeenCalledTimes(2);
+    });
     it("taken back after it has left, its picture still comes", async () => {
       const taken = new AbortController(), server = vi.fn<typeof fetch>(async () => { taken.abort(); return new Response("picture"); });
       vi.stubGlobal("fetch", guard(Promise.resolve(), server));

@@ -265,6 +265,7 @@ describe("what is taken back before it has left", () => {
     ["a tick", ({ studio }) => studio.tick({ people: true, abroad: false })],
     ["the photo, for another", ({ studio }) => void studio.take(fileOf("B"))],
     ["the page", ({ studio }) => studio.leave()],
+    ["the photo, for the first screen", ({ go }) => go(-1)],
   ];
   it.each(BACK)("%s: every send of the photo is told", async (_, takeBack) => {
     const v = visit(), { studio, sent, choose, go } = v;
