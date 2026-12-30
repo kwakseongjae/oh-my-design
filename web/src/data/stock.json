@@ -1,5 +1,5 @@
 {
-  "note": "Pictures made for this site, for the places where a brand's part holds a photograph. Nobody in them exists and nothing in them is a company's product. Made with OpenAI's image model, 2026-12-30.",
+  "note": "Pictures made for this site, for the places where a brand's part holds a photograph. Nobody in them exists and nothing in them is a company's product. Made with OpenAI's image model, 2026-12-30 and 31.",
   "pictures": [
     {
       "name": "sneakers",
@@ -200,6 +200,48 @@
       "name": "paper",
       "words": ["abstract", "paper", "texture", "plain", "background"],
       "plain": false
+    },
+    {
+      "name": "road",
+      "words": ["place", "road", "car", "drive", "travel", "hills"],
+      "plain": false
+    },
+    {
+      "name": "pair",
+      "words": ["people", "pair", "friends", "couple", "talk", "conversation"],
+      "plain": false
+    },
+    {
+      "name": "pool",
+      "words": ["place", "indoor", "swimming", "pool", "sport", "water"],
+      "plain": false
+    },
+    {
+      "name": "rail",
+      "words": ["goods", "clothes", "fashion", "shirt", "rail", "chart"],
+      "plain": false
+    },
+    {
+      "name": "hands-phone",
+      "words": ["product", "hands", "holding", "phone", "phones", "folding", "device"],
+      "plain": false,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "name": "tidying",
+      "words": ["people", "person", "woman", "tidying", "home", "room"],
+      "plain": false,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "name": "star",
+      "words": ["star", "ring", "badge", "benefit"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 320,
+      "height": 320
     }
   ]
 }

@@ -73,7 +73,8 @@ export function drawing(inside, look, kept) {
   const lack = (what, n) => { const said = `${what}, ${n.w === "full" ? "full width" : px(n.w)} × ${px(n.h)}`; if (!without.includes(said)) without.push(said); };
   /** Another picture each time while others fit, the nearest of them first; among equals the hash of brand, part and place decides. */
   const pictureFor = (n) => {
-    const list = fitting(n.mark, n.ground && color(n.ground), kept.stock), at = `${key}/${place++}`; if (!list.length) return null;
+    // Where no picture of ours shows the thing itself, another of them stands in, and the place is named in `without`: never one of a person, who would be taken for the author.
+    const near = fitting(n.mark, n.ground && color(n.ground), kept.stock), other = near.length || !["photo", "film"].includes(n.mark.kind) || isShot(n.mark) ? [] : kept.stock.filter((s) => !s.plain && s.kind !== "drawing" && !s.words.includes("person")).map((s) => ({ name: s.name, width: s.width ?? 800, height: s.height ?? 800, near: 0, other: true })), list = near.length ? near : other, at = `${key}/${place++}`; if (!list.length) return null;
     const least = Math.min(...list.map((p) => used.filter((u) => u === p.name).length)), left = list.filter((p) => used.filter((u) => u === p.name).length === least), best = left.filter((p) => p.near === left[0].near).sort((a, b) => numberOf(`${at}/${a.name}`) - numberOf(`${at}/${b.name}`))[0]; used.push(best.name); return best;
   };
   /** Letters that lie on the picture itself, not on a box in it. */
@@ -100,13 +101,16 @@ export function drawing(inside, look, kept) {
         if (icon) return `<i style="${styled(n.ink && `color:${color(n.ink)}`, "display:block")}">${iconSvg(icon, m.weight, id)}</i>`;
         // A company's file stands only where its proportions are those of the logo that was measured: another cut of it is another logo.
         const file = m?.logo && look.logo?.[m.logo]; if (file && Math.abs(file.width / file.height / (n.w / n.h) - 1) < 0.15) return n.ink ? `<i style="${styled(`background:${color(n.ink)}`, `-webkit-mask:url('${file.src}') center/contain no-repeat`, `mask:url('${file.src}') center/contain no-repeat`, "display:block")}"></i>` : `<i style="${styled("display:block")}"><img src="${esc(file.src)}" width="${Math.round(n.w)}" height="${Math.round(n.h)}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:contain"></i>`;
-        lack(m?.logo ? `logo (${m.logo})` : name ? `icon (${name})` : m?.own ? "a sign of its own shape" : "an icon without a name", n); return `<i style="${styled(`background:${n.ink ? color(n.ink) : "#8b93a1"}`, "border-radius:3px;display:block;opacity:.5")}"></i>`;
+        lack(m?.logo ? `logo (${m.logo})` : name ? `icon (${name})` : m?.own ? "a sign of its own shape" : "an icon without a name", n);
+        // Then the company's symbol, whole and at the left; without one the place stays empty.
+        if (m?.logo) { const symbol = look.logo?.symbol; return `<i style="${styled("display:block")}">${symbol ? `<img src="${esc(symbol.src)}" width="${Math.round(symbol.width)}" height="${Math.round(symbol.height)}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:contain;object-position:left">` : ""}</i>`; }
+        return `<i style="${styled(`background:${n.ink ? color(n.ink) : "#8b93a1"}`, "border-radius:999px;transform:scale(.5);display:block;opacity:.6")}"></i>`;
       }
       if (n.grid) { css.push("display:grid", `grid-template-columns:repeat(${n.grid[0]},1fr)`, `grid-auto-rows:${r1(n.h / n.grid[1])}px`, "overflow:hidden"); const cell = `display:flex;align-items:center;justify-content:center;${n.ruled ? `box-shadow:0 0 0 .5px ${color(n.ruled)}` : ""}`; return `<div style="${styled()}">${n.children.map((k) => Array.from({ length: k.n ?? 1 }, (_, i) => `<div style="${cell}">${walk({ ...k, n: undefined }, n, false, i)}</div>`).join("")).join("")}</div>`; }
       css.push("display:flex", `flex-direction:${row ? "row" : "column"}`, row || n.centred ? "align-items:center" : "align-items:flex-start"); if (n.centred && row) css.push("justify-content:center"); if (n.pad) css.push(`padding:${n.pad}`); if (n.gap) css.push(`gap:${n.gap}px`); if (["row", "column"].includes(n.kind) && !n.stands && !inRow && !n.inset) css.push("width:100%");
       let under = "";
       if (n.kind === "picture") {
-        const m = n.mark, own = m && pictureFor(n), pale = lettersOn(n).some(light), ground = n.ground && color(n.ground); if (!own) lack(m ? `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}` : `picture (${n.of})`, n);
+        const m = n.mark, own = m && pictureFor(n), pale = lettersOn(n).some(light), ground = n.ground && color(n.ground); if (!own || own.other) lack(m ? `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}` : `picture (${n.of})`, n);
         // The picture lies under what stands on it, and is darker where the letters on it are light.
         css.push("position:relative", "isolation:isolate", "overflow:hidden", `background:${ground ?? (pale ? "#6d7480" : m?.kind === "logo" ? "transparent" : "#c9ced8")}`);
         // A cut-out keeps clear of the letters at the top or the foot of its place, and its own ground, a touch off white, goes.
