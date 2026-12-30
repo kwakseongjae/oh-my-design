@@ -53,6 +53,15 @@ export function fitting(mark, ground, stock) {
 
 /* ─────────── the drawing ─────────── */
 
+/**
+ * The page sets what is drawn as HTML, and a reference can come from anybody. Words are escaped where they are written; every
+ * other value goes into a style, so one that could end it, open another or fetch something is not a value. A list with such
+ * a one is not drawn at all; a colour or a step with such a one is as if it were not there.
+ */
+const WILD = /[;{}<>\\@]|\/\*|url\s*\(|image-set|expression\s*\(|javascript:/i;
+const tame = (n) => Object.entries(n).every(([key, v]) => (key === "children" ? v.every(tame) : key === "say" || key === "slot" || key === "of" ? true : v && typeof v === "object" && !Array.isArray(v) ? tame(v) : typeof v !== "string" || !WILD.test(v)));
+const tamed = (map) => Object.fromEntries(Object.entries(map).filter(([, v]) => typeof v !== "string" || !WILD.test(v)));
+
 /** "8px 12px 16px" as [top, right, bottom, left] in numbers. */
 const sides = (pad) => { const [t, r = t, b = t, l = r] = pad.split(" ").map(parseFloat); return [t, r, b, l]; };
 const light = (color) => { const m = /^#(..)(..)(..)$/.exec(color ?? "") ?? /^rgba?\((\d+), (\d+), (\d+)/.exec(color ?? ""); if (!m) return false; const [r, g, b] = m.slice(1).map((v) => (color[0] === "#" ? parseInt(v, 16) : +v)); return 0.3 * r + 0.59 * g + 0.11 * b > 170; };
@@ -62,8 +71,9 @@ const light = (color) => { const m = /^#(..)(..)(..)$/.exec(color ?? "") ?? /^rg
  * kept: { icons, stock }. Returns { html, width, height, without }, or null when the list has no size. `without`: every
  * picture, logo and icon that has nothing to show, so that no grey place goes unsaid.
  */
-export function drawing(inside, look, kept) {
-  const { root, strange } = fromLines(inside.split("\n")); if (!root || !(root.w > 0) || !root.h || strange.length) return null;
+export function drawing(inside, given, kept) {
+  const { root, strange } = fromLines(inside.split("\n")); if (!root || !(root.w > 0) || !root.h || strange.length || !tame(root)) return null;
+  const look = { ...given, colors: tamed(given.colors), typography: Object.fromEntries(Object.entries(given.typography).map(([name, t]) => [name, t && typeof t === "object" ? tamed(t) : t])) };
   const color = (v) => look.colors[v] ?? v, paint = (v) => v.replace(/[a-z][a-zA-Z0-9-]*(?![\w(])/g, (w) => look.colors[w] ?? w), num = (v) => (v === undefined || v === "normal" ? undefined : parseFloat(v));
   const typeOf = (said) => {
     const m = /^([a-z][a-zA-Z0-9-]*)(?: line ([\d.]+)px)?$/.exec(said ?? ""), step = m && look.typography[m[1]]; if (step) return { size: num(step.fontSize), weight: +step.fontWeight, line: m[2] ? +m[2] : num(step.lineHeight), track: num(step.letterSpacing) ?? 0, family: step.fontFamily };
@@ -102,8 +112,8 @@ export function drawing(inside, look, kept) {
         // A company's file stands only where its proportions are those of the logo that was measured: another cut of it is another logo.
         const file = m?.logo && look.logo?.[m.logo]; if (file && Math.abs(file.width / file.height / (n.w / n.h) - 1) < 0.15) return n.ink ? `<i style="${styled(`background:${color(n.ink)}`, `-webkit-mask:url('${file.src}') center/contain no-repeat`, `mask:url('${file.src}') center/contain no-repeat`, "display:block")}"></i>` : `<i style="${styled("display:block")}"><img src="${esc(file.src)}" width="${Math.round(n.w)}" height="${Math.round(n.h)}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:contain"></i>`;
         lack(m?.logo ? `logo (${m.logo})` : name ? `icon (${name})` : m?.own ? "a sign of its own shape" : "an icon without a name", n);
-        // Then the company's symbol, whole and at the left; without one the place stays empty.
-        if (m?.logo) { const symbol = look.logo?.symbol; return `<i style="${styled("display:block")}">${symbol ? `<img src="${esc(symbol.src)}" width="${Math.round(symbol.width)}" height="${Math.round(symbol.height)}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:contain;object-position:left">` : ""}</i>`; }
+        // Another cut of a logo is another logo: without the file of its proportions the place stays empty, and `without` names it.
+        if (m?.logo) return `<i style="${styled("display:block")}"></i>`;
         return `<i style="${styled(`background:${n.ink ? color(n.ink) : "#8b93a1"}`, "border-radius:999px;transform:scale(.5);display:block;opacity:.6")}"></i>`;
       }
       if (n.grid) { css.push("display:grid", `grid-template-columns:repeat(${n.grid[0]},1fr)`, `grid-auto-rows:${r1(n.h / n.grid[1])}px`, "overflow:hidden"); const cell = `display:flex;align-items:center;justify-content:center;${n.ruled ? `box-shadow:0 0 0 .5px ${color(n.ruled)}` : ""}`; return `<div style="${styled()}">${n.children.map((k) => Array.from({ length: k.n ?? 1 }, (_, i) => `<div style="${cell}">${walk({ ...k, n: undefined }, n, false, i)}</div>`).join("")).join("")}</div>`; }
