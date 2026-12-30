@@ -80,15 +80,23 @@ export async function find(context, id, { name, display_name_kr: local, homepage
   const home = site(hostOf(homepage)), own = new Set([home]);
   const orgs = new Map(), linked = new Map(), market = { KR: "kr", JP: "jp", TW: "tw", HK: "hk", CN: "cn" }[country] ?? "us", store = [];
   for (const term of new Set([local, name].filter(Boolean))) for (const r of (await json("https://itunes.apple.com/search?entity=software&limit=25&country=" + market + "&term=" + encodeURIComponent(term)))?.results ?? []) if (!store.some((a) => a.bundleId === r.bundleId)) store.push(r);
+  const file = join(out, id + ".search.json"), searched = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}, called = (a) => [name, local].some((n) => n && a.trackName.toLowerCase().split(/[^\p{L}\p{N}]+/u)[0] === n.toLowerCase());
   if (refusing(homepage)) notes.push("the site refuses automated reading: not opened");
   else {
-    const first = await linksOf(context, homepage); if (first.refused) notes.push("refused: " + first.refused); if (first.error) notes.push(first.error);
+    let first = await linksOf(context, homepage); if (first.refused) notes.push("refused: " + first.refused); if (first.error) notes.push(first.error);
+    // A front page that is shut says nothing about the company's other doors: where its app's seller lives, and what the search on its own sites found.
+    if (first.refused) for (const u of new Set([...store.filter(called).map((a) => a.sellerUrl), "https://about." + home + "/", ...(searched.own ?? [])].filter((u) => /^https?:/.test(u ?? "")).map((u) => "https://" + hostOf(u) + "/"))) {
+      if (refusing(u)) continue; const p = await linksOf(context, u); if (p.status !== 200 || p.refused) continue; first = p; notes.push("read from " + hostOf(p.url)); break;
+    }
     if (first.status && !first.refused) { own.add(site(hostOf(first.url)));
       // Sister sites (karrotmarket.com and daangn.com, kakaocorp.com and kakao.com): linked from the home page, and linking back to it.
       // An app of that very name leads to one too, by its seller's address.
       const word = home.split(".")[0], alike = (s) => { const w = s.split(".")[0]; return w.length > 3 && (word.includes(w) || w.includes(word)); };
-      const pages = [first], far = {}; for (const a of store) { const s = site(hostOf(a.sellerUrl)); if (s && !own.has(s) && [name, local].some((n) => n && a.trackName.toLowerCase().split(/[^\p{L}\p{N}]+/u)[0] === n.toLowerCase())) far[s] = [a.sellerUrl]; } for (const [u] of first.links) { const s = site(hostOf(u)); if (/^https?:/.test(u) && !own.has(s) && (alike(s) || !COMMON.test(s))) (far[s] ??= []).push(u); }
-      for (const [s, urls] of Object.entries(far).sort((a, b) => alike(b[0]) - alike(a[0]) || b[1].length - a[1].length).slice(0, 5)) { const u = "https://" + hostOf(urls[0]) + "/"; if (refusing(u)) continue; const p = await linksOf(context, u); if ([...p.links, [p.url, ""]].some(([v]) => own.has(site(hostOf(v))))) { own.add(s); pages.push(p); } }
+      const pages = [first], far = {}; for (const a of store) { const s = site(hostOf(a.sellerUrl)); if (s && !own.has(s) && called(a)) far[s] = [a.sellerUrl]; }
+      // The search was limited to the company's own sites, so each of them is one.
+      const given = new Set((searched.own ?? []).map((u) => site(hostOf(u))).filter((s) => s && !own.has(s))); for (const s of given) far[s] ??= ["https://www." + s + "/"];
+      for (const [u] of first.links) { const s = site(hostOf(u)); if (/^https?:/.test(u) && !own.has(s) && (alike(s) || !COMMON.test(s))) (far[s] ??= []).push(u); }
+      for (const [s, urls] of Object.entries(far).sort((a, b) => alike(b[0]) - alike(a[0]) || b[1].length - a[1].length).slice(0, 5)) { const u = "https://" + hostOf(urls[0]) + "/"; if (refusing(u)) continue; let p = await linksOf(context, u); if (p.refused) p = await linksOf(context, "https://about." + s + "/"); if (given.has(s) || [...p.links, [p.url, ""]].some(([v]) => own.has(site(hostOf(v))))) { own.add(s); pages.push(p); } }
       // The pages of these sites where a company speaks of its design, its makers first.
       const RANK = [/design|디자인|デザイン/i, /developers?|개발자|開発者|開發/i, /brand|브랜드|ブランド|品牌|press|media-?kit/i, /tech|about|company|corp|회사|会社|公司|關於/i], rank = ([u, t]) => { const i = RANK.findIndex((re) => re.test(u.replace(/^https?:\/\//, "") + " " + t)); return i < 0 ? 9 : i; };
       const queue = pages.flatMap((p) => p.links).filter(([u]) => /^https?:/.test(u) && own.has(site(hostOf(u)))).map((l) => [l[0].replace(/#.*/, ""), l[1]]).filter((l) => rank(l) < 9).sort((a, b) => rank(a) - rank(b) || a[0].length - b[0].length), took = new Set(pages.map((p) => p.url)), per = {};
@@ -113,7 +121,6 @@ export async function find(context, id, { name, display_name_kr: local, homepage
     }
   }
   await room();
-  const file = join(out, id + ".search.json"), searched = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
   for (const u of searched.own ?? []) { const k = kindOf(u.replace(/^https?:\/\//, "")); if (k && own.has(site(hostOf(u))) && !/devtalk|forum|community|\/(news|blog)\//.test(u)) keep({ kind: k, url: u, title: "", via: "search limited to its own sites" }); }
   for (const u of searched.about ?? []) if (!own.has(site(hostOf(u)))) leads.push({ kind: "article", url: u, why: "search" });
   // GitHub: an organisation counts when GitHub has verified the company's domain for it, or when the company links to it and the
