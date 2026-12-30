@@ -75,7 +75,7 @@ Look at every value of the draft on the picture: `viewport.png` of the survey, a
 node scripts/brand-gaps.mjs --order <ids.json> --out <file.md>          # the same reasons over the catalogue
 cd web && node --no-warnings --experimental-strip-types scripts/build-brief-samples.ts --write   # the list of main buttons
 npx vitest run && cd .. && node scripts/check-counts.mjs
-node scripts/t1/remeasure.mjs <id> --runs 1                             # where a measurement list is kept for the reference
+node scripts/t1/remeasure.mjs <id> --runs 1                             # measures the same controls again, a phone capture as a phone
 ```
 Then open `/ko/design-systems/<id>` at 1440 and 390 beside the evidence. **If the page does not show what the picture shows, the pipeline is wrong, not the picture.** That look found that a
 stretched button drawn from its 4px side padding is a small square, which no test had said.
