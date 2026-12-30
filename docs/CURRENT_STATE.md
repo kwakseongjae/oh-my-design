@@ -6,7 +6,7 @@
 
 **첫 답에서 살아 있는 것** (원문: `docs/archive/state/CURRENT_STATE-2026-12-29-afternoon.md`): 브랜드 페이지의 일은 DESIGN.md를 잘 내주고 에이전트에게 잘 넘기는 것, 글은 펼치지 않고 복사만. 허락이 필요한 로고도 모두 로고로(흑백도 됨), 요청이 오면 내린다. 레퍼런스 확충과 MCP 고도화. 피클, Muse, dots에 실제로 연결해 시험. 한중일 자료가 많다는 느낌을 은근히. README와 소개 글도 고쳐도 된다.
 
-보고 페이지(지금 계정): https://claude.ai/artifact/SAbWM1iLc5GLYTwVLgYFFH (slug `cbcb6cec-045c-4ee0-832f-d5f300a2885c`, 판 `12/30-7`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
+보고 페이지(지금 계정): https://claude.ai/artifact/SAbWM1iLc5GLYTwVLgYFFH (slug `cbcb6cec-045c-4ee0-832f-d5f300a2885c`, 판 `12/30-8`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
 
 **여덟째 답(12/30 15:05):** 「oh-my-design 홍보가 너무 아쉬워. … 게시물 쪽 작업을 먼저」, 「새해에 자주 쓰는듯한 국밥같은 스타일 … 지브리 스타일이나 카툰 스타일로도」, 「Openrouter 말고 openai api key … 그걸로도 되는지」. → 붕어빵 가게 여덟 곳 글, 새 느낌 다섯, OpenAI 시험. **답 대기: 페이지 1~9번**(첫 글 / 새해 느낌 열둘 / OpenAI로 바꾸기 / 여는 때 / 붕어빵 골목 / 이어서 올릴 글 / 둘째 글 / 하루 한도 / #186과 104). 앞 답 원문: `docs/archive/state/CURRENT_STATE-2026-12-30-1600.md`.
 
