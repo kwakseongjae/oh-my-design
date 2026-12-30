@@ -12,7 +12,7 @@
 .ny-steps>section{flex:1}
 .ny-hidden,.ny-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-.ny-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
+.ny-top{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
 .ny-top>a{display:flex;align-items:center;gap:8px;color:var(--sq-ink);text-decoration:none}
 .ny-top .sq-logo-icon{width:28px;height:28px}
 .ny-top .sq-logo-text{display:inline;font-size:16px}
@@ -56,7 +56,8 @@
 .ny-checks input[aria-invalid="true"]{border-color:var(--sq-err)}
 .ny-checks>a{justify-self:start}
 .ny-card{padding:18px;border-radius:var(--sq-r-card);background:var(--sq-panel)}
-.ny-card p{margin-top:8px;font-size:14px;color:var(--sq-ink-2)}
+.ny-card p{margin-top:8px;font-size:14px;color:var(--sq-ink-2);text-wrap:pretty}
+.ny-card p span{white-space:nowrap}
 .ny-bar .ny-fine{margin-top:10px;text-align:center}
 
 /* the poster */
@@ -104,7 +105,7 @@
 /* the window over the page, and the notice */
 .ny-window{width:min(480px,100vw - 32px);max-width:none;max-height:min(780px,100dvh - 32px);margin:auto;padding:0;border:0;border-radius:var(--sq-r-panel);background:var(--sq-paper);color:var(--sq-ink);overflow:auto;overscroll-behavior:contain}
 .ny-window::backdrop{background:rgba(19,19,26,.5)}
-.ny-window>div{padding:26px 22px 22px}
+.ny-window>div{padding:26px 22px 22px;outline:none}
 .ny-window h2{font-size:21px}
 .ny-window>div>p{margin-top:8px;font-size:15px;color:var(--sq-ink-2)}
 .ny-window .ny-btn{margin-top:12px}
@@ -131,12 +132,12 @@
   .ny-two{display:flex;flex-direction:column;padding:0 20px}
   .ny-side{flex:1;display:flex;flex-direction:column}
   .ny-photo img{height:250px;border-radius:18px}
-  .ny-side>[role="radiogroup"]{margin-top:20px}
+  .ny-side>[role="radiogroup"]{margin-top:16px}
   .ny-thumbs,.ny-chips,.ny-mini{margin:-6px -20px;padding:6px 20px}
   .ny-thumbs{margin-bottom:8px}
-  .ny-checks{margin-top:14px}
+  .ny-checks{gap:11px;margin-top:12px}
   .ny-home{margin-top:12px}
-  .ny-bar{position:sticky;bottom:0;margin:auto -20px 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--sq-paper) 16px)}
+  .ny-bar{position:sticky;bottom:0;margin:auto -20px 0;padding:14px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--sq-paper) 16px)}
   .ny-poster{align-self:center;width:226px}
   .ny-make[data-done] .ny-poster{width:244px}
   .ny-words{margin-top:18px}
@@ -147,7 +148,7 @@
   .ny-trouble .ny-bar{position:static;margin:auto 0 0;padding:28px 0 0;background:none}
 }
 @media (min-width:761px){
-  .ny-top{padding:24px clamp(24px,4vw,56px)}
+  .ny-top{padding:20px clamp(24px,4vw,56px)}
   .ny-top .sq-logo-icon{width:30px;height:30px}
   .ny-top .sq-logo-text{font-size:17px}
   .ny-first{align-items:center;padding:0 24px 28px}

@@ -35,6 +35,10 @@ export async function askState(): Promise<Trouble | null> {
   }
 }
 
+/** What askState found, if it still stands in the way of choosing a photo: a crowd or a pause has passed by then, and a full day ends at nine. */
+export const stillStops = (found: Trouble | null, now = new Date()): Trouble | null =>
+  found && ["day_full", "device_full", "event_full", "closed"].includes(found.code) && !(found.opensAt && new Date(found.opensAt) <= now) ? found : null;
+
 /** The look and the photo, and nothing else, go out. */
 export async function askPainting(look: PaintedLook, photo: Blob): Promise<Blob> {
   const form = new FormData();

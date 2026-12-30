@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadReference } from "@/lib/references/repository.server";
 import * as analytics from "./analytics";
-import { askPainting, askState, TroubleError, troubleOf } from "./ask";
+import { askPainting, askState, stillStops, TroubleError, troubleOf } from "./ask";
 import { browserOf, outsideOf, savesByFile } from "./browser";
 import { swatches } from "./swatches.server";
 
@@ -11,7 +11,7 @@ const answer = (status: number, body?: object, headers?: Record<string, string>)
 describe("what goes out", () => {
   const photo = new Blob(["a"], { type: "image/jpeg" });
   it("is the look, the photo and the two consents, and nothing else", async () => {
-    const fetched = vi.fn(async (_: string, __?: RequestInit) => new Response(photo));
+    const fetched = vi.fn<typeof fetch>(async () => new Response(photo));
     vi.stubGlobal("fetch", fetched);
     await askPainting("toss", photo);
     const [address, { method, body }] = fetched.mock.calls[0] as [string, RequestInit];
@@ -46,6 +46,15 @@ describe("the server's reasons", () => {
     vi.stubGlobal("fetch", async () => answer(404, { code: "closed" }));
     expect(await askState()).toMatchObject({ code: "closed" });
   });
+});
+
+it("only what lasts keeps somebody from choosing a photo", () => {
+  const nine = "2027-01-01T00:00:00.000Z", before = new Date("2026-12-31T20:00:00Z"), after = new Date("2027-01-01T00:00:01Z");
+  expect(stillStops({ code: "day_full", opensAt: nine }, before)?.code).toBe("day_full");
+  expect(stillStops({ code: "day_full", opensAt: nine }, after)).toBeNull();
+  expect(stillStops({ code: "closed" }, after)?.code).toBe("closed");
+  for (const code of ["crowded", "busy", "other"] as const) expect(stillStops({ code, wait: 12 }, before)).toBeNull();
+  expect(stillStops(null)).toBeNull();
 });
 
 describe("the browser", () => {

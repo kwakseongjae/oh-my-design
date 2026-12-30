@@ -7,7 +7,7 @@ import { drawPoster, newCanvas, type Drawing, type Picture } from "@/lib/newyear
 import { LOOK_NAMES, LOOKS, type Look } from "@/lib/newyear/looks";
 import { jpegOf } from "@/lib/newyear/photo";
 import { HEIGHT, WIDTH } from "@/lib/newyear/poster";
-import { SHOWS_NAMES, wordsOf, type Typed } from "@/lib/newyear/words";
+import { SHOWS_NAMES, wordsOf, type Typed, type Words } from "@/lib/newyear/words";
 import { ADDRESS, COPY } from "./copy";
 import { Window } from "./window";
 import { WordsForm } from "./words-form";
@@ -17,7 +17,8 @@ const PAUSE_MS = 120;
 /** After this the wait is longer than was said. */
 const SLOW_MS = 15_000;
 
-interface Finished { file: File; url: string }
+/** `words`, `picture`: what it was made of. A browser may take a second over the file, and by then the visitor has typed on. */
+interface Finished { file: File; url: string; words: Words; picture: Picture }
 
 /** Draws the poster whenever something of it changes; with the picture there, also makes the file, so that a press on Share finds it ready. */
 function usePoster(look: Look, typed: Typed, picture: Picture | null, inApp: boolean) {
@@ -37,7 +38,8 @@ function usePoster(look: Look, typed: Typed, picture: Picture | null, inApp: boo
         const file = new File([await jpegOf(canvas.current, 0.92)], "oh-my-design-2027.jpg", { type: "image/jpeg" });
         // An app's own browser can keep a picture only when its address holds the picture itself.
         const url = inApp ? await dataUrlOf(file) : URL.createObjectURL(file);
-        if (!stale) setState({ drawing, finished: { file, url } });
+        if (!stale) setState({ drawing, finished: { file, url, words, picture } });
+        else if (!inApp) URL.revokeObjectURL(url);
       } catch {
         if (stale) return;
         trackFail("type", look);
@@ -46,9 +48,16 @@ function usePoster(look: Look, typed: Typed, picture: Picture | null, inApp: boo
     }, drawn.current ? PAUSE_MS : 0);
     return () => { stale = true; clearTimeout(later); };
   }, [look, words, picture, inApp, again]);
-  const url = state.finished?.url;
+  const made = state.finished, finished = made?.words === words && made.picture === picture ? made : undefined, url = made?.url;
+  const latest = useRef(finished);
+  useEffect(() => { latest.current = finished; });
+  /** The file of what is on the screen now. It is there already unless the words changed a moment ago. */
+  const finish = async () => {
+    for (let tries = 0; !latest.current && tries < 80; tries++) await new Promise((resolve) => setTimeout(resolve, 50));
+    return latest.current;
+  };
   useEffect(() => () => { if (url?.startsWith("blob:")) URL.revokeObjectURL(url); }, [url]);
-  return { canvas, words, ...state, retry: () => { setState({}); setAgain((n) => n + 1); } };
+  return { canvas, words, drawing: state.drawing, broken: state.broken, finished, finish, retry: () => { setState({}); setAgain((n) => n + 1); } };
 }
 
 const dataUrlOf = (file: Blob) => new Promise<string>((resolve, reject) => {
@@ -88,7 +97,7 @@ export function PosterStep({ look, picture, typed, onTyped, browser, swatches, c
   count: number;
   onMore: (look: Look) => void;
 }) {
-  const { canvas, words, drawing, finished, broken, retry } = usePoster(look, typed, picture, Boolean(browser.app));
+  const { canvas, words, drawing, finished, finish, broken, retry } = usePoster(look, typed, picture, Boolean(browser.app));
   const done = Boolean(picture), t = COPY.done, name = LOOK_NAMES[look].name;
   const [slow, setSlow] = useState(false), [keeping, setKeeping] = useState(false), [saved, setSaved] = useState(false);
   useEffect(() => {
@@ -97,7 +106,8 @@ export function PosterStep({ look, picture, typed, onTyped, browser, swatches, c
     return () => { clearTimeout(late); setSlow(false); };
   }, [done]);
 
-  const save = () => {
+  const save = async () => {
+    const finished = await finish();
     if (!finished) return;
     if (!savesByFile(browser)) {
       trackSave(look, "press");
@@ -112,6 +122,7 @@ export function PosterStep({ look, picture, typed, onTyped, browser, swatches, c
     setTimeout(() => setSaved(false), 1600);
   };
   const share = async () => {
+    const finished = await finish();
     if (!finished) return;
     const what = { files: [finished.file] };
     if (!navigator.canShare?.(what)) return save();
@@ -123,6 +134,7 @@ export function PosterStep({ look, picture, typed, onTyped, browser, swatches, c
       if ((error as Error)?.name !== "AbortError") setKeeping(true);
     }
   };
+  const [before, ask, after] = COPY.making.catalog(count, name);
   const outside = outsideOf(browser, ADDRESS), alt = t.alt(name, words.greeting.big.replace("\n", " "));
   return (
     <section className="ny-two ny-make" data-done={done || undefined}>
@@ -141,7 +153,7 @@ export function PosterStep({ look, picture, typed, onTyped, browser, swatches, c
           <div className="ny-card">
             <h2>{COPY.making.values(name)}</h2>
             <ul className="ny-values">{swatches.map((hex) => <li key={hex}><i style={{ background: hex }} />{hex}</li>)}</ul>
-            <p>{COPY.making.catalog(count, name)}</p>
+            <p>{before}<span>{ask}</span>{after}</p>
           </div>
         ) : null}
         {done ? (

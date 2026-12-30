@@ -3,7 +3,7 @@
 import { initBotId } from "botid/client/core";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { trackFail, trackLook, trackMade, trackOpen } from "@/lib/newyear/analytics";
-import { askPainting, askState, TroubleError, type Trouble } from "@/lib/newyear/ask";
+import { askPainting, askState, stillStops, TroubleError, type Trouble } from "@/lib/newyear/ask";
 import { BOT_CHECK } from "@/lib/newyear/bot";
 import { browserOf, type Browser } from "@/lib/newyear/browser";
 import { newCanvas, type Picture } from "@/lib/newyear/draw";
@@ -64,7 +64,7 @@ export function Maker({ swatches, count, onVercel, notice }: MakerProps) {
   const input = useRef<HTMLInputElement>(null), top = useRef<HTMLDivElement>(null);
   /** What the server said when it was last asked. */
   const known = useRef<Trouble | null>(null);
-  /** Pictures asked for and not yet shown. Going back does not lose one, and does not buy it twice. */
+  /** What was asked for with this photo, by look. Going back loses no picture, and none is paid for twice. */
   const asked = useRef(new Map<Look, Promise<Picture>>());
   /** The picture the page waits for; what comes for an older one is kept, not shown. */
   const waiting = useRef(0);
@@ -115,8 +115,8 @@ export function Maker({ swatches, count, onVercel, notice }: MakerProps) {
   const begin = (chosen: Look, picked: boolean) => {
     setLook(chosen);
     if (picked) trackLook(chosen, "first");
-    if (isPaintedLook(chosen) && known.current) {
-      const stops = known.current;
+    const stops = isPaintedLook(chosen) ? stillStops(known.current) : null;
+    if (stops) {
       known.current = null;
       void askState().then((state) => { known.current = state; });
       return fail(stops, chosen);
@@ -163,7 +163,6 @@ export function Maker({ swatches, count, onVercel, notice }: MakerProps) {
     try {
       const next = await paint(at, photo);
       if (turn !== waiting.current) return;
-      asked.current.delete(at);
       setPicture(next);
       trackMade(at);
       show("done");

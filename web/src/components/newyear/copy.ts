@@ -42,7 +42,8 @@ export const COPY = {
     slow: "거의 다 됐어요, 조금만요",
     greeting: "그동안 인사말을 골라 주세요",
     values: (name: string) => `${name}은 이 값에서 나와요`,
-    catalog: (count: number, name: string) => `이런 디자인 값이 ${Math.floor(count / 100) * 100}여 곳 있어요. 쓰던 AI에 연결하면 “oh-my-design에서 ${name}으로”라고 부탁할 수 있어요.`,
+    /** The words to ask with stay on one line, or Safari ends a line with their opening mark. */
+    catalog: (count: number, name: string) => [`이런 디자인 값이 ${Math.floor(count / 100) * 100}여 곳 있어요. 쓰던 AI에 연결하면 `, `“oh-my-design에서 ${name}으로”`, "라고 부탁할 수 있어요."] as const,
   },
   words: {
     own: "인사말",
