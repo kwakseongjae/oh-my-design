@@ -18,8 +18,9 @@ metadata:
 - Not for logo files, stand-ins for a face or the screens archive: each has its own tool.
 
 ## First: may it be read?
-The sweep asks `robots.txt` before it opens a page and again where it is led. A page that is shut to every robot, or to any of Claude's names, is left, and so is one whose robots.txt cannot be read.
+Every tool here asks `robots.txt` before each request, and again for each address it is led to (`web/scripts/lib/open-browser.mjs`). A page that is shut to every robot, or to any of Claude's names, is left, and so is one whose robots.txt cannot be read.
 Look at the **host**, not the company: a portal can be open while its search and its sign-in are shut. Not again, not under another name, not through a person's browser. Say in the file what was not read.
+A page that refuses or fails is written down as that in its `sweep.json`, with nothing of an earlier visit beside it; the run ends with 3 or 1, and no look is made until the page is out of the plan or read.
 
 ## The steps
 Work in a folder outside the repository: `H=~/.omd-workers/fill/<date>/<id>`.
@@ -36,7 +37,8 @@ Work in a folder outside the repository: `H=~/.omd-workers/fill/<date>/<id>`.
 | 8 write | `file.mjs $H --write` | the reference, its mirror, and the Korean of its page (`web/src/data/brand-parts/<id>.json`). A second run changes nothing |
 | 9 review | Astra, several brands at once | |
 
-Swept again? `carry.mjs $H` finds every pointer again by what it stood for, and marks what is gone.
+Swept again? `carry.mjs $H` finds every pointer again by what it stood for, and marks as `lost` what is gone or could be either of two; nothing is written until you have pointed again.
+The look, the reading and the sweeps belong together: another address, width or kind of page under an old name is refused.
 
 ```json
 { "id": "…", "locale": "ko-KR", "surfaces": [
@@ -51,19 +53,21 @@ Swept again? `carry.mjs $H` finds every pointer again by what it stood for, and 
 ## The reading
 `c3`, `t2`, `p7` are numbers in `look.md`; `home/4` is any part, `home:#2196f3` any colour and `home:16.8/800/23` any step read there; `rootage:…#…`, `npm:…@version/file#--name` and `gh:…@commit/file#path` point into what the company publishes (`dark ` in front for the dark theme).
 - **look**: a line, a paragraph, three to five points, in English and Korean, marked in the file as our reading. **scope**: what was read and what was not, when a reader could think otherwise.
-- **colors** by role, each with where it is; **type** steps, each with what it is for; **rounded**; **scales**, a row of values published together; **controls**, a component whose fields are all published.
+- **colors** by role, each with where it is; **type** steps, each with what it is for; **rounded**; **scales**, a row of values published together; **controls**, a component whose fields are all published. A state is given by name, `"pressed": { "bg": "rootage:…" }` (`bg`, `fg`, `border`, `shadow`, `opacity`), padding as a list of two to four pointers.
 - **parts**: six to twelve a person would know the company by, never one that is cut in half, twice there, or an advertisement. `words` names the open places, `say` keeps words of the interface, `open` opens words that are content. `people`: words that name someone, for the sheet to cover.
 - **marks**: what each icon and picture is. The script holds an icon's name against Lucide's drawing and finds its weight and colour; a logo is always the genuine file, and only where its proportions are those that were measured.
 - **moves**: text that tells how something was measured goes over to `.verification.md`, word for word. Nothing is deleted.
+- **titles**: a title that stands in the file already, and not from here, is refused. Give the part another, or `moves` the old section first. The record keeps a list of the sections written here; only those are replaced or taken out by a later run.
 - A name the file has stays. A system that names its own steps (`t4Bold`) keeps its names.
 
-The compiler refuses a pointer that leads nowhere, a name for a value that has one, a size that stands there in two faces, a word of the day, a mark without a maker, a list that does not read back to the letter, a reading of another sweep, and any change nobody named.
+The compiler refuses a pointer that leads nowhere, a name for a value that has one, a size that stands there in two faces, a word of the day, a mark without a maker, a list that does not read back to the letter, a reading of another sweep, values of one field from two files, and any change nobody named.
+In the evidence every published value cites its own file and all its pointers. What a thing is and what it is for (`type`, `use`) are marked `editorial`: they are our words. A stack of faces is the one that was read; one that is in the file is kept only when the company's own faces are the same in the same order.
 
 ## What is left to judgement
 - Everything has a Korean, without backticks. The Korean of a word for a value is a value that reads as a real one (`36.5°C`, `$25`), never the one that stood there.
 - The page draws the lists with the same code as the sheet (`web/src/lib/parts`), in pictures of our own chosen by the words of the list (`web/src/data/stock.json`). `file.mjs` says what has nothing to show: a picture that is missing is made, not replaced by a poor one.
 - Look at `parts.png` before `--write`. A part that draws badly is a wrong sweep or a wrong choice, not a detail: take another example, or leave it out.
-- Say only what the pictures bear out. "Never", "only" and "every" are usually wrong.
+- Say what was seen, and on which page. "Never", "only" and "every" are usually wrong; `file.mjs` lists such sentences, to be held against the pictures and the states once more.
 - Two sources that differ both stand, each with its kind of page and its day.
 - Cuts and stills show other people's photos, posts and names. The sheet blurs photos and names by itself; look whether something is left. None of it goes into a commit.
 

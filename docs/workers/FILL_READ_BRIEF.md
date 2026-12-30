@@ -9,7 +9,7 @@ Open every picture first: `view-*.jpg` (each screen's window) and `parts-*.jpg` 
 ```json
 {
   "look": { "line": "one sentence", "paragraph": "three to five sentences", "points": ["…", "…", "…"] },
-  "colors": [{ "at": "c1", "name": "canvas", "role": "surface", "use": "ground of every page and card" }],
+  "colors": [{ "at": "c1", "name": "canvas", "role": "surface", "use": "ground of the pages and cards" }],
   "type": [{ "at": "t3", "name": "headline", "use": "headlines of the news and content cards on the desktop home" }],
   "parts": [{ "at": "p16", "name": "feed-card", "title": "Feed card", "use": "one post of the phone home; one follows the other", "words": { "1": "author", "2": "post text" },
     "marks": { "1": { "shows": "food from above", "by": "users" }, "2": { "icon": "heart" }, "3": { "own": true } } }],
@@ -18,7 +18,7 @@ Open every picture first: `view-*.jpg` (each screen's window) and `parts-*.jpg` 
 }
 ```
 
-- **look**: what a designer would tell a colleague who has to draw a new screen in this look tomorrow. Concrete and visible: where the brand colour is and where it is not, how things are kept apart (lines, shadow, fill, space), how dense, how round, how the type builds rank, what pictures do. **points**: 3 to 5, each something another company in the same trade does differently. No praise, no guesses about intent, nothing about today's content.
+- **look**: what a designer would tell a colleague who has to draw a new screen in this look tomorrow. Concrete and visible: where the brand colour is seen, how things are kept apart (lines, shadow, fill, space), how dense, how round, how the type builds rank, what pictures do. **points**: 3 to 5, each something another company in the same trade does differently. No praise, no guesses about intent, nothing about today's content. Say what you saw and on which screen: you saw a few screens at rest, so no "never", "only", "every" or "always".
 - **colors**: 12 to 20, by role: the grounds from low to high, text from strong to weak, lines, the brand's own colour and where it is used, links, status (error, live, falling, rising). `role` is one of `surface`, `text`, `line`, `accent`, `status`. Look at the picture for what a colour does; the share says how much of it one sees. Two values with one job: take the one seen most and leave the other out. Leave out what belongs to one advertisement, post or picture.
 - **type**: 8 to 16 steps in real use, large to small, over all screens. `name` by the job (`page-title`, `headline`, `body`, `meta`, `button`), with the screen in front only where two screens use different sizes for one job (`search-title`).
 - **parts**: 8 to 14 a person would recognise the company by, or need to draw its screens: navigation, search, hero, each kind of card, list row, buttons by rank, field, chip or tab, footer. Not two of one kind that differ only in content. Not an advertisement, a promotion of the day or a part that is cut in half. `words`: the open places numbered in `look.md`, each by what stands there in general (`author`, `price`, `section name`), never the words of today.
