@@ -12,7 +12,7 @@ import type { Page, Response } from "playwright-core";
 import { REGISTRY_BY_ID } from "../src/data/registry.generated";
 import record from "../src/data/refusing-sites.json";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchUrl, launchBrowser, openUrl, phoneAgent, refusal, refusalOf, Refused, REFUSED_EXIT, siteOf } from "../scripts/lib/open-browser.mjs";
+import { fetchUrl, launchBrowser, openUrl, phoneAgent, refusal, refusalOf, refusing, Refused, REFUSED_EXIT, siteOf } from "../scripts/lib/open-browser.mjs";
 
 const handed = vi.hoisted(() => ({ launch: [] as unknown[], context: [] as unknown[], listeners: [] as ((response: unknown) => void)[], cdp: [] as [string, unknown][], paused: null as null | ((event: unknown) => void) }));
 vi.mock("playwright-core", () => ({
@@ -229,7 +229,7 @@ describe("a site on the list that something leads to", () => {
 });
 
 describe("the list of sites that refuse", () => {
-  const listed = Object.entries(record.references);
+  const listed = Object.entries(record.references), removed = Object.entries(record.removed), all = [...listed, ...removed];
 
   it("names references that exist, each once, by the sites the tools compare with, its homepage among them", () => {
     expect(record.seen).toMatch(/^\d{4}-\d\d-\d\d$/);
@@ -239,8 +239,16 @@ describe("the list of sites that refuse", () => {
       expect(sites.map((site) => siteOf(`https://${site}/`)), id).toEqual(sites);
       expect(sites, id).toContain(siteOf(REGISTRY_BY_ID[id].homepage));
     }
-    const sites = listed.flatMap(([, entry]) => entry.sites);
+    const sites = all.flatMap(([, entry]) => entry.sites);
     expect(new Set(sites).size).toBe(sites.length);
+  });
+
+  it("keeps the site of a reference that left the catalogue, and names no such reference as one that exists", () => {
+    for (const [id, { sites }] of removed) {
+      expect(REGISTRY_BY_ID[id], id).toBeUndefined();
+      expect(sites.map((site) => siteOf(`https://${site}/`)), id).toEqual(sites);
+      for (const site of sites) expect(refusing(`https://www.${site}/`), site).toBe(true);
+    }
   });
 
   it("is inside the collector that ships as a skill, in both copies", () => {
@@ -248,7 +256,7 @@ describe("the list of sites that refuse", () => {
       const text = readFileSync(join(ROOT, path), "utf8"), start = text.indexOf("// web/src/data/refusing-sites.json");
       expect(start, path).toBeGreaterThan(0);
       const own = text.slice(start, text.indexOf("\n// ", start + 1));
-      for (const [id, { sites }] of listed) for (const site of sites) expect(own.includes(JSON.stringify(site)), `${path} ${id} ${site}`).toBe(true);
+      for (const [id, { sites }] of all) for (const site of sites) expect(own.includes(JSON.stringify(site)), `${path} ${id} ${site}`).toBe(true);
     }
   });
 });

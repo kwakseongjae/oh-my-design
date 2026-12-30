@@ -308,7 +308,7 @@ describe("every brand page", () => {
     }
     const named = (id: string) => { const { hosts, more } = pages.find(({ page }) => page.id === id && page.locale === "en")!.page.source!; return [...hosts.map((h) => h.name), more]; };
     expect(named("evaair")).toEqual(["evaair.com", 0]); // github.com is on file for the licence of a face
-    expect(named("104")).toEqual(["104.com.tw", 0]); // corp.104.com.tw is on file for the company's story
+    expect(named("sktelecom")).toEqual(["sktelecom.com", 0]); // news.sktelecom.com is on file for the company's story
     expect(named("intuit")).toEqual(["design.intuit.com", 0]); // and not the host of the font file it loads
     expect(named("samsung")).toEqual(["samsung.com", "developer.samsung.com", 0]); // one value is from the document
     // A typeface the page names is a value too, with a site of its own.

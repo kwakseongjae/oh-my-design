@@ -32,6 +32,18 @@ export interface GenExtra {
   readonly prop: Prop | null;
 }
 
+/** Whether the browser draws this text in this family: a face with font-display "optional" that came late is loaded and still not used. */
+function isDrawn(family: string, text: string): boolean {
+  const ink = (font: string, ch: string) => {
+    const c = Object.assign(document.createElement("canvas"), { width: 40, height: 48 });
+    const g = c.getContext("2d")!;
+    g.font = `32px ${font}`;
+    g.fillText(ch, 4, 36);
+    return c.toDataURL();
+  };
+  return [...new Set(text.match(/\p{Script=Han}/gu))].every((ch) => ink(`${family}, sans-serif`, ch) !== ink("sans-serif", ch));
+}
+
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m));
 
 const RM = "(prefers-reduced-motion: reduce)";
@@ -214,7 +226,8 @@ export function GenUI({
       }
       const sample = JSON.stringify(j.sample[extras[id].plan.kind]);
       Promise.all([400, 700].map((w) => document.fonts.load(`${w} 16px ${family}`, sample)))
-        .then((r) => setFaceOk((p) => ({ ...p, [id]: r.some((x) => x.length > 0) })))
+        .then((r) => r.some((x) => x.length > 0) && (!(f.mode === "real" && f.optional) || isDrawn(family, sample)))
+        .then((ok) => setFaceOk((p) => ({ ...p, [id]: ok })))
         .catch(() => setFaceOk((p) => ({ ...p, [id]: false })));
     },
     [extras, j],

@@ -2,9 +2,9 @@
   "schema_version": 3,
   "generated_at": "2026-12-28",
   "note": "Brand-logo SVG collection. Each record cites its SOURCE LIBRARY/official-doc + license (provenance). simpleicons-cdn = hotlinked CC0; stored = web/public/brand-svg/<id>/; none = source-only (no open-library SVG yet). Web-only; not shipped in npm.",
-  "count": 92,
+  "count": 91,
   "counts": {
-    "available": 91,
+    "available": 90,
     "source_only": 1
   },
   "records": [
@@ -691,31 +691,6 @@
         }
       },
       "default_variant": "combined"
-    },
-    {
-      "id": "104",
-      "name": "104人力銀行",
-      "country": "TW",
-      "status": "available",
-      "risk_tier": "med",
-      "variants": {
-        "wordmark": {
-          "ref": "brand-svg/104/wordmark.svg",
-          "width": 34,
-          "height": 16,
-          "source": "Official corporate site (corp.104.com.tw)",
-          "source_url": "https://corp.104.com.tw/",
-          "license": "brand-asset-official",
-          "license_note": "No public third-party logo terms found; official site asset used for identification only.",
-          "license_url": "https://corp.104.com.tw/",
-          "attribution": "104 Corporation (一零四資訊科技)",
-          "usage_note": "공식 기업 사이트 헤더 로고(data-URI svg) · 식별용 · 상표는 각 권리자 소유",
-          "source_tier": "official",
-          "risk_tier": "med",
-          "verified_against": "Header logo of 104 Corporation's corporate site, embedded as a data:image/svg+xml URI and decoded unchanged. www.104.com.tw returned 403, so the job-bank header itself was not compared; listed in BLOCKED.md."
-        }
-      },
-      "default_variant": "wordmark"
     },
     {
       "id": "91app",
@@ -2379,7 +2354,7 @@
   ],
   "source_breakdown": {
     "unit": "variants",
-    "official": 94,
+    "official": 93,
     "Wikimedia Commons": 17
   }
 }

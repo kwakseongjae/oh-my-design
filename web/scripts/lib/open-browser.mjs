@@ -84,8 +84,8 @@ export class Refused extends Error {
   }
 }
 
-/** The sites on the list, with the day. */
-export const onRecord = new Map(Object.values(list.references).flatMap(({ sites }) => sites.map((site) => [site, list.seen])));
+/** The sites on the list, with the day; those of a reference that left the catalogue too. */
+export const onRecord = new Map(Object.values({ ...list.references, ...list.removed }).flatMap(({ sites }) => sites.map((site) => [site, list.seen])));
 if (!onRecord.size) throw new Error("the list of sites that refuse (web/src/data/refusing-sites.json) is empty: nothing is opened without it");
 const refused = new Map();
 /** Whether a site refused in this run or is on the list; says nothing and ends nothing. */

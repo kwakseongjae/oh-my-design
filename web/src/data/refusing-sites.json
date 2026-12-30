@@ -1,8 +1,7 @@
 {
- "note": "References whose site answered an automated browser with a refusal on the day in `seen` (one visit to an address, by a browser that says what it is). A fact about that day, not about the company. The measuring tools do not open these sites (web/scripts/lib/open-browser.mjs); the item page and the brief say so (web/src/lib/refusing-sites.ts). `sites`: the address asked, the one it led to and the reference's homepage, each as siteOf() has it. `region`: the page said it serves other countries only, so nothing is said of automated reading.",
+ "note": "References whose site answered an automated browser with a refusal on the day in `seen` (one visit to an address, by a browser that says what it is). A fact about that day, not about the company. The measuring tools do not open these sites (web/scripts/lib/open-browser.mjs); the item page and the brief say so (web/src/lib/refusing-sites.ts). `sites`: the address asked, the one it led to and the reference's homepage, each as siteOf() has it. `region`: the page said it serves other countries only, so nothing is said of automated reading. `removed`: references that have left the catalogue since; the tools do not open their sites either.",
  "seen": "2026-12-29",
  "references": {
-  "104": {"sites": ["104.com.tw"]},
   "11st": {"sites": ["11st.co.kr"]},
   "adobe": {"sites": ["adobe.com"]},
   "bbva": {"sites": ["bbva.es"]},
@@ -88,5 +87,8 @@
   "yogiyo": {"sites": ["yogiyo.co.kr"]},
   "zalando": {"sites": ["zalando.de"]},
   "zara": {"sites": ["zara.com"]}
+ },
+ "removed": {
+  "104": {"sites": ["104.com.tw"]}
  }
 }

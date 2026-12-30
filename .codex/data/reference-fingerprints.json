@@ -2,32 +2,8 @@
  "schema_version": 1,
  "generated_at": "2026-12-30T00:00:00Z",
  "generator": "oh-my-design parallel agent extraction (Claude Code Agent tool, no API key)",
- "count": 620,
+ "count": 619,
  "items": [
-  {
-   "id": "104",
-   "primary_color_hex": "#ff9100",
-   "category": "productivity",
-   "visual_theme": "104人力銀行 is Taiwan’s job-and-talent platform: its corporate materials describe a service that helps jobseekers find direction as well as work, and helps employers manage talent rather than merely fill a vacancy. Founded as an online matching service in 1996, it",
-   "voice_fingerprint": {
-    "register": "productivity",
-    "sentence_length": "medium declarative",
-    "metaphor_density": "low",
-    "vocabulary_register": "brand-appropriate"
-   },
-   "tone_keywords": [
-    "bold",
-    "dark",
-    "dense",
-    "human"
-   ],
-   "antipatterns": [
-    "off-brand"
-   ],
-   "signature_motion": "See §15 Motion.",
-   "has_personas": true,
-   "category_raw": "productivity"
-  },
   {
    "id": "1111",
    "primary_color_hex": "#2066ec",

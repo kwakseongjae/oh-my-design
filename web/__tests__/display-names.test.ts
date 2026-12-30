@@ -80,7 +80,7 @@ describe("a company that writes its name in kana or Han is shown by its English 
   const LISTS = (["en", "ko"] as const).map((locale) => brandList(locale, NO_COUNTS));
 
   it("no name is left in kana or Han alone", () => {
-    expect(LOCAL).toHaveLength(17);
+    expect(LOCAL).toHaveLength(16);
     expect(REGISTRY.filter((r) => /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(r.name) && !/[a-z]/i.test(r.name)).map((r) => r.id)).toEqual([]);
   });
 

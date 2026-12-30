@@ -30,7 +30,7 @@ describe("a site that refuses automated reading", () => {
 
   it("is said with the sites its shown values were read on, not with a licence page or a site the reference keeps its values from", () => {
     expect(lineOf("evaair", "ko")).toBe("이 사이트는 자동 읽기를 막습니다(2026년 12월 29일 확인). 값은 evaair.com에서 2026년 7월 13일에 읽은 것입니다.");
-    expect(lineOf("104", "en")).toBe("This site refuses automated reading (seen on December 29, 2026). The values were read on 104.com.tw, from July 13 to October 16, 2026.");
+    expect(lineOf("sktelecom", "en")).toBe("This site refuses automated reading (seen on December 29, 2026). The values were read on sktelecom.com, from July 13 to October 16, 2026.");
   });
 
   it("is still named as one where no site or no day is on record for the values", () => {

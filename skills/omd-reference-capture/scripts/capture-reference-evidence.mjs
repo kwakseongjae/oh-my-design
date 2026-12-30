@@ -162278,10 +162278,9 @@ var _android = import_index.default._android;
 
 // web/src/data/refusing-sites.json
 var refusing_sites_default = {
-  note: "References whose site answered an automated browser with a refusal on the day in `seen` (one visit to an address, by a browser that says what it is). A fact about that day, not about the company. The measuring tools do not open these sites (web/scripts/lib/open-browser.mjs); the item page and the brief say so (web/src/lib/refusing-sites.ts). `sites`: the address asked, the one it led to and the reference's homepage, each as siteOf() has it. `region`: the page said it serves other countries only, so nothing is said of automated reading.",
+  note: "References whose site answered an automated browser with a refusal on the day in `seen` (one visit to an address, by a browser that says what it is). A fact about that day, not about the company. The measuring tools do not open these sites (web/scripts/lib/open-browser.mjs); the item page and the brief say so (web/src/lib/refusing-sites.ts). `sites`: the address asked, the one it led to and the reference's homepage, each as siteOf() has it. `region`: the page said it serves other countries only, so nothing is said of automated reading. `removed`: references that have left the catalogue since; the tools do not open their sites either.",
   seen: "2026-12-29",
   references: {
-    "104": { sites: ["104.com.tw"] },
     "11st": { sites: ["11st.co.kr"] },
     adobe: { sites: ["adobe.com"] },
     bbva: { sites: ["bbva.es"] },
@@ -162367,6 +162366,9 @@ var refusing_sites_default = {
     yogiyo: { sites: ["yogiyo.co.kr"] },
     zalando: { sites: ["zalando.de"] },
     zara: { sites: ["zara.com"] }
+  },
+  removed: {
+    "104": { sites: ["104.com.tw"] }
   }
 };
 
@@ -162412,7 +162414,7 @@ var Refused = class extends Error {
     this.record = { message: this.message, sites: [.../* @__PURE__ */ new Set([siteOf(asked), siteOf(answered)])], status, day };
   }
 };
-var onRecord = new Map(Object.values(refusing_sites_default.references).flatMap(({ sites }) => sites.map((site) => [site, refusing_sites_default.seen])));
+var onRecord = new Map(Object.values({ ...refusing_sites_default.references, ...refusing_sites_default.removed }).flatMap(({ sites }) => sites.map((site) => [site, refusing_sites_default.seen])));
 if (!onRecord.size) throw new Error("the list of sites that refuse (web/src/data/refusing-sites.json) is empty: nothing is opened without it");
 var refused = /* @__PURE__ */ new Map();
 var refusing = (url) => {

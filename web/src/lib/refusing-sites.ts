@@ -1,6 +1,7 @@
 /**
  * The references whose own site refuses automated reading, for the item page and the brief. The list, and what it is made
- * of, is data/refusing-sites.json; the measuring tools ask the same file before they open a site.
+ * of, is data/refusing-sites.json; the measuring tools ask the same file before they open a site. They also keep off the
+ * sites under `removed`, whose references have left the catalogue and have no page to say it on.
  */
 import record from "../data/refusing-sites.json" with { type: "json" };
 

@@ -21,9 +21,9 @@ AI 程式助理寫 React 寫得不錯。可是它不知道「Toss 風格」是�
 
 oh-my-design 兩件事都教給它。
 
-![用三份 DESIGN.md 重新組出同一個畫面：Toss、freee、104](docs/readme/genui-zh-tw.webp)
+![用三份 DESIGN.md 重新組出同一個畫面：Toss、freee、台灣高鐵](docs/readme/genui-zh-tw.webp)
 
-<sub>同一個畫面，三份 DESIGN.md：Toss（韓國）、freee（日本）、104（台灣）。畫面上的每個值都來自典藏。可以到 <a href="https://oh-my-design.kr/zh-tw">oh-my-design.kr</a> 親手試試。</sub>
+<sub>同一個畫面，三份 DESIGN.md：Toss（韓國）、freee（日本）、台灣高鐵（台灣）。畫面上的每個值都來自典藏。可以到 <a href="https://oh-my-design.kr/zh-tw">oh-my-design.kr</a> 親手試試。</sub>
 
 ```bash
 npx oh-my-design-cli@latest
@@ -33,7 +33,7 @@ npx oh-my-design-cli@latest
 
 ## 兩大支柱
 
-**典藏。** Toss、LINE、104、pixiv、Stripe 等 500 多個真實產品的 DESIGN.md。每份檔案依其中數值的來源有多可靠來分級；沒有人能確認的值就留白，不拿猜測來補。[瀏覽典藏](https://oh-my-design.kr/design-systems)。AI 程式助理也能直接讀取 `oh-my-design.kr/<id>/design.md`。
+**典藏。** Toss、LINE、台灣高鐵、pixiv、Stripe 等 500 多個真實產品的 DESIGN.md。每份檔案依其中數值的來源有多可靠來分級；沒有人能確認的值就留白，不拿猜測來補。[瀏覽典藏](https://oh-my-design.kr/design-systems)。AI 程式助理也能直接讀取 `oh-my-design.kr/<id>/design.md`。
 
 **技能。** 先為中日韓設想的前端技能：韓文不在詞中間斷行，中日韓大標題保留為可選取的真實文字，文案以五種語言改寫成在地說法，台灣用語也照顧到。另外還有介面手感、減法、slop 檢查，全部用數字說話。[所有技能 →](https://oh-my-design.kr/docs/zh-tw/skills)
 

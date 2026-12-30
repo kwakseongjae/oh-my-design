@@ -22,7 +22,7 @@ import "./catalog-showcase.css";
  *
  * Which companies: an editorial pick, like lib/landing-a/picks.ts. Five per country so each row
  * spans five different businesses (KR: fintech, commerce, portal, local marketplace, mobility;
- * JP: marketplace, accounting, HR, automotive, creative platform; TW: jobs, PC hardware, books
+ * JP: marketplace, accounting, HR, automotive, creative platform; TW: design goods, PC hardware, books
  * and retail, airline, convenience stores). Every
  * pick is a verified (v2) reference whose official logo is in data/brand-logos.json.
  *
@@ -70,7 +70,7 @@ export const SHOWCASE_PICKS: Readonly<Record<ShowcaseRegion, readonly ShowcasePi
     { id: "pixiv", variant: "wordmark", ratio: 2.412 },
   ],
   TW: [
-    { id: "104", variant: "wordmark", ratio: 2.125 },
+    { id: "pinkoi", variant: "wordmark", ratio: 3.417 },
     { id: "acer", variant: "wordmark", ratio: 4.15 },
     { id: "eslite", variant: "wordmark", ratio: 5.043 },
     { id: "evaair", variant: "wordmark", ratio: 6.316 },

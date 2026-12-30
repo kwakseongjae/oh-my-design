@@ -22,9 +22,9 @@ and it will happily break `있어요` across two lines.
 
 oh-my-design fixes both.
 
-![One screen rebuilt from three DESIGN.md files: Toss, freee and 104](docs/readme/genui-en.webp)
+![One screen rebuilt from three DESIGN.md files: Toss, freee and Taiwan High Speed Rail](docs/readme/genui-en.webp)
 
-<sub>One screen, three DESIGN.md files: Toss (Korea), freee (Japan), 104 (Taiwan). Every value on it comes from the archive. Try it at <a href="https://oh-my-design.kr">oh-my-design.kr</a>.</sub>
+<sub>One screen, three DESIGN.md files: Toss (Korea), freee (Japan), Taiwan High Speed Rail (Taiwan). Every value on it comes from the archive. Try it at <a href="https://oh-my-design.kr">oh-my-design.kr</a>.</sub>
 
 ```bash
 npx oh-my-design-cli@latest

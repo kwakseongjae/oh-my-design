@@ -21,9 +21,9 @@
 
 oh-my-design이 둘 다 알려 줍니다.
 
-![DESIGN.md 세 개로 같은 화면을 다시 만드는 모습: 토스, freee, 104](docs/readme/genui-ko.webp)
+![DESIGN.md 세 개로 같은 화면을 다시 만드는 모습: 토스, freee, Taiwan High Speed Rail](docs/readme/genui-ko.webp)
 
-<sub>화면 하나에 DESIGN.md 세 개: 토스(한국), freee(일본), 104(대만). 화면에 쓰인 값은 모두 아카이브에서 왔습니다. <a href="https://oh-my-design.kr/ko">oh-my-design.kr</a>에서 직접 눌러 볼 수 있습니다.</sub>
+<sub>화면 하나에 DESIGN.md 세 개: 토스(한국), freee(일본), Taiwan High Speed Rail(대만). 화면에 쓰인 값은 모두 아카이브에서 왔습니다. <a href="https://oh-my-design.kr/ko">oh-my-design.kr</a>에서 직접 눌러 볼 수 있습니다.</sub>
 
 ```bash
 npx oh-my-design-cli@latest
