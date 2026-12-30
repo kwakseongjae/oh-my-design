@@ -25,8 +25,8 @@ export function screensOf(home) {
   const plan = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8"));
   const screens = plan.surfaces.map((s) => {
     const file = join(home, "sweep", s.id, "sweep.json"), d = JSON.parse(readFileSync(file, "utf8")); if (d.refused || d.failed) throw new Error(`${s.id} was not read, take it out of the plan or read it again: ${d.refused ?? d.failed}`);
-    // A sweep stands for the page its plan asks for, and for no other that had its name before.
-    const viewport = d.viewport ?? (d.page.width > 700 ? "desktop" : "phone"), differs = [d.asked !== s.url && `its sweep asked for ${d.asked}`, viewport !== (s.viewport ?? "phone") && `its sweep is of a ${viewport} page`, d.kind && d.kind !== (s.kind ?? "product") && `its sweep is of a ${d.kind} page`].filter(Boolean);
+    // A sweep stands for the page its plan asked for, and for no other that had its name before. One that does not say what it was asked for is not believed: the plan of today is no evidence of it.
+    const { viewport } = d, differs = [!d.kind && "its sweep does not say what kind of page it is", d.asked !== s.url && `its sweep asked for ${d.asked}`, d.kind && viewport !== (s.viewport ?? "phone") && `its sweep is of a ${viewport} page`, d.kind && d.kind !== (s.kind ?? "product") && `its sweep is of a ${d.kind} page`].filter(Boolean);
     return { ...s, viewport, kind: s.kind ?? "product", final: d.url, d, hash: hashOf(file), problem: differs.length ? `${s.id}: ${differs.join(", ")}; sweep it again` : null };
   });
   return { plan, screens };

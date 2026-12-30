@@ -71,19 +71,20 @@ export function readRootage(data, at) {
  * leads nowhere, in a circle, or to files that differ stays as it is written.
  */
 export function resolve(rows, parts = []) {
-  const fileOf = (r) => String(r.at ?? "").split("#")[0], key = (...of) => of.join("\n"), own = new Map(), all = new Map(), ends = new Map(), POINTS = /var\((--[\w-]+)(?:\s*,[^()]*)?\)|\{([\w.\- ]+)\}|^(\$[\w.-]+)$/g, open = (v) => new RegExp(POINTS.source).test(v);
+  const fileOf = (r) => String(r.at ?? "").split("#")[0], key = (...of) => of.join("\n"), own = new Map(), all = new Map(), POINTS = /var\((--[\w-]+)(?:\s*,[^()]*)?\)|\{([\w.\- ]+)\}|^(\$[\w.-]+)$/g, open = (v) => new RegExp(POINTS.source).test(v);
   for (const r of rows) { const theme = r.theme ?? "", mine = key(fileOf(r), theme, r.name), everyone = key(theme, r.name); for (const [map, k] of [[own, mine], [all, everyone]]) map.set(k, [...(map.get(k) ?? []), r]); }
   /** What a name stands for, seen from a file and a theme; null when nothing settles it, or two things do. */
   const find = (name, file, theme, on) => {
     for (const t of new Set([theme, ""])) {
-      const here = own.get(key(file, t, name)), said = [...new Set((here ?? all.get(key(t, name)) ?? []).filter((r) => !on.includes(r)).map((r) => endOf(r, on)))]; if (said.length) return said.length === 1 ? said[0] : null;
+      const here = own.get(key(file, t, name)), said = [...new Set((here ?? all.get(key(t, name)) ?? []).filter((r) => !on.includes(r)).map((r) => endOf(r, theme, on)))]; if (said.length) return said.length === 1 ? said[0] : null;
     }
     return null;
   };
   const follow = (value, file, theme, on) => String(value).replace(POINTS, (as, a, b, c) => { const v = on.length > 12 ? null : find(a ?? b ?? c, file, theme, on); return v === null || open(v) ? as : v; });
-  function endOf(r, on = []) { if (!on.length && ends.has(r)) return ends.get(r); const v = follow(r.value, fileOf(r), r.theme ?? "", [...on, r]); if (!on.length) ends.set(r, v); return v; }
+  /** Names in a row are looked up from its own file, and in the theme the way down began in, also where the row itself has none. */
+  const endOf = (r, theme, on) => follow(r.value, fileOf(r), theme, [...on, r]);
   const said = (r, v) => { const { end: _, ...bare } = r; return v === String(r.value) ? bare : { ...bare, end: v }; };
-  return { rows: rows.map((r) => said(r, endOf(r))), parts: parts.map((p) => said(p, follow(p.value, fileOf(p), "", []))) };
+  return { rows: rows.map((r) => said(r, endOf(r, r.theme ?? "", []))), parts: parts.map((p) => said(p, follow(p.value, fileOf(p), "", []))) };
 }
 
 export async function read(ref) {
