@@ -41,12 +41,13 @@ const GENERIC = /^(?:serif|sans-serif|monospace|system-ui|ui-(?:serif|sans-serif
  * The stack of faces a step gets in the file. One the company publishes stands as it is published: its claim cites it. One read
  * off a page is written the way spec/design-md-v3.md §6.4 has it, the company's faces, then the substitutes chosen for them: a
  * stack that is in the file already is taken when the company's own faces in it are those of the page, in the same order; if none
- * is, the page's own stack stands. A face the file has as declared only, never seen drawn, may be missing there. Null when the reading was cut short and nothing in the file fits it.
+ * is, the page's own stack stands. A face the file has as declared only, never seen drawn, may be missing there. Null when the reading was cut short and nothing in the file fits it:
+ * the first sweeps kept four faces, and only one that says it kept them all is believed about a stack of four.
  * stacks: those in the file; known: fonts.faces of the file.
  */
 export function stackFor(family, from, stacks, known) {
   const read = listOf(family), low = (list) => list.map((f) => f.toLowerCase()), same = (a, b) => low(a).join() === low(b).join(); if (from?.kind === "published") return stacks.find((s) => same(listOf(s), read)) ?? read.join(", ");
-  const chosen = new Set(low(Object.values(known).flatMap((f) => [...Object.values(f?.substitutes ?? {}), ...Object.values(f?.alternatives ?? {}).flat()].map((x) => x?.family)).filter(Boolean))), theirs = new Set(low(Object.keys(known).filter((f) => (known[f]?.evidence ?? []).join() !== "declared-only"))), cut = read.length === 4 && !GENERIC.test(read[3]);
+  const chosen = new Set(low(Object.values(known).flatMap((f) => [...Object.values(f?.substitutes ?? {}), ...Object.values(f?.alternatives ?? {}).flat()].map((x) => x?.family)).filter(Boolean))), theirs = new Set(low(Object.keys(known).filter((f) => (known[f]?.evidence ?? []).join() !== "declared-only"))), cut = !from?.whole && read.length === 4 && !GENERIC.test(read[3]);
   const fits = stacks.find((s) => { const own = low(listOf(s)).filter((f, i) => i === 0 || (!GENERIC.test(f) && !chosen.has(f))), there = low(read), seen = own.filter((f) => there.includes(f)); return own[0] === there[0] && (cut || seen.length === own.length) && seen.every((f, i) => i === 0 || there.indexOf(f) > there.indexOf(seen[i - 1])) && there.every((f) => !theirs.has(f) || GENERIC.test(f) || own.includes(f)); });
   return fits ?? (cut ? null : read.join(", "));
 }
@@ -87,6 +88,9 @@ function sections(c) {
   ].filter(([, , lines]) => lines.length).map(([section, heading, lines]) => [section, heading, `${heading}\n\n${lines.join("\n").trim()}`]);
 }
 
+/** One published file, in whatever version, or one page. */
+export const sameFile = (a, b) => { const [x, y] = [a, b].map((url) => url.replace(/@\d[^/]*(?=\/)|(?<=\/blob\/)[^/]+/, "")); return x === y; };
+
 /** record: .verification.md in place of the one on disk, for the tests. */
 export function prepare(id, c, { record } = {}) {
   const dir = join(WEB, "references", id), before = sourceOf(id), fm = structuredClone(before.fm), { tokens, verification_v2: v2 } = fm, named = new Set(), added = [], korean = koreanOf(c), problems = [...c.wrong, ...korean.problems], moved = [], came = [], went = []; let { body } = before;
@@ -103,23 +107,35 @@ export function prepare(id, c, { record } = {}) {
   /** What a control is and what it is for are our words about what stands at that address: no value was measured for them. */
   const editorial = (path, from, selector) => { v2.claims[`tokens.${path}`] = { ...placeOf(from), method: "editorial", ...(selector ? { selector } : {}), captured: from.date }; };
 
-  /* A later run of this reading writes its values and claims anew: what an earlier one took from these same places goes first, and so do the places that nothing cites any more. */
-  const places = new Set([...c.colors, ...c.type, ...c.rounded, ...c.parts].map((x) => x.from).concat(c.type.flatMap((t) => Object.values(t.fromOf ?? {})), c.controls.flatMap((x) => Object.values(x.from)), c.scales.flatMap((s) => s.rows.flatMap((r) => r.values.map((v) => v.from)))).map((f) => `${f.url} ${f.date}`)), earlier = (path) => { const known = v2.claims[`tokens.${path}`], source = known && v2.sources.find((s) => s.id === known.source_id); return Boolean(source) && places.has(`${source.url} ${known.captured}`); };
-  const drop = (group, name, path) => { named.add(path); delete tokens[group][name]; for (const key of Object.keys(v2.claims)) if (key === `tokens.${path}` || key.startsWith(`tokens.${path}.`)) delete v2.claims[key]; };
-  for (const x of c.colors) if (x.token && earlier(`colors.${x.name}`)) drop("colors", x.name, `colors.${x.name}`);
-  for (const t of c.type) if (earlier(`typography.${t.name}.size`)) drop("typography", t.name, `typography.${t.name}`); else if (earlier(`typography.${t.name}.use`)) { delete tokens.typography[t.name].use; delete v2.claims[`tokens.typography.${t.name}.use`]; }
-  for (const r of c.rounded) if (earlier(`rounded.${r.name}`)) drop("rounded", r.name, `rounded.${r.name}`);
-  for (const name of [...c.parts.filter((p) => p.recipe), ...c.controls].map((x) => x.name)) if (earlier(`components.${name}.type`)) drop("components", name, `components.${name}`);
-  const cited = (key, id) => Object.values(v2.claims).some((x) => x[key] === id), left = new Set(); for (const [list, key, day] of [["surfaces", "surface_id", "inspected"], ["sources", "source_id", "captured"]]) v2[list] = v2[list].filter((x) => { const stays = !places.has(`${x.url} ${x[day]}`) || cited(key, x.id); if (!stays) left.add(`${list} ${x.id}`); return stays; });
+  /* A later run of this reading writes its values and claims anew. What an earlier one took from these same places lets go of its claims first, and the places that nothing cites any more go too. */
+  const places = new Set([...c.colors, ...c.type, ...c.rounded, ...c.parts].map((x) => x.from).concat(c.type.flatMap((t) => Object.values(t.fromOf ?? {})), c.controls.flatMap((x) => Object.values(x.from)), c.scales.flatMap((s) => s.rows.flatMap((r) => r.values.map((v) => v.from)))).map((f) => `${f.url} ${f.date}`)), sourceAt = (path) => { const claim = v2.claims[`tokens.${path}`], source = claim && v2.sources.find((s) => s.id === claim.source_id); return source && { url: source.url, day: claim.captured, method: claim.method }; }, earlier = (path) => { const was = sourceAt(path); return Boolean(was) && places.has(`${was.url} ${was.day}`); };
+  const loose = new Set(), letGo = (path) => { const claim = v2.claims[`tokens.${path}`]; if (!claim) return; loose.add(`surfaces ${claim.surface_id}`).add(`sources ${claim.source_id}`); delete v2.claims[`tokens.${path}`]; };
+  for (const [group, list] of [["colors", c.colors.filter((x) => x.token)], ["rounded", c.rounded]]) for (const { name } of list) if (earlier(`${group}.${name}`)) { named.add(`${group}.${name}`); delete tokens[group][name]; letGo(`${group}.${name}`); }
+  // A step from a page was measured whole; one put together from published values has the fields it points at, and only those are touched.
+  const METRICS = ["size", "weight", "lineHeight", "tracking", "family"], steps = c.type.map((t) => { const old = tokens.typography?.[t.name]; return { t, old, ours: !old || earlier(`typography.${t.name}.size`), given: [...METRICS.filter((k) => !t.fromOf || t.fromOf[k]), "use"] }; });
+  for (const { t, old, ours, given } of steps) if (old && ours) for (const k of given) letGo(`typography.${t.name}.${k}`); else if (old && earlier(`typography.${t.name}.use`)) { delete old.use; letGo(`typography.${t.name}.use`); }
+  // A control is ours when its kind was written here (nothing else says "editorial") and out of the same file, whatever the day and the version.
+  const fresh = [...c.parts.filter((p) => p.recipe).map((p) => ({ name: p.name, whole: true, values: { ...p.recipe, use: p.use.en }, from: () => p.from, at: `${p.cut.replace(/^sweep\/|\.png$/g, "").replace("/parts/", " part ")}` })), ...c.controls.map((x) => ({ name: x.name, values: x.values, from: (k) => x.from[k] ?? Object.values(x.from)[0] })).filter((x) => x.from())].map((x) => {
+    const old = tokens.components?.[x.name], was = old && sourceAt(`components.${x.name}.type`), from = Object.keys(x.values).map((k) => x.from(k).url), here = (url) => from.some((u) => sameFile(u, url)); return { ...x, old, ours: !old || (was?.method === "editorial" && here(was.url)), /* a part of a page was read whole: what it no longer has is gone */ gone: x.whole && old ? Object.keys(old).filter((k) => !(k in x.values) && here(sourceAt(`components.${x.name}.${k}`)?.url ?? "")) : [] };
+  });
+  for (const x of fresh) if (x.old && x.ours) for (const k of [...Object.keys(x.values), ...x.gone]) letGo(`components.${x.name}.${k}`);
+  const cited = (key, id) => Object.values(v2.claims).some((x) => x[key] === id), left = new Set(); for (const [list, key, day] of [["surfaces", "surface_id", "inspected"], ["sources", "source_id", "captured"]]) v2[list] = v2[list].filter((x) => { const stays = !(places.has(`${x.url} ${x[day]}`) || loose.has(`${list} ${x.id}`)) || cited(key, x.id); if (!stays) left.add(`${list} ${x.id}`); return stays; });
 
   /* values: a name that is there already with this value keeps its claim */
-  const stacks = Object.values(before.fm.tokens.typography ?? {}).map((t) => t?.family).filter((stack) => typeof stack === "string"), known = parseV3(readFileSync(join(dir, "DESIGN.md"), "utf8")).frontmatter.fonts?.faces ?? {};
+  const stacks = Object.values(before.fm.tokens.typography ?? {}).map((t) => t?.family).filter((stack) => typeof stack === "string"), known = parseV3(readFileSync(join(dir, "DESIGN.md"), "utf8")).frontmatter.fonts?.faces ?? {}, untouched = [];
   for (const x of c.colors) if (x.token && tokens.colors?.[x.name] === undefined) { (tokens.colors ??= {})[x.name] = x.value; claim(`colors.${x.name}`, x.from); named.add(`colors.${x.name}`); }
-  for (const t of c.type) { const old = tokens.typography?.[t.name]; if (old) { if (!old.use) { old.use = t.use.en; editorial(`typography.${t.name}.use`, t.from); named.add(`typography.${t.name}.use`); } continue; } if (t.line === "normal") { problems.push(`${t.name}: a line height of "normal" is no value; leave the step out or take one that has a line height`); continue; }
-    const value = { size: t.size, weight: t.weight, lineHeight: `${t.line}px`, ...(t.track ? { tracking: `${t.track}px` } : {}), ...(t.family ? { family: stackFor(t.family, t.fromOf?.family ?? t.from, stacks, known) } : {}), use: t.use.en }; if (value.family === null) { problems.push(`${t.name}: its stack of faces was cut short when the page was read (${t.family}); sweep the page again`); continue; } (tokens.typography ??= {})[t.name] = value; for (const k of Object.keys(value)) (k === "use" ? editorial : claim)(`typography.${t.name}.${k}`, t.fromOf?.[k] ?? t.from); named.add(`typography.${t.name}`); }
+  for (const { t, old, ours, given } of steps) {
+    if (!ours) { if (!old.use) { old.use = t.use.en; editorial(`typography.${t.name}.use`, t.from); named.add(`typography.${t.name}.use`); } continue; } if (t.line === "normal") { problems.push(`${t.name}: a line height of "normal" is no value; leave the step out or take one that has a line height`); continue; }
+    const value = { size: t.size, weight: t.weight, lineHeight: `${t.line}px`, ...(t.track ? { tracking: `${t.track}px` } : {}), ...(t.family ? { family: stackFor(t.family, t.fromOf?.family ?? t.from, stacks, known) } : {}), use: t.use.en }; if (value.family === null) { problems.push(`${t.name}: its stack of faces was cut short when the page was read (${t.family}); sweep the page again`); continue; }
+    const stays = Object.keys(old ?? {}).filter((k) => !given.includes(k)); untouched.push(...stays.map((k) => `${t.name}, ${k}`));
+    (tokens.typography ??= {})[t.name] = Object.fromEntries([...new Set([...METRICS, "use", ...stays])].flatMap((k) => (stays.includes(k) ? [[k, old[k]]] : k in value ? [[k, value[k]]] : [])));
+    for (const k of given) if (k in value) (k === "use" ? editorial : claim)(`typography.${t.name}.${k}`, t.fromOf?.[k] ?? t.from); named.add(`typography.${t.name}`);
+  }
   for (const r of c.rounded) if (tokens.rounded?.[r.name] === undefined) { (tokens.rounded ??= {})[r.name] = r.value; claim(`rounded.${r.name}`, r.from); named.add(`rounded.${r.name}`); }
-  const fresh = [...c.parts.filter((p) => p.recipe).map((p) => ({ name: p.name, values: { ...p.recipe, use: p.use.en }, from: () => p.from, at: `${p.cut.replace(/^sweep\/|\.png$/g, "").replace("/parts/", " part ")}` })), ...c.controls.map((x) => ({ name: x.name, values: x.values, from: (k) => x.from[k] ?? Object.values(x.from)[0] })).filter((x) => x.from())];
-  for (const x of fresh) { if (tokens.components?.[x.name]) { problems.push(`${x.name} is in the file already, from another reading`); continue; } (tokens.components ??= {})[x.name] = x.values; for (const k of Object.keys(x.values)) (["type", "use"].includes(k) ? editorial : claim)(`components.${x.name}.${k}`, x.from(k), x.at); named.add(`components.${x.name}`); }
+  for (const x of fresh) {
+    if (!x.ours) { problems.push(`${x.name} is in the file already, from another reading`); continue; } const stays = Object.keys(x.old ?? {}).filter((k) => !(k in x.values) && !x.gone.includes(k)); untouched.push(...stays.map((k) => `${x.name}, ${k}`));
+    (tokens.components ??= {})[x.name] = { ...x.values, ...Object.fromEntries(stays.map((k) => [k, x.old[k]])) }; for (const k of Object.keys(x.values)) (["type", "use"].includes(k) ? editorial : claim)(`components.${x.name}.${k}`, x.from(k), x.at); named.add(`components.${x.name}`);
+  }
 
   /* what only tells how something was measured goes over to the evidence */
   const over = (what, text) => moved.push({ what, text }), take = (from, to, what, put) => { const lines = body.split("\n"), gone = lines.splice(from, to - from, ...(put ? [put] : [])); went.push(...gone); if (put) came.push(...put.split("\n")); over(what, gone.join("\n").trim()); body = lines.join("\n"); };
@@ -162,7 +178,7 @@ export function prepare(id, c, { record } = {}) {
   problems.push(...strays.map((s) => `changes though nobody named it: ${s}`));
   // Read on these screens, now or in an earlier run of the same day.
   const ours = (path, from) => { const known = v2.claims[`tokens.${path}`], source = known && v2.sources.find((s) => s.id === known.source_id); return source?.url === from.url && known.captured === from.date; };
-  return { problems, dir, text, made, disk, added, moved, ours, low, titles, words: korean.words };
+  return { problems, dir, text, made, disk, added, moved, ours, low, titles, untouched, words: korean.words };
 }
 
 /** The record beside the file: where each new thing was read, and what was moved out of the file. */

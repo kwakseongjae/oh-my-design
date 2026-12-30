@@ -34,7 +34,7 @@ function wordsFor(n, turn, look) {
 function dressed(n, words, color, tell) {
   const parts = words.split(" "), ends = ["first", "last"].filter((k) => n[k]), place = n.say === undefined ? `(${n.slot})` : `"${n.say}"`, few = parts.length <= ends.length;
   for (const v of n.some ?? []) tell(`some words ${v} of ${place}: which ones is not known`); if (few) for (const k of ends) tell(`${k} words ${n[k]} of ${place}: its sample has too few words`); if (few || !ends.length) return esc(words);
-  const of = (said) => { const [, weight, ink] = /^([1-9]00)?(?:^| |$)(.*)$/.exec(said) ?? [, , said]; return [weight && `font-weight:${weight}`, ink && `color:${color(ink)}`].filter(Boolean).join(";").replace(/"/g, "'"); }, out = parts.map(esc);
+  const of = (said) => { const [, weight, ink] = /^(?:(1000|[1-9]\d{0,2})(?: |$))?(.*)$/.exec(said); return [weight && `font-weight:${weight}`, ink && `color:${color(ink)}`].filter(Boolean).join(";").replace(/"/g, "'"); }, out = parts.map(esc);
   for (const k of ends) { const i = k === "first" ? 0 : out.length - 1; out[i] = `<span style="${of(n[k])}">${out[i]}</span>`; } return out.join(" ");
 }
 

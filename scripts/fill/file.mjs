@@ -71,6 +71,7 @@ if (process.argv[1]?.endsWith("fill/file.mjs")) {
   if (process.argv.includes("--write")) put(id, c, result);
   console.log(`${process.argv.includes("--write") ? "written" : "dry run"}: ${gone.length} lines go, ${come.length} come, ${result.moved.length} passages to the evidence; new places: ${result.added.join(", ") || "none"}`);
   for (const w of without) console.log(`${id}: nothing to show for ${w}`);
+  for (const w of result.untouched) console.log(`${id}: stays as it was, this reading does not give it: ${w}`);
   for (const w of c.unsaid) console.log(`${id}: measured, and there are no words for it, so the state is left out: ${w}`);
   for (const w of c.wide) console.log(`${id}: hold this against the pictures again: ${w}`);
   console.log(`${id}: ${JSON.stringify(count(before))} → ${JSON.stringify(count(after))}; higher or lower than the site by px: ${over.filter(([, v]) => Math.abs(v) > 1).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}`); process.exit(0);

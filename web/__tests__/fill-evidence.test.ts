@@ -10,11 +10,12 @@ import * as carry from "../../scripts/fill/carry.mjs";
 import * as compiler from "../../scripts/fill/compile.mjs";
 import * as fetching from "../../scripts/fill/fetch.mjs";
 import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
-import { hashOf } from "../../scripts/fill/look.mjs";
+import { hashOf, lookOf, pagesOf, screensOf } from "../../scripts/fill/look.mjs";
 import * as official from "../../scripts/fill/official.mjs";
 import { publishedOf } from "../../scripts/fill/published.mjs";
 import * as sweeping from "../../scripts/fill/sweep.mjs";
-import { prepare, sourceOf, stackFor } from "../../scripts/fill/write.mjs";
+import { prepare, sameFile, sourceOf, stackFor } from "../../scripts/fill/write.mjs";
+import { parseV3 } from "../scripts/lib/design-md-v3.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 import { fromLines, linesOf } from "../src/lib/parts/list.mjs";
 import { partsOf } from "../src/lib/parts";
@@ -38,7 +39,7 @@ const url = "https://made-up.example/form", surface = { id: "form", url, viewpor
 function folder({ page = {}, plan = {}, parts = [card(1, 200, 100, 12, "Go")] as Any[], surfaces = [{ ...surface, ...plan }] as Any[] } = {}) {
   rmSync(home, { recursive: true, force: true }); for (const d of ["sweep/form", "read"]) mkdirSync(join(home, d), { recursive: true });
   writeFileSync(join(home, "plan.sweep.json"), JSON.stringify({ id: "karrot", surfaces })); writeFileSync(join(home, "official.json"), JSON.stringify(published.map((ref) => ({ ...ref, read: "2026-12-30" }))));
-  const file = join(home, "sweep/form/sweep.json"); writeFileSync(file, JSON.stringify({ asked: url, url, read: "2026-12-30T00:00:00.000Z", page: { width: 390, height: 844 }, surfaces: [{ fill: "#0a7f3f", on: "#ffffff" }], texts: [], pictures: { share: 0 }, layout: { centred: [], left: [], between: [] }, states: {}, vars: {}, parts, ...page }));
+  const file = join(home, "sweep/form/sweep.json"); writeFileSync(file, JSON.stringify({ asked: url, url, viewport: "phone", kind: "product", stacks: "whole", read: "2026-12-30T00:00:00.000Z", page: { width: 390, height: 844 }, surfaces: [{ fill: "#0a7f3f", on: "#ffffff" }], texts: [], pictures: { share: 0 }, layout: { centred: [], left: [], between: [] }, states: {}, vars: {}, parts, ...page }));
   writeFileSync(join(home, "read/look.json"), JSON.stringify({ sweeps: { form: hashOf(file) }, pages: { form: { asked: url, url, viewport: "phone", kind: "product", ...((page as Any).url ? { url: (page as Any).url } : {}) } }, colours: [{ at: "c1", value: "#0a7f3f", area: 0.1, letters: 0, on: ["form"] }], steps: [], parts: parts.map((p, i) => ({ p: `p${i + 1}`, at: `form/${p.id}`, screen: "form", id: p.id, n: p.n, w: p.w, h: p.h, inside: insideOf(p) })) }));
 }
 const compile = (change: object = {}, had = {}): Any => { writeFileSync(join(home, "reading.json"), JSON.stringify({ ...structuredClone(reading), ...change })); return compiler.compile(home, had); };
@@ -87,6 +88,28 @@ describe("a claim cites the file it is from", () => {
   });
 });
 
+describe("a second reading of published values", () => {
+  const side = () => JSON.parse(readFileSync(resolve(__dirname, "../references/karrot/reference.json"), "utf8")).verification_v2, front = (text: string) => (parseV3(text) as Any).frontmatter, had = front(readFileSync(resolve(__dirname, "../references/karrot/DESIGN.md"), "utf8")), old = side(), at = (path: string) => old.claims[path].selector.split("; ") as string[];
+  /** Karrot's published files again, as its evidence names them: read on `day`, with their values as the file has them. */
+  const publish = (day: string, values: [string, string][]) => writeFileSync(join(home, "official.json"), JSON.stringify([{ ref: "karrot", read: day, rows: [], parts: values.map(([pointer, value]) => row(pointer, value)) }]));
+  const step = had.typography.t5Bold, STEP: [string, string][] = [[at("typography.t5Bold.fontSize")[0], step.fontSize], [at("typography.t5Bold.fontWeight")[0], String(step.fontWeight)], [at("typography.t5Bold.lineHeight")[0], step.lineHeight]];
+  const chip = had.components["seed-chip"], [chosenBg, chosenFg] = chip.selected.split(", ").map((s: string) => s.split(" ")[1]), of = (k: string) => at(`components.seed-chip.${k}`), CONTROL: [string, string][] = [[of("backgroundColor")[0], chip.backgroundColor], [of("textColor")[0], chip.textColor], [of("rounded")[0], chip.rounded], [of("height")[0], chip.height], [of("pressed")[0], chip.pressed.replace("bg ", "")], [of("selected")[0], chosenBg], [of("selected")[1], chosenFg]];
+  const control = (name = "seed-chip") => ({ controls: [{ name, type: chip.type, use: { en: chip.use, ko: "말" }, at: { bg: of("backgroundColor")[0], fg: of("textColor")[0], radius: of("rounded")[0], height: of("height")[0], pressed: { bg: of("pressed")[0] }, selected: { bg: of("selected")[0], fg: of("selected")[1] } } }] });
+  const again = (day: string, values: [string, string][], change: object) => { publish(day, values); const made = prepare("karrot", compile(change)) as Any; folder(); return { ...made, side: made.made && JSON.parse(made.made.sidecarJson).verification_v2, front: made.made && front(made.made.designMd) }; };
+  it("touches the fields it gives, and leaves a face from another file where it stands", () => {
+    const made = again("2026-12-30", STEP, { type: [{ at: { size: STEP[0][0], weight: STEP[1][0], line: STEP[2][0] }, name: "t5Bold", use: { en: step.use, ko: "말" } }] }); expect(made.problems).toEqual([]); expect(made.front.typography.t5Bold).toEqual(step); expect(made.side.claims).toEqual(old.claims);
+  });
+  it("takes a tracking away that was measured to be none", () => {
+    const name = "brand-phone-title", claim = old.claims[`typography.${name}.fontSize`], from = { kind: "screen", screen: "company-phone", surface: "corporate", url: old.sources.find((s: Any) => s.id === claim.source_id).url, date: claim.captured, viewport: "phone" }, t = had.typography[name]; expect(t.letterSpacing).toBeTruthy();
+    const made = prepare("karrot", { ...compile(), type: [{ name, size: parseFloat(t.fontSize), weight: t.fontWeight, line: parseFloat(t.lineHeight), track: 0, family: t.fontFamily, use: { en: t.use, ko: "말" }, from }] }) as Any; expect(made.problems).toEqual([]); expect(front(made.made.designMd).typography[name]).toEqual({ ...t, letterSpacing: undefined }); expect(Object.keys(JSON.parse(made.made.sidecarJson).verification_v2.claims)).not.toContain(`typography.${name}.letterSpacing`);
+  });
+  it("on a later day is the same control, with the new day on its evidence", () => {
+    for (const day of ["2026-12-30", "2026-12-31"]) { const made = again(day, CONTROL, control()); expect([day, made.problems]).toEqual([day, []]); expect(made.front.components["seed-chip"]).toEqual(chip); const file = made.side.surfaces.filter((s: Any) => s.url.endsWith("/components/chip.json")); expect(file).toHaveLength(1); expect(file[0].inspected).toBe(day); for (const [path, claim] of Object.entries(made.side.claims) as [string, Any][]) if (path.startsWith("components.seed-chip.")) expect([path, claim.captured, claim.surface_id]).toEqual([path, day, file[0].id]); }
+  });
+  it("of a newer version is of the same file, and another file is not", () => { const npm = (v: string, f = "base.css") => `https://cdn.jsdelivr.net/npm/@made-up/css@${v}/${f}`, gh = (v: string) => `https://github.com/made-up/kit/blob/${v}/tokens.json`; expect([sameFile(npm("1.2.3"), npm("2.0.0-rc.1")), sameFile(gh("44db1e4"), gh("91aa0c2")), sameFile(npm("1.2.3"), npm("1.2.3", "chip.css")), sameFile("https://made-up.example/a", "https://made-up.example/b")]).toEqual([true, true, false, false]); });
+  it("is refused under a name that something else has", () => { expect(again("2026-12-31", CONTROL, control("seed-list-item")).problems.join()).toContain("seed-list-item is in the file already"); const theirs = Object.keys(had.components).find((k) => old.claims[`components.${k}.type`]?.method === "computed-style")!; expect(again("2026-12-30", CONTROL, control(theirs)).problems.join()).toContain(`${theirs} is in the file already`); });
+});
+
 describe("a stack of faces", () => {
   const family = (value: string) => { const at = "npm:@made-up/css@1.2.3/other.css#--stack"; writeFileSync(join(home, "official.json"), JSON.stringify([...published, { ref: "npm:@made-up/css@1.2.3", rows: [{ name: "--stack", value, theme: "", at }] }].map((ref) => ({ ...ref, read: "2026-12-30" })))); const c = compile({ type: [{ at: { size: TYPE + "/size", weight: TYPE + "/weight", line: TYPE + "/line", family: at }, name: "madeUp7", use: ko("a title") }] }), made = prepare("karrot", c) as Any; folder(); expect(made.problems).toEqual([]); return made.text.match(/madeUp7:[\s\S]*?family: (.+)/)[1].replace(/^['"]|['"]$/g, ""); };
   const had = Object.values(sourceOf("karrot").fm.tokens.typography as Record<string, Any>).map((t) => t?.family).find((f) => typeof f === "string" && f.includes(",")) as string;
@@ -98,6 +121,10 @@ describe("a stack of faces", () => {
     expect(stackFor("Brand Text, Windows Face, sans-serif", { kind: "screen" }, stacks, { ...known, "Windows Face": { evidence: ["declared-only"] } })).toBe(stacks[1]);
     expect(of("Old Face, New Face, serif")).toBe("Old Face, New Face, serif"); expect(of("Brand Sans, Brand Text, Dotum, Gulim")).toBe(stacks[0]); expect(of("New Face, Dotum, Gulim, Batang")).toBeNull(); // older sweeps kept four faces
   });
+  it("of four faces is whole when the page was read whole, and is asked for again when nobody says so", () => {
+    const step = { family: "Example Sans, Helvetica, Arial, Verdana", size: 19, weight: 600, line: 27, track: 0 }, made = (page: object) => { folder({ page }); const file = join(home, "read/look.json"), look = JSON.parse(readFileSync(file, "utf8")); writeFileSync(file, JSON.stringify({ ...look, steps: [{ at: "t1", ...step, share: 1, on: ["form"] }] })); const c = compile({ type: [{ at: "t1", name: "madeUp8", use: ko("a title") }] }); expect(c.wrong).toEqual([]); const out = prepare("karrot", c) as Any; folder(); return out; };
+    const whole = made({}); expect(whole.problems).toEqual([]); expect(whole.text).toContain(step.family); expect(made({ stacks: undefined }).problems.join()).toContain("cut short");
+  });
   it("is the one that is there when they differ in quotes and spaces alone", () => expect(family(had.split(",").map((f) => `"${f.replace(/["']/g, "").trim()}"`).join(" ,"))).toBe(had));
 });
 
@@ -107,6 +134,10 @@ describe("a colour is from a page that was read", () => {
   it.each([
     ["another address", { plan: { url: "https://new.example/" } }], ["another width", { plan: { viewport: "desktop" } }], ["another kind of page", { plan: { kind: "corporate" }, page: { kind: "product" } }], ["an address that was not read then", { page: { asked: "https://old.example/" } }],
   ])("refuses a sweep of %s under the same name", (_, how) => { folder(how); expect(compile(colour).wrong.join("\n")).toMatch(/^form/m); folder(); });
+  it("refuses a sweep that does not say what kind of page it is, also when the look is made again", () => {
+    folder({ page: { kind: undefined, surfaces: [{ fill: "#0a7f3f", on: "#ffffff", tags: { div: 1 }, near: [], share: 0.1, n: 1 }], texts: [{ family: "Pretendard", size: 16, weight: 400, line: 24, track: 0, chars: 9, n: 1, sample: "Some text", tags: { p: 1 }, inks: { "#0a7f3f on #ffffff": 9 } }] }, plan: { kind: "corporate" } }); const { screens } = screensOf(home) as Any, look = lookOf(screens) as Any; expect(screens[0].problem).toMatch(/^form.*kind.*sweep it again/);
+    writeFileSync(join(home, "read/look.json"), JSON.stringify({ ...look, sweeps: { form: screens[0].hash }, pages: pagesOf(screens) })); expect(compile(colour).wrong.join("\n")).toMatch(/^form/m); folder();
+  });
   it("refuses a look that was made of other pages", () => { const file = join(home, "read/look.json"), look = JSON.parse(readFileSync(file, "utf8")); look.pages.form.url = "https://made-up.example/before"; writeFileSync(file, JSON.stringify(look)); expect(compile(colour).wrong.join()).toContain("form"); folder(); });
   it.each([["refused", 3], ["failed", 1]])("keeps nothing of an earlier visit when the page is %s, and says so", async (how, code) => {
     folder(); const plan = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8")); for (const [file, body] of [["sweep/form/view.png", "old"], ["screens/390/form.png", "old"], ["screens/390/form.elements.json", "[]"], ["screens/walk.json", JSON.stringify({ records: [{ key: "form", width: 390 }, { key: "other", width: 390 }] })]]) { mkdirSync(join(home, file, ".."), { recursive: true }); writeFileSync(join(home, file), body); }
@@ -124,6 +155,10 @@ describe("a published name", () => {
   it("means what its own file says", () => expect(end([...css(":root{--ink:#111111}", "a.css"), ...css(":root{--ink:#222222;--text:var(--ink)}", "b.css")], "--text")).toBe("#222222"));
   it("means what other files say only when they agree", () => { const text = css(":root{--text:var(--ink)}", "c.css"), a = css(":root{--ink:#111111}", "a.css"); expect(end([...a, ...text], "--text")).toBe("#111111"); expect(end([...a, ...css(":root{--ink:#111111}", "b.css"), ...text], "--text")).toBe("#111111"); expect(end([...a, ...css(":root{--ink:#222222}", "b.css"), ...text], "--text")).toBe("var(--ink)"); });
   it("keeps to its theme before it falls back", () => { const rows = [...css(":root{--ink:#111111;--text:var(--ink)} .dark{--ink:#eeeeee;--text:var(--ink)} .dark{--edge:var(--line)} :root{--line:#cccccc}", "a.css")]; expect([end(rows, "--text"), end(rows, "--text", "dark"), end(rows, "--edge", "dark")]).toEqual(["#111111", "#eeeeee", "#cccccc"]); });
+  it("keeps its theme on the way down, over a name that has none and into another file", () => {
+    const one = css(":root{--ink:#111111;--alias:var(--ink)} :root.dark{--ink:#222222;--text:var(--alias)}", "a.css"); expect([end(one, "--text", "dark"), end(one, "--alias")]).toEqual(["#222222", "#111111"]);
+    const two = [...css(":root{--ink:#111111;--alias:var(--ink)} .dark{--ink:#222222}", "a.css"), ...css(":root{--ink:#333333;--text:var(--alias)} .dark{--text:var(--alias)}", "b.css")]; expect([end(two, "--text"), end(two, "--text", "dark")]).toEqual(["#111111", "#222222"]);
+  });
   it("that leads in a circle is left as it is written", () => expect(end(css(":root{--a:var(--b);--b:var(--a)}", "a.css"), "--a")).toContain("var("));
   it("was read on the day its file says", () => { folder(); expect(publishedOf(home, "karrot").at(FACE)).toMatchObject({ read: "2026-12-30" }); });
 });
@@ -181,6 +216,10 @@ describe("a text with words of another look", () => {
   it("is drawn with that look on its first or its last word", () => {
     const { html, without } = draw(list("text (price): 13px/700 line 20px · #111111 · last words discount", "text (rating): 13px/400 line 20px · #111111 · first words 700"), { price: "38,000원 12%", rating: "4.8 /5 (312)" }); expect(without).toEqual([]);
     expect(html).toContain('38,000원 <span style="color:#00838f">12%</span></span>'); expect(html).toContain('<span style="font-weight:700">4.8</span> /5 (312)</span>');
+  });
+  it("has any weight a face can have, beside its colour", () => {
+    const said = line(["하나", 650, INK], ["둘 셋 넷 다섯", 400, INK], ["여섯", 550, TEAL]); expect(said).toContain("first words 650 · last words 550 #00838f"); const { html } = draw(["- part: 300px × 90px", said], { name: "하나 둘 여섯", text: "하나 둘 여섯", title: "하나 둘 여섯" });
+    expect(html).toContain('<span style="font-weight:650">하나</span> 둘 <span style="font-weight:550;color:#00838f">여섯</span>'); expect(draw(list("text (name): 13px/400 line 20px · #111111 · last words 1000 discount · first words 1"), { name: "하나 둘 셋" }).html).toMatch(/font-weight:1".*font-weight:1000;color:#00838f"/);
   });
   it("is drawn plain where nobody knows which words, or where its sample has too few, and that is told", () => { const { html, without } = draw(list("text (note): 13px/400 line 20px · #111111 · some words discount", "text (name): 13px/400 line 20px · #111111 · last words discount")); expect(html).not.toContain(TEAL); expect(without).toEqual(["some words discount of (note): which ones is not known", "last words discount of (name): its sample has too few words"]); });
   it("keeps the discount and the points of Samsung's product card, and copies their colours with it", () => {
