@@ -85,13 +85,14 @@ export function GenUI({
   first: string;
 }) {
   const uid = useId();
+  const firstId = (GEN_UI_FIRST as Record<string, string>)[first];
   const ordered = useMemo(() => {
     const ccs = { KR: 0, TW: 1, JP: 2, US: 3 } as Record<string, number>;
-    const rank = (cc: string) => (cc === first ? -1 : ccs[cc] ?? 4);
-    return [...specs].filter((s) => extras[s.id]).sort((a, b) => rank(a.cc) - rank(b.cc));
-  }, [specs, extras, first]);
+    // the company the page opens on stands first: LINE opens zh-tw, and would be the last chip, out of a phone's sight
+    const rank = (s: { id: string; cc: string }) => (s.id === firstId ? -2 : s.cc === first ? -1 : ccs[s.cc] ?? 4);
+    return [...specs].filter((s) => extras[s.id]).sort((a, b) => rank(a) - rank(b));
+  }, [specs, extras, first, firstId]);
   const by = useMemo(() => Object.fromEntries(ordered.map((s) => [s.id, s])), [ordered]);
-  const firstId = (GEN_UI_FIRST as Record<string, string>)[first];
   const [cur, setCur] = useState(() => (by[firstId] ? firstId : ordered[0]?.id));
   const s = by[cur] ?? ordered[0];
   const x = extras[s.id];
