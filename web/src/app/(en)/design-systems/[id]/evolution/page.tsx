@@ -34,13 +34,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       url: path,
       type: "article",
       locale: "en_US",
-      images: [`/og/reference?id=${id}&artifact=evolution`],
+      images: [`/og/brand?id=${id}&lang=en`],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`/og/reference?id=${id}&artifact=evolution`],
+      images: [`/og/brand?id=${id}&lang=en`],
     },
   };
 }

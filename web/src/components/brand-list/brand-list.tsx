@@ -1,5 +1,5 @@
-import { serializeJsonLd } from "@/lib/json-ld";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
+import { JsonLd } from "@/components/kit/json-ld";
 import type { PageLocale } from "@/components/kit/paths";
 import { TopBar } from "@/components/kit/top-bar";
 import type { BrandListModel } from "@/lib/brand-list.server";
@@ -16,7 +16,7 @@ export function BrandList({ locale, list, jsonLd }: { locale: PageLocale; list: 
     <>
       <TopBar locale={locale} section="brands" hrefs={{ en: catalogPathFor("en"), ko: catalogPathFor("ko") }} />
       <main id="main" className="kit" lang={locale}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+        <JsonLd data={jsonLd} />
         <ListView list={list} count={REFERENCE_COUNT} />
       </main>
       <SiteFooterA locale={locale} current={locale} />

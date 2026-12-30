@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
+import { shareImage } from "@/lib/share-card/section";
 import { screensPublished } from "@/lib/screens/source.server";
 import { readServiceScreens } from "@/lib/screens/gallery.server";
 import { GALLERY_COPY, SCREENS_PATH, SERVICE_SCREENS_COPY, screensServicePath, type ScreensLocale } from "./copy";
 
 type Env = Record<string, string | undefined>;
+
+const SHOWN = { index: true, follow: true, noimageindex: true } as const;
+const hidden = (canonical: string) => ({ robots: { index: false, follow: false }, alternates: { canonical } });
 
 /**
  * /screens and /ko/screens. Until screens are published (lib/screens/public.server.ts screensPublished): never indexed,
@@ -12,21 +17,8 @@ type Env = Record<string, string | undefined>;
  * and are kept out of image search — with the two pages named as each other's language versions.
  */
 export function screensMetadata(locale: ScreensLocale, env: Env = process.env): Metadata {
-  const t = GALLERY_COPY[locale].meta;
-  if (!screensPublished(env)) {
-    return {
-      title: `${t.title} — oh-my-design`,
-      description: t.description,
-      robots: { index: false, follow: false },
-      alternates: { canonical: SCREENS_PATH[locale] },
-    };
-  }
-  return {
-    title: `${t.title} — oh-my-design`,
-    description: t.description,
-    robots: { index: true, follow: true, noimageindex: true },
-    alternates: { canonical: SCREENS_PATH[locale], languages: { en: SCREENS_PATH.en, ko: SCREENS_PATH.ko, "x-default": SCREENS_PATH.en } },
-  };
+  const page = pageMetadata({ ...GALLERY_COPY[locale].meta, path: SCREENS_PATH[locale], locale, languages: { ...SCREENS_PATH, "x-default": SCREENS_PATH.en }, image: shareImage("screens", locale) });
+  return screensPublished(env) ? { ...page, robots: SHOWN } : { ...page, ...hidden(SCREENS_PATH[locale]) };
 }
 
 /**
@@ -40,15 +32,7 @@ export function serviceScreensMetadata(locale: ScreensLocale, id: string, env: E
   if (!model) return { robots: { index: false, follow: false } };
   const t = SERVICE_SCREENS_COPY[locale].meta;
   const name = model.service.name;
-  const base = {
-    title: `${t.title(name)} — oh-my-design`,
-    description: t.description(name, model.service.count),
-  };
   const paths = { en: screensServicePath("en", id), ko: screensServicePath("ko", id) };
-  if (!screensPublished(env)) return { ...base, robots: { index: false, follow: false }, alternates: { canonical: paths[locale] } };
-  return {
-    ...base,
-    robots: { index: true, follow: true, noimageindex: true },
-    alternates: { canonical: paths[locale], languages: { en: paths.en, ko: paths.ko, "x-default": paths.en } },
-  };
+  const page = pageMetadata({ title: `${t.title(name)} — oh-my-design`, description: t.description(name, model.service.count), path: paths[locale], locale, languages: { ...paths, "x-default": paths.en }, image: shareImage("screens", locale) });
+  return screensPublished(env) ? { ...page, robots: SHOWN } : { ...page, ...hidden(paths[locale]) };
 }

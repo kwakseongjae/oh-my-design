@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
+import { shareImage } from "@/lib/share-card/section";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import Link from "next/link";
@@ -6,15 +8,11 @@ import { ArrowLeft } from "lucide-react";
 
 const UPDATED = "2026년 12월 28일";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "이용약관 — oh-my-design",
-  description:
-    "oh-my-design(오픈소스 디자인 시스템 카탈로그·웹사이트·CLI·레퍼런스 수집 스킬) 이용약관을 쉬운 말로 안내합니다.",
-  alternates: {
-    canonical: "/terms/ko",
-    languages: { en: "/terms", ko: "/terms/ko" },
-  },
-};
+  description: "oh-my-design(오픈소스 디자인 시스템 카탈로그·웹사이트·CLI·레퍼런스 수집 스킬) 이용약관을 쉬운 말로 안내합니다.",
+  path: "/terms/ko", locale: "ko", languages: { en: "/terms", ko: "/terms/ko", "x-default": "/terms" }, image: shareImage("home", "ko"),
+});
 
 function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (

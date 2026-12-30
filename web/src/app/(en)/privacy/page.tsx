@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
+import { shareImage } from "@/lib/share-card/section";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import Link from "next/link";
@@ -7,15 +9,11 @@ import { ManageConsentButton } from "@/components/manage-consent-button";
 
 const UPDATED = "December 28, 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy — oh-my-design",
-  description:
-    "What little oh-my-design collects — anonymous analytics, no accounts, no ads — in plain language.",
-  alternates: {
-    canonical: "/privacy",
-    languages: { en: "/privacy", ko: "/privacy/ko" },
-  },
-};
+  description: "What little oh-my-design collects — anonymous analytics, no accounts, no ads — in plain language.",
+  path: "/privacy", locale: "en", languages: { en: "/privacy", ko: "/privacy/ko", "x-default": "/privacy" }, image: shareImage("home", "en"),
+});
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

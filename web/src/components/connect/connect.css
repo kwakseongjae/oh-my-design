@@ -12,13 +12,7 @@
 .cn-how .kit-card{padding:30px}
 .cn-how .kit-agent{--size:60px}
 .kit .cn-how h2{margin:20px 0 22px;font-size:24px;font-weight:650;letter-spacing:-.026em;line-height:1.35;text-align:left}
-.cn-how ol{counter-reset:n}
-.cn-how li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:9px 0;line-height:1.65}
-.cn-how li::before{content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--sq-panel);font-size:14px;font-weight:600}
-.cn-how li b{font-weight:640}
 .cn-how .kit-card code{display:block;margin-top:8px;line-height:1.7;white-space:pre-wrap;color:var(--sq-ink-2);word-break:normal}
-.cn-how .kit-card>p{line-height:1.65}
-.cn-how .kit-card>p+p,.cn-how .kit-card>p+ol{margin-top:16px}
 .cn-how .kit-card>small{display:block;margin-top:16px}
 
 @media (max-width:760px){

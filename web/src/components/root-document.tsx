@@ -50,7 +50,7 @@ const SITE_JSON_LD = {
       "@type": "WebSite",
       name: "oh-my-design",
       url: siteUrl,
-      description: `DESIGN.md as ground truth for AI coding agents. ${TIERS}.`,
+      description: `The designs of real companies for AI agents: colors, typefaces, buttons, logos and app screens. ${TIERS}.`,
       // No SearchAction: /design-systems has no ?q= search to point it at, and
       // Google retired the sitelinks search box it fed in November 2024.
     },

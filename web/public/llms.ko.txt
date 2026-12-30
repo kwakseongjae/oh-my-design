@@ -1,101 +1,64 @@
 # oh-my-design
 
-> AI 코딩 에이전트에 품질 등급이 표시된 디자인 근거를 연결하는 오픈소스 하네스. Claude Code, Codex, OpenCode에는 전체 번들 스킬 33개와 에이전트 정의 20개를, Grok Build(전 Cursor)에는 호환 Agent Skills 32개와 작은 프로젝트 rule, 로컬 카탈로그를 설치합니다. 품질 등급이 표시된 DESIGN.md 레퍼런스 621개 중 verified_v2 457개, partial 86개, legacy 78개이며 공개 데모에는 verified_v2를 사용합니다.
+> 실제 회사의 디자인을 AI 에이전트가 읽을 수 있게 모은 곳입니다. 색, 서체, 버튼, 간격, 지키는 규칙과 로고, 실제 앱 화면이 있습니다. DESIGN.md 레퍼런스 621개이고 무료이며, 로그인 없이 읽기만 합니다. 어디까지 확인했는지 함께 적었습니다. verified_v2 457개, partial 86개, legacy 78개이고, verified_v2를 먼저 쓰세요.
 
-## 제품 모델
+“토스처럼 만들어줘”, “당근 느낌으로”처럼 어떤 회사의 느낌으로 화면, 슬라이드, 포스터, 글을 만들어 달라고 할 때, 브랜드의 컬러 코드, 폰트, 버튼 크기, 로고를 물을 때, 참고할 좋은 예가 필요할 때 씁니다.
 
-oh-my-design의 고유한 흐름은 다음과 같습니다.
+## 주소를 열 수 있다면
 
-`검증된 레퍼런스 → 프로젝트 DESIGN.md → 실제 구현 → 정합성 재검증`
+1. 회사를 찾습니다: `https://oh-my-design.kr/find.md?q=토스` (이름, 제품 종류, 분위기, 색으로 찾습니다. 한국어, 영어, 일본어, 중국어)
+2. 1,000자 요약을 읽습니다: https://oh-my-design.kr/toss/brief.md?lang=ko
+3. 더 필요하면 전문을 읽습니다: https://oh-my-design.kr/toss/design.md
 
-CLI는 두 번째 디자인 앱이 아니라 부트스트래퍼입니다. Claude Code, Codex, OpenCode에는 채널별 스킬·전문 역할·로컬 카탈로그를, Grok Build에는 호환 Agent Skills와 `.cursor/rules/omd-design.mdc`, 공용 `.claude/data` 카탈로그를 설치하고 상태를 진단합니다. 실제 디자인 작업은 각 채널에 설치된 기능 범위 안에서 자연어로 요청합니다. 코어 설치와 로컬 흐름에는 별도 AI 호출, API 키, 데몬, MCP 서버가 필요하지 않습니다.
+“toss” 자리에 다른 id를 넣으면 됩니다. 이 내용을 한 장에 담은 안내: https://oh-my-design.kr/agents.md
 
-## 설치와 진단
+## MCP 서버를 연결할 수 있다면
+
+주소는 `https://oh-my-design.kr/api/mcp`입니다(streamable HTTP, 로그인 없음, 읽기 전용). `search_references`로 찾고 `get_design_brief`로 읽는 것부터 시작하세요.
+
+- 디자인 값: `search_references`, `get_design_brief`, `get_reference`, `get_design_md`, `get_tokens`, `get_component_states`, `compare_references`
+- 로고: `search_logos`, `get_logo`
+- 실제 앱 화면: `list_screen_types`, `search_screens`, `get_service_screens`, `get_screen_context`
+
+Claude, Claude Code, ChatGPT, Codex, Muse, Grok Build 등에 연결하는 방법: https://oh-my-design.kr/ko/connect
+
+스킬을 배울 수 있다면: https://oh-my-design.kr/skills/oh-my-design/SKILL.md
+
+## 값을 쓰는 규칙
+
+- 적힌 값만 씁니다. 없는 값은 모르는 값이니 지어내지 않습니다. 직접 정한 것이 있으면 어느 부분인지 말합니다.
+- 그 회사의 서체를 설치할 수 없으면 그렇다고 말합니다. 다른 서체를 그 이름으로 부르지 않습니다.
+- 이름, 로고, 화면은 각 회사의 것입니다. 디자인을 배우되 그 회사가 만든 것처럼 내놓지 않습니다.
+
+## 사람이 보는 페이지
+
+- [디자인 시스템 모음](https://oh-my-design.kr/ko/design-systems): 기업 621곳을 이름, 나라, 분야로 찾습니다
+- 회사 한 곳: `https://oh-my-design.kr/ko/design-systems/<id>`. 컬러 코드, 폰트, 버튼 크기, 로고가 있습니다
+- [기업 로고 SVG 모음](https://oh-my-design.kr/ko/logos): 어디에서 받았는지, 그 회사가 무엇을 부탁하는지 적었습니다
+- [앱 화면 모음](https://oh-my-design.kr/ko/screens): 실제 서비스 화면을 서비스별, 종류별로 봅니다
+- [에이전트 연결하기](https://oh-my-design.kr/ko/connect)
+- [한글 타이포그래피와 UX 라이팅](https://oh-my-design.kr/ko/hangul): 줄바꿈, 자간, 문구
+- [블로그](https://blog.oh-my-design.kr): 브랜드를 재서 견준 글
+- [문의하기](https://oh-my-design.kr/ko/support): 틀린 값, 삭제 요청, 새 회사
+
+## 선택: 코딩 에이전트용 CLI
+
+`oh-my-design-cli`(npm, MIT)는 디자인 스킬과 레퍼런스 파일을 프로젝트에 설치합니다. 위의 것을 쓰는 데는 필요하지 않습니다. 설치할 때 AI를 부르지 않고 API 키도 필요 없습니다.
 
 ```bash
-npx oh-my-design-cli@latest
+npx oh-my-design-cli@latest          # 설치
+npx oh-my-design-cli@latest doctor   # 에이전트를 다시 켠 뒤 확인
 ```
 
-에이전트를 재시작한 뒤 한 번 검증합니다.
+- Claude Code, Codex, OpenCode에는 전체 번들 스킬 33개와 에이전트 정의 20개를, Grok Build(전 Cursor)에는 호환 Agent Skills 32개와 프로젝트 규칙, 레퍼런스 파일을 설치합니다.
+- 그다음에는 말로 부탁합니다. “가족 자산관리 앱에 차분한 디자인 시스템을 잡아줘”, “DESIGN.md에 맞춰 홈 화면을 고쳐줘”
+- 프로젝트의 `DESIGN.md`가 먼저이고, `.omd/preferences.md`에 적어 둔 교정, 프레임워크 기본값 순서입니다.
 
-```bash
-npx oh-my-design-cli@latest doctor
-```
-
-채널별 비대화형 설치:
-
-```bash
-npx oh-my-design-cli@latest install-skills --agent codex --all
-npx oh-my-design-cli@latest install-skills --agent claude-code --all
-npx oh-my-design-cli@latest install-skills --agent opencode --all
-npx oh-my-design-cli@latest install-skills --agent cursor --all
-```
-
-## 첫 프롬프트 — Claude Code, Codex, OpenCode
-
-```text
-가족 자산관리 앱에 차분하고 신뢰감 있는 디자인 시스템을 잡아줘.
-검증된 레퍼런스를 추천하고 차이를 설명한 뒤 DESIGN.md 작성 전에 확인해줘.
-```
-
-그다음에는 구체적인 제품 화면을 요청합니다.
-
-```text
-DESIGN.md를 적용해 홈 화면을 개선해줘.
-기존 라우트와 동작은 보존하고 결과를 검증해줘.
-```
-
-## Grok Build 경로
-
-Grok Build는 `.cursor/skills/`에서 호환 OmD Agent Skills 32개를 읽고, 작은 프로젝트 rule과 공용 `.claude/data` 카탈로그를 함께 받습니다. 설치 후 Grok Build를 재시작하고 자연스럽게 요청하거나 `/omd-init`을 직접 호출하세요. OmD 서브에이전트 정의와 활성화 hooks는 Grok Build에 설치하지 않습니다.
-
-구형 Cursor에서 `--cursor-rule-only`(rule + 카탈로그 호환 모드)를 쓴다면 다음 중 하나로 프로젝트 DESIGN.md를 만듭니다.
-
-1. https://oh-my-design.kr/design-systems/<id> 레퍼런스 페이지에서 `DESIGN.md`를 복사해(원문은 https://oh-my-design.kr/<id>/design.md) 프로젝트 루트에 저장하거나,
-2. Grok Build에게 `Read .claude/data/references/toss/DESIGN.md and create a root DESIGN.md for this product using confirmed values only. Keep unknown facts absent.`라고 요청합니다.
-
-이후 `@DESIGN.md를 읽고 동작은 유지한 채 홈 화면을 다시 디자인해줘`라고 요청합니다. rule의 우선순위는 `DESIGN.md` → `.omd/preferences.md`의 대기 중 교정 → 프레임워크 기본값입니다.
-
-## 공개 스킬 12개
-
-`npx skills add kwakseongjae/oh-my-design`이 보여 주는 스킬이며, 하나씩 따로 설치할 수도 있습니다(`--skill <이름>`). `npx oh-my-design-cli`는 전체 번들 스킬 33개를 설치합니다. 이 11개에 워크플로가 스스로 부르는 내부 스킬(취향 루프, shim 동기화, 리뷰·글쓰기 역할, 라이브 캡처, 실험)이 더해지며, 내부 스킬도 그대로 동작하고 목록에만 나오지 않습니다.
+`npx skills add kwakseongjae/oh-my-design`은 공개 스킬 12개를 보여 주고, 하나씩 설치할 수도 있습니다(`--skill <이름>`).
 
 - 시스템: `omd-init`, `omd-apply`, `omd-autopilot`
-- 인터페이스 품질: `omd-feel`, `hangul`, `omd-restraint`, `omd-slop-audit`
+- 화면 품질: `omd-feel`, `hangul`, `omd-restraint`, `omd-slop-audit`
 - 문장: `omd-humanize`
-- 화면: `omd-landing`, `omd-shader-hero`, `omd-cjk-type-shader`
+- 첫 화면: `omd-landing`, `omd-shader-hero`, `omd-3d-hero`, `omd-cjk-type-shader`
 
-## 핵심 계약
-
-1. 프로젝트 `DESIGN.md`가 UI 작업의 정본입니다.
-2. 모르는 레퍼런스 데이터는 그럴듯한 폴백으로 채우지 않고, 가장 작은 미확정 필드·항목·빈 그룹만 생략합니다.
-3. 마케팅·기업·폰트 카탈로그·제품 화면은 서로 다른 증거 도메인입니다.
-4. 사용자는 Home → `/design-systems/[id]` 레퍼런스 페이지에서 레퍼런스를 보고 DESIGN.md를 복사하거나 에이전트를 연결합니다.
-5. UI 작업은 실제 제품 라우트와 상태를 검증한 뒤 완료합니다.
-6. 사용자 교정은 `.omd/preferences.md`에 범위 있는 선호로 남깁니다.
-
-## 사람용 문서
-
-- 한국어: https://oh-my-design.kr/docs/ko
-- 스킬 목록과 각 스킬이 하는 일: https://oh-my-design.kr/docs/ko/skills
-- 한국어 라이브 데모 실행표: https://oh-my-design.kr/docs/ko/demo
-- AI slop 판정 기준과 비교: https://oh-my-design.kr/docs/ko/anti-slop
-- OmD 레퍼런스 + shadcn 스킬 레시피: https://oh-my-design.kr/docs/ko/shadcn
-- English: https://oh-my-design.kr/docs/en
-- 日本語: https://oh-my-design.kr/docs/ja
-- 简体中文: https://oh-my-design.kr/docs/zh-cn
-- 繁體中文: https://oh-my-design.kr/docs/zh-tw
-- Catalog: https://oh-my-design.kr/design-systems
-- GitHub: https://github.com/kwakseongjae/oh-my-design
-
-## 머신 리더블 원본
-
-- 전체 컨텍스트: https://oh-my-design.kr/llms-full.txt
-- 레퍼런스 원문: `https://oh-my-design.kr/<id>/design.md`
-- 예시: https://oh-my-design.kr/toss/design.md
-
-- 에이전트용 안내 한 장: https://oh-my-design.kr/agents.md
-- 주소로 찾기: `https://oh-my-design.kr/find.md?q=토스`
-- 1,000자 요약: `https://oh-my-design.kr/<id>/brief.md?lang=ko`
-- Agent Skill: https://oh-my-design.kr/skills/oh-my-design/SKILL.md
-- MCP 서버: `https://oh-my-design.kr/api/mcp` (streamable HTTP, 읽기 전용, 로그인 없음). 레퍼런스를 찾고 토큰, 컴포넌트 상태, 화면을 근거와 함께 받습니다.
+문서: https://oh-my-design.kr/docs/ko · 스킬 설명: https://oh-my-design.kr/docs/ko/skills · 한 파일로 된 전체: https://oh-my-design.kr/llms-full.txt · 모든 회사의 파일 주소: https://oh-my-design.kr/llms.txt · 소스: https://github.com/kwakseongjae/oh-my-design

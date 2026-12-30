@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import data from "@/data/kana-rules.generated.json";
-import { SITE_LOCALE_META } from "@/lib/i18n/site-locales";
-import { DEFAULT_OG_IMAGE } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
+import { shareImage } from "@/lib/share-card/section";
 import type { KanaLocale } from "./copy";
 import { KANA_KIT } from "./locale";
 
@@ -20,20 +20,5 @@ export function kanaMetadata(locale: KanaLocale, page: "showcase" | "rules" = "s
   const path = page === "showcase" ? showcase : rulesPath;
   const title = page === "showcase" ? t.meta.title : t.meta.rulesTitle;
   const description = page === "showcase" ? t.meta.description : t.meta.rulesDescription(data.rules.length, data.houseChoices.length);
-  return {
-    title,
-    description,
-    robots: { index: false, follow: true },
-    alternates: { canonical: path },
-    openGraph: {
-      type: "website",
-      locale: SITE_LOCALE_META[locale].ogLocale,
-      title,
-      description,
-      url: path,
-      siteName: "oh-my-design",
-      images: [DEFAULT_OG_IMAGE],
-    },
-    twitter: { card: "summary_large_image", title, description, images: [DEFAULT_OG_IMAGE.url] },
-  };
+  return { ...pageMetadata({ title, description, path, locale, image: shareImage("home", locale) }), robots: { index: false, follow: true } };
 }

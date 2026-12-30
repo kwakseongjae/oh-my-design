@@ -9,6 +9,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { AgentRow, AgentTile } from "@/components/kit/agent-mark";
+import { AgentSteps } from "@/components/kit/agent-steps";
 import { BrandCard } from "@/components/kit/brand-card";
 import { COPY_SAID } from "@/components/kit/copy-said";
 import { Mark } from "@/components/kit/mark";
@@ -23,7 +24,8 @@ import { contrastRatio } from "@/lib/contrast";
 import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, partFaceLine, roleLine, spacingLine, toldLines, valueLine, type BrandPageCopy } from "./copy";
 import { CopyDoc, DocProvider } from "./doc";
 import { Faces, InFace, WhenHere } from "./faces";
-import { groundFor, Sample } from "./sample";
+import { groundFor } from "@/lib/brand-page/ground";
+import { Sample } from "./sample";
 import { centred } from "@/components/kit/centred";
 import { LOGO_WORDS, LogoDues } from "@/components/kit/logo-words";
 import { AskCopy, CodeCopy, ColorStrip, ConnectPanel, FollowBar, LogoActions, OfficialLink, PageStart } from "./islands";
@@ -346,7 +348,7 @@ function Connect({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
       <div className="kit-panel">
         <ConnectPanel
           reference={page.id} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT.brand)} label={t.agents.list} said={COPY_SAID[page.locale]}
-          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} /> }))}
+          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} />, steps: <AgentSteps agent={a} locale={page.locale} company={page.name} /> }))}
         />
       </div>
     </section>

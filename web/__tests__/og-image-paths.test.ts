@@ -42,20 +42,23 @@ function blockedForBots(url: string): boolean {
   return DISALLOWED.some((prefix) => path.startsWith(prefix));
 }
 
+/** og:image and twitter image: the brand's card in the page's language, with the version of what is on it. */
+const cards = (id: string, lang: "en" | "ko") => Array(2).fill(expect.stringMatching(new RegExp(`^/og/brand\\?id=${id.replace(/\./g, "\\.")}&lang=${lang}&v=[0-9a-f]{10}$`)));
+
 describe("item-page share images", () => {
-  it("points every Korean item page's og:image and twitter image at /og/reference, keeping lang=ko", async () => {
+  it("points every Korean item page's og:image and twitter image at its own card, in Korean", async () => {
     for (const id of KO_DETAIL_IDS) {
       const metadata = await koMetadata(params(id));
       expect(JSON.stringify(metadata), id).not.toContain("/api/og");
-      expect(imageUrls(metadata), id).toEqual([`/og/reference?id=${id}&lang=ko`, `/og/reference?id=${id}&lang=ko`]);
+      expect(imageUrls(metadata), id).toEqual(cards(id, "ko"));
     }
   }, 120_000);
 
-  it("points every English item page's og:image and twitter image at /og/reference", async () => {
+  it("points every English item page's og:image and twitter image at its own card", async () => {
     for (const { id } of REGISTRY) {
       const metadata = await enMetadata(params(id));
       expect(JSON.stringify(metadata), id).not.toContain("/api/og");
-      expect(imageUrls(metadata), id).toEqual([`/og/reference?id=${id}`, `/og/reference?id=${id}`]);
+      expect(imageUrls(metadata), id).toEqual(cards(id, "en"));
     }
   }, 120_000);
 
