@@ -45,10 +45,10 @@ const HOW = new Set("a an the his her their its one two three four pair group ro
 /** What a picture shows, as single words: first the thing itself ("shoes" of "pair of shoes on a street"), then the rest. */
 export function subjectOf(shows) { const groups = shows.toLowerCase().split(/\s(?:of|on|in|at|from|with|by|under|over|beside|near|for|against)\s/).map((g) => g.split(/[^a-z]+/).filter((w) => w && !HOW.has(w)).map((w) => SAME[w] ?? single(w))).filter((g) => g.length); return { thing: groups[0] ?? [], rest: groups.slice(1).flat() }; }
 const isShot = (mark) => /^product shot/.test(mark.by), pale = (color) => { const m = /^#(..)(..)(..)$/.exec(color ?? ""); return !!m && Math.min(...m.slice(1).map((v) => parseInt(v, 16))) >= 225; };
-/** The pictures that show what the list says, the nearest first; none when no picture shows the thing itself. Cut-outs only for product shots and pale grounds. */
+/** The pictures that show what the list says, the nearest first; none when no picture shows the thing itself. Cut-outs only for product shots and pale grounds; a drawing only where one stands ("kind": "drawing" in stock.json). */
 export function fitting(mark, ground, stock) {
-  if (!["photo", "film"].includes(mark.kind)) return []; const { thing, rest } = subjectOf(mark.shows), shot = isShot(mark);
-  return stock.filter((s) => (shot ? s.plain : !s.plain || pale(ground))).map((s) => ({ s, words: new Set(s.words.flatMap((w) => w.split(" ")).map(single)) })).filter(({ words }) => thing.length && thing.every((w) => words.has(w))).map(({ s, words }) => ({ name: s.name, plain: s.plain, near: rest.filter((w) => words.has(w)).length })).sort((a, b) => b.near - a.near);
+  if (mark.kind === "logo") return []; const { thing, rest } = subjectOf(mark.shows), drawn = mark.kind === "drawing", shot = isShot(mark);
+  return stock.filter((s) => (drawn ? s.kind === "drawing" : s.kind !== "drawing" && (shot ? s.plain : !s.plain || pale(ground)))).map((s) => ({ s, words: new Set(s.words.flatMap((w) => w.split(" ")).map(single)) })).filter(({ words }) => thing.length && thing.every((w) => words.has(w))).map(({ s, words }) => ({ name: s.name, plain: s.plain, near: rest.filter((w) => words.has(w)).length })).sort((a, b) => b.near - a.near);
 }
 
 /* ─────────── the drawing ─────────── */
@@ -88,7 +88,7 @@ export function drawing(inside, look, kept) {
     if (n.inset && !inRow) { css.push(`margin-left:${n.inset[0]}px`); if (n.inset[1] !== undefined) css.push(`width:calc(100% - ${r1(n.inset[0] + n.inset[1])}px)`); }
     if (n.before !== undefined && !again) css.push(`${inRow ? "margin-left" : "margin-top"}:${r1(n.before - (parent.gap ?? 0))}px`); if (n.stands) css.push(`align-self:${{ centre: "center", right: "flex-end", top: "flex-start", bottom: "flex-end" }[n.stands]}`); if (n.opacity) css.push(`opacity:${n.opacity}`);
     if (n.corner) css.push(`border-radius:${n.corner === "round" ? "999px" : n.corner}`); if (n.fill) css.push(`background:${/gradient/.test(n.fill) ? n.fill : color(n.fill)}`); if (!parent) css.push("overflow:hidden", around && `margin:${around}px`); if (n.shadow) css.push(`box-shadow:${n.shadow}`);
-    if (n.line) { const s = n.line.split(" | "); s.length === 1 ? css.push(`border:${paint(n.line)}`) : s.forEach((v, i) => v !== "0" && css.push(`border-${["top", "right", "bottom", "left"][i]}:${paint(v)}`)); }
+    if (n.line) { const s = n.line.split(" | "); if (s.length === 1) css.push(`border:${paint(n.line)}`); else s.forEach((v, i) => v !== "0" && css.push(`border-${["top", "right", "bottom", "left"][i]}:${paint(v)}`)); }
     const once = (() => {
       if (n.kind === "text") { const t = typeOf(n.type), rows = n.rows ?? 1; return `<span style="${styled(`font:${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} ${t.family}`, `letter-spacing:${t.track}px`, `color:${color(n.ink)}`, rows > 1 ? `overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rows}${t.line ? `;min-height:${r1(t.line * rows)}px` : ""}` : "overflow-x:clip;white-space:nowrap;text-overflow:ellipsis", n.stands === "centre" && !inRow && "max-width:100%;text-align:center", n.deco && `text-decoration:${n.deco}`)}">${esc(wordsFor(n, turn, look))}</span>`; }
       if (n.kind === "rule") return `<i style="${styled(`background:${color(n.ink)}`, "display:block")}"></i>`;
