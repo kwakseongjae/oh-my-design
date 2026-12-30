@@ -18,8 +18,8 @@ export interface ConnectCopy {
 export const CONNECT_COPY: Record<PageLocale, ConnectCopy> = {
   en: {
     meta: {
-      title: "Connect your AI agent to oh-my-design",
-      description: "Give the AI agent you already use the designs of real companies: colors, buttons, type and screens. Free, no sign-in, read-only.",
+      title: "Design system MCP server — connect Claude, ChatGPT, Codex",
+      description: "Let the AI agent you already use read the design values of real companies. What to do for each agent, step by step. Free, no sign-in, read-only.",
     },
     h1: ["Connect the agent", "you use, once"],
     sub: "From then on, say “make it look like Karrot, from oh-my-design”.",
@@ -30,8 +30,8 @@ export const CONNECT_COPY: Record<PageLocale, ConnectCopy> = {
   },
   ko: {
     meta: {
-      title: "AI 에이전트에 oh-my-design 연결하기",
-      description: "쓰던 AI 에이전트가 실제 회사의 디자인 값을 바로 읽게 합니다. 색, 버튼, 글꼴, 화면까지 로그인 없이 무료이고 읽기 전용입니다.",
+      title: "디자인 MCP 연결하기 — Claude, ChatGPT, Muse, Codex",
+      description: "쓰던 AI 에이전트가 실제 회사의 디자인 값을 바로 읽게 합니다. 에이전트마다 연결하는 방법을 차례대로 적었습니다. 로그인 없이 무료입니다.",
     },
     h1: ["쓰던 에이전트에", "한 번만 연결하세요"],
     sub: "그다음부터는 “oh-my-design에서 당근 느낌으로”라고 말하면 됩니다.",

@@ -4,8 +4,8 @@
  * Markup allowed in strings: <b>, <code>, <span class="nb"> and &nbsp; &lt; &gt; (see rich.tsx). */
 export const EN = {
   "htmlLang": "en",
-  "title": "oh-my-design: real design systems for CJK screens",
-  "desc": "Give your AI agent the design of real services: the DESIGN.md of {total} companies in Korea, Japan, Taiwan and around the world, with colors, typefaces and buttons, and their logos and real screens.",
+  "title": "The design of real products, for your AI agent — oh-my-design",
+  "desc": "The colors, typefaces and buttons of {total} real products, from Toss and Karrot to Apple. Connect Claude, ChatGPT or Muse and your AI looks the values up. Free, no sign-in.",
   "nav": {
     "archive": "Archive",
     "skills": "Skills",

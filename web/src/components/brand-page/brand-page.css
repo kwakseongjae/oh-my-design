@@ -124,6 +124,7 @@
 
 /* the agents: one to pick, one button */
 .bp-connect{display:grid;justify-items:center;gap:24px;padding:34px;text-align:center}
+.bp-how{width:100%;max-width:640px;text-align:left}
 .bp-agents{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:100%;--size:52px}
 .bp-agents button{display:grid;justify-items:center;gap:8px;padding:12px 2px 10px;border-radius:18px;font-size:14px;font-weight:560;line-height:1.35;letter-spacing:-.01em;color:var(--sq-ink-2)}
 .bp-agents .kit-agent{transition:transform .35s var(--ease)}

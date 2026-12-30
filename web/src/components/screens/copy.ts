@@ -53,7 +53,7 @@ export interface GalleryCopy {
 
 const EN: GalleryCopy = {
   meta: {
-    title: "Product screens",
+    title: "App screens of real products, by type",
     description: "Screens of real products, gathered by service and by type. Each service's screens can be seen alongside its DESIGN.md.",
   },
   h1: "Product screens",
@@ -75,7 +75,7 @@ const EN: GalleryCopy = {
 
 const KO: GalleryCopy = {
   meta: {
-    title: "서비스 화면",
+    title: "앱 화면 모음 — 실제 서비스 화면을 종류별로",
     description: "실제 서비스의 화면을 서비스별, 종류별로 모았습니다. 서비스마다 화면과 DESIGN.md를 함께 볼 수 있습니다.",
   },
   h1: "서비스 화면",

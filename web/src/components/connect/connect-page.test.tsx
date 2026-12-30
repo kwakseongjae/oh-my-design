@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import config from "../../../next.config";
 import sitemap from "@/app/sitemap";
+import { AgentSteps } from "@/components/kit/agent-steps";
 import { AGENT_MARKS } from "@/data/agent-marks";
 import { AGENTS, MCP_ADDRESS } from "@/data/agents";
 import { ConnectPage } from "./connect-page";
@@ -39,6 +40,14 @@ describe("the connect page", () => {
       expect(html).toContain(`codex mcp add oh-my-design --url ${MCP_ADDRESS}`);
       // An app's own link opens over the page, not in an empty tab.
       expect(html).toMatch(/<a class="[^"]*" href="cursor:\/\/[^"]*">/);
+    }
+  });
+
+  it("takes a company's own name for the example on that company's page", () => {
+    for (const agent of AGENTS) {
+      const steps = renderToStaticMarkup(<AgentSteps agent={agent} locale="ko" company="토스" />);
+      expect(steps, agent.id).not.toContain("당근");
+      expect(steps.includes("토스"), agent.id).toBe(agent.steps.ko.some((step) => step.includes("당근")));
     }
   });
 

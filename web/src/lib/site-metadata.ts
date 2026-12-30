@@ -14,7 +14,7 @@ import { DEFAULT_OG_IMAGE, SITE_ORIGIN } from "@/lib/site";
 export const SITE_DESCRIPTION =
   `Real design systems from ${REFERENCE_COUNT} companies, written as DESIGN.md files your AI coding agent can follow. Pick a brand, then copy its file or connect the agent you use. Free and open source.`;
 
-export const SITE_TITLE = "oh-my-design — DESIGN.md for AI coding agents";
+export const SITE_TITLE = "The design of real products, for your AI agent — oh-my-design";
 
 export const siteViewport: Viewport = {
   width: "device-width",

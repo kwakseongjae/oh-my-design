@@ -101,6 +101,12 @@
 .kit-agents img+img{margin-left:calc(var(--size)*-.2)}
 .kit-agents img:nth-child(2){position:relative;z-index:1;filter:drop-shadow(var(--gap) 0 0 var(--pill)) drop-shadow(calc(var(--gap)*-1) 0 0 var(--pill)) drop-shadow(0 var(--gap) 0 var(--pill)) drop-shadow(0 calc(var(--gap)*-1) 0 var(--pill))}
 
+/* what to do for one, in order */
+.kit-steps{counter-reset:n}
+.kit-steps li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:9px 0;line-height:1.65}
+.kit-steps li::before{content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--sq-panel);font-size:14px;font-weight:600}
+.kit-steps b{font-weight:640}
+
 /* the agents as cells: name, how it connects, its mark in the corner */
 .kit-agent-cells{--cols:3;--cols-s:2}
 .kit .kit-agent-cell{position:relative;display:flex;flex-direction:column;align-items:flex-start;height:172px;padding:22px 24px;scroll-margin-top:calc(var(--sq-header-h) + 16px)}

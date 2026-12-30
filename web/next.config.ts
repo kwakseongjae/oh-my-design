@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
     "/api/mcp": ["./references/*/DESIGN.md", "./references/*/reference.json"],
     // Searches the same files at request time.
     "/find.md": ["./references/*/DESIGN.md", "./references/*/reference.json"],
+    // Draws a brand's share card at request time: its file, its logo and the card's typeface.
+    "/og/brand": ["./references/*/DESIGN.md", "./references/*/reference.json", "./public/brand-svg/**/*", "./public/logos/icons/*", "./assets/og/*.ttf"],
   },
   // The Agent Skill is a static copy of skills-for-agents/ (the site build cannot
   // read above web/); src/app/agents.md/doors.test.ts keeps the two equal.
@@ -144,9 +146,11 @@ const nextConfig: NextConfig = {
       // noindex with its canonical already on the detail page, and drew one
       // human request in 30 days.
       { source: "/reference/:id", destination: "/design-systems/:id", permanent: true },
-      // The static twitter-image.png was retired with the stale share card;
-      // already-posted cards keep resolving to the live one.
-      { source: "/twitter-image.png", destination: "/og-image.png", permanent: true },
+      // Links shared before 2026-12-30 name these pictures; they resolve to the ones that took their place.
+      { source: "/twitter-image.png", destination: "/og/home-en.jpg", permanent: true },
+      { source: "/og-image.png", destination: "/og/home-en.jpg", permanent: true },
+      { source: "/og/reference", destination: "/og/brand", permanent: true },
+      { source: "/api/og/reference", destination: "/og/brand", permanent: true },
       // Per-page share cards left /api/og/ on 2026-10-14: robots.txt disallows
       // /api/ for every crawler, and Twitterbot, facebookexternalhit and
       // Slackbot honour that, so posted links rendered without an image.

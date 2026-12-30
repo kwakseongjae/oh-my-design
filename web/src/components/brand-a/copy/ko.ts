@@ -6,8 +6,8 @@ import type { BrandCopy } from "./en";
 
 export const KO: BrandCopy = {
   "htmlLang": "ko",
-  "title": "oh-my-design: 한·중·일 화면을 위한 진짜 디자인 시스템",
-  "desc": "실제 서비스의 디자인을 쓰던 AI 에이전트에게 건네세요. 한국, 일본, 대만과 전 세계 기업 {total}곳의 DESIGN.md에 색, 서체, 버튼을 담았고, 로고와 실제 화면도 볼 수 있습니다.",
+  "title": "실제 서비스의 디자인을 내 AI 에이전트에게 — oh-my-design",
+  "desc": "토스, 당근, 애플 등 실제 서비스 {total}곳의 색, 서체, 버튼을 모았습니다. Claude, ChatGPT, Muse에 연결하면 AI가 그 값을 찾아 씁니다. 무료이고 로그인이 없습니다.",
   "nav": {
     "archive": "아카이브",
     "skills": "스킬",

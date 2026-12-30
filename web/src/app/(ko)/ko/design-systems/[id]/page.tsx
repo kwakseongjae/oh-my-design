@@ -22,6 +22,8 @@ import { BRAND_PAGE_COPY } from "@/components/brand-page/copy";
 import { TopBar } from "@/components/kit/top-bar";
 import { pageDescription } from "@/lib/brand-page/description";
 import { brandPage } from "@/lib/brand-page/page.server";
+import { pageTitle } from "@/lib/brand-page/title";
+import { shareCardUrl } from "@/lib/share-card/brand.server";
 import { getPopularity } from "@/lib/popularity.server";
 import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
 import { loadDetail } from "@/lib/references/detail-loader.server";
@@ -34,9 +36,6 @@ import { REGISTRY_BY_ID } from "@/data/registry.generated";
 const SITE_URL = "https://oh-my-design.kr";
 
 export const dynamicParams = false;
-
-/** "{표시명} DESIGN.md — 색상·타이포그래피·컴포넌트" (owner decision 3, 2026-10-20). */
-const koDetailTitle = (name: string) => `${name} DESIGN.md — 색상·타이포그래피·컴포넌트`;
 
 export async function generateStaticParams() {
   return KO_DETAIL_IDS.map((id) => ({ id }));
@@ -58,10 +57,10 @@ export async function generateMetadata({
   const { id } = await params;
   const loaded = await load(id);
   if (!loaded) return { title: "레퍼런스를 찾을 수 없습니다" };
-  const { name, description } = loaded;
+  const { page, description } = loaded;
   const path = koDetailPath(id);
   const en = enDetailPath(id);
-  const title = koDetailTitle(name);
+  const title = pageTitle(page), image = shareCardUrl(page);
   return {
     title,
     description,
@@ -76,14 +75,13 @@ export async function generateMetadata({
       url: path,
       type: "article",
       locale: "ko_KR",
-      // The reference card is language-neutral (name, colour, tokens); there is no Korean variant.
-      images: [`/og/reference?id=${id}&lang=ko`],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`/og/reference?id=${id}&lang=ko`],
+      images: [image],
     },
   };
 }

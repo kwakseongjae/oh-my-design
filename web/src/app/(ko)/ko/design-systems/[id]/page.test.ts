@@ -45,20 +45,20 @@ describe("Korean item page metadata", () => {
   it("titles toss with its Korean displayName, taken from the H1 of its own DESIGN.md", async () => {
     const m = await generateMetadata(params("toss"));
     expect(REGISTRY_BY_ID.toss.displayName).toBe("토스");
-    expect(m.title).toBe("토스 DESIGN.md — 색상·타이포그래피·컴포넌트");
+    expect(m.title).toBe("토스 디자인 시스템 — 컬러 코드, 폰트, 버튼 (DESIGN.md)");
   });
 
   it("titles with the registry name when the registry has no Korean displayName", async () => {
     // kream: the company writes itself KREAM on its Korean pages too, so no Hangul name is recorded.
     expect(REGISTRY_BY_ID.kream.displayName).toBe(REGISTRY_BY_ID.kream.name);
     const m = await generateMetadata(params("kream"));
-    expect(m.title).toBe(`${REGISTRY_BY_ID.kream.name} DESIGN.md — 색상·타이포그래피·컴포넌트`);
+    expect(String(m.title).startsWith(`${REGISTRY_BY_ID.kream.name} 디자인 시스템`)).toBe(true);
   });
 
   it("titles with the Korean displayName when the registry has one", async () => {
     // tossbank: name "Toss Bank", displayName "토스뱅크".
     const m = await generateMetadata(params("tossbank"));
-    expect(m.title).toBe("토스뱅크 DESIGN.md — 색상·타이포그래피·컴포넌트");
+    expect(m.title).toMatch(/^토스뱅크 디자인 시스템 — /);
   });
 
   it("is canonical to itself and pairs with the English page (x-default → English) on both sides", async () => {
@@ -78,7 +78,7 @@ describe("Korean item page metadata", () => {
       // an /api/og URL never reaches the 308 and the card shows no image
       const og = JSON.stringify([ko.openGraph, ko.twitter]);
       expect(og, id).not.toContain("/api/og");
-      expect(og, id).toContain(`/og/reference?id=${id}&lang=ko`);
+      expect(og, id).toContain(`/og/brand?id=${id}&lang=ko&v=`);
     }
   });
 });

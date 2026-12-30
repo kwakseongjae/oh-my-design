@@ -2,15 +2,17 @@
  * How to connect an agent to this site: /connect and /ko/connect (owner-approved mock-up, 2026-12-29). Everything about
  * an agent comes from data/agents.ts. /docs/connector redirects here.
  */
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import { AgentPicture, AgentTile } from "@/components/kit/agent-mark";
+import { AgentSteps } from "@/components/kit/agent-steps";
 import { COPY_SAID } from "@/components/kit/copy-said";
+import { JsonLd } from "@/components/kit/json-ld";
 import { CONNECT_PATH, type PageLocale } from "@/components/kit/paths";
 import { TopBar } from "@/components/kit/top-bar";
 import { AGENT_MARKS } from "@/data/agent-marks";
 import { AGENTS, FIRST_AGENT, handoverOf, MCP_ADDRESS, type Agent } from "@/data/agents";
+import { SITE_ORIGIN } from "@/lib/site";
 import { AgentChooser, CopyAddress, type Choice } from "./controls";
 import { CONNECT_COPY } from "./copy";
 import "@/components/brand-a/chrome.css";
@@ -31,6 +33,7 @@ export function ConnectPage({ locale }: { locale: PageLocale }) {
     <>
       <TopBar locale={locale} section="connect" hrefs={CONNECT_PATH} />
       <main id="main" className="kit" lang={locale}>
+        <JsonLd data={connectorLd(locale)} />
         <div className="kit-w kit-end">
           <section className="cn-hero">
             <h1>{t.h1[0]}<br />{t.h1[1]}</h1>
@@ -49,21 +52,24 @@ export function ConnectPage({ locale }: { locale: PageLocale }) {
   );
 }
 
+/** The address itself, for whoever reads the page without seeing it. */
+const connectorLd = (locale: PageLocale) => ({
+  "@context": "https://schema.org",
+  "@type": "WebAPI",
+  name: "oh-my-design MCP server",
+  description: CONNECT_COPY[locale].meta.description,
+  url: MCP_ADDRESS,
+  documentation: `${SITE_ORIGIN}${CONNECT_PATH[locale]}`,
+  inLanguage: locale,
+  isAccessibleForFree: true,
+  provider: { "@type": "Organization", name: "oh-my-design", url: SITE_ORIGIN },
+});
+
 function How({ agent, locale }: { agent: Agent; locale: PageLocale }) {
-  const { setup, steps, givenAt = 0, note } = agent;
-  const text = setup.kind === "link" ? null : setup.text[locale];
+  const { setup, note } = agent;
   return (
     <>
-      <ol style={{ "--n": steps[locale].length } as CSSProperties}>
-        {steps[locale].map((step, i) => (
-          <li key={step}>
-            <span>
-              {step.split("**").map((part, k) => (k % 2 ? <b key={k}>{part}</b> : part))}
-              {i === givenAt && text ? <code>{text}</code> : null}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <AgentSteps agent={agent} locale={locale} given={setup.kind === "link" ? null : setup.text[locale]} />
       {note ? <small>{note[locale].split("`").map((part, k) => (k % 2 ? <code key={k}>{part}</code> : part))}</small> : null}
     </>
   );

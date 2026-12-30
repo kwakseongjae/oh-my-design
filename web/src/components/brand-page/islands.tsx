@@ -67,10 +67,10 @@ export function FollowBar({ label, children }: { label: string; children: ReactN
   return <div className="bp-bar" role="group" aria-label={label} data-on={on || undefined} inert={!on}>{children}</div>;
 }
 
-/** All the agents in a row, each with its name, and one button for the one picked. */
+/** All the agents in a row, each with its name; under them the button of the one picked, and what to do with it (owner, 2026-12-30). */
 export function ConnectPanel({ reference, agents, start, label, said }: {
   reference: string;
-  agents: readonly { give: Handover; name: string; tile: ReactNode }[];
+  agents: readonly { give: Handover; name: string; tile: ReactNode; steps: ReactNode }[];
   start: number;
   label: string;
   said: Omit<CopyLabels, "copy">;
@@ -82,6 +82,7 @@ export function ConnectPanel({ reference, agents, start, label, said }: {
         {agents.map((a, i) => <button key={a.give.agent} className="kit-pick" {...option(i)}>{a.tile}<span>{a.name}</span></button>)}
       </div>
       <HandoverButton give={agents[at].give} said={said} onGiven={({ agent, what }) => trackAgentCopy({ reference, agent, what })} />
+      <div className="bp-how" aria-live="polite">{agents[at].steps}</div>
     </div>
   );
 }
