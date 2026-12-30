@@ -90,6 +90,7 @@
 .ny-mini img{width:54px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:7px;background:var(--sq-panel)}
 .ny .ny-mini button:focus-visible{outline-offset:2px;border-radius:7px}
 .ny-acts{display:grid;gap:8px}
+.ny-btn-quiet [data-told]{margin:0 -12px;font-size:14px}
 .ny-after{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--sq-ink-2)}
 .ny-more>.ny-link{margin-top:12px}
 

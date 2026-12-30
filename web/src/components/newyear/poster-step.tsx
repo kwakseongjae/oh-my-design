@@ -14,8 +14,8 @@ import { WordsForm } from "./words-form";
 
 /** While somebody types, the poster waits for a pause this long. */
 const PAUSE_MS = 120;
-/** After this the wait is longer than was said. */
-const SLOW_MS = 15_000;
+const LOOK_AGAIN_MS = 50;
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** `words`, `picture`: what it was made of. A browser may take a second over the file, and by then the visitor has typed on. */
 interface Finished { file: File; url: string; words: Words; picture: Picture }
@@ -49,15 +49,18 @@ function usePoster(look: Look, typed: Typed, picture: Picture | null, inApp: boo
     return () => { stale = true; clearTimeout(later); };
   }, [look, words, picture, inApp, again]);
   const made = state.finished, finished = made?.words === words && made.picture === picture ? made : undefined, url = made?.url;
-  const latest = useRef(finished);
-  useEffect(() => { latest.current = finished; });
-  /** The file of what is on the screen now. It is there already unless the words changed a moment ago. */
+  const retry = () => { setState({}); setAgain((n) => n + 1); };
+  const now = useRef<{ finished?: Finished; broken?: boolean } | null>(null);
+  useEffect(() => { now.current = { finished, broken: state.broken }; });
+  useEffect(() => () => { now.current = null; }, []);
+  /** The file of what is on the screen, once it is there. Nothing when it could not be made, which the page then says, or when the visitor has gone on. */
   const finish = async () => {
-    for (let tries = 0; !latest.current && tries < 80; tries++) await new Promise((resolve) => setTimeout(resolve, 50));
-    return latest.current;
+    if (now.current?.broken) { retry(); await wait(LOOK_AGAIN_MS); }
+    while (now.current && !now.current.finished && !now.current.broken) await wait(LOOK_AGAIN_MS);
+    return now.current?.finished;
   };
   useEffect(() => () => { if (url?.startsWith("blob:")) URL.revokeObjectURL(url); }, [url]);
-  return { canvas, words, drawing: state.drawing, broken: state.broken, finished, finish, retry: () => { setState({}); setAgain((n) => n + 1); } };
+  return { canvas, words, drawing: state.drawing, broken: state.broken, finished, finish, retry };
 }
 
 const dataUrlOf = (file: Blob) => new Promise<string>((resolve, reject) => {
@@ -86,10 +89,11 @@ function blurOf(look: Look): Promise<Picture | null> {
 }
 
 /** The poster, from the moment it is asked for: first its words over a blur, then the picture, then what can be done with it. */
-export function PosterStep({ look, picture, typed, onTyped, browser, swatches, count, onMore }: {
-  look: Look;
-  /** Null while it is being painted. */
-  picture: Picture | null;
+export function PosterStep({ poster: { look, picture }, slow, typed, onTyped, browser, swatches, count, onMore }: {
+  /** The look and its own picture, which is null while it is being painted. */
+  poster: { look: Look; picture: Picture | null };
+  /** It takes longer than was said. */
+  slow: boolean;
   typed: Typed;
   onTyped: (typed: Typed) => void;
   browser: Browser;
@@ -99,16 +103,11 @@ export function PosterStep({ look, picture, typed, onTyped, browser, swatches, c
 }) {
   const { canvas, words, drawing, finished, finish, broken, retry } = usePoster(look, typed, picture, Boolean(browser.app));
   const done = Boolean(picture), t = COPY.done, name = LOOK_NAMES[look].name;
-  const [slow, setSlow] = useState(false), [keeping, setKeeping] = useState(false), [saved, setSaved] = useState(false);
-  useEffect(() => {
-    if (done) return;
-    const late = setTimeout(() => setSlow(true), SLOW_MS);
-    return () => { clearTimeout(late); setSlow(false); };
-  }, [done]);
+  const [keeping, setKeeping] = useState(false), [saved, setSaved] = useState(false);
+  /** The button that waits for the file. */
+  const [waiting, setWaiting] = useState<"share" | "save" | null>(null);
 
-  const save = async () => {
-    const finished = await finish();
-    if (!finished) return;
+  const save = (finished: Finished) => {
     if (!savesByFile(browser)) {
       trackSave(look, "press");
       return setKeeping(true);
@@ -121,11 +120,9 @@ export function PosterStep({ look, picture, typed, onTyped, browser, swatches, c
     setSaved(true);
     setTimeout(() => setSaved(false), 1600);
   };
-  const share = async () => {
-    const finished = await finish();
-    if (!finished) return;
+  const share = async (finished: Finished) => {
     const what = { files: [finished.file] };
-    if (!navigator.canShare?.(what)) return save();
+    if (!navigator.canShare?.(what)) return save(finished);
     try {
       await navigator.share(what);
       trackShare(look);
@@ -133,6 +130,15 @@ export function PosterStep({ look, picture, typed, onTyped, browser, swatches, c
       // Closing the sheet is an answer too; anything else means that this browser cannot.
       if ((error as Error)?.name !== "AbortError") setKeeping(true);
     }
+  };
+  const hand = async (way: "share" | "save") => {
+    let file = finished;
+    if (!file) {
+      setWaiting(way);
+      file = await finish();
+      setWaiting(null);
+    }
+    if (file) await (way === "share" ? share : save)(file);
   };
   const [before, ask, after] = COPY.making.catalog(count, name);
   const outside = outsideOf(browser, ADDRESS), alt = t.alt(name, words.greeting.big.replace("\n", " "));
@@ -145,7 +151,7 @@ export function PosterStep({ look, picture, typed, onTyped, browser, swatches, c
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {done && finished ? <img src={finished.url} alt={alt} width={WIDTH} height={HEIGHT} /> : null}
         {done || broken ? null : <p className="ny-status"><i aria-hidden />{slow ? COPY.making.slow : COPY.making.status}</p>}
-        {broken ? <div className="ny-broken" role="alert"><p>{t.type}</p><button type="button" className="ny-link" onClick={retry}>{t.again}</button></div> : null}
+        {broken ? <div className="ny-broken" role="alert"><p>{t.broken}</p><button type="button" className="ny-link" onClick={retry}>{t.again}</button></div> : null}
       </div>
       <div className="ny-side">
         <WordsForm look={look} typed={typed} onTyped={onTyped} done={done} drawing={drawing} label={!done ? COPY.making.greeting : SHOWS_NAMES.includes(look) ? t.greetingNames : t.greeting} />
@@ -172,8 +178,10 @@ export function PosterStep({ look, picture, typed, onTyped, browser, swatches, c
             </div>
             <div className="ny-bar">
               <div className="ny-acts">
-                <button type="button" className="ny-btn" onClick={share}>{t.share}</button>
-                <button type="button" className="ny-btn ny-btn-quiet" onClick={save}><span aria-live="polite">{saved ? t.saved : t.save}</span></button>
+                {(["share", "save"] as const).map((way) => {
+                  const busy = waiting === way, told = busy ? t.preparing : way === "save" && saved ? t.saved : null;
+                  return <button key={way} type="button" className={way === "share" ? "ny-btn" : "ny-btn ny-btn-quiet"} aria-disabled={waiting !== null} onClick={() => { if (!waiting) void hand(way); }}><span aria-live="polite" data-told={told ? "" : undefined}>{told ?? t[way]}</span></button>;
+                })}
               </div>
               <p className="ny-after">{swatches.length || look === "baemin" ? t.site : t.siteOther} <a href={CONNECT_PATH.ko} target="_blank" rel="noopener" className="ny-link">{t.connect}</a></p>
             </div>

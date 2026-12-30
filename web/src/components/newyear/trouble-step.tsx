@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import type { Trouble } from "@/lib/newyear/ask";
 import type { Photo } from "@/lib/newyear/photo";
-import { inSeconds, troubleWords, type Act } from "./copy";
+import type { Act } from "@/lib/newyear/studio";
+import { COPY, inSeconds, troubleWords } from "./copy";
 
 /** Short waits are counted down on the button; a longer one is said in the text. */
 const COUNTED = 60;
 
-export function TroubleStep({ trouble, photo, onAct }: { trouble: Trouble; photo: Photo | null; onAct: (act: Act) => void }) {
+export function TroubleStep({ trouble, photo, opening, onAct }: { trouble: Trouble; photo: Photo | null; opening: boolean; onAct: (act: Act) => void }) {
   const [{ title, text, actions }] = useState(() => troubleWords(trouble));
   const [left, setLeft] = useState(trouble.wait && trouble.wait <= COUNTED ? trouble.wait : 0);
   useEffect(() => {
@@ -32,7 +33,7 @@ export function TroubleStep({ trouble, photo, onAct }: { trouble: Trouble; photo
       <div className="ny-bar">
         {actions.map(({ label, act }, i) => {
           const waits = act === "again" && left > 0;
-          return <button key={act} type="button" className={i ? "ny-btn ny-btn-quiet" : "ny-btn"} disabled={waits} onClick={() => onAct(act)}>{waits ? inSeconds(left) : label}</button>;
+          return <button key={act} type="button" className={i ? "ny-btn ny-btn-quiet" : "ny-btn"} disabled={waits || opening} onClick={() => onAct(act)}>{opening && act === "photo" ? COPY.photo.opening : waits ? inSeconds(left) : label}</button>;
         })}
       </div>
     </section>

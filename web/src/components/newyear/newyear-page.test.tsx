@@ -8,7 +8,8 @@ import { CONTACT_EMAIL } from "@/components/brand-a/copy/r11-chrome";
 import { LOOKS, LOOK_NAMES, type Look } from "@/lib/newyear/looks";
 import { START } from "@/lib/newyear/words";
 import { ADDRESS, NEWYEAR_PATH, troubleWords } from "./copy";
-import { PhotoStep, type Consent } from "./photo-step";
+import type { Consent } from "@/lib/newyear/ask";
+import { PhotoStep } from "./photo-step";
 import { TroubleStep } from "./trouble-step";
 import { WordsForm } from "./words-form";
 
@@ -55,6 +56,7 @@ describe("while it is open", () => {
       "보관 저희는 사진도 포스터도 저장하지 않아요. OpenAI는 나쁜 쓰임을 막으려고 보낸 내용을 최대 30일 보관할 수 있어요. 법에 따라 더 오래 보관할 수도 있어요. 학습에는 쓰지 않아요.",
       "원하지 않으면 동의하지 않아도 돼요. ‘배민 느낌’은 사진을 보내지 않고 휴대폰 안에서 만들어요.",
       "쓸 수 있는 사람 만 19세 이상이에요.",
+      "브라우저에 남는 것 하루 세 장까지 세려고 임의의 번호 하나를 넣어 두고, 아침 9시에 지워요.",
       CONTACT_EMAIL,
     ]) expect(text).toContain(said);
   });
@@ -70,7 +72,7 @@ describe("the consents", () => {
     const html = step("toss", { people: false, abroad: false });
     expect(html.match(/type="checkbox"/g)).toHaveLength(2);
     expect(html).not.toContain('checked=""');
-    expect(html).toContain("저와 사진 속 모두가 어른이고, 모두 동의했어요.");
+    expect(html).toContain("저와 사진 속 모두가 만 19세 이상이고, 모두 동의했어요.");
     expect(html).toContain("사진을 AI로 그리려고 미국의 OpenAI로 보내요. 저희는 남기지 않고, OpenAI는 최대 30일 보관할 수 있어요.");
     expect(html).toContain('href="/2027/notice"');
     expect([[false, false], [true, false], [false, true], [true, true]].map(([people, abroad]) => ready(step("toss", { people, abroad })))).toEqual([false, false, false, true]);
@@ -99,18 +101,26 @@ describe("when there is no picture", () => {
     expect(troubleWords({ code: "day_full", opensAt: nine }, new Date("2026-12-31T14:59:00Z")).text).toContain("내일 아침 9시");
     expect(troubleWords({ code: "day_full", opensAt: nine }, new Date("2026-12-31T15:01:00Z")).text).toContain("오늘 아침 9시");
   });
-  it("it says whether one of the three is gone", () => {
-    for (const code of ["busy", "timeout", "crowded", "other"] as const) {
-      expect(troubleWords({ code, counted: false }).text).toContain("빼지 않았어요");
-      expect(troubleWords({ code, counted: true }).text).not.toContain("빼지 않았어요");
+  it("on the last day it does not say that it opens again", () => {
+    const { text, actions } = troubleWords({ code: "day_full", opensAt: "2027-01-08T00:00:00.000Z" }, new Date("2027-01-07T12:00:00Z"));
+    expect(text).not.toContain("다시 열려요");
+    expect(actions.map(({ label }) => label)).toEqual(["배민 느낌으로 만들기", "처음으로"]);
+  });
+  it("it says whether one of the three is gone, or that nobody knows", () => {
+    for (const code of ["refused", "busy", "timeout", "crowded", "other"] as const) {
+      const said = [false, true, undefined].map((counted) => troubleWords({ code, counted }).text);
+      expect(said.map((text) => ["넣지 않았어요", "들어가요", "빠졌을 수 있어요"].filter((words) => text.includes(words)))).toEqual([["넣지 않았어요"], ["들어가요"], ["빠졌을 수 있어요"]]);
     }
   });
-  it.each(["refused", "busy", "timeout", "crowded", "day_full", "device_full", "event_full", "closed", "bot", "lost", "not_picture", "too_small", "too_large", "other"] as const)("%s: there is a way on", (code) => {
-    const html = renderToStaticMarkup(<TroubleStep trouble={{ code }} photo={null} onAct={nothing} />);
+  it("a photo that did not open offers another one, and no retry with the one before", () => {
+    for (const code of ["unopened", "not_picture", "too_small", "too_large"] as const) expect(troubleWords({ code }).actions.map(({ act }) => act)).toEqual(["photo"]);
+  });
+  it.each(["refused", "busy", "timeout", "crowded", "day_full", "device_full", "event_full", "over", "closed", "bot", "lost", "unloaded", "unopened", "undrawn", "not_picture", "too_small", "too_large", "other"] as const)("%s: there is a way on", (code) => {
+    const html = renderToStaticMarkup(<TroubleStep trouble={{ code }} photo={null} opening={false} onAct={nothing} />);
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
     expect(html).toMatch(/<button(?![^>]*disabled)/);
   });
   it("a short wait is counted down on the button", () => {
-    expect(renderToStaticMarkup(<TroubleStep trouble={{ code: "crowded", wait: 12 }} photo={null} onAct={nothing} />)).toMatch(/disabled="">12초 뒤에/);
+    expect(renderToStaticMarkup(<TroubleStep trouble={{ code: "crowded", wait: 12 }} photo={null} opening={false} onAct={nothing} />)).toMatch(/disabled="">12초 뒤에/);
   });
 });

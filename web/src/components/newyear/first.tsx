@@ -16,7 +16,7 @@ function InApp({ browser }: { browser: Browser }) {
   );
 }
 
-export function First({ opening, browser, onBegin }: { opening: boolean; browser: Browser; onBegin: (look: Look, picked: boolean) => void }) {
+export function First({ opening, over, browser, onBegin }: { opening: boolean; over: boolean; browser: Browser; onBegin: (look: Look, picked: boolean) => void }) {
   const t = COPY.first;
   return (
     <section className="ny-first">
@@ -24,6 +24,7 @@ export function First({ opening, browser, onBegin }: { opening: boolean; browser
         <h1 tabIndex={-1}>{t.title[0]} <br />{t.title[1]}</h1>
         <p>{t.sub}</p>
       </div>
+      {over ? <p className="ny-inapp">{t.over}</p> : null}
       <InApp browser={browser} />
       <div className="ny-rows">
         {LOOK_ROWS.map(({ title, looks }, row) => (
@@ -42,7 +43,7 @@ export function First({ opening, browser, onBegin }: { opening: boolean; browser
         ))}
       </div>
       <div className="ny-foot">
-        <button type="button" className="ny-btn" disabled={opening} onClick={() => onBegin("toss", false)}>{opening ? COPY.photo.opening : t.start}</button>
+        <button type="button" className="ny-btn" disabled={opening} onClick={() => onBegin(over ? "baemin" : "toss", false)}>{opening ? COPY.photo.opening : t.start}</button>
         <p className="ny-fine">{t.fine}</p>
       </div>
     </section>

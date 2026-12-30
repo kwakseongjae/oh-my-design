@@ -92,6 +92,18 @@ export async function readPhoto(file: Blob): Promise<Photo> {
   }
 }
 
+/** The server's answer, unpacked. It can be tried again with the same answer. */
+export async function pictureFrom(answered: Blob): Promise<Picture> {
+  const { source, width, height, done } = await open(answered);
+  try {
+    const [canvas, context] = newCanvas(width, height);
+    context.drawImage(source, 0, 0);
+    return canvas;
+  } finally {
+    done();
+  }
+}
+
 /** Half a period of the dots, in the poster's own pixels. */
 const DOTS = { height: 790, period: 7.5, scale: 2, ink: [20, 24, 24] };
 
