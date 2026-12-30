@@ -9,6 +9,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { AgentRow, AgentTile } from "@/components/kit/agent-mark";
+import { AgentSteps } from "@/components/kit/agent-steps";
 import { BrandCard } from "@/components/kit/brand-card";
 import { COPY_SAID } from "@/components/kit/copy-said";
 import { Mark } from "@/components/kit/mark";
@@ -16,14 +17,15 @@ import { screensServicePath } from "@/components/screens/copy";
 import { ScreensNotice } from "@/components/screens/notice";
 import { SCREENS_NOTICE } from "@/components/screens/notice-copy";
 import { AGENT_MARKS } from "@/data/agent-marks";
-import { AGENTS, FIRST_AGENT, handoverOf, untriedLine } from "@/data/agents";
+import { AGENTS, FIRST_AGENT, handoverOf } from "@/data/agents";
 import type { About, BrandPageModel, Fact, LogoCard, ScreensSection, ShapeSection, TypeSection } from "@/lib/brand-page/page.server";
 import { faceFor } from "@/lib/brand-page/recorded";
 import { contrastRatio } from "@/lib/contrast";
 import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, partFaceLine, roleLine, spacingLine, toldLines, valueLine, type BrandPageCopy } from "./copy";
 import { CopyDoc, DocProvider } from "./doc";
 import { Faces, InFace, WhenHere } from "./faces";
-import { groundFor, Sample } from "./sample";
+import { groundFor } from "@/lib/brand-page/ground";
+import { Sample } from "./sample";
 import { centred } from "@/components/kit/centred";
 import { LOGO_WORDS, LogoDues } from "@/components/kit/logo-words";
 import { AskCopy, CodeCopy, ColorStrip, ConnectPanel, FollowBar, LogoActions, OfficialLink, PageStart } from "./islands";
@@ -64,7 +66,7 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
         </div>
         <FollowBar label={t.use}>
           <b>{t.h1(page.name)}</b>
-          <a className="kit-pill" href="#connect"><AgentRow ids={["claude", "codex", "dots"]} />{t.connect}</a>
+          <a className="kit-pill" href="#connect"><AgentRow />{t.connect}</a>
           <CopyDoc labels={t.copyShort} />
         </FollowBar>
       </div>
@@ -84,7 +86,7 @@ function Hero({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
       {page.line ? <p>{page.line}</p> : null}
       <div id="use" className="bp-do" role="group" aria-label={t.use}>
         <CopyDoc labels={t.copyMd} />
-        <a className="kit-pill" href="#connect"><AgentRow ids={["claude", "codex", "dots", "muse"]} />{t.connect}</a>
+        <a className="kit-pill" href="#connect"><AgentRow />{t.connect}</a>
       </div>
     </section>
   );
@@ -346,7 +348,7 @@ function Connect({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
       <div className="kit-panel">
         <ConnectPanel
           reference={page.id} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT.brand)} label={t.agents.list} said={COPY_SAID[page.locale]}
-          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} />, untried: untriedLine(a, page.locale) }))}
+          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} />, steps: <AgentSteps agent={a} locale={page.locale} company={page.name} /> }))}
         />
       </div>
     </section>

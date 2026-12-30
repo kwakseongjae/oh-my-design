@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
+import { shareImage } from "@/lib/share-card/section";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import Link from "next/link";
@@ -7,15 +9,11 @@ import { ManageConsentButton } from "@/components/manage-consent-button";
 
 const UPDATED = "2026년 12월 28일";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "개인정보 처리방침 — oh-my-design",
-  description:
-    "oh-my-design이 수집하는 최소한의 정보(익명 이용 통계, 계정·광고 없음)를 쉬운 말로 정리했습니다.",
-  alternates: {
-    canonical: "/privacy/ko",
-    languages: { en: "/privacy", ko: "/privacy/ko" },
-  },
-};
+  description: "oh-my-design이 수집하는 최소한의 정보(익명 이용 통계, 계정·광고 없음)를 쉬운 말로 정리했습니다.",
+  path: "/privacy/ko", locale: "ko", languages: { en: "/privacy", ko: "/privacy/ko", "x-default": "/privacy" }, image: shareImage("home", "ko"),
+});
 
 function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (

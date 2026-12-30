@@ -11,8 +11,11 @@ import { isRound } from "./words";
 /** One length, as the page prints it beside the part; "8px 8px 0 0" is no size to quote. */
 const single = (length: string | undefined) => (length && /^\d+(?:\.\d+)?px$/.test(length) ? length : null);
 
-function mainButton(page: BrandPageModel): { height: string | null; corners: string | null; pill: boolean } | null {
-  const sample = page.parts.find((p) => p.kind === "main" && p.sample.type === "button")?.sample;
+export const mainSample = (page: BrandPageModel) => page.parts.find((p) => p.kind === "main" && p.sample.type === "button")?.sample ?? null;
+
+/** Its size as the page gives it. */
+export function mainButton(page: BrandPageModel): { height: string | null; corners: string | null; pill: boolean } | null {
+  const sample = mainSample(page);
   if (!sample) return null;
   // Beside a button with a line the page prints the line and not the corners.
   const pill = !sample.border && isRound(sample.radius, sample.height), corners = sample.border || pill ? null : single(sample.radius), height = single(sample.height);
@@ -29,17 +32,17 @@ function plainSentence(id: string, sentence: string): string {
 
 const WORDS = {
   en: {
-    is: (name: string) => `${name} DESIGN.md`, system: "the system font",
+    system: "the system font",
     lead: (hex: string) => `main color ${hex}`, faces: (names: string[]) => `${names.length > 1 ? "typefaces" : "typeface"} ${names.join(" and ")}`, body: (size: string) => `body text ${size}`,
     button: (h: string | null, c: string | null, pill: boolean) => `main button${h ? ` ${h} tall` : ""}${pill ? (h ? ", pill-shaped" : " pill-shaped") : c ? ` with ${c} corners` : ""}`,
-    all: (name: string, facts: string[]) => (facts.length ? `${name}: ${facts.join(", ")}.` : `${name}, for your coding agent.`),
+    all: (name: string, facts: string[]) => (facts.length ? `${name} design system: ${facts.join(", ")}.` : `${name} DESIGN.md, for your coding agent.`),
     use: "Copy the file or connect the agent you use.",
   },
   ko: {
-    is: (name: string) => `${name} DESIGN.md`, system: "시스템 서체",
+    system: "시스템 서체",
     lead: (hex: string) => `대표색은 ${hex}`, faces: (names: string[]) => `서체는 ${names.join(", ")}`, body: (size: string) => `본문은 ${size}`,
     button: (h: string | null, c: string | null, pill: boolean) => `기본 버튼은 ${[h && `높이 ${h}`, pill ? "알약 모양" : c && `모서리 ${c}`].filter(Boolean).join("에 ")}`,
-    all: (name: string, facts: string[]) => (facts.length ? `${name}입니다. ${facts.join(", ")}입니다.` : `${name}입니다.`),
+    all: (name: string, facts: string[]) => (facts.length ? `${name}의 ${facts.join(", ")}입니다.` : `${name} DESIGN.md입니다.`),
     use: "파일을 복사하거나 쓰던 에이전트에 연결해 쓸 수 있습니다.",
   },
 } as const satisfies Record<PageLocale, unknown>;
@@ -47,9 +50,10 @@ const WORDS = {
 /** `about`: the first sentence of its file, in English; a Korean page has none. */
 export function pageDescription(page: BrandPageModel, about = ""): string {
   const t = WORDS[page.locale], button = mainButton(page);
-  const facts = page.facts.map((f) =>
+  // A result shows two lines: the size of body text gives way to the button.
+  const facts = page.facts.filter((f) => f.kind !== "body" || !button).map((f) =>
     f.kind === "lead" ? t.lead(f.hex) : f.kind === "faces" ? t.faces([...new Set(f.names.map((n) => n || t.system))]) : t.body([f.size, f.line].filter(Boolean).join(" / ")));
   // Our own sentence on the design, where there is one; the sentence made of the colours would only say them twice.
   const said = page.about && page.line ? page.line : page.locale === "en" ? plainSentence(page.id, about) : "";
-  return [t.all(t.is(page.name), [...facts, ...(button ? [t.button(button.height, button.corners, button.pill)] : [])]), said, page.locale === "ko" || !said ? t.use : ""].filter(Boolean).join(" ");
+  return [t.all(page.name, [...facts, ...(button ? [t.button(button.height, button.corners, button.pill)] : [])]), said || t.use].filter(Boolean).join(" ");
 }

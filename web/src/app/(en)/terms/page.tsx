@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
+import { shareImage } from "@/lib/share-card/section";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import Link from "next/link";
@@ -6,15 +8,11 @@ import { ArrowLeft } from "lucide-react";
 
 const UPDATED = "December 28, 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service — oh-my-design",
-  description:
-    "Plain-language terms for using oh-my-design — the open-source design-systems catalog, website, CLI, and reference skills.",
-  alternates: {
-    canonical: "/terms",
-    languages: { en: "/terms", ko: "/terms/ko" },
-  },
-};
+  description: "Plain-language terms for using oh-my-design — the open-source design-systems catalog, website, CLI, and reference skills.",
+  path: "/terms", locale: "en", languages: { en: "/terms", ko: "/terms/ko", "x-default": "/terms" }, image: shareImage("home", "en"),
+});
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

@@ -36,24 +36,26 @@ describe("English canonical reference metadata", () => {
     });
   });
 
-  it("titles the page '{Name} DESIGN.md' with a short suffix (owner decision 3, 2026-10-20)", async () => {
+  it("titles the page in the words people look for it with (owner, 2026-12-30)", async () => {
     const metadata = await generateMetadata(params("toss"));
-    expect(metadata.title).toBe("Toss DESIGN.md — Colors, Typography, Components");
+    expect(metadata.title).toBe("Toss design system — colors, fonts, buttons (DESIGN.md)");
     expect(metadata.openGraph && "title" in metadata.openGraph ? metadata.openGraph.title : null).toBe(metadata.title);
   });
 
   it("names the brand by its registry name, not a native-script display name", async () => {
     // tossbank: name "Toss Bank", displayName "토스뱅크".
     const metadata = await generateMetadata(params("tossbank"));
-    expect(metadata.title).toBe("Toss Bank DESIGN.md — Colors, Typography, Components");
+    expect(metadata.title).toBe("Toss Bank design system — colors, fonts (DESIGN.md)");
   });
 
   it("keeps every title within 60 characters where the name allows it", async () => {
     for (const r of REGISTRY) {
-      const title = String((await generateMetadata(params(r.id))).title);
-      expect(title.startsWith(`${r.name || r.displayName} DESIGN.md`), r.id).toBe(true);
-      if (title.length > 60) expect(title, r.id).toBe(`${r.name || r.displayName} DESIGN.md`);
+      const title = String((await generateMetadata(params(r.id))).title), head = `${r.name || r.displayName} design system`;
+      expect(title.startsWith(head), r.id).toBe(true);
+      if (title.length > 60) expect(title, r.id).toBe(`${head} (DESIGN.md)`);
     }
+    // Only what the page has: this one's file has no values that were read.
+    expect(String((await generateMetadata(params("discord"))).title)).toBe("Discord design system (DESIGN.md)");
   }, 120_000);
 });
 
@@ -143,7 +145,7 @@ describe("English brand page body", () => {
     const connect = (await render("toss")).split('id="connect"')[1].split("</section>")[0];
     expect(connect.match(/role="radio"/g)).toHaveLength(9);
     expect(connect.split('aria-checked="true"')[1].split("</button>")[0]).toContain("<span>Claude Code</span>");
-    for (const name of ["Claude", "Codex", "ChatGPT", "dots", "Muse", "Cursor", "Grok Bot", "Pickle"]) expect(connect, name).toContain(`<span>${name}</span></button>`);
+    for (const name of ["Claude", "Codex", "ChatGPT", "dots", "Muse", "Grok Build", "Grok Bot", "Pickle"]) expect(connect, name).toContain(`<span>${name}</span></button>`);
     expect(connect).toContain("claude mcp add");
   });
 

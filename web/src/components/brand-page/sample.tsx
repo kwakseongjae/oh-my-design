@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { labelOf, type ComponentSample, type Paint } from "@/lib/brand-page/recorded";
-import { contrastRatio } from "@/lib/contrast";
 import { sidePadding } from "./copy";
 import { InFace } from "./faces";
 import "./sample.css";
@@ -28,12 +27,3 @@ export function Sample({ sample: s, word, still = false }: { sample: ComponentSa
   const text = sidePadding(s) === 0 && s.type !== "input" ? <span className="bp-pt-room">{label}</span> : label;
   return answers ? <InFace as="button" type="button" face={s.family} {...props}>{text}</InFace> : <InFace face={s.family} {...props}>{text}</InFace>;
 }
-
-/** The ground is white. White text on no fill would vanish there, and so would a white control with no edge. */
-export const groundFor = (s: ComponentSample): "dark" | "soft" | undefined => {
-  const near = (v?: string) => /^#[0-9a-f]{6}$/i.test(v ?? "") && contrastRatio(v!, "#ffffff") < 1.08;
-  const alpha = /^(?:rgb|hsl)a?\(.*[,/]\s*([\d.]+)(%?)\s*\)$/.exec(s.fill && s.fill.split(/[,/]/).length > 3 ? s.fill : "");
-  const clear = s.fill === undefined || s.fill === "transparent" || (alpha !== null && Number(alpha[1]) / (alpha[2] ? 100 : 1) < 0.5);
-  if (clear && /^#[0-9a-f]{6}$/i.test(s.text ?? "") && contrastRatio(s.text!, "#ffffff") < 1.6) return "dark";
-  return near(s.fill) && !s.borderCss && !s.shadow ? "soft" : undefined;
-};

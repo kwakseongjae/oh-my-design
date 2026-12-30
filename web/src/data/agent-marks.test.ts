@@ -6,7 +6,7 @@ import { AGENT_MARKS, type AgentId } from "./agent-marks";
 
 const PUBLIC = join(__dirname, "../../public");
 const entries = Object.entries(AGENT_MARKS) as [AgentId, (typeof AGENT_MARKS)[AgentId]][];
-const files = entries.flatMap(([, mark]) => [mark, ...(mark.dark ? [mark.dark] : []), ...(mark.others ?? [])]);
+const files = entries.flatMap(([, mark]) => [mark, ...(mark.dark ? [mark.dark] : []), ...(mark.bare ? [mark.bare] : []), ...(mark.others ?? [])]);
 
 describe("agent marks", () => {
   it("public/agents holds exactly the files the data names", () => {

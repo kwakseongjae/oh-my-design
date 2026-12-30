@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import config from "../../../next.config";
 import sitemap from "@/app/sitemap";
+import { AgentSteps } from "@/components/kit/agent-steps";
 import { AGENT_MARKS } from "@/data/agent-marks";
-import { AGENTS, MCP_ADDRESS, untriedLine } from "@/data/agents";
+import { AGENTS, MCP_ADDRESS } from "@/data/agents";
 import { ConnectPage } from "./connect-page";
 import { connectMetadata } from "./metadata";
 
@@ -27,19 +28,26 @@ describe("the connect page", () => {
     }
   });
 
-  it("gives steps only for an agent somebody connected, and says plainly which ones nobody has", () => {
+  it("tells of every agent what to do, with what it is given", () => {
     for (const locale of ["en", "ko"] as const) {
       const html = render(locale);
       AGENTS.forEach((agent, i) => {
         const text = panel(html, i);
-        expect(text.includes("<ol"), agent.id).toBe(agent.steps !== null);
-        // Said of every agent that has not answered yet, with steps or without.
-        const untried = untriedLine(agent, locale);
-        expect(untried === null || text.includes(untried), agent.id).toBe(true);
-        expect(untried === null, agent.id).toBe(agent.tested !== null);
+        expect(text.split("</ol>")[0].match(/<li/g), agent.id).toHaveLength(agent.steps[locale].length);
         if (agent.setup.kind !== "link") expect(text, agent.id).toContain(renderToStaticMarkup(<>{agent.setup.text[locale]}</>));
+        expect(text, agent.id).not.toContain("`");
       });
       expect(html).toContain(`codex mcp add oh-my-design --url ${MCP_ADDRESS}`);
+      // An app's own link opens over the page, not in an empty tab.
+      expect(html).toMatch(/<a class="[^"]*" href="cursor:\/\/[^"]*">/);
+    }
+  });
+
+  it("takes a company's own name for the example on that company's page", () => {
+    for (const agent of AGENTS) {
+      const steps = renderToStaticMarkup(<AgentSteps agent={agent} locale="ko" company="토스" />);
+      expect(steps, agent.id).not.toContain("당근");
+      expect(steps.includes("토스"), agent.id).toBe(agent.steps.ko.some((step) => step.includes("당근")));
     }
   });
 

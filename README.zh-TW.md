@@ -29,7 +29,7 @@ oh-my-design 兩件事都教給它。
 npx oh-my-design-cli@latest
 ```
 
-支援 Claude Code、Codex、OpenCode 與 Cursor。不需要 API 金鑰，也不需要 MCP 伺服器。動腦的是 AI 程式助理，拿出依據的是 oh-my-design。
+支援 Claude Code、Codex、OpenCode 與 Grok Build（原 Cursor）。不需要 API 金鑰，也不需要 MCP 伺服器。動腦的是 AI 程式助理，拿出依據的是 oh-my-design。
 
 ## 兩大支柱
 
@@ -50,7 +50,7 @@ npx oh-my-design-cli@latest
 ## 延伸閱讀
 
 - [技能](https://oh-my-design.kr/docs/zh-tw/skills)：每個技能做什麼、只裝一個的方法
-- [開始使用](https://oh-my-design.kr/docs/zh-tw/getting-started)：各工具的安裝、全域安裝、`doctor`、Cursor
+- [開始使用](https://oh-my-design.kr/docs/zh-tw/getting-started)：各工具的安裝、全域安裝、`doctor`、Grok Build
 - [DESIGN.md](docs/guide/design-md.md)（英文）：兩種格式、系統如何推導、`omd book`
 - [安裝細節](docs/guide/install.md)（英文）：各工具的安裝位置、`update`
 - [文件](https://oh-my-design.kr/docs/zh-tw) · [更新紀錄](CHANGELOG.md)

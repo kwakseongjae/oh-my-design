@@ -17,7 +17,7 @@ import { CONNECT_PATH } from "@/components/kit/paths";
 import { TopBar } from "@/components/kit/top-bar";
 import { SCREENS_PATH } from "@/components/screens/copy";
 import { AGENT_MARKS, type AgentId } from "@/data/agent-marks";
-import { AGENTS, untriedLine } from "@/data/agents";
+import { AGENTS } from "@/data/agents";
 import type { ComponentSample } from "@/lib/brand-page/recorded";
 import type { HomeModel } from "@/lib/home.server";
 import { catalogPathFor, detailHrefFor } from "@/lib/i18n/ko-detail";
@@ -79,7 +79,6 @@ export function Home({ home }: { home: HomeModel }) {
                 <Link key={agent.id} className="kit-card kit-pick kit-agent-cell" href={`${CONNECT_PATH[locale]}#${agent.id}`} prefetch={false}>
                   <b>{AGENT_MARKS[agent.id].name[locale]}</b>
                   <small>{agent.way[locale]}</small>
-                  {agent.tested ? null : <small>{untriedLine(agent, locale, true)}</small>}
                   <AgentPicture id={agent.id} />
                 </Link>
               ))}

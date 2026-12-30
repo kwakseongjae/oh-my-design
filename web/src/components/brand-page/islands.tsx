@@ -67,23 +67,22 @@ export function FollowBar({ label, children }: { label: string; children: ReactN
   return <div className="bp-bar" role="group" aria-label={label} data-on={on || undefined} inert={!on}>{children}</div>;
 }
 
-/** All the agents in a row, each with its name, and one button for the one picked. */
+/** All the agents in a row, each with its name; under them the button of the one picked, and what to do with it (owner, 2026-12-30). */
 export function ConnectPanel({ reference, agents, start, label, said }: {
   reference: string;
-  agents: readonly { give: Handover; name: string; tile: ReactNode; untried: string | null }[];
+  agents: readonly { give: Handover; name: string; tile: ReactNode; steps: ReactNode }[];
   start: number;
   label: string;
   said: Omit<CopyLabels, "copy">;
 }) {
   const { at, group, option } = usePick(agents.length, start, (i) => trackAgentPick({ reference, agent: agents[i].give.agent }));
-  const { give, untried } = agents[at];
   return (
     <div className="kit-card bp-connect">
       <div className="bp-agents" {...group} aria-label={label}>
         {agents.map((a, i) => <button key={a.give.agent} className="kit-pick" {...option(i)}>{a.tile}<span>{a.name}</span></button>)}
       </div>
-      <HandoverButton give={give} said={said} onGiven={({ agent, what }) => trackAgentCopy({ reference, agent, what })} />
-      {untried ? <small>{untried}</small> : null}
+      <HandoverButton give={agents[at].give} said={said} onGiven={({ agent, what }) => trackAgentCopy({ reference, agent, what })} />
+      <div className="bp-how" aria-live="polite">{agents[at].steps}</div>
     </div>
   );
 }

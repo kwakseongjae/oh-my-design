@@ -24,7 +24,7 @@ function printHelp() {
       `Resources: design://<id>  (${brands} brands)`,
       'Prompts:   design_from_ref',
       '',
-      'Install in Claude Desktop, Cursor, Cline, Continue, or Codex — see README.',
+      'Install in Claude Desktop, Grok Build, Cline, Continue, or Codex — see README.',
       '',
     ].join('\n'),
   );

@@ -143,7 +143,9 @@ export function partsPresent(page: BrandPageModel): Record<PagePart, boolean> {
 /* ─────────── colours ─────────── */
 
 const STRIP = 10;
-const GROUND = /^(?:canvas|background)$/i, TEXT = /^(?:foreground|ink|text|text-primary)$/i;
+const GROUND = /^(?:canvas|background)$/i;
+/** The names a file gives its text colour. */
+export const TEXT = /^(?:foreground|ink|text|text-primary)$/i;
 
 /**
  * At most ten colours, no value twice: the main one first, then a few of each group, so that a file with thirty greys

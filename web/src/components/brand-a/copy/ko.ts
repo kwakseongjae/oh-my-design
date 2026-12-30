@@ -6,8 +6,8 @@ import type { BrandCopy } from "./en";
 
 export const KO: BrandCopy = {
   "htmlLang": "ko",
-  "title": "oh-my-design: 한·중·일 화면을 위한 진짜 디자인 시스템",
-  "desc": "실제 서비스의 디자인을 쓰던 AI 에이전트에게 건네세요. 한국, 일본, 대만과 전 세계 기업 {total}곳의 DESIGN.md에 색, 서체, 버튼을 담았고, 로고와 실제 화면도 볼 수 있습니다.",
+  "title": "실제 서비스의 디자인을 내 AI 에이전트에게 — oh-my-design",
+  "desc": "토스, 당근, 애플 등 실제 서비스 {total}곳의 색, 서체, 버튼을 모았습니다. Claude, ChatGPT, Muse에 연결하면 AI가 그 값을 찾아 씁니다. 무료이고 로그인이 없습니다.",
   "nav": {
     "archive": "아카이브",
     "skills": "스킬",
@@ -113,7 +113,7 @@ export const KO: BrandCopy = {
       ],
       [
         "CLI가 꼭 있어야 하나요?",
-        "아니요. 어떤 레퍼런스든 페이지에서 복사할 수 있고, <code>oh-my-design.kr/&lt;id&gt;/design.md</code>에서 원문을 바로 받을 수도 있어요. CLI는 Claude Code, Codex, OpenCode, Cursor 안에서 이 파일을 적용하는 스킬을 더해 줘요."
+        "아니요. 어떤 레퍼런스든 페이지에서 복사할 수 있고, <code>oh-my-design.kr/&lt;id&gt;/design.md</code>에서 원문을 바로 받을 수도 있어요. CLI는 Claude Code, Codex, OpenCode, Grok Build 안에서 이 파일을 적용하는 스킬을 더해 줘요."
       ],
       [
         "파일은 얼마나 최신인가요?",

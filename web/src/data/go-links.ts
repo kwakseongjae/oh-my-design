@@ -19,7 +19,7 @@ export type GoLink = {
 
 export const GO_LINKS: Record<string, GoLink> = {
   "together-ko": {
-    to: "/ko/connect",
+    to: "/ko",
     source: "threads",
     medium: "social",
     campaign: "20261230-together-film",

@@ -19,7 +19,10 @@ const EXPECTED: Record<string, string> = {
   "/alternatives/:slug": "/alternatives#:slug",
   "/cli": "/docs/en",
   "/docs/connector": "/connect",
-  "/twitter-image.png": "/og-image.png",
+  "/twitter-image.png": "/og/home-en.jpg",
+  "/og-image.png": "/og/home-en.jpg",
+  "/og/reference": "/og/brand",
+  "/api/og/reference": "/og/brand",
   "/api/og/:path*": "/og/:path*",
   "/reference/:id": "/design-systems/:id",
 };
@@ -45,14 +48,16 @@ describe("pruned-page redirects", () => {
   it("sends old share-card URLs to the /og route handlers, which nothing redirects", async () => {
     // feat/referral-1: robots.txt disallows /api/ for every crawler, so the cards
     // moved to /og/. The handlers must exist at the new path and be gone from the
-    // old one, and no rule may bounce /og/ anywhere else.
+    // old one, and only the card that /og/brand took the place of may bounce.
     const redirects = await config.redirects!();
     const app = join(__dirname, "..", "src", "app");
-    for (const kind of ["reference", "blog"]) {
+    for (const kind of ["brand", "blog"]) {
       expect(existsSync(join(app, "og", kind, "route.tsx")), `/og/${kind}`).toBe(true);
       expect(existsSync(join(app, "api", "og", kind)), `/api/og/${kind}`).toBe(false);
     }
-    expect(redirects.filter((rule) => rule.source.startsWith("/og"))).toEqual([]);
+    expect(redirects.filter((rule) => /^\/og\//.test(rule.source)).map((rule) => rule.source)).toEqual(["/og/reference"]);
+    // An old address reaches a card in one step, not through the general rule.
+    expect(redirects.findIndex((rule) => rule.source === "/api/og/reference")).toBeLessThan(redirects.findIndex((rule) => rule.source === "/api/og/:path*"));
   });
 
   it("never points at the docs-for-AI page round 11 removed", async () => {

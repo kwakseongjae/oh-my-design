@@ -8,7 +8,7 @@ import { getLogo, searchLogos } from "../src/lib/mcp/logo";
 import { MERGED_REFERENCES } from "../src/lib/merged-references";
 import { loadReference } from "../src/lib/references/repository.server";
 import { GET as evolution } from "../src/app/api/reference-evolution/[id]/route";
-import { GET as shareCard } from "../src/app/og/reference/route";
+import { GET as shareCard } from "../src/app/og/brand/route";
 import { NextRequest } from "next/server";
 import descriptors from "../src/data/search-descriptors.generated.json";
 
@@ -106,7 +106,7 @@ describe("merged-reference redirects", () => {
     expect(compareReferences({ ids: [removed, "toss"] })).toEqual(compareReferences({ ids: [kept, "toss"] }));
     expect((compareReferences({ ids: [removed, kept] }).references as { id: string }[]).map(({ id }) => id)).toEqual([kept]);
     expect(loadReference(removed)?.entry.id).toBe(kept);
-    const card = async (id: string) => { const answer = await shareCard(new NextRequest(`http://localhost/og/reference?id=${id}`)); return Buffer.from(await answer.arrayBuffer()).equals(Buffer.from(await (await shareCard(new NextRequest(`http://localhost/og/reference?id=${kept}`))).arrayBuffer())); };
+    const card = async (id: string) => { const answer = await shareCard(new NextRequest(`http://localhost/og/brand?id=${id}`)); return Buffer.from(await answer.arrayBuffer()).equals(Buffer.from(await (await shareCard(new NextRequest(`http://localhost/og/brand?id=${kept}`))).arrayBuffer())); };
     expect(await card(removed)).toBe(true);
     // Neither has the artifact; the old id must get the answer the new one gets.
     const artifact = async (id: string) => { const answer = await evolution(new Request("http://localhost/"), { params: Promise.resolve({ id }) }); return [answer.status, await answer.text()]; };

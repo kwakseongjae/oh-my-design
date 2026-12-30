@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SITE_LOCALES, type SiteLocale } from "@/lib/i18n/site-locales";
+import { shareImage } from "@/lib/share-card/section";
 import { notFound } from "next/navigation";
 import { CliDocsRoute } from "@/components/cli-docs/docs-route";
 import { CLI_DOCS } from "@/data/cli-docs";
@@ -60,6 +62,7 @@ export async function generateMetadata({
   const dictionary = CLI_DOCS[rawLocale];
   const title = `${dictionary.nav[page]} — oh-my-design ${dictionary.ui.docs}`;
   const description = pageDescription(rawLocale, page);
+  const image = shareImage("home", (SITE_LOCALES as readonly string[]).includes(rawLocale) ? (rawLocale as SiteLocale) : "en");
   const languages = {
     ...docsAlternates(page),
     "x-default": docsHref("en", page),
@@ -86,13 +89,13 @@ export async function generateMetadata({
       type: "article",
       locale: DOC_OG_LOCALE[rawLocale],
       url: docsHref(rawLocale, page),
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "oh-my-design" }],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image.png"],
+      images: [image.url],
     },
   };
 }
