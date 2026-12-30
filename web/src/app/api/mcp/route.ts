@@ -1,7 +1,8 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { after } from "next/server";
+import { clientIp } from "@/lib/client-ip";
 import { errorEnvelope } from "@/lib/mcp/contracts";
-import { clientIp, countNonMcpGet, MAX_REQUESTS_DAY, mcpRateLimit, originAllowed } from "@/lib/mcp/operations";
+import { countNonMcpGet, MAX_REQUESTS_DAY, mcpRateLimit, originAllowed } from "@/lib/mcp/operations";
 import { MAX_RESPONSE_BYTES, toolResult } from "@/lib/mcp/response";
 import { createMcpServer } from "@/lib/mcp/server";
 

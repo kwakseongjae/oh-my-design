@@ -12,24 +12,31 @@ import type { Page, Response } from "playwright-core";
 import { REGISTRY_BY_ID } from "../src/data/registry.generated";
 import record from "../src/data/refusing-sites.json";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { groupsOf, NAMES, refusalIn, shutFor, shutOut } from "../scripts/lib/robots.mjs";
 import { fetchUrl, launchBrowser, openUrl, phoneAgent, refusal, refusalOf, refusing, Refused, REFUSED_EXIT, siteOf } from "../scripts/lib/open-browser.mjs";
 
-const handed = vi.hoisted(() => ({ launch: [] as unknown[], context: [] as unknown[], listeners: [] as ((response: unknown) => void)[], cdp: [] as [string, unknown][], paused: null as null | ((event: unknown) => void) }));
+const handed = vi.hoisted(() => ({ launch: [] as unknown[], context: [] as unknown[], listeners: [] as ((response: unknown) => void)[], cdp: [] as [string, unknown][], paused: null as null | ((event: unknown) => Promise<void>), failed: null as null | ((request: unknown) => void) }));
 vi.mock("playwright-core", () => ({
   chromium: {
     launch: async (options: unknown) => {
       handed.launch.push(options);
       return {
         version: () => "159.0.1.2",
-        newBrowserCDPSession: async () => ({ on: (_: string, listener: (event: unknown) => void) => { handed.paused = listener; }, send: async (...call: [string, unknown]) => { handed.cdp.push(call); } }),
-        newContext: async (context: unknown) => { handed.context.push(context); return { on: (event: string, listener: (response: unknown) => void) => { if (event === "response") handed.listeners.push(listener); } }; },
+        newBrowserCDPSession: async () => ({
+          on: (_: string, listener: typeof handed.paused) => { handed.paused = listener; },
+          send: async (...call: [string, unknown]) => {
+            if (call[0] === "Target.getTargets") return { targetInfos: [{ type: "page", targetId: "main" }, { type: "page", targetId: "popup" }, { type: "iframe", targetId: "other" }] };
+            handed.cdp.push(call);
+          },
+        }),
+        newContext: async (context: unknown) => { handed.context.push(context); return { on: (event: string, listener: (response: unknown) => void) => { if (event === "response") handed.listeners.push(listener); if (event === "requestfailed") handed.failed = listener; } }; },
       };
     },
   },
 }));
 
 beforeEach(() => { handed.cdp.length = handed.launch.length = handed.context.length = handed.listeners.length = 0; vi.spyOn(console, "error").mockImplementation(() => {}); });
-afterEach(() => { process.exitCode = undefined; vi.restoreAllMocks(); });
+afterEach(() => { process.exitCode = undefined; vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("what the browser is given", () => {
   it("is a launch with no switch, and nothing else can be passed", async () => {
@@ -97,6 +104,7 @@ describe("no script goes round it", () => {
     const parts = read(COLLECTOR).split(/^(?=\/\/ (?:\.\.\/)*(?:web|node_modules)\/\S+$)/m).filter((part) => /^\/\/ (?:\.\.\/)*web\/(?!node_modules)/.test(part));
     const own = parts.join("");
     expect(own).toContain("// web/scripts/lib/open-browser.mjs");
+    expect(own).toContain("// web/scripts/lib/robots.mjs");
     expect(own).toContain("// web/scripts/capture-reference-evidence.ts");
     expect(hidingIn(own)).toEqual([]);
     expect(own.match(new RegExp(LAUNCHES, "g"))).toHaveLength(1);
@@ -148,6 +156,21 @@ describe("a refusal", () => {
     } as unknown as Page;
     return { page, went, waited };
   };
+
+  it("stops before goto for a robots rule, once for the address, and still reads the front page", async () => {
+    const home = "https://shop.example.org/", news = home + "news";
+    const { page, went } = visit({}, [home]);
+    vi.stubGlobal("fetch", async () => new Response("User-agent: *\nDisallow: /news"));
+    await expect(openUrl(page, news)).rejects.toThrow("robots.txt shuts /news for every robot");
+    await expect(openUrl(page, news + "#story")).rejects.toBe(refusalOf(news));
+    expect(refusalOf(news)?.record).toMatchObject({ sites: [], address: news });
+    expect(refusing(news)).toBe(false);
+    expect(refusalOf(home)).toBeNull();
+    await openUrl(page, home);
+    expect(went).toEqual([home]);
+    expect(console.error).toHaveBeenCalledExactlyOnceWith(refusalOf(news)?.message);
+    expect(process.exitCode).toBe(3);
+  });
 
   it("ends the reading before the wait, with one line and exit code 3, and the site is not asked again", async () => {
     const { page, went, waited } = visit();
@@ -203,11 +226,14 @@ describe("a site on the list that something leads to", () => {
   const sites = Object.values(record.references).flatMap((entry) => entry.sites);
 
   it("is not asked for by any browser: each document is held, a listed one fails, any other goes on", async () => {
+    const fetch = vi.fn(async () => new Response(null, { status: 404 }));
+    vi.stubGlobal("fetch", fetch);
     await launchBrowser();
     expect(handed.cdp).toEqual([["Fetch.enable", { patterns: [{ urlPattern: "*", resourceType: "Document", requestStage: "Request" }] }]]);
-    const answer = (url: string) => { handed.cdp.length = 0; handed.paused!({ requestId: "1", request: { url } }); return handed.cdp; };
-    for (const site of sites) for (const url of [`https://${site}/`, `http://www.${site}:8080/a?b=c`]) expect(answer(url), url).toEqual([["Fetch.failRequest", { requestId: "1", errorReason: "BlockedByClient" }]]);
-    for (const url of ["https://served.test/", `https://served.test/?next=https://www.${sites[0]}/`, `https://not-${sites[0]}/`]) expect(answer(url), url).toEqual([["Fetch.continueRequest", { requestId: "1" }]]);
+    const answer = async (url: string) => { handed.cdp.length = 0; await handed.paused!({ requestId: "1", request: { url } }); return handed.cdp; };
+    for (const site of sites) for (const url of [`https://${site}/`, `http://www.${site}:8080/a?b=c`]) expect(await answer(url), url).toEqual([["Fetch.failRequest", { requestId: "1", errorReason: "BlockedByClient" }]]);
+    expect(fetch).not.toHaveBeenCalled();
+    for (const url of ["https://served.test/", `https://served.test/?next=https://www.${sites[0]}/`, `https://not-${sites[0]}/`]) expect(await answer(url), url).toEqual([["Fetch.continueRequest", { requestId: "1" }]]);
     expect(process.exitCode).toBeUndefined();
   });
 
@@ -258,5 +284,145 @@ describe("the list of sites that refuse", () => {
       const own = text.slice(start, text.indexOf("\n// ", start + 1));
       for (const [id, { sites }] of all) for (const site of sites) expect(own.includes(JSON.stringify(site)), `${path} ${id} ${site}`).toBe(true);
     }
+  });
+});
+
+describe("robots.txt", () => {
+  const all = "User-agent: *\nDisallow: /";
+  const home = "https://www.example.org/";
+
+  it("keeps the rule for everyone even with named exceptions, and checks every Claude name separately", () => {
+    expect(NAMES).toEqual(["claude-user", "claudebot", "claude-searchbot", "claude-web", "anthropic-ai"]);
+    expect(refusalIn(all + NAMES.map((name) => `\nUser-agent: ${name}\nAllow: /`).join(""), home)).toBe("robots.txt shuts / for every robot");
+    for (const name of NAMES) {
+      expect(refusalIn(`User-agent: *\nAllow: /\nUser-Agent: ${name.toUpperCase()}\nDisallow: /`, home)).toBe(`robots.txt shuts / for ${name}`);
+    }
+    expect(refusalIn("User-agent: AnotherBot\nDisallow: /", home)).toBeNull();
+  });
+
+  it("joins repeated and shared groups, reads a BOM, CRLF, comments and spaces, and lets the longest rule win", () => {
+    const groups = groupsOf("\uFEFFUser-Agent: ClaudeBot # reader\r\nDisallow: /\r\nUser-agent: other\r\nUser-agent: claudebot\r\nAllow : /shop # open\r\nDisallow: /shop/cart\r\nUser-agent: *\r\nDisallow: /x");
+    expect(shutFor(groups, "ClaudeBot", "/")).toBe("/");
+    expect(shutFor(groups, "claudebot", "/shop")).toBeNull();
+    expect(shutFor(groups, "claudebot", "/shop/cart")).toBe("/shop/cart");
+    expect(shutFor(groups, "another", "/x")).toBe("/x");
+    expect(shutFor(groups, "other", "/")).toBeNull();
+  });
+
+  it("allows ties in either order, an empty disallow and the robots file itself", () => {
+    for (const rules of ["Allow: /\nDisallow: /", "Disallow: /\nAllow: /", "Disallow:"]) expect(refusalIn("User-agent: *\n" + rules, home)).toBeNull();
+    expect(refusalIn(all, home + "robots.txt")).toBeNull();
+  });
+
+  it("matches case, stars, the end of the query and literal punctuation, leaving out the fragment", () => {
+    const text = all + "A/*/x.y?one=*$\nAllow: /A/public/x.y?one=1$";
+    expect(refusalIn(text, home + "A/b/x.y?one=1#two")).toContain("every robot");
+    expect(refusalIn(text, home + "A/public/x.y?one=1")).toBeNull();
+    expect(refusalIn(text, home + "A/public/x.y?one=12")).toContain("every robot");
+    expect(refusalIn(text, home + "a/b/x.y?one=1")).toBeNull();
+    expect(refusalIn(text, home + "A/b/xay?one=1")).toBeNull();
+  });
+
+  it("compares the same octets on both sides, keeping escaped reserved characters literal", () => {
+    for (const [rule, path] of [["한", "%ed%95%9c"], ["%ed%95%9c", "한"], ["%62", "b"], ["b", "%62"], ["a%2fb", "a%2Fb"], ["%2a", "%2A"]]) {
+      expect(refusalIn(all + rule, home + path), rule).toContain("every robot");
+    }
+    expect(refusalIn(all + "a%2fb", home + "a/b")).toBeNull();
+    expect(refusalIn(all + "%2A", home + "anything")).toBeNull();
+    expect(refusalIn(all + "%61\nAllow: /a", home + "a")).toBeNull();
+  });
+
+  it("ignores rules printed inside an HTML response even when served as text", async () => {
+    vi.stubGlobal("fetch", async () => new Response(`  <!DOCTYPE html><pre>\n${all}\n</pre>`));
+    expect(await shutOut("https://html.example.org/")).toBeNull();
+  });
+
+  it("does not ask for local pages, test names or other schemes", async () => {
+    const fetch = vi.fn(async () => new Response(all));
+    vi.stubGlobal("fetch", fetch);
+    for (const url of ["about:blank", "file:///a", "data:text/plain,hi", "ftp://example.org/", "http://localhost:3456", "http://127.0.0.1", "http://[::1]:9876/", "https://a.localhost", "https://a.test./"]) {
+      expect(await shutOut(url), url).toBeNull();
+    }
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("asks once per origin, even while waiting, follows redirects and gives a short automated name", async () => {
+    const fetch = vi.fn(async (_url: string, _options: RequestInit) => new Response(all + "private"));
+    vi.stubGlobal("fetch", fetch);
+    expect(await Promise.all([shutOut(home), shutOut(home + "private")])).toEqual([null, "robots.txt shuts /private for every robot"]);
+    await shutOut("http://www.example.org/");
+    await shutOut("https://www.example.org:8443/");
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([home + "robots.txt", "http://www.example.org/robots.txt", "https://www.example.org:8443/robots.txt"]);
+    expect(fetch.mock.calls[0][1]).toMatchObject({ redirect: "follow", headers: { "user-agent": "AutomatedReader/1.0" } });
+  });
+
+  it("treats any 4xx as missing, without a retry", async () => {
+    const fetch = vi.fn(async (url: string) => new Response(all, { status: Number(new URL(url).hostname.split(".")[0]) }));
+    vi.stubGlobal("fetch", fetch);
+    for (const code of [400, 403, 404, 429, 499]) expect(await shutOut(`https://${code}.example.org/`)).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(5);
+  });
+
+  it.each(["503", "offline"])("retries %s once, then keeps the origin shut for the run", async (failure) => {
+    const fetch = vi.fn(async () => { if (failure === "offline") throw new TypeError("offline"); return new Response(null, { status: 503 }); });
+    vi.stubGlobal("fetch", fetch);
+    const origin = `https://failure-${failure}.example.org`;
+    for (const path of ["/", "/next"]) await expect(fetchUrl(origin + path)).rejects.toThrow(failure === "offline" ? "robots.txt cannot be read" : "robots.txt answers 503");
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(refusing(origin)).toBe(false);
+  });
+
+  it("uses the second answer after a temporary failure", async () => {
+    const fetch = vi.fn().mockRejectedValueOnce(new Error()).mockResolvedValueOnce(new Response(all + "secret"));
+    vi.stubGlobal("fetch", fetch);
+    expect(await shutOut("https://retry.example.org/secret")).toBe("robots.txt shuts /secret for every robot");
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("asks before each fetch redirect and never sends the shut request", async () => {
+    const asked: string[] = [], from = "https://from.example.net/", to = "https://to.example.net/";
+    vi.stubGlobal("fetch", async (url: string) => {
+      asked.push(url);
+      if (url === from) return new Response(null, { status: 302, headers: { location: to + "closed" } });
+      return new Response(url === to + "robots.txt" ? "User-agent: Claude-User\nDisallow: /closed" : "");
+    });
+    await expect(fetchUrl(from)).rejects.toThrow("robots.txt shuts /closed for claude-user");
+    expect(refusalOf(from, to)).toBeNull();
+    expect(asked).toEqual([from + "robots.txt", from, to + "robots.txt"]);
+    expect(console.error).toHaveBeenCalledTimes(1);
+    expect(process.exitCode).toBe(3);
+  });
+
+  it("holds a main frame and a new window, leaving child frames alone even across processes", async () => {
+    const fetch = vi.fn(async () => new Response(all));
+    vi.stubGlobal("fetch", fetch);
+    await launchBrowser();
+    for (const frameId of ["child", "other", "main", "popup"]) {
+      await handed.paused!({ frameId, requestId: frameId, request: { url: `https://${frameId}.frames.example/` } });
+    }
+    expect(handed.cdp.slice(1).map(([method]) => method)).toEqual(["Fetch.continueRequest", "Fetch.continueRequest", "Fetch.failRequest", "Fetch.failRequest"]);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("turns a stopped browser redirect into Refused without marking the page it came from", async () => {
+    const from = "https://start.example/", target = "https://end.example/news";
+    vi.stubGlobal("fetch", async (url: string) => new Response(url === from + "robots.txt" ? "" : all));
+    await (await launchBrowser()).newContext();
+    const page = {
+      opener: async () => null,
+      goto: async () => {
+        await handed.paused!({ frameId: "main", requestId: "redirect", request: { url: target } });
+        if (handed.cdp.at(-1)?.[0] === "Fetch.failRequest") handed.failed!({
+          isNavigationRequest: () => true, frame: () => ({ parentFrame: () => null, page: () => page }), url: () => target,
+          redirectedFrom: () => ({ url: () => from, redirectedFrom: () => null }),
+        });
+        throw new Error("navigation failed");
+      },
+    } as unknown as Page;
+    await expect(openUrl(page, from)).rejects.toThrow("robots.txt shuts / for every robot");
+    expect(refusalOf(from)).toBeNull();
+    expect(refusing(target)).toBe(false);
+    expect(console.error).toHaveBeenCalledTimes(1);
+    expect(process.exitCode).toBe(3);
   });
 });

@@ -217,7 +217,13 @@ describe("every brand page", () => {
     expect(linesOf("doda", "register")).toEqual(["Label: #ffffff", "Padding: 0px", "Hovered, Pressed: #ff8340", "48px, corners 8px"]);
     expect(linesOf("sparkful", "button-primary")).toEqual(["Label: #ffffff", "Padding: 14px 28px", "56px, pill"]);
     expect(linesOf("surveycake", "button-primary")).toEqual(["Background: #3dba90", "Label: #ffffff", "corners 4px"]);
-    expect(linesOf("mailchimp", "login-secondary", "ko")).toEqual(["글자색: #231e15", "여백: 12px 24px", "43.5px, 알약 모양"]);
+    expect(linesOf("mailchimp", "login-secondary", "ko")).toEqual([
+      "글자색: #231e15",
+      "여백: 12px 24px",
+      "올렸을 때: 그림자 rgb(35, 30, 21) 0px 0px 0px 1px, rgb(35, 30, 21) 0px 4.875px 0px 0px, 변형 matrix(1, 0, 0, 1, 0, -4.875)",
+      "눌렀을 때: 그림자 rgb(35, 30, 21) 0px 0px 0px 1px, rgb(35, 30, 21) 0px 3.25px 0px 0px, 변형 matrix(1, 0, 0, 1, 0, -1.625)",
+      "43.5px, 알약 모양",
+    ]);
     for (const id of ["richart", "emag"]) expect(page(id).told.length, id).toBeGreaterThan(0);
     // On record, but in a colour space this page does not draw: said as it is written.
     expect(linesOf("lovable", "header-primary-action")).toEqual(["Background: lab(0 0 0 / 0.88)", "Label: lab(98.2716 0 0)", "Padding: 6px 10px", "32px, corners 8px"]);

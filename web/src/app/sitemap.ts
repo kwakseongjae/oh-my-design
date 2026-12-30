@@ -19,6 +19,8 @@ import { CONNECT_PATH, FAQ_PATH, LOGOS_PATH, SUPPORT_PATH } from "@/components/k
 import { FAQ_LANGUAGES } from "@/components/faq/metadata";
 import { LOGOS_LANGUAGES } from "@/components/logos/metadata";
 import { SUPPORT_LANGUAGES } from "@/components/support/metadata";
+import { NEWYEAR_PATH } from "@/components/newyear/copy";
+import { isOpen as newyearOpen } from "@/lib/newyear/open.server";
 import { SCREENS_PATH, screensServicePath } from "@/components/screens/copy";
 import { publicManifest } from "@/lib/screens/public.server";
 import { screensPublished } from "@/lib/screens/source.server";
@@ -111,6 +113,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       alternates: { languages: LOGOS_ALTERNATES },
     })),
+    // The New Year posters, while the event is open.
+    ...(newyearOpen() ? [{ url: `${siteUrl}${NEWYEAR_PATH}`, changeFrequency: "daily" as const, priority: 0.9 }] : []),
     ...[FAQ_PATH.en, FAQ_PATH.ko].map((path) => ({
       url: `${siteUrl}${path}`,
       changeFrequency: "monthly" as const,

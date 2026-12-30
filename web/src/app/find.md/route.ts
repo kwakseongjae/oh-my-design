@@ -6,7 +6,8 @@
  * endpoint; the CDN keeps an answer for an hour. This code does not log or count the query, or write it back into the
  * page. It is part of the address, though, so unlike a tool call's it can appear in the host's request logs.
  */
-import { clientIp, mcpRateLimit } from "@/lib/mcp/operations";
+import { clientIp } from "@/lib/client-ip";
+import { mcpRateLimit } from "@/lib/mcp/operations";
 import { searchReferences } from "@/lib/mcp/catalog";
 
 export const runtime = "nodejs";

@@ -14,7 +14,7 @@ let root: string;
 beforeAll(() => {
   root = mkdtempSync(join(tmpdir(), "omd-icons-"));
   mkdirSync(join(root, "scripts/lib"), { recursive: true });
-  for (const path of ["package.json", "scripts/harvest-brand-icons.mjs", "scripts/lib/open-browser.mjs", "src/data", ICONS]) cpSync(join(WEB, path), join(root, path), { recursive: true });
+  for (const path of ["package.json", "scripts/harvest-brand-icons.mjs", "scripts/lib/open-browser.mjs", "scripts/lib/robots.mjs", "src/data", ICONS]) cpSync(join(WEB, path), join(root, path), { recursive: true });
   symlinkSync(join(WEB, "node_modules"), join(root, "node_modules"));
 });
 afterAll(() => rmSync(root, { recursive: true }));

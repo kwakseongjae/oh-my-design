@@ -106,4 +106,46 @@ describe("what the brand page may draw, from a reference's own tokens", () => {
       for (const t of m.scale) expect(md, `${id} type ${t.name}`).toContain(`${t.name.toLowerCase()}:`);
     }
   });
+
+  it("enforces the reviewed state rules on the real catalog references", () => {
+    const comp = (id: string, name: string) => model(id).components.find((c) => c.name === name)!;
+    // Unread recorded press stays marked unread so hover never leaks into press.
+    for (const [id, name] of [["hncb", "rates-more"], ["idus", "button-primary"], ["nec", "purpose"], ["railway", "query"]] as const) {
+      expect(comp(id, name).press, `${id}/${name}`).toBe("unread");
+    }
+    // Unrecorded/unmeasured press stays marked unrecorded so hover carries through.
+    expect(comp("corca", "cta-primary").press).toBe("unrecorded");
+    expect(comp("shiftee", "addon-button").press).toBe("read");
+    // Gradient fill in `use` (Odoo), ::after / full-box overlays (Banksalad, SOCAR), and arrow-rotating states (Shiftee).
+    for (const name of ["hero-cta", "advisor", "header-cta"]) expect(comp("odoo", name).states, `odoo/${name}`).toEqual([]);
+    expect(comp("banksalad", "primary-action").states).toEqual([]);
+    expect(comp("socar", "primary-action").states).toEqual([]);
+    expect(comp("socar", "floating-control").states).toEqual([]);
+    expect(comp("shiftee", "features-expander").states.map((s) => s.key)).toEqual(["focus"]);
+    // Focus tint without ring (Ohouse); outward ring + outline without offset (FlixBus, Komoot) stays unread.
+    expect(comp("ohouse", "circular-floating-control").states.find((s) => s.key === "focus")?.paint).toEqual({ fill: "#f7f9fa" });
+    expect(comp("flixbus", "button-search").states.find((s) => s.key === "focus")).toBeUndefined();
+    expect(comp("komoot", "button-primary").states.find((s) => s.key === "focus")).toBeUndefined();
+    // Gousto primary CTA keeps its inset+outline focus, while prose-only press fill leaves press unread.
+    expect(comp("gousto", "button-primary").press).toBe("unread");
+    expect(comp("gousto", "button-primary").states.find((s) => s.key === "focus")?.paint).toEqual({
+      shadow: "inset 0 0 0 1px #ffffff",
+      outline: "2px solid #412dee",
+    });
+    // Whole-record hover references on press resolve when hover is read, and stay unread when hover is unread.
+    expect(comp("portone", "login-button").press).toBe("read");
+    expect(comp("portone", "login-button").states.find((s) => s.key === "pressed")?.paint).toEqual({ fill: "#eeeeee" });
+    expect(comp("rebellions", "button-secondary").press).toBe("read");
+    expect(comp("rebellions", "button-secondary").states.find((s) => s.key === "pressed")?.paint).toEqual({ fill: "#52f756" });
+    expect(comp("rebellions", "contact-pill").press).toBe("read");
+    expect(comp("rebellions", "contact-pill").states.find((s) => s.key === "pressed")?.paint).toEqual({ fill: "#52f756", text: "#24292e" });
+    expect(comp("moreh", "ghost-on-dark-button").press).toBe("read");
+    expect(comp("moreh", "ghost-on-dark-button").states.find((s) => s.key === "pressed")?.paint).toEqual({
+      fill: "rgba(255, 255, 255, 0.06)",
+      border: "1px solid rgba(255, 255, 255, 0.4)",
+    });
+    expect(comp("rebellions", "cta-primary").press).toBe("unread");
+    // Dark-plate translucent change (Citymapper) is preserved rather than judged on white.
+    expect(comp("citymapper", "pill-city").states.map((s) => s.key)).toEqual(["hover", "pressed", "focus"]);
+  });
 });
