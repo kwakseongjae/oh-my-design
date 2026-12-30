@@ -13,6 +13,7 @@ import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { compile, looksUp } from "./compile.mjs";
 import { drawInside, fromLines } from "./inside.mjs";
 import { WEB } from "./page-model.mjs";
+import { veil } from "./veil.mjs";
 import { lineChanges, prepare, put } from "./write.mjs";
 
 const YAML = createRequire(join(WEB, "package.json"))("yaml");
@@ -34,6 +35,7 @@ if (process.argv[1]?.endsWith("fill/file.mjs")) {
   const first = join(home, "DESIGN.before.md"); if (!existsSync(first)) writeFileSync(first, source);
   const before = readFile_(readFileSync(first, "utf8")), after = readFile_(text), look = looksUp(after), strange = after.parts.flatMap((p) => p.strange); if (strange.length) { console.error("not understood:", strange.join("\n")); process.exit(1); }
   const front = split(text).front, parts = after.parts.map((p) => { const from = c.parts.find((x) => x.title.en === p.title); return { name: from.name, title: from.title, use: from.use, screen: from.screen, crop: from.crop, w: from.w, h: from.h, on: from.on, times: from.times, stands: from.stands, lines: p.lines, html: drawInside(p.root, { ...look, slot: (word) => from.slots[word] }) }; });
+  for (const p of c.parts) await veil(home, p, p.crop);
   const count = (f) => ({ colors: f.colors.length, type: f.type.length, rounded: f.rounded, components: f.components, parts: f.parts.length }), of = (list, name) => list.find((x) => x.name === name);
   writeFileSync(join(home, "after.json"), JSON.stringify({ id, name: front.name, read: c.read, before: count(before), after: count(after), look: c.look,
     colors: c.colors.map((x) => ({ name: x.name, value: x.token ? of(after.colors, x.name).value : x.value, token: x.token, role: x.role, use: x.use, area: Math.round(x.area * 1000) / 1000, letters: Math.round(x.letters * 1000) / 1000 })), type: c.type.map((t) => ({ ...of(after.type, t.name), use: t.use, share: Math.round(t.share * 1000) / 1000 })), layout: c.layout, states: c.states, parts, pictures: c.pictures, controls: front.components }, null, 1) + "\n");

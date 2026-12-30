@@ -23,6 +23,9 @@ export function screensOf(home) {
   return { plan, screens: plan.surfaces.map((s) => { const file = join(home, "sweep", s.id, "sweep.json"); return { ...s, d: JSON.parse(readFileSync(file, "utf8")), hash: hashOf(file) }; }) };
 }
 
+/** Pages of the product itself. One that documents its system gives parts, and nothing else. */
+export const lived = (screens) => screens.filter((s) => s.kind !== "design-system");
+
 /** Colours over all screens: what is seen of a fill as a share of the page, letters as a share of the letters. */
 function coloursOf(screens) {
   const map = new Map(), of = (v) => fold(map, v, () => ({ value: v, area: 0, letters: 0, lines: 0, where: new Map(), at: new Set() }));
@@ -58,22 +61,23 @@ function partsOf(screens) {
     }
   }
   const room = { header: 3, search: 2, navigation: 2, tabs: 2, hero: 2, panel: 9, card: 6, field: 2, button: 5, row: 2, tile: 1, shortcut: 1, "stays in place": 3, "chip or tab": 3, "icon button": 2, footer: 2 }, had = {};
-  return kept.sort((a, b) => RANK.indexOf(a.kind) - RANK.indexOf(b.kind) || b.n * b.w * b.h - a.n * a.w * a.h).filter((p) => (had[p.kind] = (had[p.kind] ?? 0) + 1) <= (room[p.kind] ?? 1));
+  const rank = (p) => (RANK.includes(p.kind) ? RANK.indexOf(p.kind) : RANK.length); // what a system documents comes after the product's own
+  return kept.sort((a, b) => rank(a) - rank(b) || b.n * b.w * b.h - a.n * a.w * a.h).filter((p) => (had[p.kind] = (had[p.kind] ?? 0) + 1) <= (room[p.kind] ?? 2));
 }
 const texts = (n) => [...(n.kind === "text" ? [n] : []), ...(n.children ?? []).flatMap(texts), ...(n.over ?? []).flatMap(texts)];
 export const slotsOf = (inside) => texts(inside).filter((t) => t.slot && !["price", "rate", "number", "date", "length", "address"].includes(t.slot));
 
 export function lookOf(screens) {
-  const colours = coloursOf(screens).slice(0, 26).map((c, i) => ({ ...c, at: `c${i + 1}` })), steps = stepsOf(screens).filter((s) => s.share > 0.002).slice(0, 24).map((s, i) => ({ ...s, at: `t${i + 1}` })), parts = partsOf(screens).slice(0, 34).map((p, i) => ({ p: `p${i + 1}`, ...p }));
+  const seen = lived(screens), colours = coloursOf(seen).slice(0, 26).map((c, i) => ({ ...c, at: `c${i + 1}` })), steps = stepsOf(seen).filter((s) => s.share > 0.002).slice(0, 24).map((s, i) => ({ ...s, at: `t${i + 1}` })), parts = partsOf(screens).slice(0, 34).map((p, i) => ({ p: `p${i + 1}`, ...p }));
   const names = new Map(); for (const { d } of screens) for (const [k, v] of Object.entries(d.vars)) { const m = /^#([0-9a-f]{3,8})$/i.exec(v.trim()); const hex = m && (m[1].length === 3 ? "#" + [...m[1]].map((x) => x + x).join("") : v.trim()).toLowerCase(); if (hex) { const had = names.get(hex); if (!had || k.length < had.length) names.set(hex, k); } }
   return { colours: colours.map((c) => ({ ...c, name: names.get(c.value) })), steps, parts };
 }
 
 function write8(screens, look) {
-  const short = Object.fromEntries(screens.map((s, i) => [s.id, String.fromCharCode(65 + i)])), at = (list) => (list.length === screens.length ? "all" : list.map((s) => short[s]).join(""));
+  const short = Object.fromEntries(screens.map((s, i) => [s.id, String.fromCharCode(65 + i)])), at = (list) => (list.length === lived(screens).length ? "all" : list.map((s) => short[s]).join(""));
   const families = [...new Set(look.steps.map((s) => s.family))];
   const text = (cut) => [
-    "## Screens", ...screens.map((s) => `${short[s.id]} ${s.id}: ${s.viewport === "desktop" ? 1440 : 390} wide, ${s.d.page.tall ?? s.d.page.height} tall; middle column ${s.d.layout.centred.slice(0, 2).map((v) => `${v.px}×${v.n}`).join(" ") || "none"}; side ${s.d.layout.left.slice(0, 2).map((v) => v.px).join("/")}; between blocks ${s.d.layout.between.slice(0, 3).map((v) => v.px).join("/") || "-"}; pictures ${pct(s.d.pictures.share)} (${Object.entries(s.d.pictures.kinds).map(([k, n]) => `${k} ${n}`).join(", ")})`),
+    "## Screens", ...screens.map((s) => s.kind === "design-system" ? `${short[s.id]} ${s.id}: the company's own documentation, only the parts it names` : `${short[s.id]} ${s.id}: ${s.viewport === "desktop" ? 1440 : 390} wide, ${s.d.page.tall ?? s.d.page.height} tall; middle column ${s.d.layout.centred.slice(0, 2).map((v) => `${v.px}×${v.n}`).join(" ") || "none"}; side ${s.d.layout.left.slice(0, 2).map((v) => v.px).join("/")}; between blocks ${s.d.layout.between.slice(0, 3).map((v) => v.px).join("/") || "-"}; pictures ${pct(s.d.pictures.share)} (${Object.entries(s.d.pictures.kinds).map(([k, n]) => `${k} ${n}`).join(", ")})`),
     "", "## Colours: area seen, letters written, borders; where; a name in the site's own CSS with this value", ...look.colours.slice(0, cut.c).map((c) => `${c.at} ${c.value} ${at(c.on)} ${[c.area > 0.0005 && `area ${pct(c.area)}`, c.letters > 0.0005 && `text ${pct(c.letters)}`, c.lines && `lines ${c.lines}`].filter(Boolean).join(", ")}; ${c.where.slice(0, cut.w).join("; ")}${c.name ? ` [${c.name.slice(0, 34)}]` : ""}`),
     "", `## Type: size/weight, line, tracking, share of letters. Faces: ${families.map((f, i) => `${i + 1} ${f.slice(0, 40)}`).join("; ")}`, ...look.steps.slice(0, cut.t).map((s) => `${s.at} ${s.size}/${s.weight} ${s.line}${s.track ? ` ${s.track}` : ""} face ${families.indexOf(s.family) + 1} ${at(s.on)} ${pct(s.share)} ${s.tags.join(",")} ${s.ink} "${s.sample.slice(0, 14)}"`),
     "", "## Parts, numbered as in the pictures. After \"words\": what stands in each open place, 1, 2, 3 …", ...look.parts.slice(0, cut.p).map((p) => { const slots = slotsOf(p.inside); return `${p.p} ${short[p.screen]} ${p.kind}${p.n > 1 ? ` ×${p.n}` : ""} ${Math.round(p.w)}×${Math.round(p.h)}${p.stands?.beside > 1 ? `, ${p.stands.beside} side by side` : ""}${slots.length ? `; words ${slots.slice(0, cut.s).map((t, i) => `${i + 1} "${t.words.trim().slice(0, 9)}"`).join(" ")}` : ""}`; }),
@@ -88,7 +92,7 @@ if (process.argv[1]?.endsWith("fill/look.mjs")) {
   const parts = look.parts.slice(0, cut.p);
   writeFileSync(join(to, "look.json"), JSON.stringify({ id: plan.id, sweeps: Object.fromEntries(screens.map((s) => [s.id, s.hash])), colours: look.colours.slice(0, cut.c), steps: look.steps.slice(0, cut.t), parts }, null, 1) + "\n");
   writeFileSync(join(to, "parts-were.json"), JSON.stringify(Object.fromEntries(screens.map((s) => [s.id, Object.fromEntries(s.d.parts.map((p) => [p.id, { kind: p.kind, w: p.w, h: p.h, y: p.y, fill: p.tree.fill, line: p.tree.line }]))])))) ;
-  const sharp = createRequire(join(WEB, "package.json"))("sharp"); for (const s of screens) await sharp(join(home, "sweep", s.id, "view.png")).resize({ width: s.viewport === "desktop" ? 1100 : 390 }).jpeg({ quality: 80 }).toFile(join(to, `view-${s.id}.jpg`));
+  const sharp = createRequire(join(WEB, "package.json"))("sharp"); for (const s of lived(screens)) await sharp(join(home, "sweep", s.id, "view.png")).resize({ width: s.viewport === "desktop" ? 1100 : 390 }).jpeg({ quality: 80 }).toFile(join(to, `view-${s.id}.jpg`));
   const browser = await launchBrowser(), page = await browser.newPage({ viewport: { width: 1500, height: 1100 }, deviceScaleFactor: 1 }), half = Math.ceil(parts.length / 2);
   for (const [i, list] of [parts.slice(0, half), parts.slice(half)].entries()) {
     const cell = (p) => { const k = Math.min(1, 460 / p.w, 420 / p.h); return `<figure><b>${p.p}</b><img src="data:image/png;base64,${readFileSync(join(home, "sweep", p.screen, "parts", `${p.id}.png`)).toString("base64")}" style="width:${p.w * k}px"></figure>`; };

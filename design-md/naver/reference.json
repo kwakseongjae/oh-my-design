@@ -80,27 +80,9 @@
         "inspected": "2026-12-29"
       },
       {
-        "id": "login-phone",
-        "kind": "product",
-        "url": "https://nid.naver.com/nidlogin.login?mode=form&svctype=262144",
-        "inspected": "2026-12-30"
-      },
-      {
-        "id": "join-phone",
-        "kind": "product",
-        "url": "https://nid.naver.com/user2/join/agree?lang=ko_KR",
-        "inspected": "2026-12-30"
-      },
-      {
         "id": "portal-phone",
         "kind": "product",
         "url": "https://m.naver.com/",
-        "inspected": "2026-12-30"
-      },
-      {
-        "id": "search-phone",
-        "kind": "product",
-        "url": "https://m.search.naver.com/search.naver?query=%EB%94%94%EC%9E%90%EC%9D%B8",
         "inspected": "2026-12-30"
       },
       {
@@ -190,27 +172,9 @@
         "captured": "2026-12-29"
       },
       {
-        "id": "login-phone-live",
-        "kind": "product-surface",
-        "url": "https://nid.naver.com/nidlogin.login?mode=form&svctype=262144",
-        "captured": "2026-12-30"
-      },
-      {
-        "id": "join-phone-live",
-        "kind": "product-surface",
-        "url": "https://nid.naver.com/user2/join/agree?lang=ko_KR",
-        "captured": "2026-12-30"
-      },
-      {
         "id": "portal-phone-live",
         "kind": "product-surface",
         "url": "https://m.naver.com/",
-        "captured": "2026-12-30"
-      },
-      {
-        "id": "search-phone-live",
-        "kind": "product-surface",
-        "url": "https://m.search.naver.com/search.naver?query=%EB%94%94%EC%9E%90%EC%9D%B8",
         "captured": "2026-12-30"
       },
       {
@@ -2067,434 +2031,6 @@
         "method": "computed-style",
         "captured": "2026-12-29"
       },
-      "colors.muted": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "text x8",
-        "captured": "2026-12-30"
-      },
-      "colors.surface-raised": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "selector": "background x1; terms-more-button rest.behind",
-        "captured": "2026-12-30"
-      },
-      "typography.account-heading.fontSize": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-heading.fontWeight": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-heading.lineHeight": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-heading.fontFamily": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-heading.use": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-field.fontSize": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-field.fontWeight": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-field.lineHeight": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-field.fontFamily": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-field.use": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-button.fontSize": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-button.fontWeight": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-button.lineHeight": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-button.fontFamily": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-button.use": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-body.fontSize": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-body.fontWeight": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-body.lineHeight": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-body.fontFamily": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "typography.account-body.use": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.type": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.backgroundColor": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\"; .btn_done { background-color: var(--color-primary-background-default) }",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.textColor": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\"; .btn_done .text { color: var(--color-neutral-foreground-static-white) }",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.rounded": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\"; .btn_done { border-radius: var(--radius-s) }",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.height": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.typography": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.pressed": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\" at :active",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.focus": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\" at :focus-visible",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.disabled": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "selector": "form.TermsAgreement_form__0PZ2f > div.TermsAgreement_submit_button_wrap__7S0K3 > button.Text_text__I1k3A.Text_typography_label_medium__WS1Kz \"다음\" at rest",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.use": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-primary.size": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.type": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.backgroundColor": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\"; .dual_item.passkey .btn_done { background-color: var(--color-neutral-background-inverted-alpha-1) }",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.textColor": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\"; .dual_item.passkey .btn_done .text { color: var(--color-neutral-foreground-subtle-1) }",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.rounded": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\"; .btn_done { border-radius: var(--radius-s) }",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.height": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.typography": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.pressed": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\" at :active",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.focus": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\" at :focus-visible",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.use": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.size": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.type": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\"",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.backgroundColor": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\"",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.textColor": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\"; .input_text { color: var(--color-neutral-foreground-default) }",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.border": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\"",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.rounded": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\"",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.height": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\"",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.typography": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\"",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.pressed": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\" at :active",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.focus": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\" at :focus-visible",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.use": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\"",
-        "captured": "2026-12-30"
-      },
-      "components.text-field.size": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.type": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.backgroundColor": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\"; .btn_app_open { background-color: var(--color-primary-background-default) }",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.textColor": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\"; .btn_app_open .text { color: var(--color-neutral-foreground-static-white) }",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.rounded": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\"; .btn_app_open { border-radius: var(--radius-full) }",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.height": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.padding": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.typography": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.pressed": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\" at :active",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.focus": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\" at :focus-visible",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.use": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "computed-style",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\"",
-        "captured": "2026-12-30"
-      },
       "components.button-outline.type": {
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
@@ -2565,27 +2101,21 @@
         "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
         "captured": "2026-12-30"
       },
-      "fonts.roles.login": {
-        "surface_id": "join-phone",
-        "source_id": "join-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
       "colors.phone-ground": {
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
         "method": "computed-style",
         "captured": "2026-12-30"
       },
-      "colors.surface-search": {
-        "surface_id": "search-phone",
-        "source_id": "search-phone-live",
+      "colors.surface-raised": {
+        "surface_id": "home",
+        "source_id": "home-live",
         "method": "computed-style",
         "captured": "2026-12-30"
       },
-      "colors.band": {
-        "surface_id": "search-phone",
-        "source_id": "search-phone-live",
+      "colors.keyword-tint": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
         "method": "computed-style",
         "captured": "2026-12-30"
       },
@@ -2595,21 +2125,15 @@
         "method": "computed-style",
         "captured": "2026-12-30"
       },
-      "colors.search-text": {
-        "surface_id": "search-phone",
-        "source_id": "search-phone-live",
+      "colors.muted": {
+        "surface_id": "home",
+        "source_id": "home-live",
         "method": "computed-style",
         "captured": "2026-12-30"
       },
-      "colors.search-faint": {
-        "surface_id": "search-phone",
-        "source_id": "search-phone-live",
-        "method": "computed-style",
-        "captured": "2026-12-30"
-      },
-      "colors.search-link-phone": {
-        "surface_id": "search-phone",
-        "source_id": "search-phone-live",
+      "colors.portal-blue": {
+        "surface_id": "home",
+        "source_id": "home-live",
         "method": "computed-style",
         "captured": "2026-12-30"
       },
@@ -2658,6 +2182,78 @@
       "typography.feed-title.use": {
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.fontSize": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.fontWeight": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.lineHeight": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.letterSpacing": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.fontFamily": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.use": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.fontSize": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.fontWeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.lineHeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.letterSpacing": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
         "method": "computed-style",
         "captured": "2026-12-30"
       },
@@ -2740,15 +2336,15 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 150,
+      "warnings": 123,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 30,
-      "extension-component-property": 84,
+      "unknown-typography-property": 28,
+      "extension-component-property": 66,
       "missing-primary": 1,
-      "contrast-ratio": 14,
-      "orphaned-tokens": 21
+      "contrast-ratio": 10,
+      "orphaned-tokens": 18
     },
     "findings": [
       {
@@ -2892,31 +2488,19 @@
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.account-heading.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.account-field.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.account-button.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.account-body.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
         "path": "typography.feed-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.feed-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.portal-row.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -2930,90 +2514,6 @@
         "rule": null,
         "path": "typography.post-meta.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-primary.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-primary.pressed",
-        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-primary.focus",
-        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-primary.disabled",
-        "message": "'disabled' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-primary.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-secondary.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-secondary.pressed",
-        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-secondary.focus",
-        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-secondary.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.text-field.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.text-field.border",
-        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.text-field.pressed",
-        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.text-field.focus",
-        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.text-field.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -3390,30 +2890,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.button-pill.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-pill.pressed",
-        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-pill.focus",
-        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-pill.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.button-outline.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -3440,24 +2916,6 @@
         "rule": "missing-primary",
         "path": "colors",
         "message": "No 'primary' color defined. The agent will auto-generate key colors, reducing your control over the palette."
-      },
-      {
-        "severity": "warning",
-        "rule": "contrast-ratio",
-        "path": "components.button-primary",
-        "message": "textColor (#ffffff) on backgroundColor (#03a94d) has contrast ratio 3.09:1, below WCAG AA minimum of 4.5:1."
-      },
-      {
-        "severity": "warning",
-        "rule": "contrast-ratio",
-        "path": "components.button-secondary",
-        "message": "textColor (#2e2e2e) on backgroundColor (#0000000a) has contrast ratio 1.55:1, below WCAG AA minimum of 4.5:1."
-      },
-      {
-        "severity": "warning",
-        "rule": "contrast-ratio",
-        "path": "components.text-field",
-        "message": "textColor (#000000) on backgroundColor (#00000000) has contrast ratio 1.00:1, below WCAG AA minimum of 4.5:1."
       },
       {
         "severity": "warning",
@@ -3512,12 +2970,6 @@
         "rule": "contrast-ratio",
         "path": "components.corporate-nav-link",
         "message": "textColor (#1a1d24) on backgroundColor (#00000000) has contrast ratio 1.25:1, below WCAG AA minimum of 4.5:1."
-      },
-      {
-        "severity": "warning",
-        "rule": "contrast-ratio",
-        "path": "components.button-pill",
-        "message": "textColor (#ffffff) on backgroundColor (#03a94d) has contrast ratio 3.09:1, below WCAG AA minimum of 4.5:1."
       },
       {
         "severity": "warning",
@@ -3588,8 +3040,8 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.muted",
-        "message": "'muted' is defined but never referenced by any component."
+        "path": "colors.phone-ground",
+        "message": "'phone-ground' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
@@ -3600,20 +3052,8 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.phone-ground",
-        "message": "'phone-ground' is defined but never referenced by any component."
-      },
-      {
-        "severity": "warning",
-        "rule": "orphaned-tokens",
-        "path": "colors.surface-search",
-        "message": "'surface-search' is defined but never referenced by any component."
-      },
-      {
-        "severity": "warning",
-        "rule": "orphaned-tokens",
-        "path": "colors.band",
-        "message": "'band' is defined but never referenced by any component."
+        "path": "colors.keyword-tint",
+        "message": "'keyword-tint' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
@@ -3624,20 +3064,14 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.search-text",
-        "message": "'search-text' is defined but never referenced by any component."
+        "path": "colors.muted",
+        "message": "'muted' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.search-faint",
-        "message": "'search-faint' is defined but never referenced by any component."
-      },
-      {
-        "severity": "warning",
-        "rule": "orphaned-tokens",
-        "path": "colors.search-link-phone",
-        "message": "'search-link-phone' is defined but never referenced by any component."
+        "path": "colors.portal-blue",
+        "message": "'portal-blue' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
@@ -3878,6 +3312,8 @@
       "typography.search-title.fontSize",
       "typography.corporate-tab.fontSize",
       "typography.feed-title.fontSize",
+      "typography.feed-text.fontSize",
+      "typography.portal-row.fontSize",
       "typography.post-author.fontSize",
       "typography.post-meta.fontSize",
       "rounded.sm",

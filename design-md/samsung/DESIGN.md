@@ -488,9 +488,9 @@ The one captured desktop viewport repeatedly exposes 12px navigation insets, 24p
 
 ### Pictures
 
-- Photo, in hero, desktop home: Devices held in hands, on the white of the page, cut off by the lower edge.
-- Photo, in product tile; recommended product; product card, phone list: One device, seen from the front, on the same pale grey; often with its reflection below.
-- Icon, in header, desktop; menu row, phone: Thin black lines, never filled.
+- Photo, in Hero, desktop home: Devices held in hands, on the white of the page, cut off by the lower edge.
+- Photo, in Product tile; Recommended product; Product card, phone list: One device, seen from the front, on the same pale grey; often with its reflection below.
+- Icon, in Header, desktop; Menu row, phone: Thin black lines, never filled.
 
 ### Responsive Behavior
 

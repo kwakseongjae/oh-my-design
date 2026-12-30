@@ -19,7 +19,7 @@ import { dirname, join, resolve } from "node:path";
 import { launchBrowser, phoneAgent, refusal } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
 import { shutOut } from "./robots.mjs";
-import { elementsOf, findFixed, findParts, mainControls, paintPage, readLayout, readPictures, readSurfaces, readTexts, saying, STYLES, treeOf } from "./page-read.mjs";
+import { elementsOf, findFixed, findNamed, findParts, mainControls, paintPage, readLayout, readPictures, readSurfaces, readTexts, saying, STYLES, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
 const LONGEST = 12000, SCALE = 2;
@@ -92,7 +92,8 @@ export function keep(home, plan, surface, data) {
   walk.shot = data.shotAt.slice(0, 10); walk.records = [...walk.records.filter((r) => r.key !== surface.id || r.width !== width), record]; writeFileSync(file, JSON.stringify(walk, null, 1) + "\n");
 }
 
-export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR" }, out) {
+/** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. */
+export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR", parts: named }, out) {
   const shut = await shutOut(url); if (shut) return { refused: shut };
   const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
   const context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
@@ -124,7 +125,7 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
     writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
 
     const parts = [];
-    for (const [image, list, max] of [[view, findFixed(met), { w: width, h: fold }], [whole, findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands, varies } of list) {
+    for (const [image, list, max] of [[view, named ? [] : findFixed(met), { w: width, h: fold }], [whole, named ? findNamed(els, named) : findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands, varies } of list) {
       const tree = treeOf(el, f, ["panel", "card", "tile", "hero"].includes(kind) ? els : null); if (!tree) continue;
       // The colour a photo gives at a glance; a sign keeps its own ink.
       const over = []; (function letters(n) { for (const r of n.text?.runs ?? []) over.push([r[0] + f[0], r[1] + f[1], r[2], r[3]]); n.children?.forEach(letters); })(tree);
@@ -133,7 +134,7 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
       const ground = el.on === "picture" ? (await tones(image, [f[0] - 4, f[1] - 4, f[2] + 8, f[3] + 8], max)) : el.on, id = parts.length + 1; await cut(image, f, max).png().toFile(join(out, "parts", `${id}.png`));
       parts.push({ id, kind, n, ...(stands ? { stands } : {}), ...(varies?.length ? { varies } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
     }
-    const states = await statesOf(session, page, mainControls(els), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));
+    const states = named ? {} : await statesOf(session, page, mainControls(els), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));
     const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
     writeFileSync(join(out, "elements.json"), JSON.stringify(elements, null, 1) + "\n");
     const data = {
@@ -154,7 +155,7 @@ if (process.argv[1]?.endsWith("fill/sweep.mjs")) {
   for (const surface of plan.surfaces) {
     if (only && !only.includes(surface.id)) continue;
     const d = await sweep(browser, { locale: plan.locale, ...surface }, join(dirname(planFile), "sweep", surface.id)).catch((error) => ({ failed: String(error).slice(0, 300) }));
-    if (!d.refused && !d.failed) keep(dirname(planFile), plan, surface, d);
+    if (!d.refused && !d.failed && surface.kind !== "design-system") keep(dirname(planFile), plan, surface, d);
     console.log(surface.id, d.refused ? `refused: ${d.refused}` : d.failed ? `failed: ${d.failed}` : `${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}`);
   }
   await Promise.race([browser.close(), new Promise((done) => setTimeout(done, 5000))]); process.exit(0);
