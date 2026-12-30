@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { REGISTRY } from "@/data/registry.generated";
 import { REFERENCE_QUALITY, REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { readReferenceSource } from "../../../scripts/lib/reference-source.mjs";
+import { namesIn } from "@/lib/parts";
 import { compareReferences, getComponentStates, getDesignMd, getReference, getTokens, sectionsOf, summaryFor } from "./catalog";
 import { CATALOG, TOKEN_GROUPS } from "./contracts";
 import { mergedSteps, TOKENS_SHORT } from "./lean";
@@ -192,6 +193,12 @@ it("names the parts of a screen, and gives one with its inside and every colour 
   expect(uses.find((u) => u.path === "colors.canvas")!.value).toBe("#ffffff");
   expect(getComponentStates({ id: "toss" })).not.toHaveProperty("parts");
   expect(getReference({ id: "naver" }).counts.parts).toBe(all.parts!.length);
+  // An app icon has its two colours in round brackets, and nothing else there is a name.
+  const names = (list: string) => ["mail", "envelope", "fill", "on", "brand", "canvas", "white", "author", "food"].filter((n) => namesIn(list).has(n));
+  expect(names("  - app icon (envelope, fill, brand on canvas): 50px × 49px · corner 12px")).toEqual(["brand", "canvas"]);
+  expect(names("  - app icon (mail, regular, white on rgba(0, 0, 0, 0.1)): 50px × 49px")).toEqual(["white"]);
+  expect(names('  - text (author): 14px/400 · canvas\n  - picture (photo: food from above, square, by users): full × 390px\n  - text "brand on white": 14px/400')).toEqual(["canvas"]);
+  const [{ uses: shortcut }] = getComponentStates({ id: "naver", component: "service shortcut" }).parts as { uses: { path: string }[] }[]; expect(shortcut.map((u) => u.path)).toContain("colors.brand");
 });
 
 it("joins a type step into one value, but for what has another source or a stand-in's label", () => {

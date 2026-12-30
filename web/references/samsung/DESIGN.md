@@ -527,20 +527,22 @@ Two rows: small links at the right, below them the logo, the menu and three icon
     - text "고객지원": 14px/700 line 20px track -0.28px · foreground
     - 3 × row: gap 16px
       - text "비즈니스 | 사업자몰 | 패밀리몰": 14px/700 line 20px track -0.28px · foreground
-      - icon: 11.5px × 12px · 3.9px after the one before
+      - icon (arrow-up-right, thin): 11.5px × 12px · foreground · 3.9px after the one before
     - text "삼성스토어": 14px/700 line 20px track -0.28px · foreground
     - text "지속가능경영": 14px/700 line 20px track -0.28px · foreground
   - row: full · gap 24px · pushed apart after 2
-    - picture (drawing): 120px × 19px
+    - logo (wordmark): 120px × 19px · foreground
     - 11 × text "기획전 | 스마트폰/태블릿 | 웨어러블 | TV/영상·음향 | 주방가전 | 리빙가전 | PC/주변기기 | 하만 | 삼성 AI 구독 | AI 신혼가전 | 홀리데이": nav · foreground · 52px after the one before
-    - 3 × icon: 23px × 23px
+    - icon (search, light): 23px × 23px · foreground
+    - icon (shopping-cart, light): 23.5px × 22px · foreground · 16px after the one before
+    - icon (user, light): 16px × 22.5px · foreground · 20px after the one before
 
 ### Hero, desktop home
 
 A photo fills the whole width; the name of the device is part of the picture, the text and the buttons lie on it.
 
 - part: 1440px × 975px · fill canvas
-  - picture (photo): full × 975px · pad 417px 60px 416px 760px · gap 24px
+  - picture (photo: hands holding folding phones, wide, by the company): full × 975px · pad 417px 60px 416px 760px · gap 24px
     - text (one line of the offer): 32px/400 line 39px · foreground · 2 lines
     - row: gap 24px
       - column: gap 1px
@@ -554,7 +556,7 @@ A photo fills the whole width; the name of the device is part of the picture, th
 Four beside each other on the desktop home: a name in the middle at the top, the device below. 4 stand beside each other.
 
 - part: 366px × 342px · content in the middle · row
-  - picture (photo): 342px × 342px · ground surface · pad 23.5px 12px 286.5px
+  - picture (photo: washing machine from the front, square, product shot on #f7f7f7): 342px × 342px · ground surface · pad 23.5px 12px 286.5px
     - text (product): display · foreground · centre
 
 ### Recommended product
@@ -562,7 +564,7 @@ Four beside each other on the desktop home: a name in the middle at the top, the
 Photo on grey, then name, one line and price on white, all from the left. 5 stand beside each other, 8px apart.
 
 - part: 312px × 506px · gap 24px
-  - picture (photo): full × 312px · corner 8px · ground surface
+  - picture (photo: phone from both sides, square, product shot on #f7f7f7): full × 312px · corner 8px · ground surface
   - text (product name): product-name · foreground
   - text (one line about it): lead · ink-supporting · 45.5px after the one before
   - text (price label): 16px/400 line 21px · ink-label · 16.5px after the one before
@@ -574,7 +576,7 @@ Everything needed to choose in one narrow card: photo, colours, storage, price, 
 
 - part: 160.3px × 654px · pad 12.8px 13px 13.8px 14px · gap 15px · fill surface · corner 17.3px
   - text (badge): 10.83px/700 line 15.17px track -0.22px · gnb-active
-  - picture (photo): full × 132px · ground surface · 0.1px after the one before
+  - picture (photo: phone from both sides, square, product shot on #f7f7f7): full × 132px · ground surface · 0.1px after the one before
   - row: gap 11px · centre
     - box: 6.5px × 6.5px · fill foreground · corner round
     - box: 4.3px × 4.3px · fill #b2b2b2 · corner round · 7.6px after the one before
@@ -582,8 +584,7 @@ Everything needed to choose in one narrow card: photo, colours, storage, price, 
   - text (product name): list-name · foreground · 3 lines
   - text (model number): list-meta line 14.08px · foreground · 4px after the one before
   - row: gap 4px · 10.9px after the one before
-    - icon: 12.5px × 12px
-      - icon: 12.5px × 12px
+    - icon (star, fill): 12.5px × 12px · #ffaa4e
     - text (number): 13px/700 line 13px track -0.26px · foreground · some words 400
   - text (colour name): list-meta · foreground
   - box: 21.7px × 21.7px · line 1px solid foreground · corner round · 4.4px after the one before
@@ -597,7 +598,7 @@ Everything needed to choose in one narrow card: photo, colours, storage, price, 
   - text (price label): 13px/700 line 17.33px track -0.26px · foreground · 12.3px after the one before
   - row: gap 2px · 2.1px after the one before
     - text (price): 13px/700 line 19.5px track -0.32px · foreground · some words discount
-    - icon: 13px × 13px
+    - icon (circle-chevron-down, fill): 13px × 13px · foreground
   - text (note): list-meta · foreground · 3 lines · 6.1px after the one before
   - text (points earned): list-meta line 14.08px · foreground · some words points · 12.5px after the one before
   - box: full × 34.5px · pad 7.9px 16.3px 9.2px · fill foreground · corner round · 13.6px after the one before
@@ -605,8 +606,7 @@ Everything needed to choose in one narrow card: photo, colours, storage, price, 
   - box: full × 34.5px · pad 7.8px 16.3px 9.3px · line 1px solid foreground · corner round · 8.7px after the one before
     - text "더 알아보기": 13px/700 line 17.33px track -0.26px · foreground · centre
   - row: gap 7px · 12.7px after the one before
-    - box: 18.4px × 18.4px · content in the middle · row · fill rgba(255, 255, 255, 0.4) · line 1px solid control-line · corner 4px
-      - icon: 14px × 14px
+    - box: 18.4px × 18.4px · fill rgba(255, 255, 255, 0.4) · line 1px solid control-line · corner 4px
     - text "비교하기": list-note line 18.42px · foreground
 
 ### Benefit card
@@ -614,7 +614,7 @@ Everything needed to choose in one narrow card: photo, colours, storage, price, 
 The one card with an outline, for services rather than devices.
 
 - part: 303.3px × 296.8px · pad 35.6px 79.6px 41.1px 34.7px · gap 26px · line 1px solid border · corner 21.7px
-  - picture (small picture): 52px × 52px
+  - picture (drawing: star in a ring, square, by the company): 52px × 52px
   - text (benefit): phone-product-name · foreground
   - text (what one gets): 15.17px/400 line 19.5px track -0.27px · foreground · 2 lines · 7.8px after the one before
   - text "자세히 보기": 17.33px/700 line 23.83px · foreground · 42.3px after the one before
@@ -636,7 +636,7 @@ Rows of the footer menu that open downwards.
 
 - part: 342px × 57px · pushed apart · row · line 0 | 0 | 1px solid border | 0
   - text "계정": phone-menu · foreground
-  - icon: 18px × 10px
+  - icon (chevron-down, thin): 18px × 10px · foreground
 
 ### Buy, phone list
 

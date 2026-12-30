@@ -21,7 +21,7 @@ import { NO_COUNTS, type Popularity } from "@/lib/popularity";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { logoNote, type LogoNote } from "@/lib/logo-page.server";
-import { logoPicture, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
+import { logoPicture, partLogos, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
 import { briefOf, sectionsOf } from "@/lib/mcp/catalog";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
 import { pagesRead } from "@/lib/references/pages-read";
@@ -531,7 +531,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   const components = under("Components"), typography = map(frontmatter.typography);
   const partType = words ? typeOf(id, recorded, map(map(frontmatter.fonts).faces), locale, words, new Set(partsOfFile(components).flatMap((p) => [...namesIn(p.inside)]))) : null;
   const setIn = new Map((partType?.rows ?? []).flatMap((r) => (r.specimen ? [[r.name, `${r.specimen.css}, ${OWN_FACE[locale]}`] as const] : [])));
-  const drawn = words ? trayOf(drawnOf({ id, brand: entry.name, components, colors: map(frontmatter.colors), typography, words, ko: locale === "ko", logo: {}, faces: { of: (step) => setIn.get(step) ?? OWN_FACE[locale], other: [...setIn.values()][0] ?? OWN_FACE[locale] } })) : [];
+  const drawn = words ? trayOf(drawnOf({ id, brand: entry.name, components, colors: map(frontmatter.colors), typography, words, ko: locale === "ko", logo: partLogos(id), faces: { of: (step) => setIn.get(step) ?? OWN_FACE[locale], other: [...setIn.values()][0] ?? OWN_FACE[locale] } })) : [];
 
   const about: About | null = notes ? {
     lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),

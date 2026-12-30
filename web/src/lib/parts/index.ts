@@ -13,5 +13,9 @@ export function partsOf(components: string): Part[] {
   });
 }
 
-/** The words of a list that may name a colour or a type step: words on the screen and words for what stands there are left out. */
-export const namesIn = (inside: string) => new Set(inside.replace(/"[^"]*"|\([^)]*\)/g, " ").match(/[a-z][a-z0-9-]*/gi) ?? []);
+const IN_BRACKETS = /\((?:[^()]|\([^()]*\))*\)/g, APP_ICON = /\bapp icon \([^(),]+, [a-z]+, ((?:[^()]|\([^()]*\))+?) on ((?:[^()]|\([^()]*\))+)\)/g;
+/**
+ * The words of a list that may name a colour or a type step. Words on the screen are left out, and so are words in round
+ * brackets, which say what stands there; only an app icon has its two colours in them: "(mail, fill, brand on canvas)".
+ */
+export const namesIn = (inside: string) => new Set(inside.replace(/"[^"]*"/g, " ").replace(APP_ICON, " $1 $2 ").replace(IN_BRACKETS, " ").match(/[a-z][a-z0-9-]*/gi) ?? []);

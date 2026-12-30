@@ -1,18 +1,17 @@
 /**
- * Names for icons, checked against a set of drawings: Phosphor (@phosphor-icons/core, MIT), one folder for each weight.
+ * Names for icons, checked against the drawings of Lucide (web/scripts/lib/lucide.mjs).
  *
- * A model names an icon by its look. The script holds the name against the set, and then the drawing against the cut: how much of
- * its square the ink covers tells the weight, and how far the two shapes overlap tells whether the name can be right at all.
+ * A model names an icon by its look. The script holds the drawing of that name against the cut: how far the two shapes overlap
+ * tells whether the name can be right at all, and how much of its square the ink covers tells the weight.
  */
 import { createRequire } from "node:module";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { WEIGHTS } from "./marks.mjs";
+import { calledNow, lucide } from "../../web/scripts/lib/lucide.mjs";
+import { iconSvg } from "../../web/src/lib/parts/drawing.mjs";
+import { WEIGHTS } from "../../web/src/lib/parts/list.mjs";
 import { WEB } from "./page-model.mjs";
 
-export const SET = [process.env.OMD_ICONS, join(WEB, "node_modules/@phosphor-icons/core/assets")].filter(Boolean).find((d) => existsSync(d)) ?? null;
-const SIDE = 48, sharp = createRequire(join(WEB, "package.json"))("sharp"), fileOf = (set, name, weight) => join(set, weight, weight === "regular" ? `${name}.svg` : `${name}-${weight}.svg`);
-export const namesIn = (set) => new Set(readdirSync(join(set, "regular")).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)));
+const SIDE = 48, sharp = createRequire(join(WEB, "package.json"))("sharp");
 
 /** Ink as numbers from 0 to 1 on a square, cut to what is drawn; with the box it was cut from. */
 function fitted(ink, w, h) {
@@ -22,13 +21,21 @@ function fitted(ink, w, h) {
   return { out, box: [x0 / w, y0 / h, bw / w, bh / h], cover: out.reduce((n, v) => n + v, 0) / (SIDE * SIDE) };
 }
 const drawn = new Map();
-/** One drawing of the set as ink. */
-export async function drawing(set, name, weight) { const file = fileOf(set, name, weight); if (!drawn.has(file)) { const { data, info } = await sharp(readFileSync(file), { density: 96 }).resize(SIDE * 4, SIDE * 4, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).ensureAlpha().raw().toBuffer({ resolveWithObject: true }); const ink = new Float32Array(info.width * info.height); for (let i = 0; i < ink.length; i++) ink[i] = data[i * 4 + 3] / 255; drawn.set(file, fitted(ink, info.width, info.height)); } return drawn.get(file); }
-/** An icon cut from a picture as ink: how far each point is from the ground around it. */
+/** One drawing of the set as ink, or null when the set has no such name. */
+export async function drawing(name, weight) {
+  const key = `${name}/${weight}`, icon = drawn.has(key) ? null : await lucide(name); if (!drawn.has(key) && !icon) return null;
+  if (icon) { const { data, info } = await sharp(Buffer.from(iconSvg(icon, weight, "m", "").replace("<svg", `<svg width="${SIDE * 4}" height="${SIDE * 4}"`).replaceAll("currentColor", "#000"))).ensureAlpha().raw().toBuffer({ resolveWithObject: true }), ink = new Float32Array(info.width * info.height); for (let i = 0; i < ink.length; i++) ink[i] = data[i * 4 + 3] / 255; drawn.set(key, fitted(ink, info.width, info.height)); }
+  return drawn.get(key);
+}
+/** The colour most of these points have, told from others in steps of 16: an outline or a soft edge does not mix into it. */
+export function mostSeen(points) { const bins = new Map(); for (const p of points) { const key = p.map((v) => v >> 4).join(); (bins.get(key) ?? bins.set(key, []).get(key)).push(p); } const most = [...bins.values()].sort((a, b) => b.length - a.length)[0]; return "#" + [0, 1, 2].map((c) => most.map((p) => p[c]).sort((a, b) => a - b)[most.length >> 1].toString(16).padStart(2, "0")).join(""); }
+/** An icon cut from a picture as ink: how far each point is from the ground around it; and the colour it is seen in. */
 export async function inkOf(png, [left, top, width, height]) {
-  const { data, info } = await sharp(png).extract({ left, top, width, height }).resize({ width: Math.max(width, 96), kernel: "cubic" }).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, at = (x, y) => [0, 1, 2].map((c) => data[(y * w + x) * 3 + c]), rim = []; for (let x = 0; x < w; x += 3) rim.push(at(x, 0), at(x, h - 1)); for (let y = 0; y < h; y += 3) rim.push(at(0, y), at(w - 1, y));
-  const ground = [0, 1, 2].map((c) => rim.map((p) => p[c]).sort((a, b) => a - b)[rim.length >> 1]), far = (p) => Math.hypot(...p.map((v, c) => v - ground[c])), ink = new Float32Array(w * h); let most = 0; for (let i = 0; i < ink.length; i++) { ink[i] = far([data[i * 3], data[i * 3 + 1], data[i * 3 + 2]]); most = Math.max(most, ink[i]); } if (most < 18) return null;
-  for (let i = 0; i < ink.length; i++) ink[i] = Math.min(1, ink[i] / (most * 0.85)); return fitted(ink, w, h);
+  const cut = sharp(png).extract({ left, top, width, height }).removeAlpha(), read = async (from) => { const { data, info: { width: w, height: h } } = await from.raw().toBuffer({ resolveWithObject: true }); return { w, h, points: Array.from({ length: w * h }, (_, i) => [data[i * 3], data[i * 3 + 1], data[i * 3 + 2]]) }; }, small = await read(cut.clone()), { w, h, points } = await read(cut.clone().resize({ width: Math.max(width, 96), kernel: "cubic" }));
+  const rim = []; for (let x = 0; x < w; x += 3) rim.push(points[x], points[(h - 1) * w + x]); for (let y = 0; y < h; y += 3) rim.push(points[y * w], points[y * w + w - 1]);
+  const ground = [0, 1, 2].map((c) => rim.map((p) => p[c]).sort((a, b) => a - b)[rim.length >> 1]), far = (p) => Math.hypot(...p.map((v, c) => v - ground[c])), away = points.map(far), most = away.reduce((a, b) => Math.max(a, b), 0); if (most < 18) return null;
+  const drawn = fitted(Float32Array.from(away, (v) => Math.min(1, v / (most * 0.85))), w, h), strong = small.points.filter((p) => far(p) > most * 0.5);
+  return drawn && { ...drawn, colour: strong.length ? mostSeen(strong) : null, has: (hex) => { const want = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return small.points.filter((p) => p.every((v, c) => Math.abs(v - want[c]) <= 6)).length >= 6; } };
 }
 /** How far two inks lie on each other, 0 to 1, with a point's play in every direction: two hands draw one thing a little differently. */
 export function alike(a, b) {
@@ -42,11 +49,10 @@ export async function sketchAll(tree, png, scale) {
   const { width, height } = await sharp(png).metadata(); await (async function walk(n) { if (n.picture === "icon") { const [x, y, w, h] = n.shape ?? n.box, left = Math.max(0, Math.floor((x - 1.5) * scale)), top = Math.max(0, Math.floor((y - 1.5) * scale)), box = [left, top, Math.min(width - left, Math.ceil((w + 3) * scale)), Math.min(height - top, Math.ceil((h + 3) * scale))]; if (box[2] > 4 && box[3] > 4) { const s = await sketch(png, box); if (s) n.sketch = s; } } for (const k of n.children ?? []) await walk(k); })(tree);
 }
 
-/** The weight of a named icon nearest to the ink of a cut: { weight, score } or { problem }. { later }: no set here to hold the name against, so it is not used. */
-export async function weigh(set, name, ink) {
-  if (!set) return { later: true }; if (!namesIn(set).has(name)) return { problem: `${name} is not an icon of the set` }; if (!ink) return { problem: `the cut of ${name} shows no ink` };
-  const tried = []; for (const weight of WEIGHTS) if (existsSync(fileOf(set, name, weight))) { const d = await drawing(set, name, weight); if (d) tried.push({ weight, score: alike(ink, d), off: Math.abs(d.cover - ink.cover) }); }
-  const best = tried.sort((a, b) => b.score - b.off - (a.score - a.off))[0]; return best && best.score >= 0.45 ? { weight: best.weight, score: Math.round(best.score * 100) / 100 } : { problem: `${name} does not look like the cut (${Math.round((best?.score ?? 0) * 100)}% of the ink lies on it); try another name, or "own"` };
+/** The weight of a named icon nearest to the ink of a cut, and its colour: { weight, score, ink } or { problem }. `filled`, when a reader has said so, settles that much; `colour` is one the reader saw, and the cut has to have it. */
+export async function weigh(name, ink, { filled, colour } = {}) {
+  if (!(await lucide(name))) { const now = calledNow(name); return { problem: now ? `${name} is called ${now} now` : `${name} is not an icon of the set` }; } if (!ink) return { problem: `the cut of ${name} shows no ink` };
+  const tried = []; if (colour && !ink.has(colour)) return { problem: `the cut of ${name} has nothing in ${colour}` };
+  for (const weight of WEIGHTS) { if (filled !== undefined && filled !== (weight === "fill")) continue; const d = await drawing(name, weight); if (d) tried.push({ weight, score: alike(ink, d), off: Math.abs(d.cover - ink.cover) }); }
+  const best = tried.sort((a, b) => b.score - b.off - (a.score - a.off))[0]; return best && best.score >= 0.45 ? { weight: best.weight, score: Math.round(best.score * 100) / 100, ink: colour ?? ink.colour } : { problem: `${name} does not look like the cut (${Math.round((best?.score ?? 0) * 100)}% of the ink lies on it); try another name, or "own"` };
 }
-/** The paths of a drawing and the part of its square that holds ink, to draw it as large as it was measured. */
-export async function svgOf(set, name, weight) { const text = readFileSync(fileOf(set, name, weight), "utf8"), [, , w, h] = /viewBox="([^"]+)"/.exec(text)[1].split(/\s+/).map(Number), d = await drawing(set, name, weight), [x, y, bw, bh] = d.box; return { inner: text.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, ""), view: [x * w, y * h, bw * w, bh * h].map((v) => Math.round(v * 100) / 100).join(" ") }; }

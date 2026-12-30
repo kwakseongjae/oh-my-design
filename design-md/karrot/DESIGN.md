@@ -979,13 +979,13 @@ Each list is one part from the outside in: a row or a column with its padding an
 Logo on the left; on the right a plain link, the orange button, an outlined button and the country.
 
 - part: 1440px × 64px · pad 0px 16px · gap 6px · pushed apart after 1 · row · fill canvas
-  - picture (drawing): 80px × 30.4px
+  - logo (combined): 80px × 27px
   - text "Sign In": t4Medium · foreground
   - box: 71.5px × 36px · content in the middle · gap 4px · row · fill primary · corner round · 19.9px after the one before
-    - icon: 11px × 11px
+    - icon (plus, bold): 11px × 11px · canvas
     - text "Sell": t4Bold · canvas
   - box: 109.7px × 36px · content in the middle · gap 4px · row · line 1px solid rgba(0, 15, 51, 0.137) · corner round
-    - icon: 13px × 13px
+    - icon (info, bold): 13px × 13px · foreground
     - text "About us": t4Bold · foreground
   - box: 40px × 40px · content in the middle · row · line 1px solid rgba(0, 15, 51, 0.137) · corner round
     - text "🇺🇸": t6Bold line 18px · foreground
@@ -995,12 +995,12 @@ Logo on the left; on the right a plain link, the orange button, an outlined butt
 Place and distance on the left, then the field, then a round button. The outline is charcoal at rest too.
 
 - part: 744px × 60px · pad 0px 16px · gap 16px · pushed apart after 4 · row · fill canvas · corner round · shadow rgba(0, 0, 0, 0.1) 0px 2px 10px 0px, rgb(26, 28, 32) 0px 0px 0px 2px
-  - icon: 14px × 15px
+  - icon (map-pin, regular): 14px × 15px · foreground
   - text (place and distance): t4Medium line 16.8px · foreground · 4px after the one before
   - rule: 1px × 20px · rgba(0, 15, 51, 0.137)
   - text "What are you looking for?": 18px/400 line 20px · foreground-muted
   - box: 36px × 36px · content in the middle · row · fill background · corner round
-    - icon: 15px × 14.5px
+    - icon (search, regular): 15px × 14.5px · disabled
 
 ### Category tab, US web
 
@@ -1014,7 +1014,7 @@ One of a row over the listings. The chosen one has the grey fill `background`; t
 One thing for sale. Clothes and shoes have a size tag on the photo; other things have none. 7 stand beside each other, 16px apart.
 
 - part: 187.4px × 252.4px
-  - picture (photo): full × 187.4px · corner 6px · pad 8px 134.2px 159.4px 8px · row
+  - picture (photo: pair of shoes, square, by users): full × 187.4px · corner 6px · pad 8px 134.2px 159.4px 8px · row
     - box: 45.2px × 20px · content in the middle · row · fill background · corner 4px
       - text (size): t1Bold · foreground-muted
   - text (price): t5Bold · foreground · 8px after the one before
@@ -1026,11 +1026,11 @@ One thing for sale. Clothes and shoes have a size tag on the photo; other things
 A setting, a person or a choice, as wide as the screen. The icons on both sides can be left out.
 
 - part: 360px × 66px · pad 0px 16px · gap 12px · pushed apart after 2 · row
-  - icon: 21px × 21px
+  - icon (circle-user-round, regular): 21px × 21px · foreground
   - column: gap 2px
     - text (row name): t5Regular · foreground
     - text (second line): t3Regular · muted
-  - icon: 17px × 17px
+  - icon (info, regular): 17px × 17px · muted
 
 ### Chip, SEED
 
@@ -1062,7 +1062,7 @@ A hint inside the page. Blue, green, yellow and red versions pair a pale fill wi
 
 - part: 316px × 85px · pad 0px 14px · pushed apart · row · fill background · corner 10px
   - text (notice): t4Regular · foreground · 3 lines
-  - icon: 8px × 13px
+  - icon (chevron-right, light): 8px × 13px · foreground
 
 ### Manner temperature, SEED
 
@@ -1084,12 +1084,12 @@ One figure about the company, with a thin line below. On a desktop the figures s
 A tall picture from edge to edge, a short text and a charcoal button. This is the phone version.
 
 - part: 390px × 874px · pad 0px 0px 60px · gap 24px
-  - picture (film): full × 580px
+  - picture (film: person tidying a room, tall, by the company): full × 580px
   - text (story title): 20px/700 line 30px track -0.6px · foreground · set in 24px 24px
   - text (story text): 14px/400 line 24px track -0.6px · foreground · 4 lines · set in 24px 24px · 8px after the one before
   - box: 207.3px × 50px · content in the middle · gap 8px · row · fill foreground · corner round · set in 24px 158.7px · 26.5px after the one before
     - text (link to the story): 16px/400 · canvas
-    - icon: 15px × 14.5px
+    - icon (arrow-right, light): 15px × 14.5px · canvas
 
 ### Marketing Web
 

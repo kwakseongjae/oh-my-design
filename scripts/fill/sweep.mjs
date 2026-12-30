@@ -18,7 +18,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { dirname, join, resolve } from "node:path";
 import { launchBrowser, phoneAgent, refusal } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
-import { sketchAll } from "./icons.mjs";
+import { mostSeen, sketchAll } from "./icons.mjs";
 import { shutOut } from "./robots.mjs";
 import { elementsOf, findFixed, findNamed, findParts, mainControls, paintPage, readLayout, readPictures, readSurfaces, readTexts, saying, STYLES, treeOf } from "./page-read.mjs";
 
@@ -40,8 +40,8 @@ const cut = (image, [x, y, w, h], max) => { const left = Math.max(0, Math.round(
 export const sign = async (image, box, max, over = []) => {
   const { data, info } = await cut(image, box, max).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, at = (x, y) => [0, 1, 2].map((i) => data[(y * w + x) * 3 + i]), around = await tones(image, [box[0] - 2, box[1] - 2, box[2] + 4, box[3] + 4], max), ground = [1, 3, 5].map((i) => parseInt(around.slice(i, i + 2), 16));
   let x0 = w, y0 = h, x1 = -1, y1 = -1; const inks = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (over.some((b) => x > (b[0] - box[0]) * SCALE - 6 && x < (b[0] + b[2] - box[0]) * SCALE + 6 && y > (b[1] - box[1]) * SCALE - 4 && y < (b[1] + b[3] - box[1]) * SCALE + 4)) continue; const c = at(x, y), d = Math.abs(c[0] - ground[0]) + Math.abs(c[1] - ground[1]) + Math.abs(c[2] - ground[2]); if (d < 60) continue; inks.push([d, c]); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-  if (!inks.length) return null; inks.sort((a, b) => b[0] - a[0]); const strong = inks.slice(0, Math.max(1, Math.round(inks.length * 0.4))), mean = [0, 1, 2].map((i) => Math.round(strong.reduce((n, [, c]) => n + c[i], 0) / strong.length));
-  return { ink: "#" + mean.map((n) => n.toString(16).padStart(2, "0")).join(""), shape: [x0, y0, x1 - x0 + 1, y1 - y0 + 1].map((n) => n / SCALE) };
+  if (!inks.length) return null; const most = inks.reduce((n, [d]) => Math.max(n, d), 0);
+  return { ink: mostSeen(inks.filter(([d]) => d > most / 2).map(([, c]) => c)), shape: [x0, y0, x1 - x0 + 1, y1 - y0 + 1].map((n) => n / SCALE) };
 };
 /** The colour that is seen most along the edge of a box. */
 const tones = async (image, box, max, least = 0) => { const { data, info } = await cut(image, box, max).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, n = new Map(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x += y < 2 || y > h - 3 ? 1 : w - 1 || 1) { const k = (y * w + x) * 3, c = [0, 1, 2].map((i) => data[k + i]), key = c.map((v) => v >> 3).join(); const v = n.get(key) ?? n.set(key, { c, n: 0 }).get(key); v.n++; } const all = [...n.values()], { c, n: most } = all.sort((a, b) => b.n - a.n)[0]; if (all.reduce((sum, v) => sum + v.n, 0) * least > most) return null; return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join(""); };

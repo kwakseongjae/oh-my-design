@@ -6,7 +6,7 @@
  * held against the file as it was: a field, a claim, a source or a line that changed and that nobody named is a problem.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -36,6 +36,16 @@ export function lineChanges(before, after) {
   finally { rmSync(dir, { recursive: true }); }
 }
 
+/**
+ * The Korean of what the file says in English, for its page: web/src/data/brand-parts/<id>.json. Every colour, step, part and word
+ * in round brackets has one, and only one; a page is no place for backticks.
+ */
+export function koreanOf(c) {
+  const problems = [], ko = (what, said) => { if (!said) problems.push(`${what} has no Korean`); else if (said.includes("`")) problems.push(`${what}: the Korean has a backtick in it`); return said; }, slots = {}, name = (value) => c.colors.find((x) => x.token && x.value === value)?.name ?? value;
+  for (const p of c.parts) for (const [en, said] of Object.entries(p.slots)) { if (slots[en] && slots[en] !== said) problems.push(`"${en}" is ${slots[en]} in one part and ${said} in another`); slots[en] = ko(`"${en}"`, said); }
+  return { problems, words: { read: c.read, colors: Object.fromEntries(c.colors.map((x) => [x.token ? x.name : x.value, ko(x.name, x.use.ko)])), type: Object.fromEntries(c.type.map((t) => [t.name, ko(t.name, t.use.ko)])), parts: Object.fromEntries(c.parts.map((p) => [p.title.en, { title: ko(p.name, p.title.ko), use: ko(p.name, p.use.ko), on: name(p.on) }])), slots } };
+}
+
 /* ─────────── the body ─────────── */
 
 /** The section of a heading, up to the next one of its level or above. */
@@ -60,7 +70,7 @@ function sections(c) {
 }
 
 export function prepare(id, c) {
-  const dir = join(WEB, "references", id), before = sourceOf(id), fm = structuredClone(before.fm), { tokens, verification_v2: v2 } = fm, named = new Set(), added = [], problems = [...c.wrong], moved = [], came = [], went = []; let { body } = before;
+  const dir = join(WEB, "references", id), before = sourceOf(id), fm = structuredClone(before.fm), { tokens, verification_v2: v2 } = fm, named = new Set(), added = [], korean = koreanOf(c), problems = [...c.wrong, ...korean.problems], moved = [], came = [], went = []; let { body } = before;
   if (problems.length) return { problems };
 
   /* where: a surface and a source for each screen, and for each published file */
@@ -114,7 +124,7 @@ export function prepare(id, c) {
   problems.push(...strays.map((s) => `changes though nobody named it: ${s}`));
   // Read on these screens, now or in an earlier run of the same day.
   const ours = (path, from) => { const known = v2.claims[`tokens.${path}`], source = known && v2.sources.find((s) => s.id === known.source_id); return source?.url === from.url && known.captured === from.date; };
-  return { problems, dir, text, made, disk, added, moved, ours, low };
+  return { problems, dir, text, made, disk, added, moved, ours, low, words: korean.words };
 }
 
 /** The record beside the file: where each new thing was read, and what was moved out of the file. */
@@ -125,6 +135,6 @@ function recordOf(c, { moved, ours }) {
 }
 
 export function put(id, c, result) {
-  writeReference(result.dir, result.text); const { proof, moved } = recordOf(c, result);
+  writeReference(result.dir, result.text); const words = join(WEB, "src/data/brand-parts"); mkdirSync(words, { recursive: true }); writeFileSync(join(words, `${id}.json`), `${JSON.stringify(result.words, null, 1)}\n`); const { proof, moved } = recordOf(c, result);
   for (const dir of [result.dir, join(ROOT, "design-md", id)]) { const record = join(dir, ".verification.md"); if (!existsSync(record)) continue; const old = readFileSync(record, "utf8").split(/^(?=## )/m), at = old.findIndex((p) => p.startsWith(`${proof.split("\n")[0]}\n`)); if (at < 0) old.push(`\n${proof}`); else old[at] = `${proof}\n`; if (moved) old.push(`\n${moved}`); writeFileSync(record, `${old.join("").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`); }
 }

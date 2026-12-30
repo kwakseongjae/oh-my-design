@@ -7,24 +7,29 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { compile, looksUp, stateWords } from "../../scripts/fill/compile.mjs";
-import { readFile_ } from "../../scripts/fill/file.mjs";
+import { compile, stateWords } from "../../scripts/fill/compile.mjs";
+import { drawnWith, readFile_ } from "../../scripts/fill/file.mjs";
 import { inkOf, weigh } from "../../scripts/fill/icons.mjs";
-import { drawInside, fromLines, insideOf, linesOf, toLines } from "../../scripts/fill/inside.mjs";
+import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
 import { hashOf } from "../../scripts/fill/look.mjs";
-import { markFor, readMark, sayMark } from "../../scripts/fill/marks.mjs";
+import { markFor } from "../../scripts/fill/marks.mjs";
 import { agreement, partsOf, plainColour } from "../../scripts/fill/published.mjs";
 import { refusalIn } from "../../scripts/fill/robots.mjs";
 import { toCover } from "../../scripts/fill/veil.mjs";
-import { prepare, sourceOf, textOf } from "../../scripts/fill/write.mjs";
+import { koreanOf, prepare, sourceOf, textOf } from "../../scripts/fill/write.mjs";
 import { renderReference } from "../../scripts/design-md-v3/writer.mjs";
+import { comesBack, lucide } from "../scripts/lib/lucide.mjs";
+import { drawPart, type PartLook } from "@/lib/parts/draw";
+import { drawing, fitting, subjectOf } from "@/lib/parts/drawing.mjs";
+import { fromLines, linesOf, marksOf, readMark, sayMark } from "@/lib/parts/list.mjs";
+import stock from "@/data/stock.json";
 
 const type = { family: "Pretendard, sans-serif", size: 16, weight: 600, line: 21, track: 0 };
 const text = (box: number[], words: string, more = {}) => ({ box, z: 2, text: { ...type, color: "#ffffff", on: "#0a7f3f", runs: [[...box, words, 3]], ...more } });
 const button = { id: 1, kind: "button", n: 1, x: 20, y: 300, w: 350, h: 48, on: "#ffffff", tree: { box: [0, 0, 350, 48], z: 1, fill: "#0a7f3f", radius: 8, children: [text([155, 13.5, 40, 21], "Sign in", { own: true })] } };
 const card = { id: 2, kind: "card", n: 6, x: 10, y: 400, w: 200, h: 260, on: "#ffffff", stands: { beside: 2, across: 10 }, tree: { box: [0, 0, 200, 260], z: 1, fill: "#ffffff", line: "1px solid #e5e5e5", radius: 12, children: [{ box: [0, 0, 200, 200], z: 2, picture: "photo", tone: "#888888" }, text([12, 212, 120, 21], "Today's news", { color: "#111111" })] } };
 const POINTER = "npm:@made-up/css@1.2.3/vars.css#--accent", published = [{ ref: "npm:@made-up/css@1.2.3", rows: [{ name: "--accent", value: "var(--orange)", end: "#F60", theme: "", at: POINTER }, { name: "--accent", value: "#ffb080", theme: "dark", at: POINTER }, { name: "--lost", value: "var(--nowhere)", theme: "", at: "npm:@made-up/css@1.2.3/vars.css#--lost" }, { name: "--inset", value: "#123456", theme: ".card", at: "npm:@made-up/css@1.2.3/vars.css#--inset" }], parts: [{ component: "button", prop: "minHeight", value: "52px", at: "rootage:made-up.example/rootage@2.0.0/components/button.json#/data/0/root/minHeight" }] }];
-const reading = { look: { line: "One line.", paragraph: "One paragraph.", points: ["One point."] }, colors: [{ at: "c1", name: "made-up-green", role: "accent", use: "the main button" }], type: [{ at: "t1", name: "made-up-button", use: "buttons" }], parts: [{ at: "p1", name: "sign-in", title: "Sign in", use: "Signs in." }, { at: "p2", name: "news-card", title: "News card", use: "One story.", words: { 1: "headline" } }] };
+const reading = { look: { line: "One line.", paragraph: "One paragraph.", points: ["One point."] }, colors: [{ at: "c1", name: "made-up-green", role: "accent", use: { en: "the main button", ko: "주 버튼" } }], type: [{ at: "t1", name: "made-up-button", use: { en: "buttons", ko: "버튼" } }], parts: [{ at: "p1", name: "sign-in", title: { en: "Sign in", ko: "로그인" }, use: { en: "Signs in.", ko: "로그인합니다." } }, { at: "p2", name: "news-card", title: { en: "News card", ko: "소식 카드" }, use: { en: "One story.", ko: "소식 하나입니다." }, words: { 1: { en: "headline", ko: "제목" } } }] };
 
 let home: string;
 const read = (change: object = {}) => { writeFileSync(join(home, "reading.json"), JSON.stringify({ ...structuredClone(reading), ...change })); return compile(home); };
@@ -59,6 +64,7 @@ describe("a reading is refused", () => {
     ["for a published name that ends in no value", { colors: [{ at: POINTER.replace("accent", "lost"), name: "x", role: "accent", use: "" }] }, "which is not a value"],
     ["for a published value that holds only under a selector", { colors: [{ at: POINTER.replace("accent", "inset"), name: "x", role: "accent", use: "" }] }, "holds only under .card"],
     ["for a size that stands there in two faces", { type: [{ at: "form:20/700/30", name: "x", use: "" }] }, "in more than one face"],
+    ["for a colour of an icon that is not in the reading", { parts: [{ ...reading.parts[1], marks: { 1: { icon: "bell", ink: "gold" } } }] }, "gold is not a colour of this reading"],
     ["for a control without a state that was read", { parts: [{ ...reading.parts[0], type: "button" }] }, "needs a state that was read"],
   ])("%s", (_, change, said) => expect(read(change).wrong.join("\n")).toContain(said));
   it("for another sweep than the one it was made from", () => {
@@ -73,7 +79,7 @@ describe("a value the company publishes", () => {
     expect(wrong).toEqual([]); expect(colors[0]).toMatchObject({ value: "#ff6600", from: { kind: "published", version: "1.2.3", url: "https://cdn.jsdelivr.net/npm/@made-up/css@1.2.3/vars.css", pointer: POINTER } }); expect(controls[0].values.height).toBe("52px");
   });
   it("goes into the file with that pointer as its evidence, and changes nothing nobody named", () => {
-    const c = read({ colors: [{ at: POINTER, name: "made-up-orange", role: "accent", use: "the accent" }] }), { problems, made } = prepare("karrot", { ...c, wrong: [] });
+    const c = read({ colors: [{ at: POINTER, name: "made-up-orange", role: "accent", use: { en: "the accent", ko: "강조" } }] }), { problems, made } = prepare("karrot", { ...c, wrong: [] });
     expect(problems.filter((p: string) => !/states stand only/.test(p))).toEqual([]); const side = JSON.parse(made!.sidecarJson).verification_v2, claim = side.claims["colors.made-up-orange"];
     expect(claim).toMatchObject({ method: "official-doc", selector: POINTER }); expect(side.sources.find((s: { id: string }) => s.id === claim.source_id)).toMatchObject({ kind: "official-doc", url: "https://cdn.jsdelivr.net/npm/@made-up/css@1.2.3/vars.css" });
   });
@@ -107,6 +113,12 @@ it("says a state in words, and leaves the browser's own ring to the browser", ()
   expect(stateWords([])).toBe("no change"); expect(stateWords([{ on: "itself", what: "background-color", to: "rgb(255, 255, 255)" }, { on: "itself", what: "outline-style", to: "auto" }])).toBe("fill #ffffff, the browser's own ring");
 });
 
+it("asks for the Korean of everything, once and without backticks", () => {
+  const say = (en: string, ko?: string) => ({ en, ko }), part = (name: string, slots: object) => ({ name, title: say(name, "카드"), use: say("", "이야기 하나입니다."), on: "#ffffff", slots }), c = { read: "2026-12-30", colors: [{ name: "canvas", value: "#ffffff", token: true, use: say("", "바탕") }], type: [], parts: [part("card", { author: "글쓴이" })] };
+  expect(koreanOf(c)).toEqual({ problems: [], words: { read: "2026-12-30", colors: { canvas: "바탕" }, type: {}, parts: { card: { title: "카드", use: "이야기 하나입니다.", on: "canvas" } }, slots: { author: "글쓴이" } } });
+  expect(koreanOf({ ...c, parts: [...c.parts, part("row", { author: "작가" })] }).problems[0]).toContain("in one part and"); expect(koreanOf({ ...c, type: [{ name: "body", use: say("text") }] }).problems).toEqual(["body has no Korean"]); expect(koreanOf({ ...c, type: [{ name: "body", use: say("", "`canvas` 위") }] }).problems[0]).toContain("backtick");
+});
+
 /* ─────────── files as they are ─────────── */
 
 const REFERENCES = resolve(__dirname, "../references"), withParts = readdirSync(REFERENCES).filter((id) => { const f = join(REFERENCES, id, "DESIGN.md"); return existsSync(f) && /^- part:/m.test(readFileSync(f, "utf8")); });
@@ -125,17 +137,33 @@ describe("the files that have parts", () => {
     expect(new Set(headings).size).toBe(headings.length);
     for (const p of parts) { expect(headings).toContain(p.title); expect(p.strange).toEqual([]); expect(p.lines[0].startsWith("- part: ")).toBe(true); expect(linesOf(p.root as never)).toEqual(p.lines); }
   });
-  it.each(withParts)("%s: a drawing holds every size, space, fill, corner and text style of the list", (id) => {
-    const file = readFile_(readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8")), look = looksUp(file) as { color(v: string): string | undefined; type(v: string): { size: number; weight: number; line?: number } | undefined; literal(v: string): { size: number; weight: number; line?: number } }, color = (v: string) => look.color(v) ?? v;
-    for (const p of file.parts) (function same(n: Node_, el: ReturnType<typeof elements>, at: string) {
-      const { style } = el, tall = style.height ?? style["min-height"]; if (typeof n.w === "number") expect([at, style.width]).toEqual([at, n.inset?.[1] === undefined || !style["margin-left"] ? `${n.w}px` : `calc(100% - ${Math.round((n.inset[0] + n.inset[1]) * 10) / 10}px)`]); if (n.h !== undefined) expect([at, tall]).toEqual([at, `${n.h}px`]);
-      if (n.kind === "text") { const t = look.type(n.type!) ?? look.literal(n.type!); expect([at, style.font?.startsWith(`${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} `), style.color]).toEqual([at, true, color(n.ink!)]); return; }
-      if (n.kind === "icon") return; if (n.pad) expect([at, style.padding]).toEqual([at, n.pad]); if (n.gap) expect([at, style.gap]).toEqual([at, `${n.gap}px`]); if (n.fill && !/gradient/.test(n.fill)) expect([at, style.background]).toEqual([at, color(n.fill)]); if (n.corner) expect([at, style["border-radius"]]).toEqual([at, n.corner === "round" ? "999px" : n.corner]); if (n.shadow) expect([at, style["box-shadow"]]).toEqual([at, n.shadow]);
-      if ((n as { grid?: unknown }).grid) return; let i = 0; for (const k of n.children) { for (let c = 0; c < (k.n ?? 1); c++) { expect(el.children[i], at).toBeDefined(); same(k, el.children[i++], `${at} > ${k.kind}`); } } expect([at, el.children.length]).toEqual([at, i]);
-    })(p.root as never, elements(drawInside(p.root, look)), `${id}, ${p.title}`);
+  it.each(withParts)("%s: a drawing holds every size, space, fill, corner and text style of the list, and nothing from elsewhere", async (id) => {
+    const file = readFile_(readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8")), { look, kept } = await drawnWith(id, file), color = (v: string) => (look.colors as Record<string, string>)[v] ?? v, steps = look.typography as Record<string, { fontSize: string; fontWeight: number; lineHeight?: string }>;
+    for (const p of file.parts) {
+      const { html, width, height } = drawing(p.lines.join("\n"), { ...look, part: p.title }, kept)!; const box = p.root as unknown as Node_, ring = /0px 0px 0px (\d+)px/.exec(box.shadow ?? ""), more = ring ? 2 * +ring[1] : 0; expect([width, height]).toEqual([(box.w as number) + more, box.h! + more]); // an outline that is a shadow stands outside the box
+      (function same(n: Node_, el: ReturnType<typeof elements>, at: string) {
+        const { style } = el, tall = style.height ?? style["min-height"]; if (typeof n.w === "number") expect([at, style.width]).toEqual([at, n.inset?.[1] === undefined || !style["margin-left"] ? `${n.w}px` : `calc(100% - ${Math.round((n.inset[0] + n.inset[1]) * 10) / 10}px)`]); if (n.h !== undefined) expect([at, tall]).toEqual([at, `${n.h}px`]);
+        if (n.kind === "text") { const [, name, line] = /^([a-z][a-zA-Z0-9-]*)?(?:.*? line ([\d.]+)px)?/.exec(n.type!)!, step = steps[name], own = /^([\d.]+)px\/(\d+)/.exec(n.type!); expect([at, style.font?.startsWith(`${step?.fontWeight ?? own![2]} ${step?.fontSize ?? `${own![1]}px`}/${line ? `${line}px` : step?.lineHeight ?? "normal"} `), style.color]).toEqual([at, true, color(n.ink!)]); return; }
+        if (n.kind === "icon") return; if (n.pad) expect([at, style.padding]).toEqual([at, n.pad]); if (n.gap) expect([at, style.gap]).toEqual([at, `${n.gap}px`]); if (n.fill && !/gradient/.test(n.fill)) expect([at, style.background]).toEqual([at, color(n.fill)]); if (n.corner) expect([at, style["border-radius"]]).toEqual([at, n.corner === "round" ? "999px" : n.corner]); if (n.shadow) expect([at, style["box-shadow"]]).toEqual([at, n.shadow]);
+        if ((n as { grid?: unknown }).grid) return; let i = 0; for (const k of n.children) { for (let c = 0; c < (k.n ?? 1); c++) { expect(el.children[i], at).toBeDefined(); same(k, el.children[i++], `${at} > ${k.kind}`); } } expect([at, el.children.length]).toEqual([at, i]);
+      })(p.root as never, elements(html), `${id}, ${p.title}`);
+      expect(html).not.toMatch(/<script|\son[a-z]+=|https?:\/\/(?!www\.w3\.org\/2000\/svg)/); const PUBLIC = resolve(__dirname, "../public");
+      for (const [img] of html.matchAll(/<img [^>]*>/g)) { expect(img).toMatch(/ width="\d+" height="\d+" loading="lazy" alt="" /); expect(existsSync(join(PUBLIC, /src="([^"]+)"/.exec(img)![1]))).toBe(true); }
+    }
+  });
+  it.each(withParts)("%s: says what every icon and picture is, and the page draws every part", (id) => {
+    const md = readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8"), file = readFile_(md), look: PartLook = { brand: id, colors: {}, typography: {}, face: "sans-serif", ko: false, logo: {} };
+    for (const p of file.parts) { for (const n of marksOf(p.root as never) as { mark?: object }[]) expect([p.title, n.mark]).toEqual([p.title, expect.any(Object)]); expect([p.title, drawPart({ name: p.title, about: "", inside: p.lines.join("\n") }, look)]).toEqual([p.title, { html: expect.any(String), width: expect.any(Number), height: expect.any(Number) }]); }
+  });
+  it.each(withParts)("%s: has the Korean of everything it says, and of nothing it does not say", (id) => {
+    const md = readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8"), file = readFile_(md), text = readFileSync(resolve(__dirname, `../src/data/brand-parts/${id}.json`), "utf8"), ko = JSON.parse(text) as Record<"colors" | "type" | "parts" | "slots", Record<string, unknown>>, roles = md.slice(md.indexOf("\n### By role\n"), md.indexOf("\n#", md.indexOf("\n### By role\n") + 5));
+    expect(text).not.toContain("`"); expect(Object.keys(ko.parts).sort()).toEqual(file.parts.map((p) => p.title).sort()); expect(Object.keys(ko.colors).sort()).toEqual([...roles.matchAll(/^- `([^`]+)`/gm)].map((m) => m[1]).sort());
+    for (const name of Object.keys(ko.type)) expect([name, file.type.find((s) => s.name === name)?.use]).toEqual([name, expect.any(String)]);
+    const own = ["title", "text", "name", "price", "rate", "number", "length", "address", "date"], said = new Set(file.parts.flatMap((p) => p.lines.flatMap((l) => [/text \(([^()]+)\)/.exec(l)?.[1], /picture \(logo: ([^,]+),/.exec(l)?.[1]])).filter((w): w is string => !!w && !own.includes(w)));
+    expect(Object.keys(ko.slots).filter((w) => !own.includes(w)).sort()).toEqual([...said].sort());
   });
   it("and any other come out byte for byte the same when nothing changes", () => {
-    for (const id of [...withParts, "hyundaicard", "linear.app", "mercari", "line"]) { const dir = join(REFERENCES, id), made = renderReference(dir, textOf(sourceOf(id))); expect([id, made.designMd === readFileSync(join(dir, "DESIGN.md"), "utf8"), made.sidecarJson === readFileSync(join(dir, "reference.json"), "utf8")]).toEqual([id, true, true]); }
+    for (const id of [...withParts, "linear.app", "mercari", "line"]) { const dir = join(REFERENCES, id), made = renderReference(dir, textOf(sourceOf(id))); expect([id, made.designMd === readFileSync(join(dir, "DESIGN.md"), "utf8"), made.sidecarJson === readFileSync(join(dir, "reference.json"), "utf8")]).toEqual([id, true, true]); }
   });
 });
 
@@ -143,17 +171,38 @@ describe("icons and pictures", () => {
   const photo = { kind: "picture", of: "photo", box: [0, 0, 200, 200] }, plain = () => ({ weight: "regular" });
   it("are said in one way, and read back", () => {
     const dot = { kind: "picture", of: "icon", box: [0, 0, 50, 49], fill: "#ffffff", children: [{ kind: "icon", box: [12, 12, 25, 24], ink: "#0a7f3f" }] };
-    for (const [node, said, words] of [[photo, { shows: "food from above", by: "users" }, "photo: food from above, square, by users"], [{ ...photo, box: [0, 0, 60, 20] }, { shows: "newspaper name", by: "the press", kind: "logo" }, "logo: newspaper name, wide, by the press"], [{ kind: "icon", box: [0, 0, 24, 24], ink: "#111111" }, { icon: "magnifying-glass" }, "magnifying-glass, regular"], [dot, { app: "envelope" }, "envelope, regular, #0a7f3f on #ffffff"], [photo, { logo: "wordmark" }, "wordmark"], [photo, { own: true }, "own shape"]] as const) {
+    for (const [node, said, words] of [[photo, { shows: "food from above", by: "users" }, "photo: food from above, square, by users"], [{ ...photo, box: [0, 0, 60, 20] }, { shows: { en: "newspaper name", ko: "신문 이름" }, by: "the press", kind: "logo" }, "logo: newspaper name, wide, by the press"], [{ kind: "icon", box: [0, 0, 24, 24], ink: "#111111" }, { icon: "search" }, "search, regular"], [dot, { app: "mail" }, "mail, regular, #0a7f3f on #ffffff"], [photo, { logo: "wordmark" }, "wordmark"], [photo, { own: true }, "own shape"]] as const) {
       const { mark, problem } = markFor(node, said, plain); expect(problem).toBeUndefined(); const [head, what] = sayMark(mark!); expect(what).toBe(words); expect(sayMark(readMark(head, what) as never)[1]).toBe(words);
     }
   });
   it.each([[{ shows: "food", by: "users" }, "two to five"], [{ shows: "a very long story about one single dish", by: "users" }, "two to five"], [{ shows: "food from above", by: "someone" }, "who made it"], [{ logo: "mascot" }, "not a kind of logo"], [{ icon: "bell", own: true }, "say one of"], [{}, "say one of"]])("%j is refused", (said, why) => expect(markFor(photo, said, plain).problem).toContain(why));
-  it("holds a name against the drawing, and finds the weight by the ink", async () => {
-    const set = join(home, "icons"), ring = (r: number, w: number) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128 ${128 - r}a${r} ${r} 0 1 0 .1 0zm0 ${w}a${r - w} ${r - w} 0 1 1 -.1 0z" fill-rule="evenodd"/></svg>`, bar = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M120 24h16v208h-16z"/></svg>';
-    for (const [dir, name, svg] of [["regular", "circle", ring(100, 16)], ["bold", "circle-bold", ring(100, 40)], ["regular", "line-vertical", bar]] as const) { mkdirSync(join(set, dir), { recursive: true }); writeFileSync(join(set, dir, `${name}.svg`), svg); }
-    const cut = await sharp({ create: { width: 80, height: 80, channels: 3, background: "#ffffff" } }).composite([{ input: Buffer.from(ring(100, 38).replace("<svg", '<svg width="60" height="60"')), left: 10, top: 10 }]).png().toBuffer(), ink = await inkOf(cut, [0, 0, 80, 80]);
-    expect(await weigh(set, "circle", ink)).toMatchObject({ weight: "bold" }); expect((await weigh(set, "line-vertical", ink)).problem).toContain("does not look like"); expect((await weigh(set, "teapot", ink)).problem).toContain("not an icon of the set"); expect(await weigh(null, "circle", ink)).toEqual({ later: true }); expect(markFor({ kind: "icon", box: [0, 0, 24, 24] }, { icon: "circle" }, () => ({ later: true }))).toEqual({ later: true });
+
+  const on = (svg: string, ground = "#ffffff") => sharp({ create: { width: 80, height: 80, channels: 3, background: ground } }).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24">${svg}</svg>`), left: 10, top: 10 }]).png().toBuffer().then((cut) => inkOf(cut, [0, 0, 80, 80])), ring = (stroke: number, more = "") => `<circle cx="12" cy="12" r="10" fill="none" stroke="#0a7f3f" stroke-width="${stroke}" ${more}/>`;
+  it("holds a name against the drawing, and reads the weight and the colour from the ink", async () => {
+    const thick = await on(ring(2.5)); expect(await weigh("circle", thick)).toMatchObject({ weight: "bold", ink: "#0a7f3f" }); expect(await weigh("circle", await on(ring(1)))).toMatchObject({ weight: "thin" }); expect(await weigh("circle", await on(ring(2, 'style="fill:#0a7f3f"')))).toMatchObject({ weight: "fill" });
+    expect((await weigh("minus", thick)).problem).toContain("does not look like"); expect((await weigh("teapot", thick)).problem).toContain("not an icon of the set"); expect((await weigh("activity-square", thick)).problem).toContain("is called square-activity now"); expect((await weigh("circle", thick, { colour: "#ffaa00" })).problem).toContain("nothing in #ffaa00");
   });
+  it("takes the colour of the sign, not of its outline", async () => expect((await on('<path d="M3 3h18v18h-18z" fill="#ffaa4e" stroke="#5a3a10" stroke-width="1"/>', "#f7f7f7"))!.colour).toBe("#ffaa4e"));
+  it("knows a closed shape, and leaves open what lies on it when the icon is filled", async () => {
+    expect([comesBack("M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"), comesBack("m16 10-4 4-4-4"), comesBack("M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z")]).toEqual([true, false, true]);
+    expect((await lucide("map-pin"))!.shapes.map((s: { as: string }) => s.as)).toEqual(["solid", "hole"]); expect((await lucide("circle-chevron-down"))!.shapes.map((s: { as: string }) => s.as)).toEqual(["solid", "cut"]); expect(await lucide("teapot")).toBeNull();
+  });
+
+  const look = { brand: "x", part: "Card", colors: { brand: "#0a7f3f" }, typography: {}, face: "sans-serif", ko: true, logo: { wordmark: { src: "/brand-svg/samsung/wordmark.svg", width: 120, height: 19 } }, slots: { temperature: "36.5°C", author: "글쓴이" } }, draw = (lines: string[], more = {}) => drawing(["- part: 300px × 200px", ...lines.map((l) => `  ${l}`)].join("\n"), { ...look, ...more }, { icons: {}, stock: stock.pictures })!, pictures = (html: string) => [...html.matchAll(/\/stock\/([a-z]+)\.webp/g)].map((m) => m[1]);
+  it("shows a picture of what the list says, another in every place, and the same ones on the next visit", () => {
+    const row = ["- 4 × picture (photo: food from above, square, by users): 60px × 60px"], first = pictures(draw(row).html); expect(new Set(first).size).toBe(4); expect(pictures(draw(row).html)).toEqual(first); for (const name of first) expect(stock.pictures.find((p: { name: string }) => p.name === name)!.words).toContain("food"); expect([1, 2, 3, 4, 5].some((n) => pictures(draw(row, { brand: `y${n}` }).html).join() !== first.join())).toBe(true);
+  });
+  it("shows none rather than another thing, and says so", () => {
+    expect(subjectOf("pair of shoes on a street")).toEqual({ thing: ["shoe"], rest: ["street"] }); const fits = (shows: string, by = "by users", ground?: string) => fitting({ kind: "photo", shows, shape: "square", by }, ground, stock.pictures).map((p: { name: string }) => p.name);
+    expect(fits("rocket on a launch pad")).toEqual([]); expect(fits("hands holding a violin")).toEqual([]); expect(fits("phone from both sides")).toEqual([]); expect(fits("phone from both sides", "product shot on #f7f7f7")).toEqual(["phone", "phones"]); expect(fits("shoes from above", "product shot on #f7f7f7")).toEqual([]);
+    const { html, without } = draw(["- picture (photo: rocket on a launch pad, wide, by users): 90px × 60px"]); expect(pictures(html)).toEqual([]); expect(without).toEqual(["photo: rocket on a launch pad, wide, by users, 90px × 60px"]);
+  });
+  it("stands a company's file only where a logo of its proportions was measured", () => { expect(draw(["- logo (wordmark): 72px × 11.4px"]).html).toContain("/brand-svg/samsung/wordmark.svg"); const other = draw(["- logo (wordmark): 40px × 40px"]); expect(other.html).not.toContain("brand-svg"); expect(other.without).toHaveLength(1); });
+  it("writes the word of a place, or a value that reads as a real one", () => {
+    const list = ["- text (author): 14px/400 · brand", "- text (temperature): 14px/400 · brand", "- text (price): 14px/400 · brand", "- text (date): 14px/400 · brand"], words = (ko: boolean) => [...draw(list, { ko }).html.matchAll(/>([^<>]+)<\/span>/g)].map((m) => m[1]);
+    expect(words(true)).toEqual(["글쓴이", "36.5°C", "38,000원", "12분 전"]); expect(words(false)).toEqual(["Author", "36.5°C", "38,000원", "12 min ago"]);
+  });
+  it("draws nothing for a list it does not understand, or without a size", () => { expect(drawing("- part: 10px × 10px · sparkling", look, { icons: {}, stock: [] })).toBeNull(); expect(drawing("- part: fill brand", look, { icons: {}, stock: [] })).toBeNull(); });
   it("covers photos and the names of people in a cut, and leaves icons, logos and the rest of the words", () => {
     const run = (words: string, y: number) => ({ box: [0, y, 80, 20], text: { runs: [[0, y, 80, 20, words, 3]] } }), tree = { box: [0, 0, 200, 300], children: [{ box: [0, 0, 200, 200], picture: "photo", children: [run("Somebody", 170)] }, { box: [0, 210, 60, 20], picture: "small picture" }, { box: [0, 240, 24, 24], picture: "icon" }, run("Somebody", 250), run("A headline", 275)] };
     expect(toCover(tree, ["Somebody"])).toEqual([[0, 0, 200, 200], [-2, 248, 84, 24, true]]);

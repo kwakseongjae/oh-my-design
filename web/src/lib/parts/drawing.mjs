@@ -1,0 +1,121 @@
+/**
+ * A part drawn from its list in DESIGN.md. Nothing is opened here and nothing is asked of a server: the caller hands over the
+ * file's own colours and type steps, and the icons and pictures of this repository (draw.ts for the page, scripts/fill for its
+ * sheets). What stands in a picture's place is ours, chosen by the words of the list: never the company's.
+ */
+import { fromLines, px } from "./list.mjs";
+
+const r1 = (n) => Math.round(n * 10) / 10, esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+/** A stable number for some words (FNV-1a): the same visit always shows the same pictures. */
+const numberOf = (words) => { let h = 2166136261; for (const c of words) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; };
+
+/* ─────────── words ─────────── */
+
+/** Values that read as real ones, another each time. */
+const REAL = {
+  price: ["38,000원", "12,500원", "149,000원", "6,900원"], rate: ["+1.24%", "-0.38%", "+0.05%"], number: ["128", "47", "1,204"], length: ["03:24", "12:08", "00:47"], address: ["example.com"],
+  date: { ko: ["12분 전", "1시간 전", "3일 전"], en: ["12 min ago", "1 hour ago", "3 days ago"] },
+};
+/** What follows the word itself in a text of several lines; and the names the script gives a place that nobody named. */
+const LONG = { ko: "길면 다음 줄로 이어지고, 정해진 줄을 넘으면 줄임표로 끝납니다.", en: "When it is long it runs on to the next line, and past its last line it is cut short." }, PLACE = { title: "제목", text: "설명", name: "이름" };
+const inTurn = (list, turn) => list[turn % list.length];
+
+function wordsFor(n, turn, look) {
+  if (n.say !== undefined) return inTurn(n.say.split(" | "), turn);
+  // A word given with a digit in it is a value as the site writes it ("36.5°C"): it stands in every language.
+  const given = look.slots?.[n.slot], real = REAL[n.slot]; if (/\d/.test(given ?? "")) return given; if (real) return inTurn(Array.isArray(real) ? real : real[look.ko ? "ko" : "en"], turn);
+  const word = look.ko ? given ?? PLACE[n.slot] ?? n.slot : n.slot[0].toUpperCase() + n.slot.slice(1); return n.rows > 1 ? `${word}. ${Array(n.rows > 2 ? 2 : 1).fill(LONG[look.ko ? "ko" : "en"]).join(" ")}` : word;
+}
+
+/* ─────────── icons ─────────── */
+
+const STROKE = { thin: 1, light: 1.5, regular: 2, bold: 2.5, fill: 2 };
+/** An icon as SVG, cut to its ink, so that it is as large as what was measured. `id`: a name of its own on the page, for the mask of a filled one. */
+export function iconSvg(icon, weight, id, style = "display:block;width:100%;height:100%") {
+  const w = STROKE[weight], [x, y, bw, bh] = icon.box, of = (...as) => icon.shapes.filter((s) => as.includes(s.as)).map((s) => s.svg).join(""), lines = `stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`, open = of("cut", "hole");
+  const inner = weight !== "fill" ? `<g fill="none" stroke="currentColor" ${lines}>${of("solid", "cut", "hole", "line")}</g>` : `${open && `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" ${lines}>${of("cut")}</g><g fill="#000">${of("hole")}</g></mask>`}<g fill="currentColor" stroke="currentColor" ${lines}${open && ` mask="url(#${id})"`}>${of("solid")}</g><g fill="none" stroke="currentColor" ${lines}>${of("line")}</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[x - w / 2, y - w / 2, bw + w, bh + w].join(" ")}" style="${style}" aria-hidden="true">${inner}</svg>`;
+}
+
+/* ─────────── pictures ─────────── */
+
+const single = (w) => w.replace(/(ch|sh|x|ss)es$/, "$1").replace(/([^s])s$/, "$1"), SAME = { author: "portrait", writer: "portrait" };
+/** Words that say how a thing is shown, or how many: not what it is. */
+const HOW = new Set("a an the his her their its one two three four pair group row photo picture image above front back side both close up".split(" "));
+/** What a picture shows, as single words: first the thing itself ("shoes" of "pair of shoes on a street"), then the rest. */
+export function subjectOf(shows) { const groups = shows.toLowerCase().split(/\s(?:of|on|in|at|from|with|by|under|over|beside|near|for|against)\s/).map((g) => g.split(/[^a-z]+/).filter((w) => w && !HOW.has(w)).map((w) => SAME[w] ?? single(w))).filter((g) => g.length); return { thing: groups[0] ?? [], rest: groups.slice(1).flat() }; }
+const isShot = (mark) => /^product shot/.test(mark.by), pale = (color) => { const m = /^#(..)(..)(..)$/.exec(color ?? ""); return !!m && Math.min(...m.slice(1).map((v) => parseInt(v, 16))) >= 225; };
+/** The pictures that show what the list says, the nearest first; none when no picture shows the thing itself. Cut-outs only for product shots and pale grounds. */
+export function fitting(mark, ground, stock) {
+  if (!["photo", "film"].includes(mark.kind)) return []; const { thing, rest } = subjectOf(mark.shows), shot = isShot(mark);
+  return stock.filter((s) => (shot ? s.plain : !s.plain || pale(ground))).map((s) => ({ s, words: new Set(s.words.flatMap((w) => w.split(" ")).map(single)) })).filter(({ words }) => thing.length && thing.every((w) => words.has(w))).map(({ s, words }) => ({ name: s.name, plain: s.plain, near: rest.filter((w) => words.has(w)).length })).sort((a, b) => b.near - a.near);
+}
+
+/* ─────────── the drawing ─────────── */
+
+/** "8px 12px 16px" as [top, right, bottom, left] in numbers. */
+const sides = (pad) => { const [t, r = t, b = t, l = r] = pad.split(" ").map(parseFloat); return [t, r, b, l]; };
+const light = (color) => { const m = /^#(..)(..)(..)$/.exec(color ?? "") ?? /^rgba?\((\d+), (\d+), (\d+)/.exec(color ?? ""); if (!m) return false; const [r, g, b] = m.slice(1).map((v) => (color[0] === "#" ? parseInt(v, 16) : +v)); return 0.3 * r + 0.59 * g + 0.11 * b > 170; };
+
+/**
+ * inside: the list as it stands in the file. look: { brand, part, colors, typography, face, ko, logo, slots }, as draw.ts says.
+ * kept: { icons, stock }. Returns { html, width, height, without }, or null when the list has no size. `without`: every
+ * picture, logo and icon that has nothing to show, so that no grey place goes unsaid.
+ */
+export function drawing(inside, look, kept) {
+  const { root, strange } = fromLines(inside.split("\n")); if (!root || !(root.w > 0) || !root.h || strange.length) return null;
+  const color = (v) => look.colors[v] ?? v, paint = (v) => v.replace(/[a-z][a-zA-Z0-9-]*(?![\w(])/g, (w) => look.colors[w] ?? w), num = (v) => (v === undefined || v === "normal" ? undefined : parseFloat(v));
+  const typeOf = (said) => {
+    const m = /^([a-z][a-zA-Z0-9-]*)(?: line ([\d.]+)px)?$/.exec(said ?? ""), step = m && look.typography[m[1]]; if (step) return { size: num(step.fontSize), weight: +step.fontWeight, line: m[2] ? +m[2] : num(step.lineHeight), track: num(step.letterSpacing) ?? 0, family: step.fontFamily };
+    const own = /^([\d.]+)px\/(\d+)(?: line ([\d.]+)px)?(?: track (-?[\d.]+)px)?$/.exec(said ?? ""); return own ? { size: +own[1], weight: +own[2], line: num(own[3]), track: num(own[4]) ?? 0, family: look.face } : { size: 14, weight: 400, track: 0, family: look.face };
+  };
+  const key = `${look.brand}/${look.part}`, used = [], without = []; let place = 0;
+  const lack = (what, n) => { const said = `${what}, ${n.w === "full" ? "full width" : px(n.w)} × ${px(n.h)}`; if (!without.includes(said)) without.push(said); };
+  /** Another picture each time while others fit, the nearest of them first; among equals the hash of brand, part and place decides. */
+  const pictureFor = (n) => {
+    const list = fitting(n.mark, n.ground && color(n.ground), kept.stock), at = `${key}/${place++}`; if (!list.length) return null;
+    const least = Math.min(...list.map((p) => used.filter((u) => u === p.name).length)), left = list.filter((p) => used.filter((u) => u === p.name).length === least), best = left.filter((p) => p.near === left[0].near).sort((a, b) => numberOf(`${at}/${a.name}`) - numberOf(`${at}/${b.name}`))[0]; used.push(best.name); return best;
+  };
+  /** Letters that lie on the picture itself, not on a box in it. */
+  const lettersOn = (n) => n.children.flatMap((k) => (k.kind === "text" ? [color(k.ink)] : k.kind === "box" && k.fill ? [] : lettersOn(k)));
+
+  // A sharp shadow around the part is its outline: it is drawn outside the box, and the drawing has room for it.
+  const around = Math.max(0, ...(root.shadow ?? "").split(/,(?![^(]*\))/).map((s) => s.replace(/rgba?\([^)]*\)|#[0-9a-f]+/i, "").trim().split(/\s+/).map(parseFloat)).filter(([, , blur, spread]) => blur === 0 && spread > 0).map((v) => v[3]));
+
+  const html = (function walk(n, parent, again, turn = 0) {
+    const row = n.kind === "row" || n.flow === "row", inRow = parent && (parent.kind === "row" || parent.flow === "row"), css = ["box-sizing:border-box", "min-width:0"], styled = (...more) => [...css, ...more].filter(Boolean).join(";").replace(/"/g, "'");
+    if (n.w === "full") css.push(inRow ? "flex:1 1 0" : "width:100%"); else if (n.w) css.push(`width:${n.w}px`, "flex:none"); if (n.h) css.push(n.kind === "box" ? `min-height:${n.h}px` : `height:${n.h}px`);
+    if (n.inset && !inRow) { css.push(`margin-left:${n.inset[0]}px`); if (n.inset[1] !== undefined) css.push(`width:calc(100% - ${r1(n.inset[0] + n.inset[1])}px)`); }
+    if (n.before !== undefined && !again) css.push(`${inRow ? "margin-left" : "margin-top"}:${r1(n.before - (parent.gap ?? 0))}px`); if (n.stands) css.push(`align-self:${{ centre: "center", right: "flex-end", top: "flex-start", bottom: "flex-end" }[n.stands]}`); if (n.opacity) css.push(`opacity:${n.opacity}`);
+    if (n.corner) css.push(`border-radius:${n.corner === "round" ? "999px" : n.corner}`); if (n.fill) css.push(`background:${/gradient/.test(n.fill) ? n.fill : color(n.fill)}`); if (!parent) css.push("overflow:hidden", around && `margin:${around}px`); if (n.shadow) css.push(`box-shadow:${n.shadow}`);
+    if (n.line) { const s = n.line.split(" | "); s.length === 1 ? css.push(`border:${paint(n.line)}`) : s.forEach((v, i) => v !== "0" && css.push(`border-${["top", "right", "bottom", "left"][i]}:${paint(v)}`)); }
+    const once = (() => {
+      if (n.kind === "text") { const t = typeOf(n.type), rows = n.rows ?? 1; return `<span style="${styled(`font:${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} ${t.family}`, `letter-spacing:${t.track}px`, `color:${color(n.ink)}`, rows > 1 ? `overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rows}${t.line ? `;min-height:${r1(t.line * rows)}px` : ""}` : "overflow-x:clip;white-space:nowrap;text-overflow:ellipsis", n.stands === "centre" && !inRow && "max-width:100%;text-align:center", n.deco && `text-decoration:${n.deco}`)}">${esc(wordsFor(n, turn, look))}</span>`; }
+      if (n.kind === "rule") return `<i style="${styled(`background:${color(n.ink)}`, "display:block")}"></i>`;
+      if (n.kind === "icon") {
+        const m = n.mark, name = m?.icon ?? m?.app, icon = name && kept.icons[name], id = `p${numberOf(`${key}/${place++}/${name}`).toString(36)}`;
+        if (icon && m.app) return `<i style="${styled(`background:${color(m.ground)}`, `color:${color(m.ink)}`, "display:flex;align-items:center;justify-content:center")}">${iconSvg(icon, m.weight, id, "width:54%;height:54%")}</i>`;
+        if (icon) return `<i style="${styled(n.ink && `color:${color(n.ink)}`, "display:block")}">${iconSvg(icon, m.weight, id)}</i>`;
+        // A company's file stands only where its proportions are those of the logo that was measured: another cut of it is another logo.
+        const file = m?.logo && look.logo?.[m.logo]; if (file && Math.abs(file.width / file.height / (n.w / n.h) - 1) < 0.15) return n.ink ? `<i style="${styled(`background:${color(n.ink)}`, `-webkit-mask:url('${file.src}') center/contain no-repeat`, `mask:url('${file.src}') center/contain no-repeat`, "display:block")}"></i>` : `<i style="${styled("display:block")}"><img src="${esc(file.src)}" width="${Math.round(n.w)}" height="${Math.round(n.h)}" loading="lazy" alt="" style="display:block;width:100%;height:100%;object-fit:contain"></i>`;
+        if (!m?.own) lack(m?.logo ? `logo (${m.logo})` : name ? `icon (${name})` : "an icon without a name", n); return `<i style="${styled(`background:${n.ink ? color(n.ink) : "#8b93a1"}`, "border-radius:3px;display:block;opacity:.5")}"></i>`;
+      }
+      if (n.grid) { css.push("display:grid", `grid-template-columns:repeat(${n.grid[0]},1fr)`, `grid-auto-rows:${r1(n.h / n.grid[1])}px`, "overflow:hidden"); const cell = `display:flex;align-items:center;justify-content:center;${n.ruled ? `box-shadow:0 0 0 .5px ${color(n.ruled)}` : ""}`; return `<div style="${styled()}">${n.children.map((k) => Array.from({ length: k.n ?? 1 }, (_, i) => `<div style="${cell}">${walk({ ...k, n: undefined }, n, false, i)}</div>`).join("")).join("")}</div>`; }
+      css.push("display:flex", `flex-direction:${row ? "row" : "column"}`, row || n.centred ? "align-items:center" : "align-items:flex-start"); if (n.centred && row) css.push("justify-content:center"); if (n.pad) css.push(`padding:${n.pad}`); if (n.gap) css.push(`gap:${n.gap}px`); if (["row", "column"].includes(n.kind) && !n.stands && !inRow && !n.inset) css.push("width:100%");
+      let under = "";
+      if (n.kind === "picture") {
+        const m = n.mark, own = m && pictureFor(n), pale = lettersOn(n).some(light), ground = n.ground && color(n.ground); if (!own) lack(m ? `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}` : `picture (${n.of})`, n);
+        // The picture lies under what stands on it, and is darker where the letters on it are light.
+        css.push("position:relative", "isolation:isolate", "overflow:hidden", `background:${ground ?? (pale ? "#6d7480" : m?.kind === "logo" ? "transparent" : "#c9ced8")}`);
+        // A cut-out keeps clear of the letters at the top or the foot of its place, and its own ground, a touch off white, goes.
+        const [head, , foot] = own?.plain && n.children.length && n.pad ? sides(n.pad) : [], room = foot > n.h / 2 ? [r1(n.h - foot), 0] : head > n.h / 2 ? [0, r1(n.h - head)] : [0, 0];
+        if (own) under = `<img src="/stock/${own.name}.webp" width="800" height="800" loading="lazy" alt="" style="position:absolute;top:${room[0]}px;left:0;z-index:-1;width:100%;height:${room[0] + room[1] ? `calc(100% - ${room[0] + room[1]}px)` : "100%"};object-fit:${own.plain ? "contain;mix-blend-mode:multiply;filter:brightness(1.06)" : `cover${pale ? ";filter:brightness(.62)" : ""}`}">`;
+        else if (m?.kind === "logo") { css.push("align-items:center", "justify-content:center"); const wide = m.shape === "wide", name = look.ko ? look.slots?.[m.shows] ?? m.shows : m.shows[0].toUpperCase() + m.shows.slice(1), em = [...name].reduce((w, c) => w + (c > "\u1100" ? 0.95 : 0.66), 0); if (!wide) css.push("background:#dfe3ea"); under = wide ? `<b style="font:700 ${r1(Math.min(12, n.h * 0.6, n.w > 0 ? n.w / em : 12))}px/1 ${look.face.replace(/"/g, "'")};color:#8b93a1;white-space:nowrap">${esc(name)}</b>` : ""; }
+      }
+      const kids = n.children.map((k) => walk(k, n, false, turn)); if (n.apart) kids.splice(n.apart, 0, '<i style="flex:1"></i>'); if (n.apart && !row) css.push(n.h ? `height:${n.h}px` : "height:100%");
+      return `<div style="${styled()}">${under}${kids.join("")}</div>`;
+    })();
+    return !n.n || again ? once : once + Array.from({ length: n.n - 1 }, (_, k) => walk(n, parent, true, k + 1)).join("");
+  })(root, null, false);
+  return { html, width: root.w + 2 * around, height: root.h + 2 * around, without };
+}

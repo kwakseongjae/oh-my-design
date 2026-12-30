@@ -33,7 +33,7 @@ Work in a folder outside the repository: `H=~/.omd-workers/fill/<date>/<id>`.
 | 5 one reading | Neon, `wm.py pick ref-refine`, in a folder with `read/` and `docs/workers/FILL_READ_BRIEF.md` | `read.json`: names, roles, what each icon and picture is. Pointers only |
 | 6 judge | **you**, beside the pictures | `reading.json` |
 | 7 draw | `file.mjs $H` | `DESIGN.after.md`, `after.json`, `parts.html` and `parts.png`. Nothing in the repository changes |
-| 8 write | `file.mjs $H --write` | the reference and its mirror. A second run changes nothing |
+| 8 write | `file.mjs $H --write` | the reference, its mirror, and the Korean of its page (`web/src/data/brand-parts/<id>.json`). A second run changes nothing |
 | 9 review | Astra, several brands at once | |
 
 Swept again? `carry.mjs $H` finds every pointer again by what it stood for, and marks what is gone.
@@ -53,13 +53,15 @@ Swept again? `carry.mjs $H` finds every pointer again by what it stood for, and 
 - **look**: a line, a paragraph, three to five points, in English and Korean, marked in the file as our reading. **scope**: what was read and what was not, when a reader could think otherwise.
 - **colors** by role, each with where it is; **type** steps, each with what it is for; **rounded**; **scales**, a row of values published together; **controls**, a component whose fields are all published.
 - **parts**: six to twelve a person would know the company by, never one that is cut in half, twice there, or an advertisement. `words` names the open places, `say` keeps words of the interface, `open` opens words that are content. `people`: words that name someone, for the sheet to cover.
-- **marks**: what each icon and picture is. The script holds an icon's name against the Phosphor drawing and finds its weight; a logo is always the genuine file.
+- **marks**: what each icon and picture is. The script holds an icon's name against Lucide's drawing and finds its weight and colour; a logo is always the genuine file, and only where its proportions are those that were measured.
 - **moves**: text that tells how something was measured goes over to `.verification.md`, word for word. Nothing is deleted.
 - A name the file has stays. A system that names its own steps (`t4Bold`) keeps its names.
 
 The compiler refuses a pointer that leads nowhere, a name for a value that has one, a size that stands there in two faces, a word of the day, a mark without a maker, a list that does not read back to the letter, a reading of another sweep, and any change nobody named.
 
 ## What is left to judgement
+- Everything has a Korean, without backticks. The Korean of a word for a value is a value that reads as a real one (`36.5°C`, `$25`), never the one that stood there.
+- The page draws the lists with the same code as the sheet (`web/src/lib/parts`), in pictures of our own chosen by the words of the list (`web/src/data/stock.json`). `file.mjs` says what has nothing to show: a picture that is missing is made, not replaced by a poor one.
 - Look at `parts.png` before `--write`. A part that draws badly is a wrong sweep or a wrong choice, not a detail: take another example, or leave it out.
 - Say only what the pictures bear out. "Never", "only" and "every" are usually wrong.
 - Two sources that differ both stand, each with its kind of page and its day.

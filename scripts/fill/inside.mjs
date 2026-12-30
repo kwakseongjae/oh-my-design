@@ -2,11 +2,12 @@
  * The inside of a part, in words a person can read and a script can draw: rows and columns with their padding and gaps, text
  * steps, pictures with their ratio and corner. No place on the page and nothing of what the page was about that day.
  *
- *   insideOf(part, names)  a part of a sweep  → a tree of rows and columns
- *   toLines / fromLines    that tree          ↔ a nested list in DESIGN.md
- *   drawInside(node, look) that tree          → HTML
+ *   insideOf(part)        a part of a sweep  → a tree of rows and columns
+ *   toLines(tree, names)  that tree          → a nested list in DESIGN.md
+ *
+ * Reading the list back and drawing it is what the page does too: web/src/lib/parts.
  */
-import { readMark, sayMark } from "./marks.mjs";
+import { px, sayMark } from "../../web/src/lib/parts/list.mjs";
 
 const r1 = (n) => Math.round(n * 10) / 10, near = (a, b, by = 2) => Math.abs(a - b) <= by;
 const cross = (a, b) => { const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]); return [x, y, Math.min(a[0] + a[2], b[0] + b[2]) - x, Math.min(a[1] + a[3], b[1] + b[3]) - y]; };
@@ -160,7 +161,7 @@ export function insideOf(part) {
 
 /* ─────────── in the file ─────────── */
 
-const px = (v) => `${r1(v)}px`, four = (p) => { const [t, r, b, l] = p; return (t === b && r === l ? (t === r ? [t] : [t, r]) : r === l ? [t, r, b] : p).map(px).join(" "); };
+const four = (p) => { const [t, r, b, l] = p; return (t === b && r === l ? (t === r ? [t] : [t, r]) : r === l ? [t, r, b] : p).map(px).join(" "); };
 /** names: { color(value) → name or null, type(type) → name or null } */
 export function toLines(node, names = {}) {
   const color = (v) => names.color?.(v) ?? v, type = (t) => names.type?.(t) ?? `${t.size}px/${t.weight}${t.line === "normal" ? "" : ` line ${t.line}px`}${t.track ? ` track ${t.track}px` : ""}`, out = [];
@@ -181,65 +182,4 @@ export function toLines(node, names = {}) {
     for (const k of n.children ?? []) walk(k, depth + 1); for (const k of n.over ?? []) walk({ ...k, before: undefined }, depth + 1);
   })(node, 0);
   return out;
-}
-
-const SIZE = /^(full|[\d.]+px) × ([\d.]+)px$/;
-/** Back from the file. What it does not understand it says, so that nothing is drawn by luck. */
-export function fromLines(lines) {
-  const stack = [], strange = []; let root = null;
-  for (const raw of lines) {
-    const m = /^(\s*)- (?:(\d+) × )?(part|box|row|column|text|rule|icon|app icon|logo|picture)(?: \(((?:[^()]|\([^()]*\))*)\)| "([^"]*)")?: (.*)$/.exec(raw); if (!m) { strange.push(raw); continue; }
-    const [, lead, many, kind, what, say, rest] = m, n = { kind: kind === "part" ? "box" : kind, ...(many ? { n: +many } : {}), children: [] }; if (kind === "text") Object.assign(n, say !== undefined ? { say } : { slot: what }); if (kind === "picture") n.of = what?.split(":")[0]; if (["app icon", "logo"].includes(kind) || (what && (kind === "icon" || (kind === "picture" && what.includes(":"))))) { n.mark = readMark(kind, what ?? ""); if (!n.mark) strange.push(`(${what})  in  ${raw.trim()}`); if (kind !== "picture") n.kind = "icon"; }
-    // A comma or a dot inside a shadow stays with it: fields are parted by " · " only.
-    for (const field of rest.split(" · ")) {
-      let v; if (field === "plain") continue; if ((v = SIZE.exec(field))) Object.assign(n, { w: v[1] === "full" ? "full" : parseFloat(v[1]), h: +v[2] }); else if (field === "full") n.w = "full"; else if ((v = /^pad ((?:top|bottom|left).+)$/.exec(field))) { const s = Object.fromEntries([...v[1].matchAll(/(top|bottom|left) ([\d.]+px)/g)].map((m) => [m[1], m[2]])); n.pad = `${s.top ?? 0} 0 ${s.bottom ?? 0} ${s.left ?? 0}`; } else if ((v = /^pad (.+)$/.exec(field))) n.pad = v[1]; else if (field === "content in the middle") n.centred = true; else if ((v = /^grid (\d+) × (\d+)$/.exec(field))) n.grid = [+v[1], +v[2]]; else if ((v = /^ruled (.+)$/.exec(field))) n.ruled = v[1]; else if ((v = /^set in ([\d.]+)px(?: (-?[\d.]+)px)?$/.exec(field))) n.inset = [+v[1], v[2] === undefined ? undefined : +v[2]]; else if ((v = /^gap ([\d.]+)px$/.exec(field))) n.gap = +v[1]; else if (field === "row") n.flow = "row"; else if (field === "runs past the edge") n.past = true;
-      else if ((v = /^pushed apart(?: after (\d+))?$/.exec(field))) n.apart = +(v[1] ?? 1); else if ((v = /^fill (.+?)( \(changes with the content\))?$/.exec(field))) { n.fill = v[1]; if (v[2]) n.varies = true; } else if ((v = /^line (.+)$/.exec(field))) n.line = v[1]; else if ((v = /^corner (.+)$/.exec(field))) n.corner = v[1]; else if ((v = /^shadow (.+)$/.exec(field))) n.shadow = v[1]; else if ((v = /^ground (.+)$/.exec(field))) n.ground = v[1];
-      else if (["centre", "right", "top", "bottom"].includes(field)) n.stands = field; else if ((v = /^(-?[\d.]+)px after the one before$/.exec(field))) n.before = +v[1]; else if ((v = /^(\d+) lines$/.exec(field))) n.rows = +v[1]; else if ((v = /^opacity ([\d.]+)$/.exec(field))) n.opacity = +v[1]; else if ((v = /^some words (.+)$/.exec(field))) n.also = v[1]; else if (["underline", "line-through"].includes(field)) n.deco = field;
-      else if (kind === "text" && !n.type) n.type = field; else if (["text", "rule", "icon", "logo"].includes(kind) && !n.ink) n.ink = field; else strange.push(`${field}  in  ${raw.trim()}`);
-    }
-    const depth = lead.length / 2; stack.length = depth; if (depth) stack[depth - 1].children.push(n); else root = n; stack[depth] = n;
-  }
-  return { root, strange };
-}
-
-/** A tree that was read from a file, written again. The same words must come out, or the file says something nobody reads. */
-export function linesOf(root) {
-  const out = [], size = (v) => (typeof v === "number" ? px(v) : v);
-  (function walk(n, depth) {
-    const many = n.n ? `${n.n} × ` : "", m = n.mark, [head, what] = m ? sayMark({ ...m, ...(m.icon && { weight: m.weight }) }) : [n.kind], wh = n.w === undefined ? null : `${size(n.w)}${n.h === undefined ? "" : ` × ${px(n.h)}`}`, ragged = / 0 /.test(` ${n.pad} `) && n.pad.split(" ");
-    const name = n.kind === "text" ? `text ${n.say === undefined ? `(${n.slot})` : `"${n.say}"`}` : m ? `${head} (${what})` : n.kind === "picture" ? `picture (${n.of})` : n.kind === "box" && !depth ? "part" : n.kind;
-    const place = [n.stands, n.inset && `set in ${n.inset.filter((v) => v !== undefined).map(px).join(" ")}`, n.before !== undefined && `${px(n.before)} after the one before`], flow = [n.pad && (ragged ? `pad ${[["top", ragged[0]], ["bottom", ragged[2]], ["left", ragged[3]]].filter(([, v]) => v !== "0").map((v) => v.join(" ")).join(" ")}` : `pad ${n.pad}`), n.centred && "content in the middle", n.grid && `grid ${n.grid[0]} × ${n.grid[1]}`, n.ruled && `ruled ${n.ruled}`, n.gap && `gap ${px(n.gap)}`, n.apart && (n.apart === 1 && n.children.length === 2 ? "pushed apart" : `pushed apart after ${n.apart}`), n.flow === "row" && "row", n.past && "runs past the edge"];
-    const props = n.kind === "text" ? [n.type, n.ink, n.also && `some words ${n.also}`, n.rows && `${n.rows} lines`, n.deco, n.opacity && `opacity ${n.opacity}`] : n.kind === "rule" || n.kind === "icon" ? [wh, n.ink, m?.app && n.corner && `corner ${n.corner}`] : n.kind === "picture" ? [wh, n.corner && `corner ${n.corner}`, n.ground && `ground ${n.ground}`, ...flow] : [wh, ...flow, n.fill && `fill ${n.fill}${n.varies ? " (changes with the content)" : ""}`, n.line && `line ${n.line}`, n.corner && `corner ${n.corner}`, n.shadow && `shadow ${n.shadow}`, n.opacity && `opacity ${n.opacity}`];
-    out.push(`${"  ".repeat(depth)}- ${many}${name}: ${[...props, ...place].filter(Boolean).join(" · ") || "plain"}`); for (const k of n.children) walk(k, depth + 1);
-  })(root, 0);
-  return out;
-}
-
-const FILL = { title: "제목이 놓이는 자리로 두 줄까지 이어질 수 있습니다 그 다음은 줄여서 보여 줍니다", text: "설명이 놓이는 자리입니다 내용이 길면 정해진 줄까지만 보이고 나머지는 줄여서 보여 줍니다 그래서 끝이 점으로 끝납니다", name: "이름", length: "00:00", date: "1시간 전", price: "00,000원", rate: "0.00%", address: "example.com", number: "00" };
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-/** look: { color(name) → CSS, type(name) → { family, size, weight, line, track } }: the file's own tokens, and nothing else. */
-export function drawInside(root, look) {
-  const color = (v) => look.color(v) ?? v, paint = (v) => v.replace(/[a-z][a-zA-Z0-9-]*(?![\w(])/g, (w) => look.color(w) ?? w);
-  return (function walk(n, parent, again, turn = 0) {
-    const row = n.kind === "row" || n.flow === "row", inRow = parent && (parent.kind === "row" || parent.flow === "row"), css = ["box-sizing:border-box", "min-width:0"];
-    if (n.w === "full") css.push(inRow ? "flex:1 1 0" : "width:100%"); else if (n.w) css.push(`width:${n.w}px`, "flex:none"); if (n.h) css.push(["box"].includes(n.kind) ? `min-height:${n.h}px` : `height:${n.h}px`);
-    if (n.inset && !inRow) { css.push(`margin-left:${n.inset[0]}px`); if (n.inset[1] !== undefined) css.push(`width:calc(100% - ${r1(n.inset[0] + n.inset[1])}px)`); }
-    if (n.before !== undefined && !again) css.push(`${inRow ? "margin-left" : "margin-top"}:${r1(n.before - (parent.gap ?? 0))}px`); if (n.stands) css.push(`align-self:${{ centre: "center", right: "flex-end", top: "flex-start", bottom: "flex-end" }[n.stands]}`); if (n.opacity) css.push(`opacity:${n.opacity}`);
-    if (n.corner) css.push(`border-radius:${n.corner === "round" ? "999px" : n.corner}`); if (n.fill) css.push(`background:${/gradient/.test(n.fill) ? n.fill : color(n.fill)}`); if (!parent) css.push("overflow:hidden"); if (n.shadow) css.push(`box-shadow:${n.shadow}`);
-    if (n.line) { const s = n.line.split(" | "); s.length === 1 ? css.push(`border:${paint(n.line)}`) : s.forEach((v, i) => v !== "0" && css.push(`border-${["top", "right", "bottom", "left"][i]}:${paint(v)}`)); }
-    const once = (() => {
-      if (n.kind === "text") { const t = look.type(n.type) ?? look.literal(n.type), rows = n.rows ?? 1, words = n.say?.split(" | ")[turn % n.say.split(" | ").length] ?? (rows > 1 ? FILL[n.slot === "title" ? "title" : "text"].repeat(rows > 2 ? 2 : 1) : { title: "제목이 놓이는 자리", text: "설명이 놓이는 자리입니다" }[n.slot] ?? FILL[n.slot] ?? look.slot?.(n.slot) ?? n.slot); css.push(`font:${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} ${t.family}`, `letter-spacing:${t.track ?? 0}px`, `color:${color(n.ink)}`, "overflow:hidden", rows > 1 ? `display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rows}` : "white-space:nowrap;text-overflow:ellipsis", n.stands === "centre" && !inRow ? "max-width:100%;text-align:center" : ""); if (n.deco) css.push(`text-decoration:${n.deco}`); return `<span style="${css.filter(Boolean).join(";").replace(/"/g, "'")}">${esc(words)}</span>`; }
-      if (n.kind === "rule") return `<i style="${css.join(";")};background:${color(n.ink)};display:block"></i>`; if (n.kind === "icon") { const m = n.mark, svg = (m?.icon || m?.app) && look.icon?.(m.icon ?? m.app, m.weight), sign = m?.logo && look.logo?.(m.logo), flat = css.join(";").replace(/"/g, "'");
-        if (svg && m.icon) return `<svg data-p viewBox="${svg.view}" fill="currentColor" style="${flat};color:${color(n.ink)};display:block">${svg.inner}</svg>`;
-        if (svg) return `<div data-p style="${flat};background:${color(m.ground)};display:flex;align-items:center;justify-content:center"><svg viewBox="${svg.view}" fill="currentColor" style="width:54%;height:54%;color:${color(m.ink)}">${svg.inner}</svg></div>`;
-        if (sign) return n.ink ? `<i data-p style="${flat};background:${color(n.ink)};-webkit-mask:url('${sign}') center/contain no-repeat;display:block"></i>` : `<img data-p src="${sign}" alt="" style="${flat};object-fit:contain;display:block">`;
-        return `<i data-p style="${flat};background:#8b93a1;border-radius:3px;display:block;opacity:.7"></i>`; }
-      if (n.grid) { css.push("display:grid", `grid-template-columns:repeat(${n.grid[0]},1fr)`, `grid-auto-rows:${r1(n.h / n.grid[1])}px`, "overflow:hidden"); const cell = `display:flex;align-items:center;justify-content:center;${n.ruled ? `box-shadow:0 0 0 .5px ${color(n.ruled)}` : ""}`; return `<div style="${css.join(";").replace(/"/g, "'")}">${n.children.map((k) => `<div style="${cell}">${walk({ ...k, n: undefined }, n)}</div>`.repeat(k.n ?? 1)).join("")}</div>`; }
-      css.push("display:flex", `flex-direction:${row ? "row" : "column"}`, row ? "align-items:center" : n.centred ? "align-items:center" : "align-items:flex-start"); if (n.centred && row) css.push("justify-content:center"); if (n.pad) css.push(`padding:${n.pad}`); if (n.gap) css.push(`gap:${n.gap}px`); if (["row", "column"].includes(n.kind) && !n.stands && !inRow && !n.inset) css.push("width:100%");
-      if (n.kind === "picture") { const own = n.mark && look.stock?.(n.mark); css.push(`background:${own ? `url('${own}') center/cover` : n.ground ? color(n.ground) : "#c9ced8"}`, "overflow:hidden"); }
-      const kids = n.children.map((k) => walk(k, n, false, turn)); if (n.apart) kids.splice(n.apart, 0, '<i style="flex:1"></i>'); if (n.apart && !row) css.push(n.h ? `height:${n.h}px` : "height:100%");
-      return `<div ${n.kind === "picture" ? "data-p" : ""} style="${css.join(";").replace(/"/g, "'")}">${kids.join("")}</div>`;
-    })();
-    return !n.n || again ? once : once + Array.from({ length: n.n - 1 }, (_, k) => walk(n, parent, true, k + 1)).join("");
-  })(root, null);
 }

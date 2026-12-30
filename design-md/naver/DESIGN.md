@@ -719,11 +719,11 @@ Each list is one part from the outside in: a row or a column with its padding an
 The first thing on the page, in the middle: the N, the field, a keyboard, a button for AI search. The green outline is always there.
 
 - part: 708px × 60px · pad 0px 10px 0px 28px · gap 16px · pushed apart after 2 · row · fill canvas · line 1px solid brand · corner round
-  - icon: 24px × 24px
+  - logo (symbol): 24px × 24px
   - text "검색어를 입력해 주세요.": 21px/700 line 24px track -0.4px · #e5e5e5
-  - icon: 23px × 14.5px
+  - icon (keyboard, fill): 23px × 14.5px · #a3a3a3
   - box: 71px × 40px · pad 0px 1.5px 0px 0px · fill linear-gradient(292deg, rgb(236, 247, 252) 52.18%, rgb(232, 249, 245) 77.2%) · corner round · 20px after the one before
-    - picture (drawing): full × 40px · corner round
+    - picture (drawing: AI search sign, wide, by the company): full × 40px · corner round
       - box: 68px × 37px · fill linear-gradient(292deg, rgb(236, 247, 252) 52.18%, rgb(232, 249, 245) 77.2%) · corner round
 
 ### Service shortcut
@@ -731,8 +731,7 @@ The first thing on the page, in the middle: the N, the field, a keyboard, a butt
 A row of icons under the search bar, each with its name. 9 stand beside each other.
 
 - part: 64px × 68px · pad 0px 7px
-  - picture (icon tile): full × 49px · pad 2px 0px 7px · content in the middle · row
-    - icon: 25px × 24.5px
+  - app icon (mail-open, fill, brand on canvas): full × 49px
   - text "메일": portal-body · portal-ink · centre
 
 ### Sign-in panel
@@ -742,7 +741,7 @@ Top of the right column on the desktop home while one is signed out.
 - part: 420px × 164px · pad 20.5px 20px 18px · gap 14px · fill canvas · corner 8px · shadow rgba(0, 0, 0, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 1px 2px 0px
   - text (one line of advice): portal-headline · portal-ink · centre
   - box: full × 56px · content in the middle · gap 8px · row · fill login-fill · line 1px solid rgba(0, 0, 0, 0.06) · corner 4px · shadow rgba(3, 199, 90, 0.12) 0px 2px 4px 0px
-    - picture (drawing): 72px × 14px
+    - logo (wordmark): 71.5px × 14px · canvas
     - text "로그인": portal-headline · canvas
   - row: gap 12px · centre · 16px after the one before
     - 2 × row: gap 12px
@@ -763,14 +762,14 @@ Tabs, a bar with one headline, a grid of newspaper logos and a pager in one whit
       - rule: 1px × 15px · rgba(0, 0, 0, 0.15)
     - text "스포츠": portal-tab · rgba(0, 0, 0, 0.5)
     - box: 51.8px × 18px · content in the middle · gap 3px · row · fill rise · corner round · 5px after the one before
-      - icon: 13px × 9px
+      - icon (radio, thin): 13px × 9px · #fdd7d2
       - text "LIVE": 11.55px/900 line 18px track -0.4px · canvas
     - 2 × row: gap 13px
       - rule: 1px × 15px · rgba(0, 0, 0, 0.15)
       - text "게임 | 경제": portal-tab · rgba(0, 0, 0, 0.5)
   - box: 790px × 50px · pad 0px 20px · gap 12px · pushed apart after 6 · row · fill surface-raised · corner 4px · set in 20px 20px
     - text "전체언론사": portal-row line 26px · portal-ink
-    - icon: 8px × 5px · 5px after the one before
+    - icon (chevron-down, bold): 8px × 5px · #404040 · 5px after the one before
     - rule: 1px × 12px · rgba(0, 0, 0, 0.15)
     - text (news agency): portal-row line 26px · portal-ink
     - box: 3px × 3px · fill rgba(0, 0, 0, 0.15) · corner 1.5px · 5.9px after the one before
@@ -779,26 +778,26 @@ Tabs, a bar with one headline, a grid of newspaper logos and a pager in one whit
     - rule: 1px × 12px · rgba(0, 0, 0, 0.15)
     - text "뉴스홈": 14.7px/700 line 26px track -0.4px · portal-ink
   - box: 790px × 224px · grid 6 × 4 · ruled rgba(0, 0, 0, 0.08) · line 1px solid rgba(0, 0, 0, 0.08) · corner 4px · centre
-    - 24 × picture (small picture): 59.5px × 20px · corner 4px
+    - 24 × picture (logo: newspaper name, wide, by the press): 59.5px × 20px · corner 4px
   - box: full × 58px · pad 0px 20px 0px 301px · gap 31px · pushed apart after 3 · row · line 1px solid rgba(0, 0, 0, 0.08) | 0 | 0 | 0
     - box: 36px × 36px · content in the middle · row · fill canvas · line 1px solid rgba(0, 0, 0, 0.15) · corner round · shadow rgba(0, 0, 0, 0.06) 0px 1px 2px 0px
-      - icon: 7px × 10.5px
+      - icon (chevron-left, bold): 7px × 10.5px · muted
     - text (page): 13.65px/600 line 35px track -0.4px · muted · some words #c9c9c9
     - box: 36px × 36px · content in the middle · row · fill canvas · line 1px solid rgba(0, 0, 0, 0.15) · corner round · shadow rgba(0, 0, 0, 0.06) 0px 1px 2px 0px
-      - icon: 7px × 10.5px
-    - icon: 18px × 15px
-    - icon: 15px × 15px · 18px after the one before
+      - icon (chevron-right, bold): 7px × 10.5px · muted
+    - icon (list, bold): 18px × 15px · #b3b6ba
+    - icon (layout-grid, fill): 15px × 15px · #3a67ea · 18px after the one before
 
 ### Article row, desktop home
 
 One article: a photo, a title over two lines and its source. The rows stand in two columns. 2 stand beside each other.
 
 - part: 409px × 116px · pad 0px 4.4px 16px 28px · gap 16px · row
-  - picture (photo): 154px × 100px · corner 4px
+  - picture (photo: car on a road, wide, by the press): 154px × 100px · corner 4px
   - column: gap 4px
     - text (article title): portal-row · portal-ink · 2 lines
     - row: gap 6px
-      - picture (small picture): 20px × 20px · corner round
+      - picture (logo: news agency name, round, by the press): 20px × 20px · corner round
       - text (source): portal-body · muted
 
 ### Keyword of the hour
@@ -807,22 +806,22 @@ A search word in a white bar with a blue outline, over the news that explains it
 
 - part: 370px × 132px · pad 0px 0px 8px · gap 8px · fill keyword-tint · corner 12px
   - box: full × 52px · pad 0px 218.2px 0px 18px · gap 8px · row · fill canvas · corner 12px · shadow rgb(50, 131, 253) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.04) 0px 0px 6px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px
-    - icon: 15px × 15px
+    - icon (search, bold): 15px × 15px · portal-blue
     - text (search word): 16px/700 line 36px track -0.3px · portal-ink
-    - icon: 15px × 14.5px · 6px after the one before
+    - icon (own shape): 15px × 14.5px · 6px after the one before
   - row: gap 17px · set in 18px 8px
     - text (text): feed-text · portal-ink · some words muted · 2 lines
-    - picture (small picture): 64px × 64px · corner 12px
+    - picture (photo: two people up close, square, by the press): 64px × 64px · corner 12px
 
 ### Feed card
 
 Two beside each other on the phone home; the author stands on the photo. 2 stand beside each other.
 
 - part: 190px × 240.5px · pad 0px 5px 12.6px · gap 7px
-  - picture (photo): full × 180px · corner 12px · pad 12px 0px 0px · pushed apart
-    - icon: 20px × 11.5px · set in 148px
+  - picture (photo: clothes on a chart, square, by users): full × 180px · corner 12px · pad 12px 0px 0px · pushed apart
+    - icon (ellipsis, regular): 20px × 11.5px · canvas · set in 148px
     - box: full × 64px · pad top 34px bottom 12px left 12px · gap 6px · row · fill linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0.34) 100%) · corner 0px 0px 12px 12px
-      - picture (small picture): 18px × 18px · corner round
+      - picture (photo: portrait of the author, round, by users): 18px × 18px · corner round
       - text (author): 13.87px/700 line 18px track -0.3px · canvas
   - text (title): feed-title · portal-ink · 2 lines · set in 2px
 
@@ -831,10 +830,10 @@ Two beside each other on the phone home; the author stands on the photo. 2 stand
 A square photo on a card that takes its colour from the photo. Cards slide sideways. 2 stand beside each other.
 
 - part: 158.6px × 281.9px · pad 0px 0px 12px · gap 12px · fill #88724e (changes with the content) · corner 12px
-  - picture (photo): full × 158.6px · corner 12px
+  - picture (photo: indoor swimming pool, square, by users): full × 158.6px · corner 12px
   - text (story title): feed-text · canvas · 2 lines · set in 12px
   - row: gap 6px · set in 12px · 41.3px after the one before
-    - picture (small picture): 18px × 18px · corner round
+    - picture (photo: portrait of the author, round, by users): 18px × 18px · corner round
     - text (author): 14.93px/700 line 18px track -0.3px · canvas
 
 ### Post
@@ -843,23 +842,24 @@ One post fills the width of the phone home; the photo is square and goes from ed
 
 - part: 390px × 564px · pad 11.5px 0px 12.5px · gap 11px · fill canvas
   - row: gap 10px · pushed apart after 2 · set in 10px 12px
-    - picture (small picture): 32px × 32px · corner round
+    - picture (photo: portrait of the author, round, by users): 32px × 32px · corner round
     - column: plain
       - text (author): post-author · portal-ink
       - text (about the author): 11.73px/400 line 18px track -0.3px · portal-ink
-    - icon: 16px × 3px
-  - picture (photo): full × 390px · pad 14px 14px 350px 337.5px · row
+    - icon (ellipsis, light): 16px × 3px · portal-ink
+  - picture (photo: food from above, square, by users): full × 390px · pad 14px 14px 350px 337.5px · row
     - box: 38.5px × 26px · content in the middle · row · fill rgba(0, 0, 0, 0.25) · corner round
       - text (number): 11.73px/400 line 26px track -0.3px · canvas
   - row: gap 4px · centre
     - box: 6px × 6px · fill portal-blue · corner round
     - 4 × box: 6px × 6px · fill #c9c9c9 · corner round
-  - row: gap 4px · pushed apart after 2 · set in 10px 10px
-    - 2 × row: gap 4px
-      - icon: 24px × 21px
-      - text (number): post-author line 28px · portal-ink
-    - icon: 25.5px × 22px · 12.1px after the one before
-    - icon: 17px × 20px
+  - row: gap 4px · pushed apart after 5 · set in 10px 10px
+    - icon (heart, regular): 24px × 21px · portal-ink
+    - text (number): post-author line 28px · portal-ink
+    - icon (message-circle-more, regular): 23px × 23px · portal-ink · 12px after the one before
+    - text (number): post-author line 28px · portal-ink
+    - icon (forward, regular): 25.5px × 22px · portal-ink · 12.1px after the one before
+    - icon (bookmark, bold): 17px × 20px · #2a2a2c
   - text (text): mobile-meta · portal-ink · set in 12px 12px · 7.5px after the one before
   - text (date): post-meta · muted · set in 12px 12px · 2px after the one before
 

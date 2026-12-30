@@ -4,13 +4,13 @@
  * such section. The Korean words are kept beside the file (data/brand-parts/<id>.json), one for each that the file has.
  */
 import { namesIn, partsOf, type Part } from "@/lib/parts";
-import { drawPart, type PartLook } from "./draw-bridge";
+import { drawPart, type PartLook } from "@/lib/parts/draw";
 
 export type RoleKey = "grounds" | "text" | "lines" | "accents" | "status";
 export interface RoleColor { value: string; use: string }
 export interface RoleGroup { key: RoleKey; colors: RoleColor[] }
-/** data/brand-parts/<id>.json: that a file is there says that the reference was filled this way. `on`: the ground a part stands on, as its file names it. */
-export interface PartWords { read: string; colors: Record<string, string>; type: Record<string, string>; parts: Record<string, { title: string; use: string; on?: string }> }
+/** data/brand-parts/<id>.json, written by scripts/fill: that a file is there says that the reference was filled this way. `on`: the ground a part stands on, as its file names it. `slots`: the words in round brackets, which say what stands there. */
+export interface PartWords { read: string; colors: Record<string, string>; type: Record<string, string>; parts: Record<string, { title: string; use: string; on?: string }>; slots: Record<string, string> }
 export interface DrawnPart { title: string; use: string; html: string; width: number; height: number; ground: string | null; copy: string }
 
 const GROUPS: Record<string, RoleKey> = { Grounds: "grounds", Text: "text", Lines: "lines", Accents: "accents", Status: "status" };
@@ -49,7 +49,7 @@ export function partText(brand: string, id: string, part: Part, colors: Map_, ty
 export function drawnOf({ id, brand, components, colors, typography, words, ko, logo, faces }: { id: string; brand: string; components: string; colors: Map_; typography: Map_; words: PartWords; ko: boolean; logo: PartLook["logo"]; /** The faces that a step, and a text without one, are set in here. */ faces: { of: (step: string) => string; other: string } }): DrawnPart[] {
   const set = Object.fromEntries(Object.entries(typography).map(([name, t]) => [name, t && typeof t === "object" ? { ...t, fontFamily: faces.of(name) } : t]));
   return partsOf(components).flatMap((part) => {
-    const said = words.parts[part.name], drawn = drawPart(part, { colors, typography: set, face: faces.other, logo, ko });
+    const said = words.parts[part.name], drawn = drawPart(part, { brand: id, colors, typography: set, face: faces.other, logo, ko, slots: words.slots });
     if (!said || !drawn) return [];
     return [{ title: ko ? said.title : part.name, use: ko ? said.use : part.about, ...drawn, ground: said.on ? String(colors[said.on] ?? said.on) : null, copy: partText(brand, id, part, colors, typography) }];
   });

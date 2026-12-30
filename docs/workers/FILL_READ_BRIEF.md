@@ -24,11 +24,12 @@ Open every picture first: `view-*.jpg` (each screen's window) and `parts-*.jpg` 
 - **parts**: 8 to 14 a person would recognise the company by, or need to draw its screens: navigation, search, hero, each kind of card, list row, buttons by rank, field, chip or tab, footer. Not two of one kind that differ only in content. Not an advertisement, a promotion of the day or a part that is cut in half. `words`: the open places numbered in `look.md`, each by what stands there in general (`author`, `price`, `section name`), never the words of today.
   Buttons: `button-primary` only for the filled one that does the main thing of its screen.
 - **marks**: of every part you name, what each icon and picture is, by its number in `marks-*.jpg`. Exactly one of:
-  - `"icon"`: the name Phosphor Icons gives this drawing (`magnifying-glass`, `caret-right`, `bell`, `chat-circle-dots`, `dots-three`). Name what is drawn, not what it is for. A script holds the name against the drawing and finds the weight itself.
+  - `"icon"`: the name Lucide gives this drawing (`search`, `chevron-right`, `bell`, `message-circle-more`, `ellipsis`). Name what is drawn, not what it is for. A script holds the name against the drawing and finds the weight and the colour itself. Add `"filled": true` when the shape is filled and its details are left open in it.
   - `"app"`: a coloured tile with a sign on it, as an app has; the name of the sign.
   - `"logo"`: `wordmark`, `symbol` or `combined`, only for this company's own logo; add `"plain": true` when it is drawn in one colour here.
-  - `"shows"`: a photo, film or drawing in two to five plain words, what kind of thing it is and not today's (`food from above`, `a person at home`, `phone on pale grey`). No name of a person, a brand or a work. With `"by"`: `users`, `the company`, `the press`, `advertisers`, or `product shot on #f7f7f7` with the ground read in `look.md`. Logos of others: `"kind": "logo"`.
+  - `"shows"`: a photo, film or drawing in two to five plain words, what kind of thing it is and not today's (`food from above`, `a person at home`, `phone on pale grey`). No name of a person, a brand or a work. With `"by"`: `users`, `the company`, `the press`, `advertisers`, or `product shot on #f7f7f7` with the ground read in `look.md`. Begin with the thing itself (`shoes on a street`, not `street with shoes`): the site picks a picture of its own by that word. Logos of others: `"kind": "logo"`.
   - `"own": true`: a sign no icon set has. Better than a name that only comes near.
+  - `"none": true`: nothing is to be seen there, as in an empty checkbox. The box around it stays.
 - **doubts**: what the pictures do not settle.
 
 Plain English, short sentences. No "seamless", "clean", "modern", "robust". Check that the file is valid JSON and every pointer exists in `look.md`. Then stop, and say in one line what you were least sure of.

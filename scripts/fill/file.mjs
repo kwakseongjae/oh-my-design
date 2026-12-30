@@ -9,11 +9,12 @@
 import { createRequire } from "node:module";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { lucide } from "../../web/scripts/lib/lucide.mjs";
 import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
-import { compile, looksUp } from "./compile.mjs";
-import { inkOf, SET, svgOf, weigh } from "./icons.mjs";
-import { drawInside, fromLines } from "./inside.mjs";
-import { LOGOS, marksOf } from "./marks.mjs";
+import { drawing } from "../../web/src/lib/parts/drawing.mjs";
+import { fromLines, marksOf, WEIGHTS } from "../../web/src/lib/parts/list.mjs";
+import { compile } from "./compile.mjs";
+import { inkOf, weigh } from "./icons.mjs";
 import { WEB } from "./page-model.mjs";
 import { veil } from "./veil.mjs";
 import { lineChanges, prepare, put } from "./write.mjs";
@@ -22,13 +23,25 @@ const YAML = createRequire(join(WEB, "package.json"))("yaml");
 const split = (text) => { const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text); return { front: YAML.parse(m[1]), body: m[2] }; };
 
 /** The ink of an icon inside a part's cut, with a little room around it. */
-async function cutInk(png, w, [x, y, bw, bh]) { const sharp = createRequire(join(WEB, "package.json"))("sharp"), { width, height } = await sharp(png).metadata(), k = width / w, left = Math.max(0, Math.floor((x - 2) * k)), top = Math.max(0, Math.floor((y - 2) * k)); return inkOf(png, [left, top, Math.min(width - left, Math.ceil((bw + 4) * k)), Math.min(height - top, Math.ceil((bh + 4) * k))]); }
-/** The drawings the lists name: icons of the set, and the company's own logo files. A logo is never drawn anew. */
-async function drawings(id, parts) {
-  const icons = new Map(); for (const p of parts) for (const n of marksOf(p.root)) { const m = n.mark, name = m?.icon ?? m?.app; if (name && SET) icons.set(`${name}/${m.weight}`, await svgOf(SET, name, m.weight)); }
-  const files = Object.fromEntries(LOGOS.flatMap((kind) => { const file = join(WEB, "public/brand-svg", id, `${kind}.svg`); return existsSync(file) ? [[kind, `data:image/svg+xml;base64,${readFileSync(file).toString("base64")}`]] : []; }));
-  return { icon: (name, weight) => icons.get(`${name}/${weight}`), logo: (kind) => files[kind] };
+async function cutInk(png, w, [x, y, bw, bh], room = 2) { const sharp = createRequire(join(WEB, "package.json"))("sharp"), { width, height } = await sharp(png).metadata(), k = width / w, left = Math.max(0, Math.floor((x - room) * k)), top = Math.max(0, Math.floor((y - room) * k)); return inkOf(png, [left, top, Math.min(width - left, Math.ceil((bw + 2 * room) * k)), Math.min(height - top, Math.ceil((bh + 2 * room) * k))]); }
+/** The weight of every icon a reading names. Icons of one ink and one height in a part come from one set: the middle weight of theirs is that of all, unless one is filled. */
+async function weighAll(home, list) {
+  const found = []; for (const x of list) found.push({ ...x, ...(x.name ? await weigh(x.name, await cutInk(join(home, x.cut), x.w, x.box), x.said) : (await cutInk(join(home, x.cut), x.w, x.box, -2)) && { problem: "something is drawn there" }) });
+  const lines = WEIGHTS.filter((w) => w !== "fill"), like = (a, b) => a.part === b.part && a.ink === b.ink && Math.abs(a.box[3] - b.box[3]) <= 4 && [a, b].every((x) => lines.includes(x.weight));
+  return Object.fromEntries(found.map((x) => { const set = found.filter((o) => like(o, x)).map((o) => lines.indexOf(o.weight)).sort((a, b) => a - b); return [x.key, x.problem ? { problem: x.problem } : { weight: set.length > 2 ? lines[set[set.length >> 1]] : x.weight, ink: x.ink }]; }));
 }
+
+/** What the page has to draw with, for a sheet: the icons the lists name, the site's own pictures, the company's logo files, and the file's steps as CSS. */
+const DATA = (name) => JSON.parse(readFileSync(join(WEB, "src/data", name), "utf8")), GENERIC = /^(?:sans-serif|serif|monospace|system-ui|-apple-system)$/;
+export async function drawnWith(id, file) {
+  const icons = {}; for (const p of file.parts) for (const { mark } of marksOf(p.root)) { const name = mark?.icon ?? mark?.app; if (name) icons[name] ??= await lucide(name); }
+  const variants = DATA("brand-logos.json").records.find((r) => r.id === id)?.variants ?? {}, logo = Object.fromEntries(Object.entries(variants).filter(([, v]) => !v.dark_bg).map(([kind, v]) => [kind, { src: `/${v.ref}`, width: v.width, height: v.height }]));
+  const typography = Object.fromEntries(file.type.map((t) => [t.name, { fontSize: `${t.size}px`, fontWeight: t.weight, lineHeight: t.line === undefined ? undefined : `${t.line}px`, letterSpacing: `${t.track}px`, fontFamily: `${t.family.split(",").map((f) => f.trim().replace(/["']/g, "")).map((f) => (GENERIC.test(f) ? f : `'${f}'`)).join(",")},Pretendard,sans-serif` }]));
+  return { look: { brand: id, colors: Object.fromEntries(file.colors.map((c) => [c.name, c.value])), typography, face: "Pretendard, sans-serif", ko: true, logo }, kept: { icons, stock: DATA("stock.json").pictures } };
+}
+
+/** The same drawing in a page opened from a folder: pictures by their place on this machine, and a logo that is a mask inside the page. */
+const onDisk = (html) => html.replace(/url\('(\/brand-svg\/[^']+)'\)/g, (_, at) => `url('data:image/svg+xml;base64,${readFileSync(join(WEB, "public", at)).toString("base64")}')`).replace(/src="\//g, `src="file://${join(WEB, "public")}/`);
 
 /** Back from the file: tokens, and every part written as a list. */
 export function readFile_(text) {
@@ -39,23 +52,23 @@ export function readFile_(text) {
 }
 
 if (process.argv[1]?.endsWith("fill/file.mjs")) {
-  const home = resolve(process.argv[2]), id = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8")).id, source = readFileSync(join(WEB, "references", id, "DESIGN.md"), "utf8"), front0 = split(source).front, weighed = {}; for (const { key, name, cut, w, box } of compile(home, front0).toWeigh) weighed[key] = await weigh(SET, name, await cutInk(join(home, cut), w, box)); const c = compile(home, front0, weighed);
+  const home = resolve(process.argv[2]), id = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8")).id, source = readFileSync(join(WEB, "references", id, "DESIGN.md"), "utf8"), front0 = split(source).front, weighed = await weighAll(home, compile(home, front0).toWeigh), c = compile(home, front0, weighed);
   const result = prepare(id, c); if (result.problems.length) { console.error(`${id}: refused\n${result.problems.map((p) => `- ${p}`).join("\n")}`); process.exit(1); }
   const text = result.made.designMd, { gone, come } = lineChanges(source, text); writeFileSync(join(home, "DESIGN.after.md"), text); writeFileSync(join(home, "moved.md"), result.moved.map((m) => `### ${m.what}\n\n${m.text}\n`).join("\n"));
   // Written once, a file is its own "before": the first one is kept for the comparison.
   const first = join(home, "DESIGN.before.md"); if (!existsSync(first)) writeFileSync(first, source);
-  const before = readFile_(readFileSync(first, "utf8")), after = readFile_(text), look = { ...looksUp(after), ...(await drawings(id, after.parts)) }, strange = after.parts.flatMap((p) => p.strange); if (strange.length) { console.error("not understood:", strange.join("\n")); process.exit(1); }
-  const front = split(text).front, parts = after.parts.map((p) => { const from = c.parts.find((x) => x.title.en === p.title); return { name: from.name, title: from.title, use: from.use, screen: from.screen, crop: from.crop, w: from.w, h: from.h, on: from.on, times: from.times, stands: from.stands, lines: p.lines, html: drawInside(p.root, { ...look, slot: (word) => from.slots[word] }) }; });
+  const before = readFile_(readFileSync(first, "utf8")), after = readFile_(text), { look, kept } = await drawnWith(id, after), without = [], strange = after.parts.flatMap((p) => p.strange); if (strange.length) { console.error("not understood:", strange.join("\n")); process.exit(1); }
+  const front = split(text).front, parts = after.parts.map((p) => { const from = c.parts.find((x) => x.title.en === p.title), drawn = drawing(p.lines.join("\n"), { ...look, part: p.title, slots: result.words.slots }, kept); without.push(...drawn.without.map((w) => `${p.title}: ${w}`)); return { name: from.name, title: from.title, use: from.use, screen: from.screen, crop: from.crop, w: from.w, h: from.h, on: from.on, times: from.times, stands: from.stands, lines: p.lines, html: drawn.html }; });
   for (const p of c.parts) await veil(home, p, p.crop);
   const count = (f) => ({ colors: f.colors.length, type: f.type.length, rounded: f.rounded, components: f.components, parts: f.parts.length }), of = (list, name) => list.find((x) => x.name === name);
   writeFileSync(join(home, "after.json"), JSON.stringify({ id, name: front.name, read: c.read, before: count(before), after: count(after), look: c.look,
     colors: c.colors.map((x) => ({ name: x.name, value: x.token ? of(after.colors, x.name).value : x.value, token: x.token, role: x.role, use: x.use, area: Math.round(x.area * 1000) / 1000, letters: Math.round(x.letters * 1000) / 1000 })), type: c.type.map((t) => ({ ...of(after.type, t.name), use: t.use, share: Math.round(t.share * 1000) / 1000 })), layout: c.layout, states: c.states, parts, pictures: c.pictures, controls: front.components }, null, 1) + "\n");
-  const cell = (p) => { const k = Math.min(1, 570 / p.w), size = `width:${p.w * k}px;height:${p.h * k}px`; return `<section><h2>${p.title.ko}<small>${p.use.ko}</small></h2><div class="two"><figure><figcaption>사이트</figcaption><img src="${p.crop}" style="${size}" alt=""></figure><figure><figcaption>파일의 글만 보고 그린 것</figcaption><div class="fit" style="${size}"><div style="width:${p.w}px;transform:scale(${k});transform-origin:0 0;background:${p.on}">${p.html}</div></div></figure></div><details><summary>파일에 적힌 글</summary><pre>${p.lines.join("\n").replace(/</g, "&lt;")}</pre></details></section>`; };
-  writeFileSync(join(home, "parts.html"), `<!doctype html><html lang="ko"><meta charset="utf-8"><title>${front.name}, 부품</title><style>body{font:15px/1.55 Pretendard,system-ui,sans-serif;margin:36px;background:#eef0f4;color:#14161a;word-break:keep-all}h1{font-size:24px;margin:0 0 4px}h1+p{margin:0 0 28px;color:#5b6270}h2{font-size:17px;margin:0 0 10px}small{display:block;font-weight:400;font-size:14px;color:#5b6270}section{margin:0 0 34px}.two{display:flex;gap:32px;align-items:flex-start}figure{margin:0}figcaption{color:#767d8a;font-size:13px;margin-bottom:6px}.fit{overflow:hidden}details{margin-top:8px;color:#5b6270}pre{font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap}</style><h1>${front.name}</h1><p>왼쪽은 ${c.read.replace(/-/g, ".")}에 찍은 사이트, 오른쪽은 DESIGN.md에 적힌 글만 보고 스크립트가 그린 것입니다. 그림과 아이콘은 회색 자리로, 이 컴퓨터에 없는 서체는 Pretendard로 그렸습니다.</p>${parts.map(cell).join("")}</html>`);
+  const cell = (p) => { const k = Math.min(1, 570 / p.w), size = `width:${p.w * k}px;height:${p.h * k}px`; return `<section><h2>${p.title.ko}<small>${p.use.ko}</small></h2><div class="two"><figure><figcaption>사이트</figcaption><img src="${p.crop}" style="${size}" alt=""></figure><figure><figcaption>파일의 글만 보고 그린 것</figcaption><div class="fit" style="${size}"><div style="width:${p.w}px;transform:scale(${k});transform-origin:0 0;background:${p.on}">${onDisk(p.html).replaceAll(' loading="lazy"', "")}</div></div></figure></div><details><summary>파일에 적힌 글</summary><pre>${p.lines.join("\n").replace(/</g, "&lt;")}</pre></details></section>`; };
+  writeFileSync(join(home, "parts.html"), `<!doctype html><html lang="ko"><meta charset="utf-8"><title>${front.name}, 부품</title><style>body{font:15px/1.55 Pretendard,system-ui,sans-serif;margin:36px;background:#eef0f4;color:#14161a;word-break:keep-all}h1{font-size:24px;margin:0 0 4px}h1+p{margin:0 0 28px;color:#5b6270}h2{font-size:17px;margin:0 0 10px}small{display:block;font-weight:400;font-size:14px;color:#5b6270}section{margin:0 0 34px}.two{display:flex;gap:32px;align-items:flex-start}figure{margin:0}figcaption{color:#767d8a;font-size:13px;margin-bottom:6px}.fit{overflow:hidden}details{margin-top:8px;color:#5b6270}pre{font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap}</style><h1>${front.name}</h1><p>왼쪽은 ${c.read.replace(/-/g, ".")}에 찍은 사이트, 오른쪽은 DESIGN.md에 적힌 글만 보고 스크립트가 그린 것입니다. 사진은 우리가 만든 것 가운데 글에 맞는 것을 골랐고, 이 컴퓨터에 없는 서체는 Pretendard로 그렸습니다.</p>${parts.map(cell).join("")}</html>`);
   const browser = await launchBrowser(), page = await browser.newPage({ viewport: { width: 1260, height: 900 }, deviceScaleFactor: 1.5 }); await page.goto(`file://${join(home, "parts.html")}`); await page.waitForTimeout(500); await page.screenshot({ path: join(home, "parts.png"), fullPage: true });
   const over = await page.evaluate(() => [...document.querySelectorAll("section")].map((s) => { const f = s.querySelector(".fit"), d = f.firstElementChild; return [s.querySelector("h2").firstChild.data, Math.round(d.firstElementChild.getBoundingClientRect().height - f.getBoundingClientRect().height)]; })); await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 4000))]);
   if (process.argv.includes("--write")) put(id, c, result);
   console.log(`${process.argv.includes("--write") ? "written" : "dry run"}: ${gone.length} lines go, ${come.length} come, ${result.moved.length} passages to the evidence; new places: ${result.added.join(", ") || "none"}`);
-  if (c.waiting.length) console.log(`${id}: ${c.waiting.length} icons are not named: the icon set is not on this machine (web/node_modules/@phosphor-icons/core, or OMD_ICONS)`);
+  for (const w of without) console.log(`${id}: nothing to show for ${w}`);
   console.log(`${id}: ${JSON.stringify(count(before))} → ${JSON.stringify(count(after))}; higher or lower than the site by px: ${over.filter(([, v]) => Math.abs(v) > 2).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}`); process.exit(0);
 }
