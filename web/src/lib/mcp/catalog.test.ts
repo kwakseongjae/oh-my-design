@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { REGISTRY } from "@/data/registry.generated";
-import { REFERENCE_QUALITY, REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
+import { REFERENCE_QUALITY } from "@/data/reference-quality.generated";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { readReferenceSource } from "../../../scripts/lib/reference-source.mjs";
 import { compareReferences, getComponentStates, getDesignMd, getTokens, sectionsOf, summaryFor } from "./catalog";
