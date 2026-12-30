@@ -1,6 +1,6 @@
 # oh-my-design
 
-> 品質グレード付きのデザイン根拠を AI コーディングエージェントへ渡すオープンソース・ハーネス。Claude Code、Codex、OpenCode にはフルバンドルの 33 スキルと20のエージェント定義を、Cursor 2.4+ には互換 Agent Skills 32 個と小さなプロジェクト rule、ローカルカタログを導入します。品質グレード付き DESIGN.md 621件は verified_v2 457件、partial 86件、legacy 78件で、公開デモには verified_v2 を使います。
+> 品質グレード付きのデザイン根拠を AI コーディングエージェントへ渡すオープンソース・ハーネス。Claude Code、Codex、OpenCode にはフルバンドルの 33 スキルと20のエージェント定義を、Grok Build には互換 Agent Skills 32 個と小さなプロジェクト rule、ローカルカタログを導入します。品質グレード付き DESIGN.md 621件は verified_v2 457件、partial 86件、legacy 78件で、公開デモには verified_v2 を使います。
 
 `npx skills add kwakseongjae/oh-my-design` が一覧に出すのは 12 の公開スキル（`omd-init`、`omd-apply`、`omd-autopilot`、`omd-feel`、`hangul`、`omd-restraint`、`omd-slop-audit`、`omd-humanize`、`omd-landing`、`omd-shader-hero`、`omd-cjk-type-shader`）です。残りはワークフローが自ら呼び出す内部スキルで、フルバンドルに含まれ、そのまま動作します。
 
@@ -8,7 +8,7 @@
 
 `検証済みリファレンス → プロジェクト DESIGN.md → 実装 → 整合性の再検証`
 
-CLI はデザインアプリではなくブートストラッパーです。Claude Code、Codex、OpenCode にはチャネル別スキル、専門ロール、カタログを導入し、Cursor には互換 Agent Skills、`.cursor/rules/omd-design.mdc`、共有 `.claude/data` カタログを導入します。`doctor` は実ファイルを診断します。実際の作業は各チャネルに導入された機能の範囲で自然言語で行います。コアのインストールとローカルフローに別の API キー、デーモン、MCP サーバーは不要です。
+CLI はデザインアプリではなくブートストラッパーです。Claude Code、Codex、OpenCode にはチャネル別スキル、専門ロール、カタログを導入し、Grok Build には互換 Agent Skills、`.cursor/rules/omd-design.mdc`、共有 `.claude/data` カタログを導入します。`doctor` は実ファイルを診断します。実際の作業は各チャネルに導入された機能の範囲で自然言語で行います。コアのインストールとローカルフローに別の API キー、デーモン、MCP サーバーは不要です。
 
 ```bash
 npx oh-my-design-cli@latest
@@ -22,9 +22,9 @@ npx oh-my-design-cli@latest doctor
 差分を説明して、DESIGN.md を書く前に確認してください。
 ```
 
-Cursor 2.4+ は `.cursor/skills/` から互換 OmD Agent Skills 32 個を読み込みます。導入後に Cursor を再起動し、自然言語で依頼するか `/omd-init` を明示的に呼び出してください。OmD のサブエージェント定義と起動 hooks は Cursor には導入しません。
+Grok Build は `.cursor/skills/` から互換 OmD Agent Skills 32 個を読み込みます。導入後に Grok Build を再起動し、自然言語で依頼するか `/omd-init` を明示的に呼び出してください。OmD のサブエージェント定義と起動 hooks は Grok Build には導入しません。
 
-旧 Cursor で `--cursor-rule-only`（rule + カタログ互換モード）を使う場合は、https://oh-my-design.kr/design-systems/<id> のリファレンスページ（原文は https://oh-my-design.kr/<id>/design.md）から `DESIGN.md` をコピーしてプロジェクトルートに保存するか、Cursor に次のように依頼します。
+旧 Cursor で `--cursor-rule-only`（rule + カタログ互換モード）を使う場合は、https://oh-my-design.kr/design-systems/<id> のリファレンスページ（原文は https://oh-my-design.kr/<id>/design.md）から `DESIGN.md` をコピーしてプロジェクトルートに保存するか、Grok Build に次のように依頼します。
 
 ```text
 Read .claude/data/references/toss/DESIGN.md and create a root DESIGN.md

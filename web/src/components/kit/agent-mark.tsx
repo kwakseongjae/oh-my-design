@@ -14,9 +14,16 @@ export function AgentTile({ id }: { id: AgentId }) {
   );
 }
 
-/** A few of them in a row, on a button that leads to all. */
-export function AgentRow({ ids }: { ids: readonly AgentId[] }) {
-  return <span className="kit-agents" aria-hidden="true">{ids.map((id) => <AgentTile key={id} id={id} />)}</span>;
+const THREE: readonly AgentId[] = ["muse", "dots", "claude-code"];
+
+/** Three of them on a button that leads to all: the marks alone, overlapping a little (owner, 2026-12-30). */
+export function AgentRow() {
+  return (
+    <span className="kit-agents" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element -- the company's file, as published */}
+      {THREE.map((id) => <img key={id} src={"/" + (AGENT_MARKS[id].bare ?? AGENT_MARKS[id]).file} alt="" decoding="async" />)}
+    </span>
+  );
 }
 
 /** The mark in the corner of its cell. A product shown as several characters stands as those, without a tile. */

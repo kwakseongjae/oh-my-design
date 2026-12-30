@@ -37,7 +37,7 @@ const KO: R11Copy = {
       },
       {
         q: "어떤 코딩 에이전트에서 쓸 수 있나요?",
-        a: "Claude Code, Codex, OpenCode, Cursor예요. Cursor에는 스킬과 레퍼런스 카탈로그가 들어가고 서브에이전트 정의는 들어가지 않아요. 훅은 Claude Code 전용이에요.",
+        a: "Claude Code, Codex, OpenCode, Grok Build예요. Grok Build에는 스킬과 레퍼런스 카탈로그가 들어가고 서브에이전트 정의는 들어가지 않아요. 훅은 Claude Code 전용이에요.",
       },
       {
         q: "비용이 들거나 API 키가 필요한가요?",
@@ -74,7 +74,7 @@ const EN: R11Copy = {
       },
       {
         q: "Which coding agents does it work with?",
-        a: "Claude Code, Codex, OpenCode and Cursor. Cursor gets the skills and the reference catalog but not the sub-agent definitions, and the hooks are for Claude Code only.",
+        a: "Claude Code, Codex, OpenCode and Grok Build. Grok Build gets the skills and the reference catalog but not the sub-agent definitions, and the hooks are for Claude Code only.",
       },
       {
         q: "Does it cost anything or need an API key?",
@@ -111,7 +111,7 @@ const JA: R11Copy = {
       },
       {
         q: "どのコーディングエージェントで使えますか？",
-        a: "Claude Code、Codex、OpenCode、Cursorです。Cursorにはスキルとリファレンスカタログが入り、サブエージェントの定義は入りません。フックはClaude Code専用です。",
+        a: "Claude Code、Codex、OpenCode、Grok Buildです。Grok Buildにはスキルとリファレンスカタログが入り、サブエージェントの定義は入りません。フックはClaude Code専用です。",
       },
       {
         q: "費用やAPIキーは必要ですか？",
@@ -148,7 +148,7 @@ const ZH_TW: R11Copy = {
       },
       {
         q: "可以搭配哪些 AI 程式助理？",
-        a: "Claude Code、Codex、OpenCode 與 Cursor。Cursor 會裝入技能與參考目錄，但不包含子代理定義；hooks 只支援 Claude Code。",
+        a: "Claude Code、Codex、OpenCode 與 Grok Build。Grok Build 會裝入技能與參考目錄，但不包含子代理定義；hooks 只支援 Claude Code。",
       },
       {
         q: "需要付費或 API 金鑰嗎？",

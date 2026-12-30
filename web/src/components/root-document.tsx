@@ -64,7 +64,7 @@ const SITE_JSON_LD = {
       softwareVersion: CLI_VERSION,
       license: "https://opensource.org/licenses/MIT",
       description:
-        `Skill-driven design workflows for Claude Code, Codex, OpenCode, and Cursor. One npx command installs compatible skills, specialist roles, and an offline catalog of ${REFERENCE_COUNT} quality-graded DESIGN.md references.`,
+        `Skill-driven design workflows for Claude Code, Codex, OpenCode, and Grok Build. One npx command installs compatible skills, specialist roles, and an offline catalog of ${REFERENCE_COUNT} quality-graded DESIGN.md references.`,
       offers: {
         "@type": "Offer",
         price: "0",
@@ -72,7 +72,7 @@ const SITE_JSON_LD = {
       },
       featureList: [
         `${PUBLIC_SKILL_COUNT} public skills (a ${SKILL_COUNT}-skill bundle) and ${SUBAGENT_COUNT} specialist agent definitions`,
-        "Native project skills for Claude Code, Codex, OpenCode, and Cursor 2.4+",
+        "Native project skills for Claude Code, Codex, OpenCode, and Grok Build",
         TIERS,
         "verified_v2 references recommended for public demos",
         "Channel-aware doctor diagnostics and deterministic installation checks",

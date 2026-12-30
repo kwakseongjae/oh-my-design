@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { AGENTS, untriedLine } from "@/data/agents";
+import { AGENTS } from "@/data/agents";
 import { FIELDS } from "@/data/brand-fields";
 import { REGISTRY } from "@/data/registry.generated";
 import { refusedBy } from "@/lib/brand-logos";
@@ -41,8 +41,6 @@ describe("the home page", () => {
       for (const a of AGENTS) {
         const card = html.split(`href="${at}/connect#${a.id}"`)[1]?.split("</a>")[0] ?? "";
         expect(card, a.id).toContain(a.way[locale]);
-        // The card of one that has not answered from this server says so; the others claim nothing.
-        for (const said of ["Connected, no answer yet", "Not tried yet", "연결만 해 봄", "아직 연결해 보지 않음"]) expect(card.includes(said), `${a.id} ${said}`).toBe(said === untriedLine(a, locale, true));
       }
       expect(html).toContain(`href="${at}/design-systems/karrot"`);
     }

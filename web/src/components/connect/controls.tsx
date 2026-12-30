@@ -19,7 +19,7 @@ export interface Choice {
   /** The mark on the card, and the one beside the steps. */
   picture: ReactNode;
   tile: ReactNode;
-  /** The steps somebody took, or what to paste and that nobody here has. */
+  /** What to do, in order. */
   how: ReactNode;
 }
 

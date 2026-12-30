@@ -62,7 +62,7 @@ export async function GET() {
             <div style={{ display: "flex" }}>for CJK screens</div>
           </div>
           <div style={{ display: "flex", fontSize: 30, color: INK2 }}>
-            {`${REFERENCE_COUNT} DESIGN.md files from real companies, for Claude Code, Codex, Cursor and OpenCode.`}
+            {`${REFERENCE_COUNT} DESIGN.md files from real companies, for Claude Code, Codex, Grok Build and OpenCode.`}
           </div>
         </div>
 
