@@ -3,11 +3,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export const slug = "karrot-style-with-agents";
-export const titles = { ko: "“당근 느낌으로 만들어 줘” AI에게 부탁해 봤습니다" };
+export const titles = { ko: "“당근 느낌으로 토요일\u00a0골목장을 만들고\u00a0싶어”" };
 
-/* The sheet is 1440x1000 (scripts/blog/agent-pictures.py); where each poster lies on it. */
-const SHEET = { width: 1440, height: 1000, top: 50, tall: 900 };
-const POSTERS = [{ name: "muse", left: 47, wide: 591 }, { name: "dots", left: 678, wide: 714 }];
+/* The sheet is 1440x930 (scripts/blog/agent-pictures.py); where each poster lies on it. */
+const SHEET = { width: 1440, height: 930, top: 40, tall: 850 };
+const POSTERS = [{ name: "muse", left: 20, wide: 680 }, { name: "dots", left: 740, wide: 680 }];
 const TALL = 412;
 const by = TALL / SHEET.tall;
 
