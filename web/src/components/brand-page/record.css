@@ -11,7 +11,7 @@
 .bp-roles [data-role=lines] i{background:linear-gradient(var(--c),var(--c)) center/22px 2px no-repeat,#fff}
 
 /* Two rows of the tray for each part, so that captions side by side start on one line. */
-.kit .bp-drawn{grid-column:span var(--span);grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:0;overflow:hidden}
+.kit .bp-drawn{grid-column:span var(--span);grid-row:span 2;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0;overflow:hidden}
 .bp-stage{min-height:180px;display:grid;place-items:center;padding:36px 20px;container-type:inline-size;overflow:hidden}
 /*
  * A part keeps the width it was measured at and is made smaller as one, never redrawn: --s is the room it has over its own
