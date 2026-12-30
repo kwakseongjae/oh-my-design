@@ -27,6 +27,13 @@ function full(verdict: Exclude<Verdict, "ok">, now: Date): Response {
   return answer(429, `${verdict}_full`, { opensAt: opens.toISOString() }, { "retry-after": String(Math.ceil((opens.getTime() - now.getTime()) / 1000)) });
 }
 
+/** Another site must not spend the event's money through its visitors. A browser sends both headers by itself; a program can leave them out and is stopped by the counts. */
+function fromElsewhere(request: Request): boolean {
+  const site = request.headers.get("sec-fetch-site"), origin = request.headers.get("origin");
+  const host = request.headers.get("host") ?? new URL(request.url).host;
+  return (site !== null && site !== "same-origin") || (origin !== null && origin.replace(/^https?:\/\//, "") !== host);
+}
+
 /** What the page asks before it offers the camera. Spends nothing. */
 export async function GET(request: Request): Promise<Response> {
   if (!isOpen()) return closed();
@@ -42,6 +49,8 @@ export async function GET(request: Request): Promise<Response> {
 /** Form fields: look, photo, consentPeople=1 (everyone in it agreed), consentAbroad=1 (it is sent abroad). Answers the picture itself. */
 export async function POST(request: Request): Promise<Response> {
   if (!isOpen()) return closed();
+  if (fromElsewhere(request)) return answer(403, "cross_site");
+  // The bot check belongs here, before anything is read or counted. BotID comes with the page, which carries its other half.
   // The form around the photo takes a little more than the photo.
   if (Number(request.headers.get("content-length")) > MAX_BYTES + 16_384) return answer(422, "photo", { reason: "too_large" });
   try {
@@ -54,13 +63,16 @@ export async function POST(request: Request): Promise<Response> {
     const photo = await preparePhoto(Buffer.from(await file.arrayBuffer()));
     if (typeof photo === "string") return answer(422, "photo", { reason: photo });
     const sample = await sampleOf(look);
+    if (request.signal.aborted) return answer(499, "aborted");
     const asked = new Date(), held = await hold(...deviceOf(request), asked);
     if (typeof held === "string") return full(held, asked);
-    const result = await paint(look, sample, photo);
-    await settle(held, result.usd, result.ok);
+    const result = await paint(look, sample, photo, request.signal);
+    // A visitor who leaves keeps the picture counted: leaving again and again must not hold the whole day's money.
+    await settle(held, result.usd, result.ok || result.code === "aborted");
     if (result.ok) return new Response(new Uint8Array(result.picture), { headers: { ...NO_STORE, "content-type": "image/jpeg" } });
     console.error(`newyear: ${result.code} ${result.status ?? ""}`);
-    return answer({ refused: 422, busy: 503, timeout: 504 }[result.code], result.code);
+    if (result.code === "key") return closed();
+    return answer({ refused: 422, busy: 503, timeout: 504, aborted: 499 }[result.code], result.code);
   } catch {
     // Said without the error: it could carry the photo.
     console.error("newyear: not painted");

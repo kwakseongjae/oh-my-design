@@ -82,13 +82,13 @@ const paintedAnswer = (cost?: number) => Response.json({ data: [{ b64_json: pain
 const upstreamError = (code: number, metadata: object = {}) => Response.json({ error: { code, message: SECRET_TEXT, metadata } }, { status: code });
 
 type Fields = { look?: string; photo?: Buffer; consentPeople?: string; consentAbroad?: string };
-function post(fields: Fields = {}, headers: Record<string, string> = {}): Promise<Response> {
+function post(fields: Fields = {}, headers: Record<string, string> = {}, signal?: AbortSignal): Promise<Response> {
   const form = new FormData();
   const all = { look: "toss", photo, consentPeople: "1", consentAbroad: "1", ...fields };
   for (const [name, value] of Object.entries(all)) {
     if (value !== undefined) form.set(name, typeof value === "string" ? value : new Blob([new Uint8Array(value)]));
   }
-  return POST(new Request("http://localhost/api/newyear", { method: "POST", body: form, headers: { "x-forwarded-for": "203.0.113.7", "user-agent": "phone", ...headers } }));
+  return POST(new Request("http://localhost/api/newyear", { method: "POST", body: form, signal, headers: { "x-forwarded-for": "203.0.113.7", "user-agent": "phone", ...headers } }));
 }
 const status = (headers: Record<string, string> = {}) => GET(new Request("http://localhost/api/newyear", { headers: { "x-forwarded-for": "203.0.113.7", "user-agent": "phone", ...headers } }));
 const spent = (what: "day:" | "total") => [...store.values].find(([key]) => key.includes(what))?.[1] ?? 0;
@@ -248,7 +248,7 @@ describe("money", () => {
     vi.setSystemTime(new Date("2027-01-01T09:00:00+09:00"));
     expect(await (await status()).json()).toMatchObject({ code: "open", left: PER_DEVICE });
     await post();
-    expect([...store.values].filter(([key]) => key.includes("day:")).map(([, value]) => value)).toEqual([168_000, 56_000]);
+    expect([...store.values].filter(([key]) => key.includes("day:")).map(([, value]) => value).sort()).toEqual([168_000, 56_000]);
     expect(spent("total")).toBe(224_000);
   });
 
@@ -267,7 +267,11 @@ describe("money", () => {
   });
 
   it.each<[string, () => Promise<Response>, number]>([
-    ["OpenRouter's own error was not charged", async () => upstreamError(503), 0],
+    ["a call turned away was not charged", async () => upstreamError(503), 0],
+    ["a painting that did not finish was not charged, says OpenRouter's 502", async () => upstreamError(502), 0],
+    ["an error of its own that says nothing about the bill", async () => upstreamError(500), HOLD],
+    ["an error inside a 200", async () => Response.json({ error: { code: 502 } }), HOLD],
+    ["an error with a cost", async () => Response.json({ error: { code: 502 }, usage: { cost: 0.03 } }, { status: 502 }), 30_000],
     ["a refusal was not charged", async () => upstreamError(403, { error_type: "content_policy_violation" }), 0],
     ["a gateway's page says nothing", async () => new Response("<html>", { status: 502 }), HOLD],
     ["a gateway's own JSON says nothing", async () => Response.json({ error: "bad gateway" }, { status: 502 }), HOLD],
@@ -326,6 +330,42 @@ describe("money", () => {
   });
 });
 
+describe("a visitor who leaves", () => {
+  it("before the call: nothing is held and nothing is bought", async () => {
+    expect((await post({}, {}, AbortSignal.abort())).status).toBe(499);
+    expect([spent("total"), model.mock.calls.length]).toEqual([0, 0]);
+  });
+
+  it("during the call: it stops, and what was held stays, the picture too", async () => {
+    const leaving = new AbortController();
+    model.mockImplementation((_, init) => new Promise((_resolve, reject) => {
+      init!.signal!.addEventListener("abort", () => reject(init!.signal!.reason));
+      leaving.abort();
+    }));
+    expect((await post({}, {}, leaving.signal)).status).toBe(499);
+    expect(spent("total")).toBe(HOLD);
+    expect(await (await status()).json()).toMatchObject({ left: PER_DEVICE - 1 });
+  });
+});
+
+describe("another site", () => {
+  it.each<Record<string, string>>([
+    { "sec-fetch-site": "cross-site" }, { "sec-fetch-site": "same-site" }, { "sec-fetch-site": "none" },
+    { origin: "https://elsewhere.example" }, { origin: "null" }, { origin: "http://localhost.elsewhere.example" },
+    { "sec-fetch-site": "same-origin", origin: "https://elsewhere.example" },
+  ])("%o is turned away before the photo is read", async (headers) => {
+    const read = vi.spyOn(Request.prototype, "formData");
+    const response = await post({}, headers);
+    expect([response.status, await response.json()]).toEqual([403, { code: "cross_site" }]);
+    expect(read).not.toHaveBeenCalled();
+    expect(store.values.size).toBe(0);
+  });
+
+  it.each<Record<string, string>>([{ "sec-fetch-site": "same-origin", origin: "http://localhost" }, { origin: "https://oh-my-design.kr", host: "oh-my-design.kr" }])("%o is ours", async (headers) => {
+    expect((await post({}, headers)).status).toBe(200);
+  });
+});
+
 describe("three pictures a day for one device", () => {
   it("holds for requests at once, and another browser at the same address has its own three", async () => {
     const answers = await Promise.all(Array.from({ length: 5 }, () => post()));
@@ -350,7 +390,7 @@ describe("three pictures a day for one device", () => {
     expect((await post({}, { "x-forwarded-for": "198.51.100.1" })).status).toBe(200);
   });
 
-  it.each([["refused", async () => upstreamError(403)], ["failed", async () => new Response("", { status: 502 })]])("a %s picture does not count", async (_, reply) => {
+  it.each([["refused", async () => upstreamError(403, { error_type: "refusal" })], ["failed", async () => new Response("", { status: 502 })]])("a %s picture does not count", async (_, reply) => {
     model.mockImplementation(reply);
     for (let i = 0; i < PER_DEVICE + 1; i++) await post();
     expect(await (await status()).json()).toMatchObject({ left: PER_DEVICE });
@@ -376,8 +416,13 @@ describe("three pictures a day for one device", () => {
 describe("when the other side fails", () => {
   it.each<[string, number, string, () => Promise<Response>]>([
     ["a content block", 422, "refused", async () => upstreamError(403, { error_type: "content_policy_violation", reasons: [SECRET_TEXT] })],
-    ["the key's own limit is not a refusal", 503, "busy", async () => upstreamError(403, { limit_source: "openrouter_key_limit" })],
-    ["no route with these settings", 503, "busy", async () => upstreamError(404)],
+    ["a flagged photo", 422, "refused", async () => upstreamError(403, { reasons: [SECRET_TEXT], flagged_input: SECRET_TEXT })],
+    ["a key that has ended", 404, "closed", async () => upstreamError(401)],
+    ["a key that has spent its limit", 404, "closed", async () => upstreamError(403, { limit_source: "openrouter_key_limit" })],
+    ["an account without money", 404, "closed", async () => upstreamError(402, { limit_source: "openrouter_credits" })],
+    ["too much at once for the account", 503, "busy", async () => upstreamError(402, { limit_source: "openrouter_in_flight_budget" })],
+    ["a 403 that does not say why", 503, "busy", async () => upstreamError(403)],
+    ["no route with these settings", 503, "busy", async () => Response.json({ error: { code: 404, message: SECRET_TEXT, metadata: null } }, { status: 404 })],
     ["too many requests", 503, "busy", async () => upstreamError(429)],
     ["an error inside a 200", 503, "busy", async () => Response.json({ error: { code: 502, message: SECRET_TEXT } })],
     ["bytes that are no picture", 503, "busy", async () => Response.json({ data: [{ b64_json: btoa(SECRET_TEXT) }], usage: { cost: 0.05 } })],
@@ -391,7 +436,7 @@ describe("when the other side fails", () => {
     // Neither its words nor the photo reach the visitor or the log.
     const log = said.map(String).join("\n");
     expect(text + log).not.toContain(SECRET_TEXT);
-    expect(log.length).toBeLessThan(40);
+    expect(log).toMatch(name === "closed" ? /^newyear: key 40[123]$/ : new RegExp(`^newyear: ${name} \\d*$`));
     expect(model).toHaveBeenCalledTimes(1);
   });
 });

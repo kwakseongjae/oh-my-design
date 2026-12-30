@@ -51,25 +51,38 @@ export const sampleOf = (look: Look): Promise<Buffer> => readFile(join(process.c
 /** `usd` is null when it is not known whether the call was charged. */
 export type Painting = { usd: number | null } & (
   | { ok: true; picture: Buffer }
-  | { ok: false; code: "refused" | "busy" | "timeout"; status?: number }
+  | { ok: false; code: "refused" | "key" | "busy" | "timeout" | "aborted"; status?: number }
 );
 
 type Answer = {
   data?: { b64_json?: unknown }[];
   usage?: { cost?: unknown };
-  error?: { code?: number; metadata?: { limit_source?: unknown; error_type?: unknown } };
+  error?: { code?: number; metadata?: Parameters<typeof meaning>[1] | null };
 } | null;
 
 const asImage = (jpeg: Buffer) => ({ type: "image_url", image_url: { url: `data:image/jpeg;base64,${jpeg.toString("base64")}` } });
 
+/**
+ * OpenRouter's own answers after which nothing was charged: the call was turned away, or it is a 502, of which its page on images says "no charge is recorded".
+ * https://openrouter.ai/docs/guides/overview/multimodal/image-generation#billing-and-cancellation
+ */
+const NOT_CHARGED = [400, 401, 402, 403, 404, 413, 429, 502, 503];
+
+/** `refused`: the photo was declined. `key`: ours is not valid any more or has spent its money, which only we can mend. `busy`: it may pass. */
+function meaning(status: number, { limit_source: limit, error_type: type, reasons }: { limit_source?: unknown; error_type?: unknown; reasons?: unknown }) {
+  if (status === 403 && (type === "content_policy_violation" || type === "refusal" || reasons)) return "refused";
+  if (status === 401 || (status === 402 && limit !== "openrouter_in_flight_budget") || (status === 403 && limit)) return "key";
+  return "busy";
+}
+
 /** One call, never repeated and never sent elsewhere. Nothing the other side says leaves this function, only its status. */
-export async function paint(look: Look, sample: Buffer, photo: Buffer): Promise<Painting> {
+export async function paint(look: Look, sample: Buffer, photo: Buffer, signal: AbortSignal): Promise<Painting> {
   let response: Response, answer: Answer;
   try {
     response = await fetch("https://openrouter.ai/api/v1/images", {
       method: "POST",
       cache: "no-store",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT_MS)]),
       headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: "google/gemini-nano-banana-3",
@@ -84,16 +97,15 @@ export async function paint(look: Look, sample: Buffer, photo: Buffer): Promise<
     });
     answer = await response.json() as Answer;
   } catch (error) {
-    return { ok: false, code: (error as Error)?.name === "TimeoutError" ? "timeout" : "busy", usd: null };
+    return { ok: false, code: signal.aborted ? "aborted" : (error as Error)?.name === "TimeoutError" ? "timeout" : "busy", usd: null };
   }
   const cost = answer?.usage?.cost;
   const billed = typeof cost === "number" && cost >= 0 ? cost : null;
   // Its errors carry a number; anything else came from a gateway on the way and says nothing about the bill.
   if (typeof answer?.error?.code === "number") {
     const { code: status, metadata } = answer.error;
-    // OpenRouter bills a picture in full or, when it answers with an error, not at all. Its 403 is a refusal unless it names a spent budget or a missing permission.
-    const refused = status === 403 && !metadata?.limit_source && metadata?.error_type !== "permission_denied";
-    return { ok: false, code: refused ? "refused" : "busy", status, usd: billed ?? 0 };
+    const free = status === response.status && NOT_CHARGED.includes(status);
+    return { ok: false, code: meaning(status, metadata ?? {}), status, usd: billed ?? (free ? 0 : null) };
   }
   const encoded = answer?.data?.[0]?.b64_json;
   const painted = typeof encoded === "string" ? await plainJpeg(Buffer.from(encoded, "base64"), PAINTED_SIDE) : "not_picture";
