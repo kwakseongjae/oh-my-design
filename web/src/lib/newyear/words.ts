@@ -52,18 +52,15 @@ export function greetingsFor(look: Look): Greeting[] {
   return offered.filter(({ id }) => id !== "geunha" || !HAS_HANJA.includes(look));
 }
 
-/** The lines a visitor may also change, and what they say until then. */
-export const EXTRAS: Partial<Record<Look, { title: string; labels: readonly string[]; first: readonly string[] }>> = {
-  linear: { title: "올해 할 일", labels: ["첫째 줄", "둘째 줄", "셋째 줄"], first: ["복 받기", "운동 주 3회", "여행 가기"] },
-};
-/** In 라인 it is the answer to the greeting, so what it says until then goes with the greeting. */
-export const REPLY = { title: "답장", max: 24 };
+/** The lines a visitor may also change once the poster is there: what 리니어 has to do, and in 라인 the answer to the greeting. */
+export const TODO = { title: "올해 할 일", labels: ["첫째 줄", "둘째 줄", "셋째 줄"], first: ["복 받기", "운동 주 3회", "여행 가기"] } as const;
+export const REPLY = "답장";
 
 /** Which looks print the names, and which the year. The page asks only for what will be printed. */
 export const SHOWS_NAMES: readonly Look[] = ["toss", "card"];
 export const SHOWS_YEAR: readonly Look[] = ["toss", "karrot", "line", "linear", "card", "baemin"];
 
-export const LIMITS = { greeting: 40, names: 40, extra: 18 };
+export const LIMITS = { greeting: 40, names: 40, todo: 18, reply: 24 };
 
 /** What is set on one poster. */
 export interface Words {
@@ -71,6 +68,25 @@ export interface Words {
   names: readonly string[];
   year: boolean;
   extras: readonly string[];
+}
+
+/** What the visitor has chosen and typed so far. It stays when another look is made. */
+export interface Typed {
+  greeting: Greeting["id"];
+  own: string;
+  names: string;
+  year: boolean;
+  todo: readonly string[];
+  /** Null until the visitor changes it. */
+  reply: string | null;
+}
+export const START: Typed = { greeting: "first", own: "", names: "", year: true, todo: TODO.first, reply: null };
+
+/** What of it goes on a poster of this look. An own greeting that is still empty leaves the look's own there. */
+export function wordsOf(look: Look, { greeting, own, names, year, todo, reply }: Typed): Words {
+  const offered = greetingsFor(look), chosen = offered.find(({ id }) => id === greeting) ?? offered[0];
+  const set = chosen.id !== "own" ? chosen : own.trim() ? { ...chosen, big: own } : offered[0];
+  return { greeting: set, names: splitNames(names), year, extras: look === "linear" ? todo : look === "line" && reply !== null ? [reply] : [] };
 }
 
 /** "지우, 태호" is two names; "지우네 가족" is one. */

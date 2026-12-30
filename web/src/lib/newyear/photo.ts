@@ -36,18 +36,27 @@ function open(file: Blob): Promise<Opened> {
 const HEIF = /^....ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1)/;
 interface HeifImage { get_width(): number; get_height(): number; display(into: ImageData, done: (filled: ImageData | null) => void): void; free?(): void }
 type Heif = { HeifDecoder: new () => { decode(bytes: Uint8Array): HeifImage[] } };
-type Libheif = (options: { locateFile: (name: string) => string }) => Promise<Heif>;
+type Libheif = (options: { wasmBinary: ArrayBuffer }) => Heif;
 
+const HEIF_AT = "/vendor/libheif/libheif";
 let heif: Promise<Heif> | undefined;
 /** libheif 1.23 (LGPL 3, unchanged, public/vendor/libheif), fetched only for an iPhone photo in a browser that cannot open one. */
 function loadHeif(): Promise<Heif> {
-  heif ??= new Promise<Heif>((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "/vendor/libheif/libheif.js";
-    script.onload = () => (window as unknown as { libheif: Libheif }).libheif({ locateFile: (name) => `/vendor/libheif/${name}` }).then(resolve, reject);
-    script.onerror = () => { script.remove(); reject(new Error("newyear: no libheif")); };
-    document.head.append(script);
-  });
+  const script = async () => {
+    const element = document.createElement("script");
+    element.src = `${HEIF_AT}.js`;
+    await new Promise((resolve, reject) => {
+      element.onload = resolve;
+      element.onerror = () => { element.remove(); reject(new Error("newyear: no libheif")); };
+      document.head.append(element);
+    });
+  };
+  const bytes = async () => {
+    const response = await fetch(`${HEIF_AT}.wasm`);
+    if (!response.ok) throw new Error("newyear: no libheif");
+    return response.arrayBuffer();
+  };
+  heif ??= Promise.all([bytes(), script()]).then(([wasmBinary]) => (window as unknown as { libheif: Libheif }).libheif({ wasmBinary }));
   heif.catch(() => { heif = undefined; });
   return heif;
 }

@@ -49,6 +49,8 @@ export interface Box {
 
 /** The arrangement that comes out largest. Words are broken only when that makes the text much larger. */
 export function fit(text: string, box: Box, measure: Measure): Fitted {
+  // Nothing is left of a greeting of emoji alone.
+  if (!text.trim()) return { lines: [""], size: 0, width: 0 };
   const sized = (lines: string[], width: number): Fitted => {
     const max = box.max[Math.min(lines.length, box.max.length) - 1];
     return { lines, width, size: Math.min(max, box.w / Math.max(width, 0.01), box.h / (lines.length * box.lineHeight)) };

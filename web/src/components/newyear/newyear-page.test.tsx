@@ -1,0 +1,113 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import Page, { generateMetadata } from "@/app/(ko)/2027/page";
+import NoticePage, { generateMetadata as noticeMetadata } from "@/app/(ko)/2027/notice/page";
+import sitemap from "@/app/sitemap";
+import { CONTACT_EMAIL } from "@/components/brand-a/copy/r11-chrome";
+import { LOOKS, LOOK_NAMES, type Look } from "@/lib/newyear/looks";
+import { START } from "@/lib/newyear/words";
+import { ADDRESS, NEWYEAR_PATH, troubleWords } from "./copy";
+import { PhotoStep, type Consent } from "./photo-step";
+import { TroubleStep } from "./trouble-step";
+import { WordsForm } from "./words-form";
+
+const nothing = () => {};
+const textOf = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+const open = () => { vi.stubEnv("NEWYEAR_OPEN", "1"); vi.stubEnv("OMD_OPENAI_API_KEY", "test"); };
+afterEach(() => vi.unstubAllEnvs());
+
+describe("while the event is closed", () => {
+  beforeEach(() => { vi.stubEnv("NEWYEAR_OPEN", ""); vi.stubEnv("OMD_OPENAI_API_KEY", "test"); });
+  it("neither address is there, and neither says what is coming", () => {
+    expect(() => Page()).toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+    expect(() => NoticePage()).toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+    expect([generateMetadata(), noticeMetadata()]).toEqual([{}, {}]);
+  });
+  it("the sitemap does not know it", () => expect(sitemap().some(({ url }) => url.includes("/2027"))).toBe(false));
+});
+
+describe("while it is open", () => {
+  beforeEach(open);
+  it("the sitemap has the page, not the notice", () => expect(sitemap().filter(({ url }) => url.includes("/2027")).map(({ url }) => url)).toEqual([ADDRESS]));
+  it("it has its own title and picture", () => {
+    const { title, openGraph, alternates } = generateMetadata();
+    expect(title).toContain("새해 포스터");
+    expect(alternates?.canonical).toBe(NEWYEAR_PATH);
+    expect(openGraph).toMatchObject({ images: [{ url: "/newyear/og.jpg", width: 1200, height: 630 }] });
+  });
+  it("the first screen has one heading, the twelve looks as buttons, and says whose event it is not", () => {
+    const html = renderToStaticMarkup(<Page />);
+    expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+    for (const look of LOOKS) expect(html).toContain(`<b>${LOOK_NAMES[look].name}</b>`);
+    expect(textOf(html)).toContain("무료, 로그인 없음. 회사들과 제휴한 행사가 아니에요.");
+  });
+  it("the notice has the owner's words, and the address of the contact page", () => {
+    const text = textOf(renderToStaticMarkup(<NoticePage />));
+    for (const said of [
+      "사진을 보내기 전에 읽어 주세요",
+      "보내는 것 고르신 사진 한 장과 느낌. 인사말과 이름은 보내지 않아요.",
+      "쓰는 까닭 포스터 그림을 그리려고 보내요.",
+      "받는 곳 OpenAI(미국)로 가요.",
+      "보내는 때 “포스터 만들기”를 누를 때 암호화된 연결로 보내요.",
+      "보관 저희는 사진도 포스터도 저장하지 않아요. OpenAI는 나쁜 쓰임을 막으려고 보낸 내용을 최대 30일 보관할 수 있어요. 법에 따라 더 오래 보관할 수도 있어요. 학습에는 쓰지 않아요.",
+      "원하지 않으면 동의하지 않아도 돼요. ‘배민 느낌’은 사진을 보내지 않고 휴대폰 안에서 만들어요.",
+      "쓸 수 있는 사람 만 19세 이상이에요.",
+      CONTACT_EMAIL,
+    ]) expect(text).toContain(said);
+  });
+});
+
+describe("the consents", () => {
+  const photo = { canvas: { width: 4, height: 3 } as HTMLCanvasElement, jpeg: new Blob() };
+  const step = (look: Look, consent: Consent) => renderToStaticMarkup(
+    <PhotoStep photo={photo} opening={false} look={look} consent={consent} notice={null} onLook={nothing} onConsent={nothing} onChange={nothing} onMake={nothing} />,
+  );
+  const ready = (html: string) => html.includes('aria-disabled="false"');
+  it("are two, in the approved words, and both are needed", () => {
+    const html = step("toss", { people: false, abroad: false });
+    expect(html.match(/type="checkbox"/g)).toHaveLength(2);
+    expect(html).not.toContain('checked=""');
+    expect(html).toContain("저와 사진 속 모두가 어른이고, 모두 동의했어요.");
+    expect(html).toContain("사진을 AI로 그리려고 미국의 OpenAI로 보내요. 저희는 남기지 않고, OpenAI는 최대 30일 보관할 수 있어요.");
+    expect(html).toContain('href="/2027/notice"');
+    expect([[false, false], [true, false], [false, true], [true, true]].map(([people, abroad]) => ready(step("toss", { people, abroad })))).toEqual([false, false, false, true]);
+  });
+  it.each(LOOKS)("%s asks for them only if the photo is sent", (look) => {
+    const html = step(look, { people: false, abroad: false });
+    expect(html.includes('type="checkbox"')).toBe(look !== "baemin");
+    expect(ready(html)).toBe(look === "baemin");
+  });
+});
+
+describe("the words are asked for", () => {
+  it("by every look, and what only some print by those alone", () => {
+    const form = (look: Look, done = true) => renderToStaticMarkup(<WordsForm look={look} typed={START} onTyped={nothing} done={done} label="" />);
+    const fields = (look: Look) => (form(look).match(/<input/g) ?? []).length;
+    expect(LOOKS.map((look) => [look, fields(look), form(look).includes('role="switch"')])).toEqual([
+      ["sunrise", 0, false], ["gukbap", 0, false], ["anime", 0, false], ["cartoon", 0, false], ["momtalk", 0, false], ["card", 1, true],
+      ["toss", 1, true], ["karrot", 0, true], ["line", 1, true], ["apple", 0, false], ["linear", 3, true], ["baemin", 0, true],
+    ]);
+  });
+});
+
+describe("when there is no picture", () => {
+  const nine = "2027-01-01T00:00:00.000Z";
+  it("the hour it opens again is said as today's or tomorrow's in Seoul", () => {
+    expect(troubleWords({ code: "day_full", opensAt: nine }, new Date("2026-12-31T14:59:00Z")).text).toContain("내일 아침 9시");
+    expect(troubleWords({ code: "day_full", opensAt: nine }, new Date("2026-12-31T15:01:00Z")).text).toContain("오늘 아침 9시");
+  });
+  it("it says whether one of the three is gone", () => {
+    for (const code of ["busy", "timeout", "crowded", "other"] as const) {
+      expect(troubleWords({ code, counted: false }).text).toContain("빼지 않았어요");
+      expect(troubleWords({ code, counted: true }).text).not.toContain("빼지 않았어요");
+    }
+  });
+  it.each(["refused", "busy", "timeout", "crowded", "day_full", "device_full", "event_full", "closed", "bot", "lost", "not_picture", "too_small", "too_large", "other"] as const)("%s: there is a way on", (code) => {
+    const html = renderToStaticMarkup(<TroubleStep trouble={{ code }} photo={null} onAct={nothing} />);
+    expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+    expect(html).toMatch(/<button(?![^>]*disabled)/);
+  });
+  it("a short wait is counted down on the button", () => {
+    expect(renderToStaticMarkup(<TroubleStep trouble={{ code: "crowded", wait: 12 }} photo={null} onAct={nothing} />)).toMatch(/disabled="">12초 뒤에/);
+  });
+});
