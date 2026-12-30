@@ -62,10 +62,10 @@ const CONSENT_COPY: Record<ConsentLocale, {
 
 function consentLocale(pathname: string): ConsentLocale {
   const routeLocale = pathname.match(/^\/docs\/(en|ko|ja|zh-cn|zh-tw)(?:\/|$)/)?.[1]
-    // Landing roots (/ko, /ja, /zh-tw) and the Korean legal pages pick the copy
+    // Landing roots (/ko, /ja, /zh-tw), the Korean legal pages and the New Year page pick the copy
     // only; the consent decision below never depends on the language shown.
     ?? pathname.match(/^\/(ko|ja|zh-tw)(?:\/|$)/)?.[1]
-    ?? (/^\/(?:privacy|terms)\/ko(?:\/|$)/.test(pathname) ? "ko" : undefined);
+    ?? (/^\/(?:(?:privacy|terms)\/ko|2027)(?:\/|$)/.test(pathname) ? "ko" : undefined);
   return (routeLocale as ConsentLocale | undefined) ?? "en";
 }
 

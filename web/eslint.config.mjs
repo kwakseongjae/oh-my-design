@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Other people's code, served as it came.
+    "public/vendor/**",
   ]),
 ]);
 
