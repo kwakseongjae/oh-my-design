@@ -68,7 +68,12 @@ export function problemsOf(patch, evidence, fm) {
   for (const [group, kind] of [["colors", "colours"], ["typography", "type"], ["rounded", "radii"]]) for (const [i, t] of (patch[group] ?? []).entries()) at(`${group}[${i}]`, () => {
     const where = `${group}[${i}] ${t.name}`, found = follow(evidence, t.from);
     if (found.kind !== kind) return problems.push(`${where}: ${t.from} is not a row of ${kind}`);
-    fresh(group, t.name, where, true);
+    fresh(group, t.name, where, true, t.replace);
+    if (t.replace) {
+      const old = tokens[group]?.[t.name], now = kind === "type" ? tidy(`${found.item.size}px/${found.item.weight}/${found.item.textLineHeight ?? found.item.lineHeight}`) : found.item.value;
+      if (old === undefined) problems.push(`${where}: replace, but nothing of that name is published`);
+      else if ((kind === "type" ? `${parseFloat(old.size)}px/${old.weight}/${typeof old.lineHeight === "number" ? `${old.lineHeight}px` : old.lineHeight ?? "normal"}` : kind === "radii" ? `${parseFloat(old)}px` : String(old).toLowerCase()) === now) problems.push(`${where}: replace, but the measurement is the same`);
+    }
     if (t.role ?? t.use) words(where, t.role ?? t.use, [t.from]);
   });
   for (const [i, f] of (patch.faces ?? []).entries()) at(`faces[${i}]`, () => {
@@ -96,27 +101,31 @@ const stackOf = (family, fm) => {
   return Object.values(fm.tokens?.typography ?? {}).map((t) => t?.family).find((stack) => typeof stack === "string" && first(stack) === first(family)) ?? `${family}, sans-serif`;
 };
 
+/** A family as the file spells it: CSS does not mind case, and Naver writes both "pretendard" and "Pretendard". */
+const spelled = (family, fm, patch) => [...Object.values(fm.tokens?.typography?.family ?? {}), ...(patch.faces ?? []).map((f) => f.family)].find((known) => String(known).toLowerCase() === String(family).toLowerCase()) ?? family;
+
 /** The fields a patch stands for, each with the claim that says where it was read. Nothing is computed by a model here. */
 export function fieldsOf(patch, evidence, fm, placeOf) {
   const out = { colors: [], typography: [], rounded: [], components: [] };
   const claim = (screen, method, selector) => ({ ...placeOf(screen), method, ...(selector ? { selector } : {}), captured: screen.date });
-  for (const { name, from, role } of patch.colors ?? []) {
+  for (const { name, from, role, replace } of patch.colors ?? []) {
     const { screen, item } = follow(evidence, from), where = [...Object.entries(item.painted ?? {}).map(([k, n]) => `${k} x${n}`), ...(item.controls ?? []).slice(0, 2)].join("; ");
-    out.colors.push({ name, value: item.value, role: fillIn(role, evidence), screen, claim: claim(screen, "computed-style", where) });
+    out.colors.push({ name, replace, value: item.value, role: fillIn(role, evidence), screen, claim: claim(screen, "computed-style", where) });
   }
-  for (const { name, from, use } of patch.typography ?? []) {
+  for (const { name, from, use, replace } of patch.typography ?? []) {
     const { screen, item } = follow(evidence, from), lineHeight = item.textLineHeight ?? item.lineHeight;
-    const value = { size: tidy(`${item.size}px`), weight: item.weight, ...(lineHeight && lineHeight !== "normal" ? { lineHeight: tidy(lineHeight) } : {}), family: stackOf(item.family, fm), use: fillIn(use, evidence) };
-    out.typography.push({ name, value, screen, claim: claim(screen, "computed-style") });
+    const value = { size: tidy(`${item.size}px`), weight: item.weight, ...(lineHeight && lineHeight !== "normal" ? { lineHeight: tidy(lineHeight) } : {}), family: stackOf(spelled(item.family, fm, patch), fm), use: fillIn(use, evidence) };
+    out.typography.push({ name, replace, value, screen, claim: claim(screen, "computed-style") });
   }
-  for (const { name, from } of patch.rounded ?? []) { const { screen, item } = follow(evidence, from); out.rounded.push({ name, value: parseFloat(item.value), screen, claim: claim(screen, "computed-style") }); }
+  for (const { name, from, replace } of patch.rounded ?? []) { const { screen, item } = follow(evidence, from); out.rounded.push({ name, replace, value: parseFloat(item.value), screen, claim: claim(screen, "computed-style") }); }
   for (const c of patch.components ?? []) {
     const { screen, item } = follow(evidence, c.from), others = ["disabled", "selected"].filter((k) => c[k]).map((k) => [k, follow(evidence, c[k])]);
-    const unread = STATES.filter((s) => !item.states[s]);
+    const unread = STATES.filter((s) => !item.states[s] && !(item.phone && s === "hover"));
     const said = [`rest${STATES.filter((s) => item.states[s]).map((s) => `, ${s}`).join("")} measured ${screen.date} in a ${screen.viewport} window (${item.label ? `"${item.label}", ` : ""}${item.size})${unread.length ? `; ${unread.join(", ")} not measured` : ""}`,
       ...others.map(([k, o]) => `${k} read on "${o.item.label}"${o.screen.id === screen.id ? "" : ` of ${new URL(o.screen.url).pathname}`}, ${o.screen.date}`),
-      ...(item.bound.fill?.now ? [`the site's stylesheet takes the fill from ${item.bound.fill.name}`] : [])].join("; ");
+      ...(item.bound.fill?.now ? [`the site's stylesheet takes the fill from ${item.bound.fill.name}`] : []), ...(c.main === "only" ? ["called the main one because no other wide filled control is on its screen"] : [])].join("; ");
     const values = { ...item.values, ...(c.as ? { type: c.as } : {}), ...item.states, ...Object.fromEntries(others.map(([k, o]) => [k, differs(item, o.item)])), states: said, use: fillIn(c.use, evidence) };
+    if (values.font) values.font = values.font.replace(/(?<= \/ )[^/\d][^/]*$/, (family) => spelled(family, fm, patch));
     // A control as wide as its column takes its width from there: drawn from its side padding it would be a small square.
     const [wide, high] = item.size.split(" x ").map(Number);
     if (values.padding && wide >= Number(screen.viewport.split(" x ")[0]) * CUTOFF) {

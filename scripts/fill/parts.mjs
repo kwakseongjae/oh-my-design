@@ -55,7 +55,7 @@ export function stateWords(changes) {
 const ALIASES = /^(?:-apple-system|system-ui|BlinkMacSystemFont|sans-serif|serif)$/i;
 
 /** One control as fields of a component, in the older field names the writer takes (bg, fg, radius, font). */
-export function partOf(control, bound = {}) {
+export function partOf(control, bound = {}, phone = false) {
   // The compiler reads "card" in a key as a card; here a model gave the key, and card-apply is a button.
   const { fields, per } = compileControl({ ...control, key: "control" }), { identity: id, rest } = control;
   const label = (id.text || id.aria || id.placeholder || "").slice(0, 40), wordless = ["a", "button"].includes(id.tag) && !(id.text ?? "").trim();
@@ -72,9 +72,11 @@ export function partOf(control, bound = {}) {
     ...(font && !/^0px/.test(font) && !wordless ? { font: `${tidy(font).replace("/", " / ")}${ALIASES.test(id.family ?? "") || !id.family ? "" : ` / ${id.family}`}` } : {}),
     ...(rest?.shadow && !paintsNoShadow(rest.shadow) ? { shadow: inWords(rest.shadow) } : {}), ...(rest?.opacity && rest.opacity !== "1" ? { opacity: Number(rest.opacity) } : {}),
   };
-  const states = Object.fromEntries(STATES.flatMap((s) => { const words = stateWords(per[s]); return words ? [[s, words]] : []; }));
+  // Nothing hovers on a phone. A phone page's :hover rule is what a tap shows, and that is read as pressed; the desktop page can
+  // have another (Hyundai Card's chip: black on the phone page, #e0e0e0 on the desktop one). The raw record keeps the reading.
+  const states = Object.fromEntries(STATES.filter((s) => !(phone && s === "hover")).flatMap((s) => { const words = stateWords(per[s]); return words ? [[s, words]] : []; }));
   const kind = id.disabled || id.disabledKinds?.length ? "disabled" : id.ariaSelected === "true" || id.ariaCurrent ? "selected" : null;
-  return { key: control.key, label, values, states, per, size: `${id.rect.w} x ${id.rect.h}`, path: id.path, off: kind === "disabled", chosen: kind === "selected", bound, raw: control };
+  return { key: control.key, label, values, states, phone, per, size: `${id.rect.w} x ${id.rect.h}`, path: id.path, off: kind === "disabled", chosen: kind === "selected", bound, raw: control };
 }
 
 /** What another control's rest differs in: how "disabled" or "selected" looks beside the one that is neither. */
@@ -111,7 +113,7 @@ export function evidenceOf(home) {
     const bindings = existsSync(join(at, "bindings.json")) ? json(join(at, "bindings.json")) : {};
     screens.set(surface.id, {
       ...surface, folder, states, survey, date: new Date(survey.boot.startedAt).toLocaleDateString("en-CA"), viewport: survey.boot.viewport.replace("x", " x "),
-      controls: new Map(measured.map((c) => [c.key, partOf(c, bindings[c.key])])),
+      controls: new Map(measured.map((c) => [c.key, partOf(c, bindings[c.key], (surface.viewport ?? "phone") === "phone")])),
       rows: existsSync(join(at, "candidates.json")) ? withRunningText(json(join(at, "candidates.json")), folder) : { colours: [], type: [], radii: [] },
       loaded: survey.census?.fonts?.loaded ?? [],
     });

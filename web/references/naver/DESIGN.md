@@ -190,7 +190,7 @@ typography:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 22px
-    fontFamily: pretendard, sans-serif
+    fontFamily: Pretendard, sans-serif
     use: label and text of a field on the sign-in form
   account-button:
     fontSize: 16px
@@ -222,12 +222,11 @@ components:
     textColor: '#ffffff'
     rounded: 8px
     height: 48px
-    typography: 16px / 600 / pretendard
-    hover: no brand change
+    typography: 16px / 600 / Pretendard
     pressed: no brand change
     focus: no brand change
     disabled: bg rgba(0, 0, 0, 0.04), fg rgba(0, 0, 0, 0.2)
-    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("로그인", 350 x 48); disabled read on "다음" of /user2/join/agree, 2026-12-30; the site's stylesheet takes the fill from --color-primary-background-default; stretched to its column, so its padding (13.5px 8px) does not give its width
+    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("로그인", 350 x 48); disabled read on "다음" of /user2/join/agree, 2026-12-30; the site's stylesheet takes the fill from --color-primary-background-default; stretched to its column, so its padding (13.5px 8px) does not give its width
     use: 'Primary action of a form at phone width, as wide as the column: signs in (로그인), goes to the next step of signing up (다음)'
     size: 350px x 48px
   button-secondary:
@@ -236,11 +235,10 @@ components:
     textColor: '#2e2e2e'
     rounded: 8px
     height: 48px
-    typography: 16px / 600 / pretendard
-    hover: no brand change
+    typography: 16px / 600 / Pretendard
     pressed: no brand change
     focus: no brand change
-    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("패스키 로그인", 350 x 48); the site's stylesheet takes the fill from --color-neutral-background-inverted-alpha-1; stretched to its column, so its padding (13.5px 8px) does not give its width
+    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("패스키 로그인", 350 x 48); the site's stylesheet takes the fill from --color-neutral-background-inverted-alpha-1; stretched to its column, so its padding (13.5px 8px) does not give its width
     use: 'The lesser choice right under the green button of a form: signs in with a passkey (패스키 로그인), an icon before the words'
     size: 350px x 48px
   text-field:
@@ -250,11 +248,10 @@ components:
     border: '1px solid #e5e5e5 on the bottom edge of the element around it'
     rounded: 0px
     height: 37px
-    typography: 17px / 400 / pretendard
-    hover: no brand change
+    typography: 17px / 400 / Pretendard
     pressed: '1px solid #03a94d on the bottom edge of the element around it'
     focus: '1px solid #03a94d on the bottom edge of the element around it'
-    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("아이디 또는 전화번호", 306 x 37); stretched to its column, so its padding (7px 0px 8px) does not give its width
+    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("아이디 또는 전화번호", 306 x 37); stretched to its column, so its padding (7px 0px 8px) does not give its width
     use: 'Field of the sign-in form, without a box: only the line under it, which turns green when it is pressed or in focus; the label stands in the field and moves up'
     size: 306px x 37px
   search-input:
@@ -416,11 +413,10 @@ components:
     rounded: 999px
     height: 32px
     padding: 8px 10px
-    typography: 12px / 600 / pretendard
-    hover: no brand change
+    typography: 12px / 600 / Pretendard
     pressed: no brand change
     focus: no brand change
-    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("앱 열기", 54 x 32); the site's stylesheet takes the fill from --color-primary-background-default
+    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("앱 열기", 54 x 32); the site's stylesheet takes the fill from --color-primary-background-default
     use: Small filled button in the bar above the sign-in form that opens the app (앱 열기)
   button-outline:
     type: button
@@ -430,7 +426,7 @@ components:
     rounded: 22px
     height: 44px
     typography: 14.93px / 400
-    states: rest measured 2026-12-30 in a 390 x 844 window ("다른 이슈 더보기 현재1 / 전체5", 350 x 44); hover, pressed, focus not measured; stretched to its column, so its padding (0px 27px) does not give its width
+    states: rest measured 2026-12-30 in a 390 x 844 window ("다른 이슈 더보기 현재1 / 전체5", 350 x 44); pressed, focus not measured; stretched to its column, so its padding (0px 27px) does not give its width
     use: Wide outlined button under a block of the mobile home that brings more of the same (다른 이슈 더보기)
     size: 350px x 44px
 fonts:
@@ -896,7 +892,7 @@ Do not fill absent states with generic NAVER-looking values.
 
 ### Forms at phone width
 
-- The main and the second button have one size and one corner; only fill and label colour set them apart. Neither changes when pointed at or pressed.
+- The main and the second button have one size and one corner; only fill and label colour set them apart. Neither changes when pressed.
 - Until the form can go on, the main button stays in its place, switched off: `rgba(0, 0, 0, 0.04)` with a label in `rgba(0, 0, 0, 0.2)`.
 - A field is a line, not a box. It goes from `#e5e5e5` to `#03a94d` when pressed or in focus.
 

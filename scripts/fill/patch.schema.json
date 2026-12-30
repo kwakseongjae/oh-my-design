@@ -117,6 +117,10 @@
      },
      "role": {
       "$ref": "#/definitions/words"
+     },
+     "replace": {
+      "type": "boolean",
+      "description": "a published value that a new measurement contradicts"
      }
     }
    }
@@ -141,6 +145,10 @@
      },
      "use": {
       "$ref": "#/definitions/words"
+     },
+     "replace": {
+      "type": "boolean",
+      "description": "a published value that a new measurement contradicts"
      }
     }
    }
@@ -161,6 +169,10 @@
      },
      "from": {
       "$ref": "#/definitions/pointer"
+     },
+     "replace": {
+      "type": "boolean",
+      "description": "a published value that a new measurement contradicts"
      }
     }
    }

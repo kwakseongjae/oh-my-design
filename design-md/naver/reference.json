@@ -2275,13 +2275,6 @@
         "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\"",
         "captured": "2026-12-30"
       },
-      "components.button-primary.hover": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "ul.btn_login_dual > li.dual_item.login > button#loginBtn_column.btn_done \"로그인\" at :hover",
-        "captured": "2026-12-30"
-      },
       "components.button-primary.pressed": {
         "surface_id": "login-phone",
         "source_id": "login-phone-live",
@@ -2364,13 +2357,6 @@
         "source_id": "login-phone-live",
         "method": "computed-style",
         "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-secondary.hover": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "ul.btn_login_dual > li.dual_item.passkey > button#passkeyBtn_column.btn_done \"패스키 로그인\" at :hover",
         "captured": "2026-12-30"
       },
       "components.button-secondary.pressed": {
@@ -2457,13 +2443,6 @@
         "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\"",
         "captured": "2026-12-30"
       },
-      "components.text-field.hover": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "div.form_data > div.input_wrap > input#id.input_text \"아이디 또는 전화번호\" at :hover",
-        "captured": "2026-12-30"
-      },
       "components.text-field.pressed": {
         "surface_id": "login-phone",
         "source_id": "login-phone-live",
@@ -2546,13 +2525,6 @@
         "source_id": "login-phone-live",
         "method": "computed-style",
         "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\"",
-        "captured": "2026-12-30"
-      },
-      "components.button-pill.hover": {
-        "surface_id": "login-phone",
-        "source_id": "login-phone-live",
-        "method": "live-state-probe",
-        "selector": "div.napp_auto_login > div.napp_inner > button.btn_app_open \"앱 열기\" at :hover",
         "captured": "2026-12-30"
       },
       "components.button-pill.pressed": {
@@ -2666,12 +2638,12 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 154,
+      "warnings": 150,
       "infos": 2
     },
     "byRule": {
       "unknown-typography-property": 27,
-      "extension-component-property": 100,
+      "extension-component-property": 96,
       "missing-primary": 1,
       "contrast-ratio": 14,
       "orphaned-tokens": 12
@@ -2848,12 +2820,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.button-primary.hover",
-        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.button-primary.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -2890,12 +2856,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.button-secondary.hover",
-        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.button-secondary.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -2928,12 +2888,6 @@
         "rule": "broken-ref",
         "path": "components.text-field.border",
         "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.text-field.hover",
-        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -3384,12 +3338,6 @@
         "rule": "broken-ref",
         "path": "components.button-pill.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.button-pill.hover",
-        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",

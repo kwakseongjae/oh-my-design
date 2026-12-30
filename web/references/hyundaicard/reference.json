@@ -1421,13 +1421,6 @@
         "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\"",
         "captured": "2026-12-30"
       },
-      "components.button-primary.hover": {
-        "surface_id": "card-phone",
-        "source_id": "card-phone-live",
-        "method": "live-state-probe",
-        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\" at :hover",
-        "captured": "2026-12-30"
-      },
       "components.button-primary.pressed": {
         "surface_id": "card-phone",
         "source_id": "card-phone-live",
@@ -1519,13 +1512,6 @@
         "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
         "captured": "2026-12-30"
       },
-      "components.button-secondary.hover": {
-        "surface_id": "home-phone",
-        "source_id": "home-phone-live",
-        "method": "live-state-probe",
-        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\" at :hover",
-        "captured": "2026-12-30"
-      },
       "components.button-secondary.pressed": {
         "surface_id": "home-phone",
         "source_id": "home-phone-live",
@@ -1601,13 +1587,6 @@
         "source_id": "list-phone-live",
         "method": "computed-style",
         "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\"",
-        "captured": "2026-12-30"
-      },
-      "components.filter-chip.hover": {
-        "surface_id": "list-phone",
-        "source_id": "list-phone-live",
-        "method": "live-state-probe",
-        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\" at :hover",
         "captured": "2026-12-30"
       },
       "components.filter-chip.pressed": {
@@ -1701,13 +1680,6 @@
         "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
         "captured": "2026-12-30"
       },
-      "components.filter-chip-outline.hover": {
-        "surface_id": "list-phone",
-        "source_id": "list-phone-live",
-        "method": "live-state-probe",
-        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\" at :hover",
-        "captured": "2026-12-30"
-      },
       "components.filter-chip-outline.pressed": {
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
@@ -1743,12 +1715,12 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 104,
+      "warnings": 100,
       "infos": 2
     },
     "byRule": {
       "unknown-typography-property": 12,
-      "extension-component-property": 80,
+      "extension-component-property": 76,
       "contrast-ratio": 6,
       "orphaned-tokens": 6
     },
@@ -1834,12 +1806,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.button-primary.hover",
-        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.button-primary.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1876,12 +1842,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.button-secondary.hover",
-        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.button-secondary.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1908,12 +1868,6 @@
         "rule": "broken-ref",
         "path": "components.filter-chip.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.filter-chip.hover",
-        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -2274,12 +2228,6 @@
         "rule": "broken-ref",
         "path": "components.filter-chip-outline.border",
         "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.filter-chip-outline.hover",
-        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",

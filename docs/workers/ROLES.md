@@ -12,7 +12,7 @@
 | 새 레퍼런스 수집·작성 | 역할은 `wm.py pick ref-capture` · `ref-write`(지금은 Opus 5.6) | `REFERENCE_ORDER_TEMPLATE.md` + `COMPILED_PARTS.md` | 2까지 | 11월까지는 Codex `gpt-6.1-sol` · medium이 맡았다(`scripts/workers/run-queue.sh`의 기본값도 아직 sol이다). sol은 은퇴했다(오너 2026-12-10, 12-29). 그때 잰 것: 측정값을 `compile-evidence.mjs`가 내면 컴포넌트는 모델 · effort와 무관하게 같고, 시간의 77%와 거의 모든 토큰이 원자료를 읽고 파일 전체를 다시 쓰는 데 들었다 |
 | 재검증(기존 레퍼런스) | 모델 없음이 먼저: `scripts/t1/remeasure.mjs`. 달라진 값만 위의 채우기로 고친다 | `omd-fill-reference`(`replace`) | 사이트당 1 | 옛 방식(Codex sol · max, 창 있는 캡처, `make-reverify-order.py`)은 쓰지 않는다 |
 | 착지 전 대조 | 모델 없음 | `scripts/t1/remeasure.mjs <id> --runs 1` | 사이트당 1 | 워커가 잰 컨트롤 전부를 창 없이 다시 잰다(9차: 778개 값 일치). 헤드라인 하나만 창 띄워 재던 일을 대신한다 |
-| 독립 검수 | Astra(`gpt-6.3-astra`) · medium(`ref-review`), 검수자 한 명에 3~4곳 | `make-review-order.py` + `FINAL_REVIEW_ORDER_TEMPLATE.md` | 2 | 만든 쪽과 다른 회사가 본다. sol이 맡던 9차 때는 각 7~8분, BLOCK 1 · WARN 7. Astra로는 아직 재 보지 않았다 |
+| 독립 검수 | Codex `gpt-6.1-sol` · high, 검수자 한 명에 3~4곳 | `make-review-order.py` + `FINAL_REVIEW_ORDER_TEMPLATE.md` | 2 | 9차: 각 7~8분, BLOCK 1 · WARN 7. 10월의 검수 3회는 max였고 high와 비교해 본 적은 없다 |
 | 재측정 | 모델 없음(스크립트) | `scripts/workers/remeasure.sh` | 사이트당 1 | 같은 것을 다시 재는 일에는 판단이 없어야 한다 |
 | 언어 스킬 출처 조사 | Opus 5.5 · high | `.claude/agents/ops/ops-source-researcher.md` | 언어당 1, 합쳐 2까지 | 원문을 읽고 규칙으로 옮기는 일. 인용이 틀리면 스킬 전체의 신뢰가 깨진다 |
 | 규칙 검증 | Fable 5.2 · medium | `ops-rule-checker.md` | 1 | 조사와 다른 모델로 한 번 더 읽는다. 다른 계열(Codex·Grok)을 쓸 수 있으면 그것도 한 번 돌린다(돌리기 전에 오너에게 채널을 묻는다) |

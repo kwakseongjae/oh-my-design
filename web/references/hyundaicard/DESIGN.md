@@ -99,10 +99,9 @@ components:
     rounded: 8px
     height: 56px
     typography: 16px / 700
-    hover: no brand change
     pressed: no brand change
     focus: no brand change
-    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("신청하기", 358 x 56); stretched to its column, so its padding (17px 4px) does not give its width
+    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("신청하기", 358 x 56); called the main one because no other wide filled control is on its screen; stretched to its column, so its padding (17px 4px) does not give its width
     use: 'Primary action of a card''s page at phone width: applies for the card (신청하기); as wide as the column, stays at the bottom of the window'
     size: 358px x 56px
   button-secondary:
@@ -114,10 +113,9 @@ components:
     height: 40px
     padding: 9px 0px
     typography: 14px / 500
-    hover: no brand change
     pressed: no brand change
     focus: no brand change
-    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("홈페이지 상담", 167 x 40)
+    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("홈페이지 상담", 167 x 40)
     use: Outlined button for help near the foot of the home page, two in a row (홈페이지 상담, 자주 묻는 질문)
   filter-chip:
     type: tab
@@ -127,11 +125,10 @@ components:
     height: 40px
     padding: 9px 12px
     typography: 14px / 700
-    hover: 'bg #000000, fg #ffffff'
     pressed: 'bg #000000, fg #ffffff'
     focus: no brand change
     selected: 'bg #000000, fg #ffffff'
-    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("Premium", 85.6 x 40); selected read on "전체", 2026-12-30
+    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("Premium", 85.6 x 40); selected read on "전체", 2026-12-30
     use: Chip that chooses a line of cards in the row above the list of cards (Premium, Boutique, Summit CE); one is chosen
   product-card-link:
     type: card
@@ -263,10 +260,9 @@ components:
     height: 32px
     padding: 0px 12px 0px 10px
     typography: 12px / 700
-    hover: no brand change
     pressed: no brand change
     focus: no brand change
-    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("추천", 66.8 x 32)
+    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("추천", 66.8 x 32)
     use: Smaller outlined chip in the second row, a small coloured picture before the word (추천, 해외여행); narrows the list by benefit
 fonts:
   roles:
@@ -387,7 +383,7 @@ Keyboard focus draws a third blue, `#005fcc` (`rgb(0, 95, 204)`), as an `outline
 
 ### Product screens at phone width
 
-- **primary** (`#000000`): Fill of the main button, of the chosen chip and of a chip that is pointed at; the same black as the text. Read on www.hyundaicard.com, 2026-12-30.
+- **primary** (`#000000`): Fill of the main button and of the chosen chip; the same black as the text. Read on www.hyundaicard.com, 2026-12-30.
 - **muted** (`#707070`): Label of a chip that is not chosen. Read on www.hyundaicard.com, 2026-12-30.
 - **surface** (`#f5f5f5`): Fill of a chip that is not chosen. Read on www.hyundaicard.com, 2026-12-30.
 
@@ -593,8 +589,8 @@ The 2026-07-13 packet captured default styles only (`interactionCount: 0`, `inte
 
 ### Product screens at phone width
 
-- A card's page has one filled button, black, at the bottom of the window. It does not change when pointed at or pressed.
-- A chip that is not chosen takes the look of the chosen one when pointed at or pressed: `#f5f5f5` with `#707070` becomes `#000000` with `#ffffff`.
+- A card's page has one filled button, black, at the bottom of the window. It does not change when pressed.
+- A chip that is not chosen takes the look of the chosen one when pressed: `#f5f5f5` with `#707070` becomes `#000000` with `#ffffff`.
 - Headings are set in Youandi New here too; buttons, chips and running text in the device's face.
 
 ## Do's and Don'ts

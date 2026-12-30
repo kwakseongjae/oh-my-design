@@ -85,15 +85,23 @@ export function prepare(patch, evidence) {
     return { surface_id: surface.id, source_id: read.id };
   };
   const fields = fieldsOf(patch, evidence, before.fm, placeOf);
-  const claim = (path, value) => { v2.claims[`tokens.${path}`] = value; };
+  const claim = (path, value) => { v2.claims[`tokens.${path}`] = value; }, unclaim = (path) => { delete v2.claims[`tokens.${path}`]; };
+  /** Fields one measurement reads together: what it no longer finds goes with its claim, what it does not speak of stays. */
+  const over = (path, old, next, together) => {
+    const kept = Object.fromEntries(Object.entries(old).filter(([k]) => { const gone = together.includes(k) && next[k] === undefined; if (gone) unclaim(`${path}.${k}`); return !gone; }));
+    return { ...kept, ...next };
+  };
+  const REST = ["bg", "fg", "border", "radius", "width", "height", "padding", "size", "font", "shadow", "opacity"];
 
   /* values */
   for (const { name, value, claim: c } of fields.colors) { (tokens.colors ??= {})[name] = value; claim(`colors.${name}`, c); named.add(`colors.${name}`); }
   for (const { name, value, claim: c } of fields.rounded) { (tokens.rounded ??= {})[name] = value; claim(`rounded.${name}`, c); named.add(`rounded.${name}`); }
-  for (const { name, value, claim: c } of fields.typography) { (tokens.typography ??= {})[name] = value; for (const k of Object.keys(value)) claim(`typography.${name}.${k}`, c); named.add(`typography.${name}`); }
+  for (const { name, value, claim: c } of fields.typography) { const old = tokens.typography?.[name]; (tokens.typography ??= {})[name] = old ? over(`typography.${name}`, old, value, ["lineHeight"]) : value; for (const k of Object.keys(value)) claim(`typography.${name}.${k}`, c); named.add(`typography.${name}`); }
   for (const { name, before: place, replace, values, claims } of fields.components) {
     const entries = Object.entries((tokens.components ??= {}));
-    const next = replace ? { ...tokens.components[name], ...values } : values, at = place ? entries.findIndex(([k]) => k === place) : -1;
+    const old = replace ? tokens.components[name] : null, earlier = old && Object.keys(old).some((k) => ["hover", "pressed", "focus", "disabled", "selected"].includes(k) && values[k] === undefined);
+    if (earlier && old.states) values.states += `; before that: ${old.states}`;
+    const next = old ? over(`components.${name}`, old, values, REST) : values, at = place ? entries.findIndex(([k]) => k === place) : -1;
     if (replace) tokens.components[name] = next;
     else { entries.splice(at < 0 ? entries.length : at, 0, [name, next]); tokens.components = Object.fromEntries(entries); }
     for (const [k, c] of Object.entries(claims)) claim(`components.${name}.${k}`, c);
@@ -127,6 +135,11 @@ export function prepare(patch, evidence) {
     body = body.replace(s.replace, () => text);
     went.push(...old); came.push(...old.map((l) => l.replace(s.replace, () => text)).flatMap((l) => l.split("\n")), ...text.split("\n"));
   }
+  /* a value that was replaced may still stand in a sentence: the patch has to say what becomes of it */
+  const old = (group, name) => before.fm.tokens[group]?.[name];
+  const stale = [...fields.colors.filter((c) => c.replace).map((c) => [c.name, old("colors", c.name)]), ...fields.typography.filter((t) => t.replace).map((t) => [t.name, String(old("typography", t.name).size)])]
+    .flatMap(([name, value]) => body.split("\n").filter((l) => l.toLowerCase().includes(String(value).toLowerCase()) && !came.includes(l)).map((l) => `the text may still give ${name} as ${value}: ${l.trim().slice(0, 80)}`));
+
   /* a contrast below 4.5:1 is stated, as the format asks */
   const low = contrastGaps(runLint(renderReference(dir, textOf({ fm, body }), { overlay }).designMd)).filter((note) => fields.components.some(({ name }) => note.includes(`\`${name}\``)));
   const governance = body.split(/^## Governance$/m)[1] ?? "";
@@ -145,12 +158,12 @@ export function prepare(patch, evidence) {
   const prose = lineChanges(parseV3(plain.designMd).body, parseV3(made.designMd).body), may = (line, list) => !line.trim() || list.some((l) => l.trim() === line.trim());
   for (const line of prose.gone) if (!may(line, went)) strays.push(`line gone: ${line.slice(0, 90)}`);
   for (const line of prose.come) if (!may(line, came)) strays.push(`line come: ${line.slice(0, 90)}`);
-  const claimed = new Set(Object.keys(v2.claims).filter((k) => JSON.stringify(v2.claims[k]) !== JSON.stringify(before.fm.verification_v2.claims[k])));
+  const claimed = new Set([...new Set([...Object.keys(v2.claims), ...Object.keys(before.fm.verification_v2.claims)])].filter((k) => JSON.stringify(v2.claims[k]) !== JSON.stringify(before.fm.verification_v2.claims[k])));
   const paths = new Set([...claimed].map((k) => k.replace(/^tokens\./, "").replace(/^typography\.family\./, "fonts.roles.").replace(/^(components\.[^.]+\.)(\w+)$/, (_, a, b) => a + (V3[b] ?? b)).replace(/^(typography\.[^.]+\.)(\w+)$/, (_, a, b) => a + ({ size: "fontSize", weight: "fontWeight", family: "fontFamily" }[b] ?? b))));
   for (const path of differences(disk.side.verification_v2.claims, side.verification_v2.claims)) { const [key] = path.split("\u0000"); if (!paths.has(key)) strays.push(`claim ${key}`); }
   for (const list of ["surfaces", "sources"]) if (JSON.stringify(disk.side.verification_v2[list]) !== JSON.stringify(side.verification_v2[list].slice(0, disk.side.verification_v2[list].length))) strays.push(`${list} that were there`);
   for (const key of ["catalog", "tokens", "fonts"]) if (differences(disk.side[key] ?? null, side[key] ?? null).length) strays.push(`reference.json ${key}`);
-  return { problems: strays.map((s) => `changes though the patch does not name it: ${s}`), dir, text, overlay, made, disk, added, fields, own: [...own.gone.map((l) => `-${l}`), ...own.come.map((l) => `+${l}`)].filter((l) => l.length > 1) };
+  return { stale, problems: strays.map((s) => `changes though the patch does not name it: ${s}`), dir, text, overlay, made, disk, added, fields, own: [...own.gone.map((l) => `-${l}`), ...own.come.map((l) => `+${l}`)].filter((l) => l.length > 1) };
 }
 
 /** The measured rows as the record keeps them: the gate accepts "no brand change" only beside the control's own row. */
@@ -159,7 +172,7 @@ export function proofOf({ fields }) {
   const screens = [...new Set([...fields.components, ...fields.colors, ...fields.typography, ...fields.rounded].flatMap(({ screen, others }) => [screen, ...(others ?? []).map(([, o]) => o.screen)]))];
   if (!screens.length) return null;
   const date = screens.map((s) => s.date).sort().at(-1), heading = `## Proof — ${date}, product screens at phone width`;
-  return { heading, text: [heading, "", "Headless Chrome that says so, signed out, no form sent; one load a screen, a second for the stylesheet's names.", "", ...screens.map((s) => `- ${s.url} · ${s.viewport} · ${s.date}`), "",
+  return { heading, text: [heading, "", "Headless Chrome that says so, signed out, no form sent; one load a screen, a second for the stylesheet's names. Hover on a phone page is a mouse on a page made for touch: the reading stays in the table below and is not given as a value.", "", ...screens.map((s) => `- ${s.url} · ${s.viewport} · ${s.date}`), "",
     ...(rows.length ? [proofMarkdown(rows, rows.map(compileControl)), "As a person sees them, with the label's own ink and weight, and the names the site's stylesheet gives:", ...fields.components.map(({ name, item }) => `- \`${name}\`: ${Object.entries(item.values).filter(([k]) => k !== "type").map(([k, v]) => `${k} ${v}`).join(", ")}${Object.values(item.bound).filter((b) => b.now).length ? `; ${Object.values(item.bound).filter((b) => b.now).map((b) => `\`${b.css}\``).join(" ")}` : ""}`), ""] : []),
     ...(fields.colors.length + fields.typography.length + fields.rounded.length ? ["Tokens and where each was seen:", ...fields.colors.map((c) => `- \`${c.name}\` ${c.value}: ${c.claim.selector}`), ...fields.typography.map((t) => `- \`${t.name}\` ${t.value.size} / ${t.value.weight}${t.value.lineHeight ? ` / ${t.value.lineHeight}` : ""}: ${t.screen.id}`), ...fields.rounded.map((r) => `- \`${r.name}\` ${r.value}px: ${r.screen.id}`), ""] : [])].join("\n") };
 }
@@ -171,6 +184,7 @@ if (process.argv[1]?.endsWith("fill/apply.mjs")) {
   const { gone, come } = lineChanges(result.disk.md, result.made.designMd), shown = [...gone.map((l) => `-${l}`), ...come.map((l) => `+${l}`)].filter((l) => l.length > 1);
   console.log(shown.slice(0, 140).join("\n") + (shown.length > 140 ? `\n… ${shown.length - 140} more lines` : ""));
   console.log(`\n${patch.id}: ${gone.length} lines go, ${come.length} come. Added without being named: ${[...result.added, "proof rows in .verification.md"].join("; ")}.${result.own.length ? ` The writer's own, also without a patch: ${result.own.slice(0, 4).join(" | ")}.` : ""}`);
+  for (const line of result.stale) console.log(`LOOK · ${line}`);
   if (!args.includes("--write")) { console.log("Dry run. Add --write to put it into the file."); process.exit(0); }
   writeReference(result.dir, result.text, { overlay: result.overlay });
   const proof = proofOf(result);

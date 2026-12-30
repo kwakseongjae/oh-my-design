@@ -110,6 +110,9 @@ function fate() {
 }
 fate();
 if (!args.includes("--write")) { console.log(script("dry run", "scripts/fill/apply.mjs", here("patch.json"))); stop("read the difference; --write puts it into the file."); }
+if (existsSync(here("applied.json")) && readFileSync(here("applied.json"), "utf8") !== readFileSync(here("patch.json"), "utf8")) {
+  stop(`patch.json is not the one that was applied. Put the reference back as it was before (git checkout <commit> -- web/references/${id} design-md/${id}), move ${here("applied.json")} away, and run again.`);
+}
 if (!existsSync(here("applied.json"))) {
   console.log(script("apply", "scripts/fill/apply.mjs", here("patch.json"), "--write"));
   copyFileSync(here("patch.json"), here("applied.json"));
