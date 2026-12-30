@@ -159,6 +159,10 @@ describe("a painting", () => {
     expect(bytes(own).includes("SecretCam")).toBe(false);
   });
 
+  it("a still PNG or WebP is a photo too", async () => {
+    for (const still of [await flat(900, 900).png().toBuffer(), await flat(900, 900).webp().toBuffer()]) expect((await post({ photo: still })).status).toBe(200);
+  });
+
   it("sharp keeps nothing between requests", async () => {
     await post();
     expect(sharp.cache()).toMatchObject({ memory: { current: 0, max: 0 }, items: { current: 0, max: 0 } });
