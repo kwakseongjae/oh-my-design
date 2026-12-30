@@ -1,0 +1,102 @@
+#!/usr/bin/env node
+/**
+ * Read whole pages as they are painted, one visit a screen, no model, no window.
+ *
+ *   node scripts/fill/sweep.mjs <plan.json> [--only <screen,…>]
+ *
+ * plan.json: { "id", "locale", "surfaces": [{ "id", "url", "viewport": "phone" | "desktop", "why" }] }. For each screen it writes
+ * <plan folder>/sweep/<screen>/: sweep.json (page-read.mjs), view.png (the window), page.png (the whole page, without what
+ * stays in place) and parts/<n>.png, each cut from the same picture the data was read beside: the page stands still for both.
+ * The browser says what it is (open-browser.mjs); a site that refuses is written down and left.
+ */
+import { createRequire } from "node:module";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { launchBrowser, phoneAgent, refusal } from "../../web/scripts/lib/open-browser.mjs";
+import { WEB } from "./page-model.mjs";
+import { elementsOf, findFixed, findParts, paintPage, readLayout, readPictures, readSurfaces, readTexts, STYLES, treeOf } from "./page-read.mjs";
+
+const sharp = createRequire(join(WEB, "package.json"))("sharp");
+const LONGEST = 7000, SCALE = 2;
+
+const snapshot = (session) => session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true });
+/** The window's picture, or the whole page put together from windows: a window made taller lays some pages out anew. */
+async function picture(page, width, height, fold) {
+  const shot = () => page.screenshot({ animations: "allow", scale: "device" }); if (height <= fold) return shot();
+  const pieces = []; for (let y = 0; y < height; y += fold) { const at = await page.evaluate((y) => { scrollTo(0, y); return scrollY; }, y); await page.waitForTimeout(120); pieces.push({ input: await shot(), top: Math.round(at * SCALE), left: 0 }); }
+  await page.evaluate(() => scrollTo(0, 0));
+  const most = Math.max(...pieces.map((p) => p.top)) + fold * SCALE; return sharp(await sharp({ create: { width: width * SCALE, height: most, channels: 3, background: "#fff" } }).composite(pieces).png({ compressionLevel: 1 }).toBuffer()).extract({ left: 0, top: 0, width: width * SCALE, height: Math.min(most, height * SCALE) }).png({ compressionLevel: 1 }).toBuffer();
+}
+/** Nothing moves between the data and the picture: timers stop, films and animations stand. */
+const stand = (page) => page.evaluate(() => { const last = setTimeout(() => {}); for (let i = 0; i <= last; i++) { clearTimeout(i); clearInterval(i); } window.requestAnimationFrame = () => 0; addEventListener("scroll", (e) => e.stopImmediatePropagation(), true); for (const v of document.querySelectorAll("video")) v.pause(); }).then(() => page.waitForTimeout(700)).then(() => page.evaluate(() => { for (const a of document.getAnimations()) a.pause(); }));
+const cut = (image, [x, y, w, h], max) => { const left = Math.max(0, Math.round(x * SCALE)), top = Math.max(0, Math.round(y * SCALE)); return sharp(image).extract({ left, top, width: Math.max(1, Math.min(max.w * SCALE - left, Math.round(w * SCALE))), height: Math.max(1, Math.min(max.h * SCALE - top, Math.round(h * SCALE))) }); };
+/** The ink of a sign and where its shape stands in its box: what differs from the colour at the edge. */
+const sign = async (image, box, max) => {
+  const { data, info } = await cut(image, box, max).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, at = (x, y) => [0, 1, 2].map((i) => data[(y * w + x) * 3 + i]), corners = [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)].sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]), ground = corners[2];
+  let x0 = w, y0 = h, x1 = -1, y1 = -1; const inks = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = at(x, y), d = Math.abs(c[0] - ground[0]) + Math.abs(c[1] - ground[1]) + Math.abs(c[2] - ground[2]); if (d < 60) continue; inks.push([d, c]); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (!inks.length) return null; inks.sort((a, b) => b[0] - a[0]); const strong = inks.slice(0, Math.max(1, Math.round(inks.length * 0.4))), mean = [0, 1, 2].map((i) => Math.round(strong.reduce((n, [, c]) => n + c[i], 0) / strong.length));
+  return { ink: "#" + mean.map((n) => n.toString(16).padStart(2, "0")).join(""), shape: [x0, y0, x1 - x0 + 1, y1 - y0 + 1].map((n) => n / SCALE) };
+};
+/** The colour that is seen most along the edge of a box. */
+const tones = async (image, box, max, least = 0) => { const { data, info } = await cut(image, box, max).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, n = new Map(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x += y < 2 || y > h - 3 ? 1 : w - 1 || 1) { const k = (y * w + x) * 3, c = [0, 1, 2].map((i) => data[k + i]), key = c.map((v) => v >> 3).join(); const v = n.get(key) ?? n.set(key, { c, n: 0 }).get(key); v.n++; } const all = [...n.values()], { c, n: most } = all.sort((a, b) => b.n - a.n)[0]; if (all.reduce((sum, v) => sum + v.n, 0) * least > most) return null; return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join(""); };
+const tone = async (image, box, max) => { const { data } = await cut(image, box, max).removeAlpha().resize(1, 1, { fit: "fill" }).raw().toBuffer({ resolveWithObject: true }); return "#" + [...data.slice(0, 3)].map((n) => n.toString(16).padStart(2, "0")).join(""); };
+
+export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR" }, out) {
+  const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
+  const context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
+  try {
+    const page = await context.newPage(), answer = await page.goto(url, { waitUntil: "load", timeout: 45000 });
+    await page.waitForTimeout(2500);
+    const no = refusal({ status: answer?.status(), headers: answer?.headers(), title: await page.title(), text: await page.evaluate(() => document.body?.innerText ?? "") }); if (no) return { refused: no };
+    // Down once and back, for what loads when it comes into sight.
+    await page.evaluate(async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 110)); } scrollTo(0, 0); }, LONGEST);
+    await page.waitForTimeout(900);
+    const session = await context.newCDPSession(page);
+    mkdirSync(join(out, "parts"), { recursive: true });
+    // A layout snapshot does not reach into a field: its words and their colour are written on it.
+    await page.evaluate(() => { const pen = document.createElement("canvas").getContext("2d"); for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const s = getComputedStyle(e), p = e.value ? s : getComputedStyle(e, "::placeholder"); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: p.color, align: s.textAlign, size: parseFloat(s.fontSize), w: pen.measureText(words).width })); } });
+    const vars = await page.evaluate(() => { const o = {}; for (const [k, v] of document.documentElement.computedStyleMap()) if (k.startsWith("--")) o[k] = String(v[0]).trim(); return o; });
+    const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replace(/["']/g, "")} ${f.weight}`));
+
+    /* as a visitor meets it: with what stays in place */
+    await stand(page);
+    const window_ = { width, height: fold, fold }, met = elementsOf(await snapshot(session), window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
+    writeFileSync(join(out, "view.png"), view);
+    /* the page itself: what stays in place would lie over it */
+    const height = await page.evaluate((most) => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo(0, 0); return Math.min(most, document.documentElement.scrollHeight); }, LONGEST);
+    await page.waitForTimeout(150);
+    const size = { width, height, fold }, els = elementsOf(await snapshot(session), size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
+    writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
+
+    const parts = [];
+    for (const [image, list, max] of [[view, findFixed(met), { w: width, h: fold }], [whole, findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands } of list) {
+      const tree = treeOf(el, f); if (!tree) continue;
+      // The colour a photo gives at a glance; a sign keeps its own ink.
+      const toned = async (node) => { if (node.at) { const b = node.at; delete node.at; if (node.picture === "icon" || (node.picture === "drawing" && b[2] * b[3] < 16000)) { const s = await sign(image, b, max); if (s) { node.ink = s.ink; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); } } else if (node.picture) { const flat = b[2] > 40 && b[3] > 40 ? await tones(image, b, max, 0.6) : null, s = flat && (await sign(image, b, max)); if (s && s.shape[2] * s.shape[3] < b[2] * b[3] * 0.95) { node.ground = flat; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); node.tone = await tone(image, [b[0] + s.shape[0], b[1] + s.shape[1], s.shape[2], s.shape[3]], max); } else node.tone = await tone(image, b, max); } } for (const c of node.children ?? []) await toned(c); }; await toned(tree);
+      // On a picture, the ground is what the picture shows around the part.
+      const ground = el.on === "picture" ? (await tones(image, [f[0] - 4, f[1] - 4, f[2] + 8, f[3] + 8], max)) : el.on, id = parts.length + 1; await cut(image, f, max).png().toFile(join(out, "parts", `${id}.png`));
+      parts.push({ id, kind, n, ...(stands ? { stands } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
+    }
+    const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
+    const data = {
+      url: page.url(), asked: url, read: new Date().toISOString(), seconds: 0, page: { ...size, ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
+      surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
+      pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
+      layout: readLayout(els, size), vars, parts,
+    };
+    data.seconds = Math.round((Date.now() - started) / 1000);
+    writeFileSync(join(out, "sweep.json"), JSON.stringify(data, null, 1) + "\n");
+    return data;
+  } finally { await context.close(); }
+}
+
+if (process.argv[1]?.endsWith("fill/sweep.mjs")) {
+  const args = process.argv.slice(2), planFile = resolve(args[0]), plan = JSON.parse(readFileSync(planFile, "utf8")), at = args.indexOf("--only"), only = at < 0 ? null : args[at + 1].split(",");
+  const browser = await launchBrowser();
+  for (const surface of plan.surfaces) {
+    if (only && !only.includes(surface.id)) continue;
+    const d = await sweep(browser, { locale: plan.locale, ...surface }, join(dirname(planFile), "sweep", surface.id)).catch((error) => ({ failed: String(error).slice(0, 300) }));
+    console.log(surface.id, d.refused ? `refused: ${d.refused}` : d.failed ? `failed: ${d.failed}` : `${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}`);
+  }
+  await browser.close();
+}

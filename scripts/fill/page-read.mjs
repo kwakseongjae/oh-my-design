@@ -1,0 +1,223 @@
+/**
+ * A page as it is painted, from one layout snapshot of the browser (DOMSnapshot.captureSnapshot): surfaces by the area one
+ * sees of them, text by style and length with the ground behind it, pictures, layout, and the parts the page is recognised
+ * by, each with its inside. No model and no guess: the browser gives every box, also those of ::before and ::after, every
+ * line of text where it stands, and the order in which all of it is painted.
+ */
+export const STYLES = ["display", "position", "visibility", "opacity", "overflow-x", "overflow-y", "clip", "clip-path", "transform", "color", "-webkit-text-fill-color", "background-color", "background-image", "background-size", "mask-image", "background-clip",
+  "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color",
+  "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "padding-top", "padding-right", "padding-bottom", "padding-left", "flex-direction", "row-gap", "column-gap", "justify-content", "align-items",
+  "font-family", "font-size", "font-weight", "line-height", "letter-spacing", "text-align", "text-decoration-line", "object-fit", "-webkit-line-clamp", "text-overflow", "background-origin", "width", "height", "fill", "stroke"];
+const AT = Object.fromEntries(STYLES.map((name, i) => [name, i])), SIDES = ["top", "right", "bottom", "left"];
+const r1 = (n) => Math.round(n * 10) / 10, px = (v) => parseFloat(v) || 0;
+const rgba = (c) => { const m = /rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[,/ ]+([\d.]+))?\)/.exec(c ?? ""); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
+const hex = (n) => "#" + n.toString(16).padStart(6, "0");
+const say = (c) => { const v = rgba(c); return !v || v[3] === 0 ? null : v[3] === 1 ? hex((Math.round(v[0]) << 16) | (Math.round(v[1]) << 8) | Math.round(v[2])) : `rgba(${v.map((n) => r1(n * 100) / 100).join(", ")})`; };
+const cross = (a, b) => { if (!a) return b; if (!b) return a; const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]); return [x, y, Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - x), Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - y)]; };
+const area = (b) => b[2] * b[3], ICON = 64, CELL = 4, IMAGE = -1;
+
+/** Elements with their boxes, styles, letters and place in the painting, from the snapshot's flat arrays. */
+export function elementsOf(snapshot, page) {
+  const { strings, documents: [doc] } = snapshot, str = (i) => (i === undefined || i < 0 ? "" : strings[i]), { nodes: N, layout: L, textBoxes: T } = doc;
+  // A node can have two entries: what CSS writes into a ::before is a second one, after its box.
+  const laid = new Map(), written = new Map(); L.nodeIndex.forEach((n, i) => (laid.has(n) ? fold(written, n, () => []).push(i) : laid.set(n, i))); const pseudo = new Map(N.pseudoType.index.map((n, i) => [n, str(N.pseudoType.value[i])])), source = new Map(N.currentSourceURL.index.map((n, i) => [n, str(N.currentSourceURL.value[i])]));
+  const lines = new Map(); T.layoutIndex.forEach((at, i) => (lines.get(at) ?? lines.set(at, []).get(at)).push({ b: T.bounds[i], words: str(L.text[at]).substr(T.start[i], T.length[i]) }));
+  const byNode = new Map(), els = [];
+  N.parentIndex.forEach((parentNode, n) => {
+    const parent = byNode.get(parentNode) ?? null, i = laid.get(n);
+    if (N.nodeType[n] === 9) return;
+    if (i === undefined || parent?.leaf) { byNode.set(n, parent); if (i !== undefined && parent?.svg) parent.svg.push(L.styles[i].map(str)); return; }
+    if (N.nodeType[n] === 3) { const own = (lines.get(i) ?? []).filter((l) => l.words.trim() && l.b[2] > 0.5); if (parent && own.length) parent.texts.push({ lines: own, paint: L.paintOrders[i], order: i }); return; }
+    if (!L.styles[i].length) { byNode.set(n, parent); return; }
+    const attrs = {}; for (let k = 0; k < (N.attributes[n]?.length ?? 0); k += 2) attrs[str(N.attributes[n][k])] = str(N.attributes[n][k + 1]);
+    const name = str(N.nodeName[n]).toLowerCase(), styles = L.styles[i].map(str), s = (key) => styles[AT[key]];
+    const el = { i: els.length, name, attrs, parent, kids: [], texts: [], b: L.bounds[i], s, paint: L.paintOrders[i] ?? 0, order: i, src: source.get(n), pseudo: pseudo.get(n), leaf: ["svg", "img", "video", "canvas", "iframe", "picture"].includes(name) && name !== "picture" };
+    if (name === "svg") el.svg = [];
+    // What cuts it: the nearest box that hides what sticks out, and for a positioned one only from its containing block up.
+    const cut = s("position") === "fixed" ? null : s("position") === "absolute" ? parent?.cutPlaced : parent?.cutFlow, placed = s("position") !== "static" || s("transform") !== "none";
+    const hides = (s("overflow-x") !== "visible" || s("overflow-y") !== "visible") && !["html", "body"].includes(name);
+    const round = hides && radiusOf(el);
+    el.cut = cut ?? null; el.cutFlow = hides ? { b: cross(cut?.b, el.b), ...(round ? { round, of: el.b } : cut?.round ? { round: cut.round, of: cut.of } : {}) } : cut ?? null; el.cutPlaced = placed ? el.cutFlow : parent?.cutPlaced ?? null;
+    el.opacity = (parent?.opacity ?? 1) * +(s("opacity") || 1);
+    el.gone = parent?.gone || /rect\(0px,? 0px,? 0px,? 0px\)|rect\(1px/.test(s("clip")) || /^inset\((?:50|100)%/.test(s("clip-path"));
+    el.vis = cross(cross(el.b, cut?.b), [0, 0, page.width, page.height]);
+    el.shown = !el.gone && s("visibility") === "visible" && el.opacity > 0.05 && el.vis[2] > 0.5 && el.vis[3] > 0.5;
+    for (const k of written.get(n) ?? []) { const own = (lines.get(k) ?? []).filter((l) => l.words.trim() && l.b[2] > 0.5); if (own.length) el.texts.push({ lines: own, paint: L.paintOrders[k], order: k }); }
+    if (attrs["data-omd-field"]) { const f = JSON.parse(attrs["data-omd-field"]), [x, y, w, h] = el.b, left = px(s("padding-left")) + px(s("border-left-width")), right = px(s("padding-right")) + px(s("border-right-width")), room = w - left - right, wide = Math.min(f.w, room), high = f.size * 1.2; el.fieldInk = f.color; el.texts.push({ lines: [{ b: [f.align === "center" ? x + left + (room - wide) / 2 : /right|end/.test(f.align) ? x + w - right - wide : x + left, y + (h - high) / 2, wide, high], words: f.words }], paint: el.paint, order: i + 0.5 }); }
+    byNode.set(n, el); els.push(el); parent?.kids.push(el);
+  });
+  return els;
+}
+const radiusOf = (el) => { const [, , w, h] = el.b, v = ["top-left", "top-right", "bottom-right", "bottom-left"].map((c) => { const t = el.s(`border-${c}-radius`).split(" ")[0]; return t.endsWith("%") ? (Math.min(w, h) * px(t)) / 100 : px(t); }); return v.every((x) => !x) ? undefined : v.every((x) => x === v[0]) ? r1(v[0]) : v.map(r1).join(" "); };
+const lineOf = (el) => { const l = SIDES.map((side) => { const w = px(el.s(`border-${side}-width`)), st = el.s(`border-${side}-style`), c = say(el.s(`border-${side}-color`)); return w > 0 && st !== "none" && c ? `${r1(w)}px ${st} ${c}` : ""; }); return l.every((v) => v === l[0]) ? l[0] || undefined : l.some(Boolean) ? l.map((v) => v || "0").join(" | ") : undefined; };
+const shadowOf = (el) => (el.s("box-shadow") === "none" ? undefined : el.s("box-shadow"));
+const gradientOf = (el) => (/gradient/.test(el.s("background-image")) && el.s("background-clip") !== "text" ? el.s("background-image").slice(0, 600) : undefined);
+const masked = (el) => /url\(/.test(el.s("mask-image"));
+const fillOf = (el) => (el.leaf && el.name !== "img" || masked(el) || el.s("background-clip") === "text" ? null : say(el.s("background-color")));
+/** The letters one sees: rows under a clamp or outside the box are gone, and the last one ends in three dots where the page ends it so. */
+function seenLines(el) {
+  const cut = el.cutFlow?.b ?? el.cut?.b, clamp = +el.s("-webkit-line-clamp") || 0, dots = clamp > 0 || el.s("text-overflow") === "ellipsis", all = el.texts.flatMap((t) => t.lines.map((l) => ({ ...l, z: t.z, on: t.on, b: l.b })));
+  // The clamp may be on the block around an inline word.
+  let holder = el; for (let e = el, n = 0; e && n < 4; e = e.parent, n++) if (+e.s("-webkit-line-clamp") || e.s("text-overflow") === "ellipsis") { holder = e; break; }
+  const most = +holder.s("-webkit-line-clamp") || 0, ends = holder !== el || dots, rows = most ? (function rowsOf(e) { return [...e.texts.flatMap((t) => t.lines.map((l) => Math.round(l.b[1] + l.b[3] / 2))), ...e.kids.flatMap(rowsOf)]; })(holder).sort((a, b) => a - b).filter((y, i, l) => !i || y - l[i - 1] > 6) : [], last = most && rows.length > most ? rows[most - 1] : null;
+  return all.flatMap((l) => {
+    const mid = l.b[1] + l.b[3] / 2; if (last !== null && mid > last + 6) return [];
+    if (cut && (mid < cut[1] || mid > cut[1] + cut[3] || l.b[0] > cut[0] + cut[2] - 1 || l.b[0] + l.b[2] < cut[0])) return [];
+    const edge = holder.vis[0] + holder.vis[2], size = px(el.s("font-size")), final = last !== null && Math.abs(mid - last) <= 6 && !holderAfter(holder, l, last), over = l.b[0] + l.b[2] > edge + 1;
+    if (ends && l.words.length > 2 && ((final && l.b[0] + l.b[2] > edge - size * 1.2) || over)) { const room = edge - l.b[0] - size * 0.9, keep = Math.max(0, Math.floor((l.words.length * room) / l.b[2])); return [{ ...l, words: `${l.words.slice(0, keep).trimEnd()}…`, b: [l.b[0], l.b[1], Math.min(l.b[2], edge - l.b[0]), l.b[3]] }]; }
+    return [l];
+  });
+}
+const holderAfter = (holder, line, y) => (function any(e) { return e.texts.some((t) => t.lines.some((l) => Math.abs(l.b[1] + l.b[3] / 2 - y) <= 6 && l.b[0] > line.b[0] + 2)) || e.kids.some(any); })(holder);
+/** What is a picture: an image, a film, a drawing, or a background with a file. Small ones and drawings are signs. */
+export function pictureOf(el) {
+  const small = Math.max(el.b[2], el.b[3]) <= ICON, vector = /\.svg(?:$|\?)|image\/svg/;
+  if (el.name === "video") return "film"; if (el.name === "iframe") return "frame"; if (el.name === "canvas") return small ? "icon" : "drawing";
+  if (el.name === "svg") return small ? "icon" : "drawing"; if (el.name === "img") return small && vector.test(el.src ?? "") ? "icon" : vector.test(el.src ?? "") ? "drawing" : small ? "small picture" : "photo";
+  if (masked(el)) return "icon"; const bg = el.s("background-image"); return /url\(/.test(bg) && el.b[2] > 5 && el.b[3] > 3 ? (small ? "icon" : vector.test(bg) ? "drawing" : "photo") : null;
+}
+const inkOf = (el) => (el.fieldInk ? say(el.fieldInk) : null) ?? say(el.s("-webkit-text-fill-color")) ?? say(el.s("color"));
+const signInk = (el) => { if (masked(el)) return say(el.s("background-color")); for (const styles of el.svg ?? []) for (const key of ["fill", "stroke"]) { const c = say(styles[AT[key]]); if (c) return c; } return null; };
+const paints = (el) => Boolean(fillOf(el) || lineOf(el) || shadowOf(el) || gradientOf(el) || pictureOf(el));
+const typeOf = (el) => { const line = el.s("line-height"); return { family: el.s("font-family").split(",").slice(0, 4).map((f) => f.trim().replace(/["']/g, "")).join(", "), size: r1(px(el.s("font-size"))), weight: +el.s("font-weight"), line: line === "normal" ? "normal" : r1(px(line)), track: Math.round(px(el.s("letter-spacing")) * 100) / 100 }; };
+/** Words and pictures inside; a wrapper without a height of its own still holds what stands in it. */
+const wordsIn = (el) => [...(el.shown ? el.texts.flatMap((t) => t.lines.map((l) => l.words)) : []), ...el.kids.map(wordsIn)].join(" ").replace(/\s+/g, " ").trim();
+const holds = (el, test) => (el.shown && test(el)) || el.kids.some((k) => holds(k, test));
+const fold = (map, key, make) => map.get(key) ?? map.set(key, make()).get(key);
+
+/**
+ * Lay the page's paint down cell by cell, in order. It answers two things no style does: how much of a surface is seen in
+ * the end, and what lies under an element at the moment it is painted (el.on, text.on: a colour, or "picture").
+ */
+export function paintPage(els, page) {
+  const w = Math.ceil(page.width / CELL), h = Math.ceil(page.height / CELL), color = new Int32Array(w * h), owner = new Int32Array(w * h).fill(-1), root = els.find((e) => e.name === "html"), body = els.find((e) => e.name === "body");
+  const canvas = rgba(root && say(root.s("background-color")) ? root.s("background-color") : body?.s("background-color")), ground = canvas && canvas[3] === 1 ? (canvas[0] << 16) | (canvas[1] << 8) | canvas[2] : 0xffffff; color.fill(ground);
+  const at = (x, y) => color[Math.min(h - 1, Math.max(0, Math.floor(y / CELL))) * w + Math.min(w - 1, Math.max(0, Math.floor(x / CELL)))];
+  const most = (points) => { const n = new Map(); for (const [x, y] of points) { const c = at(x, y); n.set(c, (n.get(c) ?? 0) + 1); } const [c] = [...n].sort((a, b) => b[1] - a[1])[0]; return c === IMAGE ? "picture" : hex(c); };
+  const lay = (b, c, id) => { const x0 = Math.round(b[0] / CELL), x1 = Math.round((b[0] + b[2]) / CELL), y0 = Math.round(b[1] / CELL), y1 = Math.min(h, Math.round((b[1] + b[3]) / CELL)); for (let y = Math.max(0, y0); y < y1; y++) for (let x = Math.max(0, x0); x < Math.min(w, x1); x++) { const k = y * w + x; if (c === IMAGE) color[k] = IMAGE; else if (c[3] > 0.98) color[k] = (Math.round(c[0]) << 16) | (Math.round(c[1]) << 8) | Math.round(c[2]); else if (color[k] !== IMAGE) { const u = color[k], m = (top, under) => Math.round(top * c[3] + under * (1 - c[3])); color[k] = (m(c[0], u >> 16) << 16) | (m(c[1], (u >> 8) & 255) << 8) | m(c[2], u & 255); } if (c === IMAGE || c[3] > 0.02) owner[k] = id; } };
+  const items = els.filter((e) => e.shown).flatMap((el) => [{ el, paint: el.paint, order: el.order }, ...el.texts.map((text) => ({ el, text, paint: text.paint, order: text.order }))]).sort((a, b) => a.paint - b.paint || Boolean(a.text) - Boolean(b.text) || a.order - b.order);
+  items.forEach((item, z) => {
+    if (item.text) { item.text.z = z; item.text.on = most(item.text.lines.flatMap(({ b }) => [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => [b[0] + b[2] * k, b[1] + b[3] / 2]))); return; }
+    const { el } = item, [x, y, bw, bh] = el.vis; el.z = z; el.on = most([[x + 3, y + 3], [x + bw - 3, y + 3], [x + bw / 2, y + bh / 2], [x + 3, y + bh - 3], [x + bw - 3, y + bh - 3]]);
+    const picture = pictureOf(el), fill = rgba(el.s("background-color")); if (fillOf(el) && el !== body && el !== root) lay(el.vis, [fill[0], fill[1], fill[2], fill[3] * el.opacity], el.i);
+    if ((picture && picture !== "icon") || gradientOf(el)) lay(el.vis, IMAGE, el.i);
+  });
+  const share = new Map(); let bare = 0; for (const id of owner) if (id < 0) bare++; else share.set(id, (share.get(id) ?? 0) + 1);
+  for (const [id, n] of share) els[id].seen = n / owner.length;
+  return { ground: hex(ground), bare: bare / owner.length };
+}
+
+/* ─────────── what the page is made of ─────────── */
+
+const tagOf = (el) => el.attrs.role || (el.pseudo ? `${el.parent?.name}::${el.pseudo}` : el.name);
+const within = (el, names) => { for (let e = el; e; e = e.parent) if (names.includes(e.name) || names.includes(e.attrs.role)) return e.attrs.role && names.includes(e.attrs.role) ? e.attrs.role : e.name; return null; };
+const count = (o, k, n = 1) => { o[k] = (o[k] ?? 0) + n; };
+
+export function readSurfaces(els) {
+  const map = new Map();
+  for (const el of els) {
+    if (!el.shown || el.name === "html" || el.name === "body") continue;
+    const fill = fillOf(el), line = lineOf(el), shadow = shadowOf(el), gradient = gradientOf(el); if (!fill && !line && !shadow && !gradient) continue;
+    const v = fold(map, [fill, el.on, line, shadow, gradient?.slice(0, 120), radiusOf(el)].join("|"), () => ({ fill, on: el.on, radius: radiusOf(el), line, shadow, gradient, share: 0, n: 0, tags: {}, near: [] }));
+    v.share += el.seen ?? 0; v.n++; count(v.tags, tagOf(el)); if (v.near.length < 3) { const w = wordsIn(el).slice(0, 28); if (w && !v.near.includes(w)) v.near.push(w); }
+  }
+  return [...map.values()].sort((a, b) => b.share - a.share || b.n - a.n);
+}
+export function readTexts(els) {
+  const map = new Map();
+  for (const el of els) for (const t of el.shown ? el.texts : []) {
+    const type = typeOf(el), chars = t.lines.reduce((n, l) => n + l.words.length, 0), v = fold(map, JSON.stringify(type), () => ({ ...type, chars: 0, n: 0, tags: {}, inks: {}, sample: t.lines[0].words.slice(0, 40) }));
+    v.chars += chars; v.n++; count(v.tags, within(el, ["h1", "h2", "h3", "h4", "button", "tab", "a", "label", "li", "p", "th", "td", "input"]) ?? el.name, chars); count(v.inks, `${inkOf(el)} on ${t.on}`, chars);
+  }
+  return [...map.values()].sort((a, b) => b.chars - a.chars);
+}
+export const readPictures = (els) => els.filter((e) => e.shown && pictureOf(e)).map((el) => ({ el, kind: pictureOf(el), w: r1(el.vis[2]), h: r1(el.vis[3]), radius: radiusOf(el) ?? (el.cut?.round && Math.abs(el.cut.of[2] - el.b[2]) < 2 ? el.cut.round : undefined), fit: el.s("object-fit"), on: el.on, share: el.seen ?? 0, ink: signInk(el) ?? undefined }));
+
+/** Widths blocks keep in the middle of the page, its side margins, and the distances between the blocks of its longest column. */
+export function readLayout(els, page) {
+  const wide = {}, sides = {};
+  for (const el of els) { if (!el.shown) continue; const [x, , w, h] = el.b; if (h > 60 && w < page.width - 1 && w > page.width * 0.4 && Math.abs(x - (page.width - w - x)) < 3) count(wide, Math.round(w)); if (h > 20 && w > page.width * 0.3 && x >= 0 && x < page.width * 0.2) count(sides, Math.round(x)); }
+  const stacks = els.filter((e) => e.shown && e.b[2] >= page.width * 0.5).map((parent) => { const c = parent.kids.filter((k) => k.shown && !k.pseudo && k.b[3] > 40 && k.b[2] > parent.b[2] * 0.6 && k.s("position") !== "absolute").sort((a, b) => a.b[1] - b.b[1]); return { parent, c, tall: c.reduce((n, k) => n + k.b[3], 0) }; }).filter((s) => s.c.length >= 3).sort((a, b) => b.c.length * b.tall - a.c.length * a.tall);
+  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => ({ px: +k, n })), gaps = {}; for (const { c } of stacks.slice(0, 2)) c.slice(1).forEach((k, i) => { const g = Math.round(k.b[1] - c[i].b[1] - c[i].b[3]); if (g >= 0 && g < 300) count(gaps, g); });
+  return { centred: top(wide), left: top(sides), between: top(gaps) };
+}
+
+/* ─────────── parts ─────────── */
+
+const MOST = 1200;
+/** The inside of a part: boxes relative to it, in the page's own order, each with its place in the painting (z). */
+export function treeOf(root, frame = root.vis) {
+  let left = MOST;
+  const rel = (b) => [r1(b[0] - frame[0]), r1(b[1] - frame[1]), r1(b[2]), r1(b[3])];
+  const walk = (el) => {
+    const deep = el.kids.length ? el.kids.map((k) => (left > 0 ? walk(k) : null)).filter(Boolean) : [];
+    const touches = cross(el.b, frame), here = el.shown && touches[2] > 0 && touches[3] > 0;
+    if (!here && !deep.length) return null;
+    left--;
+    const n = { box: rel(el.b), z: el.z ?? 0 };
+    if (here) {
+      const picture = pictureOf(el), fill = fillOf(el);
+      if (fill) n.fill = fill; if (gradientOf(el)) n.gradient = gradientOf(el); if (radiusOf(el)) n.radius = radiusOf(el); if (lineOf(el)) n.line = lineOf(el); if (shadowOf(el)) n.shadow = shadowOf(el);
+      if (picture) { n.picture = picture; const ink = signInk(el); if (ink) n.ink = ink; n.at = el.vis; }
+      const m = /^matrix\(([-\d.e]+), ([-\d.e]+), ([-\d.e]+), ([-\d.e]+)/.exec(el.s("transform")); if (m && (Math.abs(m[2]) > 0.02 || Math.abs(m[3]) > 0.02) && px(el.s("width"))) { const w = px(el.s("width")), h = px(el.s("height")); n.turn = m.slice(1, 5).map((v) => Math.round(v * 1000) / 1000).join(" "); n.box = rel([el.b[0] + (el.b[2] - w) / 2, el.b[1] + (el.b[3] - h) / 2, w, h]); }
+      if (n.gradient && !n.line && px(el.s("border-top-width")) && /,\s*(?:repeating-)?(?:linear|radial|conic)-gradient/.test(n.gradient)) { n.edge = px(el.s("border-top-width")); n.layers = [el.s("background-clip"), el.s("background-origin")]; }
+      if (el.opacity < 0.98) n.opacity = Math.round(el.opacity * 100) / 100;
+      const cut = el !== root && el.cut && (fill || picture || gradientOf(el) || el.texts.length) ? el.cut : null, sticks = cut && (cut.b[0] > el.b[0] + 1 || cut.b[1] > el.b[1] + 1 || cut.b[0] + cut.b[2] < el.b[0] + el.b[2] - 1 || cut.b[1] + cut.b[3] < el.b[1] + el.b[3] - 1);
+      if (cut && (sticks || cut.round)) n.cut = { box: rel(cut.round && !sticks ? cut.of : cut.b), ...(cut.round ? { radius: cut.round } : {}) };
+      const letters = el.texts.length ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: inkOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
+    }
+    const pad = SIDES.map((side) => r1(px(el.s(`padding-${side}`)))); if (pad.some(Boolean)) n.pad = pad.join(" ");
+    const flow = /grid/.test(el.s("display")) ? "grid" : /flex/.test(el.s("display")) ? (el.s("flex-direction").startsWith("column") ? "column" : "row") : null; if (flow && deep.length > 1) { n.flow = flow; const gap = [px(el.s("row-gap")), px(el.s("column-gap"))]; if (gap.some(Boolean)) n.gap = gap.map(r1).join(" "); }
+    if (["input", "textarea", "select"].includes(el.name)) n.field = true;
+    if (deep.length) n.children = deep;
+    return n;
+  };
+  /** A wrapper that paints nothing and holds one thing says nothing. */
+  const slim = (n) => { if (n.children) n.children = n.children.map(slim).filter((c) => c.children?.length || c.text || c.picture || c.fill || c.line || c.shadow || c.gradient); return n.children?.length === 1 && !["text", "picture", "fill", "line", "shadow", "gradient"].some((k) => n[k]) ? n.children[0] : n; };
+  const tree = walk(root); return tree ? { ...slim({ ...tree }), cutShort: left <= 0 || undefined } : null;
+}
+
+const shape = (el, d = 3) => `${el.name}${paints(el) ? "*" : ""}${d ? `(${el.kids.filter((k) => k.shown).slice(0, 8).map((k) => shape(k, d - 1)).join("")})` : ""}`;
+/** How the items of a list stand: how many beside each other, and how far apart. */
+function standing(items) {
+  const [a] = items, rowOf = items.filter((k) => Math.abs(k.b[1] - a.b[1]) < 4).sort((x, y) => x.b[0] - y.b[0]), below = items.filter((k) => Math.abs(k.b[0] - a.b[0]) < 4).sort((x, y) => x.b[1] - y.b[1]);
+  const across = rowOf[1] ? r1(rowOf[1].b[0] - rowOf[0].b[0] - rowOf[0].b[2]) : null, down = below[1] ? r1(below[1].b[1] - below[0].b[1] - below[0].b[3]) : null;
+  return { beside: rowOf.length, ...(across !== null ? { across } : {}), ...(down !== null ? { down } : {}) };
+}
+
+/** The parts worth a look, more than will be kept: which of them the page is recognised by is for a reader with the picture. */
+export function findParts(els, page) {
+  const vw = page.width, shown = els.filter((e) => e.shown && !e.pseudo), found = [], text = new Map(), words = (el) => text.get(el) ?? text.set(el, wordsIn(el)).get(el);
+  /** A field, a search or a row of tabs is cut with the box, line or label around it, when that is hardly larger. */
+  const around = (el) => { let best = el; for (let e = el.parent, i = 0; e && i < 5; e = e.parent, i++) { if (!e.shown || e.vis[3] > Math.max(el.vis[3] * 1.7, el.vis[3] + 26) || e.vis[2] > vw * 0.995 && !paints(e)) break; if (lineOf(e) || radiusOf(e) || shadowOf(e) || (fillOf(e) && fillOf(e) !== e.on) || words(e).length > words(best).length) best = e; } return best; };
+  const offer = (kind, found_, n = 1, more = {}) => {
+    const el = ["field", "search"].includes(kind) ? around(found_) : found_, f = el.vis, same = (p) => Math.abs(p.f[0] - f[0]) < 3 && Math.abs(p.f[1] - f[1]) < 3 && Math.abs(p.f[2] - f[2]) < 3 && Math.abs(p.f[3] - f[3]) < 3;
+    if (f[2] < 14 || f[3] < 12 || f[3] > 1500 || f[1] > page.height - 10 || found.some(same) || (/바로가기|skip to/i.test(words(el)) && f[3] < 60 && f[1] < 40)) return;
+    found.push({ kind, el, n, f, ...more });
+  };
+  const named = (names, roles) => shown.filter((e) => names.includes(e.name) || roles.includes(e.attrs.role));
+  for (const [kind, names, roles] of [["header", ["header"], ["banner"]], ["navigation", ["nav"], ["navigation"]], ["search", ["search"], ["search"]], ["tabs", [], ["tablist"]], ["footer", ["footer"], ["contentinfo"]], ["dialog", ["dialog"], ["dialog"]]]) for (const el of named(names, roles).filter((e) => area(e.vis) > 800).slice(0, 4)) offer(kind, el);
+  const first = shown.filter((e) => e.vis[1] < page.fold * 0.75 && e.vis[2] >= vw * 0.55 && e.vis[3] >= page.fold * 0.17 && e.vis[3] <= page.fold * 1.2 && (pictureOf(e) === "photo" || e.kids.length) && (e.vis[3] > page.fold * 0.3 || pictureOf(e))).filter((e) => holds(e, (x) => pictureOf(x) && area(x.vis) > area(e.vis) * 0.3)).sort((a, b) => Number(words(b).length > 6) - Number(words(a).length > 6) || area(a.vis) - area(b.vis)); if (first[0]) offer("hero", first[0]);
+  // Blocks with an edge of their own: a line, a shadow, or a fill unlike what is under it.
+  const panels = shown.filter((e) => e.vis[2] > vw * 0.22 && e.vis[3] > 90 && e.vis[2] < vw * 0.99 && !pictureOf(e) && (lineOf(e) && !lineOf(e).includes("|") || shadowOf(e) || (fillOf(e) && fillOf(e) !== e.on && radiusOf(e))) && words(e).length > 8).sort((a, b) => a.vis[1] - b.vis[1]);
+  // Panels in the same dress with the same kinds of text are one part, seen several times.
+  const stylesIn = (el, set = new Set()) => { for (const t of el.texts) if (t.lines.length) { const y = typeOf(el); set.add(`${y.size}/${y.weight}/${inkOf(el)}`); } for (const k of el.kids) if (k.shown) stylesIn(k, set); return set; }, kinds = [];
+  for (const el of panels) { const dress = [Math.round(el.vis[2] / 8), fillOf(el), lineOf(el), radiusOf(el)].join("|"), styles = stylesIn(el), same = kinds.find((k) => k.dress === dress && [...styles].filter((s) => k.styles.has(s)).length / new Set([...styles, ...k.styles]).size > 0.6); if (same) same.items.push(el); else kinds.push({ dress, styles, items: [el] }); }
+  for (const k of kinds.slice(0, 10)) offer("panel", k.items[Math.min(1, k.items.length - 1)], k.items.length, k.items.length > 1 ? { stands: standing(k.items) } : {});
+  const groups = new Map();
+  for (const parent of shown) { const by = new Map(); for (const k of parent.kids) if (k.shown && !k.pseudo) fold(by, shape(k), () => []).push(k); for (const [key, g] of by) { if (g.length < 3 || (/^inline$/.test(g[0].s("display")) && !["a", "button"].includes(g[0].name) && !paints(g[0]))) continue; const b = g[1].b; if (area(b) < 700 || (!words(g[1]) && !JSON.stringify(shape(g[1])).match(/img|svg|video|\*/))) continue; const v = fold(groups, `${key}|${Math.round(b[2] / 24)}|${Math.round(b[3] / 24)}`, () => ({ items: g, n: 0, b })); v.n += g.length; } }
+  const kindOf = (el) => { const [, , w, h] = el.vis, pic = (e) => ["photo", "film"].includes(pictureOf(e)) && e.vis[2] > 40 ? true : e.kids.some((k) => k.shown && pic(k)), has = pic(el), letters = words(el).length; return h < 60 && w < 260 && !has ? "chip or tab" : w > vw * 0.7 && h < 170 ? "row" : has ? (letters > 3 ? "card" : "tile") : Math.max(w, h) < 130 ? "shortcut" : h > 60 ? "card" : "item"; };
+  for (const g of [...groups.values()].sort((a, b) => b.n * area(b.b) - a.n * area(a.b)).slice(0, 14)) { const whole = g.items.filter((e) => area(e.vis) > area(e.b) * 0.97), el = whole[Math.min(1, whole.length - 1)] ?? g.items[0]; offer(kindOf(el), el, g.n, { stands: standing(g.items) }); }
+  // A list whose single item is there as well says nothing more.
+  for (const list of found.filter((p) => p.n > 1)) if (found.some((p) => p !== list && p.n > 1 && p.kind === list.kind && p.f[2] > list.f[2] * 0.9 && p.f[3] < list.f[3] * 0.6 && ["card", "row"].includes(p.kind))) found.splice(found.indexOf(list), 1);
+  const looks = new Map();
+  for (const el of shown) {
+    const field = ["input", "textarea", "select"].includes(el.name) && !/^(?:submit|button|checkbox|radio|hidden|image)$/.test(el.attrs.type ?? ""), press = ["button", "a"].includes(el.name) || el.attrs.role === "button" || /^(?:submit|button)$/.test(el.attrs.type ?? ""); if (!field && !press) continue;
+    const [, , w, h] = el.vis, fill = fillOf(el), line = lineOf(el), said = words(el), edge = fill && fill !== el.on || line || gradientOf(el) || shadowOf(el); if (h < 20 || (!field && (!edge || h > 80 || (w > 520 && vw > 700) || said.length > 26))) continue;
+    const v = fold(looks, [field, fill, line, radiusOf(el), Math.round(h / 4), !said].join("|"), () => ({ el, n: 0, field, solid: Boolean(fill && !/rgba/.test(fill)), said, w })); v.n++;
+  }
+  for (const v of [...looks.values()].sort((a, b) => Number(b.field) - Number(a.field) || Number(Boolean(b.said)) - Number(Boolean(a.said)) || Number(b.solid) - Number(a.solid) || b.n * b.w - a.n * a.w).slice(0, 12)) offer(v.field ? "field" : v.said ? "button" : "icon button", v.el, v.n);
+  return found;
+}
+/** Bars and bubbles that stay in place while the page moves; read at the top of the page, where they lie over it. */
+export const findFixed = (els) => els.filter((e) => e.shown && (wordsIn(e) || holds(e, pictureOf)) && !e.pseudo && e.s("position") === "fixed" && area(e.vis) > 900 && !(function up(p) { return p ? p.s("position") === "fixed" || up(p.parent) : false; })(e.parent)).map((el) => ({ kind: "stays in place", el, n: 1, f: el.vis }));
