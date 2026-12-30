@@ -18,6 +18,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { dirname, join, resolve } from "node:path";
 import { launchBrowser, phoneAgent, refusal } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
+import { shutOut } from "./robots.mjs";
 import { elementsOf, findFixed, findParts, mainControls, paintPage, readLayout, readPictures, readSurfaces, readTexts, saying, STYLES, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
@@ -92,11 +93,13 @@ export function keep(home, plan, surface, data) {
 }
 
 export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR" }, out) {
+  const shut = await shutOut(url); if (shut) return { refused: shut };
   const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
   const context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
   try {
     const page = await context.newPage(), answer = await page.goto(url, { waitUntil: "load", timeout: 45000 });
     await page.waitForTimeout(2500);
+    const moved = page.url() !== url && await shutOut(page.url()); if (moved) return { refused: `leads to ${page.url()}: ${moved}` };
     const no = refusal({ status: answer?.status(), headers: answer?.headers(), title: await page.title(), text: await page.evaluate(() => document.body?.innerText ?? "") }); if (no) return { refused: no };
     // Down once and back, for what loads when it comes into sight.
     await page.evaluate(async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 110)); } scrollTo(0, 0); }, LONGEST);

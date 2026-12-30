@@ -10,6 +10,7 @@ import { compile, stateWords } from "../../scripts/fill/compile.mjs";
 import { fromLines, insideOf, toLines } from "../../scripts/fill/inside.mjs";
 import { hashOf } from "../../scripts/fill/look.mjs";
 import { partsOf, plainColour } from "../../scripts/fill/published.mjs";
+import { refusalIn } from "../../scripts/fill/robots.mjs";
 import { prepare } from "../../scripts/fill/write.mjs";
 
 const type = { family: "Pretendard, sans-serif", size: 16, weight: 600, line: 21, track: 0 };
@@ -66,6 +67,18 @@ describe("a value the company publishes", () => {
   it("reads all three kinds of pointer", () => {
     expect(partsOf("gh:owner/repo@abc123/a/b.json#x.y")).toMatchObject({ url: "https://github.com/owner/repo/blob/abc123/a/b.json", key: "x.y" }); expect(partsOf(published[0].parts[0].at)).toMatchObject({ version: "2.0.0", url: "https://made-up.example/rootage/components/button.json" });
     expect([plainColour("#FFF"), plainColour("#ffffff2e"), plainColour("52px")]).toEqual(["#ffffff", "rgba(255, 255, 255, 0.18)", "52px"]);
+  });
+});
+
+describe("a site that refuses is not opened", () => {
+  const says = (text: string, path = "/") => refusalIn(text, `https://made-up.example${path}`);
+  it("when it shuts out every robot, or any of Claude's names", () => {
+    expect(says("User-agent: *\nDisallow: /")).toBe("robots.txt shuts / for every robot"); expect(says("User-agent: GPTBot\nUser-agent: Claude-User # agents\nDisallow: /\n\nUser-agent: *\nDisallow: /admin")).toBe("robots.txt shuts / for claude-user");
+    expect(says("User-agent: anthropic-ai\nDisallow: /kr/\n\nUser-agent: *\nDisallow:", "/kr/jobs")).toContain("anthropic-ai");
+  });
+  it("and is opened where the longest rule allows it, or where it says nothing", () => {
+    const front = "User-agent: *\nDisallow: /\nAllow : /$"; expect([says(front), says(front, "/news")]).toEqual([null, "robots.txt shuts / for every robot"]);
+    expect([says(""), says("User-agent: GPTBot\nDisallow: /"), says("User-agent: *\nDisallow: /*/search/\nDisallow: /a?b", "/ko/list")]).toEqual([null, null, null]); expect(says("User-agent: *\nDisallow: /*/search/", "/ko/search/x")).toContain("/*/search/");
   });
 });
 
