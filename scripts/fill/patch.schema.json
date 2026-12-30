@@ -1,0 +1,292 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "What a brand's file is given from its evidence",
+ "description": "Pointers, not values. scripts/fill/apply.mjs copies the numbers.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id"
+ ],
+ "definitions": {
+  "pointer": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+(/[a-z0-9-]+|#[ctr][0-9]+)$"
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+  },
+  "words": {
+   "type": "string",
+   "minLength": 8,
+   "maxLength": 600
+  }
+ },
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "components": {
+   "type": "array",
+   "maxItems": 12,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "from",
+     "use"
+    ],
+    "properties": {
+     "name": {
+      "$ref": "#/definitions/name"
+     },
+     "from": {
+      "$ref": "#/definitions/pointer",
+      "description": "a measured control: screen/control"
+     },
+     "use": {
+      "$ref": "#/definitions/words",
+      "description": "what it is and where it stands"
+     },
+     "main": {
+      "enum": [
+       "site",
+       "only"
+      ],
+      "description": "why `use` may call it the primary action. site: its rule takes the fill from a property named primary. only: the one wide filled button on its screen"
+     },
+     "before": {
+      "$ref": "#/definitions/name",
+      "description": "the published component it goes in front of"
+     },
+     "disabled": {
+      "$ref": "#/definitions/pointer",
+      "description": "a control of the same kind that is switched off"
+     },
+     "selected": {
+      "$ref": "#/definitions/pointer",
+      "description": "one of the same kind that is chosen"
+     },
+     "omit": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "padding",
+        "height",
+        "radius",
+        "border",
+        "shadow",
+        "font"
+       ]
+      }
+     },
+     "replace": {
+      "type": "boolean",
+      "description": "a published component measured again"
+     }
+    }
+   }
+  },
+  "colors": {
+   "type": "array",
+   "maxItems": 12,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "from",
+     "role"
+    ],
+    "properties": {
+     "name": {
+      "$ref": "#/definitions/name"
+     },
+     "from": {
+      "$ref": "#/definitions/pointer"
+     },
+     "role": {
+      "$ref": "#/definitions/words"
+     }
+    }
+   }
+  },
+  "typography": {
+   "type": "array",
+   "maxItems": 12,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "from",
+     "use"
+    ],
+    "properties": {
+     "name": {
+      "$ref": "#/definitions/name"
+     },
+     "from": {
+      "$ref": "#/definitions/pointer"
+     },
+     "use": {
+      "$ref": "#/definitions/words"
+     }
+    }
+   }
+  },
+  "rounded": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "from"
+    ],
+    "properties": {
+     "name": {
+      "$ref": "#/definitions/name"
+     },
+     "from": {
+      "$ref": "#/definitions/pointer"
+     }
+    }
+   }
+  },
+  "faces": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "family",
+     "role",
+     "screen",
+     "like",
+     "note"
+    ],
+    "properties": {
+     "family": {
+      "type": "string"
+     },
+     "role": {
+      "$ref": "#/definitions/name"
+     },
+     "screen": {
+      "type": "string"
+     },
+     "surface": {
+      "type": "string"
+     },
+     "like": {
+      "type": "string",
+      "description": "the reference whose record of this face holds its scripts, source and licence"
+     },
+     "note": {
+      "$ref": "#/definitions/words"
+     }
+    }
+   }
+  },
+  "sentences": {
+   "type": "array",
+   "maxItems": 16,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "section",
+     "text",
+     "evidence"
+    ],
+    "properties": {
+     "section": {
+      "enum": [
+       "Overview",
+       "Colors",
+       "Typography",
+       "Layout",
+       "Elevation & Depth",
+       "Shapes",
+       "Motion & Easing",
+       "Components",
+       "Do's and Don'ts",
+       "Voice & Tone",
+       "Agent Prompt Guide",
+       "Governance"
+      ]
+     },
+     "heading": {
+      "type": "string",
+      "description": "the ### it goes under, at the end; made when it is not there"
+     },
+     "replace": {
+      "type": "string",
+      "description": "the exact words in the file it takes the place of"
+     },
+     "text": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 900
+     },
+     "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/definitions/pointer"
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "quote",
+          "screen"
+         ],
+         "properties": {
+          "quote": {
+           "type": "string"
+          },
+          "screen": {
+           "type": "string"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "leftOut": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "what",
+     "why"
+    ],
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "questions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}
