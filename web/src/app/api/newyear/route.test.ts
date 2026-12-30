@@ -32,7 +32,7 @@ vi.mock("@/lib/kv", async (importOriginal) => ({
       const [day, total, device, address, held, tries, breaker, keyClosed, failures, crowd] = keys;
       const ttl = (key: string) => (store.expires.get(key) ?? seconds) - seconds;
       if (script.includes("'DEL'")) {
-        if (!store.values.delete(held)) return 1;
+        if (!store.values.delete(held)) return 2;
         const kept = store.values.has(total);
         for (const key of [total, day]) if (store.values.has(key)) add(key, args[0]);
         const [, forDevice, forAddress, failed, keyRefused, crowded, at] = args;
@@ -382,8 +382,14 @@ describe("money", () => {
     expect(await (await post()).json()).toMatchObject({ code: "day_full" });
   });
 
-  it("holds three times what the pictures of the dearest call can have taken", () => {
-    expect(HOLD).toBeGreaterThan(1_248 * 30 + 250 * 5 + 3 * 2_100 * 8);
+  it("holds more than the largest call takes: a token for each 32 x 32 patch of what goes in, as measured", async () => {
+    const patches = (width: number, height: number) => Math.ceil(width / 32) * Math.ceil(height / 32), largest = (sample: number, words: number, photo: number) => 1_248 * 30 + words * 5 + (sample + photo) * 8;
+    // 토스 with a photo of 1024 x 768 said 1,600 for the pictures and 199 for the words, and cost 0.051235.
+    const samples = await Promise.all(PAINTED_LOOKS.map(async (look) => { const { width, height } = await sharp(await sampleOf(look)).metadata(); return [look, patches(width, height)] as const; }));
+    expect(largest(new Map(samples).get("toss")!, 199, patches(1024, 768))).toBe(51_235);
+    const most = largest(Math.max(...samples.map(([, tokens]) => tokens)), 210, patches(LONG_SIDE, LONG_SIDE));
+    expect(most).toBe(56_922);
+    expect(HOLD).toBeGreaterThan(most);
     for (const look of PAINTED_LOOKS) expect(promptFor(look).length, look).toBeLessThan(1_000);
   });
 
@@ -444,6 +450,24 @@ describe("the end of the event, at 09:00 in Seoul on 8 January", () => {
     }
     expect(model).not.toHaveBeenCalled();
     expect(store.values.size).toBe(0);
+  });
+  it("is looked at before the bot check, which is not asked any more", async () => {
+    vi.setSystemTime(ENDS_AT);
+    vi.stubEnv("VERCEL", "1");
+    checkBotId.mockRejectedValue(new Error(SECRET_TEXT));
+    const response = await post();
+    expect([response.status, await response.json()]).toEqual([404, { code: "over" }]);
+    expect(checkBotId).not.toHaveBeenCalled();
+  });
+  it("comes while the store holds the money: nothing is asked for, and all of it is given back", async () => {
+    vi.setSystemTime(ENDS_AT - 1);
+    let asked = 0;
+    store.meanwhile = () => { if (++asked === 2) vi.setSystemTime(ENDS_AT); };
+    const response = await post();
+    expect([response.status, await response.json()]).toEqual([404, { code: "over" }]);
+    expect(model).not.toHaveBeenCalled();
+    expect(asked).toBe(3);
+    expect([spent("day:"), spent("total"), count("device:"), count("address:"), count("hold:")]).toEqual([0, 0, 0, 0, 0]);
   });
   it("holds for a photo that was sent before it and is painted after it", async () => {
     vi.setSystemTime(ENDS_AT - 1);
@@ -628,6 +652,12 @@ describe("three pictures a day for one device", () => {
     model.mockImplementation(async () => { store.down = true; return blocked(); });
     expect(await (await post({}, MINE)).json()).toEqual({ code: "refused", counted: null });
     store.down = false;
+    expect(await (await status(MINE)).json()).toMatchObject({ left: PER_DEVICE - 1 });
+  });
+
+  it("a hold that is not there at the end leaves open what was counted", async () => {
+    model.mockImplementation(async () => { for (const key of store.values.keys()) if (key.includes("hold:")) store.values.delete(key); return blocked(); });
+    expect(await (await post({}, MINE)).json()).toEqual({ code: "refused", counted: null });
     expect(await (await status(MINE)).json()).toMatchObject({ left: PER_DEVICE - 1 });
   });
 

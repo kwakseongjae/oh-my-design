@@ -2,7 +2,8 @@ import { randomUUID } from "node:crypto";
 import { checkBotId } from "botid/server";
 import { clientIp } from "@/lib/client-ip";
 import { BOT_CHECK } from "@/lib/newyear/bot";
-import { hold, opensAt, room, settle, type Room, type Visitor } from "@/lib/newyear/budget.server";
+import { giveBack, hold, opensAt, room, settle, type Room, type Visitor } from "@/lib/newyear/budget.server";
+import { isOver } from "@/lib/newyear/event";
 import { isPaintedLook } from "@/lib/newyear/looks";
 import { isOpen } from "@/lib/newyear/open.server";
 import { MAX_BYTES, paint, preparePhoto, sampleOf } from "@/lib/newyear/paint.server";
@@ -27,7 +28,7 @@ function visitorOf(request: Request, number = numberOf(request)): Visitor {
 function answer(status: number, code: string, more: object = {}, headers: HeadersInit = {}): Response {
   return Response.json({ code, ...more }, { status, headers: { ...NO_STORE, ...headers } });
 }
-const closed = () => answer(404, "closed");
+const closed = () => answer(404, "closed"), over = () => answer(404, "over");
 /** Turned away before anything was held: none of the day's three is gone. */
 const UNCOUNTED = { counted: false };
 
@@ -40,7 +41,7 @@ function refuse({ verdict, wait }: Room, now: Date): Response {
     return closed();
   }
   if (verdict === "closed") return closed();
-  if (verdict === "over") return answer(404, verdict);
+  if (verdict === "over") return over();
   if (verdict === "busy" || verdict === "crowded") return answer(503, verdict, UNCOUNTED, inSeconds(wait));
   if (verdict === "event") return answer(410, "event_full");
   const opens = opensAt(now);
@@ -88,6 +89,7 @@ export async function GET(request: Request): Promise<Response> {
 export async function POST(request: Request): Promise<Response> {
   if (!isOpen()) return closed();
   if (fromElsewhere(request)) return answer(403, "cross_site", UNCOUNTED);
+  if (isOver(new Date())) return over();
   try {
     if (await isBot()) return answer(403, "bot");
   } catch {
@@ -112,6 +114,11 @@ export async function POST(request: Request): Promise<Response> {
     known = {};
     const asked = new Date(), held = await hold(visitor, asked);
     if ("verdict" in held) return refuse(held, asked);
+    // The store took its time over the end.
+    if (isOver(new Date())) {
+      await giveBack(held);
+      return over();
+    }
     // Finished and settled even when the visitor has left, so that leaving holds no money.
     const result = await paint(look, sample, photo);
     const { counted } = await settle(held, result);

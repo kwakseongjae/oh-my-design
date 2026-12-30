@@ -12,10 +12,12 @@ export const PER_ADDRESS_TRIES = 120;
 /**
  * Held before each call, in millionths of a dollar. A call whose cost is not known stays counted at all of it. What a call costs:
  *   the picture out  1,248 tokens at 30 = 37,440: OpenAI's calculator for medium at 1024 x 1280, and what was measured
- *   the prompt         250 tokens at  5 =  1,250: 199 were measured, and the longest prompt is not much longer
- *   two pictures in  1,600 tokens at  8 = 12,800: measured, with neither side over 1024
- * together 51,490. The dearest call so far was 55,000, which leaves some 2,100 for its pictures. OpenAI publishes no rule for the
- * tokens of this model's input pictures (it says to read them off the answer), so this is no ceiling. The hold has room for 7,600.
+ *   the prompt         210 tokens at  5 =  1,050: the longest took 208
+ *   the sample       1,280 tokens at  8 = 10,240: five are 1024 x 1280, five 768 x 1024, 토스's is 819 x 1024
+ *   the photo        1,024 tokens at  8 =  8,192: neither side is over 1024
+ * together 56,922 at the most. A picture that goes in takes one token for each 32 x 32 patch: OpenAI does not say so for this
+ * model, but it gives the cost of all eleven looks as measured (50,528 to 54,864). So this is no ceiling, and the hold has
+ * room for another 5,300 tokens.
  */
 export const HOLD = 100_000;
 /** This many failures of unknown cost within the seconds, over all visitors, stop new calls for as many seconds. */
@@ -58,9 +60,9 @@ for i = 3, 4 do redis.call('INCR', KEYS[i]) redis.call('EXPIREAT', KEYS[i], ARGV
 redis.call('SET', KEYS[5], '1', 'EX', ARGV[8])
 return { verdict, left - 1, 0 }
 `;
-// ARGV: what to add to the money, whether the picture counts for the device and for the address, whether it failed at an unknown cost, whether the key was turned away, for how many seconds the other side is crowded, now. A key that is gone is not made again. Answers 0 when the total was gone.
+// ARGV: what to add to the money, whether the picture counts for the device and for the address, whether it failed at an unknown cost, whether the key was turned away, for how many seconds the other side is crowded, now. A key that is gone is not made again. Answers 0 when the total was gone, 2 when the hold was: it was settled before, or lost.
 const SETTLE_SCRIPT = `
-if redis.call('DEL', KEYS[5]) == 0 then return 1 end
+if redis.call('DEL', KEYS[5]) == 0 then return 2 end
 local total = redis.call('EXISTS', KEYS[2])
 if total == 1 then redis.call('INCRBY', KEYS[2], ARGV[1]) end
 if redis.call('EXISTS', KEYS[1]) == 1 then redis.call('INCRBY', KEYS[1], ARGV[1]) end
@@ -141,8 +143,8 @@ export async function hold(visitor: Visitor, now: Date): Promise<Hold | Room> {
  * The hold becomes what the call cost. Three things are kept apart. Money of unknown amount counts as spent. The address's
  * pictures count whatever cost money. The device's three count its pictures and failures of unknown cost, so that nobody can
  * repeat those freely, but not a photo that was refused: that is what the page tells the visitor. Such a photo is no fault of
- * the other side either, so it does not stop the others. `counted` is null when a picture should have been given back and nobody
- * knows whether it was.
+ * the other side either, so it does not stop the others. `counted` is null when nobody knows: a picture should have been given back
+ * and the store did not answer, or it had no such hold.
  */
 export async function settle({ keys }: Hold, result: Painting): Promise<{ counted: boolean | null }> {
   const { ok, usd } = result, code = ok ? "" : result.code, failed = !ok && usd === null && code !== "refused";
@@ -152,5 +154,7 @@ export async function settle({ keys }: Hold, result: Painting): Promise<{ counte
   // If this fails the hold stays; the visitor still gets the picture.
   const settled = await getRedis()?.eval(SETTLE_SCRIPT, keys, args).catch(() => null) ?? null;
   if (settled !== 1) console.error(`newyear: not_settled ${usd ?? "unknown"}`);
-  return { counted: counted || settled !== null ? counted : null };
+  return { counted: settled === 2 || (settled === null && !counted) ? null : counted };
 }
+/** Nothing was asked for with it. */
+export const giveBack = (held: Hold) => settle(held, { ok: false, code: "refused", usd: 0 });
