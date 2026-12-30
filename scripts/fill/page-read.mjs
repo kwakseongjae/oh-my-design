@@ -9,7 +9,7 @@ export const STYLES = ["display", "position", "visibility", "opacity", "overflow
   "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "padding-top", "padding-right", "padding-bottom", "padding-left", "flex-direction", "row-gap", "column-gap", "justify-content", "align-items",
   "font-family", "font-size", "font-weight", "line-height", "letter-spacing", "text-align", "text-decoration-line", "object-fit", "-webkit-line-clamp", "text-overflow", "background-origin", "width", "height", "fill", "stroke"];
 const AT = Object.fromEntries(STYLES.map((name, i) => [name, i])), SIDES = ["top", "right", "bottom", "left"];
-const r1 = (n) => Math.round(n * 10) / 10, px = (v) => parseFloat(v) || 0;
+const r1 = (n) => Math.round(n * 10) / 10, r2 = (n) => Math.round(n * 100) / 100, px = (v) => parseFloat(v) || 0;
 const rgba = (c) => { const m = /rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[,/ ]+([\d.]+))?\)/.exec(c ?? ""); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
 const say = (c) => { const v = rgba(c); return !v || v[3] === 0 ? null : v[3] === 1 ? hex((Math.round(v[0]) << 16) | (Math.round(v[1]) << 8) | Math.round(v[2])) : `rgba(${v.map((n) => r1(n * 100) / 100).join(", ")})`; };
@@ -76,12 +76,12 @@ export function pictureOf(el) {
   const small = Math.max(el.b[2], el.b[3]) <= ICON, vector = /\.svg(?:$|\?)|image\/svg/;
   if (el.name === "video") return "film"; if (el.name === "iframe") return "frame"; if (el.name === "canvas") return small ? "icon" : "drawing";
   if (el.name === "svg") return small ? "icon" : "drawing"; if (el.name === "img") return small && vector.test(el.src ?? "") ? "icon" : vector.test(el.src ?? "") ? "drawing" : small ? "small picture" : "photo";
-  if (masked(el)) return "icon"; const bg = el.s("background-image"); return /url\(/.test(bg) && el.b[2] > 5 && el.b[3] > 3 ? (small ? "icon" : vector.test(bg) ? "drawing" : "photo") : null;
+  if (masked(el)) return "icon"; const bg = el.s("background-image"); return /url\(/.test(bg) && el.b[2] > 5 && el.b[3] > 3 ? (small ? "icon" : vector.test(bg) || el.b[3] <= 40 ? "drawing" : "photo") : null;
 }
 const inkOf = (el) => (el.fieldInk ? say(el.fieldInk) : null) ?? say(el.s("-webkit-text-fill-color")) ?? say(el.s("color"));
 const signInk = (el) => { if (masked(el)) return say(el.s("background-color")); for (const styles of el.svg ?? []) for (const key of ["fill", "stroke"]) { const c = say(styles[AT[key]]); if (c) return c; } return null; };
 const paints = (el) => Boolean(fillOf(el) || lineOf(el) || shadowOf(el) || gradientOf(el) || pictureOf(el));
-const typeOf = (el) => { const line = el.s("line-height"); return { family: el.s("font-family").split(",").slice(0, 4).map((f) => f.trim().replace(/["']/g, "")).join(", "), size: r1(px(el.s("font-size"))), weight: +el.s("font-weight"), line: line === "normal" ? "normal" : r1(px(line)), track: Math.round(px(el.s("letter-spacing")) * 100) / 100 }; };
+const typeOf = (el) => { const line = el.s("line-height"); return { family: el.s("font-family").split(",").slice(0, 4).map((f) => f.trim().replace(/["']/g, "")).join(", "), size: r2(px(el.s("font-size"))), weight: +el.s("font-weight"), line: line === "normal" ? "normal" : r2(px(line)), track: Math.round(px(el.s("letter-spacing")) * 100) / 100 }; };
 /** Words and pictures inside; a wrapper without a height of its own still holds what stands in it. */
 const wordsIn = (el) => [...(el.shown ? el.texts.flatMap((t) => t.lines.map((l) => l.words)) : []), ...el.kids.map(wordsIn)].join(" ").replace(/\s+/g, " ").trim();
 const holds = (el, test) => (el.shown && test(el)) || el.kids.some((k) => holds(k, test));
@@ -148,7 +148,7 @@ export function readLayout(els, page) {
 
 const MOST = 1200;
 /** The inside of a part: boxes relative to it, in the page's own order, each with its place in the painting (z). */
-export function treeOf(root, frame = root.vis) {
+export function treeOf(root, frame = root.vis, els = null) {
   let left = MOST;
   const rel = (b) => [r1(b[0] - frame[0]), r1(b[1] - frame[1]), r1(b[2]), r1(b[3])];
   const walk = (el) => {
@@ -176,7 +176,10 @@ export function treeOf(root, frame = root.vis) {
   };
   /** A wrapper that paints nothing and holds one thing says nothing. */
   const slim = (n) => { if (n.children) n.children = n.children.map(slim).filter((c) => c.children?.length || c.text || c.picture || c.fill || c.line || c.shadow || c.gradient); return n.children?.length === 1 && !["text", "picture", "fill", "line", "shadow", "gradient"].some((k) => n[k]) ? n.children[0] : n; };
-  const tree = walk(root); return tree ? { ...slim({ ...tree }), cutShort: left <= 0 || undefined } : null;
+  const tree = walk(root);
+  // What lies on the part without being inside its element, a link over a card: the outermost such element, once.
+  if (tree && els) { const kin = (e) => { for (let p = e; p; p = p.parent) if (p === root) return true; for (let p = root; p; p = p.parent) if (p === e) return true; return false; }, on = (e) => e.shown && e.z > root.z && e.s("position") !== "fixed" && area(e.vis) > 0 && area(e.vis) < area(frame) * 0.6 && area(cross(e.vis, frame)) > area(e.vis) * 0.97 && !kin(e); for (const e of els) if (on(e) && !(e.parent && on(e.parent)) && (wordsIn(e) || holds(e, paints))) { const more = walk(e); if (more) (tree.children ??= []).push(more); } }
+  return tree ? { ...slim({ ...tree }), cutShort: left <= 0 || undefined } : null;
 }
 
 const shape = (el, d = 3) => `${el.name}${paints(el) ? "*" : ""}${d ? `(${el.kids.filter((k) => k.shown).slice(0, 8).map((k) => shape(k, d - 1)).join("")})` : ""}`;

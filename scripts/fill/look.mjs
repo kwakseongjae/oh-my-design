@@ -57,7 +57,7 @@ function partsOf(screens) {
       kept.push({ at: `${id}/${p.id}`, screen: id, id: p.id, kind: p.kind, n: p.n, w: p.w, h: p.h, dress, also: [], inside, stands: p.stands });
     }
   }
-  const room = { header: 3, search: 2, navigation: 2, tabs: 2, hero: 2, panel: 7, card: 6, field: 2, button: 5, row: 2, tile: 1, shortcut: 1, "stays in place": 3, "chip or tab": 3, "icon button": 2, footer: 2 }, had = {};
+  const room = { header: 3, search: 2, navigation: 2, tabs: 2, hero: 2, panel: 9, card: 6, field: 2, button: 5, row: 2, tile: 1, shortcut: 1, "stays in place": 3, "chip or tab": 3, "icon button": 2, footer: 2 }, had = {};
   return kept.sort((a, b) => RANK.indexOf(a.kind) - RANK.indexOf(b.kind) || b.n * b.w * b.h - a.n * a.w * a.h).filter((p) => (had[p.kind] = (had[p.kind] ?? 0) + 1) <= (room[p.kind] ?? 1));
 }
 const texts = (n) => [...(n.kind === "text" ? [n] : []), ...(n.children ?? []).flatMap(texts), ...(n.over ?? []).flatMap(texts)];
