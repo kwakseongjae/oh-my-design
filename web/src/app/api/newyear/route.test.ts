@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import nextConfig from "../../../../next.config";
-import { HOLD, PER_ADDRESS, PER_ADDRESS_TRIES, PER_DEVICE } from "@/lib/newyear/budget.server";
+import { BREAKER, HOLD, KEY_CLOSED_SECONDS, PER_ADDRESS, PER_ADDRESS_TRIES, PER_DEVICE, UNKNOWN_USD } from "@/lib/newyear/budget.server";
 import { LOOKS } from "@/lib/newyear/looks";
 import { LONG_SIDE, MAX_BYTES, sampleOf } from "@/lib/newyear/paint.server";
 
@@ -10,7 +10,7 @@ import { LONG_SIDE, MAX_BYTES, sampleOf } from "@/lib/newyear/paint.server";
  * The three scripts of budget.server.ts in JavaScript, each in one step as in the store, with a wait before it so that requests overlap.
  * With NEWYEAR_LUA=1 the same tests run the scripts themselves, in pandoc's Lua (5.4; the store has 5.1).
  */
-const store = vi.hoisted(() => ({ values: new Map<string, number>(), expires: new Map<string, number>(), down: false, meanwhile: () => {} }));
+const store = vi.hoisted(() => ({ values: new Map<string, number>(), expires: new Map<string, number>(), lists: new Map<string, number[]>(), down: false, meanwhile: () => {} }));
 vi.mock("@/lib/kv", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/kv")>(),
   getRedis: () => ({
@@ -18,20 +18,30 @@ vi.mock("@/lib/kv", async (importOriginal) => ({
       await new Promise((resolve) => setTimeout(resolve, 1));
       store.meanwhile();
       if (store.down) throw new Error("unreachable");
+      const seconds = Math.floor(Date.now() / 1000);
+      for (const [key, at] of store.expires) if (at <= seconds) for (const kept of [store.values, store.lists, store.expires]) kept.delete(key);
       if (process.env.NEWYEAR_LUA) return runLua(script, keys, args);
       const get = (key: string) => store.values.get(key) ?? 0;
       const add = (key: string, by: number) => store.values.set(key, get(key) + by);
-      const [day, total, device, address, held, tries] = keys;
+      const [day, total, device, address, held, tries, breaker, keyClosed, failures] = keys;
       if (script.includes("'DEL'")) {
         if (!store.values.delete(held)) return 1;
         const kept = store.values.has(total);
         for (const key of [total, day]) if (store.values.has(key)) add(key, args[0]);
         if (!args[1]) for (const key of [device, address]) if (store.values.has(key)) add(key, -1);
+        const [, , failed, keyRefused, at] = args;
+        if (failed) {
+          const last = [at, ...store.lists.get(failures) ?? []].slice(0, 10);
+          store.lists.set(failures, last);
+          store.expires.set(failures, seconds + 300);
+          if (last.length === 10 && at - last[9] <= 300) { store.values.set(breaker, 1); store.expires.set(breaker, seconds + 300); }
+        }
+        if (keyRefused) { store.values.set(keyClosed, 1); store.expires.set(keyClosed, seconds + 600); }
         return kept ? 1 : 0;
       }
       const [cost, dayLimit, totalLimit, perDevice, perAddress, ends, dayExpires, , maxTries, trying] = args;
       const left = Math.max(0, Math.min(perDevice - get(device), perAddress - get(address)));
-      const verdict = store.values.has(day) && !store.values.has(total) ? "lost" : get(total) + cost > totalLimit ? "event" : get(day) + cost > dayLimit ? "day" : left === 0 ? "device" : "ok";
+      const verdict = store.values.has(day) && !store.values.has(total) ? "lost" : store.values.has(keyClosed) ? "closed" : get(total) + cost > totalLimit ? "event" : get(day) + cost > dayLimit ? "day" : left === 0 ? "device" : store.values.has(breaker) ? "busy" : "ok";
       if (!script.includes("'SET'")) {
         if (verdict === "ok" && get(tries) >= maxTries) return ["device", 0];
         if (verdict === "ok" && trying) { add(tries, 1); store.expires.set(tries, ends); }
@@ -48,30 +58,37 @@ function runLua(script: string, keys: string[], args: number[]): unknown {
   const list = (values: (string | number)[]) => `{${values.map((value) => `'${value}'`).join(",")}}`;
   const program = `
 local values, expires = {${[...store.values].map(([key, value]) => `['${key}']='${value}'`).join(",")}}, {}
+local lists, now = {${[...store.lists].map(([key, value]) => `['${key}']=${list(value)}`).join(",")}}, ${Math.floor(Date.now() / 1000)}
 local function add(key, by) values[key] = string.format('%d', tonumber(values[key] or '0') + tonumber(by)) return tonumber(values[key]) end
 local commands = {
   GET = function(key) return values[key] or false end,
   EXISTS = function(key) return values[key] and 1 or 0 end,
   DEL = function(key) local had = values[key] and 1 or 0; values[key] = nil; return had end,
-  SET = function(key, value) values[key] = value return { ok = 'OK' } end,
+  SET = function(key, value, ex, seconds) assert(ex == 'EX') values[key] = value expires[key] = now + seconds return { ok = 'OK' } end,
   INCRBY = add,
   INCR = function(key) return add(key, 1) end,
   DECR = function(key) return add(key, -1) end,
   EXPIREAT = function(key, at) expires[key] = values[key] and at return values[key] and 1 or 0 end,
+  EXPIRE = function(key, seconds) expires[key] = now + seconds return 1 end,
+  LPUSH = function(key, value) lists[key] = lists[key] or {} table.insert(lists[key], 1, value) return #lists[key] end,
+  LTRIM = function(key, from, to) assert(from == 0) for i = #lists[key], to + 2, -1 do table.remove(lists[key], i) end return { ok = 'OK' } end,
+  LINDEX = function(key, at) return lists[key][at + 1] or false end,
 }
 redis = { call = function(name, ...) return commands[name](...) end }
 KEYS, ARGV = ${list(keys)}, ${list(args)}
 local answer = (function() ${script} end)()
 if type(answer) == 'table' then print('list', answer[1], math.tointeger(answer[2])) else print('number', math.tointeger(answer)) end
 for key, value in pairs(values) do print('value', key, value) end
-for key, at in pairs(expires) do if at then print('expires', key, at) end end`;
+for key, items in pairs(lists) do print('items', key, table.concat(items, ',')) end
+for key, at in pairs(expires) do if at then print('expires', key, string.format('%d', at)) end end`;
   const [answer, ...rest] = execFileSync("pandoc", ["lua", "-"], { input: program, encoding: "utf8" }).trim().split("\n").map((line) => line.split("\t"));
   store.values.clear();
-  for (const [kind, key, value] of rest) (kind === "value" ? store.values : store.expires).set(key, Number(value));
+  for (const [kind, key, value] of rest) if (kind === "items") store.lists.set(key, value.split(",").map(Number)); else (kind === "value" ? store.values : store.expires).set(key, Number(value));
   return answer[0] === "list" ? [answer[1], Number(answer[2])] : Number(answer[1]);
 }
 const { GET, POST } = await import("./route");
 
+const UNKNOWN = UNKNOWN_USD * 1e6;
 const SECRET_TEXT = "UPSTREAM-SAYS-THIS";
 const model = vi.fn<typeof fetch>();
 const said: unknown[] = [];
@@ -101,6 +118,7 @@ beforeAll(async () => {
 beforeEach(() => {
   store.values.clear();
   store.expires.clear();
+  store.lists.clear();
   store.down = false;
   store.meanwhile = () => {};
   said.length = 0;
@@ -273,15 +291,16 @@ describe("money", () => {
   it.each<[string, () => Promise<Response>, number]>([
     ["a call turned away was not charged", async () => upstreamError(503), 0],
     ["a painting that did not finish was not charged, says OpenRouter's 502", async () => upstreamError(502), 0],
-    ["an error of its own that says nothing about the bill", async () => upstreamError(500), HOLD],
-    ["an error inside a 200", async () => Response.json({ error: { code: 502 } }), HOLD],
+    ["an error of its own that says nothing about the bill", async () => upstreamError(500), UNKNOWN],
+    ["an error inside a 200", async () => Response.json({ error: { code: 502 } }), UNKNOWN],
     ["an error with a cost", async () => Response.json({ error: { code: 502 }, usage: { cost: 0.03 } }, { status: 502 }), 30_000],
     ["a refusal was not charged", async () => upstreamError(403, { error_type: "content_policy_violation" }), 0],
-    ["a gateway's page says nothing", async () => new Response("<html>", { status: 502 }), HOLD],
-    ["a gateway's own JSON says nothing", async () => Response.json({ error: "bad gateway" }, { status: 502 }), HOLD],
-    ["a broken connection says nothing", async () => { throw new TypeError("fetch failed"); }, HOLD],
+    ["a gateway's page says nothing", async () => new Response("<html>", { status: 502 }), UNKNOWN],
+    ["a gateway's own JSON says nothing", async () => Response.json({ error: "bad gateway" }, { status: 502 }), UNKNOWN],
+    ["a broken connection says nothing", async () => { throw new TypeError("fetch failed"); }, UNKNOWN],
+    ["a time-out says nothing", async () => { throw new DOMException("", "TimeoutError"); }, UNKNOWN],
     ["no picture, but a cost", async () => Response.json({ data: [], usage: { cost: 0.03 } }), 30_000],
-    ["a picture without a cost", async () => paintedAnswer(), HOLD],
+    ["a picture without a cost", async () => paintedAnswer(), UNKNOWN],
     ["dearer than what was held", async () => paintedAnswer(0.5), 500_000],
   ])("%s", async (_, reply, left) => {
     model.mockImplementation(reply);
@@ -326,29 +345,79 @@ describe("money", () => {
 
   it.each([["production", "omd:newyear:", "open"], ["preview", "omd:newyear:preview:", "day_full"], [undefined, "omd:newyear:local:", "day_full"]])("%s counts in its own keys with its own limits", async (place, root, code) => {
     vi.stubEnv("VERCEL_ENV", place);
-    model.mockImplementation(async () => new Response("", { status: 502 }));
+    model.mockImplementation(async () => paintedAnswer(HOLD / 1e6));
     for (let i = 0; i < 10; i++) await post({}, { "x-forwarded-for": `198.51.100.${i}` });
     expect([...store.values.keys()].every((key) => key.startsWith(root) && /^(day|total|device|address|hold|tries)(:|$)/.test(key.slice(root.length)))).toBe(true);
-    // Ten holds are three dollars.
+    // Ten calls at 0.30 are three dollars.
     expect(await (await status()).json()).toMatchObject({ code });
   });
 });
 
 describe("a visitor who leaves", () => {
-  it("before the call: nothing is held and nothing is bought", async () => {
-    expect((await post({}, {}, AbortSignal.abort())).status).toBe(499);
-    expect([spent("total"), model.mock.calls.length]).toEqual([0, 0]);
+  it("is painted to the end and settled at the real cost", async () => {
+    const leaving = new AbortController();
+    model.mockImplementation(async () => { leaving.abort(); return paintedAnswer(0.056); });
+    await post({}, {}, leaving.signal);
+    expect(model.mock.calls[0][1]?.signal?.aborted).toBe(false);
+    expect([spent("day:"), spent("total")]).toEqual([56_000, 56_000]);
+  });
+});
+
+describe("failures of unknown cost", () => {
+  const broken = async () => { throw new TypeError("fetch failed"); };
+  const from = (i: number) => ({ "x-forwarded-for": `198.51.100.${i}` });
+  const seconds = (n: number) => vi.setSystemTime(Date.now() + n * 1000);
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T12:00:00+09:00") }); model.mockImplementation(broken); });
+
+  it("count as the device's and the address's pictures", async () => {
+    for (let i = 0; i < PER_DEVICE; i++) expect((await post()).status).toBe(503);
+    expect(await (await post()).json()).toMatchObject({ code: "device_full" });
+    expect(await (await status({ "user-agent": "laptop" })).json()).toMatchObject({ code: "open" });
+    expect([...store.values].find(([key]) => key.includes("address:"))?.[1]).toBe(PER_DEVICE);
+    expect(spent("total")).toBe(PER_DEVICE * UNKNOWN);
   });
 
-  it("during the call: it stops, and what was held stays, the picture too", async () => {
-    const leaving = new AbortController();
-    model.mockImplementation((_, init) => new Promise((_resolve, reject) => {
-      init!.signal!.addEventListener("abort", () => reject(init!.signal!.reason));
-      leaving.abort();
-    }));
-    expect((await post({}, {}, leaving.signal)).status).toBe(499);
-    expect(spent("total")).toBe(HOLD);
-    expect(await (await status()).json()).toMatchObject({ left: PER_DEVICE - 1 });
+  it("ten within five minutes stop new calls for five minutes, for everyone", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    for (let i = 0; i < BREAKER.failures; i++) { expect((await status(from(99))).status).toBe(200); await post({}, from(i)); seconds(33); }
+    model.mockClear().mockImplementation(async () => paintedAnswer(0.056));
+    for (const response of [await post({}, from(99)), await status(from(99))]) expect([response.status, await response.json()]).toEqual([503, { code: "busy" }]);
+    expect(model).not.toHaveBeenCalled();
+    expect([...store.values.keys(), ...store.lists.keys()].every((key) => key.startsWith("omd:newyear:preview:"))).toBe(true);
+    seconds(BREAKER.seconds - 34);
+    expect((await post({}, from(99))).status).toBe(503);
+    seconds(1);
+    expect((await post({}, from(99))).status).toBe(200);
+  });
+
+  it("at once: the tenth stops the next, and those already painting are still settled", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    await Promise.all(Array.from({ length: 12 }, (_, i) => post({}, from(i))));
+    expect(spent("total")).toBe(12 * UNKNOWN);
+    expect((await post({}, from(99))).status).toBe(503);
+    expect(model).toHaveBeenCalledTimes(12);
+  });
+
+  it("ten over a longer time, or ten whose cost is known, stop nothing", async () => {
+    for (let i = 0; i < BREAKER.failures; i++) { await post({}, from(i)); seconds(34); }
+    expect((await status(from(99))).status).toBe(200);
+    model.mockImplementation(async () => upstreamError(502));
+    for (let i = 0; i < BREAKER.failures; i++) await post({}, from(20 + i));
+    expect((await status(from(99))).status).toBe(200);
+  });
+});
+
+describe("a key that was turned away", () => {
+  it.each([[401, {}], [402, { limit_source: "openrouter_credits" }], [403, { limit_source: "openrouter_key_limit" }]])("%i closes the event for ten minutes without another call", async (code, metadata) => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T12:00:00+09:00") });
+    model.mockImplementation(async () => upstreamError(code, metadata));
+    await post();
+    model.mockClear().mockImplementation(async () => paintedAnswer(0.056));
+    vi.setSystemTime(Date.now() + (KEY_CLOSED_SECONDS - 1) * 1000);
+    for (const response of [await post({}, { "x-forwarded-for": "198.51.100.1" }), await status()]) expect([response.status, await response.json()]).toEqual([404, { code: "closed" }]);
+    expect(model).not.toHaveBeenCalled();
+    vi.setSystemTime(Date.now() + 1000);
+    expect((await post()).status).toBe(200);
   });
 });
 
@@ -367,6 +436,13 @@ describe("another site", () => {
 
   it.each<Record<string, string>>([{ "sec-fetch-site": "same-origin", origin: "http://localhost" }, { origin: "https://oh-my-design.kr", host: "oh-my-design.kr" }])("%o is ours", async (headers) => {
     expect((await post({}, headers)).status).toBe(200);
+  });
+});
+
+describe("the page's own address on Vercel", () => {
+  it.each([["https://oh-my-design.kr", 200], ["http://oh-my-design.kr", 403], ["oh-my-design.kr", 403]])("%s answers %i", async (origin, code) => {
+    vi.stubEnv("VERCEL", "1");
+    expect((await post({}, { origin, host: "oh-my-design.kr" })).status).toBe(code);
   });
 });
 
@@ -394,7 +470,7 @@ describe("three pictures a day for one device", () => {
     expect((await post({}, { "x-forwarded-for": "198.51.100.1" })).status).toBe(200);
   });
 
-  it.each([["refused", async () => upstreamError(403, { error_type: "refusal" })], ["failed", async () => new Response("", { status: 502 })]])("a %s picture does not count", async (_, reply) => {
+  it.each([["refused", async () => upstreamError(403, { error_type: "refusal" })], ["failed", async () => upstreamError(502)]])("a %s picture does not count", async (_, reply) => {
     model.mockImplementation(reply);
     for (let i = 0; i < PER_DEVICE + 1; i++) await post();
     expect(await (await status()).json()).toMatchObject({ left: PER_DEVICE });

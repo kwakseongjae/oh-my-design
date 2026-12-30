@@ -51,7 +51,7 @@ export const sampleOf = (look: Look): Promise<Buffer> => readFile(join(process.c
 /** `usd` is null when it is not known whether the call was charged. */
 export type Painting = { usd: number | null } & (
   | { ok: true; picture: Buffer }
-  | { ok: false; code: "refused" | "key" | "busy" | "timeout" | "aborted"; status?: number }
+  | { ok: false; code: "refused" | "key" | "busy" | "timeout"; status?: number }
 );
 
 type Answer = {
@@ -76,13 +76,13 @@ function meaning(status: number, { limit_source: limit, error_type: type, reason
 }
 
 /** One call, never repeated and never sent elsewhere. Nothing the other side says leaves this function, only its status. */
-export async function paint(look: Look, sample: Buffer, photo: Buffer, signal: AbortSignal): Promise<Painting> {
+export async function paint(look: Look, sample: Buffer, photo: Buffer): Promise<Painting> {
   let response: Response, answer: Answer;
   try {
     response = await fetch("https://openrouter.ai/api/v1/images", {
       method: "POST",
       cache: "no-store",
-      signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT_MS)]),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: "google/gemini-nano-banana-3",
@@ -97,7 +97,7 @@ export async function paint(look: Look, sample: Buffer, photo: Buffer, signal: A
     });
     answer = await response.json() as Answer;
   } catch (error) {
-    return { ok: false, code: signal.aborted ? "aborted" : (error as Error)?.name === "TimeoutError" ? "timeout" : "busy", usd: null };
+    return { ok: false, code: (error as Error)?.name === "TimeoutError" ? "timeout" : "busy", usd: null };
   }
   const cost = answer?.usage?.cost;
   const billed = typeof cost === "number" && cost >= 0 ? cost : null;

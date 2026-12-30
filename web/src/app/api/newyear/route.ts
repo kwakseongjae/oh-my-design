@@ -17,11 +17,13 @@ function answer(status: number, code: string, more: object = {}, headers: Header
 const closed = () => answer(404, "closed");
 
 /** `now` is the moment the verdict was asked for: a second later it may be another day. */
-function full(verdict: Exclude<Verdict, "ok">, now: Date): Response {
+function refuse(verdict: Exclude<Verdict, "ok">, now: Date): Response {
   if (verdict === "lost") {
     console.error("newyear: total_lost");
     return closed();
   }
+  if (verdict === "closed") return closed();
+  if (verdict === "busy") return answer(503, "busy");
   if (verdict === "event") return answer(410, "event_full");
   const opens = opensAt(now);
   return answer(429, `${verdict}_full`, { opensAt: opens.toISOString() }, { "retry-after": String(Math.ceil((opens.getTime() - now.getTime()) / 1000)) });
@@ -31,7 +33,9 @@ function full(verdict: Exclude<Verdict, "ok">, now: Date): Response {
 function fromElsewhere(request: Request): boolean {
   const site = request.headers.get("sec-fetch-site"), origin = request.headers.get("origin");
   const host = request.headers.get("host") ?? new URL(request.url).host;
-  return (site !== null && site !== "same-origin") || (origin !== null && origin.replace(/^https?:\/\//, "") !== host);
+  // Vercel serves everything over https; a developer's machine does not.
+  const ours = origin === null || origin === `https://${host}` || (!process.env.VERCEL && origin === `http://${host}`);
+  return !ours || (site !== null && site !== "same-origin");
 }
 
 /** What the page asks before it offers the camera. Spends nothing. */
@@ -39,7 +43,7 @@ export async function GET(request: Request): Promise<Response> {
   if (!isOpen()) return closed();
   try {
     const now = new Date(), { verdict, left } = await room(...deviceOf(request), now);
-    if (verdict === "lost") return full(verdict, now);
+    if (verdict === "lost" || verdict === "closed" || verdict === "busy") return refuse(verdict, now);
     return Response.json({ code: verdict === "ok" ? "open" : `${verdict}_full`, left, opensAt: opensAt(now).toISOString() }, { headers: NO_STORE });
   } catch {
     return answer(503, "busy");
@@ -55,7 +59,7 @@ export async function POST(request: Request): Promise<Response> {
   if (Number(request.headers.get("content-length")) > MAX_BYTES + 16_384) return answer(422, "photo", { reason: "too_large" });
   try {
     const tried = new Date(), { verdict } = await room(...deviceOf(request), tried, true);
-    if (verdict !== "ok") return full(verdict, tried);
+    if (verdict !== "ok") return refuse(verdict, tried);
     const form = await request.formData().catch(() => null);
     const look = form?.get("look"), file = form?.get("photo");
     if (!isLook(look) || !(file instanceof File)) return answer(400, "bad_request");
@@ -63,16 +67,15 @@ export async function POST(request: Request): Promise<Response> {
     const photo = await preparePhoto(Buffer.from(await file.arrayBuffer()));
     if (typeof photo === "string") return answer(422, "photo", { reason: photo });
     const sample = await sampleOf(look);
-    if (request.signal.aborted) return answer(499, "aborted");
     const asked = new Date(), held = await hold(...deviceOf(request), asked);
-    if (typeof held === "string") return full(held, asked);
-    const result = await paint(look, sample, photo, request.signal);
-    // A visitor who leaves keeps the picture counted: leaving again and again must not hold the whole day's money.
-    await settle(held, result.usd, result.ok || result.code === "aborted");
+    if (typeof held === "string") return refuse(held, asked);
+    // Finished and settled even when the visitor has left, so that leaving holds no money.
+    const result = await paint(look, sample, photo);
+    await settle(held, result);
     if (result.ok) return new Response(new Uint8Array(result.picture), { headers: { ...NO_STORE, "content-type": "image/jpeg" } });
     console.error(`newyear: ${result.code} ${result.status ?? ""}`);
     if (result.code === "key") return closed();
-    return answer({ refused: 422, busy: 503, timeout: 504, aborted: 499 }[result.code], result.code);
+    return answer({ refused: 422, busy: 503, timeout: 504 }[result.code], result.code);
   } catch {
     // Said without the error: it could carry the photo.
     console.error("newyear: not painted");
