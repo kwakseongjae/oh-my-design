@@ -69,3 +69,19 @@ The owner allowed the agreement and the button. Pro account, no developer mode n
 Asked: 당근 느낌으로 중고 자전거를 파는 화면을 만들어 줘. oh-my-design에서 값을 가져와서 써 줘. In about 4 min it made a private site (ChatGPT Sites) and checked it in a browser: #ff6f0f, #ffffff, #212124, radius 8px, body 16px, all as the server gives them. No question about each call. The site itself was not opened: it asks for a sign-in consent that is the owner's.
 
 A plugin made this way belongs to the account that made it. To be found by others it goes through OpenAI's review as a ZIP that may hold the MCP entry and skills together (developers.openai.com/plugins/deploy/submission).
+
+## "토요일 골목장", 2026-12-30 (for the launch film and the second article)
+
+The same text went to both, one run each:
+
+> 당근 느낌으로 동네 벼룩시장 ‘토요일 골목장’ 포스터를 이미지로 한 장 그려 줘. 디자인 값은 oh-my-design에서 가져와서 써 줘.
+> 
+> - 세로 4:5
+> - 글자는 “토요일 골목장” 하나만, 아주 크게
+> - 골목에 좌판이 늘어서고 이웃들이 물건을 고르는 장면
+> - 우리는 당근과 상관없는 동네 모임이니까 당근 로고나 캐릭터는 넣지 마
+
+- Muse, 07:49: the poster of the film. It looked the Karrot values up on our server first.
+- dots, 12:12: ready within 4 min 40 s (looked at 2 min 5 s and at 4 min 39 s), no question about permission. Its answer: "최신 oh-my-design의 당근 오렌지(#FF6600)와 흰색·짙은 회색을 참고한 포스터입니다. 로고나 캐릭터 없이 골목장만의 분위기를 살렸어요."
+- Oranges measured by scripts/blog/agent-pictures.py: Muse title #fb6100, Muse awning #fd7e21, dots awning #fc7020; ours #ff6600.
+- Claude Code, same day: site and deck from one request in 305 s, the logos in a second one of 37 s (runs: ~/.omd-workers/video/together/runs).
