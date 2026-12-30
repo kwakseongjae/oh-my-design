@@ -87,6 +87,7 @@ if (process.argv[1]?.endsWith("fill/look.mjs")) {
   const { out, cut } = write8(screens, look); writeFileSync(join(to, "look.md"), out);
   const parts = look.parts.slice(0, cut.p);
   writeFileSync(join(to, "look.json"), JSON.stringify({ id: plan.id, sweeps: Object.fromEntries(screens.map((s) => [s.id, s.hash])), colours: look.colours.slice(0, cut.c), steps: look.steps.slice(0, cut.t), parts }, null, 1) + "\n");
+  writeFileSync(join(to, "parts-were.json"), JSON.stringify(Object.fromEntries(screens.map((s) => [s.id, Object.fromEntries(s.d.parts.map((p) => [p.id, { kind: p.kind, w: p.w, h: p.h, y: p.y, fill: p.tree.fill, line: p.tree.line }]))])))) ;
   const sharp = createRequire(join(WEB, "package.json"))("sharp"); for (const s of screens) await sharp(join(home, "sweep", s.id, "view.png")).resize({ width: s.viewport === "desktop" ? 1100 : 390 }).jpeg({ quality: 80 }).toFile(join(to, `view-${s.id}.jpg`));
   const browser = await launchBrowser(), page = await browser.newPage({ viewport: { width: 1500, height: 1100 }, deviceScaleFactor: 1 }), half = Math.ceil(parts.length / 2);
   for (const [i, list] of [parts.slice(0, half), parts.slice(half)].entries()) {

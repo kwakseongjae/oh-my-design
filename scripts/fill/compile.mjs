@@ -9,6 +9,8 @@ import { screensOf, slotsOf } from "./look.mjs";
 
 export const ROLES = ["surface", "text", "line", "accent", "status"];
 const NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+/** The column most blocks keep: the widest of those that come up often; none when only one block stands so. */
+const columnOf = (d) => { const often = d.layout.centred.filter((v) => v.n >= 3 && v.n >= d.layout.centred[0].n / 2).sort((a, b) => b.px - a.px)[0]; return often ? { column: often.px, side: Math.round((d.page.width - often.px) / 2) } : {}; };
 const both = (v) => (typeof v === "string" ? { en: v } : v);
 
 /** published: { colors: { name: value }, typography: { name: { fontSize, fontWeight, lineHeight } } }, the names the file has already. */
@@ -36,7 +38,7 @@ export function compile(home, published = {}) {
     const lines = toLines(hit.inside, names), back = fromLines(lines); if (back.strange.length) wrong.push(`${p.name}: the list does not read back (${back.strange[0]})`);
     return { name: p.name, title: both(p.title), use: both(p.use), type: p.type, screen: hit.screen, crop: `sweep/${hit.screen}/parts/${hit.id}.png`, on: screens.find((s) => s.id === hit.screen).d.parts.find((x) => x.id === hit.id).on, w: hit.w, h: hit.h, times: hit.n, stands: hit.stands, slots: local, lines };
   }).filter(Boolean);
-  const layout = screens.map(({ id, url, viewport, d }) => ({ screen: id, url, width: d.page.width, tall: d.page.tall ?? d.page.height, column: d.layout.centred[0]?.px, side: d.layout.left.find((v) => v.px > 0)?.px, between: d.layout.between.filter((v) => v.px > 0).map((v) => v.px).slice(0, 3), pictures: d.pictures.share, viewport }));
+  const layout = screens.map(({ id, url, viewport, d }) => ({ screen: id, url, width: d.page.width, tall: d.page.tall ?? d.page.height, ...columnOf(d), between: d.layout.between.filter((v) => v.px > 0 && v.n > 1).map((v) => v.px).slice(0, 2), pictures: d.pictures.share, viewport }));
   return { wrong, plan, id: plan.id, read: screens[0].d.read.slice(0, 10), look: { line: both(reading.look.line), paragraph: both(reading.look.paragraph), points: reading.look.points.map(both) }, colors, type, layout, parts, pictures: (reading.pictures ?? []).map((p) => ({ ...p, note: both(p.note) })) };
 }
 
