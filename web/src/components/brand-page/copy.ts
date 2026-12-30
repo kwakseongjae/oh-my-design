@@ -47,7 +47,9 @@ export interface BrandPageCopy {
   ask: { title: string; kind: Record<AskKind, string>; copy: CopyLabels };
   agents: { title: string; list: string };
   near: string;
-  source: { before: string; between: string; /** What ends the sentence: how many more sites, and the days. */ after: (more: number, days: ReadDays | null) => string; official: string };
+  source: { before: string; between: string; /** What ends the sentence: how many more sites, and the days. */ after: (more: number, days: ReadDays | null) => string; official: string;
+    /** The same sentence where the site refuses automated reading, that fact first; `none` where no values are kept. */
+    refuses: { before: string; after: (more: number, days: ReadDays | null) => string; none: string } };
 }
 
 type OwnPart = "face" | "size" | "weight" | "padding" | "width";
@@ -139,6 +141,10 @@ function koDays({ from, to }: ReadDays): string {
   return from === to ? `${first}에 ` : `${first}부터 ${a.y === b.y ? "" : `${b.y}년 `}${b.m}월 ${b.d}일까지 `;
 }
 
+/** What ends the sentence on where the values were read. */
+const enAfter = (more: number, days: ReadDays | null) => `${more ? ` and ${more} more` : ""}${days ? enDays(days) : ""}.`;
+const koAfter = (read: string) => (more: number, days: ReadDays | null) => `${more ? ` 외 ${more}곳` : ""}에서 ${days ? koDays(days) : ""}${read}`;
+
 export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
   en: {
     h1: (name) => `${name} DESIGN.md`,
@@ -201,7 +207,10 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     ask: { title: "Ask like this", kind: { screen: "Screen", cards: "Card post", slides: "Slides" }, copy: { copy: "Copy", ...COPY_SAID.en } },
     agents: { title: "Connect the agent you use", list: "Agents" },
     near: "Similar companies",
-    source: { before: "Read on ", between: ", ", after: (more, days) => `${more ? ` and ${more} more` : ""}${days ? enDays(days) : ""}.`, official: "Official design site" },
+    source: {
+      before: "Read on ", between: ", ", after: enAfter, official: "Official design site",
+      refuses: { before: "This site refuses automated reading. The values were read on ", after: enAfter, none: "This site refuses automated reading, so no values of it are given here." },
+    },
   },
   ko: {
     h1: (name) => `${name} DESIGN.md`,
@@ -263,7 +272,10 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     ask: { title: "이렇게 부탁해 보세요", kind: { screen: "화면", cards: "카드뉴스", slides: "PPT" }, copy: { copy: "복사", ...COPY_SAID.ko } },
     agents: { title: "쓰던 에이전트에 연결하세요", list: "에이전트" },
     near: "비슷한 기업",
-    source: { before: "값은 ", between: ", ", after: (more, days) => `${more ? ` 외 ${more}곳` : ""}에서 ${days ? koDays(days) : ""}확인했습니다.`, official: "공식 디자인 사이트" },
+    source: {
+      before: "값은 ", between: ", ", after: koAfter("확인했습니다."), official: "공식 디자인 사이트",
+      refuses: { before: "이 사이트는 자동 읽기를 막습니다. 값은 ", after: koAfter("읽은 것입니다."), none: "이 사이트는 자동 읽기를 막습니다. 그래서 값을 싣지 않았습니다." },
+    },
   },
 };
 

@@ -38,6 +38,8 @@ export interface BriefSource {
   verifiedAt?: string;
   /** The day the value at this path of the file was read, from its claim in reference.json. */
   readOn?: (path: string) => string | undefined;
+  /** The day the company's site was seen to refuse automated reading. */
+  refusedOn?: string;
   urls: { page: string; page_ko?: string; raw: string };
   frontmatter: Data;
   sections: { title: string; markdown: string }[];
@@ -50,6 +52,7 @@ export interface BriefValue { role: string; path: string; value: string }
 /** `notInBrief`: what this brief does not say. The full file may still have it, under a name the rules here do not map. */
 export interface Brief { text: string; values: BriefValue[]; notInBrief: string[] }
 
+const VALUE_GROUPS = ["colors", "typography", "rounded", "spacing", "components", "fonts"];
 const isMap = (value: unknown): value is Data => !!value && typeof value === "object" && !Array.isArray(value);
 const map = (value: unknown): Data => (isMap(value) ? value : {});
 
@@ -166,6 +169,8 @@ const COPY = {
     page: "Page", raw: "Full file",
     verified: (from?: string, to?: string) => `Values checked${from ? ` ${from}` : ""}${to && to !== from ? ` to ${to}` : ""} by oh-my-design on public screens. Not made or approved by the company.`,
     unverified: "UNVERIFIED: these values have not been re-checked. Not made or approved by the company.",
+    nothing: "UNVERIFIED: no values of this company are recorded. Not made or approved by the company.",
+    refuses: (day: string) => `The company's site refuses automated reading (seen ${day}).`,
     canvas: "Canvas", text: "Text", button: "Main button", fill: "fill", label: "label", height: "height", radius: "radius", weight: "weight",
     brand: "Brand colour", notButton: "not the main button's colour", fills: (id: string) => `the fill of ${id}`,
     otherButtons: "Buttons: see components in the full file",
@@ -185,6 +190,8 @@ const COPY = {
     page: "페이지", raw: "전문",
     verified: (from?: string, to?: string) => `oh-my-design이 공개 화면에서 ${!from ? "" : to && to !== from ? `${from}부터 ${to}까지 ` : `${from}에 `}확인한 값이에요. 회사가 만들거나 승인한 자료가 아니에요.`,
     unverified: "미검증: 다시 확인하지 않은 값이에요. 회사가 만들거나 승인한 자료가 아니에요.",
+    nothing: "미검증: 이 회사의 값은 실려 있지 않아요. 회사가 만들거나 승인한 자료가 아니에요.",
+    refuses: (day: string) => `회사 사이트가 자동 읽기를 막아요 (${day} 확인).`,
     canvas: "바탕", text: "글자", button: "대표 버튼", fill: "배경", label: "글자", height: "높이", radius: "모서리", weight: "굵기",
     brand: "브랜드 색", notButton: "대표 버튼 색이 아님", fills: (id: string) => `${id}의 배경`,
     otherButtons: "버튼: 전문의 components에 있음",
@@ -330,7 +337,8 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     t.title(name),
     `${t.page}: ${lang === "ko" && source.urls.page_ko ? source.urls.page_ko : source.urls.page}`,
     `${t.raw}: ${source.urls.raw}`,
-    source.status === "verified_v2" ? t.verified(days[0] ?? source.verifiedAt, days.at(-1)) : t.unverified,
+    source.status === "verified_v2" ? t.verified(days[0] ?? source.verifiedAt, days.at(-1)) : VALUE_GROUPS.some((group) => group in source.frontmatter) ? t.unverified : t.nothing,
+    ...(source.refusedOn ? [t.refuses(source.refusedOn)] : []),
   ];
   const ordered = ORDER[options.for ?? "web"].flatMap((line) => (lines[line] ? [`- ${lines[line]}`] : []));
   const tail = [

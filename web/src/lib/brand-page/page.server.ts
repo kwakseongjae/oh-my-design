@@ -26,6 +26,7 @@ import { briefOf, sectionsOf } from "@/lib/mcp/catalog";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
 import { pagesRead } from "@/lib/references/pages-read";
 import { spanOf, type ReadDays } from "@/lib/references/read-days.server";
+import { refusalSeen } from "@/lib/refusing-sites";
 import { stillOn, type ScreenCard } from "@/lib/screens/model";
 import { screensOf } from "@/lib/screens/source.server";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
@@ -111,9 +112,12 @@ export interface BrandPageModel {
   /** Who drew them, and the rule of a company that asks first; null when neither is owed. */
   logoNote: LogoNote | null;
   screens: ScreensSection | null;
+  /** None where the file holds no values: there would be nothing to follow. */
   asks: { kind: AskKind; text: string }[];
   /** Where the values were read, and the last day somebody looked. */
   source: { hosts: { name: string; url: string }[]; more: number; /** When the values on this page were read, from their own claims. */ days: ReadDays | null } | null;
+  /** The company's own site refuses automated reading, and the page says so where it says when the values were read. */
+  refuses: boolean;
   official: string | null;
   faces: WebFaces;
   near: BrandCardData[];
@@ -554,8 +558,9 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     logos: logosOf(id),
     logoNote: duesOf(id, locale),
     screens: screensSection(id),
-    asks: ASKS.map((kind) => ({ kind, text: `${kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale])}. ${FROM_US[locale]}` })),
+    asks: (entry.tokens ? ASKS : []).map((kind) => ({ kind, text: `${kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale])}. ${FROM_US[locale]}` })),
     source: hosts.length ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), days: spanOf((evidence?.claims ?? []).filter((c) => shown.some((path) => c.claimPath === path || c.claimPath.startsWith(`${path}.`))).map((c) => c.capturedAt)) } : null,
+    refuses: refusalSeen(id) !== null,
     official: getDesignSystem(id)?.url ?? null,
     faces: webFaces(id, [
       ...(type?.lead ? [type.lead.glyphs ?? "", type.lead.name].flatMap((text) => (text ? [{ face: faceFor(type.lead!.live, text), weight: 700, text }] : [])) : []),
