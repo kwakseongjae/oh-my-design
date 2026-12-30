@@ -91,11 +91,10 @@ const MIRROR_ONLY_SKILLS = new Set([
   "omd",                       // legacy `omd` invocation router
   "omd-add-reference",         // catalog authoring
   "omd-batch-launch",          // catalog authoring
-  "omd-component-harvest",     // catalog authoring
+  "omd-fill-reference",        // catalog authoring
   "omd-lab-01-designmd-impact",// archived Lab #01 gate
   "omd-migrate",               // catalog authoring
   "omd-release-hygiene",       // repo-local release checklist
-  "omd-token-backfill",        // catalog authoring
 ]);
 
 const MANAGED_HEADER =

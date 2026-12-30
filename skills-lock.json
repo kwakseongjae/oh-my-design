@@ -56,10 +56,6 @@
       "source": "skills/omd-codex-image",
       "sourceType": "local"
     },
-    "omd-component-harvest": {
-      "source": ".claude/skills/omd-component-harvest",
-      "sourceType": "local"
-    },
     "omd-design": {
       "source": ".agents/skills/omd-design",
       "sourceType": "local"
@@ -74,6 +70,10 @@
     },
     "omd-feel": {
       "source": "skills/omd-feel",
+      "sourceType": "local"
+    },
+    "omd-fill-reference": {
+      "source": ".claude/skills/omd-fill-reference",
       "sourceType": "local"
     },
     "omd-final-qa": {
@@ -170,10 +170,6 @@
     },
     "omd-taste": {
       "source": "skills/omd-taste",
-      "sourceType": "local"
-    },
-    "omd-token-backfill": {
-      "source": ".claude/skills/omd-token-backfill",
       "sourceType": "local"
     },
     "omd-update": {

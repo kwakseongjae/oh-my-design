@@ -99,13 +99,6 @@
       ]
     },
     {
-      "id": "omd-component-harvest",
-      "name": "omd-component-harvest",
-      "path": ".claude/skills/omd-component-harvest/SKILL.md",
-      "description": "Add or correct component and state values on an existing catalog reference. Writes are open and go through the DESIGN.md v3 writer; only measured values are added.",
-      "published": false
-    },
-    {
       "id": "omd-designer-review",
       "name": "omd:designer-review",
       "path": ".claude/skills/omd-designer-review/SKILL.md",
@@ -131,6 +124,15 @@
       "description": "디자인·프론트 업계가 '감'으로 쓰던 인터페이스 디테일을 수치화한 규칙으로 적용(APPLY)하거나 감사(AUDIT)한다. Jakub Krehel의 make-interfaces-feel-better 철학을 계승 + HIG/Material/WCAG/DS 토큰/실무자 리서치로 확장한 17축·113규칙(provenance 등급별). 모션 타이밍·이징·동심원 radius·tabular-nums·44px 타깃·focus ring·prefers-reduced-motion 등. 'feel 좋게 다듬어줘', '인터페이스 디테일 적용', 'feel 점검', '마이크로 인터랙션 손봐줘', 'make this feel better', 'polish the interactions', 「インターフェースの細部を詰めて」, 「介面細節打磨」 류에 트리거. 브랜드 토큰은 DESIGN.md(omd:apply)가 우선.",
       "published": "skills/omd-feel/SKILL.md",
       "user_invocable": true
+    },
+    {
+      "id": "omd-fill-reference",
+      "name": "omd-fill-reference",
+      "path": ".claude/skills/omd-fill-reference/SKILL.md",
+      "description": "Fill what a catalog reference lacks, or correct it, from the company's own screens: main button, fields, states, colours, sizes. Writes are open and go through the DESIGN.md v3 writer. A model points at measured rows and never types a value.",
+      "published": false,
+      "user_invocable": true,
+      "argument_hint": "<id>"
     },
     {
       "id": "omd-final-qa",
@@ -310,13 +312,6 @@
       "description": "시스템이 학습한 사용자의 디자인 취향을 한 뷰로 렌더. .omd/preferences.md + foldin-proposal.json + DESIGN.md를 읽어 반영됨/대기 중/보류됨/모르는 것 4그룹으로 보여준다. '/omd-taste', '내 취향 보여줘', '취향 현황', 'what are my preferences', 'show my taste', 「私の好みを見せて」, 「顯示我的偏好」류의 발화에 트리거. 기록은 omd:remember, DESIGN.md 반영은 omd:learn.",
       "published": "skills/omd-taste/SKILL.md",
       "user_invocable": true
-    },
-    {
-      "id": "omd-token-backfill",
-      "name": "omd-token-backfill",
-      "path": ".claude/skills/omd-token-backfill/SKILL.md",
-      "description": "Add or correct token values on an existing catalog reference. Writes are open and go through the DESIGN.md v3 writer; only measured or published values are added.",
-      "published": false
     },
     {
       "id": "omd-update",
