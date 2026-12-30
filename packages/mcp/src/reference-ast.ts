@@ -17,7 +17,7 @@ export interface PortableReferenceAst {
     country: string;
     category: string;
     homepage: string;
-    brandColor: AstValue<string> | null;
+    brandColor: AstValue<string>;
     logo: { type: 'favicon' | 'simpleicons' | 'github'; slug: string };
     addedAt: string | null;
     officialDesignSystem: {
@@ -46,7 +46,7 @@ export interface PortableReferenceAst {
   tokens: Record<string, unknown> | null;
   sections: Array<{ key: string; index: number; number: string | null; heading: string; title: string }>;
   foundations: {
-    brandColor: AstValue<string> | null;
+    brandColor: AstValue<string>;
     primary: AstValue<string> | null;
     canvas: AstValue<string> | null;
     foreground: AstValue<string> | null;

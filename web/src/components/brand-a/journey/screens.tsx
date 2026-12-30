@@ -167,6 +167,29 @@ const Ledger: View<"ledger"> = ({ c, el }) => {
   );
 };
 
+const Job: View<"job"> = ({ c, el }) => {
+  const title = el("title", "sq-x-h");
+  const jobs = el("jobs", "sq-x-jobs");
+  const cta = el("cta", "sq-x-btn");
+  return (
+    <>
+      {title ? <p {...title}>{c.title}</p> : null}
+      {jobs ? (
+        <ul {...jobs}>
+          {c.jobs.map(([t, who, meta]) => (
+            <li key={t} className="sq-x-job">
+              <span className="sq-x-l">{t}</span>
+              <span className="sq-x-p sq-x-link">{who}</span>
+              <span className="sq-x-p sq-x-meta">{meta}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {cta ? <span {...cta}>{c.cta}</span> : null}
+    </>
+  );
+};
+
 const Chats: View<"chats"> = ({ c, el }) => {
   const title = el("title", "sq-x-h");
   const rows = el("rows", "sq-x-chats");
@@ -198,6 +221,7 @@ const VIEWS: { readonly [K in ScreenKind]: View<K> } = {
   account: Account,
   assets: Assets,
   ledger: Ledger,
+  job: Job,
   chats: Chats,
 };
 

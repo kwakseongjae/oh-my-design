@@ -48,8 +48,8 @@ export interface BrandPageCopy {
   agents: { title: string; list: string };
   near: string;
   source: { before: string; between: string; /** What ends the sentence: how many more sites, and the days. */ after: (more: number, days: ReadDays | null) => string; official: string;
-    /** The same sentence where the site refuses automated reading, that fact first; `none` where no values are kept. */
-    refuses: { before: string; after: (more: number, days: ReadDays | null) => string; none: string } };
+    /** The same sentence where the site refuses automated reading, that fact first. */
+    refuses: { before: string; after: (more: number, days: ReadDays | null) => string } };
 }
 
 type OwnPart = "face" | "size" | "weight" | "padding" | "width";
@@ -209,7 +209,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     near: "Similar companies",
     source: {
       before: "Read on ", between: ", ", after: enAfter, official: "Official design site",
-      refuses: { before: "This site refuses automated reading. The values were read on ", after: enAfter, none: "This site refuses automated reading, so no values of it are given here." },
+      refuses: { before: "This site refuses automated reading. The values were read on ", after: enAfter },
     },
   },
   ko: {
@@ -274,7 +274,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     near: "비슷한 기업",
     source: {
       before: "값은 ", between: ", ", after: koAfter("확인했습니다."), official: "공식 디자인 사이트",
-      refuses: { before: "이 사이트는 자동 읽기를 막습니다. 값은 ", after: koAfter("읽은 것입니다."), none: "이 사이트는 자동 읽기를 막습니다. 그래서 값을 싣지 않았습니다." },
+      refuses: { before: "이 사이트는 자동 읽기를 막습니다. 값은 ", after: koAfter("읽은 것입니다.") },
     },
   },
 };

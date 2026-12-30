@@ -96,7 +96,7 @@ describe("over the whole catalogue", () => {
       const { text } = briefOf(id);
       expect(text.includes("UNVERIFIED"), id).toBe(quality !== "verified_v2");
       if (quality !== "verified_v2") expect(text).not.toMatch(/^- (?:Do|Don't): /m);
-      expect(briefOf(id, { lang: "ko" }).text.includes(`/ko/design-systems/${id}`), id).toBe(hasKoDetail(id, country, quality));
+      expect(briefOf(id, { lang: "ko" }).text.includes(`/ko/design-systems/${id}`), id).toBe(hasKoDetail(country, quality));
     }
   });
 });

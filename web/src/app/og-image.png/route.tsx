@@ -27,7 +27,7 @@ export const dynamic = "force-static";
 
 const SWATCH_IDS = [
   "toss", "kakaobank", "karrot", "baemin", "kurly", "upbit",
-  "line", "freee", "mercari", "udn", "stripe", "linear.app",
+  "line", "freee", "mercari", "104", "stripe", "linear.app",
 ];
 
 const PAPER = "#ffffff";

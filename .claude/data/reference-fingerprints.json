@@ -6,18 +6,26 @@
  "items": [
   {
    "id": "104",
+   "primary_color_hex": "#ff9100",
    "category": "productivity",
-   "visual_theme": "104人力銀行 is a job site in Taiwan. No values of its design are recorded.",
+   "visual_theme": "104人力銀行 is Taiwan’s job-and-talent platform: its corporate materials describe a service that helps jobseekers find direction as well as work, and helps employers manage talent rather than merely fill a vacancy. Founded as an online matching service in 1996, it",
    "voice_fingerprint": {
     "register": "productivity",
     "sentence_length": "medium declarative",
     "metaphor_density": "low",
     "vocabulary_register": "brand-appropriate"
    },
-   "tone_keywords": [],
-   "antipatterns": [],
-   "signature_motion": "",
-   "has_personas": false,
+   "tone_keywords": [
+    "bold",
+    "dark",
+    "dense",
+    "human"
+   ],
+   "antipatterns": [
+    "off-brand"
+   ],
+   "signature_motion": "See §15 Motion.",
+   "has_personas": true,
    "category_raw": "productivity"
   },
   {

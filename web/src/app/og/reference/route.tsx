@@ -32,8 +32,6 @@ export async function GET(request: NextRequest) {
   const name = editorial?.name ?? siteName(loaded.entry, request.nextUrl.searchParams.get("lang") === "ko" ? "ko" : "en");
   // Beside it stands how many claims there are, so it covers all of them.
   const days = daysOf(id);
-  // 104 holds none: its card is its name.
-  const values = loaded.entry.tokens !== undefined;
 
   return new ImageResponse(
     (
@@ -54,7 +52,7 @@ export async function GET(request: NextRequest) {
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             {lead ? <div style={{ display: "flex", width: 18, height: 18, borderRadius: 9999, background: lead }} /> : null}
             <div style={{ display: "flex", fontSize: 22, fontWeight: 600, letterSpacing: "0.06em", color: "#7c5cfc" }}>
-              {values ? "OH-MY-DESIGN / VERIFIED REFERENCE" : "OH-MY-DESIGN"}
+              OH-MY-DESIGN / VERIFIED REFERENCE
             </div>
           </div>
           {days ? (
@@ -66,11 +64,9 @@ export async function GET(request: NextRequest) {
           <div style={{ display: "flex", fontSize: 76, fontWeight: 700, letterSpacing: "-0.045em", lineHeight: 1 }}>
             {name} DESIGN.md
           </div>
-          {values ? (
-            <div style={{ display: "flex", fontSize: 30, color: "#6f6d78" }}>
-              {evolution ? "Previous snapshot → Verified v2" : "Canonical colors, typography, components, and evidence"}
-            </div>
-          ) : null}
+          <div style={{ display: "flex", fontSize: 30, color: "#6f6d78" }}>
+            {evolution ? "Previous snapshot → Verified v2" : "Canonical colors, typography, components, and evidence"}
+          </div>
           {evolution ? (
             <div style={{ display: "flex", gap: 14, alignItems: "stretch", marginTop: 8 }}>
               <div style={{ display: "flex", flex: 1, flexDirection: "column", gap: 9, padding: "18px 20px", borderRadius: 14, background: "#f3f1f7", border: "1px solid #e5e3ea" }}>
@@ -87,7 +83,7 @@ export async function GET(request: NextRequest) {
         </div>
 
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 32 }}>
-          <div style={{ display: values ? "flex" : "none", gap: 26, fontSize: 21, color: "#6f6d78" }}>
+          <div style={{ display: "flex", gap: 26, fontSize: 21, color: "#6f6d78" }}>
             <div style={{ display: "flex" }}>{loaded.quality.evidenceClaimCount}/{loaded.quality.claimCount} CLAIMS</div>
             {loaded.quality.sourceCount > 0 ? <div style={{ display: "flex" }}>{loaded.quality.sourceCount} SOURCES</div> : null}
             {loaded.quality.surfaceCount > 0 ? <div style={{ display: "flex" }}>{loaded.quality.surfaceCount} SURFACES</div> : null}

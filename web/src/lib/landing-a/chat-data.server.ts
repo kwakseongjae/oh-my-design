@@ -31,13 +31,12 @@ import { num, resolveSlots, type ButtonSlot, type Claimed, type ResolvedSlots, t
  *   EN  linear.app 13/14 (surface is "transparent", not a fill) · stripe 13/14 (no UI face)
  *       → tie; no official logo for either → Linear's button is `primary-action` (the get-started
  *       pill), Stripe's only claimed buttons are Docs controls (`docs-search-prompt`) → Linear.
- *   TW  thsr 13/14 (no surface) · udn 12/14 (no surface, no card radius) → thsr. (104, chosen here in 2026-10, has no
- *       values since 2026-12-30: its site restricts automated tools.)
+ *   TW  104 13/14 (no UI face) · eslite 7/14 (no heading tier, no button) → 104.
  *
  * Round 12 (owner 2026-10-21): a keycap picks the chat's company. Every company on the locale's
  * keyboard (data/hero-caps.json) gets a card, built here for the locale's caps plus its opening
  * company and handed to the client chat (getHeroChats). The card kind follows what the company's
- * product is (KIND). Toss, pixiv and Linear keep their round-11 cards unchanged; the other
+ * product is (KIND). Toss, pixiv, Linear and 104 keep their round-11 cards unchanged; the other
  * companies are drawn by generic builders that fill each part of the card from a role ladder over
  * the company's own claimed tokens (titleType, textType, smallType, boxOf, legible), so a part
  * whose role no claimed token fills is left unset, never borrowed from another company or from
@@ -54,6 +53,7 @@ import { num, resolveSlots, type ButtonSlot, type Claimed, type ResolvedSlots, t
  *   kream            product   13/14  heading type
  *   yanolja          booking   13/14  surface
  *   linear.app       issue     13/14  surface
+ *   104              job       13/14  UI face
  *   china-airlines   booking   12/14  surface, UI face
  *   udn              article   12/14  surface, card radius
  *   kurly            product   11/14  surface, heading type, body type
@@ -147,22 +147,23 @@ export interface HeroChat {
 }
 
 /** Owner decision 4 (KR, JP) and the measured picks below (EN, TW). */
-export const CHAT_COMPANY: Readonly<Record<SiteLocale, string>> = { ko: "toss", ja: "pixiv", en: "linear.app", "zh-tw": "thsr" };
-export const CHAT_CANDIDATES = { en: ["stripe", "linear.app"], "zh-tw": ["thsr", "udn"] } as const;
+export const CHAT_COMPANY: Readonly<Record<SiteLocale, string>> = { ko: "toss", ja: "pixiv", en: "linear.app", "zh-tw": "104" };
+export const CHAT_CANDIDATES = { en: ["stripe", "linear.app"], "zh-tw": ["104", "eslite"] } as const;
 
 /**
  * The card each company's chat ends in, by what its product is (round 12). Fintech (Toss, KakaoBank,
  * Upbit's digital-asset exchange) → a transfer receipt; commerce, retail and marketplaces → a product
  * card; mobility, travel, airlines and stays (Toyota's test drive too) → a booking confirmation; news
  * → an article; B2B SaaS (Channel Talk's team inbox, Chatwork's tasks, CADDi's quotes, freee's
- * approvals) → a task card; and the round-11 artwork (pixiv) and issue (Linear) cards.
+ * approvals) → a task card; and the round-11 artwork (pixiv), issue (Linear) and job (104) cards.
  */
 export const KIND: Readonly<Record<string, HeroKind>> = {
   toss: "transfer", kakaobank: "transfer", upbit: "transfer",
   pixiv: "artwork",
   "linear.app": "issue",
+  "104": "job",
   kream: "product", kurly: "product", class101: "product", booth: "product", eslite: "product", poya: "product", "familymart-tw": "product",
-  socar: "booking", yanolja: "booking", toyota: "booking", "china-airlines": "booking", evaair: "booking", thsr: "booking",
+  socar: "booking", yanolja: "booking", toyota: "booking", "china-airlines": "booking", evaair: "booking",
   udn: "article",
   channeltalk: "task", chatwork: "task", caddi: "task", freee: "task",
 };
@@ -504,6 +505,7 @@ function faceOf(s: ResolvedSlots, faces: Faces, locale: SiteLocale): { name: str
  *   product   a carousel          — a heading, three product cards (the third peeking), dots
  *   artwork   an artwork card     — the thumbnail beside title, artist, counts, tags, follow
  *   issue     an issue card       — Linear's customer card: ID · status, title, one line, action
+ *   job       a job posting card  — 104's company card: role, company, pay, apply
  *
  * Brand values and presentation chrome:
  *  - brand: every inline value (a node's `css`) is one claimed token of the company, as in rounds
@@ -711,7 +713,7 @@ function buildRoot(id: string, kind: CardKind, t: CardText, faces: Faces, locale
         button(btn, t.cta ?? "", 4),
       ]),
     ]);
-  } else {
+  } else if (kind === "issue") {
     // Linear: its customer card is the component — the card radius and padding it claims, edged in
     // its hairline (round 11) — on its dark canvas, since the card's own fill is transparent
     const nav = tierToks(id, "navigation") ?? bod, secondary = colorTok(id, "secondary") ?? body, hairline = colorTok(id, "hairline");
@@ -722,6 +724,22 @@ function buildRoot(id: string, kind: CardKind, t: CardText, faces: Faces, locale
       t.tags.length ? el("p", { css: typeCss(nav, body), text: t.tags.join(" · "), part: 1 }) : null,
       el("h3", { css: typeCss(head, fg), text: t.title, part: 2 }),
       t.sub ? el("p", { css: typeCss(bod, secondary), text: t.sub, part: 3 }) : null,
+      button(btn, t.cta ?? "", 4),
+    ]);
+  } else {
+    // 104: its company card is the component (fill, 1px edge colour, radius, padding). Its one
+    // secondary grey (muted) is 4.06:1 on the canvas, so secondary text is the foreground at body weight.
+    const label = tierToks(id, "label") ?? bod;
+    const cardKey = (s.sr?.k ?? "").replace(/\.radius$/, "");
+    const cardBg = s.surface && s.surface.k.startsWith(cardKey) ? slotColor(id, s.surface) : null;
+    const edge: Tok | null = s.cardBorder ? { k: s.cardBorder.k, v: claimedAt(id, s.cardBorder.k) as string, css: s.cardBorder.v } : null;
+    const pad = cardKey ? claimedAt(id, `${cardKey}.padding`) : undefined;
+    const padTok: Tok | null = typeof pad === "string" && /px/.test(pad) ? { k: `${cardKey}.padding`, v: pad, css: pad } : null;
+    root = el("div", { cls: frame("job", edge), css: css({ background: cardBg ?? canvas, color: fg, fontFamily: f.tok, borderColor: edge, borderRadius: srTok, padding: padTok }) }, [
+      el("h3", { css: typeCss(head, fg), text: t.title, part: 1 }),
+      t.sub ? el("p", { css: typeCss(bod, fg), text: t.sub, part: 2 }) : null,
+      el("div", { cls: "sq-ex-kv", part: 3 },
+        t.rows.map(([k, v]) => el("p", { cls: "sq-ex-row" }, [el("span", { css: typeCss(bod, fg), text: k }), el("span", { css: typeCss(label, fg), text: v })]))),
       button(btn, t.cta ?? "", 4),
     ]);
   }
@@ -834,7 +852,7 @@ export function getHeroChats(
       think: withName(k.think, nm.n, locale),
       name: nm.n,
       nLang: nm.nLang,
-      href: detailHrefFor(locale, id, hasKoDetail(id, r.country, REFERENCE_QUALITY_BY_ID[id]?.status as QualityStatus | undefined)),
+      href: detailHrefFor(locale, id, hasKoDetail(r.country, REFERENCE_QUALITY_BY_ID[id]?.status as QualityStatus | undefined)),
     };
   }
   return { initial: CHAT_COMPANY[locale], chats };

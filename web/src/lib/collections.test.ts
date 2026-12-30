@@ -8,6 +8,6 @@ describe("color collections", () => {
     expect(COLLECTIONS_BY_SLUG[slug]?.colorFamily).toBe(family);
     const entries = getCollectionEntries(slug);
     expect(entries.length).toBeGreaterThanOrEqual(6);
-    expect(entries.every((entry) => colorFamilyForHex(entry.primaryColor!) === family)).toBe(true);
+    expect(entries.every((entry) => colorFamilyForHex(entry.primaryColor) === family)).toBe(true);
   });
 });

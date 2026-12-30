@@ -5,7 +5,7 @@
  *   node scripts/readme/record-genui.cjs <baseUrl> <locale: en|ko|ja|zh-tw> <out.webp>
  *
  * Opens the locale's landing with the 3D keyboard off (?k3=poster), lets the section's first run
- * finish, then picks three companies in turn and records each rebuild from
+ * finish, then picks three companies in turn — Korea, Japan, Taiwan — and records each rebuild from
  * the same DESIGN.md-driven screen. Frames come from Chrome's screencast with their real timestamps,
  * so playback runs at the page's own pace; img2webp (libwebp) encodes them. Needs playwright-core and
  * sharp (web/node_modules) and img2webp on PATH.
@@ -25,7 +25,7 @@ if (!base || !locale || !out) {
   process.exit(1);
 }
 const PATH = { en: "/", ko: "/ko", ja: "/ja", "zh-tw": "/zh-tw" }[locale];
-const ORDER = ["toss", "freee", "line"]; // the companies three of the landings open on
+const ORDER = ["toss", "freee", "104"]; // one company per CJK market the archive covers most
 const WIDTH = 960; // output width; the section is cropped, then scaled to this
 const RUN_MS = 4700; // one rebuild, with a beat to read the finished screen
 const FPS = 25; // output frame rate

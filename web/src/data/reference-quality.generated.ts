@@ -51,31 +51,24 @@ export const REFERENCE_QUALITY_SCHEMA_VERSION = 2 as const;
 export const REFERENCE_QUALITY = [
   {
     "id": "104",
-    "status": "legacy_snapshot",
+    "status": "verified_v2",
     "verifiedAt": "2026-07-14",
-    "tokensExtractedAt": null,
-    "nextReverifyAt": null,
-    "renewedSourceCount": 0,
-    "tokenSource": null,
-    "claimCount": 0,
-    "evidenceClaimCount": 0,
-    "evidenceCoverage": 0,
-    "surfaceCount": 0,
-    "sourceCount": 0,
+    "tokensExtractedAt": "2026-07-13",
+    "nextReverifyAt": "2027-01-09",
+    "renewedSourceCount": 1,
+    "tokenSource": "live-extract",
+    "claimCount": 83,
+    "evidenceClaimCount": 83,
+    "evidenceCoverage": 1,
+    "surfaceCount": 3,
+    "sourceCount": 7,
     "conflictCount": 0,
-    "tier1SourceCount": 0,
-    "componentCount": 0,
-    "interactiveComponentCount": 0,
-    "statedComponentCount": 0,
-    "reasonCodes": [
-      "proof_incomplete",
-      "tier1_source_missing",
-      "token_source_unverified",
-      "verification_v2_missing"
-    ],
-    "advisoryCodes": [
-      "component_absent"
-    ],
+    "tier1SourceCount": 6,
+    "componentCount": 6,
+    "interactiveComponentCount": 4,
+    "statedComponentCount": 1,
+    "reasonCodes": [],
+    "advisoryCodes": [],
     "paletteGrounding": null
   },
   {
@@ -14699,9 +14692,9 @@ export const REFERENCE_QUALITY = [
 ] as const satisfies readonly ReferenceQualityEntry[];
 
 export const REFERENCE_QUALITY_COUNTS = {
-  "verified_v2": 455,
+  "verified_v2": 456,
   "partial": 86,
-  "legacy_snapshot": 79,
+  "legacy_snapshot": 78,
   "total": 620
 } as const;
 

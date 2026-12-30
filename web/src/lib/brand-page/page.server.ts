@@ -112,7 +112,6 @@ export interface BrandPageModel {
   /** Who drew them, and the rule of a company that asks first; null when neither is owed. */
   logoNote: LogoNote | null;
   screens: ScreensSection | null;
-  /** None where the file holds no values: there would be nothing to follow. */
   asks: { kind: AskKind; text: string }[];
   /** Where the values were read, and the last day somebody looked. */
   source: { hosts: { name: string; url: string }[]; more: number; /** When the values on this page were read, from their own claims. */ days: ReadDays | null } | null;
@@ -558,7 +557,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     logos: logosOf(id),
     logoNote: duesOf(id, locale),
     screens: screensSection(id),
-    asks: (entry.tokens ? ASKS : []).map((kind) => ({ kind, text: `${kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale])}. ${FROM_US[locale]}` })),
+    asks: ASKS.map((kind) => ({ kind, text: `${kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale])}. ${FROM_US[locale]}` })),
     source: hosts.length ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), days: spanOf((evidence?.claims ?? []).filter((c) => shown.some((path) => c.claimPath === path || c.claimPath.startsWith(`${path}.`))).map((c) => c.capturedAt)) } : null,
     refuses: refusalSeen(id) !== null,
     official: getDesignSystem(id)?.url ?? null,

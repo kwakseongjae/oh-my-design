@@ -35,8 +35,8 @@ const SITE_URL = "https://oh-my-design.kr";
 
 export const dynamicParams = false;
 
-/** "{표시명} DESIGN.md — 색상·타이포그래피·컴포넌트" (owner decision 3, 2026-10-20), without the rest where the file holds no values. */
-const koDetailTitle = (id: string, name: string) => `${name} DESIGN.md${REGISTRY_BY_ID[id].tokens ? " — 색상·타이포그래피·컴포넌트" : ""}`;
+/** "{표시명} DESIGN.md — 색상·타이포그래피·컴포넌트" (owner decision 3, 2026-10-20). */
+const koDetailTitle = (name: string) => `${name} DESIGN.md — 색상·타이포그래피·컴포넌트`;
 
 export async function generateStaticParams() {
   return KO_DETAIL_IDS.map((id) => ({ id }));
@@ -61,7 +61,7 @@ export async function generateMetadata({
   const { name, description } = loaded;
   const path = koDetailPath(id);
   const en = enDetailPath(id);
-  const title = koDetailTitle(id, name);
+  const title = koDetailTitle(name);
   return {
     title,
     description,

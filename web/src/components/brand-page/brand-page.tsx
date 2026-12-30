@@ -50,10 +50,10 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
           {page.type ? <Type type={page.type} t={t} /> : null}
           {page.shape ? <Shape shape={page.shape} t={t} /> : null}
           {page.parts.length || page.told.length ? <Parts page={page} t={t} /> : null}
-          {(values && page.source) || page.refuses || page.official ? <p className="kit-note bp-source"><Source page={values ? page : { ...page, source: null }} t={t} /></p> : null}
+          {(values && page.source) || page.official ? <p className="kit-note bp-source"><Source page={values ? page : { ...page, source: null }} t={t} /></p> : null}
           {page.logos.length ? <Logos page={page} t={t} /> : null}
           {page.screens ? <Screens page={page} screens={page.screens} t={t} /> : null}
-          {page.asks.length ? <Asks page={page} t={t} /> : null}
+          <Asks page={page} t={t} />
           <Connect page={page} t={t} />
           {page.near.length ? (
             <section className="kit-sec" aria-labelledby="related-heading">
@@ -369,7 +369,7 @@ function Source({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
           {source.hosts.map(({ name, url }, i) => <span key={name}>{i ? t.source.between : ""}{isOfficial(url) ? <OfficialLink reference={page.id} href={url}>{name}</OfficialLink> : <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>}</span>)}
           {said.after(source.more, source.days)}
         </>
-      ) : page.refuses ? t.source.refuses.none : null}
+      ) : null}
       {official && !named ? <> <OfficialLink reference={page.id} href={official}>{t.source.official}</OfficialLink></> : null}
     </>
   );

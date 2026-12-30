@@ -173,10 +173,7 @@ describe("catalog-integrity / per-reference", () => {
       + "Pick the bucket the catalog already files comparable companies under — see web/src/lib/reference-categories.ts.",
     ).toBe(true);
     expect(entry.homepage).toMatch(/^https?:\/\//);
-    // An entry that holds no values (104, 2026-12-30) names no colour either, and has nothing to prove below.
-    const holdsValues = entry.tokens !== undefined;
-    if (holdsValues) expect(entry.primaryColor).toMatch(/^#[0-9a-fA-F]{6}$/);
-    else expect(entry.primaryColor, `${id}: no tokens, but a primary_color`).toBeUndefined();
+    expect(entry.primaryColor).toMatch(/^#[0-9a-fA-F]{6}$/);
     expect(VALID_LOGO_TYPES).toContain(entry.logo.type);
     expect(entry.logo.slug.length).toBeGreaterThan(0);
     expect(entry.verified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -371,7 +368,7 @@ describe("catalog-integrity / per-reference", () => {
     // are grandfathered: the early batches lack a structured Proof block and we do
     // not rewrite history. A footer alone is not proof — the raw DOM samples must
     // be present, which is impossible to satisfy without doing the live inspect.
-    if (holdsValues && entry.verified >= PROOF_GATE_CUTOFF) {
+    if (entry.verified >= PROOF_GATE_CUTOFF) {
       const proofPath = join(REFS_DIR, id, ".verification.md");
       expect(existsSync(proofPath), `${id}: gated ref missing .verification.md proof`).toBe(true);
       const proof = readFileSync(proofPath, "utf-8");

@@ -21,12 +21,11 @@ const SAID = {
 
 describe("a site that refuses automated reading", () => {
   it("is named as one on its page, with the days its values were read, and no other site is", () => {
-    for (const { id, tokens } of REGISTRY) for (const locale of hasKoDetailId(id) ? (["en", "ko"] as const) : (["en"] as const)) {
+    for (const { id } of REGISTRY) for (const locale of hasKoDetailId(id) ? (["en", "ko"] as const) : (["en"] as const)) {
       const line = lineOf(id, locale);
-      if (refusalSeen(id) && tokens) expect(line, id).toMatch(SAID[locale]);
-      else if (!refusalSeen(id)) expect(line, id).not.toMatch(/refuses|막습니다/);
+      if (refusalSeen(id)) expect(line, id).toMatch(SAID[locale]);
+      else expect(line, id).not.toMatch(/refuses|막습니다/);
     }
-    expect([lineOf("104", "en"), lineOf("104", "ko")]).toEqual(["This site refuses automated reading, so no values of it are given here.", "이 사이트는 자동 읽기를 막습니다. 그래서 값을 싣지 않았습니다."]);
   }, 180_000);
 
   it("is named as one in one line of what an agent gets", () => {

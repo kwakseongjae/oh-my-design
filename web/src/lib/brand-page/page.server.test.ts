@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { BRAND_PAGE_COPY, faceLine, ownLine, partFaceLine, roleLine, toldLines } from "@/components/brand-page/copy";
-import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
+import { REGISTRY } from "@/data/registry.generated";
 import { LOGO_BY_ID, asksFirst, refusedBy } from "@/lib/brand-logos";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { loadDetail } from "@/lib/references/detail-loader.server";
@@ -55,7 +55,7 @@ describe("every brand page", () => {
       expect(page.shape?.shadows.length ?? 0, page.id).toBeLessThanOrEqual(3);
       expect(page.near, page.id).toHaveLength(4);
       expect(page.near.some((n) => n.id === page.id), page.id).toBe(false);
-      expect(page.asks.map((a) => a.kind), page.id).toEqual(REGISTRY_BY_ID[page.id].tokens ? ["screen"] : []);
+      expect(page.asks.map((a) => a.kind), page.id).toEqual(["screen"]);
     }
   });
 
@@ -306,7 +306,7 @@ describe("every brand page", () => {
   });
 
   it("asks in a whole sentence that names us, or an agent has no reason to call our server", () => {
-    for (const { page } of pages) for (const { text } of page.asks) expect(text, page.id).toMatch(page.locale === "ko" ? /[을를] 만들어 줘\. oh-my-design에서 값을 가져와서 써 줘\.$/ : /^Make .+ in the style of .+\. Take the values from oh-my-design\.$/);
+    for (const { page } of pages) expect(page.asks[0].text, page.id).toMatch(page.locale === "ko" ? /[을를] 만들어 줘\. oh-my-design에서 값을 가져와서 써 줘\.$/ : /^Make .+ in the style of .+\. Take the values from oh-my-design\.$/);
   });
 });
 

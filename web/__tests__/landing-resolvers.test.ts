@@ -101,6 +101,7 @@ describe("landing slot resolvers", () => {
     line: { slots: ["surface", "sr"], button: ["pad", "fs"] },
     pixiv: { slots: ["sr"] },
     freee: { slots: [], button: [] },
+    "104": { slots: ["face"], button: [] },
     thsr: { slots: ["surface"] },
     apple: { slots: [] },
   };
@@ -221,6 +222,8 @@ describe("round-11 sample-screen slots", () => {
     expect(by("kakaobank").cardPad?.v).toBe("22px 24px");
     expect(by("banksalad").sr).toMatchObject({ k: "components.safety-card.radius", v: 24 });
     expect(by("banksalad").cardBorder?.v).toBe("#f0f2f5");
+    expect(by("104").sr).toMatchObject({ k: "components.company-card.radius", v: 12 });
+    expect(by("104").cardBorder?.v).toBe("#dddddd");
     expect(by("freee").sr).toMatchObject({ k: "components.segment-card.radius", v: 8 });
     // toss names no card component: the claimed surface colour and rounded.md
     expect(by("toss").sr?.k).toBe("rounded.md");
@@ -231,5 +234,6 @@ describe("round-11 sample-screen slots", () => {
     expect(by("line").badge).toMatchObject({ k: "notification-badge", bg: "#06c755", fg: "#ffffff", radius: 9999 });
     expect(by("line").small?.k).toBe("body-2");
     expect(by("line").label?.k).toBe("title-3");
+    expect(by("104").link?.v).toBe("#1654b9");
   });
 });

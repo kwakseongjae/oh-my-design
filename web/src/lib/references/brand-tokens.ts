@@ -31,9 +31,9 @@ function firstColor(entry: RefEntry, keys: readonly string[]): string | null {
   return null;
 }
 
-/** UI primary: token `primary`, token `brand`, then the frontmatter primary_color; null where the entry holds no values. */
-export function resolvePrimaryColor(entry: RefEntry): string | null {
-  return firstColor(entry, ["primary", "brand"]) ?? entry.primaryColor ?? null;
+/** UI primary: token `primary`, token `brand`, then the frontmatter primary_color. */
+export function resolvePrimaryColor(entry: RefEntry): string {
+  return firstColor(entry, ["primary", "brand"]) ?? entry.primaryColor;
 }
 
 export function resolveCanvas(entry: RefEntry): string | null {

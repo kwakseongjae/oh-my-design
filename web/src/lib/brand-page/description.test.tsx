@@ -41,7 +41,7 @@ describe("what a search result says of a brand's page", () => {
   });
 
   it("leaves out a colour that only the catalogue knows, and says little of a file whose values were never read one by one", () => {
-    for (const id of ["dabang", "renault", "bilibili", "intercom", "gangnamunni", "revolut", "replicate", "warp", "superhuman"]) expect(read(id, "en").description.toLowerCase(), id).not.toContain(REGISTRY_BY_ID[id].primaryColor!.toLowerCase());
+    for (const id of ["dabang", "renault", "bilibili", "intercom", "gangnamunni", "revolut", "replicate", "warp", "superhuman"]) expect(read(id, "en").description.toLowerCase(), id).not.toContain(REGISTRY_BY_ID[id].primaryColor.toLowerCase());
     expect(read("discord", "ko").description).toBe("Discord DESIGN.md입니다. 파일을 복사하거나 쓰던 에이전트에 연결해 쓸 수 있습니다.");
   });
 });

@@ -12,7 +12,7 @@ const HANGUL = /[가-힣]/;
 
 /** Ids with a Korean page, in registry order. */
 export const KO_DETAIL_IDS: readonly string[] = REGISTRY
-  .filter((r) => hasKoDetail(r.id, r.country, REFERENCE_QUALITY_BY_ID[r.id]?.status))
+  .filter((r) => hasKoDetail(r.country, REFERENCE_QUALITY_BY_ID[r.id]?.status))
   .map((r) => r.id);
 
 const KO_SET = new Set(KO_DETAIL_IDS);

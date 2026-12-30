@@ -481,7 +481,7 @@ const DENSE_CATS = new Set(["fintech", "ecommerce", "developer-tools", "backend-
 const SHARP_CATS = new Set(["fintech", "developer-tools", "backend-devops", "ai", "government", "automotive"]);
 
 function deriveProfile(entry: RefEntry | undefined): { t: Temperature; d: Density; e: Elevation; s: Shape } {
-  if (!entry?.primaryColor) return { t: "C", d: "O", e: "F", s: "R" };
+  if (!entry) return { t: "C", d: "O", e: "F", s: "R" };
   let t: Temperature = "C";
   try {
     const [h, s] = hexToHsl(entry.primaryColor);

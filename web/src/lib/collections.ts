@@ -255,7 +255,7 @@ const COLOR_COLLECTIONS: readonly Collection[] = COLOR_FAMILIES.map((family) => 
       "Inspect each reference and its quality status, then copy its DESIGN.md or connect your agent.",
     ],
     select: (registry: readonly RefEntry[]) =>
-      registry.filter((entry) => entry.primaryColor !== undefined && colorFamilyForHex(entry.primaryColor) === family),
+      registry.filter((entry) => colorFamilyForHex(entry.primaryColor) === family),
     related: COLOR_RELATED[family].map(colorCollectionSlug) as [string, string, string],
     colorFamily: family,
   };

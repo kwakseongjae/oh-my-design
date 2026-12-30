@@ -14,7 +14,7 @@ import { useHeroPick } from "./hero-pick";
  * builds it on the server; this island only plays it). Round 13: the example is one finished
  * component — a receipt, a ticket, a list in a card, a carousel … — centred on OmD's stage, the
  * white panel that fills the rest of the column (agent-trace.css .sq-ex).
- * It opens on the page locale's own company (ko Toss, ja pixiv, en Linear, zh-tw thsr); every locale
+ * It opens on the page locale's own company (ko Toss, ja pixiv, en Linear, zh-tw 104); every locale
  * is its own document, so a language switch — the 2D drop included — loads and replays the new one.
  *
  * Round 12 (owner 2026-10-21): a keycap picks the company (hero-pick.ts) and the chat re-renders for

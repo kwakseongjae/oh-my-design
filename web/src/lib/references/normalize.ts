@@ -414,7 +414,7 @@ export function normalizeReference(input: NormalizeReferenceInput): ReferenceAst
       country: entry.country,
       category: entry.category,
       homepage: entry.homepage,
-      brandColor: entry.primaryColor === undefined ? null : astValue(
+      brandColor: astValue(
         assertColor(entry.primaryColor, "primary_color"),
         "primary_color",
         "frontmatter",
