@@ -12,7 +12,7 @@ import type { Handover } from "@/data/agents";
 import { copyText } from "@/lib/clipboard";
 import { trackDetailView, trackExternalClick } from "@/lib/design-systems/analytics";
 import type { StripColor } from "@/lib/brand-page/page.server";
-import { trackAgentCopy, trackAgentPick, trackAskCopy } from "./analytics";
+import { trackAgentCopy, trackAgentPick, trackAskCopy, trackPartCopy } from "./analytics";
 
 /** Counts the visit once. */
 export function PageStart({ reference }: { reference: string }) {
@@ -97,6 +97,11 @@ export function AskCopy({ reference, kind, text, labels }: { reference: string; 
 
 export function CodeCopy({ text, labels }: { text: string; labels: CopyLabels }) {
   return <CopyButton text={text} labels={labels} className="kit-pill kit-pill-small" />;
+}
+
+/** One part of the brand's screens, as text for an agent. */
+export function PartCopy({ reference, part, text, labels }: { reference: string; part: string; text: string; labels: CopyLabels }) {
+  return <CopyButton text={text} labels={labels} aria-label={`${part}: ${labels.copy}`} className="kit-pill kit-pill-small" onCopied={() => trackPartCopy({ reference, part })} />;
 }
 
 /** A logo file's two ways out: its SVG as text, and the file. */
