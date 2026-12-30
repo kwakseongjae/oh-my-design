@@ -42,7 +42,7 @@
 .post .post-content a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:currentColor}
 .post .post-content code,.post-body pre{font:14px/1.6 var(--sq-f-mono);letter-spacing:0}
 .post-body code,.post-body pre{background:var(--sq-cell);border-radius:var(--sq-r-inner);padding:2px 6px}
-.post-body pre{padding:16px;margin:24px 0;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;tab-size:2}
+.post-body pre{padding:16px;margin:24px 0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;tab-size:2}
 .post .post-body pre code{padding:0;background:none}
 .post-table{margin:32px 0;overflow-x:auto;border-radius:var(--sq-r-ctl)}
 .post-table table{width:100%;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;text-align:left;overflow-wrap:break-word}
