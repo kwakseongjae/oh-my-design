@@ -14,7 +14,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { launchBrowser, phoneAgent, refusal } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
-import { elementsOf, findFixed, findParts, paintPage, readLayout, readPictures, readSurfaces, readTexts, STYLES, treeOf } from "./page-read.mjs";
+import { elementsOf, findFixed, findParts, mainControls, paintPage, readLayout, readPictures, readSurfaces, readTexts, saying, STYLES, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
 const LONGEST = 12000, SCALE = 2;
@@ -40,6 +40,32 @@ export const sign = async (image, box, max, over = []) => {
 /** The colour that is seen most along the edge of a box. */
 const tones = async (image, box, max, least = 0) => { const { data, info } = await cut(image, box, max).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, n = new Map(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x += y < 2 || y > h - 3 ? 1 : w - 1 || 1) { const k = (y * w + x) * 3, c = [0, 1, 2].map((i) => data[k + i]), key = c.map((v) => v >> 3).join(); const v = n.get(key) ?? n.set(key, { c, n: 0 }).get(key); v.n++; } const all = [...n.values()], { c, n: most } = all.sort((a, b) => b.n - a.n)[0]; if (all.reduce((sum, v) => sum + v.n, 0) * least > most) return null; return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join(""); };
 const tone = async (image, box, max) => { const { data } = await cut(image, box, max).removeAlpha().resize(1, 1, { fit: "fill" }).raw().toBuffer({ resolveWithObject: true }); return "#" + [...data.slice(0, 3)].map((n) => n.toString(16).padStart(2, "0")).join(""); };
+
+/**
+ * What the stylesheet does to a control under a pointer, pressed and in keyboard focus. Nothing is pressed or written: the
+ * browser is told to treat it so, and a field is given the focus. What differs is read on the control, on its label, on its
+ * ::before and ::after and on the four boxes around it. No hover from a phone page: it is made for touch.
+ */
+async function statesOf(session, page, { button, field }, phone) {
+  await session.send("DOM.enable"); await session.send("CSS.enable"); await session.send("DOM.getDocument", { depth: 0 });
+  const out = {}, KEYS = ["background-color", "background-image", "color", "border-top-color", "border-bottom-color", "border-top-width", "border-bottom-width", "box-shadow", "opacity", "transform", "outline-style", "outline-color", "outline-width", "outline-offset", "text-decoration-line", "filter"];
+  for (const [what, el] of [["button", button], ["field", field]]) {
+    if (!el) continue;
+    const { nodeIds: [nodeId] } = await session.send("DOM.pushNodesByBackendIdsToFrontend", { backendNodeIds: [el.node] }), { object } = await session.send("DOM.resolveNode", { backendNodeId: el.node });
+    const look = async () => (await session.send("Runtime.callFunctionOn", { objectId: object.objectId, returnByValue: true, arguments: [{ value: KEYS }], functionDeclaration: `function (keys) {
+      const read = (e, p) => { const s = getComputedStyle(e, p); return p && (s.content === "none" || s.content === "normal") ? {} : Object.fromEntries(keys.map((k) => [k, s.getPropertyValue(k)])); }, o = { itself: read(this), before: read(this, "::before"), after: read(this, "::after") };
+      const label = [...this.querySelectorAll("*")].find((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())); if (label) o.label = read(label);
+      for (let e = this.parentElement, i = 1; e && e !== document.body && i <= 4; e = e.parentElement, i++) o["around " + i] = read(e); return o; }` })).result.value;
+    const rest = await look(), seen = (a, b) => Object.entries(b).flatMap(([on, now]) => Object.entries(now).filter(([k, v]) => a[on]?.[k] !== v && !(k === "color" && on.startsWith("around")) && !(/^outline-(?:color|width|offset)$/.test(k) && now["outline-style"] === "none") && !(/^border-(top|bottom)-color$/.test(k) && now[k.replace("color", "width")] === "0px")).map(([k, v]) => ({ on, what: k, from: a[on]?.[k], to: v }))).filter((d) => d.from !== undefined || !/^(?:none|0px|1|rgba\(0, 0, 0, 0\))$/.test(d.to) && /background|shadow|border/.test(d.what));
+    const states = {}; for (const [name, classes] of [...(phone ? [] : [["hover", ["hover"]]]), ["pressed", phone ? ["active"] : ["hover", "active"]], ["focus", ["focus", "focus-visible"]]]) {
+      if (name === "focus" && what === "field") await session.send("DOM.focus", { backendNodeId: el.node }).catch(() => {}); else await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: classes });
+      await page.waitForTimeout(450); states[name] = seen(rest, await look());
+      if (name === "focus" && what === "field") await session.send("Runtime.callFunctionOn", { objectId: object.objectId, functionDeclaration: "function () { this.blur(); }" }); else await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] }); await page.waitForTimeout(300);
+    }
+    out[what] = { words: (saying(el) || el.attrs.placeholder || el.attrs["aria-label"] || "").slice(0, 30), w: el.b[2], h: el.b[3], ...states };
+  }
+  return out;
+}
 
 export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR" }, out) {
   const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
@@ -80,12 +106,13 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
       const ground = el.on === "picture" ? (await tones(image, [f[0] - 4, f[1] - 4, f[2] + 8, f[3] + 8], max)) : el.on, id = parts.length + 1; await cut(image, f, max).png().toFile(join(out, "parts", `${id}.png`));
       parts.push({ id, kind, n, ...(stands ? { stands } : {}), ...(varies?.length ? { varies } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
     }
+    const states = await statesOf(session, page, mainControls(els), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));
     const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
     const data = {
       url: page.url(), asked: url, read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
       surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
       pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
-      layout: readLayout(els, size), vars, parts,
+      layout: readLayout(els, size), states, vars, parts,
     };
     data.seconds = Math.round((Date.now() - started) / 1000);
     writeFileSync(join(out, "sweep.json"), JSON.stringify(data, null, 1) + "\n");

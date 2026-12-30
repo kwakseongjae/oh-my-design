@@ -39,8 +39,18 @@ export function compile(home, published = {}) {
     return { name: p.name, title: both(p.title), use: both(p.use), type: p.type, screen: hit.screen, crop: `sweep/${hit.screen}/parts/${hit.id}.png`, on: screens.find((s) => s.id === hit.screen).d.parts.find((x) => x.id === hit.id).on, w: hit.w, h: hit.h, times: hit.n, stands: hit.stands, slots: local, lines };
   }).filter(Boolean);
   const layout = screens.map(({ id, url, viewport, d }) => ({ screen: id, url, width: d.page.width, tall: d.page.tall ?? d.page.height, ...columnOf(d), between: d.layout.between.filter((v) => v.px > 0 && v.n > 1).map((v) => v.px).slice(0, 2), pictures: d.pictures.share, viewport }));
-  return { wrong, plan, id: plan.id, read: screens[0].d.read.slice(0, 10), look: { line: both(reading.look.line), paragraph: both(reading.look.paragraph), points: reading.look.points.map(both) }, colors, type, layout, parts, pictures: (reading.pictures ?? []).map((p) => ({ ...p, note: both(p.note) })) };
+  return { wrong, plan, id: plan.id, read: screens[0].d.read.slice(0, 10), look: { line: both(reading.look.line), paragraph: both(reading.look.paragraph), points: reading.look.points.map(both) }, colors, type, layout, states: statesOf(screens, reading.states, (v) => names.color(v) ?? v), parts, pictures: (reading.pictures ?? []).map((p) => ({ ...p, note: both(p.note) })) };
 }
+
+const hexOf = (v) => v.replace(/rgb\((\d+), (\d+), (\d+)\)/g, (_, r, g, b) => "#" + [r, g, b].map((n) => (+n).toString(16).padStart(2, "0")).join(""));
+const PLACE = { "background-color": "fill", "background-image": "fill", color: "letters", "box-shadow": "shadow", "border-top-color": "line", "border-bottom-color": "line", opacity: "opacity", transform: "transform", "text-decoration-line": "underline", filter: "filter" };
+/** A state in words: what changes to what, each once. The browser's own focus ring is said to be the browser's. */
+export function stateWords(list, name = (v) => v) {
+  const say = new Map(); for (const d of list) { if (/^outline/.test(d.what)) { if (d.what === "outline-style") say.set("ring", d.to === "auto" ? "the browser's own ring" : `ring ${["outline-width", "outline-style", "outline-color"].map((k) => list.find((x) => x.on === d.on && x.what === k)?.to).filter(Boolean).map(hexOf).join(" ")}`); continue; } const what = PLACE[d.what]; if (!what) continue; const on = d.on.startsWith("around") ? "line of its box" : ["before", "after"].includes(d.on) ? `${what === "fill" ? "a layer over it" : what}` : what; say.set(on, `${on} ${name(hexOf(d.to))}`); }
+  return [...say.values()].join(", ") || "no change";
+}
+/** chosen: { button: [screen, …], field: [screen, …] }: a row of today's content may be the largest filled thing of a page. A field that is pressed has the focus, so only that is said. */
+const statesOf = (screens, chosen, name) => screens.flatMap(({ id, viewport, d }) => ["button", "field"].filter((k) => d.states?.[k] && chosen?.[k]?.includes(id)).map((k) => { const s = d.states[k]; return { screen: id, viewport, kind: k, words: s.words, w: Math.round(s.w), h: Math.round(s.h), ...Object.fromEntries(["hover", "pressed", "focus"].filter((x) => s[x] && !(k === "field" && x === "pressed")).map((x) => [x, stateWords(s[x], name)])) }; }));
 
 /** How the drawing finds colours and steps: in the file's own tokens; a step may stand with another line height. */
 export const looksUp = ({ colors, type }) => {

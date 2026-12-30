@@ -31,7 +31,7 @@ export function elementsOf(snapshot, page) {
     if (!L.styles[i].length) { byNode.set(n, parent); return; }
     const attrs = {}; for (let k = 0; k < (N.attributes[n]?.length ?? 0); k += 2) attrs[str(N.attributes[n][k])] = str(N.attributes[n][k + 1]);
     const name = str(N.nodeName[n]).toLowerCase(), styles = L.styles[i].map(str), s = (key) => styles[AT[key]];
-    const el = { i: els.length, name, attrs, parent, kids: [], texts: [], b: L.bounds[i], s, paint: L.paintOrders[i] ?? 0, order: i, src: source.get(n), pseudo: pseudo.get(n), leaf: ["svg", "img", "video", "canvas", "iframe", "picture"].includes(name) && name !== "picture" };
+    const el = { i: els.length, node: N.backendNodeId[n], name, attrs, parent, kids: [], texts: [], b: L.bounds[i], s, paint: L.paintOrders[i] ?? 0, order: i, src: source.get(n), pseudo: pseudo.get(n), leaf: ["svg", "img", "video", "canvas", "iframe", "picture"].includes(name) && name !== "picture" };
     if (name === "svg") el.svg = [];
     // What cuts it: the nearest box that hides what sticks out, and for a positioned one only from its containing block up.
     const cut = s("position") === "fixed" ? null : s("position") === "absolute" ? parent?.cutPlaced : parent?.cutFlow, placed = s("position") !== "static" || s("transform") !== "none";
@@ -226,5 +226,12 @@ export function findParts(els, page) {
   for (const v of [...looks.values()].sort((a, b) => Number(b.field) - Number(a.field) || Number(Boolean(b.said)) - Number(Boolean(a.said)) || Number(b.solid) - Number(a.solid) || b.n * b.w - a.n * a.w).slice(0, 12)) offer(v.field ? "field" : v.said ? "button" : "icon button", v.el, v.n);
   return found;
 }
+/** The control a screen is for: its largest filled button, and the first field one can write in. */
+export function mainControls(els) {
+  const press = els.filter((e) => e.shown && !e.pseudo && (["button", "a"].includes(e.name) || e.attrs.role === "button" || /^(?:submit|button)$/.test(e.attrs.type ?? "")) && e.vis[3] >= 28 && e.vis[3] <= 80 && !("disabled" in e.attrs) && e.attrs["aria-disabled"] !== "true").filter((e) => { const fill = fillOf(e), w = wordsIn(e); return fill && !/rgba/.test(fill) && fill !== e.on && fill !== "#ffffff" && w && w.length < 27; });
+  const field = els.find((e) => e.shown && (e.name === "textarea" || (e.name === "input" && /^(?:text|search|email|tel|url|password|number|)$/.test(e.attrs.type ?? ""))) && e.b[3] > 14);
+  return { button: press.sort((a, b) => area(b.vis) - area(a.vis))[0], field };
+}
+export const saying = wordsIn;
 /** Bars and bubbles that stay in place while the page moves; read at the top of the page, where they lie over it. */
 export const findFixed = (els) => els.filter((e) => e.shown && (wordsIn(e) || holds(e, pictureOf)) && !e.pseudo && e.s("position") === "fixed" && area(e.vis) > 900 && !(function up(p) { return p ? p.s("position") === "fixed" || up(p.parent) : false; })(e.parent)).map((el) => ({ kind: "stays in place", el, n: 1, f: el.vis }));
