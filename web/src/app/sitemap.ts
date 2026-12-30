@@ -20,6 +20,7 @@ import { FAQ_LANGUAGES } from "@/components/faq/metadata";
 import { LOGOS_LANGUAGES } from "@/components/logos/metadata";
 import { SUPPORT_LANGUAGES } from "@/components/support/metadata";
 import { NEWYEAR_PATH } from "@/components/newyear/copy";
+import { TRY_PATH } from "@/components/try/copy";
 import { isOpen as newyearOpen } from "@/lib/newyear/open.server";
 import { SCREENS_PATH, screensServicePath } from "@/components/screens/copy";
 import { publicManifest } from "@/lib/screens/public.server";
@@ -100,6 +101,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       alternates: { languages: CONNECT_ALTERNATES },
     })),
+    // In Korean only, so it names no other version; its sheet to print is not listed.
+    { url: `${siteUrl}${TRY_PATH}`, changeFrequency: "monthly", priority: 0.85 },
     ...[SUPPORT_PATH.en, SUPPORT_PATH.ko].map((path) => ({
       url: `${siteUrl}${path}`,
       changeFrequency: "monthly" as const,
