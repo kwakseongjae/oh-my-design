@@ -11,6 +11,8 @@ colors:
   corporate-ink: '#1a1d24'
   corporate-muted: '#717680'
   login-fill: '#03a94d'
+  muted: '#737373'
+  surface-raised: '#f8f9fa'
 typography:
   portal-search:
     fontSize: 21px
@@ -178,6 +180,30 @@ typography:
     lineHeight: 18px
     fontFamily: InterVariable, NanumHuman, IBM Plex Sans KR, sans-serif
     use: navercorp.com labels
+  account-heading:
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 28px
+    fontFamily: Pretendard, sans-serif
+    use: heading of a sign-up step
+  account-field:
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 22px
+    fontFamily: pretendard, sans-serif
+    use: label and text of a field on the sign-in form
+  account-button:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 21px
+    fontFamily: Pretendard, sans-serif
+    use: label of a full-width button on the sign-in and sign-up pages
+  account-body:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 19px
+    fontFamily: Pretendard, sans-serif
+    use: running text on the sign-up pages
 rounded:
   sm: 4px
   md: 8px
@@ -190,6 +216,47 @@ spacing:
   lg: 16
   xl: 20
 components:
+  button-primary:
+    type: button
+    backgroundColor: '#03a94d'
+    textColor: '#ffffff'
+    rounded: 8px
+    height: 48px
+    typography: 16px / 600 / pretendard
+    hover: no brand change
+    pressed: no brand change
+    focus: no brand change
+    disabled: bg rgba(0, 0, 0, 0.04), fg rgba(0, 0, 0, 0.2)
+    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("로그인", 350 x 48); disabled read on "다음" of /user2/join/agree, 2026-12-30; the site's stylesheet takes the fill from --color-primary-background-default; stretched to its column, so its padding (13.5px 8px) does not give its width
+    use: 'Primary action of a form at phone width, as wide as the column: signs in (로그인), goes to the next step of signing up (다음)'
+    size: 350px x 48px
+  button-secondary:
+    type: button
+    backgroundColor: rgba(0, 0, 0, 0.04)
+    textColor: '#2e2e2e'
+    rounded: 8px
+    height: 48px
+    typography: 16px / 600 / pretendard
+    hover: no brand change
+    pressed: no brand change
+    focus: no brand change
+    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("패스키 로그인", 350 x 48); the site's stylesheet takes the fill from --color-neutral-background-inverted-alpha-1; stretched to its column, so its padding (13.5px 8px) does not give its width
+    use: 'The lesser choice right under the green button of a form: signs in with a passkey (패스키 로그인), an icon before the words'
+    size: 350px x 48px
+  text-field:
+    type: input
+    backgroundColor: transparent
+    textColor: '#000000'
+    border: '1px solid #e5e5e5 on the bottom edge of the element around it'
+    rounded: 0px
+    height: 37px
+    typography: 17px / 400 / pretendard
+    hover: no brand change
+    pressed: '1px solid #03a94d on the bottom edge of the element around it'
+    focus: '1px solid #03a94d on the bottom edge of the element around it'
+    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("아이디 또는 전화번호", 306 x 37); stretched to its column, so its padding (7px 0px 8px) does not give its width
+    use: 'Field of the sign-in form, without a box: only the line under it, which turns green when it is pressed or in focus; the label stands in the field and moves up'
+    size: 306px x 37px
   search-input:
     type: input
     backgroundColor: transparent
@@ -342,6 +409,30 @@ components:
     pressed: 'fg #595959'
     states: 'default, hover and pressed sampled 2026-07-11 (surface-2::[data-omd-capture="17"]): fg #8c8c8c to #595959, the hover colour of the ten vertical tabs beside it; focus not sampled'
     use: Search-results share control at the end of the vertical-tab row (a.bt_share, role=button); tracking -0.3px
+  button-pill:
+    type: button
+    backgroundColor: '#03a94d'
+    textColor: '#ffffff'
+    rounded: 999px
+    height: 32px
+    padding: 8px 10px
+    typography: 12px / 600 / pretendard
+    hover: no brand change
+    pressed: no brand change
+    focus: no brand change
+    states: rest, hover, pressed, focus measured 2026-12-30 in a 390 x 844 window ("앱 열기", 54 x 32); the site's stylesheet takes the fill from --color-primary-background-default
+    use: Small filled button in the bar above the sign-in form that opens the app (앱 열기)
+  button-outline:
+    type: button
+    backgroundColor: transparent
+    textColor: '#2e2e2e'
+    border: 1px solid rgba(0, 0, 0, 0.1)
+    rounded: 22px
+    height: 44px
+    typography: 14.93px / 400
+    states: rest measured 2026-12-30 in a 390 x 844 window ("다른 이슈 더보기 현재1 / 전체5", 350 x 44); hover, pressed, focus not measured; stretched to its column, so its padding (0px 27px) does not give its width
+    use: Wide outlined button under a block of the mobile home that brings more of the same (다른 이슈 더보기)
+    size: 350px x 44px
 fonts:
   roles:
     ui: Apple SD Gothic Neo
@@ -350,6 +441,7 @@ fonts:
     corporate: NanumHuman
     corporate-latin: InterVariable
     campaign: NanumSquare
+    account: Pretendard
   faces:
     Apple SD Gothic Neo:
       scripts:
@@ -462,6 +554,19 @@ fonts:
       source: https://hangeul.naver.com/font
       licence: OFL-1.1
       distribution: public
+    Pretendard:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: sign-in and sign-up pages (nid.naver.com)
+      platforms:
+        - web
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      note: Loaded by the page itself in four weights, unlike the portal and search, which take the face of the device.
 ---
 
 # Design System Inspiration of Naver (네이버)
@@ -470,7 +575,7 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-NAVER is a Korean search and discovery platform whose public identity spans the portal home, search results, and a much broader family of local services. Its familiar green is the stable connective tissue, while each product surface optimizes independently for dense information retrieval, quick navigation, and local task completion. NAVER does not expose one public product design system that governs every service, so this reference deliberately separates three inspected domains: the portal home, search results, and the NAVER Corp brand-resource page. That separation preserves the recognizable company identity without turning a corporate font, a search-only pattern, or a portal measurement into a universal product rule.
+NAVER is a Korean search and discovery platform whose public identity spans the portal home, search results, and a much broader family of local services. Its familiar green is the stable connective tissue, while each product surface optimizes independently for dense information retrieval, quick navigation, and local task completion. NAVER does not expose one public product design system that governs every service, so this reference deliberately separates the inspected domains: the portal home, search results, the account pages where people sign in and up, and the NAVER Corp brand-resource page. That separation preserves the recognizable company identity without turning a corporate font, a search-only pattern, or a portal measurement into a universal product rule.
 
 The official identity constant is NAVER Green (`#03C75A`). Product chrome is otherwise neutral and information-dense. The portal and search load no face for their text: they take the device's own, Apple SD Gothic Neo on a Mac or an iPhone and Malgun Gothic on Windows. The company site sets Hangul in NAVER's own NanumHuman and Latin in Inter. Values from one surface must not be silently generalized to the others.
 
@@ -529,6 +634,13 @@ NAVER has not published validated product personas for the inspected portal, sea
 
 Do not promote older `#0068C3`, `#6633B9`, or estimated semantic colors as current universal NAVER tokens without surface-specific live evidence.
 
+### Product screens at phone width
+
+- **muted** (`#737373`): Less important text: the label in an empty field, the links under the form, the notes on the sign-up step. Read on nid.naver.com, 2026-12-30.
+- **surface-raised** (`#f8f9fa`): Panel on a white page: the box with the notes on personal data, the bar that offers the app. Read on nid.naver.com, 2026-12-30.
+
+The main button is not NAVER Green: its fill is `#03a94d`, which the site's stylesheet takes from `--color-primary-background-default`. The logo above it keeps the brighter green.
+
 ## Typography
 
 ### Faces by surface and script
@@ -539,6 +651,7 @@ Do not promote older `#0068C3`, `#6633B9`, or estimated semantic colors as curre
 | The same on Windows | Malgun Gothic | not seen | named in the portal's stack, not seen drawn |
 | m.naver.com, tab bar | NanumSquare Neo | NanumSquare Neo | drawn 2026-12-29 |
 | navercorp.com | NanumHuman | Inter | drawn 2026-12-29 |
+| nid.naver.com, sign-in and sign-up | Pretendard | Pretendard | loaded by the pages, 2026-12-30 |
 | hangeul.naver.com | NanumSquare | NanumSquare | drawn 2026-12-29 |
 
 The portal's stack is `-apple-system, system-ui, "Malgun Gothic", "맑은 고딕", helvetica, "Apple SD Gothic Neo", sans-serif`: it asks for the device's face and loads nothing for text. NAVER publishes no typography standard for its products.
@@ -582,7 +695,7 @@ NAVER has drawn and given away typefaces since 2008, about 150 by its own count,
 | Evidence class | NAVER status |
 |---|---|
 | **Official product-use** | No typography standard is published for NAVER's products |
-| **Live surface-use** | The device's face on portal, search and news; NanumSquare Neo on the mobile tab bar; NanumHuman and Inter on navercorp.com; NanumSquare on the campaign site |
+| **Live surface-use** | The device's face on portal, search and news; NanumSquare Neo on the mobile tab bar; NanumHuman and Inter on navercorp.com; Pretendard on the sign-in and sign-up pages; NanumSquare on the campaign site |
 | **Official distributed asset** | The Nanum family, MaruBuri and Clova Nanum handwriting faces |
 | **Declared-only** | Malgun Gothic on the portal; NanumHumanFull, NanumHumanHero and Pretendard on navercorp.com |
 | **Unresolved** | The faces inside the NAVER app; one search label asks for NanumGothic and loads no file for it |
@@ -605,7 +718,7 @@ NAVER has drawn and given away typefaces since 2008, about 150 by its own count,
 
 ### Responsive Behavior
 
-- The inspected evidence is desktop at 1440×900; mobile-native claims are intentionally absent.
+- Buttons, fields and type of the sign-in form, the first step of signing up and the mobile home were read at phone width (390 x 844, 2026-12-30). The rest of the evidence is desktop at 1440×900. Nothing was read in the NAVER app.
 - Preserve 44px-or-larger touch targets when adapting dense portal utilities to narrow layouts.
 - Allow search-result cards to stack before shrinking readable Korean type.
 - Keep the search control visually dominant and avoid horizontal overflow in tab/filter rows.
@@ -781,6 +894,12 @@ A real Tab walk on the portal home reached six controls. Four of them (sign-in C
 
 Do not fill absent states with generic NAVER-looking values.
 
+### Forms at phone width
+
+- The main and the second button have one size and one corner; only fill and label colour set them apart. Neither changes when pointed at or pressed.
+- Until the form can go on, the main button stays in its place, switched off: `rgba(0, 0, 0, 0.04)` with a label in `rgba(0, 0, 0, 0.2)`.
+- A field is a line, not a box. It goes from `#e5e5e5` to `#03a94d` when pressed or in focus.
+
 ## Do's and Don'ts
 
 ### Do
@@ -820,3 +939,5 @@ Verified live samples:
 ### Known Gaps
 
 - **Contrast, `login-cta`.** Text `#ffffff` on `#03a94d` measures 3.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast, `button-primary`.** Text `#ffffff` on `#03a94d` measures 3.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast, `button-pill`.** Text `#ffffff` on `#03a94d` measures 3.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

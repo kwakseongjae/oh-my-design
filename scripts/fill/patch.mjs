@@ -117,6 +117,13 @@ export function fieldsOf(patch, evidence, fm, placeOf) {
       ...others.map(([k, o]) => `${k} read on "${o.item.label}"${o.screen.id === screen.id ? "" : ` of ${new URL(o.screen.url).pathname}`}, ${o.screen.date}`),
       ...(item.bound.fill?.now ? [`the site's stylesheet takes the fill from ${item.bound.fill.name}`] : [])].join("; ");
     const values = { ...item.values, ...(c.as ? { type: c.as } : {}), ...item.states, ...Object.fromEntries(others.map(([k, o]) => [k, differs(item, o.item)])), states: said, use: fillIn(c.use, evidence) };
+    // A control as wide as its column takes its width from there: drawn from its side padding it would be a small square.
+    const [wide, high] = item.size.split(" x ").map(Number);
+    if (values.padding && wide >= Number(screen.viewport.split(" x ")[0]) * CUTOFF) {
+      values.size = `${wide}px x ${high}px`;
+      values.states += `; stretched to its column, so its padding (${values.padding}) does not give its width`;
+      delete values.padding;
+    }
     for (const k of c.omit ?? []) delete values[k];
     const path = `${item.path}${item.label ? ` "${item.label}"` : ""}`, AT = { hover: ":hover", pressed: ":active", focus: ":focus-visible" };
     const claims = Object.fromEntries(Object.keys(values).map((k) => {

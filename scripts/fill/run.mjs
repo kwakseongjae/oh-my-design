@@ -114,7 +114,11 @@ if (!existsSync(here("applied.json"))) {
   console.log(script("apply", "scripts/fill/apply.mjs", here("patch.json"), "--write"));
   copyFileSync(here("patch.json"), here("applied.json"));
 }
+// All that is built from the references and committed: the gate stops at the first of them that is stale.
 script("generated data", "web/scripts/generate.mjs", "--reverify");
+script("evidence ledger", "web/scripts/build-evidence-ledger.mjs");
+script("quality data", "scripts/build-reference-quality-data.mjs");
+script("main buttons", "web/scripts/build-brief-samples.ts", "--write");
 const after = script("card after", "scripts/fill/card.mjs", id, "--out", here("after"));
 writeFileSync(here("card-after.md"), after); console.log(after);
 const total = record.steps.reduce((sum, s) => sum + (s.seconds ?? 0), 0), models = Object.groupBy(record.steps.filter((s) => s.tokens), (s) => s.model);

@@ -17,6 +17,7 @@ from the top. `x28` means that many look alike; the row named is the first of th
 ## What not to choose
 - Pictures, cards with a picture, banners, a whole list item, the logo, "skip to content", text links in a paragraph or a footer.
 - Icons without words, unless nothing else is on the screen. Two rows that look the same.
+- A search field on a home page: it often opens over everything else, and then nothing on that screen can be read.
 - Anything that belongs to another company, or that only appears for a campaign.
 - A screen with nothing worth measuring gets an empty list. Fewer good ones are better than six.
 

@@ -20,7 +20,7 @@ Look at "Missing" in `card.md` first, and give what fills it. Then what a design
 - **typography**: `body` is the size with the most paragraph and other running letters; headings come from the heading count. Where the card has a body size for each surface
   (`mobile-body`, `search-body`), give one for this surface (`account-body`) and no plain `body`. A size already published in the same face with the same line height is not new.
 - **rounded**: a corner the record has no name for, by the control that has it.
-- **sentences**: at most three, each a fact the values alone do not tell, in plain English, with its evidence.
+- **sentences**: at most three, each a fact the values alone do not tell, in plain English, with its evidence and one `heading`, `Product screens at phone width`. Do not use `replace`.
 
 ## What not to do
 Do not guess. Where the rows do not say what something is for, leave it out and write in `leftOut` what and why. Put in `questions` what the pictures would settle. Do not repeat what the card

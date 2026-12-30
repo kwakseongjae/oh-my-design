@@ -3,9 +3,6 @@
   "catalog": {
     "id": "hyundaicard",
     "name": "Hyundai Card",
-    "display_name_kr": "현대카드",
-    "display_name_kr_source": "https://newsroom.hyundaicard.com/front/board/link/2294",
-    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "fintech",
     "homepage": "https://www.hyundaicard.com",
@@ -20,7 +17,10 @@
       "url": "https://newsroom.hyundaicard.com/front/board/Hyundai-Card-Design-Library?country=en",
       "type": "brand",
       "description": "A Hyundai Card cultural space, not a public component design-system specification."
-    }
+    },
+    "display_name_kr": "현대카드",
+    "display_name_kr_source": "https://newsroom.hyundaicard.com/front/board/link/2294",
+    "display_name_kr_checked": "2026-12-29"
   },
   "tokens": {
     "source": "reconciled",
@@ -31,7 +31,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "surfaces": [
       {
         "id": "home",
@@ -56,6 +56,24 @@
         "kind": "product",
         "url": "https://www.hyundaicard.com/index.jsp",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "card-phone",
+        "kind": "product",
+        "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TRE6",
+        "inspected": "2026-12-30"
+      },
+      {
+        "id": "list-phone",
+        "kind": "product",
+        "url": "https://www.hyundaicard.com/cpc/ma/CPCMA0101_01.hc",
+        "inspected": "2026-12-30"
+      },
+      {
+        "id": "home-phone",
+        "kind": "product",
+        "url": "https://www.hyundaicard.com/index.jsp",
+        "inspected": "2026-12-30"
       }
     ],
     "sources": [
@@ -106,6 +124,24 @@
         "kind": "product-surface",
         "url": "https://www.hyundaicard.com/index.jsp",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "card-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TRE6",
+        "captured": "2026-12-30"
+      },
+      {
+        "id": "list-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.hyundaicard.com/cpc/ma/CPCMA0101_01.hc",
+        "captured": "2026-12-30"
+      },
+      {
+        "id": "home-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.hyundaicard.com/index.jsp",
+        "captured": "2026-12-30"
       }
     ],
     "claims": {
@@ -1183,6 +1219,522 @@
         "source_id": "collector-home",
         "method": "computed-style-fontfaceset-source",
         "captured": "2026-07-13"
+      },
+      "colors.primary": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "selector": "background x3; text x130; paragraph x62; card-apply-submit rest.bg; card-apply-submit rest.behind",
+        "captured": "2026-12-30"
+      },
+      "colors.muted": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "text x28; category-chip rest.fg; category-chip rest.label.fg",
+        "captured": "2026-12-30"
+      },
+      "colors.surface": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "background x28; category-chip rest.bg; category-chip rest.behind",
+        "captured": "2026-12-30"
+      },
+      "rounded.button": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "rounded.filter-chip": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "rounded.filter-chip-outline": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.page-heading.fontSize": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.page-heading.fontWeight": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.page-heading.lineHeight": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.page-heading.fontFamily": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.page-heading.use": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.section-heading.fontSize": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.section-heading.fontWeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.section-heading.lineHeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.section-heading.fontFamily": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.section-heading.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.body.fontSize": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.body.fontWeight": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.body.lineHeight": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.body.use": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.body-large.fontSize": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.body-large.fontWeight": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.body-large.lineHeight": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.body-large.fontFamily": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.body-large.use": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.type": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.backgroundColor": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.textColor": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.rounded": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.height": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.typography": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.hover": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "live-state-probe",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\" at :hover",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.pressed": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "live-state-probe",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\" at :active",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.focus": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "live-state-probe",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\" at :focus-visible",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.states": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.use": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-primary.size": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "selector": "div.btn_bottom.fix > div.btn_area_line > a#card_apply_case.btn56_defaultbg_boldtxt.w100p \"신청하기\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.type": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.backgroundColor": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.textColor": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.border": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.rounded": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.height": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.padding": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.typography": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.hover": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "live-state-probe",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\" at :hover",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.pressed": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "live-state-probe",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\" at :active",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.focus": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "live-state-probe",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\" at :focus-visible",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.states": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-secondary.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "div#secCpucsCms > div.tab_default.multyline > a \"홈페이지 상담\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.type": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.backgroundColor": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.textColor": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.rounded": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.height": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.padding": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.typography": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.hover": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "live-state-probe",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\" at :hover",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.pressed": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "live-state-probe",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\" at :active",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.focus": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "live-state-probe",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\" at :focus-visible",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.selected": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab1.current \"전체\" at rest",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.states": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip.use": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div.tab_con > div#cardTab.tab_default > a#tab2 \"Premium\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.type": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.backgroundColor": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.textColor": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.border": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.rounded": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.height": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.padding": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.typography": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.hover": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "live-state-probe",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\" at :hover",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.pressed": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "live-state-probe",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\" at :active",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.focus": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "live-state-probe",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\" at :focus-visible",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.states": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
+        "captured": "2026-12-30"
+      },
+      "components.filter-chip-outline.use": {
+        "surface_id": "list-phone",
+        "source_id": "list-phone-live",
+        "method": "computed-style",
+        "selector": "div#MO_CPCMA0101_01_CMS0 > div#cardTag.hashtag_list > a#tag1 \"추천\"",
+        "captured": "2026-12-30"
       }
     },
     "conflicts": []
@@ -1191,15 +1743,14 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 71,
+      "warnings": 104,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 8,
-      "extension-component-property": 53,
-      "missing-primary": 1,
-      "contrast-ratio": 4,
-      "orphaned-tokens": 5
+      "unknown-typography-property": 12,
+      "extension-component-property": 80,
+      "contrast-ratio": 6,
+      "orphaned-tokens": 6
     },
     "findings": [
       {
@@ -1249,6 +1800,150 @@
         "rule": null,
         "path": "typography.caption.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.page-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.section-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body-large.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-primary.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-primary.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-primary.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-primary.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-primary.states",
+        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-primary.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-secondary.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-secondary.border",
+        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-secondary.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-secondary.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-secondary.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-secondary.states",
+        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-secondary.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip.selected",
+        "message": "'selected' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip.states",
+        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1570,9 +2265,51 @@
       },
       {
         "severity": "warning",
-        "rule": "missing-primary",
-        "path": "colors",
-        "message": "No 'primary' color defined. The agent will auto-generate key colors, reducing your control over the palette."
+        "rule": "broken-ref",
+        "path": "components.filter-chip-outline.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip-outline.border",
+        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip-outline.hover",
+        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip-outline.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip-outline.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip-outline.states",
+        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.filter-chip-outline.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "contrast-ratio",
+        "path": "components.button-secondary",
+        "message": "textColor (#000000) on backgroundColor (#00000000) has contrast ratio 1.00:1, below WCAG AA minimum of 4.5:1."
       },
       {
         "severity": "warning",
@@ -1597,6 +2334,12 @@
         "rule": "contrast-ratio",
         "path": "components.utility-link",
         "message": "textColor (#5c5c5c) on backgroundColor (#00000000) has contrast ratio 3.14:1, below WCAG AA minimum of 4.5:1."
+      },
+      {
+        "severity": "warning",
+        "rule": "contrast-ratio",
+        "path": "components.filter-chip-outline",
+        "message": "textColor (#000000a3) on backgroundColor (#00000000) has contrast ratio 1.00:1, below WCAG AA minimum of 4.5:1."
       },
       {
         "severity": "warning",
@@ -1627,6 +2370,12 @@
         "rule": "orphaned-tokens",
         "path": "colors.link-corporate",
         "message": "'link-corporate' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.muted",
+        "message": "'muted' is defined but never referenced by any component."
       }
     ]
   },
@@ -1857,7 +2606,10 @@
       "typography.nav.fontSize",
       "typography.card-title.fontSize",
       "rounded.corporate-outline-action",
-      "rounded.carousel-control"
+      "rounded.carousel-control",
+      "rounded.button",
+      "rounded.filter-chip",
+      "rounded.filter-chip-outline"
     ],
     "order": {
       "": [

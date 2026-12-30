@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 455,
-  "sources": 4158,
+  "sources": 4164,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
     "official-doc": 1999,
-    "product-surface": 1734
+    "product-surface": 1740
   },
   "references": {
     "1111": {
@@ -10134,9 +10134,15 @@
       ]
     },
     "hyundaicard": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "claims": 0,
       "sources": [
+        {
+          "id": "card-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
+          "host": "www.hyundaicard.com"
+        },
         {
           "id": "collector-ceh",
           "kind": "product-surface",
@@ -10153,6 +10159,12 @@
           "id": "collector-home",
           "kind": "product-surface",
           "captured": "2026-07-13",
+          "host": "www.hyundaicard.com"
+        },
+        {
+          "id": "home-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
           "host": "www.hyundaicard.com"
         },
         {
@@ -10177,6 +10189,12 @@
           "id": "hyundaicard-probe-home",
           "kind": "product-surface",
           "captured": "2026-09-29",
+          "host": "www.hyundaicard.com"
+        },
+        {
+          "id": "list-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
           "host": "www.hyundaicard.com"
         },
         {
@@ -16386,7 +16404,7 @@
       ]
     },
     "naver": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "claims": 0,
       "sources": [
         {
@@ -16418,6 +16436,18 @@
           "kind": "product-surface",
           "captured": "2026-12-29",
           "host": "hangeul.naver.com"
+        },
+        {
+          "id": "join-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
+          "host": "nid.naver.com"
+        },
+        {
+          "id": "login-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
+          "host": "nid.naver.com"
         },
         {
           "id": "naver-font-page",
@@ -16453,6 +16483,12 @@
           "id": "portal-mobile-live",
           "kind": "product-surface",
           "captured": "2026-12-29",
+          "host": "m.naver.com"
+        },
+        {
+          "id": "portal-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
           "host": "m.naver.com"
         },
         {
