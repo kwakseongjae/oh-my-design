@@ -437,7 +437,7 @@ fonts:
     corporate: NanumHuman
     corporate-latin: InterVariable
     campaign: NanumSquare
-    account: Pretendard
+    login: Pretendard
   faces:
     Apple SD Gothic Neo:
       scripts:

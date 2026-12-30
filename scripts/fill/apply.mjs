@@ -152,15 +152,12 @@ export function prepare(patch, evidence) {
   /* nothing else may have changed: against the file on disk, less what the writer does to an unpatched one */
   const disk = { md: readFileSync(join(dir, "DESIGN.md"), "utf8"), side: JSON.parse(readFileSync(join(dir, "reference.json"), "utf8")) };
   const plain = renderReference(dir, textOf(before)), own = lineChanges(disk.md, plain.designMd), side = JSON.parse(made.sidecarJson), strays = [];
-  const V3 = { bg: "backgroundColor", fg: "textColor", radius: "rounded", font: "typography" };
   const covered = (path) => [...named].some((n) => path === n || path.startsWith(`${n}\u0000`.replaceAll(".", "\u0000")) || path === n.replaceAll(".", "\u0000"));
   for (const path of differences(parseV3(plain.designMd).frontmatter, parseV3(made.designMd).frontmatter)) if (!covered(path)) strays.push(`field ${path.replaceAll("\u0000", ".")}`);
   const prose = lineChanges(parseV3(plain.designMd).body, parseV3(made.designMd).body), may = (line, list) => !line.trim() || list.some((l) => l.trim() === line.trim());
   for (const line of prose.gone) if (!may(line, went)) strays.push(`line gone: ${line.slice(0, 90)}`);
   for (const line of prose.come) if (!may(line, came)) strays.push(`line come: ${line.slice(0, 90)}`);
-  const claimed = new Set([...new Set([...Object.keys(v2.claims), ...Object.keys(before.fm.verification_v2.claims)])].filter((k) => JSON.stringify(v2.claims[k]) !== JSON.stringify(before.fm.verification_v2.claims[k])));
-  const paths = new Set([...claimed].map((k) => k.replace(/^tokens\./, "").replace(/^typography\.family\./, "fonts.roles.").replace(/^(components\.[^.]+\.)(\w+)$/, (_, a, b) => a + (V3[b] ?? b)).replace(/^(typography\.[^.]+\.)(\w+)$/, (_, a, b) => a + ({ size: "fontSize", weight: "fontWeight", family: "fontFamily" }[b] ?? b))));
-  for (const path of differences(disk.side.verification_v2.claims, side.verification_v2.claims)) { const [key] = path.split("\u0000"); if (!paths.has(key)) strays.push(`claim ${key}`); }
+  for (const path of differences(disk.side.verification_v2.claims, side.verification_v2.claims)) { const [key] = path.split("\u0000"); if (!covered(key.replaceAll(".", "\u0000"))) strays.push(`claim ${key}`); }
   for (const list of ["surfaces", "sources"]) if (JSON.stringify(disk.side.verification_v2[list]) !== JSON.stringify(side.verification_v2[list].slice(0, disk.side.verification_v2[list].length))) strays.push(`${list} that were there`);
   for (const key of ["catalog", "tokens", "fonts"]) if (differences(disk.side[key] ?? null, side[key] ?? null).length) strays.push(`reference.json ${key}`);
   return { stale, problems: strays.map((s) => `changes though the patch does not name it: ${s}`), dir, text, overlay, made, disk, added, fields, own: [...own.gone.map((l) => `-${l}`), ...own.come.map((l) => `+${l}`)].filter((l) => l.length > 1) };

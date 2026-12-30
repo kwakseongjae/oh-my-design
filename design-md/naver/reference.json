@@ -2625,7 +2625,7 @@
         "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
         "captured": "2026-12-30"
       },
-      "fonts.roles.account": {
+      "fonts.roles.login": {
         "surface_id": "join-phone",
         "source_id": "join-phone-live",
         "method": "computed-style",
