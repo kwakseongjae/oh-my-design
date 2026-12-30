@@ -13,11 +13,12 @@ To name a value inside a sentence write `{login-phone/login-submit.height}` or `
 Look at "Missing" in `card.md` first, and give what fills it. Then what a designer would need to draw these screens. Leave the rest out.
 - **components**: `name` in small letters by kind and rank (`button-primary`, `button-secondary`, `text-field`, `filter-chip`), `from`, and `use`: one plain sentence, what it is and where it stands. `before`: a published
   component of the same kind it should come in front of, when it is a better example of it. `disabled` / `selected`: another control of the same kind and size that is switched off or chosen.
-  Never give the switched-off or the chosen one as a component of its own.
+  Never give the switched-off or the chosen one as a component of its own. `as`: its kind when the tag does not say it; a chip that switches a list is a `tab`. A control that only looks like text is not a component.
 - **`main`** goes with a `use` that says "primary action", and only then: `"site"` when the name in brackets behind its fill has "primary" in it; `"only"` when it is the one wide filled button of its screen. In any other case do not call it primary.
 - **colors**: only with a role you can see from the row (what it paints, on which control). `role` says it in one sentence. Names: `primary` (fill of the main button), `foreground` (running text), `muted` (less important text), `surface` (a panel on the page), `border`, `link`, `danger`; otherwise by the place.
   A value that is "= published" already has its name: leave it. The one exception is `primary`, when the card lacks a lead colour.
-- **typography**: `body` is the size with the most paragraph letters; headings come from the heading count. A size already published in the same face with the same line height is not new.
+- **typography**: `body` is the size with the most paragraph and other running letters; headings come from the heading count. Where the card has a body size for each surface
+  (`mobile-body`, `search-body`), give one for this surface (`account-body`) and no plain `body`. A size already published in the same face with the same line height is not new.
 - **rounded**: a corner the record has no name for, by the control that has it.
 - **sentences**: at most three, each a fact the values alone do not tell, in plain English, with its evidence.
 

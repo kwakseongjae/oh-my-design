@@ -84,6 +84,15 @@
      "replace": {
       "type": "boolean",
       "description": "a published component measured again"
+     },
+     "as": {
+      "enum": [
+       "button",
+       "tab",
+       "badge",
+       "input"
+      ],
+      "description": "its kind, when its tag does not say: a chip that switches a list is a tab"
      }
     }
    }

@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { WEB } from "./page-model.mjs";
-import { differs, follow, STATES } from "./parts.mjs";
+import { differs, follow, STATES, tidy } from "./parts.mjs";
 
 const Ajv = createRequire(join(WEB, "package.json"))("ajv");
 const valid = new Ajv({ allErrors: true }).compile(JSON.parse(readFileSync(new URL("./patch.schema.json", import.meta.url), "utf8")));
@@ -106,16 +106,17 @@ export function fieldsOf(patch, evidence, fm, placeOf) {
   }
   for (const { name, from, use } of patch.typography ?? []) {
     const { screen, item } = follow(evidence, from), lineHeight = item.textLineHeight ?? item.lineHeight;
-    const value = { size: `${item.size}px`, weight: item.weight, ...(lineHeight && lineHeight !== "normal" ? { lineHeight } : {}), family: stackOf(item.family, fm), use: fillIn(use, evidence) };
+    const value = { size: tidy(`${item.size}px`), weight: item.weight, ...(lineHeight && lineHeight !== "normal" ? { lineHeight: tidy(lineHeight) } : {}), family: stackOf(item.family, fm), use: fillIn(use, evidence) };
     out.typography.push({ name, value, screen, claim: claim(screen, "computed-style") });
   }
   for (const { name, from } of patch.rounded ?? []) { const { screen, item } = follow(evidence, from); out.rounded.push({ name, value: parseFloat(item.value), screen, claim: claim(screen, "computed-style") }); }
   for (const c of patch.components ?? []) {
     const { screen, item } = follow(evidence, c.from), others = ["disabled", "selected"].filter((k) => c[k]).map((k) => [k, follow(evidence, c[k])]);
-    const said = [`rest${STATES.filter((s) => item.states[s]).map((s) => `, ${s}`).join("")} measured ${screen.date} in a ${screen.viewport} window (${item.label ? `"${item.label}", ` : ""}${item.size})`,
+    const unread = STATES.filter((s) => !item.states[s]);
+    const said = [`rest${STATES.filter((s) => item.states[s]).map((s) => `, ${s}`).join("")} measured ${screen.date} in a ${screen.viewport} window (${item.label ? `"${item.label}", ` : ""}${item.size})${unread.length ? `; ${unread.join(", ")} not measured` : ""}`,
       ...others.map(([k, o]) => `${k} read on "${o.item.label}"${o.screen.id === screen.id ? "" : ` of ${new URL(o.screen.url).pathname}`}, ${o.screen.date}`),
       ...(item.bound.fill?.now ? [`the site's stylesheet takes the fill from ${item.bound.fill.name}`] : [])].join("; ");
-    const values = { ...item.values, ...item.states, ...Object.fromEntries(others.map(([k, o]) => [k, differs(item, o.item)])), states: said, use: fillIn(c.use, evidence) };
+    const values = { ...item.values, ...(c.as ? { type: c.as } : {}), ...item.states, ...Object.fromEntries(others.map(([k, o]) => [k, differs(item, o.item)])), states: said, use: fillIn(c.use, evidence) };
     for (const k of c.omit ?? []) delete values[k];
     const path = `${item.path}${item.label ? ` "${item.label}"` : ""}`, AT = { hover: ":hover", pressed: ":active", focus: ":focus-visible" };
     const claims = Object.fromEntries(Object.keys(values).map((k) => {
@@ -134,7 +135,7 @@ export function partsText(evidence, fm) {
     `## ${s.id} · ${s.url.replace(/^https?:\/\//, "").slice(0, 70)} · ${s.viewport} · ${s.date}`, `Faces loaded: ${s.loaded.slice(0, 6).join("; ") || "none"}`,
     "Controls:", ...[...s.controls.values()].map((c) => `- ${s.id}/${c.key} "${c.label}" ${c.size}${c.off ? " SWITCHED OFF" : ""}: ${Object.entries({ ...c.values, ...c.states }).map(([k, v]) => `${k} ${v}${{ bg: "fill", fg: "ink", radius: "corner" }[k] && c.bound[{ bg: "fill", fg: "ink", radius: "corner" }[k]]?.now ? ` [${c.bound[{ bg: "fill", fg: "ink", radius: "corner" }[k]].name}]` : ""}`).join(" | ")}`),
     "Colours seen:", ...s.rows.colours.slice(0, 14).map((c, i) => `- #c${i + 1} ${c.value} ${Object.entries(c.painted).map(([k, n]) => `${k} x${n}`).join(", ")}${c.interactive ? `, controls x${c.interactive}` : ""}${c.controls.length ? `; ${c.controls.slice(0, 3).join(", ")}` : ""}${c.from === "published" ? ` = published ${c.name}` : ""}`),
-    "Type sizes (heading and paragraph count letters):", ...s.rows.type.slice(0, 12).map((t, i) => `- #t${i + 1} ${t.size}px / ${t.weight}, line ${t.textLineHeight ?? t.lineHeight}, ${t.family}; heading ${t.heading}, paragraph ${t.paragraph}, controls ${t.interactive}${t.from === "published" ? `; published at this size: ${t.name.split(", ").map(known).join(", ")}` : ""}`),
+    "Type sizes (heading, paragraph and other running text in letters):", ...s.rows.type.slice(0, 16).map((t, i) => `- #t${i + 1} ${t.size}px / ${t.weight}, line ${t.textLineHeight ?? t.lineHeight}, ${t.family}; heading ${t.heading}, paragraph ${t.paragraph}, other ${t.running ?? 0}, controls ${t.interactive}${t.from === "published" ? `; published at this size: ${t.name.split(", ").map(known).join(", ")}` : ""}`),
     "Corners:", ...s.rows.radii.slice(0, 8).map((r, i) => `- #r${i + 1} ${r.value} x${r.interactive}${r.from === "published" ? ` = published ${r.name}` : ""}`),
   ].join("\n")).join("\n\n") + "\n";
 }

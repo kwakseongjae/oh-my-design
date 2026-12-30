@@ -20,6 +20,8 @@ export function paint(value) {
   const c = parseColor(value);
   return !c ? null : c.alpha === 0 ? "transparent" : c.alpha === 1 ? c.hex : value;
 }
+/** 14.9338px was computed by a browser from a scaled page; the file keeps two places, as it does everywhere (18.13px). */
+export const tidy = (value) => String(value).replace(/\d+\.\d{3,}/g, (n) => String(Math.round(Number(n) * 100) / 100));
 const inWords = (value) => String(value).replace(/rgba?\([^)]*\)/g, (c) => paint(c) ?? c);
 /** "1px solid #e5e5e5", or, for a line on one side only, words that no reader takes for a box. */
 export function line(border, of = "") {
@@ -54,7 +56,8 @@ const ALIASES = /^(?:-apple-system|system-ui|BlinkMacSystemFont|sans-serif|serif
 
 /** One control as fields of a component, in the older field names the writer takes (bg, fg, radius, font). */
 export function partOf(control, bound = {}) {
-  const { fields, per } = compileControl(control), { identity: id, rest } = control;
+  // The compiler reads "card" in a key as a card; here a model gave the key, and card-apply is a button.
+  const { fields, per } = compileControl({ ...control, key: "control" }), { identity: id, rest } = control;
   const label = (id.text || id.aria || id.placeholder || "").slice(0, 40), wordless = ["a", "button"].includes(id.tag) && !(id.text ?? "").trim();
   const ink = wordless ? null : paint(rest?.label?.fg ?? rest?.fg), font = rest?.label?.font ?? id.font;
   let border = line(rest?.border);
@@ -66,7 +69,7 @@ export function partOf(control, bound = {}) {
   const values = {
     type: fields.type, bg: paint(rest?.bg) ?? "transparent", ...(ink && ink !== "transparent" ? { fg: ink } : {}), ...(border ? { border } : {}),
     ...(fields.radius !== undefined ? { radius: `${fields.radius}px` } : {}), ...(fields.width ? { width: fields.width } : {}), height: `${id.rect.h}px`, ...(id.padding ? { padding: id.padding } : {}),
-    ...(font && !/^0px/.test(font) && !wordless ? { font: `${font.replace("/", " / ")}${ALIASES.test(id.family ?? "") || !id.family ? "" : ` / ${id.family}`}` } : {}),
+    ...(font && !/^0px/.test(font) && !wordless ? { font: `${tidy(font).replace("/", " / ")}${ALIASES.test(id.family ?? "") || !id.family ? "" : ` / ${id.family}`}` } : {}),
     ...(rest?.shadow && !paintsNoShadow(rest.shadow) ? { shadow: inWords(rest.shadow) } : {}), ...(rest?.opacity && rest.opacity !== "1" ? { opacity: Number(rest.opacity) } : {}),
   };
   const states = Object.fromEntries(STATES.flatMap((s) => { const words = stateWords(per[s]); return words ? [[s, words]] : []; }));
@@ -80,20 +83,36 @@ export function differs(from, to) {
   return clauses.length ? clauses.join(", ") : null;
 }
 
+/**
+ * The type rows with the running text that stands outside a <p>: the compiler counts headings and paragraphs only, and
+ * Naver writes its terms in <div>. `running` is that text in letters; a size only it has is added at the end.
+ */
+function withRunningText(rows, folder) {
+  const file = join(folder, "text-census.json");
+  if (!existsSync(file)) return rows;
+  const type = rows.type.map((t) => ({ ...t }));
+  for (const { size, weight, chars, lineHeight, family } of json(file).roles?.other ?? []) {
+    const row = type.find((t) => t.size === size && t.weight === weight && t.family?.toLowerCase() === family?.toLowerCase());
+    if (row) { row.running = chars; if (!row.heading && !row.paragraph) row.textLineHeight = lineHeight; }
+    else type.push({ size, weight, interactive: 0, heading: 0, paragraph: 0, running: chars, controls: [], lineHeight, family });
+  }
+  return { ...rows, type };
+}
+
 /** Every screen of a plan, with its controls, its candidate rows and the day it was read. */
 export function evidenceOf(home) {
   const plan = json(join(home, "plan.json")), surveys = existsSync(join(home, "surveys.json")) ? json(join(home, "surveys.json")) : {};
   const screens = new Map();
   for (const surface of plan.surfaces) {
-    const { folder, states } = surveys[surface.id] ?? {};
+    const { folder, states, uncovered } = surveys[surface.id] ?? {};
     if (!folder) continue;
     const survey = resolveColourSpaces(json(join(folder, "survey.json"))), at = join(home, "compiled", surface.id);
-    const other = new Set(surveys[surface.id].notChosen), measured = (states ? mergeControls([resolveColourSpaces(json(join(states, "states.json")))]) : []).filter((c) => !other.has(c.key));
+    const other = new Set(surveys[surface.id].notChosen), measured = mergeControls([states, uncovered].filter(Boolean).map((at) => resolveColourSpaces(json(join(at, "states.json"))))).filter((c) => !other.has(c.key));
     const bindings = existsSync(join(at, "bindings.json")) ? json(join(at, "bindings.json")) : {};
     screens.set(surface.id, {
       ...surface, folder, states, survey, date: new Date(survey.boot.startedAt).toLocaleDateString("en-CA"), viewport: survey.boot.viewport.replace("x", " x "),
       controls: new Map(measured.map((c) => [c.key, partOf(c, bindings[c.key])])),
-      rows: existsSync(join(at, "candidates.json")) ? json(join(at, "candidates.json")) : { colours: [], type: [], radii: [] },
+      rows: existsSync(join(at, "candidates.json")) ? withRunningText(json(join(at, "candidates.json")), folder) : { colours: [], type: [], radii: [] },
       loaded: survey.census?.fonts?.loaded ?? [],
     });
   }
