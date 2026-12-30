@@ -51,7 +51,7 @@ export const SHEET_COPY = {
   rows: {
     connect: ["연결하기", "oh-my-design.kr/ko/connect를 열고, 쓰는 AI를 골라 나온 글을 붙여 넣습니다."],
     phone: "화면 만들기",
-    shop: ["이름만 바꾸기", "→ 토스 자리에 배민, Apple, 닌텐도를 넣어 봅니다."],
+    shop: ["이름만 바꾸기", "→ 배민 자리에 토스, Apple, 닌텐도를 넣어 봅니다."],
     poster: "포스터 그리기",
     own: ["내 것으로 바꾸기", "느낌으로", "을 만들어 줘.", "꼭 넣을 것:"],
   },

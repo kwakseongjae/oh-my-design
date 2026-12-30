@@ -15,7 +15,7 @@ export function Sheet() {
   const rows: [title: string, text: ReactNode, picture: ReactNode][] = [
     [t.rows.connect[0], t.rows.connect[1], <div key="connect" className="sheet-pic" data-kind="address">oh-my-design.kr</div>],
     [t.rows.phone, runOf("phone").sentence, <Pictures key="phone" kind="screens" ids={["phone"]} />],
-    [t.rows.shop[0], <>{SHOPS[0].sentence}<br />{t.rows.shop[1]}</>, <Pictures key="shop" kind="screens" ids={["toss", "baemin", "apple"]} />],
+    [t.rows.shop[0], <>{SHOPS[0].sentence}<br />{t.rows.shop[1]}</>, <Pictures key="shop" kind="screens" ids={["baemin", "toss", "apple"]} />],
     [t.rows.poster, runOf("poster").sentence, <Pictures key="poster" kind="poster" ids={["poster"]} />],
     [t.rows.own[0], <><Blank /> {t.rows.own[1]} <Blank wide /> {t.rows.own[2]}<br />{t.rows.own[3]} <Blank wide /></>, <Pictures key="own" kind="slide" ids={["deck-1"]} />],
   ];

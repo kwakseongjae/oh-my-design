@@ -49,7 +49,7 @@ describe("what is copied is what was sent", () => {
   });
 
   it("the sheet prints recorded sentences too", () => {
-    for (const id of ["toss", "phone", "poster"]) expect(plain(sheet)).toContain(all.find((r) => r.id === id)!.sentence);
+    for (const id of ["baemin", "phone", "poster"]) expect(plain(sheet)).toContain(all.find((r) => r.id === id)!.sentence);
   });
 
   it("the example that nobody sent has no button", () => expect(copied(page).join()).not.toContain("미용실"));
@@ -81,7 +81,7 @@ describe("the page", () => {
     expect(page.match(/<h1[ >]/g)).toHaveLength(1);
     expect(page.match(/role="radio"/g)).toHaveLength(8);
     expect(page.match(/aria-checked="true"/g)).toHaveLength(1);
-    expect(page).toContain('src="/try/toss.webp"');
+    expect(page).toContain('src="/try/baemin.webp"');
   });
 
   it("is static, and so is its sheet", () => {
