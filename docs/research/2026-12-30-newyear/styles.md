@@ -1,0 +1,63 @@
+# The eight looks: how the samples were made (2026-12-30)
+
+Two steps. A sample per look is drawn once from an invented photo. At the event the sample goes to the model as image 1 and the visitor's photo as image 2, so every poster comes out in the sample's look; our type goes on top. Files: `~/.omd-workers/reports/2026-12-28-platform/newyear/` (`img2/` pictures, `mock2/c-*.html` type set on them, `or/` the runs on OpenRouter, `or.mjs` the call).
+
+| Look | Picture | Type on it | Faces |
+|---|---|---|---|
+| 토스 | gp-t-toss | 새해 복 보냈어요 / 복 2,027개 | Pretendard (substitute, Toss Product Sans is not licensed) |
+| 당근 | gp-k-karrot | 새해 복 나눔합니다 | Pretendard |
+| 라인 | gp-l-line | 새해 복 많이 받아 / 너도! 올해도 잘 부탁해 | LINE Seed KR (OFL) |
+| 애플 | gp-a-line | 복. 역대 가장 많이. | Pretendard (substitute, SF is not licensed) |
+| 리니어 | gp-r-linear | 새해 복 많이 받으세요, three to-dos | Inter, Pretendard |
+| 배민 | halftone drawn in the browser, no AI | 떡국은 곱빼기, 나이는 반 그릇 | Do Hyeon |
+| 옛날 연하장 | gp-h-minhwa | 謹賀新年 / 삼가 새해를 축하드립니다 | Yuji Boku, Gowun Batang |
+| 극장 간판 | img/ (film poster) | the year's title | Black Han Sans, Yeon Sung |
+
+No logos, no company characters. The four Korean lines were searched on 12/30 and are not known campaign lines; Baemin's 2026 line was "복 배달 완료", so it is not used.
+
+## Prompt at the event
+
+> Image 1 shows a finished style. Make a new picture in exactly that style: the same way of drawing, the same colours, light, background and empty area at the top. Do not take any person from image 1. The people in the new picture are only those in image 2, a photo: {scene}. Keep them recognisable: same face, hair, clothes, the same number of people; keep the breed and fur of animals. The upper 36 percent stays empty background. They fill the lower 64 percent. Absolutely no text, letters, numbers, logos or borders.
+
+`{scene}` by look:
+
+- 토스: they sit close together on the white cloud with the red sheep in front
+- 당근: behind the small stall with the orange awning they hold out steaming bowls of rice cake soup, the red sheep with the scarf beside the stall
+- 라인: make exactly one large die-cut sticker for each person and each animal in image 2, every one of them drawn only once, plus the round red sheep as one more sticker; spread them well
+- 애플: they hug close together, large, drawn with the same flowing gradient line
+- 리니어: close together, large, in front of the ringed sun and the hairline mountains
+- 옛날 연하장: they sit together laughing among the clouds under the pine and the red sun, with the sheep beside them
+
+"Three or more stickers" drew one person twice, hence "exactly one".
+
+## Measured on OpenRouter, 12/30
+
+`google/gemini-nano-banana-3`, `provider: {zdr: true, data_collection: 'deny', allow_fallbacks: false}`, 4:5, 1K, two input pictures: ten runs, all answered. 14.6 to 34.7 s, median 19 s; 0.046 to 0.078 USD, mean 0.056. The picture itself is 0.034; the rest is the model thinking (1,450 to 5,400 tokens), and `reasoning.effort` low or minimal did not lower it. The answer has no field that says where the picture was kept.
+
+## Prompts of the first samples
+
+Use your built-in image generation tool (Nano Banana) five times, once per picture below, each time with the reference photo /Users/kwakseongjae/.omd-workers/reports/2026-12-28-platform/newyear/img2/p-group.png attached (open it first). Save each result in /Users/kwakseongjae/.omd-workers/reports/2026-12-28-platform/newyear/img2 under the given name with the prefix nb- (nb-t-toss.png and so on; .jpg if that is what the tool gives). Portrait 3:4. Do not write code to draw. Do not retry a picture more than once.
+
+## t-toss
+Turn the four friends in the attached photo into friendly, polished 3D characters like clean app illustration: matte soft plastic, rounded forms, gentle studio light from the upper left. Each is clearly recognisable by face, hair, round glasses, moustache, beanie and the same clothes. They stand close together on a soft white cloud, one plump fluffy red sheep sits in front of them; behind them a big smooth coral-red sun, half hidden. The background is one flat clear blue, #3182f6. Everything sits in the lower 62 percent; the upper 38 percent is empty flat blue. Keep every person recognisable: the same faces, hair, glasses, facial hair, hats and the same clothes as in the photo, natural bodies, the same number of people. Change only how it is painted, the light, the arrangement and the background. Absolutely no text, letters, numbers, signs with writing, logos or borders anywhere in the picture.
+
+## k-karrot
+Turn the attached photo into a warm flat editorial illustration with clean shapes and a few soft shadows, portrait 3:4. The four friends, clearly recognisable, are neighbours behind a small street stall with an orange awning (#ff6600) in a snowy alley of low Korean houses on a winter morning, handing out steaming bowls of rice cake soup. A small red sheep with a white scarf stands beside the stall. Pale red sun low behind the roofs. The upper 38 percent is empty pale peach sky (#fff2ec). Keep every person recognisable: the same faces, hair, glasses, facial hair, hats and the same clothes as in the photo, natural bodies, the same number of people. Change only how it is painted, the light, the arrangement and the background. Absolutely no text, letters, numbers, signs with writing, logos or borders anywhere in the picture.
+
+## l-line
+Turn the attached photo into five die-cut messenger stickers on one flat green background (#06c755), portrait 3:4. Four stickers are the four friends, one person each, head and shoulders, simplified cute characters with clean dark outlines, clearly recognisable: one waves, one raises a paper cup, one bows a little with both hands together, one shows a thumbs up. The fifth is a round fluffy red sheep. Every sticker has a thick white die-cut border and a soft small shadow, tilted a little, with free green space between them. They fill the lower 68 percent; the upper 32 percent is empty green. Keep every person recognisable: the same faces, hair, glasses, facial hair, hats and the same clothes as in the photo, natural bodies, the same number of people. Change only how it is painted, the light, the arrangement and the background. Absolutely no text, letters, numbers, signs with writing, logos or borders anywhere in the picture.
+
+## a-apple
+A premium studio group portrait made from the attached photo, portrait 3:4, photographic. The same four friends shoulder to shoulder, waist up, laughing, seen straight on, crisp soft key light, thin warm rim light, against a seamless deep red studio backdrop that fades to near black at the top. Calm, precise, minimal, like a product presentation. They fill the lower 60 percent; the upper 40 percent is plain dark red fading to black, empty. Keep every person recognisable: the same faces, hair, glasses, facial hair, hats and the same clothes as in the photo, natural bodies, the same number of people. Change only how it is painted, the light, the arrangement and the background. Absolutely no text, letters, numbers, signs with writing, logos or borders anywhere in the picture.
+
+## r-linear
+Turn the attached photo into a precise technical engraving on near-black (#08090a), portrait 3:4. The four friends, waist up and clearly recognisable, are drawn only with fine luminous off-white contour lines and hatching. Behind them a large sun made of thin concentric rings in muted indigo (#5e6ad2) rises above mountains built of stacked thin isometric planes drawn with hairlines. Elegant, quiet, lots of black. They fill the lower 60 percent; the upper 40 percent is empty near-black. Keep every person recognisable: the same faces, hair, glasses, facial hair, hats and the same clothes as in the photo, natural bodies, the same number of people. Change only how it is painted, the light, the arrangement and the background. Absolutely no text, letters, numbers, signs with writing, logos or borders anywhere in the picture.
+
+Final message: the saved paths, nothing else.
+
+
+애플: Turn the four friends in the attached photo into an elegant contour portrait drawn with one continuous flowing line, portrait 3:4, on a perfectly plain off-white background (#f5f5f7). The line is a smooth glossy ribbon with a soft gradient running from warm red to coral, orange and pink, varying a little in thickness, with tiny soft shadows where it crosses itself. Faithful likeness: the laughing faces, the round glasses, the bob, the long waves, the moustache, the beanie, the raised paper cup. No fills, no skin colour, lots of clean white space, bright and joyful, extremely refined. They fill the lower 62 percent; the upper 38 percent is empty off-white.
+
+옛날 연하장: Turn the attached photo into a Korean folk painting (minhwa) for the New Year, portrait 3:4, mineral colours on warm mulberry paper with visible fibres: a big red sun, blue-green peaks, pine trees, white cloud bands. The four friends, clearly recognisable by face, hair, round glasses, moustache and beanie and wearing the same clothes as in the photo, sit together laughing on a rock among the clouds, painted with fine ink outlines and flat colour; a gentle red sheep with curled horns lies beside them and a magpie sits on the pine. They fill the lower 64 percent; the upper 36 percent is plain empty paper with only the faintest cloud.
+
+Dropped: a realistic Apple photo (Instagram lowers realistic AI pictures without a label, and real people are not altered realistically here) and red anodised aluminium (dark and heavy).
