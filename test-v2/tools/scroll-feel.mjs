@@ -16,13 +16,11 @@
  *   node scroll-feel.mjs --site lusion,affinity
  *   node scroll-feel.mjs --all
  */
-import { createRequire } from "node:module";
+import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const require = createRequire("/Users/kwakseongjae/Desktop/projects/oh-my-design/test-v2/tools/package.json");
-const { chromium } = require("playwright-core");
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RUN = join(HERE, "..", "content-runs", "aphrodite");
@@ -228,7 +226,7 @@ const targets = has("all") ? [...LOCAL, ...REMOTE]
   : LOCAL;
 
 mkdirSync(OUTDIR, { recursive: true });
-const browser = await chromium.launch();
+const browser = await launchBrowser({ bundled: true });
 const results = [];
 for (const t of targets) {
   process.stdout.write(`… ${t.id}`);

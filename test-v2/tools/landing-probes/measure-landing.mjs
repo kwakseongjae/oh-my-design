@@ -9,12 +9,12 @@
  *   node measure-landing.mjs --all
  */
 import { createRequire } from "node:module";
+import { launchBrowser } from "../../../web/scripts/lib/open-browser.mjs";
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire("/Users/kwakseongjae/Desktop/projects/oh-my-design/test-v2/tools/package.json");
-const { chromium } = require("playwright-core");
 const sharp = require("sharp");
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -363,7 +363,7 @@ async function run(site) {
   const stamp = new Date().toISOString();
   const dir = join(OUT, site.id);
   mkdirSync(dir, { recursive: true });
-  const browser = await chromium.launch({ channel: "chrome" });
+  const browser = await launchBrowser();
   const context = await browser.newContext({
     viewport: VIEWPORT, deviceScaleFactor: 1, locale: site.locale, colorScheme: "light",
   });

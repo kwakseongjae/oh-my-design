@@ -1,8 +1,6 @@
-import { createRequire } from "node:module";
+import { launchBrowser } from "../../../web/scripts/lib/open-browser.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-const require = createRequire("/Users/kwakseongjae/Desktop/projects/oh-my-design/test-v2/tools/package.json");
-const { chromium } = require("playwright-core");
 const HERE = dirname(fileURLToPath(import.meta.url));
 const targets = [
   ["affinity", "https://www.affinity.studio/", "en-US"],
@@ -14,7 +12,7 @@ const targets = [
 const only = process.argv[2];
 for (const [id, url, locale] of targets) {
   if (only && id !== only) continue;
-  const b = await chromium.launch({ channel: "chrome" });
+  const b = await launchBrowser();
   const c = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale, colorScheme: "light" });
   const p = await c.newPage();
   await p.goto(url, { waitUntil: "load", timeout: 75000 });
