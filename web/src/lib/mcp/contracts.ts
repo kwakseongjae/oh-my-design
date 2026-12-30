@@ -43,7 +43,7 @@ export const descriptions = {
   get_reference: "One reference's status, sections, counts and sources.",
   get_design_md: "The whole DESIGN.md, or only the sections named.",
   get_tokens: "Tokens and faces. No groups: every value, short, source id if known. Named groups: in full.",
-  get_component_states: "Components at rest and their measured hover, pressed and focus values.",
+  get_component_states: "Components' measured hover, pressed, focus; parts of a screen by name.",
   compare_references: "The same values of 2 to 4 references side by side.",
   search_logos: "Several companies' logos and icons in one call, by name or by country and category.",
   get_logo: "One company's logo files by id, with their terms. Not a licence, and the list may be empty.",
@@ -180,12 +180,16 @@ const referenceOutputs = {
   get_reference: z.object({
     ...common, reference: summarySchema,
     sections: z.array(z.object({ title: z.string(), characters: z.number().int() })),
-    counts: z.object({ token_groups: z.record(z.string(), z.number().int()), components_with_measured_states: z.number().int() }),
+    counts: z.object({ token_groups: z.record(z.string(), z.number().int()), parts: z.number().int(), components_with_measured_states: z.number().int() }),
     sources: z.array(record), surfaces: z.array(record), conflicts: z.array(z.json()),
   }),
   get_design_md: z.object({ ...common, reference: summarySchema, markdown: z.string() }),
   get_tokens: z.object({ ...common, reference: summarySchema, groups: z.record(z.string(), z.array(tokenValue)), fonts: fontsSchema.optional(), sources: z.array(record).optional(), short_form: z.string().optional(), omitted_for_size: z.array(z.enum(TOKEN_GROUPS)).optional() }),
-  get_component_states: z.object({ ...common, reference: summarySchema, components: z.array(leanComponent), evidence_left_out: z.string().optional() }),
+  get_component_states: z.object({
+    ...common, reference: summarySchema, components: z.array(leanComponent),
+    parts: z.array(z.object({ name: z.string(), about: z.string(), inside: z.string().optional(), uses: z.array(tokenValue).optional() })).optional(), parts_note: z.string().optional(),
+    evidence_left_out: z.string().optional(),
+  }),
   compare_references: z.object({
     ...common, references: z.array(summarySchema),
     rows: z.array(z.object({ aspect: z.enum(ASPECTS), path: z.string(), values: z.record(z.string(), valueSchema), absent: z.array(z.string()) })),

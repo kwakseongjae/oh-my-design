@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 import { REGISTRY } from "@/data/registry.generated";
 import { REFERENCE_QUALITY, REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { readReferenceSource } from "../../../scripts/lib/reference-source.mjs";
-import { compareReferences, getComponentStates, getDesignMd, getTokens, sectionsOf, summaryFor } from "./catalog";
+import { compareReferences, getComponentStates, getDesignMd, getReference, getTokens, sectionsOf, summaryFor } from "./catalog";
 import { CATALOG, TOKEN_GROUPS } from "./contracts";
-import { TOKENS_SHORT } from "./lean";
+import { mergedSteps, TOKENS_SHORT } from "./lean";
 import { MAX_RESPONSE_BYTES, toolResult } from "./response";
 import { TEXT_JSON_LIMIT, textOf } from "./text";
 
@@ -58,8 +58,11 @@ it("answers a token call without groups in the short form: every value, each wit
   for (const { id } of REGISTRY) {
     const full = getTokens({ id, groups: [...TOKEN_GROUPS] });
     const lean = getTokens({ id }) as ReturnType<typeof getTokens> & { sources: { id: string; url: string }[]; short_form: string; omitted_for_size?: string[] };
-    const { groups, sources, short_form: note, ...rest } = lean;
     const { groups: fullGroups, ...fullRest } = full;
+    const { groups: answered, sources, short_form: note, ...rest } = lean;
+    // A file too large for one value a line has its type steps joined (mergedSteps): taken apart again they are the same values.
+    const groups = Object.fromEntries(Object.entries(answered).map(([name, values]) => [name, values.flatMap((v) => (name === "typography" && v.value && typeof v.value === "object" && /^typography\.[^.]+$/.test(v.path) ? Object.entries(v.value).map(([key, value]) => ({ ...v, path: `${v.path}.${key}`, value })) : [v]))
+      .sort((a, b) => fullGroups[name].findIndex((v) => v.path === a.path) - fullGroups[name].findIndex((v) => v.path === b.path))]));
     expect(rest, id).toEqual(fullRest); // the faces, with each measurement once, and what is absent
     expect(marks(lean), id).toBe(marks(full));
     expect(note).toContain("call get_tokens again with groups");
@@ -172,4 +175,33 @@ describe("256 KB cap", () => {
     expect(oversized.structuredContent).toMatchObject({ error: { code: "response_too_large" }, catalog: CATALOG });
     expect(Buffer.byteLength(JSON.stringify(oversized))).toBeLessThan(MAX_RESPONSE_BYTES);
   });
+});
+
+it("names the parts of a screen, and gives one with its inside and every colour and type step it uses", () => {
+  const all = getComponentStates({ id: "naver" }), part = getComponentStates({ id: "naver", component: "feed card" });
+  expect(all.parts!.map((p) => p.name)).toContain("Feed card");
+  expect(all.parts!.every((p) => p.about && !("inside" in p))).toBe(true);
+  expect(all.parts_note).toContain("component");
+  expect(part.components).toEqual([]);
+  expect(part.absent).not.toContain("components.feed card");
+  const [{ inside, uses }] = part.parts as { inside: string; uses: { path: string; value: unknown }[] }[];
+  expect(getDesignMd({ id: "naver", sections: ["Components"] }).markdown).toContain(inside);
+  expect(inside).toMatch(/^- part: .+\n {2}- /);
+  // Every name the list uses for a colour or a step comes with its value, so nothing is left to guess.
+  expect(uses.map((u) => u.path)).toEqual(expect.arrayContaining(["colors.canvas", "colors.portal-ink", "typography.feed-title.fontSize"]));
+  expect(uses.find((u) => u.path === "colors.canvas")!.value).toBe("#ffffff");
+  expect(getComponentStates({ id: "toss" })).not.toHaveProperty("parts");
+  expect(getReference({ id: "naver" }).counts.parts).toBe(all.parts!.length);
+});
+
+it("joins a type step into one value, but for what has another source or a stand-in's label", () => {
+  const at = (path: string, value: string, more = {}) => ({ path, value, source: "s1", ...more });
+  const { groups } = mergedSteps({ groups: { colors: [at("colors.a", "#fff")], typography: [
+    at("typography.body.fontSize", "14px"), at("typography.body.lineHeight", "20px"),
+    at("typography.head.fontSize", "20px"), at("typography.head.lineHeight", "28px", { source: "s2" }),
+    at("typography.lead.fontFamily", "A, B", { substitutes: [{}] }), at("typography.lead.fontSize", "18px"), at("typography.lead.fontWeight", "700"), at("typography.scale", "1.2"),
+  ] } });
+  expect(groups.colors).toHaveLength(1);
+  expect(groups.typography.map((v) => v.path)).toEqual(["typography.body", "typography.head.fontSize", "typography.head.lineHeight", "typography.lead", "typography.lead.fontFamily", "typography.scale"]);
+  expect(groups.typography[0]).toEqual({ path: "typography.body", value: { fontSize: "14px", lineHeight: "20px" }, source: "s1" });
 });

@@ -8,7 +8,8 @@ import { refusalSeen } from "@/lib/refusing-sites";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { descriptorIndex, hasHangul, searchFields, sectionsOf } from "./search-data.mjs";
 import { buildBrief, type Brief, type BriefLang, type BriefPurpose } from "@/lib/brief/brief";
-import { shortTokens, withoutEvidence } from "./lean";
+import { namesIn, partsOf } from "@/lib/parts";
+import { mergedSteps, shortStandIns, shortTokens, withoutEvidence } from "./lean";
 import { isMeasuredSubstitute, SUBSTITUTE_LABEL } from "./substitutes";
 import descriptorData from "@/data/search-descriptors.generated.json";
 import {
@@ -29,6 +30,7 @@ interface Reference {
 
 const entries = new Map<string, RefEntry>(REGISTRY.map((entry) => [entry.id, entry]));
 const cache = new Map<string, Reference>();
+const partsIn = (reference: Reference) => partsOf(reference.sections.find((section) => section.title === "Components")?.markdown ?? "");
 const SITE = "https://oh-my-design.kr";
 export const knownReference = (id: string) => entries.has(id);
 const isMap = (value: unknown): value is Data => !!value && typeof value === "object" && !Array.isArray(value);
@@ -284,7 +286,7 @@ export function getReference({ id }: ToolInput<"get_reference">) {
   return envelope({
     reference: reference.summary,
     sections: reference.sections.map(({ title, markdown }) => ({ title, characters: [...markdown].length })),
-    counts: { token_groups, components_with_measured_states: componentsOf(reference).filter((component) => Object.keys(component.states).length > 0).length },
+    counts: { token_groups, parts: partsIn(reference).length, components_with_measured_states: componentsOf(reference).filter((component) => Object.keys(component.states).length > 0).length },
     sources: list("sources"), surfaces: list("surfaces"), conflicts: list("conflicts"),
   }, absent);
 }
@@ -298,7 +300,7 @@ export function getDesignMd({ id, sections }: ToolInput<"get_design_md">) {
 
 /**
  * A get_tokens call that names no group answers in the short form (lean.ts). Should a file outgrow this much JSON even so,
- * its largest groups are left out, by name.
+ * each type step becomes one value, and only then are the largest groups left out, by name.
  */
 const DEFAULT_TOKENS_BYTES = 48 * 1024;
 const LARGEST_GROUPS = ["typography", "colors"] as const;
@@ -306,9 +308,11 @@ const LARGEST_GROUPS = ["typography", "colors"] as const;
 export function getTokens(args: ToolInput<"get_tokens">) {
   if (args.groups) return tokensOf(args.id, args.groups);
   const omitted: (typeof TOKEN_GROUPS[number])[] = [];
+  const tooLarge = () => Buffer.byteLength(JSON.stringify(data), "utf8") > DEFAULT_TOKENS_BYTES;
   let data = shortTokens(tokensOf(args.id, TOKEN_GROUPS));
+  if (tooLarge()) data = mergedSteps(data);
   for (const group of LARGEST_GROUPS) {
-    if (Buffer.byteLength(JSON.stringify(data), "utf8") <= DEFAULT_TOKENS_BYTES) break;
+    if (!tooLarge()) break;
     if (!data.groups[group]) continue;
     omitted.push(group);
     data = shortTokens(tokensOf(args.id, TOKEN_GROUPS.filter((name) => !omitted.includes(name)), omitted));
@@ -340,12 +344,20 @@ export function briefOf(asked: string, options: { lang?: BriefLang; for?: BriefP
   return { ...brief, summary };
 }
 
+const PARTS_NOTE = "Call again with component: a part's name, for what is inside it and the values it uses.";
+const spelt = (name: string) => name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/** Components by id, and the parts of a screen: their names, or the one asked for with its inside and every colour and type step it names. */
 export function getComponentStates({ id, component, evidence }: ToolInput<"get_component_states">) {
-  const reference = load(id);
-  const components = componentsOf(reference, component);
+  const reference = load(id), components = componentsOf(reference, component);
   const absent = [...reference.summary.absent, ...components.flatMap((item) => item.absent)];
-  if (!components.length) absent.push(component ? `components.${component}` : "components");
-  const answer = envelope({ reference: reference.summary, components }, absent);
+  const parts = partsIn(reference).filter((part) => component === undefined || spelt(part.name) === spelt(component)).map(({ inside, ...part }) => {
+    if (component === undefined) return part;
+    const names = namesIn(inside), used = (group: "colors" | "typography") => Object.entries(map(reference.frontmatter[group])).filter(([name]) => names.has(name)).flatMap(([name, raw]) => valuesUnder(reference, raw, `${group}.${name}`, absent));
+    return { ...part, inside, uses: [...used("colors"), ...used("typography")].map(shortStandIns) };
+  });
+  if (!components.length && !parts.length) absent.push(component ? `components.${component}` : "components");
+  const answer = envelope({ reference: reference.summary, components, ...(parts.length ? { parts, ...(component === undefined ? { parts_note: PARTS_NOTE } : {}) } : {}) }, absent);
   return evidence ? answer : withoutEvidence(answer);
 }
 
