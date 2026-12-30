@@ -26,7 +26,7 @@ Hyundai Card had a home page and company pages, eleven components, and no button
 - One of them should show a **button that is switched off** or a **chip that is chosen**. That is where drawable states come from: on a phone most buttons do not change under a pointer.
 - **Naver**: the sign-in form (20 s) gave the main button, the second button, the field and its line; the first step of signing up gave the same button switched off and the running text. Its busy home page
   gave little: its search layer opens under the Tab key and covers everything.
-- **Hyundai Card**: the page of one card gave "신청하기"; the list of cards gave chips, chosen and not, with a real hover. The home page gave one outlined button.
+- **Hyundai Card**: the page of one card gave "신청하기"; the list of cards gave chips, chosen and not, and what a press does to them. The home page gave one outlined button.
 - A home page, a company page, a newsroom and a login guide are not product screens. A site's own design system is better than all of them: read it first (`omd:add-reference`, "First, read the site's own index").
 
 ## The steps
@@ -63,8 +63,12 @@ button given as one of its own, and any change the patch does not name.
 - **Main button.** `use` says "primary action" only with `main`: `"site"`, the rule that fills it uses a property named primary (Naver: `.btn_done { background-color: var(--color-primary-background-default) }`),
   or `"only"`, it is the one wide filled button on its screen (Hyundai Card). One value can have five names, so equal colours prove nothing; the rule does.
 - **States.** `disabled` and `selected` point at another control of the same height and corner; the script writes what differs.
+- **No hover from a phone page.** Nothing hovers there: its `:hover` rule is what a tap shows, and is given as `pressed`. The desktop page can have another. Hyundai Card's chip goes black on the
+  phone page and `#e0e0e0` on the desktop one, by two stylesheets. Where hover matters, put the desktop page of the same address into the plan (`"viewport": "desktop"`).
 - **Order.** The page draws four parts, the first of each kind in the file. `before` puts a better example in front.
-- **What the file said before.** Correct sentences that are no longer true ("desktop only") with `replace`.
+- **What the file said before.** Correct sentences that are no longer true ("desktop only") with `replace`. A published value goes the same way: `"replace": true` on a component, colour, size or
+  corner, refused when the measurement is the same. Lines of text that still give the old value are listed as `LOOK`: say in the patch what becomes of them.
+- **A patch corrected after it was written** stops the runner: put the reference back as it was, move `applied.json` away, run again.
 
 ## What is left to judgement
 The screens. What a control is for. Whether a role holds beyond one screen: a colour on two elements has none. A plain `body` where the file keeps one for each surface: leave it out, and say so.
@@ -84,7 +88,7 @@ stretched button drawn from its 4px side padding is a small square, which no tes
 - A value typed by a model, a state nobody measured ("not measured" is not "no change"), a role guessed from a count. Unknown stays absent, with its reason in `leftOut`.
 - A sign-in, a form sent, terms or cookies accepted, a visible window. A site that refuses an automated browser is left: not again, not under another name.
 - Pictures of other companies' screens or raw captures in a commit.
-- A published name or value changed because it could be nicer. Only a new measurement that differs changes it (`replace`).
+- A published name or value changed because it could be nicer. Only a new measurement that differs changes it (`replace`), read at the same width: two widths are two pages.
 - `LEGACY_CATALOG_FORMAT_BLOCKED`: a `tokens:` block or numbered sections in a catalog file, a text patch on a v3 file (`apply-state-values`, `apply-measured-palette`, `apply-primary-tasks` stop on one), an edit of the
   `design-md/` mirror, of generated data or of a quality tier.
 
