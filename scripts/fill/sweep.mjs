@@ -7,10 +7,14 @@
  * plan.json: { "id", "locale", "surfaces": [{ "id", "url", "viewport": "phone" | "desktop", "why" }] }. For each screen it writes
  * <plan folder>/sweep/<screen>/: sweep.json (page-read.mjs), view.png (the window), page.png (the whole page, without what
  * stays in place) and parts/<n>.png, each cut from the same picture the data was read beside: the page stands still for both.
+ * The same visit gives the screen archive its first screen: <plan folder>/screens/<width>/<screen>.png at twice the size, its
+ * elements, and walk.json with address, title and time, in the shape tools/screen-archive reads. Pictures of other companies'
+ * screens stay outside the repository; what is published, and what is masked, is decided there.
  * The browser says what it is (open-browser.mjs); a site that refuses is written down and left.
  */
 import { createRequire } from "node:module";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { launchBrowser, phoneAgent, refusal } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
@@ -67,6 +71,26 @@ async function statesOf(session, page, { button, field }, phone) {
   return out;
 }
 
+/** Links, controls, headings and pictures of the window with what they are drawn in: the list link-tokens.mjs matches to a reference. */
+function elementsIn() {
+  const kinds = { a: "link", button: "button", input: "field", textarea: "field", select: "select", img: "image", h1: "heading1", h2: "heading2", h3: "heading3", nav: "nav", header: "header", footer: "footer" }, out = [], set = (v) => v && v !== "0px";
+  for (const el of document.querySelectorAll("a[href],button,input:not([type=hidden]),textarea,select,[role=button],[role=tab],[role=dialog],[role=search],h1,h2,h3,img,nav,header,footer")) {
+    const r = el.getBoundingClientRect(), s = getComputedStyle(el); if (out.length >= 500) break; if (r.width <= 1 || r.height <= 1 || r.top > innerHeight || s.visibility === "hidden" || s.display === "none" || +s.opacity <= 0.05) continue;
+    out.push({ type: el.getAttribute("role") || (kinds[el.tagName.toLowerCase()] ?? el.tagName.toLowerCase()), label: (el.getAttribute("aria-label") || el.getAttribute("alt") || el.getAttribute("placeholder") || el.innerText || el.getAttribute("title") || "").replace(/\s+/g, " ").trim().slice(0, 80), ...(el.tagName === "A" ? { href: String(el.href).slice(0, 200) } : {}),
+      style: { color: s.color, ...(s.backgroundColor !== "rgba(0, 0, 0, 0)" ? { background: s.backgroundColor } : {}), ...(set(s.borderTopWidth) && s.borderTopStyle !== "none" ? { border: s.borderTopColor } : {}), ...(set(s.borderTopLeftRadius) ? { radius: s.borderTopLeftRadius } : {}), fontSize: s.fontSize, fontWeight: s.fontWeight, fontFamily: s.fontFamily.split(",")[0].replace(/["']/g, "").trim() }, x: Math.round(r.left + scrollX), y: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height) });
+  }
+  return out;
+}
+const outside = (dir) => { try { execFileSync("git", ["-C", dir, "rev-parse", "--is-inside-work-tree"], { stdio: "pipe" }); return false; } catch { return true; } };
+/** The window of a sweep as a still of the screen archive. Never inside a repository. */
+export function keep(home, plan, surface, data) {
+  const width = data.page.width, dir = join(home, "screens", String(width)); mkdirSync(dir, { recursive: true }); if (!outside(dir)) throw new Error(`${dir} is inside a git work tree; stills are kept outside repositories`);
+  copyFileSync(join(home, "sweep", surface.id, "view.png"), join(dir, `${surface.id}.png`)); copyFileSync(join(home, "sweep", surface.id, "elements.json"), join(dir, `${surface.id}.elements.json`));
+  const file = join(home, "screens", "walk.json"), walk = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { slug: plan.id, name: plan.id, reference: plan.id, platform: "web", origin: new URL(plan.surfaces[0].url).origin, browser: "Chrome without a window, signed out", records: [] };
+  const { userAgent } = data, record = { key: surface.id, type: surface.type ?? null, title: data.page.title, note: surface.why ?? null, state: null, patterns: [], width, viewport: { width, height: data.page.fold }, scale: SCALE, userAgent, requested: surface.url, url: data.url, status: data.status, shotAt: data.shotAt, steps: [], errors: [], blocked: false };
+  walk.shot = data.shotAt.slice(0, 10); walk.records = [...walk.records.filter((r) => r.key !== surface.id || r.width !== width), record]; writeFileSync(file, JSON.stringify(walk, null, 1) + "\n");
+}
+
 export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR" }, out) {
   const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
   const context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
@@ -89,7 +113,7 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
     /* as a visitor meets it: with what stays in place */
     await stand(page);
     const window_ = { width, height: fold, fold }, met = elementsOf(await snapshot(session), window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
-    writeFileSync(join(out, "view.png"), view);
+    writeFileSync(join(out, "view.png"), view); const elements = await page.evaluate(elementsIn), shotAt = new Date().toISOString();
     /* the page itself: what stays in place would lie over it */
     const tall = await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo(0, 0); return document.documentElement.scrollHeight; }), height = Math.min(tall, LONGEST);
     await page.waitForTimeout(150);
@@ -108,8 +132,9 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
     }
     const states = await statesOf(session, page, mainControls(els), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));
     const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
+    writeFileSync(join(out, "elements.json"), JSON.stringify(elements, null, 1) + "\n");
     const data = {
-      url: page.url(), asked: url, read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
+      url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
       surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
       pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
       layout: readLayout(els, size), states, vars, parts,
@@ -126,6 +151,7 @@ if (process.argv[1]?.endsWith("fill/sweep.mjs")) {
   for (const surface of plan.surfaces) {
     if (only && !only.includes(surface.id)) continue;
     const d = await sweep(browser, { locale: plan.locale, ...surface }, join(dirname(planFile), "sweep", surface.id)).catch((error) => ({ failed: String(error).slice(0, 300) }));
+    if (!d.refused && !d.failed) keep(dirname(planFile), plan, surface, d);
     console.log(surface.id, d.refused ? `refused: ${d.refused}` : d.failed ? `failed: ${d.failed}` : `${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}`);
   }
   await Promise.race([browser.close(), new Promise((done) => setTimeout(done, 5000))]); process.exit(0);

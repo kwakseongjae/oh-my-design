@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 455,
-  "sources": 4164,
+  "sources": 4168,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
     "official-doc": 1999,
-    "product-surface": 1740
+    "product-surface": 1744
   },
   "references": {
     "1111": {
@@ -16438,6 +16438,12 @@
           "host": "hangeul.naver.com"
         },
         {
+          "id": "home-live",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
+          "host": "www.naver.com"
+        },
+        {
           "id": "join-phone-live",
           "kind": "product-surface",
           "captured": "2026-12-30",
@@ -16502,6 +16508,12 @@
           "kind": "product-surface",
           "captured": "2026-12-29",
           "host": "search.naver.com"
+        },
+        {
+          "id": "search-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
+          "host": "m.search.naver.com"
         }
       ]
     },
@@ -21048,7 +21060,7 @@
       ]
     },
     "samsung": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "claims": 0,
       "sources": [
         {
@@ -21073,6 +21085,18 @@
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-13",
+          "host": "www.samsung.com"
+        },
+        {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
+          "host": "www.samsung.com"
+        },
+        {
+          "id": "list-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-30",
           "host": "www.samsung.com"
         },
         {
