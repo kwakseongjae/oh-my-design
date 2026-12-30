@@ -73,6 +73,42 @@
         "kind": "product-surface",
         "url": "https://www.1111.com.tw/",
         "captured": "2026-11-03"
+      },
+      {
+        "id": "control-404-2026-11-03",
+        "kind": "product-surface",
+        "url": "https://www.1111.com.tw/zz-this-does-not-exist",
+        "captured": "2026-11-03"
+      },
+      {
+        "id": "control-error-target-2026-11-03",
+        "kind": "product-surface",
+        "url": "https://www.1111.com.tw/help/404r.asp?aspxerrorpath=/zz-this-does-not-exist",
+        "captured": "2026-11-03"
+      },
+      {
+        "id": "company-2026-11-03",
+        "kind": "official-doc",
+        "url": "https://www.1111.com.tw/13SP/summary/index.asp",
+        "captured": "2026-11-03"
+      },
+      {
+        "id": "privacy-redirect-2026-11-03",
+        "kind": "official-doc",
+        "url": "https://www.1111.com.tw/help/privacy",
+        "captured": "2026-11-03"
+      },
+      {
+        "id": "imprint-2026-11-03",
+        "kind": "official-doc",
+        "url": "https://www.1111.com.tw/policies",
+        "captured": "2026-11-03"
+      },
+      {
+        "id": "product-guide-2026-11-03",
+        "kind": "official-doc",
+        "url": "https://www.1111.com.tw/introduce",
+        "captured": "2026-11-03"
       }
     ],
     "conflicts": [],

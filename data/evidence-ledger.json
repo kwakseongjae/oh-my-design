@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 456,
-  "sources": 4159,
+  "sources": 4165,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
-    "official-doc": 1999,
-    "product-surface": 1735
+    "official-doc": 2003,
+    "product-surface": 1737
   },
   "references": {
     "104": {
@@ -70,9 +70,27 @@
           "host": "www.1111.com.tw"
         },
         {
+          "id": "company-2026-11-03",
+          "kind": "official-doc",
+          "captured": "2026-11-03",
+          "host": "www.1111.com.tw"
+        },
+        {
           "id": "control-404",
           "kind": "product-surface",
           "captured": "2026-11-12",
+          "host": "www.1111.com.tw"
+        },
+        {
+          "id": "control-404-2026-11-03",
+          "kind": "product-surface",
+          "captured": "2026-11-03",
+          "host": "www.1111.com.tw"
+        },
+        {
+          "id": "control-error-target-2026-11-03",
+          "kind": "product-surface",
+          "captured": "2026-11-03",
           "host": "www.1111.com.tw"
         },
         {
@@ -91,6 +109,24 @@
           "id": "imprint",
           "kind": "official-doc",
           "captured": "2026-11-12",
+          "host": "www.1111.com.tw"
+        },
+        {
+          "id": "imprint-2026-11-03",
+          "kind": "official-doc",
+          "captured": "2026-11-03",
+          "host": "www.1111.com.tw"
+        },
+        {
+          "id": "privacy-redirect-2026-11-03",
+          "kind": "official-doc",
+          "captured": "2026-11-03",
+          "host": "www.1111.com.tw"
+        },
+        {
+          "id": "product-guide-2026-11-03",
+          "kind": "official-doc",
+          "captured": "2026-11-03",
           "host": "www.1111.com.tw"
         },
         {

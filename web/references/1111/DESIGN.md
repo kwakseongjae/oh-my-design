@@ -173,6 +173,8 @@ The official introduction names students, new graduates, salaried workers, mid/s
 - **home-blue-background** `#f5f8ff` — `--color-home-blue-bg`; the background of 16 elements in the census.
 - **home-red-background** `#fcf5f5` — `--color-home-red-bg`; the background of 4 elements in the census.
 
+The site's own CSS names for these, read on 2026-11-03: word `--color-word` and `--color-gray-700`; foreground `--color-word-3` and `--color-gray-600`; control-heading `--color-gray-800`; divider `--color-gray-200`; control-line `--color-footer` and `--color-gray-100`; service-surface `--color-gray-50`; active-section `--color-home-blue-500`; job-title `--color-home-blue-700`; active-job-tab `--color-home-red-600`.
+
 The main interface accent is `#2066ec`, not a sampled pixel from the red logo. The search button has two distinct darker interaction fills. Colours whose census counts did not identify a usable role are omitted from tokens; the full candidate-by-candidate decisions are in report.md.
 
 ### Declared in the site's CSS; not seen painted on this measured page
@@ -283,7 +285,7 @@ Visible search label 15px/400; occupation and navigation labels and service-card
 
 ## Layout
 
-At 1440px viewport width the surveyed hero anchor spans 1320px from x=60. The header navigation controls are 64px tall; the fixed-element list reports a 65px header box including its boundary. It precedes the campaign banner. The search bar groups occupation, location, keyword entry and search action in one white horizontal surface. Identity tabs, compact service cards and a four-column vacancy view follow. Further down, company modules, campaign images, tools and editorial links precede the feature explanation and footer. The full survey screenshot is 1440×5026px.
+At 1440px viewport width the surveyed hero anchor spans 1320px from x=60, the site's `--width-lg-content`. The header navigation controls are 64px tall, its `--height-header-desktop`; the fixed-element list reports a 65px header box including its boundary. It precedes the campaign banner. The search bar groups occupation, location, keyword entry and search action in one white horizontal surface. Identity tabs, compact service cards and a four-column vacancy view follow. Further down, company modules, campaign images, tools and editorial links precede the feature explanation and footer. The full survey screenshot is 1440×5026px.
 
 Keep job title, employer, salary, location and experience as distinct lines when reproducing the observed vacancy-card hierarchy. The carousel contents can change between capture passes; measured geometry belongs to the identified control, not a fixed job listing.
 
@@ -312,14 +314,16 @@ The service-card link computes `all 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0s`. The o
 The following five components come directly from compiled/components.yaml. Their recorded fonts and foregrounds use the visible child label where one was captured.
 
 - **Search:** 60×40px, 8px radius, zero padding; `#2066ec` with a white `#ffffff` 15px/400 child label. Hover `#1e5fdb`; press `#1b57ca` plus a 3px `rgba(32, 102, 236, 0.12)` shadow. Keyboard focus uses the hover fill and that shadow. The container's inherited `#343a40` is not its visible label colour.
-- **Occupation filter:** 171×40px, 10px radius, 7px 16px padding; transparent on the white search bar, `#212529` label at 16px/500. Hover and press fill it with `#e9ecef`.
-- **職接配 navigation link:** 76×64px, square, 1px 0px 0px padding; transparent on white, `#2066ec` visible label at 16px/500. Hover and press reveal a 2px bottom border of the same blue.
-- **各地人力銀行 service card link:** 226.9×66px, 16px radius, 8px 16px padding, `#f8f9fa` background and 1px `#e9ecef` border. Heading `#212529` at 16px/500; inherited anchor ink `#343a40`. Hover and press add shadow and 30px backdrop blur without changing its fill.
+- **Occupation filter:** 171×40px, 10px radius, 7px 16px padding; transparent on the white search bar, `#212529` label at 16px/500; the button around the label is set at 14px/500 with a 22.4px line height. Hover and press fill it with `#e9ecef`.
+- **職接配 navigation link:** 76×64px, square, 1px 0px 0px padding; transparent on white, `#2066ec` visible label at 16px/500, a link to `/job-pair`. Hover and press reveal a 2px bottom border of the same blue.
+- **各地人力銀行 service card link:** 226.9×66px, 16px radius, 8px 16px padding, `#f8f9fa` background and 1px `#e9ecef` border. Heading `#212529` at 16px/500, subtitle 活動資訊一覽 `#495057`; inherited anchor ink `#343a40`. It links to `https://job-fair.1111.com.tw/`. Hover and press add shadow and 30px backdrop blur without changing its fill.
 - **AI 小精靈 tool card link:** 225.6×224px, transparent square anchor, zero padding; heading `#212529` at 20px/500. The inner rounded div, rather than the anchor, receives the border, blur and shadows described under Elevation & Depth.
 
-The search input stays prose-only: 284×40px, 8px radius, 8px 40px padding, white `#ffffff` fill, `#495057` ink at 16px/400. Hover produces no measured change. Press and keyboard focus produce an `auto` outline, which is excluded from brand states.
+The search input stays prose-only: 284×40px, 8px radius, 8px 40px padding, white `#ffffff` fill, `#495057` ink at 16px/400, without border or rest shadow. Hover produces no measured change. Press and keyboard focus produce an `auto` outline, which is excluded from brand states.
 
-The job-title link stays prose-only as well: 行政助理 measured 176×27px, without padding, border or shadow, `#0f47b8` at 18px/500 with a 27px line height. Its hover and press were not measured; keyboard focus shows only the browser's `auto` outline.
+The job-title link stays prose-only as well: 行政助理 (2026-11-03, `/job/132836124/`) measured 176×27px, with 0px corners and padding, a transparent background over white, no border or shadow, `#0f47b8` at 18px/500 with a 27px line height. Its hover and press were not measured; keyboard focus shows only the browser's `auto` outline.
+
+The selected tab of the AI recommendation panel was read at rest only (2026-11-03): 40px high, 40px radius, `8px 20px` padding, a white 16px/500 label on `#cf2323`.
 
 Corner-radius tokens map to measured elements: 0px navigation and outer tool-card anchor; 8px search button/input; 10px occupation filter; 16px service card; 24px campaign-image links; 40px hero-banner anchor and section-tab buttons. A radius on an outer link does not describe every nested visual surface.
 
@@ -334,12 +338,13 @@ Hover and press were measured with actual `:hover`/`:active` matches; keyboard f
 - Use the measured blue search action, its white label and its distinct hover/pressed fills.
 - Preserve the service card's subtle border and state-dependent shadow/blur.
 - Apply AI-tool effects to the inner visual panel; preserve the outer anchor geometry separately.
+- Do not give every job card the service card's shadow and blur: only the service-card link was measured with them.
 - Do not turn the browser's `auto` outline into a proprietary focus token.
 - Do not render Roboto as a verified loaded brand font or assign job-listing advertisers' imagery to 1111's brand palette.
 
 ## Voice & Tone
 
-Homepage labels are task-oriented: “搜尋”, “填寫求職偏好” and “AI 履歷健檢”. Supporting copy frames the AI assistant as a job-search companion: “你的智慧求職好夥伴，精準推薦合適職缺”. The product guide is more conversational: “找工作求職懶人包，帶你見招拆招！” ([guide](https://www.1111.com.tw/introduce)). Use direct task names and short explanations of what the tool helps the jobseeker do. This is an inference from the observed copy, not an official voice guide.
+Homepage labels are task-oriented: “搜尋”, “填寫求職偏好” and “AI 履歷健檢”. Supporting copy frames the AI assistant as a job-search companion: “你的智慧求職好夥伴，精準推薦合適職缺”. The product guide is more conversational: “找工作求職懶人包，帶你見招拆招！” ([guide](https://www.1111.com.tw/introduce)). The terms open with a promise to protect personal data and to make looking for a job safer ([terms](https://www.1111.com.tw/policies)). Use direct task names and short explanations of what the tool helps the jobseeker do. This is an inference from the observed copy, not an official voice guide.
 
 ## Agent Prompt Guide
 
