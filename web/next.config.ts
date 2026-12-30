@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
     "/api/mcp": ["./references/*/DESIGN.md", "./references/*/reference.json"],
     // Searches the same files at request time.
     "/find.md": ["./references/*/DESIGN.md", "./references/*/reference.json"],
+    "/api/newyear": ["./src/data/newyear/*.jpg"],
   },
   // The Agent Skill is a static copy of skills-for-agents/ (the site build cannot
   // read above web/); src/app/agents.md/doors.test.ts keeps the two equal.
