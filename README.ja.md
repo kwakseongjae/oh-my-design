@@ -21,9 +21,9 @@ AI コーディングエージェントは React をそつなく書きます。�
 
 oh-my-design は、その両方を教えます。
 
-![三つの DESIGN.md で同じ画面を組み直す様子：Toss、freee、104](docs/readme/genui-ja.webp)
+![三つの DESIGN.md で同じ画面を組み直す様子：Toss、freee、台灣高鐵](docs/readme/genui-ja.webp)
 
-<sub>一つの画面に三つの DESIGN.md：Toss（韓国）、freee（日本）、104（台湾）。画面の値はすべてアーカイブから取っています。<a href="https://oh-my-design.kr/ja">oh-my-design.kr</a> で実際に操作できます。</sub>
+<sub>一つの画面に三つの DESIGN.md：Toss（韓国）、freee（日本）、台灣高鐵（台湾）。画面の値はすべてアーカイブから取っています。<a href="https://oh-my-design.kr/ja">oh-my-design.kr</a> で実際に操作できます。</sub>
 
 ```bash
 npx oh-my-design-cli@latest

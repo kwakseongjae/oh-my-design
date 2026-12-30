@@ -29,6 +29,8 @@ const DEST = path.join(PKG_ROOT, 'data', 'references');
 const MANIFEST = path.join(PKG_ROOT, 'data', 'reference-manifest.json');
 const AST_SRC = path.join(REPO_ROOT, 'web', 'src', 'data', 'reference-ast.generated.json');
 const AST_DEST = path.join(PKG_ROOT, 'data', 'reference-ast.json');
+const MERGED_SRC = path.join(REPO_ROOT, 'web', 'src', 'data', 'merged-references.json');
+const MERGED_DEST = path.join(PKG_ROOT, 'data', 'merged-references.json');
 
 function sha256(buffer) {
   return createHash('sha256').update(buffer).digest('hex');
@@ -78,6 +80,11 @@ async function main() {
     }
   }
   await writeFile(AST_DEST, astBuffer);
+  const merged = await readFile(MERGED_SRC);
+  for (const [removed, kept] of Object.entries(JSON.parse(merged.toString('utf8')))) {
+    if (!astIds.includes(kept) || astIds.includes(removed)) throw new Error(`[sync-data] merged reference drift: ${removed} -> ${kept}`);
+  }
+  await writeFile(MERGED_DEST, merged);
   const manifest = {
     schemaVersion: 1,
     generatedFrom: 'web/references',

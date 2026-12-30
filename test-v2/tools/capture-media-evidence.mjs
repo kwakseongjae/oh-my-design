@@ -25,7 +25,7 @@
  *   node capture-media-evidence.mjs --brand musinsa --url https://www.musinsa.com/category/001
  */
 
-import { chromium } from "playwright-core";
+import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -210,7 +210,7 @@ const captureDir = join(outDir, "capture");
 mkdirSync(captureDir, { recursive: true });
 
 const startedAt = Date.now();
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await launchBrowser();
 const context = await browser.newContext({
   viewport: SURFACES[0].viewport,
   deviceScaleFactor: 2,

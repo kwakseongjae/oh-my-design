@@ -48,7 +48,7 @@ const BY_USE: Partial<Record<Field, string>> = {
   media: "17live abema bilibili cgv dailymotion dmm epidemicsound flo genie kbs kkbox laftel megabox melon netflix soop spoon spotify tver tving twitch unext watcha wavve",
   game: "bahamut cygames devsisters kakaogames krafton ncsoft nexon nintendo rayark sega shiftup",
   social: "dcard discord douyin everytime hatena hyperconnect kakao line meta mixi note nrise pairs patreon pinterest pixnet reddit snapchat spindle teamblind weibo weverse xiaohongshu zepeto zhihu",
-  jobs: "1111 1111-jobbank coconala doda jobkorea jobplanet kmong soomgo thumbtack timee wantedly yourator",
+  jobs: "1111 coconala doda jobkorea jobplanet kmong soomgo thumbtack timee wantedly yourator",
   home: "591 dabang hogangnono ohouse peterpanz zigbang",
   device: "acer apple cuboai dell dji hp htc huawei nvidia oura panasonic samsung sony tsmc",
   portal: "ecosia google ibm microsoft naver",

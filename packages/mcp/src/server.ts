@@ -1,7 +1,8 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
   loadAllReferences,
   getReference,
+  mergedReferences,
   getDisplayName,
   summarize,
 } from './data.js';
@@ -127,6 +128,18 @@ export function createServer(): McpServer {
       },
     );
   }
+
+  // The address of a reference that was merged into another still opens; it is not listed, since the one that stayed is.
+  server.registerResource(
+    'merged-reference',
+    new ResourceTemplate('design://{id}', { list: undefined }),
+    { title: 'A reference under an id it had before', mimeType: 'text/markdown' },
+    async (resourceUri, { id }) => {
+      const r = Object.hasOwn(mergedReferences(), String(id)) ? getReference(String(id)) : undefined;
+      if (!r) throw new Error(`Reference ${String(id)} not found`);
+      return { contents: [{ uri: resourceUri.href, mimeType: 'text/markdown', text: r.raw }] };
+    },
+  );
 
   // -------- Prompts --------
   server.registerPrompt(

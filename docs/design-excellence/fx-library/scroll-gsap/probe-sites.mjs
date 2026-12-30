@@ -1,10 +1,9 @@
 /** probe-sites.mjs — 실제 사이트를 열어 (a) 어떤 스크롤 라이브러리가 살아 있는지, (b) 스크롤 시 실제로
  *  변형되는 요소가 몇 개인지 측정한다. 스크린샷은 남기지 않는다(용량). 실패는 실패로 기록. */
-import { resolve } from "node:path"; import { pathToFileURL } from "node:url";
-const { chromiumRuntime } = await import(pathToFileURL(resolve(process.cwd(), "../../../test-v2/tools/lib/browser.mjs")).href);
-const { chromium, launchOptions } = chromiumRuntime();
+// 자동 읽기를 거절한 사이트 목록을 아는 공용 도구로만 연다. 그것이 없는 곳(npm 패키지, 스킬 사본)에서는 시작하지 않는다.
+import { launchBrowser } from "../../../../web/scripts/lib/open-browser.mjs";
 const SITES = process.argv.slice(2);
-const b = await chromium.launch(launchOptions);
+const b = await launchBrowser();
 for (const url of SITES) {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();

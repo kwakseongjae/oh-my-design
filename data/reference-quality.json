@@ -1,45 +1,23 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-30",
   "generator": "scripts/build-reference-quality-data.mjs",
-  "count": 621,
+  "count": 619,
   "counts": {
-    "verified_v2": 457,
+    "verified_v2": 455,
     "partial": 86,
     "legacy_snapshot": 78,
-    "total": 621
+    "total": 619
   },
   "items": [
-    {
-      "id": "104",
-      "status": "verified_v2",
-      "verified_at": "2026-07-14",
-      "next_reverify_at": "2027-01-09",
-      "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 7,
-      "conflict_count": 0,
-      "reason_codes": []
-    },
     {
       "id": "1111",
       "status": "verified_v2",
       "verified_at": "2026-11-12",
-      "next_reverify_at": "2027-05-11",
-      "evidence_coverage": 1,
-      "surface_count": 1,
-      "source_count": 5,
-      "conflict_count": 0,
-      "reason_codes": []
-    },
-    {
-      "id": "1111-jobbank",
-      "status": "verified_v2",
-      "verified_at": "2026-11-03",
       "next_reverify_at": "2027-05-02",
       "evidence_coverage": 1,
-      "surface_count": 1,
-      "source_count": 7,
+      "surface_count": 2,
+      "source_count": 12,
       "conflict_count": 0,
       "reason_codes": []
     },

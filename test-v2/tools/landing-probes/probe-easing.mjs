@@ -1,11 +1,9 @@
 /** Easing + duration pairs, parsed with paren-aware splitting (the main rig
  *  split on "," and shredded cubic-bezier(...) into fragments). */
-import { createRequire } from "node:module";
+import { launchBrowser } from "../../../web/scripts/lib/open-browser.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-const require = createRequire("/Users/kwakseongjae/Desktop/projects/oh-my-design/test-v2/tools/package.json");
-const { chromium } = require("playwright-core");
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 const COLLECT = () => {
@@ -32,7 +30,7 @@ const COLLECT = () => {
 
 const agg = JSON.parse(readFileSync(join(HERE, "measurements.json"), "utf8"));
 for (const site of agg.sites) {
-  const b = await chromium.launch({ channel: "chrome" });
+  const b = await launchBrowser();
   const c = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: site.site === "toss" || site.site === "apple-iphone" ? "ko-KR" : "en-US", colorScheme: "light" });
   const p = await c.newPage();
   try {

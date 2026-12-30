@@ -184,6 +184,8 @@ const fp = JSON.parse(readFileSync(FP_PATHS[0], 'utf-8'));
 const oldCount = fp.count;
 const have = new Set(fp.items.map(i => i.id));
 const missing = ids.filter(i => !have.has(i));
+const gone = [...have].filter(i => !ids.includes(i)); // a removed reference keeps no fingerprint
+fp.items = fp.items.filter(i => !gone.includes(i.id));
 for (const rid of missing) {
   const { fm, md } = frontmatter(rid);
   const prose = sec1Prose(md);
@@ -210,7 +212,7 @@ if (!DRY) {
   const body = JSON.stringify(fp, null, 1) + '\n';
   for (const p of FP_PATHS) writeFileSync(p, body);
 }
-console.log(`[fingerprints] count ${oldCount} -> ${fp.count} (${missing.length} added, mirrors x${FP_PATHS.length})`);
+console.log(`[fingerprints] count ${oldCount} -> ${fp.count} (${missing.length} added, ${gone.length} removed, mirrors x${FP_PATHS.length})`);
 
 // ── 3. design-md mirror ────────────────────────────────────────────────
 if (!DRY) {

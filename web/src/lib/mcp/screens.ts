@@ -256,8 +256,8 @@ function counts(cards: ScreenCard[]) {
   };
 }
 
-function serviceFor(manifest: PublicManifest | null, id: string): Service | null {
-  summaryFor(id); // An id outside the catalog is an error, as in every reference tool.
+function serviceFor(manifest: PublicManifest | null, asked: string): Service | null {
+  const { id } = summaryFor(asked); // An id outside the catalog is an error, as in every reference tool.
   return servicesOf(manifest).find((s) => s.summary.id === id) ?? null;
 }
 
@@ -299,7 +299,7 @@ function typeMatching(types: string[], wanted: string): string | null {
 export function searchScreens(args: ToolInput<"search_screens">, manifest: PublicManifest | null = COMMITTED_MANIFEST) {
   const services = servicesOf(manifest);
   if (!services.length) return screensEnvelope(manifest, { total: 0, results: [] });
-  if (args.service) summaryFor(args.service); // an id outside the catalog is an error, as in every reference tool
+  const service = args.service && summaryFor(args.service).id; // an id outside the catalog is an error, as in every reference tool
   let type: string | null = null;
   if (args.type) {
     const types = [...new Set(services.flatMap((s) => s.cards.map((card) => card.type)))];
@@ -310,9 +310,9 @@ export function searchScreens(args: ToolInput<"search_screens">, manifest: Publi
   const categories = args.category?.map(lower);
   const words = terms(args.query);
   const absent: string[] = [];
-  if (args.service && !services.some((s) => s.summary.id === args.service)) absent.push(`screens.${args.service}`);
+  if (service && !services.some((s) => s.summary.id === service)) absent.push(`screens.${service}`);
   const hits = services
-    .filter((s) => (!args.service || s.summary.id === args.service) && (!countries?.length || countries.includes(lower(s.summary.country))) && (!categories?.length || categories.includes(lower(s.summary.category))))
+    .filter((s) => (!service || s.summary.id === service) && (!countries?.length || countries.includes(lower(s.summary.country))) && (!categories?.length || categories.includes(lower(s.summary.category))))
     .flatMap((s, order) => s.cards
       .filter((card) => (!type || card.type === type) && (!args.device || devicesOfCard(card).includes(args.device)))
       .map((card, index) => {
@@ -358,9 +358,9 @@ function nextFor(id: string, key?: string) {
   };
 }
 
-export function getServiceScreens({ id, device }: ToolInput<"get_service_screens">, manifest: PublicManifest | null = COMMITTED_MANIFEST) {
+export function getServiceScreens({ id: asked, device }: ToolInput<"get_service_screens">, manifest: PublicManifest | null = COMMITTED_MANIFEST) {
   if (!servicesOf(manifest).length) return screensEnvelope(manifest, { groups: [] });
-  const reference = summaryFor(id);
+  const reference = summaryFor(asked), { id } = reference;
   const s = serviceFor(manifest, id);
   if (!s) return screensEnvelope(manifest, { reference, groups: [], next: nextFor(id) }, [...reference.absent, `screens.${id}`]);
   const cards = device ? s.cards.filter((card) => devicesOfCard(card).includes(device)) : s.cards;
@@ -389,13 +389,13 @@ const NOT_KNOWN = [
 ];
 
 export function getScreenContext(
-  { id, key, include = [...CONTEXT_GROUPS], evidence }: ToolInput<"get_screen_context">,
+  { id: asked, key, include = [...CONTEXT_GROUPS], evidence }: ToolInput<"get_screen_context">,
   manifest: PublicManifest | null = COMMITTED_MANIFEST,
   outlines: Outlines = COMMITTED_OUTLINES,
   budget: number = MAX_RESPONSE_BYTES,
 ) {
   if (!servicesOf(manifest).length) return screensEnvelope(manifest, {});
-  const reference = summaryFor(id);
+  const reference = summaryFor(asked), { id } = reference;
   const s = serviceFor(manifest, id);
   const card = s?.cards.find((c) => c.key === key);
   if (!s || !card) throw new CatalogError("unknown_screen", `No published screen '${key}' for '${id}'. Use get_service_screens or search_screens for the keys there are.`);
