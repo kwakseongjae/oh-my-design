@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import sharp from "sharp";
 import Page, { generateMetadata } from "@/app/(ko)/2027/page";
 import NoticePage, { generateMetadata as noticeMetadata } from "@/app/(ko)/2027/notice/page";
+import PrivacyPage from "@/app/(en)/privacy/page";
+import PrivacyKoPage from "@/app/(en)/privacy/ko/page";
 import sitemap from "@/app/sitemap";
 import { CONTACT_EMAIL } from "@/components/brand-a/copy/r11-chrome";
 import { LOOKS, LOOK_NAMES, type Look } from "@/lib/newyear/looks";
@@ -19,6 +21,9 @@ const nothing = () => {};
 const textOf = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
 const open = () => { vi.stubEnv("NEWYEAR_OPEN", "1"); vi.stubEnv("OMD_OPENAI_API_KEY", "test"); };
 afterEach(() => vi.unstubAllEnvs());
+const privacy = () => [<PrivacyPage key="en" />, <PrivacyKoPage key="ko" />].map((page) => textOf(renderToStaticMarkup(page)));
+/** The numbers of the Korean page's sections, in the order they stand. */
+const numbers = (text: string) => [...text.matchAll(/제(\d+)조 \(/g)].map(([, n]) => Number(n));
 
 describe("while the event is closed", () => {
   beforeEach(() => { vi.stubEnv("NEWYEAR_OPEN", ""); vi.stubEnv("OMD_OPENAI_API_KEY", "test"); });
@@ -27,12 +32,27 @@ describe("while the event is closed", () => {
     expect(() => NoticePage()).toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
     expect([generateMetadata(), noticeMetadata()]).toEqual([{}, {}]);
   });
+  it("the privacy pages do not speak of it", () => {
+    const [en, ko] = privacy();
+    for (const text of [en, ko]) expect(text).not.toMatch(/OpenAI|New Year|새해/);
+    expect([en.includes("Last updated: December 28, 2026"), ko.includes("시행일자: 2026년 12월 28일")]).toEqual([true, true]);
+    expect(numbers(ko)).toEqual(Array.from({ length: 13 }, (_, i) => i + 1));
+  });
   it("the sitemap does not know it", () => expect(sitemap().some(({ url }) => url.includes("/2027"))).toBe(false));
 });
 
 describe("while it is open", () => {
   beforeEach(open);
   it("the sitemap has the page, not the notice", () => expect(sitemap().filter(({ url }) => url.includes("/2027")).map(({ url }) => url)).toEqual([ADDRESS]));
+  it("the privacy pages say what is sent where, and name OpenAI among those who get something", () => {
+    const [en, ko] = privacy();
+    expect(numbers(ko)).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
+    for (const said of [
+      "제13조 ( 새해 포스터 행사 ) 새해 포스터 행사는 1월 8일 오전 9시까지 열립니다. AI로 그리는 느낌을 고르고 두 가지에 동의하시면, 고르신 사진 한 장을 포스터를 그리려고 미국의 OpenAI에 보냅니다. 저희는 사진과 포스터를 저장하지 않습니다. OpenAI는 나쁜 쓰임을 막으려고 최대 30일 보관할 수 있고, 법에 따라 더 오래 보관할 수도 있습니다. 배민 느낌은 사진을 보내지 않습니다.",
+      "OpenAI — 새해 포스터 그리기", "이전받는 자(수탁자): OpenAI", "이전 항목: 고르신 사진 한 장", "시행일자: 2026년 12월 31일",
+    ]) expect(ko.replace(/제(\d+)조 \((.+?)\)/g, "제$1조 ( $2 )").replace(/ +/g, " ")).toContain(said);
+    for (const said of ["The New Year poster event is open until 9:00 a.m. on January 8, Korean time.", "The Baemin look does not send your photo.", "we also use OpenAI , in the United States", "Last updated: December 31, 2026"]) expect(en).toContain(said);
+  });
   it("it has its own title and picture, and the notice is shared under its own title", async () => {
     const { title, openGraph, alternates } = generateMetadata();
     expect(title).toContain("새해 포스터");

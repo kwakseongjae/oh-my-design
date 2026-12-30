@@ -6,8 +6,10 @@ import { SiteFooterA } from "@/components/brand-a/site-footer";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ManageConsentButton } from "@/components/manage-consent-button";
+import { isOpen } from "@/lib/newyear/open.server";
 
-const UPDATED = "December 28, 2026";
+/** The New Year event is a part of this page only while it is open; its day is the day it opens. */
+const updated = (event: boolean) => (event ? "December 31, 2026" : "December 28, 2026");
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy — oh-my-design",
@@ -27,6 +29,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function PrivacyPage() {
+  const event = isOpen(), UPDATED = updated(event);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeaderA />
@@ -113,6 +116,13 @@ export default function PrivacyPage() {
             the EEA. Google LLC self-certifies under the EU–US Data Privacy
             Framework.
           </p>
+          {event ? (
+            <p>
+              For the New Year poster event we also use{" "}
+              <strong className="font-medium text-foreground">OpenAI</strong>, in the United States, to draw
+              the poster. It gets the one photo you agreed to send, over an encrypted connection.
+            </p>
+          ) : null}
         </Section>
 
         <Section title="Read-only connector (MCP)">
@@ -128,6 +138,18 @@ export default function PrivacyPage() {
             address, so it can appear in the access logs of our host, Vercel. We do not store or count it ourselves.
           </p>
         </Section>
+
+        {event ? (
+          <Section title="New Year poster event">
+            <p>
+              The New Year poster event is open until 9:00 a.m. on January 8, Korean time. If you
+              choose a look that is drawn by AI and agree to both points, we send the one photo you
+              chose to OpenAI in the United States to draw the poster. We do not store the photo or
+              the poster. OpenAI may keep them for up to 30 days to prevent misuse, and longer where
+              the law requires it. The Baemin look does not send your photo.
+            </p>
+          </Section>
+        ) : null}
 
         <Section title="Your choices">
           <p>

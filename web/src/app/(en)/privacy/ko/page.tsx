@@ -6,8 +6,10 @@ import { SiteFooterA } from "@/components/brand-a/site-footer";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ManageConsentButton } from "@/components/manage-consent-button";
+import { isOpen } from "@/lib/newyear/open.server";
 
-const UPDATED = "2026년 12월 28일";
+/** The New Year event is a part of this page only while it is open; its day is the day it opens. */
+const updated = (event: boolean) => (event ? "2026년 12월 31일" : "2026년 12월 28일");
 
 export const metadata: Metadata = pageMetadata({
   title: "개인정보 처리방침 — oh-my-design",
@@ -29,6 +31,7 @@ function Section({ n, title, children }: { n: number; title: string; children: R
 }
 
 export default function PrivacyKoPage() {
+  const event = isOpen(), UPDATED = updated(event);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeaderA locale="ko" />
@@ -84,6 +87,7 @@ export default function PrivacyKoPage() {
             <li>Google LLC (Google Analytics, Search Console) — 이용 통계 및 검색 성과 분석</li>
             <li>Vercel, Inc. — 웹사이트 호스팅 및 쿠키 없는 페이지 조회 통계(Web Analytics)</li>
             <li>Upstash, Inc. — 인기 레퍼런스 집계(개인정보 미포함)</li>
+            {event ? <li>OpenAI — 새해 포스터 그리기(동의하고 보내신 사진 한 장)</li> : null}
           </ul>
         </Section>
 
@@ -101,6 +105,19 @@ export default function PrivacyKoPage() {
           </ul>
           <p className="mt-2">Upstash, Inc.(인기 집계 호스팅)는 이벤트명과 레퍼런스
             ID만 저장하므로 개인정보를 국외로 이전하지 않습니다.</p>
+          {event ? (
+            <>
+              <p className="mt-2">새해 포스터 행사에서는 동의하고 보내신 사진이 국외로 이전됩니다.</p>
+              <ul className="ml-4 list-disc space-y-1">
+                <li><strong className="font-medium text-foreground">이전받는 자(수탁자):</strong> OpenAI</li>
+                <li><strong className="font-medium text-foreground">이전 항목:</strong> 고르신 사진 한 장</li>
+                <li><strong className="font-medium text-foreground">이전 국가:</strong> 미국(United States)</li>
+                <li><strong className="font-medium text-foreground">이전 일시 및 방법:</strong> 두 가지에 동의하고 &lsquo;포스터 만들기&rsquo;를 누를 때 암호화된 연결로 전송. 그림을 받지 못해 &lsquo;다시 해 보기&rsquo;를 누르면 한 번 더 전송</li>
+                <li><strong className="font-medium text-foreground">이용 목적 및 보유 기간:</strong> 포스터 그리기 / 최대 30일, 법에 따라 더 오래 보관할 수 있음</li>
+                <li><strong className="font-medium text-foreground">거부 방법 및 효과:</strong> 동의하지 않으면 사진을 보내지 않으며, 배민 느낌만 만들 수 있습니다.</li>
+              </ul>
+            </>
+          ) : null}
         </Section>
 
         <Section n={6} title="정보주체의 권리·의무 및 행사 방법">
@@ -157,7 +174,17 @@ export default function PrivacyKoPage() {
             호스팅 업체(Vercel)의 접속 기록에 남을 수 있습니다. 저희는 이 문구를 따로 저장하거나 집계하지 않습니다.</p>
         </Section>
 
-        <Section n={13} title="처리방침의 변경">
+        {event ? (
+          <Section n={13} title="새해 포스터 행사">
+            <p>새해 포스터 행사는 1월 8일 오전 9시까지 열립니다. AI로 그리는 느낌을 고르고
+              두 가지에 동의하시면, 고르신 사진 한 장을 포스터를 그리려고 미국의 OpenAI에
+              보냅니다. 저희는 사진과 포스터를 저장하지 않습니다. OpenAI는 나쁜 쓰임을
+              막으려고 최대 30일 보관할 수 있고, 법에 따라 더 오래 보관할 수도 있습니다.
+              배민 느낌은 사진을 보내지 않습니다.</p>
+          </Section>
+        ) : null}
+
+        <Section n={event ? 14 : 13} title="처리방침의 변경">
           <p>본 방침의 내용이 변경되는 경우 본 페이지와 상단의 시행일자를 통해
             안내합니다. (시행일자: {UPDATED})</p>
         </Section>
