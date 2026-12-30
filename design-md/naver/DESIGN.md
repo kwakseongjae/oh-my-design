@@ -11,15 +11,12 @@ colors:
   corporate-ink: '#1a1d24'
   corporate-muted: '#717680'
   login-fill: '#03a94d'
-  muted: '#737373'
-  surface-raised: '#f8f9fa'
   phone-ground: '#edf0f4'
-  surface-search: '#f7f7f7'
-  band: '#f0f0f0'
+  surface-raised: '#f8f9fa'
+  keyword-tint: '#eaf3ff'
   ink-strong: '#000000'
-  search-text: '#595959'
-  search-faint: '#a3a3a3'
-  search-link-phone: '#0068c3'
+  muted: '#737373'
+  portal-blue: '#3283fd'
   rise: '#f4361e'
   fall: '#2196f3'
 typography:
@@ -189,30 +186,6 @@ typography:
     lineHeight: 18px
     fontFamily: InterVariable, NanumHuman, IBM Plex Sans KR, sans-serif
     use: navercorp.com labels
-  account-heading:
-    fontSize: 22px
-    fontWeight: 600
-    lineHeight: 28px
-    fontFamily: Pretendard, sans-serif
-    use: heading of a sign-up step
-  account-field:
-    fontSize: 17px
-    fontWeight: 400
-    lineHeight: 22px
-    fontFamily: Pretendard, sans-serif
-    use: label and text of a field on the sign-in form
-  account-button:
-    fontSize: 16px
-    fontWeight: 600
-    lineHeight: 21px
-    fontFamily: Pretendard, sans-serif
-    use: label of a full-width button on the sign-in and sign-up pages
-  account-body:
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 19px
-    fontFamily: Pretendard, sans-serif
-    use: running text on the sign-up pages
   feed-title:
     fontSize: 14.93px
     fontWeight: 400
@@ -220,6 +193,20 @@ typography:
     letterSpacing: '-0.3px'
     fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: title under a photo of the phone home
+  feed-text:
+    fontSize: 14.93px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: text in the panels and cards of the phone home
+  portal-row:
+    fontSize: 14.7px
+    fontWeight: 500
+    lineHeight: 21px
+    letterSpacing: '-0.4px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: title over two lines in a list of the desktop home
   post-author:
     fontSize: 13.87px
     fontWeight: 600
@@ -246,41 +233,6 @@ spacing:
   lg: 16
   xl: 20
 components:
-  button-primary:
-    type: button
-    backgroundColor: '#03a94d'
-    textColor: '#ffffff'
-    rounded: 8px
-    height: 48px
-    typography: 16px / 600 / Pretendard
-    pressed: no brand change
-    focus: no brand change
-    disabled: bg rgba(0, 0, 0, 0.04), fg rgba(0, 0, 0, 0.2)
-    use: 'Primary action of a form at phone width, as wide as the column: signs in (로그인), goes to the next step of signing up (다음)'
-    size: 350px x 48px
-  button-secondary:
-    type: button
-    backgroundColor: rgba(0, 0, 0, 0.04)
-    textColor: '#2e2e2e'
-    rounded: 8px
-    height: 48px
-    typography: 16px / 600 / Pretendard
-    pressed: no brand change
-    focus: no brand change
-    use: 'The lesser choice right under the green button of a form: signs in with a passkey (패스키 로그인), an icon before the words'
-    size: 350px x 48px
-  text-field:
-    type: input
-    backgroundColor: transparent
-    textColor: '#000000'
-    border: '1px solid #e5e5e5 on the bottom edge of the element around it'
-    rounded: 0px
-    height: 37px
-    typography: 17px / 400 / Pretendard
-    pressed: '1px solid #03a94d on the bottom edge of the element around it'
-    focus: '1px solid #03a94d on the bottom edge of the element around it'
-    use: 'Field of the sign-in form, without a box: only the line under it, which turns green when it is pressed or in focus; the label stands in the field and moves up'
-    size: 306px x 37px
   search-input:
     type: input
     backgroundColor: transparent
@@ -425,17 +377,6 @@ components:
     hover: 'fg #595959'
     pressed: 'fg #595959'
     use: Search-results share control at the end of the vertical-tab row (a.bt_share, role=button); tracking -0.3px
-  button-pill:
-    type: button
-    backgroundColor: '#03a94d'
-    textColor: '#ffffff'
-    rounded: 999px
-    height: 32px
-    padding: 8px 10px
-    typography: 12px / 600 / Pretendard
-    pressed: no brand change
-    focus: no brand change
-    use: Small filled button in the bar above the sign-in form that opens the app (앱 열기)
   button-outline:
     type: button
     backgroundColor: transparent
@@ -455,7 +396,6 @@ fonts:
     corporate: NanumHuman
     corporate-latin: InterVariable
     campaign: NanumSquare
-    login: Pretendard
   faces:
     Apple SD Gothic Neo:
       scripts:
@@ -568,19 +508,6 @@ fonts:
       source: https://hangeul.naver.com/font
       licence: OFL-1.1
       distribution: public
-    Pretendard:
-      scripts:
-        - hangul
-        - latin
-      evidence:
-        - live-surface-use
-      surface: sign-in and sign-up pages (nid.naver.com)
-      platforms:
-        - web
-      source: https://github.com/orioncactus/pretendard
-      licence: OFL-1.1
-      distribution: public
-      note: Loaded by the page itself in four weights, unlike the portal and search, which take the face of the device.
 ---
 
 # Design System Inspiration of Naver (네이버)
@@ -593,10 +520,10 @@ A dense white page: green marks the way in, small type and fine lines do the res
 
 Nearly everything stands on white. The blocks of the desktop home are white panels with a small corner, set apart by an outline so faint that it is drawn as a shadow. Sizes stay close together, so weight and grey decide what is read first. The phone home is softer: white pills and photos with rounded corners lie on a pale blue-grey that fades to white. Colour comes from photos and service icons, hardly ever from the interface.
 
-- Green is an entrance: the N, the outline of the search bar, the sign-in button. Tabs and search results are not green.
-- White panels on white, with a faint outline and almost no shadow. The search page parts its blocks with a wide grey band instead.
+- Green is an entrance: the N, the outline of the search bar, the sign-in button. Tabs and links are not green.
+- White panels on white, set apart by a faint outline and almost no shadow.
 - A section name is barely larger than the text below it, but much bolder.
-- In a search result the title is blue and the word one searched for is bold, in the title and in the text.
+- The chosen tab is black and the others are the same black at half strength. No line and no fill marks it.
 - Services are found by their icons: many colours in one row, a short name below each.
 
 This is our reading of the screens, not the company's own words.
@@ -633,29 +560,24 @@ NAVER has not published validated product personas for the inspected portal, sea
 ### By role
 
 **Grounds**
-- `canvas` (`#ffffff`): ground of the pages, panels and results; letters on green
+- `canvas` (`#ffffff`): ground of the pages and panels; letters on green
 - `phone-ground` (`#edf0f4`): top of the phone home; fades to white further down
 - `surface-raised` (`#f8f9fa`): footer, headline bar and widget board of the desktop home
-- `surface-search` (`#f7f7f7`): search bar, related searches and grouped news on the phone search page
-- `band` (`#f0f0f0`): wide band between the blocks of the search page; ring behind a site icon
-- `rgba(0, 0, 0, 0.04)`: fill of the lesser button on the sign-in form
+- `keyword-tint` (`#eaf3ff`): news under a rising search on the phone home
 
 **Text**
-- `ink-strong` (`#000000`): chosen tab, section names, the search one typed
-- `portal-ink` (`#2e2e2e`): running text of the home and the sign-in form
-- `search-text` (`#595959`): text under a search result
-- `muted` (`#737373`): sources, times, field labels, small links
+- `ink-strong` (`#000000`): chosen tab, section names
+- `portal-ink` (`#2e2e2e`): running text of both home pages
+- `muted` (`#737373`): sources, times, small links
 - `rgba(0, 0, 0, 0.5)`: tabs of the desktop home that are not chosen
-- `search-faint` (`#a3a3a3`): date and address above a search result
 
 **Lines**
-- `hairline` (`#e5e5e5`): line under a field, outline of the chips in a result
 - `rgba(0, 0, 0, 0.08)`: lines inside a panel: grid of the news stand, head of a widget
 
 **Accents**
 - `brand` (`#03c75a`): the N and the outline of the desktop search bar
-- `login-fill` (`#03a94d`): sign-in buttons; darker than the green of the logo
-- `search-link-phone` (`#0068c3`): titles and chips of the phone search results
+- `login-fill` (`#03a94d`): sign-in button; darker than the green of the logo
+- `portal-blue` (`#3283fd`): names of advertisers, outline and magnifier of a rising search
 
 **Status**
 - `rise` (`#f4361e`): rising prices, LIVE, Sundays in the calendar
@@ -677,14 +599,7 @@ NAVER has not published validated product personas for the inspected portal, sea
 - **Corporate Ink** (`#1A1D24`): brand-page navigation and section labels.
 - **Corporate Muted** (`#717680`): secondary corporate copy.
 
-Do not use the older `#6633B9` or estimated semantic colors as NAVER tokens without surface-specific live evidence.
-
-### Product screens at phone width
-
-- **muted** (`#737373`): Less important text: the label in an empty field, the links under the form, the notes on the sign-up step. Read on nid.naver.com, 2026-12-30.
-- **surface-raised** (`#f8f9fa`): Panel on a white page: the box with the notes on personal data, the bar that offers the app. Read on nid.naver.com, 2026-12-30.
-
-The main button is not NAVER Green: its fill is `#03a94d`, which the site's stylesheet takes from `--color-primary-background-default`. The logo above it keeps the brighter green.
+Do not promote older `#0068C3`, `#6633B9`, or estimated semantic colors as current universal NAVER tokens without surface-specific live evidence.
 
 ## Typography
 
@@ -696,7 +611,6 @@ The main button is not NAVER Green: its fill is `#03a94d`, which the site's styl
 | The same on Windows | Malgun Gothic | not seen | named in the portal's stack, not seen drawn |
 | m.naver.com, tab bar | NanumSquare Neo | NanumSquare Neo | drawn 2026-12-29 |
 | navercorp.com | NanumHuman | Inter | drawn 2026-12-29 |
-| nid.naver.com, sign-in and sign-up | Pretendard | Pretendard | loaded by the pages, 2026-12-30 |
 | hangeul.naver.com | NanumSquare | NanumSquare | drawn 2026-12-29 |
 
 The portal's stack is `-apple-system, system-ui, "Malgun Gothic", "맑은 고딕", helvetica, "Apple SD Gothic Neo", sans-serif`: it asks for the device's face and loads nothing for text. NAVER publishes no typography standard for its products.
@@ -740,7 +654,7 @@ NAVER has drawn and given away typefaces since 2008, about 150 by its own count,
 | Evidence class | NAVER status |
 |---|---|
 | **Official product-use** | No typography standard is published for NAVER's products |
-| **Live surface-use** | The device's face on portal, search and news; NanumSquare Neo on the mobile tab bar; NanumHuman and Inter on navercorp.com; Pretendard on the sign-in and sign-up pages; NanumSquare on the campaign site |
+| **Live surface-use** | The device's face on portal, search and news; NanumSquare Neo on the mobile tab bar; NanumHuman and Inter on navercorp.com; NanumSquare on the campaign site |
 | **Official distributed asset** | The Nanum family, MaruBuri and Clova Nanum handwriting faces |
 | **Declared-only** | Malgun Gothic on the portal; NanumHumanFull, NanumHumanHero and Pretendard on navercorp.com |
 | **Unresolved** | The faces inside the NAVER app; one search label asks for NanumGothic and loads no file for it |
@@ -765,18 +679,16 @@ NAVER has drawn and given away typefaces since 2008, about 150 by its own count,
 
 - www.naver.com, 1440 wide: content 1280px; 80px from the edge; 16px between blocks; pictures covered 35% of the page when it was read
 - m.naver.com, 390 wide: content 370px; 10px from the edge; pictures covered 59% of the page when it was read
-- m.search.naver.com/search.naver, 390 wide: content 358px; 16px from the edge; 8px between blocks; pictures covered 18% of the page when it was read
-- nid.naver.com/nidlogin.login, 390 wide: content 350px; 20px from the edge; pictures covered 14% of the page when it was read
 
 ### Pictures
 
-- Photo, in feed card; post: Photos posted by users. Rounded where two stand side by side, square where one fills the width.
-- Photo, in search result, post; search result, web page: Small squares with rounded corners, under the text or to its right.
-- Icon, in service shortcut: Filled icons in their own colours, one for each service.
+- Photo, in Feed card; Post: Photos posted by users. Rounded where two stand side by side, square where one fills the width.
+- Photo, in Article row, desktop home: Small and wide, with 4px corners, to the left of the title.
+- Icon, in Service shortcut: Filled icons in their own colours, one for each service.
 
 ### Responsive Behavior
 
-- Buttons, fields and type of the sign-in form, the first step of signing up and the mobile home were read at phone width (390 x 844, 2026-12-30). The rest of the evidence is desktop at 1440×900. Nothing was read in the NAVER app.
+- The two home pages were read at 1440 and at 390 pixels wide; everything else is desktop. Nothing was read in the NAVER app.
 - Preserve 44px-or-larger touch targets when adapting dense portal utilities to narrow layouts.
 - Allow search-result cards to stack before shrinking readable Korean type.
 - Keep the search control visually dominant and avoid horizontal overflow in tab/filter rows.
@@ -808,7 +720,7 @@ The first thing on the page, in the middle: the N, the field, a keyboard, a butt
 
 - part: 708px × 60px · pad 0px 10px 0px 28px · gap 16px · pushed apart after 2 · row · fill canvas · line 1px solid brand · corner round
   - icon: 24px × 24px
-  - text "검색어를 입력해 주세요.": 21px/700 line 24px track -0.4px · hairline
+  - text "검색어를 입력해 주세요.": 21px/700 line 24px track -0.4px · #e5e5e5
   - icon: 23px × 14.5px
   - box: 71px × 40px · pad 0px 1.5px 0px 0px · fill linear-gradient(292deg, rgb(236, 247, 252) 52.18%, rgb(232, 249, 245) 77.2%) · corner round · 20px after the one before
     - picture (drawing): full × 40px · corner round
@@ -857,13 +769,13 @@ Tabs, a bar with one headline, a grid of newspaper logos and a pager in one whit
       - rule: 1px × 15px · rgba(0, 0, 0, 0.15)
       - text "게임 | 경제": portal-tab · rgba(0, 0, 0, 0.5)
   - box: 790px × 50px · pad 0px 20px · gap 12px · pushed apart after 6 · row · fill surface-raised · corner 4px · set in 20px 20px
-    - text "전체언론사": portal-headline line 26px · portal-ink
+    - text "전체언론사": portal-row line 26px · portal-ink
     - icon: 8px × 5px · 5px after the one before
     - rule: 1px × 12px · rgba(0, 0, 0, 0.15)
-    - text (news agency): portal-headline line 26px · portal-ink
+    - text (news agency): portal-row line 26px · portal-ink
     - box: 3px × 3px · fill rgba(0, 0, 0, 0.15) · corner 1.5px · 5.9px after the one before
-    - text (headline): portal-headline line 26px · portal-ink · 6px after the one before
-    - text "뉴스스탠드": portal-headline line 26px · portal-ink
+    - text (headline): portal-row line 26px · portal-ink · 6px after the one before
+    - text "뉴스스탠드": portal-row line 26px · portal-ink
     - rule: 1px × 12px · rgba(0, 0, 0, 0.15)
     - text "뉴스홈": 14.7px/700 line 26px track -0.4px · portal-ink
   - box: 790px × 224px · grid 6 × 4 · ruled rgba(0, 0, 0, 0.08) · line 1px solid rgba(0, 0, 0, 0.08) · corner 4px · centre
@@ -877,17 +789,29 @@ Tabs, a bar with one headline, a grid of newspaper logos and a pager in one whit
     - icon: 18px × 15px
     - icon: 15px × 15px · 18px after the one before
 
+### Article row, desktop home
+
+One article: a photo, a title over two lines and its source. The rows stand in two columns. 2 stand beside each other.
+
+- part: 409px × 116px · pad 0px 4.4px 16px 28px · gap 16px · row
+  - picture (photo): 154px × 100px · corner 4px
+  - column: gap 4px
+    - text (article title): portal-row · portal-ink · 2 lines
+    - row: gap 6px
+      - picture (small picture): 20px × 20px · corner round
+      - text (source): portal-body · muted
+
 ### Keyword of the hour
 
 A search word in a white bar with a blue outline, over the news that explains it.
 
-- part: 370px × 132px · pad 0px 0px 8px · gap 8px · fill #eaf3ff · corner 12px
+- part: 370px × 132px · pad 0px 0px 8px · gap 8px · fill keyword-tint · corner 12px
   - box: full × 52px · pad 0px 218.2px 0px 18px · gap 8px · row · fill canvas · corner 12px · shadow rgb(50, 131, 253) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.04) 0px 0px 6px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px
     - icon: 15px × 15px
     - text (search word): 16px/700 line 36px track -0.3px · portal-ink
     - icon: 15px × 14.5px · 6px after the one before
   - row: gap 17px · set in 18px 8px
-    - text (text): feed-title line 20px · portal-ink · some words muted · 2 lines
+    - text (text): feed-text · portal-ink · some words muted · 2 lines
     - picture (small picture): 64px × 64px · corner 12px
 
 ### Feed card
@@ -901,6 +825,17 @@ Two beside each other on the phone home; the author stands on the photo. 2 stand
       - picture (small picture): 18px × 18px · corner round
       - text (author): 13.87px/700 line 18px track -0.3px · canvas
   - text (title): feed-title · portal-ink · 2 lines · set in 2px
+
+### Story card, phone home
+
+A square photo on a card that takes its colour from the photo. Cards slide sideways. 2 stand beside each other.
+
+- part: 158.6px × 281.9px · pad 0px 0px 12px · gap 12px · fill #88724e (changes with the content) · corner 12px
+  - picture (photo): full × 158.6px · corner 12px
+  - text (story title): feed-text · canvas · 2 lines · set in 12px
+  - row: gap 6px · set in 12px · 41.3px after the one before
+    - picture (small picture): 18px × 18px · corner round
+    - text (author): 14.93px/700 line 18px track -0.3px · canvas
 
 ### Post
 
@@ -917,7 +852,7 @@ One post fills the width of the phone home; the photo is square and goes from ed
     - box: 38.5px × 26px · content in the middle · row · fill rgba(0, 0, 0, 0.25) · corner round
       - text (number): 11.73px/400 line 26px track -0.3px · canvas
   - row: gap 4px · centre
-    - box: 6px × 6px · fill #3283fd · corner round
+    - box: 6px × 6px · fill portal-blue · corner round
     - 4 × box: 6px × 6px · fill #c9c9c9 · corner round
   - row: gap 4px · pushed apart after 2 · set in 10px 10px
     - 2 × row: gap 4px
@@ -928,67 +863,9 @@ One post fills the width of the phone home; the photo is square and goes from ed
   - text (text): mobile-meta · portal-ink · set in 12px 12px · 7.5px after the one before
   - text (date): post-meta · muted · set in 12px 12px · 2px after the one before
 
-### Search bar, phone
-
-Stays at the top of the search page; grey, without an outline.
-
-- part: 390px × 72px · content in the middle · row · fill canvas
-  - box: 366px × 52px · pad 0px 16px · gap 8px · pushed apart after 2 · row · fill surface-search · corner round
-    - icon: 22px × 21px
-    - text (search word): 18px/700 line 32px · ink-strong
-    - icon: 20px × 20px
-    - icon: 23px × 25px · 11.5px after the one before
-
-### Search tabs
-
-Kinds of results, in one row that scrolls sideways.
-
-- part: 390px × 48px · pad bottom 12px left 18px · gap 18px · row · fill canvas
-  - text "AI": 16px/600 line 36px track -0.3px · #8c8c8c
-  - icon: 14px × 14px · 0px after the one before
-  - 6 × text "어학사전 | 이미지 | 클립 | 블로그 | 카페 | 지식iN": 16px/600 line 36px track -0.3px · #8c8c8c · 9px after the one before
-
-### Search result, post
-
-A result with pictures: source, blue title, two lines of text, a row of photos. 8px to the one below.
-
-- part: 390px × 326px · pad 16px 0px 16px 16px · gap 12px · fill canvas
-  - row: gap 8px · pushed apart after 2 · set in 0px 16px
-    - picture (small picture): 32px × 32px · corner round
-    - column: plain
-      - text (source): search-meta · #424242
-      - text (date): search-meta · search-faint
-    - icon: 3px × 13px · top
-  - text (title): search-link · search-link-phone · some words 700 · 2 lines
-  - text (text): search-body · search-text · some words 700 · 2 lines · 6.5px after the one before
-  - row: full · gap 6px · runs past the edge
-    - 3 × picture (photo): 124px × 124px · corner 10px
-
-### Search result, web page
-
-A result with links into the site as chips. 8px to the one below.
-
-- part: 390px × 231px · fill canvas
-  - box: full × 231px · pad 16px 0px 16px 16px · gap 12px · fill canvas
-    - row: gap 8px · pushed apart after 2 · set in 0px 16px
-      - box: 32px × 32px · content in the middle · row · fill band · corner round
-        - picture (small picture): 22px × 22px
-      - column: plain
-        - text (site): search-meta · #424242
-        - text (address): search-meta · search-faint
-      - icon: 3px × 13px · top
-    - text (title): 19px/400 line 27px track -0.3px · search-link-phone · some words 700
-    - text (text): search-body · search-text · some words 700 · 3 lines · 6.5px after the one before
-    - row: full · gap 6px
-      - 5 × box: 49.6px × 32px · content in the middle · row · fill canvas · line 1px solid hairline · corner 8px
-        - text "개요 | 역사 | 분야 | 관련 문서 | 산업혁명 이전": search-meta · search-text
-      - text "…": search-meta · search-text · 19px after the one before
-
 ### Main button and field
 
 - Button "로그인", 380 × 56px, desktop: hover: shadow rgba(3, 199, 90, 0.24) 0px 2px 4px 0px, a layer over it rgba(0, 0, 0, 0.06); pressed: shadow rgba(3, 199, 90, 0.24) 0px 2px 4px 0px, a layer over it rgba(0, 0, 0, 0.06); focus: the browser's own ring.
-- Button "로그인", 350 × 48px, phone: pressed: no change; focus: the browser's own ring.
-- Field "아이디 또는 전화번호", 306 × 37px, phone: focus: line of its box login-fill.
 
 ### Portal Search
 
@@ -1116,12 +993,6 @@ A result with links into the site as chips. 8px to the one below.
 - Hover and pressed: font-weight 600 while the colour stays `#1A1D24` (eight sibling links, 2026-07-11)
 - Use: NAVER Corp site header navigation (`a.nav__link`)
 
-### Forms at phone width
-
-- The main and the second button have one size and one corner; only fill and label colour set them apart. Neither changes when pressed.
-- Until the form can go on, the main button stays in its place, switched off: `rgba(0, 0, 0, 0.04)` with a label in `rgba(0, 0, 0, 0.2)`.
-- A field is a line, not a box. It goes from `#e5e5e5` to `#03a94d` when pressed or in focus.
-
 ## Do's and Don'ts
 
 ### Do
@@ -1161,5 +1032,3 @@ Verified live samples:
 ### Known Gaps
 
 - **Contrast, `login-cta`.** Text `#ffffff` on `#03a94d` measures 3.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-primary`.** Text `#ffffff` on `#03a94d` measures 3.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-pill`.** Text `#ffffff` on `#03a94d` measures 3.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

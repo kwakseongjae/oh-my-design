@@ -314,7 +314,7 @@ describe("every brand page", () => {
     // A typeface the page names is a value too, with a site of its own.
     expect(named("pinkoi")).toEqual(["pinkoi.com", "jp.pinkoi.com", 0]);
     expect(named("socar")).toEqual(["socar.kr", "design.socar.kr", 0]);
-    expect(named("naver")).toEqual(["naver.com", "search.naver.com", "navercorp.com", 4]);
+    expect(named("naver")).toEqual(["naver.com", "search.naver.com", "navercorp.com", 2]);
   });
 
   it("sets a size that names no face in the only face for text, and never in one for code", () => {

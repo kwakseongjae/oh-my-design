@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fromLines, insideOf, textsOf, toLines } from "./inside.mjs";
 import { lived, screensOf, slotsOf } from "./look.mjs";
+import { PERSON } from "./veil.mjs";
 import { agreement, OFFICIAL, pixels, plainColour, publishedOf } from "./published.mjs";
 
 export const ROLES = ["surface", "text", "line", "accent", "status"];
@@ -53,8 +54,10 @@ export function compile(home, published = {}) {
     // And the other way: what someone typed or chose is not a word of the interface.
     for (const [said, given] of Object.entries(p.open ?? {})) { const { en: word, ko } = both(given); if (ko) local[word] = ko; const t = textsOf(hit.inside).find((x) => x.say === said); if (!t) wrong.push(`${p.name}: "${said}" does not stand there`); else { delete t.say; t.slot = word; } }
     for (const v of p.changes ?? []) { let n = 0; (function all(x) { if (x.fill === v) { x.varies = "fill"; n++; } x.children?.forEach(all); x.over?.forEach(all); })(hit.inside); if (!n) wrong.push(`${p.name}: nothing is filled with ${v}`); }
+    // Who is named in the cut, for the sheet to cover: told by the name of the place, or in `people` by the words themselves.
+    const people = [...textsOf(hit.inside).filter((s) => PERSON.test(s.slot ?? "")).flatMap((s) => s.many ?? [s.words]), ...(p.people ?? [])];
     const recipe = p.type && recipeOf(p.type, hit, screens.find((s) => s.id === hit.screen)); if (recipe && !["hover", "pressed", "focus"].some((k) => recipe[k])) wrong.push(`${p.name}: a control among the tokens needs a state that was read; leave out "type" and it stays a part`); const lines = toLines(hit.inside, names), back = fromLines(lines); if (back.strange.length) wrong.push(`${p.name}: the list does not read back (${back.strange[0]})`);
-    return { name: p.name, title: both(p.title), use: both(p.use), recipe, from: seenOn(hit.screen), screen: hit.screen, crop: `sweep/${hit.screen}/parts/${hit.id}.png`, on: screens.find((s) => s.id === hit.screen).d.parts.find((x) => x.id === hit.id).on, w: hit.w, h: hit.h, times: hit.n, stands: hit.stands, slots: local, lines };
+    return { name: p.name, title: both(p.title), use: both(p.use), recipe, from: seenOn(hit.screen), screen: hit.screen, id: hit.id, people, cut: `sweep/${hit.screen}/parts/${hit.id}.png`, crop: `cuts/${p.name}.png`, on: screens.find((s) => s.id === hit.screen).d.parts.find((x) => x.id === hit.id).on, w: hit.w, h: hit.h, times: hit.n, stands: hit.stands, slots: local, lines };
   }).filter(Boolean);
   const layout = lived(screens).map(({ id, url, viewport, d, hash }) => ({ screen: id, url, date: d.read.slice(0, 10), hash, width: d.page.width, tall: d.page.tall ?? d.page.height, ...columnOf(d), between: d.layout.between.filter((v) => v.px > 0 && v.n > 1).map((v) => v.px).slice(0, 2), pictures: d.parts.some((p) => p.fixed && p.w * p.h > d.page.width * d.page.fold * 0.6) ? undefined : d.pictures.share, viewport })); // a page whose blocks stay in place while it moves shows more than was laid out
   /** A row of values the company publishes together: { title, use, rows: [{ name, at: { what: pointer } }] }. */
