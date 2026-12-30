@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import config from "../next.config";
 import { REGISTRY_BY_ID } from "../src/data/registry.generated";
+import { briefOf, getReference } from "../src/lib/mcp/catalog";
 import { MERGED_REFERENCES } from "../src/lib/merged-references";
+import { loadReference } from "../src/lib/references/repository.server";
 
 /**
  * A reference removed as a duplicate (src/lib/merged-references.ts) must keep
@@ -22,15 +24,17 @@ function firstMatch(rules: Rule[], pathname: string) {
   return null;
 }
 
-const EXPECTED: Record<string, string> = {
-  "/design-systems/tokyo": "/design-systems/tokyo-metropolitan",
-  "/ko/design-systems/tokyo": "/ko/design-systems/tokyo-metropolitan",
-  "/ja/design-systems/tokyo": "/ja/design-systems/tokyo-metropolitan",
-  "/tokyo/design.md": "/tokyo-metropolitan/design.md",
-  "/tokyo/brief.md": "/tokyo-metropolitan/brief.md",
-  "/r/tokyo": "/r/tokyo-metropolitan",
-  "/design-systems/tokyo.md": "/tokyo-metropolitan/design.md",
-};
+/** Every address a reference has, as a removed id and as the one that stayed. */
+const addressesOf = (removed: string, kept: string): Record<string, string> => ({
+  [`/design-systems/${removed}`]: `/design-systems/${kept}`,
+  [`/ko/design-systems/${removed}`]: `/ko/design-systems/${kept}`,
+  [`/ja/design-systems/${removed}`]: `/ja/design-systems/${kept}`,
+  [`/${removed}/design.md`]: `/${kept}/design.md`,
+  [`/${removed}/brief.md`]: `/${kept}/brief.md`,
+  [`/r/${removed}`]: `/r/${kept}`,
+  [`/design-systems/${removed}.md`]: `/${kept}/design.md`,
+});
+const MERGED = Object.entries(MERGED_REFERENCES);
 
 describe("merged-reference redirects", () => {
   it("next.config.ts mirrors the table in src/lib/merged-references.ts", async () => {
@@ -44,15 +48,21 @@ describe("merged-reference redirects", () => {
   });
 
   it("removes each merged id from the catalog and keeps its survivor", () => {
-    for (const [removed, kept] of Object.entries(MERGED_REFERENCES)) {
+    for (const [removed, kept] of MERGED) {
       expect(Object.hasOwn(REGISTRY_BY_ID, removed), removed).toBe(false);
       expect(Object.hasOwn(REGISTRY_BY_ID, kept), kept).toBe(true);
     }
   });
 
-  it("308s every URL of tokyo to tokyo-metropolitan in one hop", async () => {
+  it.each(MERGED)("answers for %s with %s where the id is an argument: MCP, the API and the share card", (removed, kept) => {
+    expect(getReference({ id: removed })).toEqual(getReference({ id: kept }));
+    expect(briefOf(removed)).toEqual(briefOf(kept));
+    expect(loadReference(removed)?.entry.id).toBe(kept);
+  });
+
+  it.each(MERGED)("308s every URL of %s to %s in one hop", async (removed, kept) => {
     const rules = await config.redirects!();
-    for (const [source, destination] of Object.entries(EXPECTED)) {
+    for (const [source, destination] of Object.entries(addressesOf(removed, kept))) {
       const hit = firstMatch(rules, source);
       expect(hit, source).not.toBeNull();
       expect({ source, destination: hit!.destination, permanent: hit!.permanent }).toEqual({ source, destination, permanent: true });
@@ -61,17 +71,17 @@ describe("merged-reference redirects", () => {
     }
   });
 
-  it("puts the merged .md rule above the generic .md rule that would shadow it", async () => {
+  it.each(MERGED)("puts the .md rule of %s above the generic .md rule that would shadow it", async (removed) => {
     const rules = await config.redirects!();
-    const merged = rules.findIndex((rule) => rule.source === "/design-systems/tokyo.md");
+    const merged = rules.findIndex((rule) => rule.source === `/design-systems/${removed}.md`);
     const generic = rules.findIndex((rule) => rule.source === "/design-systems/:id.md");
     expect(merged).toBeGreaterThanOrEqual(0);
     expect(merged).toBeLessThan(generic);
   });
 
-  it("leaves the surviving reference's own URLs alone", async () => {
+  it.each(MERGED)("of %s leaves the URLs of %s alone", async (_, kept) => {
     const rules = await config.redirects!();
-    for (const path of ["/design-systems/tokyo-metropolitan", "/ko/design-systems/tokyo-metropolitan", "/tokyo-metropolitan/design.md", "/r/tokyo-metropolitan"]) {
+    for (const path of [`/design-systems/${kept}`, `/ko/design-systems/${kept}`, `/${kept}/design.md`, `/${kept}/brief.md`, `/r/${kept}`]) {
       expect(firstMatch(rules, path), path).toBeNull();
     }
   });

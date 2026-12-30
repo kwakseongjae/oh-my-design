@@ -13,7 +13,7 @@ const DOCS_LOCALE_PATTERN = "en|ko|ja|zh-cn|zh-tw";
 // Removed duplicate references → the reference that stayed, mirrored from
 // src/lib/merged-references.ts (MERGED_REFERENCES) for the same reason;
 // __tests__/merged-reference-redirects.test.ts asserts they agree.
-const MERGED_REFERENCES: Record<string, string> = { tokyo: "tokyo-metropolitan" };
+const MERGED_REFERENCES: Record<string, string> = { tokyo: "tokyo-metropolitan", "1111-jobbank": "1111" };
 
 const nextConfig: NextConfig = {
   trailingSlash: false,

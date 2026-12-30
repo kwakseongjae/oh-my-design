@@ -11,11 +11,13 @@ colors:
   service-surface: '#f8f9fa'
   active-section: '#1a66ff'
   preference-action: '#cd2742'
-  main: '#2066ec'
+  primary: '#2066ec'
   active-job-tab: '#cf2323'
   body-background: '#f7f7f7'
   search-hover: '#1e5fdb'
   search-pressed: '#1b57ca'
+  home-blue-background: '#f5f8ff'
+  home-red-background: '#fcf5f5'
 typography:
   container-small:
     fontSize: 14px
@@ -56,6 +58,11 @@ rounded:
   service-card: 16px
   campaign-link: 24px
   hero-and-tabs: 40px
+spacing:
+  service-card-x: 16
+  service-card-y: 8
+  filter-y: 7
+  search-input-x: 40
 components:
   search:
     type: button
@@ -93,7 +100,7 @@ components:
     type: card
     backgroundColor: '#f8f9fa'
     textColor: '#212529'
-    border: '#e9ecef'
+    border: '1px solid #e9ecef'
     rounded: 16px
     width: 226.9px
     height: 66px
@@ -113,9 +120,6 @@ components:
     hover: 'descendant div@0.shadow: none -> rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px; descendant div@0.border: 1px solid rgba(0, 0, 0, 0) -> 1px solid rgb(233, 236, 239); descendant div@0.ex:  -> backdrop:blur(30px)'
     pressed: 'descendant div@0.shadow: none -> rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(33, 37, 41, 0.04) 0px 0px 12px 0px; descendant div@0.ex:  -> backdrop:blur(30px)'
     use: AI 小精靈, a tool card link on the white homepage. The anchor itself is transparent and square; its rounded inner div carries hover and pressed effects. The heading supplies the recorded foreground and font.
-omitted:
-  - section: spacing
-    reason: No verified values in current evidence.
 fonts:
   roles:
     ui: Noto Sans TC
@@ -130,6 +134,8 @@ fonts:
 1111 人力銀行 is a job-matching service for jobseekers and employers. Its company introduction dates 全球華人股份有限公司 to 11 November 1999 and connects employment with helping businesses earn, employees progress and society benefit. The company identifies its head office in Taipei. [Company introduction](https://www.1111.com.tw/13SP/summary/index.asp)
 
 The live homepage combines a red “1111” logo with a blue search-and-navigation interface, white search surfaces, rounded service cards and dense grids of vacancies. A large illustrated campaign banner provides a more expressive layer above the practical job listings. These are observations of this homepage, not a published brand manifesto. Its current product story foregrounds AI recommendations, résumé checking, biography generation and an AI job-search assistant, alongside salary and career tools. The four-feature block explicitly introduces AI-assisted discovery, résumé preparation and answers to job-search questions. [Live homepage](https://www.1111.com.tw/)
+
+The terms describe free job search, applications, automatic résumé matching and career services; the product guide adds short-form applications, direct messaging and portfolio links. [Terms](https://www.1111.com.tw/policies), [product guide](https://www.1111.com.tw/introduce)
 
 The measured homepage is the Traditional Chinese Taiwan surface at `www.1111.com.tw/`, with HTML language `zh-Hant-TW`; there was no regional redirect. This reference describes the desktop web surface.
 
@@ -159,11 +165,13 @@ The official introduction names students, new graduates, salaried workers, mid/s
 - **service-surface** `#f8f9fa` — Rest background of the 各地人力銀行 service card.
 - **active-section** `#1a66ff` — Rest fill of the surveyed active 傳統製造 and 求職面試 section buttons.
 - **preference-action** `#cd2742` — Ink of surveyed 填寫求職偏好 and 登入會員 actions.
-- **main** `#2066ec` — Search button rest fill; 職接配 navigation label and its hover/pressed bottom border; CSS --color-main.
+- **primary** `#2066ec` — Search button rest fill; 職接配 navigation label and its hover/pressed bottom border; CSS --color-main and --color-blue-500.
 - **active-job-tab** `#cf2323` — Homepage inline CSS assigns this fill to active job-section tabs and this ink to .explore-jobs-login-prompt__lead; census records two backgrounds and one text occurrence.
 - **body-background** `#f7f7f7` — Homepage inline @layer base body rule sets this background; census records one background occurrence.
 - **search-hover** `#1e5fdb` — Search button hover and keyboard-focus background.
 - **search-pressed** `#1b57ca` — Search button pressed background.
+- **home-blue-background** `#f5f8ff` — `--color-home-blue-bg`; the background of 16 elements in the census.
+- **home-red-background** `#fcf5f5` — `--color-home-red-bg`; the background of 4 elements in the census.
 
 The main interface accent is `#2066ec`, not a sampled pixel from the red logo. The search button has two distinct darker interaction fills. Colours whose census counts did not identify a usable role are omitted from tokens; the full candidate-by-candidate decisions are in report.md.
 
@@ -264,7 +272,7 @@ Alpha values stay outside the opaque palette: `--color-main-50: #e9f0fd80`, `--c
 ## Typography
 
 - **Official product use:** no first-party typography specification was found in the opened sources.
-- **Live-loaded:** the census lists **Noto Sans TC**, normal 400, 500 and 700. It is the only family promoted to the typography family token. The page requests Google Fonts CSS containing Noto Sans TC; the cross-origin stylesheets were unreadable to the CSS-rule walk, so individual loaded-face file URLs were not captured.
+- **Live-loaded:** the census lists **Noto Sans TC**, normal 400, 500 and 700. It is the only family promoted to the typography family token. The page requests Google Fonts CSS containing Noto Sans TC, one stylesheet with Roboto beside it and one with Prompt, which is not in the loaded list either; the cross-origin stylesheets were unreadable to the CSS-rule walk, so individual loaded-face file URLs were not captured.
 - **Official distributed assets:** no font package or license was opened; none is claimed.
 - **Declared-only:** heading and button stacks name Roboto, Noto Sans TC, Helvetica Neue, Helvetica, Arial, PingFang TC, Heiti TC and Microsoft JhengHei. Roboto is first in their computed stacks but absent from the loaded-face census. The body separately declares a v-sans/system stack. Font-face declarations include runes at `/_nuxt/0I5pJ268p0923e18.B1uDHa1B.woff2` and swiper-icons as embedded font data; neither is loaded in the census.
 - **Unresolved:** exact glyph-by-glyph fallback and the origin of v-sans. No specimen is assigned to a declared-only face. Substitute: none chosen.
@@ -278,6 +286,10 @@ Visible search label 15px/400; occupation and navigation labels and service-card
 At 1440px viewport width the surveyed hero anchor spans 1320px from x=60. The header navigation controls are 64px tall; the fixed-element list reports a 65px header box including its boundary. It precedes the campaign banner. The search bar groups occupation, location, keyword entry and search action in one white horizontal surface. Identity tabs, compact service cards and a four-column vacancy view follow. Further down, company modules, campaign images, tools and editorial links precede the feature explanation and footer. The full survey screenshot is 1440×5026px.
 
 Keep job title, employer, salary, location and experience as distinct lines when reproducing the observed vacancy-card hierarchy. The carousel contents can change between capture passes; measured geometry belongs to the identified control, not a fixed job listing.
+
+### Spacing
+
+Four paddings are kept as tokens, each with the control it was read on: 16px at the sides and 8px above and below in the service card, 7px above and below in the occupation filter, 40px at the sides in the search input. No global spacing scale is inferred.
 
 ### Responsive Behavior
 
@@ -307,6 +319,8 @@ The following five components come directly from compiled/components.yaml. Their
 
 The search input stays prose-only: 284×40px, 8px radius, 8px 40px padding, white `#ffffff` fill, `#495057` ink at 16px/400. Hover produces no measured change. Press and keyboard focus produce an `auto` outline, which is excluded from brand states.
 
+The job-title link stays prose-only as well: 行政助理 measured 176×27px, without padding, border or shadow, `#0f47b8` at 18px/500 with a 27px line height. Its hover and press were not measured; keyboard focus shows only the browser's `auto` outline.
+
 Corner-radius tokens map to measured elements: 0px navigation and outer tool-card anchor; 8px search button/input; 10px occupation filter; 16px service card; 24px campaign-image links; 40px hero-banner anchor and section-tab buttons. A radius on an outer link does not describe every nested visual surface.
 
 ### States
@@ -325,7 +339,7 @@ Hover and press were measured with actual `:hover`/`:active` matches; keyboard f
 
 ## Voice & Tone
 
-Homepage labels are task-oriented: “搜尋”, “填寫求職偏好” and “AI 履歷健檢”. Supporting copy frames the AI assistant as a job-search companion: “你的智慧求職好夥伴，精準推薦合適職缺”. Use direct task names and short explanations of what the tool helps the jobseeker do. This is an inference from the observed copy, not an official voice guide.
+Homepage labels are task-oriented: “搜尋”, “填寫求職偏好” and “AI 履歷健檢”. Supporting copy frames the AI assistant as a job-search companion: “你的智慧求職好夥伴，精準推薦合適職缺”. The product guide is more conversational: “找工作求職懶人包，帶你見招拆招！” ([guide](https://www.1111.com.tw/introduce)). Use direct task names and short explanations of what the tool helps the jobseeker do. This is an inference from the observed copy, not an official voice guide.
 
 ## Agent Prompt Guide
 

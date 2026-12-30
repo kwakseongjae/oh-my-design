@@ -29,6 +29,12 @@
         "kind": "product-surface",
         "url": "https://www.1111.com.tw/",
         "inspected": "2026-11-12"
+      },
+      {
+        "id": "home-2026-11-03",
+        "kind": "product-surface",
+        "url": "https://www.1111.com.tw/",
+        "inspected": "2026-11-03"
       }
     ],
     "sources": [
@@ -61,6 +67,12 @@
         "kind": "official-doc",
         "url": "https://www.1111.com.tw/introduce",
         "captured": "2026-11-12"
+      },
+      {
+        "id": "home-2026-11-03",
+        "kind": "product-surface",
+        "url": "https://www.1111.com.tw/",
+        "captured": "2026-11-03"
       }
     ],
     "conflicts": [],
@@ -113,7 +125,7 @@
         "method": "computed-style",
         "captured": "2026-11-12"
       },
-      "colors.main": {
+      "colors.primary": {
         "surface_id": "home",
         "source_id": "home-live",
         "method": "computed-style",
@@ -646,6 +658,42 @@
         "source_id": "home-live",
         "method": "computed-style",
         "captured": "2026-11-12"
+      },
+      "colors.home-blue-background": {
+        "surface_id": "home-2026-11-03",
+        "source_id": "home-2026-11-03",
+        "method": "computed-style",
+        "captured": "2026-11-03"
+      },
+      "colors.home-red-background": {
+        "surface_id": "home-2026-11-03",
+        "source_id": "home-2026-11-03",
+        "method": "computed-style",
+        "captured": "2026-11-03"
+      },
+      "spacing.service-card-x": {
+        "surface_id": "home-2026-11-03",
+        "source_id": "home-2026-11-03",
+        "method": "computed-style",
+        "captured": "2026-11-03"
+      },
+      "spacing.service-card-y": {
+        "surface_id": "home-2026-11-03",
+        "source_id": "home-2026-11-03",
+        "method": "computed-style",
+        "captured": "2026-11-03"
+      },
+      "spacing.filter-y": {
+        "surface_id": "home-2026-11-03",
+        "source_id": "home-2026-11-03",
+        "method": "computed-style",
+        "captured": "2026-11-03"
+      },
+      "spacing.search-input-x": {
+        "surface_id": "home-2026-11-03",
+        "source_id": "home-2026-11-03",
+        "method": "computed-style",
+        "captured": "2026-11-03"
       }
     }
   },
@@ -659,8 +707,7 @@
     "byRule": {
       "unknown-typography-property": 8,
       "extension-component-property": 22,
-      "missing-primary": 1,
-      "orphaned-tokens": 14
+      "orphaned-tokens": 15
     },
     "findings": [
       {
@@ -845,12 +892,6 @@
       },
       {
         "severity": "warning",
-        "rule": "missing-primary",
-        "path": "colors",
-        "message": "No 'primary' color defined. The agent will auto-generate key colors, reducing your control over the palette."
-      },
-      {
-        "severity": "warning",
         "rule": "orphaned-tokens",
         "path": "colors.word",
         "message": "'word' is defined but never referenced by any component."
@@ -906,12 +947,6 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.main",
-        "message": "'main' is defined but never referenced by any component."
-      },
-      {
-        "severity": "warning",
-        "rule": "orphaned-tokens",
         "path": "colors.active-job-tab",
         "message": "'active-job-tab' is defined but never referenced by any component."
       },
@@ -932,6 +967,18 @@
         "rule": "orphaned-tokens",
         "path": "colors.search-pressed",
         "message": "'search-pressed' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.home-blue-background",
+        "message": "'home-blue-background' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.home-red-background",
+        "message": "'home-red-background' is defined but never referenced by any component."
       }
     ]
   },

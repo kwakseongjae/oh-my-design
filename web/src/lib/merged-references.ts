@@ -15,11 +15,16 @@
  *     Tokyo Metropolitan Government (www.metro.tokyo.lg.jp). The older
  *     tokyo-metropolitan (2026-11-03, more sources, spacing tokens) stayed; no
  *     shared token or control disagreed in value, so nothing was merged in.
+ *   1111-jobbank → 1111  owner decision 2026-12-30: both described the job site
+ *     www.1111.com.tw. 1111 (2026-11-12, 97 claims against 75) stayed; every
+ *     value the two shared was the same, and what only the other had was folded
+ *     in with the day it was read.
  *
  * Tested in __tests__/merged-reference-redirects.test.ts.
  */
 export const MERGED_REFERENCES: Readonly<Record<string, string>> = {
   tokyo: "tokyo-metropolitan",
+  "1111-jobbank": "1111",
 };
 
 /** The id a request for `id` should be served by: the survivor of a merge, or `id` itself. */

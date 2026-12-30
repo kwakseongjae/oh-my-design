@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { REGISTRY, type RefEntry } from "@/data/registry.generated";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { hasKoDetail } from "@/lib/i18n/ko-detail";
+import { survivingReferenceId } from "@/lib/merged-references";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { descriptorIndex, hasHangul, searchFields, sectionsOf } from "./search-data.mjs";
 import { buildBrief, type Brief, type BriefLang, type BriefPurpose } from "@/lib/brief/brief";
@@ -61,9 +62,10 @@ function trust(summary: Summary) {
   return summary.status === "verified_v2" ? {} : { trust: "unverified" as const, reason_codes: summary.reason_codes ?? [] };
 }
 
-export function summaryFor(id: string): Summary {
-  const entry = entries.get(id);
-  if (!entry) throw new CatalogError("unknown_reference", `Unknown reference '${id}'. Use search_references to find an exact catalog id.`);
+/** A reference that was merged into another is answered by the one that stayed, under its own id. */
+export function summaryFor(asked: string): Summary {
+  const id = survivingReferenceId(asked), entry = entries.get(id);
+  if (!entry) throw new CatalogError("unknown_reference", `Unknown reference '${asked}'. Use search_references to find an exact catalog id.`);
   const quality = REFERENCE_QUALITY_BY_ID[id];
   if (!quality) throw new CatalogError("catalog_unavailable", "The catalog quality manifest is incomplete.");
   const absent: string[] = [];
@@ -89,8 +91,9 @@ export function summaryFor(id: string): Summary {
   return summary;
 }
 
-function load(id: string): Reference {
-  const summary = summaryFor(id); // Whitelist before any filesystem access.
+function load(asked: string): Reference {
+  const summary = summaryFor(asked); // Whitelist before any filesystem access.
+  const { id } = summary;
   const cached = cache.get(id);
   if (cached) return cached;
   let markdown: string;
@@ -326,8 +329,8 @@ function tokensOf(id: string, groups: readonly (typeof TOKEN_GROUPS[number])[], 
 }
 
 /** The reference in at most 1,000 characters (lib/brief/brief.ts), for the get_design_brief tool and /<id>/brief.md. */
-export function briefOf(id: string, options: { lang?: BriefLang; for?: BriefPurpose } = {}): Brief & { summary: Summary } {
-  const { summary, frontmatter, sections, sidecar } = load(id);
+export function briefOf(asked: string, options: { lang?: BriefLang; for?: BriefPurpose } = {}): Brief & { summary: Summary } {
+  const { summary, frontmatter, sections, sidecar } = load(asked), { id } = summary;
   const brief = buildBrief({
     id, country: summary.country, name: summary.name, nameKo: summary.display_name_ko, status: summary.status, verifiedAt: summary.verified_at, urls: summary.urls,
     readOn: (path) => { const day = map(map(map(sidecar.verification_v2).claims)[path]).captured; return typeof day === "string" ? day : undefined; },
