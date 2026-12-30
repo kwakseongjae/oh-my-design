@@ -18,3 +18,8 @@ export function trackAgentCopy(args: { reference: string; agent: AgentId; what: 
 export function trackAskCopy(args: { reference: string; kind: string }) {
   event("ds_ask_copy", args);
 }
+
+/** One drawn part copied as text. */
+export function trackPartCopy(args: { reference: string; part: string }) {
+  event("ds_part_copy", args);
+}

@@ -8,6 +8,8 @@ import { COPY_SAID } from "@/components/kit/copy-said";
 import type { PageLocale } from "@/components/kit/paths";
 import type { NoteValue } from "@/lib/brand-page/notes";
 import type { Alternative, AskKind, FaceTerms, PartKind, ShapeSection, ShownFace, ToldPart, TypeSection } from "@/lib/brand-page/page.server";
+import type { RoleKey } from "@/lib/brand-page/record";
+import type { ShutPlaces } from "@/lib/refusing-sites";
 import { firstFamily, plainName, type ComponentSample, type Face, type Paint, type StateKey } from "@/lib/brand-page/recorded";
 import { isRound } from "@/lib/brand-page/words";
 import type { FontScript } from "@/lib/fonts/substitutes";
@@ -31,11 +33,13 @@ export interface BrandPageCopy {
   type: {
     title: string;
     terms: Record<Exclude<FaceTerms, null>, string>; edition: (name: string, from: string) => string; usedIn: (places: string) => string; seen: (device: NonNullable<Face["device"]>) => string; unseen: string;
-    set: (type: TypeSection) => string | null; /** While the faces are on their way, and where they do not come. */ onlySizes: string;
+    /** In which faces the sizes are shown; `parts`: the words in the drawn parts. */ set: (type: TypeSection, parts?: boolean) => string | null; /** While the faces are on their way, and where they do not come. */ onlySizes: string;
     role: Record<string, string>; step: (key: string, weight?: number) => string;
     alternatives: string; instead: (names: readonly string[]) => string; off: (off: { height: number; width: number }) => string; scripts: Record<FontScript, string>; free: string; code: CopyLabels;
   };
   shape: { spacing: string; corners: string; shadows: string; pill: string; kinds: (n: number) => string };
+  /** The sections of a filled reference (record.tsx). */
+  record: { colours: string; role: Record<RoleKey, string>; /** One letter, to show a text colour as text. */ letter: string; parts: string; note: string };
   parts: {
     title: string; kind: Record<PartKind, string>; sample: Record<PartKind, string>; spec: (s: Partial<Pick<ComponentSample, "height" | "border" | "radius">>) => string;
     /** The face a part is seen in; null: the device's own. */ face: (name: string | null) => string; seen: (device: NonNullable<Face["device"]>) => string;
@@ -49,7 +53,7 @@ export interface BrandPageCopy {
   near: string;
   source: ReadCopy & { between: string; official: string;
     /** Where the site refuses automated reading: that first, with the day it was seen, then the same sentence in its own words. */
-    refuses: ReadCopy & { said: (day: string) => string } };
+    refuses: ReadCopy & { said: (day: string) => string }; shut: (at: ShutPlaces) => string };
 }
 
 /** The sentence on where and when the values were read: what stands before the sites, what ends it (how many more, and the days), and the whole of it where no site is on record. */
@@ -176,20 +180,22 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
         own: "Used by the company itself. We found no permission for others to use it.", mixed: "Its terms depend on how it is used.",
       },
       edition: (name, from) => `Drawn here as ${name}, the edition on ${from}.`, usedIn: (places) => `Where it is used: ${places}.`, seen: (d) => `${d.on === "apple" ? "Apple devices show it here" : "Devices that have it show it here"}, others ${d.instead}.`, unseen: "It cannot be drawn here.",
-      set: (type) => {
+      set: (type, parts = false) => {
         const { set, lead, rows } = type;
+        const lines = parts ? "The words in the parts" : "The lines below";
+        if (parts && set.left === rows.length) return "The words in the parts are set in this site's own typeface: the company's cannot be drawn here.";
         if (set.left === rows.length) return lead?.live ? "The file does not say which face each size is set in, so only the sizes are shown." : lead ? "This face cannot be drawn here, so only the sizes are shown." : "The typeface is not confirmed, so only the sizes are shown.";
         const web = list(set.web.map((n) => n || "the system font of your device"), " and "), names = list([...new Set(set.standins.flatMap((s) => s.names))], " and "), one = set.standins.length === 1 ? set.standins[0].face : null;
         const where = (on: "apple" | "some") => (on === "apple" ? "Apple devices" : "devices that have it");
         return [
-          onlyLead(type) ? null
-            : set.device.length === 1 && !set.device[0].partly ? `The lines below show in ${list(set.device[0].names, " and ")} on ${where(set.device[0].on)}, and in ${web} on others.`
-              : [web ? `The lines below are set in ${web}.` : null, ...set.device.map((d) => `On ${where(d.on)}, ${d.partly ? "some of them show" : "they show"} in ${list(d.names, " and ")}.`)].filter(Boolean).join(" ") || null,
+          !parts && onlyLead(type) ? null
+            : set.device.length === 1 && !set.device[0].partly ? `${lines} show in ${list(set.device[0].names, " and ")} on ${where(set.device[0].on)}, and in ${web} on others.`
+              : [web ? `${lines} are set in ${web}.` : null, ...set.device.map((d) => `On ${where(d.on)}, ${d.partly ? "some of them show" : "they show"} in ${list(d.names, " and ")}.`)].filter(Boolean).join(" ") || null,
           !names ? null
             : web ? `Faces that cannot be drawn here are shown in ones that can stand in for them: ${names}.`
               : one && one !== lead?.name ? `${one} cannot be drawn here, so its lines are set in faces that can stand in for it: ${names}.`
-                : `${one ? "This face" : "These faces"} cannot be drawn here, so the lines below are set in faces that can stand in for ${one ? "it" : "them"}: ${names}.`,
-          set.left ? "Of the rest only the size is shown." : null,
+                : `${one ? "This face" : "These faces"} cannot be drawn here, so ${lines[0].toLowerCase()}${lines.slice(1)} are set in faces that can stand in for ${one ? "it" : "them"}: ${names}.`,
+          set.left ? (parts ? "The rest are set in this site's own." : "Of the rest only the size is shown.") : null,
         ].filter(Boolean).join(" ") || null;
       },
       onlySizes: "Only the sizes are shown.",
@@ -203,6 +209,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       scripts: { latin: "Latin letters and digits", hangul: "Hangul", kana: "Kana", "han-hans": "Simplified Chinese", "han-hant": "Traditional Chinese" }, free: "free", code: { copy: "Copy install code", ...COPY_SAID.en },
     },
     shape: { spacing: "Spacing", corners: "Corners", shadows: "Shadows", pill: "pill", kinds: (n) => (n === 1 ? "One" : n === 2 ? "Two" : n === 3 ? "Three" : String(n)) },
+    record: { colours: "Colours", role: { grounds: "Grounds", text: "Text", lines: "Lines", accents: "Accents", status: "Status" }, letter: "A", parts: "What its screens are made of", note: "Drawn from the values in the file. The words, pictures and icons in them are ours, not the company's." },
     parts: {
       title: "Buttons and parts",
       kind: { main: "Main button", secondary: "Second button", danger: "Delete button", button: "Button", input: "Field", badge: "Badge", tab: "Tab" },
@@ -222,6 +229,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     source: {
       ...enRead("Read"), between: ", ", official: "Official design site",
       refuses: { ...enRead("The values were read"), said: (day) => `This site refuses automated reading (seen on ${enDay(day)}). ` },
+      shut: ({ places, day }) => `Closed to automated reading: ${places.join(", ")} (seen on ${enDay(day)}).`,
     },
   },
   ko: {
@@ -242,19 +250,21 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
         own: "회사가 자기 화면에 쓰는 서체입니다. 누구나 써도 된다는 허가는 찾지 못했습니다.", mixed: "쓰임에 따라 조건이 다른 서체입니다.",
       },
       edition: (name, from) => `여기서는 ${from}에 있는 ${name} 판으로 그렸습니다.`, usedIn: (places) => `${places}에 씁니다.`, seen: (d) => `${d.on === "apple" ? "Apple 기기" : "이 서체가 있는 기기"}에서는 이 서체로, 다른 기기에서는 ${d.instead} 서체로 보입니다.`, unseen: "여기서는 이 서체를 그릴 수 없습니다.",
-      set: (type) => {
+      set: (type, parts = false) => {
         const { set, lead, rows } = type;
+        const lines = parts ? "부품 안의 글" : "아래 글";
+        if (parts && set.left === rows.length) return "회사의 서체를 여기서 그릴 수 없어서, 부품 안의 글은 이 사이트의 서체로 그렸습니다.";
         if (set.left === rows.length) return lead?.live ? "크기마다 어느 서체를 쓰는지 확인되지 않아서 크기만 보여 줍니다." : lead ? "이 서체는 여기서 그릴 수 없어서 크기만 보여 줍니다." : "어떤 서체인지 확인되지 않아서 크기만 보여 줍니다.";
         const web = set.web.map((n) => n || "보는 기기의 시스템").join(", "), names = [...new Set(set.standins.flatMap((s) => s.names))].join(", "), one = set.standins.length === 1 ? set.standins[0].face : null;
         return [
-          onlyLead(type) ? null
-            : set.device.length === 1 && !set.device[0].partly ? `아래 글은 ${set.device[0].on === "apple" ? "Apple 기기" : "이 서체가 있는 기기"}에서는 ${set.device[0].names.join(", ")} 서체로, 다른 기기에서는 ${web} 서체로 보입니다.`
-              : [web ? `아래 글은 ${web} 서체로 그렸습니다.` : null, ...set.device.map((d) => `${d.on === "apple" ? "Apple 기기" : `${d.names.join(", ")} 서체가 있는 기기`}에서는 ${d.partly ? "일부가 " : ""}${d.on === "apple" ? `${d.names.join(", ")} 서체` : "그 서체"}로 보입니다.`)].filter(Boolean).join(" ") || null,
+          !parts && onlyLead(type) ? null
+            : set.device.length === 1 && !set.device[0].partly ? `${lines}은 ${set.device[0].on === "apple" ? "Apple 기기" : "이 서체가 있는 기기"}에서는 ${set.device[0].names.join(", ")} 서체로, 다른 기기에서는 ${web} 서체로 보입니다.`
+              : [web ? `${lines}은 ${web} 서체로 그렸습니다.` : null, ...set.device.map((d) => `${d.on === "apple" ? "Apple 기기" : `${d.names.join(", ")} 서체가 있는 기기`}에서는 ${d.partly ? "일부가 " : ""}${d.on === "apple" ? `${d.names.join(", ")} 서체` : "그 서체"}로 보입니다.`)].filter(Boolean).join(" ") || null,
           !names ? null
             : web ? `여기서 그릴 수 없는 서체는 대신 쓸 수 있는 ${names} 서체로 그렸습니다.`
               : one && one !== lead?.name ? `${one} 서체는 여기서 그릴 수 없어서, 그 줄은 대신 쓸 수 있는 ${names} 서체로 그렸습니다.`
-                : `${one ? "이 서체는" : "이 서체들은"} 여기서 그릴 수 없어서, 아래 글은 대신 쓸 수 있는 ${names} 서체로 그렸습니다.`,
-          set.left ? "나머지는 크기만 보여 줍니다." : null,
+                : `${one ? "이 서체는" : "이 서체들은"} 여기서 그릴 수 없어서, ${lines}은 대신 쓸 수 있는 ${names} 서체로 그렸습니다.`,
+          set.left ? (parts ? "나머지는 이 사이트의 서체로 그렸습니다." : "나머지는 크기만 보여 줍니다.") : null,
         ].filter(Boolean).join(" ") || null;
       },
       onlySizes: "크기만 보여 줍니다.",
@@ -268,6 +278,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       scripts: { latin: "영문과 숫자", hangul: "한글", kana: "가나", "han-hans": "중국어 간체", "han-hant": "중국어 번체" }, free: "무료", code: { copy: "설치 코드 복사", ...COPY_SAID.ko },
     },
     shape: { spacing: "간격", corners: "모서리", shadows: "그림자", pill: "알약 모양", kinds: (n) => (n === 1 ? "한 가지" : n === 2 ? "두 가지" : n === 3 ? "세 가지" : `${n}가지`) },
+    record: { colours: "색", role: { grounds: "바탕", text: "글자", lines: "선", accents: "강조", status: "상태" }, letter: "가", parts: "화면을 이루는 부품", note: "파일에 적힌 값으로 그렸습니다. 안에 든 글과 사진, 아이콘은 회사의 것이 아니라 저희가 넣은 것입니다." },
     parts: {
       title: "버튼과 부품",
       kind: { main: "기본 버튼", secondary: "보조 버튼", danger: "삭제 버튼", button: "버튼", input: "입력칸", badge: "배지", tab: "탭" },
@@ -287,6 +298,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     source: {
       ...koRead("확인했습니다."), between: ", ", official: "공식 디자인 사이트",
       refuses: { ...koRead("읽은 것입니다."), said: (day) => `이 사이트는 자동 읽기를 막습니다(${koDay(day)} 확인). ` },
+      shut: ({ places, day }) => `자동 읽기를 막는 곳: ${places.join(", ")}(${koDay(day)} 확인).`,
     },
   },
 };

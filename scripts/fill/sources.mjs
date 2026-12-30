@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { launchBrowser, refusal, refusing, siteOf } from "../../web/scripts/lib/open-browser.mjs";
+import { shutOut } from "./robots.mjs";
 
 const run = promisify(execFile), REFS = "web/references", UA = "design-source-finder/0.1 (automated)";
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i < 0 ? d : args.splice(i, 2)[1]; };
@@ -36,13 +37,17 @@ const KINDS = [
   ["brand-guide", /brand[-_ ]?(guide|identity|asset|center|resource|kit)|브랜드 ?(가이드|리소스|센터|자산)|ブランド(ガイド|アセット)|品牌(指南|資源|规范|識別)|logo[-_ ]?(guide|download|usage)|media[-_ ]?kit|press[-_ ]?kit|\bbi\b.{0,6}\bci\b|\bci\b.{0,6}\bbi\b|\/(brand|ci|bi|logo)s?\/?$/i],
   ["font", /서체|폰트|フォント|字體|字体|typeface|\bfonts?\b/i],
   ["icons", /\bicons?\b|아이콘/i],
-  ["tokens", /\b(design-?)?tokens?\b|\btheme\b/i],
+  ["tokens", /\bdesign[-_ ]?tokens?\b|\b(css|colou?r|style|figma)[-_ ]?tokens?\b|(^|[\s/@-])tokens?($|\s*[-:(]).*\b(design|css|colou?r)|\btheme\b(?![=&])/i], // never an access token
   ["agent-file", /design\.md|llms(-full)?\.txt/i],
 ];
-const kindOf = (text) => KINDS.find(([, re]) => re.test(text))?.[0];
+const kindOf = (text) => (/\b(access|auth\w*|api|personal|bearer|refresh|counting)[-_ ]tokens?\b|token-(lifecycle|issuance)|\/(sso|saml|oauth)\b/i.test(text) ? undefined : KINDS.find(([, re]) => re.test(text))?.[0]);
+
+/** Services made to be asked by programs. Every other address is asked for its robots.txt first. */
+const OPEN = /^https:\/\/(itunes\.apple\.com|registry\.npmjs\.org|(cdn|data)\.jsdelivr\.net|data\.jsdelivr\.com)\//;
 
 async function get(url, { ms = 12000, head = false } = {}) {
   try {
+    const shut = OPEN.test(url) ? null : await shutOut(url); if (shut) return { status: 0, url, type: "", text: "", refused: shut };
     const r = await fetch(url, { redirect: "follow", method: head ? "HEAD" : "GET", headers: { "user-agent": UA, accept: "*/*" }, signal: AbortSignal.timeout(ms) });
     const text = head ? "" : (await r.text()).slice(0, 400_000); return { status: r.status, url: r.url, type: r.headers.get("content-type") ?? "", text, refused: refusal({ status: r.status, title: /<title[^>]*>([^<]*)/i.exec(text)?.[1] ?? "", text: text.length < 3000 ? text : "" }) };
   } catch (e) { return { status: 0, url, type: "", text: "", error: e.name }; }
@@ -57,9 +62,11 @@ async function gh(path, search = false) {
 
 /** The links of a page as a visitor gets it, after the scripts have run. */
 async function linksOf(context, url) {
+  const shut = await shutOut(url); if (shut) return { status: 0, url, links: [], refused: shut };
   const page = await context.newPage();
   try {
     const r = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }); await page.waitForTimeout(1800);
+    const moved = page.url() !== url && await shutOut(page.url()); if (moved) return { status: 0, url: page.url(), links: [], refused: moved };
     const seen = await page.evaluate(() => ({ title: document.title, text: (document.body?.innerText ?? "").slice(0, 2500), links: [...document.querySelectorAll("a[href]")].slice(0, 900).map((a) => [a.href, (a.innerText || a.getAttribute("aria-label") || a.title || "").trim().replace(/\s+/g, " ").slice(0, 80)]) }));
     return { status: r?.status() ?? 0, url: page.url(), ...seen, refused: refusal({ status: r?.status(), title: seen.title, text: seen.text.length < 400 ? seen.text : "" }) };
   } catch (e) { return { status: 0, url, links: [], error: String(e.message ?? e).slice(0, 90) }; } finally { await page.close(); }
@@ -73,15 +80,25 @@ export async function find(context, id, { name, display_name_kr: local, homepage
   const home = site(hostOf(homepage)), own = new Set([home]);
   const orgs = new Map(), linked = new Map(), market = { KR: "kr", JP: "jp", TW: "tw", HK: "hk", CN: "cn" }[country] ?? "us", store = [];
   for (const term of new Set([local, name].filter(Boolean))) for (const r of (await json("https://itunes.apple.com/search?entity=software&limit=25&country=" + market + "&term=" + encodeURIComponent(term)))?.results ?? []) if (!store.some((a) => a.bundleId === r.bundleId)) store.push(r);
+  const file = join(out, id + ".search.json"), searched = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}, called = (a) => [name, local].some((n) => n && a.trackName.toLowerCase().split(/[^\p{L}\p{N}]+/u)[0] === n.toLowerCase());
   if (refusing(homepage)) notes.push("the site refuses automated reading: not opened");
   else {
-    const first = await linksOf(context, homepage); if (first.refused) notes.push("refused: " + first.refused); if (first.error) notes.push(first.error);
+    let first = await linksOf(context, homepage); if (first.refused) notes.push("refused: " + first.refused); if (first.error) notes.push(first.error);
+    // A front page that is shut says nothing about the company's other doors: where its app's seller lives, and what the search on its own sites found.
+    if (first.refused) for (const u of new Set([...store.filter(called).map((a) => a.sellerUrl), "https://about." + home + "/", ...(searched.own ?? [])].filter((u) => /^https?:/.test(u ?? "")).map((u) => "https://" + hostOf(u) + "/"))) {
+      if (refusing(u)) continue; const p = await linksOf(context, u); if (p.status !== 200 || p.refused) continue;
+      // An app of the same name can be anybody's (ZigZag is a game, too): its seller counts when the page leads back to the company.
+      const ours = site(hostOf(u)) === home || (searched.own ?? []).some((v) => site(hostOf(v)) === site(hostOf(u))) || p.links.some(([v]) => site(hostOf(v)) === home); if (!ours) continue; first = p; notes.push("read from " + hostOf(p.url)); break;
+    }
     if (first.status && !first.refused) { own.add(site(hostOf(first.url)));
       // Sister sites (karrotmarket.com and daangn.com, kakaocorp.com and kakao.com): linked from the home page, and linking back to it.
       // An app of that very name leads to one too, by its seller's address.
       const word = home.split(".")[0], alike = (s) => { const w = s.split(".")[0]; return w.length > 3 && (word.includes(w) || w.includes(word)); };
-      const pages = [first], far = {}; for (const a of store) { const s = site(hostOf(a.sellerUrl)); if (s && !own.has(s) && [name, local].some((n) => n && a.trackName.toLowerCase().split(/[^\p{L}\p{N}]+/u)[0] === n.toLowerCase())) far[s] = [a.sellerUrl]; } for (const [u] of first.links) { const s = site(hostOf(u)); if (/^https?:/.test(u) && !own.has(s) && (alike(s) || !COMMON.test(s))) (far[s] ??= []).push(u); }
-      for (const [s, urls] of Object.entries(far).sort((a, b) => alike(b[0]) - alike(a[0]) || b[1].length - a[1].length).slice(0, 5)) { const u = "https://" + hostOf(urls[0]) + "/"; if (refusing(u)) continue; const p = await linksOf(context, u); if ([...p.links, [p.url, ""]].some(([v]) => own.has(site(hostOf(v))))) { own.add(s); pages.push(p); } }
+      const pages = [first], far = {}; for (const a of store) { const s = site(hostOf(a.sellerUrl)); if (s && !own.has(s) && called(a)) far[s] = [a.sellerUrl]; }
+      // The search was limited to the company's own sites, so each of them is one.
+      const given = new Set((searched.own ?? []).map((u) => site(hostOf(u))).filter((s) => s && !own.has(s))); for (const s of given) far[s] ??= ["https://www." + s + "/"];
+      for (const [u] of first.links) { const s = site(hostOf(u)); if (/^https?:/.test(u) && !own.has(s) && (alike(s) || !COMMON.test(s))) (far[s] ??= []).push(u); }
+      for (const [s, urls] of Object.entries(far).sort((a, b) => alike(b[0]) - alike(a[0]) || b[1].length - a[1].length).slice(0, 5)) { const u = "https://" + hostOf(urls[0]) + "/"; if (refusing(u)) continue; let p = await linksOf(context, u); if (p.refused) p = await linksOf(context, "https://about." + s + "/"); if (given.has(s) || [...p.links, [p.url, ""]].some(([v]) => own.has(site(hostOf(v))))) { own.add(s); pages.push(p); } }
       // The pages of these sites where a company speaks of its design, its makers first.
       const RANK = [/design|디자인|デザイン/i, /developers?|개발자|開発者|開發/i, /brand|브랜드|ブランド|品牌|press|media-?kit/i, /tech|about|company|corp|회사|会社|公司|關於/i], rank = ([u, t]) => { const i = RANK.findIndex((re) => re.test(u.replace(/^https?:\/\//, "") + " " + t)); return i < 0 ? 9 : i; };
       const queue = pages.flatMap((p) => p.links).filter(([u]) => /^https?:/.test(u) && own.has(site(hostOf(u)))).map((l) => [l[0].replace(/#.*/, ""), l[1]]).filter((l) => rank(l) < 9).sort((a, b) => rank(a) - rank(b) || a[0].length - b[0].length), took = new Set(pages.map((p) => p.url)), per = {};
@@ -106,7 +123,6 @@ export async function find(context, id, { name, display_name_kr: local, homepage
     }
   }
   await room();
-  const file = join(out, id + ".search.json"), searched = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
   for (const u of searched.own ?? []) { const k = kindOf(u.replace(/^https?:\/\//, "")); if (k && own.has(site(hostOf(u))) && !/devtalk|forum|community|\/(news|blog)\//.test(u)) keep({ kind: k, url: u, title: "", via: "search limited to its own sites" }); }
   for (const u of searched.about ?? []) if (!own.has(site(hostOf(u)))) leads.push({ kind: "article", url: u, why: "search" });
   // GitHub: an organisation counts when GitHub has verified the company's domain for it, or when the company links to it and the
