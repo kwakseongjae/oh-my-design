@@ -1,21 +1,32 @@
-/** What the model is told for each look, word for word as in the eleven calls that were looked at on 2026-12-30. */
-const KEEP = "Keep them recognisable: same face, hair, clothes, the same number of people; keep the breed and fur of animals.";
-const NO_TEXT = "Absolutely no text, letters, numbers, logos or borders.";
+/**
+ * The twelve looks of the New Year poster (owner, 2026-12-30), in the order they are shown. Safe for the browser:
+ * what the model is told is in prompts.server.ts, how a poster is set is in poster.ts.
+ */
+export const LOOK_ROWS = [
+  { title: "새해엔 역시", looks: ["sunrise", "gukbap", "anime", "cartoon", "momtalk", "card"] },
+  { title: "이 앱 느낌으로", looks: ["toss", "karrot", "line", "apple", "linear", "baemin"] },
+] as const;
 
-const inScene = (scene: string) =>
-  `Image 1 shows a finished style. Make a new picture in exactly that style: the same way of drawing, the same colours, light, background and empty area at the top. Do not take any person from image 1. The people in the new picture are only those in image 2, a photo: ${scene}. ${KEEP} The upper 36 percent stays empty background. They fill the lower 64 percent. ${NO_TEXT}`;
+export type Look = (typeof LOOK_ROWS)[number]["looks"][number];
+/** 배민 is a halftone made on the visitor's own device: no photo leaves it and no model is asked. */
+export type PaintedLook = Exclude<Look, "baemin">;
 
-const PROMPTS = {
-  toss: inScene("they sit close together on the white cloud with the red sheep in front"),
-  karrot: inScene("behind the small stall with the orange awning they hold out steaming bowls of rice cake soup, the red sheep with the scarf beside the stall"),
-  line: inScene("make exactly one large die-cut sticker for each person and each animal in image 2, every one of them drawn only once, plus the round red sheep as one more sticker; spread them well"),
-  apple: inScene("they hug close together, large, drawn with the same flowing gradient line"),
-  linear: inScene("close together, large, in front of the ringed sun and the hairline mountains"),
-  card: inScene("they sit together laughing among the clouds under the pine and the red sun, with the sheep beside them"),
-  cinema: `Image 1 shows a finished style: a hand-painted cinema billboard. Make a new picture in exactly that style: the same oil paint and visible brushwork, the same red sky with warm streaks, the same dramatic side light and the same dark green painted area. Do not take any person from image 1. The people in the new picture are only those in image 2, a photo: paint them as the stars of the billboard, large, close together, heads and shoulders, smiling. ${KEEP} Leave a narrow band of plain red sky above the heads. The people end in rough brush strokes at 60 percent of the height; the lower 40 percent is only the plain dark green painted board. ${NO_TEXT}`,
+export const LOOKS: readonly Look[] = LOOK_ROWS.flatMap((row) => row.looks);
+export const PAINTED_LOOKS = LOOKS.filter((look): look is PaintedLook => look !== "baemin");
+export const isPaintedLook = (value: unknown): value is PaintedLook => PAINTED_LOOKS.includes(value as PaintedLook);
+
+/** The name under a card, and the shorter one under a thumbnail. */
+export const LOOK_NAMES: Readonly<Record<Look, { name: string; short: string }>> = {
+  sunrise: { name: "근하신년", short: "근하신년" },
+  gukbap: { name: "떡국집 간판", short: "떡국집" },
+  anime: { name: "손그림 애니메이션", short: "애니메이션" },
+  cartoon: { name: "카툰", short: "카툰" },
+  momtalk: { name: "엄마 카톡", short: "엄마 카톡" },
+  card: { name: "옛날 연하장", short: "연하장" },
+  toss: { name: "토스 느낌", short: "토스 느낌" },
+  karrot: { name: "당근 느낌", short: "당근 느낌" },
+  line: { name: "라인 느낌", short: "라인 느낌" },
+  apple: { name: "애플 느낌", short: "애플 느낌" },
+  linear: { name: "리니어 느낌", short: "리니어 느낌" },
+  baemin: { name: "배민 느낌", short: "배민 느낌" },
 };
-
-export type Look = keyof typeof PROMPTS;
-export const LOOKS = Object.keys(PROMPTS) as Look[];
-export const isLook = (value: unknown): value is Look => LOOKS.includes(value as Look);
-export const promptFor = (look: Look): string => PROMPTS[look];

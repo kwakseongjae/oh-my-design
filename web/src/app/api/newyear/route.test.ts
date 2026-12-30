@@ -2,9 +2,14 @@ import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import nextConfig from "../../../../next.config";
+import { BOT_CHECK } from "@/lib/newyear/bot";
 import { BREAKER, HOLD, KEY_CLOSED_SECONDS, PER_ADDRESS, PER_ADDRESS_TRIES, PER_DEVICE, UNKNOWN_USD } from "@/lib/newyear/budget.server";
-import { LOOKS } from "@/lib/newyear/looks";
-import { LONG_SIDE, MAX_BYTES, sampleOf } from "@/lib/newyear/paint.server";
+import { LOOKS, PAINTED_LOOKS } from "@/lib/newyear/looks";
+import { LONG_SIDE, MAX_BYTES, sampleOf, waitOf } from "@/lib/newyear/paint.server";
+import { promptFor } from "@/lib/newyear/prompts.server";
+
+const checkBotId = vi.hoisted(() => vi.fn());
+vi.mock("botid/server", () => ({ checkBotId }));
 
 /**
  * The three scripts of budget.server.ts in JavaScript, each in one step as in the store, with a wait before it so that requests overlap.
@@ -23,13 +28,14 @@ vi.mock("@/lib/kv", async (importOriginal) => ({
       if (process.env.NEWYEAR_LUA) return runLua(script, keys, args);
       const get = (key: string) => store.values.get(key) ?? 0;
       const add = (key: string, by: number) => store.values.set(key, get(key) + by);
-      const [day, total, device, address, held, tries, breaker, keyClosed, failures] = keys;
+      const [day, total, device, address, held, tries, breaker, keyClosed, failures, crowd] = keys;
+      const ttl = (key: string) => (store.expires.get(key) ?? seconds) - seconds;
       if (script.includes("'DEL'")) {
         if (!store.values.delete(held)) return 1;
         const kept = store.values.has(total);
         for (const key of [total, day]) if (store.values.has(key)) add(key, args[0]);
-        if (!args[1]) for (const key of [device, address]) if (store.values.has(key)) add(key, -1);
-        const [, , failed, keyRefused, at] = args;
+        const [, forDevice, forAddress, failed, keyRefused, crowded, at] = args;
+        for (const [key, counts] of [[device, forDevice], [address, forAddress]] as const) if (!counts && store.values.has(key)) add(key, -1);
         if (failed) {
           const last = [at, ...store.lists.get(failures) ?? []].slice(0, 10);
           store.lists.set(failures, last);
@@ -37,27 +43,29 @@ vi.mock("@/lib/kv", async (importOriginal) => ({
           if (last.length === 10 && at - last[9] <= 300) { store.values.set(breaker, 1); store.expires.set(breaker, seconds + 300); }
         }
         if (keyRefused) { store.values.set(keyClosed, 1); store.expires.set(keyClosed, seconds + 600); }
+        if (crowded) { store.values.set(crowd, 1); store.expires.set(crowd, seconds + crowded); if (store.values.has(tries)) add(tries, -1); }
         return kept ? 1 : 0;
       }
       const [cost, dayLimit, totalLimit, perDevice, perAddress, ends, dayExpires, , maxTries, trying] = args;
       const left = Math.max(0, Math.min(perDevice - get(device), perAddress - get(address)));
-      const verdict = store.values.has(day) && !store.values.has(total) ? "lost" : store.values.has(keyClosed) ? "closed" : get(total) + cost > totalLimit ? "event" : get(day) + cost > dayLimit ? "day" : left === 0 ? "device" : store.values.has(breaker) ? "busy" : "ok";
+      const verdict = store.values.has(day) && !store.values.has(total) ? "lost" : store.values.has(keyClosed) ? "closed" : get(total) + cost > totalLimit ? "event" : get(day) + cost > dayLimit ? "day" : left === 0 ? "device" : store.values.has(breaker) ? "busy" : store.values.has(crowd) ? "crowded" : "ok";
+      const wait = verdict === "busy" ? ttl(breaker) : verdict === "crowded" ? ttl(crowd) : 0;
       if (!script.includes("'SET'")) {
-        if (verdict === "ok" && get(tries) >= maxTries) return ["device", 0];
+        if (verdict === "ok" && get(tries) >= maxTries) return ["device", 0, 0];
         if (verdict === "ok" && trying) { add(tries, 1); store.expires.set(tries, ends); }
-        return [verdict, left];
+        return [verdict, left, wait];
       }
-      if (verdict !== "ok") return [verdict, left];
+      if (verdict !== "ok") return [verdict, left, wait];
       add(day, cost); add(total, cost); add(device, 1); add(address, 1); store.values.set(held, 1);
       store.expires.set(day, dayExpires).set(device, ends).set(address, ends);
-      return ["ok", left - 1];
+      return ["ok", left - 1, 0];
     },
   }),
 }));
 function runLua(script: string, keys: string[], args: number[]): unknown {
   const list = (values: (string | number)[]) => `{${values.map((value) => `'${value}'`).join(",")}}`;
   const program = `
-local values, expires = {${[...store.values].map(([key, value]) => `['${key}']='${value}'`).join(",")}}, {}
+local values, expires = {${[...store.values].map(([key, value]) => `['${key}']='${value}'`).join(",")}}, {${[...store.expires].map(([key, value]) => `['${key}']=${value}`).join(",")}}
 local lists, now = {${[...store.lists].map(([key, value]) => `['${key}']=${list(value)}`).join(",")}}, ${Math.floor(Date.now() / 1000)}
 local function add(key, by) values[key] = string.format('%d', tonumber(values[key] or '0') + tonumber(by)) return tonumber(values[key]) end
 local commands = {
@@ -68,6 +76,7 @@ local commands = {
   INCRBY = add,
   INCR = function(key) return add(key, 1) end,
   DECR = function(key) return add(key, -1) end,
+  TTL = function(key) return expires[key] and expires[key] - now or -1 end,
   EXPIREAT = function(key, at) expires[key] = values[key] and at return values[key] and 1 or 0 end,
   EXPIRE = function(key, seconds) expires[key] = now + seconds return 1 end,
   LPUSH = function(key, value) lists[key] = lists[key] or {} table.insert(lists[key], 1, value) return #lists[key] end,
@@ -77,14 +86,14 @@ local commands = {
 redis = { call = function(name, ...) return commands[name](...) end }
 KEYS, ARGV = ${list(keys)}, ${list(args)}
 local answer = (function() ${script} end)()
-if type(answer) == 'table' then print('list', answer[1], math.tointeger(answer[2])) else print('number', math.tointeger(answer)) end
+if type(answer) == 'table' then print('list', answer[1], math.tointeger(answer[2]), math.tointeger(answer[3])) else print('number', math.tointeger(answer)) end
 for key, value in pairs(values) do print('value', key, value) end
 for key, items in pairs(lists) do print('items', key, table.concat(items, ',')) end
 for key, at in pairs(expires) do if at then print('expires', key, string.format('%d', at)) end end`;
   const [answer, ...rest] = execFileSync("pandoc", ["lua", "-"], { input: program, encoding: "utf8" }).trim().split("\n").map((line) => line.split("\t"));
   store.values.clear();
   for (const [kind, key, value] of rest) if (kind === "items") store.lists.set(key, value.split(",").map(Number)); else (kind === "value" ? store.values : store.expires).set(key, Number(value));
-  return answer[0] === "list" ? [answer[1], Number(answer[2])] : Number(answer[1]);
+  return answer[0] === "list" ? [answer[1], Number(answer[2]), Number(answer[3])] : Number(answer[1]);
 }
 const { GET, POST } = await import("./route");
 
@@ -95,8 +104,13 @@ const said: unknown[] = [];
 let photo: Buffer, painted: Buffer;
 
 const flat = (width: number, height: number) => sharp({ create: { width, height, channels: 3, background: "#c83c28" } });
-const paintedAnswer = (cost?: number) => Response.json({ data: [{ b64_json: painted.toString("base64") }], ...(cost === undefined ? {} : { usage: { cost } }) });
-const upstreamError = (code: number, metadata: object = {}) => Response.json({ error: { code, message: SECRET_TEXT, metadata } }, { status: code });
+/** What a call of this cost reports, all of it as text in, at 5 USD a million. */
+const usage = (usd: number) => ({ usage: { input_tokens_details: { text_tokens: Math.round(usd * 2e5), image_tokens: 0 }, output_tokens: 0 } });
+const paintedAnswer = (usd?: number) => Response.json({ data: [{ b64_json: painted.toString("base64") }], ...(usd === undefined ? {} : usage(usd)) });
+const upstreamError = (status: number, code: string | null = null, type = "invalid_request_error", headers: Record<string, string> = {}) =>
+  Response.json({ error: { code, type, message: SECRET_TEXT, param: null, moderation_details: { categories: [SECRET_TEXT] } } }, { status, headers });
+const blocked = () => upstreamError(400, "moderation_blocked", "image_generation_user_error");
+const crowded = (headers: Record<string, string> = { "retry-after": "12" }) => upstreamError(429, "rate_limit_exceeded", "requests", headers);
 
 type Fields = { look?: string; photo?: Buffer; consentPeople?: string; consentAbroad?: string };
 function post(fields: Fields = {}, headers: Record<string, string> = {}, signal?: AbortSignal): Promise<Response> {
@@ -108,8 +122,8 @@ function post(fields: Fields = {}, headers: Record<string, string> = {}, signal?
   return POST(new Request("http://localhost/api/newyear", { method: "POST", body: form, signal, headers: { "x-forwarded-for": "203.0.113.7", "user-agent": "phone", ...headers } }));
 }
 const status = (headers: Record<string, string> = {}) => GET(new Request("http://localhost/api/newyear", { headers: { "x-forwarded-for": "203.0.113.7", "user-agent": "phone", ...headers } }));
-const spent = (what: "day:" | "total") => [...store.values].find(([key]) => key.includes(what))?.[1] ?? 0;
-const sent = () => JSON.parse(String(model.mock.calls[0][1]?.body));
+const count = (what: string) => [...store.values].find(([key]) => key.includes(what))?.[1] ?? 0;
+const spent = (what: "day:" | "total") => count(what);
 
 beforeAll(async () => {
   photo = await flat(1600, 1200).withExif({ IFD0: { Make: "SecretCam" }, IFD3: { GPSLatitudeRef: "N", GPSLatitude: "37/1 33/1 0/1" } }).withMetadata({ orientation: 6 }).jpeg().toBuffer();
@@ -125,13 +139,15 @@ beforeEach(() => {
   model.mockReset().mockImplementation(async () => paintedAnswer(0.056));
   vi.stubGlobal("fetch", model);
   vi.stubEnv("NEWYEAR_OPEN", "1");
-  vi.stubEnv("OPENROUTER_API_KEY", "test-key");
+  vi.stubEnv("OMD_OPENAI_API_KEY", "test-key");
+  vi.stubEnv("VERCEL", undefined);
+  checkBotId.mockReset().mockResolvedValue({ isBot: false });
   for (const level of ["log", "info", "warn", "error"] as const) vi.spyOn(console, level).mockImplementation((...args) => { said.push(...args); });
 });
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.useRealTimers(); });
 
 describe("closed unless opened", () => {
-  it.each([["NEWYEAR_OPEN", undefined], ["NEWYEAR_OPEN", "0"], ["NEWYEAR_OPEN", "true"], ["OPENROUTER_API_KEY", undefined]])("%s=%s answers 404 to both", async (name, value) => {
+  it.each([["NEWYEAR_OPEN", undefined], ["NEWYEAR_OPEN", "0"], ["NEWYEAR_OPEN", "true"], ["OMD_OPENAI_API_KEY", undefined]])("%s=%s answers 404 to both", async (name, value) => {
     vi.stubEnv(name, value);
     vi.stubEnv("OPENAI_API_KEY", "another key is not used");
     for (const response of [await status(), await post()]) {
@@ -159,22 +175,28 @@ describe("a painting", () => {
     expect(await (await status()).json()).toMatchObject({ code: "open", left: PER_DEVICE - 1 });
   });
 
-  it("goes to one model on one route, with the sample first and the photo second", async () => {
-    await post({ look: "cinema" });
-    const { input_references: [sample, own], prompt, ...rest } = sent();
-    expect(model.mock.calls[0][0]).toBe("https://openrouter.ai/api/v1/images");
-    expect(rest).toEqual({
-      model: "google/gemini-nano-banana-3", n: 1, aspect_ratio: "4:5", resolution: "1K", response_format: "b64_json",
-      provider: { only: ["google-vertex/global"], zdr: true, data_collection: "deny", allow_fallbacks: false },
+  it("goes to OpenAI once, with the sample first and the photo second", async () => {
+    await post({ look: "anime" });
+    const [address, { headers, body, method }] = model.mock.calls[0] as [string, RequestInit & { body: FormData }];
+    expect([address, method, headers]).toEqual(["https://api.openai.com/v1/images/edits", "POST", { Authorization: "Bearer test-key" }]);
+    const [sample, own, ...more] = await Promise.all((body.getAll("image[]") as File[]).map(async (file) => Buffer.from(await file.arrayBuffer())));
+    expect(more).toEqual([]);
+    expect(Object.fromEntries([...body].filter(([name]) => name !== "image[]"))).toEqual({
+      model: "gpt-image-2.6-flare", prompt: promptFor("anime"), size: "1024x1280", quality: "medium", output_format: "jpeg", n: "1",
     });
-    expect(prompt).toContain("cinema billboard");
-    const bytes = (reference: { image_url: { url: string } }) => Buffer.from(reference.image_url.url.split(",")[1], "base64");
-    expect(bytes(sample).equals(await sampleOf("cinema"))).toBe(true);
-    const metadata = await sharp(bytes(own)).metadata();
+    expect(sample.equals(await sampleOf("anime"))).toBe(true);
+    const metadata = await sharp(own).metadata();
     // 1600 x 1200 lying on its side becomes upright, small and bare.
     expect(metadata).toMatchObject({ format: "jpeg", width: 768, height: LONG_SIDE });
     for (const kind of ["exif", "icc", "xmp", "iptc", "orientation"] as const) expect(metadata[kind], kind).toBeUndefined();
-    expect(bytes(own).includes("SecretCam")).toBe(false);
+    expect(own.includes("SecretCam")).toBe(false);
+    expect(model).toHaveBeenCalledTimes(1);
+  });
+
+  it("costs its tokens: text in 5, pictures in 8, picture out 30 USD a million", async () => {
+    model.mockImplementation(async () => Response.json({ data: [{ b64_json: painted.toString("base64") }], usage: { input_tokens: 2200, input_tokens_details: { text_tokens: 200, image_tokens: 2000 }, output_tokens: 1300 } }));
+    await post();
+    expect(spent("total")).toBe(1_000 + 16_000 + 39_000);
   });
 
   it("a still PNG or WebP is a photo too", async () => {
@@ -186,14 +208,40 @@ describe("a painting", () => {
     expect(sharp.cache()).toMatchObject({ memory: { current: 0, max: 0 }, items: { current: 0, max: 0 } });
   });
 
-  it("has a sample for every look, and the deployed function carries them", async () => {
-    for (const look of LOOKS) expect((await sharp(await sampleOf(look)).metadata()).format, look).toBe("jpeg");
+  it("there are twelve looks; every one but 배민 has a prompt and a sample, and the deployed function carries them", async () => {
+    expect([LOOKS.length, PAINTED_LOOKS.length]).toEqual([12, 11]);
+    for (const look of PAINTED_LOOKS) {
+      expect((await sharp(await sampleOf(look)).metadata()).format, look).toBe("jpeg");
+      expect(promptFor(look), look).toMatch(/^Image 1 shows a finished style\. .+ the same number of people; .+ no text, letters, numbers, logos or borders\.$/);
+    }
     expect(nextConfig.outputFileTracingIncludes?.["/api/newyear"]).toEqual(["./src/data/newyear/*.jpg"]);
   });
 });
 
+describe("the bot check on Vercel", () => {
+  beforeEach(() => vi.stubEnv("VERCEL", "1"));
+  const ours = { origin: "https://oh-my-design.kr", host: "oh-my-design.kr" };
+
+  it("is asked with the page's own words, and lets people through", async () => {
+    expect((await post({}, ours)).status).toBe(200);
+    expect(checkBotId).toHaveBeenCalledWith({ advancedOptions: { checkLevel: "basic" } });
+    expect(BOT_CHECK).toMatchObject({ path: "/api/newyear", method: "POST", advancedOptions: { checkLevel: "basic" } });
+  });
+
+  it.each([["a program", async () => ({ isBot: true }), 403, "bot"], ["no answer", async () => { throw new Error(SECRET_TEXT); }, 503, "busy"]])("%s is stopped before anything is read or counted", async (_, verdict, code, name) => {
+    checkBotId.mockImplementation(verdict);
+    const read = vi.spyOn(Request.prototype, "formData");
+    const response = await post({}, ours);
+    expect([response.status, await response.json()]).toEqual([code, { code: name }]);
+    expect(read).not.toHaveBeenCalled();
+    expect(store.values.size).toBe(0);
+    expect(model).not.toHaveBeenCalled();
+    expect(said.join()).not.toContain(SECRET_TEXT);
+  });
+});
+
 describe("what is asked of the visitor", () => {
-  it.each<[string, Fields]>([["an unknown look", { look: "baemin" }], ["a path as a look", { look: "../newyear/toss" }], ["no photo", { photo: undefined }]])("%s is a bad request", async (_, fields) => {
+  it.each<[string, Fields]>([["the look that sends nothing", { look: "baemin" }], ["an unknown look", { look: "cinema" }], ["a path as a look", { look: "../newyear/toss" }], ["no photo", { photo: undefined }]])("%s is a bad request", async (_, fields) => {
     const response = await post(fields);
     expect([response.status, await response.json()]).toEqual([400, { code: "bad_request" }]);
   });
@@ -292,18 +340,20 @@ describe("money", () => {
   });
 
   it.each<[string, () => Promise<Response>, number]>([
-    ["a call turned away was not charged", async () => upstreamError(503), 0],
-    ["a painting that did not finish was not charged, says OpenRouter's 502", async () => upstreamError(502), 0],
-    ["an error of its own that says nothing about the bill", async () => upstreamError(500), UNKNOWN],
-    ["an error inside a 200", async () => Response.json({ error: { code: 502 } }), UNKNOWN],
-    ["an error with a cost", async () => Response.json({ error: { code: 502 }, usage: { cost: 0.03 } }, { status: 502 }), 30_000],
-    ["a refusal was not charged", async () => upstreamError(403, { error_type: "content_policy_violation" }), 0],
+    ["a call turned away was not charged", async () => crowded(), 0],
+    ["a model without room did no work", async () => upstreamError(503, "server_is_overloaded", "service_unavailable_error"), 0],
+    ["an error of its own that says nothing about the bill", async () => upstreamError(500, null, "server_error"), UNKNOWN],
+    ["an error inside a 200", async () => Response.json({ error: { code: "server_error" } }), UNKNOWN],
+    ["an error with a cost", async () => Response.json({ error: { code: null }, ...usage(0.03) }, { status: 500 }), 30_000],
+    ["a refusal does not say whether it was charged", async () => blocked(), UNKNOWN],
+    ["a refusal with a cost", async () => Response.json({ error: { code: "moderation_blocked" }, ...usage(0.01) }, { status: 400 }), 10_000],
     ["a gateway's page says nothing", async () => new Response("<html>", { status: 502 }), UNKNOWN],
-    ["a gateway's own JSON says nothing", async () => Response.json({ error: "bad gateway" }, { status: 502 }), UNKNOWN],
+    ["a gateway's own JSON says nothing", async () => Response.json({ error: "bad gateway" }, { status: 429 }), UNKNOWN],
     ["a broken connection says nothing", async () => { throw new TypeError("fetch failed"); }, UNKNOWN],
     ["a time-out says nothing", async () => { throw new DOMException("", "TimeoutError"); }, UNKNOWN],
-    ["no picture, but a cost", async () => Response.json({ data: [], usage: { cost: 0.03 } }), 30_000],
+    ["no picture, but a cost", async () => Response.json({ data: [], ...usage(0.03) }), 30_000],
     ["a picture without a cost", async () => paintedAnswer(), UNKNOWN],
+    ["a picture whose tokens are no numbers", async () => Response.json({ data: [{ b64_json: painted.toString("base64") }], usage: { output_tokens: "1300" } }), UNKNOWN],
     ["dearer than what was held", async () => paintedAnswer(0.5), 500_000],
   ])("%s", async (_, reply, left) => {
     model.mockImplementation(reply);
@@ -349,9 +399,9 @@ describe("money", () => {
   it.each([["production", "omd:newyear:", "open"], ["preview", "omd:newyear:preview:", "day_full"], [undefined, "omd:newyear:local:", "day_full"]])("%s counts in its own keys with its own limits", async (place, root, code) => {
     vi.stubEnv("VERCEL_ENV", place);
     model.mockImplementation(async () => paintedAnswer(HOLD / 1e6));
-    for (let i = 0; i < 10; i++) await post({}, { "x-forwarded-for": `198.51.100.${i}` });
+    // Three dollars, the day's limit of a preview.
+    for (let i = 0; i < 3e6 / HOLD; i++) await post({}, { "x-forwarded-for": `198.51.100.${i}` });
     expect([...store.values.keys()].every((key) => key.startsWith(root) && /^(day|total|device|address|hold|tries)(:|$)/.test(key.slice(root.length)))).toBe(true);
-    // Ten calls at 0.30 are three dollars.
     expect(await (await status()).json()).toMatchObject({ code });
   });
 });
@@ -408,16 +458,22 @@ describe("failures of unknown cost", () => {
   it("ten over a longer time, or ten whose cost is known, stop nothing", async () => {
     for (let i = 0; i < BREAKER.failures; i++) { await post({}, from(i)); seconds(34); }
     expect((await status(from(99))).status).toBe(200);
-    model.mockImplementation(async () => upstreamError(502));
+    model.mockImplementation(async () => upstreamError(404));
     for (let i = 0; i < BREAKER.failures; i++) await post({}, from(20 + i));
+    expect((await status(from(99))).status).toBe(200);
+  });
+
+  it("refused photos are nobody's failure: ten of them stop nothing", async () => {
+    model.mockImplementation(async () => blocked());
+    for (let i = 0; i < BREAKER.failures; i++) await post({}, from(i));
     expect((await status(from(99))).status).toBe(200);
   });
 });
 
 describe("a key that was turned away", () => {
-  it.each([[401, {}], [402, { limit_source: "openrouter_credits" }], [403, { limit_source: "openrouter_key_limit" }]])("%i closes the event for ten minutes without another call", async (code, metadata) => {
+  it.each([[401, "invalid_api_key"], [403, "unsupported_country_region_territory"], [429, "credit_balance_exhausted"]])("%i %s closes the event for ten minutes without another call", async (status_, code) => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T12:00:00+09:00") });
-    model.mockImplementation(async () => upstreamError(code, metadata));
+    model.mockImplementation(async () => upstreamError(status_, code));
     await post();
     model.mockClear().mockImplementation(async () => paintedAnswer(0.056));
     vi.setSystemTime(Date.now() + (KEY_CLOSED_SECONDS - 1) * 1000);
@@ -477,10 +533,18 @@ describe("three pictures a day for one device", () => {
     expect((await post({}, { "x-forwarded-for": "198.51.100.1" })).status).toBe(200);
   });
 
-  it.each([["refused", async () => upstreamError(403, { error_type: "refusal" })], ["failed", async () => upstreamError(502)]])("a %s picture does not count", async (_, reply) => {
-    model.mockImplementation(reply);
-    for (let i = 0; i < PER_DEVICE + 1; i++) await post();
+  it.each([["refused", blocked, "refused"], ["failed", () => upstreamError(404), "busy"]])("a %s picture does not count, and the answer says so", async (_, reply, code) => {
+    model.mockImplementation(async () => reply());
+    for (let i = 0; i < PER_DEVICE + 1; i++) expect(await (await post()).json()).toEqual({ code, counted: false });
     expect(await (await status()).json()).toMatchObject({ left: PER_DEVICE });
+  });
+
+  it("refused photos cost money, so an address runs out of them", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    model.mockImplementation(async () => blocked());
+    for (let i = 0; i < PER_ADDRESS; i++) expect((await post()).status).toBe(422);
+    expect(await (await post()).json()).toMatchObject({ code: "device_full" });
+    expect(spent("total")).toBe(PER_ADDRESS * UNKNOWN);
   });
 
   it("keeps only a digest that is gone with the day", async () => {
@@ -502,28 +566,54 @@ describe("three pictures a day for one device", () => {
 
 describe("when the other side fails", () => {
   it.each<[string, number, string, () => Promise<Response>]>([
-    ["a content block", 422, "refused", async () => upstreamError(403, { error_type: "content_policy_violation", reasons: [SECRET_TEXT] })],
-    ["a flagged photo", 422, "refused", async () => upstreamError(403, { reasons: [SECRET_TEXT], flagged_input: SECRET_TEXT })],
-    ["a key that has ended", 404, "closed", async () => upstreamError(401)],
-    ["a key that has spent its limit", 404, "closed", async () => upstreamError(403, { limit_source: "openrouter_key_limit" })],
-    ["an account without money", 404, "closed", async () => upstreamError(402, { limit_source: "openrouter_credits" })],
-    ["too much at once for the account", 503, "busy", async () => upstreamError(402, { limit_source: "openrouter_in_flight_budget" })],
-    ["a 403 that does not say why", 503, "busy", async () => upstreamError(403)],
-    ["no route with these settings", 503, "busy", async () => Response.json({ error: { code: 404, message: SECRET_TEXT, metadata: null } }, { status: 404 })],
-    ["too many requests", 503, "busy", async () => upstreamError(429)],
-    ["an error inside a 200", 503, "busy", async () => Response.json({ error: { code: 502, message: SECRET_TEXT } })],
-    ["bytes that are no picture", 503, "busy", async () => Response.json({ data: [{ b64_json: btoa(SECRET_TEXT) }], usage: { cost: 0.05 } })],
-    ["a picture too large to open", 503, "busy", async () => Response.json({ data: [{ b64_json: (await flat(5001, 5000).png().toBuffer()).toString("base64") }], usage: { cost: 0.05 } })],
+    ["a content block", 422, "refused", async () => blocked()],
+    ["a photo the model cannot use", 422, "refused", async () => upstreamError(400, "invalid_image", "image_generation_user_error")],
+    ["a key that has ended", 404, "closed", async () => upstreamError(401, "invalid_api_key")],
+    ["a key that may not use the model", 404, "closed", async () => upstreamError(404, "model_not_found")],
+    ["a key that has spent its limit", 404, "closed", async () => upstreamError(429, "api_key_spend_limit_exceeded", "insufficient_quota")],
+    ["an account without money", 404, "closed", async () => upstreamError(429, null, "insufficient_quota")],
+    ["a request it does not understand", 503, "busy", async () => upstreamError(400, "unsupported_parameter")],
+    ["an error of its own", 503, "busy", async () => upstreamError(500, null, "server_error")],
+    ["an error inside a 200", 503, "busy", async () => Response.json({ error: { code: "server_error", message: SECRET_TEXT } })],
+    ["bytes that are no picture", 503, "busy", async () => Response.json({ data: [{ b64_json: btoa(SECRET_TEXT) }], ...usage(0.05) })],
+    ["a picture too large to open", 503, "busy", async () => Response.json({ data: [{ b64_json: (await flat(5001, 5000).png().toBuffer()).toString("base64") }], ...usage(0.05) })],
     ["too slow", 504, "timeout", async () => { throw new DOMException(SECRET_TEXT, "TimeoutError"); }],
   ])("%s", async (_, code, name, reply) => {
     model.mockImplementation(reply);
     const response = await post();
     const text = await response.text();
-    expect([response.status, JSON.parse(text)]).toEqual([code, { code: name }]);
+    expect([response.status, JSON.parse(text)]).toEqual([code, name === "closed" ? { code: name } : { code: name, counted: expect.any(Boolean) }]);
     // Neither its words nor the photo reach the visitor or the log.
     const log = said.map(String).join("\n");
     expect(text + log).not.toContain(SECRET_TEXT);
-    expect(log).toMatch(name === "closed" ? /^newyear: key 40[123]$/ : new RegExp(`^newyear: ${name} \\d*$`));
+    expect(log).toMatch(name === "closed" ? /^newyear: key 4\d\d$/ : new RegExp(`^newyear: ${name} \\d*$`));
     expect(model).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("too many at once at OpenAI", () => {
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T00:00:00+09:00") }); model.mockImplementation(async () => crowded()); });
+
+  it("counts nothing against the visitor, not even the try, and says when to come back", async () => {
+    const response = await post();
+    expect([response.status, response.headers.get("retry-after"), await response.json()]).toEqual([503, "12", { code: "crowded", counted: false }]);
+    expect(["tries:", "device:", "address:", "day:", "total"].map(count)).toEqual([0, 0, 0, 0, 0]);
+  });
+
+  it("keeps the others from asking too until then", async () => {
+    await post();
+    model.mockClear().mockImplementation(async () => paintedAnswer(0.056));
+    vi.setSystemTime(Date.now() + 5000);
+    for (const response of [await post({}, { "x-forwarded-for": "198.51.100.1" }), await status()]) expect([response.status, response.headers.get("retry-after"), await response.json()]).toEqual([503, "7", { code: "crowded" }]);
+    expect(model).not.toHaveBeenCalled();
+    vi.setSystemTime(Date.now() + 7000);
+    expect((await post()).status).toBe(200);
+  });
+
+  it.each<[Record<string, string>, number]>([
+    [{ "retry-after-ms": "8200", "retry-after": "40" }, 9], [{ "retry-after": "30" }, 30], [{ "retry-after": "Fri, 01 Jan 2027 00:00:20 GMT" }, 20],
+    [{ "retry-after": "600" }, 60], [{ "retry-after": "0" }, 5], [{ "retry-after": "soon" }, 15], [{}, 15],
+  ])("%o is a wait of %i seconds", (headers, seconds) => {
+    expect(waitOf(new Headers(headers), Date.parse("2027-01-01T00:00:00Z"))).toBe(seconds);
   });
 });
