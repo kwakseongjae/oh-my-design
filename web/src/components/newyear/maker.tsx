@@ -9,7 +9,6 @@ import { browserOf, type Browser } from "@/lib/newyear/browser";
 import { halftone, pictureFrom, readPhoto } from "@/lib/newyear/photo";
 import { createStudio, FIRST_VIEW, type Mark, type Tools, type View } from "@/lib/newyear/studio";
 import type { Swatches } from "@/lib/newyear/swatches.server";
-import { START, type Typed } from "@/lib/newyear/words";
 import { COPY, troubleWords } from "./copy";
 import { First } from "./first";
 import { PhotoStep } from "./photo-step";
@@ -70,8 +69,7 @@ export function Maker({ swatches, count, onVercel, notice }: MakerProps) {
   const [studio] = useState(() => createStudio(TOOLS));
   const view = useSyncExternalStore(studio.subscribe, studio.view, () => FIRST_VIEW);
   const browser = useSyncExternalStore(never, thisBrowser, () => NO_BROWSER);
-  const [typed, setTyped] = useState<Typed>(START);
-  const { step, turned, look, work, opening, poster, trouble, over } = view;
+  const { step, turned, look, work, typed, left, opening, poster, trouble, over } = view;
 
   useEffect(() => {
     trackOpen(thisBrowser().app);
@@ -115,7 +113,7 @@ export function Maker({ swatches, count, onVercel, notice }: MakerProps) {
     first: () => <First opening={opening} over={over} browser={browser} onBegin={studio.begin} />,
     photo: () => work && (
       <PhotoStep
-        photo={work.photo} opening={opening} over={over} look={look} consent={work.consent} notice={notice}
+        photo={work.photo} opening={opening} over={over} left={left} look={look} consent={work.consent} notice={notice}
         onLook={studio.pick} onConsent={studio.tick} onChange={() => studio.act("photo")} onMake={() => studio.make(look)}
       />
     ),
@@ -136,7 +134,7 @@ export function Maker({ swatches, count, onVercel, notice }: MakerProps) {
       />
       {step === "making" || step === "done" ? (
         // Its own from painting to done, and nobody else's: another poster starts with an empty canvas, and nothing waits for its file.
-        <PosterStep key={`${work?.id} ${shown.look}`} poster={shown} slow={slow} over={over} typed={typed} onTyped={setTyped} browser={browser} swatches={swatches[shown.look] ?? []} count={count} onMore={studio.more} />
+        <PosterStep key={`${work?.id} ${shown.look}`} poster={shown} slow={slow} over={over} typed={typed} onTyped={studio.type} browser={browser} swatches={swatches[shown.look] ?? []} count={count} onMore={studio.more} />
       ) : steps[step]()}
       <p className="ny-said" role="status">{said(view, slow)}</p>
     </div>

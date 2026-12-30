@@ -58,6 +58,7 @@
 .ny-checks>a{justify-self:start}
 .ny-card{padding:18px;border-radius:var(--sq-r-card);background:var(--sq-panel)}
 .ny-card p{margin-top:8px;font-size:14px;color:var(--sq-ink-2);text-wrap:pretty}
+.ny-card p:first-child{margin-top:0}
 .ny-card p span{white-space:nowrap}
 .ny-bar .ny-fine{margin-top:10px;text-align:center}
 

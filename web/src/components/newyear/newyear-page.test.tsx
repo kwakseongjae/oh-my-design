@@ -86,8 +86,8 @@ describe("while it is open", () => {
 
 describe("the consents", () => {
   const photo = { canvas: { width: 4, height: 3 } as HTMLCanvasElement, jpeg: new Blob() };
-  const step = (look: Look, consent: Consent, over = false) => renderToStaticMarkup(
-    <PhotoStep photo={photo} opening={false} over={over} look={look} consent={consent} notice={null} onLook={nothing} onConsent={nothing} onChange={nothing} onMake={nothing} />,
+  const step = (look: Look, consent: Consent, over = false, left = false) => renderToStaticMarkup(
+    <PhotoStep photo={photo} opening={false} over={over} left={left} look={look} consent={consent} notice={null} onLook={nothing} onConsent={nothing} onChange={nothing} onMake={nothing} />,
   );
   const ready = (html: string) => html.includes('aria-disabled="false"');
   it("are two, in the approved words, and both are needed", () => {
@@ -103,6 +103,12 @@ describe("the consents", () => {
     const html = step(look, { people: false, abroad: false });
     expect(html.includes('type="checkbox"')).toBe(look !== "baemin");
     expect(ready(html)).toBe(look === "baemin");
+  });
+  it("배민 promises that the photo stays on the phone only while none has left it", () => {
+    const [before, after] = [false, true].map((left) => textOf(step("baemin", { people: true, abroad: true }, false, left)));
+    expect(before).toContain("사진이 휴대폰 밖으로 나가지 않아요");
+    expect(after).not.toContain("밖으로 나가지");
+    for (const text of [before, after]) expect(text).toContain("배민 느낌은 AI 없이 이 화면에서 바로 만들어요.");
   });
   it("once the event is over no screen offers a look that needs them", () => {
     const browser = { app: null, system: "ios" } as const, looks = (html: string) => new Set([...html.matchAll(/\/newyear\/([a-z]+)(?:-small)?\.webp/g)].map(([, look]) => look));

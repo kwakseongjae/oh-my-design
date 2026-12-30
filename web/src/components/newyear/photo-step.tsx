@@ -7,10 +7,12 @@ import { SHOWS_NAMES } from "@/lib/newyear/words";
 import { COPY, NOTICE_PATH } from "./copy";
 import { Window } from "./window";
 
-export function PhotoStep({ photo, opening, over, look, consent, notice, onLook, onConsent, onChange, onMake }: {
+export function PhotoStep({ photo, opening, over, left, look, consent, notice, onLook, onConsent, onChange, onMake }: {
   photo: Photo;
   opening: boolean;
   over: boolean;
+  /** A photo of this visit has already gone out. */
+  left: boolean;
   look: Look;
   consent: Consent;
   notice: ReactNode;
@@ -61,7 +63,7 @@ export function PhotoStep({ photo, opening, over, look, consent, notice, onLook,
           ))}
         </div>
         {atHome ? (
-          <div className="ny-card ny-home"><h2>{t.home[0]}</h2><p>{t.home[1]}</p></div>
+          <div className="ny-card ny-home">{left ? null : <h2>{t.home[0]}</h2>}<p>{t.home[1]}</p></div>
         ) : (
           <div ref={boxes} className="ny-checks">
             {(["people", "abroad"] as const).map((which) => (

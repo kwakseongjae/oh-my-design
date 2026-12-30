@@ -52,20 +52,21 @@ export async function askState(): Promise<Trouble | null> {
 export const stillStops = (found: Trouble | null, now = new Date()): Trouble | null =>
   found && ["day_full", "device_full", "event_full", "over", "closed"].includes(found.code) && !(found.opensAt && new Date(found.opensAt) <= now) ? found : null;
 
-/** The sends that have not left, by their signal, and what they want to hear when they do. */
-const waiting = new Map<AbortSignal, () => void>();
+/** A send carries its number in this header, so that the request is known also when somebody on the way has made it anew. */
+const NUMBER = "x-send";
+/** The sends that are neither ended nor taken back, by their number, and what they want to hear when they leave. */
+const live = new Map<string, () => void>();
+let sends = 0;
 /**
- * The browser's own fetch, which tells a send of ours that it goes out now, or keeps it here when it was taken back. It has to
- * lie under the bot check: that one holds a request back until its scripts have come, and copies it before the last of them.
+ * The browser's own fetch, which tells a send of ours that it goes out now, and lets nothing of ours out that is not live. It has
+ * to lie under the bot check: that one holds a request back until its scripts have come, and copies it before the last of them.
  */
 export const atTheDoor = (transport: typeof fetch): typeof fetch => async (address, request) => {
-  const made = address instanceof Request ? address : undefined, method = request?.method ?? made?.method, signal = request?.signal ?? made?.signal;
-  if (method === "POST" && String(made?.url ?? address).split("?")[0].endsWith(ADDRESS)) {
-    signal?.throwIfAborted();
-    // Made anew on the way it has another signal: then it could be any of those that wait, and without one it is nobody's.
-    const known = signal && waiting.get(signal), leaves = known ? [known] : [...waiting.values()];
-    if (!leaves.length) throw new DOMException("newyear: taken back", "AbortError");
-    leaves.forEach((leave) => leave());
+  const made = address instanceof Request ? address : undefined;
+  if ((request?.method ?? made?.method) === "POST" && String(made?.url ?? address).split("?")[0].endsWith(ADDRESS)) {
+    const leave = live.get(new Headers(request?.headers ?? made?.headers).get(NUMBER) ?? "");
+    if (!leave) throw new DOMException("newyear: taken back", "AbortError");
+    leave();
   }
   return transport(address, request);
 };
@@ -75,25 +76,29 @@ const START_MS = 20_000;
 /** All of a send: a slow phone's upload and the 75 seconds the server gives the model. */
 const WHOLE_MS = 100_000;
 
-/** The look, the photo and the two ticks, and nothing else, go out; unless `withdrawn` comes first. What has left has left. */
-export async function askPainting(look: PaintedLook, photo: Blob, consent: Consent, withdrawn: AbortSignal): Promise<Blob> {
+/** The look, the photo and the two ticks go out, and nothing else of the visitor's; unless `withdrawn` comes first. What has left has left, and `left` is told. */
+export async function askPainting(look: PaintedLook, photo: Blob, consent: Consent, withdrawn: AbortSignal, left: () => void): Promise<Blob> {
   if (withdrawn.aborted || !agreed(consent)) throw new CalledOff();
-  const form = new FormData(), stop = new AbortController();
+  const form = new FormData(), stop = new AbortController(), number = String(++sends);
   form.set("look", look);
   form.set("photo", photo, "photo.jpg");
   form.set("consentPeople", "1");
   form.set("consentAbroad", "1");
   let sent = false, end!: (error: Error) => void;
-  waiting.set(stop.signal, () => { sent = true; });
+  live.set(number, () => {
+    if (sent) return;
+    sent = true;
+    left();
+  });
   const noAnswer = () => new TroubleError({ code: sent ? "lost" : "unloaded" });
-  const ended = new Promise<never>((_, reject) => { end = (error) => { waiting.delete(stop.signal); reject(error); stop.abort(); }; });
+  const ended = new Promise<never>((_, reject) => { end = (error) => { live.delete(number); reject(error); stop.abort(); }; });
   const callOff = () => { if (!sent) end(new CalledOff()); };
   withdrawn.addEventListener("abort", callOff);
   const timers = [setTimeout(() => { if (!sent) end(noAnswer()); }, START_MS), setTimeout(() => end(noAnswer()), WHOLE_MS)];
   const send = async () => {
     let response: Response;
     try {
-      response = await fetch(ADDRESS, { method: "POST", signal: stop.signal, body: form });
+      response = await fetch(ADDRESS, { method: "POST", headers: { [NUMBER]: number }, signal: stop.signal, body: form });
       if (response.ok) return await response.blob();
     } catch {
       throw noAnswer();
@@ -104,7 +109,7 @@ export async function askPainting(look: PaintedLook, photo: Blob, consent: Conse
     return await Promise.race([send(), ended]);
   } finally {
     timers.forEach(clearTimeout);
-    waiting.delete(stop.signal);
+    live.delete(number);
     withdrawn.removeEventListener("abort", callOff);
     // The bot check may hold the request much longer, but not the photo.
     form.delete("photo");

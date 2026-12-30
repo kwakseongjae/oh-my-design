@@ -10,7 +10,7 @@ const answer = (status: number, body?: object, headers?: Record<string, string>)
 
 describe("what goes out", () => {
   const photo = new Blob(["a"], { type: "image/jpeg" }), BOTH = { people: true, abroad: true };
-  const ask = (withdrawn = new AbortController().signal, consent = BOTH) => askPainting("toss", photo, consent, withdrawn);
+  const ask = (withdrawn = new AbortController().signal, consent = BOTH, left = () => {}) => askPainting("toss", photo, consent, withdrawn, left);
   it("is the look, the photo and the two consents, and nothing else", async () => {
     let gone: unknown[] = [];
     vi.stubGlobal("fetch", async (address: string, { method, body }: RequestInit) => { gone = [address, method, [...(body as FormData).keys()]]; return new Response(photo); });
@@ -34,7 +34,9 @@ describe("what goes out", () => {
       const transport = atTheDoor(server);
       return async (address, request) => {
         await script;
-        const copy = { ...request, headers: { "x-is-human": "" } };
+        const headers = new Headers(request?.headers);
+        headers.set("x-is-human", "");
+        const copy = { ...request, headers };
         await second;
         return transport(address, copy);
       };
@@ -84,25 +86,41 @@ describe("what goes out", () => {
       expect(server).not.toHaveBeenCalled();
     });
     describe("and it makes the request anew", () => {
-      const anew = (script: Promise<unknown>, server: typeof fetch): typeof fetch => { const transport = atTheDoor(server); return async (address, request) => { const made = new Request(`https://oh-my-design.kr${address}`, request); await script; return transport(made); }; };
-      it("it is known by its address: what it has cost is not called unsent", async () => {
-        const server = vi.fn<typeof fetch>(() => new Promise(() => {}));
-        vi.stubGlobal("fetch", anew(Promise.resolve(), server));
-        const asked = expect(ask()).rejects.toMatchObject({ trouble: { code: "lost" } });
+      /** Each send waits for a script of its own. */
+      const anew = (server: typeof fetch, ...scripts: Promise<unknown>[]): typeof fetch => { const transport = atTheDoor(server); return async (address, request) => { const script = scripts.shift(), made = new Request(`https://oh-my-design.kr${address}`, { method: request?.method, headers: request?.headers, body: request?.body }); await script; return transport(made); }; };
+      it("it is known by its number: what it has cost is not called unsent", async () => {
+        const server = vi.fn<typeof fetch>(() => new Promise(() => {})), left = vi.fn();
+        vi.stubGlobal("fetch", anew(server));
+        const asked = expect(ask(undefined, BOTH, left)).rejects.toMatchObject({ trouble: { code: "lost" } });
         await vi.advanceTimersByTimeAsync(20_000);
-        expect(server).toHaveBeenCalledTimes(1);
+        expect([server.mock.calls.length, left.mock.calls.length]).toEqual([1, 1]);
         await vi.advanceTimersByTimeAsync(80_000);
         await asked;
       });
-      it("taken back, it does not leave either", async () => {
-        const server = vi.fn<typeof fetch>(), { script, come } = held(), taken = new AbortController();
-        vi.stubGlobal("fetch", anew(script, server));
-        const asked = expect(ask(taken.signal)).rejects.toBeInstanceOf(CalledOff);
+      it("one that leaves does not take another with it: that one is still taken back", async () => {
+        const server = vi.fn<typeof fetch>(async () => new Response("picture")), [first, second] = [held(), held()], taken = new AbortController(), left = [vi.fn(), vi.fn()];
+        vi.stubGlobal("fetch", anew(server, first.script, second.script));
+        const one = ask(undefined, BOTH, left[0]), two = expect(ask(taken.signal, BOTH, left[1])).rejects.toBeInstanceOf(CalledOff);
+        first.come();
+        expect(await (await one).text()).toBe("picture");
         taken.abort();
-        await asked;
-        come();
+        await two;
+        second.come();
         await vi.advanceTimersByTimeAsync(0);
-        expect(server).not.toHaveBeenCalled();
+        expect([server.mock.calls.length, ...left.map((told) => told.mock.calls.length)]).toEqual([1, 1, 0]);
+      });
+      it("one taken back does not leave as the one that waits now", async () => {
+        const server = vi.fn<typeof fetch>(async () => new Response("picture")), [first, second] = [held(), held()], taken = new AbortController(), left = vi.fn();
+        vi.stubGlobal("fetch", anew(server, first.script, second.script));
+        const one = expect(ask(taken.signal)).rejects.toBeInstanceOf(CalledOff);
+        taken.abort();
+        await one;
+        const two = ask(undefined, BOTH, left);
+        first.come();
+        await vi.advanceTimersByTimeAsync(0);
+        expect([server.mock.calls.length, left.mock.calls.length]).toEqual([0, 0]);
+        second.come();
+        expect(await (await two).text()).toBe("picture");
       });
     });
     it("the door lets everything else through, and nothing of ours that nobody waits for", async () => {

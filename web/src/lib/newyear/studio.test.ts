@@ -4,7 +4,8 @@ import type { Picture } from "./draw";
 import { ENDS_AT } from "./event";
 import type { PaintedLook } from "./looks";
 import { PhotoError, type Photo } from "./photo";
-import { createStudio, type Mark } from "./studio";
+import { createStudio, FIRST_VIEW, type Mark } from "./studio";
+import { START } from "./words";
 
 // Within the event, whenever these tests are run.
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T12:00:00+09:00") }); });
@@ -18,11 +19,11 @@ const photoOf = (name: string): Photo => ({ canvas: { width: 1, height: 1 } as H
 
 /** A visit with a history like the browser's, and everything outside of it played. */
 function visit({ state = null }: { state?: Trouble | null } = {}) {
-  const sent: { look: PaintedLook; photo: Blob; withdrawn: AbortSignal; answer: ReturnType<typeof later<Blob>> }[] = [], opened: Blob[] = [], failed: string[] = [];
+  const sent: { look: PaintedLook; photo: Blob; withdrawn: AbortSignal; left: () => void; answer: ReturnType<typeof later<Blob>> }[] = [], opened: Blob[] = [], failed: string[] = [];
   let entries: Mark[] = [{ step: "first" }], at = 0;
   const tools = {
     read: vi.fn(async (file: Blob) => photoOf((file as File).name)),
-    ask: vi.fn((look: PaintedLook, photo: Blob, _consent: Consent, withdrawn: AbortSignal) => { const answer = later<Blob>(); sent.push({ look, photo, withdrawn, answer }); return answer.promise; }),
+    ask: vi.fn((look: PaintedLook, photo: Blob, _consent: Consent, withdrawn: AbortSignal, left: () => void) => { const answer = later<Blob>(); sent.push({ look, photo, withdrawn, left, answer }); return answer.promise; }),
     open: vi.fn(async (answered: Blob) => { opened.push(answered); return { of: await answered.text() } as unknown as Picture; }),
     dots: vi.fn(async (photo: Photo) => ({ of: `dots of ${await photo.jpeg.text()}` }) as unknown as Picture),
     state: vi.fn(async () => state),
@@ -33,7 +34,7 @@ function visit({ state = null }: { state?: Trouble | null } = {}) {
   };
   const studio = createStudio(tools);
   const go = (by: number) => { at += by; studio.travel(entries[at]); };
-  const answer = async (which: number, picture = `${sent[which].look} ${which}`) => { sent[which].answer.resolve(new Blob([picture])); await settled(); };
+  const answer = async (which: number, picture = `${sent[which].look} ${which}`) => { sent[which].left(); sent[which].answer.resolve(new Blob([picture])); await settled(); };
   const choose = async (name: string) => { await studio.take(fileOf(name)); };
   const shown = () => { const { step, poster } = studio.view(); return poster ? [step, poster.look, (poster.picture as unknown as { of: string }).of] : [step]; };
   return { studio, tools, sent, opened, failed, go, answer, choose, shown };
@@ -156,12 +157,15 @@ describe("a picture stays with its photo and its look", () => {
   });
 
   it("one that comes after the visitor has gone back is kept, and Forward finds it", async () => {
-    const { studio, choose, answer, go, shown, tools } = visit();
+    const { studio, choose, sent, go, shown, tools } = visit();
     await choose("A");
     studio.tick(BOTH);
     void studio.make("apple");
+    sent[0].left();
     go(-1);
-    await answer(0);
+    expect(sent[0].withdrawn.aborted).toBe(false);
+    sent[0].answer.resolve(new Blob(["apple 0"]));
+    await settled();
     expect(studio.view().step).toBe("photo");
     go(1);
     expect(shown()).toEqual(["done", "apple", "apple 0"]);
@@ -260,41 +264,67 @@ describe("who is led and who is left alone", () => {
   });
 });
 
-describe("what is taken back before it has left", () => {
-  const BACK: [string, (v: ReturnType<typeof visit>) => void][] = [
-    ["a tick", ({ studio }) => studio.tick({ people: true, abroad: false })],
-    ["the photo, for another", ({ studio }) => void studio.take(fileOf("B"))],
-    ["the page", ({ studio }) => studio.leave()],
-    ["the photo, for the first screen", ({ go }) => go(-1)],
+describe("a send that has not left waits only while its painting is on the screen", () => {
+  const AWAY: [string, (v: ReturnType<typeof visit>) => void][] = [
+    ["Back", ({ go }) => go(-1)],
+    ["Back to the first screen", ({ go }) => go(-2)],
+    ["an entry that is not ours", ({ studio }) => studio.travel(undefined)],
+    ["leaving the page", ({ studio }) => studio.leave()],
+    ["another photo", ({ studio }) => void studio.take(fileOf("B"))],
   ];
-  it.each(BACK)("%s: every send of the photo is told", async (_, takeBack) => {
-    const v = visit(), { studio, sent, choose, go } = v;
+  it.each(AWAY)("%s takes it back", async (_, away) => {
+    const v = visit(), { studio, sent, choose } = v;
     await choose("A");
     studio.tick(BOTH);
     void studio.make("toss");
-    go(-1);
-    void studio.make("line");
-    go(-1);
-    expect(sent.map(({ withdrawn }) => withdrawn.aborted)).toEqual([false, false]);
-    takeBack(v);
-    expect(sent.map(({ withdrawn }) => withdrawn.aborted)).toEqual([true, true]);
+    expect(sent[0].withdrawn.aborted).toBe(false);
+    away(v);
+    expect(sent[0].withdrawn.aborted).toBe(true);
+    expect(studio.view().left).toBe(false);
   });
 
-  it("agreed to again, it is asked for anew", async () => {
+  it("agreed to again in the same breath, it is asked for anew", async () => {
     const { studio, sent, choose, go, answer, shown } = visit();
     await choose("A");
     studio.tick(BOTH);
     void studio.make("toss");
     go(-1);
     studio.tick({ people: false, abroad: true });
-    sent[0].answer.reject(new CalledOff());
-    await settled();
-    expect(studio.view()).toMatchObject({ step: "photo", trouble: null });
     studio.tick(BOTH);
     void studio.make("toss");
-    expect(sent[1].withdrawn.aborted).toBe(false);
+    sent[0].answer.reject(new CalledOff());
+    await settled();
+    expect(sent.map(({ withdrawn }) => withdrawn.aborted)).toEqual([true, false]);
     await answer(1);
     expect(shown()).toEqual(["done", "toss", "toss 1"]);
+  });
+
+  it("so there is never more than one", async () => {
+    const { studio, sent, choose, go } = visit();
+    await choose("A");
+    studio.tick(BOTH);
+    for (const look of ["toss", "line", "toss", "card"] as const) { void studio.make(look); go(-1); }
+    void studio.make("apple");
+    expect(sent.map(({ withdrawn }) => withdrawn.aborted)).toEqual([true, true, true, true, false]);
+  });
+
+  it("배민 after it: the phone has kept the photo, and only then is that said", async () => {
+    const { studio, sent, choose, go, shown } = visit();
+    await choose("A");
+    studio.tick(BOTH);
+    void studio.make("toss");
+    go(-1);
+    await studio.make("baemin");
+    expect([sent[0].withdrawn.aborted, studio.view().left, shown()]).toEqual([true, false, ["done", "baemin", "dots of A"]]);
+    studio.more("toss");
+    void studio.make("toss");
+    sent[1].left();
+    go(-1);
+    expect([sent[1].withdrawn.aborted, studio.view().left]).toEqual([false, true]);
+    await studio.make("baemin");
+    expect(studio.view().left).toBe(true);
+    go(-4);
+    expect(studio.view()).toMatchObject({ step: "first", left: false });
   });
 
   it("a page that was left and comes back stands at the photo, not at a failure", async () => {
@@ -363,11 +393,70 @@ describe("the first send and the page's own question", () => {
     await vi.advanceTimersByTimeAsync(3_999);
     expect(tools.ask).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(1);
-    expect(sent.map(({ look, withdrawn }) => [look, withdrawn.aborted])).toEqual([["toss", true], ["line", false]]);
+    expect(sent.map(({ look, withdrawn }) => [look, withdrawn.aborted])).toEqual([["line", false]]);
+  });
+  it("the same look, taken back and asked for again meanwhile, goes out once", async () => {
+    const { studio, tools, choose, go, answer, shown } = visit(), state = later<null>();
+    tools.state.mockReturnValueOnce(state.promise);
+    void studio.start();
+    await choose("A");
+    studio.tick(BOTH);
+    void studio.make("toss");
+    go(-1);
+    studio.tick({ people: false, abroad: false });
+    studio.tick(BOTH);
+    void studio.make("toss");
+    state.resolve(null);
+    await settled();
+    expect([studio.view().step, tools.ask.mock.calls.length]).toEqual(["making", 1]);
+    await answer(0);
+    expect(shown()).toEqual(["done", "toss", "toss 0"]);
   });
 });
 
-describe("the next person at the same screen", () => {
+describe("the first screen is a new visit", () => {
+  it.each<[string, (read: ReturnType<typeof later<Photo>>) => void]>([["opens", (read) => read.resolve(photoOf("C"))], ["does not open", (read) => read.reject(new PhotoError("not_picture"))]])("a photo that was being opened there and %s reaches nobody", async (_, end) => {
+    const { studio, tools, choose, go, failed } = visit(), read = later<Photo>();
+    await choose("A");
+    tools.read.mockReturnValueOnce(read.promise);
+    void studio.take(fileOf("C"));
+    go(-1);
+    expect(studio.view()).toMatchObject({ step: "first", opening: false, work: null });
+    end(read);
+    await settled();
+    expect([studio.view().step, studio.view().work, failed]).toEqual(["first", null, []]);
+    studio.begin("baemin", true);
+    expect(tools.choose).toHaveBeenCalledTimes(1);
+    await choose("B");
+    expect(await studio.view().work!.photo.jpeg.text()).toBe("B");
+  });
+  it("neither does a picture, a failure or anything that was typed", async () => {
+    const { studio, sent, choose, go, failed } = visit();
+    await choose("A");
+    studio.tick(BOTH);
+    studio.type({ ...START, names: "지우", own: "할머니", greeting: "own", year: false });
+    void studio.make("toss");
+    sent[0].left();
+    go(-1);
+    void studio.make("toss");
+    expect(studio.view().typed.names).toBe("지우");
+    go(-2);
+    expect(studio.view()).toEqual({ ...FIRST_VIEW, turned: studio.view().turned });
+    sent[0].answer.reject(new TroubleError({ code: "busy" }));
+    await settled();
+    expect([studio.view().step, failed]).toEqual(["first", []]);
+    await choose("B");
+    expect(studio.view()).toMatchObject({ typed: START, left: false, work: { consent: { people: false, abroad: false } } });
+  });
+  it("Forward from there finds nothing", async () => {
+    const { studio, choose, answer, go, shown } = visit();
+    await choose("A");
+    studio.tick(BOTH);
+    void studio.make("toss");
+    await answer(0);
+    go(-2);
+    for (const by of [1, 1]) { go(by); expect([shown(), studio.view().work]).toEqual([["first"], null]); }
+  });
   it("chooses a photo of their own, also for the 배민 that a failure offers", async () => {
     const { studio, tools, choose, go, shown } = visit({ state: { code: "event_full" } });
     await studio.start();
@@ -387,20 +476,7 @@ describe("the next person at the same screen", () => {
     expect(tools.choose).toHaveBeenCalledTimes(2);
     expect(shown()).toEqual(["first"]);
   });
-  it("Forward from there still finds the photo and its poster", async () => {
-    const { studio, choose, answer, go, shown } = visit();
-    await choose("A");
-    studio.tick(BOTH);
-    void studio.make("toss");
-    await answer(0);
-    go(-2);
-    expect(studio.view().work).toBeNull();
-    go(1);
-    expect(studio.view()).toMatchObject({ step: "photo", work: { consent: BOTH } });
-    go(1);
-    expect(shown()).toEqual(["done", "toss", "toss 0"]);
-  });
-  it("and nothing after they have chosen another", async () => {
+  it("nor does an entry of the photo before, once another did not open", async () => {
     const { studio, tools, choose, go } = visit();
     await choose("A");
     await studio.make("baemin");
@@ -443,6 +519,17 @@ describe("the end of the event", () => {
     studio.begin("line", true);
     expect(studio.view()).toMatchObject({ trouble: { code: "over" } });
     expect(tools.ask).toHaveBeenCalledTimes(1);
+  });
+  it("an answer that says so counts also when the visitor has gone back", async () => {
+    const { studio, sent, choose, go } = visit();
+    await choose("A");
+    studio.tick(BOTH);
+    void studio.make("toss");
+    sent[0].left();
+    go(-1);
+    sent[0].answer.reject(new TroubleError({ code: "over" }));
+    await settled();
+    expect(studio.view()).toMatchObject({ over: true, step: "photo", look: "baemin" });
   });
   it("what was painted before it can still be seen", async () => {
     const { studio, choose, answer, go, shown } = visit();
