@@ -15,6 +15,10 @@ export const LOOKS: readonly Look[] = LOOK_ROWS.flatMap((row) => row.looks);
 export const PAINTED_LOOKS = LOOKS.filter((look): look is PaintedLook => look !== "baemin");
 export const isPaintedLook = (value: unknown): value is PaintedLook => PAINTED_LOOKS.includes(value as PaintedLook);
 
+/** What can be chosen: once the event is over, only what needs no AI. */
+export const rowsFor = (over: boolean): readonly { title: string; looks: readonly Look[] }[] =>
+  over ? [{ title: LOOK_ROWS[1].title, looks: LOOKS.filter((look) => !isPaintedLook(look)) }] : LOOK_ROWS;
+
 /** The name under a card, and the shorter one under a thumbnail. */
 export const LOOK_NAMES: Readonly<Record<Look, { name: string; short: string }>> = {
   sunrise: { name: "근하신년", short: "근하신년" },

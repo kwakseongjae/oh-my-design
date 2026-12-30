@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { loadReference } from "@/lib/references/repository.server";
 import * as analytics from "./analytics";
-import { askPainting, askState, stillStops, TroubleError, troubleOf } from "./ask";
+import { askPainting, askState, atTheDoor, CalledOff, stillStops, TroubleError, troubleOf } from "./ask";
 import { browserOf, outsideOf, savesByFile } from "./browser";
 import { swatches } from "./swatches.server";
 
@@ -10,56 +10,95 @@ const answer = (status: number, body?: object, headers?: Record<string, string>)
 
 describe("what goes out", () => {
   const photo = new Blob(["a"], { type: "image/jpeg" }), BOTH = { people: true, abroad: true };
+  const ask = (withdrawn = new AbortController().signal, consent = BOTH) => askPainting("toss", photo, consent, withdrawn);
   it("is the look, the photo and the two consents, and nothing else", async () => {
-    const fetched = vi.fn<typeof fetch>(async () => new Response(photo));
-    vi.stubGlobal("fetch", fetched);
-    await askPainting("toss", photo, BOTH);
-    const [address, { method, body }] = fetched.mock.calls[0] as [string, RequestInit];
-    expect([address, method, [...(body as FormData).keys()]]).toEqual(["/api/newyear", "POST", ["look", "photo", "consentPeople", "consentAbroad"]]);
+    let gone: unknown[] = [];
+    vi.stubGlobal("fetch", async (address: string, { method, body }: RequestInit) => { gone = [address, method, [...(body as FormData).keys()]]; return new Response(photo); });
+    await ask();
+    expect(gone).toEqual(["/api/newyear", "POST", ["look", "photo", "consentPeople", "consentAbroad"]]);
   });
   it("without an answer is said to be lost, which may have cost one of the three", async () => {
-    vi.stubGlobal("fetch", async (_address: string, request?: RequestInit) => { void request?.body; throw new TypeError("offline"); });
-    await expect(askPainting("toss", photo, BOTH)).rejects.toMatchObject({ trouble: { code: "lost" } });
+    vi.stubGlobal("fetch", atTheDoor(async () => { throw new TypeError("offline"); }));
+    await expect(ask()).rejects.toMatchObject({ trouble: { code: "lost" } });
     expect(await askState()).toBeNull();
   });
   it("is nothing without both ticks", async () => {
     const fetched = vi.fn();
     vi.stubGlobal("fetch", fetched);
-    for (const consent of [{ people: false, abroad: true }, { people: true, abroad: false }]) await expect(askPainting("toss", photo, consent)).rejects.toBeInstanceOf(TroubleError);
+    for (const consent of [{ people: false, abroad: true }, { people: true, abroad: false }]) await expect(ask(undefined, consent)).rejects.toBeInstanceOf(CalledOff);
     expect(fetched).not.toHaveBeenCalled();
   });
   describe("when the bot check stands before it", () => {
-    /** As botid 1.5 does it: wait for the script, copy the request, let it go. */
-    const guard = (script: Promise<unknown>, server: typeof fetch): typeof fetch => async (address, request) => { await script; return server(address, { ...request, headers: { "x-is-human": "" } }); };
+    /** As botid 1.5 does it: wait for the script, copy the request, sometimes wait for a second script, let it go. */
+    const guard = (script: Promise<unknown>, server: typeof fetch, second?: Promise<unknown>): typeof fetch => {
+      const transport = atTheDoor(server);
+      return async (address, request) => {
+        await script;
+        const copy = { ...request, headers: { "x-is-human": "" } };
+        await second;
+        return transport(address, copy);
+      };
+    };
+    const held = () => { let come = () => {}; return { script: new Promise<void>((resolve) => { come = resolve; }), come: () => come() }; };
+    const photoIn = (send: ReturnType<typeof vi.fn<typeof fetch>>) => (send.mock.calls[0][1]?.body as FormData).get("photo");
     beforeEach(() => { vi.useFakeTimers(); });
     afterEach(() => { vi.useRealTimers(); });
     it.each([["did not load", () => Promise.reject(new Event("error")), 0], ["never answers", () => new Promise(() => {}), 20_000]])("and its script %s, the page has to be loaded again and nothing was sent", async (_, script, after) => {
       const server = vi.fn<typeof fetch>();
       vi.stubGlobal("fetch", guard(script(), server));
-      const asked = expect(askPainting("toss", photo, BOTH)).rejects.toMatchObject({ trouble: { code: "unloaded" } });
+      const asked = expect(ask()).rejects.toMatchObject({ trouble: { code: "unloaded" } });
       await vi.advanceTimersByTimeAsync(after);
       await asked;
       expect(server).not.toHaveBeenCalled();
     });
-    it("nor when it wants a second script and that one fails, though the request was copied already", async () => {
-      vi.stubGlobal("fetch", async (_: string, request?: RequestInit) => { void { ...request }; throw new Event("error"); });
-      await expect(askPainting("toss", photo, BOTH)).rejects.toMatchObject({ trouble: { code: "unloaded" } });
+    it.each([["fails", () => Promise.reject(new Event("error")), 0], ["never answers", () => new Promise(() => {}), 20_000]])("nor when it wants a second script and that one %s", async (_, second, after) => {
+      const server = vi.fn<typeof fetch>();
+      vi.stubGlobal("fetch", guard(Promise.resolve(), server, second()));
+      const asked = expect(ask()).rejects.toMatchObject({ trouble: { code: "unloaded" } });
+      await vi.advanceTimersByTimeAsync(after);
+      await asked;
+      expect(server).not.toHaveBeenCalled();
     });
     it("a script that comes after we gave up sends nothing any more", async () => {
-      let come = () => {};
-      const server = vi.fn<typeof fetch>(async (_, request) => { request?.signal?.throwIfAborted(); return new Response(photo); });
-      vi.stubGlobal("fetch", guard(new Promise<void>((resolve) => { come = resolve; }), server));
-      const asked = expect(askPainting("toss", photo, BOTH)).rejects.toMatchObject({ trouble: { code: "unloaded" } });
+      const server = vi.fn<typeof fetch>(), { script, come } = held();
+      vi.stubGlobal("fetch", guard(script, server));
+      const asked = expect(ask()).rejects.toMatchObject({ trouble: { code: "unloaded" } });
       await vi.advanceTimersByTimeAsync(20_000);
       await asked;
       come();
       await vi.advanceTimersByTimeAsync(0);
-      expect(server.mock.calls.every(([, request]) => request?.signal?.aborted)).toBe(true);
+      expect(server).not.toHaveBeenCalled();
+    });
+    it.each(["first", "second"])("taken back while its %s script is on the way, it never leaves and lets go of the photo at once", async (which) => {
+      const server = vi.fn<typeof fetch>(), { script, come } = held(), taken = new AbortController();
+      const waits = vi.fn(which === "first" ? guard(script, server) : guard(Promise.resolve(), server, script));
+      vi.stubGlobal("fetch", waits);
+      const asked = expect(ask(taken.signal)).rejects.toBeInstanceOf(CalledOff);
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(photoIn(waits)).toBeInstanceOf(Blob);
+      taken.abort();
+      await asked;
+      expect(photoIn(waits)).toBeNull();
+      come();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(server).not.toHaveBeenCalled();
+    });
+    it("taken back after it has left, its picture still comes", async () => {
+      const taken = new AbortController(), server = vi.fn<typeof fetch>(async () => { taken.abort(); return new Response("picture"); });
+      vi.stubGlobal("fetch", guard(Promise.resolve(), server));
+      expect(await (await ask(taken.signal)).text()).toBe("picture");
+      expect(server.mock.calls[0][1]?.signal?.aborted).toBe(false);
+    });
+    it("taken back before it is asked for, it is not asked for", async () => {
+      const waits = vi.fn<typeof fetch>();
+      vi.stubGlobal("fetch", waits);
+      await expect(ask(AbortSignal.abort())).rejects.toBeInstanceOf(CalledOff);
+      expect(waits).not.toHaveBeenCalled();
     });
     it("a sent photo without an answer ends after a hundred seconds, and nobody knows what it cost", async () => {
       const server = vi.fn<typeof fetch>((_, request) => new Promise((__, reject) => { request?.signal?.addEventListener("abort", () => reject(new DOMException("", "AbortError"))); }));
       vi.stubGlobal("fetch", guard(Promise.resolve(), server));
-      const asked = expect(askPainting("toss", photo, BOTH)).rejects.toMatchObject({ trouble: { code: "lost" } });
+      const asked = expect(ask()).rejects.toMatchObject({ trouble: { code: "lost" } });
       await vi.advanceTimersByTimeAsync(99_000);
       expect(server.mock.calls[0][1]?.signal?.aborted).toBe(false);
       await vi.advanceTimersByTimeAsync(1_000);
@@ -69,7 +108,7 @@ describe("what goes out", () => {
   });
   it("comes back with the server's reason", async () => {
     vi.stubGlobal("fetch", async () => answer(422, { code: "refused", counted: false }));
-    await expect(askPainting("toss", photo, BOTH)).rejects.toBeInstanceOf(TroubleError);
+    await expect(ask()).rejects.toBeInstanceOf(TroubleError);
   });
 });
 

@@ -21,6 +21,9 @@ export class TroubleError extends Error {
   constructor(readonly trouble: Trouble) { super(`newyear: ${trouble.code}`); }
 }
 
+/** The visitor took it back before it left: a tick, the photo or the page is gone. */
+export class CalledOff extends Error {}
+
 const CODES: readonly string[] = ["refused", "busy", "timeout", "crowded", "day_full", "device_full", "event_full", "over", "closed", "bot"] satisfies Trouble["code"][];
 const FAULTS: readonly string[] = ["not_picture", "too_small", "too_large"] satisfies Trouble["code"][];
 
@@ -47,42 +50,57 @@ export async function askState(): Promise<Trouble | null> {
 export const stillStops = (found: Trouble | null, now = new Date()): Trouble | null =>
   found && ["day_full", "device_full", "event_full", "over", "closed"].includes(found.code) && !(found.opensAt && new Date(found.opensAt) <= now) ? found : null;
 
-/** The bot check's script has come by then, or will not come. */
+/** What a send wants to hear when it goes out, by its signal. */
+const leaving = new WeakMap<AbortSignal, () => void>();
+/**
+ * The browser's own fetch, which tells a send of ours that it goes out now, or keeps it here when it was stopped. It has to lie
+ * under the bot check: that one holds a request back until its scripts have come, and copies it before the last of them.
+ */
+export const atTheDoor = (transport: typeof fetch): typeof fetch => async (address, request) => {
+  const leaves = request?.signal && leaving.get(request.signal);
+  if (leaves) {
+    request.signal!.throwIfAborted();
+    leaves();
+  }
+  return transport(address, request);
+};
+
+/** The bot check's scripts have come by then, or will not come. */
 const START_MS = 20_000;
 /** All of a send: a slow phone's upload and the 75 seconds the server gives the model. */
 const WHOLE_MS = 100_000;
 
-/** The look, the photo and the two ticks, and nothing else, go out. */
-export async function askPainting(look: PaintedLook, photo: Blob, consent: Consent): Promise<Blob> {
-  if (!agreed(consent)) throw new TroubleError({ code: "other", counted: false });
+/** The look, the photo and the two ticks, and nothing else, go out; unless `withdrawn` comes first. What has left has left. */
+export async function askPainting(look: PaintedLook, photo: Blob, consent: Consent, withdrawn: AbortSignal): Promise<Blob> {
+  if (withdrawn.aborted || !agreed(consent)) throw new CalledOff();
   const form = new FormData(), stop = new AbortController();
   form.set("look", look);
   form.set("photo", photo, "photo.jpg");
   form.set("consentPeople", "1");
   form.set("consentAbroad", "1");
-  let sent = false, timers: ReturnType<typeof setTimeout>[] = [];
+  let sent = false, end!: (error: Error) => void;
+  leaving.set(stop.signal, () => { sent = true; });
   const noAnswer = () => new TroubleError({ code: sent ? "lost" : "unloaded" });
-  const late = new Promise<never>((_, reject) => {
-    // What is stopped here cannot go out later either: the bot check hands the signal on.
-    const end = () => { reject(noAnswer()); stop.abort(); };
-    timers = [setTimeout(() => { if (!sent) end(); }, START_MS), setTimeout(end, WHOLE_MS)];
-  });
+  const ended = new Promise<never>((_, reject) => { end = (error) => { reject(error); stop.abort(); }; });
+  const callOff = () => { if (!sent) end(new CalledOff()); };
+  withdrawn.addEventListener("abort", callOff);
+  const timers = [setTimeout(() => { if (!sent) end(noAnswer()); }, START_MS), setTimeout(() => end(noAnswer()), WHOLE_MS)];
   const send = async () => {
     let response: Response;
     try {
-      // The bot check waits for its script and copies the request only then, so reading the body is the moment it leaves.
-      response = await fetch("/api/newyear", { method: "POST", signal: stop.signal, get body() { sent = true; return form; } });
+      response = await fetch("/api/newyear", { method: "POST", signal: stop.signal, body: form });
       if (response.ok) return await response.blob();
-    } catch (error) {
-      // A script of the bot check that fails throws its own event, which a request never does.
-      if (error instanceof Event) sent = false;
+    } catch {
       throw noAnswer();
     }
     throw new TroubleError(await troubleOf(response));
   };
   try {
-    return await Promise.race([send(), late]);
+    return await Promise.race([send(), ended]);
   } finally {
     timers.forEach(clearTimeout);
+    withdrawn.removeEventListener("abort", callOff);
+    // The bot check may hold the request much longer, but not the photo.
+    form.delete("photo");
   }
 }

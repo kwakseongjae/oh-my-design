@@ -4,6 +4,7 @@
  * browser picked by itself gets onto a poster.
  */
 import { COMMON, FACES } from "./faces.generated";
+import { within } from "./within";
 
 export type Face = keyof typeof FACES;
 
@@ -71,6 +72,7 @@ export function settable(typed: string, faces: readonly Face[]): Settable {
 export const familyOf = (face: Face): string => `ny-${face}`;
 const WEIGHTS: Partial<Record<Face, string>> = { pretendard: "500 800", inter: "500 600" };
 
+const SLICE_MS = 20_000;
 const fetched = new Map<string, Promise<void>>();
 function fetchSlice(face: Face, slice: number, chars: readonly string[]): Promise<void> {
   const name = `${face}-${slice}`;
@@ -78,7 +80,7 @@ function fetchSlice(face: Face, slice: number, chars: readonly string[]): Promis
   if (!done) {
     const unicodeRange = chars.map((char) => `U+${char.codePointAt(0)!.toString(16)}`).join(",");
     const font = new FontFace(familyOf(face), `url(/fonts/newyear/${name}.woff2) format("woff2")`, { weight: WEIGHTS[face] ?? "400", unicodeRange });
-    done = font.load().then((loaded) => { document.fonts.add(loaded); });
+    done = within(SLICE_MS, font.load()).then((loaded) => { document.fonts.add(loaded); });
     // The next try asks again.
     done.catch(() => fetched.delete(name));
     fetched.set(name, done);

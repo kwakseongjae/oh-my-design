@@ -3,7 +3,7 @@
 import { initBotId } from "botid/client/core";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { trackFail, trackLook, trackMade, trackOpen } from "@/lib/newyear/analytics";
-import { askPainting, askState } from "@/lib/newyear/ask";
+import { askPainting, askState, atTheDoor } from "@/lib/newyear/ask";
 import { BOT_CHECK } from "@/lib/newyear/bot";
 import { browserOf, type Browser } from "@/lib/newyear/browser";
 import { halftone, pictureFrom, readPhoto } from "@/lib/newyear/photo";
@@ -18,6 +18,7 @@ import { TroubleStep } from "./trouble-step";
 
 /** After this the wait is longer than was said. */
 const SLOW_MS = 15_000;
+const CLOCK_MS = 30_000;
 
 let here: Browser | undefined;
 const thisBrowser = () => (here ??= browserOf(navigator.userAgent, navigator.maxTouchPoints));
@@ -74,16 +75,26 @@ export function Maker({ swatches, count, onVercel, notice }: MakerProps) {
 
   useEffect(() => {
     trackOpen(thisBrowser().app);
-    if (onVercel && !guarded) {
+    if (!guarded) {
       guarded = true;
-      initBotId({ protect: [BOT_CHECK] });
+      // In this order: the bot check keeps the fetch it finds.
+      window.fetch = atTheDoor(window.fetch);
+      if (onVercel) initBotId({ protect: [BOT_CHECK] });
     }
     // After a reload the entry still says where the visitor was, but nothing of it is left.
     if (markOf(window.history.state)) window.history.replaceState(withMark(), "");
     void studio.start();
     const travel = (event: PopStateEvent) => studio.travel(markOf(event.state));
     window.addEventListener("popstate", travel);
-    return () => window.removeEventListener("popstate", travel);
+    window.addEventListener("pagehide", studio.leave);
+    // A page left open notices the end, also after a night asleep.
+    const clock = setInterval(studio.watch, CLOCK_MS);
+    return () => {
+      window.removeEventListener("popstate", travel);
+      window.removeEventListener("pagehide", studio.leave);
+      clearInterval(clock);
+      studio.leave();
+    };
   }, [onVercel, studio]);
 
   /** Every screen somebody is led to starts at its top, and a screen reader hears its name. A picture that comes leads nowhere: whoever is writing a greeting stays where they are. */
@@ -104,7 +115,7 @@ export function Maker({ swatches, count, onVercel, notice }: MakerProps) {
     first: () => <First opening={opening} over={over} browser={browser} onBegin={studio.begin} />,
     photo: () => work && (
       <PhotoStep
-        photo={work.photo} opening={opening} look={look} consent={work.consent} notice={notice}
+        photo={work.photo} opening={opening} over={over} look={look} consent={work.consent} notice={notice}
         onLook={studio.pick} onConsent={studio.tick} onChange={() => studio.act("photo")} onMake={() => studio.make(look)}
       />
     ),
@@ -124,7 +135,8 @@ export function Maker({ swatches, count, onVercel, notice }: MakerProps) {
         }}
       />
       {step === "making" || step === "done" ? (
-        <PosterStep poster={shown} slow={slow} typed={typed} onTyped={setTyped} browser={browser} swatches={swatches[shown.look] ?? []} count={count} onMore={studio.more} />
+        // Its own from painting to done, and nobody else's: another poster starts with an empty canvas, and nothing waits for its file.
+        <PosterStep key={`${work?.id} ${shown.look}`} poster={shown} slow={slow} over={over} typed={typed} onTyped={setTyped} browser={browser} swatches={swatches[shown.look] ?? []} count={count} onMore={studio.more} />
       ) : steps[step]()}
       <p className="ny-said" role="status">{said(view, slow)}</p>
     </div>

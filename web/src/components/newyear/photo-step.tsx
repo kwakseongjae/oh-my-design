@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePick } from "@/components/kit/use-pick";
 import { agreed, type Consent } from "@/lib/newyear/ask";
-import { LOOK_NAMES, LOOK_ROWS, LOOKS, type Look } from "@/lib/newyear/looks";
+import { LOOK_NAMES, rowsFor, type Look } from "@/lib/newyear/looks";
 import type { Photo } from "@/lib/newyear/photo";
 import { SHOWS_NAMES } from "@/lib/newyear/words";
 import { COPY, NOTICE_PATH } from "./copy";
 import { Window } from "./window";
 
-export function PhotoStep({ photo, opening, look, consent, notice, onLook, onConsent, onChange, onMake }: {
+export function PhotoStep({ photo, opening, over, look, consent, notice, onLook, onConsent, onChange, onMake }: {
   photo: Photo;
   opening: boolean;
+  over: boolean;
   look: Look;
   consent: Consent;
   notice: ReactNode;
@@ -21,7 +22,8 @@ export function PhotoStep({ photo, opening, look, consent, notice, onLook, onCon
   const t = COPY.photo, atHome = look === "baemin", ready = atHome || agreed(consent);
   const picture = useRef<HTMLImageElement>(null), boxes = useRef<HTMLDivElement>(null);
   const [reading, setReading] = useState(false), [missed, setMissed] = useState(false);
-  const { group, option } = usePick(LOOKS.length, 0, (at) => onLook(LOOKS[at]), LOOKS.indexOf(look));
+  const rows = rowsFor(over), offered = rows.flatMap(({ looks }) => looks);
+  const { group, option } = usePick(offered.length, 0, (at) => onLook(offered[at]), offered.indexOf(look));
   useEffect(() => {
     const url = URL.createObjectURL(photo.jpeg);
     if (picture.current) picture.current.src = url;
@@ -43,12 +45,12 @@ export function PhotoStep({ photo, opening, look, consent, notice, onLook, onCon
       </div>
       <div className="ny-side">
         <div {...group} aria-label={t.looks}>
-          {LOOK_ROWS.map(({ title, looks }) => (
+          {rows.map(({ title, looks }) => (
             <div key={title} role="group" aria-label={title}>
               <p className="ny-label" aria-hidden>{title}</p>
               <div className="ny-thumbs">
                 {looks.map((one) => (
-                  <button key={one} {...option(LOOKS.indexOf(one))}>
+                  <button key={one} {...option(offered.indexOf(one))}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`/newyear/${one}-small.webp`} alt="" width={180} height={225} />
                     {LOOK_NAMES[one].short}

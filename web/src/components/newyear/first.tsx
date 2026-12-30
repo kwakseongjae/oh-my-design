@@ -1,7 +1,7 @@
 import { ADDRESS, COPY } from "./copy";
 import { CopyButton } from "@/components/brand-a/copy-button";
 import { outsideOf, type Browser } from "@/lib/newyear/browser";
-import { LOOK_NAMES, LOOK_ROWS, type Look } from "@/lib/newyear/looks";
+import { LOOK_NAMES, rowsFor, type Look } from "@/lib/newyear/looks";
 
 /** In an app's own browser saving may fail, and leaving it later would lose the poster: so it is said before anything is made. */
 function InApp({ browser }: { browser: Browser }) {
@@ -27,7 +27,7 @@ export function First({ opening, over, browser, onBegin }: { opening: boolean; o
       {over ? <p className="ny-inapp">{t.over}</p> : null}
       <InApp browser={browser} />
       <div className="ny-rows">
-        {LOOK_ROWS.map(({ title, looks }, row) => (
+        {rowsFor(over).map(({ title, looks }, row) => (
           <section key={title}>
             <h2>{title}</h2>
             <div className="ny-row">

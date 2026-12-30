@@ -1,6 +1,7 @@
 /** The visitor's photo, on their own device: opened, made small, and for 배민 turned into dots. */
 import { newCanvas, type Picture } from "./draw";
 import { WIDTH } from "./poster";
+import { within } from "./within";
 
 /** What leaves the device is at most this long. */
 export const SENT_SIDE = 1536;
@@ -29,14 +30,22 @@ export const jpegOf = (canvas: HTMLCanvasElement, quality: number): Promise<Blob
 
 type Opened = { source: CanvasImageSource; width: number; height: number; done: () => void };
 
+/** A picture that has said neither yes nor no by then will not. */
+const OPEN_MS = 20_000;
 /** As the browser opens it, upright. */
-function open(file: Blob): Promise<Opened> {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file), image = new Image(), done = () => URL.revokeObjectURL(url);
-    image.onload = () => resolve({ source: image, width: image.naturalWidth, height: image.naturalHeight, done });
-    image.onerror = () => { done(); reject(new PhotoError("not_picture")); };
-    image.src = url;
-  });
+async function open(file: Blob): Promise<Opened> {
+  const url = URL.createObjectURL(file), image = new Image(), done = () => URL.revokeObjectURL(url);
+  try {
+    await within(OPEN_MS, new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new PhotoError("not_picture"));
+      image.src = url;
+    }));
+  } catch (error) {
+    done();
+    throw error;
+  }
+  return { source: image, width: image.naturalWidth, height: image.naturalHeight, done };
 }
 
 const HEIF = /^....ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1)/;
@@ -92,10 +101,7 @@ async function openHeif(file: Blob): Promise<Opened> {
     const width = image.get_width(), height = image.get_height();
     if (width * height > MOST_HEIF_PIXELS) throw new PhotoError("too_large");
     let pixels = new ImageData(width, height);
-    await new Promise<void>((resolve, reject) => {
-      const silent = setTimeout(() => reject(new Error("newyear: no answer from libheif")), HEIF_MS);
-      image.display(pixels, (filled) => { clearTimeout(silent); if (filled) resolve(); else reject(new PhotoError("not_picture")); });
-    });
+    await within(HEIF_MS, new Promise<void>((resolve, reject) => image.display(pixels, (filled) => (filled ? resolve() : reject(new PhotoError("not_picture"))))));
     const by = Math.floor(Math.max(width, height) / SENT_SIDE);
     if (by > 1) pixels = smaller(pixels, by);
     const [canvas, context] = newCanvas(pixels.width, pixels.height);

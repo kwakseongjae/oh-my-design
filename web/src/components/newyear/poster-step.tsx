@@ -4,7 +4,7 @@ import { CONNECT_PATH } from "@/components/kit/paths";
 import { trackFail, trackSave, trackShare } from "@/lib/newyear/analytics";
 import { outsideOf, savesByFile, type Browser } from "@/lib/newyear/browser";
 import { drawPoster, newCanvas, type Drawing, type Picture } from "@/lib/newyear/draw";
-import { LOOK_NAMES, LOOKS, type Look } from "@/lib/newyear/looks";
+import { LOOK_NAMES, rowsFor, type Look } from "@/lib/newyear/looks";
 import { jpegOf } from "@/lib/newyear/photo";
 import { HEIGHT, WIDTH } from "@/lib/newyear/poster";
 import { SHOWS_NAMES, wordsOf, type Typed, type Words } from "@/lib/newyear/words";
@@ -15,6 +15,8 @@ import { WordsForm } from "./words-form";
 /** While somebody types, the poster waits for a pause this long. */
 const PAUSE_MS = 120;
 const LOOK_AGAIN_MS = 50;
+/** The letters and the file have come by then, or it is said that they have not. */
+const READY_MS = 20_000;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** `words`, `picture`: what it was made of. A browser may take a second over the file, and by then the visitor has typed on. */
@@ -26,8 +28,15 @@ function usePoster(look: Look, typed: Typed, picture: Picture | null, inApp: boo
   const [state, setState] = useState<{ drawing?: Drawing; finished?: Finished; broken?: boolean }>({}), [again, setAgain] = useState(0);
   const words = useMemo(() => wordsOf(look, typed), [look, typed]);
   useEffect(() => {
-    let stale = false;
+    let stale = false, late: ReturnType<typeof setTimeout> | undefined;
+    const giveUp = () => {
+      if (stale) return;
+      stale = true;
+      trackFail("undrawn", look);
+      setState((before) => ({ ...before, broken: true }));
+    };
     const later = setTimeout(async () => {
+      if (picture) late = setTimeout(giveUp, READY_MS);
       try {
         const under = picture ?? await blurOf(look).catch(() => null);
         if (stale || !canvas.current) return;
@@ -41,12 +50,12 @@ function usePoster(look: Look, typed: Typed, picture: Picture | null, inApp: boo
         if (!stale) setState({ drawing, finished: { file, url, words, picture } });
         else if (!inApp) URL.revokeObjectURL(url);
       } catch {
-        if (stale) return;
-        trackFail("undrawn", look);
-        setState((before) => ({ ...before, broken: true }));
+        giveUp();
+      } finally {
+        clearTimeout(late);
       }
     }, drawn.current ? PAUSE_MS : 0);
-    return () => { stale = true; clearTimeout(later); };
+    return () => { stale = true; clearTimeout(later); clearTimeout(late); };
   }, [look, words, picture, inApp, again]);
   const made = state.finished, finished = made?.words === words && made.picture === picture ? made : undefined, url = made?.url;
   const retry = () => { setState({}); setAgain((n) => n + 1); };
@@ -89,11 +98,12 @@ function blurOf(look: Look): Promise<Picture | null> {
 }
 
 /** The poster, from the moment it is asked for: first its words over a blur, then the picture, then what can be done with it. */
-export function PosterStep({ poster: { look, picture }, slow, typed, onTyped, browser, swatches, count, onMore }: {
+export function PosterStep({ poster: { look, picture }, slow, over, typed, onTyped, browser, swatches, count, onMore }: {
   /** The look and its own picture, which is null while it is being painted. */
   poster: { look: Look; picture: Picture | null };
   /** It takes longer than was said. */
   slow: boolean;
+  over: boolean;
   typed: Typed;
   onTyped: (typed: Typed) => void;
   browser: Browser;
@@ -156,6 +166,7 @@ export function PosterStep({ poster: { look, picture }, slow, typed, onTyped, br
     }
     if (file) await (way === "share" ? share : save)(file);
   };
+  const others = rowsFor(over).flatMap(({ looks }) => looks).filter((one) => one !== look);
   const [first, ask, last] = COPY.making.catalog(count, name);
   const outside = outsideOf(browser, ADDRESS), alt = t.alt(name, words.greeting.big.replace("\n", " "));
   return (
@@ -181,15 +192,19 @@ export function PosterStep({ poster: { look, picture }, slow, typed, onTyped, br
         {done ? (
           <>
             <div className="ny-more">
-              <p className="ny-label" id="ny-more">{t.more}</p>
-              <div className="ny-mini" role="group" aria-labelledby="ny-more">
-                {LOOKS.filter((one) => one !== look).map((one) => (
-                  <button key={one} type="button" onClick={() => onMore(one)}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/newyear/${one}-small.webp`} alt={LOOK_NAMES[one].name} width={180} height={225} />
-                  </button>
-                ))}
-              </div>
+              {others.length ? (
+                <>
+                  <p className="ny-label" id="ny-more">{t.more}</p>
+                  <div className="ny-mini" role="group" aria-labelledby="ny-more">
+                    {others.map((one) => (
+                      <button key={one} type="button" onClick={() => onMore(one)}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`/newyear/${one}-small.webp`} alt={LOOK_NAMES[one].name} width={180} height={225} />
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : null}
               <CopyButton text={ADDRESS} labels={t.copy} className="ny-link" />
             </div>
             <div className="ny-bar">
