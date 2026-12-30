@@ -159012,7 +159012,7 @@ var require_playwright_core = __commonJS2({
 
 // web/scripts/capture-reference-evidence.ts
 init_esm_shims();
-import { existsSync as existsSync2, mkdirSync, readFileSync as readFileSync2, writeFileSync } from "fs";
+import { existsSync as existsSync2, mkdirSync, readFileSync as readFileSync3, writeFileSync } from "fs";
 import { dirname, join as join2, resolve } from "path";
 import { fileURLToPath as fileURLToPath3 } from "url";
 
@@ -162262,6 +162262,7 @@ ${coreBody.replace(/^\uFEFF/, "")}`;
 
 // web/scripts/lib/open-browser.mjs
 init_esm_shims();
+import { readFileSync as readFileSync2 } from "fs";
 
 // web/node_modules/playwright-core/index.mjs
 init_esm_shims();
@@ -162309,16 +162310,32 @@ function siteOf(url) {
 }
 var Refused = class extends Error {
   /** @param {string} asked @param {string} answered the address that refused, after any redirect */
-  constructor(asked, answered, why, status = null) {
-    const day = (/* @__PURE__ */ new Date()).toLocaleDateString("en-CA");
+  constructor(asked, answered, why, status = null, day = (/* @__PURE__ */ new Date()).toLocaleDateString("en-CA")) {
     const host = new URL(answered).hostname, from = new URL(asked).hostname;
     super(`${host} refuses an automated browser (${why}, ${day})${from === host ? "" : `, asked for ${from}`}; its reading ends here`);
     this.name = "Refused";
     this.record = { message: this.message, sites: [.../* @__PURE__ */ new Set([siteOf(asked), siteOf(answered)])], status, day };
   }
 };
+function sitesOnRecord() {
+  try {
+    const { seen, references } = JSON.parse(readFileSync2(new URL("../../src/data/refusing-sites.json", import.meta.url), "utf8"));
+    return new Map(Object.values(references).flatMap(({ sites }) => sites.map((site) => [site, seen])));
+  } catch (error) {
+    if (error.code === "ENOENT") return /* @__PURE__ */ new Map();
+    throw error;
+  }
+}
+var onRecord = sitesOnRecord();
 var refused = /* @__PURE__ */ new Map();
-var refusalOf = (...urls) => urls.filter(Boolean).map((url) => refused.get(siteOf(url))).find(Boolean) ?? null;
+function refusalOf(...urls) {
+  for (const url of urls.filter(Boolean)) {
+    const site = siteOf(url);
+    if (!refused.has(site) && onRecord.has(site)) refuse(new Refused(url, url, "on record", null, onRecord.get(site)));
+    if (refused.has(site)) return refused.get(site);
+  }
+  return null;
+}
 function refuse(error) {
   if (error.record.sites.every((site) => refused.has(site))) return;
   for (const site of error.record.sites) if (!refused.has(site)) refused.set(site, error);
@@ -162692,7 +162709,7 @@ if (!homepage) throw new Error(`no homepage for ${referenceId}; pass --url`);
 var output = resolve(option("--out") ?? join2(ROOT, "artifacts", "reference-evidence", `${referenceId}.json`));
 var explicitRoutes = option("--routes")?.split(",").map((value2) => value2.trim()).filter(Boolean) ?? [];
 var routeConfigPath = join2(ROOT, "config", "reference-capture-routes.json");
-var routeConfig = existsSync2(routeConfigPath) ? JSON.parse(readFileSync2(routeConfigPath, "utf8")) : void 0;
+var routeConfig = existsSync2(routeConfigPath) ? JSON.parse(readFileSync3(routeConfigPath, "utf8")) : void 0;
 if (routeConfig && routeConfig.schemaVersion !== 1) throw new Error(`unsupported capture route config: ${routeConfig.schemaVersion}`);
 var routeEntry = routeConfig?.references?.[referenceId];
 var configuredRoutes = Array.isArray(routeEntry) ? routeEntry : routeEntry?.routes ?? [];

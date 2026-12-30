@@ -41,8 +41,8 @@ const count = (name) => asked.get(name)?.length ?? 0;
 
 const problems = [];
 const same = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) problems.push(`${what}: ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); };
-const run = (script, args) => new Promise((done) => {
-  const child = spawn(process.execPath, ["--no-warnings", ...(script.endsWith(".ts") ? ["--experimental-strip-types"] : []), script, ...args], { cwd: WEB });
+const run = (script, args, env = {}) => new Promise((done) => {
+  const child = spawn(process.execPath, ["--no-warnings", ...(script.endsWith(".ts") ? ["--experimental-strip-types"] : []), script, ...args], { cwd: WEB, env: { ...process.env, ...env } });
   let said = "";
   child.stdout.on("data", (chunk) => (said += chunk));
   child.stderr.on("data", (chunk) => (said += chunk));
@@ -65,6 +65,13 @@ async function probe() {
   same("probe, refused at the scroll film: sites, values left", [boot.refused?.sites, rest.rows, rest.census, rest.controls], [["localhost"], undefined, undefined, {}]);
   same("probe, no connection: exit, refused", [b.code, json(dead).boot.refused], [4, undefined]);
   same("probe, sent to a site that refuses: exit, sites", [c.code, json(hop).boot.refused?.sites], [REFUSED_EXIT, ["localhost", "127.0.0.1"]]);
+}
+
+/** A site on the list is somebody's, so this run is given no browser to open it with: it has to end before it wants one. */
+async function listed() {
+  const [{ sites: [site] }] = Object.values(json(join(WEB, "src/data/refusing-sites.json")).references), out = join(TMP, "listed.json");
+  const { code, lines } = await run(PROBE, [`https://${site}/`, "--survey", ...FAST, "--out", out], { OMD_CHROME_PATH: join(TMP, "no-browser") });
+  same("probe, a site on the list: exit, lines, loads", [code, lines, json(out).boot.loads], [REFUSED_EXIT, 1, 0]);
 }
 
 async function service() {
@@ -129,7 +136,7 @@ async function phone() {
 }
 
 try {
-  await Promise.all([probe(), service(), runner(), collector(), others(), phone()]);
+  await Promise.all([probe(), listed(), service(), runner(), collector(), others(), phone()]);
   const agents = new Set([...asked.values()].flat());
   same("user agents without the word HeadlessChrome", [...agents].filter((agent) => !agent.includes("HeadlessChrome")), []);
   same("navigator.webdriver, as the pages saw it", [...webdriver], ["true"]);

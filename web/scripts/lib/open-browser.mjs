@@ -8,9 +8,12 @@
  * in the owner's own browser (docs/ASIDE_PIPELINE_2026-09-22.md) or in a visible window at night (docs/ROADMAP.md T0) is the
  * owner's decision, not a tool's.
  *
+ * Sites already known to refuse are on a list (web/src/data/refusing-sites.json) and are not opened at all.
+ *
  * web/__tests__/open-browser.test.ts holds what is handed to the browser; scripts/check-refusals.mjs runs the tools against
  * a server that refuses.
  */
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 /** What a run ends with when a site refused. */
@@ -66,8 +69,7 @@ export function siteOf(url) {
 
 export class Refused extends Error {
   /** @param {string} asked @param {string} answered the address that refused, after any redirect */
-  constructor(asked, answered, why, status = null) {
-    const day = new Date().toLocaleDateString("en-CA");
+  constructor(asked, answered, why, status = null, day = new Date().toLocaleDateString("en-CA")) {
     const host = new URL(answered).hostname, from = new URL(asked).hostname;
     super(`${host} refuses an automated browser (${why}, ${day})${from === host ? "" : `, asked for ${from}`}; its reading ends here`);
     this.name = "Refused";
@@ -76,10 +78,28 @@ export class Refused extends Error {
   }
 }
 
+/** The sites on the list, with the day. The copy of the collector that ships as a skill has no list: whose site it reads is its user's business. */
+function sitesOnRecord() {
+  try {
+    const { seen, references } = JSON.parse(readFileSync(new URL("../../src/data/refusing-sites.json", import.meta.url), "utf8"));
+    return new Map(Object.values(references).flatMap(({ sites }) => sites.map((site) => [site, seen])));
+  } catch (error) {
+    if (error.code === "ENOENT") return new Map();
+    throw error;
+  }
+}
+const onRecord = sitesOnRecord();
 const refused = new Map();
 
-/** The refusal of the site of any of these addresses in this run, or null. */
-export const refusalOf = (...urls) => urls.filter(Boolean).map((url) => refused.get(siteOf(url))).find(Boolean) ?? null;
+/** The refusal of the site of any of these addresses, or null: in this run, or on the list, which ends a run in the same way. */
+export function refusalOf(...urls) {
+  for (const url of urls.filter(Boolean)) {
+    const site = siteOf(url);
+    if (!refused.has(site) && onRecord.has(site)) refuse(new Refused(url, url, "on record", null, onRecord.get(site)));
+    if (refused.has(site)) return refused.get(site);
+  }
+  return null;
+}
 
 /** One line, the exit code, and no more requests to the site that was asked or to the one that refused. */
 export function refuse(error) {
@@ -123,7 +143,7 @@ export async function checkRefusal(page, response, url) {
 
 /**
  * page.goto that ends at a refusal. It looks before the wait, so that a challenge gets no time to solve itself, and
- * again after it. A site that refused once in this run is not asked again.
+ * again after it. A site that refused once in this run, or is on the list, is not asked.
  * @param {import("playwright-core").Page} page
  * @param {string} url
  * @param {NonNullable<Parameters<import("playwright-core").Page["goto"]>[1]> & { wait?: number }} [options]

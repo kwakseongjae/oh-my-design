@@ -37,6 +37,7 @@ import { createRequire } from "node:module";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { refusalOf } from "./lib/open-browser.mjs";
 
 const require = createRequire(new URL("../package.json", import.meta.url));
 const sharp = require("sharp");
@@ -424,6 +425,8 @@ async function harvest(r) {
   const homepage = PAGE_OVERRIDE[r.id]?.url ?? r.homepage;
   const rec = { id: r.id, homepage, captured: TODAY, candidates: [] };
   if (PAGE_OVERRIDE[r.id]) rec.page_override = PAGE_OVERRIDE[r.id].why;
+  const listed = refusalOf(homepage);
+  if (listed) return { ...rec, status: "blocked", reason: listed.message };
   let page = await get(homepage, { accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8", lang, timeout: 15_000, max: PAGE_MAX });
   if (!page || page.error) return { ...rec, status: "error", reason: `homepage: ${page?.error ?? "no response"}` };
   if (NO_RETRY.has(page.status)) return { ...rec, status: "blocked", reason: `homepage answered HTTP ${page.status}`, page_url: page.url };

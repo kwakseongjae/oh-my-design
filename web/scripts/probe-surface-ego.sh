@@ -18,6 +18,9 @@ JS="$SCRIPT_DIR/probe-surface-ego.js"
 [ -f "$JS" ] || { echo "missing $JS" >&2; exit 2; }
 [ -n "${OMD_URL:-}" ] || { echo "OMD_URL is required" >&2; exit 2; }
 
+# The list of sites that refuse an automated browser (web/src/data/refusing-sites.json) holds here too.
+OMD_URL="$OMD_URL" node --input-type=module -e 'const { refusalOf } = await import(process.argv[1]); refusalOf(process.env.OMD_URL);' "$SCRIPT_DIR/lib/open-browser.mjs"
+
 export PATH="$HOME/.local/bin:$PATH"
 command -v ego-browser >/dev/null 2>&1 || {
   echo "ego-browser not on PATH." >&2

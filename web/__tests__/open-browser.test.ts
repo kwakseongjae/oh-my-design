@@ -9,6 +9,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { Page, Response } from "playwright-core";
+import { REGISTRY_BY_ID } from "../src/data/registry.generated";
+import record from "../src/data/refusing-sites.json";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { launchBrowser, openUrl, phoneAgent, refusal, refusalOf, Refused, REFUSED_EXIT, siteOf } from "../scripts/lib/open-browser.mjs";
 
@@ -180,5 +182,33 @@ describe("a refusal", () => {
     answer("https://later.test/reload", null);
     await expect(openUrl(page, "https://later.test/")).rejects.toBeInstanceOf(Refused);
     expect(went).toEqual(["https://later.test/"]);
+  });
+
+  it("on the list of sites that refuse ends a reading before it begins, in the same way and with the day on the list", async () => {
+    const [{ sites: [site] }] = Object.values(record.references);
+    const { page, went } = visit({}, [`https://www.${site}/`]);
+    const error = await openUrl(page, `https://www.${site}/`).catch((thrown: unknown) => thrown);
+    expect(error).toBeInstanceOf(Refused);
+    expect((error as Refused).message).toBe(`www.${site} refuses an automated browser (on record, ${record.seen}); its reading ends here`);
+    await expect(openUrl(page, `https://m.${site}/`)).rejects.toBe(error);
+    expect(went).toEqual([]);
+    expect(vi.mocked(console.error).mock.calls).toEqual([[(error as Refused).message]]);
+    expect(process.exitCode).toBe(REFUSED_EXIT);
+  });
+});
+
+describe("the list of sites that refuse", () => {
+  const listed = Object.entries(record.references);
+
+  it("names references that exist, each once, by the sites the tools compare with, its homepage among them", () => {
+    expect(record.seen).toMatch(/^\d{4}-\d\d-\d\d$/);
+    expect(listed.length).toBeGreaterThan(0);
+    for (const [id, { sites }] of listed) {
+      expect(REGISTRY_BY_ID[id], id).toBeDefined();
+      expect(sites.map((site) => siteOf(`https://${site}/`)), id).toEqual(sites);
+      expect(sites, id).toContain(siteOf(REGISTRY_BY_ID[id].homepage));
+    }
+    const sites = listed.flatMap(([, entry]) => entry.sites);
+    expect(new Set(sites).size).toBe(sites.length);
   });
 });
