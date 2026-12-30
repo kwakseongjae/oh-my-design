@@ -66,6 +66,7 @@ button given as one of its own, and any change the patch does not name.
 - **No hover from a phone page.** Nothing hovers there: its `:hover` rule is what a tap shows, and is given as `pressed`. The desktop page can have another. Hyundai Card's chip goes black on the
   phone page and `#e0e0e0` on the desktop one, by two stylesheets. Where hover matters, put the desktop page of the same address into the plan (`"viewport": "desktop"`).
 - **Order.** The page draws four parts, the first of each kind in the file. `before` puts a better example in front.
+- **A new face** (`faces`) takes a role the page has words for (`role` in `web/src/components/brand-page/copy.ts`: `login`, `body`, `mobile-tabs`); any other shows as its key, in English, on the Korean page.
 - **What the file said before.** Correct sentences that are no longer true ("desktop only") with `replace`. A published value goes the same way: `"replace": true` on a component, colour, size or
   corner, refused when the measurement is the same. Lines of text that still give the old value are listed as `LOOK`: say in the patch what becomes of them.
 - **A patch corrected after it was written** stops the runner: put the reference back as it was, move `applied.json` away, run again.
