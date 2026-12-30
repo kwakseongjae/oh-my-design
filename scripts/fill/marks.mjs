@@ -21,7 +21,7 @@ export function markFor(node, said, weigh) {
   if (said.none || said.own) { const found = weigh(null); return found.problem ? found : said.none ? { none: true } : { mark: { own: true, ink: found.ink ?? node.ink } }; }
   if (said.logo) return LOGOS.includes(said.logo) ? { mark: { logo: said.logo, ink: node.ink } } : { problem: `${said.logo} is not a kind of logo` };
   if (said.icon || said.app) { const name = said.icon ?? said.app, found = weigh(name); if (found.problem) return found; if (said.icon) return { mark: { icon: name, weight: found.weight, ink: found.ink ?? node.ink } }; const sign = marksOf({ children: node.children }).find((k) => k.kind === "icon"); const ink = found.ink ?? sign?.ink ?? node.ink, ground = node.fill ?? node.ground ?? "#ffffff"; return ink ? { mark: { app: name, weight: found.weight, ink, ground } } : { problem: `no ink was read for the app icon ${name}` }; }
-  const words = (said.shows.en ?? said.shows).trim(), n = words.split(/\s+/).length, kind = said.kind ?? kindOf(node); if (n < 2 || n > 5 || /[(),:·|"]/.test(words)) return { problem: `"${words}" is not two to five plain words` };
+  const words = (said.shows.en ?? said.shows).trim(), n = words.split(/\s+/).length, kind = said.kind ?? kindOf(node); if (n < 2 || n > 5 || /[(),:·|"#]/.test(words)) return { problem: `"${words}" is not two to five plain words` };
   if (!KINDS.includes(kind)) return { problem: `${kind} is not a kind of picture` }; const shot = /^product shot on #[0-9a-f]{6}$/.test(said.by ?? ""); if (!shot && !MAKERS.includes(said.by)) return { problem: `"${said.by}" does not say who made it` };
   return { mark: { kind, shows: words, shape: shapeOf(node), by: shot ? said.by : `by ${said.by}` } };
 }

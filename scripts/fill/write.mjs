@@ -87,7 +87,8 @@ function sections(c) {
   ].filter(([, , lines]) => lines.length).map(([section, heading, lines]) => [section, heading, `${heading}\n\n${lines.join("\n").trim()}`]);
 }
 
-export function prepare(id, c) {
+/** record: .verification.md in place of the one on disk, for the tests. */
+export function prepare(id, c, { record } = {}) {
   const dir = join(WEB, "references", id), before = sourceOf(id), fm = structuredClone(before.fm), { tokens, verification_v2: v2 } = fm, named = new Set(), added = [], korean = koreanOf(c), problems = [...c.wrong, ...korean.problems], moved = [], came = [], went = []; let { body } = before;
   if (problems.length) return { problems };
 
@@ -125,10 +126,11 @@ export function prepare(id, c) {
   // The account of a control's states: the states themselves are fields beside it. Where there are none, a few words of ours stay.
   const STATES = ["hover", "pressed", "active", "focus", "disabled", "selected", "checked"]; for (const [name, x] of Object.entries(tokens.components ?? {})) { if (String(x.states ?? "").length <= LONG_STATES || !AUDIT.test(x.states)) continue; const has = STATES.some((k) => x[k]); if (!has && !c.short[name]) { problems.push(`${name}: its states stand only in a long account; give a few words for it under "short"`); continue; } over(`\`${name}\`, states`, x.states); named.add(`components.${name}.states`); if (has) { delete x.states; delete v2.claims[`tokens.components.${name}.states`]; } else x.states = c.short[name]; }
   // A second run finds things moved already: what stands in the evidence, or has its new words in the file, is done.
-  const kept = existsSync(join(dir, ".verification.md")) ? readFileSync(join(dir, ".verification.md"), "utf8") : "", done = (at, put) => (put ? body.includes(put) : kept.includes(/^#/.test(at) ? `### From: ${at.replace(/^#+ /, "")}\n` : at));
-  const wasOurs = /^This is our reading of the screens, not the company's own words\.$/m;
+  const kept = record ?? (existsSync(join(dir, ".verification.md")) ? readFileSync(join(dir, ".verification.md"), "utf8") : ""), mine = signedIn(kept), done = (at, put) => (put ? body.includes(put) : kept.includes(/^#/.test(at) ? `### From: ${at.replace(/^#+ /, "")}\n` : at));
+  // New words for an old line can hold only the colours that are in the file.
+  const colours = (text) => String(text).toLowerCase().match(/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/g) ?? [], there = new Set(colours(JSON.stringify(before))); for (const { put } of c.moves) for (const v of colours(put ?? "")) if (!there.has(v)) problems.push(`"${put.slice(0, 50)}" has ${v}, which the file does not have`);
   for (const m of c.moves) { const { at, put } = typeof m === "string" ? { at: m } : m; if (done(at, put)) continue; if (/^#/.test(at)) { const s = cutOut(body, at); if (s) take(s.from, s.to, at.replace(/^#+ /, ""), put); else problems.push(`there is no "${at}" to move`); continue; } const lines = body.split("\n"), hits = lines.flatMap((l, i) => (l.startsWith(at) ? [i] : [])); if (hits.length !== 1) problems.push(`"${at.slice(0, 50)}" begins ${hits.length} lines`); else take(hits[0], hits[0] + 1, "a line", put); }
-  { const s = cutOut(body, "### Visual Theme & Atmosphere"); if (s && !wasOurs.test(s.text)) take(s.from, s.to, "Visual Theme & Atmosphere"); }
+  { const s = cutOut(body, "### Visual Theme & Atmosphere"); if (s && !mine.has("Overview › Visual Theme & Atmosphere")) take(s.from, s.to, "Visual Theme & Atmosphere"); }
   for (let i; (i = body.split("\n").findIndex((l) => /^- (?:Pointer s|S)tates: /.test(l) && l.length > LONG_LINE && AUDIT.test(l))) >= 0;) { const lines = body.split("\n"), name = lines.slice(0, i).reverse().find((l) => /^\*\*|^###/.test(l)) ?? ""; take(i, i + 1, `${name.replace(/[*#]/g, "").trim()}, states`); }
   for (let i; (i = body.split("\n").findIndex((l) => /^\*\*Verified:\*\*/.test(l))) >= 0;) { const lines = body.split("\n"); let from = i, to = i; while (from > 0 && (!lines[from - 1].trim() || lines[from - 1].trim() === "---")) from--; while (to < lines.length && !/^#/.test(lines[to])) to++; take(from + 1, to, "how it was verified"); }
 
@@ -136,12 +138,12 @@ export function prepare(id, c) {
   for (let i; (i = body.split("\n").findIndex((l) => l.trim() === "<!--")) >= 0;) { const to = body.split("\n").findIndex((l, n) => n > i && l.trim() === "-->"); if (to < 0) break; take(i, to + 1, "a comment with sources"); }
 
   /* our sections */
-  const mine = signedIn(kept), made_ = sections(c), titles = made_.map(([section, heading]) => signed(section, heading)), takeOut = (old) => { const lines = body.split("\n"); went.push(...lines.splice(old.from, old.to - old.from)); body = lines.join("\n"); };
+  const made_ = sections(c), titles = made_.map(([section, heading]) => signed(section, heading)), takeOut = (old) => { const lines = body.split("\n"); went.push(...lines.splice(old.from, old.to - old.from)); body = lines.join("\n"); };
   for (const twice of new Set(titles.filter((t, i) => titles.indexOf(t) !== i))) problems.push(`"${twice}" would stand there twice; give one another title`);
   // What an earlier run wrote and this one no longer has goes with it.
   for (const title of mine) if (!titles.includes(title)) { const [section, heading] = title.split(" › "), old = cutOut(body, `### ${heading}`, `## ${section}`); if (old) takeOut(old); }
   for (const [section, heading, text] of made_) {
-    const old = cutOut(body, heading, section); if (old && !mine.has(signed(section, heading)) && !wasOurs.test(old.text)) { problems.push(`"${heading}" stands in ${section} already, and not from here: give it another title, or move the old one by "moves"`); continue; }
+    const old = cutOut(body, heading, section); if (old && !mine.has(signed(section, heading))) { problems.push(`"${heading}" stands in ${section} already, and not from here: give it another title, or move the old one by "moves"`); continue; }
     if (old) takeOut(old); body = under(body, section, `${text}\n`); came.push(section, ...text.split("\n"));
   }
   body = body.replace(/\n{3,}/g, "\n\n");

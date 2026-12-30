@@ -1,15 +1,12 @@
 /**
- * How the tools here ask for a file without a browser. A company's address is asked through the shared reader, which asks for its
- * robots.txt first and again for every address it is led to (web/scripts/lib/open-browser.mjs); it throws Refused.
+ * How the tools here ask for a file without a browser: through the shared reader, which asks for the robots.txt of an address first,
+ * and of every address it is led to (web/scripts/lib/open-browser.mjs). Throws Refused. Services for programs are asked like any
+ * other: npm's registry and jsDelivr let robots in, the app store shuts its search.
  */
 import { beforeOpening, fetchUrl, Refused } from "../../web/scripts/lib/open-browser.mjs";
 
 export { Refused };
-/** Services that are made to be asked by programs: the app store's search, npm's registry, and the public copies of packages. */
-const OPEN = /^https:\/\/(itunes\.apple\.com|registry\.npmjs\.org|(cdn|data)\.jsdelivr\.(net|com))\//;
-
 export async function ask(url, { ms = 20000, ...options } = {}) {
-  if (OPEN.test(url)) return fetch(url, { ...options, signal: AbortSignal.timeout(ms) });
   // The rules are read before the clock of the request itself starts.
   const shut = await beforeOpening(url); if (shut) throw shut;
   return fetchUrl(url, { ...options, signal: AbortSignal.timeout(ms) });

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Where a company itself publishes its design: guides, design systems, repositories, packages, files for agents, apps.
+ * Where a company itself publishes its design: guides, design systems, repositories, packages, files for agents.
+ * Its apps are not looked up: the app store shuts its search to robots.
  * No model. It starts from a name and a home page only, and keeps a find only with the reason why it is the company's own.
  *
  *   node scripts/fill/sources.mjs <id>... | --all | --top <file with ids>   [--out <dir>] [--jobs 4]
@@ -69,26 +70,24 @@ async function linksOf(context, url) {
 /** An hour holds 5,000 questions to GitHub; near the end of them this waits for the next hour instead of finding nothing. */
 async function room() { const c = (await gh("rate_limit"))?.resources?.core; if (c && c.remaining < 250) { console.log("GitHub: waiting until", new Date(c.reset * 1000).toLocaleTimeString()); await wait(c.reset * 1000 - Date.now() + 5000); } }
 
-export async function find(context, id, { name, display_name_kr: local, homepage, country }) {
+export async function find(context, id, { name, display_name_kr: local, homepage }) {
   const t0 = Date.now(), finds = new Map(), leads = [], notes = [], claims = new Map(), keep = (f) => { const k = f.url.replace(/[#?].*$/, "").replace(/\/$/, "").toLowerCase(); const old = finds.get(k); if (!old) finds.set(k, f); else if (!old.via.includes(f.via)) old.via += "; " + f.via; };
   const home = site(hostOf(homepage)), own = new Set([home]);
-  const orgs = new Map(), linked = new Map(), market = { KR: "kr", JP: "jp", TW: "tw", HK: "hk", CN: "cn" }[country] ?? "us", store = [];
-  for (const term of new Set([local, name].filter(Boolean))) for (const r of (await json("https://itunes.apple.com/search?entity=software&limit=25&country=" + market + "&term=" + encodeURIComponent(term)))?.results ?? []) if (!store.some((a) => a.bundleId === r.bundleId)) store.push(r);
-  const file = join(out, id + ".search.json"), searched = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}, called = (a) => [name, local].some((n) => n && a.trackName.toLowerCase().split(/[^\p{L}\p{N}]+/u)[0] === n.toLowerCase());
+  const orgs = new Map(), linked = new Map();
+  const file = join(out, id + ".search.json"), searched = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
   if (refusing(homepage)) notes.push("the site refuses automated reading: not opened");
   else {
     let first = await linksOf(context, homepage); if (first.refused) notes.push("refused: " + first.refused); if (first.error) notes.push(first.error);
-    // A front page that is shut says nothing about the company's other doors: where its app's seller lives, and what the search on its own sites found.
-    if (first.refused) for (const u of new Set([...store.filter(called).map((a) => a.sellerUrl), "https://about." + home + "/", ...(searched.own ?? [])].filter((u) => /^https?:/.test(u ?? "")).map((u) => "https://" + hostOf(u) + "/"))) {
+    // A front page that is shut says nothing about the company's other doors: its about page, and what the search on its own sites found.
+    if (first.refused) for (const u of new Set(["https://about." + home + "/", ...(searched.own ?? [])].filter((u) => /^https?:/.test(u ?? "")).map((u) => "https://" + hostOf(u) + "/"))) {
       if (refusing(u)) continue; const p = await linksOf(context, u); if (p.status !== 200 || p.refused) continue;
-      // An app of the same name can be anybody's (ZigZag is a game, too): its seller counts when the page leads back to the company.
+      // Another site counts when it leads back to the company.
       const ours = site(hostOf(u)) === home || (searched.own ?? []).some((v) => site(hostOf(v)) === site(hostOf(u))) || p.links.some(([v]) => site(hostOf(v)) === home); if (!ours) continue; first = p; notes.push("read from " + hostOf(p.url)); break;
     }
     if (first.status && !first.refused) { own.add(site(hostOf(first.url)));
       // Sister sites (karrotmarket.com and daangn.com, kakaocorp.com and kakao.com): linked from the home page, and linking back to it.
-      // An app of that very name leads to one too, by its seller's address.
       const word = home.split(".")[0], alike = (s) => { const w = s.split(".")[0]; return w.length > 3 && (word.includes(w) || w.includes(word)); };
-      const pages = [first], far = {}; for (const a of store) { const s = site(hostOf(a.sellerUrl)); if (s && !own.has(s) && called(a)) far[s] = [a.sellerUrl]; }
+      const pages = [first], far = {};
       // The search was limited to the company's own sites, so each of them is one.
       const given = new Set((searched.own ?? []).map((u) => site(hostOf(u))).filter((s) => s && !own.has(s))); for (const s of given) far[s] ??= ["https://www." + s + "/"];
       for (const [u] of first.links) { const s = site(hostOf(u)); if (/^https?:/.test(u) && !own.has(s) && (alike(s) || !COMMON.test(s))) (far[s] ??= []).push(u); }
@@ -151,19 +150,17 @@ export async function find(context, id, { name, display_name_kr: local, homepage
     if (refusing(h)) continue; const control = await get(h + "/zz-no-such-file.txt");
     for (const f of ["/llms.txt", "/llms-full.txt", "/index.json", "/tokens.json", "/sitemap.xml"]) { const r = await get(h + f); if (r.status !== 200 || r.refused || /text\/html/.test(r.type) || /^\s*<!doctype/i.test(r.text) || (control.status === 200 && r.text === control.text)) continue; keep({ kind: f.includes("sitemap") ? "page-list" : "machine-readable", url: r.url, title: r.text.trim().split("\n")[0].slice(0, 80), via: "file on the design system's site", bytes: r.text.length }); }
   }
-  // The company's apps, by the seller's own site. Pictures are for our own reading only.
-  const apps = store.filter((r) => own.has(site(hostOf(r.sellerUrl)))).map((r) => ({ name: r.trackName, bundle: r.bundleId, seller: r.sellerName, updated: r.currentVersionReleaseDate?.slice(0, 10), ratings: r.userRatingCount, url: r.trackViewUrl?.split("?")[0], shots: r.screenshotUrls ?? [] }));
   const list = [...finds.values()], WEIGHT = { "machine-readable": 6, "design-system": 5, tokens: 5, "agent-file": 3, "brand-guide": 3, icons: 2, font: 2 };
-  return { id, name, homepage, own: [...own], orgs: Object.fromEntries(orgs), score: Object.entries(WEIGHT).reduce((n, [k, w]) => n + (list.some((f) => f.kind === k) ? w : 0), 0), finds: list.sort((a, b) => (WEIGHT[b.kind] ?? 0) - (WEIGHT[a.kind] ?? 0) || (b.pushed ?? "").localeCompare(a.pushed ?? "")), apps: apps.sort((a, b) => b.ratings - a.ratings), leads: leads.slice(0, 20), notes, seconds: Math.round((Date.now() - t0) / 1000) };
+  return { id, name, homepage, own: [...own], orgs: Object.fromEntries(orgs), score: Object.entries(WEIGHT).reduce((n, [k, w]) => n + (list.some((f) => f.kind === k) ? w : 0), 0), finds: list.sort((a, b) => (WEIGHT[b.kind] ?? 0) - (WEIGHT[a.kind] ?? 0) || (b.pushed ?? "").localeCompare(a.pushed ?? "")), leads: leads.slice(0, 20), notes, seconds: Math.round((Date.now() - t0) / 1000) };
 }
 
 if (import.meta.main ?? process.argv[1]?.endsWith("sources.mjs")) {
   mkdirSync(out, { recursive: true });
   const browser = await launchBrowser(), context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "ko-KR" }), queue = [...ids], done = [];
   await context.route(/\.(png|jpe?g|webp|gif|mp4|webm|woff2?|avif)(\?|$)/i, (r) => r.abort());
-  await Promise.all(Array.from({ length: jobs }, async () => { for (let id; (id = queue.shift()); ) { try { const c = JSON.parse(readFileSync(join(REFS, id, "reference.json"), "utf8")).catalog, r = await find(context, id, c); done.push(r); writeFileSync(join(out, id + ".json"), JSON.stringify(r, null, 1)); console.log(id.padEnd(16), "score", r.score, "finds", r.finds.length, "orgs", Object.keys(r.orgs).join(",") || "-", "apps", r.apps.length, r.seconds + "s", r.notes.join(" · ")); } catch (e) { console.log(id, "failed", String(e).slice(0, 160)); } } }));
+  await Promise.all(Array.from({ length: jobs }, async () => { for (let id; (id = queue.shift()); ) { try { const c = JSON.parse(readFileSync(join(REFS, id, "reference.json"), "utf8")).catalog, r = await find(context, id, c); done.push(r); writeFileSync(join(out, id + ".json"), JSON.stringify(r, null, 1)); console.log(id.padEnd(16), "score", r.score, "finds", r.finds.length, "orgs", Object.keys(r.orgs).join(",") || "-", r.seconds + "s", r.notes.join(" · ")); } catch (e) { console.log(id, "failed", String(e).slice(0, 160)); } } }));
   await browser.close();
   done.sort((a, b) => b.score - a.score || b.finds.length - a.finds.length);
-  writeFileSync(join(out, "sources.md"), "# What companies publish about their own design\n\n" + done.map((r) => "## " + r.name + " (" + r.id + "), score " + r.score + "\n" + [...r.finds.slice(0, 25).map((f) => "- " + f.kind + ": " + f.url + " — " + (f.title || "") + " [" + [f.via, f.pushed, f.licence, f.archived ? "archived" : ""].filter(Boolean).join(", ") + "]"), ...r.apps.slice(0, 3).map((a) => "- app: " + a.name + " (" + a.bundle + "), " + a.shots.length + " store pictures, updated " + a.updated), ...r.notes.map((n) => "- note: " + n)].join("\n")).join("\n\n") + "\n");
+  writeFileSync(join(out, "sources.md"), "# What companies publish about their own design\n\n" + done.map((r) => "## " + r.name + " (" + r.id + "), score " + r.score + "\n" + [...r.finds.slice(0, 25).map((f) => "- " + f.kind + ": " + f.url + " — " + (f.title || "") + " [" + [f.via, f.pushed, f.licence, f.archived ? "archived" : ""].filter(Boolean).join(", ") + "]"), ...r.notes.map((n) => "- note: " + n)].join("\n")).join("\n\n") + "\n");
   process.exit(0);
 }

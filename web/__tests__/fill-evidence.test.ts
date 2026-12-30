@@ -53,6 +53,20 @@ describe("a control has only values that were published", () => {
   it("takes them by name", () => { const c = compile({ controls: [chip({ bg: CHIP + "/rest/bg", padding: [CHIP + "/y", CHIP + "/x"], selected: { bg: CHIP + "/chosen/bg", fg: CHIP + "/chosen/fg" } })] }); expect(c.wrong).toEqual([]); expect(c.controls[0].values).toMatchObject({ bg: "#eeeeee", padding: "12px 16px", selected: "bg #222222, fg #ffffff" }); });
 });
 
+describe("a sentence, a title and a name hold no colour somebody typed", () => {
+  const rows = [{ name: "Level 1", at: { fill: CHIP + "/rest/bg" } }], at = { bg: CHIP + "/rest/bg" }, look = reading.look;
+  it.each([
+    ["the name of a control", { controls: [{ ...chip(at), name: "chip-#987654" }] }], ["the use of a control", { controls: [{ ...chip(at), use: ko("filled #987654") }] }], ["the title of a scale", { scales: [{ title: ko("Levels #987654"), use: ko("Ten."), rows }] }], ["the use of a scale", { scales: [{ title: ko("Levels"), use: ko("from rgb(1, 2, 3)"), rows }] }],
+    ["the use of a colour", { colors: [{ at: "c1", name: "made-up-green", role: "accent", use: ko("like #987654") }] }], ["the opening", { look: { ...look, line: ko("All #987654.") } }], ["the Korean of the opening", { look: { ...look, line: { en: "One line.", ko: "바탕은 #987654" } } }], ["the scope", { look: { ...look, scope: ko("read #987654") } }],
+    ["the title of a part", { parts: [{ ...reading.parts[0], title: ko("Card #987654") }] }], ["the use of a part", { parts: [{ ...reading.parts[0], use: ko("on #987654") }] }],
+  ])("in %s", (_, change) => expect(compile(change).wrong.length).toBeGreaterThan(0));
+  it("under a product shot only when it was read", () => {
+    const shot = { id: 1, kind: "card", n: 1, x: 0, y: 0, w: 100, h: 100, on: "#ffffff", tree: { box: [0, 0, 100, 100], z: 1, fill: "#fafafa", children: [{ box: [10, 10, 80, 80], z: 2, picture: "photo" }] } }; folder({ parts: [shot] });
+    const wrong = (by: string) => compile({ parts: [{ ...reading.parts[0], marks: { 1: { shows: ko("shoes on grey"), by } } }] }).wrong.join(); const [bad, good] = [wrong("product shot on #987654"), wrong("product shot on #0a7f3f")]; folder(); expect(bad).toContain("#987654"); expect(good).toBe("");
+  });
+  it("and a size that was typed is told, to be held against the page", () => { const c = compile({ parts: [{ ...reading.parts[0], use: ko("Stands 8px apart.") }] }); expect(c.wrong).toEqual([]); expect(c.wide).toEqual(["Stands 8px apart."]); });
+});
+
 describe("a claim cites the file it is from", () => {
   const change = { controls: [chip({ bg: CHIP + "/rest/bg", height: CHIP + "/height", padding: [CHIP + "/y", CHIP + "/x"], selected: { bg: CHIP + "/chosen/bg", fg: CHIP + "/chosen/fg" } })], type: [{ at: { size: TYPE + "/size", weight: TYPE + "/weight", line: TYPE + "/line", family: FACE }, name: "madeUp7", use: ko("a title") }] };
   it("with a surface and a source of its own for every published file", () => {
@@ -123,9 +137,12 @@ describe("a site is asked before every request", () => {
   /** A made-up net: `shut` hosts refuse every robot; an address can lead to another. */
   const net = (leads: Record<string, string>, shut: string[]) => { const asked: string[] = []; vi.stubGlobal("fetch", async (at: string) => { const { host, pathname, href } = new URL(at); asked.push(host + pathname); if (pathname === "/robots.txt") return new Response(shut.includes(host) ? "User-agent: *\nDisallow: /" : "", { status: 200 }); return leads[href] ? new Response(null, { status: 302, headers: { location: leads[href] } }) : new Response("{}", { status: 200 }); }); return asked; };
   it("also when an open address leads to a shut one", async () => { const asked = net({ "https://open-a.example/kit.json": "https://shut-a.example/kit.json" }, ["shut-a.example"]); await expect((fetching as Any).ask("https://open-a.example/kit.json")).rejects.toThrow(/robots\.txt/); expect(asked).toContain("shut-a.example/robots.txt"); expect(asked).not.toContain("shut-a.example/kit.json"); });
+  it("also for the services that programs use, and when one of them leads elsewhere", async () => {
+    const asked = net({ "https://registry.npmjs.org/kit": "https://shut-d.example/kit" }, ["itunes.apple.com", "shut-d.example"]); await expect(fetching.ask("https://itunes.apple.com/search?term=x")).rejects.toThrow(/robots\.txt/); await expect(fetching.ask("https://registry.npmjs.org/kit")).rejects.toThrow(/robots\.txt/); expect(asked).toEqual(["itunes.apple.com/robots.txt", "registry.npmjs.org/robots.txt", "registry.npmjs.org/kit", "shut-d.example/robots.txt"]);
+  });
   it("also for the files of a design system", async () => { const asked = net({}, ["shut-b.example"]); expect(await (official as Any).read("rootage:https://shut-b.example/rootage")).toMatchObject({ files: 0 }); expect(asked).toEqual(["shut-b.example/robots.txt"]); });
   it("before a page is opened", async () => { net({}, ["shut-c.example"]); const browser = { newContext: () => { throw new Error("opened"); } }; expect(await sweeping.sweep(browser as Any, { url: "https://shut-c.example/", viewport: "phone" } as Any, home)).toMatchObject({ refused: expect.stringContaining("robots.txt") }); });
-  it("by one set of rules", () => { const dir = resolve(__dirname, "../../scripts/fill"); expect(existsSync(join(dir, "robots.mjs"))).toBe(false); for (const f of readdirSync(dir).filter((f) => /\.mjs$/.test(f) && f !== "fetch.mjs")) expect([f, /(?<![\w.])fetch\(/.test(readFileSync(join(dir, f), "utf8"))]).toEqual([f, false]); });
+  it("by one set of rules", () => { const dir = resolve(__dirname, "../../scripts/fill"); expect(existsSync(join(dir, "robots.mjs"))).toBe(false); for (const f of readdirSync(dir).filter((f) => /\.mjs$/.test(f))) expect([f, /(?<![\w.])fetch\(/.test(readFileSync(join(dir, f), "utf8"))]).toEqual([f, false]); });
 });
 
 describe("a state in words", () => {
@@ -138,9 +155,11 @@ describe("a state in words", () => {
   });
 });
 
+const cutOf = (body: string, heading: string) => body.slice(body.indexOf(heading)).split(/\n(?=##? )|\n(?=### )/)[0];
 describe("a section of the file", () => {
   const kream = sourceOf("kream").body, first = (title: string, more: object[] = []) => prepare("kream", { ...compile({ parts: [{ ...reading.parts[0], title: ko(title) }, ...more] }), id: "kream" }) as Any;
   it("that somebody else wrote is not replaced by a part of the same title", () => { expect(kream).toContain("\n### Header\n"); expect(first("Header").problems.join("\n")).toContain('"### Header" stands'); });
+  it("is ours by the list in the record alone, not by a sentence in it", () => { const own = cutOf(sourceOf("karrot").body, "### Visual Theme & Atmosphere"); expect(own).toContain("This is our reading of the screens"); const made = prepare("karrot", compile(), { record: "" }) as Any; expect(made.moved.map((m: Any) => m.what)).toContain("Visual Theme & Atmosphere"); });
   it("does not stand there twice", () => expect(first("One card", [{ ...reading.parts[0], name: "another", title: ko("One card") }]).problems.join("\n")).toContain("One card"));
   it("is new where no other has its title", () => { const made = first("One card"); expect(made.problems.filter((p: string) => /stands|twice/.test(p))).toEqual([]); });
 });
