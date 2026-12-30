@@ -782,7 +782,7 @@ Tabs, a bar with one headline, a grid of newspaper logos and a pager in one whit
   - box: full × 58px · pad 0px 20px 0px 301px · gap 31px · pushed apart after 3 · row · line 1px solid rgba(0, 0, 0, 0.08) | 0 | 0 | 0
     - box: 36px × 36px · content in the middle · row · fill canvas · line 1px solid rgba(0, 0, 0, 0.15) · corner round · shadow rgba(0, 0, 0, 0.06) 0px 1px 2px 0px
       - icon (chevron-left, bold): 7px × 10.5px · muted
-    - text (page): 13.65px/600 line 35px track -0.4px · muted · some words #c9c9c9
+    - text (page): 13.65px/600 line 35px track -0.4px · muted · first words #406cdc · last words #c9c9c9
     - box: 36px × 36px · content in the middle · row · fill canvas · line 1px solid rgba(0, 0, 0, 0.15) · corner round · shadow rgba(0, 0, 0, 0.06) 0px 1px 2px 0px
       - icon (chevron-right, bold): 7px × 10.5px · muted
     - icon (list, bold): 18px × 15px · #b3b6ba
@@ -810,7 +810,7 @@ A search word in a white bar with a blue outline, over the news that explains it
     - text (search word): 16px/700 line 36px track -0.3px · portal-ink
     - icon (own shape): 15px × 14.5px · rise · 6px after the one before
   - row: gap 17px · set in 18px 8px
-    - text (text): feed-text · portal-ink · some words muted · 2 lines
+    - text (text): feed-text · portal-ink · last words muted · 2 lines
     - picture (photo: faces of two people, square, by the press): 64px × 64px · corner 12px
 
 ### Feed card

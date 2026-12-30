@@ -9,12 +9,16 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import * as carry from "../../scripts/fill/carry.mjs";
 import * as compiler from "../../scripts/fill/compile.mjs";
 import * as fetching from "../../scripts/fill/fetch.mjs";
-import { insideOf } from "../../scripts/fill/inside.mjs";
+import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
 import { hashOf } from "../../scripts/fill/look.mjs";
 import * as official from "../../scripts/fill/official.mjs";
 import { publishedOf } from "../../scripts/fill/published.mjs";
 import * as sweeping from "../../scripts/fill/sweep.mjs";
 import { prepare, sourceOf, stackFor } from "../../scripts/fill/write.mjs";
+import { drawing } from "../src/lib/parts/drawing.mjs";
+import { fromLines, linesOf } from "../src/lib/parts/list.mjs";
+import { partsOf } from "../src/lib/parts";
+import { drawPart } from "../src/lib/parts/draw";
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any -- the tools are plain JavaScript and hand over plain objects
 const ko = (en: string) => ({ en, ko: "말" }), CHIP = "rootage:made-up.example/rootage@2.0.0/components/chip.json#", TYPE = "rootage:made-up.example/rootage@2.0.0/components/typography.json#", FACE = "npm:@made-up/css@1.2.3/base.css#--family";
@@ -31,7 +35,7 @@ const chip = (at: object) => ({ name: "made-up-chip", type: "toggle", use: ko("A
 let home: string;
 const url = "https://made-up.example/form", surface = { id: "form", url, viewport: "phone" };
 /** The folder of a brand as the sweep and the look leave it; `page` and `plan` change what was swept and what is asked now. */
-function folder({ page = {}, plan = {}, parts = [card(1, 200, 100, 12, "Go")], surfaces = [{ ...surface, ...plan }] as Any[] } = {}) {
+function folder({ page = {}, plan = {}, parts = [card(1, 200, 100, 12, "Go")] as Any[], surfaces = [{ ...surface, ...plan }] as Any[] } = {}) {
   rmSync(home, { recursive: true, force: true }); for (const d of ["sweep/form", "read"]) mkdirSync(join(home, d), { recursive: true });
   writeFileSync(join(home, "plan.sweep.json"), JSON.stringify({ id: "karrot", surfaces })); writeFileSync(join(home, "official.json"), JSON.stringify(published.map((ref) => ({ ...ref, read: "2026-12-30" }))));
   const file = join(home, "sweep/form/sweep.json"); writeFileSync(file, JSON.stringify({ asked: url, url, read: "2026-12-30T00:00:00.000Z", page: { width: 390, height: 844 }, surfaces: [{ fill: "#0a7f3f", on: "#ffffff" }], texts: [], pictures: { share: 0 }, layout: { centred: [], left: [], between: [] }, states: {}, vars: {}, parts, ...page }));
@@ -162,4 +166,26 @@ describe("a section of the file", () => {
   it("is ours by the list in the record alone, not by a sentence in it", () => { const own = cutOf(sourceOf("karrot").body, "### Visual Theme & Atmosphere"); expect(own).toContain("This is our reading of the screens"); const made = prepare("karrot", compile(), { record: "" }) as Any; expect(made.moved.map((m: Any) => m.what)).toContain("Visual Theme & Atmosphere"); });
   it("does not stand there twice", () => expect(first("One card", [{ ...reading.parts[0], name: "another", title: ko("One card") }]).problems.join("\n")).toContain("One card"));
   it("is new where no other has its title", () => { const made = first("One card"); expect(made.problems.filter((p: string) => /stands|twice/.test(p))).toEqual([]); });
+});
+
+describe("a text with words of another look", () => {
+  /** Pieces of one line, each written in an element of its own: [words, weight, ink]. */
+  const line = (...pieces: [string, number, string][]) => { let x = 10; const children = pieces.map(([words, weight, color], i) => { const w = words.length * 7, box = [x, 10, w, 16]; x += w + 2; return { box, z: i + 2, text: { family: "Pretendard, sans-serif", size: 13, weight, line: 20, track: 0, color, on: "#ffffff", runs: [[...box, words, i + 2]] } }; }); return toLines(insideOf({ id: 1, kind: "card", n: 1, x: 0, y: 0, w: 300, h: 40, on: "#ffffff", tree: { box: [0, 0, 300, 40], z: 1, fill: "#fafafa", children } })).find((l: string) => l.includes("text ("))!; };
+  const INK = "#111111", TEAL = "#00838f", GREY = "#c9c9c9";
+  it("says whether they begin or end it, and where neither, that some do", () => {
+    expect(line(["2,661,680원", 700, INK], ["5%", 700, TEAL])).toMatch(/ · #111111 · last words #00838f(?: ·|$)/); expect(line(["언론사", 600, "#406cdc"], ["더보기 1", 600, INK], ["/4", 600, GREY])).toContain("#111111 · first words #406cdc · last words #c9c9c9"); expect(line(["하나 둘 셋", 400, INK], ["넷", 700, INK], ["다섯 여섯", 400, INK])).toContain("some words 700");
+  });
+  it("has the look of most of its letters, in whatever order they were painted", () => { const said = line(["4.9", 700, INK], ["/5", 400, INK], ["(", 400, INK], ["2,148", 400, INK], [")", 400, INK]); expect(said).toContain("13px/400"); expect(said).toContain("first words 700"); expect(said).not.toContain("some words"); });
+  const list = (...texts: string[]) => ["- part: 300px × 90px", ...texts.map((t) => `  - ${t}`)], draw = (lines: string[], slots = {}, ko = true) => drawing(lines.join("\n"), { brand: "x", part: "Card", colors: { discount: TEAL }, typography: {}, face: "sans-serif", ko, logo: {}, slots }, { icons: {}, stock: [] })!;
+  it("reads back to the letter", () => { const lines = list("text (price): 13px/700 line 20px · #111111 · first words 400 · last words 400 rgba(0, 0, 0, 0.5) · some words #c9c9c9 · some words 900 · 2 lines"), { root, strange } = fromLines(lines); expect(strange).toEqual([]); expect(linesOf(root)).toEqual(lines); expect(fromLines(list("rule: 10px × 1px · #111111 · last words 400")).strange).toHaveLength(1); });
+  it("is drawn with that look on its first or its last word", () => {
+    const { html, without } = draw(list("text (price): 13px/700 line 20px · #111111 · last words discount", "text (rating): 13px/400 line 20px · #111111 · first words 700"), { price: "38,000원 12%", rating: "4.8 /5 (312)" }); expect(without).toEqual([]);
+    expect(html).toContain('38,000원 <span style="color:#00838f">12%</span></span>'); expect(html).toContain('<span style="font-weight:700">4.8</span> /5 (312)</span>');
+  });
+  it("is drawn plain where nobody knows which words, or where its sample has too few, and that is told", () => { const { html, without } = draw(list("text (note): 13px/400 line 20px · #111111 · some words discount", "text (name): 13px/400 line 20px · #111111 · last words discount")); expect(html).not.toContain(TEAL); expect(without).toEqual(["some words discount of (note): which ones is not known", "last words discount of (name): its sample has too few words"]); });
+  it("keeps the discount and the points of Samsung's product card, and copies their colours with it", () => {
+    const { fm, body } = sourceOf("samsung"), card = partsOf(body.split("\n## Components\n")[1].split(/\n## /)[0]).find((p) => p.name === "Product card, phone list")!, { slots } = JSON.parse(readFileSync(resolve(__dirname, "../src/data/brand-parts/samsung.json"), "utf8")), colors = fm.tokens.colors as Record<string, string>;
+    for (const ko of [true, false]) { const { html } = drawPart(card, { brand: "samsung", colors, typography: {}, face: "sans-serif", ko, logo: {}, slots })!; for (const name of ["discount", "points"]) { expect(card.inside).toContain(`last words ${name}`); expect(html).toMatch(new RegExp(`<span style="color:${colors[name]}">[^<]*\\d[^<]*</span>`)); } expect(html).toMatch(/<span style="font-weight:700">[\d.]+<\/span>/); }
+  });
+  it("lets nothing out of its style", () => expect(draw(list("text (note): 13px/400 line 20px · #111111 · last words red;background:url(//x.example)"))).toBeNull());
 });

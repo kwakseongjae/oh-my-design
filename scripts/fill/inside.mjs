@@ -31,7 +31,7 @@ function itemsOf(tree, frame) {
     const t = n.text?.color ? n.text : null, runs = (t?.runs ?? []).filter((r) => r[4].trim() && over([r[0], r[1], r[2], r[3]], frame) > r[2] * r[3] * 0.3);
     if (runs.length) {
       const mids = [...new Set(runs.map((r) => Math.round((r[1] + r[3] / 2) / 4)))], line = t.line === "normal" ? runs[0][3] : t.line, b = bounds(runs), pad = (n.pad ?? "0 0 0 0").split(" ").map(Number), inner = [n.box[0] + pad[3], b[1], n.box[2] - pad[1] - pad[3], b[3]], rows = mids.length;
-      out.push({ kind: "text", box: [b[0], b[1] + b[3] / 2 - (rows > 1 ? b[3] - runs[0][3] + line : line) / 2, b[2], rows > 1 ? b[3] - runs[0][3] + line : line], wide: inner[2] > b[2] + 3 ? inner : null, z: runs[0][5] ?? n.z, words: runs.map((r) => r[4]).join(rows > 1 ? " " : ""), rows, own: t.own, opacity: o, align: t.align, clamp: t.clamp, deco: t.deco, type: { family: t.family, size: t.size, weight: t.weight, line: t.line, track: t.track }, ink: t.color });
+      out.push({ kind: "text", box: [b[0], b[1] + b[3] / 2 - (rows > 1 ? b[3] - runs[0][3] + line : line) / 2, b[2], rows > 1 ? b[3] - runs[0][3] + line : line], wide: inner[2] > b[2] + 3 ? inner : null, z: runs[0][5] ?? n.z, words: runs.map((r) => r[4]).join(rows > 1 ? " " : ""), rows, own: t.own, opacity: o, align: t.align, clamp: t.clamp, deco: t.deco, type: { family: t.family, size: t.size, weight: t.weight, line: t.line, track: t.track }, ink: t.color, pieces: runs.map((r) => ({ x: r[0], y: r[1] + r[3] / 2, words: r[4], type: { family: t.family, size: t.size, weight: t.weight, line: t.line, track: t.track }, ink: t.color })) });
     }
     for (const i of out.slice(from)) i.path = at;
     for (const c of n.children ?? []) walk(c, o, false, at);
@@ -39,16 +39,25 @@ function itemsOf(tree, frame) {
   return out;
 }
 
-/** Pieces of one line of text written in several elements (a bold word, a link) are one text with a second look. */
+/** Pieces of a text in the order one reads them, a row after the other. */
+function inOrder(pieces, line) { const rows = []; for (const p of [...pieces].sort((a, b) => a.y - b.y)) { const row = rows.at(-1); if (row && p.y - row[0].y < line / 2) row.push(p); else rows.push([p]); } return rows.map((r) => r.sort((a, b) => a.x - b.x)); }
+/**
+ * Pieces of one line of text written in several elements (a bold word, a link) are one text: with the look that most of its
+ * letters have, and, where others begin it, end it or stand in it, with theirs beside it.
+ */
 function joinText(items) {
   const texts = items.filter((i) => i.kind === "text").sort((a, b) => a.box[1] - b.box[1] || a.box[0] - b.box[0]), gone = new Set();
   for (const a of texts) { if (gone.has(a)) continue; for (const b of texts) {
     if (a === b || gone.has(b) || a.type.size !== b.type.size || a.type.line !== b.type.line) continue;
     const beside = near(a.box[1] + a.box[3] / 2, b.box[1] + b.box[3] / 2, 3) && b.box[0] - (a.box[0] + a.box[2]) < a.type.size * 0.5 && a.box[0] - (b.box[0] + b.box[2]) < a.type.size * 0.5, woven = over(a.box, b.box) > 0 && (a.rows > 1 || b.rows > 1);
-    if (!beside && !woven) continue; gone.add(b); const main = a.words.length >= b.words.length ? a : b, other = main === a ? b : a;
-    if (other.type.weight !== main.type.weight || other.ink !== main.ink) a.also = { weight: other.type.weight, ink: other.ink };
-    const box = bounds([a.box, b.box]), line = a.type.line === "normal" ? a.type.size * 1.2 : a.type.line; Object.assign(a, { box, rows: Math.max(1, Math.round(box[3] / line)), words: a.words + b.words, type: main.type, ink: main.ink, own: a.own && b.own, wide: a.wide ?? b.wide });
+    if (!beside && !woven) continue; gone.add(b); const box = bounds([a.box, b.box]), line = a.type.line === "normal" ? a.type.size * 1.2 : a.type.line; Object.assign(a, { box, rows: Math.max(1, Math.round(box[3] / line)), pieces: [...a.pieces, ...b.pieces], joined: line, own: a.own && b.own, wide: a.wide ?? b.wide });
   } }
+  for (const t of texts) if (t.joined && !gone.has(t)) {
+    const rows = inOrder(t.pieces, t.joined), key = (p) => `${p.type.weight}|${p.ink}`, letters = new Map(), looks = []; for (const p of rows.flat()) { letters.set(key(p), (letters.get(key(p)) ?? 0) + p.words.replace(/\s/g, "").length); if (!looks.length || key(looks.at(-1)) !== key(p)) looks.push(p); }
+    const most = Math.max(...letters.values()), main = rows.flat().find((p) => letters.get(key(p)) === most), look = (p) => (key(p) === key(main) ? undefined : { weight: p.type.weight, ink: p.ink }), within = new Map(looks.slice(1, -1).filter(look).map((p) => [key(p), look(p)]));
+    Object.assign(t, { words: rows.map((r) => r.map((p) => p.words).join("")).join(" "), type: main.type, ink: main.ink, first: look(looks[0]), last: looks.length > 1 ? look(looks.at(-1)) : undefined, also: within.size ? [...within.values()] : undefined });
+  }
+  for (const t of texts) { delete t.pieces; delete t.joined; }
   return items.filter((i) => !gone.has(i));
 }
 
@@ -171,7 +180,7 @@ export function toLines(node, names = {}) {
   const line = (depth, head, props) => out.push(`${"  ".repeat(depth)}- ${head}: ${props.flat().filter(Boolean).join(" · ") || "plain"}`);
   (function walk(n, depth) {
     const many = n.n ? `${n.n} × ` : "", [, , w, h] = n.box, wide = n.fills ? "full" : px(w);
-    if (n.kind === "text") line(depth, `${many}text ${n.say ? `"${n.say.replace(/"/g, "'")}"` : `(${n.slot})`}`, [type(n.type), color(n.ink), n.also && `some words ${[n.also.weight !== n.type.weight && n.also.weight, n.also.ink !== n.ink && color(n.also.ink)].filter(Boolean).join(" ")}`, n.rows > 1 && `${n.rows} lines`, n.deco && n.deco, n.opacity < 0.98 && `opacity ${n.opacity}`, place(n)]);
+    if (n.kind === "text") line(depth, `${many}text ${n.say ? `"${n.say.replace(/"/g, "'")}"` : `(${n.slot})`}`, [type(n.type), color(n.ink), ...[["first", n.first], ["last", n.last], ...(n.also ?? []).map((l) => ["some", l])].filter(([, l]) => l).map(([which, l]) => `${which} words ${[l.weight !== n.type.weight && l.weight, l.ink !== n.ink && color(l.ink)].filter(Boolean).join(" ")}`), n.rows > 1 && `${n.rows} lines`, n.deco && n.deco, n.opacity < 0.98 && `opacity ${n.opacity}`, place(n)]);
     else if (n.kind === "rule") line(depth, `${many}rule`, [n.fills ? `full × ${px(h)}` : `${px(w)} × ${px(h)}`, color(n.ink), place(n)]);
     else if (n.mark?.app) return line(depth, `${many}app icon (${sayMark(n.mark, color)[1]})`, [`${wide} × ${px(h)}`, n.corner !== undefined && paint({ corner: n.corner, box: n.box }), place(n)]);
     else if (n.mark && !n.mark.shows) { const [head, what] = sayMark(n.mark), at = n.shape ?? n.box; return line(depth, `${many}${head} (${what})`, [`${px(at[2])} × ${px(at[3])}`, n.mark.ink && color(n.mark.ink), place(n)]); }

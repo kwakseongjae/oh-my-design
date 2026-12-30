@@ -585,7 +585,7 @@ Everything needed to choose in one narrow card: photo, colours, storage, price, 
   - text (model number): list-meta line 14.08px · foreground · 4px after the one before
   - row: gap 4px · 10.9px after the one before
     - icon (star, fill): 12.5px × 12px · #ffaa4e
-    - text (number): 13px/700 line 13px track -0.26px · foreground · some words 400
+    - text (rating and count): list-note line 13px · foreground · first words 700
   - text (colour name): list-meta · foreground
   - box: 21.7px × 21.7px · content in the middle · row · line 1px solid foreground · corner round · 4.4px after the one before
     - box: 15.7px × 15.7px · fill #3b4e47 (changes with the content) · line 1px solid rgba(0, 0, 0, 0.2) · corner round
@@ -597,10 +597,10 @@ Everything needed to choose in one narrow card: photo, colours, storage, price, 
       - text "1TB": list-meta line 10.83px · foreground
   - text (price label): 13px/700 line 17.33px track -0.26px · foreground · 12.3px after the one before
   - row: gap 2px · 2.1px after the one before
-    - text (price): 13px/700 line 19.5px track -0.32px · foreground · some words discount
+    - text (price and discount): 13px/700 line 19.5px track -0.32px · foreground · last words discount
     - icon (circle-chevron-down, fill): 13px × 13px · foreground
   - text (note): list-meta · foreground · 3 lines · 6.1px after the one before
-  - text (points earned): list-meta line 14.08px · foreground · some words points · 12.5px after the one before
+  - text (points earned): list-meta line 14.08px · foreground · last words points · 12.5px after the one before
   - box: full × 34.5px · pad 7.9px 16.3px 9.2px · fill foreground · corner round · 13.6px after the one before
     - text "구매하기": 13px/700 line 17.33px track -0.26px · canvas · centre
   - box: full × 34.5px · pad 7.8px 16.3px 9.3px · line 1px solid foreground · corner round · 8.7px after the one before

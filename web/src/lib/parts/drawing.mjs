@@ -27,6 +27,17 @@ function wordsFor(n, turn, look) {
   const word = look.ko ? given ?? PLACE[n.slot] ?? n.slot : n.slot[0].toUpperCase() + n.slot.slice(1); return n.rows > 1 ? `${word}. ${Array(n.rows > 2 ? 2 : 1).fill(LONG[look.ko ? "ko" : "en"]).join(" ")}` : word;
 }
 
+/**
+ * The words with the look that the first or the last of them have. A sample is not the text that was read: one word of it stands
+ * for all of them, and only where words of the main look are left. `tell` hears of what cannot be shown.
+ */
+function dressed(n, words, color, tell) {
+  const parts = words.split(" "), ends = ["first", "last"].filter((k) => n[k]), place = n.say === undefined ? `(${n.slot})` : `"${n.say}"`, few = parts.length <= ends.length;
+  for (const v of n.some ?? []) tell(`some words ${v} of ${place}: which ones is not known`); if (few) for (const k of ends) tell(`${k} words ${n[k]} of ${place}: its sample has too few words`); if (few || !ends.length) return esc(words);
+  const of = (said) => { const [, weight, ink] = /^([1-9]00)?(?:^| |$)(.*)$/.exec(said) ?? [, , said]; return [weight && `font-weight:${weight}`, ink && `color:${color(ink)}`].filter(Boolean).join(";").replace(/"/g, "'"); }, out = parts.map(esc);
+  for (const k of ends) { const i = k === "first" ? 0 : out.length - 1; out[i] = `<span style="${of(n[k])}">${out[i]}</span>`; } return out.join(" ");
+}
+
 /* ─────────── icons ─────────── */
 
 const STROKE = { thin: 1, light: 1.5, regular: 2, bold: 2.5, fill: 2 };
@@ -76,7 +87,8 @@ const light = (color) => { const m = /^#(..)(..)(..)$/.exec(color ?? "") ?? /^rg
 /**
  * inside: the list as it stands in the file. look: { brand, part, colors, typography, face, ko, logo, slots }, as draw.ts says.
  * kept: { icons, stock }. Returns { html, width, height, without }, or null when the list has no size. `without`: every
- * picture, logo and icon that has nothing to show, so that no grey place goes unsaid.
+ * picture, logo and icon that has nothing to show, so that no grey place goes unsaid, and every second look of a text that the
+ * drawing leaves out.
  */
 export function drawing(inside, given, kept) {
   const { root, strange } = fromLines(inside.split("\n")); if (!root || !(root.w > 0) || !root.h || strange.length || !tame(root)) return null;
@@ -110,7 +122,7 @@ export function drawing(inside, given, kept) {
     const lines = n.line?.split(" | ") ?? [], thick = (v) => parseFloat(v) || 0; if (lines.length === 1) css.push(`outline:${paint(n.line)}`, `outline-offset:-${thick(n.line)}px`);
     const edges = lines.length === 4 ? lines.flatMap((v, i) => (v === "0" ? [] : [`inset ${[`0 ${thick(v)}px`, `-${thick(v)}px 0`, `0 -${thick(v)}px`, `${thick(v)}px 0`][i]} 0 0 ${paint(v.replace(/^\S+ \S+ /, ""))}`])) : [], shades = [...edges, n.shadow].filter(Boolean); if (shades.length) css.push(`box-shadow:${shades.join(", ")}`);
     const once = (() => {
-      if (n.kind === "text") { const t = typeOf(n.type), rows = n.rows ?? 1; return `<span style="${styled(`font:${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} ${t.family}`, `letter-spacing:${t.track}px`, `color:${color(n.ink)}`, rows > 1 ? `overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rows}${t.line ? `;min-height:${r1(t.line * rows)}px` : ""}` : "overflow-x:clip;white-space:nowrap;text-overflow:ellipsis", n.stands === "centre" && !inRow && "max-width:100%;text-align:center", n.deco && `text-decoration:${n.deco}`)}">${esc(wordsFor(n, turn, look))}</span>`; }
+      if (n.kind === "text") { const t = typeOf(n.type), rows = n.rows ?? 1; return `<span style="${styled(`font:${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} ${t.family}`, `letter-spacing:${t.track}px`, `color:${color(n.ink)}`, rows > 1 ? `overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rows}${t.line ? `;min-height:${r1(t.line * rows)}px` : ""}` : "overflow-x:clip;white-space:nowrap;text-overflow:ellipsis", n.stands === "centre" && !inRow && "max-width:100%;text-align:center", n.deco && `text-decoration:${n.deco}`)}">${dressed(n, wordsFor(n, turn, look), color, (said) => { if (!without.includes(said)) without.push(said); })}</span>`; }
       if (n.kind === "rule") return `<i style="${styled(`background:${color(n.ink)}`, "display:block")}"></i>`;
       if (n.kind === "icon") {
         const m = n.mark, name = m?.icon ?? m?.app, icon = name && kept.icons[name], id = `p${numberOf(`${key}/${place++}/${name}`).toString(36)}`;
