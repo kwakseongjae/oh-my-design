@@ -86,7 +86,7 @@ describe("the consents", () => {
 
 describe("the words are asked for", () => {
   it("by every look, and what only some print by those alone", () => {
-    const form = (look: Look, done = true) => renderToStaticMarkup(<WordsForm look={look} typed={START} onTyped={nothing} done={done} label="" />);
+    const form = (look: Look, done = true) => renderToStaticMarkup(<WordsForm look={look} typed={START} onTyped={nothing} done={done} together={done} label="" />);
     const fields = (look: Look) => (form(look).match(/<input/g) ?? []).length;
     expect(LOOKS.map((look) => [look, fields(look), form(look).includes('role="switch"')])).toEqual([
       ["sunrise", 0, false], ["gukbap", 0, false], ["anime", 0, false], ["cartoon", 0, false], ["momtalk", 0, false], ["card", 1, true],

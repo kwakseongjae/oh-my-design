@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { contrastRatio } from "@/lib/contrast";
 import { between } from "./draw";
 import { canDraw, settable, type Face } from "./faces";
 import { fit } from "./fit";
@@ -40,6 +41,21 @@ describe("the twelve looks", () => {
     const said = wordsOn(poster(look));
     expect(said).toContain("oh-my-design.kr/2027");
     expect(said.includes("AI로 그린 그림")).toBe(look !== "baemin");
+  });
+  /** Over the picture, on black or on white, whichever is worse; a box without a colour takes the picture's own. */
+  const GROUND: Partial<Record<Look, string>> = { toss: "#2f7df6", karrot: "#feede7", line: "#02c446", apple: "#f4f4f6", linear: "#08090a", baemin: "#0cefd3" };
+  it.each(LOOKS)("%s: that line can be read, 4.5 to 1", (look) => {
+    const { shapes } = poster(look), at = shapes.findIndex((shape) => shape.kind === "text" && shape.text.includes("oh-my-design.kr/2027")), line = shapes[at] as TextShape;
+    const under = shapes.slice(0, at).findLast((shape) => shape.kind === "box" && shape.x <= leftOf(line) && shape.x + shape.w >= leftOf(line) + widthOf(line) && shape.y < line.y && shape.y + shape.h > line.y);
+    const color = under?.kind === "box" ? under.color : undefined, [r, g, b, a] = color?.startsWith("rgba") ? color.match(/[\d.]+/g)!.map(Number) : [];
+    const mixed = (behind: number) => `#${[r, g, b].map((v) => Math.round(v * a + behind * (1 - a)).toString(16).padStart(2, "0")).join("")}`;
+    const grounds = a === undefined ? [color ?? GROUND[look]!] : [mixed(0), mixed(255)];
+    for (const ground of grounds) expect(contrastRatio(line.color, ground), `${line.color} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each(LOOKS)("%s without the year says it nowhere but in the address", (look) => {
+    if (!SHOWS_YEAR.includes(look)) return;
+    const said = wordsOn(poster(look, { year: false })).replaceAll("oh-my-design.kr/2027", "");
+    expect(said).not.toMatch(/2027|정미년|붉은 양/);
   });
   it.each(LOOKS)("%s prints the names and the year only where the page asks for them", (look) => {
     const names = { names: "가온, 나래" };

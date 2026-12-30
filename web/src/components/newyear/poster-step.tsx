@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CopyButton } from "@/components/brand-a/copy-button";
 import { CONNECT_PATH } from "@/components/kit/paths";
 import { trackFail, trackSave, trackShare } from "@/lib/newyear/analytics";
@@ -42,7 +42,7 @@ function usePoster(look: Look, typed: Typed, picture: Picture | null, inApp: boo
         else if (!inApp) URL.revokeObjectURL(url);
       } catch {
         if (stale) return;
-        trackFail("type", look);
+        trackFail("undrawn", look);
         setState((before) => ({ ...before, broken: true }));
       }
     }, drawn.current ? PAUSE_MS : 0);
@@ -103,6 +103,22 @@ export function PosterStep({ poster: { look, picture }, slow, typed, onTyped, br
 }) {
   const { canvas, words, drawing, finished, finish, broken, retry } = usePoster(look, typed, picture, Boolean(browser.app));
   const done = Boolean(picture), t = COPY.done, name = LOOK_NAMES[look].name;
+  /** Who is in a field when the picture comes keeps the arrangement they write in: the finished one would move the field. */
+  const [writing, setWriting] = useState(false), [before, setBefore] = useState(done), [still, setStill] = useState(false);
+  if (before !== done) {
+    setBefore(done);
+    setStill(done && writing);
+  }
+  const arranged = done && !still;
+  /** On a wide screen the column stands in the middle, and the finished poster's is taller: for that writer it stays where it stood. */
+  const column = useRef<HTMLDivElement>(null), stood = useRef(0);
+  useLayoutEffect(() => {
+    const { style, offsetTop } = column.current!;
+    if (!still) {
+      style.top = "";
+      stood.current = offsetTop;
+    } else if (!style.top) style.top = `${stood.current - offsetTop}px`;
+  });
   const [keeping, setKeeping] = useState(false), [saved, setSaved] = useState(false);
   /** The button that waits for the file. */
   const [waiting, setWaiting] = useState<"share" | "save" | null>(null);
@@ -140,10 +156,10 @@ export function PosterStep({ poster: { look, picture }, slow, typed, onTyped, br
     }
     if (file) await (way === "share" ? share : save)(file);
   };
-  const [before, ask, after] = COPY.making.catalog(count, name);
+  const [first, ask, last] = COPY.making.catalog(count, name);
   const outside = outsideOf(browser, ADDRESS), alt = t.alt(name, words.greeting.big.replace("\n", " "));
   return (
-    <section className="ny-two ny-make" data-done={done || undefined}>
+    <section className="ny-two ny-make" data-done={arranged || undefined}>
       <h1 tabIndex={-1} className="ny-hidden">{done ? t.title : COPY.making.title}</h1>
       <div className="ny-poster">
         <canvas ref={canvas} width={WIDTH} height={HEIGHT} role="img" aria-label={alt} aria-hidden={Boolean(done && finished)} />
@@ -153,13 +169,13 @@ export function PosterStep({ poster: { look, picture }, slow, typed, onTyped, br
         {done || broken ? null : <p className="ny-status"><i aria-hidden />{slow ? COPY.making.slow : COPY.making.status}</p>}
         {broken ? <div className="ny-broken" role="alert"><p>{t.broken}</p><button type="button" className="ny-link" onClick={retry}>{t.again}</button></div> : null}
       </div>
-      <div className="ny-side">
-        <WordsForm look={look} typed={typed} onTyped={onTyped} done={done} drawing={drawing} label={!done ? COPY.making.greeting : SHOWS_NAMES.includes(look) ? t.greetingNames : t.greeting} />
+      <div ref={column} className="ny-side" onFocus={({ target }) => setWriting(target instanceof HTMLInputElement)} onBlur={() => setWriting(false)}>
+        <WordsForm look={look} typed={typed} onTyped={onTyped} done={done} together={arranged} drawing={drawing} label={!arranged ? COPY.making.greeting : SHOWS_NAMES.includes(look) ? t.greetingNames : t.greeting} />
         {!done && swatches.length ? (
           <div className="ny-card">
             <h2>{COPY.making.values(name)}</h2>
             <ul className="ny-values">{swatches.map((hex) => <li key={hex}><i style={{ background: hex }} />{hex}</li>)}</ul>
-            <p>{before}<span>{ask}</span>{after}</p>
+            <p>{first}<span>{ask}</span>{last}</p>
           </div>
         ) : null}
         {done ? (

@@ -38,11 +38,12 @@
 .ny-foot .ny-fine{text-align:center}
 
 /* two columns: a picture, and what is asked about it */
-.ny-side{min-width:0}
+.ny-side{position:relative;min-width:0}
 .ny-photo{position:relative}
 .ny-photo img{width:100%;object-fit:cover;object-position:center 30%;background:var(--sq-panel)}
 .ny-photo button{position:absolute;right:12px;bottom:12px;padding:10px 14px;border-radius:var(--sq-r-pill);background:rgba(19,19,26,.8);color:#fff;font-size:14px;font-weight:600;line-height:1.4}
-.ny-thumbs{display:grid;grid-template-columns:repeat(6,58px);gap:8px}
+/* it scrolls until all six fit; the padding leaves room for the ring round the picked one */
+.ny-thumbs{display:grid;grid-template-columns:repeat(6,58px);gap:8px;margin:-6px;padding:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .ny-thumbs button{font-size:12px;font-weight:600;line-height:1.3;letter-spacing:-.05em;text-align:center;white-space:nowrap;color:var(--sq-ink-2)}
 .ny-thumbs img{width:58px;height:auto;aspect-ratio:4/5;object-fit:cover;margin-bottom:6px;border-radius:8px;background:var(--sq-panel)}
 .ny-thumbs [aria-checked="true"]{color:var(--sq-ink)}
@@ -125,7 +126,7 @@
   .ny-say>p{margin-top:8px;font-size:15px}
   .ny-rows section{margin-top:16px}
   .ny-rows h2{padding:0 20px;font-size:16px}
-  .ny-row,.ny-thumbs,.ny-chips,.ny-mini{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .ny-row,.ny-chips,.ny-mini{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
   .ny-row{gap:10px;padding:9px 20px 6px;scroll-padding:0 20px}
   .ny-row button{width:min(150px,41vw)}
   .ny-foot{position:sticky;bottom:0;margin-top:auto;padding:26px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--sq-paper) 24px)}
@@ -169,7 +170,7 @@
   .ny-foot .ny-fine{margin-top:12px;font-size:14px}
   .ny-two{display:grid;grid-template-columns:minmax(0,520px) minmax(0,480px);gap:clamp(40px,8.4vw,120px);justify-content:center;align-content:start;align-items:center;padding:16px 32px 48px}
   .ny-photo img{height:auto;max-height:min(680px,calc(100dvh - 140px));border-radius:20px}
-  .ny-thumbs{margin-bottom:22px;gap:14px}
+  .ny-thumbs{margin-bottom:16px;gap:14px}
   .ny-checks{margin-top:30px}
   .ny-home{margin-top:10px}
   .ny-bar{margin-top:30px}

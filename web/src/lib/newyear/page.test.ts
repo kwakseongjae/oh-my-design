@@ -41,6 +41,10 @@ describe("what goes out", () => {
       await asked;
       expect(server).not.toHaveBeenCalled();
     });
+    it("nor when it wants a second script and that one fails, though the request was copied already", async () => {
+      vi.stubGlobal("fetch", async (_: string, request?: RequestInit) => { void { ...request }; throw new Event("error"); });
+      await expect(askPainting("toss", photo, BOTH)).rejects.toMatchObject({ trouble: { code: "unloaded" } });
+    });
     it("a script that comes after we gave up sends nothing any more", async () => {
       let come = () => {};
       const server = vi.fn<typeof fetch>(async (_, request) => { request?.signal?.throwIfAborted(); return new Response(photo); });
@@ -140,8 +144,12 @@ it("the events carry the look and a code, and have no place for a word or a phot
   analytics.trackSave("toss", "press");
   analytics.trackFail("refused", "toss");
   expect(sent.map(([name, params]) => [name, ...Object.keys(params).filter((key) => key !== "taxonomy_version").sort()])).toEqual([
-    ["ny_open", "app"], ["ny_look", "look", "place"], ["ny_made", "look"], ["ny_share", "look"], ["ny_save", "how", "look"], ["ny_fail", "code", "look"],
+    ["ny_open", "app"], ["ny_look", "look", "place"], ["ny_made", "look"], ["ny_share", "look"], ["ny_save", "how", "look"], ["ny_fail", "look", "why"],
   ]);
+  sent.length = 0;
+  for (const code of ["refused", "not_picture", "too_small", "too_large", "unopened"] as const) analytics.trackFail(code, "toss");
+  expect(new Set(sent.map(([, params]) => JSON.stringify(params))).size).toBe(1);
+  expect(sent[0][1]).toMatchObject({ why: "photo" });
 });
 
 it("the colours behind a brand's look are those in its DESIGN.md", () => {

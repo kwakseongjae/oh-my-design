@@ -73,7 +73,9 @@ export async function askPainting(look: PaintedLook, photo: Blob, consent: Conse
       // The bot check waits for its script and copies the request only then, so reading the body is the moment it leaves.
       response = await fetch("/api/newyear", { method: "POST", signal: stop.signal, get body() { sent = true; return form; } });
       if (response.ok) return await response.blob();
-    } catch {
+    } catch (error) {
+      // A script of the bot check that fails throws its own event, which a request never does.
+      if (error instanceof Event) sent = false;
       throw noAnswer();
     }
     throw new TroubleError(await troubleOf(response));

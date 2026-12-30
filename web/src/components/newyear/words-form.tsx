@@ -5,7 +5,16 @@ import { greetingsFor, LIMITS, REPLY, SHOWS_NAMES, SHOWS_YEAR, TODO, wordsOf, ty
 import { COPY } from "./copy";
 
 /** The words of a poster. It asks only for what this look prints. */
-export function WordsForm({ look, typed, onTyped, done, drawing, label }: { look: Look; typed: Typed; onTyped: (typed: Typed) => void; done: boolean; drawing?: Drawing; label: string }) {
+export function WordsForm({ look, typed, onTyped, done, together, drawing, label }: {
+  look: Look;
+  typed: Typed;
+  onTyped: (typed: Typed) => void;
+  done: boolean;
+  /** The label over the greeting speaks for the names too. */
+  together: boolean;
+  drawing?: Drawing;
+  label: string;
+}) {
   const t = COPY.words, offered = greetingsFor(look), at = Math.max(0, offered.findIndex(({ id }) => id === typed.greeting));
   const { group, option } = usePick(offered.length, 0, (index) => onTyped({ ...typed, greeting: offered[index].id }), at);
   const field = (name: string, value: string, max: number, change: (value: string) => void, more: { placeholder?: string; "aria-describedby"?: string } = {}) => (
@@ -30,7 +39,7 @@ export function WordsForm({ look, typed, onTyped, done, drawing, label }: { look
       ) : null}
       {SHOWS_NAMES.includes(look) ? (
         <>
-          {done ? null : <p className="ny-label">{t.names}</p>}
+          {together ? null : <p className="ny-label">{t.names}</p>}
           {field(t.names, typed.names, LIMITS.names, (names) => onTyped({ ...typed, names }), { placeholder: t.namesExample })}
         </>
       ) : null}

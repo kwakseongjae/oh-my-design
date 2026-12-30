@@ -100,7 +100,7 @@ ny_look             {look, place}                  a look is chosen: on the firs
 ny_made             {look}                         a finished poster is shown (배민 too, which no server sees)
 ny_share            {look}                         the phone's share sheet took the picture
 ny_save             {look, how}                    file = downloaded; press = shown to be kept by a long press
-ny_fail             {code, look}                   no picture, and why; type = the letters did not load
+ny_fail             {why, look}                    no picture: photo (of any reason), service (ours or the way there) or limit (day, browser, event)
 ```
 `agent` = an id in `src/data/agents.ts` or `any`; `what = message | command | ask` on the brand page, and
 `address | message | command | file | values` on the connect page. Copying a message hands over a few
@@ -150,7 +150,7 @@ no dimension added:
 | `ds_logo_download` | add 2026-12-28 | — | reference, variant, how, location | a logo is taken: its SVG copied or the file downloaded |
 | `conn_copy` | add 2026-12-28 | — | agent, what | the server's address, or the text for one agent, is copied on /connect |
 | `conn_open` | add 2026-12-28 | — | agent | a vendor's page for adding the server is opened from /connect |
-| `ny_open` · `ny_look` · `ny_made` · `ny_share` · `ny_save` · `ny_fail` | add 2026-12-30 | — | app · look, place, how, code | the New Year poster page, from opening to a kept picture |
+| `ny_open` · `ny_look` · `ny_made` · `ny_share` · `ny_save` · `ny_fail` | add 2026-12-30 | — | app · look, place, how, why | the New Year poster page, from opening to a kept picture |
 | `ds_philosophy_toggle` | rename | `philosophy_toggle` | reference, on | philosophy section toggled |
 | `act_prompt_copy` | rename | `prompt_copy` | reference, surface | copy the agent prompt |
 | `ds_browse` | merge | `browse_ds_directory`, `browse_open`, `hot_filter` | filter | directory browse / filter |
@@ -207,7 +207,7 @@ Generic collisions to namespace in a follow-up (likely landing-scope, out of thi
 | `device` | enum `mobile\|desktop\|both` | 3 | on `screens_download`: the device shown; `all` sends `both` when the service has stills on both |
 | `look` | enum, `LOOKS` in `lib/newyear/looks.ts` | 12 | on every `ny_*` event but `ny_open` |
 | `app` | enum `App` in `lib/newyear/browser.ts`, or `browser` | 9 | on `ny_open` |
-| `code` | enum `Trouble["code"]` in `lib/newyear/ask.ts`, or `type` | 15 | on `ny_fail` |
+| `why` | enum `photo\|service\|limit` | 3 | on `ny_fail`; never why a photo was turned away |
 
 **Banned:** raw `query`, `referrer`/`url`, `brand_name`, array `.join(",")` of free text, and GA acquisition-reserved event keys (`source`, `medium`, `campaign`, etc.). The shared emitter remaps legacy reserved keys under `event_*` during the cutover.
 

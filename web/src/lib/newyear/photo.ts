@@ -6,8 +6,12 @@ import { WIDTH } from "./poster";
 export const SENT_SIDE = 1536;
 /** The server turns away a photo whose short side is under this once it is 1024 long. */
 const SMALLEST = 256;
+/** What a phone can open: a 108 megapixel photo, and a file of its size. A browser unpacks no more of it than it needs. */
+const MOST_BYTES = 60 * 1024 * 1024, MOST_PIXELS = 120_000_000;
+/** libheif unpacks all of it, twice, at four bytes a pixel. An iPhone takes 24 megapixels unless it is told otherwise. */
+const MOST_HEIF_PIXELS = 30_000_000;
 
-export type PhotoFault = "not_picture" | "too_small";
+export type PhotoFault = "not_picture" | "too_small" | "too_large";
 export class PhotoError extends Error {
   constructor(readonly fault: PhotoFault) { super(`newyear: ${fault}`); }
 }
@@ -34,8 +38,8 @@ function open(file: Blob): Promise<Opened> {
 }
 
 const HEIF = /^....ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1)/;
-interface HeifImage { get_width(): number; get_height(): number; display(into: ImageData, done: (filled: ImageData | null) => void): void; free?(): void }
-type Heif = { HeifDecoder: new () => { decode(bytes: Uint8Array): HeifImage[] } };
+interface HeifImage { get_width(): number; get_height(): number; display(into: ImageData, done: (filled: ImageData | null) => void): void; free(): void }
+type Heif = { HeifDecoder: new () => { decoder: unknown; decode(bytes: Uint8Array): HeifImage[] }; heif_context_free(context: unknown): void };
 type Libheif = (options: { wasmBinary: ArrayBuffer }) => Heif;
 
 const HEIF_AT = "/vendor/libheif/libheif";
@@ -61,24 +65,55 @@ function loadHeif(): Promise<Heif> {
   return heif;
 }
 
+/** Every so many pixels become one, before a canvas has to hold them all. */
+function smaller({ data, width, height }: ImageData, by: number): ImageData {
+  const w = Math.floor(width / by), h = Math.floor(height / by), out = new ImageData(w, h), share = 1 / (by * by);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const to = (y * w + x) * 4;
+    for (let channel = 0; channel < 4; channel++) {
+      let sum = 0;
+      for (let dy = 0; dy < by; dy++) for (let dx = 0; dx < by; dx++) sum += data[((y * by + dy) * width + x * by + dx) * 4 + channel];
+      out.data[to + channel] = sum * share;
+    }
+  }
+  return out;
+}
+
 async function openHeif(file: Blob): Promise<Opened> {
-  const { HeifDecoder } = await loadHeif(), [image] = new HeifDecoder().decode(new Uint8Array(await file.arrayBuffer()));
-  if (!image) throw new PhotoError("not_picture");
-  const width = image.get_width(), height = image.get_height(), [canvas, context] = newCanvas(width, height), pixels = context.createImageData(width, height);
-  await new Promise<void>((resolve, reject) => image.display(pixels, (filled) => (filled ? resolve() : reject(new PhotoError("not_picture")))));
-  image.free?.();
-  context.putImageData(pixels, 0, 0);
-  return { source: canvas, width, height, done: () => { canvas.width = canvas.height = 0; } };
+  const heif = await loadHeif(), decoder = new heif.HeifDecoder();
+  let images: HeifImage[] = [];
+  try {
+    images = decoder.decode(new Uint8Array(await file.arrayBuffer()));
+    const [image] = images;
+    if (!image) throw new PhotoError("not_picture");
+    // Known before anything is unpacked.
+    const width = image.get_width(), height = image.get_height();
+    if (width * height > MOST_HEIF_PIXELS) throw new PhotoError("too_large");
+    let pixels = new ImageData(width, height);
+    await new Promise<void>((resolve, reject) => image.display(pixels, (filled) => (filled ? resolve() : reject(new PhotoError("not_picture")))));
+    const by = Math.floor(Math.max(width, height) / SENT_SIDE);
+    if (by > 1) pixels = smaller(pixels, by);
+    const [canvas, context] = newCanvas(pixels.width, pixels.height);
+    context.putImageData(pixels, 0, 0);
+    return { source: canvas, width: canvas.width, height: canvas.height, done: () => { canvas.width = canvas.height = 0; } };
+  } finally {
+    // It gives nothing back by itself, and the next photo would be opened beside this one.
+    for (const image of images) image.free();
+    if (decoder.decoder) heif.heif_context_free(decoder.decoder);
+  }
 }
 
 export async function readPhoto(file: Blob): Promise<Photo> {
+  if (file.size > MOST_BYTES) throw new PhotoError("too_large");
   const opened = await open(file).catch(async (error) => {
     const start = String.fromCharCode(...new Uint8Array(await file.slice(0, 12).arrayBuffer()));
     if (!HEIF.test(start)) throw error;
     return openHeif(file);
   });
   try {
+    // The browser has read the header only; the picture is unpacked when it is drawn.
     const { source, width, height } = opened, long = Math.max(width, height);
+    if (width * height > MOST_PIXELS) throw new PhotoError("too_large");
     if (!long || (Math.min(width, height) * Math.min(1, 1024 / long)) < SMALLEST) throw new PhotoError("too_small");
     const scale = Math.min(1, SENT_SIDE / long), [canvas, context] = newCanvas(Math.round(width * scale), Math.round(height * scale));
     // What is see-through becomes white, not black.

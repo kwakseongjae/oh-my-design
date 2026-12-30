@@ -121,6 +121,8 @@ export function compose(look: Look, words: Words, measureType: MeasureType): Pos
       ground = "#2f7df6";
       const pale = "#d6e6ff", white = "#ffffff";
       if (year) text(english ? "Happy New Year 2027" : YEAR, pretendard(600, -0.02), { x: 64, top: 62, size: 36, color: pale });
+      const credit = measureType(MADE_BY_AI, pretendard(500, -0.01)) * 22;
+      shapes.push({ kind: "box", x: WIDTH - 64 - credit - 14, y: 62, w: credit + 28, h: 38, round: 10, color: "#1a57c0" });
       text(MADE_BY_AI, pretendard(500, -0.01), { x: WIDTH - 64, top: 70, size: 22, align: "right", color: pale });
       let bottom = title(typed(big, pretendard(800, -0.045)), { w: 960, h: small ? 200 : 326, max: [142], lineHeight: 1.14, lines: small ? 1 : 3 }, { x: 58, top: 122, color: white });
       if (small) { text(small, pretendard(700, -0.03), { x: 58, top: bottom - 6, size: 74, lineHeight: 1.5, color: white }); bottom += 105; }
@@ -142,7 +144,7 @@ export function compose(look: Look, words: Words, measureType: MeasureType): Pos
       const beside = measureType(lines[0], set.type) * size < WIDTH - 62 - notice - 30 - 62;
       const bottom = title(set, beside ? box : { ...box, h: 270 }, { x: 62, top: beside ? 60 : 104, color: "#1a1c20" });
       text(`우리 동네 · 1월 1일${year ? " · 붉은 양의 해" : ""}`, pretendard(500, -0.02), { x: 68, top: bottom + 21, size: 36, color: "#868b94" });
-      text(MADE_BY_AI, pretendard(500, -0.01), { x: WIDTH - 62, top: 70, size: 22, align: "right", color: "#a2856f" });
+      text(MADE_BY_AI, pretendard(500, -0.01), { x: WIDTH - 62, top: 70, size: 22, align: "right", color: "#7f6250" });
       clear = { below: bottom + 21 + 36 + 24, most: 200 };
       break;
     }
@@ -168,7 +170,7 @@ export function compose(look: Look, words: Words, measureType: MeasureType): Pos
       const foot = `${year ? "2027 붉은 양의 해 · " : ""}${MADE_BY_AI}`, w = measureType(foot, plain("lineseed", -0.01)) * 22 + 32;
       // Seen only when a sticker is cut off by the lower edge.
       shapes.push({ kind: "box", x: (WIDTH - w) / 2, y: HEIGHT - 62, w, h: 40, round: 20 });
-      text(foot, plain("lineseed", -0.01), { x: WIDTH / 2, top: HEIGHT - 52, size: 22, align: "center", color: "#d2ffe3" });
+      text(foot, plain("lineseed", -0.01), { x: WIDTH / 2, top: HEIGHT - 52, size: 22, align: "center", color: "#003816" });
       clear = { below: bottom + 20, most: 120, above: HEIGHT - 72 };
       break;
     }
@@ -188,13 +190,13 @@ export function compose(look: Look, words: Words, measureType: MeasureType): Pos
       ground = "#030306";
       shapes.push({ kind: "fade", y: 0, h: 520, color: "#08090a", from: 0.7 });
       const grey = "#8a8f98", dim = "#62666d";
-      text("2027", linear(510, -0.01), { x: 64, top: 66, size: 26, color: grey });
       if (year) {
+        text("2027", linear(510, -0.01), { x: 64, top: 66, size: 26, color: grey });
         const at = 64 + measureType("2027 ", linear(510, -0.01)) * 26, after = at + measureType("/ ", linear(510, -0.01)) * 26;
         text("/", linear(510, -0.01), { x: at, top: 66, size: 26, color: dim });
         text("정미년, 붉은 양의 해", pretendard(500, -0.01), { x: after, top: 66, size: 26, color: grey });
       }
-      text(MADE_BY_AI, linear(500, -0.01), { x: WIDTH - 64, top: 68, size: 22, align: "right", color: dim });
+      text(MADE_BY_AI, linear(500, -0.01), { x: WIDTH - 64, top: 68, size: 22, align: "right", color: grey });
       title(typed(big.replace("\n", " "), linear(600, -0.045)), { w: 950, h: 100, max: [92], lineHeight: 1.08, lines: 2 }, { x: 61, top: 122, middle: true, color: "#f7f8f8" });
       const states = [["done", "완료"], ["doing", "진행 중"], ["todo", "할 일"]] as const;
       states.forEach(([state, label], i) => {
@@ -242,7 +244,7 @@ export function compose(look: Look, words: Words, measureType: MeasureType): Pos
       ground = "#4f8fdc";
       const bottom = title(typed(big, plain("gowun", -0.05)), { w: 780, h: 236, max: [130, 96], lineHeight: 1.22, lines: 3 }, { x: 66, top: 62, color: "#ffffff", shadows: [{ y: 2, blur: 14, color: "rgba(20,60,130,.55)" }] });
       text("2027년 1월 1일", plain("gowun", -0.02), { x: 70, top: bottom + 16, size: 34, color: "#17396b" });
-      footer("#ffffff", "rgba(20,40,80,.6)");
+      footer("#ffffff", "rgba(20,40,80,.72)");
       break;
     }
     case "cartoon": {
@@ -270,7 +272,7 @@ export function compose(look: Look, words: Words, measureType: MeasureType): Pos
       const ink = "#201a16", batang = plain("gowun", -0.03);
       [..."謹賀新年"].forEach((char, i) => text(char, plain("yuji", 0), { x: WIDTH - 86 - 58, top: 49 + i * 116, size: 116, align: "center", color: ink }));
       const bottom = title(typed(big, batang), { w: 760, h: greeting.id === "first" ? 156 : 190, max: greeting.id === "first" ? [52] : [72, 62], lineHeight: 1.5, lines: 3 }, { x: 70, top: 84, color: ink });
-      const info = [`2027 ${year ? "정미년 " : ""}새해 아침`, names.join(" ")].filter(Boolean).map((one) => typed(one, plain("gowun", -0.02)));
+      const info = [`${year ? "2027 정미년 " : ""}새해 아침`, names.join(" ")].filter(Boolean).map((one) => typed(one, plain("gowun", -0.02)));
       const widths = info.map(({ text: one, type }, i) => measureType(one, type) * line(one, type, 640, { x: 70, top: bottom + 28 + i * 48, size: 32, lineHeight: 1.5, color: "#6a4a35" }));
       const seal = Math.max(392, 70 + Math.max(...widths) + 27), top = bottom + 42, turn = { by: -3, x: seal + 37, y: top + 37 };
       shapes.push({ kind: "box", x: seal, y: top, w: 74, h: 74, round: 10, color: "#c8331f", turn });
