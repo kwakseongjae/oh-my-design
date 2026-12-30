@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readReferenceSource } from "./lib/reference-source.mjs";
-import { launchBrowser, openUrl, Refused, refusalOf, REFUSED_EXIT } from "./lib/open-browser.mjs";
+import { beforeOpening, launchBrowser, openUrl, Refused, refusalOf, REFUSED_EXIT } from "./lib/open-browser.mjs";
 import type { Page, Response as PlaywrightResponse } from "playwright-core";
 import {
   aggregateReferenceEvidence,
@@ -733,7 +733,7 @@ function withTimeout<T>(work: Promise<T>, ms: number, label: string): Promise<T>
   return Promise.race([work, expiry]).finally(() => clearTimeout(timer));
 }
 
-if (refusalOf(homepage)) process.exit(REFUSED_EXIT); // on the list of sites that refuse: not opened
+if (await beforeOpening(homepage)) process.exit(REFUSED_EXIT);
 const browser = await launchBrowser({ executablePath: chromePath });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const cssByUrl = new Map<string, string>();
