@@ -19,7 +19,10 @@
    "key": "home",
    "type": "홈",
    "title": "홈",
-   "url": "/sec/"
+   "url": "/sec/",
+   "close": [
+    "text=/^닫기$/"
+   ]
   },
   {
    "key": "list",

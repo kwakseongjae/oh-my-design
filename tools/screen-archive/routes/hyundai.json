@@ -19,7 +19,13 @@
    "key": "home",
    "type": "홈",
    "title": "홈",
-   "url": "/kr/ko/e"
+   "url": "/kr/ko/e",
+   "close": [
+    ".layer-popup button.btn-close:visible",
+    "button[class*=\"close\"]:visible",
+    "a[class*=\"close\"]:visible",
+    "button:has-text(\"닫기\"):visible"
+   ]
   },
   {
    "key": "models",

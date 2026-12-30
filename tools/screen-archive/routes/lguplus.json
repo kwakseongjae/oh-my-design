@@ -19,7 +19,11 @@
    "key": "home",
    "type": "홈",
    "title": "홈",
-   "url": "/"
+   "url": "/",
+   "close": [
+    "button:has-text(\"닫기\"):visible",
+    "button[class*=\"close\"]:visible"
+   ]
   },
   {
    "key": "phones",
@@ -43,7 +47,11 @@
    "key": "internet",
    "type": "카테고리",
    "title": "인터넷과 IPTV",
-   "url": "/internet-iptv"
+   "url": "/internet-iptv",
+   "close": [
+    "button:has-text(\"닫기\"):visible",
+    "button[class*=\"close\"]:visible"
+   ]
   },
   {
    "key": "roaming",
