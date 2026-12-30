@@ -66,6 +66,7 @@ In the evidence every published value cites its own file and all its pointers. W
 ## What is left to judgement
 - Everything has a Korean, without backticks. The Korean of a word for a value is a value that reads as a real one (`36.5°C`, `$25`), never the one that stood there.
 - The page draws the lists with the same code as the sheet (`web/src/lib/parts`), in pictures of our own chosen by the words of the list (`web/src/data/stock.json`). `file.mjs` says what has nothing to show: a picture that is missing is made, not replaced by a poor one.
+- A text with words of another weight or colour says where they stand: `first words …`, `last words …`, or `some words …` when they are in the middle, and then the drawing leaves them out. One word of the sample stands for them, so its Korean needs two words or more (`1,250,000원 7%`). A place that has its name from its form (`price`, `number`) is renamed in `words` by that name: `"price": { "en": "price and discount", "ko": "…" }`. `file.mjs` lists what is not shown.
 - Look at `parts.png` before `--write`. A part that draws badly is a wrong sweep or a wrong choice, not a detail: take another example, or leave it out.
 - Say what was seen, and on which page. "Never", "only" and "every" are usually wrong; `file.mjs` lists such sentences, and those with a size in them, to be held against the pictures and the states once more. A control seen at rest may look otherwise in use: read its states before you say what colour it is.
 - Two sources that differ both stand, each with its kind of page and its day.
