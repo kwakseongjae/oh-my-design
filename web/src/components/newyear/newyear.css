@@ -170,7 +170,7 @@
   .ny-foot .ny-fine{margin-top:12px;font-size:14px}
   .ny-two{display:grid;grid-template-columns:minmax(0,520px) minmax(0,480px);gap:clamp(40px,8.4vw,120px);justify-content:center;align-content:start;align-items:center;padding:16px 32px 48px}
   .ny-photo img{height:auto;max-height:min(680px,calc(100dvh - 140px));border-radius:20px}
-  .ny-thumbs{margin-bottom:16px;gap:14px}
+  .ny-thumbs{margin-bottom:16px;gap:14px;scrollbar-width:thin}
   .ny-checks{margin-top:30px}
   .ny-home{margin-top:10px}
   .ny-bar{margin-top:30px}
