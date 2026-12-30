@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fromLines, insideOf, textsOf, toLines } from "./inside.mjs";
 import { lived, screensOf, slotsOf } from "./look.mjs";
-import { OFFICIAL, pixels, plainColour, publishedOf } from "./published.mjs";
+import { agreement, OFFICIAL, pixels, plainColour, publishedOf } from "./published.mjs";
 
 export const ROLES = ["surface", "text", "line", "accent", "status"];
 const NAME = /^[a-z][a-zA-Z0-9]*(?:-[a-zA-Z0-9]+)*$/; // a capital inside only where the company writes its own names so
@@ -64,7 +64,7 @@ export function compile(home, published = {}) {
     const values = { type: c.type }, from = {};
     for (const [field, at] of Object.entries(c.at)) { if (!FIELDS.includes(field)) { wrong.push(`${c.name}: ${field} is not a field`); continue; } const said = []; for (const [k, one] of typeof at === "string" ? [["", at]] : Array.isArray(at) ? at.map((v) => ["", v]) : Object.entries(at)) { const hit = publishedAt(one); if (!hit) continue; said.push(`${k}${k && " "}${plainColour(hit.value).replace(/^rgba\(0, 0, 0, 0\)$/, "transparent")}`); from[field] ??= hit.from; } if (said.length) values[field] = said.join(Array.isArray(at) ? " " : ", "); }
     values.use = both(c.use).en; return { name: c.name, values, from }; });
-  return { wrong, plan, id: plan.id, sweeps: screens.map((s) => ({ screen: s.id, url: s.url, date: s.d.read.slice(0, 10), hash: s.hash, width: s.d.page.width, kind: s.kind ?? "product" })), moves: reading.moves ?? [], short: reading.short ?? {}, scales, rounded, controls, read: screens[0].d.read.slice(0, 10), look: { line: both(reading.look.line), paragraph: both(reading.look.paragraph), points: reading.look.points.map(both) }, colors, type, layout, states: statesOf(screens, reading.states, (v) => names.color(v) ?? v), parts, pictures: (reading.pictures ?? []).map((p) => ({ ...p, note: both(p.note) })) };
+  return { wrong, plan, id: plan.id, sweeps: screens.map((s) => ({ screen: s.id, url: s.url, date: s.d.read.slice(0, 10), hash: s.hash, width: s.d.page.width, kind: s.kind ?? "product", system: s.kind === "design-system" ? null : agreement(home, plan.id, s.d.vars) })), moves: reading.moves ?? [], short: reading.short ?? {}, scales, rounded, controls, read: screens[0].d.read.slice(0, 10), look: { line: both(reading.look.line), paragraph: both(reading.look.paragraph), points: reading.look.points.map(both) }, colors, type, layout, states: statesOf(screens, reading.states, (v) => names.color(v) ?? v), parts, pictures: (reading.pictures ?? []).map((p) => ({ ...p, note: both(p.note) })) };
 }
 
 const hexOf = (v) => v.replace(/rgb\((\d+), (\d+), (\d+)\)/g, (_, r, g, b) => "#" + [r, g, b].map((n) => (+n).toString(16).padStart(2, "0")).join(""));

@@ -30,6 +30,15 @@ export function publishedOf(home, id) {
     const value = String(row.end ?? row.value).trim(); return /var\(--|^\{|^\$/.test(value) ? { problem: `${pointer} leads to ${value}, which is not a value` } : { value, ...where, read, pointer };
   } };
 }
+/** One spelling for a value written in two ways: ".5" and "0.50", "#FFF" and "#ffffff", with or without spaces. */
+const spelt = (v) => String(v).trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*([(),/*])\s*/g, "$1").replace(/(\d*\.\d+)/g, (n) => String(Math.round(+n * 1e4) / 1e4)).replace(/(^|[^\w.])([\d.]+)s(?!\w)/g, (_, a, n) => `${a}${Math.round(+n * 1000)}ms`).replace(/#([0-9a-f]{3,4})(?![0-9a-f])/g, (_, h) => "#" + [...h].map((c) => c + c).join("")).replace(/(#[0-9a-f]{6})ff(?![0-9a-f])/g, "$1");
+/** Does a page run on the published system? Its custom properties beside the published ones of the same name: { shared, differ: [{ name, page, published }] }. */
+export function agreement(home, id, vars) {
+  const { file } = publishedOf(home, id), by = new Map(); if (!file) return null;
+  for (const ref of JSON.parse(readFileSync(file, "utf8"))) for (const row of ref.rows ?? []) if (row.name.startsWith("--") && !row.theme && !by.has(row.name)) by.set(row.name, row);
+  const shared = Object.keys(vars).filter((name) => by.has(name)), differ = shared.map((name) => ({ name, page: vars[name], published: [by.get(name).value, by.get(name).end].filter((v) => v !== undefined) })).filter((d) => !/var\(/.test(d.published.at(-1)) && !d.published.some((v) => spelt(v) === spelt(d.page)));
+  return shared.length ? { shared: shared.length, differ } : null;
+}
 /** Hexadecimal in small letters and six digits; everything else as it is written. */
 const alpha = (n) => { const two = Math.round((n / 255) * 100) / 100; return Math.round(two * 255) === n ? two : Math.round((n / 255) * 1000) / 1000; }; // as a browser writes it, so that a published value and a read one compare
 export const plainColour = (v) => { const m = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(v); if (!m) return v; const h = m[1].toLowerCase(), six = h.length === 3 ? [...h].map((c) => c + c).join("") : h; return six.length === 8 ? (six.endsWith("ff") ? `#${six.slice(0, 6)}` : `rgba(${[0, 2, 4].map((i) => parseInt(six.slice(i, i + 2), 16)).join(", ")}, ${alpha(parseInt(six.slice(6), 16))})`) : `#${six}`; };

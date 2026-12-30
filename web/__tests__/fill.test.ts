@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { compile, stateWords } from "../../scripts/fill/compile.mjs";
 import { fromLines, insideOf, toLines } from "../../scripts/fill/inside.mjs";
 import { hashOf } from "../../scripts/fill/look.mjs";
-import { partsOf, plainColour } from "../../scripts/fill/published.mjs";
+import { agreement, partsOf, plainColour } from "../../scripts/fill/published.mjs";
 import { refusalIn } from "../../scripts/fill/robots.mjs";
 import { prepare } from "../../scripts/fill/write.mjs";
 
@@ -70,6 +70,10 @@ describe("a value the company publishes", () => {
     expect(partsOf("gh:owner/repo@abc123/a/b.json#x.y")).toMatchObject({ url: "https://github.com/owner/repo/blob/abc123/a/b.json", key: "x.y" }); expect(partsOf(published[0].parts[0].at)).toMatchObject({ version: "2.0.0", url: "https://made-up.example/rootage/components/button.json" });
     // A see-through one is written as a browser says it, so that the published value and the one on the page compare.
     expect([plainColour("#FFF"), plainColour("#ffffff2e"), plainColour("#14273b0d"), plainColour("#000f3323"), plainColour("52px")]).toEqual(["#ffffff", "rgba(255, 255, 255, 0.18)", "rgba(20, 39, 59, 0.05)", "rgba(0, 15, 51, 0.137)", "52px"]);
+  });
+  it("is held against what a page declares under the same name, however it is spelt there", () => {
+    writeFileSync(join(home, "official.json"), JSON.stringify([...published, { ref: "npm:@made-up/css@1.2.3", rows: [["--pace", ".15s"], ["--glow", "#FFF 0%, #ff6600 100%"], ["--size", "1.5"]].map(([name, value]) => ({ name, value, theme: "", at: `npm:@made-up/css@1.2.3/vars.css#${name}` })) }]));
+    expect(agreement(home, "karrot", { "--pace": "150ms", "--glow": "#ffffff 0%,#f60 100%", "--size": "1.35", "--own": "1" })).toEqual({ shared: 3, differ: [{ name: "--size", page: "1.35", published: ["1.5"] }] }); writeFileSync(join(home, "official.json"), JSON.stringify(published));
   });
   it("means the light theme, and the dark one only when it is asked for", () => {
     const value = (at: string) => read({ colors: [{ at, name: "x", role: "accent", use: "" }] }).colors[0]; expect([value(POINTER).value, value(`dark ${POINTER}`).value]).toEqual(["#ff6600", "#ffb080"]); expect(value(`dark ${POINTER}`).from.pointer).toBe(`dark ${POINTER}`);
