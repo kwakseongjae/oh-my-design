@@ -5,31 +5,44 @@ import { promptFor, type Look } from "./looks";
 
 /** Vercel refuses a body over 4.5 MB before this code runs. */
 export const MAX_BYTES = 4 * 1024 * 1024;
-/** Above this libvips may unpack a picture into a file; up to it, measured with an unwritable temporary folder, it does not. */
-export const MAX_PIXELS = 50_000_000;
+/** A 24 megapixel phone photo fits. Above 50 million libvips may unpack a picture into a file. */
+export const MAX_PIXELS = 25_000_000;
 export const LONG_SIDE = 1024;
 export const SHORT_SIDE = 256;
 /** The slowest of the eleven measured calls took 35 s. */
 const TIMEOUT_MS = 75_000;
-const FORMATS = ["jpeg", "png", "webp"];
+/** How a JPEG, a PNG and a WebP begin. Anything else is not shown to sharp, which would try every format it knows. */
+const PICTURE = /^(\xff\xd8\xff|\x89PNG\r\n\x1a\n|RIFF[^]{4}WEBP)/;
+/** The model's 1K picture is 1120 high and stays as it is. */
+const PAINTED_SIDE = 2048;
+
+// Nothing of a photo stays in memory for the next request.
+sharp.cache(false);
 
 export type PhotoFault = "not_picture" | "too_large" | "too_small";
 
-/** The photo as it leaves the server: upright, small, a plain JPEG with none of its metadata. */
-export async function preparePhoto(photo: Buffer): Promise<Buffer | PhotoFault> {
-  if (photo.length > MAX_BYTES) return "too_large";
+/** Any picture as an upright, plain JPEG of one frame, no larger than `longSide`, with none of its metadata. */
+async function plainJpeg(bytes: Buffer, longSide: number) {
+  if (bytes.length > MAX_BYTES) return "too_large";
+  if (!PICTURE.test(bytes.toString("latin1", 0, 12))) return "not_picture";
   try {
     // Only the header is read here, so the size can be named as the fault.
-    const { format, width, height } = await sharp(photo, { limitInputPixels: false }).metadata();
-    if (!FORMATS.includes(format)) return "not_picture";
+    const { width, height, pages = 1 } = await sharp(bytes, { limitInputPixels: false }).metadata();
+    if (pages > 1) return "not_picture";
     if (width * height > MAX_PIXELS) return "too_large";
-    const { data, info } = await sharp(photo, { limitInputPixels: MAX_PIXELS, failOn: "error" }).autoOrient()
-      .resize(LONG_SIDE, LONG_SIDE, { fit: "inside", withoutEnlargement: true })
+    return await sharp(bytes, { limitInputPixels: MAX_PIXELS, failOn: "error" }).autoOrient()
+      .resize(longSide, longSide, { fit: "inside", withoutEnlargement: true })
       .flatten({ background: "#ffffff" }).jpeg({ quality: 90 }).toBuffer({ resolveWithObject: true });
-    return Math.min(info.width, info.height) < SHORT_SIDE ? "too_small" : data;
   } catch {
     return "not_picture";
   }
+}
+
+/** The photo as it leaves the server. */
+export async function preparePhoto(photo: Buffer): Promise<Buffer | PhotoFault> {
+  const plain = await plainJpeg(photo, LONG_SIDE);
+  if (typeof plain === "string") return plain;
+  return Math.min(plain.info.width, plain.info.height) < SHORT_SIDE ? "too_small" : plain.data;
 }
 
 /** next.config.ts puts these files into the deployed function. */
@@ -37,7 +50,7 @@ export const sampleOf = (look: Look): Promise<Buffer> => readFile(join(process.c
 
 /** `usd` is null when it is not known whether the call was charged. */
 export type Painting = { usd: number | null } & (
-  | { ok: true; picture: Buffer; type: string }
+  | { ok: true; picture: Buffer }
   | { ok: false; code: "refused" | "busy" | "timeout"; status?: number }
 );
 
@@ -66,7 +79,7 @@ export async function paint(look: Look, sample: Buffer, photo: Buffer): Promise<
         resolution: "1K",
         response_format: "b64_json",
         input_references: [asImage(sample), asImage(photo)],
-        provider: { zdr: true, data_collection: "deny", allow_fallbacks: false },
+        provider: { only: ["google-vertex/global"], zdr: true, data_collection: "deny", allow_fallbacks: false },
       }),
     });
     answer = await response.json() as Answer;
@@ -83,8 +96,7 @@ export async function paint(look: Look, sample: Buffer, photo: Buffer): Promise<
     return { ok: false, code: refused ? "refused" : "busy", status, usd: billed ?? 0 };
   }
   const encoded = answer?.data?.[0]?.b64_json;
-  const picture = Buffer.from(typeof encoded === "string" ? encoded : "", "base64");
-  const format = picture.length ? await sharp(picture).metadata().then((m) => m.format, () => null) : null;
-  if (!response.ok || !format || !FORMATS.includes(format)) return { ok: false, code: "busy", status: response.status, usd: billed };
-  return { ok: true, picture, type: `image/${format}`, usd: billed };
+  const painted = typeof encoded === "string" ? await plainJpeg(Buffer.from(encoded, "base64"), PAINTED_SIDE) : "not_picture";
+  if (!response.ok || typeof painted === "string") return { ok: false, code: "busy", status: response.status, usd: billed };
+  return { ok: true, picture: painted.data, usd: billed };
 }

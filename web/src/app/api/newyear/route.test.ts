@@ -59,7 +59,7 @@ const sent = () => JSON.parse(String(model.mock.calls[0][1]?.body));
 
 beforeAll(async () => {
   photo = await flat(1600, 1200).withExif({ IFD0: { Make: "SecretCam" }, IFD3: { GPSLatitudeRef: "N", GPSLatitude: "37/1 33/1 0/1" } }).withMetadata({ orientation: 6 }).jpeg().toBuffer();
-  painted = await flat(895, 1120).jpeg().toBuffer();
+  painted = Buffer.concat([await flat(895, 1120).withExif({ IFD0: { Make: "SecretPainter" } }).png().toBuffer(), Buffer.from(SECRET_TEXT)]);
 });
 beforeEach(() => {
   store.values.clear();
@@ -92,7 +92,13 @@ describe("a painting", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe("image/jpeg");
     expect(response.headers.get("cache-control")).toBe("no-store");
-    expect(Buffer.from(await response.arrayBuffer()).equals(painted)).toBe(true);
+    const picture = Buffer.from(await response.arrayBuffer());
+    expect(await sharp(picture).metadata()).toMatchObject({ format: "jpeg", width: 895, height: 1120 });
+    // Written again here, so nothing that came with it goes out: no metadata, nothing after the picture's end.
+    for (const hidden of ["SecretPainter", SECRET_TEXT]) {
+      expect(painted.includes(hidden)).toBe(true);
+      expect(picture.includes(hidden)).toBe(false);
+    }
     expect([spent("day:"), spent("total")]).toEqual([56_000, 56_000]);
     expect(await (await status()).json()).toMatchObject({ code: "open", left: PER_DEVICE - 1 });
   });
@@ -103,7 +109,7 @@ describe("a painting", () => {
     expect(model.mock.calls[0][0]).toBe("https://openrouter.ai/api/v1/images");
     expect(rest).toEqual({
       model: "google/gemini-nano-banana-3", n: 1, aspect_ratio: "4:5", resolution: "1K", response_format: "b64_json",
-      provider: { zdr: true, data_collection: "deny", allow_fallbacks: false },
+      provider: { only: ["google-vertex/global"], zdr: true, data_collection: "deny", allow_fallbacks: false },
     });
     expect(prompt).toContain("cinema billboard");
     const bytes = (reference: { image_url: { url: string } }) => Buffer.from(reference.image_url.url.split(",")[1], "base64");
@@ -113,6 +119,11 @@ describe("a painting", () => {
     expect(metadata).toMatchObject({ format: "jpeg", width: 768, height: LONG_SIDE });
     for (const kind of ["exif", "icc", "xmp", "iptc", "orientation"] as const) expect(metadata[kind], kind).toBeUndefined();
     expect(bytes(own).includes("SecretCam")).toBe(false);
+  });
+
+  it("sharp keeps nothing between requests", async () => {
+    await post();
+    expect(sharp.cache()).toMatchObject({ memory: { current: 0, max: 0 }, items: { current: 0, max: 0 } });
   });
 
   it("has a sample for every look, and the deployed function carries them", async () => {
@@ -140,7 +151,9 @@ describe("what is asked of the visitor", () => {
       ["not_picture", Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900"/>')],
       ["too_large", Buffer.alloc(MAX_BYTES + 1)],
       ["too_large", Buffer.alloc(MAX_BYTES + 100_000)],
-      ["too_large", await flat(9000, 6000).png().toBuffer()],
+      ["too_large", await flat(5001, 5000).png().toBuffer()],
+      ["not_picture", await flat(900, 900).tiff().toBuffer()],
+      ["not_picture", await sharp([photo, painted], { join: { animated: true } }).webp().toBuffer()],
       ["too_small", await flat(200, 900).jpeg().toBuffer()],
       ["too_small", await flat(4000, 600).jpeg().toBuffer()],
     ];
@@ -275,6 +288,7 @@ describe("when the other side fails", () => {
     ["too many requests", 503, "busy", async () => upstreamError(429)],
     ["an error inside a 200", 503, "busy", async () => Response.json({ error: { code: 502, message: SECRET_TEXT } })],
     ["bytes that are no picture", 503, "busy", async () => Response.json({ data: [{ b64_json: btoa(SECRET_TEXT) }], usage: { cost: 0.05 } })],
+    ["a picture too large to open", 503, "busy", async () => Response.json({ data: [{ b64_json: (await flat(5001, 5000).png().toBuffer()).toString("base64") }], usage: { cost: 0.05 } })],
     ["too slow", 504, "timeout", async () => { throw new DOMException(SECRET_TEXT, "TimeoutError"); }],
   ])("%s", async (_, code, name, reply) => {
     model.mockImplementation(reply);

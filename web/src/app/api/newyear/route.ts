@@ -50,7 +50,7 @@ export async function POST(request: Request): Promise<Response> {
     if (typeof held === "string") return full(held);
     const result = await paint(look, sample, photo);
     await settle(held, result.usd, result.ok);
-    if (result.ok) return new Response(new Uint8Array(result.picture), { headers: { ...NO_STORE, "content-type": result.type } });
+    if (result.ok) return new Response(new Uint8Array(result.picture), { headers: { ...NO_STORE, "content-type": "image/jpeg" } });
     console.error(`newyear: ${result.code} ${result.status ?? ""}`);
     return answer({ refused: 422, busy: 503, timeout: 504 }[result.code], result.code);
   } catch {
