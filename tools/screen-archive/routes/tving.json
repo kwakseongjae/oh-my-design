@@ -1,0 +1,79 @@
+{
+ "slug": "tving",
+ "name": "티빙",
+ "reference": "tving",
+ "platform": "both",
+ "origin": "https://www.tving.com",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/"
+  },
+  {
+   "key": "drama",
+   "type": "목록",
+   "title": "드라마",
+   "url": "/drama"
+  },
+  {
+   "key": "live",
+   "type": "목록",
+   "title": "라이브",
+   "url": "/live"
+  },
+  {
+   "key": "sports",
+   "type": "카테고리",
+   "title": "스포츠",
+   "url": "/sports"
+  },
+  {
+   "key": "kbo",
+   "type": "상세",
+   "title": "KBO 리그",
+   "url": "/sports/kbo"
+  },
+  {
+   "key": "schedule",
+   "type": "목록",
+   "title": "주간 편성",
+   "url": "/service/schedule-weekly?type=contents"
+  },
+  {
+   "key": "login",
+   "type": "로그인",
+   "title": "로그인",
+   "url": "/account/login?home_type=NAV&trigger=login"
+  },
+  {
+   "key": "event",
+   "type": "이벤트",
+   "title": "이벤트",
+   "url": "/event/list"
+  },
+  {
+   "key": "help",
+   "type": "고객센터",
+   "title": "고객센터",
+   "url": "/help"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/zz-omd-not-here"
+  }
+ ]
+}

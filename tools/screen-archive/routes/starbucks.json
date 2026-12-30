@@ -1,0 +1,79 @@
+{
+ "slug": "starbucks",
+ "name": "스타벅스",
+ "reference": "starbucks",
+ "platform": "web",
+ "origin": "https://www.starbucks.co.kr",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/index.do"
+  },
+  {
+   "key": "menu",
+   "type": "카테고리",
+   "title": "메뉴",
+   "url": "/menu/index.do"
+  },
+  {
+   "key": "drinks",
+   "type": "목록",
+   "title": "음료",
+   "url": "/menu/drink_list.do"
+  },
+  {
+   "key": "story",
+   "type": "콘텐츠",
+   "title": "커피 이야기",
+   "url": "/coffee/story.do"
+  },
+  {
+   "key": "card",
+   "type": "화면",
+   "title": "스타벅스 카드",
+   "url": "/msr/scard/about.do"
+  },
+  {
+   "key": "store",
+   "type": "지도",
+   "title": "매장 찾기",
+   "url": "/store/index.do"
+  },
+  {
+   "key": "event",
+   "type": "이벤트",
+   "title": "매장 이벤트",
+   "url": "/whats_new/store_event_list.do"
+  },
+  {
+   "key": "notice",
+   "type": "고객센터",
+   "title": "공지사항",
+   "url": "/whats_new/notice_list.do"
+  },
+  {
+   "key": "faq",
+   "type": "고객센터",
+   "title": "자주 하는 질문",
+   "url": "/util/faq.do"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/zz-omd-not-here"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "slug": "samsung",
+ "name": "삼성전자",
+ "reference": "samsung",
+ "platform": "web",
+ "origin": "https://www.samsung.com",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/sec/"
+  },
+  {
+   "key": "list",
+   "type": "목록",
+   "title": "갤럭시 스마트폰",
+   "url": "/sec/smartphones/all-smartphones/"
+  },
+  {
+   "key": "detail",
+   "type": "상세",
+   "title": "제품 상세",
+   "from": {
+    "screen": "list",
+    "href": "/sec/smartphones/galaxy-[^/]+/SM-[^/]+/$"
+   }
+  },
+  {
+   "key": "list-washer",
+   "type": "목록",
+   "title": "세탁기와 건조기",
+   "url": "/sec/washers-and-dryers/all-washers-and-dryers/"
+  },
+  {
+   "key": "plan",
+   "type": "이벤트",
+   "title": "기획전 홈",
+   "url": "/sec/shop/"
+  },
+  {
+   "key": "smartthings",
+   "type": "콘텐츠",
+   "title": "스마트싱스",
+   "url": "/sec/smartthings/"
+  },
+  {
+   "key": "one-ui",
+   "type": "콘텐츠",
+   "title": "One UI",
+   "url": "/sec/one-ui/"
+  },
+  {
+   "key": "help",
+   "type": "고객센터",
+   "title": "자주 묻는 질문",
+   "url": "/sec/faq/"
+  },
+  {
+   "key": "notice",
+   "type": "고객센터",
+   "title": "공지사항",
+   "url": "/sec/notice/"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/sec/zz-omd-not-here/"
+  }
+ ]
+}

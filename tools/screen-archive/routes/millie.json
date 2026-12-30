@@ -1,0 +1,88 @@
+{
+ "slug": "millie",
+ "name": "밀리의서재",
+ "reference": "millie",
+ "platform": "both",
+ "origin": "https://www.millie.co.kr",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/"
+  },
+  {
+   "key": "search",
+   "type": "검색",
+   "title": "검색과 카테고리",
+   "url": "/v3/search"
+  },
+  {
+   "key": "audio",
+   "type": "목록",
+   "title": "오디오북",
+   "url": "/?tab=audio"
+  },
+  {
+   "key": "new",
+   "type": "목록",
+   "title": "새로 들어온 책",
+   "url": "/v3/today/more/newUpdateBook?nav_hidden=y"
+  },
+  {
+   "key": "best",
+   "type": "목록",
+   "title": "서점 베스트",
+   "url": "/v3/today/more/best/bookstore/total?nav_hidden=y"
+  },
+  {
+   "key": "detail",
+   "type": "상세",
+   "title": "책 상세",
+   "from": {
+    "screen": "home",
+    "href": "/v[34]/book/[0-9a-f]+"
+   }
+  },
+  {
+   "key": "library",
+   "type": "마이",
+   "title": "내 서재",
+   "url": "/v4/library"
+  },
+  {
+   "key": "intro",
+   "type": "화면",
+   "title": "구독 시작하기",
+   "url": "/v4/intro"
+  },
+  {
+   "key": "event",
+   "type": "이벤트",
+   "title": "이벤트",
+   "url": "/v3/today/more/alarmCenter/event?nav_hidden=y"
+  },
+  {
+   "key": "help",
+   "type": "고객센터",
+   "title": "고객센터",
+   "url": "/v3/customer?nav_hidden=y"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/zz-omd-not-here"
+  }
+ ]
+}

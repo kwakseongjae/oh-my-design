@@ -1,0 +1,70 @@
+{
+ "slug": "hwahae",
+ "name": "화해",
+ "reference": "hwahae",
+ "platform": "both",
+ "origin": "https://www.hwahae.co.kr",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/"
+  },
+  {
+   "key": "search",
+   "type": "검색",
+   "title": "검색",
+   "url": "/search"
+  },
+  {
+   "key": "ranking",
+   "type": "목록",
+   "title": "랭킹",
+   "url": "/rankings?english_name=category&theme_id=2"
+  },
+  {
+   "key": "trending",
+   "type": "목록",
+   "title": "급상승",
+   "url": "/rankings?english_name=trending&theme_id=5102"
+  },
+  {
+   "key": "detail",
+   "type": "상세",
+   "title": "제품 상세",
+   "from": {
+    "screen": "ranking",
+    "href": "/(goods|products)/"
+   }
+  },
+  {
+   "key": "awards",
+   "type": "이벤트",
+   "title": "어워드",
+   "url": "/awards/home"
+  },
+  {
+   "key": "routines",
+   "type": "콘텐츠",
+   "title": "뷰티 루틴",
+   "url": "/beauty-routines"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/zz-omd-not-here"
+  }
+ ]
+}

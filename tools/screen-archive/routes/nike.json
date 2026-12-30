@@ -1,0 +1,76 @@
+{
+ "slug": "nike",
+ "name": "나이키",
+ "reference": "nike",
+ "platform": "both",
+ "origin": "https://www.nike.com",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/kr/"
+  },
+  {
+   "key": "men",
+   "type": "카테고리",
+   "title": "남성",
+   "url": "/kr/men"
+  },
+  {
+   "key": "list",
+   "type": "목록",
+   "title": "남성 베스트셀러",
+   "url": "/kr/w/men-best-sellers-76m50znik1"
+  },
+  {
+   "key": "detail",
+   "type": "상세",
+   "title": "제품 상세",
+   "from": {
+    "screen": "list",
+    "href": "/kr/t/"
+   }
+  },
+  {
+   "key": "membership",
+   "type": "화면",
+   "title": "멤버십",
+   "url": "/kr/membership"
+  },
+  {
+   "key": "retail",
+   "type": "지도",
+   "title": "매장 찾기",
+   "url": "/kr/retail"
+  },
+  {
+   "key": "help",
+   "type": "고객센터",
+   "title": "고객센터",
+   "url": "/kr/help"
+  },
+  {
+   "key": "help-article",
+   "type": "고객센터",
+   "title": "배송 안내",
+   "url": "/kr/help/a/shipping-delivery-kr"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/kr/zz-omd-not-here"
+  }
+ ]
+}

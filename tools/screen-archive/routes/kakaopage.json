@@ -1,0 +1,76 @@
+{
+ "slug": "kakaopage",
+ "name": "카카오페이지",
+ "reference": "kakaopage",
+ "platform": "both",
+ "origin": "https://page.kakao.com",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/"
+  },
+  {
+   "key": "webtoon",
+   "type": "목록",
+   "title": "웹툰",
+   "url": "/menu/10010/"
+  },
+  {
+   "key": "ranking",
+   "type": "목록",
+   "title": "실시간 랭킹",
+   "url": "/menu/10000/screen/48/"
+  },
+  {
+   "key": "days",
+   "type": "카테고리",
+   "title": "요일 연재",
+   "url": "/day-of-week/"
+  },
+  {
+   "key": "detail",
+   "type": "상세",
+   "title": "작품 상세",
+   "from": {
+    "screen": "ranking",
+    "href": "/content/\\d+"
+   }
+  },
+  {
+   "key": "gift",
+   "type": "이벤트",
+   "title": "선물함",
+   "url": "/today-gift/0/"
+  },
+  {
+   "key": "notice",
+   "type": "고객센터",
+   "title": "공지사항",
+   "url": "/notice/"
+  },
+  {
+   "key": "support",
+   "type": "고객센터",
+   "title": "고객센터",
+   "url": "/support/"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/zz-omd-not-here"
+  }
+ ]
+}

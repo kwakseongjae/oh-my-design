@@ -2,10 +2,11 @@
 /**
  * Shoot a service's web screens for the screen archive: one route file in, stills and element lists out.
  *
- *   node tools/screen-archive/web-shoot.mjs tools/screen-archive/routes/<slug>.json [--out DIR] [--only key,key] [--widths 1440,390] [--browser headless|headed] [--mask-photos]
+ *   node tools/screen-archive/web-shoot.mjs tools/screen-archive/routes/<slug>.json [--out DIR] [--only key,key] [--widths 1440,390] [--mask-photos]
  *
- * For every screen of the route file and every width it loads the page with no window (headless Chromium, a fresh
- * profile, signed out; the browser's own user agent at 1440 and a phone's at 390, see PHONE_UA), scrolls once so lazy content loads, and writes
+ * For every screen of the route file and every width it loads the page with no window (the installed Chrome under its own
+ * name, a fresh profile, signed out; at 390 what Chrome sends on a phone, with the word headless in it, see
+ * web/scripts/lib/open-browser.mjs), scrolls once so lazy content loads, and writes
  *   <out>/<width>/<key>.png            the first viewport
  *   <out>/<width>/<key>.full.png       the whole page, height capped at 12000 px
  *   <out>/<width>/<key>.elements.json  links, buttons, fields, headings, images: type, label, href, computed style (colour,
@@ -14,26 +15,26 @@
  *                                      blocked or not, overlays that cover the viewport, steps taken, time
  *
  * Rules built in (docs/handoff/2026-11-20-code-mode.md, step 2):
- *   - A site that refuses the headless browser (403, a challenge page) is recorded as blocked. Nothing here changes the
- *     user agent or hides automation to get past it. The owner allowed a window for such sites (2026-11-20):
- *     --browser headed runs the installed Chrome, still with a fresh profile and signed out.
+ *   - A page is opened only where the site lets an automated reader in: robots.txt is asked first, and a site that refuses
+ *     (403, a challenge page) or is on the list of refusing sites is left. There is no other way in (2026-12-30: until then
+ *     robots.txt was not looked at, and a window was used for sites that refuse a browser without one).
  *   - Signed out only. A step never clicks something whose text is on the never list (buy, pay, order, agree, sign up,
  *     follow, delete, send money), nor anything on the route file's own "never".
  *   - Stills are not committed or uploaded: the default output is ~/.omd-workers/screens/web/, and an output folder
  *     inside a git work tree is refused.
  *
- * Route file: { slug, name, reference, platform: "mobile" | "web" | "both", origin, browser?: "headed", never: [], close?: [css of close buttons, tried on every screen], screens: [
+ * Route file: { slug, name, reference, platform: "mobile" | "web" | "both", origin, never: [], close?: [css of close buttons, tried on every screen], screens: [
  *   { key, type, title, url, note?, close?: [css of close buttons], steps?: [ {fill: {selector, text}} | {press: "Enter"} |
  *     {click: {selector} | {text}} | {wait: ms} ] } ] }
  * Instead of "url" a screen may have "from": { "screen": key of an earlier screen, "href": regex } (see below).
  * "type" is one of the words of tools/phone-recorder/taxonomy.json, so web and phone screens filter the same way.
  */
-import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { launchBrowser, openUrl, phoneAgent } from '../../web/scripts/lib/open-browser.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../..');
@@ -46,8 +47,6 @@ const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }).r
 const OUT = path.resolve(flag('--out') ?? path.join(os.homedir(), '.omd-workers/screens/web', route.slug + '-' + day));
 const ONLY = flag('--only')?.split(',');
 const WIDTHS = (flag('--widths') ?? '1440,390').split(',').map(Number);
-const BROWSER = flag('--browser') ?? route.browser ?? 'headless';   // a route file may say "browser": "headed" for a site that refuses headless
-if (BROWSER !== 'headless' && BROWSER !== 'headed') { console.error('--browser must be "headless" or "headed"'); process.exit(2); }
 const FULL_CAP = 12000;
 const NEVER = /구매|결제|주문하기|바로\s*구매|동의|가입하기|회원가입|팔로우|삭제|송금|보내기|신청하기|buy|checkout|pay|agree|sign\s*up|follow|delete/i;
 
@@ -58,21 +57,8 @@ try {
   console.error('refused: ' + OUT + ' is inside a git work tree; stills are kept outside repositories'); process.exit(2);
 } catch { /* not a work tree: fine */ }
 
-// playwright-core lives under web/node_modules; a worktree may not have it, so fall back to the main checkout.
-function loadPlaywright() {
-  const roots = [REPO];
-  try { roots.push(path.resolve(execFileSync('git', ['-C', REPO, 'rev-parse', '--git-common-dir'], { encoding: 'utf8' }).trim(), '..')); } catch { /* no git */ }
-  for (const r of roots) {
-    try { return createRequire(path.join(r, 'web/package.json'))('playwright-core'); } catch { /* next */ }
-  }
-  console.error('playwright-core not found under web/node_modules (run npm install in web/)'); process.exit(2);
-}
-const { chromium, devices } = loadPlaywright();
-// Many Korean services choose between their desktop and mobile site by user agent, not by width: at 390 with a
-// desktop user agent Kurly, Olive Young and Musinsa serve the desktop page shrunk, which no phone user sees
-// (2026-11-21). So the narrow pass identifies as a phone (Playwright's iPhone descriptor); the wide pass keeps the
-// browser's own user agent. This is to ask for the mobile site, not to get past a refusal: a 403 is still recorded.
-const PHONE_UA = devices['iPhone 15']?.userAgent ?? devices['iPhone 13'].userAgent;
+// Many Korean services choose between their desktop and mobile site by user agent, not by width: at 390 with a desktop
+// user agent some serve the desktop page shrunk, which no phone user sees (2026-11-21). So the narrow pass says phone.
 
 const taxonomy = JSON.parse(fs.readFileSync(path.join(REPO, 'tools/phone-recorder/taxonomy.json'), 'utf8'));
 const knownTypes = new Set(taxonomy.screens.flatMap((s) => [s.ko, ...(s.also ?? [])]));
@@ -210,9 +196,7 @@ async function runStep(page, step, never) {
   throw new Error('unknown step ' + JSON.stringify(step));
 }
 
-// headed: the installed Chrome with a window and a fresh temporary profile (never the owner's profile or logins), for
-// a site that refuses the headless browser. It opens a window, so it runs only when the owner has said so.
-const browser = await chromium.launch(BROWSER === 'headed' ? { headless: false, channel: 'chrome' } : { headless: true });
+const browser = await launchBrowser();
 const records = [];
 const screens = route.screens.filter((s) => !ONLY || ONLY.includes(s.key));
 for (const width of WIDTHS) {
@@ -220,7 +204,7 @@ for (const width of WIDTHS) {
   const viewport = { width, height: mobile ? 844 : 900 };
   fs.mkdirSync(path.join(OUT, String(width)), { recursive: true });
   // One context per width: cookies a site sets on the first screen (a region, a closed banner) carry to the next, as for a visitor.
-  const ctx = await browser.newContext({ viewport, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile, ...(mobile ? { userAgent: PHONE_UA } : {}), locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile, ...(mobile ? { userAgent: phoneAgent(browser) } : {}), locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
   const page = await ctx.newPage();
   const ua = await page.evaluate(() => navigator.userAgent);
   const hrefs = new Map();
@@ -238,7 +222,7 @@ for (const width of WIDTHS) {
     const rec = { key: s.key, type: s.type, title: s.title, note: s.note ?? null, state: s.state ?? null, patterns: s.patterns ?? [], width, viewport, userAgent: ua, requested: url, shotAt: new Date().toISOString(), steps: [], errors: [] };
     const base = path.join(OUT, String(width), s.key);
     try {
-      const resp = await page.goto(url, { waitUntil: 'load', timeout: 40000 }).catch(async (e) => { rec.errors.push('load: ' + String(e.message).split('\n')[0]); return null; });
+      const resp = await openUrl(page, url, { waitUntil: 'load', timeout: 40000 }).catch(async (e) => { if (e.name === 'Refused') throw e; rec.errors.push('load: ' + String(e.message).split('\n')[0]); return null; });
       rec.status = resp ? resp.status() : null;
       await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
       await page.waitForTimeout(1200);
@@ -278,16 +262,17 @@ for (const width of WIDTHS) {
       if (rec.masked) Object.assign(rec.masked, await page.evaluate(() => window.__omdMask ?? {}).catch(() => ({})));   // what later renders added
     } catch (e) {
       rec.errors.push(String(e.message).split('\n')[0]);
-      await page.screenshot({ path: base + '.png' }).catch(() => {});
+      if (e.name === 'Refused') rec.refused = e.message;
+      else await page.screenshot({ path: base + '.png' }).catch(() => {});
     }
     records.push(rec);
-    console.log([width, s.key.padEnd(16), rec.blocked ? 'BLOCKED' : rec.missing ? (s.type === '오류' ? 'ok (404 page)' : 'MISSING') : 'ok', rec.status, rec.redirected ? '→ ' + rec.final : '', rec.overlays?.length ? 'overlays ' + rec.overlays.length : '', rec.errors.join(' | ')].join('  '));
+    console.log([width, s.key.padEnd(16), rec.refused ? 'REFUSED' : rec.blocked ? 'BLOCKED' : rec.missing ? (s.type === '오류' ? 'ok (404 page)' : 'MISSING') : 'ok', rec.status, rec.redirected ? '→ ' + rec.final : '', rec.overlays?.length ? 'overlays ' + rec.overlays.length : '', rec.errors.join(' | ')].join('  '));
   }
   // A page can hold a context open (a map, an unload prompt): closing gets a few seconds, and the walk is written either way.
   await Promise.race([ctx.close(), new Promise((r) => setTimeout(r, 5000))]);
 }
 
-const walk = { slug: route.slug, name: route.name, reference: route.reference, platform: route.platform, origin: route.origin, routeFile: path.relative(REPO, path.resolve(routeFile)), shot: day, browser: (BROWSER === 'headed' ? 'Chrome with a window (playwright-core, channel chrome)' : 'chromium headless (playwright-core)') + ', fresh profile, signed out; own user agent at 1440, a phone user agent at 390', records };
+const walk = { slug: route.slug, name: route.name, reference: route.reference, platform: route.platform, origin: route.origin, routeFile: path.relative(REPO, path.resolve(routeFile)), shot: day, browser: 'Chrome without a window, under its own name; fresh profile, signed out; as a phone at 390', records };
 // --only re-shoots some screens: keep the other records of an earlier run in the same folder.
 const walkFile = path.join(OUT, 'walk.json');
 if (fs.existsSync(walkFile)) {   // a second run into the same folder (some screens, or one width) replaces what it shot and keeps the rest
@@ -297,7 +282,7 @@ if (fs.existsSync(walkFile)) {   // a second run into the same folder (some scre
     .sort((a, b) => b.width - a.width || (order.get(a.key) ?? 99) - (order.get(b.key) ?? 99));
 }
 fs.writeFileSync(walkFile, JSON.stringify(walk, null, 1));
-const blocked = records.filter((r) => r.blocked).length;
+const blocked = records.filter((r) => r.blocked || r.refused).length;
 console.log('\n' + records.length + ' shots, ' + blocked + ' blocked → ' + OUT);
 await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 8000))]);
 process.exit(0);

@@ -1,0 +1,88 @@
+{
+ "slug": "banksalad",
+ "name": "뱅크샐러드",
+ "reference": "banksalad",
+ "platform": "both",
+ "origin": "https://www.banksalad.com",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/"
+  },
+  {
+   "key": "cards",
+   "type": "목록",
+   "title": "신용카드 비교",
+   "url": "/chart/cards"
+  },
+  {
+   "key": "card-event",
+   "type": "이벤트",
+   "title": "캐시백 이벤트",
+   "url": "/chart/cards?tab=event"
+  },
+  {
+   "key": "loans",
+   "type": "목록",
+   "title": "대출 비교",
+   "url": "/chart/loans"
+  },
+  {
+   "key": "loan-hub",
+   "type": "카테고리",
+   "title": "대출",
+   "url": "/loan/hub"
+  },
+  {
+   "key": "credit",
+   "type": "화면",
+   "title": "신용대출 금리 비교",
+   "url": "/loan/prequalification/credit"
+  },
+  {
+   "key": "refinance",
+   "type": "화면",
+   "title": "대출 갈아타기",
+   "url": "/loan/refinancing/intro"
+  },
+  {
+   "key": "alimi",
+   "type": "화면",
+   "title": "최저금리 알리미",
+   "url": "/loan/alimi/register"
+  },
+  {
+   "key": "article",
+   "type": "콘텐츠",
+   "title": "글",
+   "from": {
+    "screen": "home",
+    "href": "/articles/"
+   }
+  },
+  {
+   "key": "notice",
+   "type": "고객센터",
+   "title": "공지사항",
+   "url": "/notices"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/zz-omd-not-here"
+  }
+ ]
+}

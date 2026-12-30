@@ -1,0 +1,64 @@
+{
+ "slug": "tossbank",
+ "name": "토스뱅크",
+ "reference": "tossbank",
+ "platform": "web",
+ "origin": "https://www.tossbank.com",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/"
+  },
+  {
+   "key": "card",
+   "type": "상세",
+   "title": "K-패스 체크카드",
+   "url": "/card/k-pass"
+  },
+  {
+   "key": "product",
+   "type": "상세",
+   "title": "상품 소개",
+   "from": {
+    "screen": "home",
+    "href": "/product-service/"
+   }
+  },
+  {
+   "key": "article",
+   "type": "콘텐츠",
+   "title": "글",
+   "url": "/articles/56085"
+  },
+  {
+   "key": "notice",
+   "type": "고객센터",
+   "title": "공지사항",
+   "url": "/notice"
+  },
+  {
+   "key": "about",
+   "type": "화면",
+   "title": "윤리강령",
+   "url": "/about/ethics"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/zz-omd-not-here"
+  }
+ ]
+}

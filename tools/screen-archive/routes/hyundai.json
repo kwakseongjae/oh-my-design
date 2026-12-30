@@ -1,0 +1,73 @@
+{
+ "slug": "hyundai",
+ "name": "현대자동차",
+ "reference": "hyundai",
+ "platform": "web",
+ "origin": "https://www.hyundai.com",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/kr/ko/e"
+  },
+  {
+   "key": "models",
+   "type": "목록",
+   "title": "모델 전체",
+   "url": "/kr/ko/e/all-vehicles"
+  },
+  {
+   "key": "detail",
+   "type": "상세",
+   "title": "차량 소개",
+   "url": "/kr/ko/e/vehicles/ioniq5/intro"
+  },
+  {
+   "key": "build",
+   "type": "상세",
+   "title": "내 차 만들기",
+   "url": "/kr/ko/e/vehicles/estimation/model?model=NE09"
+  },
+  {
+   "key": "menu",
+   "type": "전체 메뉴",
+   "title": "전체 메뉴",
+   "url": "/kr/ko/e/menu-list"
+  },
+  {
+   "key": "heritage",
+   "type": "콘텐츠",
+   "title": "헤리티지",
+   "url": "/kr/ko/brand/brandstory/heritage"
+  },
+  {
+   "key": "notice",
+   "type": "고객센터",
+   "title": "공지사항",
+   "url": "/kr/ko/digital-customer-support/notice/notice"
+  },
+  {
+   "key": "download",
+   "type": "고객센터",
+   "title": "사용 설명서 받기",
+   "url": "/kr/ko/digital-customer-support/helpdesk/download-center"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/kr/ko/zz-omd-not-here"
+  }
+ ]
+}

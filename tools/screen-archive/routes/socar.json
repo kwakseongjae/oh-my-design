@@ -1,0 +1,82 @@
+{
+ "slug": "socar",
+ "name": "쏘카",
+ "reference": "socar",
+ "platform": "both",
+ "origin": "https://www.socar.kr",
+ "never": [
+  "구매",
+  "결제",
+  "가입"
+ ],
+ "close": [
+  "text=오늘 하루 보지 않기",
+  "text=오늘 하루 열지 않기",
+  "text=오늘 그만 보기"
+ ],
+ "screens": [
+  {
+   "key": "home",
+   "type": "홈",
+   "title": "홈",
+   "url": "/"
+  },
+  {
+   "key": "cars",
+   "type": "목록",
+   "title": "차량 정보",
+   "url": "/cars"
+  },
+  {
+   "key": "detail",
+   "type": "상세",
+   "title": "차량 상세",
+   "from": {
+    "screen": "cars",
+    "href": "/cars/\\d+$"
+   }
+  },
+  {
+   "key": "place",
+   "type": "상세",
+   "title": "서울역 쏘카존",
+   "url": "/rentacar/places/seoul-station"
+  },
+  {
+   "key": "jeju",
+   "type": "이벤트",
+   "title": "제주",
+   "url": "/jeju"
+  },
+  {
+   "key": "chat",
+   "type": "채팅",
+   "title": "AI 예약",
+   "url": "/chat?entry_point=gnb"
+  },
+  {
+   "key": "service",
+   "type": "화면",
+   "title": "쏘카 서비스",
+   "url": "/service"
+  },
+  {
+   "key": "benefit",
+   "type": "이벤트",
+   "title": "혜택 안내",
+   "url": "/benefit"
+  },
+  {
+   "key": "blog",
+   "type": "콘텐츠",
+   "title": "블로그",
+   "url": "/blog"
+  },
+  {
+   "key": "not-found",
+   "type": "오류",
+   "title": "없는 주소",
+   "url": "/zz-omd-not-here"
+  }
+ ]
+}
