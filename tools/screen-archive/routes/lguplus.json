@@ -2,7 +2,7 @@
  "slug": "lguplus",
  "name": "LG유플러스",
  "reference": "lguplus",
- "platform": "both",
+ "platform": "mobile",
  "origin": "https://www.lguplus.com",
  "never": [
   "구매",
@@ -31,10 +31,7 @@
    "key": "detail",
    "type": "상세",
    "title": "휴대폰 상세",
-   "from": {
-    "screen": "phones",
-    "href": "/mobile/device/(samsung|apple)/"
-   }
+   "url": "/mobile/device/samsung/galaxy-z-fold8-512gb/SM-F971N512"
   },
   {
    "key": "usim",
@@ -71,12 +68,6 @@
    "type": "고객센터",
    "title": "스스로 해결 가이드",
    "url": "/support/self-troubleshoot/guide"
-  },
-  {
-   "key": "not-found",
-   "type": "오류",
-   "title": "없는 주소",
-   "url": "/zz-omd-not-here"
   }
  ]
 }

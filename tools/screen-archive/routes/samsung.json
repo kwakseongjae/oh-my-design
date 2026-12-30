@@ -31,10 +31,7 @@
    "key": "detail",
    "type": "상세",
    "title": "제품 상세",
-   "from": {
-    "screen": "list",
-    "href": "/sec/smartphones/galaxy-[^/]+/SM-[^/]+/$"
-   }
+   "url": "/sec/smartphones/galaxy-z-flip8-f776n/SM-F776NLIVKOO/"
   },
   {
    "key": "list-washer",
