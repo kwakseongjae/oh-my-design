@@ -129,7 +129,7 @@
       "id": "omd-fill-reference",
       "name": "omd-fill-reference",
       "path": ".claude/skills/omd-fill-reference/SKILL.md",
-      "description": "Fill what a catalog reference lacks, or correct it, from the company's own screens: main button, fields, states, colours, sizes. Writes are open and go through the DESIGN.md v3 writer. A model points at measured rows and never types a value.",
+      "description": "Fill or correct a catalog reference from what the company publishes and from its own pages: the look, colours by role, type steps, layout, six to twelve parts with their inside, icons and pictures by name. Writes are open and go through the DESIGN.md v3 writer. A model points at measured things and never types a value.",
       "published": false,
       "user_invocable": true,
       "argument_hint": "<id>"

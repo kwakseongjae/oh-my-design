@@ -1,7 +1,6 @@
 /**
  * The brand page's own model, for scripts: what a page shows of a reference, what it leaves out and why.
- * scripts/brand-gaps.mjs counts with it over the catalogue and scripts/fill/card.mjs reads one brand with it, so both give
- * the same reasons. The loaders read from web/, so the process moves there: resolve your own paths first.
+ * scripts/brand-gaps.mjs counts with it over the catalogue. The loaders read from web/, so the process moves there: resolve your own paths first.
  */
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";

@@ -4,8 +4,9 @@
  *
  *   node scripts/fill/look.mjs <folder with plan.sweep.json>
  *
- * Writes <folder>/read/: look.md, view-<screen>.jpg, parts-<n>.jpg (the parts, numbered as in look.md), look.json (what each
- * pointer stands for) and the hash of every sweep it was made from: apply refuses a reading of another sweep.
+ * Writes <folder>/read/: look.md, view-<screen>.jpg, parts-<n>.jpg (the parts, numbered as in look.md),
+ * marks-<n>.jpg (their icons and pictures, enlarged: p7.2 is mark 2 of part 7), look.json (what each
+ * pointer stands for) and the hash of every sweep it was made from: compile refuses a reading of another sweep.
  */
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
@@ -13,6 +14,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { insideOf } from "./inside.mjs";
+import { drawMarks } from "./marks.mjs";
 import { WEB } from "./page-model.mjs";
 
 const MOST = 8192, round = (n) => Math.round(n * 10) / 10, pct = (n) => (n >= 0.0995 ? `${Math.round(n * 100)}%` : `${round(n * 100)}%`), fold = (map, key, make) => map.get(key) ?? map.set(key, make()).get(key);
@@ -98,5 +100,6 @@ if (process.argv[1]?.endsWith("fill/look.mjs")) {
     const cell = (p) => { const k = Math.min(1, 460 / p.w, 420 / p.h); return `<figure><b>${p.p}</b><img src="data:image/png;base64,${readFileSync(join(home, "sweep", p.screen, "parts", `${p.id}.png`)).toString("base64")}" style="width:${p.w * k}px"></figure>`; };
     await page.setContent(`<style>body{margin:12px;background:#dfe3ea;font:700 20px sans-serif;columns:3;column-gap:12px}figure{margin:0 0 14px;break-inside:avoid}b{display:block;color:#c00}img{display:block}</style>${list.map(cell).join("")}`); await page.waitForTimeout(200); await page.screenshot({ path: join(to, `parts-${i + 1}.jpg`), type: "jpeg", quality: 80, fullPage: true });
   }
-  await browser.close(); console.log(`${plan.id}: look.md ${Buffer.byteLength(out)} bytes, colours ${cut.c}, steps ${cut.t}, parts ${parts.length} of ${screens.reduce((n, s) => n + s.d.parts.length, 0)}`);
+  await browser.close(); const marks = await drawMarks(parts.map((p) => ({ label: p.p, png: join(home, "sweep", p.screen, "parts", `${p.id}.png`), w: p.w, inside: p.inside })), join(to, "marks"));
+  console.log(`${plan.id}: look.md ${Buffer.byteLength(out)} bytes, colours ${cut.c}, steps ${cut.t}, parts ${parts.length} of ${screens.reduce((n, s) => n + s.d.parts.length, 0)}, ${marks.length} sheets of marks`);
 }

@@ -6,6 +6,8 @@
  *   toLines / fromLines    that tree          ↔ a nested list in DESIGN.md
  *   drawInside(node, look) that tree          → HTML
  */
+import { readMark, sayMark } from "./marks.mjs";
+
 const r1 = (n) => Math.round(n * 10) / 10, near = (a, b, by = 2) => Math.abs(a - b) <= by;
 const cross = (a, b) => { const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]); return [x, y, Math.min(a[0] + a[2], b[0] + b[2]) - x, Math.min(a[1] + a[3], b[1] + b[3]) - y]; };
 const area = (b) => Math.max(0, b[2]) * Math.max(0, b[3]), over = (a, b) => { const c = cross(a, b); return c[2] > 0.5 && c[3] > 0.5 ? area(c) : 0; };
@@ -59,7 +61,9 @@ function dress(items) {
 /** Who holds whom: the smallest painted box or picture under an item that holds nearly all of it. */
 function nest(items) {
   const hosts = items.filter((i) => i.kind === "box" || i.kind === "picture").sort((a, b) => area(a.box) - area(b.box)), roots = [];
-  for (const i of items) { const host = hosts.find((h) => h !== i && h.z <= i.z && area(h.box) > area(i.box) * 1.02 && over(h.box, i.box) > area(i.box) * 0.85 && (h.kind !== "picture" || area(h.box) > 1200)) ; if (host) (host.items ??= []).push(i); else roots.push(i); }
+  // Two cuts of one sign in one place are one sign.
+  const twice = new Set(items.filter((i) => i.kind === "icon" && items.some((h) => h !== i && h.kind === "icon" && !(items.indexOf(h) > items.indexOf(i)) && over(h.box, i.box) > area(i.box) * 0.8 && area(i.box) > area(h.box) * 0.8))); items = items.filter((i) => !twice.has(i));
+  for (const i of items) { const host = hosts.find((h) => h !== i && !twice.has(h) && h.z <= i.z && area(h.box) > area(i.box) * 1.02 && over(h.box, i.box) > area(i.box) * 0.85 && (h.kind !== "picture" || area(h.box) > 1200)) ; if (host) (host.items ??= []).push(i); else roots.push(i); }
   // A veil that fills its picture and holds nothing is part of the picture.
   for (const h of hosts) if (h.kind === "picture" && h.items) h.items = h.items.filter((i) => !(i.kind === "box" && !i.items?.length && area(i.box) > area(h.box) * 0.8));
   return roots;
@@ -165,8 +169,10 @@ export function toLines(node, names = {}) {
     const many = n.n ? `${n.n} × ` : "", [, , w, h] = n.box, wide = n.fills ? "full" : px(w);
     if (n.kind === "text") line(depth, `${many}text ${n.say ? `"${n.say.replace(/"/g, "'")}"` : `(${n.slot})`}`, [type(n.type), color(n.ink), n.also && `some words ${[n.also.weight !== n.type.weight && n.also.weight, n.also.ink !== n.ink && color(n.also.ink)].filter(Boolean).join(" ")}`, n.rows > 1 && `${n.rows} lines`, n.deco && n.deco, n.opacity < 0.98 && `opacity ${n.opacity}`, place(n)]);
     else if (n.kind === "rule") line(depth, `${many}rule`, [n.fills ? `full × ${px(h)}` : `${px(w)} × ${px(h)}`, color(n.ink), place(n)]);
+    else if (n.mark?.app) return line(depth, `${many}app icon (${sayMark(n.mark, color)[1]})`, [`${wide} × ${px(h)}`, n.corner !== undefined && paint({ corner: n.corner, box: n.box }), place(n)]);
+    else if (n.mark && !n.mark.shows) { const [head, what] = sayMark(n.mark), at = n.shape ?? n.box; return line(depth, `${many}${head} (${what})`, [`${px(at[2])} × ${px(at[3])}`, n.mark.ink && color(n.mark.ink), place(n)]); }
     else if (n.kind === "icon") line(depth, `${many}icon`, [`${px(n.shape?.[2] ?? w)} × ${px(n.shape?.[3] ?? h)}`, place(n)]);
-    else if (n.kind === "picture") line(depth, `${many}picture (${n.of === "icon" ? "icon tile" : n.of})`, [`${wide} × ${px(h)}`, n.corner !== undefined && paint({ corner: n.corner, box: n.box }), n.ground && `ground ${color(n.ground)}`, flow({ ...n, space: n.space }), place(n)]);
+    else if (n.kind === "picture") line(depth, `${many}picture (${n.mark ? sayMark(n.mark)[1] : n.of === "icon" ? "icon tile" : n.of})`, [`${wide} × ${px(h)}`, n.corner !== undefined && paint({ corner: n.corner, box: n.box }), n.ground && `ground ${color(n.ground)}`, flow({ ...n, space: n.space }), place(n)]);
     else if (n.kind === "box") line(depth, `${many}${depth ? "box" : "part"}`, [`${depth && n.fills ? "full" : px(w)} × ${px(h)}`, flow(n), paint(n), n.opacity < 0.98 && `opacity ${n.opacity}`, place(n)]);
     else line(depth, `${many}${n.kind}`, [n.fills || (n.apart && !n.inset) ? "full" : null, flow(n), place(n)]);
     for (const k of n.children ?? []) walk(k, depth + 1); for (const k of n.over ?? []) walk({ ...k, before: undefined }, depth + 1);
@@ -179,18 +185,31 @@ const SIZE = /^(full|[\d.]+px) × ([\d.]+)px$/;
 export function fromLines(lines) {
   const stack = [], strange = []; let root = null;
   for (const raw of lines) {
-    const m = /^(\s*)- (?:(\d+) × )?(part|box|row|column|text|rule|icon|picture)(?: \(([^)]*)\)| "([^"]*)")?: (.*)$/.exec(raw); if (!m) { strange.push(raw); continue; }
-    const [, lead, many, kind, what, say, rest] = m, n = { kind: kind === "part" ? "box" : kind, ...(many ? { n: +many } : {}), children: [] }; if (kind === "text") Object.assign(n, say !== undefined ? { say } : { slot: what }); if (kind === "picture") n.of = what;
+    const m = /^(\s*)- (?:(\d+) × )?(part|box|row|column|text|rule|icon|app icon|logo|picture)(?: \(((?:[^()]|\([^()]*\))*)\)| "([^"]*)")?: (.*)$/.exec(raw); if (!m) { strange.push(raw); continue; }
+    const [, lead, many, kind, what, say, rest] = m, n = { kind: kind === "part" ? "box" : kind, ...(many ? { n: +many } : {}), children: [] }; if (kind === "text") Object.assign(n, say !== undefined ? { say } : { slot: what }); if (kind === "picture") n.of = what?.split(":")[0]; if (["app icon", "logo"].includes(kind) || (what && (kind === "icon" || (kind === "picture" && what.includes(":"))))) { n.mark = readMark(kind, what ?? ""); if (!n.mark) strange.push(`(${what})  in  ${raw.trim()}`); if (kind !== "picture") n.kind = "icon"; }
     // A comma or a dot inside a shadow stays with it: fields are parted by " · " only.
     for (const field of rest.split(" · ")) {
       let v; if (field === "plain") continue; if ((v = SIZE.exec(field))) Object.assign(n, { w: v[1] === "full" ? "full" : parseFloat(v[1]), h: +v[2] }); else if (field === "full") n.w = "full"; else if ((v = /^pad ((?:top|bottom|left).+)$/.exec(field))) { const s = Object.fromEntries([...v[1].matchAll(/(top|bottom|left) ([\d.]+px)/g)].map((m) => [m[1], m[2]])); n.pad = `${s.top ?? 0} 0 ${s.bottom ?? 0} ${s.left ?? 0}`; } else if ((v = /^pad (.+)$/.exec(field))) n.pad = v[1]; else if (field === "content in the middle") n.centred = true; else if ((v = /^grid (\d+) × (\d+)$/.exec(field))) n.grid = [+v[1], +v[2]]; else if ((v = /^ruled (.+)$/.exec(field))) n.ruled = v[1]; else if ((v = /^set in ([\d.]+)px(?: (-?[\d.]+)px)?$/.exec(field))) n.inset = [+v[1], v[2] === undefined ? undefined : +v[2]]; else if ((v = /^gap ([\d.]+)px$/.exec(field))) n.gap = +v[1]; else if (field === "row") n.flow = "row"; else if (field === "runs past the edge") n.past = true;
       else if ((v = /^pushed apart(?: after (\d+))?$/.exec(field))) n.apart = +(v[1] ?? 1); else if ((v = /^fill (.+?)( \(changes with the content\))?$/.exec(field))) { n.fill = v[1]; if (v[2]) n.varies = true; } else if ((v = /^line (.+)$/.exec(field))) n.line = v[1]; else if ((v = /^corner (.+)$/.exec(field))) n.corner = v[1]; else if ((v = /^shadow (.+)$/.exec(field))) n.shadow = v[1]; else if ((v = /^ground (.+)$/.exec(field))) n.ground = v[1];
       else if (["centre", "right", "top", "bottom"].includes(field)) n.stands = field; else if ((v = /^(-?[\d.]+)px after the one before$/.exec(field))) n.before = +v[1]; else if ((v = /^(\d+) lines$/.exec(field))) n.rows = +v[1]; else if ((v = /^opacity ([\d.]+)$/.exec(field))) n.opacity = +v[1]; else if ((v = /^some words (.+)$/.exec(field))) n.also = v[1]; else if (["underline", "line-through"].includes(field)) n.deco = field;
-      else if (kind === "text" && !n.type) n.type = field; else if (["text", "rule"].includes(kind) && !n.ink) n.ink = field; else strange.push(`${field}  in  ${raw.trim()}`);
+      else if (kind === "text" && !n.type) n.type = field; else if (["text", "rule", "icon", "logo"].includes(kind) && !n.ink) n.ink = field; else strange.push(`${field}  in  ${raw.trim()}`);
     }
     const depth = lead.length / 2; stack.length = depth; if (depth) stack[depth - 1].children.push(n); else root = n; stack[depth] = n;
   }
   return { root, strange };
+}
+
+/** A tree that was read from a file, written again. The same words must come out, or the file says something nobody reads. */
+export function linesOf(root) {
+  const out = [], size = (v) => (typeof v === "number" ? px(v) : v);
+  (function walk(n, depth) {
+    const many = n.n ? `${n.n} × ` : "", m = n.mark, [head, what] = m ? sayMark({ ...m, ...(m.icon && { weight: m.weight }) }) : [n.kind], wh = n.w === undefined ? null : `${size(n.w)}${n.h === undefined ? "" : ` × ${px(n.h)}`}`, ragged = / 0 /.test(` ${n.pad} `) && n.pad.split(" ");
+    const name = n.kind === "text" ? `text ${n.say === undefined ? `(${n.slot})` : `"${n.say}"`}` : m ? `${head} (${what})` : n.kind === "picture" ? `picture (${n.of})` : n.kind === "box" && !depth ? "part" : n.kind;
+    const place = [n.stands, n.inset && `set in ${n.inset.filter((v) => v !== undefined).map(px).join(" ")}`, n.before !== undefined && `${px(n.before)} after the one before`], flow = [n.pad && (ragged ? `pad ${[["top", ragged[0]], ["bottom", ragged[2]], ["left", ragged[3]]].filter(([, v]) => v !== "0").map((v) => v.join(" ")).join(" ")}` : `pad ${n.pad}`), n.centred && "content in the middle", n.grid && `grid ${n.grid[0]} × ${n.grid[1]}`, n.ruled && `ruled ${n.ruled}`, n.gap && `gap ${px(n.gap)}`, n.apart && (n.apart === 1 && n.children.length === 2 ? "pushed apart" : `pushed apart after ${n.apart}`), n.flow === "row" && "row", n.past && "runs past the edge"];
+    const props = n.kind === "text" ? [n.type, n.ink, n.also && `some words ${n.also}`, n.rows && `${n.rows} lines`, n.deco, n.opacity && `opacity ${n.opacity}`] : n.kind === "rule" || n.kind === "icon" ? [wh, n.ink, m?.app && n.corner && `corner ${n.corner}`] : n.kind === "picture" ? [wh, n.corner && `corner ${n.corner}`, n.ground && `ground ${n.ground}`, ...flow] : [wh, ...flow, n.fill && `fill ${n.fill}${n.varies ? " (changes with the content)" : ""}`, n.line && `line ${n.line}`, n.corner && `corner ${n.corner}`, n.shadow && `shadow ${n.shadow}`, n.opacity && `opacity ${n.opacity}`];
+    out.push(`${"  ".repeat(depth)}- ${many}${name}: ${[...props, ...place].filter(Boolean).join(" · ") || "plain"}`); for (const k of n.children) walk(k, depth + 1);
+  })(root, 0);
+  return out;
 }
 
 const FILL = { title: "제목이 놓이는 자리로 두 줄까지 이어질 수 있습니다 그 다음은 줄여서 보여 줍니다", text: "설명이 놓이는 자리입니다 내용이 길면 정해진 줄까지만 보이고 나머지는 줄여서 보여 줍니다 그래서 끝이 점으로 끝납니다", name: "이름", length: "00:00", date: "1시간 전", price: "00,000원", rate: "0.00%", address: "example.com", number: "00" };
@@ -207,10 +226,14 @@ export function drawInside(root, look) {
     if (n.line) { const s = n.line.split(" | "); s.length === 1 ? css.push(`border:${paint(n.line)}`) : s.forEach((v, i) => v !== "0" && css.push(`border-${["top", "right", "bottom", "left"][i]}:${paint(v)}`)); }
     const once = (() => {
       if (n.kind === "text") { const t = look.type(n.type) ?? look.literal(n.type), rows = n.rows ?? 1, words = n.say?.split(" | ")[turn % n.say.split(" | ").length] ?? (rows > 1 ? FILL[n.slot === "title" ? "title" : "text"].repeat(rows > 2 ? 2 : 1) : { title: "제목이 놓이는 자리", text: "설명이 놓이는 자리입니다" }[n.slot] ?? FILL[n.slot] ?? look.slot?.(n.slot) ?? n.slot); css.push(`font:${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} ${t.family}`, `letter-spacing:${t.track ?? 0}px`, `color:${color(n.ink)}`, "overflow:hidden", rows > 1 ? `display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rows}` : "white-space:nowrap;text-overflow:ellipsis", n.stands === "centre" && !inRow ? "max-width:100%;text-align:center" : ""); if (n.deco) css.push(`text-decoration:${n.deco}`); return `<span style="${css.filter(Boolean).join(";").replace(/"/g, "'")}">${esc(words)}</span>`; }
-      if (n.kind === "rule") return `<i style="${css.join(";")};background:${color(n.ink)};display:block"></i>`; if (n.kind === "icon") return `<i data-p style="${css.join(";")};background:#8b93a1;border-radius:3px;display:block;opacity:.7"></i>`;
+      if (n.kind === "rule") return `<i style="${css.join(";")};background:${color(n.ink)};display:block"></i>`; if (n.kind === "icon") { const m = n.mark, svg = (m?.icon || m?.app) && look.icon?.(m.icon ?? m.app, m.weight), sign = m?.logo && look.logo?.(m.logo), flat = css.join(";").replace(/"/g, "'");
+        if (svg && m.icon) return `<svg data-p viewBox="${svg.view}" fill="currentColor" style="${flat};color:${color(n.ink)};display:block">${svg.inner}</svg>`;
+        if (svg) return `<div data-p style="${flat};background:${color(m.ground)};display:flex;align-items:center;justify-content:center"><svg viewBox="${svg.view}" fill="currentColor" style="width:54%;height:54%;color:${color(m.ink)}">${svg.inner}</svg></div>`;
+        if (sign) return n.ink ? `<i data-p style="${flat};background:${color(n.ink)};-webkit-mask:url('${sign}') center/contain no-repeat;display:block"></i>` : `<img data-p src="${sign}" alt="" style="${flat};object-fit:contain;display:block">`;
+        return `<i data-p style="${flat};background:#8b93a1;border-radius:3px;display:block;opacity:.7"></i>`; }
       if (n.grid) { css.push("display:grid", `grid-template-columns:repeat(${n.grid[0]},1fr)`, `grid-auto-rows:${r1(n.h / n.grid[1])}px`, "overflow:hidden"); const cell = `display:flex;align-items:center;justify-content:center;${n.ruled ? `box-shadow:0 0 0 .5px ${color(n.ruled)}` : ""}`; return `<div style="${css.join(";").replace(/"/g, "'")}">${n.children.map((k) => `<div style="${cell}">${walk({ ...k, n: undefined }, n)}</div>`.repeat(k.n ?? 1)).join("")}</div>`; }
       css.push("display:flex", `flex-direction:${row ? "row" : "column"}`, row ? "align-items:center" : n.centred ? "align-items:center" : "align-items:flex-start"); if (n.centred && row) css.push("justify-content:center"); if (n.pad) css.push(`padding:${n.pad}`); if (n.gap) css.push(`gap:${n.gap}px`); if (["row", "column"].includes(n.kind) && !n.stands && !inRow && !n.inset) css.push("width:100%");
-      if (n.kind === "picture") css.push(`background:${n.ground ? color(n.ground) : "#c9ced8"}`, "overflow:hidden");
+      if (n.kind === "picture") { const own = n.mark && look.stock?.(n.mark); css.push(`background:${own ? `url('${own}') center/cover` : n.ground ? color(n.ground) : "#c9ced8"}`, "overflow:hidden"); }
       const kids = n.children.map((k) => walk(k, n, false, turn)); if (n.apart) kids.splice(n.apart, 0, '<i style="flex:1"></i>'); if (n.apart && !row) css.push(n.h ? `height:${n.h}px` : "height:100%");
       return `<div ${n.kind === "picture" ? "data-p" : ""} style="${css.join(";").replace(/"/g, "'")}">${kids.join("")}</div>`;
     })();

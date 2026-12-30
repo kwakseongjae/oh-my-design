@@ -9,9 +9,6 @@
 //   import { renderReference, writeReference } from '../../scripts/design-md-v3/writer.mjs';
 //   const md = readReferenceSource(dir).markdown;  // edit md …
 //   writeReference(dir, editedMd);
-//
-// The projection does not carry the faces of `fonts`: a tool that adds one hands the whole block over as
-// `overlay.fonts` (without its roles, which are in the projection); it takes the place of the current one.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -23,7 +20,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
 const yaml = createRequire(path.join(root, 'web/package.json'))('js-yaml');
 
 /** Render without writing. Returns { designMd, sidecarJson, problems }. */
-export function renderReference(referenceDir, legacyMarkdown, { overlay } = {}) {
+export function renderReference(referenceDir, legacyMarkdown) {
   const designPath = path.join(referenceDir, 'DESIGN.md');
   const sidecarPath = path.join(referenceDir, 'reference.json');
   let previous = null;
@@ -33,13 +30,13 @@ export function renderReference(referenceDir, legacyMarkdown, { overlay } = {}) 
   }
   const fm = yaml.load(splitFrontmatter(legacyMarkdown)?.fmText ?? '', { schema: yaml.JSON_SCHEMA });
   if (!fm?.id || fm.id !== path.basename(referenceDir)) throw new Error(`${referenceDir}: frontmatter id '${fm?.id}' does not match the directory`);
-  const { designMd, sidecar } = convertText(legacyMarkdown, { previous, overlay });
+  const { designMd, sidecar } = convertText(legacyMarkdown, { previous });
   const problems = checkV3({ text: designMd, sidecar, lint: runLint(designMd) });
   return { designMd, sidecarJson: `${JSON.stringify(sidecar, null, 2)}\n`, problems };
 }
 
-export function writeReference(referenceDir, legacyMarkdown, { mirror = true, overlay } = {}) {
-  const { designMd, sidecarJson, problems } = renderReference(referenceDir, legacyMarkdown, { overlay });
+export function writeReference(referenceDir, legacyMarkdown, { mirror = true } = {}) {
+  const { designMd, sidecarJson, problems } = renderReference(referenceDir, legacyMarkdown);
   if (problems.length) throw new Error(`${path.basename(referenceDir)}: not written — ${problems.join('; ')}`);
   const targets = [referenceDir];
   if (mirror) targets.push(path.join(root, 'design-md', path.basename(referenceDir)));

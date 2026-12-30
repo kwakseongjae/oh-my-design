@@ -24,7 +24,7 @@ const AUDIT = /\d{4}-\d\d-\d\d|\b(?:measured|matched|captured?|captures|sampled?
 
 /** The older shape every tool edits: { fm, body }. */
 export function sourceOf(id) { const { fmText, body } = splitFrontmatter(readReferenceSource(join(WEB, "references", id)).markdown); return { fm: yaml.load(fmText, SCHEMA), body }; }
-const textOf = ({ fm, body }) => `---\n${yaml.dump(fm, { ...SCHEMA, lineWidth: -1, noRefs: true })}---\n${body}`;
+export const textOf = ({ fm, body }) => `---\n${yaml.dump(fm, { ...SCHEMA, lineWidth: -1, noRefs: true })}---\n${body}`;
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Every path at which two values differ. */

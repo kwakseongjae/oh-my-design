@@ -11,13 +11,24 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { compile, looksUp } from "./compile.mjs";
+import { inkOf, SET, svgOf, weigh } from "./icons.mjs";
 import { drawInside, fromLines } from "./inside.mjs";
+import { LOGOS, marksOf } from "./marks.mjs";
 import { WEB } from "./page-model.mjs";
 import { veil } from "./veil.mjs";
 import { lineChanges, prepare, put } from "./write.mjs";
 
 const YAML = createRequire(join(WEB, "package.json"))("yaml");
 const split = (text) => { const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text); return { front: YAML.parse(m[1]), body: m[2] }; };
+
+/** The ink of an icon inside a part's cut, with a little room around it. */
+async function cutInk(png, w, [x, y, bw, bh]) { const sharp = createRequire(join(WEB, "package.json"))("sharp"), { width, height } = await sharp(png).metadata(), k = width / w, left = Math.max(0, Math.floor((x - 2) * k)), top = Math.max(0, Math.floor((y - 2) * k)); return inkOf(png, [left, top, Math.min(width - left, Math.ceil((bw + 4) * k)), Math.min(height - top, Math.ceil((bh + 4) * k))]); }
+/** The drawings the lists name: icons of the set, and the company's own logo files. A logo is never drawn anew. */
+async function drawings(id, parts) {
+  const icons = new Map(); for (const p of parts) for (const n of marksOf(p.root)) { const m = n.mark, name = m?.icon ?? m?.app; if (name && SET) icons.set(`${name}/${m.weight}`, await svgOf(SET, name, m.weight)); }
+  const files = Object.fromEntries(LOGOS.flatMap((kind) => { const file = join(WEB, "public/brand-svg", id, `${kind}.svg`); return existsSync(file) ? [[kind, `data:image/svg+xml;base64,${readFileSync(file).toString("base64")}`]] : []; }));
+  return { icon: (name, weight) => icons.get(`${name}/${weight}`), logo: (kind) => files[kind] };
+}
 
 /** Back from the file: tokens, and every part written as a list. */
 export function readFile_(text) {
@@ -28,12 +39,12 @@ export function readFile_(text) {
 }
 
 if (process.argv[1]?.endsWith("fill/file.mjs")) {
-  const home = resolve(process.argv[2]), id = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8")).id, source = readFileSync(join(WEB, "references", id, "DESIGN.md"), "utf8"), c = compile(home, split(source).front);
+  const home = resolve(process.argv[2]), id = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8")).id, source = readFileSync(join(WEB, "references", id, "DESIGN.md"), "utf8"), front0 = split(source).front, weighed = {}; for (const { key, name, cut, w, box } of compile(home, front0).toWeigh) weighed[key] = await weigh(SET, name, await cutInk(join(home, cut), w, box)); const c = compile(home, front0, weighed);
   const result = prepare(id, c); if (result.problems.length) { console.error(`${id}: refused\n${result.problems.map((p) => `- ${p}`).join("\n")}`); process.exit(1); }
   const text = result.made.designMd, { gone, come } = lineChanges(source, text); writeFileSync(join(home, "DESIGN.after.md"), text); writeFileSync(join(home, "moved.md"), result.moved.map((m) => `### ${m.what}\n\n${m.text}\n`).join("\n"));
   // Written once, a file is its own "before": the first one is kept for the comparison.
   const first = join(home, "DESIGN.before.md"); if (!existsSync(first)) writeFileSync(first, source);
-  const before = readFile_(readFileSync(first, "utf8")), after = readFile_(text), look = looksUp(after), strange = after.parts.flatMap((p) => p.strange); if (strange.length) { console.error("not understood:", strange.join("\n")); process.exit(1); }
+  const before = readFile_(readFileSync(first, "utf8")), after = readFile_(text), look = { ...looksUp(after), ...(await drawings(id, after.parts)) }, strange = after.parts.flatMap((p) => p.strange); if (strange.length) { console.error("not understood:", strange.join("\n")); process.exit(1); }
   const front = split(text).front, parts = after.parts.map((p) => { const from = c.parts.find((x) => x.title.en === p.title); return { name: from.name, title: from.title, use: from.use, screen: from.screen, crop: from.crop, w: from.w, h: from.h, on: from.on, times: from.times, stands: from.stands, lines: p.lines, html: drawInside(p.root, { ...look, slot: (word) => from.slots[word] }) }; });
   for (const p of c.parts) await veil(home, p, p.crop);
   const count = (f) => ({ colors: f.colors.length, type: f.type.length, rounded: f.rounded, components: f.components, parts: f.parts.length }), of = (list, name) => list.find((x) => x.name === name);

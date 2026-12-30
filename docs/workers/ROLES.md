@@ -8,9 +8,9 @@
 | 역할 | 모델 · effort | 정의 | 동시 수 | 이 모델인 이유 |
 |---|---|---|---|---|
 | 지휘: 계획, 판정, 착지, 푸시, 오너 보고 | Fable 5.2 · high | 본 세션(`CLAUDE.md`) | 1 | 판단과 긴 맥락이 필요한 일. 가장 비싸므로 맡길 수 있는 일은 맡긴다 |
-| 레퍼런스 채우기 · 고치기(있는 것) | 화면 고르기와 결정은 Opus 5.6 · high(`ref-write`), 컨트롤 고르기와 이름 붙이기는 Neon · medium(`ref-refine`), 값은 스크립트 | 내부 스킬 `omd-fill-reference` + `scripts/fill/run.mjs` + `FILL_CONTROLS_BRIEF.md` · `FILL_REFINE_BRIEF.md` | 브랜드 2곳씩 | 2026-12-30 네이버 · 현대카드로 시험: 한 곳에 기계 시간 약 8분, Neon 입력 10만(캐시 제외) · 출력 2만 5천 토큰. 모델은 측정한 줄을 가리키기만 하므로 값을 틀리게 옮길 수 없다. Neon이 틀리는 곳은 쓰임을 짐작한 색이라 그림을 보고 거른다 |
+| 레퍼런스 채우기 · 고치기(있는 것) | 화면 고르기와 판단은 Opus 5.6 · high(`ref-write`), 역할 · 이름 · 아이콘과 사진이 무엇인지는 Neon · medium(`ref-refine`) 한 번, 값은 스크립트 | 내부 스킬 `omd-fill-reference` + `scripts/fill/` + `FILL_READ_BRIEF.md` | 브랜드 2곳씩 | 2026-12-30 네이버 · 삼성 · 당근으로 시험: 훑기 1~3분, Neon 한 번에 입력 4만 6천(캐시 제외) · 출력 1만 6천 토큰, 약 2분. 모델은 측정한 줄을 가리키기만 하므로 값을 틀리게 옮길 수 없다. 여러 곳을 묶어 Astra가 검수한다 |
 | 새 레퍼런스 수집·작성 | 역할은 `wm.py pick ref-capture` · `ref-write`(지금은 Opus 5.6) | `REFERENCE_ORDER_TEMPLATE.md` + `COMPILED_PARTS.md` | 2까지 | 11월까지는 Codex `gpt-6.1-sol` · medium이 맡았다(`scripts/workers/run-queue.sh`의 기본값도 아직 sol이다). sol은 은퇴했다(오너 2026-12-10, 12-29). 그때 잰 것: 측정값을 `compile-evidence.mjs`가 내면 컴포넌트는 모델 · effort와 무관하게 같고, 시간의 77%와 거의 모든 토큰이 원자료를 읽고 파일 전체를 다시 쓰는 데 들었다 |
-| 재검증(기존 레퍼런스) | 모델 없음이 먼저: `scripts/t1/remeasure.mjs`. 달라진 값만 위의 채우기로 고친다 | `omd-fill-reference`(`replace`) | 사이트당 1 | 옛 방식(Codex sol · max, 창 있는 캡처, `make-reverify-order.py`)은 쓰지 않는다 |
+| 재검증(기존 레퍼런스) | 모델 없음이 먼저: `scripts/t1/remeasure.mjs`. 달라진 값만 위의 채우기로 고친다 | `omd-fill-reference` | 사이트당 1 | 옛 방식(Codex sol · max, 창 있는 캡처, `make-reverify-order.py`)은 쓰지 않는다 |
 | 착지 전 대조 | 모델 없음 | `scripts/t1/remeasure.mjs <id> --runs 1` | 사이트당 1 | 워커가 잰 컨트롤 전부를 창 없이 다시 잰다(9차: 778개 값 일치). 헤드라인 하나만 창 띄워 재던 일을 대신한다 |
 | 독립 검수 | Codex `gpt-6.1-sol` · high, 검수자 한 명에 3~4곳 | `make-review-order.py` + `FINAL_REVIEW_ORDER_TEMPLATE.md` | 2 | 9차: 각 7~8분, BLOCK 1 · WARN 7. 10월의 검수 3회는 max였고 high와 비교해 본 적은 없다 |
 | 재측정 | 모델 없음(스크립트) | `scripts/workers/remeasure.sh` | 사이트당 1 | 같은 것을 다시 재는 일에는 판단이 없어야 한다 |

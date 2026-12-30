@@ -2,16 +2,22 @@
  * Filling a reference (scripts/fill): what a reading may point at, what it is refused for, and that a part written into a file
  * can be read back out of it. The screens here are made up; nothing is opened.
  */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { compile, stateWords } from "../../scripts/fill/compile.mjs";
-import { fromLines, insideOf, toLines } from "../../scripts/fill/inside.mjs";
+import { compile, looksUp, stateWords } from "../../scripts/fill/compile.mjs";
+import { readFile_ } from "../../scripts/fill/file.mjs";
+import { inkOf, weigh } from "../../scripts/fill/icons.mjs";
+import { drawInside, fromLines, insideOf, linesOf, toLines } from "../../scripts/fill/inside.mjs";
 import { hashOf } from "../../scripts/fill/look.mjs";
+import { markFor, readMark, sayMark } from "../../scripts/fill/marks.mjs";
 import { agreement, partsOf, plainColour } from "../../scripts/fill/published.mjs";
 import { refusalIn } from "../../scripts/fill/robots.mjs";
-import { prepare } from "../../scripts/fill/write.mjs";
+import { toCover } from "../../scripts/fill/veil.mjs";
+import { prepare, sourceOf, textOf } from "../../scripts/fill/write.mjs";
+import { renderReference } from "../../scripts/design-md-v3/writer.mjs";
 
 const type = { family: "Pretendard, sans-serif", size: 16, weight: 600, line: 21, track: 0 };
 const text = (box: number[], words: string, more = {}) => ({ box, z: 2, text: { ...type, color: "#ffffff", on: "#0a7f3f", runs: [[...box, words, 3]], ...more } });
@@ -43,6 +49,11 @@ describe("a part in words", () => {
 describe("a reading is refused", () => {
   it.each([
     ["for a pointer that leads nowhere", { colors: [{ at: "c9", name: "x", role: "accent", use: "" }] }, "c9 is not in look.md"],
+    ["for a colour that was not read there", { colors: [{ at: "form:#123456", name: "x", role: "accent", use: "" }] }, "was not read there"],
+    ["for a size that was not read there", { type: [{ at: "form:99/400/20", name: "x", use: "" }] }, "was not read there"],
+    ["for a part that is not there", { parts: [{ ...reading.parts[0], at: "form/9" }] }, "is not a part"],
+    ["for a mark that is not there", { parts: [{ ...reading.parts[1], marks: { 2: { own: true } } }] }, "there is no mark 2"],
+    ["for a picture nobody made", { parts: [{ ...reading.parts[1], marks: { 1: { shows: "food from above" } } }] }, "does not say who made it"],
     ["for a word of the day", { parts: [{ ...reading.parts[1], words: { 1: "news" } }] }, "is a word of the day"],
     ["for a published pointer that was never read", { colors: [{ at: POINTER.replace("accent", "other"), name: "x", role: "accent", use: "" }] }, "is not in the published files"],
     ["for a published name that ends in no value", { colors: [{ at: POINTER.replace("accent", "lost"), name: "x", role: "accent", use: "" }] }, "which is not a value"],
@@ -94,4 +105,57 @@ describe("a site that refuses is not opened", () => {
 
 it("says a state in words, and leaves the browser's own ring to the browser", () => {
   expect(stateWords([])).toBe("no change"); expect(stateWords([{ on: "itself", what: "background-color", to: "rgb(255, 255, 255)" }, { on: "itself", what: "outline-style", to: "auto" }])).toBe("fill #ffffff, the browser's own ring");
+});
+
+/* ─────────── files as they are ─────────── */
+
+const REFERENCES = resolve(__dirname, "../references"), withParts = readdirSync(REFERENCES).filter((id) => { const f = join(REFERENCES, id, "DESIGN.md"); return existsSync(f) && /^- part:/m.test(readFileSync(f, "utf8")); });
+type Node_ = { kind: string; n?: number; w?: number | "full"; h?: number; pad?: string; gap?: number; fill?: string; corner?: string; shadow?: string; type?: string; ink?: string; apart?: number; inset?: [number, number?]; children: Node_[] };
+/** The elements of a drawing, each with its style and what it holds; the filler between two pushed apart is left out. */
+function elements(html: string) {
+  type El = { style: Record<string, string>; children: El[] }; const root: El = { style: {}, children: [] }, stack = [root];
+  for (const [, end, tag, attrs] of html.matchAll(/<(\/?)(div|span|i)\b([^>]*)>/g)) { if (end) { stack.pop(); continue; } const style = Object.fromEntries((/style="([^"]*)"/.exec(attrs)?.[1] ?? "").split(/;(?![^(]*\))/).filter(Boolean).map((v) => [v.slice(0, v.indexOf(":")), v.slice(v.indexOf(":") + 1)])), el: El = { style, children: [] }; if (!(tag === "i" && attrs.includes('"flex:1"'))) stack.at(-1)!.children.push(el); stack.push(el); }
+  return root.children[0];
+}
+
+describe("the files that have parts", () => {
+  it("are some", () => expect(withParts.length).toBeGreaterThanOrEqual(3));
+  it.each(withParts)("%s: every part reads back to the letter, under a heading of its own", (id) => {
+    const md = readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8"), { parts } = readFile_(md), components = md.slice(md.indexOf("\n## Components\n"), md.indexOf("\n## ", md.indexOf("\n## Components\n") + 5)), headings = [...components.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
+    expect(new Set(headings).size).toBe(headings.length);
+    for (const p of parts) { expect(headings).toContain(p.title); expect(p.strange).toEqual([]); expect(p.lines[0].startsWith("- part: ")).toBe(true); expect(linesOf(p.root as never)).toEqual(p.lines); }
+  });
+  it.each(withParts)("%s: a drawing holds every size, space, fill, corner and text style of the list", (id) => {
+    const file = readFile_(readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8")), look = looksUp(file) as { color(v: string): string | undefined; type(v: string): { size: number; weight: number; line?: number } | undefined; literal(v: string): { size: number; weight: number; line?: number } }, color = (v: string) => look.color(v) ?? v;
+    for (const p of file.parts) (function same(n: Node_, el: ReturnType<typeof elements>, at: string) {
+      const { style } = el, tall = style.height ?? style["min-height"]; if (typeof n.w === "number") expect([at, style.width]).toEqual([at, n.inset?.[1] === undefined || !style["margin-left"] ? `${n.w}px` : `calc(100% - ${Math.round((n.inset[0] + n.inset[1]) * 10) / 10}px)`]); if (n.h !== undefined) expect([at, tall]).toEqual([at, `${n.h}px`]);
+      if (n.kind === "text") { const t = look.type(n.type!) ?? look.literal(n.type!); expect([at, style.font?.startsWith(`${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} `), style.color]).toEqual([at, true, color(n.ink!)]); return; }
+      if (n.kind === "icon") return; if (n.pad) expect([at, style.padding]).toEqual([at, n.pad]); if (n.gap) expect([at, style.gap]).toEqual([at, `${n.gap}px`]); if (n.fill && !/gradient/.test(n.fill)) expect([at, style.background]).toEqual([at, color(n.fill)]); if (n.corner) expect([at, style["border-radius"]]).toEqual([at, n.corner === "round" ? "999px" : n.corner]); if (n.shadow) expect([at, style["box-shadow"]]).toEqual([at, n.shadow]);
+      if ((n as { grid?: unknown }).grid) return; let i = 0; for (const k of n.children) { for (let c = 0; c < (k.n ?? 1); c++) { expect(el.children[i], at).toBeDefined(); same(k, el.children[i++], `${at} > ${k.kind}`); } } expect([at, el.children.length]).toEqual([at, i]);
+    })(p.root as never, elements(drawInside(p.root, look)), `${id}, ${p.title}`);
+  });
+  it("and any other come out byte for byte the same when nothing changes", () => {
+    for (const id of [...withParts, "hyundaicard", "linear.app", "mercari", "line"]) { const dir = join(REFERENCES, id), made = renderReference(dir, textOf(sourceOf(id))); expect([id, made.designMd === readFileSync(join(dir, "DESIGN.md"), "utf8"), made.sidecarJson === readFileSync(join(dir, "reference.json"), "utf8")]).toEqual([id, true, true]); }
+  });
+});
+
+describe("icons and pictures", () => {
+  const photo = { kind: "picture", of: "photo", box: [0, 0, 200, 200] }, plain = () => ({ weight: "regular" });
+  it("are said in one way, and read back", () => {
+    const dot = { kind: "picture", of: "icon", box: [0, 0, 50, 49], fill: "#ffffff", children: [{ kind: "icon", box: [12, 12, 25, 24], ink: "#0a7f3f" }] };
+    for (const [node, said, words] of [[photo, { shows: "food from above", by: "users" }, "photo: food from above, square, by users"], [{ ...photo, box: [0, 0, 60, 20] }, { shows: "newspaper name", by: "the press", kind: "logo" }, "logo: newspaper name, wide, by the press"], [{ kind: "icon", box: [0, 0, 24, 24], ink: "#111111" }, { icon: "magnifying-glass" }, "magnifying-glass, regular"], [dot, { app: "envelope" }, "envelope, regular, #0a7f3f on #ffffff"], [photo, { logo: "wordmark" }, "wordmark"], [photo, { own: true }, "own shape"]] as const) {
+      const { mark, problem } = markFor(node, said, plain); expect(problem).toBeUndefined(); const [head, what] = sayMark(mark!); expect(what).toBe(words); expect(sayMark(readMark(head, what) as never)[1]).toBe(words);
+    }
+  });
+  it.each([[{ shows: "food", by: "users" }, "two to five"], [{ shows: "a very long story about one single dish", by: "users" }, "two to five"], [{ shows: "food from above", by: "someone" }, "who made it"], [{ logo: "mascot" }, "not a kind of logo"], [{ icon: "bell", own: true }, "say one of"], [{}, "say one of"]])("%j is refused", (said, why) => expect(markFor(photo, said, plain).problem).toContain(why));
+  it("holds a name against the drawing, and finds the weight by the ink", async () => {
+    const set = join(home, "icons"), ring = (r: number, w: number) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128 ${128 - r}a${r} ${r} 0 1 0 .1 0zm0 ${w}a${r - w} ${r - w} 0 1 1 -.1 0z" fill-rule="evenodd"/></svg>`, bar = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M120 24h16v208h-16z"/></svg>';
+    for (const [dir, name, svg] of [["regular", "circle", ring(100, 16)], ["bold", "circle-bold", ring(100, 40)], ["regular", "line-vertical", bar]] as const) { mkdirSync(join(set, dir), { recursive: true }); writeFileSync(join(set, dir, `${name}.svg`), svg); }
+    const cut = await sharp({ create: { width: 80, height: 80, channels: 3, background: "#ffffff" } }).composite([{ input: Buffer.from(ring(100, 38).replace("<svg", '<svg width="60" height="60"')), left: 10, top: 10 }]).png().toBuffer(), ink = await inkOf(cut, [0, 0, 80, 80]);
+    expect(await weigh(set, "circle", ink)).toMatchObject({ weight: "bold" }); expect((await weigh(set, "line-vertical", ink)).problem).toContain("does not look like"); expect((await weigh(set, "teapot", ink)).problem).toContain("not an icon of the set"); expect((await weigh(null, "circle", ink)).problem).toContain("no icon set");
+  });
+  it("covers photos and the names of people in a cut, and leaves icons, logos and the rest of the words", () => {
+    const run = (words: string, y: number) => ({ box: [0, y, 80, 20], text: { runs: [[0, y, 80, 20, words, 3]] } }), tree = { box: [0, 0, 200, 300], children: [{ box: [0, 0, 200, 200], picture: "photo", children: [run("Somebody", 170)] }, { box: [0, 210, 60, 20], picture: "small picture" }, { box: [0, 240, 24, 24], picture: "icon" }, run("Somebody", 250), run("A headline", 275)] };
+    expect(toCover(tree, ["Somebody"])).toEqual([[0, 0, 200, 200], [-2, 248, 84, 24, true]]);
+  });
 });

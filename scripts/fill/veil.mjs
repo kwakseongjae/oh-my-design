@@ -19,7 +19,7 @@ export function toCover(tree, words = []) {
   })(tree);
   const real = out.filter((b) => b[2] > 2 && b[3] > 2); return real.filter((b) => !real.some((a) => a !== b && !a[4] && holds(a, b) && (a[2] * a[3] > b[2] * b[3] || real.indexOf(a) < real.indexOf(b))));
 }
-const cross = (a, b) => { const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]); return [x, y, Math.min(a[0] + a[2], b[0] + b[2]) - x, Math.min(a[1] + a[3], b[1] + b[3]) - y]; }, holds = (a, b) => b[0] >= a[0] - 1 && b[1] >= a[1] - 1 && b[0] + b[2] <= a[0] + a[2] + 1 && b[1] + b[3] <= a[1] + a[3] + 1;
+const cross = (a, b) => { const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]); return [x, y, Math.min(a[0] + a[2], b[0] + b[2]) - x, Math.min(a[1] + a[3], b[1] + b[3]) - y]; }, holds = (a, b) => b[0] >= a[0] - 3 && b[1] >= a[1] - 3 && b[0] + b[2] <= a[0] + a[2] + 3 && b[1] + b[3] <= a[1] + a[3] + 3;
 
 export async function veil(home, part, to) {
   const sharp = createRequire(join(WEB, "package.json"))("sharp"), sweep = JSON.parse(readFileSync(join(home, "sweep", part.screen, "sweep.json"), "utf8")), { tree } = sweep.parts.find((p) => p.id === part.id), from = readFileSync(join(home, part.cut)), { width, height } = await sharp(from).metadata(), k = width / part.w, layers = [];

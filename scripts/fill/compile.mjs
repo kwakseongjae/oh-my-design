@@ -5,8 +5,9 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fromLines, insideOf, textsOf, toLines } from "./inside.mjs";
+import { fromLines, insideOf, linesOf, textsOf, toLines } from "./inside.mjs";
 import { lived, screensOf, slotsOf } from "./look.mjs";
+import { markFor, marksOf } from "./marks.mjs";
 import { PERSON } from "./veil.mjs";
 import { agreement, OFFICIAL, pixels, plainColour, publishedOf } from "./published.mjs";
 
@@ -24,7 +25,7 @@ function recipeOf(type, { inside, w, h }, { viewport, d }) {
 const both = (v) => (typeof v === "string" ? { en: v } : v);
 
 /** published: { colors: { name: value }, typography: { name: { fontSize, fontWeight, lineHeight } } }, the names the file has already. */
-export function compile(home, published = {}) {
+export function compile(home, published = {}, weighed = null) {
   const look = JSON.parse(readFileSync(join(home, "read", "look.json"), "utf8")), file = join(home, "reading.json"), reading = JSON.parse(readFileSync(existsSync(file) ? file : join(home, "ask", "read.json"), "utf8")), { plan, screens } = screensOf(home), wrong = [];
   for (const s of screens) if (look.sweeps[s.id] !== s.hash) wrong.push(`${s.id} was swept again after it was read; make the look and the reading again`);
   const official = publishedOf(home, plan.id), seenOn = (id) => { const s = screens.find((x) => x.id === id); return { kind: "screen", screen: id, surface: s.kind ?? "product", url: s.url, date: s.d.read.slice(0, 10), viewport: s.viewport }; };
@@ -46,7 +47,7 @@ export function compile(home, published = {}) {
   // A published step names a stack of faces, a page reports the ones it asked for: the same first face is the same step.
   const face = (v) => String(v).split(",")[0].replace(/["']/g, "").trim(), same = (a, b) => a.size === b.size && a.weight === b.weight && a.track === b.track && (a.from.kind === "published" ? face(a.family) === face(b.family) : a.family === b.family);
   const names = { color: (v) => colors.find((c) => c.value === v && c.token)?.name, type: (t) => { const hit = type.find((s) => same(s, t) && s.line === t.line); if (hit) return hit.name; const near = type.find((s) => same(s, t)); return near && t.line !== "normal" ? `${near.name} line ${t.line}px` : undefined; } };
-  const parts = reading.parts.map((p) => {
+  const toWeigh = [], parts = reading.parts.map((p) => {
     const hit = partAt(p.at); if (!hit) return null; const slots = slotsOf(hit.inside);
     const local = {}; for (const [n, given] of Object.entries(p.words ?? {})) { const { en: word, ko } = both(given); if (ko) local[word] = ko; const slot = slots[+n - 1]; if (!slot) { wrong.push(`${p.name}: there is no open place ${n}`); continue; } if (/[()"·|]/.test(word) || word.length > 28) wrong.push(`${p.name}: "${word}" is not a short name for a place`); if (slot.words.includes(word)) wrong.push(`${p.name}: "${word}" is a word of the day`); slot.slot = word; }
     // Words of the interface the script took for content: named by their place, copied from the page.
@@ -56,7 +57,9 @@ export function compile(home, published = {}) {
     for (const v of p.changes ?? []) { let n = 0; (function all(x) { if (x.fill === v) { x.varies = "fill"; n++; } x.children?.forEach(all); x.over?.forEach(all); })(hit.inside); if (!n) wrong.push(`${p.name}: nothing is filled with ${v}`); }
     // Who is named in the cut, for the sheet to cover: told by the name of the place, or in `people` by the words themselves.
     const people = [...textsOf(hit.inside).filter((s) => PERSON.test(s.slot ?? "")).flatMap((s) => s.many ?? [s.words]), ...(p.people ?? [])];
-    const recipe = p.type && recipeOf(p.type, hit, screens.find((s) => s.id === hit.screen)); if (recipe && !["hover", "pressed", "focus"].some((k) => recipe[k])) wrong.push(`${p.name}: a control among the tokens needs a state that was read; leave out "type" and it stays a part`); const lines = toLines(hit.inside, names), back = fromLines(lines); if (back.strange.length) wrong.push(`${p.name}: the list does not read back (${back.strange[0]})`);
+    // What the icons and pictures are. An icon's weight is measured on its cut, outside: weighed["part.mark"].
+    const marks = marksOf(hit.inside); for (const [n, said] of Object.entries(p.marks ?? {})) { const node = marks[+n - 1]; if (!node) { wrong.push(`${p.name}: there is no mark ${n}`); continue; } const key = `${p.name}.${n}`, { mark, problem } = markFor(node, said, (name) => { toWeigh.push({ key, name, cut: `sweep/${hit.screen}/parts/${hit.id}.png`, w: hit.w, box: (node.kind === "picture" ? marksOf({ children: node.children }).find((k) => k.kind === "icon") ?? node : node).box }); return weighed?.[key] ?? { weight: "regular" }; }); if (problem) wrong.push(`${key}: ${problem}`); else { node.mark = mark; if (said.logo && !said.plain) delete mark.ink; } }
+    const recipe = p.type && recipeOf(p.type, hit, screens.find((s) => s.id === hit.screen)); if (recipe && !["hover", "pressed", "focus"].some((k) => recipe[k])) wrong.push(`${p.name}: a control among the tokens needs a state that was read; leave out "type" and it stays a part`); const lines = toLines(hit.inside, names), back = fromLines(lines), again = back.strange.length ? [] : linesOf(back.root), lost = back.strange[0] ?? lines.find((l, i) => l !== again[i]); if (lost) wrong.push(`${p.name}: the list does not read back (${lost.trim()})`);
     return { name: p.name, title: both(p.title), use: both(p.use), recipe, from: seenOn(hit.screen), screen: hit.screen, id: hit.id, people, cut: `sweep/${hit.screen}/parts/${hit.id}.png`, crop: `cuts/${p.name}.png`, on: screens.find((s) => s.id === hit.screen).d.parts.find((x) => x.id === hit.id).on, w: hit.w, h: hit.h, times: hit.n, stands: hit.stands, slots: local, lines };
   }).filter(Boolean);
   const layout = lived(screens).map(({ id, url, viewport, d, hash }) => ({ screen: id, url, date: d.read.slice(0, 10), hash, width: d.page.width, tall: d.page.tall ?? d.page.height, ...columnOf(d), between: d.layout.between.filter((v) => v.px > 0 && v.n > 1).map((v) => v.px).slice(0, 2), pictures: d.parts.some((p) => p.fixed && p.w * p.h > d.page.width * d.page.fold * 0.6) ? undefined : d.pictures.share, viewport })); // a page whose blocks stay in place while it moves shows more than was laid out
@@ -67,7 +70,7 @@ export function compile(home, published = {}) {
     const values = { type: c.type }, from = {};
     for (const [field, at] of Object.entries(c.at)) { if (!FIELDS.includes(field)) { wrong.push(`${c.name}: ${field} is not a field`); continue; } const said = []; for (const [k, one] of typeof at === "string" ? [["", at]] : Array.isArray(at) ? at.map((v) => ["", v]) : Object.entries(at)) { const hit = publishedAt(one); if (!hit) continue; said.push(`${k}${k && " "}${plainColour(hit.value).replace(/^rgba\(0, 0, 0, 0\)$/, "transparent")}`); from[field] ??= hit.from; } if (said.length) values[field] = said.join(Array.isArray(at) ? " " : ", "); }
     values.use = both(c.use).en; return { name: c.name, values, from }; });
-  return { wrong, plan, id: plan.id, sweeps: screens.map((s) => ({ screen: s.id, url: s.url, date: s.d.read.slice(0, 10), hash: s.hash, width: s.d.page.width, kind: s.kind ?? "product", system: s.kind === "design-system" ? null : agreement(home, plan.id, s.d.vars) })), moves: reading.moves ?? [], short: reading.short ?? {}, scales, rounded, controls, read: screens[0].d.read.slice(0, 10), look: { line: both(reading.look.line), paragraph: both(reading.look.paragraph), points: reading.look.points.map(both), scope: reading.look.scope && both(reading.look.scope) }, colors, type, layout, states: statesOf(screens, reading.states, (v) => names.color(v) ?? v), parts, pictures: (reading.pictures ?? []).map((p) => ({ ...p, note: both(p.note) })) };
+  return { wrong, toWeigh, plan, id: plan.id, sweeps: screens.map((s) => ({ screen: s.id, url: s.url, date: s.d.read.slice(0, 10), hash: s.hash, width: s.d.page.width, kind: s.kind ?? "product", system: s.kind === "design-system" ? null : agreement(home, plan.id, s.d.vars) })), moves: reading.moves ?? [], short: reading.short ?? {}, scales, rounded, controls, read: screens[0].d.read.slice(0, 10), look: { line: both(reading.look.line), paragraph: both(reading.look.paragraph), points: reading.look.points.map(both), scope: reading.look.scope && both(reading.look.scope) }, colors, type, layout, states: statesOf(screens, reading.states, (v) => names.color(v) ?? v), parts, pictures: (reading.pictures ?? []).map((p) => ({ ...p, note: both(p.note) })) };
 }
 
 const hexOf = (v) => v.replace(/rgb\((\d+), (\d+), (\d+)\)/g, (_, r, g, b) => "#" + [r, g, b].map((n) => (+n).toString(16).padStart(2, "0")).join(""));
