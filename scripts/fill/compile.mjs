@@ -63,7 +63,7 @@ export function compile(home, published = {}, weighed = null) {
     for (const [n, said] of Object.entries(p.marks ?? {})) {
       const node = marks[+n - 1], key = `${p.name}.${n}`; if (!node) { wrong.push(`${p.name}: there is no mark ${n}`); continue; } if (said.shows?.ko) local[said.shows.en] = said.shows.ko;
       const colour = said.ink && colors.find((x) => x.name === said.ink)?.value; if (said.ink && !colour) wrong.push(`${key}: ${said.ink} is not a colour of this reading`);
-      const weigh = (name) => { const sign = node.kind === "picture" ? marksOf({ children: node.children }).find((k) => k.kind === "icon") ?? node : node; toWeigh.push({ key, part: p.name, name, ink: sign.ink, said: { filled: said.filled, colour }, cut, w: hit.w, box: sign.shape ?? sign.box }); return weighed?.[key] ?? { weight: "regular" }; };
+      const weigh = (name) => { const sign = node.kind === "picture" ? marksOf({ children: node.children }).find((k) => k.kind === "icon") ?? node : node; toWeigh.push({ key, part: p.name, name, ink: sign.ink, said: { filled: said.filled, colour, none: said.none }, cut, w: hit.w, box: sign.shape ?? sign.box }); return weighed?.[key] ?? { weight: "regular" }; };
       const { mark, none, problem } = markFor(node, said, weigh); if (problem) wrong.push(`${key}: ${problem}`); else if (none) empty.add(node); else { node.mark = mark; if (said.logo && !said.plain) delete mark.ink; }
     }
     // A place that holds a sign only at times, and holds none here, is not in the list; the box around it is.

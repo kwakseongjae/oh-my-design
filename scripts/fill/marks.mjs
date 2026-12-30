@@ -15,11 +15,10 @@ import { WEB } from "./page-model.mjs";
 
 export const shapeOf = (n) => { const [w, h] = n.off ?? n.box.slice(2), r = w / h; return r > 0.9 && r < 1.12 ? (typeof n.corner === "number" && n.corner >= Math.min(w, h) / 2 - 1 ? "round" : "square") : r > 1 ? "wide" : "tall"; };
 const kindOf = (n) => ({ film: "film", drawing: "drawing", icon: "drawing" })[n.of] ?? "photo";
-/** What a reading says of a mark, as the file keeps it: { mark }, { none } or { problem }. `weigh(name)`: the weight nearest to the measured ink, or a problem; without a name, whether there is nothing to see. */
+/** What a reading says of a mark, as the file keeps it: { mark }, { none } or { problem }. `weigh(name)`: the weight nearest to the measured ink, or a problem; without a name, the ink alone, or whether there is none. */
 export function markFor(node, said, weigh) {
   const only = ["icon", "app", "logo", "shows", "own", "none"].filter((k) => said[k]); if (only.length !== 1) return { problem: "say one of icon, app, logo, shows, own or none" };
-  if (said.none) { const found = weigh(null); return found.problem ? found : { none: true }; }
-  if (said.own) return { mark: { own: true } };
+  if (said.none || said.own) { const found = weigh(null); return found.problem ? found : said.none ? { none: true } : { mark: { own: true, ink: found.ink ?? node.ink } }; }
   if (said.logo) return LOGOS.includes(said.logo) ? { mark: { logo: said.logo, ink: node.ink } } : { problem: `${said.logo} is not a kind of logo` };
   if (said.icon || said.app) { const name = said.icon ?? said.app, found = weigh(name); if (found.problem) return found; if (said.icon) return { mark: { icon: name, weight: found.weight, ink: found.ink ?? node.ink } }; const sign = marksOf({ children: node.children }).find((k) => k.kind === "icon"); const ink = found.ink ?? sign?.ink ?? node.ink, ground = node.fill ?? node.ground ?? "#ffffff"; return ink ? { mark: { app: name, weight: found.weight, ink, ground } } : { problem: `no ink was read for the app icon ${name}` }; }
   const words = (said.shows.en ?? said.shows).trim(), n = words.split(/\s+/).length, kind = said.kind ?? kindOf(node); if (n < 2 || n > 5 || /[(),:·|"]/.test(words)) return { problem: `"${words}" is not two to five plain words` };

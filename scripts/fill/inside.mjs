@@ -64,7 +64,7 @@ function nest(items) {
   const hosts = items.filter((i) => i.kind === "box" || i.kind === "picture").sort((a, b) => area(a.box) - area(b.box)), roots = [];
   // Two cuts of one sign in one place are one sign.
   const twice = new Set(items.filter((i) => i.kind === "icon" && items.some((h) => h !== i && h.kind === "icon" && !(items.indexOf(h) > items.indexOf(i)) && over(h.box, i.box) > area(i.box) * 0.8 && area(i.box) > area(h.box) * 0.8))); items = items.filter((i) => !twice.has(i));
-  for (const i of items) { const host = hosts.find((h) => h !== i && !twice.has(h) && h.z <= i.z && area(h.box) > area(i.box) * 1.02 && over(h.box, i.box) > area(i.box) * 0.85 && (h.kind !== "picture" || area(h.box) > 1200)) ; if (host) (host.items ??= []).push(i); else roots.push(i); }
+  for (const i of items) { const host = hosts.find((h) => h !== i && !twice.has(h) && (h.z <= i.z || (h.kind === "box" && h.line && !h.fill && !h.gradient)) && /* a mere outline holds what lies in it, painted before or after */ area(h.box) > area(i.box) * 1.02 && over(h.box, i.box) > area(i.box) * 0.85 && (h.kind !== "picture" || area(h.box) > 1200)) ; if (host) (host.items ??= []).push(i); else roots.push(i); }
   // A veil that fills its picture and holds nothing is part of the picture.
   for (const h of hosts) if (h.kind === "picture" && h.items) h.items = h.items.filter((i) => !(i.kind === "box" && !i.items?.length && area(i.box) > area(h.box) * 0.8));
   return roots;

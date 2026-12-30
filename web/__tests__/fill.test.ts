@@ -48,6 +48,9 @@ describe("a part in words", () => {
     const { root, strange } = fromLines(lines) as unknown as { root: { w: number; h: number; corner: string; children: unknown[] }; strange: string[] }; expect(strange).toEqual([]); expect([root.w, root.h, root.corner, root.children.length]).toEqual([200, 260, "12px", 2]);
   });
   it("says what it does not understand", () => expect(fromLines(["- part: 10px × 10px · sparkling"]).strange).toHaveLength(1));
+  it("lets a bare outline hold what lies in it, whichever is painted first", () => {
+    const swatch = { ...button, w: 22, h: 22, tree: { box: [0, 0, 60, 60], z: 1, children: [{ box: [0, 0, 22, 22], z: 5, line: "1px solid #000000", radius: 11 }, { box: [3, 3, 16, 16], z: 4, fill: "#3b4e47", radius: 8 }, text([0, 40, 40, 20], "Green")] } }, lines = toLines(insideOf({ ...swatch, w: 60, h: 60 })); expect(lines[1]).toContain("- box: 22px × 22px · content in the middle · row · line"); expect(lines[2]).toMatch(/^ {4}- box: 16px/);
+  });
   it("names a published colour, and gives another one by its value", () => expect(toLines(insideOf(button), { color: (v: string) => (v === "#0a7f3f" ? "green" : undefined) })[0]).toContain("fill green"));
 });
 
@@ -144,7 +147,7 @@ describe("the files that have parts", () => {
       (function same(n: Node_, el: ReturnType<typeof elements>, at: string) {
         const { style } = el, tall = style.height ?? style["min-height"]; if (typeof n.w === "number") expect([at, style.width]).toEqual([at, n.inset?.[1] === undefined || !style["margin-left"] ? `${n.w}px` : `calc(100% - ${Math.round((n.inset[0] + n.inset[1]) * 10) / 10}px)`]); if (n.h !== undefined) expect([at, tall]).toEqual([at, `${n.h}px`]);
         if (n.kind === "text") { const [, name, line] = /^([a-z][a-zA-Z0-9-]*)?(?:.*? line ([\d.]+)px)?/.exec(n.type!)!, step = steps[name], own = /^([\d.]+)px\/(\d+)/.exec(n.type!); expect([at, style.font?.startsWith(`${step?.fontWeight ?? own![2]} ${step?.fontSize ?? `${own![1]}px`}/${line ? `${line}px` : step?.lineHeight ?? "normal"} `), style.color]).toEqual([at, true, color(n.ink!)]); return; }
-        if (n.kind === "icon") return; if (n.pad) expect([at, style.padding]).toEqual([at, n.pad]); if (n.gap) expect([at, style.gap]).toEqual([at, `${n.gap}px`]); if (n.fill && !/gradient/.test(n.fill)) expect([at, style.background]).toEqual([at, color(n.fill)]); if (n.corner) expect([at, style["border-radius"]]).toEqual([at, n.corner === "round" ? "999px" : n.corner]); if (n.shadow) expect([at, style["box-shadow"]]).toEqual([at, n.shadow]);
+        if (n.kind === "icon") return; if (n.pad) expect([at, style.padding]).toEqual([at, n.pad]); if (n.gap) expect([at, style.gap]).toEqual([at, `${n.gap}px`]); if (n.fill && !/gradient/.test(n.fill)) expect([at, style.background]).toEqual([at, color(n.fill)]); if (n.corner) expect([at, style["border-radius"]]).toEqual([at, n.corner === "round" ? "999px" : n.corner]); if (n.shadow) expect([at, style["box-shadow"]?.endsWith(n.shadow)]).toEqual([at, true]); expect(Object.keys(style).filter((k) => /^border(?!-radius)/.test(k)), at).toEqual([]);
         if ((n as { grid?: unknown }).grid) return; let i = 0; for (const k of n.children) { for (let c = 0; c < (k.n ?? 1); c++) { expect(el.children[i], at).toBeDefined(); same(k, el.children[i++], `${at} > ${k.kind}`); } } expect([at, el.children.length]).toEqual([at, i]);
       })(p.root as never, elements(html), `${id}, ${p.title}`);
       expect(html).not.toMatch(/<script|\son[a-z]+=|https?:\/\/(?!www\.w3\.org\/2000\/svg)/); const PUBLIC = resolve(__dirname, "../public");
@@ -158,7 +161,9 @@ describe("the files that have parts", () => {
   it.each(withParts)("%s: has the Korean of everything it says, and of nothing it does not say", (id) => {
     const md = readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8"), file = readFile_(md), text = readFileSync(resolve(__dirname, `../src/data/brand-parts/${id}.json`), "utf8"), ko = JSON.parse(text) as Record<"colors" | "type" | "parts" | "slots", Record<string, unknown>>, roles = md.slice(md.indexOf("\n### By role\n"), md.indexOf("\n#", md.indexOf("\n### By role\n") + 5));
     expect(text).not.toContain("`"); expect(Object.keys(ko.parts).sort()).toEqual(file.parts.map((p) => p.title).sort()); expect(Object.keys(ko.colors).sort()).toEqual([...roles.matchAll(/^- `([^`]+)`/gm)].map((m) => m[1]).sort());
-    for (const name of Object.keys(ko.type)) expect([name, file.type.find((s) => s.name === name)?.use]).toEqual([name, expect.any(String)]);
+    // Every use that was read on the day of these words has its Korean, and no Korean stands without a use. A use of an earlier reading may have none: the page leaves that step out.
+    const { claims } = (JSON.parse(readFileSync(join(REFERENCES, id, "reference.json"), "utf8")) as { verification_v2: { claims: Record<string, { captured: string }> } }).verification_v2, used = file.type.filter((s) => s.use).map((s) => s.name), day = (JSON.parse(text) as { read: string }).read;
+    expect(Object.keys(ko.type).filter((name) => !used.includes(name))).toEqual([]); expect(used.filter((name) => claims[`typography.${name}.use`].captured === day && !ko.type[name])).toEqual([]);
     const own = ["title", "text", "name", "price", "rate", "number", "length", "address", "date"], said = new Set(file.parts.flatMap((p) => p.lines.flatMap((l) => [/text \(([^()]+)\)/.exec(l)?.[1], /picture \(logo: ([^,]+),/.exec(l)?.[1]])).filter((w): w is string => !!w && !own.includes(w)));
     expect(Object.keys(ko.slots).filter((w) => !own.includes(w)).sort()).toEqual([...said].sort());
   });
@@ -199,6 +204,13 @@ describe("icons and pictures", () => {
     const { html, without } = draw(["- picture (photo: rocket on a launch pad, wide, by users): 90px × 60px"]); expect(pictures(html)).toEqual([]); expect(without).toEqual(["photo: rocket on a launch pad, wide, by users, 90px × 60px"]);
   });
   it("stands a company's file only where a logo of its proportions was measured", () => { expect(draw(["- logo (wordmark): 72px × 11.4px"]).html).toContain("/brand-svg/samsung/wordmark.svg"); const other = draw(["- logo (wordmark): 40px × 40px"]); expect(other.html).not.toContain("brand-svg"); expect(other.without).toHaveLength(1); });
+  it("draws a line where it was measured, inside the box, and says where a sign has no picture", () => {
+    const { html } = draw(["- box: 60px × 34px · pad 8px 16px 9px · line 1px solid brand · corner round · shadow 0px 2px 4px 0px brand", "- box: 60px × 34px · line 0 | 0 | 2px solid rgba(0, 0, 0, 0.1) | 0"]);
+    expect(html).toContain("outline:1px solid #0a7f3f;outline-offset:-1px;box-shadow:0px 2px 4px 0px brand"); expect(html).toContain("box-shadow:inset 0 -2px 0 0 rgba(0, 0, 0, 0.1)"); expect(draw(["- icon (own shape): 8px × 5px · brand"])).toMatchObject({ html: expect.stringContaining("background:#0a7f3f"), without: ["a sign of its own shape, 8px × 5px"] });
+  });
+  it("gives a picture the size it has, and 800 when none is said", () => {
+    const show = (more: object) => drawing("- part: 90px × 60px\n  - picture (photo: car on a road, wide, by the press): 90px × 60px", look, { icons: {}, stock: [{ name: "car", words: ["car"], plain: false, ...more }] })!.html; expect(show({ width: 1200, height: 800 })).toContain('width="1200" height="800"'); expect(show({})).toContain('width="800" height="800"');
+  });
   it("writes the word of a place, or a value that reads as a real one", () => {
     const list = ["- text (author): 14px/400 · brand", "- text (temperature): 14px/400 · brand", "- text (price): 14px/400 · brand", "- text (date): 14px/400 · brand"], words = (ko: boolean) => [...draw(list, { ko }).html.matchAll(/>([^<>]+)<\/span>/g)].map((m) => m[1]);
     expect(words(true)).toEqual(["글쓴이", "36.5°C", "38,000원", "12분 전"]); expect(words(false)).toEqual(["Author", "36.5°C", "38,000원", "12 min ago"]);
