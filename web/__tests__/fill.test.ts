@@ -179,7 +179,7 @@ describe("the files that have parts", () => {
   });
   it.each(withParts)("%s: says what every icon and picture is, and the page draws every part", (id) => {
     const md = readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8"), file = readFile_(md), look: PartLook = { brand: id, colors: {}, typography: {}, face: "sans-serif", ko: false, logo: {} };
-    for (const p of file.parts) { for (const n of marksOf(p.root as never) as { mark?: object }[]) expect([p.title, n.mark]).toEqual([p.title, expect.any(Object)]); expect([p.title, drawPart({ name: p.title, about: "", inside: p.lines.join("\n") }, look)]).toEqual([p.title, { html: expect.any(String), width: expect.any(Number), height: expect.any(Number) }]); }
+    for (const p of file.parts) { for (const n of marksOf(p.root as never) as { mark?: object }[]) expect([p.title, n.mark]).toEqual([p.title, expect.any(Object)]); expect([p.title, drawPart({ name: p.title, about: "", inside: p.lines.join("\n") }, look)]).toEqual([p.title, { html: expect.any(String), width: expect.any(Number), height: expect.any(Number), noLogo: p.lines.some((l) => /\blogo \((?:symbol|wordmark|combined)\)/.test(l)) }]); }
   });
   it.each(withParts)("%s: has the Korean of everything it says, and of nothing it does not say", (id) => {
     const md = readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8"), file = readFile_(md), text = readFileSync(resolve(__dirname, `../src/data/brand-parts/${id}.json`), "utf8"), ko = JSON.parse(text) as Record<"colors" | "type" | "parts" | "slots", Record<string, unknown>>, roles = md.slice(md.indexOf("\n### By role\n"), md.indexOf("\n#", md.indexOf("\n### By role\n") + 5));
@@ -237,6 +237,10 @@ describe("icons and pictures", () => {
   it("writes the word of a place, or a value that reads as a real one", () => {
     const list = ["- text (author): 14px/400 · brand", "- text (temperature): 14px/400 · brand", "- text (price): 14px/400 · brand", "- text (date): 14px/400 · brand"], words = (ko: boolean) => [...draw(list, { ko }).html.matchAll(/>([^<>]+)<\/span>/g)].map((m) => m[1]);
     expect(words(true)).toEqual(["글쓴이", "36.5°C", "38,000원", "12분 전"]); expect(words(false)).toEqual(["Author", "36.5°C", "38,000원", "12 min ago"]);
+  });
+  it("lays a picture over the empty box of its size, and not under it", () => {
+    const html = draw(["- picture (drawing: AI search sign, wide, by the company): 71px × 40px", "  - box: 68px × 37px · fill #e9f5fa · corner round"]).html; expect(pictures(html).join()).toContain("sparkle"); expect(html).toContain("background:#e9f5fa"); expect(html.match(/#e9f5fa/g)).toHaveLength(1);
+    expect(draw(["- picture (photo: fruit in a box, square, by users): 100px × 100px", "  - box: 30px × 20px · fill #e9f5fa"]).html).toContain("width:30px");
   });
   it("draws nothing for a list it does not understand, or without a size", () => { expect(drawing("- part: 10px × 10px · sparkling", look, { icons: {}, stock: [] })).toBeNull(); expect(drawing("- part: fill brand", look, { icons: {}, stock: [] })).toBeNull(); });
   it("covers photos and the names of people in a cut, and leaves icons, logos and the rest of the words", () => {

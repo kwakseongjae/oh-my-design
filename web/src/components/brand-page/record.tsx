@@ -58,6 +58,7 @@ export function Tray({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
       </div>
       <p className="kit-note">
         {t.record.note}
+        {page.drawn.some((p) => p.part.noLogo) ? ` ${t.record.noLogo}` : null}
         {" "}
         {page.partType ? <WhenHere needs={page.partType.rows.flatMap((r) => r.specimen?.needs ?? [])} otherwise={t.record.waiting}>{t.type.set(page.partType, { rest: page.ownSizes })}</WhenHere> : null}
       </p>
