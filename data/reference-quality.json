@@ -2575,8 +2575,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 7,
-      "source_count": 11,
+      "surface_count": 4,
+      "source_count": 8,
       "conflict_count": 0,
       "reason_codes": []
     },

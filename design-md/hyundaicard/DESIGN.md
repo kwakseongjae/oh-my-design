@@ -6,9 +6,6 @@ colors:
   inverse: '#ffffff'
   link-product: '#0070f0'
   link-corporate: '#1e75d6'
-  primary: '#000000'
-  muted: '#707070'
-  surface: '#f5f5f5'
 typography:
   hero:
     fontSize: 40px
@@ -58,78 +55,13 @@ typography:
     lineHeight: 16px
     fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: phone numbers and notes
-  page-heading:
-    fontSize: 28px
-    fontWeight: 600
-    lineHeight: 36px
-    fontFamily: YouandiNewKr, Saira, Asta Sans, sans-serif
-    use: heading of a group of cards at phone width
-  section-heading:
-    fontSize: 24px
-    fontWeight: 600
-    lineHeight: 32px
-    fontFamily: YouandiNewKr, Saira, Asta Sans, sans-serif
-    use: heading of a section of the home page at phone width
-  body:
-    fontSize: 14px
-    fontWeight: 500
-    lineHeight: 22px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
-    use: running text on a card's page at phone width
-  body-large:
-    fontSize: 16px
-    fontWeight: 500
-    lineHeight: 26px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
-    use: larger running text on a card's page at phone width
 rounded:
   corporate-outline-action: 3px
   carousel-control: 5px
-  button: 8px
-  filter-chip: 40px
-  filter-chip-outline: 16px
 spacing:
   nav-inline: 20
   corporate-action-inline: 29
 components:
-  button-primary:
-    type: button
-    backgroundColor: '#000000'
-    textColor: '#ffffff'
-    rounded: 8px
-    height: 56px
-    typography: 16px / 700
-    pressed: no brand change
-    focus: no brand change
-    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("신청하기", 358 x 56); called the main one because no other wide filled control is on its screen; stretched to its column, so its padding (17px 4px) does not give its width
-    use: 'Primary action of a card''s page at phone width: applies for the card (신청하기); as wide as the column, stays at the bottom of the window'
-    size: 358px x 56px
-  button-secondary:
-    type: button
-    backgroundColor: transparent
-    textColor: '#000000'
-    border: 1px solid rgba(0, 0, 0, 0.12)
-    rounded: 8px
-    height: 40px
-    padding: 9px 0px
-    typography: 14px / 500
-    pressed: no brand change
-    focus: no brand change
-    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("홈페이지 상담", 167 x 40)
-    use: Outlined button for help near the foot of the home page, two in a row (홈페이지 상담, 자주 묻는 질문)
-  filter-chip:
-    type: tab
-    backgroundColor: '#f5f5f5'
-    textColor: '#707070'
-    rounded: 40px
-    height: 40px
-    padding: 9px 12px
-    typography: 14px / 700
-    pressed: 'bg #000000, fg #ffffff'
-    focus: no brand change
-    selected: 'bg #000000, fg #ffffff'
-    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("Premium", 85.6 x 40); selected read on "전체", 2026-12-30
-    use: Chip that chooses a line of cards in the row above the list of cards (Premium, Boutique, Summit CE); one is chosen
   product-card-link:
     type: card
     backgroundColor: transparent
@@ -251,19 +183,6 @@ components:
     size: 280px x 78px
     states: default captured 2026-07-13; no pointer-state sample
     use: Product-home quick-menu box beside the login widget (상담·문의 …)
-  filter-chip-outline:
-    type: tab
-    backgroundColor: transparent
-    textColor: rgba(0, 0, 0, 0.64)
-    border: 1px solid rgba(0, 0, 0, 0.08)
-    rounded: 16px
-    height: 32px
-    padding: 0px 12px 0px 10px
-    typography: 12px / 700
-    pressed: no brand change
-    focus: no brand change
-    states: rest, pressed, focus measured 2026-12-30 in a 390 x 844 window ("추천", 66.8 x 32)
-    use: Smaller outlined chip in the second row, a small coloured picture before the word (추천, 해외여행); narrows the list by benefit
 fonts:
   roles:
     display: YouandiNewKr
@@ -381,12 +300,6 @@ The prior DIVE-only red and green content tags are omitted: they were not observ
 
 Keyboard focus draws a third blue, `#005fcc` (`rgb(0, 95, 204)`), as an `outline-style: auto` ring on every control probed on 2026-09-29 (§14). It is not a palette role: on the product home it comes from a site `:focus` rule, and on the corporate route it is consistent with the browser default.
 
-### Product screens at phone width
-
-- **primary** (`#000000`): Fill of the main button and of the chosen chip; the same black as the text. Read on www.hyundaicard.com, 2026-12-30.
-- **muted** (`#707070`): Label of a chip that is not chosen. Read on www.hyundaicard.com, 2026-12-30.
-- **surface** (`#f5f5f5`): Fill of a chip that is not chosen. Read on www.hyundaicard.com, 2026-12-30.
-
 ## Typography
 
 ### Faces by surface and script
@@ -443,7 +356,7 @@ The captured product home establishes hierarchy through a 40px YouandiNewKr head
 
 ### Responsive Behavior
 
-Three product screens were read at phone width (390 x 844, 2026-12-30): the home page, the page of one card and the list of cards. The rest of the evidence is desktop at 1440×900. It establishes typography and default component values on the listed routes, not a responsive contract. Preserve the surface split and remeasure at target breakpoints before assigning mobile dimensions, stacking behavior, or touch states.
+The supplied evidence is desktop-only at 1440×900. It establishes typography and default component values on the listed routes, not a responsive contract. Preserve the surface split and remeasure at target breakpoints before assigning mobile dimensions, stacking behavior, or touch states.
 
 ## Elevation & Depth
 
@@ -587,12 +500,6 @@ The 2026-07-13 packet captured default styles only (`interactionCount: 0`, `inte
 | Empty | Not observed |
 | Skeleton | Not observed |
 
-### Product screens at phone width
-
-- A card's page has one filled button, black, at the bottom of the window. It does not change when pressed.
-- A chip that is not chosen takes the look of the chosen one when pressed: `#f5f5f5` with `#707070` becomes `#000000` with `#ffffff`.
-- Headings are set in Youandi New here too; buttons, chips and running text in the device's face.
-
 ## Do's and Don'ts
 
 ### Do
@@ -602,7 +509,6 @@ The 2026-07-13 packet captured default styles only (`interactionCount: 0`, `inte
 - Preserve the product/corporate split: black-and-white foundation, product link #0070F0, corporate link #1E75D6.
 - Keep the observed product navigation and card links transparent and borderless.
 - Use the 3px corporate outline action only for the corporate-information context from which it was measured.
-- Give a product page one main action: wide, black (`#000000`), a white label, corners of 8px.
 
 ### Don't
 
@@ -628,3 +534,4 @@ When using the verified current Hyundai Card web cues, prompt for a restrained b
 ## Governance
 
 ### Known Gaps
+
