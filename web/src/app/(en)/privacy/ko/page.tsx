@@ -55,8 +55,8 @@ export default function PrivacyKoPage() {
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
           oh-my-design은 회원가입·로그인이 없는 오픈소스 서비스입니다. 이름·이메일
           등 개인을 식별하는 정보를 요청하지 않으며, 데이터를 판매하거나 광고에
-          이용하지 않습니다. 서비스 개선을 위해 수집하는 익명 이용 통계의 범위를
-          아래와 같이 안내합니다.
+          이용하지 않습니다.{event ? " 다만 새해 포스터 행사에서는 사진 한 장을 고르고 포스터에 이름을 적으실 수 있습니다. 저희는 그 이름을 받지 않으며, 사진은 제13조에 적은 대로만 다룹니다." : null}{" "}
+          서비스 개선을 위해 수집하는 익명 이용 통계의 범위를 아래와 같이 안내합니다.
         </p>
 
         <Section n={1} title="개인정보의 처리 목적">
@@ -71,6 +71,10 @@ export default function PrivacyKoPage() {
             않습니다. IP 주소는 자체 카운터에 저장하지 않습니다.
             Vercel Web Analytics는 페이지 조회 시 페이지 경로, 유입 경로(리퍼러),
             국가, 기기 유형만 집계하며 쿠키나 브라우저 저장소를 쓰지 않습니다.</p>
+          {event ? (
+            <p>새해 포스터 행사에서는 고르신 사진 한 장, 쿠키에 담긴 임의의 번호, 장수를 세려고
+              원래 값이 드러나지 않게 바꾼 값, 봇 확인에 쓰는 요청 정보를 처리합니다(제13조).</p>
+          ) : null}
         </Section>
 
         <Section n={3} title="개인정보의 처리 및 보유 기간">
@@ -85,7 +89,7 @@ export default function PrivacyKoPage() {
             있습니다.</p>
           <ul className="ml-4 list-disc space-y-1">
             <li>Google LLC (Google Analytics, Search Console) — 이용 통계 및 검색 성과 분석</li>
-            <li>Vercel, Inc. — 웹사이트 호스팅 및 쿠키 없는 페이지 조회 통계(Web Analytics)</li>
+            <li>Vercel, Inc. — 웹사이트 호스팅 및 쿠키 없는 페이지 조회 통계(Web Analytics){event ? ", 새해 포스터 행사의 봇 확인(BotID)" : null}</li>
             <li>Upstash, Inc. — 인기 레퍼런스 집계(개인정보 미포함){event ? ", 새해 포스터 행사의 하루 장수 세기(제13조)" : null}</li>
             {event ? <li>OpenAI — 새해 포스터 그리기(동의하고 보내신 사진 한 장)</li> : null}
           </ul>
@@ -150,7 +154,7 @@ export default function PrivacyKoPage() {
 
         <Section n={9} title="개인정보의 안전성 확보 조치">
           <p>최소 수집 원칙, 접근 통제, IP 미수집을 통해 개인정보를 안전하게
-            관리합니다.</p>
+            관리합니다.{event ? " 새해 포스터 행사에서는 IP 주소를 원래 값이 드러나지 않게 바꾼 값만 저장합니다(제13조)." : null}</p>
         </Section>
 
         <Section n={10} title="개인정보 보호책임자">
@@ -192,6 +196,9 @@ export default function PrivacyKoPage() {
               요청 횟수를 셉니다. 쿠키가 없으면 번호 대신 IP 주소와 브라우저 정보(User-Agent)를
               합쳐 바꾼 값을 씁니다. IP 주소 자체와 사진은 저장하지 않습니다. 쿠키와 이 기록은
               한국 시간으로 다음에 오는 오전 9시에 지워집니다.</p>
+            <p>AI로 그리는 포스터를 요청하시면 Vercel BotID가 브라우저에서 확인용 코드를 실행하고,
+              Vercel이 그 결과와 요청 정보(헤더)를 검사해 자동화된 프로그램이 보낸 요청인지
+              판단합니다.</p>
           </Section>
         ) : null}
 

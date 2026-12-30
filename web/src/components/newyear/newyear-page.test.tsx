@@ -34,7 +34,7 @@ describe("while the event is closed", () => {
   });
   it("the privacy pages do not speak of it", () => {
     const [en, ko] = privacy();
-    for (const text of [en, ko]) expect(text).not.toMatch(/OpenAI|New Year|새해|\bny\b|제13조\)|장수/);
+    for (const text of [en, ko]) expect(text).not.toMatch(/OpenAI|New Year|새해|\bny\b|제13조\)|제13조에|장수|BotID|bot check|봇 확인/);
     expect([en.includes("Last updated: December 28, 2026"), ko.includes("시행일자: 2026년 12월 28일")]).toEqual([true, true]);
     expect(numbers(ko)).toEqual(Array.from({ length: 13 }, (_, i) => i + 1));
   });
@@ -66,6 +66,23 @@ describe("while it is open", () => {
       "The New Year poster event sets one more cookie, ny : a random number, used only to count your posters of the day and deleted at the next 9:00 a.m., Korean time.",
       "count posters and requests under those values at Upstash", "We store neither the IP address itself nor the photo.",
       "with no personal data. What the New Year poster event counts for each visitor is deleted at the next 9:00 a.m., Korean time.",
+    ]) expect(en).toContain(said);
+  });
+  it("they leave nothing standing that the event makes untrue, and say that the bot check looks at who asks", () => {
+    const [en, ko] = privacy();
+    for (const said of [
+      "광고에 이용하지 않습니다. 다만 새해 포스터 행사에서는 사진 한 장을 고르고 포스터에 이름을 적으실 수 있습니다. 저희는 그 이름을 받지 않으며, 사진은 제13조에 적은 대로만 다룹니다. 서비스 개선을",
+      "새해 포스터 행사에서는 고르신 사진 한 장, 쿠키에 담긴 임의의 번호, 장수를 세려고 원래 값이 드러나지 않게 바꾼 값, 봇 확인에 쓰는 요청 정보를 처리합니다(제13조).",
+      "쿠키 없는 페이지 조회 통계(Web Analytics), 새해 포스터 행사의 봇 확인(BotID)",
+      "IP 미수집을 통해 개인정보를 안전하게 관리합니다. 새해 포스터 행사에서는 IP 주소를 원래 값이 드러나지 않게 바꾼 값만 저장합니다(제13조).",
+      "AI로 그리는 포스터를 요청하시면 Vercel BotID가 브라우저에서 확인용 코드를 실행하고, Vercel이 그 결과와 요청 정보(헤더)를 검사해 자동화된 프로그램이 보낸 요청인지 판단합니다.",
+    ]) expect(ko).toContain(said);
+    for (const said of [
+      "in plain language. The New Year poster event also handles a photo; it has a section of its own below.",
+      "store your IP address in our own counters. For the New Year poster event we store only a value that does not show the original address.",
+      "We do not receive the names. The event handles the one photo you choose, the random number in its cookie, the values used for counting and the request details used for the bot check;",
+      "(hosting and cookieless page-view analytics, and the bot check of the New Year poster event) and",
+      "Vercel uses its result and the headers of the request to tell whether an automated program sent it.",
     ]) expect(en).toContain(said);
   });
   it("it has its own title and picture, and the notice is shared under its own title", async () => {

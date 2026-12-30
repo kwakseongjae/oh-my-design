@@ -56,6 +56,7 @@ export default function PrivacyPage() {
             We don&apos;t sell your data and we don&apos;t run ads. This page
             explains the little we do collect — anonymous analytics, to learn
             what&apos;s useful — in plain language.
+            {event ? " The New Year poster event also handles a photo; it has a section of its own below." : null}
           </p>
         </Section>
 
@@ -81,7 +82,16 @@ export default function PrivacyPage() {
           <p>
             We <strong className="font-medium text-foreground">never</strong>{" "}
             store your IP address in our own counters.
+            {event ? " For the New Year poster event we store only a value that does not show the original address." : null}
           </p>
+          {event ? (
+            <p>
+              The New Year poster event is an exception: there you choose a photo and can write names on the
+              poster. We do not receive the names. The event handles the one photo you choose, the random
+              number in its cookie, the values used for counting and the request details used for the bot
+              check; see &ldquo;New Year poster event&rdquo; below.
+            </p>
+          ) : null}
         </Section>
 
         <Section title="Cookies & identifiers">
@@ -112,7 +122,7 @@ export default function PrivacyPage() {
         <Section title="Who processes the data">
           <p>
             We use <strong className="font-medium text-foreground">Google Analytics</strong> for analytics, plus{" "}
-            <strong className="font-medium text-foreground">Vercel</strong> (hosting and cookieless page-view analytics) and{" "}
+            <strong className="font-medium text-foreground">Vercel</strong> (hosting and cookieless page-view analytics{event ? ", and the bot check of the New Year poster event" : null}) and{" "}
             <strong className="font-medium text-foreground">Upstash</strong> (counters). We also use{" "}
             <strong className="font-medium text-foreground">Google Search Console</strong> to see aggregated, anonymized search
             performance (no personal data).
@@ -163,6 +173,10 @@ export default function PrivacyPage() {
               Upstash. Without the cookie, we use a value made from your IP address and browser details
               (User-Agent) together instead of the number. We store neither the IP address itself nor the
               photo. The cookie and these counts are deleted at the next 9:00 a.m., Korean time.
+            </p>
+            <p>
+              When you ask for an AI poster, Vercel BotID runs a check in your browser, and Vercel uses its
+              result and the headers of the request to tell whether an automated program sent it.
             </p>
           </Section>
         ) : null}
