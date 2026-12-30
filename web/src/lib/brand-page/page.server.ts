@@ -33,7 +33,7 @@ import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { placeOf, say, type NoteSource, type NoteValue } from "./notes";
 import { brandNotes, partWords } from "./notes.server";
 import { namesIn, partsOf as partsOfFile } from "@/lib/parts";
-import { drawnOf, rolesOf, trayOf, type DrawnPart, type PartWords, type RoleGroup } from "./record";
+import { drawnOf, hasOwnSizes, rolesOf, standInsOf, trayOf, type DrawnPart, type PartWords, type RoleGroup } from "./record";
 import { SCRIPT_LANG } from "./faces.server";
 import { faceFor, firstFamily, glyphsFor, isSystemFace, labelOf, lineFor, plainName, sampleFor, type ColorModel, type ComponentSample, type Face, type FontFace, type Swatch, type ToldButton, type TypeStep } from "./recorded";
 import { editionOf, recordedOf } from "./recorded.server";
@@ -116,6 +116,8 @@ export interface BrandPageModel {
   drawn: { part: DrawnPart; span: number }[];
   /** The type steps those parts name, and in which faces they are set here. */
   partType: TypeSection | null;
+  /** Some of their texts have a size of their own and name no step: they are set in this site's face, and the page says so. */
+  ownSizes: boolean;
   parts: Part[];
   /** In the places the drawn parts leave free. */
   told: ToldPart[];
@@ -531,7 +533,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   const components = under("Components"), typography = map(frontmatter.typography);
   const partType = words ? typeOf(id, recorded, map(map(frontmatter.fonts).faces), locale, words, new Set(partsOfFile(components).flatMap((p) => [...namesIn(p.inside)]))) : null;
   const setIn = new Map((partType?.rows ?? []).flatMap((r) => (r.specimen ? [[r.name, `${r.specimen.css}, ${OWN_FACE[locale]}`] as const] : [])));
-  const drawn = words ? trayOf(drawnOf({ id, brand: entry.name, components, colors: map(frontmatter.colors), typography, words, ko: locale === "ko", logo: partLogos(id), faces: { of: (step) => setIn.get(step) ?? OWN_FACE[locale], other: [...setIn.values()][0] ?? OWN_FACE[locale] } })) : [];
+  const drawn = words ? trayOf(drawnOf({ id, brand: entry.name, components, colors: map(frontmatter.colors), typography, words, ko: locale === "ko", logo: partLogos(id), faces: { of: (step) => setIn.get(step) ?? OWN_FACE[locale], other: OWN_FACE[locale] }, standIns: standInsOf(map(map(frontmatter.fonts).faces)) })) : [];
 
   const about: About | null = notes ? {
     lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),
@@ -581,7 +583,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     about,
     type,
     shape,
-    drawn, partType: drawn.length ? partType : null,
+    drawn, partType: drawn.length ? partType : null, ownSizes: drawn.length > 0 && partsOfFile(components).some((p) => hasOwnSizes(p.inside)),
     parts,
     told,
     logos: logosOf(id),

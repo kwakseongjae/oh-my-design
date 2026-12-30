@@ -341,6 +341,7 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     source.status === "verified_v2" ? t.verified(days[0] ?? source.verifiedAt, days.at(-1)) : t.unverified,
     ...(source.refusedOn ? [t.refuses(source.refusedOn)] : []),
   ];
+  // Places that robots.txt closes are said before any rule, and give way only to a value.
   const shut = source.shut && !source.refusedOn ? t.shut(source.shut.places, source.shut.day) : null;
   const ordered = ORDER[options.for ?? "web"].flatMap((line) => (lines[line] ? [`- ${lines[line]}`] : []));
   const tail = [
@@ -349,16 +350,16 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     DO_NOT_INVENT[lang],
   ];
   const rules = rulesOf(source);
+  let said = shut;
   const compose = (n: number) => {
     const shown = rules.slice(0, n).map((r) => `- ${r.kind === "do" ? t.do : t.dont}: ${r.text}`);
     const blocks = options.for === "message" ? [shown, ordered] : [ordered, shown];
-    return [head.join("\n"), ...blocks.filter((block) => block.length).map((block) => block.join("\n")), tail.join("\n")].join("\n\n") + "\n";
+    return [[...head, ...(said ? [said] : [])].join("\n"), ...blocks.filter((block) => block.length).map((block) => block.join("\n")), tail.join("\n")].join("\n\n") + "\n";
   };
   // The values, the addresses and the last sentence always fit; whole rules are dropped from the end until all does.
+  if (compose(0).length > BRIEF_LIMIT) said = null;
   let shown = rules.length;
   while (shown > 0 && compose(shown).length > BRIEF_LIMIT) shown--;
   if (!shown) notInBrief.push("rules");
-  const made = compose(shown), withShut = shut && made.replace(`${head.at(-1)}\n`, (last) => `${last}${shut}\n`);
-  // Said where there is room for it: a value or a rule is worth more here, and the page says it in any case.
-  return { text: withShut && withShut.length <= BRIEF_LIMIT ? withShut : made, values, notInBrief };
+  return { text: compose(shown), values, notInBrief };
 }

@@ -58,7 +58,8 @@ export function Tray({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
       </div>
       <p className="kit-note">
         {t.record.note}
-        {page.partType ? <WhenHere needs={page.partType.rows.flatMap((r) => r.specimen?.needs ?? [])}>{" "}{t.type.set(page.partType, true)}</WhenHere> : null}
+        {" "}
+        {page.partType ? <WhenHere needs={page.partType.rows.flatMap((r) => r.specimen?.needs ?? [])} otherwise={t.record.waiting}>{t.type.set(page.partType, { rest: page.ownSizes })}</WhenHere> : null}
       </p>
     </section>
   );

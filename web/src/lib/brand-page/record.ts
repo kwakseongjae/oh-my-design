@@ -4,6 +4,7 @@
  * such section. The Korean words are kept beside the file (data/brand-parts/<id>.json), one for each that the file has.
  */
 import { namesIn, partsOf, type Part } from "@/lib/parts";
+import { SUBSTITUTE_LABEL } from "@/lib/mcp/substitutes";
 import { drawPart, type PartLook } from "@/lib/parts/draw";
 
 export type RoleKey = "grounds" | "text" | "lines" | "accents" | "status";
@@ -13,6 +14,7 @@ export interface RoleGroup { key: RoleKey; colors: RoleColor[] }
 export interface PartWords { read: string; colors: Record<string, string>; type: Record<string, string>; parts: Record<string, { title: string; use: string; on?: string }>; slots: Record<string, string> }
 export interface DrawnPart { title: string; use: string; html: string; width: number; height: number; ground: string | null; copy: string }
 
+const COLOR = /^(?:#[0-9a-f]{3,8}|(?:rgb|hsl|oklch|oklab)a?\([\d.,%/ a-z-]+\))$/i;
 const GROUPS: Record<string, RoleKey> = { Grounds: "grounds", Text: "text", Lines: "lines", Accents: "accents", Status: "status" };
 const sectionUnder = (markdown: string, heading: string) => new RegExp(`^### ${heading}\\n([\\s\\S]*?)(?=^### |^## |(?![\\s\\S]))`, "m").exec(markdown)?.[1] ?? "";
 
@@ -25,7 +27,8 @@ export function rolesOf(colors: string, ko?: PartWords["colors"]): RoleGroup[] {
     const row = /^- `([^`]+)`(?: \(`([^`]+)`\))?: (.+)$/.exec(line.trim());
     if (!row || !groups.length) continue;
     const [, name, hex, said] = row, use = ko ? ko[name] : said;
-    if (use) groups.at(-1)!.colors.push({ value: hex ?? name, use });
+    // The page puts it into a style: only what is a colour goes there.
+    if (use && COLOR.test(hex ?? name)) groups.at(-1)!.colors.push({ value: hex ?? name, use });
   }
   return groups.filter((g) => g.colors.length);
 }
@@ -37,21 +40,29 @@ export function shownColor(value: string): string {
 }
 
 type Map_ = Record<string, unknown>;
-const typeLine = (raw: unknown) => { const t = (raw ?? {}) as Map_; return [[t.fontSize, t.lineHeight].filter(Boolean).join(" / "), t.fontWeight && `weight ${t.fontWeight}`, t.letterSpacing && t.letterSpacing !== "0px" && `tracking ${t.letterSpacing}`, t.fontFamily].filter(Boolean).join(", "); };
+/** The faces in the file that stand in for another, each with the script it is chosen for: family → "latin". */
+export function standInsOf(faces: Map_): Map<string, string> {
+  return new Map(Object.values(faces).flatMap((face) => Object.entries(((face as Map_ | null)?.substitutes ?? {}) as Map_).flatMap(([script, s]) => { const family = (s as Map_ | null)?.family; return typeof family === "string" ? [[family, script] as const] : []; })));
+}
+const labelled = (stack: unknown, standIns: ReadonlyMap<string, string>) => String(stack).split(",").map((name) => { const plain = name.trim().replace(/^["']|["']$/g, ""), script = standIns.get(plain); return script ? `${plain} (${script}: ${SUBSTITUTE_LABEL})` : name.trim(); }).join(", ");
+const typeLine = (standIns: ReadonlyMap<string, string>) => (raw: unknown) => { const t = (raw ?? {}) as Map_; return [[t.fontSize, t.lineHeight].filter(Boolean).join(" / "), t.fontWeight && `weight ${t.fontWeight}`, t.letterSpacing && t.letterSpacing !== "0px" && `tracking ${t.letterSpacing}`, t.fontFamily && labelled(t.fontFamily, standIns)].filter(Boolean).join(", "); };
 /** A part as something to hand to an agent: what it is, its list, and every value that the list calls by name. */
-export function partText(brand: string, id: string, part: Part, colors: Map_, typography: Map_): string {
+export function partText(brand: string, id: string, part: Part, colors: Map_, typography: Map_, standIns: ReadonlyMap<string, string> = new Map()): string {
   const names = namesIn(part.inside), called = (from: Map_, say: (v: unknown) => string) => Object.entries(from).filter(([n]) => names.has(n)).map(([n, v]) => `- ${n}: ${say(v)}`);
-  const paints = called(colors, String), steps = called(typography, typeLine);
+  const paints = called(colors, String), steps = called(typography, typeLine(standIns));
   return [`${brand}: ${part.name}`, part.about, "", part.inside, ...(paints.length ? ["", "Colours", ...paints] : []), ...(steps.length ? ["", "Type", ...steps] : []), "", `From https://oh-my-design.kr/${id}/design.md`].join("\n");
 }
 
+/** Whether a list has a text whose size is written out and not one of the file's steps: it names no face, so none of the brand's is shown for it. */
+export const hasOwnSizes = (inside: string) => /^\s*- (?:\d+ × )?text .*?: [\d.]+px\/\d+/m.test(inside);
+
 /** Every part of the file, drawn from its text alone. */
-export function drawnOf({ id, brand, components, colors, typography, words, ko, logo, faces }: { id: string; brand: string; components: string; colors: Map_; typography: Map_; words: PartWords; ko: boolean; logo: PartLook["logo"]; /** The faces that a step, and a text without one, are set in here. */ faces: { of: (step: string) => string; other: string } }): DrawnPart[] {
+export function drawnOf({ id, brand, components, colors, typography, words, ko, logo, faces, standIns }: { id: string; brand: string; components: string; colors: Map_; typography: Map_; words: PartWords; ko: boolean; logo: PartLook["logo"]; /** The faces that a step, and a text without one, are set in here. */ faces: { of: (step: string) => string; other: string }; standIns: ReadonlyMap<string, string> }): DrawnPart[] {
   const set = Object.fromEntries(Object.entries(typography).map(([name, t]) => [name, t && typeof t === "object" ? { ...t, fontFamily: faces.of(name) } : t]));
   return partsOf(components).flatMap((part) => {
     const said = words.parts[part.name], drawn = drawPart(part, { brand: id, colors, typography: set, face: faces.other, logo, ko, slots: words.slots });
     if (!said || !drawn) return [];
-    return [{ title: ko ? said.title : part.name, use: ko ? said.use : part.about, ...drawn, ground: said.on ? String(colors[said.on] ?? said.on) : null, copy: partText(brand, id, part, colors, typography) }];
+    return [{ title: ko ? said.title : part.name, use: ko ? said.use : part.about, ...drawn, ground: said.on ? String(colors[said.on] ?? said.on) : null, copy: partText(brand, id, part, colors, typography, standIns) }];
   });
 }
 

@@ -51,13 +51,13 @@ describe("a site that refuses automated reading", () => {
   }, 60_000);
 
   it("or only closes places in its robots.txt: then the page and the brief name those that values were read on", () => {
-    expect(lineOf("baemin", "ko")).toContain("자동 읽기를 막는 곳: baemin.com, ceo.baemin.com(2026년 12월 30일 확인).");
+    expect(lineOf("baemin", "ko")).toContain("자동 읽기를 막는 곳: www.baemin.com, ceo.baemin.com(2026년 12월 30일 확인).");
     for (const { id } of REGISTRY) {
       const at = shutPlaces(id), read = JSON.stringify(loadDetail(id)?.referenceAst?.evidence?.surfaces?.map((s) => s.url) ?? []);
       if (at) for (const place of at.places) expect(read, `${id}: no value was read on ${place}`).toContain(place);
       const brief = briefOf(id).text, said = brief.match(/^Closed to automated reading: .*$/gm) ?? [];
-      // The brief says it where it has room.
-      if (!at) expect(said, id).toEqual([]); else if (!said.length) expect(brief.length, id).toBeGreaterThan(850);
+      // The brief says it before any rule, and only a value takes its place.
+      if (!at) expect(said, id).toEqual([]); else if (!said.length) { expect(brief, id).not.toMatch(/^- Do(?:n't)?: /m); expect(brief.length, id).toBeGreaterThan(850); }
       if (at) expect(lineOf(id, "en"), id).toContain(`Closed to automated reading: ${at.places.join(", ")}`);
     }
   }, 180_000);
