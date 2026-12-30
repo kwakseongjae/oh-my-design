@@ -1,5 +1,7 @@
 # Filling references to Karrot's depth: what we found, and the way we do it (30 Dec 2026)
 
+> 12/30 20:00: the aim and the steps below are replaced by `CONTRACT.md` after the owner asked to learn from shadcn.io/design and Refero. What was found about screens and costs still holds.
+
 Owner, 30 Dec 19:20: think about how to research and fill the ten at the level of Karrot; make a skill of what we learn, for repairing and adding references
 later; a pipeline that collects fast and yields quality in quantity at a low cost in tokens and machine time; Neon and Opus mixed in a fitting ratio.
 
