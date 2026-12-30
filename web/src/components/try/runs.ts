@@ -1,6 +1,7 @@
 /**
  * What was sent to an agent, word for word, and which agent answered on which day. The picture beside a sentence
- * (public/try) is what came back; a sentence is never edited without a new run.
+ * (public/try) is what came back; a sentence is never edited without a new run. Two are not plain captures: the slides are
+ * set in Pretendard, because the deck names Malgun Gothic, and the app screen is cut below Muse's own top bar.
  */
 import type { AgentId } from "@/data/agent-marks";
 import data from "@/data/try-runs.json";
