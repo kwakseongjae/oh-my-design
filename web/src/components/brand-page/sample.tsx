@@ -12,13 +12,14 @@ const vars = (paint: Paint, prefix = "") => Object.fromEntries(VARS.flatMap(([ke
 export function Sample({ sample: s, word, still = false }: { sample: ComponentSample; /** Its label when the file quotes none. */ word: string; still?: boolean }) {
   const paint = (...keys: string[]) => s.states.find((state) => keys.includes(state.key))?.paint ?? {};
   const hover = paint("hover"), press = paint("pressed", "active"), focus = paint("focus");
+  const pressState = s.press ?? (s.states.some((state) => state.key === "pressed" || state.key === "active") ? "read" : "unrecorded");
   const label = labelOf(s, word);
   const props = {
     className: "bp-pt",
     "data-type": s.type,
+    "data-press": pressState,
     style: {
       ...vars({ fill: s.fill, text: s.text, border: s.borderCss, shadow: s.shadow }), ...vars(hover, "h-"), ...vars(press, "a-"), ...vars(focus, "f-"),
-      ...(focus.shadow && !focus.outline ? { "--f-ol": "none" } : {}),
       borderRadius: s.radius, height: s.height, padding: s.padding, fontSize: s.fontSize, fontWeight: s.fontWeight,
     } as CSSProperties,
   };

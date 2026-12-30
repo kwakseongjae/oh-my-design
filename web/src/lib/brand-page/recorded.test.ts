@@ -210,7 +210,7 @@ describe("components", () => {
       shadow: "0 2px 4px rgba(3, 199, 90, 0.24)",
       fill: "color-mix(in srgb, rgb(0, 0, 0) 6%, #03a94d)",
     });
-    expect(paintOf("hover", "overlay ::after #000000 opacity 0→0.04; bg stays #06a96c", { fill: "#06a96c" })).toEqual({
+    expect(paintOf("hover", "overlay ::after behind label #000000 opacity 0→0.04; bg stays #06a96c", { fill: "#06a96c" })).toEqual({
       fill: "color-mix(in srgb, #000000 4%, #06a96c)",
     });
     expect(paintOf("hover", "::before overlay (black) at opacity 0.1", { fill: "#ef7014" })).toEqual({
@@ -339,6 +339,185 @@ describe("components", () => {
     expect(paintOf("focus", "outline auto 1px #005fcc", filled)).toBeNull();
     // `outline none` or `opacity 1` alone produces no visible change from rest.
     expect(sampleOf("button", v("noop", { bg: "#f3ede9", fg: "#000000", radius: "8px", focus: "opacity 1 (Tab #18)", extras: { pressed: "outline none" } }), none)?.states).toEqual([]);
+  });
+
+  it("classifies press as read, unread or unrecorded in the component data (points 1 & 2)", () => {
+    const base = { bg: "#df0011", fg: "#ffffff", radius: "8px", hover: "bg #b3000e" };
+    expect(sampleOf("button", v("read", { ...base, extras: { pressed: "bg #8f000b" } }), none)?.press).toBe("read");
+    expect(sampleOf("button", v("unread-hncb", { ...base, extras: { pressed: "bg #b3000e; border #df0011; hover shadow and transform retained" } }), none)?.press).toBe("unread");
+    expect(sampleOf("button", v("unread-idus", { ...base, extras: { pressed: "::before overlay at opacity 0.2" } }), none)?.press).toBe("unread");
+    expect(sampleOf("button", v("unread-same-as-rest", { ...base, extras: { pressed: "bg #df0011" } }), none)?.press).toBe("unread");
+    expect(sampleOf("button", v("unrecorded-absent", base), none)?.press).toBe("unrecorded");
+    expect(sampleOf("button", v("unrecorded-explicit", { ...base, extras: { pressed: "unmeasured" } }), none)?.press).toBe("unrecorded");
+  });
+
+  it("allowlists only whole harmless notes in brackets and rejects contradicting or unknown notes (point 4)", () => {
+    const rest = { fill: "#091723", text: "#ffffff", border: "1px solid #091723" };
+    // Allowlisted whole notes.
+    expect(paintOf("pressed", "bg #444444 (same as hover)", rest)).toEqual({ fill: "#444444" });
+    expect(paintOf("pressed", "bg #444444 (:active)", rest)).toEqual({ fill: "#444444" });
+    expect(paintOf("pressed", "bg #444444 (measured 2026-09-29)", rest)).toEqual({ fill: "#444444" });
+    expect(paintOf("pressed", "bg #444444 (self)", rest)).toEqual({ fill: "#444444" });
+    expect(paintOf("pressed", "fg #8a8a8a (label)", rest)).toEqual({ text: "#8a8a8a" });
+    expect(paintOf("focus", "outline 2px solid #007bff, offset 2px (authored ring)", rest)).toEqual({ outline: "2px solid #007bff", outlineOffset: "2px" });
+    expect(paintOf("focus", "bg #f7f9fa (background tint only, no ring or outline) — measured 2026-09-29", rest)).toEqual({ fill: "#f7f9fa" });
+    // Review counterexamples and contradictions stay unread.
+    expect(paintOf("hover", "#abc (ink)", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff (svg)", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff (text #000)", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff (authored, plus fg #000)", rest)).toBeNull();
+    expect(paintOf("pressed", "bg #fff (same as hover, plus border #000)", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff (same as hover)", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff (bg unchanged)", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff (label)", rest)).toBeNull();
+    expect(paintOf("hover", "#abc (label)", rest)).toBeNull();
+    expect(paintOf("focus", "bg #fff (authored ring)", rest)).toBeNull();
+    expect(paintOf("hover", "ring 0 0 0 2px #1a1c20 (unchanged)", rest)).toBeNull();
+    expect(paintOf("hover", "bg #e6e6e6 (field wrapper)", rest)).toBeNull();
+  });
+
+  it("rejects duplicate property writes except one overlay over a new fill (point 5)", () => {
+    const rest = { fill: "#112233", text: "#ffffff", shadow: "0 1px 2px rgba(0,0,0,0.1)" };
+    expect(paintOf("hover", "bg #000000; overlay #ffffff at 0.5", rest)).toEqual({
+      fill: "color-mix(in srgb, #ffffff 50%, #000000)",
+    });
+    expect(paintOf("hover", "overlay #ffffff at 0.5; bg #000000", rest)).toBeNull();
+    expect(paintOf("hover", "overlay #ffffff at 0.5; overlay #000000 at 0.5", rest)).toBeNull();
+    expect(paintOf("hover", "bg #000000; overlay #ffffff at 0.5; overlay #000000 at 0.5", rest)).toBeNull();
+    expect(paintOf("hover", "bg #000000; bg #111111", rest)).toBeNull();
+    expect(paintOf("focus", "shadow 0 2px 4px #000000; ring 0 0 0 2px #ffffff", rest)).toBeNull();
+    expect(paintOf("focus", "ring 0 0 0 2px #ffffff; shadow 0 2px 4px #000000", rest)).toBeNull();
+    expect(paintOf("focus", "outline 2px solid #0066cc offset 2px, offset 4px", rest)).toBeNull();
+  });
+
+  it("folds overlay colour alpha into opacity over opaque fills and rejects translucent or gradient fills (point 6)", () => {
+    expect(paintOf("hover", "overlay #0008 at 0.5", { fill: "#ffffff" })).toEqual({
+      fill: "color-mix(in srgb, #000000 26.7%, #ffffff)",
+    });
+    expect(paintOf("hover", "overlay rgba(0, 0, 0, 0.5) at 0.5", { fill: "#ffffff" })).toEqual({
+      fill: "color-mix(in srgb, rgb(0, 0, 0) 25%, #ffffff)",
+    });
+    expect(paintOf("hover", "overlay #ffffff at 0.2", { fill: "LINEAR-GRADIENT(90deg, #111111, #222222)" })).toBeNull();
+    expect(paintOf("hover", "overlay #eeeff1 at 0.24 via ::before", { fill: "transparent" })).toBeNull();
+    expect(paintOf("hover", "overlay #000000 at 0.1 via ::before", { fill: "rgba(0, 0, 0, 0.5)" })).toBeNull();
+    expect(paintOf("hover", "overlay #000000 at 0.1 via ::before", { fill: "#ffffff80" })).toBeNull();
+  });
+
+  it("rejects invalid CSS, unvalidated arrow ends, wrong arities and bare none (point 7)", () => {
+    const rest = { fill: "#112233", text: "#ffffff", border: "1px solid #112233" };
+    expect(paintOf("hover", "bg 1→#fff", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff -> 2px solid #000", rest)).toBeNull();
+    expect(paintOf("hover", "opacity 2 -> 0.5", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff; shadow 1 1", rest)).toBeNull();
+    expect(paintOf("hover", "shadow 0px 2px", rest)).toBeNull();
+    expect(paintOf("hover", "shadow 0px 2px -4px #000", rest)).toBeNull();
+    expect(paintOf("hover", "shadow 0px #000 2px", rest)).toBeNull();
+    expect(paintOf("hover", "shadow 0px 2px #000 #fff", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff; translateY(1px, 2px)", rest)).toBeNull();
+    expect(paintOf("hover", "scaleX(0.9, 1.0)", rest)).toBeNull();
+    expect(paintOf("hover", "translateY(2)", rest)).toBeNull();
+    expect(paintOf("hover", "border 2 solid #fff", rest)).toBeNull();
+    expect(paintOf("hover", "none", rest)).toBeNull();
+    expect(paintOf("hover", "bg #12345", rest)).toBeNull();
+    expect(paintOf("hover", "bg rgba(1, 2, 3, 4, 5)", rest)).toBeNull();
+    expect(paintOf("hover", "transform none", rest)).toEqual({ transform: "none" });
+    expect(paintOf("hover", "deco: none", rest)).toEqual({ underline: "none" });
+  });
+
+  it("refuses bg paint on gradient controls and ambiguous ::after or full-box overlays (point 12)", () => {
+    expect(paintOf("hover", "bg #604058", { fill: "LINEAR-GRADIENT(145deg, #111, #222)" })).toBeNull();
+    expect(paintOf("focus", "box-shadow 0 0 0 4px #ffffff + outline 2px solid #016ae7", { fill: "linear-gradient(145deg, #111, #222)" })).toEqual({
+      shadow: "0 0 0 4px #ffffff",
+      outline: "2px solid #016ae7",
+    });
+    // Odoo-style gradient named in `use` drops every state that paints the background.
+    const odoo = sampleOf("button", v("hero-cta", {
+      bg: "#714b67", fg: "#ffffff", border: "1px solid #714b67", radius: "6.4px",
+      hover: "bg #604058; border 1px solid #5a3c52",
+      focus: "bg #604058; box-shadow 0 0 0 4px rgba(134,102,126,0.5)",
+      use: "All states retain linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0)) over the background.",
+    }), none)!;
+    expect(odoo.states).toEqual([]);
+    // A control merely sitting on a hero gradient keeps its own bg states.
+    const onHero = sampleOf("button", v("cta-hero", {
+      bg: "#00b7ff", fg: "#ffffff", radius: "8px",
+      hover: "bg rgba(0, 183, 255, 0.9)",
+      use: "Hero Contact us link, 192px wide on the dark gradient.",
+    }), none)!;
+    expect(onHero.states).toEqual([{ key: "hover", paint: { fill: "rgba(0, 183, 255, 0.9)" } }]);
+    // SOCAR and Banksalad overlays with ::after or "over the full box" stay unread unless placement is stated.
+    expect(paintOf("pressed", "transform scale(0.92); overlay ::after rgba(242,243,248,0.66) over the full box; bg stays #0078ff", { fill: "#0078ff" })).toBeNull();
+    expect(paintOf("pressed", "overlay ::after rgba(20,26,36,0.06); transform scale(0.95)", { fill: "#ffffff" })).toBeNull();
+    expect(paintOf("hover", "overlay ::after #000000 opacity 0→0.04; bg stays #06a96c", { fill: "#06a96c" })).toBeNull();
+    expect(paintOf("hover", "overlay ::after behind the label #000000 opacity 0→0.04", { fill: "#06a96c" })).toEqual({
+      fill: "color-mix(in srgb, #000000 4%, #06a96c)",
+    });
+  });
+
+  it("drops states whose record names an arrow/icon rotation and leaves prose-only notes alone (point 13)", () => {
+    const shiftee = sampleOf("button", v("features-expander", {
+      bg: "#dcedfd", fg: "#004dc1", radius: "5px",
+      hover: "bg #badbfa, fg #0a2864, underline",
+      focus: "fg #0a2864 (Tab #23)",
+      extras: {
+        pressed: "bg #badbfa, fg #0a2864, underline",
+        states: "probe on /ko/pricing: hover and pressed fill #badbfa, turn the label #0a2864 and rotate its arrow icon; transition all 0.3s ease",
+      },
+    }), none)!;
+    expect(shiftee.states).toEqual([{ key: "focus", paint: { text: "#0a2864" } }]);
+    expect(shiftee.press).toBe("unread");
+    const moin = sampleOf("button", v("button-carousel", {
+      bg: "#ffffff", fg: "#555555", border: "1px solid #e0e0e0", radius: "8px",
+      hover: "bg #e6f2ff; fg #007bff; border #e6f2ff",
+      use: "Next-review button; The arrow is a PNG; computed text color changes do not prove recoloring its pixels.",
+    }), none)!;
+    expect(moin.states).toHaveLength(1);
+  });
+
+  it("rejects values over 300 chars and finishes long near misses within 50ms (point 14)", () => {
+    const rest = { fill: "#091723", text: "#ffffff" };
+    expect(paintOf("hover", "bg #ffffff" + " ".repeat(300), rest)).toBeNull();
+    const cases = [
+      "bg x" + " ".repeat(20_000) + "x",
+      "translateY(" + "1".repeat(20_000) + "x)",
+      "bg x" + " ".repeat(270) + "x",
+      "translateY(" + "1".repeat(260) + "x)",
+      "self bg: " + " ".repeat(260) + "x",
+      "bg #ffffff " + "(".repeat(120) + "note" + ")".repeat(120),
+    ];
+    const start = performance.now();
+    for (const c of cases) expect(paintOf("hover", c, rest)).toBeNull();
+    expect(performance.now() - start).toBeLessThan(50);
+  });
+
+  it("bounds transform movement to 12px and scale to [0.8, 1.2] (point 15)", () => {
+    const rest = { fill: "#091723", text: "#ffffff" };
+    expect(paintOf("hover", "translateY(-12px)", rest)).toEqual({ transform: "translateY(-12px)" });
+    expect(paintOf("hover", "translateX(12px)", rest)).toEqual({ transform: "translateX(12px)" });
+    expect(paintOf("pressed", "scale(0.8)", rest)).toEqual({ transform: "scale(0.8)" });
+    expect(paintOf("hover", "scale(1.2)", rest)).toEqual({ transform: "scale(1.2)" });
+    expect(paintOf("hover", "matrix(0.95, 0, 0, 0.95, 0, -12)", rest)).toEqual({ transform: "matrix(0.95, 0, 0, 0.95, 0, -12)" });
+    expect(paintOf("hover", "scale(9)", rest)).toBeNull();
+    expect(paintOf("hover", "scale(0.79)", rest)).toBeNull();
+    expect(paintOf("hover", "scale(1.21)", rest)).toBeNull();
+    expect(paintOf("hover", "translateY(100px)", rest)).toBeNull();
+    expect(paintOf("hover", "translateY(-13px)", rest)).toBeNull();
+    expect(paintOf("hover", "translateY(50%)", rest)).toBeNull();
+    expect(paintOf("hover", "matrix(1, 0, 0, 1, 0, -20)", rest)).toBeNull();
+    expect(paintOf("hover", "matrix(1.5, 0, 0, 1.5, 0, 0)", rest)).toBeNull();
+    expect(paintOf("hover", "matrix(0, 1, -1, 0, 0, 0)", rest)).toBeNull();
+  });
+
+  it("judges visual change on the control's real fill and plate ground, not white (point 16)", () => {
+    // Dark plate: translucent white hover doubles alpha and IS visible over #131318.
+    const pill = sampleOf("button", v("pill-city", { bg: "rgba(255,255,255,0.1)", fg: "#ffffff", radius: "64px", hover: "rgba(255,255,255,0.2)" }), none)!;
+    expect(pill.states).toEqual([{ key: "hover", paint: { fill: "rgba(255,255,255,0.2)" } }]);
+    // Dark fill: white to 50% white text IS visible over #111111 (would vanish on white).
+    const darkText = sampleOf("button", v("dark-btn", { bg: "#111111", fg: "#ffffff", radius: "8px", hover: "fg rgba(255, 255, 255, 0.5)" }), none)!;
+    expect(darkText.states).toEqual([{ key: "hover", paint: { text: "rgba(255, 255, 255, 0.5)" } }]);
+    // Hahow chip: black at 0.65 over #eff2f6 is within 6 channels of #595959, so still looks like rest.
+    const chip = sampleOf("button", v("category-chip", { bg: "#eff2f6", fg: "#595959", radius: "4px", focus: "fg rgba(0, 0, 0, 0.65)" }), none)!;
+    expect(chip.states).toEqual([]);
   });
 
   it("keeps the states in one order and leaves out one that looks like rest", () => {
