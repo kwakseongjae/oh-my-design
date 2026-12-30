@@ -733,6 +733,7 @@ function withTimeout<T>(work: Promise<T>, ms: number, label: string): Promise<T>
   return Promise.race([work, expiry]).finally(() => clearTimeout(timer));
 }
 
+if (refusalOf(homepage)) process.exit(REFUSED_EXIT); // on the list of sites that refuse: not opened
 const browser = await launchBrowser({ executablePath: chromePath });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const cssByUrl = new Map<string, string>();

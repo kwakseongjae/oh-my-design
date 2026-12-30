@@ -309,6 +309,10 @@ test -n "${COLLECTOR:-}" || { echo "capture_blocked: bundled collector not found
 
 필수 산출물은 `evidence.json` 하나이며 schema version, surface URL, selector, computed style, FontFaceSet, `@font-face` source, interaction state, component fingerprint와 coverage를 포함한다. hover/focus/pressed는 state-specific computed snapshot으로 남고, 안전하게 열 수 있는 menu/dialog/form-error/tab/toast는 `interactions[]`의 trigger/target/state로 남는다. `tokens.json`, `.live-inspect-proof.json`, `structure.json`은 이 bundle의 하위 projection으로만 만든다.
 
+### 자동 읽기를 막는 사이트
+
+collector는 자동 브라우저를 거절한 것으로 확인된 사이트 목록을 안에 갖고 있고, 그 사이트는 주소로도 리다이렉트로도 열지 않는다. 목록에 있거나 이번에 거절한 사이트면 한 줄(`refuses an automated browser`)을 쓰고 exit 3으로 끝난다. 그 사이트의 읽기는 거기서 끝이다. browser-harness, `curl`, WebFetch, 다른 주소로 다시 열지 않고, 아래 fast-path도 쓰지 않는다. 사용자에게 그 한 줄을 그대로 알리고, 사용자가 이미 가진 자료나 다른 곳에 공개된 공식 디자인 문서로만 이어 간다.
+
 ### Fast-path: browser-harness (있으면 우선)
 
 `shutil.which("browser-harness")` 또는 `command -v browser-harness`로 detect. 있고 `browser-harness --doctor` 가 `[ok ] chrome running` 띄우면 fast-path:

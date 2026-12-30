@@ -7,7 +7,7 @@
 // Extraction order: og:image → twitter:image. Missing hits print `null`;
 // the UI falls back to the gradient-logo thumbnail for those refs.
 
-import { refusalOf } from "./lib/open-browser.mjs";
+import { fetchUrl } from "./lib/open-browser.mjs";
 
 const SITES = [
   ["apple", "https://developer.apple.com/design/human-interface-guidelines"],
@@ -95,10 +95,7 @@ function absolutize(ogUrl, pageUrl) {
 const out = {};
 await Promise.all(SITES.map(async ([id, url]) => {
   try {
-    const listed = refusalOf(url);
-    if (listed) throw listed;
-    const res = await fetch(url, {
-      redirect: "follow",
+    const res = await fetchUrl(url, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; OMDBot/1.0)" },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

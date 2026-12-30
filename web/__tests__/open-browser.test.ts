@@ -12,22 +12,23 @@ import type { Page, Response } from "playwright-core";
 import { REGISTRY_BY_ID } from "../src/data/registry.generated";
 import record from "../src/data/refusing-sites.json";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { launchBrowser, openUrl, phoneAgent, refusal, refusalOf, Refused, REFUSED_EXIT, siteOf } from "../scripts/lib/open-browser.mjs";
+import { fetchUrl, launchBrowser, openUrl, phoneAgent, refusal, refusalOf, Refused, REFUSED_EXIT, siteOf } from "../scripts/lib/open-browser.mjs";
 
-const handed = vi.hoisted(() => ({ launch: [] as unknown[], context: [] as unknown[], listeners: [] as ((response: unknown) => void)[] }));
+const handed = vi.hoisted(() => ({ launch: [] as unknown[], context: [] as unknown[], listeners: [] as ((response: unknown) => void)[], cdp: [] as [string, unknown][], paused: null as null | ((event: unknown) => void) }));
 vi.mock("playwright-core", () => ({
   chromium: {
     launch: async (options: unknown) => {
       handed.launch.push(options);
       return {
         version: () => "159.0.1.2",
-        newContext: async (context: unknown) => { handed.context.push(context); return { on: (_: string, listener: (response: unknown) => void) => handed.listeners.push(listener) }; },
+        newBrowserCDPSession: async () => ({ on: (_: string, listener: (event: unknown) => void) => { handed.paused = listener; }, send: async (...call: [string, unknown]) => { handed.cdp.push(call); } }),
+        newContext: async (context: unknown) => { handed.context.push(context); return { on: (event: string, listener: (response: unknown) => void) => { if (event === "response") handed.listeners.push(listener); } }; },
       };
     },
   },
 }));
 
-beforeEach(() => { handed.launch.length = handed.context.length = handed.listeners.length = 0; vi.spyOn(console, "error").mockImplementation(() => {}); });
+beforeEach(() => { handed.cdp.length = handed.launch.length = handed.context.length = handed.listeners.length = 0; vi.spyOn(console, "error").mockImplementation(() => {}); });
 afterEach(() => { process.exitCode = undefined; vi.restoreAllMocks(); });
 
 describe("what the browser is given", () => {
@@ -197,6 +198,34 @@ describe("a refusal", () => {
   });
 });
 
+describe("a site on the list that something leads to", () => {
+  const sites = Object.values(record.references).flatMap((entry) => entry.sites);
+
+  it("is not asked for by any browser: each document is held, a listed one fails, any other goes on", async () => {
+    await launchBrowser();
+    expect(handed.cdp).toEqual([["Fetch.enable", { patterns: [{ urlPattern: "*", resourceType: "Document", requestStage: "Request" }] }]]);
+    const answer = (url: string) => { handed.cdp.length = 0; handed.paused!({ requestId: "1", request: { url } }); return handed.cdp; };
+    for (const site of sites) for (const url of [`https://${site}/`, `http://www.${site}:8080/a?b=c`]) expect(answer(url), url).toEqual([["Fetch.failRequest", { requestId: "1", errorReason: "BlockedByClient" }]]);
+    for (const url of ["https://served.test/", `https://served.test/?next=https://www.${sites[0]}/`, `https://not-${sites[0]}/`]) expect(answer(url), url).toEqual([["Fetch.continueRequest", { requestId: "1" }]]);
+    expect(process.exitCode).toBeUndefined();
+  });
+
+  it("is not asked for by a tool without a browser, at the first address or at the end of a redirect", async () => {
+    const asked: string[] = [], leads: Record<string, string> = { "https://moved.test/a": "/b", "https://moved.test/b": `https://www.${sites[1]}/x`, "https://fine.test/": "https://fine.test/home" };
+    vi.stubGlobal("fetch", async (url: string, options: RequestInit) => {
+      asked.push(url);
+      expect(options.redirect).toBe("manual");
+      return leads[url] ? new Response(null, { status: 302, headers: { location: leads[url] } }) : new Response("here");
+    });
+    await expect(fetchUrl(`https://www.${sites[2]}/`)).rejects.toBeInstanceOf(Refused);
+    await expect(fetchUrl("https://moved.test/a", { headers: { accept: "*/*" } })).rejects.toThrow(`www.${sites[1]} refuses an automated browser (on record, ${record.seen}), asked for moved.test`);
+    await expect(fetchUrl("https://moved.test/c")).rejects.toBeInstanceOf(Refused);
+    expect(await (await fetchUrl("https://fine.test/")).text()).toBe("here");
+    expect(asked).toEqual(["https://moved.test/a", "https://moved.test/b", "https://fine.test/", "https://fine.test/home"]);
+    vi.unstubAllGlobals();
+  });
+});
+
 describe("the list of sites that refuse", () => {
   const listed = Object.entries(record.references);
 
@@ -210,5 +239,14 @@ describe("the list of sites that refuse", () => {
     }
     const sites = listed.flatMap(([, entry]) => entry.sites);
     expect(new Set(sites).size).toBe(sites.length);
+  });
+
+  it("is inside the collector that ships as a skill, in both copies", () => {
+    for (const path of [COLLECTOR, `.claude/${COLLECTOR}`]) {
+      const text = readFileSync(join(ROOT, path), "utf8"), start = text.indexOf("// web/src/data/refusing-sites.json");
+      expect(start, path).toBeGreaterThan(0);
+      const own = text.slice(start, text.indexOf("\n// ", start + 1));
+      for (const [id, { sites }] of listed) for (const site of sites) expect(own.includes(JSON.stringify(site)), `${path} ${id} ${site}`).toBe(true);
+    }
   });
 });

@@ -13,12 +13,14 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { captureService } from "../../scripts/workers/capture.mjs";
-import { REFUSED_EXIT } from "./lib/open-browser.mjs";
+import { launchBrowser, openUrl, refuse, Refused, refusing, REFUSED_EXIT } from "./lib/open-browser.mjs";
 
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(WEB, "..");
 const TMP = mkdtempSync(join(tmpdir(), "omd-refusals-"));
 
+/** What leads to the other site: a new window, one behind a redirect, a frame, a picture. */
+const LEADS = (other) => `<!doctype html><title>Leads away</title><a id="window" target="_blank" href="${other}/kept-window">a</a><a id="hop" target="_blank" href="/hop-kept-window">b</a><iframe src="${other}/kept-frame"></iframe>`;
 const PAGE = `<!doctype html><html lang="en"><title>A shop</title><style>button{background:#123456;color:#fff;height:44px;width:140px;border:0}button:hover{background:#654321}</style>
 <h1>A shop</h1><p>${"Words in a paragraph. ".repeat(60)}</p>${"<button>Buy now</button><a href='#more'>More</a>".repeat(12)}<script>fetch("/seen?webdriver=" + navigator.webdriver)</script></html>`;
 /** Every document asked for, by name, and the user agents it was asked with. */
@@ -27,10 +29,12 @@ const server = createServer((request, response) => {
   const url = new URL(request.url, "http://shop.test");
   const name = url.pathname.slice(1);
   if (name === "seen") { webdriver.add(url.searchParams.get("webdriver")); return response.writeHead(204).end(); }
-  if (request.headers["sec-fetch-dest"] !== "document") return response.writeHead(404).end();
+  if (!["document", "iframe"].includes(request.headers["sec-fetch-dest"])) return response.writeHead(404).end();
   const agents = asked.get(name) ?? asked.set(name, []).get(name);
   agents.push(request.headers["user-agent"]);
   if (name.startsWith("hop")) return response.writeHead(302, { location: `http://127.0.0.1:${server.address().port}/end-${name}?allow=0` }).end();
+  if (name === "refresh") return response.writeHead(200, { "content-type": "text/html" }).end(`<title>moving</title><meta http-equiv="refresh" content="0;url=http://127.0.0.1:${server.address().port}/kept-refresh">`);
+  if (name === "leads") return response.writeHead(200, { "content-type": "text/html" }).end(LEADS(`http://127.0.0.1:${server.address().port}`));
   const served = agents.length <= Number(url.searchParams.get("allow"));
   response.writeHead(served ? 200 : 403, { "content-type": "text/html; charset=utf-8" }).end(served ? PAGE : "<title>no</title>");
 });
@@ -72,6 +76,49 @@ async function listed() {
   const [{ sites: [site] }] = Object.values(json(join(WEB, "src/data/refusing-sites.json")).references), out = join(TMP, "listed.json");
   const { code, lines } = await run(PROBE, [`https://${site}/`, "--survey", ...FAST, "--out", out], { OMD_CHROME_PATH: join(TMP, "no-browser") });
   same("probe, a site on the list: exit, lines, loads", [code, lines, json(out).boot.loads], [REFUSED_EXIT, 1, 0]);
+}
+
+/** The collector that ships, alone in a folder, given a site on the list and a browser that would say it was started. */
+async function shipped() {
+  const [{ sites: [site] }] = Object.values(json(join(WEB, "src/data/refusing-sites.json")).references), alone = join(TMP, "alone"), started = join(TMP, "started"), stub = join(TMP, "browser.sh");
+  mkdirSync(alone);
+  cpSync(join(ROOT, "skills/omd-reference-capture/scripts/capture-reference-evidence.mjs"), join(alone, "collector.mjs"));
+  writeFileSync(stub, `#!/bin/sh\ntouch "${started}"\nexit 1\n`, { mode: 0o755 });
+  const { code, lines } = await run(join(alone, "collector.mjs"), [`https://www.${site}/`, "--id", "listed", "--out", join(alone, "bundle.json")], { OMD_CHROME_PATH: stub });
+  same("the shipped collector alone, a site on the list: exit, lines, browser started, bundle", [code, lines, existsSync(started), existsSync(join(alone, "bundle.json"))], [REFUSED_EXIT, 1, false, false]);
+}
+
+/** Whatever leads to a site that refuses, it is not asked. 127.0.0.1 is made one here, so nobody's site is in this test. */
+async function kept() {
+  const spoken = console.error;
+  console.error = () => {};
+  const other = `http://127.0.0.1:${port}`;
+  refuse(new Refused(other, other, "a test"));
+  const browser = await launchBrowser();
+  try {
+    const context = await browser.newContext(), page = await context.newPage();
+    await openUrl(page, at("leads", 9), { waitUntil: "load" });
+    for (const id of ["window", "hop"]) { const opened = context.waitForEvent("page"); await page.click(`#${id}`); await (await opened).waitForTimeout(400); }
+    same("a page whose frame and windows lead to a site that refuses: still read, its site not refused", [await page.title(), refusing(at("leads", 9))], ["Leads away", false]);
+    const redirect = await openUrl(page, at("hop-kept", 9), { waitUntil: "load" }).catch((error) => error);
+    same("a redirect to a site that refuses ends the reading, for both sites", [redirect instanceof Refused, refusing(at("hop-kept", 9))], [true, true]);
+    same("what the site that refuses was asked", [...asked.keys()].filter((name) => /^(end-hop-)?kept/.test(name)), []);
+  } finally {
+    await browser.close();
+    console.error = spoken;
+    process.exitCode = undefined;
+  }
+}
+
+/** The same with a refresh in the page, in a process of its own, since the site that led there counts as refused too. */
+async function refreshed() {
+  const program = `const { launchBrowser, openUrl, refuse, Refused } = await import(${JSON.stringify(new URL("./lib/open-browser.mjs", import.meta.url).href)});
+    refuse(new Refused("http://127.0.0.1:${port}", "http://127.0.0.1:${port}", "a test"));
+    const page = await (await (await launchBrowser()).newContext()).newPage();
+    const error = await openUrl(page, "${at("refresh", 9)}", { waitUntil: "load", wait: 800 }).catch((thrown) => thrown);
+    process.exit(error instanceof Refused ? 3 : 0);`;
+  const { code } = await run("--input-type=module", ["-e", program]);
+  same("a refresh to a site that refuses: exit, requests", [code, count("refresh"), count("kept-refresh")], [REFUSED_EXIT, 1, 0]);
 }
 
 async function service() {
@@ -136,7 +183,8 @@ async function phone() {
 }
 
 try {
-  await Promise.all([probe(), listed(), service(), runner(), collector(), others(), phone()]);
+  await Promise.all([probe(), listed(), shipped(), service(), runner(), collector(), others(), phone(), refreshed()]);
+  await kept();
   const agents = new Set([...asked.values()].flat());
   same("user agents without the word HeadlessChrome", [...agents].filter((agent) => !agent.includes("HeadlessChrome")), []);
   same("navigator.webdriver, as the pages saw it", [...webdriver], ["true"]);
