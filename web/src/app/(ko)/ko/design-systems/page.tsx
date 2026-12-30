@@ -7,9 +7,12 @@ import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
 import { BrandList } from "@/components/brand-list/brand-list";
 import { brandList } from "@/lib/brand-list.server";
 import { REFERENCE_COUNT } from "@/lib/catalog-count";
+import { collectionLd } from "@/lib/collection-ld";
 import { KO_CATALOG_PATH } from "@/lib/i18n/ko-detail";
 import { getInstallCounts } from "@/lib/install-counts.server";
-import { DEFAULT_OG_IMAGE, SITE_ORIGIN } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
+import { shareImage } from "@/lib/share-card/section";
+import { SITE_ORIGIN } from "@/lib/site";
 import { getViewCounts } from "@/lib/view-counts.server";
 
 export const revalidate = 3600;
@@ -18,34 +21,17 @@ const COPY = ARCHIVE_COPY.ko;
 const TITLE = COPY.meta.title(REFERENCE_COUNT);
 const DESCRIPTION = COPY.meta.description(REFERENCE_COUNT);
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: {
-    canonical: KO_CATALOG_PATH,
-    languages: { ko: KO_CATALOG_PATH, en: "/design-systems", "x-default": "/design-systems" },
-  },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: KO_CATALOG_PATH, type: "website", locale: "ko_KR", images: [DEFAULT_OG_IMAGE] },
-};
+export const metadata: Metadata = pageMetadata({
+  title: TITLE, description: DESCRIPTION, path: KO_CATALOG_PATH, locale: "ko",
+  languages: { ko: KO_CATALOG_PATH, en: "/design-systems", "x-default": "/design-systems" }, image: shareImage("home", "ko"),
+});
 
 export default async function KoreanDesignSystemsPage() {
   const [installs, views] = await Promise.all([getInstallCounts(), getViewCounts()]);
   const list = brandList("ko", { installs, views });
   const url = `${SITE_ORIGIN}${KO_CATALOG_PATH}`;
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      inLanguage: "ko",
-      name: COPY.h1,
-      url,
-      isPartOf: { "@type": "WebSite", name: "oh-my-design", url: SITE_ORIGIN },
-      mainEntity: {
-        "@type": "ItemList",
-        numberOfItems: list.rows.length,
-        itemListElement: list.rows.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name, url: `${SITE_ORIGIN}${r.href}` })),
-      },
-    },
+    collectionLd({ name: COPY.h1, description: DESCRIPTION, path: KO_CATALOG_PATH, locale: "ko", items: list.rows.map((r) => ({ name: r.name, path: r.href })) }),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",

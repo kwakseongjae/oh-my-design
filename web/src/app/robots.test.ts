@@ -24,7 +24,7 @@ describe("robots.txt", () => {
   it("lets share-card fetchers reach every og:image path the site emits", () => {
     // Twitterbot, facebookexternalhit and Slackbot fall under `*`, and they
     // honour it: a card image under a disallowed prefix renders as no image.
-    const imagePaths = ["/og-image.png", "/og/reference?id=toss", "/og/blog?slug=x&locale=ko"];
+    const imagePaths = ["/og/home-en.jpg?v=1", "/og/brand?id=toss&lang=ko&v=1", "/og/blog?slug=x&locale=ko"];
     for (const rule of [robots().rules].flat()) {
       const disallow = [rule.disallow ?? []].flat();
       for (const path of imagePaths) {

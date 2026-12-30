@@ -29,8 +29,8 @@
 .kit-panel .kit-card[aria-checked="true"]:focus-visible{outline-offset:2px;z-index:1}
 
 /* actions */
-.kit .kit-pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 22px;border-radius:var(--sq-r-pill);font-weight:600;font-size:16px;line-height:1.2;letter-spacing:-.012em;white-space:nowrap;cursor:pointer;background:var(--sq-panel);color:var(--sq-ink);transition:background-color .2s,transform .2s var(--ease)}
-.kit .kit-pill:hover{background:var(--sq-panel-hover)}
+.kit .kit-pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 22px;border-radius:var(--sq-r-pill);font-weight:600;font-size:16px;line-height:1.2;letter-spacing:-.012em;white-space:nowrap;cursor:pointer;--pill:var(--sq-panel);background:var(--pill);color:var(--sq-ink);transition:background-color .2s,transform .2s var(--ease)}
+.kit .kit-pill:hover{--pill:var(--sq-panel-hover)}
 .kit .kit-pill:active{transform:scale(.98)}
 .kit .kit-pill-primary{background:var(--sq-btn);color:var(--sq-on-btn)}
 .kit .kit-pill-primary:hover{background:var(--sq-btn-hover)}
@@ -95,7 +95,17 @@
   html[data-scheme="device"] .kit-agent img[data-light]{display:none}
   html[data-scheme="device"] .kit-agent img[data-dark]{display:block}
 }
-.kit-agents{display:flex;gap:4px;--size:26px}
+/* three of them on a button: the middle one stands in front, with a thin gap in the button's colour around it */
+.kit-agents{display:flex;align-items:center;isolation:isolate;--size:26px;--gap:1.5px}
+.kit-agents img{flex:none;width:var(--size);height:var(--size);object-fit:contain}
+.kit-agents img+img{margin-left:calc(var(--size)*-.2)}
+.kit-agents img:nth-child(2){position:relative;z-index:1;filter:drop-shadow(var(--gap) 0 0 var(--pill)) drop-shadow(calc(var(--gap)*-1) 0 0 var(--pill)) drop-shadow(0 var(--gap) 0 var(--pill)) drop-shadow(0 calc(var(--gap)*-1) 0 var(--pill))}
+
+/* what to do for one, in order */
+.kit-steps{counter-reset:n}
+.kit-steps li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:9px 0;line-height:1.65}
+.kit-steps li::before{content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--sq-panel);font-size:14px;font-weight:600}
+.kit-steps b{font-weight:640}
 
 /* the agents as cells: name, how it connects, its mark in the corner */
 .kit-agent-cells{--cols:3;--cols-s:2}

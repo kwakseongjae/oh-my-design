@@ -4,7 +4,7 @@
 
 **Drop-in MCP server. 500+ brand design references. Zero AI calls. Free & open.**
 
-Give your coding agent (Claude Desktop, Cursor, Cline, Continue, Codex) instant access to a curated catalog of 500+ brand DESIGN.md files — Toss, Stripe, Linear, Apple, Airbnb, Coupang, and hundreds more — exposed as MCP resources, tools, and prompts.
+Give your coding agent (Claude Desktop, Grok Build, Cline, Continue, Codex) instant access to a curated catalog of 500+ brand DESIGN.md files — Toss, Stripe, Linear, Apple, Airbnb, Coupang, and hundreds more — exposed as MCP resources, tools, and prompts.
 
 - **Local-only.** All data ships inside the npm tarball. No network calls at runtime. No API keys. No telemetry.
 - **Deterministic.** Tools are pure file reads + keyword search. Same input, same output.
@@ -33,7 +33,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
 
 Restart Claude Desktop. You should see `oh-my-design` in the MCP server list with 3 tools and the bundled reference resources.
 
-### Cursor
+### Grok Build
 
 Edit `~/.cursor/mcp.json` (or use Settings → MCP):
 

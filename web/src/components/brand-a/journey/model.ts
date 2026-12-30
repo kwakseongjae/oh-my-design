@@ -68,7 +68,6 @@ export function parts(s: GenSpec) {
     /** the most muted text role; a reference with one secondary role uses it for both */
     meta: color(s.meta, "--meta", "muted", s.body),
     line: color(s.line, "--line", "border"),
-    link: color(s.link, "--link", "link"),
     head: tier(s.head, "h", "heading"),
     bod: tier(s.bod, "p", "body"),
     /** secondary text: the reference's small tier, else its body tier */
@@ -189,11 +188,11 @@ export const RECIPES: Readonly<Record<ScreenKind, Recipe>> = {
     ["rows", 1, ["bod", "meta"], ["line"]],
     ["cta", 2, ["button"]],
   ],
-  // 104: the heading, two postings on the company card with the employer in the link colour, the search action
-  job: [
+  // thsr: the heading, two booked trips with the day in the secondary grey, the booking action; no card (none claimed)
+  trips: [
     ["frame", 0, ["canvas", "fg"]],
     ["title", 1, ["head"]],
-    ["jobs", 1, ["label", "bod", "meta"], ["card", "link"]],
+    ["rows", 1, ["bod", "meta"]],
     ["cta", 2, ["button"]],
   ],
   // LINE: the Messenger heading and chat rows with the notification badge; no card, no avatar (none claimed)

@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
-import { SITE_LOCALE_META } from "@/lib/i18n/site-locales";
+import { pageMetadata } from "@/lib/page-metadata";
+import type { ShareImage } from "@/lib/share-card/section";
 import { COPY, NEWYEAR_PATH, NOTICE_PATH } from "./copy";
 
-/** The first screen itself, its question over its cards, 1200 x 630. */
-const CARD = { url: "/newyear/og.jpg", width: 1200, height: 630, alt: COPY.meta.ogAlt };
+/** The first screen itself, its question over its cards. Not one of the site's drawn cards (lib/share-card): the posters are what is shared. */
+const CARD: ShareImage = { url: "/newyear/og.jpg?v=1", width: 1200, height: 630, alt: COPY.meta.ogAlt };
 
-export function newyearMetadata(): Metadata {
-  const { title, description } = COPY.meta;
-  return {
-    title,
-    description,
-    alternates: { canonical: NEWYEAR_PATH },
-    openGraph: { type: "website", locale: SITE_LOCALE_META.ko.ogLocale, title, description, url: NEWYEAR_PATH, siteName: "oh-my-design", images: [CARD] },
-    twitter: { card: "summary_large_image", title, description, images: [CARD.url] },
-  };
-}
+export const newyearMetadata = (): Metadata =>
+  pageMetadata({ title: COPY.meta.title, description: COPY.meta.description, path: NEWYEAR_PATH, locale: "ko", image: CARD });
 
-export function noticeMetadata(): Metadata {
-  return { ...newyearMetadata(), title: `${COPY.notice.title} | oh-my-design`, description: COPY.notice.items[4][1], alternates: { canonical: NOTICE_PATH }, robots: { index: false } };
-}
+export const noticeMetadata = (): Metadata => ({
+  ...pageMetadata({ title: `${COPY.notice.title} | oh-my-design`, description: COPY.notice.items[4][1], path: NOTICE_PATH, locale: "ko", image: CARD }),
+  robots: { index: false },
+});

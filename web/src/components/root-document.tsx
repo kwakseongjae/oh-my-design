@@ -50,7 +50,7 @@ const SITE_JSON_LD = {
       "@type": "WebSite",
       name: "oh-my-design",
       url: siteUrl,
-      description: `DESIGN.md as ground truth for AI coding agents. ${TIERS}.`,
+      description: `The designs of real companies for AI agents: colors, typefaces, buttons, logos and app screens. ${TIERS}.`,
       // No SearchAction: /design-systems has no ?q= search to point it at, and
       // Google retired the sitelinks search box it fed in November 2024.
     },
@@ -64,7 +64,7 @@ const SITE_JSON_LD = {
       softwareVersion: CLI_VERSION,
       license: "https://opensource.org/licenses/MIT",
       description:
-        `Skill-driven design workflows for Claude Code, Codex, OpenCode, and Cursor. One npx command installs compatible skills, specialist roles, and an offline catalog of ${REFERENCE_COUNT} quality-graded DESIGN.md references.`,
+        `Skill-driven design workflows for Claude Code, Codex, OpenCode, and Grok Build. One npx command installs compatible skills, specialist roles, and an offline catalog of ${REFERENCE_COUNT} quality-graded DESIGN.md references.`,
       offers: {
         "@type": "Offer",
         price: "0",
@@ -72,7 +72,7 @@ const SITE_JSON_LD = {
       },
       featureList: [
         `${PUBLIC_SKILL_COUNT} public skills (a ${SKILL_COUNT}-skill bundle) and ${SUBAGENT_COUNT} specialist agent definitions`,
-        "Native project skills for Claude Code, Codex, OpenCode, and Cursor 2.4+",
+        "Native project skills for Claude Code, Codex, OpenCode, and Grok Build",
         TIERS,
         "verified_v2 references recommended for public demos",
         "Channel-aware doctor diagnostics and deterministic installation checks",

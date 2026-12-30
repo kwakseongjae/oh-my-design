@@ -1286,6 +1286,7 @@ function summaryText() {
 }
 
 async function main() {
+  if (refusalOf(url)) return emitAndExit(REFUSED_EXIT); // on the list of sites that refuse: not opened
   // launchBrowser owns a fresh temporary profile in both modes; never supply a userDataDir.
   browser = await launchBrowser({ headless: BROWSER === "headless" });
   page = await loadWithRetries();

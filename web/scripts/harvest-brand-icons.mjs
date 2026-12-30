@@ -21,7 +21,9 @@
 //
 // Polite: at most 6 sites at a time, one request at a time per site, a timeout on every request,
 // one retry on a network error or 5xx, none on 401/403/406/429/451. A bot wall (those statuses or a
-// challenge page) is recorded as blocked and left alone — no header games, no browser fallback.
+// challenge page) is recorded as blocked and left alone — no header games, no browser fallback. A site on
+// the list of those that refuse (src/data/refusing-sites.json) is not asked at all, also not at the end of
+// a redirect, and the icon the repository already has of a refused site stays, with its record.
 //
 //   node --no-warnings scripts/harvest-brand-icons.mjs [--only id,id] [--fresh] [--report <file.jsonl>]
 //   node --no-warnings scripts/harvest-brand-icons.mjs --compile [--report <file.jsonl>]
@@ -37,6 +39,7 @@ import { createRequire } from "node:module";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fetchUrl, Refused, refusing } from "./lib/open-browser.mjs";
 
 const require = createRequire(new URL("../package.json", import.meta.url));
 const sharp = require("sharp");
@@ -136,8 +139,7 @@ async function get(url, { accept, lang, referer, timeout, max }) {
   let last;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const res = await fetch(url, {
-        redirect: "follow",
+      const res = await fetchUrl(url, {
         signal: AbortSignal.timeout(timeout),
         headers: {
           accept,
@@ -154,6 +156,7 @@ async function get(url, { accept, lang, referer, timeout, max }) {
       const buf = await readCapped(res, max);
       return { status: res.status, url: res.url, type: res.headers.get("content-type") ?? "", buf };
     } catch (e) {
+      if (e instanceof Refused) return { refused: e.message };
       last = { error: e?.cause?.code ?? e?.name ?? String(e) };
       if (attempt === 0) await sleep(1500);
     }
@@ -425,6 +428,7 @@ async function harvest(r) {
   const rec = { id: r.id, homepage, captured: TODAY, candidates: [] };
   if (PAGE_OVERRIDE[r.id]) rec.page_override = PAGE_OVERRIDE[r.id].why;
   let page = await get(homepage, { accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8", lang, timeout: 15_000, max: PAGE_MAX });
+  if (page?.refused) return { ...rec, status: "blocked", reason: page.refused };
   if (!page || page.error) return { ...rec, status: "error", reason: `homepage: ${page?.error ?? "no response"}` };
   if (NO_RETRY.has(page.status)) return { ...rec, status: "blocked", reason: `homepage answered HTTP ${page.status}`, page_url: page.url };
   if (page.status >= 400) return { ...rec, status: "error", reason: `homepage answered HTTP ${page.status}`, page_url: page.url };
@@ -435,6 +439,7 @@ async function harvest(r) {
   // A meta-refresh landing page (common on older bank sites) is followed once, as a browser would.
   if (!parsed.icons.length && !parsed.manifest && parsed.refreshTo && parsed.refreshTo !== page.url) {
     const next = await get(parsed.refreshTo, { accept: "text/html,*/*;q=0.8", lang, referer: page.url, timeout: 15_000, max: PAGE_MAX });
+    if (next?.refused) return { ...rec, status: "blocked", reason: next.refused };
     if (next && !next.error && next.status < 400 && next.buf) {
       page = next;
       html = next.buf.toString("utf8");
@@ -451,7 +456,7 @@ async function harvest(r) {
   if (parsed.manifest) {
     rec.manifest = parsed.manifest;
     const mf = await get(parsed.manifest, { accept: "application/manifest+json,application/json;q=0.9,*/*;q=0.5", lang, referer: page.url, timeout: 10_000, max: 500_000 });
-    if (mf && !mf.error && mf.status === 200 && mf.buf) {
+    if (mf?.status === 200 && mf.buf) {
       try {
         const json = JSON.parse(mf.buf.toString("utf8").replace(/^﻿/, ""));
         for (const ic of Array.isArray(json.icons) ? json.icons : []) {
@@ -465,7 +470,7 @@ async function harvest(r) {
       } catch {
         rec.manifest_error = "manifest is not JSON";
       }
-    } else rec.manifest_error = mf?.error ?? `HTTP ${mf?.status}`;
+    } else rec.manifest_error = mf?.refused ?? mf?.error ?? `HTTP ${mf?.status}`;
   }
   const origin = new URL(page.url).origin;
   cands.push({ url: origin + "/apple-touch-icon.png", via: "conventional" }, { url: origin + "/favicon.ico", via: "conventional" });
@@ -495,6 +500,10 @@ async function harvest(r) {
       continue;
     }
     const res = await get(c.url, { accept: "image/avif,image/webp,image/svg+xml,image/*,*/*;q=0.8", lang, referer: page.url, timeout: 10_000, max: ASSET_MAX });
+    if (res?.refused) {
+      row.result = `skipped: ${res.refused}`;
+      continue;
+    }
     if (!res || res.error) {
       row.result = `fetch: ${res?.error ?? "no response"}`;
       continue;
@@ -570,12 +579,20 @@ function readReport() {
 
 function compile() {
   const rows = readReport();
+  const held = new Map(JSON.parse(fs.readFileSync(DATA, "utf8")).records.map((r) => [r.id, r]));
   const targetIds = new Set(TARGETS.map((r) => r.id));
   const records = [];
   const summary = { report: REPORT, captured: TODAY, targets: TARGETS.length, counts: {}, references: [] };
   const bump = (k) => (summary.counts[k] = (summary.counts[k] ?? 0) + 1);
   for (const r of TARGETS) {
     const row = rows.get(r.id);
+    // Nobody asks a refused site again, so what is held of it stays: its icon was read before it refused.
+    if ((row?.status === "blocked" || (!row && refusing(PAGE_OVERRIDE[r.id]?.url ?? r.homepage))) && held.has(r.id) && !MANUAL_REJECT[r.id]) {
+      bump("kept: the site refuses");
+      summary.references.push({ id: r.id, status: "kept: the site refuses", ...(row ? { reason: row.reason } : {}), source_url: held.get(r.id).source_url });
+      records.push(held.get(r.id));
+      continue;
+    }
     if (!row) {
       bump("not run");
       summary.references.push({ id: r.id, status: "not run" });

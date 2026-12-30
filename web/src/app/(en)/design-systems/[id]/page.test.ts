@@ -36,24 +36,26 @@ describe("English canonical reference metadata", () => {
     });
   });
 
-  it("titles the page '{Name} DESIGN.md' with a short suffix (owner decision 3, 2026-10-20)", async () => {
+  it("titles the page in the words people look for it with (owner, 2026-12-30)", async () => {
     const metadata = await generateMetadata(params("toss"));
-    expect(metadata.title).toBe("Toss DESIGN.md — Colors, Typography, Components");
+    expect(metadata.title).toBe("Toss design system — colors, fonts, buttons (DESIGN.md)");
     expect(metadata.openGraph && "title" in metadata.openGraph ? metadata.openGraph.title : null).toBe(metadata.title);
   });
 
   it("names the brand by its registry name, not a native-script display name", async () => {
     // tossbank: name "Toss Bank", displayName "토스뱅크".
     const metadata = await generateMetadata(params("tossbank"));
-    expect(metadata.title).toBe("Toss Bank DESIGN.md — Colors, Typography, Components");
+    expect(metadata.title).toBe("Toss Bank design system — colors, fonts (DESIGN.md)");
   });
 
   it("keeps every title within 60 characters where the name allows it", async () => {
     for (const r of REGISTRY) {
-      const title = String((await generateMetadata(params(r.id))).title);
-      expect(title.startsWith(`${r.name || r.displayName} DESIGN.md`), r.id).toBe(true);
-      if (title.length > 60) expect(title, r.id).toBe(`${r.name || r.displayName} DESIGN.md`);
+      const title = String((await generateMetadata(params(r.id))).title), head = `${r.name || r.displayName} design system`;
+      expect(title.startsWith(head), r.id).toBe(true);
+      if (title.length > 60) expect(title, r.id).toBe(`${head} (DESIGN.md)`);
     }
+    // Only what the page has: this one's file has no values that were read.
+    expect(String((await generateMetadata(params("discord"))).title)).toBe("Discord design system (DESIGN.md)");
   }, 120_000);
 });
 
@@ -67,11 +69,12 @@ describe("English brand page body", () => {
     expect(link(await render("baemin"))).toEqual(expect.arrayContaining([["https://www.woowahan.com/", "woowahan.com"], ["https://www.woowahan.com/fonts", "Official design site"]]));
     expect(link(await render("coupang")).at(-1)).toEqual(["https://news.coupang.com/coupang-media-assets-brand-guidelines-eng/", "Official design site"]);
     // The very page that was read, with or without its last slash: named once.
-    expect(link(await render("ing")).map(([, name]) => name)).toEqual(["ing.nl", "ing.com"]);
+    expect(link(await render("ing")).map(([, name]) => name)).toEqual(["ing.nl"]);
+    expect(link(await render("line")).map(([, name]) => name)).toEqual(["line.me", "designsystem.line.me", "lycorp.co.jp"]);
     // A made-up address that only tested the site is never the link, nor cited; the site's own front is.
     expect(JSON.stringify(structured(await render("otto"))[0].citation)).toMatch(/designsystem\.otto\.de\/"/);
     expect(JSON.stringify(structured(await render("otto")))).not.toContain("does-not-exist");
-    expect(link(await render("otto"))).toContainEqual(["https://designsystem.otto.de/", "designsystem.otto.de"]);
+    expect(link(await render("otto"))).toEqual([["https://www.otto.de/", "otto.de"], ["https://designsystem.otto.de", "Official design site"]]);
   });
 
   it("says nothing of a face before its file has come, and gives in numbers what it cannot draw", async () => {
@@ -142,7 +145,7 @@ describe("English brand page body", () => {
     const connect = (await render("toss")).split('id="connect"')[1].split("</section>")[0];
     expect(connect.match(/role="radio"/g)).toHaveLength(9);
     expect(connect.split('aria-checked="true"')[1].split("</button>")[0]).toContain("<span>Claude Code</span>");
-    for (const name of ["Claude", "Codex", "ChatGPT", "dots", "Muse", "Cursor", "Grok Bot", "Pickle"]) expect(connect, name).toContain(`<span>${name}</span></button>`);
+    for (const name of ["Claude", "Codex", "ChatGPT", "dots", "Muse", "Grok Build", "Grok Bot", "Pickle"]) expect(connect, name).toContain(`<span>${name}</span></button>`);
     expect(connect).toContain("claude mcp add");
   });
 

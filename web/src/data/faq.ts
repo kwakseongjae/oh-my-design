@@ -22,7 +22,7 @@ export interface FaqEntry {
 export const FAQ_EN: FaqEntry[] = [
   {
     q: "What is DESIGN.md?",
-    a: "DESIGN.md is a structured markdown file that defines your project's brand spec — tokens (colors, typography, spacing, radius), voice, narrative, principles, personas, states, and motion. AI coding agents (Claude Code, Codex, OpenCode, Cursor) read it as authoritative context before generating any UI, so the output looks like your brand instead of generic 'modern minimalist' slop.",
+    a: "DESIGN.md is a structured markdown file that defines your project's brand spec — tokens (colors, typography, spacing, radius), voice, narrative, principles, personas, states, and motion. AI coding agents (Claude Code, Codex, OpenCode, Grok Build) read it as authoritative context before generating any UI, so the output looks like your brand instead of generic 'modern minimalist' slop.",
     jsonLd: true,
   },
   {
@@ -32,7 +32,7 @@ export const FAQ_EN: FaqEntry[] = [
   },
   {
     q: "Does it call any AI provider during install?",
-    a: "No. The install is a pure markdown copy — zero API calls, zero data leaves your machine. Your AI coding agent (Claude Code, Codex, OpenCode, or Cursor) is the inference layer; install just teaches it where to look.",
+    a: "No. The install is a pure markdown copy — zero API calls, zero data leaves your machine. Your AI coding agent (Claude Code, Codex, OpenCode, or Grok Build) is the inference layer; install just teaches it where to look.",
     jsonLd: true,
   },
   {
@@ -42,7 +42,7 @@ export const FAQ_EN: FaqEntry[] = [
   },
   {
     q: "Which AI coding agents are supported?",
-    a: "Claude Code, Codex, OpenCode, and Cursor — Cursor 2.4+ gets 32 compatible Agent Skills in .cursor/skills, a small DESIGN.md bootstrap rule, and the shared reference catalog. OmD sub-agent definitions are not installed in Cursor; hooks ship for Claude Code specifically.",
+    a: "Claude Code, Codex, OpenCode, and Grok Build — Grok Build gets 32 compatible Agent Skills in .cursor/skills, a small DESIGN.md bootstrap rule, and the shared reference catalog. OmD sub-agent definitions are not installed in Grok Build; hooks ship for Claude Code specifically.",
     jsonLd: true,
   },
   {
@@ -62,12 +62,12 @@ export const FAQ_EN: FaqEntry[] = [
   },
   {
     q: "What is the design harness?",
-    a: "The omd-harness skill runs a 10-phase design pipeline (Discovery → Research → IA → Wireframes → Design system → Components → Asset sourcing → Microcopy → Validation → Handoff). It dispatches sub-agents in parallel where independent, asks 3 mandatory user checkpoints, and emits a v0/Cursor-ready package. Trigger it by saying things like 'design the entire onboarding from scratch' or '/omd-harness <task>'.",
+    a: "The omd-harness skill runs a 10-phase design pipeline (Discovery → Research → IA → Wireframes → Design system → Components → Asset sourcing → Microcopy → Validation → Handoff). It dispatches sub-agents in parallel where independent, asks 3 mandatory user checkpoints, and emits a v0/Grok Build-ready package. Trigger it by saying things like 'design the entire onboarding from scratch' or '/omd-harness <task>'.",
     jsonLd: true,
   },
   {
     q: "What's a harness run?",
-    a: "Invoking /omd-harness <task> creates .omd/runs/<id>/ and steps through the 10 phases. Each phase emits artifacts. The final zip is v0/Cursor-ready.",
+    a: "Invoking /omd-harness <task> creates .omd/runs/<id>/ and steps through the 10 phases. Each phase emits artifacts. The final zip is v0/Grok Build-ready.",
     jsonLd: false,
   },
   {

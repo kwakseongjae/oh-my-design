@@ -23,6 +23,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { evaluateReferenceQuality } from './lib/reference-quality.mjs';
+import { fetchUrl } from './lib/open-browser.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REFS = resolve(__dirname, '..', 'references');
@@ -184,7 +185,7 @@ if (!NO_NET && fm?.logo && VALID_LOGO_TYPES.includes(fm.logo.type)) {
     : type === 'simpleicons' ? `https://cdn.simpleicons.org/${slug}`
     : slug;
   try {
-    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15000) });
+    const res = await fetchUrl(url, { signal: AbortSignal.timeout(15000) });
     const buf = res.ok ? Buffer.from(await res.arrayBuffer()) : Buffer.alloc(0);
     const ctype = res.headers.get('content-type') || '';
     if (!res.ok) fail('logo-live', `HTTP ${res.status} for ${url}`);

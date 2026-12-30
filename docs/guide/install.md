@@ -25,7 +25,7 @@ design work happens in your agent's own session.
 | **Claude Code** | `--agent claude-code` (default) | Skills, sub-agents, activation hooks and the catalog under `.claude/` |
 | **Codex** | `--agent codex` | Skills in `.agents/skills/`, sub-agent roles in `.codex/agents/`, the catalog in `.codex/data/` |
 | **OpenCode** | `--agent opencode` | Skills, native sub-agents and the catalog in `.opencode/{skills,agents,data}/`; a global install uses `~/.config/opencode/` |
-| **Cursor** | `--agent cursor` | Compatible Agent Skills in `.cursor/skills/`, a small `.cursor/rules/omd-design.mdc` rule and the shared `.claude/data` catalog. No sub-agents or hooks |
+| **Grok Build** (formerly Cursor) | `--agent cursor` | Compatible Agent Skills in `.cursor/skills/`, a small `.cursor/rules/omd-design.mdc` rule and the shared `.claude/data` catalog. No sub-agents or hooks |
 
 By default the installer targets every agent it detects. To install one agent
 without questions:
@@ -45,9 +45,9 @@ npx oh-my-design-cli@latest install-skills --global
 npx oh-my-design-cli@latest doctor --global
 ```
 
-## Cursor
+## Grok Build
 
-Cursor 2.4+ reads the skills from `.cursor/skills/`. Restart Cursor, then ask
+Grok Build reads the skills from `.cursor/skills/`. Restart Grok Build, then ask
 in plain words, for example `Set up our design system — Toss-style, for a family
 meal-tracking app.`, or call `/omd-init` yourself.
 

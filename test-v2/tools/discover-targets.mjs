@@ -24,7 +24,7 @@
  *   node discover-targets.mjs --file targets.seed.json
  */
 
-import { chromium } from "playwright-core";
+import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -255,7 +255,7 @@ function selectTarget(rows) {
 /* ----------------------------------------------------------------- main --- */
 
 async function discover(brand, home) {
-  const browser = await chromium.launch({ channel: "chrome" });
+  const browser = await launchBrowser();
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     locale: "ko-KR",

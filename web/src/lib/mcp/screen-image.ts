@@ -7,6 +7,7 @@
  */
 import { listedFiles, type PublicManifest } from "@/lib/screens/manifest";
 import { deviceOf, type Device } from "@/lib/screens/model";
+import { survivingReferenceId } from "@/lib/merged-references";
 import { COMMITTED_MANIFEST } from "./screens";
 
 /** Base64 characters one picture may take of the 256 KB answer; the rest is for the values beside it. */
@@ -30,8 +31,8 @@ async function read(url: string): Promise<string | null> {
   }
 }
 
-export async function screenImage({ id, key, device }: { id: string; key: string; device: Device }, manifest: PublicManifest | null = COMMITTED_MANIFEST): Promise<ScreenImage> {
-  const service = manifest?.services.find((s) => s.slug === id);
+export async function screenImage({ id: asked, key, device }: { id: string; key: string; device: Device }, manifest: PublicManifest | null = COMMITTED_MANIFEST): Promise<ScreenImage> {
+  const id = survivingReferenceId(asked), service = manifest?.services.find((s) => s.slug === id);
   const record = service?.records.find((r) => r.key === key && deviceOf(r.width) === device);
   if (!manifest || !service || !record) return { returned: false, device, reason: `This screen was not shot on ${device}.` };
   const listed = listedFiles(service.records);

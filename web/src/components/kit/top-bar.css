@@ -1,5 +1,5 @@
-/* Header of the pages of trays (kit/top-bar.tsx): logo and links on the left, search, language and the connect action on
-   the right; on a phone the logo, search and a menu. */
+/* Header of the pages of trays (kit/top-bar.tsx): logo and links on the left, GitHub, language and the connect action on
+   the right; on a phone the logo, GitHub and a menu. */
 .kit-top{position:sticky;top:0;z-index:20;overflow:visible;font-size:15px;line-height:1.5;background:color-mix(in srgb,var(--sq-paper) 88%,transparent);backdrop-filter:blur(16px)}
 .kit-top-in{height:64px;max-width:1288px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:28px;font-size:15px;color:var(--sq-ink-2)}
 .kit .kit-top-logo{display:flex;align-items:center;gap:10px;margin-right:8px;color:var(--sq-ink)}
@@ -13,6 +13,8 @@
 .kit-top-icon,.kit-top-more summary{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--sq-r-pill);cursor:pointer}
 .kit-top-icon:hover,.kit-top-more summary:hover{background:var(--sq-panel)}
 .kit-top-icon svg{width:19px;height:19px}
+.kit-top .kit-agents{--size:25px}
+.kit-top-tools>.kit-pill{padding-left:14px}
 .kit-top .sq-lp-btn{color:var(--sq-ink);font-weight:400;margin-right:6px}
 .kit-top .sq-lp-btn>svg:first-child{display:none}
 .kit-top .sq-lp{background:var(--sq-card);box-shadow:var(--sq-shadow-panel)}

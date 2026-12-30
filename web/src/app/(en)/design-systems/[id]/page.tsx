@@ -15,6 +15,8 @@ import { BRAND_PAGE_COPY } from "@/components/brand-page/copy";
 import { TopBar } from "@/components/kit/top-bar";
 import { pageDescription } from "@/lib/brand-page/description";
 import { brandPage } from "@/lib/brand-page/page.server";
+import { pageTitle } from "@/lib/brand-page/title";
+import { shareCardUrl } from "@/lib/share-card/brand.server";
 import { getPopularity } from "@/lib/popularity.server";
 import { firstSentence } from "../archive-rows.server";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
@@ -45,19 +47,6 @@ function refName(id: string): string {
   );
 }
 
-/**
- * "{Name} DESIGN.md — Colors, Typography, Components" (owner decision 3,
- * 2026-10-20: the title and the h1 both say "{Name} DESIGN.md"; URLs unchanged).
- * The suffix steps down so the title stays within 60 characters where it can.
- */
-function detailTitle(name: string): string {
-  const head = `${name} DESIGN.md`;
-  for (const tail of [" — Colors, Typography, Components", " — Colors & Typography"]) {
-    if ((head + tail).length <= 60) return head + tail;
-  }
-  return head;
-}
-
 /** The page's model, asked for by the metadata and by the page; React keeps it for the request. */
 const load = cache(async (id: string) => {
   const detail = loadDetail(id);
@@ -79,12 +68,10 @@ export async function generateMetadata({
   const { id } = await params;
   const loaded = await load(id);
   if (!loaded) return { title: "Reference not found" };
-  const name = refName(id), desc = loaded.description;
+  const desc = loaded.description;
   const path = `/design-systems/${id}`;
   const editorial = getReferenceEnglishEditorial(id);
-  // "{Name} DESIGN.md" + a short suffix; no site suffix, as before: the brand
-  // and the file name are the part a result needs to show.
-  const title = detailTitle(name);
+  const title = pageTitle(loaded.page), image = shareCardUrl(loaded.page);
   return {
     title,
     description: desc,
@@ -106,13 +93,13 @@ export async function generateMetadata({
       url: path,
       type: "article",
       locale: "en_US",
-      images: [`/og/reference?id=${id}`],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: desc,
-      images: [`/og/reference?id=${id}`],
+      images: [image],
     },
   };
 }

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import sharp from "sharp";
 import Page, { generateMetadata } from "@/app/(ko)/2027/page";
 import NoticePage, { generateMetadata as noticeMetadata } from "@/app/(ko)/2027/notice/page";
 import sitemap from "@/app/sitemap";
@@ -29,11 +30,13 @@ describe("while the event is closed", () => {
 describe("while it is open", () => {
   beforeEach(open);
   it("the sitemap has the page, not the notice", () => expect(sitemap().filter(({ url }) => url.includes("/2027")).map(({ url }) => url)).toEqual([ADDRESS]));
-  it("it has its own title and picture", () => {
+  it("it has its own title and picture, and the notice is shared under its own title", async () => {
     const { title, openGraph, alternates } = generateMetadata();
     expect(title).toContain("새해 포스터");
     expect(alternates?.canonical).toBe(NEWYEAR_PATH);
-    expect(openGraph).toMatchObject({ images: [{ url: "/newyear/og.jpg", width: 1200, height: 630 }] });
+    expect(openGraph).toMatchObject({ title, locale: "ko_KR", images: [{ url: "/newyear/og.jpg?v=1", width: 1200, height: 630 }] });
+    expect(await sharp("public/newyear/og.jpg").metadata()).toMatchObject({ width: 1200, height: 630 });
+    expect(noticeMetadata()).toMatchObject({ alternates: { canonical: "/2027/notice" }, openGraph: { title: expect.stringContaining("사진을 보내기 전에"), url: "/2027/notice" }, robots: { index: false } });
   });
   it("the first screen has one heading, the twelve looks as buttons, and says whose event it is not", () => {
     const html = renderToStaticMarkup(<Page />);

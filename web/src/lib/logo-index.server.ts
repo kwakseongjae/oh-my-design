@@ -8,6 +8,7 @@ import termsData from "@/data/brand-terms.json";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { guidelineOf, ICON_BY_ID, LOGO_BY_ID, LOGO_RECORDS, refusedBy, type LogoRecord } from "@/lib/brand-logos";
 import { hasHangul } from "@/lib/mcp/search-data.mjs";
+import { survivingReferenceId } from "@/lib/merged-references";
 import { otherNames } from "@/lib/search-aliases";
 
 export const LOGO_KINDS = ["symbol", "wordmark", "combined", "app_icon"] as const;
@@ -176,7 +177,7 @@ const KEYS = new Map(ENTRIES.map((e) => {
  * the company either, so those come back as `similar`.
  */
 export function companiesNamed(name: string): { exact: LogoEntry[]; similar: LogoEntry[] } {
-  const wanted = key(name);
+  const wanted = key(survivingReferenceId(name));
   if (!wanted) return { exact: [], similar: [] };
   const exact = ENTRIES.filter((e) => KEYS.get(e.id)!.own.has(wanted));
   if (exact.length) return { exact, similar: [] };

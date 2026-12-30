@@ -57,7 +57,7 @@ describe("getSubstitutes", () => {
 
   it("returns nothing where no substitute was measured or none is needed", () => {
     // KakaoBank and Banksalad left this list on 2026-12-29: Pretendard is free, but tools that take Google Fonts only need one
-    for (const id of ["freee", "104", "line", "pixiv", "stripe", "eslite", "no-such-reference"]) {
+    for (const id of ["freee", "thsr", "line", "pixiv", "stripe", "eslite", "no-such-reference"]) {
       expect(getSubstitutes(id), id).toEqual([]);
     }
   });
@@ -142,7 +142,7 @@ describe("substitute records agree between DESIGN.md and reference.json", () => 
 describe("scripts/fonts/apply.mjs", () => {
   it("is a no-op on the applied references and they pass v3 conformance", async () => {
     const { applyReference } = await import("../../../../scripts/fonts/apply.mjs");
-    for (const id of ["toss", "karrot", "kakaobank", "banksalad", "freee", "104", "line", "pixiv", "stripe", "linear.app", "eslite"]) {
+    for (const id of ["toss", "karrot", "kakaobank", "banksalad", "freee", "thsr", "line", "pixiv", "stripe", "linear.app", "eslite"]) {
       const r = applyReference(id);
       expect(r.problems, id).toEqual([]);
       expect(r.changed, `${id}: DESIGN.md / reference.json differ from what apply.mjs writes`).toBe(false);

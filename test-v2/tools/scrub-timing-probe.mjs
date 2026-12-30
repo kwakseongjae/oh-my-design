@@ -29,6 +29,7 @@
  * 출력: 트리거(또는 섹션)별 표 + `SCRUB_PROBE_DONE targets=<n> defects=<n> settle_median=<%>`
  */
 import { chromiumRuntime } from "../../test-v2/tools/lib/browser.mjs";
+import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -194,8 +195,8 @@ function shape(entry, vh) {
 }
 
 /* ---------------------------------------------------------------- 실행 */
-const { chromium, launchOptions } = chromiumRuntime();
-const browser = await chromium.launch({ headless: true, ...launchOptions });
+const { launchOptions } = chromiumRuntime();
+const browser = await launchBrowser({ bundled: !launchOptions.channel });
 const report = [];
 for (const t of targets) {
   const isUrl = /^https?:\/\//i.test(t);

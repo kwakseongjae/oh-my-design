@@ -51,7 +51,7 @@ function stage(staging: string): void {
   const { files } = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')) as { files: string[] };
   const always = readdirSync(repoRoot).filter((name) => /^(package\.json|readme|licen[cs]e)/i.test(name));
   // npm also matches the bare name AGENTS.md in the folders it already walks, so web/AGENTS.md ships too.
-  const buildInputs = ['web/AGENTS.md', 'bin', 'src', 'tsup.config.ts', 'tsconfig.json', 'web/scripts', 'web/src/lib', 'node_modules/playwright-core'];
+  const buildInputs = ['web/AGENTS.md', 'bin', 'src', 'tsup.config.ts', 'tsconfig.json', 'web/scripts', 'web/src/lib', 'web/src/data/refusing-sites.json', 'node_modules/playwright-core'];
   for (const entry of [...always, ...files, ...buildInputs]) {
     const path = entry.split('*')[0].replace(/\/$/, ''); // a glob stages its directory; npm applies the glob
     const source = join(repoRoot, path);

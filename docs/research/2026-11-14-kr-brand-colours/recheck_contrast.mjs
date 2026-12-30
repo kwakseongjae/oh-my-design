@@ -9,28 +9,20 @@
  * reference's home page at 1440 with no model, and looks for elements drawn with exactly that fill. For those it
  * reads the text colour the browser computed and works the WCAG contrast ratio out again. It does not search other
  * pages: a control that lives elsewhere comes back as "fill not on the home page", which is not a verdict on the row.
- * A refusal (403, a challenge page) is recorded and not worked around; --browser headed opens the installed Chrome
- * with a window for those (allowed by the owner for sites that refuse headless, 2026-11-20).
+ * A refusal (403, a challenge page) is recorded and not worked around, and a site on the list of those that refuse
+ * (web/src/data/refusing-sites.json) is not opened, in either mode. --browser headed opens the installed Chrome with a window.
  * Writes contrast-recheck.json beside this file and prints a table.
  */
-import { createRequire } from 'node:module';
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { launchBrowser, openUrl, Refused } from '../../../web/scripts/lib/open-browser.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../../..');
 const args = process.argv.slice(2);
 const HEADED = args.includes('--browser') && args[args.indexOf('--browser') + 1] === 'headed';
 const ids = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--browser');
-function loadPlaywright() {
-  const roots = [REPO];
-  try { roots.push(path.resolve(execFileSync('git', ['-C', REPO, 'rev-parse', '--git-common-dir'], { encoding: 'utf8' }).trim(), '..')); } catch { /* no git */ }
-  for (const r of roots) { try { return createRequire(path.join(r, 'web/package.json'))('playwright-core'); } catch { /* next */ } }
-  console.error('playwright-core not found'); process.exit(2);
-}
-const { chromium } = loadPlaywright();
 const rows = JSON.parse(fs.readFileSync(path.join(HERE, 'rows.json'), 'utf8')).KR;
 const registry = fs.readFileSync(path.join(REPO, 'web/src/data/registry.generated.ts'), 'utf8');
 const urlOf = (id) => { const m = registry.match(new RegExp('id:\\s*"' + id + '"[\\s\\S]{0,1200}?(?:homepage|url|website|site):\\s*"(https?://[^"]+)"')); return m ? m[1] : null; };
@@ -39,7 +31,7 @@ const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const BLOCK = /access denied|request blocked|could not be satisfied|attention required|just a moment|forbidden|captcha|잠시만 기다|접속 정보를 확인/i;
 
-const browser = await chromium.launch(HEADED ? { headless: false, channel: 'chrome' } : { headless: true });
+const browser = await launchBrowser(HEADED ? { headless: false } : { bundled: true });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
 const out = [];
 for (const id of ids) {
@@ -50,7 +42,7 @@ for (const id of ids) {
   if (!rec || !url) { res.verdict = 'no recorded button or no url'; out.push(res); continue; }
   const page = await ctx.newPage();
   try {
-    const resp = await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+    const resp = await openUrl(page, url, { waitUntil: 'load', timeout: 45000 });
     await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
     await page.waitForTimeout(1500);
     const total = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -81,7 +73,9 @@ for (const id of ids) {
         res.verdict = String(top.text) === String(res.recorded.text).toLowerCase() && Math.abs(top.ratio - res.recorded.ratio) < 0.02 ? 'same' : res.live.some((l) => l.text === String(res.recorded.text).toLowerCase()) ? 'same pair present, another pair more common' : 'text colour differs';
       }
     }
-  } catch (e) { res.verdict = 'error: ' + String(e.message).split('\n')[0].slice(0, 80); }
+  } catch (e) {
+    if (e instanceof Refused) { await page.close(); continue; } // said on stderr; the row keeps what an earlier run read
+    res.verdict = 'error: ' + String(e.message).split('\n')[0].slice(0, 80); }
   await page.close();
   out.push(res);
   console.log([id.padEnd(16), (res.recorded.fill + ' ' + res.recorded.text + ' ' + res.recorded.ratio).padEnd(26), res.verdict, res.live ? res.live.slice(0, 2).map((l) => l.text + ' ' + l.ratio + ' ×' + l.count + ' "' + l.sample + '"').join(' ; ') : ''].join('  '));

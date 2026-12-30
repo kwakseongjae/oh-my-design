@@ -18,6 +18,10 @@ JS="$SCRIPT_DIR/probe-surface-ego.js"
 [ -f "$JS" ] || { echo "missing $JS" >&2; exit 2; }
 [ -n "${OMD_URL:-}" ] || { echo "OMD_URL is required" >&2; exit 2; }
 
+# The list of sites that refuse an automated browser (web/src/data/refusing-sites.json) holds here too: an address on it
+# ends the run here, and the program is given the list for what a page leads to.
+REFUSING=$(OMD_URL="$OMD_URL" node --input-type=module -e 'const { onRecord, refusalOf } = await import(process.argv[1]); if (!refusalOf(process.env.OMD_URL)) console.log(JSON.stringify([...onRecord.keys()]));' "$SCRIPT_DIR/lib/open-browser.mjs")
+
 export PATH="$HOME/.local/bin:$PATH"
 command -v ego-browser >/dev/null 2>&1 || {
   echo "ego-browser not on PATH." >&2
@@ -33,12 +37,13 @@ trap 'rm -f "$TMP"' EXIT HUP INT TERM
 esc() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
 
 {
-  printf 'globalThis.OMD_CFG = { url: "%s", label: "%s", scheme: "%s", maxControls: %s, allowText: %s };\n' \
+  printf 'globalThis.OMD_CFG = { url: "%s", label: "%s", scheme: "%s", maxControls: %s, allowText: %s, refusing: %s };\n' \
     "$(esc "$OMD_URL")" \
     "$(esc "${OMD_LABEL:-surface}")" \
     "$(esc "${OMD_SCHEME:-light}")" \
     "${OMD_MAX_CONTROLS:-6}" \
-    "$([ "${OMD_ALLOW_TEXT:-0}" = "1" ] && echo true || echo false)"
+    "$([ "${OMD_ALLOW_TEXT:-0}" = "1" ] && echo true || echo false)" \
+    "$REFUSING"
   cat "$JS"
 } > "$TMP"
 

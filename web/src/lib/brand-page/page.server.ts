@@ -26,6 +26,7 @@ import { briefOf, sectionsOf } from "@/lib/mcp/catalog";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
 import { pagesRead } from "@/lib/references/pages-read";
 import { spanOf, type ReadDays } from "@/lib/references/read-days.server";
+import { refusalSeen } from "@/lib/refusing-sites";
 import { stillOn, type ScreenCard } from "@/lib/screens/model";
 import { screensOf } from "@/lib/screens/source.server";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
@@ -112,8 +113,10 @@ export interface BrandPageModel {
   logoNote: LogoNote | null;
   screens: ScreensSection | null;
   asks: { kind: AskKind; text: string }[];
-  /** Where the values were read, and the last day somebody looked. */
-  source: { hosts: { name: string; url: string }[]; more: number; /** When the values on this page were read, from their own claims. */ days: ReadDays | null } | null;
+  /** Where and when the values on this page were read, from their own claims: a site that is only on file, for a licence or the company's story, is not one. */
+  source: { hosts: { name: string; url: string }[]; more: number; days: ReadDays | null } | null;
+  /** The day the company's own site was seen to refuse automated reading; the page says so where it says when the values were read. */
+  refuses: string | null;
   official: string | null;
   faces: WebFaces;
   near: BrandCardData[];
@@ -140,7 +143,9 @@ export function partsPresent(page: BrandPageModel): Record<PagePart, boolean> {
 /* ─────────── colours ─────────── */
 
 const STRIP = 10;
-const GROUND = /^(?:canvas|background)$/i, TEXT = /^(?:foreground|ink|text|text-primary)$/i;
+const GROUND = /^(?:canvas|background)$/i;
+/** The names a file gives its text colour. */
+export const TEXT = /^(?:foreground|ink|text|text-primary)$/i;
 
 /**
  * At most ten colours, no value twice: the main one first, then a few of each group, so that a file with thirty greys
@@ -503,11 +508,6 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   ];
 
   const notes = brandNotes(id);
-  const evidence = detail.referenceAst?.evidence;
-  // Each site once, in the order they were read, with the first page of it.
-  const read = new Map<string, string>();
-  for (const url of pagesRead([...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])])) { const name = hostOf(url); if (name && !read.has(name)) read.set(name, url); }
-  const hosts = [...read].map(([name, url]) => ({ name, url }));
   const near = getRelatedReferences(id, REGISTRY.length, locale, popularity).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
   const archive = catalogPathFor(locale);
 
@@ -527,8 +527,17 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   /** What this page shows, as the claims name it. */
   const shown = [
     ...strip.map((s) => `colors.${s.name}`), ...(type?.rows ?? []).map((r) => `typography.${r.name}`), ...(body ? [`typography.${body.name}`] : []),
+    ...[type?.lead, ...(type?.others ?? [])].flatMap((f) => f?.roles ?? []).map((role) => `typography.family.${role}`),
     ...(shape ? ["spacing", "rounded", "shadow"] : []), ...[...parts.map((p) => p.sample), ...told.map((p) => p.button)].map(({ name }) => `components.${name}`),
   ].map((path) => `tokens.${path}`);
+  const evidence = detail.referenceAst?.evidence;
+  const claims = (evidence?.claims ?? []).filter((c) => shown.some((path) => c.claimPath === path || c.claimPath.startsWith(`${path}.`)));
+  // A computed style was read on the page it was drawn on; its source can be a file that page loads.
+  const readAt = new Set(claims.map((c) => (c.method.startsWith("computed-style") ? evidence!.surfaces.find((s) => s.id === c.surfaceId) : evidence!.sources.find((s) => s.id === c.sourceId))?.url));
+  // Each site once, in the order they were read, with the first page of it.
+  const read = new Map<string, string>();
+  for (const url of pagesRead([...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].filter(({ url }) => readAt.has(url)))) { const name = hostOf(url); if (name && !read.has(name)) read.set(name, url); }
+  const hosts = [...read].map(([name, url]) => ({ name, url })), days = spanOf(claims.map((c) => c.capturedAt));
 
   return {
     id, locale, name,
@@ -555,7 +564,8 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     logoNote: duesOf(id, locale),
     screens: screensSection(id),
     asks: ASKS.map((kind) => ({ kind, text: `${kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale])}. ${FROM_US[locale]}` })),
-    source: hosts.length ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), days: spanOf((evidence?.claims ?? []).filter((c) => shown.some((path) => c.claimPath === path || c.claimPath.startsWith(`${path}.`))).map((c) => c.capturedAt)) } : null,
+    source: hosts.length || days ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), days } : null,
+    refuses: refusalSeen(id),
     official: getDesignSystem(id)?.url ?? null,
     faces: webFaces(id, [
       ...(type?.lead ? [type.lead.glyphs ?? "", type.lead.name].flatMap((text) => (text ? [{ face: faceFor(type.lead!.live, text), weight: 700, text }] : [])) : []),

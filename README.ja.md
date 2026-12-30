@@ -21,15 +21,15 @@ AI コーディングエージェントは React をそつなく書きます。�
 
 oh-my-design は、その両方を教えます。
 
-![三つの DESIGN.md で同じ画面を組み直す様子：Toss、freee、104](docs/readme/genui-ja.webp)
+![三つの DESIGN.md で同じ画面を組み直す様子：Toss、freee、台灣高鐵](docs/readme/genui-ja.webp)
 
-<sub>一つの画面に三つの DESIGN.md：Toss（韓国）、freee（日本）、104（台湾）。画面の値はすべてアーカイブから取っています。<a href="https://oh-my-design.kr/ja">oh-my-design.kr</a> で実際に操作できます。</sub>
+<sub>一つの画面に三つの DESIGN.md：Toss（韓国）、freee（日本）、台灣高鐵（台湾）。画面の値はすべてアーカイブから取っています。<a href="https://oh-my-design.kr/ja">oh-my-design.kr</a> で実際に操作できます。</sub>
 
 ```bash
 npx oh-my-design-cli@latest
 ```
 
-Claude Code、Codex、OpenCode、Cursor で使えます。API キーも MCP サーバーも要りません。考えるのはエージェント、根拠を出すのは oh-my-design です。
+Claude Code、Codex、OpenCode、Grok Build（旧 Cursor）で使えます。API キーも MCP サーバーも要りません。考えるのはエージェント、根拠を出すのは oh-my-design です。
 
 ## 二本の柱
 
@@ -50,7 +50,7 @@ Toss でなくても構いません。[アーカイブ](https://oh-my-design.kr/
 ## もっと見る
 
 - [スキル](https://oh-my-design.kr/docs/ja/skills)：各スキルの役割、一つだけ入れる方法
-- [はじめに](https://oh-my-design.kr/docs/ja/getting-started)：エージェント別のインストール、グローバル導入、`doctor`、Cursor
+- [はじめに](https://oh-my-design.kr/docs/ja/getting-started)：エージェント別のインストール、グローバル導入、`doctor`、Grok Build
 - [DESIGN.md](docs/guide/design-md.md)（英語）：二つの形式、システムの導き方、`omd book`
 - [インストール詳細](docs/guide/install.md)（英語）：エージェント別の導入先、`update`
 - [ドキュメント](https://oh-my-design.kr/docs/ja) · [変更履歴](CHANGELOG.md)

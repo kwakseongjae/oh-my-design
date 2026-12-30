@@ -41,6 +41,7 @@ describe("the kit", () => {
   it("the header leads to the connect page and to this page in the other language, and marks its section", () => {
     const html = renderToStaticMarkup(createElement(TopBar, { locale: "ko", section: "brands", hrefs: { ko: "/ko/x", en: "/x" } }));
     expect(html).toContain('href="/ko/connect"');
+    expect(html).toContain('aria-label="GitHub"');
     expect(html).toMatch(/<a [^>]*data-on="true"[^>]*>브랜드<\/a>/);
     expect(html).toMatch(/<a href="\/x" hrefLang="en" lang="en">English<\/a>/);
     expect(html).toContain('href="#main"');

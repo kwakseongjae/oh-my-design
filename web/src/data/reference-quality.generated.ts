@@ -50,65 +50,21 @@ export interface ReferenceQualityEntry {
 export const REFERENCE_QUALITY_SCHEMA_VERSION = 2 as const;
 export const REFERENCE_QUALITY = [
   {
-    "id": "104",
-    "status": "verified_v2",
-    "verifiedAt": "2026-07-14",
-    "tokensExtractedAt": "2026-07-13",
-    "nextReverifyAt": "2027-01-09",
-    "renewedSourceCount": 1,
-    "tokenSource": "live-extract",
-    "claimCount": 83,
-    "evidenceClaimCount": 83,
-    "evidenceCoverage": 1,
-    "surfaceCount": 3,
-    "sourceCount": 7,
-    "conflictCount": 0,
-    "tier1SourceCount": 6,
-    "componentCount": 6,
-    "interactiveComponentCount": 4,
-    "statedComponentCount": 1,
-    "reasonCodes": [],
-    "advisoryCodes": [],
-    "paletteGrounding": null
-  },
-  {
     "id": "1111",
     "status": "verified_v2",
     "verifiedAt": "2026-11-12",
     "tokensExtractedAt": "2026-11-12",
-    "nextReverifyAt": "2027-05-11",
-    "renewedSourceCount": 0,
-    "tokenSource": "live-extract",
-    "claimCount": 97,
-    "evidenceClaimCount": 97,
-    "evidenceCoverage": 1,
-    "surfaceCount": 1,
-    "sourceCount": 5,
-    "conflictCount": 0,
-    "tier1SourceCount": 5,
-    "componentCount": 5,
-    "interactiveComponentCount": 3,
-    "statedComponentCount": 3,
-    "reasonCodes": [],
-    "advisoryCodes": [],
-    "paletteGrounding": null
-  },
-  {
-    "id": "1111-jobbank",
-    "status": "verified_v2",
-    "verifiedAt": "2026-11-03",
-    "tokensExtractedAt": "2026-11-03",
     "nextReverifyAt": "2027-05-02",
     "renewedSourceCount": 0,
     "tokenSource": "live-extract",
-    "claimCount": 75,
-    "evidenceClaimCount": 75,
+    "claimCount": 103,
+    "evidenceClaimCount": 103,
     "evidenceCoverage": 1,
-    "surfaceCount": 1,
-    "sourceCount": 7,
+    "surfaceCount": 2,
+    "sourceCount": 12,
     "conflictCount": 0,
-    "tier1SourceCount": 7,
-    "componentCount": 4,
+    "tier1SourceCount": 12,
+    "componentCount": 5,
     "interactiveComponentCount": 3,
     "statedComponentCount": 3,
     "reasonCodes": [],
@@ -14714,10 +14670,10 @@ export const REFERENCE_QUALITY = [
 ] as const satisfies readonly ReferenceQualityEntry[];
 
 export const REFERENCE_QUALITY_COUNTS = {
-  "verified_v2": 457,
+  "verified_v2": 455,
   "partial": 86,
   "legacy_snapshot": 78,
-  "total": 621
+  "total": 619
 } as const;
 
 export const REFERENCE_QUALITY_BY_ID: Readonly<Record<string, ReferenceQualityEntry>> = Object.freeze(

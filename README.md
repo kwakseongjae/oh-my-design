@@ -22,15 +22,15 @@ and it will happily break `있어요` across two lines.
 
 oh-my-design fixes both.
 
-![One screen rebuilt from three DESIGN.md files: Toss, freee and 104](docs/readme/genui-en.webp)
+![One screen rebuilt from three DESIGN.md files: Toss, freee and Taiwan High Speed Rail](docs/readme/genui-en.webp)
 
-<sub>One screen, three DESIGN.md files: Toss (Korea), freee (Japan), 104 (Taiwan). Every value on it comes from the archive. Try it at <a href="https://oh-my-design.kr">oh-my-design.kr</a>.</sub>
+<sub>One screen, three DESIGN.md files: Toss (Korea), freee (Japan), Taiwan High Speed Rail (Taiwan). Every value on it comes from the archive. Try it at <a href="https://oh-my-design.kr">oh-my-design.kr</a>.</sub>
 
 ```bash
 npx oh-my-design-cli@latest
 ```
 
-Works in Claude Code, Codex, OpenCode and Cursor. No API key, no MCP server:
+Works in Claude Code, Codex, OpenCode and Grok Build (formerly Cursor). No API key, no MCP server:
 your agent brings the brain, we bring the receipts.
 
 ## Two halves
@@ -60,7 +60,7 @@ Not a Toss person? Swap in any company from the [archive](https://oh-my-design.k
 ## More
 
 - [Skills](docs/guide/skills.md): what each one does, and how to install just one
-- [Install](docs/guide/install.md): each agent, global installs, Cursor, `doctor`, `update`
+- [Install](docs/guide/install.md): each agent, global installs, Grok Build, `doctor`, `update`
 - [DESIGN.md](docs/guide/design-md.md): both formats, how a system gets derived, `omd book`
 - [Docs](https://oh-my-design.kr/docs/en) · [Changelog](CHANGELOG.md)
 - Company missing, or a value wrong? [Open an issue](https://github.com/kwakseongjae/oh-my-design/issues/new/choose): ask for a company, report a value, or write to us as the company

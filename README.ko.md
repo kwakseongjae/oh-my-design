@@ -21,15 +21,15 @@
 
 oh-my-design이 둘 다 알려 줍니다.
 
-![DESIGN.md 세 개로 같은 화면을 다시 만드는 모습: 토스, freee, 104](docs/readme/genui-ko.webp)
+![DESIGN.md 세 개로 같은 화면을 다시 만드는 모습: 토스, freee, Taiwan High Speed Rail](docs/readme/genui-ko.webp)
 
-<sub>화면 하나에 DESIGN.md 세 개: 토스(한국), freee(일본), 104(대만). 화면에 쓰인 값은 모두 아카이브에서 왔습니다. <a href="https://oh-my-design.kr/ko">oh-my-design.kr</a>에서 직접 눌러 볼 수 있습니다.</sub>
+<sub>화면 하나에 DESIGN.md 세 개: 토스(한국), freee(일본), Taiwan High Speed Rail(대만). 화면에 쓰인 값은 모두 아카이브에서 왔습니다. <a href="https://oh-my-design.kr/ko">oh-my-design.kr</a>에서 직접 눌러 볼 수 있습니다.</sub>
 
 ```bash
 npx oh-my-design-cli@latest
 ```
 
-Claude Code, Codex, OpenCode, Cursor에서 씁니다. API 키도 MCP 서버도 필요 없습니다. 머리는 에이전트가 쓰고, 근거는 oh-my-design이 댑니다.
+Claude Code, Codex, OpenCode, Grok Build(전 Cursor)에서 씁니다. API 키도 MCP 서버도 필요 없습니다. 머리는 에이전트가 쓰고, 근거는 oh-my-design이 댑니다.
 
 ## 두 갈래
 
@@ -50,7 +50,7 @@ Claude Code, Codex, OpenCode, Cursor에서 씁니다. API 키도 MCP 서버도 �
 ## 더 보기
 
 - [스킬](https://oh-my-design.kr/docs/ko/skills): 스킬마다 하는 일, 하나만 설치하는 법
-- [시작하기](https://oh-my-design.kr/docs/ko/getting-started): 에이전트별 설치, 전역 설치, `doctor`, Cursor
+- [시작하기](https://oh-my-design.kr/docs/ko/getting-started): 에이전트별 설치, 전역 설치, `doctor`, Grok Build
 - [DESIGN.md](docs/guide/design-md.md) (영어): 두 가지 형식, 시스템을 유도하는 방식, `omd book`
 - [설치 상세](docs/guide/install.md) (영어): 에이전트별 설치 위치, `update`
 - [문서](https://oh-my-design.kr/docs/ko) · [변경 기록](CHANGELOG.md)

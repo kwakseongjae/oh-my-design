@@ -8,6 +8,7 @@ import {
 import { normalizeReference } from "./normalize";
 import type { ReferenceAst } from "./schema";
 import { REFERENCE_VERIFICATION_BY_ID } from "@/data/reference-verification.generated";
+import { survivingReferenceId } from "@/lib/merged-references";
 import { isCoreV2Document } from "./detail-projection";
 import {
   loadCoreConsumerContract,
@@ -71,8 +72,9 @@ function migratedMarkdownPath(id: string, projectRoot: string): string | null {
  * the path prevents arbitrary path traversal and guarantees that raw markdown,
  * registry metadata, and generated quality are normalized as one unit.
  */
-export function loadReference(id: string, projectRoot = process.cwd()): LoadedReference | null {
-  const entry = REGISTRY_BY_ID.get(id);
+/** A reference that was merged into another loads as the one that stayed: share cards and the API are asked for by id too. */
+export function loadReference(asked: string, projectRoot = process.cwd()): LoadedReference | null {
+  const id = survivingReferenceId(asked), entry = REGISTRY_BY_ID.get(id);
   if (!entry) return null;
 
   const quality = REFERENCE_QUALITY_BY_ID[id];

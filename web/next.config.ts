@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import MERGED_REFERENCES from "./src/data/merged-references.json";
 
 // Mirrors src/lib/site.ts. next.config is loaded outside the tsconfig path
 // aliases, so it cannot import that module; __tests__/blog-redirects.test.ts
@@ -10,11 +11,6 @@ const BLOG_ON_SUBDOMAIN = process.env.NEXT_PUBLIC_BLOG_SUBDOMAIN === "1";
 // reason; __tests__/docs-redirects.test.ts asserts they agree.
 const DOCS_LOCALE_PATTERN = "en|ko|ja|zh-cn|zh-tw";
 
-// Removed duplicate references → the reference that stayed, mirrored from
-// src/lib/merged-references.ts (MERGED_REFERENCES) for the same reason;
-// __tests__/merged-reference-redirects.test.ts asserts they agree.
-const MERGED_REFERENCES: Record<string, string> = { tokyo: "tokyo-metropolitan" };
-
 const nextConfig: NextConfig = {
   trailingSlash: false,
   outputFileTracingIncludes: {
@@ -22,6 +18,8 @@ const nextConfig: NextConfig = {
     // Searches the same files at request time.
     "/find.md": ["./references/*/DESIGN.md", "./references/*/reference.json"],
     "/api/newyear": ["./src/data/newyear/*.jpg"],
+    // Draws a brand's share card at request time: its file, its logo and the card's typeface.
+    "/og/brand": ["./references/*/DESIGN.md", "./references/*/reference.json", "./public/brand-svg/**/*", "./public/logos/icons/*", "./assets/og/*.ttf"],
   },
   // The Agent Skill is a static copy of skills-for-agents/ (the site build cannot
   // read above web/); src/app/agents.md/doors.test.ts keeps the two equal.
@@ -123,6 +121,7 @@ const nextConfig: NextConfig = {
             { source: `/${removed}/design.md`, destination: `/${kept}/design.md`, permanent: true },
             { source: `/${removed}/brief.md`, destination: `/${kept}/brief.md`, permanent: true },
             { source: `/r/${removed}`, destination: `/r/${kept}`, permanent: true },
+            ...["en", "ko"].map((lang) => ({ source: `/b/${lang}/${removed}`, destination: `/b/${lang}/${kept}`, permanent: true })),
           ),
       ),
       // The first MCP connector's docs page (listed in the Connectors Directory
@@ -145,9 +144,11 @@ const nextConfig: NextConfig = {
       // noindex with its canonical already on the detail page, and drew one
       // human request in 30 days.
       { source: "/reference/:id", destination: "/design-systems/:id", permanent: true },
-      // The static twitter-image.png was retired with the stale share card;
-      // already-posted cards keep resolving to the live one.
-      { source: "/twitter-image.png", destination: "/og-image.png", permanent: true },
+      // Links shared before 2026-12-30 name these pictures; they resolve to the ones that took their place.
+      { source: "/twitter-image.png", destination: "/og/home-en.jpg", permanent: true },
+      { source: "/og-image.png", destination: "/og/home-en.jpg", permanent: true },
+      { source: "/og/reference", destination: "/og/brand", permanent: true },
+      { source: "/api/og/reference", destination: "/og/brand", permanent: true },
       // Per-page share cards left /api/og/ on 2026-10-14: robots.txt disallows
       // /api/ for every crawler, and Twitterbot, facebookexternalhit and
       // Slackbot honour that, so posted links rendered without an image.

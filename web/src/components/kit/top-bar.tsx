@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { getCopy } from "@/components/brand-a/copy";
+import { GITHUB_MARK } from "@/components/brand-a/copy/r11-chrome";
 import { LocaleLink, LocaleSwitch } from "@/components/brand-a/locale-switch";
 import { Logo } from "@/components/brand-a/logo";
+import { GITHUB_URL } from "@/components/brand-a/site-header";
 import { siteLinks } from "@/components/site-links";
-import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { SITE_LOCALE_META, SITE_LOCALES, type SiteLocale } from "@/lib/i18n/site-locales";
+import { AgentRow } from "./agent-mark";
 import { CONNECT_PATH, type PageLocale } from "./paths";
 import { Icon } from "./icons";
 import "@/components/brand-a/chrome.css";
@@ -12,13 +14,14 @@ import "./kit.css";
 import "./top-bar.css";
 
 const COPY = {
-  en: { brands: "Brands", logos: "Logos", screens: "Screens", skills: "Skills", docs: "Docs", blog: "Blog", connect: "Connect an agent", find: "Find a brand", menu: "Menu" },
-  ko: { brands: "브랜드", logos: "로고", screens: "화면", skills: "스킬", docs: "문서", blog: "블로그", connect: "에이전트 연결", find: "브랜드 찾기", menu: "메뉴" },
+  en: { brands: "Brands", logos: "Logos", screens: "Screens", skills: "Skills", docs: "Docs", blog: "Blog", connect: "Connect an agent", menu: "Menu" },
+  ko: { brands: "브랜드", logos: "로고", screens: "화면", skills: "스킬", docs: "문서", blog: "블로그", connect: "에이전트 연결", menu: "메뉴" },
 } as const;
 
 /**
  * The header of the pages of trays (brand, list, logos, connect, home). The other pages keep SiteHeaderA until each has
- * its own approved mock-up; both take their links from components/site-links.ts. GitHub is in the footer.
+ * its own approved mock-up; both take their links from components/site-links.ts. GitHub in place of a search button, and
+ * the three agents on the connect button: owner, 2026-12-30. Search is on the home and the brand list.
  */
 export function TopBar({ locale, section, hrefs, origin = "" }: {
   locale: PageLocale;
@@ -37,7 +40,7 @@ export function TopBar({ locale, section, hrefs, origin = "" }: {
   );
   const connect = (
     <Link className="kit-pill kit-pill-small" href={origin + CONNECT_PATH[locale]} prefetch={false} aria-current={section === "connect" ? "page" : undefined}>
-      {t.connect}
+      <AgentRow />{t.connect}
     </Link>
   );
   return (
@@ -47,7 +50,9 @@ export function TopBar({ locale, section, hrefs, origin = "" }: {
         <Link className="kit-top-logo" href={origin + SITE_LOCALE_META[locale].path} prefetch={false} aria-label="oh-my-design"><Logo /></Link>
         <nav className="kit-top-nav" aria-label={t.menu}>{list}</nav>
         <div className="kit-top-tools">
-          <Link className="kit-top-icon" href={origin + catalogPathFor(locale)} prefetch={false} aria-label={t.find}><Icon name="search" /></Link>
+          <a className="kit-top-icon" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label={nav.github}>
+            <svg viewBox={GITHUB_MARK.viewBox} fill="currentColor" aria-hidden="true" focusable="false"><path d={GITHUB_MARK.d} /></svg>
+          </a>
           {blogLocales?.length !== 1 && (
             <LocaleSwitch current={locale} t={nav} hrefs={hrefs} locales={blogLocales} />
           )}
