@@ -120,6 +120,7 @@ export default function PrivacyKoPage() {
                 <li><strong className="font-medium text-foreground">이용 목적 및 보유 기간:</strong> 포스터 그리기 / 최대 30일, 법에 따라 더 오래 보관할 수 있음</li>
                 <li><strong className="font-medium text-foreground">거부 방법 및 효과:</strong> 동의하지 않으면 사진을 보내지 않으며, 배민 느낌만 만들 수 있습니다.</li>
               </ul>
+              <p className="mt-2">봇 확인에 쓰는 요청 정보는 Vercel Inc.로 전송됩니다(제13조).</p>
             </>
           ) : null}
         </Section>
@@ -145,7 +146,9 @@ export default function PrivacyKoPage() {
             중단됩니다.</p>
           {event ? (
             <p>새해 포스터 행사 페이지는 쿠키 <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">ny</code>를 저장합니다.
-              하루 장수를 세는 데만 쓰고, 다음에 오는 오전 9시에 지워집니다(제13조).</p>
+              하루 장수를 세는 데만 쓰고, 다음에 오는 오전 9시에 지워집니다(제13조).
+              AI로 그리는 포스터를 요청하시면 봇 확인에 쓰는 쿠키(이름이 KP_로 시작)가 저장될 수
+              있습니다(제13조).</p>
           ) : null}
           <p>이미 동의하셨더라도 언제든{" "}
             <ManageConsentButton label="분석 동의 설정 다시 열기" />

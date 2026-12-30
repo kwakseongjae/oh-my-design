@@ -112,9 +112,11 @@ export default function PrivacyPage() {
           </p>
           {event ? (
             <p>
-              The New Year poster event sets one more cookie, <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">ny</code>: a
+              The New Year poster event sets a cookie of its own, <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">ny</code>: a
               random number, used only to count your posters of the day and deleted at the next 9:00 a.m.,
-              Korean time. The event has counters of its own; see &ldquo;New Year poster event&rdquo; below.
+              Korean time. When you ask for an AI poster, cookies used for the bot check may be stored as
+              well; their names start with <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">KP_</code>.
+              The event has counters of its own; see &ldquo;New Year poster event&rdquo; below.
             </p>
           ) : null}
         </Section>
@@ -137,7 +139,8 @@ export default function PrivacyPage() {
             <p>
               For the New Year poster event we also use{" "}
               <strong className="font-medium text-foreground">OpenAI</strong>, in the United States, to draw
-              the poster. It gets the one photo you agreed to send, over an encrypted connection.
+              the poster. It gets the one photo you agreed to send, over an encrypted connection. The request
+              details used for the bot check go to Vercel.
             </p>
           ) : null}
         </Section>
