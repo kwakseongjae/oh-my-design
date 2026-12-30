@@ -355,15 +355,15 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Black on white, and everything else is the device.
+Black type on white, and large photos of the devices.
 
-The page is a shop window. Devices are photographed large, on white or on one pale grey, and take up most of the home. Around them there is only black: headings, prices and buttons, all in bold. Tiles have no shadow and no outline; the grey fill alone sets them apart. On the phone list the same black and white is packed tightly, two narrow cards beside each other with everything one needs to choose.
+The home is a shop window: devices are photographed large, on white or on a pale grey, and the pictures cover most of the page. Headings and prices are black and mostly bold. The product tiles of the home have neither shadow nor outline; the grey fill sets them apart. The phone list packs the same black and white more tightly: two narrow cards stand beside each other, each with the photo, colours, storage, price and buttons.
 
-- The button that buys is black, never blue. Its partner is the same pill, white with a black outline.
-- One grey does the work of cards: no shadow, no outline.
-- Large headings are set in Samsung Sharp Sans, all other text in SamsungOne Korean. Nearly every line is either regular or bold.
-- Colour is a small note: blue for NEW, teal for the discount and the points one earns.
-- A lesser link is a bold word with a line under it, beside the pill button.
+- In the phone list the buy button is black at rest and turns white with a black outline while it has the focus. The button under it is the same pill, white with a black outline.
+- Product tiles on the home are pale grey without an outline. The card about membership points in the phone list is white, with a thin grey outline.
+- Large headings ask for Samsung Sharp Sans, which has no Hangul: it draws their Latin letters and digits, and SamsungOne Korean draws their Hangul and most other text. Most lines are either regular or bold.
+- Colour comes in small notes: blue for NEW, teal for the discount and the points one earns.
+- In the hero, the lesser link is a bold word with a line under it, beside the pill button.
 
 This is our reading of the screens, not the company's own words.
 
@@ -396,7 +396,7 @@ Samsung Korea public-web and Galaxy platform audiences may be added only with a 
 ### By role
 
 **Grounds**
-- `canvas` (`#ffffff`): ground of every page; letters on black
+- `canvas` (`#ffffff`): ground of the pages read; letters on black
 - `surface` (`#f7f7f7`): product tiles and cards, ground of the product photos
 
 **Text**
@@ -611,7 +611,7 @@ Everything needed to choose in one narrow card: photo, colours, storage, price, 
 
 ### Benefit card
 
-The one card with an outline, for services rather than devices.
+White with a thin outline, in the phone list. It tells of membership points, not of a device.
 
 - part: 303.3px × 296.8px · pad 35.6px 79.6px 41.1px 34.7px · gap 26px · line 1px solid border · corner 21.7px
   - picture (drawing: star in a ring, square, by the company): 52px × 52px

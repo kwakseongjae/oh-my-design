@@ -11566,25 +11566,25 @@
           "host": "cdn.jsdelivr.net"
         },
         {
-          "id": "seed-design-io-rootage-3-6-2-chip-json",
-          "kind": "official-doc",
-          "captured": "2026-12-30",
-          "host": "seed-design.io"
-        },
-        {
           "id": "seed-design-io-rootage-3-6-2-color-json",
           "kind": "official-doc",
           "captured": "2026-12-30",
           "host": "seed-design.io"
         },
         {
-          "id": "seed-design-io-rootage-3-6-2-list-item-json",
+          "id": "seed-design-io-rootage-3-6-2-components-chip-json",
           "kind": "official-doc",
           "captured": "2026-12-30",
           "host": "seed-design.io"
         },
         {
-          "id": "seed-design-io-rootage-3-6-2-typography-json",
+          "id": "seed-design-io-rootage-3-6-2-components-list-item-json",
+          "kind": "official-doc",
+          "captured": "2026-12-30",
+          "host": "seed-design.io"
+        },
+        {
+          "id": "seed-design-io-rootage-3-6-2-components-typography-json",
           "kind": "official-doc",
           "captured": "2026-12-30",
           "host": "seed-design.io"

@@ -2182,7 +2182,7 @@
       "typography.feed-title.use": {
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.feed-text.fontSize": {
@@ -2218,7 +2218,7 @@
       "typography.feed-text.use": {
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.portal-row.fontSize": {
@@ -2254,7 +2254,7 @@
       "typography.portal-row.use": {
         "surface_id": "home",
         "source_id": "home-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.post-author.fontSize": {
@@ -2290,7 +2290,7 @@
       "typography.post-author.use": {
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.post-meta.fontSize": {
@@ -2326,7 +2326,7 @@
       "typography.post-meta.use": {
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       }
     },

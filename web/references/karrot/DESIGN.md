@@ -173,7 +173,7 @@ typography:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 32px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: heading over the listings, US web
   brand-phone-statement:
     fontSize: 20px
@@ -186,7 +186,7 @@ typography:
     fontSize: 18px
     fontWeight: 700
     lineHeight: 24px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: large buttons, category tabs
   brand-card-title:
     fontSize: 18px
@@ -199,37 +199,37 @@ typography:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 22px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: price of a listing, medium tabs
   t5Medium:
     fontSize: 16px
     fontWeight: 500
     lineHeight: 22px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: label above a field
   t5Regular:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 22px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: title of a list row, text in a field
   t4Bold:
     fontSize: 14px
     fontWeight: 700
     lineHeight: 19px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: small and medium buttons, small tabs
   t4Medium:
     fontSize: 14px
     fontWeight: 500
     lineHeight: 19px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: chips, plain links in the top bar
   t4Regular:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 19px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: title of a listing, text of a notice, help under a field
   brand-note:
     fontSize: 14px
@@ -242,19 +242,19 @@ typography:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 18px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: second line of a list row
   t2Regular:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: distance and neighbourhood of a listing
   t1Bold:
     fontSize: 11px
     fontWeight: 700
     lineHeight: 15px
-    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    fontFamily: '-apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Pretendard Variable, Pretendard, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji'
     use: size tag on a photo, manner temperature
 rounded:
   sm: 6px
@@ -619,15 +619,15 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-White pages, small charcoal type, and one orange kept for the thing you can do next.
+White pages, small charcoal type, and orange on the main button.
 
-Listings lie straight on the white page: a square photo with small corners, then price, title and place, with no frame and no shadow. Charcoal does nearly all the work, from headings and prices to the outline of the search bar and the chip one has chosen. Orange stays with the logo and the button that sells, chats or downloads. Grey fills are so pale that they only just part a chip or a notice from the page. The company's own site slows down: headings large in its own typeface, big photos of neighbours, and tiles in pale tints.
+On the site outside Korea, listings lie straight on the white page: a square photo with small corners and a hairline edge, then price, title and place. No box or shadow is drawn around a listing. Charcoal does most of the work there, from headings and prices to the outline of the search bar. Orange fills the buttons that sell and that fetch the app. In SEED's examples grey fills are pale, and the chosen chip is charcoal. The company's own site slows down: headings large in its own typeface, big photos of neighbours, and tiles in pale tints.
 
-- What is chosen turns charcoal, not orange: a chosen chip is filled dark, a chosen tab has a dark line under it.
-- In a listing the price comes first, right under the photo and in bold. The place closes it, small and grey.
+- In SEED's examples a chosen chip is filled dark and a chosen tab has a dark line under it. On the site outside Korea the chosen category has a pale grey fill.
+- In a listing the price comes first under the photo, in bold. The place closes it, small and grey.
 - The manner temperature has a colour scale of its own: ten steps from grey over orange to red.
-- Outlines and grey fills are see-through black or navy, not solid grey.
-- Two typefaces, each with its place: the device's own in the product, Karrot Sans leading on the company's pages.
+- SEED draws the outlines of its fields and chips in a see-through navy. The company site draws its lines in a solid pale grey.
+- Two typefaces were seen: the device's own on the site outside Korea and in SEED's examples, Karrot Sans leading on the company's pages.
 
 This is our reading of the screens, not the company's own words.
 
@@ -674,7 +674,7 @@ These are official product and stakeholder contexts, not invented demographic pe
 ### By role
 
 **Grounds**
-- `canvas` (`#ffffff`): ground of every page, bar and card
+- `canvas` (`#ffffff`): ground of the pages, bars and cards read
 - `background` (`#f3f4f5`): plain notice, size tag on a photo, the lesser button, a disabled field
 - `rgba(20, 39, 59, 0.05)`: chip that is not chosen, app panel of the US web
 - `neutral-solid` (`#2a3038`): chosen chip, snackbar, the main button of most screens
@@ -1011,7 +1011,7 @@ One of a row over the listings. The chosen one has the grey fill `background`; t
 
 ### Listing, US web
 
-One thing for sale. Clothes and shoes have a size tag on the photo; other things have none. 7 stand beside each other, 16px apart.
+One thing for sale. In the listings read, clothes and shoes have a size tag on the photo and other things have none. 7 stand beside each other, 16px apart.
 
 - part: 187.4px × 252.4px
   - picture (photo: pair of shoes, square, by users): full × 187.4px · corner 6px · pad 8px 134.2px 159.4px 8px · row

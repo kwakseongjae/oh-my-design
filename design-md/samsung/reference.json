@@ -1331,7 +1331,7 @@
       "typography.phone-section.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.phone-tile-title.fontSize": {
@@ -1361,7 +1361,7 @@
       "typography.phone-tile-title.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.phone-product-name.fontSize": {
@@ -1391,7 +1391,7 @@
       "typography.phone-product-name.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.phone-hero-text.fontSize": {
@@ -1421,7 +1421,7 @@
       "typography.phone-hero-text.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.nav.fontSize": {
@@ -1457,7 +1457,7 @@
       "typography.nav.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.phone-menu.fontSize": {
@@ -1493,7 +1493,7 @@
       "typography.phone-menu.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.list-name.fontSize": {
@@ -1529,7 +1529,7 @@
       "typography.list-name.use": {
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.list-note.fontSize": {
@@ -1565,7 +1565,7 @@
       "typography.list-note.use": {
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.company-text.fontSize": {
@@ -1595,7 +1595,7 @@
       "typography.company-text.use": {
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.list-meta.fontSize": {
@@ -1631,13 +1631,13 @@
       "typography.list-meta.use": {
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "components.buy-button-phone.type": {
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
-        "method": "computed-style",
+        "method": "editorial",
         "selector": "list-phone part 17",
         "captured": "2026-12-30"
       },
@@ -1693,7 +1693,7 @@
       "components.buy-button-phone.use": {
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
-        "method": "computed-style",
+        "method": "editorial",
         "selector": "list-phone part 17",
         "captured": "2026-12-30"
       }

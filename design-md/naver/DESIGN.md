@@ -516,15 +516,15 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-A dense white page: green marks the way in, small type and fine lines do the rest.
+Dense white panels, small type and fine lines, with green on the search bar and the sign-in button.
 
-Nearly everything stands on white. The blocks of the desktop home are white panels with a small corner, set apart by an outline so faint that it is drawn as a shadow. Sizes stay close together, so weight and grey decide what is read first. The phone home is softer: white pills and photos with rounded corners lie on a pale blue-grey that fades to white. Colour comes from photos and service icons, hardly ever from the interface.
+The blocks of the desktop home are white panels with a small corner, set apart by an outline so faint that it is drawn as a shadow. Sizes stay close together, so weight and grey decide what is read first. The phone home is softer: white pills and photos with rounded corners lie on a pale blue-grey that fades to white. Most of the colour on both comes from photos and service icons.
 
-- Green is an entrance: the N, the outline of the search bar, the sign-in button. Tabs and links are not green.
-- White panels on white, set apart by a faint outline and almost no shadow.
-- A section name is barely larger than the text below it, but much bolder.
-- The chosen tab is black and the others are the same black at half strength. No line and no fill marks it.
-- Services are found by their icons: many colours in one row, a short name below each.
+- On the desktop home green marks the N, the outline of the search bar and the sign-in button. The weather panel also writes a fair air reading in green.
+- The panels of the desktop home are white on white, set apart by a faint outline and a very light shadow.
+- A section name on the desktop home is a little larger than the text below it, and much bolder.
+- In the tabs of the news stand the chosen one is black and the others are the same black at half strength, without a line or a fill.
+- Under the search bar, services stand as a row of icons in many colours, a short name below each.
 
 This is our reading of the screens, not the company's own words.
 
@@ -716,7 +716,7 @@ Each list is one part from the outside in: a row or a column with its padding an
 
 ### Search bar, desktop home
 
-The first thing on the page, in the middle: the N, the field, a keyboard, a button for AI search. The green outline is always there.
+In the middle at the top of the page: the N, the field, a keyboard, a button for AI search. The green outline is there before one types.
 
 - part: 708px × 60px · pad 0px 10px 0px 28px · gap 16px · pushed apart after 2 · row · fill canvas · line 1px solid brand · corner round
   - logo (symbol): 24px × 24px

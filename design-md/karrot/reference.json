@@ -97,15 +97,33 @@
         "inspected": "2026-12-30"
       },
       {
-        "id": "seed-design-io-rootage",
+        "id": "seed-design-io-rootage-color-json",
         "kind": "design-system",
         "url": "https://seed-design.io/rootage/color.json",
         "inspected": "2026-12-30"
       },
       {
-        "id": "seed-design-css",
+        "id": "seed-design-io-rootage-components-typography-json",
+        "kind": "design-system",
+        "url": "https://seed-design.io/rootage/components/typography.json",
+        "inspected": "2026-12-30"
+      },
+      {
+        "id": "seed-design-css-base-css",
         "kind": "design-system",
         "url": "https://cdn.jsdelivr.net/npm/@seed-design/css@3.7.1/base.css",
+        "inspected": "2026-12-30"
+      },
+      {
+        "id": "seed-design-io-rootage-components-chip-json",
+        "kind": "design-system",
+        "url": "https://seed-design.io/rootage/components/chip.json",
+        "inspected": "2026-12-30"
+      },
+      {
+        "id": "seed-design-io-rootage-components-list-item-json",
+        "kind": "design-system",
+        "url": "https://seed-design.io/rootage/components/list-item.json",
         "inspected": "2026-12-30"
       }
     ],
@@ -285,7 +303,7 @@
         "captured": "2026-12-30"
       },
       {
-        "id": "seed-design-io-rootage-3-6-2-typography-json",
+        "id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "kind": "official-doc",
         "url": "https://seed-design.io/rootage/components/typography.json",
         "captured": "2026-12-30"
@@ -297,13 +315,13 @@
         "captured": "2026-12-30"
       },
       {
-        "id": "seed-design-io-rootage-3-6-2-chip-json",
+        "id": "seed-design-io-rootage-3-6-2-components-chip-json",
         "kind": "official-doc",
         "url": "https://seed-design.io/rootage/components/chip.json",
         "captured": "2026-12-30"
       },
       {
-        "id": "seed-design-io-rootage-3-6-2-list-item-json",
+        "id": "seed-design-io-rootage-3-6-2-components-list-item-json",
         "kind": "official-doc",
         "url": "https://seed-design.io/rootage/components/list-item.json",
         "captured": "2026-12-30"
@@ -2504,14 +2522,14 @@
         "captured": "2026-12-30"
       },
       "colors.placeholder": {
-        "surface_id": "seed-design-io-rootage",
+        "surface_id": "seed-design-io-rootage-color-json",
         "source_id": "seed-design-io-rootage-3-6-2-color-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/color.json#$color.fg.placeholder",
         "captured": "2026-12-30"
       },
       "colors.disabled": {
-        "surface_id": "seed-design-io-rootage",
+        "surface_id": "seed-design-io-rootage-color-json",
         "source_id": "seed-design-io-rootage-3-6-2-color-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/color.json#$color.fg.disabled",
@@ -2556,7 +2574,7 @@
       "typography.brand-phone-figure.use": {
         "surface_id": "company",
         "source_id": "company-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.brand-phone-title.fontSize": {
@@ -2592,42 +2610,41 @@
       "typography.brand-phone-title.use": {
         "surface_id": "company",
         "source_id": "company-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t9Bold.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/29/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t9Bold.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/29/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t9Bold.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/29/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t9Bold.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t9Bold.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/29/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.brand-phone-statement.fontSize": {
@@ -2663,42 +2680,41 @@
       "typography.brand-phone-statement.use": {
         "surface_id": "company",
         "source_id": "company-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t6Bold.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/20/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t6Bold.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/20/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t6Bold.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/20/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t6Bold.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t6Bold.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/20/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.brand-card-title.fontSize": {
@@ -2734,217 +2750,211 @@
       "typography.brand-card-title.use": {
         "surface_id": "company",
         "source_id": "company-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t5Bold.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/17/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t5Bold.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/17/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t5Bold.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/17/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t5Bold.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t5Bold.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/17/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t5Medium.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/16/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t5Medium.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/16/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t5Medium.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/16/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t5Medium.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t5Medium.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/16/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t5Regular.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/15/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t5Regular.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/15/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t5Regular.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/15/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t5Regular.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t5Regular.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/15/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t4Bold.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/14/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t4Bold.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/14/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t4Bold.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/14/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t4Bold.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t4Bold.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/14/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t4Medium.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/13/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t4Medium.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/13/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t4Medium.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/13/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t4Medium.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t4Medium.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/13/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t4Regular.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/12/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t4Regular.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/12/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t4Regular.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/12/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t4Regular.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t4Regular.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/12/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.brand-note.fontSize": {
@@ -2980,217 +2990,210 @@
       "typography.brand-note.use": {
         "surface_id": "company",
         "source_id": "company-live",
-        "method": "computed-style",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t3Regular.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/9/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t3Regular.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/9/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t3Regular.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/9/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t3Regular.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t3Regular.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/9/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t2Regular.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/6/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t2Regular.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/6/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t2Regular.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/6/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t2Regular.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t2Regular.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/6/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "typography.t1Bold.fontSize": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/5/definitions/0/slots/root/fontSize",
         "captured": "2026-12-30"
       },
       "typography.t1Bold.fontWeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/5/definitions/0/slots/root/fontWeight",
         "captured": "2026-12-30"
       },
       "typography.t1Bold.lineHeight": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/5/definitions/0/slots/root/lineHeight",
         "captured": "2026-12-30"
       },
       "typography.t1Bold.fontFamily": {
-        "surface_id": "seed-design-css",
+        "surface_id": "seed-design-css-base-css",
         "source_id": "seed-design-css-3-7-1-base-css",
         "method": "official-doc",
         "selector": "npm:@seed-design/css@3.7.1/base.css#--seed-font-family",
         "captured": "2026-12-30"
       },
       "typography.t1Bold.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-typography-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/typography.json#/data/definitions/5/definitions/0/slots/root/fontSize",
+        "surface_id": "seed-design-io-rootage-components-typography-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-typography-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "components.seed-chip.type": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-chip-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/chip.json#/data/definitions/1/definitions/0/slots/root/color",
+        "surface_id": "seed-design-io-rootage-components-chip-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-chip-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "components.seed-chip.backgroundColor": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-chip-json",
+        "surface_id": "seed-design-io-rootage-components-chip-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-chip-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/chip.json#/data/definitions/1/definitions/0/slots/root/color",
         "captured": "2026-12-30"
       },
       "components.seed-chip.textColor": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-chip-json",
+        "surface_id": "seed-design-io-rootage-components-chip-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-chip-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/chip.json#/data/definitions/1/definitions/0/slots/label/color",
         "captured": "2026-12-30"
       },
       "components.seed-chip.rounded": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-chip-json",
+        "surface_id": "seed-design-io-rootage-components-chip-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-chip-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/chip.json#/data/definitions/0/definitions/0/slots/root/cornerRadius",
         "captured": "2026-12-30"
       },
       "components.seed-chip.height": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-chip-json",
+        "surface_id": "seed-design-io-rootage-components-chip-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-chip-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/chip.json#/data/definitions/5/definitions/0/slots/root/height",
         "captured": "2026-12-30"
       },
       "components.seed-chip.pressed": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-chip-json",
+        "surface_id": "seed-design-io-rootage-components-chip-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-chip-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/chip.json#/data/definitions/1/definitions/1/slots/root/color",
         "captured": "2026-12-30"
       },
       "components.seed-chip.selected": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-chip-json",
+        "surface_id": "seed-design-io-rootage-components-chip-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-chip-json",
         "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/chip.json#/data/definitions/1/definitions/3/slots/root/color",
+        "selector": "rootage:seed-design.io/rootage@3.6.2/components/chip.json#/data/definitions/1/definitions/3/slots/root/color; rootage:seed-design.io/rootage@3.6.2/components/chip.json#/data/definitions/1/definitions/3/slots/label/color",
         "captured": "2026-12-30"
       },
       "components.seed-chip.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-chip-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/chip.json#/data/definitions/1/definitions/0/slots/root/color",
+        "surface_id": "seed-design-io-rootage-components-chip-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-chip-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "components.seed-list-item.type": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-list-item-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/list-item.json#/data/definitions/0/definitions/0/slots/root/color",
+        "surface_id": "seed-design-io-rootage-components-list-item-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-list-item-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       },
       "components.seed-list-item.backgroundColor": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-list-item-json",
+        "surface_id": "seed-design-io-rootage-components-list-item-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-list-item-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/list-item.json#/data/definitions/0/definitions/0/slots/root/color",
         "captured": "2026-12-30"
       },
       "components.seed-list-item.textColor": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-list-item-json",
+        "surface_id": "seed-design-io-rootage-components-list-item-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-list-item-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/list-item.json#/data/definitions/0/definitions/0/slots/title/color",
         "captured": "2026-12-30"
       },
       "components.seed-list-item.padding": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-list-item-json",
+        "surface_id": "seed-design-io-rootage-components-list-item-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-list-item-json",
         "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/list-item.json#/data/definitions/0/definitions/0/slots/root/paddingY",
+        "selector": "rootage:seed-design.io/rootage@3.6.2/components/list-item.json#/data/definitions/0/definitions/0/slots/root/paddingY; rootage:seed-design.io/rootage@3.6.2/components/list-item.json#/data/definitions/0/definitions/0/slots/root/paddingX",
         "captured": "2026-12-30"
       },
       "components.seed-list-item.pressed": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-list-item-json",
+        "surface_id": "seed-design-io-rootage-components-list-item-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-list-item-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/list-item.json#/data/definitions/0/definitions/1/slots/root/color",
         "captured": "2026-12-30"
       },
       "components.seed-list-item.disabled": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-list-item-json",
+        "surface_id": "seed-design-io-rootage-components-list-item-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-list-item-json",
         "method": "official-doc",
         "selector": "rootage:seed-design.io/rootage@3.6.2/components/list-item.json#/data/definitions/0/definitions/4/slots/title/color",
         "captured": "2026-12-30"
       },
       "components.seed-list-item.use": {
-        "surface_id": "seed-design-io-rootage",
-        "source_id": "seed-design-io-rootage-3-6-2-list-item-json",
-        "method": "official-doc",
-        "selector": "rootage:seed-design.io/rootage@3.6.2/components/list-item.json#/data/definitions/0/definitions/0/slots/root/color",
+        "surface_id": "seed-design-io-rootage-components-list-item-json",
+        "source_id": "seed-design-io-rootage-3-6-2-components-list-item-json",
+        "method": "editorial",
         "captured": "2026-12-30"
       }
     },
