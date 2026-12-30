@@ -284,19 +284,24 @@ function parseColor(raw: string, allowNamed = false): ParsedColor | null {
   const open = v.indexOf("(");
   if (open < 3 || !v.endsWith(")")) return null;
   const fn = v.slice(0, open).toLowerCase();
-  const args = splitFuncColorArgs(v.slice(open + 1, -1));
+  const body = v.slice(open + 1, -1);
+  const args = splitFuncColorArgs(body);
   if (!args) return null;
   const alpha = args[3] === undefined ? 1 : parseAlpha(args[3]);
   if (alpha === null) return null;
   if (fn === "rgb" || fn === "rgba") {
+    const legacy = body.includes(",");
     const rgb: number[] = [];
+    let pctCount = 0;
     for (const ch of [args[0], args[1], args[2]]) {
       const m = NUM_RE.exec(ch);
       if (!m) return null;
+      if (m[1]) pctCount++;
       const val = Number(m[0].slice(0, m[1] ? -1 : undefined));
       if (!Number.isFinite(val) || (m[1] ? val > 100 : val > 255)) return null;
       rgb.push(m[1] ? val * 2.55 : val);
     }
+    if (legacy && pctCount > 0 && pctCount < 3) return null;
     const fmt = rgb.map((c) => Math.round(c * 100) / 100);
     return { opaqueCss: `rgb(${fmt[0]}, ${fmt[1]}, ${fmt[2]})`, alpha, rgb: [rgb[0], rgb[1], rgb[2]] };
   }
@@ -666,6 +671,7 @@ const okColor = (c: string, allowTransparent = false) => {
 /** Maps a property word in an unchanged note to the Paint key(s) it claims stay put. */
 function unchangedKeysOf(phrase: string): (keyof Paint)[] {
   const keys: (keyof Paint)[] = [];
+  if (/(?<!-)\bcolou?rs?\b/i.test(phrase)) keys.push("fill", "text", "border");
   if (/\b(?:bg|background(?:-color)?|fill)\b/i.test(phrase)) keys.push("fill");
   if (/\b(?:fg|foreground|text|label)\b/i.test(phrase)) keys.push("text");
   if (/\bborder\b/i.test(phrase)) keys.push("border");
@@ -995,6 +1001,8 @@ export function paintOf(key: StateKey, recorded: string, rest: Paint): Paint | n
   if (needs.has("ring") && paint.outline === undefined && paint.shadow === undefined) return null;
   if (needs.has("fill") && paint.fill === undefined) return null;
   for (const k of unchanged) if (k === "fill" ? directFill : written.has(k)) return null;
+  // A focus with both an outward spread-only shadow ring and an outline without a recorded offset has unknown stacking order.
+  if (key === "focus" && paint.outline && paint.outline !== "none" && paint.outlineOffset === undefined && paint.shadow && layersOf(paint.shadow).some(isRing)) return null;
   return Object.keys(paint).length ? paint : null;
 }
 
@@ -1056,6 +1064,26 @@ function hasNonSelfStateChange(v: ComponentVariant, key: StateKey): boolean {
 
 const UNMEASURED_PRESS = /^(?:unmeasured|not\s+measured|n\/a|—|-)(?:\s*\([^()]*\))?$/i;
 
+/** Whole-record press values that explicitly defer to the control's hover paint. */
+const SAME_AS_HOVER_PRESS =
+  /^(?:(?:the )?same(?: (?:values|measured (?:appearance|changes)))? as hover(?:(?: with the pointer down)?(?:; no (?:additional|further)(?: measured)? change(?: (?:from|versus) hover)?)?)?|no (?:additional|further)(?: measured)? change (?:from|versus) hover)(?: \(probe\))?\.?$/i;
+
+const PROSE_PRESS_WORD = /\b(?:pressed|active)\b/i;
+const PROSE_FILL_VERB = /\b(?:deepen|deepens|darken|darkens|lighten|lightens|fill|fills|background(?:-color)?|bg)\b/i;
+const PROSE_NON_FILL = /\b(?:border|label|text|shadow|ring|outline|stays|remains|no fill)\b/i;
+
+/** True when the component's prose describes a fill colour for press that its `pressed`/`active` value omits. */
+function hasProseOnlyPressFill(v: ComponentVariant, rest: Paint, paint: Paint): boolean {
+  if (paint.fill !== undefined || !rest.fill || rest.fill === "transparent") return false;
+  const note = [v.use, v.extras.states].filter(Boolean).join("; ");
+  if (!note) return false;
+  return note.split(/[.;]/).some((part) => {
+    if (!PROSE_PRESS_WORD.test(part) || !PROSE_FILL_VERB.test(part) || PROSE_NON_FILL.test(part)) return false;
+    const color = firstColor(part);
+    return Boolean(color) && color !== paint.text && color !== rest.fill;
+  });
+}
+
 const recordedStates = (v: ComponentVariant): [StateKey, string][] => {
   const bag: Record<string, string | undefined> = { ...v.extras, hover: v.hover, active: v.active, focus: v.focus, disabled: v.disabled };
   return STATE_KEYS.flatMap((key) => (bag[key] ? [[key, bag[key]]] : []));
@@ -1063,12 +1091,19 @@ const recordedStates = (v: ComponentVariant): [StateKey, string][] => {
 
 function statesOf(v: ComponentVariant, rest: Paint, ground: readonly [number, number, number]): DrawnState[] {
   const gradient = hasGradientFill(v);
-  return recordedStates(v).flatMap(([key, recorded]) => {
-    if (hasNonSelfStateChange(v, key)) return [];
-    const paint = paintOf(key, recorded, rest);
-    if (!paint || (gradient && paint.fill !== undefined)) return [];
-    return showsChange(paint, rest, ground) ? [{ key, paint }] : [];
-  });
+  const out: DrawnState[] = [];
+  for (const [key, recorded] of recordedStates(v)) {
+    if (hasNonSelfStateChange(v, key)) continue;
+    let paint = paintOf(key, recorded, rest);
+    if (!paint && (key === "pressed" || key === "active") && SAME_AS_HOVER_PRESS.test(recorded.replace(/[`'"]/g, "").replace(/\s+/g, " ").trim())) {
+      const hover = out.find((s) => s.key === "hover");
+      if (hover) paint = hover.paint;
+    }
+    if (!paint || (gradient && paint.fill !== undefined)) continue;
+    if ((key === "pressed" || key === "active") && hasProseOnlyPressFill(v, rest, paint)) continue;
+    if (showsChange(paint, rest, ground)) out.push({ key, paint });
+  }
+  return out;
 }
 
 /* ─────────── drawing one component ─────────── */

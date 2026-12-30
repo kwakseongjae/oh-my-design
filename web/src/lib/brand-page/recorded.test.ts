@@ -193,10 +193,11 @@ describe("components", () => {
       text: "#000000",
       shadow: "#ffffff 0px 0px 0px 1.76px, #076bc9 0px 0px 0px 2.88px, rgba(7, 107, 201, 0.1) 0px 0px 0px 4.8px",
     });
-    expect(paintOf("focus", "bg #404823, shadow rgba(66, 153, 225, 0.5) 0px 0px 0px 3px, outline #1c1a18 solid 4px on :focus-visible", rest)).toEqual({
+    expect(paintOf("focus", "bg #404823, shadow rgba(66, 153, 225, 0.5) 0px 0px 0px 3px, outline #1c1a18 solid 4px offset 3px on :focus-visible", rest)).toEqual({
       fill: "#404823",
       shadow: "rgba(66, 153, 225, 0.5) 0px 0px 0px 3px",
       outline: "4px solid #1c1a18",
+      outlineOffset: "3px",
     });
     expect(paintOf("pressed", "bg #2272eb, shadow none (:hover + :active)", rest)).toEqual({ fill: "#2272eb", shadow: "none" });
     expect(paintOf("hover", "inset 0 0 0 1000px rgba(0,0,0,0.2)", rest)).toEqual({ shadow: "inset 0 0 0 1000px rgba(0,0,0,0.2)" });
@@ -369,6 +370,11 @@ describe("components", () => {
     expect(paintOf("pressed", "bg #fff (same as hover, plus border #000)", rest)).toBeNull();
     expect(paintOf("hover", "bg #fff (same as hover)", rest)).toBeNull();
     expect(paintOf("hover", "bg #fff (bg unchanged)", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff (colors unchanged)", { fill: "#123" })).toBeNull();
+    expect(paintOf("hover", "fg #fff (colours unchanged)", rest)).toBeNull();
+    expect(paintOf("hover", "border 1px solid #fff (color unchanged)", rest)).toBeNull();
+    expect(paintOf("hover", "shadow 0 2px 4px #000 (colors unchanged)", rest)).toEqual({ shadow: "0 2px 4px #000" });
+    expect(paintOf("hover", "fg #fff (background-color unchanged)", rest)).toEqual({ text: "#fff" });
     expect(paintOf("hover", "bg #fff (label)", rest)).toBeNull();
     expect(paintOf("hover", "#abc (label)", rest)).toBeNull();
     expect(paintOf("focus", "bg #fff (authored ring)", rest)).toBeNull();
@@ -420,15 +426,21 @@ describe("components", () => {
     expect(paintOf("hover", "none", rest)).toBeNull();
     expect(paintOf("hover", "bg #12345", rest)).toBeNull();
     expect(paintOf("hover", "bg rgba(1, 2, 3, 4, 5)", rest)).toBeNull();
+    expect(paintOf("hover", "bg #fff; shadow 0 0 rgb(100%, 0, 0)", rest)).toBeNull();
+    expect(paintOf("hover", "bg rgb(100%, 0, 0)", rest)).toBeNull();
+    expect(paintOf("hover", "bg rgba(100%, 0, 0, 0.5)", rest)).toBeNull();
+    expect(paintOf("hover", "bg rgb(100%, 0%, 0%)", rest)).toEqual({ fill: "rgb(100%, 0%, 0%)" });
+    expect(paintOf("hover", "bg rgb(100% 0 0)", rest)).toEqual({ fill: "rgb(100% 0 0)" });
     expect(paintOf("hover", "transform none", rest)).toEqual({ transform: "none" });
     expect(paintOf("hover", "deco: none", rest)).toEqual({ underline: "none" });
   });
 
   it("refuses bg paint on gradient controls and ambiguous ::after or full-box overlays (point 12)", () => {
     expect(paintOf("hover", "bg #604058", { fill: "LINEAR-GRADIENT(145deg, #111, #222)" })).toBeNull();
-    expect(paintOf("focus", "box-shadow 0 0 0 4px #ffffff + outline 2px solid #016ae7", { fill: "linear-gradient(145deg, #111, #222)" })).toEqual({
+    expect(paintOf("focus", "box-shadow 0 0 0 4px #ffffff + outline 2px solid #016ae7 offset 4px", { fill: "linear-gradient(145deg, #111, #222)" })).toEqual({
       shadow: "0 0 0 4px #ffffff",
       outline: "2px solid #016ae7",
+      outlineOffset: "4px",
     });
     // Odoo-style gradient named in `use` drops every state that paints the background.
     const odoo = sampleOf("button", v("hero-cta", {
@@ -518,6 +530,51 @@ describe("components", () => {
     // Hahow chip: black at 0.65 over #eff2f6 is within 6 channels of #595959, so still looks like rest.
     const chip = sampleOf("button", v("category-chip", { bg: "#eff2f6", fg: "#595959", radius: "4px", focus: "fg rgba(0, 0, 0, 0.65)" }), none)!;
     expect(chip.states).toEqual([]);
+  });
+
+  it("resolves whole-record hover references on press when hover is read, and keeps them unread when hover is unread", () => {
+    for (const phrase of ["same as hover", "the same values as hover (probe)", "no additional change from hover", "Same measured appearance as hover.", "same as hover; no further measured change"]) {
+      const s = sampleOf("button", v("btn", { bg: "#ffffff", fg: "#333333", radius: "8px", hover: "bg #eeeeee", extras: { pressed: phrase } }), none)!;
+      expect(s.press, phrase).toBe("read");
+      expect(s.states.find((st) => st.key === "pressed")?.paint, phrase).toEqual({ fill: "#eeeeee" });
+    }
+    const unreadHover = sampleOf("button", v("cta", { bg: "#52f756", fg: "#24292e", radius: "0px", hover: "bg #000000, label #f6f8fa, arrow icon swaps (0.3s ease)", extras: { pressed: "same as hover" } }), none)!;
+    expect(unreadHover.press).toBe("unread");
+    expect(unreadHover.states).toEqual([]);
+  });
+
+  it("marks press unread when prose names a pressed fill that the press value omits, and leaves unpositioned focus ring+outline unread", () => {
+    const halfPress = sampleOf("button", v("button-primary", {
+      bg: "#615cff", fg: "#ffffff", radius: "8px",
+      hover: "#412dee",
+      extras: { pressed: "shadow 0 0 0 3px #412dee" },
+      use: "Hover and pressed both deepen to Secondary-600 #412dee; focus adds a white inset ring plus a 2px solid #412dee outline.",
+    }), none)!;
+    expect(halfPress.press).toBe("unread");
+    expect(halfPress.states.map((st) => st.key)).toEqual(["hover"]);
+
+    const fullPress = sampleOf("button", v("button-primary", {
+      bg: "#615cff", fg: "#ffffff", radius: "8px",
+      hover: "#412dee",
+      extras: { pressed: "bg #412dee; shadow 0 0 0 3px #412dee" },
+      use: "Hover and pressed both deepen to Secondary-600 #412dee.",
+    }), none)!;
+    expect(fullPress.press).toBe("read");
+    expect(fullPress.states.find((st) => st.key === "pressed")?.paint).toEqual({ fill: "#412dee", shadow: "0 0 0 3px #412dee" });
+
+    // Outward spread-only shadow ring + outline without recorded offset has unknown stacking order -> unread.
+    expect(paintOf("focus", "box-shadow 0 0 0 4px #ffffff + outline 2px solid #016ae7", { fill: "#97d700" })).toBeNull();
+    expect(paintOf("focus", "bg #404823, shadow rgba(66, 153, 225, 0.5) 0px 0px 0px 3px, outline #1c1a18 solid 4px on :focus-visible", { fill: "#4f6814" })).toBeNull();
+    // Explicit offset or inset shadow ring keeps its order clear -> read.
+    expect(paintOf("focus", "box-shadow 0 0 0 4px #ffffff + outline 2px solid #016ae7 offset 4px", { fill: "#97d700" })).toEqual({
+      shadow: "0 0 0 4px #ffffff",
+      outline: "2px solid #016ae7",
+      outlineOffset: "4px",
+    });
+    expect(paintOf("focus", "ring inset 0 0 0 1px #ffffff, outline 2px solid #412dee", { fill: "#615cff" })).toEqual({
+      shadow: "inset 0 0 0 1px #ffffff",
+      outline: "2px solid #412dee",
+    });
   });
 
   it("keeps the states in one order and leaves out one that looks like rest", () => {
