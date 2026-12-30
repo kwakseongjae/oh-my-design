@@ -86,7 +86,9 @@ export async function find(context, id, { name, display_name_kr: local, homepage
     let first = await linksOf(context, homepage); if (first.refused) notes.push("refused: " + first.refused); if (first.error) notes.push(first.error);
     // A front page that is shut says nothing about the company's other doors: where its app's seller lives, and what the search on its own sites found.
     if (first.refused) for (const u of new Set([...store.filter(called).map((a) => a.sellerUrl), "https://about." + home + "/", ...(searched.own ?? [])].filter((u) => /^https?:/.test(u ?? "")).map((u) => "https://" + hostOf(u) + "/"))) {
-      if (refusing(u)) continue; const p = await linksOf(context, u); if (p.status !== 200 || p.refused) continue; first = p; notes.push("read from " + hostOf(p.url)); break;
+      if (refusing(u)) continue; const p = await linksOf(context, u); if (p.status !== 200 || p.refused) continue;
+      // An app of the same name can be anybody's (ZigZag is a game, too): its seller counts when the page leads back to the company.
+      const ours = site(hostOf(u)) === home || (searched.own ?? []).some((v) => site(hostOf(v)) === site(hostOf(u))) || p.links.some(([v]) => site(hostOf(v)) === home); if (!ours) continue; first = p; notes.push("read from " + hostOf(p.url)); break;
     }
     if (first.status && !first.refused) { own.add(site(hostOf(first.url)));
       // Sister sites (karrotmarket.com and daangn.com, kakaocorp.com and kakao.com): linked from the home page, and linking back to it.
