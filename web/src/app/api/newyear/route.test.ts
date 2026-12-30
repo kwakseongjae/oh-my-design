@@ -382,10 +382,8 @@ describe("money", () => {
     expect(await (await post()).json()).toMatchObject({ code: "day_full" });
   });
 
-  it("what a call was measured at fits into what is held", () => {
-    const dearest = 1_248 * 30 + 250 * 5 + 2_100 * 8;
-    expect(dearest).toBe(55_490);
-    expect(HOLD).toBeGreaterThan(dearest);
+  it("holds three times what the pictures of the dearest call can have taken", () => {
+    expect(HOLD).toBeGreaterThan(1_248 * 30 + 250 * 5 + 3 * 2_100 * 8);
     for (const look of PAINTED_LOOKS) expect(promptFor(look).length, look).toBeLessThan(1_000);
   });
 

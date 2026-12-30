@@ -10,6 +10,8 @@ const SMALLEST = 256;
 const MOST_BYTES = 60 * 1024 * 1024, MOST_PIXELS = 120_000_000;
 /** libheif unpacks all of it, twice, at four bytes a pixel. An iPhone takes 24 megapixels unless it is told otherwise. */
 const MOST_HEIF_PIXELS = 30_000_000;
+/** It unpacks in one go, and when that throws it tells nobody. */
+const HEIF_MS = 20_000;
 
 export type PhotoFault = "not_picture" | "too_small" | "too_large";
 export class PhotoError extends Error {
@@ -90,7 +92,10 @@ async function openHeif(file: Blob): Promise<Opened> {
     const width = image.get_width(), height = image.get_height();
     if (width * height > MOST_HEIF_PIXELS) throw new PhotoError("too_large");
     let pixels = new ImageData(width, height);
-    await new Promise<void>((resolve, reject) => image.display(pixels, (filled) => (filled ? resolve() : reject(new PhotoError("not_picture")))));
+    await new Promise<void>((resolve, reject) => {
+      const silent = setTimeout(() => reject(new Error("newyear: no answer from libheif")), HEIF_MS);
+      image.display(pixels, (filled) => { clearTimeout(silent); if (filled) resolve(); else reject(new PhotoError("not_picture")); });
+    });
     const by = Math.floor(Math.max(width, height) / SENT_SIDE);
     if (by > 1) pixels = smaller(pixels, by);
     const [canvas, context] = newCanvas(pixels.width, pixels.height);
@@ -111,7 +116,7 @@ export async function readPhoto(file: Blob): Promise<Photo> {
     return openHeif(file);
   });
   try {
-    // The browser has read the header only; the picture is unpacked when it is drawn.
+    // An image that has loaded knows its size; the browser unpacks it when it is drawn.
     const { source, width, height } = opened, long = Math.max(width, height);
     if (width * height > MOST_PIXELS) throw new PhotoError("too_large");
     if (!long || (Math.min(width, height) * Math.min(1, 1024 / long)) < SMALLEST) throw new PhotoError("too_small");

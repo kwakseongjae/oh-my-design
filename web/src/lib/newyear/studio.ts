@@ -9,6 +9,8 @@ import { isPaintedLook, type Look, type PaintedLook } from "./looks";
 import { PhotoError, type Photo } from "./photo";
 
 const NOT_TICKED: Consent = { people: false, abroad: false };
+/** A photo that is not open by then does not open: until it does, or fails, no button works. */
+const OPEN_MS = 60_000;
 
 export interface Poster { look: Look; picture: Picture }
 /** A photo, the ticks given for it, and what came of it. What was paid for is kept here, so nothing is bought twice. */
@@ -125,13 +127,16 @@ export function createStudio(tools: Tools) {
     const mine = ++taking;
     making++;
     set({ opening: true, work: view.work && { ...view.work, consent: NOT_TICKED } });
+    let late: ReturnType<typeof setTimeout> | undefined;
     try {
-      const photo = await tools.read(file);
+      const photo = await Promise.race([tools.read(file), new Promise<never>((_, reject) => { late = setTimeout(() => reject(new Error("newyear: not opened")), OPEN_MS); })]);
       if (mine !== taking) return;
       tools.mark({ step: "photo" });
       lead("photo", { opening: false, poster: null, trouble: null, work: { id: ++works, photo, consent: NOT_TICKED, asked: new Map(), pictures: new Map() } });
     } catch (error) {
       if (mine === taking) fail({ code: error instanceof PhotoError ? error.fault : "unopened" }, { opening: false, work: null, poster: null });
+    } finally {
+      clearTimeout(late);
     }
   }
 

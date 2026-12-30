@@ -82,6 +82,29 @@ describe("a photo goes out only with both ticks for exactly this photo", () => {
     expect(tools.ask).toHaveBeenCalledTimes(1);
   });
 
+  it("a photo that never opens ends after a minute, and the picker works again", async () => {
+    vi.useFakeTimers();
+    try {
+      const { studio, tools, choose } = visit();
+      const never = later<Photo>();
+      tools.read.mockReturnValueOnce(never.promise);
+      const taking = studio.take(fileOf("A"));
+      studio.act("photo");
+      expect([studio.view().opening, tools.choose.mock.calls.length]).toEqual([true, 0]);
+      await vi.advanceTimersByTimeAsync(60_000);
+      await taking;
+      expect(studio.view()).toMatchObject({ step: "trouble", opening: false, trouble: { code: "unopened" }, work: null });
+      studio.act("photo");
+      expect(tools.choose).toHaveBeenCalledTimes(1);
+      await choose("B");
+      never.resolve(photoOf("A"));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(await studio.view().work!.photo.jpeg.text()).toBe("B");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("배민 needs none and sends nothing", async () => {
     const { studio, tools, choose, shown } = visit();
     await choose("A");

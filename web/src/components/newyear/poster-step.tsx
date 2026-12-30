@@ -170,7 +170,7 @@ export function PosterStep({ poster: { look, picture }, slow, typed, onTyped, br
         {broken ? <div className="ny-broken" role="alert"><p>{t.broken}</p><button type="button" className="ny-link" onClick={retry}>{t.again}</button></div> : null}
       </div>
       <div ref={column} className="ny-side" onFocus={({ target }) => setWriting(target instanceof HTMLInputElement)} onBlur={() => setWriting(false)}>
-        <WordsForm look={look} typed={typed} onTyped={onTyped} done={done} together={arranged} drawing={drawing} label={!arranged ? COPY.making.greeting : SHOWS_NAMES.includes(look) ? t.greetingNames : t.greeting} />
+        <WordsForm look={look} typed={typed} onTyped={onTyped} done={done} together={arranged} drawing={drawing} label={!done ? COPY.making.greeting : arranged && SHOWS_NAMES.includes(look) ? t.greetingNames : t.greeting} />
         {!done && swatches.length ? (
           <div className="ny-card">
             <h2>{COPY.making.values(name)}</h2>
