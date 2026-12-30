@@ -84,6 +84,10 @@ const page = task.page("p1");
 await page.cdp("Emulation.setEmulatedMedia", {
   features: [{ name: "prefers-color-scheme", value: SCHEME }],
 });
+/* A document of a site on the list of those that refuse is held before it is asked for, at the end of a redirect too, and
+   nothing here lets it go on: the load runs into its timeout and the run ends. */
+if (!CFG.refusing?.length) throw new Error("no list of sites that refuse — run through web/scripts/probe-surface-ego.sh");
+await page.cdp("Fetch.enable", { patterns: CFG.refusing.flatMap((site) => [site, `${site}.`].flatMap((host) => [`*://${host}/*`, `*://*.${host}/*`])).map((urlPattern) => ({ urlPattern, resourceType: "Document" })) });
 await page.goto(URL_, { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForTimeout(6000);
 

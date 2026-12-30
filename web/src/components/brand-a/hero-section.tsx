@@ -29,7 +29,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap", preload: false });
 
 /** The face a locale's page loads for a chat company's claimed UI face (chat-data.server.ts faceOf).
  *  pixiv names Noto Sans CJK JP; the ja layout loads the same Noto CJK design as Google Fonts' Noto
- *  Sans JP, which freee names. udn names Noto Sans TC, which the zh-tw layout loads. Pretendard is on
+ *  Sans JP, which freee names. udn and thsr name Noto Sans TC, which the zh-tw layout loads. Pretendard is on
  *  the landing root (landing.tsx) and resolved there. */
 const FACES: Partial<Record<SiteLocale, Record<string, string>>> = {
   en: { Inter: inter.style.fontFamily },

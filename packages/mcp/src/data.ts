@@ -180,8 +180,18 @@ export function loadAllReferences(): Map<string, Reference> {
   return map;
 }
 
+let mergedCache: Record<string, string> | null = null;
+
+/** Removed id -> the reference that covers the same company and stayed (web/src/data/merged-references.json). */
+export function mergedReferences(): Record<string, string> {
+  mergedCache ??= JSON.parse(readFileSync(path.join(DATA_DIR, '..', 'merged-references.json'), 'utf8')) as Record<string, string>;
+  return mergedCache;
+}
+
+/** A reference that was merged into another is answered by the one that stayed, under its own id. */
 export function getReference(id: string): Reference | undefined {
-  return loadAllReferences().get(id);
+  const merged = mergedReferences();
+  return loadAllReferences().get(Object.hasOwn(merged, id) ? merged[id]! : id);
 }
 
 export function listReferenceIds(): string[] {

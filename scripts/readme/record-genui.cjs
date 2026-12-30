@@ -25,7 +25,7 @@ if (!base || !locale || !out) {
   process.exit(1);
 }
 const PATH = { en: "/", ko: "/ko", ja: "/ja", "zh-tw": "/zh-tw" }[locale];
-const ORDER = ["toss", "freee", "104"]; // one company per CJK market the archive covers most
+const ORDER = ["toss", "freee", "thsr"]; // one company per CJK market the archive covers most
 const WIDTH = 960; // output width; the section is cropped, then scaled to this
 const RUN_MS = 4700; // one rebuild, with a beat to read the finished screen
 const FPS = 25; // output frame rate

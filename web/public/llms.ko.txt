@@ -1,6 +1,6 @@
 # oh-my-design
 
-> 실제 회사의 디자인을 AI 에이전트가 읽을 수 있게 모은 곳입니다. 색, 서체, 버튼, 간격, 지키는 규칙과 로고, 실제 앱 화면이 있습니다. DESIGN.md 레퍼런스 621개이고 무료이며, 로그인 없이 읽기만 합니다. 어디까지 확인했는지 함께 적었습니다. verified_v2 457개, partial 86개, legacy 78개이고, verified_v2를 먼저 쓰세요.
+> 실제 회사의 디자인을 AI 에이전트가 읽을 수 있게 모은 곳입니다. 색, 서체, 버튼, 간격, 지키는 규칙과 로고, 실제 앱 화면이 있습니다. DESIGN.md 레퍼런스 619개이고 무료이며, 로그인 없이 읽기만 합니다. 어디까지 확인했는지 함께 적었습니다. verified_v2 455개, partial 86개, legacy 78개이고, verified_v2를 먼저 쓰세요.
 
 “토스처럼 만들어줘”, “당근 느낌으로”처럼 어떤 회사의 느낌으로 화면, 슬라이드, 포스터, 글을 만들어 달라고 할 때, 브랜드의 컬러 코드, 폰트, 버튼 크기, 로고를 물을 때, 참고할 좋은 예가 필요할 때 씁니다.
 
@@ -32,7 +32,7 @@ Claude, Claude Code, ChatGPT, Codex, Muse, Grok Build 등에 연결하는 방법
 
 ## 사람이 보는 페이지
 
-- [디자인 시스템 모음](https://oh-my-design.kr/ko/design-systems): 기업 621곳을 이름, 나라, 분야로 찾습니다
+- [디자인 시스템 모음](https://oh-my-design.kr/ko/design-systems): 기업 619곳을 이름, 나라, 분야로 찾습니다
 - 회사 한 곳: `https://oh-my-design.kr/ko/design-systems/<id>`. 컬러 코드, 폰트, 버튼 크기, 로고가 있습니다
 - [기업 로고 SVG 모음](https://oh-my-design.kr/ko/logos): 어디에서 받았는지, 그 회사가 무엇을 부탁하는지 적었습니다
 - [앱 화면 모음](https://oh-my-design.kr/ko/screens): 실제 서비스 화면을 서비스별, 종류별로 봅니다

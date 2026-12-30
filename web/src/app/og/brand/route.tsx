@@ -9,6 +9,7 @@ import { BRAND_MARK_SVG } from "@/lib/brand-mark.generated";
 import { brandPage } from "@/lib/brand-page/page.server";
 import { hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
 import type { TilePicture } from "@/lib/logo-picture.server";
+import { survivingReferenceId } from "@/lib/merged-references";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { shareCard, type ShareCard } from "@/lib/share-card/brand.server";
 import { fitName, NAME } from "@/lib/share-card/fit";
@@ -110,7 +111,7 @@ async function draw(card: ShareCard) {
 }
 
 export async function GET(request: NextRequest) {
-  const { searchParams } = request.nextUrl, id = searchParams.get("id") ?? "", locale: PageLocale = searchParams.get("lang") === "ko" && hasKoDetailId(id) ? "ko" : "en";
+  const { searchParams } = request.nextUrl, id = survivingReferenceId(searchParams.get("id") ?? ""), locale: PageLocale = searchParams.get("lang") === "ko" && hasKoDetailId(id) ? "ko" : "en";
   const detail = REGISTRY_BY_ID[id] ? loadDetail(id) : null;
   if (!detail) return new NextResponse("Unknown brand", { status: 404 });
   const card = shareCard(brandPage(detail, locale === "ko" ? koName(id) : REGISTRY_BY_ID[id].name, locale));

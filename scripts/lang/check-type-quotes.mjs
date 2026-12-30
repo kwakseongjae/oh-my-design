@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fetchUrl } from '../../web/scripts/lib/open-browser.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const src = fs.readFileSync(path.join(ROOT, 'web/src/components/kana/type-quotes.ts'), 'utf8');
@@ -40,7 +41,7 @@ let bad = 0;
 for (const e of entries) {
   const url = e.url.replace(/#.*$/, '');
   if (!pages.has(url)) {
-    const res = await fetch(url, { headers: { 'user-agent': 'oh-my-design quote check' } });
+    const res = await fetchUrl(url, { headers: { 'user-agent': 'oh-my-design quote check' } });
     pages.set(url, { status: res.status, text: res.ok ? plain(await res.text()) : '' });
   }
   const page = pages.get(url);

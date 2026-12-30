@@ -8,6 +8,7 @@ import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { brandPage, PAGE_PARTS, partsOf, partsPresent, typeRows } from "./page.server";
 import { holds, isSystemFace, type ComponentSample } from "./recorded";
+import { recordedOf } from "./recorded.server";
 
 /** Every reference through both pages: what holds for all of them, not for a chosen few. */
 describe("every brand page", () => {
@@ -184,8 +185,8 @@ describe("every brand page", () => {
 
   it("says on which days the values it shows were read, from their own claims", () => {
     const said = (id: string, locale: "en" | "ko") => { const { source } = pages.find(({ page }) => page.id === id && page.locale === locale)!.page; return BRAND_PAGE_COPY[locale].source.after(source!.more, source!.days); };
-    expect(said("karrot", "ko")).toBe(" 외 3곳에서 2026년 7월 11일부터 12월 29일까지 확인했습니다.");
-    expect(said("karrot", "en")).toBe(" and 3 more, from July 11 to December 29, 2026.");
+    expect(said("karrot", "ko")).toBe(" 외 1곳에서 2026년 7월 11일부터 12월 29일까지 확인했습니다.");
+    expect(said("karrot", "en")).toBe(" and 1 more, from July 11 to December 29, 2026.");
     const t = BRAND_PAGE_COPY;
     expect([t.ko.source.after(0, { from: "2026-07-13", to: "2026-07-13" }), t.en.source.after(0, { from: "2026-07-13", to: "2026-07-13" })]).toEqual(["에서 2026년 7월 13일에 확인했습니다.", " on July 13, 2026."]);
     expect([t.ko.source.after(0, { from: "2026-12-30", to: "2027-01-02" }), t.en.source.after(0, { from: "2026-12-30", to: "2027-01-02" })]).toEqual(["에서 2026년 12월 30일부터 2027년 1월 2일까지 확인했습니다.", ", from December 30, 2026 to January 2, 2027."]);
@@ -285,18 +286,35 @@ describe("every brand page", () => {
     expect(ownLine(BRAND_PAGE_COPY.ko.parts, toss)).toMatch(/^서체.*이 사이트의 값으로 그렸습니다/);
   });
 
-  it("links every site its values were read on, to a page of it", () => {
+  it("links every site its values were read on, to a page one was read on, and no other site", () => {
     let more = 0;
     for (const { page } of pages) for (const { name, url } of page.source?.hosts ?? []) expect(new URL(url).hostname.replace(/^www\./, ""), page.id).toBe(name);
     for (const { page } of pages) more += Number((page.source?.more ?? 0) > 0);
     expect(more).toBeGreaterThan(0); // the sentence names three; the rest are counted
     // An address made up to test a site is not where anything was read.
     for (const { page } of pages) for (const { url } of page.source?.hosts ?? []) expect(url, page.id).not.toMatch(/does-not-exist/);
-    // In the order they were read: a site that is read again later does not lose its place.
-    for (const { page } of pages.filter(({ page }) => page.locale === "ko")) {
-      const evidence = loadDetail(page.id)!.referenceAst?.evidence, all = [...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].flatMap(({ url }) => (URL.canParse(url) && !url.includes("/zz-") ? [{ name: new URL(url).hostname.replace(/^www\./, ""), url }] : []));
-      expect(page.source?.hosts ?? [], page.id).toEqual([...new Set(all.map((h) => h.name))].slice(0, 3).map((name) => all.find((h) => h.name === name)));
+    for (const { page } of pages) {
+      const detail = loadDetail(page.id)!, evidence = detail.referenceAst?.evidence;
+      // What a reader sees on the page, as the claims in reference.json name it. The body size among the facts can be a step the list of sizes leaves out.
+      const body = page.facts.find((f) => f.kind === "body"), scale = recordedOf(detail, page.locale).scale;
+      const steps = [...(page.type?.rows ?? []).map((r) => r.name), ...(body ? scale.filter((s) => `${s.size}px` === body.size && !page.type?.rows.some((r) => r.name === s.name)).map((s) => s.name) : [])];
+      const seen = [...page.strip.map((c) => `colors.${c.name}`), ...steps.map((name) => `typography.${name}`), ...[page.type?.lead, ...(page.type?.others ?? [])].flatMap((f) => f?.roles ?? []).map((role) => `typography.family.${role}`), ...(page.shape ? ["spacing", "rounded", "shadow"] : []), ...page.parts.map((p) => `components.${p.sample.name}`), ...page.told.map((p) => `components.${p.button.name}`)];
+      // Where a claim says its value was read: the page it was measured on, or the document it was taken from.
+      const at = new Set((evidence?.claims ?? []).filter((c) => seen.some((path) => `${c.claimPath}.`.startsWith(`tokens.${path}.`))).map((c) => (c.method.startsWith("computed-style") ? evidence!.surfaces.find((s) => s.id === c.surfaceId) : evidence!.sources.find((s) => s.id === c.sourceId))!.url));
+      // In the order they were read: a site that is read again later does not lose its place.
+      const all = [...(evidence?.surfaces ?? []), ...(evidence?.sources ?? [])].flatMap(({ url }) => (at.has(url) && !url.includes("/zz-") ? [{ name: new URL(url).hostname.replace(/^www\./, ""), url }] : [])), names = [...new Set(all.map((h) => h.name))];
+      expect(page.source?.hosts ?? [], page.id).toEqual(names.slice(0, 3).map((name) => all.find((h) => h.name === name)));
+      expect(page.source?.more ?? 0, page.id).toBe(Math.max(0, names.length - 3));
     }
+    const named = (id: string) => { const { hosts, more } = pages.find(({ page }) => page.id === id && page.locale === "en")!.page.source!; return [...hosts.map((h) => h.name), more]; };
+    expect(named("evaair")).toEqual(["evaair.com", 0]); // github.com is on file for the licence of a face
+    expect(named("sktelecom")).toEqual(["sktelecom.com", 0]); // news.sktelecom.com is on file for the company's story
+    expect(named("intuit")).toEqual(["design.intuit.com", 0]); // and not the host of the font file it loads
+    expect(named("samsung")).toEqual(["samsung.com", "developer.samsung.com", 0]); // one value is from the document
+    // A typeface the page names is a value too, with a site of its own.
+    expect(named("pinkoi")).toEqual(["pinkoi.com", "jp.pinkoi.com", 0]);
+    expect(named("socar")).toEqual(["socar.kr", "design.socar.kr", 0]);
+    expect(named("naver")).toEqual(["naver.com", "search.naver.com", "navercorp.com", 2]);
   });
 
   it("sets a size that names no face in the only face for text, and never in one for code", () => {

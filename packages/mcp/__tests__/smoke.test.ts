@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 // @ts-expect-error -- plain .mjs helper shared with the build pipeline, no types
 import { readReferenceSource } from '../../../web/scripts/lib/reference-source.mjs';
 import { loadAllReferences, getReference } from '../src/data.js';
@@ -132,6 +134,24 @@ describe('oh-my-design-mcp smoke', () => {
     expect(out.foundations?.brandColor.value).toBe('#0064ff');
     expect(out.quality?.status).toBe('verified_v2');
     expect(out.tokens).toBeTruthy();
+  });
+
+  it('answers for a merged id with the reference that stayed, and lists it once', async () => {
+    const pairs = { tokyo: 'tokyo-metropolitan', '1111-jobbank': '1111' };
+    const client = new Client({ name: 'smoke', version: '0' });
+    const [mine, theirs] = InMemoryTransport.createLinkedPair();
+    await Promise.all([createServer().connect(theirs), client.connect(mine)]);
+    const listed = (await client.listResources()).resources.map((resource) => resource.uri);
+    for (const [removed, kept] of Object.entries(pairs)) {
+      expect(await runGetDesignMd({ id: removed })).toEqual(await runGetDesignMd({ id: kept }));
+      const read = async (id: string) => (await client.readResource({ uri: `design://${id}` })).contents[0]!.text;
+      expect(await read(removed)).toBe(await read(kept));
+      expect(listed).toContain(`design://${kept}`);
+      expect(listed).not.toContain(`design://${removed}`);
+      expect(buildDesignFromRefPrompt({ refId: removed, task: 'a page' })).toBe(buildDesignFromRefPrompt({ refId: kept, task: 'a page' }));
+    }
+    await expect(client.readResource({ uri: 'design://definitely-not-a-brand' })).rejects.toThrow('not found');
+    await client.close();
   });
 
   it('get_design_md throws on unknown id', async () => {

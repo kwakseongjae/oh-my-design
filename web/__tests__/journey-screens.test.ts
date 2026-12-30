@@ -57,7 +57,7 @@ function render(id: string, locale: SiteLocale) {
 
 describe("journey sample screens", () => {
   it("covers the seven picks, each with its own screen kind", () => {
-    expect([...GEN_UI_IDS]).toEqual(["toss", "karrot", "kakaobank", "banksalad", "freee", "line", "104"]);
+    expect([...GEN_UI_IDS]).toEqual(["toss", "karrot", "kakaobank", "banksalad", "freee", "line", "thsr"]);
     expect(new Set(Object.values(GEN_UI_SCREEN)).size).toBe(7);
     for (const id of GEN_UI_IDS) expect(genSpec(id, "en"), id).toBeTruthy();
   });
@@ -184,6 +184,9 @@ describe("journey faces", () => {
     expect(modes("freee")).toEqual(["real", "uncovered", "real", "uncovered"]);
     expect(face("kakaobank", "ko")).toMatchObject({ family: "Pretendard Variable", css: "var(--font-r11-pretendard), var(--sq-f-ko)" });
     expect(face("freee", "ja")).toMatchObject({ family: "Noto Sans JP", css: "var(--font-r11-noto-jp), var(--sq-f-ja)" });
+    // Noto Sans TC is the /zh-tw layout's own; a page that does not load it does not say that it has no glyphs
+    expect(modes("thsr")).toEqual(["none", "none", "none", "real"]);
+    expect(face("thsr", "zh-tw")).toMatchObject({ family: "Noto Sans TC", css: "var(--font-noto-tc), var(--sq-f-tc)", optional: true });
   });
 
   it("sets System references in the system face, as their references specify", () => {
@@ -194,8 +197,8 @@ describe("journey faces", () => {
   it("never renders a proprietary or absent face as the brand's", () => {
     expect(modes("toss")).toEqual(["none", "none", "none", "none"]);
     expect(face("toss", "ko")).toMatchObject({ family: "Toss Product Sans", css: "var(--sq-f-ko)" });
-    expect(modes("104")).toEqual(["none", "none", "none", "none"]);
-    expect(face("104", "zh-tw")).toMatchObject({ family: null, css: "var(--sq-f-tc)" });
+    // a company that names no face at all: the page's own
+    expect(faceFor({ famT: null, famD: null }, "zh-tw", [])).toMatchObject({ mode: "none", family: null, css: "var(--sq-f-tc)" });
   });
 
   it("uses a measured substitute only for its own script, labelled", () => {
