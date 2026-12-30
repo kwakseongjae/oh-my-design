@@ -38,7 +38,8 @@ Work in a folder outside the repository: `H=~/.omd-workers/fill/<date>/<id>`.
 | 9 review | Astra, several brands at once | |
 
 Swept again? `carry.mjs $H` finds every pointer again by what it stood for, and marks as `lost` what is gone or could be either of two; nothing is written until you have pointed again.
-The look, the reading and the sweeps belong together: another address, width or kind of page under an old name is refused.
+The look, the reading and the sweeps belong together: another address, width or kind of page under an old name is refused, and so is a sweep that does not say its kind (all from before 31 December 2026): sweep those again.
+A second reading touches the fields it gives and their evidence. A field it does not give stays, and `file.mjs` names it; what a page was measured not to have any more goes.
 
 ```json
 { "id": "…", "locale": "ko-KR", "surfaces": [
