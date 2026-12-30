@@ -631,6 +631,8 @@ Listings lie straight on the white page: a square photo with small corners, then
 
 This is our reading of the screens, not the company's own words.
 
+The look, the colours by role and the parts in this file rest on SEED's published files and its own examples, on karrotmarket.com (the site outside Korea) and on about.daangn.com, read on 30 December 2026. The app and the Korean web service were not read for them: a value marked SEED is what the company publishes, not something measured in the product.
+
 ### Primary tasks
 
 - Scan many listings from your own neighborhood in one sitting

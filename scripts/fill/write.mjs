@@ -48,7 +48,7 @@ const standing = ({ beside, across, down } = {}) => [beside > 1 && `${beside} st
 /** Our own sections, by heading: written new every time, so that a second run replaces the first. */
 function sections(c) {
   return [
-    ["## Overview", "### Visual Theme & Atmosphere", [c.look.line.en, "", c.look.paragraph.en, "", ...c.look.points.map((p) => `- ${p.en}`), "", "This is our reading of the screens, not the company's own words."]],
+    ["## Overview", "### Visual Theme & Atmosphere", [c.look.line.en, "", c.look.paragraph.en, "", ...c.look.points.map((p) => `- ${p.en}`), "", "This is our reading of the screens, not the company's own words.", ...(c.look.scope ? ["", c.look.scope.en] : [])]],
     ...c.scales.map((s) => [s.under, `### ${s.title.en}`, [s.use.en, "", ...s.rows.map((r) => `- ${r.name}: ${r.values.map((v) => `${v.what} \`${v.value}\``).join(", ")}`)]]),
     ["## Colors", "### By role", ROLES.flatMap((r) => { const list = c.colors.filter((v) => v.role === r); return list.length ? [`**${HEAD[r]}**`, ...list.map((v) => (v.token ? `- \`${v.name}\` (\`${v.value}\`): ${v.use.en}` : `- \`${v.value}\`: ${v.use.en}`)), ""] : []; })],
     ["## Layout", "### Pictures", c.pictures.map((p) => `- ${p.kind[0].toUpperCase()}${p.kind.slice(1)}, in ${p.where.split(", ").map((n) => c.parts.find((x) => x.name === n)?.title.en ?? n).join("; ")}: ${p.note.en}`)],
