@@ -3,7 +3,8 @@ import sharp from "sharp";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import nextConfig from "../../../../next.config";
 import { BOT_CHECK } from "@/lib/newyear/bot";
-import { BREAKER, HOLD, KEY_CLOSED_SECONDS, PER_ADDRESS, PER_ADDRESS_TRIES, PER_DEVICE, UNKNOWN_USD } from "@/lib/newyear/budget.server";
+import { BREAKER, HOLD, KEY_CLOSED_SECONDS, PER_ADDRESS, PER_ADDRESS_TRIES, PER_DEVICE } from "@/lib/newyear/budget.server";
+import { ENDS_AT } from "@/lib/newyear/event";
 import { LOOKS, PAINTED_LOOKS } from "@/lib/newyear/looks";
 import { LONG_SIDE, MAX_BYTES, sampleOf, waitOf } from "@/lib/newyear/paint.server";
 import { promptFor } from "@/lib/newyear/prompts.server";
@@ -97,7 +98,8 @@ for key, at in pairs(expires) do if at then print('expires', key, string.format(
 }
 const { GET, POST } = await import("./route");
 
-const UNKNOWN = UNKNOWN_USD * 1e6;
+/** A cost nobody knows stays counted at all that was held. */
+const UNKNOWN = HOLD;
 const SECRET_TEXT = "UPSTREAM-SAYS-THIS";
 const model = vi.fn<typeof fetch>();
 const said: unknown[] = [];
@@ -122,6 +124,8 @@ function post(fields: Fields = {}, headers: Record<string, string> = {}, signal?
   return POST(new Request("http://localhost/api/newyear", { method: "POST", body: form, signal, headers: { "x-forwarded-for": "203.0.113.7", "user-agent": "phone", ...headers } }));
 }
 const status = (headers: Record<string, string> = {}) => GET(new Request("http://localhost/api/newyear", { headers: { "x-forwarded-for": "203.0.113.7", "user-agent": "phone", ...headers } }));
+/** One browser that has its number. */
+const MINE = { cookie: "ny=0b6c1a52-7c1c-4a0e-9a53-0d6d3a8f3f11" };
 const count = (what: string) => [...store.values].find(([key]) => key.includes(what))?.[1] ?? 0;
 const spent = (what: "day:" | "total") => count(what);
 
@@ -141,6 +145,8 @@ beforeEach(() => {
   vi.stubEnv("NEWYEAR_OPEN", "1");
   vi.stubEnv("OMD_OPENAI_API_KEY", "test-key");
   vi.stubEnv("VERCEL", undefined);
+  // Within the event, whenever these tests are run.
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T12:00:00+09:00") });
   checkBotId.mockReset().mockResolvedValue({ isBot: false });
   for (const level of ["log", "info", "warn", "error"] as const) vi.spyOn(console, level).mockImplementation((...args) => { said.push(...args); });
 });
@@ -160,7 +166,7 @@ describe("closed unless opened", () => {
 
 describe("a painting", () => {
   it("answers the picture as bytes, and the real cost is counted", async () => {
-    const response = await post();
+    const response = await post({}, MINE);
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe("image/jpeg");
     expect(response.headers.get("cache-control")).toBe("no-store");
@@ -172,7 +178,7 @@ describe("a painting", () => {
       expect(picture.includes(hidden)).toBe(false);
     }
     expect([spent("day:"), spent("total")]).toEqual([56_000, 56_000]);
-    expect(await (await status()).json()).toMatchObject({ code: "open", left: PER_DEVICE - 1 });
+    expect(await (await status(MINE)).json()).toMatchObject({ code: "open", left: PER_DEVICE - 1 });
   });
 
   it("goes to OpenAI once, with the sample first and the photo second", async () => {
@@ -228,11 +234,16 @@ describe("the bot check on Vercel", () => {
     expect(BOT_CHECK).toMatchObject({ path: "/api/newyear", method: "POST", advancedOptions: { checkLevel: "basic" } });
   });
 
-  it.each([["a program", async () => ({ isBot: true }), 403, "bot"], ["no answer", async () => { throw new Error(SECRET_TEXT); }, 503, "busy"]])("%s is stopped before anything is read or counted", async (_, verdict, code, name) => {
+  it.each([
+    ["a program", async () => ({ isBot: true }), 403, { code: "bot" }],
+    ["no answer", async () => { throw new Error(SECRET_TEXT); }, 503, { code: "busy", counted: false }],
+    ["an answer without a verdict", async () => ({}), 503, { code: "busy", counted: false }],
+    ["a verdict that is no yes or no", async () => ({ isBot: "false" }), 503, { code: "busy", counted: false }],
+  ])("%s is stopped before anything is read or counted", async (_, verdict, code, told) => {
     checkBotId.mockImplementation(verdict);
     const read = vi.spyOn(Request.prototype, "formData");
     const response = await post({}, ours);
-    expect([response.status, await response.json()]).toEqual([code, { code: name }]);
+    expect([response.status, await response.json()]).toEqual([code, told]);
     expect(read).not.toHaveBeenCalled();
     expect(store.values.size).toBe(0);
     expect(model).not.toHaveBeenCalled();
@@ -243,12 +254,12 @@ describe("the bot check on Vercel", () => {
 describe("what is asked of the visitor", () => {
   it.each<[string, Fields]>([["the look that sends nothing", { look: "baemin" }], ["an unknown look", { look: "cinema" }], ["a path as a look", { look: "../newyear/toss" }], ["no photo", { photo: undefined }]])("%s is a bad request", async (_, fields) => {
     const response = await post(fields);
-    expect([response.status, await response.json()]).toEqual([400, { code: "bad_request" }]);
+    expect([response.status, await response.json()]).toEqual([400, { code: "bad_request", counted: false }]);
   });
 
   it.each<Fields>([{ consentPeople: undefined }, { consentAbroad: undefined }, { consentAbroad: "0" }])("both consents: %o", async (fields) => {
     const response = await post(fields);
-    expect([response.status, await response.json()]).toEqual([400, { code: "consent" }]);
+    expect([response.status, await response.json()]).toEqual([400, { code: "consent", counted: false }]);
     expect(model).not.toHaveBeenCalled();
   });
 
@@ -316,11 +327,11 @@ describe("money", () => {
 
   it("a new day starts at 09:00 in Seoul, for the money and for the device; the event's total goes on", async () => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T08:59:00+09:00") });
-    for (let i = 0; i < PER_DEVICE; i++) await post();
-    expect(await (await status()).json()).toMatchObject({ code: "device_full", left: 0 });
+    for (let i = 0; i < PER_DEVICE; i++) await post({}, MINE);
+    expect(await (await status(MINE)).json()).toMatchObject({ code: "device_full", left: 0 });
     vi.setSystemTime(new Date("2027-01-01T09:00:00+09:00"));
-    expect(await (await status()).json()).toMatchObject({ code: "open", left: PER_DEVICE });
-    await post();
+    expect(await (await status(MINE)).json()).toMatchObject({ code: "open", left: PER_DEVICE });
+    await post({}, MINE);
     expect([...store.values].filter(([key]) => key.includes("day:")).map(([, value]) => value).sort()).toEqual([168_000, 56_000]);
     expect(spent("total")).toBe(224_000);
   });
@@ -362,9 +373,25 @@ describe("money", () => {
     expect([spent("day:"), spent("total")]).toEqual([left, left]);
   });
 
+  it("two of the dearest calls at once, and one nobody knows the cost of, stay within the day", async () => {
+    vi.stubEnv("NEWYEAR_DAY_USD", String((HOLD * 3) / 1e6));
+    const costs = [HOLD / 1e6, HOLD / 1e6, undefined];
+    model.mockImplementation(async () => paintedAnswer(costs[model.mock.calls.length - 1]));
+    await Promise.all(costs.map((_cost, i) => post({}, { "x-forwarded-for": `198.51.100.${i}` })));
+    expect(spent("day:")).toBe(3 * HOLD);
+    expect(await (await post()).json()).toMatchObject({ code: "day_full" });
+  });
+
+  it("what a call was measured at fits into what is held", () => {
+    const dearest = 1_248 * 30 + 250 * 5 + 2_100 * 8;
+    expect(dearest).toBe(55_490);
+    expect(HOLD).toBeGreaterThan(dearest);
+    for (const look of PAINTED_LOOKS) expect(promptFor(look).length, look).toBeLessThan(1_000);
+  });
+
   it("is not spent when the counter cannot be reached", async () => {
     store.down = true;
-    for (const response of [await post(), await status()]) expect([response.status, await response.json()]).toEqual([503, { code: "busy" }]);
+    for (const response of [await post(), await status()]) expect([response.status, await response.json()]).toEqual([503, { code: "busy", counted: false }]);
     expect(model).not.toHaveBeenCalled();
   });
 
@@ -406,6 +433,29 @@ describe("money", () => {
   });
 });
 
+describe("the end of the event, at 09:00 in Seoul on 8 January", () => {
+  it("is eight days after the first morning, and eight days of the daily limit are the whole", () => expect((ENDS_AT - Date.parse("2026-12-31T09:00:00+09:00")) / 86_400_000 * 30).toBe(240));
+  it("stops everything, also for a store that has lost all it knew", async () => {
+    vi.setSystemTime(ENDS_AT - 1_000);
+    expect((await post()).status).toBe(200);
+    vi.setSystemTime(ENDS_AT);
+    store.values.clear();
+    model.mockClear();
+    for (const response of [await post(), await status()]) {
+      expect([response.status, response.headers.get("set-cookie"), await response.json()]).toEqual([404, null, { code: "over" }]);
+    }
+    expect(model).not.toHaveBeenCalled();
+    expect(store.values.size).toBe(0);
+  });
+  it("holds for a photo that was sent before it and is painted after it", async () => {
+    vi.setSystemTime(ENDS_AT - 1);
+    const read = FormData.prototype.get;
+    vi.spyOn(FormData.prototype, "get").mockImplementation(function (this: FormData, name) { vi.setSystemTime(ENDS_AT); return read.call(this, name); });
+    expect(await (await post()).json()).toEqual({ code: "over" });
+    expect(model).not.toHaveBeenCalled();
+  });
+});
+
 describe("a visitor who leaves", () => {
   it("is painted to the end and settled at the real cost", async () => {
     const leaving = new AbortController();
@@ -434,7 +484,7 @@ describe("failures of unknown cost", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     for (let i = 0; i < BREAKER.failures; i++) { expect((await status(from(99))).status).toBe(200); await post({}, from(i)); seconds(33); }
     model.mockClear().mockImplementation(async () => paintedAnswer(0.056));
-    for (const response of [await post({}, from(99)), await status(from(99))]) expect([response.status, await response.json()]).toEqual([503, { code: "busy" }]);
+    for (const response of [await post({}, from(99)), await status(from(99))]) expect([response.status, await response.json()]).toEqual([503, { code: "busy", counted: false }]);
     expect(model).not.toHaveBeenCalled();
     expect([...store.values.keys(), ...store.lists.keys()].every((key) => key.startsWith("omd:newyear:preview:"))).toBe(true);
     seconds(BREAKER.seconds - 34);
@@ -492,7 +542,7 @@ describe("another site", () => {
   ])("%o is turned away before the photo is read", async (headers) => {
     const read = vi.spyOn(Request.prototype, "formData");
     const response = await post({}, headers);
-    expect([response.status, await response.json()]).toEqual([403, { code: "cross_site" }]);
+    expect([response.status, await response.json()]).toEqual([403, { code: "cross_site", counted: false }]);
     expect(read).not.toHaveBeenCalled();
     expect(store.values.size).toBe(0);
   });
@@ -509,6 +559,42 @@ describe("the page's own address on Vercel", () => {
   });
 });
 
+describe("the number of a browser", () => {
+  const numberIn = (response: Response) => response.headers.get("set-cookie")!.split(";")[0];
+
+  it("comes with the page's first question, for this route only and until the day ends", async () => {
+    const given = (await status()).headers.get("set-cookie");
+    expect(given).toMatch(/^ny=[0-9a-f-]{36}; Path=\/api\/newyear; Expires=Sat, 02 Jan 2027 00:00:00 GMT; HttpOnly; Secure; SameSite=Strict$/);
+    expect((await status({ cookie: `other=1; ${given!.split(";")[0]}` })).headers.get("set-cookie")).toBeNull();
+    expect((await post()).headers.get("set-cookie")).toBeNull();
+  });
+
+  it("gives two phones of the same make behind one address three each", async () => {
+    const [mine, yours] = [numberIn(await status()), numberIn(await status())];
+    for (let i = 0; i < PER_DEVICE; i++) expect((await post({}, { cookie: mine })).status).toBe(200);
+    expect(await (await post({}, { cookie: mine })).json()).toMatchObject({ code: "device_full" });
+    expect(await (await status({ cookie: yours })).json()).toMatchObject({ code: "open", left: PER_DEVICE });
+    expect((await post({}, { cookie: yours })).status).toBe(200);
+  });
+
+  it("goes with the browser to another network", async () => {
+    const mine = numberIn(await status());
+    for (let i = 0; i < PER_DEVICE; i++) await post({}, { cookie: mine });
+    expect((await post({}, { cookie: mine, "x-forwarded-for": "198.51.100.1" })).status).toBe(429);
+  });
+
+  it.each(["ny=", "ny=1", "ny=../../total", `ny=${"a".repeat(5_000)}`, `sun${MINE.cookie}`])("%.40s is none: the address and the browser's name count", async (cookie) => {
+    for (let i = 0; i < PER_DEVICE; i++) await post();
+    expect((await post({}, { cookie })).status).toBe(429);
+  });
+
+  it("is kept as a digest only", async () => {
+    const mine = numberIn(await status());
+    await post({}, { cookie: mine });
+    expect(JSON.stringify([...store.values])).not.toContain(mine.slice(3));
+  });
+});
+
 describe("three pictures a day for one device", () => {
   it("holds for requests at once, and another browser at the same address has its own three", async () => {
     const answers = await Promise.all(Array.from({ length: 5 }, () => post()));
@@ -518,11 +604,12 @@ describe("three pictures a day for one device", () => {
   });
 
   it("an address that keeps changing its browser's name still ends", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
     for (let i = 0; i < PER_ADDRESS; i++) expect((await post({}, { "user-agent": `b${i}` })).status).toBe(200);
     expect((await post({}, { "user-agent": "new" })).status).toBe(429);
   });
 
-  it("an address stops after sixty tries, before its photo is opened, even when none was painted", async () => {
+  it("an address stops after its tries, before its photo is opened, even when none was painted", async () => {
     const opened = vi.spyOn(FormData.prototype, "get");
     for (let i = 0; i < PER_ADDRESS_TRIES; i++) expect((await post({ photo: Buffer.from("no picture") }, { "user-agent": `b${i}` })).status).toBe(422);
     opened.mockClear();
@@ -535,8 +622,21 @@ describe("three pictures a day for one device", () => {
 
   it.each([["refused", blocked, "refused"], ["failed", () => upstreamError(404), "busy"]])("a %s picture does not count, and the answer says so", async (_, reply, code) => {
     model.mockImplementation(async () => reply());
-    for (let i = 0; i < PER_DEVICE + 1; i++) expect(await (await post()).json()).toEqual({ code, counted: false });
-    expect(await (await status()).json()).toMatchObject({ left: PER_DEVICE });
+    for (let i = 0; i < PER_DEVICE + 1; i++) expect(await (await post({}, MINE)).json()).toEqual({ code, counted: false });
+    expect(await (await status(MINE)).json()).toMatchObject({ left: PER_DEVICE });
+  });
+
+  it("a picture that could not be given back is not said to be", async () => {
+    model.mockImplementation(async () => { store.down = true; return blocked(); });
+    expect(await (await post({}, MINE)).json()).toEqual({ code: "refused", counted: null });
+    store.down = false;
+    expect(await (await status(MINE)).json()).toMatchObject({ left: PER_DEVICE - 1 });
+  });
+
+  it("a failure after the money was held leaves open what was counted", async () => {
+    model.mockImplementation(async () => Response.json({ data: [{ b64_json: "" }], get usage() { throw new Error(SECRET_TEXT); } }));
+    const response = await post();
+    expect(await response.json()).not.toHaveProperty("counted", false);
   });
 
   it("refused photos cost money, so an address runs out of them", async () => {
@@ -604,7 +704,7 @@ describe("too many at once at OpenAI", () => {
     await post();
     model.mockClear().mockImplementation(async () => paintedAnswer(0.056));
     vi.setSystemTime(Date.now() + 5000);
-    for (const response of [await post({}, { "x-forwarded-for": "198.51.100.1" }), await status()]) expect([response.status, response.headers.get("retry-after"), await response.json()]).toEqual([503, "7", { code: "crowded" }]);
+    for (const response of [await post({}, { "x-forwarded-for": "198.51.100.1" }), await status()]) expect([response.status, response.headers.get("retry-after"), await response.json()]).toEqual([503, "7", { code: "crowded", counted: false }]);
     expect(model).not.toHaveBeenCalled();
     vi.setSystemTime(Date.now() + 7000);
     expect((await post()).status).toBe(200);

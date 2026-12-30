@@ -1,17 +1,23 @@
 import { createHmac, randomUUID } from "node:crypto";
 import { dayBucket, getRedis } from "@/lib/kv";
+import { isOver } from "./event";
 import type { Painting } from "./paint.server";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const PER_DEVICE = 3;
-/** Browsers can lie about their name, so an address has a limit too; it is loose because a home, an office or a phone carrier shares one. */
-export const PER_ADDRESS = 30;
+/** A browser can throw its number away, so an address has a limit too; it is loose because a home, an office or a phone carrier shares one. */
+export const PER_ADDRESS = 60;
 /** Every try counts, also one that paints nothing. */
-export const PER_ADDRESS_TRIES = 60;
-/** Held before each call, in millionths of a dollar: nearly twice the dearest of the 37 measured calls (0.055 USD). Size and quality fix how much the model draws, so a call cannot run away. */
+export const PER_ADDRESS_TRIES = 120;
+/**
+ * Held before each call, in millionths of a dollar. A call whose cost is not known stays counted at all of it. What a call costs:
+ *   the picture out  1,248 tokens at 30 = 37,440: OpenAI's calculator for medium at 1024 x 1280, and what the measured calls used
+ *   the prompt         250 tokens at  5 =  1,250: the longest one has fewer
+ *   two pictures in  2,100 tokens at  8 = 16,800: the most that was measured, with neither side over 1024
+ * together 55,490; the dearest of 52 calls was 55,000. OpenAI publishes no rule for the tokens of this model's input pictures
+ * (it says to read them off the answer), so this is not a ceiling. The hold has room for 7,600 of them.
+ */
 export const HOLD = 100_000;
-/** What a call is settled at when its cost is not known: a little over the dearest one measured. */
-export const UNKNOWN_USD = 0.06;
 /** This many failures of unknown cost within the seconds, over all visitors, stop new calls for as many seconds. */
 export const BREAKER = { failures: 10, seconds: 5 * 60 };
 /** How long a key that was turned away keeps the event closed without another call. */
@@ -76,11 +82,15 @@ end
 return total
 `;
 
-export type Verdict = "ok" | "event" | "day" | "device" | "lost" | "closed" | "busy" | "crowded";
+export type Verdict = "ok" | "event" | "day" | "device" | "lost" | "closed" | "busy" | "crowded" | "over";
 const REFUSALS: readonly string[] = ["event", "day", "device", "lost", "closed", "busy", "crowded"] satisfies Verdict[];
 /** `left`: pictures this device has left today. `wait`: seconds, when waiting helps. */
 export type Room = { verdict: Verdict; left: number; wait: number };
 export type Hold = { keys: string[] };
+/** `device` is what tells browsers apart: the number the page's first question gave this one. */
+export interface Visitor { address: string; device: string }
+/** After its last day nothing is asked of the store, so nothing it may have lost counts. */
+const OVER: Room = { verdict: "over", left: 0, wait: 0 };
 
 /** A limit nobody can read is a limit of nothing. */
 function micros(name: string, usd: number): number {
@@ -94,7 +104,7 @@ export const opensAt = (now: Date): Date => new Date((Math.floor(now.getTime() /
 /** Where it counts, and what may be spent a day and in all, in USD. A preview or a developer's machine never touches the event's own keys. */
 const PLACES: Record<string, readonly [string, number, number]> = { production: ["", 30, 240], preview: ["preview:", 3, 10], local: ["local:", 3, 10] };
 
-function plan(ip: string, browser: string, now: Date) {
+function plan({ address, device }: Visitor, now: Date) {
   const redis = getRedis();
   const secret = process.env.OMD_OPENAI_API_KEY;
   if (!redis || !secret) throw new Error("no counter");
@@ -104,21 +114,23 @@ function plan(ip: string, browser: string, now: Date) {
   const [place, dayUsd, totalUsd] = PLACES[process.env.VERCEL_ENV ?? ""] ?? PLACES.local, root = `omd:newyear:${place}`;
   return {
     redis,
-    keys: [`${root}day:${day}`, `${root}total`, `${root}device:${digest("device", ip, browser)}`, `${root}address:${digest("address", ip)}`, `${root}hold:${randomUUID()}`, `${root}tries:${digest("tries", ip)}`, `${root}breaker`, `${root}key`, `${root}failures`, `${root}crowd`],
+    keys: [`${root}day:${day}`, `${root}total`, `${root}device:${digest("device", device)}`, `${root}address:${digest("address", address)}`, `${root}hold:${randomUUID()}`, `${root}tries:${digest("tries", address)}`, `${root}breaker`, `${root}key`, `${root}failures`, `${root}crowd`],
     args: [HOLD, micros("NEWYEAR_DAY_USD", dayUsd), micros("NEWYEAR_TOTAL_USD", totalUsd), PER_DEVICE, PER_ADDRESS, ends, ends + DAY_MS / 1000, HOLD_SECONDS, PER_ADDRESS_TRIES],
   };
 }
 
 /** Whether one more picture fits, and how many this device has left. Spends nothing; `trying` counts one of the address's tries. Throws when the counter cannot be reached. */
-export async function room(ip: string, browser: string, now: Date, trying = false): Promise<Room> {
-  const { redis, keys, args } = plan(ip, browser, now);
+export async function room(visitor: Visitor, now: Date, trying = false): Promise<Room> {
+  if (isOver(now)) return OVER;
+  const { redis, keys, args } = plan(visitor, now);
   const [verdict, left, wait] = await redis.eval(LOOK_SCRIPT, keys, [...args, trying ? 1 : 0]) as [Verdict, number, number];
   return { verdict, left, wait };
 }
 
 /** Holds the money and one of the device's pictures in one step. Throws when the counter cannot be reached: then nothing may be bought. */
-export async function hold(ip: string, browser: string, now: Date): Promise<Hold | Room> {
-  const { redis, keys, args } = plan(ip, browser, now);
+export async function hold(visitor: Visitor, now: Date): Promise<Hold | Room> {
+  if (isOver(now)) return OVER;
+  const { redis, keys, args } = plan(visitor, now);
   const [verdict, left, wait] = await redis.eval(HOLD_SCRIPT, keys, args) as [Verdict, number, number];
   if (verdict === "ok") return { keys };
   if (REFUSALS.includes(verdict)) return { verdict, left, wait };
@@ -129,14 +141,16 @@ export async function hold(ip: string, browser: string, now: Date): Promise<Hold
  * The hold becomes what the call cost. Three things are kept apart. Money of unknown amount counts as spent. The address's
  * pictures count whatever cost money. The device's three count its pictures and failures of unknown cost, so that nobody can
  * repeat those freely, but not a photo that was refused: that is what the page tells the visitor. Such a photo is no fault of
- * the other side either, so it does not stop the others.
+ * the other side either, so it does not stop the others. `counted` is null when a picture should have been given back and nobody
+ * knows whether it was.
  */
-export async function settle({ keys }: Hold, result: Painting): Promise<{ counted: boolean }> {
+export async function settle({ keys }: Hold, result: Painting): Promise<{ counted: boolean | null }> {
   const { ok, usd } = result, code = ok ? "" : result.code, failed = !ok && usd === null && code !== "refused";
   const counted = ok || failed, wait = !ok && result.code === "crowded" ? result.wait : 0;
-  const args = [Math.ceil((usd ?? UNKNOWN_USD) * 1e6) - HOLD, counted, ok || usd !== 0, failed, code === "key", wait, Math.floor(Date.now() / 1000)].map(Number);
+  const more = usd === null ? 0 : Math.ceil(usd * 1e6) - HOLD;
+  const args = [more, counted, ok || usd !== 0, failed, code === "key", wait, Math.floor(Date.now() / 1000)].map(Number);
   // If this fails the hold stays; the visitor still gets the picture.
-  const settled = await getRedis()?.eval(SETTLE_SCRIPT, keys, args).catch(() => 0);
+  const settled = await getRedis()?.eval(SETTLE_SCRIPT, keys, args).catch(() => null) ?? null;
   if (settled !== 1) console.error(`newyear: not_settled ${usd ?? "unknown"}`);
-  return { counted };
+  return { counted: counted || settled !== null ? counted : null };
 }
