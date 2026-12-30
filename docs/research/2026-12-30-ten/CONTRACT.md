@@ -43,3 +43,14 @@ the values, the parts and the screen archive. The card, the patch and apply from
 2. Draw every part from the new file alone, as plain HTML, beside its crop from the site. Where they differ, the sweep or the reading is wrong. Put the sheet in `/Users/kwakseongjae/.omd-workers/reports/2026-12-30-ten/<id>/parts.html` with a screenshot. **This is the test that counts.**
 3. Real cost per brand: seconds, tokens per model, dollars nowhere.
 The skill is written after the owner has seen Naver and Samsung.
+
+## Added 30 Dec, 21:00 (owner: official documents, DESIGN.md files, repositories and articles first; app-centred companies; screens from the same visit; build static tools instead of spending tokens)
+
+**Order for every brand. Each step is a script; a model comes only at the end.**
+1. `scripts/fill/sources.mjs <id>` (branch feat/find-sources): what the company itself publishes. One web search limited to its own sites goes beside it (`<id>.search.json`; the main session runs it). Articles land in "leads": history, reasons and principles for the prose, never a value.
+2. `scripts/fill/official.mjs --from <id>.json`: values from published token and component files, each with a pointer. Karrot: 578 tokens and 2,975 component values in 106 components, 40 s, no model. KRDS: its Figma token file.
+3. The sweep, for what is not published, and to see whether the product really looks like its published system. Where the two differ, keep both, each under its own surface and date.
+4. Apps: `scripts/fill/app-read.swift` on a screenshot taken by a phone (tools/phone-recorder gives PNG and the place of every element). On a lossless picture with known values it read 9 of 10 plates to within 1 pt; on old JPEGs of Karrot's app it read 52/12, 40, 36, 48, 20, as SEED says. Until the owner has decided, a picture confirms values and makes none. Store pictures are scaled advertising: look, do not measure, do not publish.
+5. Then Neon names and points, Opus judges and writes.
+
+**Screens from the same visit.** Every page the sweep opens is also a real screen for the archive: keep the first screen at 390 and 1440 (2x PNG) with url, date and title beside the values, outside the repository, in the shape `tools/screen-archive` reads (branch feat/screen-archive: masks, withheld.json). Publication is the owner's, with the list and the pictures in front of them.
