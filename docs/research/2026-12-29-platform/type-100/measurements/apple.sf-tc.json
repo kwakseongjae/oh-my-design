@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "target": "apple.sf-tc",
+ "reference": "apple",
+ "family": "SF Pro TC",
+ "page": "https://www.apple.com/tw/",
+ "status": 200,
+ "measured": "2026-12-29T06:21:28.645Z",
+ "sizePx": 17,
+ "weights": [
+  400,
+  600
+ ],
+ "genres": [
+  "sans"
+ ],
+ "class": null,
+ "platformFace": null,
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "han-hant": "永和九年歲在書體國語設計"
+ },
+ "brand": {
+  "weightRange": "300, 400, 500, 600 (4 static weights; intermediate weights snap to them, no wght axis)",
+  "weights": {
+   "400": {
+    "han-hant": {
+     "inkDensity": 0.2833,
+     "xHeightRatio": 0.8113,
+     "avgAdvance": 0.887,
+     "inkTop": 0.7663,
+     "inkBottom": 0.0449,
+     "inkWidth": 0.7938,
+     "syllableAdvance": 0.887,
+     "drawnBy": [
+      "SFProPingFangTC-Regular"
+     ]
+    }
+   },
+   "600": {
+    "han-hant": {
+     "inkDensity": 0.3856,
+     "xHeightRatio": 0.8208,
+     "avgAdvance": 0.887,
+     "inkTop": 0.772,
+     "inkBottom": 0.0488,
+     "inkWidth": 0.8057,
+     "syllableAdvance": 0.887,
+     "drawnBy": [
+      "SFProPingFangTC-Semibold"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "han-hant": {
+   "offered": 5,
+   "chosen": null,
+   "rule": "best score 0.1146 exceeds tolerance 0.1",
+   "ranked": [
+    { "family": "Noto Sans HK", "provider": "google", "eligible": true, "score": 0.1146, "advance": 0.1274, "xHeight": 0.131, "weightMiss": 0, "class": "humanist", "texture": 0.1328, "xHeightRatio": 0.9158, "avgAdvance": 1, "inkDensity": 0.3237, "drawnAt": [ 400, 600 ] },
+    { "family": "Noto Sans TC", "provider": "google", "eligible": true, "score": 0.1148, "advance": 0.1274, "xHeight": 0.1314, "weightMiss": 0, "class": "humanist", "texture": 0.1359, "xHeightRatio": 0.9162, "avgAdvance": 1, "inkDensity": 0.325, "drawnAt": [ 400, 600 ] },
+    { "family": "Chiron Hei HK", "provider": "google", "eligible": true, "score": 0.1147, "advance": 0.1274, "xHeight": 0.1313, "weightMiss": 0, "class": "humanist", "texture": 0.1394, "xHeightRatio": 0.916, "avgAdvance": 1, "inkDensity": 0.3289, "drawnAt": [ 400, 600 ] },
+    { "family": "LINE Seed TW", "provider": "other", "eligible": true, "score": 0.1613, "advance": 0.1274, "xHeight": 0.108, "weightMiss": 0.5, "class": "geometric", "texture": 0.1661, "xHeightRatio": 0.9031, "avgAdvance": 1, "inkDensity": 0.3231, "drawnAt": [ 400, 700 ] },
+    { "family": "Chocolate Classical Sans", "provider": "google", "eligible": true, "score": 0.1638, "advance": 0.1274, "xHeight": 0.1146, "weightMiss": 0.5, "class": "humanist", "texture": 0.1439, "xHeightRatio": 0.9095, "avgAdvance": 1, "inkDensity": 0.3258, "drawnAt": [ 400, 400 ] }
+   ]
+  }
+ }
+}

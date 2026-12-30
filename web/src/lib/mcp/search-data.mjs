@@ -27,7 +27,7 @@ export function sectionsOf(markdown) {
 }
 
 /**
- * @param {{ id: string; name: string; displayName: string; country: string; category: string }} entry
+ * @param {{ id: string; name: string; displayName: string; localName?: string; country: string; category: string }} entry
  * @param {string} [overview] The Overview section, including its heading.
  * @returns {Record<string, string>}
  */
@@ -35,6 +35,7 @@ export function searchFields(entry, overview) {
   const fields = {
     id: entry.id, name: entry.name,
     display_name_ko: hasHangul(entry.displayName) ? entry.displayName : "",
+    name_local: entry.localName ?? "",
     country: entry.country, category: entry.category,
   };
   if (overview !== undefined) {
@@ -50,17 +51,23 @@ const DESCRIPTOR_LOCALES = ["en", "ko", "ja", "zh"];
  * Malformed entries are skipped, so a bad or stale file degrades to keyword-only search instead of failing.
  * @param {unknown} data the parsed search-descriptors.generated.json
  * @param {readonly string[]} ids the current registry ids
+ * @param {Readonly<Record<string, string>>} [merged] removed id -> the reference that stayed, which is found by its terms and its id too
  * @returns {Map<string, string>}
  */
-export function descriptorIndex(data, ids) {
+export function descriptorIndex(data, ids, merged = {}) {
   const entries = data && typeof data === "object" && !Array.isArray(data) ? /** @type {any} */ (data).entries : undefined;
   const index = new Map();
   if (!entries || typeof entries !== "object") return index;
-  for (const id of ids) {
+  /** @param {string} id @returns {string[]} */
+  const wordsOf = (id) => {
     const terms = entries[id]?.terms;
-    if (!terms || typeof terms !== "object") continue;
-    const words = DESCRIPTOR_LOCALES.flatMap((locale) => Array.isArray(terms[locale]) ? terms[locale].filter((t) => typeof t === "string") : []);
-    if (words.length) index.set(id, words.join(" · "));
+    if (!terms || typeof terms !== "object") return [];
+    return DESCRIPTOR_LOCALES.flatMap((locale) => Array.isArray(terms[locale]) ? terms[locale].filter((t) => typeof t === "string") : []);
+  };
+  for (const id of ids) {
+    const words = wordsOf(id);
+    for (const [removed, kept] of Object.entries(merged)) if (kept === id && wordsOf(removed).length) words.push(removed, ...wordsOf(removed));
+    if (words.length) index.set(id, [...new Set(words)].join(" · "));
   }
   return index;
 }

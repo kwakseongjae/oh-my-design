@@ -4,8 +4,8 @@
  * Markup allowed in strings: <b>, <code>, <span class="nb"> and &nbsp; &lt; &gt; (see rich.tsx). */
 export const EN = {
   "htmlLang": "en",
-  "title": "oh-my-design: real design systems for CJK screens",
-  "desc": "{total} DESIGN.md files from real companies, {cjk} of them Korean, Taiwanese, Japanese or Chinese. Verified values point back to the page they were read from.",
+  "title": "The design of real products, for your AI agent — oh-my-design",
+  "desc": "The colors, typefaces and buttons of {total} real products, from Toss and Karrot to Apple. Connect Claude, ChatGPT or Muse and your AI looks the values up. Free, no sign-in.",
   "nav": {
     "archive": "Archive",
     "skills": "Skills",
@@ -111,11 +111,11 @@ export const EN = {
       ],
       [
         "Do I need the CLI?",
-        "No. You can copy, download or fetch any reference raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>. The CLI adds skills that apply the file inside Claude Code, Codex, OpenCode and Cursor."
+        "No. You can copy any reference from its page, or fetch it raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>. The CLI adds skills that apply the file inside Claude Code, Codex, OpenCode and Grok Build."
       ],
       [
         "How current are the files?",
-        "Each verified file records when it was checked and when it's due again. Toss, for example, was checked on {tossChk} and is due for a recheck on {tossNext}."
+        "Each verified file records when it was checked and when it's due again. Toss, for example, was checked {tossChk} and is due for a recheck on {tossNext}."
       ],
       [
         "Does it cost anything or need an API key?",

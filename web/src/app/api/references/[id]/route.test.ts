@@ -67,16 +67,17 @@ describe.sequential("GET /api/references/[id] AST contract", () => {
       // assertion is that the evidence block reaches the API at all; if this
       // date fails again, read the fixture's `verification_v2.checked` and
       // match it rather than assuming a regression.
-      checkedAt: "2026-09-19",
+      checkedAt: "2026-12-29",
       conflictCount: 0,
     });
-    // Six: the July marketing capture, its 2026-09-17 state re-verification kept
+    // Thirteen since 2026-12-29, when the type was read again: the HIG typography page, the fonts page, apple.com and
+    // four country sites. Before that six: the July marketing capture, its 2026-09-17 state re-verification kept
     // as its own source rather than folded in, the store product page, two Human
     // Interface Guidelines pages, and the 2026-09-19 HIG component index behind
     // the §4 roster. A count that grows when the reference gains a source is
     // working as intended — read the fixture before treating a change here as a
     // regression.
-    expect(contract?.evidence?.sources).toHaveLength(6);
+    expect(contract?.evidence?.sources).toHaveLength(13);
     expect(contract?.evidence?.claims.find((claim) => claim.claimPath === "tokens.colors.primary")).toMatchObject({
       surfaceId: "apple-home",
       sourceId: "apple-live",
@@ -99,20 +100,21 @@ describe.sequential("GET /api/references/[id] AST contract", () => {
     );
   });
 
-  it("projects Baemin's official WORK family while preserving verified groups", async () => {
+  // WORK is a title face with one Black weight, so it is the display face; the text role is the website's (owner, 2026-12-29).
+  it("projects Baemin's WORK as the display face and the website's text face as the text", async () => {
     const { body } = await requestReference("baemin", "1");
 
     expect(body.primary).toBe("#0cefd3");
     expect(body.background).toBe("#ffffff");
     expect(body.foreground).toBe("#222222");
-    expect(body.fontFamily).toBe("BAEMINWORK");
+    expect(body.fontFamily).toBe("Apple SD Gothic Neo");
     expect(body.radius).toBe("8px");
     expect(body.referenceAst?.quality.status).toBe("verified_v2");
-    expect(body.referenceAst?.foundations.uiFont?.value).toBe("BAEMINWORK");
+    expect(body.referenceAst?.foundations.uiFont?.value).toBe("Apple SD Gothic Neo");
     expect(body.referenceAst?.foundations.monoFont).toBeNull();
-    expect(body.referenceAst?.foundations.brandFont).toBeNull();
-    expect(body.referenceAst?.tokens.typography.families.ui?.value).toBe("BAEMINWORK");
-    expect(Object.keys(body.referenceAst?.tokens.typography.tiers ?? {})).toHaveLength(8);
+    expect(body.referenceAst?.foundations.brandFont?.value).toBe("BAEMINWORK");
+    expect(body.referenceAst?.tokens.typography.families.ui).toBeUndefined();
+    expect(Object.keys(body.referenceAst?.tokens.typography.tiers ?? {})).toHaveLength(16);
     expect(Object.keys(body.referenceAst?.tokens.components ?? {})).toHaveLength(13);
   });
 

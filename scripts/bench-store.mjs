@@ -18,6 +18,7 @@
  *   node scripts/bench-store.mjs --ingest        # copy → manifest → untrack
  *   node scripts/bench-store.mjs --verify        # store bytes vs manifest
  *   node scripts/bench-store.mjs --sync-ignore   # refresh what stays in git
+ *   node scripts/bench-store.mjs --check         # is that list current? any tracked source can change it
  */
 
 import { createHash } from "node:crypto";
@@ -182,7 +183,12 @@ function syncIgnore() {
   return [{ set: "reports", bound: dirs.length, wrote: relative(ROOT, REPORTS_IGNORE) }];
 }
 
-const MODES = { "--ingest": ingest, "--verify": verify, "--sync-ignore": syncIgnore };
+const check = () => {
+  const [bound, kept] = [boundReportDirs(), ignoredExceptions()];
+  return [{ set: "reports", bound: bound.length, ok: bound.length > 0 && bound.join() === kept.join() }];
+};
+
+const MODES = { "--ingest": ingest, "--verify": verify, "--sync-ignore": syncIgnore, "--check": check };
 const isCli = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isCli) {
   const mode = MODES[process.argv.find((a) => a in MODES)];

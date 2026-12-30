@@ -15,7 +15,7 @@
     "verified": "2026-07-11",
     "ds": {
       "name": "SEED Design",
-      "url": "https://v2.seed-design.io",
+      "url": "https://seed-design.io",
       "type": "system",
       "description": "Karrot (Daangn)'s open-source design system for marketplace apps."
     }
@@ -28,7 +28,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-29",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "marketing-home",
@@ -47,6 +47,48 @@
         "kind": "design-system",
         "url": "https://v2.seed-design.io/",
         "inspected": "2026-07-11"
+      },
+      {
+        "id": "seed-current",
+        "kind": "design-system",
+        "url": "https://seed-design.io/foundations/typography",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "daangn-web",
+        "kind": "product",
+        "url": "https://www.daangn.com/kr/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "daangn-company",
+        "kind": "corporate",
+        "url": "https://about.daangn.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "seed-color",
+        "kind": "design-system",
+        "url": "https://seed-design.io/foundations/color/color-role",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "seed-action-button",
+        "kind": "design-system",
+        "url": "https://seed-design.io/components/action-button",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "seed-foundations",
+        "kind": "design-system",
+        "url": "https://seed-design.io/foundations/radius",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "seed-components",
+        "kind": "design-system",
+        "url": "https://seed-design.io/components",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -109,211 +151,115 @@
         "kind": "product-surface",
         "url": "https://www.karrotmarket.com/",
         "captured": "2026-09-29"
+      },
+      {
+        "id": "seed-typography-current",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/llms/foundations/typography.txt",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-rootage-typography",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/rootage/components/typography.json",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "daangn-live",
+        "kind": "product-surface",
+        "url": "https://www.daangn.com/kr/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "daangn-company-live",
+        "kind": "product-surface",
+        "url": "https://about.daangn.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-color-roles",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/llms/foundations/color/color-role.txt",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-palette",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/llms/foundations/color/palette.txt",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-action-button-spec",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/rootage/components/action-button.json",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-fonts-page",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/llms/react/getting-started/styling/fonts.txt",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-radius",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/llms/foundations/radius.txt",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-spacing",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/llms/foundations/spacing.txt",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-elevation",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/llms/foundations/elevation.txt",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-text-input-spec",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/rootage/components/text-input.json",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-tab-spec",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/rootage/components/tab.json",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-tablist-spec",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/rootage/components/tablist.json",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-snackbar-spec",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/rootage/components/snackbar.json",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-component-index-v3",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/components/llms.txt",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "seed-action-button-page",
+        "kind": "official-doc",
+        "url": "https://seed-design.io/llms/components/action-button.txt",
+        "captured": "2026-12-29"
       }
     ],
     "claims": {
-      "colors.primary": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.primary-hover": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.primary-pressed": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.canvas": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.background": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.surface": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.foreground": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.muted": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.on-primary": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.hairline": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.brand-tint": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.error": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.info": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
-      "colors.success": {
-        "surface_id": "seed-system",
-        "source_id": "seed-source",
-        "method": "official-source",
-        "captured": "2026-07-11"
-      },
       "colors.marketing": {
         "surface_id": "marketing-home",
         "source_id": "karrot-live",
         "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "fonts.roles.sans": {
-        "surface_id": "marketing-home",
-        "source_id": "karrot-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.h1.fontSize": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.h1.fontWeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "prose:typography.h1.lineHeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.h2.fontSize": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.h2.fontWeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "prose:typography.h2.lineHeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.h3.fontSize": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.h3.fontWeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "prose:typography.h3.lineHeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.title.fontSize": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.title.fontWeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "prose:typography.title.lineHeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body.fontSize": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body.fontWeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "prose:typography.body.lineHeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-small.fontSize": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "typography.body-small.fontWeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "prose:typography.body-small.lineHeight": {
-        "surface_id": "seed-system",
-        "source_id": "seed-typography",
-        "method": "official-doc",
         "captured": "2026-07-11"
       },
       "spacing.sm": {
@@ -353,12 +299,6 @@
         "captured": "2026-07-11"
       },
       "rounded.md": {
-        "surface_id": "marketing-home",
-        "source_id": "karrot-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "rounded.full": {
         "surface_id": "marketing-home",
         "source_id": "karrot-live",
         "method": "computed-style",
@@ -438,108 +378,6 @@
         "surface_id": "marketing-home",
         "source_id": "karrot-live",
         "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "components.box-button.type": {
-        "surface_id": "seed-system",
-        "source_id": "seed-box-button",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.box-button.backgroundColor": {
-        "surface_id": "seed-system",
-        "source_id": "seed-box-button-tokens",
-        "method": "css-custom-property",
-        "captured": "2026-09-17"
-      },
-      "components.box-button.textColor": {
-        "surface_id": "seed-system",
-        "source_id": "seed-box-button-tokens",
-        "method": "css-custom-property",
-        "captured": "2026-09-17"
-      },
-      "components.box-button.hover": {
-        "surface_id": "seed-system",
-        "source_id": "seed-box-button-tokens",
-        "method": "css-custom-property",
-        "captured": "2026-09-17"
-      },
-      "components.box-button.pressed": {
-        "surface_id": "seed-system",
-        "source_id": "seed-box-button-tokens",
-        "method": "css-custom-property",
-        "captured": "2026-09-17"
-      },
-      "components.box-button.disabled": {
-        "surface_id": "seed-system",
-        "source_id": "seed-box-button-tokens",
-        "method": "css-custom-property",
-        "captured": "2026-09-17"
-      },
-      "components.box-button.states": {
-        "surface_id": "seed-system",
-        "source_id": "seed-box-button",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.box-button.use": {
-        "surface_id": "seed-system",
-        "source_id": "seed-box-button",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.text-field.type": {
-        "surface_id": "seed-system",
-        "source_id": "seed-text-field",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.text-field.states": {
-        "surface_id": "seed-system",
-        "source_id": "seed-text-field",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.text-field.use": {
-        "surface_id": "seed-system",
-        "source_id": "seed-text-field",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.tabs.type": {
-        "surface_id": "seed-system",
-        "source_id": "seed-tabs",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.tabs.states": {
-        "surface_id": "seed-system",
-        "source_id": "seed-tabs",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.tabs.use": {
-        "surface_id": "seed-system",
-        "source_id": "seed-tabs",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.snackbar.type": {
-        "surface_id": "seed-system",
-        "source_id": "seed-snackbar",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.snackbar.states": {
-        "surface_id": "seed-system",
-        "source_id": "seed-snackbar",
-        "method": "official-doc",
-        "captured": "2026-07-11"
-      },
-      "components.snackbar.use": {
-        "surface_id": "seed-system",
-        "source_id": "seed-snackbar",
-        "method": "official-doc",
         "captured": "2026-07-11"
       },
       "components.marketing-secondary.type": {
@@ -1304,6 +1142,1362 @@
         "method": "computed-style",
         "selector": "home::[data-omd-capture=\"8\"]",
         "captured": "2026-07-11"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.ios": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.web": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.brand": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "colors.primary": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.primary-pressed": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.canvas": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.background": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.surface": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.foreground": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.foreground-muted": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.muted": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.on-primary": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.brand-tint": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.neutral-solid": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.error": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.info": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.success": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.warning": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.focus-ring": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.type": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.backgroundColor": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.textColor": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.rounded": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.height": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.padding": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.typography": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.pressed": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.disabled": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.states": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.type": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.backgroundColor": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.textColor": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.rounded": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.height": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.padding": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.typography": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.pressed": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.disabled": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.states": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.type": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.backgroundColor": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.textColor": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.rounded": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.height": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.padding": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.typography": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.pressed": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.disabled": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.states": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button.use": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-neutral.use": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.action-button-weak.use": {
+        "surface_id": "seed-action-button",
+        "source_id": "seed-action-button-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "colors.hairline": {
+        "surface_id": "seed-color",
+        "source_id": "seed-color-roles",
+        "method": "official-doc-composited-on-canvas",
+        "captured": "2026-12-29"
+      },
+      "rounded.r0_5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "rounded.r1": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "rounded.r1_5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "rounded.r2": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "rounded.r2_5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "rounded.r3": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "rounded.r3_5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "rounded.r4": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "rounded.r5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "rounded.r6": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "rounded.full": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-radius",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x0_5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x1": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x1_5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x2": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x2_5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x3": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x3_5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x4": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x4_5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x5": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x6": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x7": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x8": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x9": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x10": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x12": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x13": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x14": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "spacing.x16": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-spacing",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "prose:shadow.s1": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-elevation",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "prose:shadow.s2": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-elevation",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "prose:shadow.s3": {
+        "surface_id": "seed-foundations",
+        "source_id": "seed-elevation",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.type": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.textColor": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.border": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.rounded": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.height": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.padding": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.typography": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.placeholder": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.focus": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.error": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.disabled": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.states": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.text-field.use": {
+        "surface_id": "seed-components",
+        "source_id": "seed-text-input-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.type": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tab-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.textColor": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tab-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.height": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tab-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.padding": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tab-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.typography": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tab-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.selected": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tab-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.disabled": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tab-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.states": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tab-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.use": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tab-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.indicator": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tablist-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.tabs.border": {
+        "surface_id": "seed-components",
+        "source_id": "seed-tablist-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.snackbar.type": {
+        "surface_id": "seed-components",
+        "source_id": "seed-snackbar-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.snackbar.backgroundColor": {
+        "surface_id": "seed-components",
+        "source_id": "seed-snackbar-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.snackbar.textColor": {
+        "surface_id": "seed-components",
+        "source_id": "seed-snackbar-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.snackbar.rounded": {
+        "surface_id": "seed-components",
+        "source_id": "seed-snackbar-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.snackbar.height": {
+        "surface_id": "seed-components",
+        "source_id": "seed-snackbar-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.snackbar.padding": {
+        "surface_id": "seed-components",
+        "source_id": "seed-snackbar-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.snackbar.typography": {
+        "surface_id": "seed-components",
+        "source_id": "seed-snackbar-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.snackbar.action": {
+        "surface_id": "seed-components",
+        "source_id": "seed-snackbar-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.snackbar.states": {
+        "surface_id": "seed-components",
+        "source_id": "seed-snackbar-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "components.snackbar.use": {
+        "surface_id": "seed-components",
+        "source_id": "seed-snackbar-spec",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t1.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t1.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t1.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t2.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t2.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t2.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t3.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t3.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t3.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t4.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t4.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t4.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t5.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t5.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t5.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t6.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t6.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t6.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t7.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t7.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t7.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t8.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t8.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t8.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t9.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t9.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t9.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t10.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t10.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t10.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t11.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t11.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t11.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t12.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t12.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t12.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t13.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t13.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t13.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t14.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t14.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-typography-current",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t14.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t12Bold.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t12Bold.fontWeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t12Bold.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t12Bold.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.t12Bold.use": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.screenTitle.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.screenTitle.fontWeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.screenTitle.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.screenTitle.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.screenTitle.use": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleBody.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleBody.fontWeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleBody.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleBody.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleBody.use": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleNote.fontSize": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleNote.fontWeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleNote.lineHeight": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleNote.fontFamily": {
+        "surface_id": "seed-current",
+        "source_id": "seed-fonts-page",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.articleNote.use": {
+        "surface_id": "seed-current",
+        "source_id": "seed-rootage-typography",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.web-section.fontSize": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-section.fontWeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-section.lineHeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-section.fontFamily": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-section.use": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-item.fontSize": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-item.fontWeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-item.lineHeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-item.fontFamily": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-item.use": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-label.fontSize": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-label.fontWeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-label.lineHeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-label.fontFamily": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-label.use": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-meta.fontSize": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-meta.fontWeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-meta.lineHeight": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-meta.fontFamily": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.web-meta.use": {
+        "surface_id": "daangn-web",
+        "source_id": "daangn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-hero.fontSize": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-hero.fontWeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-hero.lineHeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-hero.fontFamily": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-hero.use": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.fontSize": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.fontWeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.lineHeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.letterSpacing": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.fontFamily": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-title.use": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.fontSize": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.fontWeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.lineHeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.letterSpacing": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.fontFamily": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-subtitle.use": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.fontSize": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.fontWeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.lineHeight": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.letterSpacing": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.fontFamily": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-body.use": {
+        "surface_id": "daangn-company",
+        "source_id": "daangn-company-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       }
     },
     "conflicts": []
@@ -1312,15 +2506,88 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 95,
+      "warnings": 129,
       "infos": 2
     },
     "byRule": {
-      "extension-component-property": 74,
+      "unknown-typography-property": 12,
+      "extension-component-property": 93,
       "contrast-ratio": 11,
-      "orphaned-tokens": 10
+      "orphaned-tokens": 13
     },
     "findings": [
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.screenTitle.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.articleBody.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.articleNote.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.web-section.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.web-item.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.web-label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.web-meta.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.brand-hero.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.brand-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.brand-subtitle.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.brand-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.t12Bold.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
       {
         "severity": "warning",
         "rule": "broken-ref",
@@ -1360,44 +2627,38 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.box-button.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.box-button.hover",
-        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.box-button.pressed",
-        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.box-button.disabled",
-        "message": "'disabled' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.box-button.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.box-button.use",
-        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.text-field.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.text-field.border",
+        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.text-field.placeholder",
+        "message": "'placeholder' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.text-field.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.text-field.error",
+        "message": "'error' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.text-field.disabled",
+        "message": "'disabled' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1420,6 +2681,18 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
+        "path": "components.tabs.selected",
+        "message": "'selected' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.tabs.disabled",
+        "message": "'disabled' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
         "path": "components.tabs.states",
         "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1432,8 +2705,26 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
+        "path": "components.tabs.indicator",
+        "message": "'indicator' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.tabs.border",
+        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
         "path": "components.snackbar.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.snackbar.action",
+        "message": "'action' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1767,15 +3058,99 @@
       },
       {
         "severity": "warning",
-        "rule": "contrast-ratio",
-        "path": "components.marketing-primary",
-        "message": "textColor (#ffffff) on backgroundColor (#ff6600) has contrast ratio 2.94:1, below WCAG AA minimum of 4.5:1."
+        "rule": "broken-ref",
+        "path": "components.action-button.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button.disabled",
+        "message": "'disabled' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button.states",
+        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button-neutral.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button-neutral.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button-neutral.disabled",
+        "message": "'disabled' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button-neutral.states",
+        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button-neutral.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button-weak.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button-weak.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button-weak.disabled",
+        "message": "'disabled' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button-weak.states",
+        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.action-button-weak.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "contrast-ratio",
-        "path": "components.box-button",
-        "message": "textColor (#ffffff) on backgroundColor (#ff6f0f) has contrast ratio 2.79:1, below WCAG AA minimum of 4.5:1."
+        "path": "components.marketing-primary",
+        "message": "textColor (#ffffff) on backgroundColor (#ff6600) has contrast ratio 2.94:1, below WCAG AA minimum of 4.5:1."
       },
       {
         "severity": "warning",
@@ -1833,9 +3208,9 @@
       },
       {
         "severity": "warning",
-        "rule": "orphaned-tokens",
-        "path": "colors.primary-hover",
-        "message": "'primary-hover' is defined but never referenced by any component."
+        "rule": "contrast-ratio",
+        "path": "components.action-button",
+        "message": "textColor (#ffffff) on backgroundColor (#ff6600) has contrast ratio 2.94:1, below WCAG AA minimum of 4.5:1."
       },
       {
         "severity": "warning",
@@ -1890,8 +3265,286 @@
         "rule": "orphaned-tokens",
         "path": "colors.success",
         "message": "'success' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.foreground-muted",
+        "message": "'foreground-muted' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.neutral-solid",
+        "message": "'neutral-solid' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.warning",
+        "message": "'warning' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.focus-ring",
+        "message": "'focus-ring' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "Apple SD Gothic Neo": {
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8459,
+            "avgAdvance": 0.7328,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0056,
+              "avgAdvance": -0.0032,
+              "score": 0.006,
+              "texture": 0.0167,
+              "inkDensity": 0.2298,
+              "brandInkDensity": 0.2306,
+              "brandXHeightRatio": 0.8515,
+              "brandAvgAdvance": 0.736,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 15,
+              "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.naver.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+            }
+          },
+          "reason": {
+            "ko": "글자의 너비와 높이, 굵기가 거의 같습니다. SEED도 윈도우에서는 이 서체를 씁니다.",
+            "en": "Width, height and darkness are almost the same. SEED itself uses it on Windows."
+          }
+        }
+      },
+      "Karrot Sans": {
+        "latin": {
+          "family": "Noto Sans KR",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+          "metrics": {
+            "xHeightRatio": 0.7409,
+            "avgAdvance": 0.4795,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "humanist",
+            "delta": {
+              "xHeightRatio": 0.0262,
+              "avgAdvance": -0.0156,
+              "score": 0.0257,
+              "texture": 0.0127,
+              "inkDensity": 0.211,
+              "brandInkDensity": 0.2149,
+              "brandXHeightRatio": 0.7147,
+              "brandAvgAdvance": 0.4951,
+              "brandClassification": "humanist",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://about.daangn.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/karrot.karrot-sans.json"
+            }
+          },
+          "reason": {
+            "ko": "영문의 진하기가 거의 같고 글자는 조금 좁습니다. 획 끝의 기울기가 사라져 담백해 보입니다.",
+            "en": "Its Latin is almost as dark and a little narrower. The slanted stroke ends are lost, so it looks plainer."
+          }
+        },
+        "hangul": {
+          "family": "Noto Sans KR",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Noto+Sans+KR",
+          "metrics": {
+            "xHeightRatio": 0.8815,
+            "avgAdvance": 0.7708,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "humanist",
+            "delta": {
+              "xHeightRatio": 0.0283,
+              "avgAdvance": 0.0122,
+              "score": 0.0226,
+              "texture": 0.0147,
+              "inkDensity": 0.2423,
+              "brandInkDensity": 0.2485,
+              "brandXHeightRatio": 0.8532,
+              "brandAvgAdvance": 0.7586,
+              "brandClassification": "humanist",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 700",
+              "drawnAt": "400, 700",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://about.daangn.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/karrot.karrot-sans.json"
+            }
+          },
+          "reason": {
+            "ko": "손으로 쓴 글씨에서 온 뼈대와 굵기가 닮았습니다. 끝이 살짝 들린 획과 큼직한 첫소리의 표정은 사라집니다.",
+            "en": "It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "Apple SD Gothic Neo": {
+        "hangul": [
+          {
+            "family": "Asta Sans",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Asta+Sans",
+            "metrics": {
+              "xHeightRatio": 0.838,
+              "avgAdvance": 0.7253,
+              "weightRange": "300–800, variable wght axis",
+              "classification": "grotesk",
+              "delta": {
+                "xHeightRatio": -0.0135,
+                "avgAdvance": -0.0107,
+                "score": 0.0159,
+                "texture": 0.0201,
+                "inkDensity": 0.2274,
+                "brandInkDensity": 0.2306,
+                "brandXHeightRatio": 0.8515,
+                "brandAvgAdvance": 0.736,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 600",
+                "drawnAt": "400, 600",
+                "sizePx": 15,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.naver.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+              }
+            },
+            "reason": {
+              "ko": "구글 폰트에 있는 서체 가운데 가장 가까운 편입니다. 글자가 아주 조금 좁습니다.",
+              "en": "One of the two nearest faces on Google Fonts. It sets a touch narrower."
+            }
+          }
+        ]
+      },
+      "Karrot Sans": {
+        "latin": [
+          {
+            "family": "Radio Canada",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Radio+Canada:wght@300..700&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Radio+Canada",
+            "metrics": {
+              "xHeightRatio": 0.7464,
+              "avgAdvance": 0.4766,
+              "weightRange": "300–700, variable wght axis",
+              "classification": "humanist",
+              "delta": {
+                "xHeightRatio": 0.0317,
+                "avgAdvance": -0.0185,
+                "score": 0.034,
+                "texture": 0.0291,
+                "inkDensity": 0.2049,
+                "brandInkDensity": 0.2149,
+                "brandXHeightRatio": 0.7147,
+                "brandAvgAdvance": 0.4951,
+                "brandClassification": "humanist",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://about.daangn.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/karrot.karrot-sans.json"
+              }
+            },
+            "reason": {
+              "ko": "끝이 비스듬하고 속이 트인 영문이 닮았습니다. 한글이 없어 다른 한글 서체와 함께 써야 합니다.",
+              "en": "Open Latin letters with slanted ends, as in Karrot Sans. It has no Hangul, so pair it with a Korean face."
+            }
+          }
+        ],
+        "hangul": [
+          {
+            "family": "NanumHuman",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://hangeul.pstatic.net/hangeul_static/css/NanumHuman.css",
+            "licence": "NAVER font licence: free, commercial use and redistribution allowed",
+            "source": "https://hangeul.naver.com/font",
+            "metrics": {
+              "xHeightRatio": 0.8706,
+              "avgAdvance": 0.7494,
+              "weightRange": "200, 300, 400, 700, 800, 900 (static)",
+              "classification": "not stated by a first-party source",
+              "delta": {
+                "xHeightRatio": 0.0174,
+                "avgAdvance": -0.0092,
+                "score": 0.0148,
+                "texture": 0.0539,
+                "inkDensity": 0.2588,
+                "brandInkDensity": 0.2485,
+                "brandXHeightRatio": 0.8532,
+                "brandAvgAdvance": 0.7586,
+                "brandClassification": "humanist",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 700",
+                "drawnAt": "400, 700",
+                "sizePx": 16,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://about.daangn.com/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/karrot.karrot-sans.json"
+              }
+            },
+            "reason": {
+              "ko": "획 끝에 손맛이 남아 있어 당근 산스의 친근함에 가깝습니다. 조금 더 진하게 보입니다.",
+              "en": "Its strokes keep a trace of the hand, close to the warmth of Karrot Sans. It looks a little darker."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",
@@ -1899,40 +3552,32 @@
     "overlay": null,
     "prose": [
       {
-        "path": "typography.h1.lineHeight",
-        "value": "135%"
+        "path": "shadow.s1",
+        "value": "0px 1px 4px 0px #00000014"
       },
       {
-        "path": "typography.h2.lineHeight",
-        "value": "135%"
+        "path": "shadow.s2",
+        "value": "0px 2px 10px 0px #0000001a"
       },
       {
-        "path": "typography.h3.lineHeight",
-        "value": "135%"
-      },
-      {
-        "path": "typography.title.lineHeight",
-        "value": "135%"
-      },
-      {
-        "path": "typography.body.lineHeight",
-        "value": "150%"
-      },
-      {
-        "path": "typography.body-small.lineHeight",
-        "value": "150%"
+        "path": "shadow.s3",
+        "value": "0px 4px 16px 0px #0000001f"
       }
     ],
     "numeric": [
-      "typography.h1.fontSize",
-      "typography.h2.fontSize",
-      "typography.h3.fontSize",
-      "typography.title.fontSize",
-      "typography.body.fontSize",
-      "typography.body-small.fontSize",
       "rounded.sm",
       "rounded.md",
-      "rounded.full"
+      "rounded.full",
+      "rounded.r0_5",
+      "rounded.r1",
+      "rounded.r1_5",
+      "rounded.r2",
+      "rounded.r2_5",
+      "rounded.r3",
+      "rounded.r3_5",
+      "rounded.r4",
+      "rounded.r5",
+      "rounded.r6"
     ],
     "order": {
       "": [

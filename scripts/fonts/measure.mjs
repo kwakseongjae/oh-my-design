@@ -19,20 +19,22 @@
 //        latin   xHeightRatio = mean ink top of x v w z ÷ mean ink top of H I E F T
 //        hangul  xHeightRatio = mean ink height (ascent + descent) of the sample syllables ÷ 1em
 //                (the Hangul "body height" ratio — 자면률; Hangul has no x-height)
-//        both    avgAdvance   = advance of the sample sentence ÷ its code-point count
-//      plus informative values (ascender, descender, digit advance, ink top/bottom) that are
-//      recorded but not scored.
+//        kana, han-hant, han-hans: as hangul
+//        all     avgAdvance   = advance of the sample sentence ÷ its code-point count
+//      plus informative values (ascender, descender, digit advance, ink top/bottom, ink density) that are
+//      recorded but not scored here. Ink density is the share of the sentence's box (advance × 1em) that is ink:
+//      how dark the face sets, which a weight's number does not say.
 //
 // Canvas applies automatic optical sizing (an opsz face such as Inter renders its display master
 // at 200px), so all faces are measured at the reference's own UI size, given per target.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { chromium } from "playwright-core";
 import { CANDIDATES, poolFor } from "./candidates.mjs";
 import { TARGETS } from "./targets.mjs";
 import { ensureCandidateFiles, defaultCacheDir } from "./fetch-candidates.mjs";
 import { readFontInfo } from "./sfnt.mjs";
+import { checkRefusal, launchBrowser, openUrl, Refused } from "../../web/scripts/lib/open-browser.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -52,13 +54,22 @@ export const SAMPLES = {
     text: "다람쥐 헌 쳇바퀴에 타고파",
     body: ["다", "람", "쥐", "헌", "쳇", "바", "퀴", "에", "타", "고", "파"],
   },
+  // Japanese sets kana and kanji side by side, and their sizes against each other are part of a face.
+  kana: {
+    text: "あのまちで書いた日本語アマドキ",
+    body: ["あ", "の", "ま", "き", "る", "ア", "マ", "ド", "国", "語", "書", "東", "京"],
+    small: ["あ", "の", "ま", "き", "る"],
+    large: ["国", "語", "書", "東", "京"],
+  },
+  "han-hant": { text: "永和九年歲在書體國語設計", body: ["永", "和", "九", "年", "歲", "在", "書", "體", "國", "語", "設", "計"] },
+  "han-hans": { text: "永和九年岁在书体国语设计", body: ["永", "和", "九", "年", "岁", "在", "书", "体", "国", "语", "设", "计"] },
 };
 
-const FONT_ROUTE = "/__omd_font_measure__/";
-const alias = (family) => `omdc ${family}`;
+export const FONT_ROUTE = "/__omd_font_measure__/";
+export const alias = (family) => `omdc ${family}`;
 
 // ── In-page measurement (runs inside the brand page; pure DOM / canvas APIs) ───────────────────
-async function inPageMeasure({ family, weights, sizePx, scripts, samples, probeWeights }) {
+async function inPageMeasure({ family, weights, drawWeights = {}, sizePx, scripts, samples, probeWeights }) {
   const c = document.createElement("canvas").getContext("2d");
   c.fontKerning = "normal";
   const font = (w, fam, fb) => `${w} ${sizePx}px "${fam}"${fb ? `, ${fb}` : ""}`;
@@ -68,6 +79,24 @@ async function inPageMeasure({ family, weights, sizePx, scripts, samples, probeW
     const t = c.measureText(text);
     return { w: t.width / sizePx, a: t.actualBoundingBoxAscent / sizePx, d: t.actualBoundingBoxDescent / sizePx, l: t.actualBoundingBoxLeft / sizePx, r: t.actualBoundingBoxRight / sizePx };
   };
+  const density = (f, text) => {
+    const k = 8;
+    const pad = sizePx;
+    c.font = f;
+    const width = c.measureText(text).width;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.ceil((width + pad * 2) * k);
+    canvas.height = Math.ceil(sizePx * 3 * k);
+    const d = canvas.getContext("2d", { willReadFrequently: true });
+    d.scale(k, k); // the font keeps its CSS size, so an optical-size axis stays where the text uses it
+    d.fontKerning = "normal";
+    d.font = f;
+    d.fillText(text, pad, sizePx * 2);
+    const px = d.getImageData(0, 0, canvas.width, canvas.height).data;
+    let ink = 0;
+    for (let i = 3; i < px.length; i += 4) ink += px[i];
+    return ink / 255 / (width * k * sizePx * k);
+  };
   const same = (x, y) => ["w", "a", "d", "l", "r"].every((k) => Math.abs(x[k] - y[k]) < 1e-9);
   const mean = (xs) => xs.reduce((s, x) => s + x, 0) / xs.length;
   const strings = (script) => {
@@ -76,8 +105,9 @@ async function inPageMeasure({ family, weights, sizePx, scripts, samples, probeW
   };
 
   const out = { family, sizePx, weights: {} };
-  for (const w of weights) {
-    out.weights[w] = {};
+  for (const asked of weights) {
+    const w = drawWeights[asked] ?? asked; // a weight the face draws in place of the one asked for
+    out.weights[asked] = {};
     for (const script of scripts) {
       const all = strings(script);
       let loaded = true;
@@ -90,7 +120,7 @@ async function inPageMeasure({ family, weights, sizePx, scripts, samples, probeW
       const controlDiffers = all.filter((s) => !same(m(bare(w, "serif"), s), m(bare(w, "monospace"), s))).length;
       const f = font(w, family, "serif");
       const S = samples[script];
-      const r = { drawn: { loaded, check, invariant, differsFromFallback, controlStringsThatDiffer: controlDiffers, strings: all.length } };
+      const r = { inkDensity: density(f, S.text), drawn: { loaded, check, invariant, differsFromFallback, controlStringsThatDiffer: controlDiffers, strings: all.length } };
       if (script === "latin") {
         const cap = mean(S.capHeight.map((g) => m(f, g).a));
         const x = mean(S.xHeight.map((g) => m(f, g).a));
@@ -105,7 +135,7 @@ async function inPageMeasure({ family, weights, sizePx, scripts, samples, probeW
           digitAdvance: m(f, S.digits).w / S.digits.length,
           digitsTabularByDefault: Math.max(...digitAdv) - Math.min(...digitAdv) < 1e-9,
         });
-      } else if (script === "hangul") {
+      } else {
         const ink = S.body.map((g) => m(f, g));
         Object.assign(r, {
           xHeightRatio: mean(ink.map((k) => k.a + k.d)),
@@ -114,9 +144,10 @@ async function inPageMeasure({ family, weights, sizePx, scripts, samples, probeW
           inkBottom: mean(ink.map((k) => k.d)),
           inkWidth: mean(ink.map((k) => k.l + k.r)),
           syllableAdvance: mean(S.body.map((g) => m(f, g).w)),
+          ...(S.small ? { kanaRatio: mean(S.small.map((g) => m(f, g).a + m(f, g).d)) / mean(S.large.map((g) => m(f, g).a + m(f, g).d)) } : {}),
         });
       }
-      out.weights[w][script] = r;
+      out.weights[asked][script] = r;
     }
   }
 
@@ -135,7 +166,7 @@ async function inPageMeasure({ family, weights, sizePx, scripts, samples, probeW
   return out;
 }
 
-function declaredFaces(family) {
+export function declaredFaces(family) {
   const faces = [...document.fonts].filter((f) => f.family.replace(/["']/g, "") === family);
   const by = {};
   for (const f of faces) {
@@ -147,7 +178,7 @@ function declaredFaces(family) {
   return Object.values(by).sort((a, b) => parseFloat(a.weight) - parseFloat(b.weight));
 }
 
-async function addCandidateFaces(list) {
+export async function addCandidateFaces(list) {
   const results = [];
   for (const { family, url, weight } of list) {
     const face = new FontFace(family, `url(${url})`, { weight: String(weight) });
@@ -180,7 +211,7 @@ function placeSpans(specs) {
 // ── Node side ──────────────────────────────────────────────────────────────────────────────────
 function scriptStrings(script) {
   const s = SAMPLES[script];
-  return [s.text, ...(s.digits ? [s.digits] : []), ...Object.values(s).filter(Array.isArray).flat()].join(" ");
+  return [s.text, ...(s.digits ? [s.digits] : []), ...Object.values(s).filter(Array.isArray).flat()].join(script === "latin" ? " " : "");
 }
 
 async function platformFonts(page, count) {
@@ -198,24 +229,29 @@ async function platformFonts(page, count) {
   return out;
 }
 
-async function openPage(browser, url) {
+export async function openPage(browser, url) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, bypassCSP: true, serviceWorkers: "block" });
   const page = await context.newPage();
   const fontResponses = [];
   page.on("response", (r) => {
     if (/\.(woff2?|otf|ttf)(\?|$)/i.test(r.url()) && !r.url().includes(FONT_ROUTE)) fontResponses.push({ status: r.status(), url: r.url() });
   });
-  const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 90_000 });
+  const resp = await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 90_000 });
   await page.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => {});
+  await checkRefusal(page, resp, url);
   await page.evaluate(() => document.fonts.ready.then(() => true));
   return { context, page, status: resp?.status() ?? null, finalUrl: page.url(), fontResponses };
 }
 
-/** Measure one family as `page` renders it, verified per script. */
-async function measureFamily(page, family, target, { probe = false } = {}) {
+/**
+ * Measure one family as `page` renders it, verified per script. `drawWeights` maps an asked weight to the one drawn.
+ * `platformFace` is for a face the system has and no page loads: then only that face may have drawn the sample.
+ */
+export async function measureFamily(page, family, target, { probe = false, drawWeights = {}, platformFace = null } = {}) {
   const res = await page.evaluate(inPageMeasure, {
     family,
     weights: target.weights,
+    drawWeights,
     sizePx: target.sizePx,
     scripts: target.scripts,
     samples: SAMPLES,
@@ -224,15 +260,17 @@ async function measureFamily(page, family, target, { probe = false } = {}) {
   // CDP: which fonts Chrome actually used for a span of each script's samples, per weight.
   await page.evaluate(() => document.getElementById("omd-font-measure")?.remove());
   const specs = [];
-  for (const w of target.weights) for (const s of target.scripts) specs.push({ family, weight: w, sizePx: target.sizePx, text: scriptStrings(s), w, s });
-  const n = await page.evaluate(placeSpans, specs.map(({ family: f, weight, sizePx, text }) => ({ family: f, weight, sizePx, text })));
+  for (const w of target.weights) for (const s of target.scripts) specs.push({ family, weight: w, sizePx: target.sizePx, text: scriptStrings(s), w, s, draw: drawWeights[w] ?? w });
+  const n = await page.evaluate(placeSpans, specs.map(({ family: f, draw, sizePx, text }) => ({ family: f, weight: draw, sizePx, text })));
   const pf = await platformFonts(page, n);
   specs.forEach((sp, i) => {
     const used = pf[i];
     const r = res.weights[sp.w][sp.s];
     r.drawn.platformFonts = used;
     r.drawn.onlyWebFonts = used.length > 0 && used.every((f) => f.isCustomFont);
-    r.drawn.ok = r.drawn.loaded && r.drawn.check && r.drawn.invariant && r.drawn.differsFromFallback && r.drawn.onlyWebFonts;
+    r.drawn.ok = platformFace
+      ? r.drawn.invariant && used.length > 0 && used.every((f) => f.familyName === platformFace && !f.isCustomFont)
+      : r.drawn.loaded && r.drawn.check && r.drawn.invariant && r.drawn.differsFromFallback && r.drawn.onlyWebFonts;
   });
   return res;
 }
@@ -243,7 +281,7 @@ export async function measureTarget(targetId, { cacheDir = defaultCacheDir(), ou
   const pool = [...new Set(target.scripts.flatMap((s) => poolFor(s, target.kind)))];
   const files = await ensureCandidateFiles(cacheDir, pool);
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = await launchBrowser({ bundled: true });
   const startedAt = new Date().toISOString();
   try {
     const { context, page, status, finalUrl, fontResponses } = await openPage(browser, target.page);
@@ -322,7 +360,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const get = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
   const ids = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
   for (const id of ids.length ? ids : Object.keys(TARGETS)) {
-    const { file, record } = await measureTarget(id, { cacheDir: get("--cache") ?? defaultCacheDir(), outDir: get("--out") ?? DEFAULT_OUT });
+    const measured = await measureTarget(id, { cacheDir: get("--cache") ?? defaultCacheDir(), outDir: get("--out") ?? DEFAULT_OUT }).catch((error) => { if (error instanceof Refused) return null; throw error; });
+    if (!measured) continue;
+    const { file, record } = measured;
     const drawn = Object.entries(record.brand.weights).flatMap(([w, s]) => Object.entries(s).map(([sc, r]) => `${w}/${sc}:${r.drawn.ok ? "drawn" : "NOT DRAWN"}`));
     console.log(`${id}: ${file}\n  brand ${record.family} ${drawn.join(" ")}`);
   }

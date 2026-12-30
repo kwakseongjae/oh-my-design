@@ -33,11 +33,11 @@ const KO: R11Copy = {
       },
       {
         q: "내 코딩 에이전트에서는 어떻게 쓰나요?",
-        a: "프로젝트 루트에서 <code>npx oh-my-design-cli@latest</code>를 한 번 실행하고 에이전트를 다시 시작하세요. 그다음 “토스 스타일로 가족 식단 공유 앱 디자인 시스템 잡아줘”처럼 한 문장으로 부탁하면 돼요. omd-init이 DESIGN.md를 잡고, 그 뒤 UI 작업마다 omd-apply가 그 파일을 읽어요. CLI 없이도 레퍼런스 페이지에서 복사하거나 내려받을 수 있고, <code>oh-my-design.kr/&lt;id&gt;/design.md</code>에서 원문을 바로 받을 수도 있어요.",
+        a: "프로젝트 루트에서 <code>npx oh-my-design-cli@latest</code>를 한 번 실행하고 에이전트를 다시 시작하세요. 그다음 “토스 스타일로 가족 식단 공유 앱 디자인 시스템 잡아줘”처럼 한 문장으로 부탁하면 돼요. omd-init이 DESIGN.md를 잡고, 그 뒤 UI 작업마다 omd-apply가 그 파일을 읽어요. CLI 없이도 레퍼런스 페이지에서 복사할 수 있고, <code>oh-my-design.kr/&lt;id&gt;/design.md</code>에서 원문을 바로 받을 수도 있어요.",
       },
       {
         q: "어떤 코딩 에이전트에서 쓸 수 있나요?",
-        a: "Claude Code, Codex, OpenCode, Cursor예요. Cursor에는 스킬과 레퍼런스 카탈로그가 들어가고 서브에이전트 정의는 들어가지 않아요. 훅은 Claude Code 전용이에요.",
+        a: "Claude Code, Codex, OpenCode, Grok Build예요. Grok Build에는 스킬과 레퍼런스 카탈로그가 들어가고 서브에이전트 정의는 들어가지 않아요. 훅은 Claude Code 전용이에요.",
       },
       {
         q: "비용이 들거나 API 키가 필요한가요?",
@@ -70,11 +70,11 @@ const EN: R11Copy = {
       },
       {
         q: "How do I use it with my coding agent?",
-        a: "Run <code>npx oh-my-design-cli@latest</code> once in your project root, then restart your agent. After that, ask in one sentence, such as “Set up our design system — Toss-style, for a family meal-tracking app.” omd-init sets up DESIGN.md, and from then on omd-apply reads it for every UI change. Without the CLI, you can copy or download any reference from its page, or fetch it raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>.",
+        a: "Run <code>npx oh-my-design-cli@latest</code> once in your project root, then restart your agent. After that, ask in one sentence, such as “Set up our design system — Toss-style, for a family meal-tracking app.” omd-init sets up DESIGN.md, and from then on omd-apply reads it for every UI change. Without the CLI, you can copy any reference from its page, or fetch it raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>.",
       },
       {
         q: "Which coding agents does it work with?",
-        a: "Claude Code, Codex, OpenCode and Cursor. Cursor gets the skills and the reference catalog but not the sub-agent definitions, and the hooks are for Claude Code only.",
+        a: "Claude Code, Codex, OpenCode and Grok Build. Grok Build gets the skills and the reference catalog but not the sub-agent definitions, and the hooks are for Claude Code only.",
       },
       {
         q: "Does it cost anything or need an API key?",
@@ -82,7 +82,7 @@ const EN: R11Copy = {
       },
       {
         q: "Where do the values come from, and how are they checked?",
-        a: "Each file is an evidence-backed reconstruction made from public product pages and official docs. It isn't an official file from the company (its Governance section says so), and the designs belong to their companies. A value that couldn't be confirmed is left out, not guessed. Each verified file records when it was checked and when it's due again: Toss, for example, was checked on {tossChk} and is due for a recheck on {tossNext}.",
+        a: "Each file is an evidence-backed reconstruction made from public product pages and official docs. It isn't an official file from the company (its Governance section says so), and the designs belong to their companies. A value that couldn't be confirmed is left out, not guessed. Each verified file records when it was checked and when it's due again: Toss, for example, was checked {tossChk} and is due for a recheck on {tossNext}.",
       },
       {
         q: "Can I request a company?",
@@ -107,11 +107,11 @@ const JA: R11Copy = {
       },
       {
         q: "自分のコーディングエージェントではどう使いますか？",
-        a: "プロジェクトのルートで <code>npx oh-my-design-cli@latest</code> を一度実行し、エージェントを再起動してください。あとは「Toss風で、家族の献立共有アプリのデザインシステムを整えて」のように一文で頼むだけです。omd-initがDESIGN.mdを用意し、以後のUI作業ではomd-applyがそのファイルを読みます。CLIがなくても、各リファレンスのページからコピー・ダウンロードでき、<code>oh-my-design.kr/&lt;id&gt;/design.md</code> から原文を直接取得することもできます。",
+        a: "プロジェクトのルートで <code>npx oh-my-design-cli@latest</code> を一度実行し、エージェントを再起動してください。あとは「Toss風で、家族の献立共有アプリのデザインシステムを整えて」のように一文で頼むだけです。omd-initがDESIGN.mdを用意し、以後のUI作業ではomd-applyがそのファイルを読みます。CLIがなくても、各リファレンスのページからコピーでき、<code>oh-my-design.kr/&lt;id&gt;/design.md</code> から原文を直接取得することもできます。",
       },
       {
         q: "どのコーディングエージェントで使えますか？",
-        a: "Claude Code、Codex、OpenCode、Cursorです。Cursorにはスキルとリファレンスカタログが入り、サブエージェントの定義は入りません。フックはClaude Code専用です。",
+        a: "Claude Code、Codex、OpenCode、Grok Buildです。Grok Buildにはスキルとリファレンスカタログが入り、サブエージェントの定義は入りません。フックはClaude Code専用です。",
       },
       {
         q: "費用やAPIキーは必要ですか？",
@@ -144,11 +144,11 @@ const ZH_TW: R11Copy = {
       },
       {
         q: "要怎麼在我的 AI 程式助理裡使用？",
-        a: "在專案根目錄執行一次 <code>npx oh-my-design-cli@latest</code>，再重新啟動 AI 程式助理。接著用一句話請它動手，例如「用 Toss 風格，幫家庭食譜分享 App 建立設計系統」。omd-init 會先建立 DESIGN.md，之後每次改 UI，omd-apply 都會讀這份檔案。不用 CLI 也可以：在各參考頁面複製或下載，或直接從 <code>oh-my-design.kr/&lt;id&gt;/design.md</code> 取得原始檔。",
+        a: "在專案根目錄執行一次 <code>npx oh-my-design-cli@latest</code>，再重新啟動 AI 程式助理。接著用一句話請它動手，例如「用 Toss 風格，幫家庭食譜分享 App 建立設計系統」。omd-init 會先建立 DESIGN.md，之後每次改 UI，omd-apply 都會讀這份檔案。不用 CLI 也可以：在各參考頁面複製，或直接從 <code>oh-my-design.kr/&lt;id&gt;/design.md</code> 取得原始檔。",
       },
       {
         q: "可以搭配哪些 AI 程式助理？",
-        a: "Claude Code、Codex、OpenCode 與 Cursor。Cursor 會裝入技能與參考目錄，但不包含子代理定義；hooks 只支援 Claude Code。",
+        a: "Claude Code、Codex、OpenCode 與 Grok Build。Grok Build 會裝入技能與參考目錄，但不包含子代理定義；hooks 只支援 Claude Code。",
       },
       {
         q: "需要付費或 API 金鑰嗎？",

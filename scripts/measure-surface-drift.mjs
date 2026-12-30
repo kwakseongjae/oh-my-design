@@ -44,13 +44,11 @@
  */
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { chromium } from "playwright-core";
+import { launchBrowser, openUrl, Refused } from "../web/scripts/lib/open-browser.mjs";
 import { readReferenceSource } from "../web/scripts/lib/reference-source.mjs";
 import { parseReferenceFrontmatter } from "../web/scripts/lib/reference-quality.mjs";
 
 const BUNDLES = "artifacts/reference-evidence-2026-07";
-const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-  + "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
 const argv = process.argv.slice(2);
 const flag = (name, fallback) => (argv.indexOf(name) >= 0 ? argv[argv.indexOf(name) + 1] : fallback);
@@ -159,36 +157,33 @@ const PROBE = () => {
 };
 
 async function measure(browser, row) {
-  const context = await browser.newContext({
-    viewport: row.viewport, colorScheme: "light", userAgent: UA,
-  });
+  const context = await browser.newContext({ viewport: row.viewport, colorScheme: "light" });
   try {
     const page = await context.newPage();
-    const response = await page.goto(row.url, { waitUntil: "domcontentloaded", timeout: 25_000 });
-    await page.waitForTimeout(3500);
+    const response = await openUrl(page, row.url, { waitUntil: "domcontentloaded", timeout: 25_000, wait: 3500 });
     const now = await page.evaluate(PROBE);
     const status = response?.status() ?? 0;
     const fields = ["color", "background", "font", "size"];
     const changed = fields.filter((field) => row.july[field] !== now[field]);
     return {
-      ...row, now, httpStatus: status, userAgent: UA,
+      ...row, now, httpStatus: status, userAgent,
       // A theme-responsive page compared under a scheme July did not record is
       // not a measurement; say so rather than counting it either way.
       // A 4xx is not one verdict. `dead` means the cited URL no longer serves
       // anything — that is a defect in the reference, not a limit of this
       // instrument, and no user-agent or retry recovers it. `blocked` means the
-      // page is there and refused us, which stays genuinely unknown. Collapsing
+      // site refused us (openUrl throws, see the catch), which stays unknown. Collapsing
       // both into "unreachable" hid 13 dead citations behind a word that reads
       // like a measurement problem.
       verdict: status === 404 || status === 410 ? "dead"
-        : status === 403 || status === 429 ? "blocked"
-          : status >= 400 ? "unreachable"
-            : now.themeResponsive && changed.some((f) => f === "color" || f === "background") ? "not-comparable"
-              : changed.length === 0 ? "unchanged" : "changed",
+        : status >= 400 ? "unreachable"
+          : now.themeResponsive && changed.some((f) => f === "color" || f === "background") ? "not-comparable"
+            : changed.length === 0 ? "unchanged" : "changed",
       changed,
     };
   } catch (error) {
-    return { ...row, verdict: "unreachable", httpStatus: null, userAgent: UA, error: String(error).split("\n")[0].slice(0, 120) };
+    if (error instanceof Refused) return { ...row, verdict: "blocked", httpStatus: error.record.status, userAgent, error: error.message };
+    return { ...row, verdict: "unreachable", httpStatus: null, userAgent, error: String(error).split("\n")[0].slice(0, 120) };
   } finally {
     await context.close();
   }
@@ -197,7 +192,8 @@ async function measure(browser, row) {
 const rows = limit > 0 ? baseline().slice(0, limit) : baseline();
 console.log(`[drift] ${rows.length} source(s) with a July baseline across ${new Set(rows.map((r) => r.id)).size} reference(s), concurrency ${concurrency}`);
 
-const browser = await chromium.launch({ headless: true, channel: "chrome" }).catch(() => chromium.launch({ headless: true }));
+const browser = await launchBrowser();
+const userAgent = await browser.newPage().then((page) => page.evaluate(() => navigator.userAgent).finally(() => page.close()));
 const results = [];
 let cursor = 0;
 await Promise.all(Array.from({ length: Math.min(concurrency, rows.length) }, async () => {
@@ -230,7 +226,7 @@ if (comparable) {
 // was wrapped by hand. Write the envelope here so the next run cannot lose it.
 if (jsonAt) {
   const measuredAt = String(flag("--measured-at", new Date().toISOString().slice(0, 10)));
-  const doc = { measuredAt, userAgent: UA, bundles: BUNDLES, results };
+  const doc = { measuredAt, userAgent, bundles: BUNDLES, results };
   writeFileSync(jsonAt, `${JSON.stringify(doc, null, 1)}\n`);
   console.log(`[drift] wrote ${jsonAt} (measuredAt ${measuredAt})`);
 }

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import MERGED_REFERENCES from "./src/data/merged-references.json";
 
 // Mirrors src/lib/site.ts. next.config is loaded outside the tsconfig path
 // aliases, so it cannot import that module; __tests__/blog-redirects.test.ts
@@ -14,12 +15,30 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   outputFileTracingIncludes: {
     "/api/mcp": ["./references/*/DESIGN.md", "./references/*/reference.json"],
+    // Searches the same files at request time.
+    "/find.md": ["./references/*/DESIGN.md", "./references/*/reference.json"],
+    "/api/newyear": ["./src/data/newyear/*.jpg"],
+    // Draws a brand's share card at request time: its file, its logo and the card's typeface.
+    "/og/brand": ["./references/*/DESIGN.md", "./references/*/reference.json", "./public/brand-svg/**/*", "./public/logos/icons/*", "./assets/og/*.ttf"],
+  },
+  // The Agent Skill is a static copy of skills-for-agents/ (the site build cannot
+  // read above web/); src/app/agents.md/doors.test.ts keeps the two equal.
+  async headers() {
+    return [{
+      source: "/skills/:name/SKILL.md",
+      headers: [
+        { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+        { key: "X-Robots-Tag", value: "noindex" },
+      ],
+    }];
   },
   // Two root layouts — app/(en) renders <html lang="en">, app/(ko) renders
   // <html lang="ko"> — so an unmatched URL has no single layout to build a 404
   // from. global-not-found.tsx is the documented answer for that case.
   experimental: {
     globalNotFound: true,
+    // When to upgrade is the owner's decision: no reminders, and no block in AGENTS.md telling agents to follow them.
+    agentUpgrade: false,
   },
   // Hide the dev-only on-screen route indicator (the floating "N" badge in
   // bottom-left). Errors still surface normally; this only removes the
@@ -36,13 +55,26 @@ const nextConfig: NextConfig = {
   // `/design.md` suffix means top-level static routes (/docs, /faq, …) are never
   // shadowed (an unknown id 404s in the handler).
   async rewrites() {
-    return [{ source: "/:id/design.md", destination: "/r/:id" }];
+    return [
+      { source: "/:id/design.md", destination: "/r/:id" },
+      // The brief is built ahead per language; a static handler cannot read ?lang, so the rewrite does.
+      { source: "/:id/brief.md", has: [{ type: "query", key: "lang", value: "ko" }], destination: "/b/ko/:id" },
+      { source: "/:id/brief.md", destination: "/b/en/:id" },
+    ];
   },
   // Permanent redirect from the previous .md shape so already-published links
   // (llms.txt, npm launch copy, agent caches) keep resolving. Redirects run
   // before rewrites: /design-systems/foo.md → 301 → /foo/design.md → /r/foo.
   async redirects() {
     return [
+      // A merged reference's old .md shape goes straight to the survivor's raw
+      // twin. It must sit above the generic rule below, which would otherwise
+      // send it to /<removed id>/design.md and add a second hop.
+      ...Object.entries(MERGED_REFERENCES).map(([removed, kept]) => ({
+        source: `/design-systems/${removed}.md`,
+        destination: `/${kept}/design.md`,
+        permanent: true,
+      })),
       {
         source: "/design-systems/:id.md",
         destination: "/:id/design.md",
@@ -72,11 +104,30 @@ const nextConfig: NextConfig = {
       { source: "/changelog/:version", destination: "/changelog#v:version", permanent: true },
       { source: "/alternatives/:slug", destination: "/alternatives#:slug", permanent: true },
       { source: "/cli", destination: "/docs/en", permanent: true },
-      // The retired MCP connector's docs page (listed in the Connectors Directory
-      // submission). What it promised, reading DESIGN.md from an agent without a
-      // browser, now lives in "Use a DESIGN.md without the CLI". It pointed at
-      // /docs/en/ai until that page was removed in round 11.
-      { source: "/docs/connector", destination: "/docs/en/getting-started#without-cli", permanent: true },
+      // Merged references (owner decision 2026-11-30, tokyo → tokyo-metropolitan;
+      // table and reasons in src/lib/merged-references.ts). Every URL that carried
+      // the removed id lands on the surviving reference in one hop: the item page
+      // in each locale (/ja/design-systems arrives later; the rule is harmless
+      // before it), and the raw twin. Redirects run before the /:id/design.md
+      // rewrite above, so /<removed>/design.md never reaches /r/<removed>.
+      ...Object.entries(MERGED_REFERENCES).flatMap(([removed, kept]) =>
+        ["", "/ko", "/ja"]
+          .map((locale) => ({
+            source: `${locale}/design-systems/${removed}`,
+            destination: `${locale}/design-systems/${kept}`,
+            permanent: true,
+          }))
+          .concat(
+            { source: `/${removed}/design.md`, destination: `/${kept}/design.md`, permanent: true },
+            { source: `/${removed}/brief.md`, destination: `/${kept}/brief.md`, permanent: true },
+            { source: `/r/${removed}`, destination: `/r/${kept}`, permanent: true },
+            ...["en", "ko"].map((lang) => ({ source: `/b/${lang}/${removed}`, destination: `/b/${lang}/${kept}`, permanent: true })),
+          ),
+      ),
+      // The first MCP connector's docs page (listed in the Connectors Directory
+      // submission). It pointed at the docs while there was no connector to
+      // describe; since 2026-12-28 the connect page says how to add the new one.
+      { source: "/docs/connector", destination: "/connect", permanent: true },
       // Docs pages removed in round 11 (2026-10-20, owner review item 28), in all
       // five locales: the showcase case study goes to the overview; troubleshooting
       // to getting started, whose quick start runs `doctor`; "docs for AI" to the
@@ -93,9 +144,11 @@ const nextConfig: NextConfig = {
       // noindex with its canonical already on the detail page, and drew one
       // human request in 30 days.
       { source: "/reference/:id", destination: "/design-systems/:id", permanent: true },
-      // The static twitter-image.png was retired with the stale share card;
-      // already-posted cards keep resolving to the live one.
-      { source: "/twitter-image.png", destination: "/og-image.png", permanent: true },
+      // Links shared before 2026-12-30 name these pictures; they resolve to the ones that took their place.
+      { source: "/twitter-image.png", destination: "/og/home-en.jpg", permanent: true },
+      { source: "/og-image.png", destination: "/og/home-en.jpg", permanent: true },
+      { source: "/og/reference", destination: "/og/brand", permanent: true },
+      { source: "/api/og/reference", destination: "/og/brand", permanent: true },
       // Per-page share cards left /api/og/ on 2026-10-14: robots.txt disallows
       // /api/ for every crawler, and Twitterbot, facebookexternalhit and
       // Slackbot honour that, so posted links rendered without an image.

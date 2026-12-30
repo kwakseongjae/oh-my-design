@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "검정과 흰색 위에 밝은 민트를 얹고, 글자로 농담을 건넵니다.",
+    "en": "A bright mint over black and white, and lettering that makes the jokes."
+  },
+  "lede": {
+    "ko": "배달의민족은 빠른 배달 앱에 동네 간판 같은 농담을 얹습니다.",
+    "en": "Baemin puts the humour of a neighbourhood shop sign on a fast delivery app."
+  },
+  "body": [
+    {
+      "ko": "검정과 흰색이 차분히 받치고 민트가 그 위에서 튑니다. 주문처럼 서두르는 일은 또렷하게, 홍보와 굿즈는 엉뚱하게 말합니다.",
+      "en": "Black and white stay calm while the mint jumps out. Ordering is stated plainly; campaigns and goods are allowed to be odd."
+    },
+    {
+      "ko": "글자가 곧 얼굴이기도 합니다. 1960~70년대 간판 글씨를 본뜬 한나체에서 시작해 주아체, 도현체, 을지로체를 누구나 쓰게 나눠 왔습니다. 2025년에는 앱에 더 밝은 민트와 새 서체 WORK를 들였습니다.",
+      "en": "Its lettering is its face. It began with Hanna, after shop signs of the 1960s and 70s, and has given away Jua, Dohyeon and Euljiro since. In 2025 the app took a brighter mint and a new typeface, WORK."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "더 밝아진 민트",
+        "en": "A brighter mint"
+      },
+      "text": {
+        "ko": "2025년에 앱에 더 밝은 민트를 들였습니다. 이 색은 배민 사이트의 글자와 테두리에서 볼 수 있습니다.",
+        "en": "The app took a brighter mint in 2025. The shade shown here appears on text and borders on Baemin's site."
+      },
+      "on": "colors.primary"
+    },
+    {
+      "title": {
+        "ko": "간판에서 온 글자",
+        "en": "Letters from shop signs"
+      },
+      "text": {
+        "ko": "손으로 만든 간판을 보고 그린 서체를 누구나 쓰게 했습니다.",
+        "en": "Typefaces drawn from handmade signs, free for anyone to use."
+      },
+      "on": "## Typography"
+    },
+    {
+      "title": {
+        "ko": "제목만 맡는 WORK",
+        "en": "WORK is for titles"
+      },
+      "text": {
+        "ko": "2025년에 앱의 제목 서체가 되었습니다. 굵기는 블랙 하나뿐입니다.",
+        "en": "It became the title face of the app in 2025. It comes in one weight, Black."
+      },
+      "on": "fonts.roles.display"
+    },
+    {
+      "title": {
+        "ko": "큰 목소리의 첫 문장",
+        "en": "A loud first line"
+      },
+      "text": {
+        "ko": "배민 사이트의 첫 제목은 굵은 WORK로 쓴 {typography.work-display.fontSize}입니다.",
+        "en": "The opening headline on Baemin's site is set in WORK Black at {typography.work-display.fontSize}."
+      },
+      "on": "typography.work-display.fontSize"
+    }
+  ]
+}

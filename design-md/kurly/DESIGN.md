@@ -14,17 +14,62 @@ typography:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 14px
-    use: Repeated visible text and button default in the supplied desktop commerce capture.
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Repeated visible text and button default in the supplied desktop commerce capture (read 2026-07-13)
   category-tab:
     fontSize: 18px
     fontWeight: 400
     lineHeight: 23.94px
-    use: Inactive category tab in the home and new-products surfaces; selected and hover/pressed samples are separately observed.
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Inactive category tab in the home and new-products surfaces; selected and hover/pressed samples are separately observed (read 2026-07-13)
   input:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 16px
-    use: Captured form input, including the collector's error-state sample; letter-spacing -0.33px. Corrected 2026-09-29 from 20px, which no input sample records.
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Captured form input, including the collector's error-state sample; letter-spacing -0.33px. Corrected 2026-09-29 from 20px, which no input sample records (read 2026-07-13)
+  collection-name:
+    fontSize: 28px
+    fontWeight: 600
+    lineHeight: 36px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: title of a row of products
+  product-price:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 22px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: price and discount
+  product-name:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 22px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: name of a product
+  cart-action:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 20px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: add to cart, coupon
+  product-note:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: short description, price before the discount
+  review-count:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 18px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: number of reviews
+  product-tag:
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 16px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Kurly Only, advertisement
 rounded:
   xs: 2px
   sm: 4px
@@ -104,6 +149,34 @@ components:
 fonts:
   roles:
     sans: Pretendard
+  faces:
+    Pretendard:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: every text of kurly.com
+      platforms:
+        - web
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      note: Kurly serves its own cut of the static weights 400 to 700. The few Han characters fall to the device's face.
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For tools that take Google Fonts only. A product name that takes two lines stays almost as long.
+      alternatives:
+        hangul:
+          - family: IBM Plex Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Its figures are clearer in prices. It sets a little wider, so a product name may take one more line.
 ---
 
 # Design System Inspiration of Kurly (컬리 / 마켓컬리)
@@ -163,24 +236,47 @@ The supplied current capture does not establish the former purple ramps, cream b
 
 ## Typography
 
-### Evidence classes
+### Faces by surface and script
 
-- **Live computed surface-use:** all 761 retained uses resolve first to **Pretendard** across body, button, card, heading, input, list-item, and text roles. The collector also records 18 Kurly-hosted Pretendard subset files as loaded FontFace sources, so `Pretendard` is the current UI-family token.
-- **Font source and license:** the webfont files are served from `res.kurly.com`; the typeface project publishes its license as SIL Open Font License 1.1. This establishes the reusable typeface license, not a Kurly-owned brand-font asset. [Pretendard license](https://github.com/orioncactus/pretendard/blob/main/LICENSE)
-- **Declared-only:** `Noto Sans KR` has declared source files in the artifact but no visible computed use. It is not promoted to the UI family. `swiper-icons` is likewise declared-only icon-font infrastructure.
-- **System fallbacks:** the computed family includes platform and system fallbacks after Pretendard. They remain fallbacks and are not presented as Kurly typography.
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| kurly.com | Pretendard | Pretendard | drawn 2026-12-29 on the home page; also read on three pages on 2026-07-13 |
+| The Kurly app | not established | not established | no source read here names it |
 
-### Observed hierarchy
+The page asks for Pretendard, then the device's faces, and serves its own cut of the weights 400 to 700. The few Han characters on the page fall to the device's face.
 
-| Role | Size | Weight | Line height | Provenance |
-|------|------|--------|-------------|------------|
-| Utility/default | 14px | 400 | 14px | Repeated visible text and buttons in all captured product surfaces |
-| Category tab, inactive | 18px | 400 | 23.94px | `home::[data-omd-capture="7"]` and matching `surface-3` control |
-| Category tab, selected/hover/pressed | 18px | 500 | 23.94px | selected `data-omd-capture="6"`; hover/pressed state capture for `"7"` |
-| Header navigation link | 16px | 500 | 20px | `home::[data-omd-capture="14"]` to `"19"` and the matching new-products links |
-| Form input | 16px | 400 | 16px | all four input samples (`home` and `surface-3` capture 8, both error samples); letter-spacing -0.33px. Corrected 2026-09-29 from 20px, which no input sample records |
+### Measured steps
 
-Do not substitute Noto Sans KR or a system font and call it Kurly’s active UI family; the July capture directly corroborates Pretendard instead.
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `collection-name` | Pretendard | 28px | 36px | 600 | normal | title of a row of products | 2026-12-29 |
+| `category-tab` | Pretendard | 18px | 23.94px | 400 | normal | Inactive category tab in the home and new-products surfaces; selected and hover/pressed samples are separately observed. | 2026-07-13 |
+| `input` | Pretendard | 16px | 16px | 400 | normal | Captured form input, including the collector's error-state sample; letter-spacing -0.33px. Corrected 2026-09-29 from 20px, which no input sample records. | 2026-07-13 |
+| `product-price` | Pretendard | 16px | 22px | 700 | normal | price and discount | 2026-12-29 |
+| `product-name` | Pretendard | 16px | 22px | 400 | normal | name of a product | 2026-12-29 |
+| `utility` | Pretendard | 14px | 14px | 400 | normal | Repeated visible text and button default in the supplied desktop commerce capture. | 2026-07-13 |
+| `cart-action` | Pretendard | 14px | 20px | 600 | normal | add to cart, coupon | 2026-12-29 |
+| `product-note` | Pretendard | 14px | 20px | 400 | normal | short description, price before the discount | 2026-12-29 |
+| `review-count` | Pretendard | 13px | 18px | 400 | normal | number of reviews | 2026-12-29 |
+| `product-tag` | Pretendard | 12px | 16px | 600 | normal | Kurly Only, advertisement | 2026-12-29 |
+
+- Price and product name share one size, 16px / 22px; only the weight tells them apart, 700 against 400.
+- A row of products is titled at 28px / 600, the largest text of the home page.
+- `utility`, `category-tab` and `input` are the July readings and were not seen again on the home page in December.
+
+| Evidence class | Kurly status |
+|---|---|
+| **Official product-use** | none named by Kurly |
+| **Live surface-use** | Pretendard for every Korean and Latin text |
+| **Official distributed asset** | none of its own; the Pretendard files come from res.kurly.com |
+| **Declared-only** | `swiper-icons`; Noto Sans KR in July |
+| **Unresolved** | the app |
+
+### Brand face, substitute, safe default
+
+- **Face of the site:** Pretendard, which its author publishes under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard). It can be installed as itself.
+- **Substitute, not the brand face:** only for tools that take nothing but Google Fonts: Asta Sans, 1% narrower and as dark, or IBM Plex Sans KR, 2.5% wider, whose figures are clear in prices.
+- **Safe default (not the brand face):** none listed; install Pretendard itself.
 
 ## Layout
 
@@ -348,6 +444,4 @@ Kurly’s first-party introduction frames the service around careful selection, 
 
 ### Known Gaps
 
-- **Contrast, `header-nav-link`.** Text `#464c52` on `#00000000` measures 2.42:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `compact-list-control`.** Text `#b5b5b5` on `#f7f7f7` measures 1.91:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `outline-button`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

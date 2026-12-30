@@ -1,0 +1,55 @@
+{
+  "edition": 1,
+  "cards": {
+    "home": {
+      "en": [
+        "The design of real products,",
+        "for your agent"
+      ],
+      "ko": [
+        "실제 서비스의 디자인을",
+        "내 에이전트에게"
+      ],
+      "ja": [
+        "日中韓の画面のための、",
+        "実在のデザインシステム"
+      ],
+      "zh-tw": [
+        "給中日韓介面用的",
+        "真實設計系統"
+      ]
+    },
+    "logos": {
+      "en": [
+        "Company logos",
+        "as SVG"
+      ],
+      "ko": [
+        "기업 로고",
+        "SVG 모음"
+      ]
+    },
+    "connect": {
+      "en": [
+        "Connect",
+        "the agent",
+        "you use"
+      ],
+      "ko": [
+        "쓰던",
+        "에이전트에",
+        "연결하세요"
+      ]
+    },
+    "screens": {
+      "en": [
+        "App screens,",
+        "by type"
+      ],
+      "ko": [
+        "앱 화면",
+        "모음"
+      ]
+    }
+  }
+}

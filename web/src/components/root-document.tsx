@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/json-ld";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AnalyticsInit } from "@/components/analytics-init";
@@ -6,15 +7,16 @@ import { VercelAnalytics } from "@/components/vercel-analytics";
 import { GA_ID } from "@/lib/gtag";
 import { EEA_REGION_CODES } from "@/lib/eea";
 import { SITE_ORIGIN } from "@/lib/site";
+import { deviceScheme } from "@/lib/color-scheme";
 import { PUBLIC_SKILL_COUNT, REFERENCE_COUNT, SKILL_COUNT, SUBAGENT_COUNT } from "@/lib/catalog-count";
 import { REFERENCE_QUALITY_COUNTS } from "@/data/reference-quality.generated";
 import pkg from "../../../package.json" with { type: "json" };
 
 /**
  * The <html> document every root layout renders. The site has one root layout
- * per language — app/(en), (ko), (ja), (zh-tw) — because a root layout is the one place that
- * can set <html lang>. Theme, analytics, consent and the site JSON-LD live
- * here so the two cannot drift.
+ * per language — app/(en), (ko), (ja), (zh-tw), plus (blog-ko) for the Korean
+ * blog — because a root layout is the one place that can set <html lang>.
+ * Theme, analytics, consent and the site JSON-LD live here so they cannot drift.
  */
 
 // Single source of truth for displayed CLI version. Pulled from the root
@@ -48,7 +50,7 @@ const SITE_JSON_LD = {
       "@type": "WebSite",
       name: "oh-my-design",
       url: siteUrl,
-      description: `DESIGN.md as ground truth for AI coding agents. ${TIERS}.`,
+      description: `The designs of real companies for AI agents: colors, typefaces, buttons, logos and app screens. ${TIERS}.`,
       // No SearchAction: /design-systems has no ?q= search to point it at, and
       // Google retired the sitelinks search box it fed in November 2024.
     },
@@ -62,7 +64,7 @@ const SITE_JSON_LD = {
       softwareVersion: CLI_VERSION,
       license: "https://opensource.org/licenses/MIT",
       description:
-        `Skill-driven design workflows for Claude Code, Codex, OpenCode, and Cursor. One npx command installs compatible skills, specialist roles, and an offline catalog of ${REFERENCE_COUNT} quality-graded DESIGN.md references.`,
+        `Skill-driven design workflows for Claude Code, Codex, OpenCode, and Grok Build. One npx command installs compatible skills, specialist roles, and an offline catalog of ${REFERENCE_COUNT} quality-graded DESIGN.md references.`,
       offers: {
         "@type": "Offer",
         price: "0",
@@ -70,7 +72,7 @@ const SITE_JSON_LD = {
       },
       featureList: [
         `${PUBLIC_SKILL_COUNT} public skills (a ${SKILL_COUNT}-skill bundle) and ${SUBAGENT_COUNT} specialist agent definitions`,
-        "Native project skills for Claude Code, Codex, OpenCode, and Cursor 2.4+",
+        "Native project skills for Claude Code, Codex, OpenCode, and Grok Build",
         TIERS,
         "verified_v2 references recommended for public demos",
         "Channel-aware doctor diagnostics and deterministic installation checks",
@@ -81,11 +83,18 @@ const SITE_JSON_LD = {
   ],
 };
 
+const BLOG_JSON_LD = {
+  ...SITE_JSON_LD,
+  "@graph": SITE_JSON_LD["@graph"].filter((item) => item["@type"] !== "SoftwareApplication"),
+};
+
 export function RootDocument({
+  blog = false,
   lang,
   className,
   children,
 }: Readonly<{
+  blog?: boolean;
   lang: "en" | "ko" | "ja" | "zh-Hant-TW";
   className: string;
   children: React.ReactNode;
@@ -94,19 +103,20 @@ export function RootDocument({
     <html
       lang={lang}
       data-scroll-behavior="smooth"
+      data-scheme={deviceScheme()}
       suppressHydrationWarning
       className={`${className} h-full antialiased`}
     >
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(blog ? BLOG_JSON_LD : SITE_JSON_LD) }}
         />
       </head>
       <body className="min-h-full flex flex-col">
         <ThemeProvider>{children}</ThemeProvider>
         <AnalyticsInit />
-        <AnalyticsConsent />
+        <AnalyticsConsent blogLocale={blog && (lang === "ko" || lang === "en") ? lang : undefined} />
         <VercelAnalytics />
         {GA_ID && (
           <>

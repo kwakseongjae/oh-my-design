@@ -1,0 +1,73 @@
+{
+ "schema": 2,
+ "target": "naver.nanum-human",
+ "reference": "naver",
+ "family": "NanumHuman",
+ "page": "https://www.navercorp.com/main",
+ "status": 200,
+ "measured": "2026-12-29T06:20:52.341Z",
+ "sizePx": 18,
+ "weights": [
+  400,
+  700
+ ],
+ "genres": [
+  "sans"
+ ],
+ "class": null,
+ "platformFace": null,
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "hangul": "네이버의서비스와기술을한눈에소개"
+ },
+ "brand": {
+  "weightRange": "200, 300, 400, 700, 800, 900 (6 static weights; intermediate weights snap to them, no wght axis)",
+  "weights": {
+   "400": {
+    "hangul": {
+     "inkDensity": 0.2578,
+     "xHeightRatio": 0.8635,
+     "avgAdvance": 0.893,
+     "inkTop": 0.7732,
+     "inkBottom": 0.0903,
+     "inkWidth": 0.7705,
+     "syllableAdvance": 0.893,
+     "drawnBy": [
+      "NanumHumanOTFRegular"
+     ]
+    }
+   },
+   "700": {
+    "hangul": {
+     "inkDensity": 0.3205,
+     "xHeightRatio": 0.8722,
+     "avgAdvance": 0.893,
+     "inkTop": 0.7766,
+     "inkBottom": 0.0956,
+     "inkWidth": 0.7819,
+     "syllableAdvance": 0.893,
+     "drawnBy": [
+      "NanumHumanOTFBold"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "hangul": {
+   "offered": 8,
+   "chosen": "IBM Plex Sans KR",
+   "rule": "best Google Fonts candidate",
+   "ranked": [
+    { "family": "IBM Plex Sans KR", "provider": "google", "eligible": true, "score": 0.0032, "advance": 0.0011, "xHeight": 0.0069, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0749, "xHeightRatio": 0.8561, "avgAdvance": 0.892, "inkDensity": 0.2234, "drawnAt": [ 400, 700 ] },
+    { "family": "Noto Sans KR", "provider": "google", "eligible": true, "score": 0.0242, "advance": 0.0302, "xHeight": 0.0234, "weightMiss": 0, "class": "humanist", "texture": 0.061, "xHeightRatio": 0.8752, "avgAdvance": 0.92, "inkDensity": 0.2404, "drawnAt": [ 400, 700 ] },
+    { "family": "Asta Sans", "provider": "google", "eligible": true, "score": 0.035, "advance": 0.0414, "xHeight": 0.0367, "weightMiss": 0, "class": "grotesk", "texture": 0.0453, "xHeightRatio": 0.832, "avgAdvance": 0.856, "inkDensity": 0.2302, "drawnAt": [ 400, 700 ] },
+    { "family": "Nanum Gothic", "provider": "google", "eligible": true, "score": 0.0438, "advance": 0.0526, "xHeight": 0.0449, "weightMiss": 0, "class": null, "texture": 0.0782, "xHeightRatio": 0.8943, "avgAdvance": 0.94, "inkDensity": 0.2107, "drawnAt": [ 400, 700 ] },
+    { "family": "Gothic A1", "provider": "google", "eligible": true, "score": 0.0562, "advance": 0.0958, "xHeight": 0.0215, "weightMiss": 0, "class": "humanist", "texture": 0.0825, "xHeightRatio": 0.8651, "avgAdvance": 0.9609, "inkDensity": 0.2207, "drawnAt": [ 400, 700 ] },
+    { "family": "Orbit", "provider": "google", "eligible": true, "score": 0.0622, "advance": 0.0078, "xHeight": 0.0069, "weightMiss": 0.5, "class": "geometric", "texture": 0.1343, "xHeightRatio": 0.8618, "avgAdvance": 0.9, "inkDensity": 0.2184, "drawnAt": [ 400, 400 ] },
+    { "family": "Gowun Dodum", "provider": "google", "eligible": true, "score": 0.0708, "advance": 0.0092, "xHeight": 0.0274, "weightMiss": 0.5, "class": "humanist", "texture": 0.1953, "xHeightRatio": 0.8441, "avgAdvance": 0.9012, "inkDensity": 0.178, "drawnAt": [ 400, 400 ] },
+    { "family": "Sunflower", "provider": "google", "eligible": true, "score": 0.0976, "advance": 0.0078, "xHeight": 0.0981, "weightMiss": 0.5, "class": null, "texture": 0.1278, "xHeightRatio": 0.7806, "avgAdvance": 0.9, "inkDensity": 0.1864, "drawnAt": [ 300, 700 ] }
+   ]
+  }
+ }
+}

@@ -1,5 +1,5 @@
 ---
-name: チームラボ
+name: teamLab
 colors:
   ink: '#212121'
   canvas: '#ffffff'
@@ -33,7 +33,7 @@ components:
     use: Public product-catalog link card; surface-2::[data-omd-capture=20]
 ---
 
-# Design System Inspiration of チームラボ
+# Design System Inspiration of teamLab
 
 ## Overview
 

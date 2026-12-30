@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "카드 모양에서 나온 서체로 큰 제목을 쓰고, 링크에 파랑을 씁니다.",
+    "en": "A typeface drawn from a card sets headlines, and blue marks links."
+  },
+  "lede": {
+    "ko": "현대카드는 큰 제목에 전용 서체를 쓰고, 카드 목록에 작은 움직임을 줍니다.",
+    "en": "Hyundai Card uses its own type for headlines and small movements in the card list."
+  },
+  "body": [
+    {
+      "ko": "상품 홈은 검은 글자와 투명한 메뉴를 씁니다. 카드 목록에도 테두리나 그림자가 없습니다.",
+      "en": "The product home uses black text and transparent menu links. Card listings carry no borders or shadows."
+    },
+    {
+      "ko": "전용 서체 YouandiNewKr은 카드의 비례를 본떴습니다. 큰 제목과 주 메뉴는 이 서체로, 본문과 상품명은 기기 기본 서체로 씁니다. 회사 소개는 어두운 바탕에 흰 제목과 테두리 버튼을 씁니다.",
+      "en": "The proprietary YouandiNewKr typeface draws on the proportions of a card. It sets headlines and the main menu while system type sets body text and product names. Corporate pages switch to white titles and outline buttons on dark ground."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "카드 비례의 전용 서체",
+        "en": "Type drawn from a card"
+      },
+      "text": {
+        "ko": "2003년 카드 모양을 본떠 만들고 2021년 다듬었습니다. 상품 홈의 {typography.hero.fontSize} 제목에 씁니다.",
+        "en": "Hyundai Card drew the letters from a card's proportions in 2003 and updated them in 2021. It sets the {typography.hero.fontSize} headings on the product home."
+      },
+      "on": "fonts.roles.display"
+    },
+    {
+      "title": {
+        "ko": "그림자 대신 들리는 카드",
+        "en": "Cards that lift on hover"
+      },
+      "text": {
+        "ko": "카드 목록은 테두리 없이 납작합니다. 마우스를 올리면 그림자 대신 카드가 위로 들립니다.",
+        "en": "Listing cards sit flat with no borders. Hovering lifts the card up instead of adding a shadow."
+      },
+      "on": "components.product-card-link"
+    },
+    {
+      "title": {
+        "ko": "화면마다 다른 링크 파랑",
+        "en": "Two blues for links"
+      },
+      "text": {
+        "ko": "상품 홈과 회사 소개는 링크의 파랑이 서로 다릅니다. 상품 쪽은 {colors.link-product}입니다.",
+        "en": "The product home and the corporate pages use different blues for links. On the product side it is {colors.link-product}."
+      },
+      "on": "colors.link-product"
+    },
+    {
+      "title": {
+        "ko": "회사 소개의 테두리 버튼",
+        "en": "Outline buttons on dark pages"
+      },
+      "text": {
+        "ko": "회사 소개의 어두운 바탕 위에 높이 {components.corporate-outline-action.height}의 반투명 흰 테두리 버튼을 놓습니다.",
+        "en": "On a dark corporate background, the button is {components.corporate-outline-action.height} high with a translucent white border."
+      },
+      "on": "components.corporate-outline-action"
+    }
+  ]
+}

@@ -25,17 +25,17 @@ const yaml = createRequire(path.join(ROOT, "web/package.json"))("js-yaml");
 const REFS = path.join(ROOT, "web/references");
 const MIRROR = path.join(ROOT, "design-md");
 const RECORDS = path.join(ROOT, "docs/research/2026-10-20-r11/fonts");
-const FACE_ORDER = ["name", "scripts", "evidence", "surface", "source", "licence", "distribution", "note", "substitutes"];
+const FACE_ORDER = ["name", "scripts", "evidence", "surface", "platforms", "source", "licence", "distribution", "note", "substitutes", "alternatives"];
 
-function split(text) {
+export function split(text) {
   if (!text.startsWith("---\n")) throw new Error("no frontmatter at byte 0");
   const end = text.indexOf("\n---\n", 4);
   return { fm: yaml.load(text.slice(4, end + 1), { schema: yaml.JSON_SCHEMA }), body: text.slice(end + 5) };
 }
 
-const dump = (fm) => yaml.dump(fm, { lineWidth: -1, noRefs: true });
+export const dump = (fm) => yaml.dump(fm, { lineWidth: -1, noRefs: true });
 
-function orderedFace(face) {
+export function orderedFace(face) {
   const out = {};
   for (const k of FACE_ORDER) if (face[k] !== undefined) out[k] = face[k];
   for (const k of Object.keys(face)) if (!(k in out)) out[k] = face[k];
@@ -50,8 +50,10 @@ function measuredSubstitutes(target) {
   return Object.fromEntries(entries);
 }
 
-function sidecarEntry(rec, cssUrl) {
-  return { family: rec.family, provider: rec.provider, label: rec.label, ...(cssUrl ? { cssUrl } : {}), metrics: rec.metrics };
+/** `now`: the entry in the file. What apply-type.mjs adds to a choice (where to get it, the reason) stays with that choice. */
+function sidecarEntry(rec, cssUrl, now) {
+  const { licence, source, reason } = now?.family === rec.family ? now : {};
+  return { family: rec.family, provider: rec.provider, label: rec.label, ...(cssUrl ? { cssUrl } : {}), metrics: rec.metrics, ...(licence ? { licence } : {}), ...(source ? { source } : {}), ...(reason ? { reason } : {}) };
 }
 
 export function applyReference(id) {
@@ -75,9 +77,13 @@ export function applyReference(id) {
     const recs = measuredSubstitutes(target);
     faces[family] = orderedFace({
       ...faces[family],
-      substitutes: Object.fromEntries(Object.entries(recs).map(([s, r]) => [s, { family: r.family, provider: r.provider, label: r.label }])),
+      substitutes: Object.fromEntries(Object.entries(recs).map(([s, r]) => {
+        const now = faces[family].substitutes?.[s];
+        const { licence, why } = now?.family === r.family ? now : {};
+        return [s, { family: r.family, provider: r.provider, label: r.label, ...(licence ? { licence } : {}), ...(why ? { why } : {}) }];
+      })),
     });
-    substitutes[family] = Object.fromEntries(Object.entries(recs).map(([s, r]) => [s, sidecarEntry(r, CANDIDATES.find((c) => c.family === r.family)?.cssUrl)]));
+    substitutes[family] = Object.fromEntries(Object.entries(recs).map(([s, r]) => [s, sidecarEntry(r, CANDIDATES.find((c) => c.family === r.family)?.cssUrl, sidecarFonts.substitutes?.[family]?.[s])]));
   }
   if (Object.keys(faces).length) {
     // `fonts` keeps its key order: roles, faces, safeDefaults (spec §6.2).

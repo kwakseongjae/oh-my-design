@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "onestore",
-    "name": "원스토어",
+    "name": "ONEstore",
+    "display_name_kr": "원스토어",
+    "name_source": "https://www.onestorecorp.com/",
+    "name_checked": "2026-12-29",
     "country": "KR",
     "category": "ecommerce",
     "homepage": "https://m.onestore.co.kr/",

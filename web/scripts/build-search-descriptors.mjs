@@ -13,6 +13,9 @@
  * model + prompt version + input text). Uses the Message Batches API (50% price).
  * Optional: OMD_DESCRIPTOR_MODEL (default claude-sonnet-5-5).
  *
+ * A reference that was merged into another (src/data/merged-references.json) keeps the terms written while its text was
+ * here; the search counts them for the one that stayed (src/lib/mcp/search-data.mjs).
+ *
  * The terms are search metadata only: never shown as brand facts, never exported
  * as tokens. A reference without terms is still found by its keywords.
  */
@@ -21,6 +24,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
+import merged from "../src/data/merged-references.json" with { type: "json" };
 import { readReferenceSource } from "./lib/reference-source.mjs";
 import { sectionsOf } from "../src/lib/mcp/search-data.mjs";
 
@@ -91,6 +95,7 @@ async function main() {
 
   const entries = {};
   for (const item of items) if (previous.entries?.[item.id]?.hash === item.hash) entries[item.id] = previous.entries[item.id];
+  for (const removed of Object.keys(merged)) if (previous.entries?.[removed]) entries[removed] = previous.entries[removed];
 
   if (todo.length && !arg("dry-run")) {
     if (!process.env.ANTHROPIC_API_KEY) {
@@ -151,7 +156,7 @@ async function main() {
 function write(items, entries) {
   const sorted = Object.fromEntries(Object.keys(entries).sort().map((id) => [id, entries[id]]));
   writeFileSync(OUT, `${JSON.stringify({ model: MODEL, prompt_version: PROMPT_VERSION, entries: sorted }, null, 1)}\n`);
-  console.log(`[search-descriptors] ${Object.keys(sorted).length}/${items.length} references have terms → ${path.relative(process.cwd(), OUT)}`);
+  console.log(`[search-descriptors] ${items.filter(({ id }) => sorted[id]).length}/${items.length} references have terms → ${path.relative(process.cwd(), OUT)}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

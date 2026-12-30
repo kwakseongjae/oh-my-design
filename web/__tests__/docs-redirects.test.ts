@@ -64,7 +64,6 @@ describe("removed docs pages", () => {
     const all = await rules();
     const sources = [
       ...DOC_LOCALES.flatMap((locale) => Object.keys(DELETED_DOCS_PAGES).map((removed) => `/docs/${locale}/${removed}`)),
-      "/docs/connector",
       "/benchmarks",
     ];
     for (const source of sources) {

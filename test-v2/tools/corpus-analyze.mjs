@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fetchUrl } from "../../web/scripts/lib/open-browser.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CORPUS = join(HERE, "..", "content-runs", "aphrodite", "reference-corpus");
@@ -68,7 +69,7 @@ async function grepBundles(scripts) {
   for (const s of cands) {
     let text = "";
     try {
-      const res = await fetch(s.url, { redirect: "follow", signal: AbortSignal.timeout(15000) });
+      const res = await fetchUrl(s.url, { signal: AbortSignal.timeout(15000) });
       if (!res.ok) continue;
       const len = +(res.headers.get("content-length") || 0);
       if (len > MAX_BYTES) continue;

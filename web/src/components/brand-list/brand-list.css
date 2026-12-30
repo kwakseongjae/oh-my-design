@@ -1,0 +1,53 @@
+/* The list of brands (components/brand-list). Trays, brand and field cards are in kit/kit.css; roles only. */
+.ls{max-width:1240px;margin:0 auto;padding:0 24px 130px}
+.ls-top{padding:92px 0 48px}
+.kit .ls h1{font-size:72px}
+.kit .ls h2{margin-bottom:18px;font-size:26px;text-align:left}
+.ls h2 span{margin-left:6px;color:var(--sq-ink-2);font-weight:520}
+.ls-fields{padding-top:76px;scroll-margin-top:0}
+.ls-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:18px}
+.kit .ls-head h2{margin:0}
+.kit .ls-intro{max-width:44em;margin:-4px 0 22px;color:var(--sq-ink-2)}
+
+/* one field, opened by its address */
+.ls-field{display:none;scroll-margin-top:calc(var(--sq-header-h) + 20px)}
+.ls-field:is(:target,[data-open]){display:block}
+.ls:has(.ls-field:target) .ls-popular,.ls[data-view] .ls-popular{display:none}
+.ls[data-view="search"] :is(.ls-field,.ls-fields),.ls[data-view="group"] .ls-field{display:none}
+/* the heading has said the field already */
+.ls-field .kit-brand small{display:none}
+/* the last row is full: with two left over, each takes half */
+.ls-fields .kit-card:nth-child(4n+1):nth-last-child(2),.ls-fields .kit-card:nth-child(4n+2):last-child{grid-column:span 2}
+
+/* search */
+.ls-find{position:relative}
+.ls-found{position:absolute;z-index:10;top:calc(100% + 8px);left:0;right:0;padding:6px;border-radius:26px;background:var(--sq-card);box-shadow:0 0 0 1px var(--sq-ring),0 24px 50px -20px rgba(0,0,0,.4)}
+.ls-found li a{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 14px 6px 8px;border-radius:20px;font-size:16px}
+.ls-found li[aria-selected="true"] a{background:var(--sq-panel)}
+.ls-found li b{flex:1;min-width:0;font-weight:600;line-height:1.35}
+.ls-found li small{flex:none}
+.ls-found>button{width:100%;min-height:44px;padding:0 14px;border-radius:20px;font-size:14px;font-weight:600}
+.ls-found>button:hover{background:var(--sq-panel)}
+.ls-found>p{padding:14px;font-size:16px}
+.ls-found>div{display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 14px}
+.ls-found>div small{flex:1 0 100%;margin-bottom:4px}
+.ls-found>div button{height:38px;padding:0 15px;border-radius:var(--sq-r-pill);background:var(--sq-panel);font-size:14px;font-weight:600}
+.ls-found>div button:hover{background:var(--sq-panel-hover)}
+.ls-mini{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sq-plate);box-shadow:0 0 0 1px rgba(19,19,26,.08);overflow:hidden}
+.ls-mini[data-ink]{background:var(--sq-plate-ink)}
+.ls-mini img{display:block;width:70%;height:70%;object-fit:contain}
+/* LINE asks for 40px at least on a phone */
+.ls-mini[data-flat][data-shape="fill"]{border-radius:0;background:none;box-shadow:none}
+.ls-mini[data-flat][data-shape="fill"] img{width:100%;height:100%}
+
+@media (max-width:1000px){
+  .ls .kit-panel{--cols:3}
+  .ls-fields .kit-card:nth-child(n){grid-column:auto}
+}
+@media (max-width:760px){
+  .ls{padding:0 14px 90px}
+  .ls-top{padding:44px 4px 30px}
+  .kit .ls h1{font-size:42px}
+  .kit .ls h2{font-size:25px}
+  .ls-fields{padding-top:56px}
+}

@@ -35,6 +35,15 @@ export const THREADS_MARK: Mark = {
   d: "M770.347,500.347c-1.355-156.85-86.386-251.367-230.025-251.367-95.872,0-176.499,43.362-218.846,112.472l92.823,64.705c24.053-37.942,57.252-69.448,118.231-69.448,68.77,0,104.341,38.281,114.504,109.423-33.2-5.081-66.399-7.791-100.615-7.791-185.646,0-273.049,84.015-273.049,195.131,0,113.149,87.403,179.548,216.136,179.548,141.267,0,225.621-95.194,260.176-213.086,35.91,16.261,60.64,54.203,60.64,111.116,0,152.447-175.822,235.446-324.881,235.446-219.862,0-363.501-144.316-363.501-379.084,0-287.616,190.05-471.907,445.483-471.907,171.418,0,256.11,75.207,313.701,176.16l94.856-66.399C913.308,94.501,773.396,1,563.358,1,228.653,1,.999,238.478.999,583.008c0,315.057,222.911,497.992,488.507,497.992,219.523,0,441.418-128.055,441.418-347.24,0-114.504-65.721-190.389-160.577-233.413ZM485.441,718.854c-48.444,0-91.129-23.036-91.129-65.383,0-66.738,81.983-87.064,162.271-87.064,30.489,0,60.301,2.032,86.725,7.792-18.971,86.725-75.207,144.655-157.867,144.655Z",
 };
 
+/**
+ * The X mark as X draws it in the header of its own site (x.com, rendered DOM, read 2026-12-29). Its rule: black or
+ * white only, so callers set `currentColor` to ink or paper.
+ */
+export const X_MARK: Mark = {
+  viewBox: "0 0 24 24",
+  d: "M21.742 21.75l-7.563-11.179 7.056-8.321h-2.456l-5.691 6.714-4.54-6.714H2.359l7.29 10.776L2.25 21.75h2.456l6.035-7.118 4.818 7.118h6.191-.008zM7.739 3.818L18.81 20.182h-2.447L5.29 3.818h2.447z",
+};
+
 /** The star in the header pill: Primer Octicons `star-fill-16` (github.com/primer/octicons, MIT). */
 export const STAR_MARK: Mark = {
   viewBox: "0 0 16 16",
@@ -43,6 +52,9 @@ export const STAR_MARK: Mark = {
 
 /** The owner's Threads profile (owner decision 7, 2026-10-20; listed on linktr.ee/daon_k). */
 export const THREADS_URL = "https://www.threads.com/@daon_k";
+export const X_URL = "https://x.com/daon_kwak";
+/** The address the terms and the privacy page give, too. */
+export const CONTACT_EMAIL = "gkffhdnls13@gmail.com";
 export const NPM_URL = "https://www.npmjs.com/package/oh-my-design-cli";
 
 /** The regions the catalog showcase groups by (the countries with official logos stored). */
@@ -56,10 +68,13 @@ export interface ChromeCopy {
     lang: string;
     changelog: string;
     blog: string;
+    support: string;
     license: string;
-    /** Accessible names of the two icon links. */
+    /** Accessible names of the icon links. */
     github: string;
     threads: string;
+    x: string;
+    mail: string;
     /** The one bottom line; {year} is filled at render. */
     legal: string;
     privacy: string;
@@ -85,9 +100,12 @@ const EN: ChromeCopy = {
     lang: "Language",
     changelog: "Changelog",
     blog: "Blog",
+    support: "Contact",
     license: "License",
     github: "oh-my-design on GitHub",
     threads: "@daon_k on Threads",
+    x: "@daon_kwak on X",
+    mail: "Send us an email",
     legal: "© {year} oh-my-design. MIT License. Designs and logos belong to their owners.",
     privacy: "Privacy",
     terms: "Terms",
@@ -108,9 +126,12 @@ const KO: ChromeCopy = {
     lang: "언어",
     changelog: "변경 기록",
     blog: "블로그",
+    support: "문의하기",
     license: "라이선스",
     github: "GitHub의 oh-my-design 저장소",
     threads: "Threads의 @daon_k",
+    x: "X의 @daon_kwak",
+    mail: "메일 보내기",
     legal: "© {year} oh-my-design. MIT 라이선스. 디자인과 로고는 각 회사의 것이에요.",
     privacy: "개인정보 처리방침",
     terms: "이용약관",
@@ -131,9 +152,12 @@ const JA: ChromeCopy = {
     lang: "言語",
     changelog: "変更履歴",
     blog: "ブログ",
+    support: "お問い合わせ",
     license: "ライセンス",
     github: "GitHub の oh-my-design リポジトリ",
     threads: "Threads の @daon_k",
+    x: "X の @daon_kwak",
+    mail: "メールを送る",
     legal: "© {year} oh-my-design。MITライセンス。デザインとロゴは各社に帰属します。",
     privacy: "プライバシー",
     terms: "利用規約",
@@ -154,9 +178,12 @@ const ZH_TW: ChromeCopy = {
     lang: "語言",
     changelog: "更新紀錄",
     blog: "部落格",
+    support: "聯絡我們",
     license: "授權條款",
     github: "GitHub 上的 oh-my-design 儲存庫",
     threads: "Threads 上的 @daon_k",
+    x: "X 上的 @daon_kwak",
+    mail: "寄電子郵件給我們",
     legal: "© {year} oh-my-design。MIT 授權。設計與標誌皆屬各公司所有。",
     privacy: "隱私權政策",
     terms: "使用條款",

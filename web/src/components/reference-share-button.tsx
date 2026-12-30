@@ -4,9 +4,15 @@ import { useState } from "react";
 import { Check, Share2 } from "lucide-react";
 import { referenceSharePath } from "@/lib/references/editorial";
 import { trackReferenceShare } from "@/lib/design-systems/analytics";
-import { ITEM_EN, type ShareLabels } from "@/components/brand-a/copy/item";
 
-const EN_LABELS: ShareLabels = ITEM_EN.shareLabels;
+export interface ShareLabels {
+  share: string;
+  copied: string;
+  aria: string;
+  ariaCopied: string;
+}
+
+const EN_LABELS: ShareLabels = { share: "Share", copied: "Copied", aria: "Copy share link", ariaCopied: "Share link copied" };
 
 async function writeClipboardWithFallback(text: string): Promise<boolean> {
   if (navigator.clipboard?.writeText) {
@@ -40,8 +46,8 @@ export function ReferenceShareButton({
   reference: string;
   location: "ref_detail" | "evolution";
   compact?: boolean;
-  /** "brand": the item hero's control (styles in brand-a/item.css); "default": the evolution page's. */
-  variant?: "default" | "brand";
+  /** "text": a plain word among others (the brand page's note line, styled there); "default": the evolution page's. */
+  variant?: "default" | "text";
   /** Button text in the page's language; English by default. */
   labels?: ShareLabels;
   /** Path to copy instead of the default English share path (the Korean page shares itself). */
@@ -60,11 +66,10 @@ export function ReferenceShareButton({
     window.setTimeout(() => setCopied(false), 2000);
   }
 
-  if (variant === "brand") {
+  if (variant === "text") {
     return (
-      <button type="button" onClick={copyShareLink} aria-label={copied ? labels.ariaCopied : labels.aria} className="sq-share">
-        {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Share2 className="h-4 w-4" aria-hidden="true" />}
-        <span>{copied ? labels.copied : labels.share}</span>
+      <button type="button" onClick={copyShareLink} aria-label={copied ? labels.ariaCopied : labels.aria}>
+        {copied ? labels.copied : labels.share}
       </button>
     );
   }

@@ -24,13 +24,13 @@
   "tokens": {
     "source": "reconciled",
     "extracted": "2026-07-13",
-    "note": "Only the supplied corporate-site capture is token authority. Consumer Pinkfong pages, authenticated apps, and a general brand component kit were not captured. Spoqa Han Sans Neo is loaded on the corporate capture; BabyShark is a separately confirmed official distributed display asset and a single loaded h1 use.",
+    "note": "Only the supplied corporate-site capture is token authority. Consumer Pinkfong pages, authenticated apps, and a general brand component kit were not captured. The company site is set in the device's own face (2026-12-29); Spoqa Han Sans Neo set three pieces of text on 2026-07-13; BabyShark is a separately confirmed official distributed display asset and a single loaded h1 use.",
     "components_harvested": true
   },
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-10-16",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "corporate-home",
@@ -55,6 +55,24 @@
         "kind": "brand-assets",
         "url": "https://www.thepinkfongcompany.com/news/pr/207",
         "inspected": "2026-07-13"
+      },
+      {
+        "id": "pinkfong-home-2026-12",
+        "kind": "corporate",
+        "url": "https://www.thepinkfongcompany.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "pinkfong-business-2026-12",
+        "kind": "corporate",
+        "url": "https://www.thepinkfongcompany.com/business",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "pinkfong-font-2026-12",
+        "kind": "brand-assets",
+        "url": "https://www.thepinkfongcompany.com/news/pr/207",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -99,6 +117,24 @@
         "kind": "product-surface",
         "url": "https://www.thepinkfongcompany.com/",
         "captured": "2026-10-16"
+      },
+      {
+        "id": "pinkfong-home-type",
+        "kind": "product-surface",
+        "url": "https://www.thepinkfongcompany.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "pinkfong-business-type",
+        "kind": "product-surface",
+        "url": "https://www.thepinkfongcompany.com/business",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "pinkfong-font-release",
+        "kind": "official-doc",
+        "url": "https://www.thepinkfongcompany.com/news/pr/207",
+        "captured": "2026-12-29"
       }
     ],
     "conflicts": [],
@@ -124,66 +160,6 @@
       "colors.muted": {
         "surface_id": "corporate-home",
         "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "fonts.roles.corporate-ui": {
-        "surface_id": "corporate-home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "fonts.roles.brand-display": {
-        "surface_id": "font-release",
-        "source_id": "font-release-official",
-        "method": "official-doc",
-        "captured": "2026-07-13"
-      },
-      "typography.corporate-body.fontSize": {
-        "surface_id": "corporate-home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.corporate-body.fontWeight": {
-        "surface_id": "corporate-home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.corporate-body.lineHeight": {
-        "surface_id": "corporate-home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.corporate-body.use": {
-        "surface_id": "corporate-home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.corporate-heading.fontSize": {
-        "surface_id": "corporate-company",
-        "source_id": "company-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.corporate-heading.fontWeight": {
-        "surface_id": "corporate-company",
-        "source_id": "company-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.corporate-heading.lineHeight": {
-        "surface_id": "corporate-company",
-        "source_id": "company-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
-      },
-      "typography.corporate-heading.use": {
-        "surface_id": "corporate-company",
-        "source_id": "company-live",
         "method": "live-inspect",
         "captured": "2026-07-13"
       },
@@ -997,6 +973,294 @@
         "method": "live-state-probe",
         "selector": "button.ant-btn.css-1gn9ksx.ant-btn-round \"더핑크퐁컴퍼니 인재영입 페이지 바로가기 →\" (447 x 64) via probe-component-states.mjs --match #ff66af matched on radius, padding, font-size, fg; locale ko-KR: focus outline #ffe0ec solid 3px on :focus-visible",
         "captured": "2026-10-16"
+      },
+      "fonts.roles.corporate-ui": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.brand-display": {
+        "surface_id": "pinkfong-font-2026-12",
+        "source_id": "pinkfong-font-release",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.fontSize": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.fontWeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.lineHeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.fontFamily": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.use": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-part.fontSize": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-part.fontWeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-part.lineHeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-part.fontFamily": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-part.use": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontSize": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontWeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.lineHeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.fontFamily": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-menu.use": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lead.fontSize": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lead.fontWeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lead.lineHeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lead.fontFamily": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-lead.use": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.fontSize": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.fontWeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.lineHeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.fontFamily": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-text.use": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.fontSize": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.fontWeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.lineHeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.fontFamily": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-body.use": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.fontSize": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.fontWeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.lineHeight": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.fontFamily": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-legal.use": {
+        "surface_id": "pinkfong-home-2026-12",
+        "source_id": "pinkfong-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.fontSize": {
+        "surface_id": "pinkfong-business-2026-12",
+        "source_id": "pinkfong-business-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.fontWeight": {
+        "surface_id": "pinkfong-business-2026-12",
+        "source_id": "pinkfong-business-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.lineHeight": {
+        "surface_id": "pinkfong-business-2026-12",
+        "source_id": "pinkfong-business-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.fontFamily": {
+        "surface_id": "pinkfong-business-2026-12",
+        "source_id": "pinkfong-business-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-heading.use": {
+        "surface_id": "pinkfong-business-2026-12",
+        "source_id": "pinkfong-business-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-item.fontSize": {
+        "surface_id": "pinkfong-business-2026-12",
+        "source_id": "pinkfong-business-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-item.fontWeight": {
+        "surface_id": "pinkfong-business-2026-12",
+        "source_id": "pinkfong-business-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-item.lineHeight": {
+        "surface_id": "pinkfong-business-2026-12",
+        "source_id": "pinkfong-business-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-item.fontFamily": {
+        "surface_id": "pinkfong-business-2026-12",
+        "source_id": "pinkfong-business-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-item.use": {
+        "surface_id": "pinkfong-business-2026-12",
+        "source_id": "pinkfong-business-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.brand-display.fontFamily": {
+        "surface_id": "corporate-business",
+        "source_id": "business-live",
+        "method": "live-inspect",
+        "captured": "2026-07-13"
       }
     }
   },
@@ -1004,11 +1268,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 55,
+      "warnings": 62,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 3,
+      "unknown-typography-property": 10,
       "extension-component-property": 41,
       "contrast-ratio": 8,
       "orphaned-tokens": 3
@@ -1030,6 +1294,48 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.brand-display.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-hero.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-part.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-menu.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-lead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-legal.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.corporate-item.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1345,6 +1651,88 @@
         "message": "'muted' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "-apple-system": {
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8459,
+            "avgAdvance": 0.7328,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0056,
+              "avgAdvance": -0.0032,
+              "score": 0.006,
+              "texture": 0.0167,
+              "inkDensity": 0.2298,
+              "brandInkDensity": 0.2306,
+              "brandXHeightRatio": 0.8515,
+              "brandAvgAdvance": 0.736,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 15,
+              "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.naver.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+            }
+          },
+          "reason": {
+            "ko": "회사 소개 글에 씁니다. 애플 기기에서 보는 더핑크퐁컴퍼니 사이트와 거의 같습니다.",
+            "en": "For company text. It is almost the same as the site of The Pinkfong Company on an Apple device."
+          }
+        }
+      },
+      "Pinkfong Baby Shark Font": {
+        "latin": {
+          "family": "DM Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/DM+Sans",
+          "metrics": {
+            "xHeightRatio": 0.7086,
+            "avgAdvance": 0.4307,
+            "weightRange": "100–1000, variable wght axis",
+            "classification": "geometric",
+            "delta": {
+              "xHeightRatio": -0.0015,
+              "avgAdvance": 0.033,
+              "score": 0.0424,
+              "texture": 0.0125,
+              "inkDensity": 0.195,
+              "brandInkDensity": 0.1925,
+              "brandXHeightRatio": 0.7101,
+              "brandAvgAdvance": 0.3977,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400",
+              "drawnAt": "400",
+              "sizePx": 48,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.thepinkfongcompany.com/business",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/pinkfong.baby-shark.json"
+            }
+          }
+        }
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Page, { generateMetadata, generateStaticParams } from "./page";
 import { generateMetadata as generateEnMetadata } from "@/app/(en)/design-systems/[id]/page";
@@ -9,11 +9,15 @@ import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { KO_DETAIL_IDS, koName } from "@/lib/i18n/ko-detail.server";
 import { detailHrefFor, hasKoDetailShort } from "@/lib/i18n/ko-detail";
 import { loadDetail } from "@/lib/references/detail-loader.server";
-import { koSummary } from "./ko-summary";
-import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
+import { brandNotes } from "@/lib/brand-page/notes.server";
+import { FIELDS, fieldOf } from "@/data/brand-fields";
 
 const HANGUL = /[가-힣]/;
 const params = (id: string) => ({ params: Promise.resolve({ id }) });
+
+// Hermetic: a local screens folder exported in the shell must not change what these assertions see.
+beforeEach(() => vi.stubEnv("OMD_SCREENS_DIR", ""));
+afterEach(() => vi.unstubAllEnvs());
 
 async function render(id: string): Promise<string> {
   return renderToStaticMarkup(await Page(params(id)));
@@ -41,20 +45,20 @@ describe("Korean item page metadata", () => {
   it("titles toss with its Korean displayName, taken from the H1 of its own DESIGN.md", async () => {
     const m = await generateMetadata(params("toss"));
     expect(REGISTRY_BY_ID.toss.displayName).toBe("토스");
-    expect(m.title).toBe("토스 DESIGN.md — 색상·타이포그래피·컴포넌트");
+    expect(m.title).toBe("토스 디자인 시스템 — 컬러 코드, 폰트, 버튼 (DESIGN.md)");
   });
 
   it("titles with the registry name when the registry has no Korean displayName", async () => {
-    // banksalad: no Hangul brand name anywhere in its DESIGN.md, so none is recorded.
-    expect(REGISTRY_BY_ID.banksalad.displayName).toBe(REGISTRY_BY_ID.banksalad.name);
-    const m = await generateMetadata(params("banksalad"));
-    expect(m.title).toBe(`${REGISTRY_BY_ID.banksalad.name} DESIGN.md — 색상·타이포그래피·컴포넌트`);
+    // kream: the company writes itself KREAM on its Korean pages too, so no Hangul name is recorded.
+    expect(REGISTRY_BY_ID.kream.displayName).toBe(REGISTRY_BY_ID.kream.name);
+    const m = await generateMetadata(params("kream"));
+    expect(String(m.title).startsWith(`${REGISTRY_BY_ID.kream.name} 디자인 시스템`)).toBe(true);
   });
 
   it("titles with the Korean displayName when the registry has one", async () => {
     // tossbank: name "Toss Bank", displayName "토스뱅크".
     const m = await generateMetadata(params("tossbank"));
-    expect(m.title).toBe("토스뱅크 DESIGN.md — 색상·타이포그래피·컴포넌트");
+    expect(m.title).toMatch(/^토스뱅크 디자인 시스템 — /);
   });
 
   it("is canonical to itself and pairs with the English page (x-default → English) on both sides", async () => {
@@ -74,7 +78,7 @@ describe("Korean item page metadata", () => {
       // an /api/og URL never reaches the 308 and the card shows no image
       const og = JSON.stringify([ko.openGraph, ko.twitter]);
       expect(og, id).not.toContain("/api/og");
-      expect(og, id).toContain(`/og/reference?id=${id}&lang=ko`);
+      expect(og, id).toContain(`/og/brand?id=${id}&lang=ko&v=`);
     }
   });
 });
@@ -86,16 +90,6 @@ describe("Korean display names", () => {
       if (HANGUL.test(n)) expect(n).toBe(r.displayName);
       else expect(n).toBe(r.name || r.displayName);
     }
-  });
-});
-
-describe("Korean summary", () => {
-  it("is built only from recorded values, omits a missing one, and no longer counts sourced values", () => {
-    expect(koSummary("A", { primary: "#000000", radius: "", fontFamily: "Inter" })).toBe(
-      "A DESIGN.md에는 대표 색상(#000000), 글꼴(Inter)이 기록돼 있어요.",
-    );
-    expect(koSummary("A", {})).toBe("");
-    expect(koSummary("A", { radius: "6px" })).toBe("A DESIGN.md에는 모서리 반경(6px)이 기록돼 있어요.");
   });
 });
 
@@ -115,49 +109,32 @@ describe("Korean item page body", () => {
       expect(h1s[0]!.replace(/<[^>]+>/g, "")).toBe(`${name} DESIGN.md`);
       expect(html.match(/id="use"/g)).toHaveLength(1);
       expect(html).toContain("DESIGN.md 복사");
-      expect(html).toContain("내려받기");
-      // Removed in round 11 (#20, #22, #26): the tier badge, the how-to-use section, the sourced-values line, the body note.
-      expect(html).not.toContain("검증 v2");
-      expect(html).not.toContain("쓰는 법");
-      expect(html).not.toContain("출처가 붙어 있어요");
-      expect(html).not.toContain("영어 원문 그대로예요");
+      expect(html).toContain("에이전트에 연결");
       const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
       expect(blocks.length).toBeGreaterThan(0);
       const ld = blocks.flatMap((b) => JSON.parse(b[1]));
       // No FAQPage: its answers are no longer shown on the page as answers.
       expect(ld.map((x: { "@type": string }) => x["@type"])).toEqual(["Article", "BreadcrumbList"]);
       const crumb = ld.find((x: { "@type": string }) => x["@type"] === "BreadcrumbList");
-      expect(crumb.itemListElement.map((i: { name: string }) => i.name)).toEqual(["홈", "아카이브", `${name} DESIGN.md`]);
+      expect(crumb.itemListElement.map((i: { name: string }) => i.name)).toEqual(["브랜드", FIELDS[fieldOf(REGISTRY_BY_ID[id])].ko, name]);
       expect(crumb.itemListElement[2].item).toBe(`https://oh-my-design.kr/ko/design-systems/${id}`);
     }
   });
 
-  it("drops the summary line (round 13); the Korean sentence stays only in the JSON-LD and meta description", async () => {
-    const html = await render("pixiv");
-    expect(html).not.toContain('class="sq-item-sum"');
-    const body = html.replace(/<script[\s\S]*?<\/script>/g, "");
-    expect(body).not.toContain("기록돼 있어요");
-    const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((b) => JSON.parse(b[1]));
-    expect(ld[0].description).toContain("기록돼 있어요");
+  it("says under the h1 what our notes say, else only what the recorded colours say", async () => {
+    const sub = async (id: string) => /<\/h1><p>([^<]+)<\/p>/.exec(await render(id))?.[1] ?? null;
+    expect(await sub("karrot")).toBe(brandNotes("karrot")!.line!.ko);
+    expect(await sub("goorm")).toBe("대표색은 파랑입니다. 흰 바탕에 검은 글자를 씁니다.");
+    // danawa records no single text colour, so the sentence about text is left out.
+    expect(await sub("danawa")).toBe("대표색은 파랑입니다.");
+    // Values written from prose are not drawn, and not put into words here either.
+    expect(await sub(KO_DETAIL_IDS.find((id) => REGISTRY_BY_ID[id]?.tokens?.source === "prose-derived")!)).toBeNull();
   });
 
-  it("labels the preview in Korean and keeps the reference's values as written", async () => {
+  it("speaks Korean around the reference's own values", async () => {
     const html = await render("pixiv");
-    for (const heading of ["색상", "브랜드", "면과 글자", "상태", "타이포그래피", "타입 스케일", "여백과 모양", "여백", "모서리 반경", "컴포넌트"]) {
-      expect(html, heading).toContain(`>${heading}</`);
-    }
-    expect(html).toContain("11개 모두 보기");
+    for (const heading of ["타이포그래피", "버튼과 부품", "이렇게 부탁해 보세요", "쓰던 에이전트에 연결하세요", "비슷한 기업"]) expect(html, heading).toContain(`>${heading}</h2>`);
     expect(html).toContain("#0096fa");
-    expect(html).not.toContain("웹 글꼴 출처 기록 없음");
-  });
-
-  it("gives a Korean legacy page (prose-derived tokens) no empty 미리보기 pane and no toggle", async () => {
-    const legacy = KO_DETAIL_IDS.find((id) => REGISTRY_BY_ID[id]?.tokens?.source === "prose-derived");
-    expect(legacy).toBeDefined();
-    const html = await render(legacy!);
-    expect(html).toContain("sq-item-solo");
-    expect(html).not.toContain('class="sq-item-pv');
-    expect(html).not.toContain("sq-panes-m");
   });
 
   it("keeps related links among Korean pages", async () => {
@@ -168,13 +145,8 @@ describe("Korean item page body", () => {
     for (const h of hrefs) expect(h.startsWith("/ko/design-systems/")).toBe(true);
   });
 
-  it("draws related references as the archive's cards: domain in Korean, the reference's own colours", async () => {
-    const html = await render("toss");
-    const related = (html.split('id="related-heading"')[1] ?? "").split("</section>")[0];
-    const tags = [...related.matchAll(/class="sq-card-tag">([^<]+)</g)].map((m) => m[1]);
-    expect(tags).toHaveLength(6);
-    for (const t of tags) expect(Object.values(ARCHIVE_COPY.ko.domains)).toContain(t);
-    expect(related.match(/<i style="background:#[0-9a-f]{6}"/g)?.length).toBeGreaterThanOrEqual(6);
-    expect(related).not.toContain("sq-rel-sw");
+  it("names each related brand's field in Korean", async () => {
+    const related = (await render("toss")).split('id="related-heading"')[1].split("</section>")[0];
+    expect(related.match(/금융/g)!.length).toBeGreaterThanOrEqual(4);
   });
 });

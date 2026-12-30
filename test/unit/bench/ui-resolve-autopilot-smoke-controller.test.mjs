@@ -385,7 +385,7 @@ describe.skip("autopilot Luna/high smoke controller", () => {
       pass: false,
       reason: expect.stringMatching(/symlink|regular non-symlink/),
     });
-  }, 15_000);
+  });
   test("recomputes the exact mission product-tree authority with installed runtime assets", () => {
     const workspace = temp();
     const runDir = join(workspace, ".omd/runs/tree-authority");
@@ -693,7 +693,7 @@ describe.skip("autopilot Luna/high smoke controller", () => {
         });
       expect(readFileSync(join(workspace, ".benchmark/PROMPT.md"), "utf8")).not.toMatch(/oracle|mutant/i);
     }
-  }, 15_000);
+  });
 
   test("rejects post-plan prompt authority drift before preparation", () => {
     const base = temp(); const report = join(base, "report"); const root = join(base, "root");

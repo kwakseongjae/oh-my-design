@@ -1,5 +1,5 @@
 ---
-name: 聯合新聞網
+name: udn
 colors:
   canvas: '#fafafa'
   foreground: '#000000'
@@ -60,13 +60,13 @@ fonts:
     ui: Noto Sans TC
 ---
 
-# Design System Inspiration of 聯合新聞網
+# Design System Inspiration of udn
 
 ## Overview
 
 ### Visual Theme & Atmosphere
 
-聯合新聞網 (udn) is United Daily News Group’s public platform for immediate news and diverse editorial content. The group says udn launched in 1999, connected its original reporting operation, and brought 24-hour news to a digital audience. Its public news pages distinguish themselves through dense but scannable sections, short navigation links, and an editorial rhythm made from an off-white canvas, black text, restrained gray, compact blue controls, and occasional orange section emphasis. The supplied evidence is deliberately bounded to a home page and two category pages, not an undisclosed all-product design system. The group’s documented move from paper-first to digital-first, plus its 2020 subscription-economy initiative, explains a continuing shift toward content and reader services; it does not establish unobserved app, personalized, or paid-reading interface patterns. [聯合報系](https://www.udngroup.com/) · [新聞媒體](https://www.udngroup.com/journalism)
+udn (聯合新聞網) is United Daily News Group’s public platform for immediate news and diverse editorial content. The group says udn launched in 1999, connected its original reporting operation, and brought 24-hour news to a digital audience. Its public news pages distinguish themselves through dense but scannable sections, short navigation links, and an editorial rhythm made from an off-white canvas, black text, restrained gray, compact blue controls, and occasional orange section emphasis. The supplied evidence is deliberately bounded to a home page and two category pages, not an undisclosed all-product design system. The group’s documented move from paper-first to digital-first, plus its 2020 subscription-economy initiative, explains a continuing shift toward content and reader services; it does not establish unobserved app, personalized, or paid-reading interface patterns. [聯合報系](https://www.udngroup.com/) · [新聞媒體](https://www.udngroup.com/journalism)
 
 **Key Characteristics:**
 

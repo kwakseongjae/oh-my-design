@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
+import { shareImage } from "@/lib/share-card/section";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-const UPDATED = "July 11, 2026";
+const UPDATED = "December 28, 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service — oh-my-design",
-  description:
-    "Plain-language terms for using oh-my-design — the open-source design-systems catalog, website, CLI, and reference skills.",
-  alternates: {
-    canonical: "/terms",
-    languages: { en: "/terms", ko: "/terms/ko" },
-  },
-};
+  description: "Plain-language terms for using oh-my-design — the open-source design-systems catalog, website, CLI, and reference skills.",
+  path: "/terms", locale: "en", languages: { en: "/terms", ko: "/terms/ko", "x-default": "/terms" }, image: shareImage("home", "en"),
+});
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -57,10 +55,9 @@ export default function TermsPage() {
 
         <Section title="What we offer">
           <p>
-            The website and catalog at oh-my-design.kr, the open-source CLI, and
-            reference-collection skills. The former MCP package and public connector
-            are retired and retained only as historical source code.
-            There are no accounts and the service is free. We may change, pause, or
+            The website and catalog at oh-my-design.kr, the open-source CLI,
+            reference-collection skills, and the public MCP server
+            (oh-my-design.kr/api/mcp). There are no accounts and the service is free. We may change, pause, or
             discontinue any part at any time.
           </p>
         </Section>
@@ -86,13 +83,13 @@ export default function TermsPage() {
           </p>
         </Section>
 
-        <Section title="Retired connector">
+        <Section title="Connecting an agent">
           <p>
-            The former read-only Claude connector is no longer an offered service.
-            Skills and agents use local files or public raw DESIGN.md URLs instead.
-            See the{" "}
+            The MCP server only reads the catalog. It needs no sign-in and is free;
+            we may limit excessive requests. Its answers are values measured on public
+            screens and documents, not material the companies made or checked. The{" "}
             <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">privacy policy</Link>{" "}
-            for the treatment of historical aggregate records.
+            says what is processed.
           </p>
         </Section>
 

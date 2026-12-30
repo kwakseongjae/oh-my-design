@@ -11,13 +11,11 @@
  *   node site-teardown.mjs --all
  *   node site-teardown.mjs --url https://example.com --id example
  */
-import { createRequire } from "node:module";
+import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const require = createRequire("/Users/kwakseongjae/Desktop/projects/oh-my-design/test-v2/tools/package.json");
-const { chromium } = require("playwright-core");
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "..", "content-runs", "aphrodite", "reference-corpus");
@@ -171,7 +169,7 @@ async function capture(site, browser) {
   mkdirSync(join(dir, "styles"), { recursive: true });
   const meta = { id: site.id, url: site.url, why: site.why, capturedAt: new Date().toISOString(), viewport: VIEWPORT, errors: [] };
   const scripts = [], assets = [];
-  const ctx = await browser.newContext({ viewport: VIEWPORT, userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36", locale: "en-US" });
+  const ctx = await browser.newContext({ viewport: VIEWPORT, locale: "en-US" });
   const page = await ctx.newPage();
   await page.addInitScript(INIT);
   page.on("pageerror", (e) => meta.errors.push("pageerror: " + String(e).slice(0, 160)));
@@ -267,7 +265,7 @@ if (!existsSync(join(OUT, "README.md"))) {
 `);
 }
 
-const browser = await chromium.launch();
+const browser = await launchBrowser({ bundled: true });
 const rows = [];
 for (const s of targets) {
   const t0 = Date.now();

@@ -15,24 +15,123 @@ typography:
     fontWeight: 600
     lineHeight: 1.36
     letterSpacing: '-0.4268px'
-    use: Current product section headings and Montage headings
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: Product section headings and Montage headings (read 2026-07-12)
   subtitle:
     fontSize: 16px
     fontWeight: 600
     lineHeight: 1.5
     letterSpacing: 0.0912px
-    use: Job-card position title
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: Job-card position title (read 2026-07-12)
   body:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.43
-    use: Product lists, cards, actions, and supporting copy
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: Product lists, cards, actions, and supporting copy (read 2026-07-12)
   caption:
     fontSize: 12px
     fontWeight: 500
     lineHeight: 1.33
     letterSpacing: 0.3024px
-    use: Job-card industry and metadata
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+    use: Job-card industry and metadata (read 2026-07-12)
+  display1:
+    fontSize: 56px
+    lineHeight: 72px
+    letterSpacing: '-0.0319em'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  display2:
+    fontSize: 40px
+    lineHeight: 52px
+    letterSpacing: '-0.0282em'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  display3:
+    fontSize: 36px
+    lineHeight: 48px
+    letterSpacing: '-0.027em'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  title1:
+    fontSize: 32px
+    lineHeight: 44px
+    letterSpacing: '-0.0253em'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  title2:
+    fontSize: 28px
+    lineHeight: 38px
+    letterSpacing: '-0.0236em'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  title3:
+    fontSize: 24px
+    lineHeight: 32px
+    letterSpacing: '-0.023em'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  heading1:
+    fontSize: 22px
+    lineHeight: 30px
+    letterSpacing: '-0.0194em'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  heading2:
+    fontSize: 20px
+    lineHeight: 28px
+    letterSpacing: '-0.012em'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  headline1:
+    fontSize: 18px
+    lineHeight: 26px
+    letterSpacing: '-0.002em'
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  headline2:
+    fontSize: 17px
+    lineHeight: 26px
+    letterSpacing: 0em
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  body1-normal:
+    fontSize: 16px
+    lineHeight: 24px
+    letterSpacing: 0.0057em
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  body1-reading:
+    fontSize: 16px
+    lineHeight: 26px
+    letterSpacing: 0.0057em
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  body2-normal:
+    fontSize: 15px
+    lineHeight: 22px
+    letterSpacing: 0.0096em
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  body2-reading:
+    fontSize: 15px
+    lineHeight: 24px
+    letterSpacing: 0.0096em
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  label1-normal:
+    fontSize: 14px
+    lineHeight: 20px
+    letterSpacing: 0.0145em
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  label1-reading:
+    fontSize: 14px
+    lineHeight: 22px
+    letterSpacing: 0.0145em
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  label2:
+    fontSize: 13px
+    lineHeight: 18px
+    letterSpacing: 0.0194em
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  caption1:
+    fontSize: 12px
+    lineHeight: 16px
+    letterSpacing: 0.0252em
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
+  caption2:
+    fontSize: 11px
+    lineHeight: 14px
+    letterSpacing: 0.0311em
+    fontFamily: Pretendard Variable, Asta Sans, sans-serif
 rounded:
   control: 8px
   card: 12px
@@ -173,6 +272,35 @@ components:
 fonts:
   roles:
     ui: Pretendard Variable
+  faces:
+    Pretendard Variable:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: wanted.co.kr and Montage, the design system
+      platforms:
+        - web
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      note: First in the stack of Montage, before Pretendard JP Variable.
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For tools that take Google Fonts only. With the sizes and tracking of Montage, lines stay almost as long.
+      alternatives:
+        hangul:
+          - family: IBM Plex Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: It suits long text such as a job post. It sets a little wider, so lines break sooner.
 ---
 
 # Design System Inspiration of Wanted (원티드)
@@ -234,27 +362,62 @@ The old marketing orange, pink, sky, violet, semantic error/success/warning, and
 
 ## Typography
 
-### Font evidence boundary
+### Faces by surface and script
 
-| Evidence class | Resolution |
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| wanted.co.kr | Pretendard Variable | Pretendard Variable | read 2026-07-12; the site refused the reading of 2026-12-29 (403) |
+| Montage, the design system | Pretendard Variable | Pretendard Variable | drawn 2026-12-29 |
+| The Wanted apps | not established | not established | Montage has typography pages for iOS and Android that were not read |
+
+Wanted Lab also makes a face of its own, Wanted Sans, and gives it away under the Open Font License. The Montage site declares it and draws nothing in it, so it is a face of the company, not the face of the product.
+
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `display1` | Pretendard Variable | 56px | 72px | by variant | -0.0319em | — | 2026-12-29 |
+| `display2` | Pretendard Variable | 40px | 52px | by variant | -0.0282em | — | 2026-12-29 |
+| `display3` | Pretendard Variable | 36px | 48px | by variant | -0.027em | — | 2026-12-29 |
+| `title1` | Pretendard Variable | 32px | 44px | by variant | -0.0253em | — | 2026-12-29 |
+| `title2` | Pretendard Variable | 28px | 38px | by variant | -0.0236em | — | 2026-12-29 |
+| `title3` | Pretendard Variable | 24px | 32px | by variant | -0.023em | — | 2026-12-29 |
+| `heading` | Pretendard Variable | 22px | 29.92px | 600 | -0.4268px | Product section headings and Montage headings | 2026-07-12 |
+| `heading1` | Pretendard Variable | 22px | 30px | by variant | -0.0194em | — | 2026-12-29 |
+| `heading2` | Pretendard Variable | 20px | 28px | by variant | -0.012em | — | 2026-12-29 |
+| `headline1` | Pretendard Variable | 18px | 26px | by variant | -0.002em | — | 2026-12-29 |
+| `headline2` | Pretendard Variable | 17px | 26px | by variant | 0em | — | 2026-12-29 |
+| `subtitle` | Pretendard Variable | 16px | 24px | 600 | 0.0912px | Job-card position title | 2026-07-12 |
+| `body1-normal` | Pretendard Variable | 16px | 24px | by variant | 0.0057em | — | 2026-12-29 |
+| `body1-reading` | Pretendard Variable | 16px | 26px | by variant | 0.0057em | — | 2026-12-29 |
+| `body2-normal` | Pretendard Variable | 15px | 22px | by variant | 0.0096em | — | 2026-12-29 |
+| `body2-reading` | Pretendard Variable | 15px | 24px | by variant | 0.0096em | — | 2026-12-29 |
+| `body` | Pretendard Variable | 14px | 20.02px | 400 | normal | Product lists, cards, actions, and supporting copy | 2026-07-12 |
+| `label1-normal` | Pretendard Variable | 14px | 20px | by variant | 0.0145em | — | 2026-12-29 |
+| `label1-reading` | Pretendard Variable | 14px | 22px | by variant | 0.0145em | — | 2026-12-29 |
+| `label2` | Pretendard Variable | 13px | 18px | by variant | 0.0194em | — | 2026-12-29 |
+| `caption` | Pretendard Variable | 12px | 15.96px | 500 | 0.3024px | Job-card industry and metadata | 2026-07-12 |
+| `caption1` | Pretendard Variable | 12px | 16px | by variant | 0.0252em | — | 2026-12-29 |
+| `caption2` | Pretendard Variable | 11px | 14px | by variant | 0.0311em | — | 2026-12-29 |
+
+- The steps named `display1` to `caption2` are Montage's own table ([typographyStyle](https://montage.wanted.co.kr/docs/utilities/web-utilities/typography-style)). A style is asked for by step and weight, as in `typographyStyle('title1', 'bold')`, so the table gives no weight.
+- Tracking follows the size: tight above 18px, down to -0.0319em, none at 17px, open below, up to 0.0311em at 11px.
+- Body and label steps come in two line heights, Normal for the interface and Reading for long text.
+- `heading`, `subtitle`, `body` and `caption` are what wanted.co.kr drew in July; each has the size and line height of a step of the table, and all but `body`, drawn with no tracking, its tracking too.
+
+| Evidence class | Wanted status |
 |---|---|
-| Official product-use | Montage publishes Wanted's current product typography utilities and scale. |
-| Live surface-use | Pretendard Variable loaded/high with 1,575 visible uses across six captured surfaces. |
-| Official distributed asset | Montage links font resources; asset licensing must be checked per resource before redistribution. |
-| Declared-only | Pretendard JP Variable and Wanted Sans Variable were declared with source files but zero visible use. |
-| Unresolved | Campaign-only use of Wanted Sans and native-app overrides remain unresolved. |
+| **Official product-use** | Pretendard Variable in Montage, with the table of steps |
+| **Live surface-use** | Pretendard Variable on Montage (2026-12-29) and wanted.co.kr (2026-07-12) |
+| **Official distributed asset** | Wanted Sans, by the same company, not used here |
+| **Declared-only** | Pretendard JP Variable and Wanted Sans Variable |
+| **Unresolved** | the apps, and where Wanted Sans is used |
 
-### Current observed hierarchy
+### Brand face, substitute, safe default
 
-| Role | Size | Weight | Line height | Tracking |
-|---|---:|---:|---:|---:|
-| Section heading | 22px | 600 | 30px | -0.4268px |
-| Job position | 16px | 600 | 24px | 0.0912px |
-| Supporting title | 15px | 600 | 22px | 0.144px |
-| Product body | 14px | 400 | 20px | normal |
-| Metadata | 12px | 500 | 16px | 0.3024px |
-
-Montage's official typography utility documents a broader scale from Display 1 through Caption 2. That published scale is useful system context; the smaller machine token set above contains only roles grounded in this capture.
+- **Face of the product:** Pretendard, which its author publishes under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard). It can be installed as itself.
+- **Substitute, not the brand face:** only for tools that take nothing but Google Fonts: Asta Sans, 1% narrower and as dark, or IBM Plex Sans KR, 2.5% wider, which suits long text such as a job post.
+- **Safe default (not the brand face):** none listed; install Pretendard itself.
 
 ## Layout
 
@@ -410,6 +573,3 @@ Wanted's official system language is practical, encouraging, and centered on hel
 
 ### Known Gaps
 
-- **Contrast, `header-action`.** Text `#0066ff` on `#00000000` measures 4.34:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `filter-button`.** Text `#171719` on `#00000000` measures 1.17:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-link`.** Text `#171719` on `#00000000` measures 1.17:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

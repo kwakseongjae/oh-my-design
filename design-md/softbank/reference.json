@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "softbank",
-    "name": "ソフトバンク",
+    "name": "SoftBank",
+    "name_local": "ソフトバンク",
+    "name_source": "https://www.softbank.jp/en/",
+    "name_checked": "2026-12-29",
     "country": "JP",
     "category": "consumer-tech",
     "homepage": "https://www.softbank.jp/",

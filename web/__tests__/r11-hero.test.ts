@@ -125,7 +125,7 @@ describe("example cards: claimed values only", () => {
     const by = Object.fromEntries(LOCALES.flatMap((l) => chatSet(l).map((id) => [`${l} ${id}`, getCompanyCard(l, id, PAGE_FACES[l])])));
     // round 13: Toss Product Sans is not loadable and its measured substitutes are no longer used here
     expect(by["ko toss"].face).toEqual({ name: "Toss Product Sans", shown: false });
-    expect(by["zh-tw 104"].face).toEqual({ name: null, shown: false });
+    expect(by["zh-tw thsr"].face).toEqual({ name: "Noto Sans TC", shown: true });
     expect(by["en linear.app"].face).toEqual({ name: "Inter", shown: true });
     expect(by["ja pixiv"].face).toEqual({ name: "Noto Sans CJK JP", shown: true });
     expect(getChatCard("en").face).toEqual({ name: "Inter", shown: false });
@@ -224,7 +224,7 @@ describe("round 13: each card is one finished component; OmD's chrome never pass
   const has = (n: CardNode, c: string) => (n.cls ?? "").split(" ").includes(c);
   const FORM: Record<string, string> = {
     transfer: "sq-ex-receipt", home: "sq-ex-home", booking: "sq-ex-ticket", task: "sq-ex-list", article: "sq-ex-list",
-    artwork: "sq-ex-art", issue: "sq-ex-issue", job: "sq-ex-job",
+    artwork: "sq-ex-art", issue: "sq-ex-issue",
   };
 
   it("the root is the component: a framed box in its kind's form, or a carousel of three framed product cards with three dots", () => {
@@ -308,18 +308,18 @@ describe("copy: one shape in four locales", () => {
     expect(getR11Hero("ko").cli.context).toBe("oh-my-design-cli는 레퍼런스와 디자인 스킬을 내 코딩 에이전트에 설치하는 도구예요.");
   });
 
-  it("the opening prompts read as they did in round 11 (104 now by its full name, as its link names it)", () => {
+  it("the opening prompts name the company and the card it gets", () => {
     const p = (l: L) => getHeroChats(l, getHeroCaps(l)).chats[CHAT_COMPANY[l]].prompt;
     expect(p("ko")).toBe("토스 스타일로 송금 완료 카드 만들어줘");
     expect(p("ja")).toBe("pixiv風の作品カードを作って");
     expect(p("en")).toBe("Make an issue card in Linear's style");
-    expect(p("zh-tw")).toBe("用 104人力銀行的風格做一張職缺卡片");
+    expect(p("zh-tw")).toBe("用台灣高鐵的風格做一張預訂確認卡片");
   });
 
   it("names go into running text the locale's way (Traditional Chinese sets Latin and digits off with a space)", () => {
     expect(withName("用{name}的風格", "KakaoBank", "zh-tw")).toBe("用 KakaoBank 的風格");
     expect(withName("用{name}的風格", "中華航空", "zh-tw")).toBe("用中華航空的風格");
-    expect(withName("我先讀{name}的 DESIGN.md", "104人力銀行", "zh-tw")).toBe("我先讀 104人力銀行的 DESIGN.md");
+    expect(withName("我先讀{name}的 DESIGN.md", "91APP", "zh-tw")).toBe("我先讀 91APP 的 DESIGN.md");
     expect(withName("{name}風の作品カード", "KREAM", "ja")).toBe("KREAM風の作品カード");
     expect(withName("{name} 스타일로", "카카오뱅크", "ko")).toBe("카카오뱅크 스타일로");
   });
@@ -442,7 +442,7 @@ describe("rendered: the hero chat, the keyboard and the CLI section", async () =
       const buttons = [...html.matchAll(/<button type="button" aria-pressed="(true|false)" aria-controls="chat" lang="[^"]+">([^<]+)<\/button>/g)];
       expect(buttons.length, l).toBe(caps.filter((c) => c.row >= 0).length);
       const pressed = buttons.filter((b) => b[1] === "true").map((b) => b[2]);
-      // the opening company is pressed where it has a key (ko Toss, ja pixiv); Linear and 104 have none
+      // the opening company is pressed where it has a key (ko Toss, ja pixiv); Linear and thsr have none
       const own = caps.find((c) => c.id === CHAT_COMPANY[l]);
       expect(pressed, l).toEqual(own ? [own.n] : []);
     }

@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "note": "What each company says about showing its mark, one record per reference id. status: asks-permission (its rule asks for permission first; url is the rule), own (its own mark: no open licence, and no permission rule was found or its rules do not ask for one), not-checked (not known; rule says how far the look went). A company without a record has not been looked at. rule is a summary in our words, not legal advice; read is the day of the look; url is left out where none was recorded. The look of 2026-12-28 covered the icons of the hundred most installed references; Netflix's and Microsoft's pages did not open on a second try. Kept apart from brand-icons.json because scripts/harvest-brand-icons.mjs rewrites that file whole. Read by lib/logo-index.server.ts.",
+  "count": 66,
+  "records": [
+    {
+      "id": "29cm",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "airbnb",
+      "status": "asks-permission",
+      "rule": "No logo without written permission.",
+      "url": "https://airbnb.com/help/article/3233",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "alan",
+      "status": "not-checked",
+      "rule": "It seems to have a brand guide, which has not been read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "apple",
+      "status": "asks-permission",
+      "rule": "The logo needs an express written licence from Apple.",
+      "url": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+      "read": "2026-12-29"
+    },
+    {
+      "id": "baemin",
+      "status": "not-checked",
+      "rule": "It seems to have a brand guide, which has not been read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "catchtable",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "claude",
+      "status": "asks-permission",
+      "rule": "Only in material it has approved beforehand.",
+      "url": "https://anthropic.com/legal/trademark-guidelines",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "coinone",
+      "status": "not-checked",
+      "rule": "It seems to have a brand guide, which has not been read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "cursor",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "cybozu",
+      "status": "asks-permission",
+      "rule": "Use on a website needs its secondary-use agreement and a review; no combining with another mark, no use inside a sentence.",
+      "url": "https://cybozu.co.jp/logotypes/download/",
+      "read": "2026-12-29"
+    },
+    {
+      "id": "datarize",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "discord",
+      "status": "asks-permission",
+      "rule": "Permission is needed except in the cases its page lists.",
+      "url": "https://discord.com/branding",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "drdiary",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "duolingo",
+      "status": "not-checked",
+      "rule": "Its rules could not be read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "elevenlabs",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "elice",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "ferrari",
+      "status": "not-checked",
+      "rule": "Its rules could not be read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "figma",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "flex",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "goorm",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "hwahae",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "hyundai",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "ibm",
+      "status": "asks-permission",
+      "rule": "The logo needs written permission; naming it in text does not.",
+      "url": "https://ibm.com/legal/copyright-trademark",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "inflearn",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "kakaopage",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "kb-kookmin",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "kbank",
+      "status": "not-checked",
+      "rule": "It seems to have a brand guide, which has not been read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "kmong",
+      "status": "not-checked",
+      "rule": "It seems to have a brand guide, which has not been read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "krds",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "kyobobook",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "lemonbase",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "lguplus",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "likelion",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "line",
+      "status": "own",
+      "rule": "The brand icon as it is: no change, no effect, no movement, nothing inside its clear space, at least 20px high (40px on a phone). Media use needs an inquiry.",
+      "url": "https://line.me/ja/logo",
+      "read": "2026-12-29"
+    },
+    {
+      "id": "linear.app",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "liner",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "loglass",
+      "status": "asks-permission",
+      "rule": "Contact it before web, print or media use; the horizontal logo, unchanged.",
+      "url": "https://www.loglass.co.jp/press-kit",
+      "read": "2026-10-20"
+    },
+    {
+      "id": "microsoft",
+      "status": "asks-permission",
+      "rule": "No logo or icon without a licence.",
+      "url": "https://microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "millie",
+      "status": "asks-permission",
+      "rule": "Its member terms grant no right to the logo; that takes a separate written agreement.",
+      "url": "https://corp.millie.co.kr/policy/terms/",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "modusign",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "muji",
+      "status": "not-checked",
+      "rule": "Its rules could not be read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "musinsa",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "myrealtrip",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "naverwebtoon",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "netflix",
+      "status": "asks-permission",
+      "rule": "Every use in material needs its approval beforehand.",
+      "url": "https://brand.netflix.com/en/terms/",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "nhncloud",
+      "status": "not-checked",
+      "rule": "It seems to have a brand guide, which has not been read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "nike",
+      "status": "asks-permission",
+      "rule": "Written permission is needed (US terms of use).",
+      "url": "https://agreementservice.svs.nike.com/us/en_us/rest/agreement?agreementType=termsOfUse&uxId=com.nike.commerce.nikedotcom.web&country=US&language=en&requestType=redirect",
+      "read": "2026-12-29"
+    },
+    {
+      "id": "notion",
+      "status": "asks-permission",
+      "rule": "Only marks its guide approves, or with a written agreement.",
+      "url": "https://notion.notion.site/Notion-Trademark-Usage-Guidelines-9826313c686a4f6e9d8a48347162714b",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "ohouse",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "openai",
+      "status": "asks-permission",
+      "rule": "Only for uses it has approved.",
+      "url": "https://openai.com/brand/",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "pinkfong",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "pinterest",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "qiita",
+      "status": "own",
+      "rule": "Naming Qiita beside other services needs no permission, commercial or not; a product logo, an advertisement, goods or anything that suggests a partnership does.",
+      "url": "https://help.qiita.com/ja/articles/others-brand-guideline",
+      "read": "2026-12-29"
+    },
+    {
+      "id": "remember",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "shinhancard",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "spotify",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "starbucks",
+      "status": "asks-permission",
+      "rule": "Written permission is needed (general terms of use).",
+      "url": "https://starbucks.com/terms/starbucks-terms-of-use",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "stayfolio",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "stripe",
+      "status": "own",
+      "rule": "Only on the part of a site or app that deals with Stripe's own service.",
+      "url": "https://stripe.com/legal/marks",
+      "read": "2026-12-29"
+    },
+    {
+      "id": "toss-securities",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "tossbank",
+      "status": "own",
+      "rule": "It has brand rules (such as not altering the mark and keeping clear space); they do not ask for permission.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "uber",
+      "status": "asks-permission",
+      "rule": "Written permission is needed (general terms of use).",
+      "url": "https://uber.com/us/en/legal/general-terms-of-use/",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "vercel",
+      "status": "asks-permission",
+      "rule": "No permission is needed to describe its products truthfully or to say you are its customer; every other use needs written permission.",
+      "url": "https://vercel.com/legal/trademark-policy",
+      "read": "2026-12-29"
+    },
+    {
+      "id": "weverse",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "wrtn",
+      "status": "not-checked",
+      "rule": "One search found no brand rules; its general terms were not read.",
+      "read": "2026-12-28"
+    },
+    {
+      "id": "yeogiotte",
+      "status": "not-checked",
+      "rule": "It seems to have a brand guide, which has not been read.",
+      "read": "2026-12-28"
+    }
+  ]
+}

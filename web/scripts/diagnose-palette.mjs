@@ -22,20 +22,17 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { chromium } from "playwright-core";
+import { launchBrowser, openUrl } from "./lib/open-browser.mjs";
 
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REFS = join(WEB, "references");
-const CHROME = process.env.OMD_CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const REAL_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
 const rgb = (h) => { const s = h.replace("#", ""); return [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)); };
 /** 가중 RGB 거리. 0이면 동일, ~40 이하면 육안으로 거의 같은 색. */
 const dist = (a, b) => { const [r1,g1,b1] = rgb(a), [r2,g2,b2] = rgb(b);
   return Math.sqrt(2*(r1-r2)**2 + 4*(g1-g2)**2 + 3*(b1-b2)**2); };
 
-const browser = await chromium.launch({ executablePath: CHROME, headless: true,
-  args: ["--disable-http2", "--disable-blink-features=AutomationControlled"] });
+const browser = await launchBrowser();
 
 for (const id of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
   const d = join(REFS, id, "DESIGN.md");
@@ -46,13 +43,13 @@ for (const id of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
     .map(([k, v]) => [k, v.toLowerCase()]);
   if (!declared.length || !front.homepage) { console.log(`\n### ${id} — 색 또는 homepage 없음`); continue; }
 
-  const ctx = await browser.newContext({ userAgent: REAL_UA, viewport: { width: 1440, height: 1000 },
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 },
     locale: "ko-KR", extraHTTPHeaders: { "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8" } });
   const page = await ctx.newPage();
   let live = [];
   try {
-    await page.goto(front.homepage, { waitUntil: "domcontentloaded", timeout: 25000 });
-    await page.waitForTimeout(2500);
+    const resp = await openUrl(page, front.homepage, { waitUntil: "domcontentloaded", timeout: 25000, wait: 2500 });
+    if (resp?.status() >= 400) throw new Error(`HTTP ${resp.status()}`);
     live = await page.evaluate(() => {
       const m = new Map();
       const toHex = (v) => { const x = String(v).match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);
@@ -66,7 +63,7 @@ for (const id of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
       }
       return [...m].sort((a, b) => b[1] - a[1]);
     });
-  } catch (e) { console.log(`\n### ${id} — 접근 실패: ${String(e.message).slice(0, 40)}`); await ctx.close(); continue; }
+  } catch (e) { console.log(`\n### ${id} — 접근 실패: ${String(e.message).split("\n")[0]}`); await ctx.close(); continue; }
   await ctx.close();
 
   const liveSet = new Set(live.map(([c]) => c));

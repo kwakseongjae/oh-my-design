@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import logoManifest from "@/data/brand-logos.json";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
@@ -44,9 +44,9 @@ describe("catalog showcase: the pick list", () => {
     }
   });
 
-  it("never shows LINE, Cybozu or Loglass (high risk: no grid, no motion, ask first)", () => {
+  it("never shows LINE, Cybozu, Loglass or Google (high risk: no grid, no motion, ask first)", () => {
     const high = RECS.filter((r) => r.risk_tier === "high").map((r) => r.id);
-    expect(high.sort()).toEqual(["cybozu", "line", "loglass"]);
+    expect(high.sort()).toEqual(["cybozu", "google", "line", "loglass"]);
     for (const id of high) expect(PICKS.some((p) => p.id === id), id).toBe(false);
   });
 
@@ -127,7 +127,7 @@ describe("catalog showcase: per locale", () => {
 
 describe("header: Skills opens the docs skills page (#29)", () => {
   it("every site locale maps to its docs locale and its skills page", async () => {
-    const { DOCS_LOCALE_OF, skillsHrefFor } = await import("@/components/brand-a/site-header");
+    const { DOCS_LOCALE_OF, skillsHrefFor } = await import("@/components/site-links");
     const { DOC_LOCALES } = await import("@/lib/docs/locales");
     expect(Object.keys(DOCS_LOCALE_OF).sort()).toEqual([...SITE_LOCALES].sort());
     for (const l of SITE_LOCALES) {
@@ -138,6 +138,94 @@ describe("header: Skills opens the docs skills page (#29)", () => {
   });
   it("no landing anchor is left in the header", () => {
     expect(read("src/components/brand-a/site-header.tsx")).not.toMatch(/#skills/);
+  });
+});
+
+describe("header: Blog is the last nav link (owner, 2026-11-23)", () => {
+  const menuOf = (html: string, cls: string) => {
+    const start = html.indexOf(`class="${cls}"`);
+    return html.slice(start, html.indexOf("</nav>", start));
+  };
+  const anchors = (menu: string) => [...menu.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
+
+  it("every locale: after Docs, the footer's own label and link, on desktop and phone rows", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { createElement } = await import("react");
+    const { SiteHeaderA } = await import("@/components/brand-a/site-header");
+    const { blogHrefFor } = await import("@/components/site-links");
+    const { SiteFooterA } = await import("@/components/brand-a/site-footer");
+    const { getChromeCopy } = await import("@/components/brand-a/copy/r11-chrome");
+    const { getCopy } = await import("@/components/brand-a/copy");
+    expect(blogHrefFor("ko")).toBe("/blog");
+    for (const l of SITE_LOCALES) {
+      const label = getChromeCopy(l).foot.blog;
+      const html = renderToStaticMarkup(createElement(SiteHeaderA, { locale: l }));
+      for (const cls of ["sq-menu", "sq-wrap sq-menu-m"]) {
+        const links = anchors(menuOf(html, cls));
+        expect(links.at(-1), `${l} ${cls}`).toEqual([blogHrefFor(l), label]);
+        expect(links.at(-2)?.[1], `${l} ${cls}`).toBe(getCopy(l).nav.docs);
+      }
+      if (l !== "ko") expect(blogHrefFor(l), l).toBe("/blog/en");
+      const foot = renderToStaticMarkup(createElement(SiteFooterA, { locale: l }));
+      expect(foot, l).toContain(`<a href="${blogHrefFor(l)}">${label}</a>`);
+      expect(html, l).not.toContain('aria-current="page"');
+    }
+  });
+
+  it("the header of the pages of cards has the same links in the same order, on the bar and in the phone's menu", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { createElement } = await import("react");
+    const { SiteHeaderA } = await import("@/components/brand-a/site-header");
+    const { TopBar } = await import("@/components/kit/top-bar");
+    for (const l of ["en", "ko"] as const) {
+      const hrefs = anchors(menuOf(renderToStaticMarkup(createElement(SiteHeaderA, { locale: l })), "sq-menu")).map(([href]) => href);
+      const bar = renderToStaticMarkup(createElement(TopBar, { locale: l, hrefs: { en: "/connect" } }));
+      expect(anchors(menuOf(bar, "kit-top-nav")).map(([href]) => href), l).toEqual(hrefs);
+      expect(anchors(menuOf(bar, "kit-top-sheet")).map(([href]) => href).slice(0, hrefs.length), l).toEqual(hrefs);
+      expect(anchors(menuOf(bar, "kit-top-nav")).at(-1)?.[1], l).toBe(l === "ko" ? "블로그" : "Blog");
+    }
+  });
+
+  it("the blog's header marks Blog as the current section and has no Blog pill of its own", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { createElement } = await import("react");
+    const { BlogHeader } = await import("@/components/blog/blog-header");
+    const ko = renderToStaticMarkup(createElement(BlogHeader, { locale: "ko", switchTo: "/blog/en" }));
+    expect(anchors(menuOf(ko, "sq-menu")).at(-1)).toEqual(["/blog", "블로그"]);
+    expect(ko).toMatch(/<a href="\/blog" aria-current="page">블로그<\/a>/);
+    expect(ko).not.toContain("sq-xlink-on");
+    expect(ko.split('href="/blog"').length - 1).toBe(2); // the desktop and phone nav rows, nothing else
+    expect(ko).toContain('href="/blog/en"'); // the ko/en switch stays
+    const en = renderToStaticMarkup(createElement(BlogHeader, { locale: "en" }));
+    expect(en).toMatch(/<a href="\/blog\/en" aria-current="page">Blog<\/a>/);
+  });
+
+  it("with the blog on its own host: absolute from the site, relative on the blog itself", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_BLOG_SUBDOMAIN", "1");
+    try {
+      const { renderToStaticMarkup } = await import("react-dom/server");
+      const { createElement } = await import("react");
+      const { SiteHeaderA } = await import("@/components/brand-a/site-header");
+      const { blogHrefFor } = await import("@/components/site-links");
+      const { BlogHeader } = await import("@/components/blog/blog-header");
+      expect(blogHrefFor("ko")).toBe("https://blog.oh-my-design.kr");
+      expect(blogHrefFor("ja")).toBe("https://blog.oh-my-design.kr/en");
+      const site = renderToStaticMarkup(createElement(SiteHeaderA, { locale: "en" }));
+      expect(anchors(menuOf(site, "sq-menu")).at(-1)).toEqual(["https://blog.oh-my-design.kr/en", "Blog"]);
+      const blog = renderToStaticMarkup(createElement(BlogHeader, { locale: "ko" }));
+      expect(blog).toMatch(/<a href="\/" aria-current="page">블로그<\/a>/);
+      expect(blog).toContain('href="https://oh-my-design.kr/ko/design-systems"'); // the rest of the nav goes back to the site
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
+
+  it("the blog index has no back link to the main site above its title", () => {
+    const src = read("src/components/blog/index-view.tsx");
+    expect(src).not.toMatch(/siteHref\(|ArrowLeft|mainSite/);
+    expect(read("src/lib/blog/i18n.ts")).not.toMatch(/mainSite/);
   });
 });
 
@@ -190,7 +278,7 @@ describe("footer (#15)", () => {
     expect(ko).toContain('aria-label="GitHub의 oh-my-design 저장소"');
     expect(ko).toContain('aria-label="Threads의 @daon_k"');
     expect(ko).toContain(`© ${new Date().getFullYear()} oh-my-design.`);
-    expect(ko).toMatch(/<a href="\/ko" lang="ko" hrefLang="ko" aria-current="true">/);
+    expect(ko).toMatch(/<a (?=[^>]*href="\/ko")(?=[^>]*lang="ko")(?=[^>]*aria-current="true")[^>]*>/);
     expect(html("ja")).toContain('href="/docs/ja/skills"');
     expect(html("zh-tw")).toContain('href="/docs/zh-tw/skills"');
     expect(fs.existsSync(path.join(WEB, "../LICENSE"))).toBe(true);

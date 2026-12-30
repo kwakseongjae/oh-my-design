@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "kakaogames",
-    "name": "카카오게임즈",
+    "name": "Kakao Games",
+    "display_name_kr": "카카오게임즈",
+    "name_source": "https://www.kakaogamescorp.com/",
+    "name_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.kakaogames.com/",

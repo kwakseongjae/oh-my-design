@@ -114,8 +114,8 @@ export async function fetchPageViews(
   }
 }
 
-/** Throws on failure so `unstable_cache` does not keep an empty answer for an hour. */
-async function readFromGa4(): Promise<Record<string, number>> {
+/** The views as GA4 has them now. Throws on failure so `unstable_cache` does not keep an empty answer. */
+export async function fetchViewCounts(): Promise<Record<string, number>> {
   const sa = serviceAccount();
   if (!sa) return {};
   const property = (process.env.GA4_PROPERTY_ID || DEFAULT_PROPERTY).replace(/^properties\//, "");
@@ -128,7 +128,7 @@ async function readFromGa4(): Promise<Record<string, number>> {
   }
 }
 
-const cached = unstable_cache(readFromGa4, ["omd-ga4-views-30d-v1"], { revalidate: 3600 });
+const cached = unstable_cache(fetchViewCounts, ["omd-ga4-views-30d-v1"], { revalidate: 3600 });
 
 /** 30-day page views by reference id, cached for an hour. Empty without credentials or on error. */
 export async function getViewCounts(): Promise<Record<string, number>> {

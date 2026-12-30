@@ -16,23 +16,75 @@ typography:
   marketing-title:
     fontSize: 48px
     fontWeight: 700
-    lineHeight: 1.3
-    use: One observed marketing-home heading; not an app display scale.
+    lineHeight: 62.4px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: title of a part of the home page; not a size of the app
   navigation:
     fontSize: 15px
     fontWeight: 500
-    lineHeight: 1.5
-    use: Observed public-site navigation control text.
+    lineHeight: 22.5px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: site menu
   docs-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
-    use: Observed product-disclosure and protected-products content text.
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: Observed product-disclosure and protected-products content text (read 2026-07-12)
   docs-utility:
     fontSize: 11px
     fontWeight: 600
     lineHeight: 1.6
-    use: Observed compact documentation control text.
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: Observed compact documentation control text (read 2026-07-12)
+  lead:
+    fontSize: 20px
+    fontWeight: 500
+    lineHeight: 32px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: the line under the headline
+  article-title:
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 27.2px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: title of an article card
+  menu-item:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 24px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: products in the menu
+  article-tag:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 19.2px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: topic and date of an article card
+  legal:
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 17.6px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: footer
+  docs-title:
+    fontSize: 36px
+    fontWeight: 700
+    lineHeight: 46.8px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: page title of the product disclosures
+  docs-heading:
+    fontSize: 19px
+    fontWeight: 700
+    lineHeight: 28.5px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: heads in the disclosures
+  docs-text:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 24px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: text of the disclosures
 rounded:
   none: 0px
   compact: 20px
@@ -170,6 +222,46 @@ components:
 fonts:
   roles:
     sans: Toss Product Sans
+  faces:
+    Toss Product Sans:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: every text of tossbank.com
+      platforms:
+        - web
+      source: https://toss.im/tossfeed/article/beginning-of-tps
+      distribution: none-asserted
+      note: Drawn for Toss by Sandoll, from the second version with Leedotype. Not offered to anyone, partners included; mini apps get it only through TDS components.
+      substitutes:
+        latin:
+          family: IBM Plex Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same width and height. It is squarer and more technical, so some of the softness is lost.
+        hangul:
+          family: Pretendard Variable
+          provider: other
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost.
+      alternatives:
+        latin:
+          - family: Manrope
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face.
+        hangul:
+          - family: Asta Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest in width, and it is on Google Fonts. It looks a little lighter.
 ---
 
 # Design System Inspiration of Toss Bank (토스뱅크)
@@ -238,23 +330,47 @@ No captured evidence establishes semantic success/error colors, a universal CTA 
 
 ## Typography
 
-### Evidence classes
+### Faces by surface and script
 
-- **Live computed surface-use:** **Toss Product Sans** is the computed family on 672 captured elements across the home and both customer-information routes. The collector reports a matching loaded FontFaceSet entry with 1,536 static.toss.im font-source URLs, so it is the verified public-web family for this reference.
-- **Official product-use and history:** Toss says it developed Toss Product Sans as a product typeface for financial, mobile, and digital contexts, initially with Sandoll and later with Leedotype. This explains the typeface’s financial-context intent but does not establish unobserved Toss Bank app sizes or components. [Official typeface history](https://toss.im/tossfeed/article/beginning-of-tps)
-- **Official distributed asset / license boundary:** Apps in Toss documentation says the Figma kit uses SF Pro because Toss Product Sans is difficult to distribute as a separate asset, while Toss apps apply Toss Product Sans automatically. The reviewed material does not grant an independent font-file license for this reference. [TDS design-tool guidance](https://developers-apps-in-toss.toss.im/design/prepare/design.html)
-- **Declared/system families:** Tossface, SF Pro, Apple SD Gothic Neo, Roboto, Noto Sans, and emoji families occur in the computed fallback declaration. They have no loaded-font match in the supplied evidence and are not promoted to Toss Bank UI tokens.
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| tossbank.com, home and customer pages | Toss Product Sans | Toss Product Sans | drawn 2026-12-29, from static.toss.im |
+| Toss Bank inside the Toss app | Toss Product Sans | Toss Product Sans | Toss: its apps apply the face by themselves ([TDS guidance](https://developers-apps-in-toss.toss.im/design/prepare/design.html)) |
 
-### Observed hierarchy
+Toss drew Toss Product Sans as a product typeface for finance on small screens, first with Sandoll and later with Leedotype. Figures and symbols are enlarged so that an amount can be read at a glance. The bank uses the same face as the rest of Toss. [Official typeface history](https://toss.im/tossfeed/article/beginning-of-tps)
 
-| Role | Size | Weight | Line height | Source boundary |
-|------|------|--------|-------------|-----------------|
-| Marketing title | 48px | 700 | 62.4px | One home marketing heading |
-| Public navigation | 15px | 500 | 22.5px | Home navigation controls |
-| Documentation body | 16px | 400 | 24px | Product-disclosure and protected-products routes |
-| Documentation utility | 11px | 600 | 17.6px | Compact documentation control |
+### Measured steps
 
-Do not substitute SF Pro, Pretendard, Inter, or a system font and label it Toss Product Sans. Conversely, the non-loadable fallback declaration remains useful compatibility context but is not treated as a product font source.
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `marketing-title` | Toss Product Sans | 48px | 62.4px | 700 | normal | title of a part of the home page; not a size of the app | 2026-12-29 |
+| `docs-title` | Toss Product Sans | 36px | 46.8px | 700 | normal | page title of the product disclosures | 2026-12-29 |
+| `lead` | Toss Product Sans | 20px | 32px | 500 | normal | the line under the headline | 2026-12-29 |
+| `docs-heading` | Toss Product Sans | 19px | 28.5px | 700 | normal | heads in the disclosures | 2026-12-29 |
+| `article-title` | Toss Product Sans | 17px | 27.2px | 700 | normal | title of an article card | 2026-12-29 |
+| `docs-body` | Toss Product Sans | 16px | 24px | 400 | normal | Observed product-disclosure and protected-products content text. | 2026-07-12 |
+| `menu-item` | Toss Product Sans | 16px | 24px | 700 | normal | products in the menu | 2026-12-29 |
+| `navigation` | Toss Product Sans | 15px | 22.5px | 500 | normal | site menu | 2026-12-29 |
+| `docs-text` | Toss Product Sans | 15px | 24px | 400 | normal | text of the disclosures | 2026-12-29 |
+| `article-tag` | Toss Product Sans | 12px | 19.2px | 500 | normal | topic and date of an article card | 2026-12-29 |
+| `docs-utility` | Toss Product Sans | 11px | 17.6px | 600 | normal | Observed compact documentation control text. | 2026-07-12 |
+| `legal` | Toss Product Sans | 11px | 17.6px | 400 | normal | footer | 2026-12-29 |
+
+Sizes and line heights here are the website's. They are not the steps of TDS, the design system of the Toss app.
+
+| Evidence class | Toss Bank status |
+|---|---|
+| **Official product-use** | Toss Product Sans, for every Toss service |
+| **Live surface-use** | Toss Product Sans for every text of tossbank.com |
+| **Official distributed asset** | none: Toss says the face is hard to hand out, and its Figma kit uses SF Pro instead |
+| **Declared-only** | Tossface, SF Pro, Apple SD Gothic Neo, Roboto and others, later in the stack |
+| **Unresolved** | sizes inside the app's banking screens |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** Toss Product Sans. Toss does not provide the files ([Apps in Toss](https://developers-apps-in-toss.toss.im/faq.html)).
+- **Substitute, not the brand face:** Pretendard Variable for Hangul: 1.3% wider and almost as dark, so a dense list of accounts keeps its density. Asta Sans, on Google Fonts, is nearer in width (0.3%) and 3% lighter. For Latin, IBM Plex Sans (0.5% wider) or, rounder, Manrope (2.1% wider). The enlarged figures are lost in all of them.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
@@ -407,4 +523,3 @@ For a public Toss Bank marketing or customer-information concept, use the verifi
 
 ### Known Gaps
 
-- **Contrast, `submenu-link`.** Text `#191f28` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

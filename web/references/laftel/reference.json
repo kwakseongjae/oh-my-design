@@ -3,6 +3,9 @@
   "catalog": {
     "id": "laftel",
     "name": "Laftel",
+    "display_name_kr": "라프텔",
+    "display_name_kr_source": "https://laftel.net/",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://laftel.net",

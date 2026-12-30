@@ -162190,8 +162190,7 @@ function projectLegacyFrontmatter(v3, sidecar = {}) {
   fm.tokens = tokens;
   return applyOrder(fm, mig.order ?? {});
 }
-function projectLegacyMarkdown(v3Text, sidecar) {
-  const parsed = parseV3(v3Text);
+function projectLegacyMarkdown(v3Text, sidecar, parsed = parseV3(v3Text)) {
   if (!parsed) throw new Error("not a DESIGN.md v3 file");
   const fm = projectLegacyFrontmatter(parsed.frontmatter, sidecar);
   return `---
@@ -162207,9 +162206,6 @@ var CORE_MARKER = "<!-- design-md:section ";
 function isCoreV2Markdown(markdown2) {
   return markdown2.includes(CORE_MARKER);
 }
-function isV3Markdown(markdown2) {
-  return parseV3(markdown2) !== null;
-}
 function readReferenceSidecar(referenceDir) {
   const sidecarPath = join(referenceDir, "reference.json");
   if (!existsSync(sidecarPath)) return null;
@@ -162218,12 +162214,13 @@ function readReferenceSidecar(referenceDir) {
 function readReferenceSource(referenceDir) {
   const designPath2 = join(referenceDir, "DESIGN.md");
   const onDisk = readFileSync(designPath2, "utf8");
-  if (isV3Markdown(onDisk)) {
+  const v3 = parseV3(onDisk);
+  if (v3) {
     const sidecar = readReferenceSidecar(referenceDir);
     if (!sidecar) {
       throw new Error(`${designPath2}: DESIGN.md v3 without ${join(referenceDir, "reference.json")}. A catalog reference keeps its identity and evidence in the sidecar.`);
     }
-    return { markdown: projectLegacyMarkdown(onDisk, sidecar), format: "v3", reconstructed: false, projected: true };
+    return { markdown: projectLegacyMarkdown(onDisk, sidecar, v3), format: "v3", reconstructed: false, projected: true };
   }
   if (!isCoreV2Markdown(onDisk)) {
     return { markdown: onDisk, format: "legacy", reconstructed: false, projected: false };
@@ -162263,6 +162260,110 @@ ${block}---
 ${coreBody.replace(/^\uFEFF/, "")}`;
 }
 
+// web/scripts/lib/open-browser.mjs
+init_esm_shims();
+
+// web/scripts/lib/robots.mjs
+init_esm_shims();
+var NAMES = ["claude-user", "claudebot", "claude-searchbot", "claude-web", "anthropic-ai"];
+function groupsOf(text2) {
+  const groups = [];
+  if (/^\s*</.test(text2)) return groups;
+  let open5 = null, ruled = false;
+  for (const raw of text2.split(/\r\n?|\n/)) {
+    const line = /^\s*([a-z-]+)\s*:\s*([^#]*)/i.exec(raw);
+    if (!line) continue;
+    const key = line[1].toLowerCase(), value2 = line[2].trim();
+    if (key === "user-agent" && value2) {
+      if (!open5 || ruled) {
+        open5 = { agents: [], rules: [] };
+        groups.push(open5);
+        ruled = false;
+      }
+      open5.agents.push(value2.toLowerCase());
+    } else if (open5 && (key === "allow" || key === "disallow")) {
+      ruled = true;
+      if (value2) open5.rules.push({ allow: key === "allow", path: value2 });
+    }
+  }
+  return groups;
+}
+function comparable(path2) {
+  return path2.replace(/%[\da-f]{2}|[^!-~]/giu, (part) => {
+    if (!part.startsWith("%")) return encodeURIComponent(part);
+    const char = String.fromCharCode(parseInt(part.slice(1), 16));
+    return /[a-z0-9._~-]/i.test(char) ? char : part.toUpperCase();
+  });
+}
+function fits(rule, path2) {
+  const end = rule.endsWith("$");
+  const parts = (end ? rule.slice(0, -1) : rule).split("*");
+  if (parts.length === 1) return end ? path2 === parts[0] : path2.startsWith(parts[0]);
+  if (!path2.startsWith(parts[0])) return false;
+  let from = parts[0].length;
+  for (let i = 1; i < parts.length; i++) {
+    const part = parts[i];
+    if (end && i === parts.length - 1) return from + part.length <= path2.length && path2.endsWith(part);
+    const at = path2.indexOf(part, from);
+    if (at < 0) return false;
+    from = at + part.length;
+  }
+  return true;
+}
+function shutFor(groups, name, path2) {
+  const own = groups.filter((group) => group.agents.includes(name.toLowerCase()));
+  const target2 = comparable(path2);
+  if (target2 === "/robots.txt") return null;
+  let best = null, length = 0;
+  for (const group of own.length ? own : groups.filter((group2) => group2.agents.includes("*"))) {
+    for (const rule of group.rules) {
+      const pattern = comparable(rule.path);
+      if (pattern.length < length || pattern.length === length && !rule.allow || !fits(pattern, target2)) continue;
+      best = rule;
+      length = pattern.length;
+    }
+  }
+  return best && !best.allow ? best.path : null;
+}
+function robotsReason(groups, { pathname, search }) {
+  for (const name of ["*", ...NAMES]) {
+    if (name !== "*" && !groups.some((group) => group.agents.includes(name))) continue;
+    const rule = shutFor(groups, name, pathname + search);
+    if (rule) return `robots.txt shuts ${rule} for ${name === "*" ? "every robot" : name}`;
+  }
+  return null;
+}
+async function readRules(origin) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response2 = await fetch(`${origin}/robots.txt`, {
+        headers: { "user-agent": "AutomatedReader/1.0" },
+        redirect: "follow",
+        signal: AbortSignal.timeout(1e4)
+      });
+      if (response2.ok) return { groups: groupsOf(await response2.text()) };
+      await response2.body?.cancel().catch(() => {
+      });
+      if (response2.status >= 400 && response2.status < 500) return { groups: [] };
+      if (attempt) return { problem: `robots.txt answers ${response2.status}` };
+    } catch (error) {
+      if (attempt) return { problem: `robots.txt cannot be read (${error.name})` };
+    }
+  }
+}
+var robotsByOrigin = /* @__PURE__ */ new Map();
+async function shutOut(url) {
+  const at = new URL(url);
+  if (!/^https?:$/.test(at.protocol)) return null;
+  const host = at.hostname.replace(/\.$/, "");
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(host);
+  if (host.endsWith(".localhost") || host.endsWith(".test")) return null;
+  if (local && !(at.protocol === "http:" && at.port && at.port === process.env.OMD_TEST_ROBOTS_PORT)) return null;
+  if (!robotsByOrigin.has(at.origin)) robotsByOrigin.set(at.origin, readRules(at.origin));
+  const { groups, problem } = await robotsByOrigin.get(at.origin);
+  return problem ?? robotsReason(groups, at);
+}
+
 // web/node_modules/playwright-core/index.mjs
 init_esm_shims();
 var import_index = __toESM2(require_playwright_core(), 1);
@@ -162275,6 +162376,270 @@ var errors = import_index.default.errors;
 var request2 = import_index.default.request;
 var _electron = import_index.default._electron;
 var _android = import_index.default._android;
+
+// web/src/data/refusing-sites.json
+var refusing_sites_default = {
+  note: "References whose site answered an automated browser with a refusal on the day in `seen` (one visit to an address, by a browser that says what it is). A fact about that day, not about the company. The measuring tools do not open these sites (web/scripts/lib/open-browser.mjs); the item page and the brief say so (web/src/lib/refusing-sites.ts). `sites`: the address asked, the one it led to and the reference's homepage, each as siteOf() has it. `region`: the page said it serves other countries only, so nothing is said of automated reading. `removed`: references that have left the catalogue since; the tools do not open their sites either.",
+  seen: "2026-12-29",
+  references: {
+    "11st": { sites: ["11st.co.kr"] },
+    adobe: { sites: ["adobe.com"] },
+    bbva: { sites: ["bbva.es"] },
+    blinkist: { sites: ["blinkist.com"] },
+    books: { sites: ["books.com.tw"] },
+    cafe24: { sites: ["cafe24.com"] },
+    catchtable: { sites: ["catchtable.net", "catchtable.co.kr"] },
+    cgmh: { sites: ["cgmh.org.tw"] },
+    cgv: { sites: ["cgv.co.kr"] },
+    "china-airlines": { sites: ["china-airlines.com"] },
+    chinatimes: { sites: ["chinatimes.com"] },
+    coolblue: { sites: ["coolblue.nl"] },
+    coupang: { sites: ["coupang.com"] },
+    cw: { sites: ["cw.com.tw"] },
+    cygames: { sites: ["cygames.co.jp"] },
+    danawa: { sites: ["danawa.com"] },
+    doctolib: { sites: ["doctolib.fr"] },
+    douyin: { sites: ["douyin.com"] },
+    ecosia: { sites: ["ecosia.org"] },
+    eslite: { sites: ["eslite.com"] },
+    evaair: { sites: ["evaair.com"] },
+    everytime: { sites: ["everytime.kr"] },
+    "familymart-tw": { sites: ["family.com.tw"] },
+    firstbank: { sites: ["firstbank.com.tw"] },
+    folio: { sites: ["folio-sec.com"], region: true },
+    ft: { sites: ["ft.com"] },
+    gangnamunni: { sites: ["gangnamunni.com", "unni.app"] },
+    getyourguide: { sites: ["getyourguide.de", "getyourguide.com"] },
+    gmarket: { sites: ["gmarket.co.kr"] },
+    gousto: { sites: ["gousto.co.uk"], region: true },
+    gov24: { sites: ["plus.gov.kr"] },
+    hatena: { sites: ["hatena.ne.jp"] },
+    hm: { sites: ["hm.com"] },
+    idus: { sites: ["idus.com"] },
+    iicombined: { sites: ["gentlemonster.com"] },
+    inflearn: { sites: ["inflearn.com"] },
+    jal: { sites: ["jal.co.jp"] },
+    jobplanet: { sites: ["jobplanet.co.kr"] },
+    justeat: { sites: ["just-eat.co.uk"] },
+    kiwi: { sites: ["kiwi.com"] },
+    kkbox: { sites: ["kkbox.com"] },
+    kkday: { sites: ["kkday.com"] },
+    klarna: { sites: ["klarna.com"] },
+    kodansha: { sites: ["kodansha.co.jp"] },
+    krafton: { sites: ["krafton.com"] },
+    lego: { sites: ["lego.com"] },
+    lovable: { sites: ["lovable.dev"] },
+    malt: { sites: ["malt.fr"] },
+    mercari: { sites: ["mercari.com"] },
+    mizuho: { sites: ["mizuhobank.co.jp"] },
+    nec: { sites: ["nec.com"] },
+    newspicks: { sites: ["newspicks.com"] },
+    nio: { sites: ["nio.cn"] },
+    odoo: { sites: ["odoo.com"] },
+    ohouse: { sites: ["ohou.se"] },
+    oliveyoung: { sites: ["oliveyoung.co.kr"] },
+    panasonic: { sites: ["holdings.panasonic"] },
+    parknshop: { sites: ["parknshop.com"] },
+    paypal: { sites: ["paypal.com"] },
+    poya: { sites: ["poya.com.tw"] },
+    rakutenbank: { sites: ["rakuten-bank.co.jp"] },
+    remember: { sites: ["rememberapp.co.kr"] },
+    ridi: { sites: ["ridibooks.com"] },
+    sainsburys: { sites: ["sainsburys.co.uk"] },
+    salesforce: { sites: ["salesforce.com"] },
+    sbb: { sites: ["sbb.ch"] },
+    sega: { sites: ["sega.jp"] },
+    servicenow: { sites: ["servicenow.com"] },
+    sixt: { sites: ["sixt.de"] },
+    sktelecom: { sites: ["sktelecom.com"] },
+    skyscanner: { sites: ["skyscanner.net"] },
+    sony: { sites: ["sony.com"] },
+    tabling: { sites: ["tabling.co.kr"] },
+    teamblind: { sites: ["teamblind.com"] },
+    tesla: { sites: ["tesla.com"] },
+    trivago: { sites: ["trivago.de"] },
+    tsmc: { sites: ["tsmc.com"] },
+    vinted: { sites: ["vinted.co.uk"] },
+    wanted: { sites: ["wanted.co.kr"] },
+    withings: { sites: ["withings.com"] },
+    yanolja: { sites: ["yanolja.com"] },
+    yeogiotte: { sites: ["yeogi.com"] },
+    yogiyo: { sites: ["yogiyo.co.kr"] },
+    zalando: { sites: ["zalando.de"] },
+    zara: { sites: ["zara.com"] }
+  },
+  removed: {
+    "104": { sites: ["104.com.tw"] }
+  }
+};
+
+// web/scripts/lib/open-browser.mjs
+var REFUSED_EXIT = 3;
+async function launchBrowser({ headless = true, executablePath = process.env.OMD_CHROME_PATH, bundled = false } = {}) {
+  const browser2 = await chromium.launch({ headless, ...bundled ? {} : executablePath ? { executablePath } : { channel: "chrome" } });
+  await keepAway(browser2);
+  const newContext = browser2.newContext.bind(browser2);
+  browser2.newContext = async (options2 = {}) => {
+    const header = Object.entries(options2.extraHTTPHeaders ?? {}).find(([name]) => name.toLowerCase() === "user-agent");
+    for (const agent of [options2.userAgent, header?.[1]]) {
+      if (agent !== void 0 && !agent.includes("HeadlessChrome")) throw new Error(`a measuring tool says what it is; this user agent does not: ${agent}`);
+    }
+    const context3 = await newContext(options2);
+    context3.on("response", noticeRefusal);
+    context3.on("requestfailed", noticeStop);
+    return context3;
+  };
+  return browser2;
+}
+var REFUSING_STATUS = /* @__PURE__ */ new Set([403, 429]);
+var REFUSING_WORDS = /access denied|forbidden|just a moment|attention required|captcha|are you (a )?robot|unusual traffic|request blocked|request unsuccessful|비정상적인 접근|접근이 거부|접근 제한/i;
+function refusal({ status = null, headers = {}, title = "", text: text2 = "" }) {
+  if (REFUSING_STATUS.has(status)) return `HTTP ${status}`;
+  if (headers["cf-mitigated"] === "challenge") return "a challenge page";
+  if (REFUSING_WORDS.test(title) || text2.length < 800 && REFUSING_WORDS.test(text2)) return `a page titled "${title.slice(0, 60)}"`;
+  return null;
+}
+function siteOf(url) {
+  const hostname = new URL(url).hostname.replace(/\.+$/, "");
+  if (/\.(?:github\.io|notion\.site)$|^[\d.]+$/.test(hostname)) return hostname;
+  const labels = hostname.split(".");
+  const [second, top] = labels.slice(-2);
+  return labels.slice(/^(ac|co|com|edu|go|gov|ne|net|or|org)$/.test(second) && top?.length === 2 ? -3 : -2).join(".");
+}
+var Refused = class extends Error {
+  /** @param {string} asked @param {string} answered the address that refused, after any redirect */
+  constructor(asked, answered, why, status = null, day = (/* @__PURE__ */ new Date()).toLocaleDateString("en-CA")) {
+    const host = new URL(answered).hostname, from = new URL(asked).hostname;
+    super(`${host} refuses an automated browser (${why}, ${day})${from === host ? "" : `, asked for ${from}`}; its reading ends here`);
+    this.name = "Refused";
+    this.record = { message: this.message, sites: [.../* @__PURE__ */ new Set([siteOf(asked), siteOf(answered)])], status, day };
+  }
+};
+var onRecord = new Map(Object.values({ ...refusing_sites_default.references, ...refusing_sites_default.removed }).flatMap(({ sites }) => sites.map((site) => [site, refusing_sites_default.seen])));
+if (!onRecord.size) throw new Error("the list of sites that refuse (web/src/data/refusing-sites.json) is empty: nothing is opened without it");
+var refused = /* @__PURE__ */ new Map();
+var refusedPages = /* @__PURE__ */ new Map();
+var pageAddress = (url) => new URL(url).href.split("#")[0];
+var refusing = (url) => {
+  const site = siteOf(url);
+  return refused.has(site) || onRecord.has(site);
+};
+function refusalOf(...urls) {
+  for (const url of urls.filter(Boolean)) {
+    const site = siteOf(url);
+    if (!refused.has(site) && onRecord.has(site)) refuse(new Refused(url, url, "on record", null, onRecord.get(site)));
+    if (refused.has(site)) return refused.get(site);
+    const page2 = refusedPages.get(pageAddress(url));
+    if (page2) return page2;
+  }
+  return null;
+}
+function refuse(error) {
+  if (error.record.address) {
+    if (refusedPages.has(error.record.address)) return;
+    refusedPages.set(error.record.address, error);
+  } else {
+    if (error.record.sites.every((site) => refused.has(site))) return;
+    for (const site of error.record.sites) if (!refused.has(site)) refused.set(site, error);
+  }
+  console.error(error.message);
+  process.exitCode = REFUSED_EXIT;
+}
+var shut = /* @__PURE__ */ new Map();
+function ledTo(asked, target2) {
+  const key = pageAddress(target2);
+  if (!refusing(target2) && shut.has(key)) {
+    if (refusedPages.has(key)) return refusedPages.get(key);
+    const error2 = new Refused(asked, target2, shut.get(key));
+    error2.record = { ...error2.record, sites: [], address: key };
+    refuse(error2);
+    return error2;
+  }
+  const site = siteOf(target2), error = refused.get(site) ?? new Refused(asked, target2, "on record", null, onRecord.get(site));
+  refuse(error);
+  refused.set(siteOf(asked), error);
+  return error;
+}
+async function barred(url) {
+  if (refusing(url)) return true;
+  const why = await shutOut(url);
+  if (why) shut.set(pageAddress(url), why);
+  return !!why || refusing(url);
+}
+async function beforeOpening(url, asked = url) {
+  return await barred(url) ? ledTo(asked, url) : null;
+}
+async function keepAway(browser2) {
+  const session2 = await browser2.newBrowserCDPSession();
+  session2.on("Fetch.requestPaused", async ({ requestId, request: request3, frameId }) => {
+    let stop = refusing(request3.url);
+    if (!stop) {
+      const targets = await session2.send("Target.getTargets").catch(() => null);
+      const main2 = !targets || !frameId || targets.targetInfos.some((t) => t.type === "page" && t.targetId === frameId);
+      if (main2) stop = await barred(request3.url);
+    }
+    const [method, more] = stop ? ["Fetch.failRequest", { errorReason: "BlockedByClient" }] : ["Fetch.continueRequest", {}];
+    await session2.send(method, { requestId, ...more }).catch(() => {
+    });
+  });
+  await session2.send("Fetch.enable", { patterns: [{ urlPattern: "*", resourceType: "Document", requestStage: "Request" }] });
+}
+var stopped = /* @__PURE__ */ new WeakMap();
+async function noticeStop(request3) {
+  try {
+    if (!request3.isNavigationRequest() || request3.frame().parentFrame()) return;
+    if (!refusing(request3.url()) && !shut.has(pageAddress(request3.url()))) return;
+    const page2 = request3.frame().page();
+    stopped.set(page2, request3.url());
+    let first = request3;
+    while (first.redirectedFrom()) first = first.redirectedFrom();
+    if (!await page2.opener()) ledTo(first.url(), request3.url());
+  } catch {
+  }
+}
+function noticeRefusal(response2) {
+  try {
+    const request3 = response2.request();
+    if (!request3.isNavigationRequest() || request3.frame().parentFrame()) return;
+    const why = refusal({ status: response2.status(), headers: response2.headers() });
+    if (!why) return;
+    let first = request3;
+    while (first.redirectedFrom()) first = first.redirectedFrom();
+    refuse(new Refused(first.url(), response2.url(), why, response2.status()));
+  } catch {
+  }
+}
+async function checkRefusal(page2, response2, url) {
+  if (stopped.has(page2) && !/^https?:/.test(page2.url())) throw ledTo(url, stopped.get(page2));
+  const seen = await page2.evaluate(() => ({ title: document.title, text: (document.body?.innerText ?? "").slice(0, 800) })).catch(() => ({}));
+  const status = response2?.status() ?? null;
+  const answered = [page2.url(), response2?.url(), url].find((at) => at && /^https?:/.test(at)) ?? url;
+  const why = refusal({ status, headers: response2?.headers(), ...seen });
+  if (why) refuse(new Refused(url, answered, why, status));
+  const error = refusalOf(url, answered);
+  if (!error) return;
+  if (error.record.sites.length) refused.set(siteOf(url), error);
+  throw error;
+}
+async function openUrl(page2, url, { wait: wait2 = 0, ...options2 } = {}) {
+  const before = await beforeOpening(url);
+  if (before) throw before;
+  stopped.delete(page2);
+  const go = (left = 3) => page2.goto(url, options2).catch(async (error) => {
+    if (!left || stopped.has(page2) || !/interrupted by another navigation to "chrome-error:/.test(error.message)) throw error;
+    await page2.waitForTimeout(150);
+    return go(left - 1);
+  });
+  const response2 = await go().catch((error) => {
+    throw stopped.has(page2) ? ledTo(url, stopped.get(page2)) : error;
+  });
+  await checkRefusal(page2, response2, url);
+  if (wait2) {
+    await page2.waitForTimeout(wait2);
+    await checkRefusal(page2, response2, url);
+  }
+  return response2;
+}
 
 // web/src/lib/references/evidence.ts
 init_esm_shims();
@@ -163129,7 +163494,7 @@ async function captureInteractions(page2, surfaceId) {
     const before = new URL(beforeUrl);
     const after = new URL(page2.url());
     if (`${after.origin}${after.pathname}${after.search}` !== `${before.origin}${before.pathname}${before.search}`) {
-      await page2.goto(beforeUrl, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(() => null);
+      await openUrl(page2, beforeUrl, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(unlessRefused);
       await page2.waitForTimeout(180);
       return;
     }
@@ -163238,6 +163603,10 @@ var ROUTE_BUDGET_MS = Number(option("--route-budget-ms") ?? "300000");
 var TOTAL_BUDGET_MS = Number(option("--total-budget-ms") ?? "900000");
 var StepTimeout = class extends Error {
 };
+function unlessRefused(error) {
+  if (error instanceof Refused) throw error;
+  return null;
+}
 function withTimeout(work, ms, label) {
   work.catch(() => {
   });
@@ -163247,11 +163616,9 @@ function withTimeout(work, ms, label) {
   });
   return Promise.race([work, expiry]).finally(() => clearTimeout(timer));
 }
-var browser = await chromium.launch({ executablePath: chromePath, headless: true, args: ["--disable-http2"] });
-var context2 = await browser.newContext({
-  userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36",
-  viewport: { width: 1440, height: 900 }
-});
+if (await beforeOpening(homepage)) process.exit(REFUSED_EXIT);
+var browser = await launchBrowser({ executablePath: chromePath });
+var context2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 var cssByUrl = /* @__PURE__ */ new Map();
 async function collectCss(response2) {
   const contentType = response2.headers()["content-type"] ?? "";
@@ -163270,8 +163637,13 @@ var allFaces = [];
 var stateEvidence = {};
 var interactionEvidence = [];
 var discovery = { routes: [], fontOrLicenseUrls: [], publicDesignSystemUrls: [] };
-await page.goto(homepage, { waitUntil: "domcontentloaded", timeout: 45e3 });
-await page.waitForTimeout(1200);
+try {
+  await openUrl(page, homepage, { waitUntil: "domcontentloaded", timeout: 45e3, wait: 1200 });
+} catch (error) {
+  if (!(error instanceof Refused)) throw error;
+  await browser.close();
+  process.exit(REFUSED_EXIT);
+}
 await dismissObstructions(page);
 await waitForRender(page);
 discovery = await discoverRoutes(page, homepage);
@@ -163281,7 +163653,7 @@ var currentStep = "navigate";
 async function captureRoute(index, url) {
   currentStep = "navigate";
   if (index > 0) {
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(() => null);
+    await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(unlessRefused);
     await page.waitForTimeout(900);
     await dismissObstructions(page);
     currentStep = "render-wait";
@@ -163337,7 +163709,7 @@ async function replacePage(url) {
   });
   page = await context2.newPage();
   page.on("response", collectCss);
-  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(() => null);
+  await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(unlessRefused);
   await page.waitForTimeout(900);
   await dismissObstructions(page);
   await waitForRender(page);
@@ -163352,6 +163724,11 @@ for (const [index, url] of routeUrls.entries()) {
   try {
     captured = await withTimeout(captureRoute(index, url), ROUTE_BUDGET_MS, url);
   } catch (error) {
+    if (error instanceof Refused) {
+      if (refusalOf(homepage, ...surfaces.map((surface) => surface.url))) break;
+      skippedRoutes.push({ url, reason: error.message });
+      continue;
+    }
     if (!(error instanceof StepTimeout)) throw error;
     skippedRoutes.push({ url, reason: `no result within ${ROUTE_BUDGET_MS}ms (stuck at: ${currentStep})` });
     console.error(`[reference-evidence] skipped ${url}: stuck at ${currentStep} past ${ROUTE_BUDGET_MS}ms; replacing the page`);
@@ -163381,6 +163758,7 @@ for (const [index, url] of routeUrls.entries()) {
 await withTimeout(browser.close(), 15e3, "browser.close").catch(() => {
   console.error("[reference-evidence] browser.close did not finish in 15s; exiting after the bundle is written");
 });
+if (refusalOf(homepage, ...surfaces.map((surface) => surface.url))) process.exit(REFUSED_EXIT);
 for (const [cssUrl, css] of cssByUrl) allFaces.push(...fontSources(css, cssUrl));
 var mergedFaces = /* @__PURE__ */ new Map();
 for (const face of allFaces) {

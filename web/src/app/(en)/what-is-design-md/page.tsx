@@ -4,6 +4,7 @@
  * Target: ~700-900 words, AEO citation.
  */
 
+import { serializeJsonLd } from "@/lib/json-ld";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import type { Metadata } from "next";
@@ -107,7 +108,7 @@ export default function WhatIsDesignMdPage() {
     <div className="min-h-screen bg-background text-foreground">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <SiteHeaderA />
@@ -123,10 +124,7 @@ export default function WhatIsDesignMdPage() {
         <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground mb-3">
           Definition · DefinedTerm
         </div>
-        <h1
-          className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.05]"
-          style={{ fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }}
-        >
+        <h1 className="sq-page-title">
           What is <code className="font-mono text-[0.85em]">DESIGN.md</code>?
         </h1>
 
@@ -325,7 +323,7 @@ export default function WhatIsDesignMdPage() {
             <Link href="/design-systems" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent">
               Browse the catalog
             </Link>
-            <Link href="/faq" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent">
+            <Link href="/ko/faq" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent">
               FAQ
             </Link>
             <a

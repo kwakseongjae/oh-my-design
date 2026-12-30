@@ -14,18 +14,66 @@ typography:
   display:
     fontSize: 24px
     fontWeight: 700
-    lineHeight: 32
-    use: Observed product-card heading on the AI products surface
+    lineHeight: 32px
+    fontFamily: Samsung Sharp Sans, SamsungOneKorean, Poppins, Asta Sans, sans-serif
+    use: product and campaign titles
   body:
     fontSize: 16px
     fontWeight: 400
-    lineHeight: 21.2798
-    use: Observed product-card body on the AI products surface
+    lineHeight: 21px
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: text of a product card
   action:
     fontSize: 14px
     fontWeight: 700
-    lineHeight: 19
-    use: Observed contained CTA label on the Samsung Korea homepage
+    lineHeight: 19px
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: label of a filled button
+  campaign-title:
+    fontSize: 56px
+    fontWeight: 700
+    lineHeight: 68px
+    fontFamily: Samsung Sharp Sans, SamsungOneKorean, Poppins, Asta Sans, sans-serif
+    use: first headline of samsung.com/sec
+  group-title:
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 40px
+    fontFamily: Samsung Sharp Sans, SamsungOneKorean, Poppins, Asta Sans, sans-serif
+    use: title of a group of products
+  product-name:
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 30px
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: product name in a list
+  price:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 26px
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: price
+  lead:
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 23px
+    letterSpacing: '-0.25px'
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: one line under a product
+  menu-head:
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 16px
+    letterSpacing: '-0.24px'
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: heads of the footer menu
+  legal:
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 15px
+    letterSpacing: '-0.22px'
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: footer links
 rounded:
   sharp: 0px
   pill: 20px
@@ -155,6 +203,73 @@ fonts:
   roles:
     display: Samsung Sharp Sans
     ui: SamsungOneKorean
+  faces:
+    Samsung Sharp Sans:
+      scripts:
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: Latin letters and digits in the headings of samsung.com/sec
+      platforms:
+        - web
+      source: https://www.samsung.com/bd/about-us/brand-identity/color-and-typo/
+      distribution: none-asserted
+      note: It has no Hangul, so Korean words in a heading are drawn by SamsungOneKorean, the next in the stack.
+      substitutes:
+        latin:
+          family: Poppins
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: The same build from circles, with a single-storey a. It is a little darker and wider.
+      alternatives:
+        latin:
+          - family: Work Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Almost the same darkness and width. Its two-storey a makes it less round.
+    SamsungOneKorean:
+      name: SamsungOne Korean
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: everything else on samsung.com/sec, and the Hangul of its headings
+      platforms:
+        - web
+      source: https://developer.samsung.com/design-system/font
+      distribution: none-asserted
+      note: Samsung publishes specimens of SamsungOne; no licence for others was found.
+      substitutes:
+        latin:
+          family: Red Hat Display
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Nearly the same darkness and width. The letters are a little rounder.
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same size and darkness.
+      alternatives:
+        latin:
+          - family: Sofia Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: It shares the squared-off curves and the narrow set. It is a little darker.
+        hangul:
+          - family: Pretendard Variable
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: It offers many more weights and lines run about as long. The letters are a little larger.
 ---
 
 # Design System Inspiration of Samsung
@@ -216,17 +331,48 @@ Samsung Korea public-web and Galaxy platform audiences may be added only with a 
 
 ## Typography
 
-### Evidence classes
+### Faces by surface and script
 
-**Official product-use and brand context.** Samsung’s design-system font page describes SamsungOne as the family that gives its products a consistent voice, with localized fonts supporting a universal Samsung experience. Samsung’s official brand-identity typography page separately identifies Samsung Sharp Sans Bold and Medium as brand type specimens. Those pages establish family and brand context; they do not turn every official face into a public-web UI token. [Samsung fonts](https://developer.samsung.com/design-system/font) · [Samsung Sharp Sans specimens](https://www.samsung.com/bd/about-us/brand-identity/color-and-typo/)
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| samsung.com/sec, headings | SamsungOne Korean | Samsung Sharp Sans | drawn by Chromium on macOS, 2026-12-29 |
+| samsung.com/sec, everything else | SamsungOne Korean | SamsungOne Korean | the same reading |
+| Brand identity page | SamsungOne Korean | SamsungOne Korean | the same reading |
+| Galaxy phones, One UI | not established | not established | no page read here names the face of the current version |
 
-**Live computed surface-use.** The supplied capture records `SamsungOneKorean` as loaded/high with 1,297 visible uses across body, button, menu, tab, card, and heading roles, with `@font-face` sources on Samsung domains. `SamsungSharpSans` is likewise loaded/high with 76 visible heading/text uses and Samsung-hosted FontFace sources. On the AI-products page, a repeated heading is 24px/700/32px Samsung Sharp Sans; a repeated product-card body is approximately 16px/400/21.2798px SamsungOneKorean. The homepage contained CTA is 14px/700/19px SamsungOneKorean.
+Headings ask for Samsung Sharp Sans first, but that face has no Hangul. In a heading such as 「Bespoke AI 콤보」 the Latin is Sharp Sans and the Hangul is SamsungOne. Samsung’s design-system font page describes SamsungOne as the family that gives its products a consistent voice, with localized fonts for a universal Samsung experience. Its brand-identity page shows Samsung Sharp Sans Bold and Medium as brand specimens. [Samsung fonts](https://developer.samsung.com/design-system/font) · [Samsung Sharp Sans specimens](https://www.samsung.com/bd/about-us/brand-identity/color-and-typo/)
 
-**Official distributed brand asset / license boundary.** Samsung Design publishes SamsungOne specimens and a PDF download, but the first-party sources reviewed here do not provide a transferable public font-license grant. Keep official specimen and history material as context; do not infer permission to redistribute the webfont files or substitute a system font. [SamsungOne](https://design.samsung.com/global/contents/samsungone/index.html)
+### Measured steps
 
-**Declared-only.** The artifact found Samsung Korea Sans, SamsungOne, SamsungSharpGraphic, SamsungSSBody, SamsungSSHead, Samsung Sharp Sans mixed/normal, NanumBarunBold, and several icon faces declared with `@font-face` but without visible computed use. They remain declared assets, not UI-family tokens.
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `campaign-title` | Samsung Sharp Sans | 56px | 68px | 700 | normal | first headline of samsung.com/sec | 2026-12-29 |
+| `group-title` | Samsung Sharp Sans | 40px | 40px | 700 | normal | title of a group of products | 2026-12-29 |
+| `display` | Samsung Sharp Sans | 24px | 32px | 700 | normal | product and campaign titles | 2026-12-29 |
+| `product-name` | SamsungOne Korean | 22px | 30px | 700 | normal | product name in a list | 2026-12-29 |
+| `price` | SamsungOne Korean | 20px | 26px | 700 | normal | price | 2026-12-29 |
+| `lead` | SamsungOne Korean | 18px | 23px | 400 | -0.25px | one line under a product | 2026-12-29 |
+| `body` | SamsungOne Korean | 16px | 21px | 400 | normal | text of a product card | 2026-12-29 |
+| `action` | SamsungOne Korean | 14px | 19px | 700 | normal | label of a filled button | 2026-12-29 |
+| `menu-head` | SamsungOne Korean | 12px | 16px | 700 | -0.24px | heads of the footer menu | 2026-12-29 |
+| `legal` | SamsungOne Korean | 11px | 15px | 400 | -0.22px | footer links | 2026-12-29 |
 
-**System/unresolved.** Dotum, Apple SD Gothic Neo, Arial, and `sans-serif` occur only as fallbacks in the captured computed stacks. No runtime availability authorizes their use as Samsung substitutes. Additional locales, native One UI font behavior, and all uncaptured pages remain unresolved.
+Only two weights are served, 400 and 700. Product and price lines are bold and small text is set a little tight.
+
+| Evidence class | Samsung status |
+|---|---|
+| **Official product-use** | SamsungOne for products, Samsung Sharp Sans as a brand face, on Samsung's own font and brand pages |
+| **Live surface-use** | both faces on samsung.com/sec, from files on Samsung's own domain |
+| **Official distributed asset** | SamsungOne specimens and a PDF; no licence that passes the font on ([SamsungOne](https://design.samsung.com/global/contents/samsungone/index.html)) |
+| **Declared-only** | Samsung Korea Sans, SamsungOne400 and 700, Samsung Sharp Sans mixed and normal, and icon faces: in the style sheets, not in the text |
+| **Unresolved** | the face One UI draws on a phone, and other languages |
+
+### Brand face, substitute, safe default
+
+- **Brand faces:** Samsung Sharp Sans for Latin headings, SamsungOne Korean for everything else. No licence for others and no download were found, so whether anyone else may use them is not established.
+- **Substitute for Samsung Sharp Sans, not the brand face:** Poppins: the same build from circles with a single-storey a, 1.6% wider and 9% darker. Work Sans is as dark and 1.1% narrower, with a two-storey a.
+- **Substitute for SamsungOne Korean, not the brand face:** Asta Sans for Hangul, 1.3% wider and just as dark; Pretendard Variable, 2.4% wider, has more weights. For Latin, Red Hat Display has the same width and darkness, and Sofia Sans the same squared curves, 3.3% narrower and 15% darker.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
@@ -428,9 +574,3 @@ Samsung’s official brand story calls its expression bold, genuine, contemporar
 
 ### Known Gaps
 
-- **Contrast, `outlined-cta`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `underlined-cta`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `gnb-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `product-tile`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `icon-label-cta`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `brand-lnb-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

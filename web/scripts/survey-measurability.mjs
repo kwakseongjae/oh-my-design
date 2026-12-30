@@ -8,7 +8,7 @@
  * 그게 440 리뉴얼의 실제 천장인데 지금까지 추정이었다. 표본으로 잰다.
  *
  * 판정 (한 페이지당 한 번 방문):
- *   blocked        HTTP 4xx/5xx, 또는 Cloudflare/보안 인터스티셜 제목
+ *   blocked        HTTP 4xx/5xx, 또는 사이트가 자동 브라우저를 거절함(그 사이트는 거기서 끝낸다)
  *   renders        브랜드 색(또는 임의의 유채색 배경) 컨트롤이 DOM에 있다 → 상태 측정 가능
  *   images-only    컨트롤은 없고 이미지가 많다 → line/kakao 유형
  *   index-only     본문이 짧고 컨트롤도 이미지도 없다 → yeogiotte 유형
@@ -24,26 +24,12 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { chromium } from "playwright-core";
+import { launchBrowser, openUrl, Refused } from "./lib/open-browser.mjs";
 
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REFS = join(WEB, "references");
-const CHROME = process.env.OMD_CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
-/**
- * 실제 브라우저처럼 보이게 한다.
- *
- * 2026-09-17 측정: 60개 표본에서 10개가 HTTP 403으로 막혔고(coupang, yanolja, woowahan,
- * wanted, tesla, sony, panasonic, china-airlines, inflearn, cgv) **전부 헤드리스 탐지였다.**
- * user-agent와 언어 헤더를 붙이고 자동화 플래그를 끄자 넷을 다시 시도했을 때 넷 다 200으로
- * 돌아왔다. 차단을 "발행 방식 때문에 불가능"으로 분류하면 천장을 실제보다 낮게 잡는다.
- *
- * 이건 우회가 아니라 **공개 페이지를 사람이 보는 것과 같은 조건으로 받는 것**이다. 로그인,
- * 유료 장벽, 접근 제어를 넘지 않는다 — 그런 표면은 애초에 이 카탈로그의 증거가 아니다.
- */
-const REAL_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
-const LAUNCH = { headless: true, args: ["--disable-http2", "--disable-blink-features=AutomationControlled"] };
-const CONTEXT = { viewport: { width: 1440, height: 1000 }, userAgent: REAL_UA,
+const CONTEXT = { viewport: { width: 1440, height: 1000 },
   locale: "ko-KR", extraHTTPHeaders: { "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8" } };
 
 const argv = process.argv.slice(2);
@@ -92,7 +78,7 @@ if (sample > 0) {
     .sort((a, b) => a.k - b.k).slice(0, sample).map((x) => x.t);
 }
 
-const browser = await chromium.launch({ executablePath: CHROME, ...LAUNCH });
+const browser = await launchBrowser();
 const rows = [];
 for (const { id, urls, country } of targets) {
   let verdictFor = null;
@@ -101,9 +87,8 @@ for (const { id, urls, country } of targets) {
   const page = await context.newPage();
   let verdict = "blocked", detail = "";
   try {
-    const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
+    const resp = await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 25000, wait: 2500 });
     const status = resp?.status() ?? 0;
-    await page.waitForTimeout(2500);
     const probe = await page.evaluate(() => {
       const coloured = [...document.querySelectorAll("button,a,input,[role=button],[role=tab]")].filter((el) => {
         const s = getComputedStyle(el); const r = el.getBoundingClientRect();
@@ -122,7 +107,7 @@ for (const { id, urls, country } of targets) {
         text: document.body.innerText.length, title: document.title.slice(0, 40),
         frames: document.querySelectorAll("iframe").length };
     });
-    if (status >= 400 || /attention required|보안|access denied|403|blocked/i.test(probe.title)) {
+    if (status >= 400) {
       verdict = "blocked"; detail = `HTTP ${status} ${probe.title}`;
     } else if (probe.coloured >= 1) {
       verdict = "renders"; detail = `유채색 컨트롤 ${probe.coloured}${probe.frames ? ` · iframe ${probe.frames}` : ""}`;
@@ -131,7 +116,7 @@ for (const { id, urls, country } of targets) {
     } else {
       verdict = "index-only"; detail = `본문 ${probe.text}자 · img ${probe.imgs}`;
     }
-  } catch (e) { detail = String(e.message).slice(0, 44); }
+  } catch (e) { detail = e instanceof Refused ? e.message : String(e.message).slice(0, 44); }
     await page.close().catch(() => {});
     await context.close().catch(() => {});
     verdictFor = { id, country, verdict, detail, url };
@@ -143,7 +128,7 @@ for (const { id, urls, country } of targets) {
 }
 await browser.close();
 
-if (argv.includes("--json")) { console.log(JSON.stringify(rows, null, 2)); process.exit(0); }
+if (argv.includes("--json")) { console.log(JSON.stringify(rows, null, 2)); process.exit(); }
 const tally = {};
 for (const r of rows) tally[r.verdict] = (tally[r.verdict] ?? 0) + 1;
 console.log(`\n표본 ${rows.length}개`);

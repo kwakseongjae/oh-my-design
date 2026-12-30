@@ -3,6 +3,9 @@
   "catalog": {
     "id": "munpia",
     "name": "Munpia",
+    "display_name_kr": "문피아",
+    "display_name_kr_source": "https://www.munpia.com/",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.munpia.com/",

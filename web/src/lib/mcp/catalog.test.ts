@@ -7,7 +7,9 @@ import { REFERENCE_QUALITY, REFERENCE_QUALITY_BY_ID } from "@/data/reference-qua
 import { readReferenceSource } from "../../../scripts/lib/reference-source.mjs";
 import { compareReferences, getComponentStates, getDesignMd, getTokens, sectionsOf, summaryFor } from "./catalog";
 import { CATALOG, TOKEN_GROUPS } from "./contracts";
+import { TOKENS_SHORT } from "./lean";
 import { MAX_RESPONSE_BYTES, toolResult } from "./response";
+import { TEXT_JSON_LIMIT, textOf } from "./text";
 
 it("uses exactly the build-reference-ast hash, never a hash of reserialized v3 markdown", () => {
   const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -28,6 +30,56 @@ it.each(["toss", "sixt"])("every emitted %s token value has joined claim evidenc
       expect(value.evidence.captured, value.path).toBeTruthy();
     }
   }
+});
+
+it("leaves the source of each value out of component answers unless asked, and never what changes how a value may be used", () => {
+  const strip = (value: unknown): unknown => Array.isArray(value) ? value.map(strip) : value && typeof value === "object"
+    ? Object.fromEntries(Object.entries(value).filter(([key, item]) => !(["evidence", "type_evidence"].includes(key) && item && !Array.isArray(item) && item.status !== "unsourced")).map(([key, item]) => [key, strip(item)])) : value;
+  let left = 0;
+  let whole = 0;
+  for (const { id } of REGISTRY) {
+    const full = getComponentStates({ id, evidence: true });
+    const { evidence_left_out: note, ...lean } = getComponentStates({ id }) as ReturnType<typeof getComponentStates> & { evidence_left_out?: string };
+    expect(lean, id).toEqual(strip(full));
+    const marks = (data: unknown) => JSON.stringify(data).match(/"status":"unsourced"|"trust":"unverified"|substitute — not the brand face/g)?.length ?? 0;
+    expect(marks(lean), id).toBe(marks(full));
+    // The note says a source, a method and a date are recorded for what it left out.
+    for (const value of [...full.components.flatMap((c) => [...c.rest, ...Object.values(c.states).flat()]), ...Object.values(getTokens({ id, groups: [...TOKEN_GROUPS] }).groups).flat()]) if (value.evidence.status !== "unsourced") expect([value.path, !!value.evidence.source, !!value.evidence.method, !!value.evidence.captured], id).toEqual([value.path, true, true, true]);
+    expect(!!note, id).toBe(JSON.stringify(lean) !== JSON.stringify(full));
+    if (note) { expect(note).toContain("evidence: true"); left += JSON.stringify(lean).length; whole += JSON.stringify(full).length; }
+  }
+  expect(left / whole).toBeLessThan(0.35);
+});
+
+it("answers a token call without groups in the short form: every value, each with a source that the answer lists, and the same marks", () => {
+  const marks = (data: unknown) => JSON.stringify(data).match(/"status":"unsourced"|"trust":"unverified"|substitute — not the brand face/g)?.length ?? 0;
+  let short = 0;
+  let whole = 0;
+  for (const { id } of REGISTRY) {
+    const full = getTokens({ id, groups: [...TOKEN_GROUPS] });
+    const lean = getTokens({ id }) as ReturnType<typeof getTokens> & { sources: { id: string; url: string }[]; short_form: string; omitted_for_size?: string[] };
+    const { groups, sources, short_form: note, ...rest } = lean;
+    const { groups: fullGroups, ...fullRest } = full;
+    expect(rest, id).toEqual(fullRest); // the faces, with each measurement once, and what is absent
+    expect(marks(lean), id).toBe(marks(full));
+    expect(note).toContain("call get_tokens again with groups");
+    const listed = new Map(sources.map((s) => [s.id, s.url]));
+    for (const [group, values] of Object.entries(fullGroups)) {
+      expect(groups[group].map((v) => [v.path, v.value]), id).toEqual(values.map((v) => [v.path, v.value]));
+      values.forEach((value, i) => {
+        const said = groups[group][i] as { source?: string; evidence?: unknown };
+        if (value.evidence.status === "unsourced") expect([value.path, said.source, said.evidence], id).toEqual([value.path, undefined, value.evidence]);
+        else expect([value.path, listed.get(said.source!)], id).toEqual([value.path, (value.evidence.source as { url: string }).url]);
+      });
+    }
+    short += JSON.stringify(lean).length; whole += JSON.stringify(full).length;
+  }
+  expect(TOKENS_SHORT).toMatch(/a value without one says unsourced, and asking again does not give it a source/);
+  expect(short / whole).toBeLessThan(0.5);
+});
+
+it("says in the text which groups were left out for size", () => {
+  expect(textOf({ omitted_for_size: ["typography"], groups: { colors: "x".repeat(TEXT_JSON_LIMIT) } })).toContain("Not in this answer because of its size: typography. Ask for it by name in groups.");
 });
 
 it("counts only evidenced states, omits missing sections and keeps siblings of absent groups", () => {
@@ -73,6 +125,34 @@ it("compares original values in aligned cells, without scores or fabricated miss
   expect(row.absent).toContain("sixt");
   expect(result.absent).toContain("sixt.colors.primary");
   expect(JSON.stringify(result)).not.toContain('"score"');
+});
+
+describe("the short text of a large answer", () => {
+  const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 0;
+  const LABEL = "substitute — not the brand face";
+
+  it("compares toss and krds with the substitute labels and the unsourced marks its JSON has", () => {
+    const data = compareReferences({ ids: ["toss", "krds"], aspects: ["typography"] });
+    expect(Buffer.byteLength(JSON.stringify(data))).toBeGreaterThan(TEXT_JSON_LIMIT);
+    const text = textOf(data);
+    expect(text).toMatch(/toss=Toss Product Sans[^|\n]* \[IBM Plex Sans, latin: substitute — not the brand face\]/);
+    expect(count(text, new RegExp(LABEL, "g"))).toBe(count(JSON.stringify(data), new RegExp(LABEL, "g")));
+  });
+
+  it("marks as many values unsourced, and labels as many substitutes, as the JSON does, for every neighbouring pair", () => {
+    let unsourced = 0;
+    for (const [i, { id }] of REGISTRY.entries()) for (const data of [
+      compareReferences({ ids: [id, REGISTRY[(i + 1) % REGISTRY.length].id] }), getComponentStates({ id }), getTokens({ id }),
+    ] as Record<string, unknown>[]) {
+      const json = JSON.stringify(data);
+      const text = textOf(data);
+      if (text === json) continue;
+      expect(count(text, / \(unsourced\)/g), id).toBe(count(json, /"status":"unsourced"/g));
+      expect(count(text, new RegExp(LABEL, "g")), id).toBe(count(json, new RegExp(LABEL, "g")));
+      unsourced += count(text, / \(unsourced\)/g);
+    }
+    expect(unsourced).toBeGreaterThan(1000);
+  });
 });
 
 it("reports untrusted preserved shadow values without inferring them from prose", () => {

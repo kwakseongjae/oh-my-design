@@ -9,7 +9,7 @@ export const CLI_DOCTOR_COMMAND = "npx oh-my-design-cli@latest doctor";
 /**
  * Counts the copy states. They come from the generated catalog data (the same
  * source the landing reads), so no locale can drift from the shipped bundle.
- * The one literal left in prose is the Cursor Agent Skills count, which is
+ * The one literal left in prose is the Grok Build Agent Skills count, which is
  * written in a phrasing scripts/check-counts.mjs verifies against SKILL.md.
  * `skills` is the full bundle the installer writes; `public` is the part
  * `npx skills add` lists (owner decision 2026-10-15), and the skills page
@@ -374,12 +374,12 @@ const en: BaseDictionary = {
     partsTitle: "The archive and the CLI",
     archive: {
       name: "The archive",
-      body: "Each DESIGN.md describes one company's colors, type, spacing, components and voice; verified files also note where each value was read. Open one, then copy it, download it, or fetch the raw file from `oh-my-design.kr/<id>/design.md`. You don't need the CLI for any of this.",
+      body: "Each DESIGN.md describes one company's colors, type, spacing, components and voice; verified files also note where each value was read. Open one, then copy it, connect your agent, or fetch the raw file from `oh-my-design.kr/<id>/design.md`. You don't need the CLI for any of this.",
       action: "Open the archive",
     },
     cli: {
       name: "oh-my-design-cli",
-      body: `One command adds the ${N.skills}-skill bundle (${N.public} public skills and the internal ones they call), ${N.agents} specialist agents and an offline copy of the archive to Claude Code, Codex, OpenCode or Cursor, as far as each tool supports them. The skills set up your project's DESIGN.md and follow it on every UI change.`,
+      body: `One command adds the ${N.skills}-skill bundle (${N.public} public skills and the internal ones they call), ${N.agents} specialist agents and an offline copy of the archive to Claude Code, Codex, OpenCode or Grok Build, as far as each tool supports them. The skills set up your project's DESIGN.md and follow it on every UI change.`,
       action: "Install the CLI",
     },
     installTitle: "Install",
@@ -420,7 +420,7 @@ const en: BaseDictionary = {
     title: "Getting started",
     lead: "Install the CLI, check it, then ask for one change you can see. It takes about five minutes.",
     prerequisitesTitle: "Before you begin",
-    prerequisites: ["Node.js 18 or later", "A project repository", "Claude Code, Codex, OpenCode or Cursor"],
+    prerequisites: ["Node.js 18 or later", "A project repository", "Claude Code, Codex, OpenCode or Grok Build"],
     stepsTitle: "Quick start",
     steps: [
       { title: "Install the CLI", body: "Run this at the project root. Interactive mode finds the coding agents you already use and installs the full bundle into the ones you pick.", command: CLI_INSTALL_COMMAND },
@@ -434,10 +434,10 @@ const en: BaseDictionary = {
       { name: "Claude Code", body: "Installs skills, sub-agents and the catalog, and merges the project hooks into your existing settings.", command: "npx oh-my-design-cli@latest install-skills --agent claude-code --all" },
       { name: "Codex", body: "Installs skills, agent roles with their instructions built in, helpers, and the local reference catalog.", command: "npx oh-my-design-cli@latest install-skills --agent codex --all" },
       { name: "OpenCode", body: "Installs skills, native sub-agents and the offline catalog. A project install lives in `.opencode`; `--global` uses `~/.config/opencode`, and `doctor --global` checks it.", command: "npx oh-my-design-cli@latest install-skills --agent opencode --all" },
-      { name: "Cursor", body: "Installs 32 native Agent Skills, a small DESIGN.md bootstrap rule and the shared catalog. Use `--cursor-rule-only` only for older clients.", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
+      { name: "Grok Build", body: "Installs 32 native Agent Skills, a small DESIGN.md bootstrap rule and the shared catalog. Use `--cursor-rule-only` only for older clients.", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
     ],
     rawTitle: "Use a DESIGN.md without the CLI",
-    rawBody: "Every file in the archive is plain Markdown. Copy or download it from its page, or fetch it by URL. Agents can read these without a browser.",
+    rawBody: "Every file in the archive is plain Markdown. Copy it from its page, or fetch it by URL. Agents can read these without a browser.",
     rawLinks: rawLinks(
       { href: "/llms.txt", description: "An index of these docs and the archive, for agents." },
       "One company's DESIGN.md as raw Markdown. The link opens Toss.",
@@ -731,12 +731,12 @@ const ko: BaseDictionary = {
     partsTitle: "아카이브와 CLI",
     archive: {
       name: "아카이브",
-      body: "DESIGN.md 하나에 한 회사의 색, 글꼴, 간격, 컴포넌트, 말투가 담겨 있어요. 검증된 파일에는 값마다 어디서 읽었는지도 적혀 있어요. 파일을 열어 복사하거나 내려받으면 되고, `oh-my-design.kr/<id>/design.md`에서 원본을 바로 가져올 수도 있어요. 여기까지는 CLI가 없어도 돼요.",
+      body: "DESIGN.md 하나에 한 회사의 색, 글꼴, 간격, 컴포넌트, 말투가 담겨 있어요. 검증된 파일에는 값마다 어디서 읽었는지도 적혀 있어요. 파일을 열어 복사하거나 쓰던 에이전트에 연결하면 되고, `oh-my-design.kr/<id>/design.md`에서 원본을 바로 가져올 수도 있어요. 여기까지는 CLI가 없어도 돼요.",
       action: "아카이브 열기",
     },
     cli: {
       name: "oh-my-design-cli",
-      body: `명령어 한 줄이면 전체 번들 스킬 ${N.skills}개(공개 스킬 ${N.public}개와 이 스킬들이 부르는 내부 스킬), 전문 에이전트 ${N.agents}개, 오프라인 아카이브가 Claude Code·Codex·OpenCode·Cursor에 설치돼요. 도구마다 지원하는 만큼만 들어가요. 스킬은 프로젝트의 DESIGN.md를 만들고, UI를 고칠 때마다 그 파일을 따라요.`,
+      body: `명령어 한 줄이면 전체 번들 스킬 ${N.skills}개(공개 스킬 ${N.public}개와 이 스킬들이 부르는 내부 스킬), 전문 에이전트 ${N.agents}개, 오프라인 아카이브가 Claude Code·Codex·OpenCode·Grok Build에 설치돼요. 도구마다 지원하는 만큼만 들어가요. 스킬은 프로젝트의 DESIGN.md를 만들고, UI를 고칠 때마다 그 파일을 따라요.`,
       action: "CLI 설치하기",
     },
     installTitle: "설치",
@@ -777,7 +777,7 @@ const ko: BaseDictionary = {
     title: "빠른 시작",
     lead: "CLI를 설치하고 확인한 다음, 눈에 보이는 변화 하나를 요청해요. 5분이면 충분해요.",
     prerequisitesTitle: "준비할 것",
-    prerequisites: ["Node.js 18 이상", "제품 저장소", "Claude Code, Codex, OpenCode, Cursor 중 하나"],
+    prerequisites: ["Node.js 18 이상", "제품 저장소", "Claude Code, Codex, OpenCode, Grok Build 중 하나"],
     stepsTitle: "따라 하기",
     steps: [
       { title: "CLI 설치하기", body: "프로젝트 루트에서 실행하세요. 대화형 설치가 이미 쓰고 있는 코딩 에이전트를 찾아서, 고른 곳에 전체 번들을 설치해요.", command: CLI_INSTALL_COMMAND },
@@ -791,10 +791,10 @@ const ko: BaseDictionary = {
       { name: "Claude Code", body: "스킬, 서브에이전트, 카탈로그를 설치하고, 프로젝트 훅은 지금 설정과 안전하게 합쳐요.", command: "npx oh-my-design-cli@latest install-skills --agent claude-code --all" },
       { name: "Codex", body: "스킬, 지침이 들어 있는 에이전트 역할, 보조 도구, 로컬 레퍼런스 카탈로그를 설치해요.", command: "npx oh-my-design-cli@latest install-skills --agent codex --all" },
       { name: "OpenCode", body: "스킬, 네이티브 서브에이전트, 오프라인 카탈로그를 설치해요. 프로젝트 설치는 `.opencode`에, `--global`은 `~/.config/opencode`에 들어가고 `doctor --global`로 확인해요.", command: "npx oh-my-design-cli@latest install-skills --agent opencode --all" },
-      { name: "Cursor", body: "네이티브 Agent Skills 32개, 작은 DESIGN.md 부트스트랩 규칙, 공유 카탈로그를 설치해요. 오래된 클라이언트에서만 `--cursor-rule-only`를 쓰세요.", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
+      { name: "Grok Build", body: "네이티브 Agent Skills 32개, 작은 DESIGN.md 부트스트랩 규칙, 공유 카탈로그를 설치해요. 오래된 클라이언트에서만 `--cursor-rule-only`를 쓰세요.", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
     ],
     rawTitle: "CLI 없이 DESIGN.md 쓰기",
-    rawBody: "아카이브의 파일은 모두 평범한 Markdown이에요. 파일 페이지에서 복사하거나 내려받아도 되고, 주소로 바로 가져와도 돼요. 에이전트도 브라우저 없이 읽을 수 있어요.",
+    rawBody: "아카이브의 파일은 모두 평범한 Markdown이에요. 파일 페이지에서 복사해도 되고, 주소로 바로 가져와도 돼요. 에이전트도 브라우저 없이 읽을 수 있어요.",
     rawLinks: rawLinks(
       { href: "/llms.ko.txt", description: "에이전트가 읽는 한국어 문서·아카이브 목차예요." },
       "회사 하나의 DESIGN.md 원본 Markdown이에요. 링크는 토스 파일을 열어요.",
@@ -1088,12 +1088,12 @@ const ja: BaseDictionary = {
     partsTitle: "アーカイブと CLI",
     archive: {
       name: "アーカイブ",
-      body: "各 DESIGN.md には1社分の色、書体、余白、コンポーネント、トーンが書かれています。検証済みのファイルには、値ごとに読み取った場所も記録されています。ファイルを開いてコピーやダウンロードができるほか、`oh-my-design.kr/<id>/design.md` から原文を直接取得できます。ここまでは CLI なしで使えます。",
+      body: "各 DESIGN.md には1社分の色、書体、余白、コンポーネント、トーンが書かれています。検証済みのファイルには、値ごとに読み取った場所も記録されています。ファイルを開いてコピーしたり、お使いのエージェントにつないだりできるほか、`oh-my-design.kr/<id>/design.md` から原文を直接取得できます。ここまでは CLI なしで使えます。",
       action: "アーカイブを開く",
     },
     cli: {
       name: "oh-my-design-cli",
-      body: `コマンド一つで、フルバンドルの ${N.skills} スキル（${N.public} の公開スキルと、それらが呼び出す内部スキル）、${N.agents}個の専門エージェント、アーカイブのオフライン版が Claude Code、Codex、OpenCode、Cursor にインストールされます。各ツールには、そのツールが対応しているものだけが入ります。スキルはプロジェクトの DESIGN.md を用意し、UI を変更するたびにその内容に従います。`,
+      body: `コマンド一つで、フルバンドルの ${N.skills} スキル（${N.public} の公開スキルと、それらが呼び出す内部スキル）、${N.agents}個の専門エージェント、アーカイブのオフライン版が Claude Code、Codex、OpenCode、Grok Build にインストールされます。各ツールには、そのツールが対応しているものだけが入ります。スキルはプロジェクトの DESIGN.md を用意し、UI を変更するたびにその内容に従います。`,
       action: "CLI をインストール",
     },
     installTitle: "インストール",
@@ -1134,7 +1134,7 @@ const ja: BaseDictionary = {
     title: "クイックスタート",
     lead: "CLI をインストールして確認し、目に見える変更を一つ依頼します。所要時間は5分ほどです。",
     prerequisitesTitle: "必要なもの",
-    prerequisites: ["Node.js 18以上", "プロジェクトのリポジトリ", "Claude Code、Codex、OpenCode、Cursor のいずれか"],
+    prerequisites: ["Node.js 18以上", "プロジェクトのリポジトリ", "Claude Code、Codex、OpenCode、Grok Build のいずれか"],
     stepsTitle: "手順",
     steps: [
       { title: "CLI をインストールする", body: "プロジェクトルートで実行してください。対話式のインストーラーがお使いのコーディングエージェントを検出し、選んだものにバンドル一式をインストールします。", command: CLI_INSTALL_COMMAND },
@@ -1148,10 +1148,10 @@ const ja: BaseDictionary = {
       { name: "Claude Code", body: "スキル、サブエージェント、カタログをインストールし、プロジェクトのフックを既存の設定に安全にマージします。", command: "npx oh-my-design-cli@latest install-skills --agent claude-code --all" },
       { name: "Codex", body: "スキル、指示を組み込んだエージェントロール、補助ツール、ローカルのリファレンスカタログをインストールします。", command: "npx oh-my-design-cli@latest install-skills --agent codex --all" },
       { name: "OpenCode", body: "スキル、ネイティブのサブエージェント、オフラインで使えるカタログをインストールします。プロジェクト単位のインストール先は `.opencode` です。`--global` を付けると `~/.config/opencode` に入り、`doctor --global` で確認できます。", command: "npx oh-my-design-cli@latest install-skills --agent opencode --all" },
-      { name: "Cursor", body: "ネイティブの Agent Skills 32 個、DESIGN.md 用の小さなブートストラップルール、共有カタログをインストールします。`--cursor-rule-only` は古いクライアントでのみ使ってください。", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
+      { name: "Grok Build", body: "ネイティブの Agent Skills 32 個、DESIGN.md 用の小さなブートストラップルール、共有カタログをインストールします。`--cursor-rule-only` は古いクライアントでのみ使ってください。", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
     ],
     rawTitle: "CLI なしで DESIGN.md を使う",
-    rawBody: "アーカイブのファイルはすべてプレーンな Markdown です。ファイルのページからコピーやダウンロードができ、URL を指定すれば直接取得できます。エージェントもブラウザなしで読めます。",
+    rawBody: "アーカイブのファイルはすべてプレーンな Markdown です。ファイルのページからコピーでき、URL を指定すれば直接取得できます。エージェントもブラウザなしで読めます。",
     rawLinks: rawLinks(
       { href: "/llms.ja.txt", description: "エージェントが読むための、日本語のドキュメントとアーカイブの目次です。" },
       "1社分の DESIGN.md を、Markdown の原文のまま取得できます。リンク先は Toss のファイルです。",
@@ -1397,12 +1397,12 @@ const zhCn: BaseDictionary = {
     partsTitle: "资料库与 CLI",
     archive: {
       name: "资料库",
-      body: "每份 DESIGN.md 记录一家公司的颜色、字体、间距、组件和语气；经过验证的文件还会标明每个值的出处。打开文件后可以复制或下载，也可以直接从 `oh-my-design.kr/<id>/design.md` 获取原始文件。以上操作都不需要 CLI。",
+      body: "每份 DESIGN.md 记录一家公司的颜色、字体、间距、组件和语气；经过验证的文件还会标明每个值的出处。打开文件后可以复制，或连接你正在用的 AI 编程助手，也可以直接从 `oh-my-design.kr/<id>/design.md` 获取原始文件。以上操作都不需要 CLI。",
       action: "打开资料库",
     },
     cli: {
       name: "oh-my-design-cli",
-      body: `一条命令就能把完整套件的 ${N.skills} 个技能（${N.public} 个公开技能和它们调用的内部技能）、${N.agents} 个专业智能体和资料库的离线副本安装到 Claude Code、Codex、OpenCode 和 Cursor，每个工具只安装它支持的部分。这些技能会为项目建立 DESIGN.md，之后每次修改 UI 都以它为准。`,
+      body: `一条命令就能把完整套件的 ${N.skills} 个技能（${N.public} 个公开技能和它们调用的内部技能）、${N.agents} 个专业智能体和资料库的离线副本安装到 Claude Code、Codex、OpenCode 和 Grok Build，每个工具只安装它支持的部分。这些技能会为项目建立 DESIGN.md，之后每次修改 UI 都以它为准。`,
       action: "安装 CLI",
     },
     installTitle: "安装",
@@ -1443,7 +1443,7 @@ const zhCn: BaseDictionary = {
     title: "快速开始",
     lead: "安装 CLI 并检查安装结果，然后提出一处看得见的改动。大约需要 5 分钟。",
     prerequisitesTitle: "准备工作",
-    prerequisites: ["Node.js 18 或更高版本", "一个项目代码仓库", "Claude Code、Codex、OpenCode、Cursor 任选其一"],
+    prerequisites: ["Node.js 18 或更高版本", "一个项目代码仓库", "Claude Code、Codex、OpenCode、Grok Build 任选其一"],
     stepsTitle: "操作步骤",
     steps: [
       { title: "安装 CLI", body: "在项目根目录运行。交互式安装会检测你已经在用的 AI 编程助手，并把完整套件安装到你选中的工具中。", command: CLI_INSTALL_COMMAND },
@@ -1457,10 +1457,10 @@ const zhCn: BaseDictionary = {
       { name: "Claude Code", body: "安装技能、子代理和参考目录，并把项目 hooks 安全地合并到现有设置中。", command: "npx oh-my-design-cli@latest install-skills --agent claude-code --all" },
       { name: "Codex", body: "安装技能、内置指令的智能体角色、辅助工具和本地参考目录。", command: "npx oh-my-design-cli@latest install-skills --agent codex --all" },
       { name: "OpenCode", body: "安装技能、原生子代理和离线参考目录。项目级安装位于 `.opencode`；使用 `--global` 时安装到 `~/.config/opencode`，并用 `doctor --global` 检查。", command: "npx oh-my-design-cli@latest install-skills --agent opencode --all" },
-      { name: "Cursor", body: "安装原生 Agent Skills 32 个、一条精简的 DESIGN.md 引导规则和共享参考目录。仅在旧版客户端上使用 `--cursor-rule-only`。", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
+      { name: "Grok Build", body: "安装原生 Agent Skills 32 个、一条精简的 DESIGN.md 引导规则和共享参考目录。仅在旧版客户端上使用 `--cursor-rule-only`。", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
     ],
     rawTitle: "不安装 CLI 也能用 DESIGN.md",
-    rawBody: "资料库里的文件都是普通的 Markdown。可以在文件页面复制或下载，也可以直接用 URL 获取。AI 编程助手不需要浏览器也能读取。",
+    rawBody: "资料库里的文件都是普通的 Markdown。可以在文件页面复制，也可以直接用 URL 获取。AI 编程助手不需要浏览器也能读取。",
     rawLinks: rawLinks(
       { href: "/llms.zh-cn.txt", description: "供 AI 编程助手读取的简体中文文档与资料库索引。" },
       "一家公司的 DESIGN.md 原始 Markdown。这个链接打开的是 Toss 的文件。",
@@ -1706,12 +1706,12 @@ const zhTw: BaseDictionary = {
     partsTitle: "典藏與 CLI",
     archive: {
       name: "典藏",
-      body: "一份 DESIGN.md 記錄一家企業的色彩、字型、間距、元件與語氣；經過驗證的檔案還會為每個數值註明出處。打開任一份就能複製或下載，也可以從 `oh-my-design.kr/<id>/design.md` 直接取得原始檔。這些都不需要 CLI。",
+      body: "一份 DESIGN.md 記錄一家企業的色彩、字型、間距、元件與語氣；經過驗證的檔案還會為每個數值註明出處。打開任一份就能複製，或連接你正在使用的 AI 程式助理，也可以從 `oh-my-design.kr/<id>/design.md` 直接取得原始檔。這些都不需要 CLI。",
       action: "瀏覽典藏",
     },
     cli: {
       name: "oh-my-design-cli",
-      body: `一行指令，就能把完整套件的 ${N.skills} 個技能（${N.public} 個公開技能與它們呼叫的內部技能）、${N.agents} 個專業代理和典藏的離線副本裝進 Claude Code、Codex、OpenCode 與 Cursor，每個工具只會裝進它支援的部分。這些技能會為專案建立 DESIGN.md，之後每次修改 UI 都會遵循它。`,
+      body: `一行指令，就能把完整套件的 ${N.skills} 個技能（${N.public} 個公開技能與它們呼叫的內部技能）、${N.agents} 個專業代理和典藏的離線副本裝進 Claude Code、Codex、OpenCode 與 Grok Build，每個工具只會裝進它支援的部分。這些技能會為專案建立 DESIGN.md，之後每次修改 UI 都會遵循它。`,
       action: "安裝 CLI",
     },
     installTitle: "安裝",
@@ -1752,7 +1752,7 @@ const zhTw: BaseDictionary = {
     title: "快速開始",
     lead: "安裝 CLI 並確認安裝結果，再請 AI 程式助理做出一個看得見的改變。整個過程大約 5 分鐘。",
     prerequisitesTitle: "事前準備",
-    prerequisites: ["Node.js 18 或更新版本", "專案的程式碼儲存庫", "Claude Code、Codex、OpenCode 或 Cursor"],
+    prerequisites: ["Node.js 18 或更新版本", "專案的程式碼儲存庫", "Claude Code、Codex、OpenCode 或 Grok Build"],
     stepsTitle: "操作步驟",
     steps: [
       { title: "安裝 CLI", body: "在專案根目錄執行。互動式安裝會找出你已經在用的 AI 程式助理，再把完整套件裝進你選的那幾個。", command: CLI_INSTALL_COMMAND },
@@ -1766,10 +1766,10 @@ const zhTw: BaseDictionary = {
       { name: "Claude Code", body: "安裝技能、子代理與參考庫，並把專案的 hooks 合併進你現有的設定。", command: "npx oh-my-design-cli@latest install-skills --agent claude-code --all" },
       { name: "Codex", body: "安裝技能、內含指示的代理角色、輔助工具，以及本機參考庫。", command: "npx oh-my-design-cli@latest install-skills --agent codex --all" },
       { name: "OpenCode", body: "安裝技能、原生子代理與離線參考庫。專案安裝會放在 `.opencode`；加上 `--global` 則放在 `~/.config/opencode`，並用 `doctor --global` 檢查。", command: "npx oh-my-design-cli@latest install-skills --agent opencode --all" },
-      { name: "Cursor", body: "安裝內容：原生 Agent Skills 32 個、精簡的 DESIGN.md 啟動規則，以及共用參考庫。只有舊版用戶端才需要 `--cursor-rule-only`。", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
+      { name: "Grok Build", body: "安裝內容：原生 Agent Skills 32 個、精簡的 DESIGN.md 啟動規則，以及共用參考庫。只有舊版用戶端才需要 `--cursor-rule-only`。", command: "npx oh-my-design-cli@latest install-skills --agent cursor --all" },
     ],
     rawTitle: "不安裝 CLI，直接使用 DESIGN.md",
-    rawBody: "典藏中的檔案都是一般的 Markdown。可以在檔案頁面複製或下載，也能直接用網址取得。AI 程式助理不必開瀏覽器也能讀取。",
+    rawBody: "典藏中的檔案都是一般的 Markdown。可以在檔案頁面複製，也能直接用網址取得。AI 程式助理不必開瀏覽器也能讀取。",
     rawLinks: rawLinks(
       { href: "/llms.zh-tw.txt", description: "給 AI 程式助理讀的繁體中文索引，涵蓋這份文件與典藏。" },
       "單一企業 DESIGN.md 的原始 Markdown。此連結會開啟 Toss 的檔案。",

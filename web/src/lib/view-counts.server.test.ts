@@ -1,12 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { fetchPageViews, getViewCounts, ITEM_PATH_RE, viewsById } from "./view-counts.server";
-import { defaultOrder, type ArchiveRow } from "@/app/(en)/design-systems/archive-rows.server";
-
-const row = (id: string, installs = 0, views = 0): ArchiveRow =>
-  ({ id, name: id, installs, views, updated: "", region: "other", domain: "saas" }) as unknown as ArchiveRow;
 
 describe("GA4 page views", () => {
-  it("is empty without credentials (local and CI builds), so the archive keeps its old order", async () => {
+  it("is empty without credentials (local and CI builds), so the list keeps its fixed order", async () => {
     expect(process.env.GOOGLE_SA_KEY_JSON).toBeUndefined();
     expect(await getViewCounts()).toEqual({});
   });
@@ -52,22 +48,5 @@ describe("GA4 page views", () => {
   it("throws on a GA4 error instead of returning a partial list", async () => {
     const fail = (async () => new Response("denied", { status: 403 })) as unknown as typeof fetch;
     await expect(fetchPageViews("t", "1", undefined, fail)).rejects.toThrow("403");
-  });
-});
-
-describe("default order", () => {
-  it("ranks by installs, then 30-day views, then the incoming order", () => {
-    const rows = [row("a", 5), row("b", 0, 40), row("c", 9), row("d", 0, 40), row("e", 5, 3)];
-    expect(defaultOrder(rows).map((r) => r.id)).toEqual(["c", "e", "a", "b", "d"]);
-  });
-
-  it("without any counts keeps the incoming order", () => {
-    expect(defaultOrder([row("a"), row("b"), row("c")]).map((r) => r.id)).toEqual(["a", "b", "c"]);
-  });
-
-  it("does not reorder the array it was given", () => {
-    const rows = [row("a"), row("b", 1)];
-    defaultOrder(rows);
-    expect(rows.map((r) => r.id)).toEqual(["a", "b"]);
   });
 });

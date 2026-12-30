@@ -1,0 +1,583 @@
+{
+ "id": "line",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "home-2026-12",
+   "kind": "marketing",
+   "url": "https://line.me/en/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "home-ja",
+   "kind": "marketing",
+   "url": "https://line.me/ja/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "typography-2026-12",
+   "kind": "design-system",
+   "url": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "ly-corporate",
+   "kind": "corporate",
+   "url": "https://www.lycorp.co.jp/ja/",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "home-live-2026-12",
+   "kind": "product-surface",
+   "url": "https://line.me/en/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "home-ja-live",
+   "kind": "product-surface",
+   "url": "https://line.me/ja/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "typography-doc-2026-12",
+   "kind": "official-doc",
+   "url": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "ly-corporate-live",
+   "kind": "product-surface",
+   "url": "https://www.lycorp.co.jp/ja/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "line-seed-page",
+   "kind": "official-doc",
+   "url": "https://seed.line.me/index_en.html",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "System",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "ios": [
+   "SF Pro Text",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "ios-japanese": [
+   "Hiragino Sans",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "ios-chinese": [
+   "PingFang",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "ios-korean": [
+   "Apple SD Gothic Neo",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "ios-thai": [
+   "Thonburi",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "android": [
+   "Roboto",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "android-japanese": [
+   "Noto Sans CJK JP",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "android-chinese": [
+   "Noto Sans CJK TC",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "android-korean": [
+   "Noto Sans CJK KR",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "android-thai": [
+   "Noto Sans CJK Thai",
+   "typography-2026-12",
+   "typography-doc-2026-12",
+   "official-doc"
+  ],
+  "display": [
+   "LINESeed",
+   "home-2026-12",
+   "home-live-2026-12",
+   "computed-style"
+  ],
+  "web": [
+   "Arial",
+   "home-2026-12",
+   "home-live-2026-12",
+   "computed-style"
+  ],
+  "corporate": [
+   "LINESeedJP",
+   "ly-corporate",
+   "ly-corporate-live",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "System": {
+   "name": "the system face of each phone (iOS SF Pro, Hiragino Sans, Apple SD Gothic Neo; Android Roboto, Noto Sans CJK)",
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "LINE Messenger",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "distribution": "none-asserted",
+   "note": "LINE Design System for Messenger 3.5 selects the system font of each OS and lists the faces for iOS and for Android.",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "SF Pro Text": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "Messenger on iOS",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "distribution": "none-asserted",
+   "note": "With SF Pro Display for large sizes; Light, Regular, Medium, Semibold, Bold and Heavy.",
+   "platforms": [
+    "ios"
+   ]
+  },
+  "Hiragino Sans": {
+   "scripts": [
+    "kana"
+   ],
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "Messenger on iOS",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "distribution": "none-asserted",
+   "note": "Weights W3, W6 and W7.",
+   "platforms": [
+    "ios"
+   ]
+  },
+  "PingFang": {
+   "scripts": [
+    "han-hant",
+    "han-hans"
+   ],
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "Messenger on iOS",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "distribution": "none-asserted",
+   "note": "Regular, Medium and Semibold.",
+   "platforms": [
+    "ios"
+   ]
+  },
+  "Apple SD Gothic Neo": {
+   "scripts": [
+    "hangul"
+   ],
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "Messenger on iOS",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "distribution": "none-asserted",
+   "note": "Light, Regular, Medium, Semibold and Bold.",
+   "platforms": [
+    "ios"
+   ]
+  },
+  "Thonburi": {
+   "scripts": [
+    "thai"
+   ],
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "Messenger on iOS",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "distribution": "none-asserted",
+   "note": "Regular, Bold and Extrabold.",
+   "platforms": [
+    "ios"
+   ]
+  },
+  "Roboto": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "Messenger on Android",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "note": "Regular and Bold.",
+   "distribution": "public",
+   "licence": "OFL-1.1",
+   "platforms": [
+    "android"
+   ]
+  },
+  "Noto Sans CJK JP": {
+   "scripts": [
+    "kana"
+   ],
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "Messenger on Android",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "note": "Regular and Bold.",
+   "distribution": "public",
+   "licence": "OFL-1.1",
+   "platforms": [
+    "android"
+   ]
+  },
+  "Noto Sans CJK TC": {
+   "scripts": [
+    "han-hant"
+   ],
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "Messenger on Android",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "note": "Regular and Bold.",
+   "distribution": "public",
+   "licence": "OFL-1.1",
+   "platforms": [
+    "android"
+   ]
+  },
+  "Noto Sans CJK KR": {
+   "scripts": [
+    "hangul"
+   ],
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "Messenger on Android",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "note": "Regular and Bold.",
+   "distribution": "public",
+   "licence": "OFL-1.1",
+   "platforms": [
+    "android"
+   ]
+  },
+  "Noto Sans CJK Thai": {
+   "scripts": [
+    "thai"
+   ],
+   "evidence": [
+    "official-product-use"
+   ],
+   "surface": "Messenger on Android",
+   "source": "https://designsystem.line.me/LDSM/foundation/typography-ex-en/",
+   "note": "Regular and Bold. LINE's name for it; Noto publishes its Thai as Noto Sans Thai.",
+   "distribution": "unresolved",
+   "platforms": [
+    "android"
+   ]
+  },
+  "LINESeed": {
+   "scripts": [
+    "latin"
+   ],
+   "surface": "headlines of line.me and of the design-system pages",
+   "note": "Drawn with Dalton Maag (Latin) and Sandoll (Hangul); opened to everyone on Hangul Day 2022. Messenger does not use it.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "LINESeedJP": {
+   "name": "LINE Seed JP",
+   "scripts": [
+    "kana",
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use",
+    "official-distributed-asset"
+   ],
+   "surface": "every text of lycorp.co.jp, the company behind LINE",
+   "source": "https://seed.line.me/index_jp.html",
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "note": "Also on Google Fonts, in Thin, Regular, Bold and ExtraBold.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "Arial": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "text of line.me",
+   "source": "https://line.me/en/",
+   "distribution": "none-asserted",
+   "note": "The page asks for \"SFPro\", loads no such file, and falls to Arial; Japanese falls to the face of the reader's system.",
+   "platforms": [
+    "web"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "surface": "typography-2026-12",
+   "source": "typography-doc-2026-12",
+   "method": "official-doc",
+   "roles": {
+    "heading-1": {
+     "fontSize": "24px",
+     "fontWeight": 900,
+     "use": "Messenger heading 1, Heavy; LINE gives 24 points, carried over to px one for one"
+    },
+    "heading-2": {
+     "fontSize": "17px",
+     "fontWeight": 700,
+     "use": "Messenger heading 2, Bold; LINE gives 17 points, carried over to px one for one"
+    },
+    "heading-3": {
+     "fontSize": "14px",
+     "fontWeight": 700,
+     "use": "Messenger heading 3, Bold; LINE gives 14 points, carried over to px one for one"
+    },
+    "heading-4": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "use": "Messenger heading 4, Regular; LINE gives 13 points, carried over to px one for one"
+    },
+    "title-1": {
+     "fontSize": "23px",
+     "fontWeight": 700,
+     "use": "Messenger title 1, Bold; LINE gives 23 points, carried over to px one for one"
+    },
+    "title-2": {
+     "fontSize": "19px",
+     "fontWeight": 600,
+     "use": "Messenger title 2, Semibold or Bold; LINE gives 19 points, carried over to px one for one"
+    },
+    "title-3": {
+     "fontSize": "16px",
+     "fontWeight": 500,
+     "use": "Messenger title 3, Medium or Semibold; LINE gives 16 points, carried over to px one for one"
+    },
+    "title-4": {
+     "fontSize": "15px",
+     "fontWeight": 500,
+     "use": "Messenger title 4, Medium or Semibold; LINE gives 15 points, carried over to px one for one"
+    },
+    "title-5": {
+     "fontSize": "14px",
+     "fontWeight": 500,
+     "use": "Messenger title 5, Medium or Semibold; LINE gives 14 points, carried over to px one for one"
+    },
+    "body-1": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "use": "Messenger body 1, Regular; LINE gives 16 points, carried over to px one for one"
+    },
+    "body-2": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "use": "Messenger body 2, Regular; LINE gives 14 points, carried over to px one for one"
+    },
+    "body-3": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "use": "Messenger body 3, Regular; LINE gives 13 points, carried over to px one for one"
+    },
+    "body-4": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "use": "Messenger body 4, the smallest recommended, Regular; LINE gives 12 points, carried over to px one for one"
+    }
+   },
+   "family": [
+    "SF Pro Text, Roboto, sans-serif",
+    "typography-2026-12",
+    "typography-doc-2026-12",
+    "official-doc"
+   ]
+  },
+  {
+   "surface": "home-2026-12",
+   "source": "home-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "marketing-title": {
+     "fontSize": "40px",
+     "fontWeight": 700,
+     "lineHeight": "48px",
+     "use": "line.me service title"
+    },
+    "marketing-product": {
+     "fontSize": "22px",
+     "fontWeight": 700,
+     "lineHeight": "26px",
+     "use": "line.me product name"
+    },
+    "marketing-lead": {
+     "fontSize": "20px",
+     "fontWeight": 400,
+     "lineHeight": "32px",
+     "use": "line.me introduction"
+    },
+    "marketing-body": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "20.01px",
+     "use": "line.me description"
+    }
+   },
+   "family": [
+    "Arial, sans-serif",
+    "home-2026-12",
+    "home-live-2026-12",
+    "computed-style"
+   ]
+  },
+  {
+   "surface": "ly-corporate",
+   "source": "ly-corporate-live",
+   "method": "computed-style",
+   "roles": {
+    "corporate-heading": {
+     "fontSize": "24px",
+     "fontWeight": 700,
+     "lineHeight": "29.76px",
+     "letterSpacing": "1.6px",
+     "fontFamily": "LINESeedJP, sans-serif",
+     "use": "lycorp.co.jp section title"
+    },
+    "corporate-title": {
+     "fontSize": "18px",
+     "fontWeight": 700,
+     "lineHeight": "27px",
+     "letterSpacing": "0.96px",
+     "fontFamily": "LINESeedJP, sans-serif",
+     "use": "lycorp.co.jp story title"
+    },
+    "corporate-body": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "24px",
+     "letterSpacing": "0.96px",
+     "fontFamily": "LINESeedJP, sans-serif",
+     "use": "lycorp.co.jp text"
+    },
+    "corporate-menu": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "17.36px",
+     "letterSpacing": "1.6px",
+     "fontFamily": "LINESeedJP, sans-serif",
+     "use": "lycorp.co.jp menu"
+    },
+    "corporate-label": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "19.8px",
+     "letterSpacing": "0.96px",
+     "fontFamily": "LINESeedJP, sans-serif",
+     "use": "lycorp.co.jp small links"
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "LINE Seed",
+   "value": "\"a Geometric typeface with some Gothic influences\"; EN, JP, KR, TH, TW; OFL-1.1",
+   "url": "https://seed.line.me/index_en.html"
+  },
+  {
+   "claim": "LINE Seed: made by",
+   "value": "Dalton Maag (Latin), Sandoll (Hangul); public on Hangul Day 2022",
+   "url": "https://en.sandoll.co.kr/Story/?bmode=view&idx=19496329"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "LINE Seed",
+   "script": "kana",
+   "family": "M PLUS Rounded 1c",
+   "target": "line.seed-jp",
+   "prose": true,
+   "reason": {
+    "en": "a relative on Google Fonts with soft ends, equal in size and darkness"
+   }
+  },
+  {
+   "for": "LINE Seed",
+   "script": "kana",
+   "family": "M PLUS 1p",
+   "target": "line.seed-jp",
+   "prose": true,
+   "reason": {
+    "en": "the same skeleton with square ends, equal in size"
+   }
+  },
+  {
+   "for": "LINE Seed",
+   "script": "latin",
+   "family": "Be Vietnam Pro",
+   "target": "line.seed-jp",
+   "prose": true,
+   "reason": {
+    "en": "chosen for its round, open letters, not as the nearest: 5% narrower and 6% taller in the x-height; Comfortaa measures nearer (score 0.025 against 0.051)"
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "LINESeed, sans-serif",
+   "roles": [
+    "marketing-hero",
+    "marketing-service"
+   ],
+   "surface": "home-2026-12",
+   "source": "home-live-2026-12",
+   "method": "computed-style"
+  }
+ ]
+}

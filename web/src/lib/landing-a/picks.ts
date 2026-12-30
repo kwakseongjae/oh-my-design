@@ -7,6 +7,8 @@
  * slot is refilled from the same region, never shown with a guessed value.
  */
 
+import type { TypePick } from "./resolve";
+
 /* Round 5: the cap set moved to data/hero-caps.json (per locale) and brand/pale is now
  * computed from the logo fills (lib/landing-a/caps.ts) — the same nine Korean logo caps,
  * plus three native-glyph caps of verified JP refs on /ja and TW refs on /zh-tw until
@@ -17,15 +19,25 @@
  * from brand-svg.json where one is stored (toss, karrot, kakaobank, banksalad, freee — every
  * sample-screen slot resolved). Round 8: freee (JP, full coverage after the measured button
  * backfill, official logo) opens /ja; line stays (official icon, flat chip only — risk_tier
- * high; its unresolved slots render as silent defaults); 104 (TW, glyph chip until a verified
- * logo is stored) opens /zh-tw.
+ * high; its unresolved slots render as silent defaults); thsr (TW, glyph chip: its one
+ * official file is a lockup with a wide margin, unreadable at 20px) opens /zh-tw since 2026-12-30,
+ * when 104, which did, left the catalogue.
  */
-export const GEN_UI_IDS = ["toss", "karrot", "kakaobank", "banksalad", "freee", "line", "104"] as const;
+export const GEN_UI_IDS = ["toss", "karrot", "kakaobank", "banksalad", "freee", "line", "thsr"] as const;
 
 /** Where a company's primary button is ambiguous, the component the reference names as its product button. */
 export const GEN_UI_PREFERRED_BUTTON: Readonly<Record<string, string>> = {
   toss: "tds-button",
   line: "box-button-primary",
+};
+
+/**
+ * The sizes a sample screen is set in, where a reference names its steps by number or by purpose and the resolver's names
+ * (h3, body, body-small) find nothing. Karrot's are SEED V3's own names: the sample is as wide as a phone, and SEED titles
+ * a phone screen with screenTitle (26px bold); 28px and up are for wider screens.
+ */
+export const GEN_UI_PREFERRED_TYPE: Readonly<Record<string, TypePick>> = {
+  karrot: { head: "screenTitle", bod: "articleBody", small: "articleNote" },
 };
 
 /**
@@ -40,14 +52,13 @@ export const GEN_UI_PREFERRED_CARD: Readonly<Record<string, string>> = {
   kakaobank: "link-row",
   banksalad: "safety-card",
   freee: "segment-card",
-  "104": "company-card",
 };
 
 /**
  * Round 11 (owner #11): each company gets a sample of its main product, drawn only from the
  * tokens its reference claims (components/brand-a/journey/screens.tsx).
  */
-export type ScreenKind = "transfer" | "listing" | "account" | "assets" | "ledger" | "job" | "chats";
+export type ScreenKind = "transfer" | "listing" | "account" | "assets" | "ledger" | "trips" | "chats";
 
 /**
  * The OmD prop beside each sample screen (lib/landing-a/props.ts): a generic object OmD made, never a
@@ -61,7 +72,7 @@ export const GEN_UI_PROP = {
   banksalad: "chart-bars",
   freee: "receipt",
   line: "chat-bubble",
-  "104": "briefcase",
+  thsr: "check-badge",
 } as const;
 export const GEN_UI_SCREEN: Readonly<Record<(typeof GEN_UI_IDS)[number], ScreenKind>> = {
   toss: "transfer",
@@ -70,11 +81,11 @@ export const GEN_UI_SCREEN: Readonly<Record<(typeof GEN_UI_IDS)[number], ScreenK
   banksalad: "assets",
   freee: "ledger",
   line: "chats",
-  "104": "job",
+  thsr: "trips",
 };
 
 /** Opening company of the gen-UI section per locale region. */
-export const GEN_UI_FIRST = { KR: "toss", JP: "freee", TW: "104" } as const;
+export const GEN_UI_FIRST = { KR: "toss", JP: "freee", TW: "thsr" } as const;
 
 /** Region order follows each locale's own heading. */
 export const REGION_ORDER = {

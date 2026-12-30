@@ -1,0 +1,28 @@
+/* The connect page (components/connect). Shared pieces are in kit/kit.css; roles only, so both schemes come from one rule. */
+.cn-hero{text-align:center;padding:104px 0 64px}
+.kit .cn-hero h1{font-size:72px}
+.kit .cn-hero p{margin-top:20px;font-size:20px;line-height:1.65;color:var(--sq-ink-2);text-wrap:balance}
+.cn-address{display:inline-flex;align-items:center;gap:22px;max-width:100%;margin-top:32px;padding:6px 6px 6px 26px;border-radius:var(--sq-r-pill);background:var(--sq-panel)}
+.kit .cn-address code{font-size:16px}
+
+/* the one picked: what to give it, and how it went */
+.cn-shown{margin-top:6px;scroll-margin-bottom:24px}
+.cn-how{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.cn-how[hidden]{display:none}
+.cn-how .kit-card{padding:30px}
+.cn-how .kit-agent{--size:60px}
+.kit .cn-how h2{margin:20px 0 22px;font-size:24px;font-weight:650;letter-spacing:-.026em;line-height:1.35;text-align:left}
+.cn-how .kit-card code{display:block;margin-top:8px;line-height:1.7;white-space:pre-wrap;color:var(--sq-ink-2);word-break:normal}
+.cn-how .kit-card>small{display:block;margin-top:16px}
+
+@media (max-width:760px){
+  .cn-hero{padding:52px 6px 32px}
+  .kit .cn-hero h1{font-size:40px}
+  .kit .cn-hero p{font-size:17px;margin-top:12px}
+  .cn-address{gap:10px;padding-left:18px}
+  .kit .cn-address code{font-size:13px;white-space:nowrap}
+  .cn-address .kit-pill svg{display:none}
+  .cn-address .kit-pill{height:44px;padding:0 16px;font-size:15px}
+  .cn-how{grid-template-columns:minmax(0,1fr)}
+  .cn-how .kit-card{padding:22px}
+}

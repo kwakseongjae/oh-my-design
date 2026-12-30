@@ -1,0 +1,669 @@
+{
+ "id": "apple",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "hig-typography",
+   "kind": "design-system",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "apple-home-2026-12",
+   "kind": "marketing",
+   "url": "https://www.apple.com/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "apple-kr",
+   "kind": "marketing",
+   "url": "https://www.apple.com/kr/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "apple-jp",
+   "kind": "marketing",
+   "url": "https://www.apple.com/jp/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "apple-tw",
+   "kind": "marketing",
+   "url": "https://www.apple.com/tw/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "apple-cn",
+   "kind": "marketing",
+   "url": "https://www.apple.com.cn/",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "hig-typography-doc",
+   "kind": "official-doc",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "apple-live-2026-12",
+   "kind": "product-surface",
+   "url": "https://www.apple.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "apple-kr-live",
+   "kind": "product-surface",
+   "url": "https://www.apple.com/kr/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "apple-jp-live",
+   "kind": "product-surface",
+   "url": "https://www.apple.com/jp/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "apple-tw-live",
+   "kind": "product-surface",
+   "url": "https://www.apple.com/tw/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "apple-cn-live",
+   "kind": "product-surface",
+   "url": "https://www.apple.com.cn/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "apple-fonts-page",
+   "kind": "official-doc",
+   "url": "https://developer.apple.com/fonts/",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "display": [
+   "SF Pro Display",
+   "apple-home-2026-12",
+   "apple-live-2026-12",
+   "computed-style"
+  ],
+  "text": [
+   "SF Pro Text",
+   "apple-home-2026-12",
+   "apple-live-2026-12",
+   "computed-style"
+  ],
+  "ios": [
+   "SF Pro",
+   "hig-typography",
+   "hig-typography-doc",
+   "official-doc"
+  ],
+  "macos": [
+   "SF Pro",
+   "hig-typography",
+   "hig-typography-doc",
+   "official-doc"
+  ],
+  "korean": [
+   "SF Pro KR",
+   "apple-kr",
+   "apple-kr-live",
+   "computed-style"
+  ],
+  "japanese": [
+   "SF Pro JP",
+   "apple-jp",
+   "apple-jp-live",
+   "computed-style"
+  ],
+  "traditional-chinese": [
+   "SF Pro TC",
+   "apple-tw",
+   "apple-tw-live",
+   "computed-style"
+  ],
+  "simplified-chinese": [
+   "SF Pro SC",
+   "apple-cn",
+   "apple-cn-live",
+   "computed-style"
+  ],
+  "mono": [
+   "SF Mono",
+   "hig-typography",
+   "hig-typography-doc",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "SF Pro": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "official-distributed-asset"
+   ],
+   "surface": "the system font of iOS, iPadOS, macOS, tvOS and visionOS",
+   "source": "https://developer.apple.com/fonts/",
+   "licence": "Apple San Francisco font licence: for registered Apple developers, or with Apple's written permission; only to make mock-ups of interfaces for software on iOS, OS X or tvOS",
+   "distribution": "none-asserted",
+   "note": "One family with nine weights and optical sizes; the system picks the size cut by itself. The download is for interface mock-ups.",
+   "platforms": [
+    "ios",
+    "macos",
+    "tvos",
+    "visionos"
+   ]
+  },
+  "SF Pro Display": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use",
+    "official-distributed-asset"
+   ],
+   "surface": "apple.com, large sizes; the display cut of SF Pro",
+   "source": "https://developer.apple.com/fonts/",
+   "licence": "Apple San Francisco font licence: for registered Apple developers, or with Apple's written permission; only to make mock-ups of interfaces for software on iOS, OS X or tvOS",
+   "distribution": "none-asserted",
+   "note": "A download for interface mock-ups, not a face to install in a product.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "SF Pro Text": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use",
+    "official-distributed-asset"
+   ],
+   "surface": "apple.com and developer.apple.com, body and controls; the text cut of SF Pro",
+   "source": "https://developer.apple.com/fonts/",
+   "licence": "Apple San Francisco font licence: for registered Apple developers, or with Apple's written permission; only to make mock-ups of interfaces for software on iOS, OS X or tvOS",
+   "distribution": "none-asserted",
+   "note": "A download for interface mock-ups, not a face to install in a product.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "SF Pro KR": {
+   "scripts": [
+    "hangul"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "apple.com/kr",
+   "source": "https://www.apple.com/kr/",
+   "distribution": "none-asserted",
+   "note": "Not among the downloads at developer.apple.com/fonts.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "SF Pro JP": {
+   "scripts": [
+    "kana"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "apple.com/jp",
+   "source": "https://www.apple.com/jp/",
+   "distribution": "none-asserted",
+   "note": "Not among the downloads at developer.apple.com/fonts.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "SF Pro TC": {
+   "scripts": [
+    "han-hant"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "apple.com/tw",
+   "source": "https://www.apple.com/tw/",
+   "distribution": "none-asserted",
+   "note": "Not among the downloads at developer.apple.com/fonts.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "SF Pro SC": {
+   "scripts": [
+    "han-hans"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "apple.com.cn",
+   "source": "https://www.apple.com.cn/",
+   "distribution": "none-asserted",
+   "note": "Not among the downloads at developer.apple.com/fonts.",
+   "platforms": [
+    "web"
+   ]
+  },
+  "SF Mono": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use",
+    "official-distributed-asset"
+   ],
+   "surface": "code on developer.apple.com, and Xcode",
+   "source": "https://developer.apple.com/fonts/",
+   "licence": null,
+   "distribution": "unresolved",
+   "note": "Apple offers a download; the two licences printed on that page are for San Francisco and San Francisco Compact and do not name SF Mono, so read the one that comes with the file.",
+   "platforms": [
+    "macos",
+    "web"
+   ]
+  }
+ },
+ "substitutes": {
+  "SF Pro Text": "apple.sf-text",
+  "SF Pro Display": "apple.sf-display",
+  "SF Pro KR": "apple.sf-kr"
+ },
+ "steps": [
+  {
+   "surface": "hig-typography",
+   "source": "hig-typography-doc",
+   "method": "official-doc",
+   "roles": {
+    "ios-large-title": {
+     "fontSize": "34px",
+     "fontWeight": 400,
+     "lineHeight": "41px",
+     "letterSpacing": "0.4px",
+     "use": "iOS text style; Apple gives 34 / 41 in points, carried over to px one for one"
+    },
+    "ios-title-1": {
+     "fontSize": "28px",
+     "fontWeight": 400,
+     "lineHeight": "34px",
+     "letterSpacing": "0.38px",
+     "use": "iOS text style; Apple gives 28 / 34 in points, carried over to px one for one"
+    },
+    "ios-title-2": {
+     "fontSize": "22px",
+     "fontWeight": 400,
+     "lineHeight": "28px",
+     "letterSpacing": "-0.26px",
+     "use": "iOS text style; Apple gives 22 / 28 in points, carried over to px one for one"
+    },
+    "ios-title-3": {
+     "fontSize": "20px",
+     "fontWeight": 400,
+     "lineHeight": "25px",
+     "letterSpacing": "-0.45px",
+     "use": "iOS text style; Apple gives 20 / 25 in points, carried over to px one for one"
+    },
+    "ios-headline": {
+     "fontSize": "17px",
+     "fontWeight": 600,
+     "lineHeight": "22px",
+     "letterSpacing": "-0.43px",
+     "use": "iOS text style; Apple gives 17 / 22 in points, carried over to px one for one"
+    },
+    "ios-body": {
+     "fontSize": "17px",
+     "fontWeight": 400,
+     "lineHeight": "22px",
+     "letterSpacing": "-0.43px",
+     "use": "iOS text style; Apple gives 17 / 22 in points, carried over to px one for one"
+    },
+    "ios-callout": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "21px",
+     "letterSpacing": "-0.31px",
+     "use": "iOS text style; Apple gives 16 / 21 in points, carried over to px one for one"
+    },
+    "ios-subhead": {
+     "fontSize": "15px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "letterSpacing": "-0.23px",
+     "use": "iOS text style; Apple gives 15 / 20 in points, carried over to px one for one"
+    },
+    "ios-footnote": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "lineHeight": "18px",
+     "letterSpacing": "-0.08px",
+     "use": "iOS text style; Apple gives 13 / 18 in points, carried over to px one for one"
+    },
+    "ios-caption-1": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "16px",
+     "letterSpacing": "0px",
+     "use": "iOS text style; Apple gives 12 / 16 in points, carried over to px one for one"
+    },
+    "ios-caption-2": {
+     "fontSize": "11px",
+     "fontWeight": 400,
+     "lineHeight": "13px",
+     "letterSpacing": "0.06px",
+     "use": "iOS text style; Apple gives 11 / 13 in points, carried over to px one for one"
+    },
+    "mac-large-title": {
+     "fontSize": "26px",
+     "fontWeight": 400,
+     "lineHeight": "32px",
+     "use": "macOS text style; Apple gives 26 / 32 in points, carried over to px one for one"
+    },
+    "mac-title-1": {
+     "fontSize": "22px",
+     "fontWeight": 400,
+     "lineHeight": "26px",
+     "use": "macOS text style; Apple gives 22 / 26 in points, carried over to px one for one"
+    },
+    "mac-title-2": {
+     "fontSize": "17px",
+     "fontWeight": 400,
+     "lineHeight": "22px",
+     "use": "macOS text style; Apple gives 17 / 22 in points, carried over to px one for one"
+    },
+    "mac-title-3": {
+     "fontSize": "15px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "use": "macOS text style; Apple gives 15 / 20 in points, carried over to px one for one"
+    },
+    "mac-headline": {
+     "fontSize": "13px",
+     "fontWeight": 700,
+     "lineHeight": "16px",
+     "use": "macOS text style; Apple gives 13 / 16 in points, carried over to px one for one"
+    },
+    "mac-body": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "lineHeight": "16px",
+     "use": "macOS text style; Apple gives 13 / 16 in points, carried over to px one for one"
+    },
+    "mac-callout": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "15px",
+     "use": "macOS text style; Apple gives 12 / 15 in points, carried over to px one for one"
+    },
+    "mac-subheadline": {
+     "fontSize": "11px",
+     "fontWeight": 400,
+     "lineHeight": "14px",
+     "use": "macOS text style; Apple gives 11 / 14 in points, carried over to px one for one"
+    },
+    "mac-footnote": {
+     "fontSize": "10px",
+     "fontWeight": 400,
+     "lineHeight": "13px",
+     "use": "macOS text style; Apple gives 10 / 13 in points, carried over to px one for one"
+    },
+    "mac-caption-1": {
+     "fontSize": "10px",
+     "fontWeight": 400,
+     "lineHeight": "13px",
+     "use": "macOS text style; Apple gives 10 / 13 in points, carried over to px one for one"
+    },
+    "mac-caption-2": {
+     "fontSize": "10px",
+     "fontWeight": 500,
+     "lineHeight": "13px",
+     "use": "macOS text style; Apple gives 10 / 13 in points, carried over to px one for one"
+    }
+   },
+   "family": [
+    "SF Pro, sans-serif",
+    "hig-typography",
+    "hig-typography-doc",
+    "official-doc"
+   ]
+  },
+  {
+   "surface": "apple-home-2026-12",
+   "source": "apple-live-2026-12",
+   "method": "computed-style",
+   "roles": {
+    "display-hero": {
+     "fontSize": "56px",
+     "fontWeight": 600,
+     "lineHeight": "60px",
+     "letterSpacing": "-0.28px",
+     "fontFamily": "SF Pro Display, sans-serif"
+    },
+    "section": {
+     "fontSize": "40px",
+     "fontWeight": 600,
+     "lineHeight": "44px",
+     "fontFamily": "SF Pro Display, sans-serif"
+    },
+    "tile-heading": {
+     "fontSize": "28px",
+     "fontWeight": 400,
+     "lineHeight": "32px",
+     "letterSpacing": "0.196px",
+     "fontFamily": "SF Pro Display, sans-serif"
+    },
+    "tile-copy": {
+     "fontSize": "21px",
+     "fontWeight": 400,
+     "lineHeight": "25px",
+     "letterSpacing": "0.23px",
+     "fontFamily": "SF Pro Display, sans-serif"
+    },
+    "link": {
+     "fontSize": "17px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "letterSpacing": "-0.37px",
+     "fontFamily": "SF Pro Text, sans-serif"
+    },
+    "body-small": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "18.0008px",
+     "letterSpacing": "-0.224px",
+     "fontFamily": "SF Pro Text, sans-serif"
+    },
+    "caption": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "16.0005px",
+     "letterSpacing": "-0.12px",
+     "fontFamily": "SF Pro Text, sans-serif"
+    }
+   }
+  },
+  {
+   "surface": "apple-kr",
+   "source": "apple-kr-live",
+   "method": "computed-style",
+   "roles": {
+    "korean-tile-heading": {
+     "fontSize": "28px",
+     "fontWeight": 400,
+     "lineHeight": "35px",
+     "letterSpacing": "0.2px",
+     "fontFamily": "SF Pro KR, sans-serif"
+    },
+    "korean-tile-copy": {
+     "fontSize": "21px",
+     "fontWeight": 400,
+     "lineHeight": "27px",
+     "letterSpacing": "0.23px",
+     "fontFamily": "SF Pro KR, sans-serif"
+    },
+    "korean-link": {
+     "fontSize": "17px",
+     "fontWeight": 400,
+     "lineHeight": "20px",
+     "fontFamily": "SF Pro KR, sans-serif"
+    },
+    "korean-caption": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "16px",
+     "fontFamily": "SF Pro KR, sans-serif"
+    }
+   }
+  },
+  {
+   "surface": "apple-jp",
+   "source": "apple-jp-live",
+   "method": "computed-style",
+   "roles": {
+    "japanese-tile-copy": {
+     "fontSize": "21px",
+     "fontWeight": 400,
+     "lineHeight": "26px",
+     "letterSpacing": "0.23px",
+     "fontFamily": "SF Pro JP, sans-serif"
+    },
+    "japanese-caption": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "lineHeight": "17px",
+     "fontFamily": "SF Pro JP, sans-serif"
+    }
+   }
+  },
+  {
+   "surface": "hig-typography",
+   "source": "hig-typography-doc",
+   "method": "computed-style",
+   "roles": {
+    "body": {
+     "fontSize": "17px",
+     "fontWeight": 400,
+     "lineHeight": "25px",
+     "letterSpacing": "-0.374px",
+     "fontFamily": "SF Pro Text, sans-serif",
+     "use": "developer.apple.com body text"
+    }
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "SF Pro",
+   "value": "system font of iOS, iPadOS, macOS, tvOS and visionOS; SF Compact on watchOS; New York as the serif",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+  },
+  {
+   "claim": "downloads",
+   "value": "SF Pro, SF Compact, SF Mono, New York, SF Arabic, Armenian, Georgian and Hebrew",
+   "url": "https://developer.apple.com/fonts/"
+  },
+  {
+   "claim": "San Francisco: licence",
+   "value": "use only as a registered Apple developer or with written permission, only for mock-ups of interfaces of software for iOS, OS X or tvOS; San Francisco Compact has its own, for watchOS only",
+   "url": "https://developer.apple.com/fonts/"
+  },
+  {
+   "claim": "SF Mono: licence",
+   "value": "not named in the licences printed on the download page",
+   "url": "https://developer.apple.com/fonts/"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "SF Pro Text",
+   "script": "latin",
+   "family": "Inter",
+   "target": "apple.sf-text",
+   "reason": {
+    "ko": "곧게 선 뼈대와 평평한 획 끝이 같고 너비와 높이도 거의 같습니다. 화면에서는 조금 더 진하게 보입니다.",
+    "en": "The same upright build and flat stroke ends, with almost the same width and height. It looks a little darker on screen."
+   }
+  },
+  {
+   "for": "SF Pro Display",
+   "script": "latin",
+   "family": "DM Sans",
+   "target": "apple.sf-display",
+   "reason": {
+    "ko": "큰 글자에서 너비와 높이가 거의 같습니다. 둥근 글자가 더 반듯한 원에 가까워 인상이 조금 가볍습니다.",
+    "en": "At large sizes the width and height are almost the same. Its round letters are closer to a true circle, so it feels a little lighter."
+   }
+  },
+  {
+   "for": "SF Pro KR",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "apple.sf-kr",
+   "reason": {
+    "ko": "같은 크기에서 가장 가까운 한글입니다. 애플의 한글이 작게 그려져 있어 눈에 띄게 넓고 옅게 보입니다.",
+    "en": "The nearest Hangul at the same size. Apple draws its own small, so this looks clearly wider and lighter."
+   }
+  },
+  {
+   "for": "SF Pro KR",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "apple.sf-kr",
+   "reason": {
+    "ko": "인터를 바탕으로 한 영문과 한 벌이라 애플의 영문과 한글이 함께 놓인 느낌에 가깝습니다. 글자는 더 넓습니다.",
+    "en": "Its Latin is based on Inter, so the pair feels close to Apple's Latin beside its Hangul. The letters are wider."
+   }
+  },
+  {
+   "for": "SF Pro JP",
+   "script": "kana",
+   "family": "M PLUS 2",
+   "target": "apple.sf-jp",
+   "atSize": "88%",
+   "reason": {
+    "en": "nothing fits at the same size; at 88% the height is right, and -0.07em tracking closes the width"
+   }
+  },
+  {
+   "for": "SF Pro JP",
+   "script": "kana",
+   "family": "Noto Sans JP",
+   "target": "apple.sf-jp",
+   "atSize": "88%",
+   "reason": {
+    "en": "as above, a little lighter"
+   }
+  },
+  {
+   "for": "SF Pro TC",
+   "script": "han-hant",
+   "family": "Noto Sans TC",
+   "target": "apple.sf-tc",
+   "atSize": "88.5%",
+   "reason": {
+    "en": "nothing fits at the same size; at 88.5% both width and height agree"
+   }
+  },
+  {
+   "for": "SF Pro SC",
+   "script": "han-hans",
+   "family": "Noto Sans SC",
+   "target": "apple.sf-sc",
+   "atSize": "88.8%",
+   "reason": {
+    "en": "nothing fits at the same size; at 88.8% both width and height agree"
+   }
+  }
+ ]
+}

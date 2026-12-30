@@ -1,0 +1,92 @@
+/* The /screens gallery (components/screens/screens-gallery.tsx, filter-select.tsx), from the still the owner chose on
+   2026-11-22 (b1-services, tools/screen-archive/make-browse-mocks.mjs on the screens branch: its .m-top, .m-bar and
+   .m-f rules, ported); the service cards are in screens-card.css. Loaded only by that route. The rights and takedown lines are in screens-ui.css.
+   Tokens: --sq-* (styles/brand-a.css); no new colours. Scale of 2026-11-21: page title .sq-page-title, controls md
+   (40px, 15/650; 44px on touch), card name 17/650. Prefix sq-gal- (the catalog showcase owns sq-sc-). */
+
+.sq-gal{padding-top:56px;padding-bottom:64px;word-break:keep-all;overflow-wrap:anywhere}
+.sq-gal-lede{margin:14px 0 0;max-width:640px;font-size:18px;line-height:1.6;color:var(--sq-ink-2)}
+
+/* the filter row: four filters on the left, the count on the right; it wraps on a phone */
+.sq-gal-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:36px}
+.sq-gal-filters{display:flex;flex-wrap:wrap;gap:8px}
+.sq-gal-count{margin:0;font-size:15px;color:var(--sq-ink-2);font-variant-numeric:tabular-nums}
+
+/* a filter: "나라 전체 ⌄". The value's cell stacks every option's label, hidden, so the control keeps one width */
+.sq-gal-f{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 16px;border-radius:var(--sq-r-ctl);background:var(--sq-paper);box-shadow:inset 0 0 0 1px var(--sq-guide);font-size:15px;line-height:1;color:var(--sq-ink-2);white-space:nowrap;transition:background-color .15s}
+.sq-gal-f:hover{background:var(--sq-cell)}
+.sq-gal-f:focus-visible{outline:2px solid var(--sq-focus);outline-offset:2px}
+.sq-gal-f[data-popup-open]{background:var(--sq-cell)}
+.sq-gal-f-v{display:inline-grid;font-weight:650;color:var(--sq-ink)}
+.sq-gal-f-v > span{grid-area:1/1}
+.sq-gal-f-w{visibility:hidden}
+.sq-gal-f-i{width:16px;height:16px;color:var(--sq-icon);flex-shrink:0;transition:transform .15s}
+.sq-gal-f[data-popup-open] .sq-gal-f-i{transform:rotate(180deg)}
+@media (hover:none),(pointer:coarse){.sq-gal-f{height:44px}}
+
+/* the list a filter opens (portalled to the body: it sets its own face) */
+.sq-gal-pos{z-index:40;outline:0}
+.sq-gal-menu{box-sizing:border-box;min-width:max(var(--anchor-width),160px);max-height:min(var(--available-height),360px);overflow-y:auto;padding:6px;border-radius:var(--sq-r-ctl);background:var(--sq-paper);box-shadow:0 0 0 1px var(--sq-guide-2),var(--sq-shadow-panel);font-family:var(--sq-f-en);font-size:15px;line-height:1.4;color:var(--sq-ink);outline:0;transform-origin:var(--transform-origin);transition:opacity .15s,transform .15s}
+.sq-gal-menu:lang(ko){font-family:var(--sq-f-ko)}
+.sq-gal-menu[data-starting-style],.sq-gal-menu[data-ending-style]{opacity:0;transform:translateY(-4px)}
+.sq-gal-opt{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px;padding:0 10px 0 12px;border-radius:var(--sq-r-inner);cursor:pointer;outline:0;user-select:none}
+.sq-gal-opt[data-highlighted]{background:var(--sq-cell)}
+.sq-gal-opt[data-selected]{font-weight:650}
+.sq-gal-opt-n{margin-left:auto;font-size:14px;color:var(--sq-ink-2);font-variant-numeric:tabular-nums}
+.sq-gal-opt-i{display:inline-flex;color:var(--sq-primary)}
+.sq-gal-opt-i svg{width:16px;height:16px}
+@media (hover:none),(pointer:coarse){.sq-gal-opt{min-height:44px}}
+
+/* the type view: one tile per screen of the chosen type, mobile stills six across (four on a tablet, two on a
+   phone), desktop stills three across (two, one); under each, the service's logo and name. The cards' grid and the
+   logo tile are in screens-card.css. */
+.sq-gal-tiles{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px}
+.sq-gal-tiles[data-device="desktop"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.sq-gal-tile{min-width:0}
+.sq-gal-tile a{display:block;color:var(--sq-ink);text-decoration:none}
+.sq-gal-tile-shot{position:relative;display:block;aspect-ratio:390/720;overflow:hidden;border-radius:var(--sq-r-card);background:var(--sq-band)}
+.sq-gal-tiles[data-device="desktop"] .sq-gal-tile-shot{aspect-ratio:1440/900}
+.sq-gal-tile-shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--sq-guide-2);pointer-events:none}
+.sq-gal-tile-shot img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.sq-gal-tile a:focus-visible{outline:none}
+.sq-gal-tile a:focus-visible .sq-gal-tile-shot{outline:2px solid var(--sq-focus);outline-offset:3px}
+@media (hover:hover){.sq-gal-tile a:hover .sq-gal-tile-shot img{transform:scale(1.02)}}
+.sq-gal-tile .sq-gal-cap{gap:8px;margin-top:10px}
+.sq-gal-tile .sq-gal-name{font-size:15px}
+.sq-gal-tile .sq-gal-logo.sq-logo{height:22px;min-width:22px}
+.sq-gal-tile .sq-gal-logo.sq-logo img{height:22px;max-width:66px}
+.sq-gal-tile .sq-gal-logo.sq-logo-fav img{width:22px}
+.sq-gal-tile .sq-gal-logo.sq-logo-dark img{height:16px}
+.sq-gal-tile-t{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--sq-ink-2)}
+
+/* no service matches */
+.sq-gal-empty{margin-top:48px;padding:48px 24px;border-radius:var(--sq-r-card);background:var(--sq-band);text-align:center;color:var(--sq-ink-2)}
+.sq-gal-empty p{margin:0;font-size:16px}
+.sq-gal-empty button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;margin-top:12px;padding:0 16px;border-radius:var(--sq-r-pill);background:var(--sq-paper);box-shadow:inset 0 0 0 1px var(--sq-guide);font-size:15px;font-weight:650;color:var(--sq-ink)}
+.sq-gal-empty button:hover{background:var(--sq-cell)}
+.sq-gal-empty button:focus-visible{outline:2px solid var(--sq-focus);outline-offset:2px}
+@media (hover:none),(pointer:coarse){.sq-gal-empty button{min-height:44px}}
+
+@media (prefers-reduced-motion:reduce){
+  .sq-gal-f,.sq-gal-f-i,.sq-gal-menu,.sq-gal-tile-shot img{transition:none}
+  .sq-gal-tile a:hover .sq-gal-tile-shot img{transform:none}
+}
+
+@media (max-width:1023px){
+  .sq-gal-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sq-gal-tiles[data-device="desktop"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .sq-gal{padding-top:32px}
+  .sq-gal-lede{font-size:16px}
+  .sq-gal-bar{margin-top:24px}
+  .sq-gal-f{padding:0 10px 0 14px}
+  .sq-gal-tiles{margin-top:24px}
+}
+@media (max-width:599px){
+  .sq-gal-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  .sq-gal-tiles[data-device="desktop"]{grid-template-columns:minmax(0,1fr);gap:28px}
+  /* two filters a row at 390 */
+  .sq-gal-filters{gap:6px}
+  .sq-gal-f{gap:6px;padding:0 8px 0 12px}
+}

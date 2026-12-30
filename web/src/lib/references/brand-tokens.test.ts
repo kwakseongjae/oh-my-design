@@ -36,7 +36,7 @@ describe("resolvePrimaryColor", () => {
 
 describe("absent stays absent", () => {
   it("returns null rather than a default when a reference lacks the value", () => {
-    expect(resolveUiFont(byId("naver"))).toBeNull(); // only "System" + corporate family
+    expect(resolveUiFont(byId("ably"))).toBeNull(); // a face per site, none named as the UI face
     expect(resolveUiFont(byId("toss"))).toBe("Toss Product Sans");
     expect(resolveCanvas(byId("toss"))).toBe("#ffffff");
     expect(resolveRadius(byId("toss"))).toEqual({ key: "md", px: 6 });

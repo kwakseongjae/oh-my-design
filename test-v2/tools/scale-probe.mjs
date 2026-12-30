@@ -14,12 +14,10 @@
  *   node scale-probe.mjs --only local        (r3 + r2)
  *   node scale-probe.mjs --only remote
  */
-import { createRequire } from "node:module";
+import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { mkdirSync, writeFileSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const require = createRequire("/Users/kwakseongjae/Desktop/projects/oh-my-design/test-v2/tools/package.json");
-const { chromium } = require("playwright-core");
 
 const ROOT = "/Users/kwakseongjae/Desktop/projects/oh-my-design/test-v2";
 const RUN = join(ROOT, "content-runs/aphrodite/higgsgen");
@@ -404,10 +402,9 @@ async function shot(page, path, quality = 70) {
 }
 
 async function run(site) {
-  const browser = await chromium.launch({ channel: "chrome" });
+  const browser = await launchBrowser();
   const context = await browser.newContext({
     viewport: VIEWPORT, deviceScaleFactor: 1, locale: site.locale, colorScheme: "dark",
-    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
   });
   await context.addInitScript(() => {
     const HOVER = new Set(["mouseenter", "mouseover", "pointerenter", "pointerover", "mousemove"]);

@@ -3,6 +3,9 @@
   "catalog": {
     "id": "coinone",
     "name": "Coinone",
+    "display_name_kr": "코인원",
+    "display_name_kr_source": "https://coinone.co.kr/",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "fintech",
     "homepage": "https://coinone.co.kr",

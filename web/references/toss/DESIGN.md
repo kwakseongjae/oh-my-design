@@ -128,6 +128,7 @@ typography:
   t1:
     fontSize: 30px
     lineHeight: 40px
+    use: Very large title
   st1:
     fontSize: 29px
     lineHeight: 38px
@@ -140,51 +141,114 @@ typography:
   t2:
     fontSize: 26px
     lineHeight: 35px
+    use: Large title
   st4:
     fontSize: 25px
     lineHeight: 34px
   st5:
     fontSize: 24px
     lineHeight: 33px
+    use: Slightly large title
   st6:
     fontSize: 23px
     lineHeight: 32px
   t3:
     fontSize: 22px
     lineHeight: 31px
+    use: Title
   st7:
     fontSize: 21px
     lineHeight: 30px
   t4:
     fontSize: 20px
     lineHeight: 29px
+    use: Small title
   st8:
     fontSize: 19px
     lineHeight: 28px
+    use: Slightly large body
   st9:
     fontSize: 18px
     lineHeight: 27px
   t5:
     fontSize: 17px
     lineHeight: 25.5px
+    use: Body
   st10:
     fontSize: 16px
     lineHeight: 24px
   t6:
     fontSize: 15px
     lineHeight: 22.5px
+    use: Small body
   st11:
     fontSize: 14px
     lineHeight: 21px
   t7:
     fontSize: 13px
     lineHeight: 19.5px
+    use: Text that may go unread
   st12:
     fontSize: 12px
     lineHeight: 18px
   st13:
     fontSize: 11px
     lineHeight: 16.5px
+    use: Text nobody has to read
+  web-hero:
+    fontSize: 80px
+    fontWeight: 700
+    lineHeight: 96px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: toss.im first statement
+  web-display:
+    fontSize: 56px
+    fontWeight: 700
+    lineHeight: 67.2px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: toss.im closing statements
+  web-title:
+    fontSize: 48px
+    fontWeight: 700
+    lineHeight: 61.44px
+    letterSpacing: '-0.96px'
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: toss.im section title
+  web-statement:
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 56px
+    letterSpacing: '-0.8px'
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: toss.im sentence of a scene
+  web-subtitle:
+    fontSize: 32px
+    fontWeight: 700
+    lineHeight: 44.8px
+    letterSpacing: '-0.64px'
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: toss.im scene title
+  web-tab:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 29.6px
+    letterSpacing: '-0.4px'
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: toss.im feature switch
+  web-body:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 25.6px
+    letterSpacing: '-0.32px'
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: toss.im text
+  web-nav:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 25.6px
+    letterSpacing: '-0.32px'
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: toss.im menu
 rounded:
   sm: 4px
   md: 6px
@@ -255,19 +319,51 @@ fonts:
       evidence:
         - official-product-use
         - live-surface-use
+      surface: the Toss app, toss.im, toss.tech, the TDS documentation and every affiliate
+      platforms:
+        - ios
+        - android
+        - web
+      source: https://toss.im/tossfeed/article/beginning-of-tps
       distribution: none-asserted
+      note: Drawn for Toss by Sandoll, from the second version with Leedotype. Not offered to anyone, partners included; mini apps get it only through TDS components.
       substitutes:
         latin:
           family: IBM Plex Sans
           provider: google
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same width and height. It is squarer and more technical, so some of the softness is lost.
         hangul:
           family: Pretendard Variable
           provider: other
           label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost.
+      alternatives:
+        latin:
+          - family: Manrope
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face.
+        hangul:
+          - family: Asta Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest in width, and it is on Google Fonts. It looks a little lighter.
     Tossface:
       evidence:
-        - declared-only
+        - live-surface-use
+        - official-distributed-asset
+      surface: emoji, second in the stack of the TDS documentation
+      platforms:
+        - web
+      source: https://github.com/toss/tossface
+      licence: 'Toss''s own licence: free to use and pass on. A copy that is bundled or passed on must carry the copyright notice and the whole licence text; the font may not be sold by itself, and only permitted changes are allowed'
+      distribution: public
+      note: Loaded on the TDS typography page on 2026-12-29; toss.tech declares it and did not load it.
   safeDefaults:
     hangul:
       - Noto Sans KR
@@ -361,42 +457,102 @@ The official TDS Colors page (https://tossmini-docs.toss.im/tds-mobile/foundatio
 
 ## Typography
 
-### Font Family
-- **Canonical visible UI family**: `Toss Product Sans`. The collector found 810 visible first-family uses backed by loaded FontFace resources.
-- **Tossface status**: declared in FontFace resources but not observed as the first family on a visible element. It is therefore context, not a canonical UI token.
-- **Monospace**: no current canonical monospace claim.
+### Faces by surface and script
 
-### Current TDS documentation hierarchy
+| Surface | Hangul, Latin and digits | Who says so |
+|---|---|---|
+| Toss app and every affiliate, on screen and in print | Toss Product Sans | Toss's own account of the typeface, 2021 |
+| toss.im, toss.tech | Toss Product Sans | drawn 2026-12-29 |
+| TDS documentation | Toss Product Sans, with Tossface behind it for emoji | drawn and loaded 2026-12-29 |
+| Mini apps on Toss | Toss Product Sans, through TDS components only | Apps in Toss FAQ |
 
-| Role | Size | Weight | Line Height | Evidence |
-|---|---:|---:|---:|---|
-| H1 | 36px | 700 | 54px | computed TDS documentation style |
-| H2 | 30px | 600 | 45px | computed TDS documentation style |
-| H3 | 24px | 600 | 36px | computed TDS documentation style |
-| H4 | 22px | 600 | 33px | computed TDS documentation style |
-| Body | 16px | 400 | 24px | dominant visible role |
-| Body Small | 14px | 400 | 21px | secondary visible role |
+One family carries every script Toss writes in. Code samples in the documentation fall to the device's own monospace.
 
-These are evidence-backed public-document roles, not a claim that every native Toss product screen uses this exact hierarchy.
+### Scale: TDS
+
+Published on the TDS Typography page (https://tossmini-docs.toss.im/tds-mobile/foundation/typography/), read again on 2026-12-29 and unchanged since 2026-10-13. Seven main tokens and thirteen sub tokens.
+
+| Token | Size | Line height | Toss calls it |
+|---|---:|---:|---|
+| `t1` | 30px | 40px | very large title (매우 큰 제목) |
+| `st1` | 29px | 38px | |
+| `st2` | 28px | 37px | |
+| `st3` | 27px | 36px | |
+| `t2` | 26px | 35px | large title (큰 제목) |
+| `st4` | 25px | 34px | |
+| `st5` | 24px | 33px | slightly large title (조금 큰 제목) |
+| `st6` | 23px | 32px | |
+| `t3` | 22px | 31px | title (일반 제목) |
+| `st7` | 21px | 30px | |
+| `t4` | 20px | 29px | small title (작은 제목) |
+| `st8` | 19px | 28px | slightly large body (조금 큰 본문) |
+| `st9` | 18px | 27px | |
+| `t5` | 17px | 25.5px | body (일반 본문) |
+| `st10` | 16px | 24px | |
+| `t6` | 15px | 22.5px | small body (작은 본문) |
+| `st11` | 14px | 21px | |
+| `t7` | 13px | 19.5px | may go unread (안 읽어도 됨) |
+| `st12` | 12px | 18px | |
+| `st13` | 11px | 16.5px | nobody has to read it (아예 안읽어도 됨) |
+
+The page names weights as Light, Regular, Medium, Semibold and Bold and gives no numbers, so none are set on the tokens. No tracking is given.
+
+**Do not hard-code these sizes.** Text follows the phone's larger-text setting, and small sizes grow faster than large ones, up to a ceiling: `t5` goes from 17 to 23 at iOS xxxLarge (135%) and 39 at the top (310%), `t1` from 30 to 36 and 42. On Android the size is the base times the setting, with the same ceiling.
+
+### Measured on toss.im
+
+Read 2026-12-29 at 1440px. The marketing site has its own, larger scale, tracked about -0.02em in most steps.
+
+| Role | Size | Weight | Line height | Tracking |
+|---|---:|---:|---:|---:|
+| First statement | 80px | 700 | 96px | normal |
+| Closing statements | 56px | 700 | 67.2px | normal |
+| Section title | 48px | 700 | 61.44px | -0.96px |
+| Sentence of a scene | 40px | 700 | 56px | -0.8px |
+| Scene title | 32px | 700 | 44.8px | -0.64px |
+| Feature switch | 20px | 700 | 29.6px | -0.4px |
+| Text | 16px | 400 | 25.6px | -0.32px |
+| Menu | 16px | 500 | 25.6px | -0.32px |
+
+### Measured on the TDS documentation
+
+How the documentation pages set their own headings, read 2026-07-11. It is a public site, not the app.
+
+| Role | Size | Weight | Line height |
+|---|---:|---:|---:|
+| H1 | 36px | 700 | 54px |
+| H2 | 30px | 600 | 45px |
+| H3 | 24px | 600 | 36px |
+| H4 | 22px | 600 | 33px |
+| Body | 16px | 400 | 24px |
+| Body small | 14px | 400 | 21px |
+
+On 2026-12-29 H1 to H3 had the same sizes with -0.015em tracking, and H4 was not on the page read.
+
+### The brand's own face: Toss Product Sans
+
+Before it, Toss was set in SF on iPhones and Malgun Gothic on Windows. Work began in summer 2020 with the foundry Sandoll and took seven months and fourteen rounds; from the second version it was made with Leedotype (이도타입), and Vietnamese was added. Three decisions explain how it looks:
+
+- **Balance.** Latin and figures are drawn larger beside Hangul than in ordinary text faces, and a little heavier, because Toss sets short lines rather than paragraphs.
+- **Context.** Percent, comma, plus, minus and arrows are larger, with more space around them, close to icons. Figures come in proportional and fixed widths: fixed where numbers are compared or change live, proportional for one large amount.
+- **Neutral form.** Open counters and few distinctive strokes; the pointed tops of 4, 1 and 7 are widened to stay legible.
+
+It holds all 11,172 Hangul syllables. Toss does not hand it out: it tells partners that the font is not provided separately, and mini apps receive it only through TDS components.
 
 | Evidence class | Toss status |
 |---|---|
-| **Official product-use** | Toss Product Sans was designed for financial symbols and mobile, desktop, and offline product contexts |
-| **Live surface-use** | Toss Product Sans is loaded and visibly used throughout the inspected TDS documentation surfaces |
-| **Official distributed asset** | No general redistribution right is asserted by the current official sources |
-| **Declared-only** | Tossface is declared in captured FontFace resources but was not observed as the visible first family |
-| **Unresolved** | Public redistribution/license terms and exact native-screen type metrics beyond documented TDS roles |
-
-### TDS foundation type scale
-
-The official TDS Typography page (https://tossmini-docs.toss.im/tds-mobile/foundation/typography/, read 2026-10-13) publishes seven main tokens, `t1`–`t7`, and thirteen sub tokens, `st1`–`st13`, as size / line height pairs: t1 30/40, t2 26/35, t3 22/31, t4 20/29, t5 17/25.5, t6 15/22.5, t7 13/19.5. They are in the frontmatter under those code names. The page names weights only as Light, Regular, Medium, Semibold and Bold, with no numeric values, so no `fontWeight` is set on them. It also asks product code not to hard-code these sizes, because text follows the phone's larger-text setting (iOS Large 100% to xxxLarge 135%).
-
-The H1–H4, Body and Body Small roles above are a different surface: computed styles of the TDS documentation pages themselves. Body (16/24) and Body Small (14/21) coincide with `st10` and `st11`; the documentation headings do not correspond to a TDS token.
+| **Official product-use** | Toss Product Sans for the app, the affiliates and print |
+| **Live surface-use** | Toss Product Sans on toss.im, toss.tech and the TDS documentation; Tossface loaded on the documentation, for emoji |
+| **Official distributed asset** | Tossface, from github.com/toss/tossface under [Toss's own licence](https://raw.githubusercontent.com/toss/tossface/main/LICENSE): free to use and pass on, if a bundled or redistributed copy carries the copyright notice and the whole licence text; the font may not be sold by itself, and only changes the licence permits are allowed. Toss Product Sans is not distributed |
+| **Declared-only** | SF Pro KR and other system faces further down the stack |
+| **Unresolved** | The numeric weights behind TDS's weight names |
 
 ### Brand face, substitute, safe default
 
-- **Brand face:** Toss Product Sans. No general redistribution right is asserted by the current official sources, so most adopters cannot install it.
-- **Substitute:** IBM Plex Sans for Latin and Pretendard Variable for Hangul, each a substitute — not the brand face. Both were chosen by measurement on 2026-10-20, in Toss's own TDS documentation page with the Toss Product Sans files it loads, against open-licence candidates at weights 400, 600 and 700. Latin: x-height ratio 0.739 against 0.731, average advance 0.461 em against 0.459 em. Hangul: body height 0.846 em against 0.852 em, syllable width 0.864 em against 0.865 em. Pretendard Variable is not a Google Fonts face; the closest Google Fonts face for Hangul, IBM Plex Sans KR, measured about three and a half times further off. The six documented type roles list both after the brand face in their font stacks, Latin first, because a Hangul face also carries Latin glyphs.
+- **Brand face:** Toss Product Sans. Toss answers partners that it does not provide the font separately (Apps in Toss FAQ), and no public way to get it was found.
+- **Substitute for Latin, not the brand face:** IBM Plex Sans, 0.5% wider with an x-height 1.2% taller, a little squarer and more technical. For a softer page take Manrope: nearly the same darkness, 2% wider and rounder.
+- **Substitute for Hangul, not the brand face:** Pretendard Variable, 1.3% wider, 0.7% lower and 2% lighter. It is not on Google Fonts; there Asta Sans is nearest, with the same width to 0.3% and 3% lighter. IBM Plex Sans KR is more than twice as far off as Asta Sans.
+- **Figures, in any of them:** fixed width (`font-variant-numeric: tabular-nums`) where numbers are compared or change live, proportional for one large amount, as Toss does.
 - **Safe default (not the brand face):** Noto Sans KR for Hangul and Noto Sans for Latin, when a project must install a face. Label it as a fallback; never present it as Toss Product Sans.
 
 ## Layout
@@ -523,14 +679,14 @@ redistributing kit-derived assets.
 
 ### Do
 - Keep TDS Mobile and `toss.im` marketing variants explicitly named by surface.
-- Use `Toss Product Sans` where the font is available, with a system fallback for resilience.
+- Use `Toss Product Sans` inside Toss; everywhere else use the labeled substitutes, IBM Plex Sans with Pretendard Variable.
 - Preserve documented loading, disabled, pressed, and keyboard-focus states on buttons.
 - Treat badge content as status metadata, not as an action affordance.
 - Use exact component geometry only where the evidence names a size and surface.
 
 ### Don't
 - Don't use logo brand blue as a silent replacement for UI primary `#3182f6`.
-- Don't claim Tossface is the visible primary UI font; it was declared but unused in this capture.
+- Don't set text in Tossface: it is the emoji face, second in the stack behind Toss Product Sans.
 - Don't copy documentation-site colors into native product tokens without component-level evidence.
 - Don't merge the 16px TDS radius with the 7px marketing radius into an average value.
 - Don't invent cards, shadows, tabs, toasts, or dialogs from generic fintech conventions.
@@ -549,7 +705,7 @@ Toss Product Sans was designed with Korean text, numbers, and symbols as one pro
 
 - “Create a TDS Mobile xlarge primary button using `#3182f6`, white text, 56px height, 16px radius, 17px/600 Toss Product Sans, and explicit loading/disabled/focus behavior.”
 - “Create a `toss.im` weak marketing CTA using `#e8f3ff` background, `#1b64da` text, 40px height, and 7px radius.”
-- “Use Toss Product Sans for the verified UI family; do not promote Tossface without visible usage evidence.”
+- “Set text in Toss Product Sans on the TDS tokens `t1` to `t7`; where the file is not available use IBM Plex Sans for Latin and Pretendard Variable for Hangul, labeled as substitutes.”
 - “If building a component not listed here, mark it as an extension rather than presenting it as verified TDS.”
 
 ## Governance
@@ -558,7 +714,7 @@ Toss Product Sans was designed with Korean text, numbers, and symbols as one pro
 
 - **Contrast, `tds-button`.** Text `#ffffff` on `#3182f6` measures 3.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Elevation and motion.** No shadow, duration, or easing value is verified as a product token.
-- **Font licence.** Public redistribution and licence terms for Toss Product Sans are unresolved; no substitute has been measured.
+- **Font licence.** Toss does not provide Toss Product Sans to outside projects (Apps in Toss FAQ, read 2026-12-29). Tossface, the emoji face, is free to use under Toss's own licence. Whoever bundles or redistributes it must include the copyright notice and the whole licence text; selling the font by itself is forbidden, and so are changes the licence does not permit.
 - **Spacing and radius scale.** The official TDS documentation publishes no spacing scale and no radius tokens (foundation pages checked 2026-10-13). The `spacing` xs–xxl and `rounded` sm/md values are clusters measured on the TDS documentation pages, kept because they are sourced to that capture; they are not TDS tokens. The button radii are the rendered official Button component, whose page states no radius or height.
 - **Button pressed and focus.** The TDS Button page names `--button-pressed-opacity` and `--button-pressed-background-color` without values and states no focus ring. The `pressed` and `focus` values come from the 2026-09-17 computed-style capture of that page, not from the documentation text.
 - **Coverage.** Four of 43 published TDS components are measured; marketing CTA hover states were not captured.

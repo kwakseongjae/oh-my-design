@@ -1,5 +1,5 @@
 ---
-name: 台新銀行
+name: Taishin Bank
 colors:
   canvas: '#f9f9f9'
   foreground: '#212529'
@@ -28,13 +28,13 @@ omitted:
     reason: No verified values in current evidence.
 ---
 
-# Design System Inspiration of 台新銀行
+# Design System Inspiration of Taishin Bank
 
 ## Overview
 
 ### Visual Theme & Atmosphere
 
-台新銀行 is a Taiwanese commercial bank serving personal, corporate, wealth-management, and digital-finance customers. Founded in 1992, it has expanded a conventional banking offer through digital banking, payments, data-enabled service, and the Richart consumer brand. Its current public evolution is explicit rather than implied: in 2026 the bank announced an upgrade to 「台新銀行 | Richart」, carrying Richart’s digital operating and marketing capabilities into the wider bank while a separate integration plan keeps customer rights and service continuity central. On the supplied desktop public pages, that broad financial role appears as a dense, flat, square-cornered information environment: a pale `#f9f9f9` canvas, dark `#212529` reading color, and restrained `#0056b3` link treatment. This is evidence for those captured public routes, not a claim about its authenticated bank, mobile app, campaign, or group-wide design system.
+Taishin Bank (台新銀行) is a Taiwanese commercial bank serving personal, corporate, wealth-management, and digital-finance customers. Founded in 1992, it has expanded a conventional banking offer through digital banking, payments, data-enabled service, and the Richart consumer brand. Its current public evolution is explicit rather than implied: in 2026 the bank announced an upgrade to 「台新銀行 | Richart」, carrying Richart’s digital operating and marketing capabilities into the wider bank while a separate integration plan keeps customer rights and service continuity central. On the supplied desktop public pages, that broad financial role appears as a dense, flat, square-cornered information environment: a pale `#f9f9f9` canvas, dark `#212529` reading color, and restrained `#0056b3` link treatment. This is evidence for those captured public routes, not a claim about its authenticated bank, mobile app, campaign, or group-wide design system.
 
 **Key Characteristics:**
 

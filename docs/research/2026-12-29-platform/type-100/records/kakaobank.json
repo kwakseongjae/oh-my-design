@@ -1,0 +1,169 @@
+{
+ "id": "kakaobank",
+ "read": "2026-12-29",
+ "surfaces": [
+  {
+   "id": "kakaobank-home-2026-12",
+   "kind": "corporate",
+   "url": "https://www.kakaobank.com/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "kakaobank-brand-2026-12",
+   "kind": "corporate",
+   "url": "https://www.kakaobank.com/view/about/brand/resource",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "kakaobank-home-type",
+   "kind": "product-surface",
+   "url": "https://www.kakaobank.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "kakaobank-brand-type",
+   "kind": "product-surface",
+   "url": "https://www.kakaobank.com/view/about/brand/resource",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "ui": [
+   "Pretendard Variable",
+   "kakaobank-home-2026-12",
+   "kakaobank-home-type",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Pretendard Variable": {
+   "surface": "every text of kakaobank.com",
+   "platforms": [
+    "web"
+   ]
+  }
+ },
+ "substitutes": {
+  "Pretendard Variable": "pretendard.variable"
+ },
+ "steps": [
+  {
+   "surface": "kakaobank-home-2026-12",
+   "source": "kakaobank-home-type",
+   "method": "computed-style",
+   "family": [
+    "Pretendard Variable, sans-serif",
+    "kakaobank-home-2026-12",
+    "kakaobank-home-type",
+    "computed-style"
+   ],
+   "roles": {
+    "service-title": {
+     "fontSize": "26px",
+     "fontWeight": 700,
+     "lineHeight": "35.36px",
+     "letterSpacing": "-0.52px",
+     "use": "title of a service on the home page"
+    },
+    "group-title": {
+     "fontSize": "20px",
+     "fontWeight": 700,
+     "lineHeight": "28.8px",
+     "letterSpacing": "-0.4px",
+     "use": "title of a small group"
+    },
+    "list-item": {
+     "fontSize": "16px",
+     "fontWeight": 600,
+     "lineHeight": "24px",
+     "letterSpacing": "-0.16px",
+     "use": "name in a list of links"
+    },
+    "compact-action": {
+     "fontSize": "15px",
+     "fontWeight": 600,
+     "lineHeight": "22.5px",
+     "letterSpacing": "-0.15px",
+     "use": "learn-more button"
+    },
+    "menu-item": {
+     "fontSize": "14px",
+     "fontWeight": 500,
+     "lineHeight": "20.16px",
+     "use": "links of the full menu"
+    }
+   }
+  },
+  {
+   "surface": "kakaobank-brand-2026-12",
+   "source": "kakaobank-brand-type",
+   "method": "computed-style",
+   "family": [
+    "Pretendard Variable, sans-serif",
+    "kakaobank-brand-2026-12",
+    "kakaobank-brand-type",
+    "computed-style"
+   ],
+   "roles": {
+    "running-text": {
+     "fontSize": "16px",
+     "fontWeight": 500,
+     "lineHeight": "24px",
+     "letterSpacing": "-0.16px",
+     "use": "explanations on the brand page"
+    }
+   }
+  }
+ ],
+ "facts": [],
+ "alternatives": [
+  {
+   "for": "Pretendard Variable",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "구글 폰트만 쓰는 도구에서 고르세요. 800 굵기까지 있어 카카오뱅크처럼 아주 크고 굵은 제목도 만들 수 있습니다.",
+    "en": "For tools that take Google Fonts only. It goes up to weight 800, so the very large, heavy headline of KakaoBank stays possible."
+   }
+  },
+  {
+   "for": "Pretendard Variable",
+   "script": "hangul",
+   "family": "IBM Plex Sans KR",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "본문에 어울립니다. 가장 굵은 굵기가 700이라 큰 제목은 조금 가벼워집니다.",
+    "en": "It suits text. Its heaviest weight is 700, so the large headline becomes a little lighter."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Pretendard Variable, sans-serif",
+   "roles": [
+    "hero",
+    "body",
+    "navigation"
+   ],
+   "surface": "home",
+   "source": "home-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  },
+  {
+   "fontFamily": "Pretendard Variable, sans-serif",
+   "roles": [
+    "display",
+    "section",
+    "card-title"
+   ],
+   "surface": "service",
+   "source": "service-live",
+   "method": "live-inspect",
+   "read": "2026-07-12"
+  }
+ ]
+}

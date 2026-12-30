@@ -12,17 +12,74 @@ typography:
     fontSize: 13px
     fontWeight: 600
     lineHeight: 20px
-    use: Public WTS compact menu-trigger text
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: menu triggers, numbers and rows
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 23.2px
-    use: Public WTS body, tab, menu, and dialog copy
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: Public WTS body, tab, menu, and dialog copy (read 2026-07-13)
   marketing-heading:
     fontSize: 18px
     fontWeight: 700
     lineHeight: 28.8px
-    use: Investment-product marketing H1
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: title of a product on the page on investing
+  post-text:
+    fontSize: 15px
+    fontWeight: 500
+    lineHeight: 21.75px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: what a person writes in the feed
+  tab-item:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 20px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: tabs and side menu
+  change:
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 16px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: change of a price or an index
+  row-note:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 16px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: opening hours, who buys and sells
+  index-name:
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 13px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: name of an index
+  marketing-hero:
+    fontSize: 46px
+    fontWeight: 700
+    lineHeight: 59.8px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: first line of the page on investing
+  marketing-statement:
+    fontSize: 38px
+    fontWeight: 700
+    lineHeight: 53.2px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: statement of a part
+  marketing-text:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 25.6px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: explanations
+  marketing-legal:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 19.2px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: notices to investors
 rounded:
   compact-control: 7px
   primary: 8px
@@ -171,6 +228,46 @@ components:
 fonts:
   roles:
     sans: Toss Product Sans
+  faces:
+    Toss Product Sans:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - official-product-use
+        - live-surface-use
+      surface: every text of tossinvest.com
+      platforms:
+        - web
+      source: https://toss.im/tossfeed/article/beginning-of-tps
+      distribution: none-asserted
+      note: Drawn for Toss by Sandoll, from the second version with Leedotype. Not offered to anyone, partners included; mini apps get it only through TDS components.
+      substitutes:
+        latin:
+          family: IBM Plex Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same width and height. It is squarer and more technical, so some of the softness is lost.
+        hangul:
+          family: Pretendard Variable
+          provider: other
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Width, height and darkness are all close, so the density of a Toss screen stays. The enlarged figures and symbols are lost.
+      alternatives:
+        latin:
+          - family: Manrope
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest in darkness, with rounder letters. It has no Hangul, so pair it with a Korean face.
+        hangul:
+          - family: Asta Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: The nearest in width, and it is on Google Fonts. It looks a little lighter.
 ---
 
 # Design System Inspiration of Toss Securities (토스증권)
@@ -243,24 +340,51 @@ The packet does not establish a public positive/negative market-color system, da
 
 ## Typography
 
-### Font evidence boundary
+### Faces by surface and script
 
-| Evidence class | Resolution |
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| tossinvest.com, trading on the web | Toss Product Sans | Toss Product Sans | drawn 2026-12-29; also read 2026-07-13 |
+| home.tossinvest.com, about investing | Toss Product Sans | Toss Product Sans | drawn 2026-12-29 (the English page, one Korean label) |
+| Toss Securities inside the Toss app | not established here | not established here | see the Toss reference, which reads the design system of the app |
+
+Toss presented the face as one made for the numbers and signs of finance, on phones, on computers and offline ([Simplicity 21](https://toss.im/simplicity-21/sessions/3-3)). On the trading page nearly every row is a number.
+
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `marketing-hero` | Toss Product Sans | 46px | 59.8px | 700 | normal | first line of the page on investing | 2026-12-29 |
+| `marketing-statement` | Toss Product Sans | 38px | 53.2px | 700 | normal | statement of a part | 2026-12-29 |
+| `marketing-heading` | Toss Product Sans | 18px | 28.8px | 700 | normal | title of a product on the page on investing | 2026-12-29 |
+| `body` | Toss Product Sans | 16px | 23.2px | 400 | normal | Public WTS body, tab, menu, and dialog copy | 2026-07-13 |
+| `marketing-text` | Toss Product Sans | 16px | 25.6px | 400 | normal | explanations | 2026-12-29 |
+| `post-text` | Toss Product Sans | 15px | 21.75px | 500 | normal | what a person writes in the feed | 2026-12-29 |
+| `tab-item` | Toss Product Sans | 14px | 20px | 600 | normal | tabs and side menu | 2026-12-29 |
+| `compact` | Toss Product Sans | 13px | 20px | 600 | normal | menu triggers, numbers and rows | 2026-12-29 |
+| `index-name` | Toss Product Sans | 13px | 13px | 500 | normal | name of an index | 2026-12-29 |
+| `change` | Toss Product Sans | 12px | 16px | 600 | normal | change of a price or an index | 2026-12-29 |
+| `row-note` | Toss Product Sans | 12px | 16px | 500 | normal | opening hours, who buys and sells | 2026-12-29 |
+| `marketing-legal` | Toss Product Sans | 12px | 19.2px | 400 | normal | notices to investors | 2026-12-29 |
+
+- The trading page is set at 11 to 15px, mostly 13px / 600 and 12px / 500: the numbers are bold, the notes medium, and 400 is rare.
+- The page on investing goes from 46px headlines to 12px notices, with a line height of 1.6 for reading.
+- `body` is the July reading.
+
+| Evidence class | Toss Securities status |
 |---|---|
-| Official product-use | Toss’s first-party design conference describes Toss Product Sans as a typeface developed for financial numbers and symbols across mobile, desktop, and offline contexts. |
-| Live computed surface-use | `Toss Product Sans` is the computed first family on the supplied public WTS and investment-marketing capture: loaded/high, 419 visible uses, backed by matching FontFaceSet records and dated `static.toss.im/tps/20260223/` sources. It is the canonical public-web UI family. |
-| Official distributed brand asset | Tossface is a separate Toss-designed emoji font distributed through the official `toss/tossface` repository in TTF, OTF, WOFF, and WOFF2 formats. |
-| Declared-only | Tossface has `@font-face` sources in this capture but zero visible first-family uses. It remains contextual asset information, not `tokens.typography.family.sans`. |
-| System / unresolved | The computed fallback stack includes platform and Korean system faces. No fallback is promoted as a Toss Securities type token, and native-app typography was not inspected. |
+| **Official product-use** | Toss describes Toss Product Sans as its face for figures and products |
+| **Live surface-use** | Toss Product Sans for every text on both sites; Tossface, the emoji face, comes second in the stack and is loaded by the trading page |
+| **Official distributed asset** | Toss Product Sans is not given out: [Apps in Toss](https://developers-apps-in-toss.toss.im/faq.html) tells partners to use it through the TDS components |
+| **Declared-only** | none |
+| **Unresolved** | the app |
 
-### Observed hierarchy
+### Brand face, substitute, safe default
 
-| Role | Size | Weight | Line height | Surface |
-|---|---:|---:|---:|---|
-| Compact menu trigger | 13px | 600 | 20px | Public WTS |
-| Body, tab, menu, dialog | 16px | 400 | 23.2px | Public WTS |
-| Investment-products H1 | 18px | 700 | 28.8px | Marketing |
-| Marketing primary action | 15px | 600 | 18px | Marketing |
+- **Brand face:** Toss Product Sans. Toss does not provide the files, not even to its partners.
+- **Substitute for its Latin and digits, not the brand face:** IBM Plex Sans, 0.5% wider and as dark, or Manrope, 2% wider and rounder.
+- **Substitute for its Hangul, not the brand face:** Pretendard Variable, 1.3% wider, or Asta Sans, 0.3% wider and on Google Fonts.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
@@ -513,10 +637,3 @@ The public WTS samples use `#1a1f29` and `#4e5968` on light surfaces, while prim
 
 - **Contrast, `wts-primary-entry`.** Text `#ffffff` on `#3182f6` measures 3.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `investment-primary`.** Text `#ffffff` on `#3182f6` measures 3.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-tab`.** Text `#121f3378` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-segmented-radio`.** Text `#121f3378` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-content-card-link`.** Text `#4e5968` on `#00000000` measures 2.95:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-nav-link`.** Text `#161f2e9c` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-menu-trigger`.** Text `#1a1f29e3` on `#07194c0a` measures 1.02:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-dialog-input`.** Text `#000c1ecc` on `#00000000` measures 1.07:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `investment-secondary`.** Text `#031228b3` on `#0220470d` measures 1.16:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "sony",
-    "name": "ソニー",
+    "name": "Sony",
+    "name_local": "ソニー",
+    "name_source": "https://www.sony.co.jp/en/",
+    "name_checked": "2026-12-29",
     "country": "JP",
     "category": "consumer-tech",
     "homepage": "https://www.sony.com/",

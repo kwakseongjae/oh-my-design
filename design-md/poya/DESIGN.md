@@ -1,5 +1,5 @@
 ---
-name: 寶雅
+name: POYA
 colors:
   primary: '#dd006f'
   primary-soft: '#fff1f5'
@@ -64,7 +64,7 @@ fonts:
     cjk: Noto Sans TC
 ---
 
-# Design System Inspiration of 寶雅
+# Design System Inspiration of POYA
 
 ## Overview
 

@@ -15,7 +15,7 @@
 import { describe, expect, it } from "vitest";
 import { REGISTRY } from "@/data/registry.generated";
 import { REFERENCE_VERIFICATION_BY_ID } from "@/data/reference-verification.generated";
-import { GEN_UI_IDS, GEN_UI_PREFERRED_BUTTON, GEN_UI_PREFERRED_CARD } from "@/lib/landing-a/picks";
+import { GEN_UI_IDS, GEN_UI_PREFERRED_BUTTON, GEN_UI_PREFERRED_CARD, GEN_UI_PREFERRED_TYPE } from "@/lib/landing-a/picks";
 import { NON_UI_FACE_RE, num, resolveSlots, type ResolvedSlots, type TokensLike } from "@/lib/landing-a/resolve";
 
 type Slot = "canvas" | "fg" | "body" | "primary" | "head" | "bod" | "btn" | "surface" | "sr" | "face";
@@ -101,7 +101,6 @@ describe("landing slot resolvers", () => {
     line: { slots: ["surface", "sr"], button: ["pad", "fs"] },
     pixiv: { slots: ["sr"] },
     freee: { slots: [], button: [] },
-    "104": { slots: ["face"], button: [] },
     thsr: { slots: ["surface"] },
     apple: { slots: [] },
   };
@@ -207,19 +206,24 @@ describe("round-11 sample-screen slots", () => {
   it("each pick's sample screen draws on the card its reference names (picks.ts)", () => {
     const by = (id: string) => {
       const r = REGISTRY.find((x) => x.id === id)!;
-      return resolveSlots(r.tokens as TokensLike, REFERENCE_VERIFICATION_BY_ID[id], { preferButton: GEN_UI_PREFERRED_BUTTON[id], preferCard: GEN_UI_PREFERRED_CARD[id] });
+      return resolveSlots(r.tokens as TokensLike, REFERENCE_VERIFICATION_BY_ID[id], { preferButton: GEN_UI_PREFERRED_BUTTON[id], preferCard: GEN_UI_PREFERRED_CARD[id], preferType: GEN_UI_PREFERRED_TYPE[id] });
     };
     // karrot: the web feed listing card (transparent, 0px), not the flag-menu popover that outscores it
     expect(by("karrot").sr).toMatchObject({ k: "components.listing-card.radius", v: 0 });
     expect(by("karrot").surface?.k).toBe("components.listing-card.bg");
     expect(by("karrot").cardFont).toMatchObject({ k: "components.listing-card.font", size: 16, weight: 700 });
     expect(by("karrot").cardPad).toBeNull();
+    // karrot's sizes are SEED V3's by name; the sample is as wide as a phone, so its title is SEED's title for a phone screen (2026-12-29)
+    expect(by("karrot").head).toMatchObject({ k: "screenTitle", size: 26, weight: 700, lh: 35 / 26 });
+    expect(by("karrot").bod).toMatchObject({ k: "articleBody", size: 16, weight: 400, lh: 1.5 });
+    expect(by("karrot").small).toMatchObject({ k: "articleNote", size: 14, weight: 400 });
     expect(by("kakaobank").sr).toMatchObject({ k: "components.link-row.radius", v: 16 });
     expect(by("kakaobank").cardPad?.v).toBe("22px 24px");
     expect(by("banksalad").sr).toMatchObject({ k: "components.safety-card.radius", v: 24 });
     expect(by("banksalad").cardBorder?.v).toBe("#f0f2f5");
-    expect(by("104").sr).toMatchObject({ k: "components.company-card.radius", v: 12 });
-    expect(by("104").cardBorder?.v).toBe("#dddddd");
+    // thsr names no card: its dialog radius stands for one in the chat's ticket, and its sample screen draws none
+    expect(by("thsr").sr).toMatchObject({ k: "rounded.dialog", v: 5 });
+    expect(by("thsr").cardBorder).toBeNull();
     expect(by("freee").sr).toMatchObject({ k: "components.segment-card.radius", v: 8 });
     // toss names no card component: the claimed surface colour and rounded.md
     expect(by("toss").sr?.k).toBe("rounded.md");
@@ -230,6 +234,6 @@ describe("round-11 sample-screen slots", () => {
     expect(by("line").badge).toMatchObject({ k: "notification-badge", bg: "#06c755", fg: "#ffffff", radius: 9999 });
     expect(by("line").small?.k).toBe("body-2");
     expect(by("line").label?.k).toBe("title-3");
-    expect(by("104").link?.v).toBe("#1654b9");
+    expect(by("pixiv").link).toMatchObject({ k: "colors.link", v: "#3d7699" });
   });
 });

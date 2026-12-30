@@ -12,13 +12,63 @@ typography:
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0px
-    use: Repeated storefront body and product text
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Repeated storefront body and product text (read 2026-07-12)
   nav:
     fontSize: 16px
     fontWeight: 500
     lineHeight: 1.375
     letterSpacing: 0px
-    use: 56px global-navigation store link
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: 56px global-navigation store link (read 2026-07-12)
+  row-title:
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 26px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: title of a row of products
+  menu-item:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 20px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: links of the top bar
+  deal-line:
+    fontSize: 13px
+    fontWeight: 600
+    lineHeight: 18px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: coupon and sale lines, prices
+  product-line:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 18px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: time left, names of brands in a list
+  product-name:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 17px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: name of a product
+  brand-name:
+    fontSize: 11px
+    fontWeight: 600
+    lineHeight: 14px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: brand above a product
+  product-caption:
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 14px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: captions under small pictures
+  product-tag:
+    fontSize: 9px
+    fontWeight: 500
+    lineHeight: 12px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: coupon, release, exclusive
 rounded:
   square: 0px
   icon: 2px
@@ -116,6 +166,34 @@ components:
 fonts:
   roles:
     sans: Pretendard
+  faces:
+    Pretendard:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: every text of musinsa.com
+      platforms:
+        - web
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      note: The stack asks for Pretendard Variable first, which the page does not serve; it serves the static weights 400 to 700.
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For tools that take Google Fonts only. Lines stay almost as long even where 9 to 13px text is packed as tightly as at Musinsa.
+      alternatives:
+        hangul:
+          - family: Noto Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Very small text looks larger. It is 5% wider, so check how many lines a product name takes.
 ---
 
 # Design System Inspiration of Musinsa (무신사)
@@ -171,31 +249,47 @@ No sale, error, success, selected-filter, promotional, or dark-surface color is 
 
 ## Typography
 
-### Font evidence boundary
+### Faces by surface and script
 
-| Evidence class | Resolution |
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| musinsa.com | Pretendard | Pretendard | drawn 2026-12-29 on the home page; also read on two shop pages on 2026-07-12 |
+| The Musinsa app, the global store, the help center | not established | not established | not read |
+
+The page asks for `"Pretendard Variable", Pretendard, sans-serif` but serves only the static weights 400, 500, 600 and 700, so those are what a reader sees.
+
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `row-title` | Pretendard | 20px | 26px | 600 | normal | title of a row of products | 2026-12-29 |
+| `nav` | Pretendard | 16px | 22px | 500 | 0px | 56px global-navigation store link | 2026-07-12 |
+| `body` | Pretendard | 14px | 21px | 400 | 0px | Repeated storefront body and product text | 2026-07-12 |
+| `menu-item` | Pretendard | 14px | 20px | 500 | normal | links of the top bar | 2026-12-29 |
+| `deal-line` | Pretendard | 13px | 18px | 600 | normal | coupon and sale lines, prices | 2026-12-29 |
+| `product-line` | Pretendard | 13px | 18px | 400 | normal | time left, names of brands in a list | 2026-12-29 |
+| `product-name` | Pretendard | 12px | 17px | 400 | normal | name of a product | 2026-12-29 |
+| `brand-name` | Pretendard | 11px | 14px | 600 | normal | brand above a product | 2026-12-29 |
+| `product-caption` | Pretendard | 11px | 14px | 400 | normal | captions under small pictures | 2026-12-29 |
+| `product-tag` | Pretendard | 9px | 12px | 500 | normal | coupon, release, exclusive | 2026-12-29 |
+
+- The shop is dense: most text on the home page is 9 to 13px, and the largest step, the title of a row, is 20px.
+- 600 marks what sells (brand, coupon, price), 400 what describes.
+- `body` and `nav` are the July readings; the home page of December sets its top links at 14px / 500 and 16px / 500.
+
+| Evidence class | Musinsa status |
 |---|---|
-| Official product-use | The official company newsroom describes Musinsa’s product and retail evolution, but does not publish a universal current typography token. |
-| Live computed surface-use | Both captured storefronts compute visible text as Pretendard; the collector recorded 657 visible uses. |
-| FontFaceSet and source corroboration | Pretendard is loaded, with Musinsa-hosted Regular, Medium, SemiBold, and Bold source files under `image.msscdn.net`. |
-| Official distributed asset | No Musinsa-exclusive distributed type family was verified. |
-| Declared-only | FontAwesome and swiper-icons were declared but had zero observed visible text uses. |
-| License | Pretendard’s upstream project publishes it under SIL Open Font License 1.1; this describes the font asset, not a Musinsa brand asset. [License](https://github.com/orioncactus/pretendard/blob/main/LICENSE) |
-| Unresolved | Native-app, global-store, help-center, campaign, and authenticated-account typography remain outside these two captures. |
+| **Official product-use** | none named by Musinsa |
+| **Live surface-use** | Pretendard for every text |
+| **Official distributed asset** | none of its own; the files come from msscdn.net |
+| **Declared-only** | Pretendard AwardBadge and `swiper-icons`; FontAwesome in July |
+| **Unresolved** | the app, the global store, the help center, campaigns |
 
-### Font family
+### Brand face, substitute, safe default
 
-- **Current visible UI family:** `Pretendard, "Apple SD Gothic Neo", sans-serif`
-- **Loaded source boundary:** the collector observed Pretendard face sources from `https://image.msscdn.net/platform/fonts/`; the family is loadable in these captured storefronts.
-- Do not replace unavailable or unobserved brand type with Pretendard. It is canonical here only because computed visible use and loaded FontFace/source evidence agree.
-
-### Observed hierarchy
-
-| Role | Font | Size | Weight | Line Height | Tracking | Provenance |
-|---|---|---:|---:|---:|---:|---|
-| Storefront body / product text | Pretendard | 14px | 400 | 21px | normal | Repeated on home and MUSINSA STANDARD capture elements |
-| Global-navigation store link | Pretendard | 16px | 500 | 22px | normal | `home::[data-omd-capture="1"]`, 56px high |
-| Storefront search input | Pretendard | 14px | 400 | 20px | normal | `home::[data-omd-capture="20"]`, 36px high |
+- **Face of the site:** Pretendard, which its author publishes under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard). It can be installed as itself.
+- **Substitute, not the brand face:** only for tools that take nothing but Google Fonts: Asta Sans, 1% narrower and as dark, or Noto Sans KR, 5% wider with larger letters, which helps at 9 to 11px and costs lines.
+- **Safe default (not the brand face):** none listed; install Pretendard itself.
 
 ## Layout
 
@@ -354,6 +448,3 @@ Use only the evidence-backed subset: “Create a square MUSINSA STANDARD product
 ### Known Gaps
 
 - **Contrast, `search-input`.** Text `#8a8a8a` on `#ffffff` measures 3.45:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `home-tab-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `global-filter-toggle`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-keyword-tag`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

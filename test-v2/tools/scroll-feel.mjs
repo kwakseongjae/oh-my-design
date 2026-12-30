@@ -16,13 +16,11 @@
  *   node scroll-feel.mjs --site lusion,affinity
  *   node scroll-feel.mjs --all
  */
-import { createRequire } from "node:module";
+import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const require = createRequire("/Users/kwakseongjae/Desktop/projects/oh-my-design/test-v2/tools/package.json");
-const { chromium } = require("playwright-core");
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RUN = join(HERE, "..", "content-runs", "aphrodite");
@@ -121,7 +119,7 @@ function settleFrames(samples, key, minSpan = 1) {
 
 async function measure(target, browser) {
   const out = { id: target.id, url: target.url, note: target.note || null, errors: [] };
-  const ctx = await browser.newContext({ viewport: VIEWPORT, userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36" });
+  const ctx = await browser.newContext({ viewport: VIEWPORT });
   const page = await ctx.newPage();
   await page.addInitScript(RECORDER);
   try { await page.goto(target.url, { waitUntil: "domcontentloaded", timeout: 45000 }); }
@@ -228,7 +226,7 @@ const targets = has("all") ? [...LOCAL, ...REMOTE]
   : LOCAL;
 
 mkdirSync(OUTDIR, { recursive: true });
-const browser = await chromium.launch();
+const browser = await launchBrowser({ bundled: true });
 const results = [];
 for (const t of targets) {
   process.stdout.write(`… ${t.id}`);

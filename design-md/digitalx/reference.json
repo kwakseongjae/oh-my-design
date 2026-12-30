@@ -3,6 +3,9 @@
   "catalog": {
     "id": "digitalx",
     "name": "Digital X",
+    "display_name_kr": "디지털엑스",
+    "display_name_kr_source": "https://digitalx.miraeasset.com/",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "fintech",
     "homepage": "https://www.korbit.co.kr/",

@@ -14,22 +14,63 @@ typography:
     fontSize: 26px
     fontWeight: 700
     lineHeight: 1.38
-    use: Large current product heading
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Large product heading (read 2026-07-12)
   h2:
     fontSize: 22px
     fontWeight: 700
     lineHeight: 1.36
-    use: Section heading
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Section heading (read 2026-07-12)
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
-    use: Product body and list text
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Product body and list text (read 2026-07-12)
   caption:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.57
-    use: Supporting product copy
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: Supporting product copy (read 2026-07-12)
+  card-name:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 24px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: name of a place or a service
+  offer-title:
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 26px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: title of an offer
+  card-note:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: one line under a card name
+  tag:
+    fontSize: 10px
+    fontWeight: 600
+    lineHeight: 16px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: small label such as popular
+  guide-page:
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 50px
+    letterSpacing: '-0.6px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: page name of the guide
+  guide-lead:
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 34px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: first line of the guide
 rounded:
   sm: 4px
   action: 14px
@@ -163,6 +204,46 @@ fonts:
   roles:
     product: Pretendard
     brand-center: IBM Plex Sans KR
+  faces:
+    Pretendard:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: every text of socar.kr
+      platforms:
+        - web
+      source: https://github.com/orioncactus/pretendard
+      licence: OFL-1.1
+      distribution: public
+      substitutes:
+        hangul:
+          family: Asta Sans
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For tools that take Google Fonts only. A line with a car and a time stays almost as long.
+      alternatives:
+        hangul:
+          - family: IBM Plex Sans KR
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: SOCAR sets its own brand center in it. On a product screen it runs a little wider.
+    IBM Plex Sans KR:
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: the brand center, design.socar.kr
+      platforms:
+        - web
+      source: https://fonts.google.com/specimen/IBM+Plex+Sans+KR
+      licence: OFL-1.1
+      distribution: public
+      note: Read on 2026-07-12. Not a face of the product.
 ---
 
 # Design System Inspiration of SOCAR
@@ -179,7 +260,7 @@ What distinguishes SOCAR from other Korean transportation apps (Kakao Mobility's
 
 **Key characteristics:**
 
-- Pretendard / PretendardVariable across the whole site — no custom typeface on web ([live inspect, socar.kr, 2026-05-13](https://www.socar.kr/))
+- Pretendard / PretendardVariable on the product pages read — no custom typeface seen on them ([live inspect, socar.kr, 2026-05-13](https://www.socar.kr/))
 - Body text in `#354153` instead of black — softens the page, signals "we are not a bank"
 - Borders in `#e5e8ef` — a near-imperceptible cool grey
 - Filled inputs use `#f2f3f8` background with `#b4bbcb` placeholder text
@@ -269,41 +350,48 @@ What SOCAR refuses: the playful consumer-app vocabulary of its earlier identity 
 
 ## Typography
 
-### Font evidence boundary
+### Faces by surface and script
 
-| Evidence class | Resolution |
+| Surface | Hangul | Latin and digits | Who says so |
+|---|---|---|---|
+| socar.kr | Pretendard | Pretendard | drawn 2026-12-29 on the home page and the guide; also read on four pages on 2026-07-12 |
+| The brand center, design.socar.kr | IBM Plex Sans KR | IBM Plex Sans KR | read 2026-07-12 |
+| The SOCAR app | not established | not established | no source read here names it |
+
+The two sites have two faces, and neither borrows the other's. The case study of the agency behind the rebrand (abocado.kr) names Sandoll Gothic Neo2 and Avenir for the identity; SOCAR's own pages read here do not.
+
+### Measured steps
+
+| Role | Face | Size | Line height | Weight | Tracking | Use | Read |
+|---|---|---:|---:|---:|---:|---|---|
+| `guide-page` | Pretendard | 40px | 50px | 700 | -0.6px | page name of the guide | 2026-12-29 |
+| `h1` | Pretendard | 26px | 35.88px | 700 | normal | Large product heading | 2026-07-12 |
+| `guide-lead` | Pretendard | 24px | 34px | 700 | normal | first line of the guide | 2026-12-29 |
+| `h2` | Pretendard | 22px | 29.92px | 700 | normal | Section heading | 2026-07-12 |
+| `offer-title` | Pretendard | 18px | 26px | 600 | normal | title of an offer | 2026-12-29 |
+| `body` | Pretendard | 16px | 24px | 400 | normal | Product body and list text | 2026-07-12 |
+| `card-name` | Pretendard | 16px | 24px | 600 | normal | name of a place or a service | 2026-12-29 |
+| `caption` | Pretendard | 14px | 21.98px | 400 | normal | Supporting product copy | 2026-07-12 |
+| `card-note` | Pretendard | 13px | 20px | 400 | normal | one line under a card name | 2026-12-29 |
+| `tag` | Pretendard | 10px | 16px | 600 | normal | small label such as popular | 2026-12-29 |
+
+- The home page keeps to 26px and below even on a wide screen; only the page name of the guide goes to 40px, and it is the only step with tracking.
+- Names are set at 600, headings at 700, everything read as a sentence at 400.
+- The same grey-navy, `#354153`, is used at every level: size and weight make the order, not colour.
+
+| Evidence class | SOCAR status |
 |---|---|
-| Official product-use | Current brand-center and product surfaces are kept as separate typography domains. |
-| Live surface-use | Product web visibly used loaded Pretendard on 569 elements; the brand center loaded IBM Plex Sans KR. |
-| Official distributed asset | The brand center served IBM Plex Sans KR webfont assets from `design.socar.kr`. |
-| Declared-only | `swiper-icons` was declared with zero visible text usage. |
-| Unresolved | Native app typography remains unresolved until directly inspected. |
+| **Official product-use** | none named by SOCAR for the product |
+| **Live surface-use** | Pretendard on the product site, IBM Plex Sans KR on the brand center |
+| **Official distributed asset** | none of its own; the brand center serves IBM Plex Sans KR |
+| **Declared-only** | `swiper-icons` |
+| **Unresolved** | the app; whether Sandoll Gothic Neo2 and Avenir are in use now |
 
-Specimen availability is evaluated independently for brand and live web surfaces.
+### Brand face, substitute, safe default
 
-### Font Family
-- **Product web**: `Pretendard`, loaded/high confidence on home, service, guide, and fare.
-- **Brand center**: `IBM Plex Sans KR`, loaded from official brand-center assets. It is not substituted into product web roles.
-
-### Hierarchy (verified computed values)
-
-| Role | Font | Size | Weight | Line Height | Color | Notes |
-|------|------|------|--------|-------------|-------|-------|
-| H1 (hero) | Pretendard | 26px | 700 | 36px (1.38) | `#354153` | Single hero line — "차가 필요할 땐, 쏘카" |
-| H2 (section) | Pretendard | 22px | 700 | 30px (1.36) | `#354153` | Section titles ("어디로 떠날까요?") |
-| H3 (card title) | Pretendard | 16px | 600 | 24px (1.50) | `#354153` | City names, card headings |
-| Nav link | Pretendard | 16px | 600 | normal | `#354153` | Header navigation items |
-| Body | Pretendard | 16px | 400 | normal | `#354153` | Card descriptions, copy |
-| Button text (filled) | Pretendard | 14px | 600 | normal | `#b4bbcb` (disabled) / white (active) | Search CTA |
-| Input value | Pretendard | 16px | 400 | normal | `#354153` | Date/time chips, filters |
-
-### Principles
-
-- **Pretendard everywhere.** SOCAR does not run a custom variable font on web; the type voice comes from disciplined sizing, not from a bespoke face.
-- **Weight 600–700 for headings, 400 for body.** No light-weight display experiments — headings are confidently set in 700 to read as a service confirmation, not as marketing copy.
-- **Mobile-first scale.** The hero is 26px even at desktop width — the system does not balloon at large viewports. SOCAR is a Korean app-first company; the web surface is sized like a slightly-relaxed mobile screen.
-- **Letter-spacing left at `normal`.** No tracking adjustments on Korean text — Pretendard's metrics are trusted as shipped.
-- **Color, not weight, separates levels.** All hierarchy ends up the same `#354153` cool-grey. Differentiation comes from size and weight, never from a darker heading color.
+- **Face of the site:** Pretendard, which its author publishes under the SIL Open Font License 1.1 (github.com/orioncactus/pretendard). It can be installed as itself.
+- **Substitute, not the brand face:** only for tools that take nothing but Google Fonts: Asta Sans, 1% narrower and as dark, or IBM Plex Sans KR, 2.5% wider, which SOCAR itself uses for the brand center.
+- **Safe default (not the brand face):** none listed; install Pretendard itself.
 
 ## Layout
 
@@ -655,6 +743,3 @@ SOCAR speaks like a service that has done this hundreds of millions of times and
 
 - **Contrast, `primary-action`.** Text `#ffffff` on `#0078ff` measures 4.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `search-action`.** Text `#b4bbcb` on `#f2f3f8` measures 1.74:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-link`.** Text `#354153` on `#00000000` measures 2.03:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-input`.** Text `#354153` on `#00000000` measures 2.03:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-link`.** Text `#697383` on `#00000000` measures 4.38:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -3,8 +3,13 @@ import { join } from "node:path";
 import { REGISTRY, type RefEntry } from "@/data/registry.generated";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { hasKoDetail } from "@/lib/i18n/ko-detail";
+import { MERGED_REFERENCES, survivingReferenceId } from "@/lib/merged-references";
+import { refusalSeen } from "@/lib/refusing-sites";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { descriptorIndex, hasHangul, searchFields, sectionsOf } from "./search-data.mjs";
+import { buildBrief, type Brief, type BriefLang, type BriefPurpose } from "@/lib/brief/brief";
+import { shortTokens, withoutEvidence } from "./lean";
+import { isMeasuredSubstitute, SUBSTITUTE_LABEL } from "./substitutes";
 import descriptorData from "@/data/search-descriptors.generated.json";
 import {
   ASPECTS, STATES, TOKEN_GROUPS, CatalogError, envelope,
@@ -58,9 +63,10 @@ function trust(summary: Summary) {
   return summary.status === "verified_v2" ? {} : { trust: "unverified" as const, reason_codes: summary.reason_codes ?? [] };
 }
 
-export function summaryFor(id: string): Summary {
-  const entry = entries.get(id);
-  if (!entry) throw new CatalogError("unknown_reference", `Unknown reference '${id}'. Use search_references to find an exact catalog id.`);
+/** A reference that was merged into another is answered by the one that stayed, under its own id. */
+export function summaryFor(asked: string): Summary {
+  const id = survivingReferenceId(asked), entry = entries.get(id);
+  if (!entry) throw new CatalogError("unknown_reference", `Unknown reference '${asked}'. Use search_references to find an exact catalog id.`);
   const quality = REFERENCE_QUALITY_BY_ID[id];
   if (!quality) throw new CatalogError("catalog_unavailable", "The catalog quality manifest is incomplete.");
   const absent: string[] = [];
@@ -86,8 +92,9 @@ export function summaryFor(id: string): Summary {
   return summary;
 }
 
-function load(id: string): Reference {
-  const summary = summaryFor(id); // Whitelist before any filesystem access.
+function load(asked: string): Reference {
+  const summary = summaryFor(asked); // Whitelist before any filesystem access.
+  const { id } = summary;
   const cached = cache.get(id);
   if (cached) return cached;
   let markdown: string;
@@ -140,13 +147,12 @@ function fontData(reference: Reference, absent: string[]): Fonts {
     for (const [script, named] of Object.entries(map(declaredSubstitutes))) {
       const supplied = map(map(measurements[brand])[script]);
       const metrics = map(supplied.metrics);
-      const delta = map(metrics.delta);
-      if (supplied.family !== map(named).family || typeof metrics.xHeightRatio !== "number" || typeof metrics.avgAdvance !== "number" || !metrics.weightRange || !metrics.classification || !(delta.page || delta.record)) {
+      if (!isMeasuredSubstitute(named, supplied)) {
         absent.push(`fonts.faces.${brand}.substitutes.${script}`);
         continue;
       }
       substitutes.push({ ...(clean(supplied, "fonts.substitutes", absent) as Data),
-        brand_family: brand, script, family: String(supplied.family), label: "substitute — not the brand face", metrics: clean(metrics, "fonts.substitutes.metrics", absent) as Data });
+        brand_family: brand, script, family: String(supplied.family), label: SUBSTITUTE_LABEL, metrics: clean(metrics, "fonts.substitutes.metrics", absent) as Data });
     }
   }
   if (Object.keys(faces).length) fonts.faces = faces;
@@ -172,7 +178,8 @@ function valueAt(reference: Reference, path: string, raw: unknown, absent: strin
     for (const [brand, face] of Object.entries(map(map(reference.frontmatter.fonts).faces))) {
       for (const [script, named] of Object.entries(map(map(face).substitutes))) {
         const family = map(named).family;
-        if (typeof family !== "string" || !value.includes(family)) continue;
+        // In a stack the stand-in follows the face it stands in for. Named alone, the same family is a face the company uses.
+        if (typeof family !== "string" || !value.includes(family) || !value.includes(brand)) continue;
         const substitute = fonts.substitutes?.find((item) => item.brand_family === brand && item.script === script);
         if (!substitute) { absent.push(path); return; }
         result.substitutes = [...(result.substitutes ?? []), substitute];
@@ -235,7 +242,7 @@ function componentsOf(reference: Reference, selected?: string): Component[] {
 }
 
 /** Built once: id -> Claude-written search terms (all locales). Empty when the index is missing. */
-const descriptors = descriptorIndex(descriptorData, REGISTRY.map(({ id }) => id));
+const descriptors = descriptorIndex(descriptorData, REGISTRY.map(({ id }) => id), MERGED_REFERENCES);
 
 /** Unicode keywords over the catalog fields plus the build-time descriptor terms; verified first. */
 export function searchReferences(args: ToolInput<"search_references">) {
@@ -254,7 +261,7 @@ export function searchReferences(args: ToolInput<"search_references">) {
       let found = false;
       for (const [field, text] of Object.entries(fields)) if (text.normalize("NFKC").toLowerCase().includes(term)) {
         match.push(field); found = true;
-        score += ["id", "name", "display_name_ko"].includes(field) ? 10 : field === "overview" ? 1 : field === "descriptors" ? 4 : 3;
+        score += ["id", "name", "display_name_ko", "name_local"].includes(field) ? 10 : field === "overview" ? 1 : field === "descriptors" ? 4 : 3;
       }
       if (found) matchedTerms++;
     }
@@ -289,28 +296,61 @@ export function getDesignMd({ id, sections }: ToolInput<"get_design_md">) {
   return envelope({ reference: reference.summary, markdown: sections ? reference.sections.filter((section) => sections.includes(section.title as typeof sections[number])).map((section) => section.markdown).join("") : reference.markdown }, absent);
 }
 
-export function getTokens({ id, groups = [...TOKEN_GROUPS] }: ToolInput<"get_tokens">) {
+/**
+ * A get_tokens call that names no group answers in the short form (lean.ts). Should a file outgrow this much JSON even so,
+ * its largest groups are left out, by name.
+ */
+const DEFAULT_TOKENS_BYTES = 48 * 1024;
+const LARGEST_GROUPS = ["typography", "colors"] as const;
+
+export function getTokens(args: ToolInput<"get_tokens">) {
+  if (args.groups) return tokensOf(args.id, args.groups);
+  const omitted: (typeof TOKEN_GROUPS[number])[] = [];
+  let data = shortTokens(tokensOf(args.id, TOKEN_GROUPS));
+  for (const group of LARGEST_GROUPS) {
+    if (Buffer.byteLength(JSON.stringify(data), "utf8") <= DEFAULT_TOKENS_BYTES) break;
+    if (!data.groups[group]) continue;
+    omitted.push(group);
+    data = shortTokens(tokensOf(args.id, TOKEN_GROUPS.filter((name) => !omitted.includes(name)), omitted));
+  }
+  return data;
+}
+
+/** `omitted` names groups the file has and this answer left out; `absent` stays what the file does not have. */
+function tokensOf(id: string, groups: readonly (typeof TOKEN_GROUPS[number])[], omitted: readonly (typeof TOKEN_GROUPS[number])[] = []) {
   const reference = load(id);
   const absent = [...reference.summary.absent];
   const result: Record<string, SourcedValue[]> = {};
-  for (const group of unique(groups) as typeof groups) {
+  for (const group of new Set(groups)) {
     const values = tokenGroup(reference, group, absent);
     if (values.length) result[group] = values;
   }
   const fonts = groups.includes("typography") ? fontData(reference, absent) : undefined;
-  return envelope({ reference: reference.summary, groups: result, ...(fonts && Object.keys(fonts).length ? { fonts } : {}) }, absent);
+  return envelope({ reference: reference.summary, groups: result, ...(fonts && Object.keys(fonts).length ? { fonts } : {}), ...(omitted.length ? { omitted_for_size: [...omitted] } : {}) }, absent);
 }
 
-export function getComponentStates({ id, component }: ToolInput<"get_component_states">) {
+/** The reference in at most 1,000 characters (lib/brief/brief.ts), for the get_design_brief tool and /<id>/brief.md. */
+export function briefOf(asked: string, options: { lang?: BriefLang; for?: BriefPurpose } = {}): Brief & { summary: Summary } {
+  const { summary, frontmatter, sections, sidecar } = load(asked), { id } = summary;
+  const brief = buildBrief({
+    id, country: summary.country, name: summary.name, nameKo: summary.display_name_ko, status: summary.status, verifiedAt: summary.verified_at, urls: summary.urls,
+    readOn: (path) => { const day = map(map(map(sidecar.verification_v2).claims)[path]).captured; return typeof day === "string" ? day : undefined; },
+    refusedOn: refusalSeen(id) ?? undefined, frontmatter, sections, fromProse: entries.get(id)?.tokens?.source === "prose-derived", substituteMeasurements: map(sidecar.fonts).substitutes,
+  }, options);
+  return { ...brief, summary };
+}
+
+export function getComponentStates({ id, component, evidence }: ToolInput<"get_component_states">) {
   const reference = load(id);
   const components = componentsOf(reference, component);
   const absent = [...reference.summary.absent, ...components.flatMap((item) => item.absent)];
   if (!components.length) absent.push(component ? `components.${component}` : "components");
-  return envelope({ reference: reference.summary, components }, absent);
+  const answer = envelope({ reference: reference.summary, components }, absent);
+  return evidence ? answer : withoutEvidence(answer);
 }
 
 export function compareReferences({ ids, aspects = [...ASPECTS] }: ToolInput<"compare_references">) {
-  const references = unique(ids).map(load); // Reject any unknown id before returning a partial comparison.
+  const references = unique(ids.map(survivingReferenceId)).map(load); // Reject any unknown id before returning a partial comparison.
   const absent: string[] = [];
   const rows: { aspect: typeof ASPECTS[number]; path: string; values: Record<string, SourcedValue>; absent: string[] }[] = [];
   for (const aspect of unique(aspects) as typeof aspects) {

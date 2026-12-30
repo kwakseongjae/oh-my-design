@@ -2,34 +2,36 @@
  * Korean item page — /ko/design-systems/<id> (growth plan P2, IA-PLAN Phase 3).
  *
  * Under the (ko) root layout, so the document is <html lang="ko">. It renders the
- * same DetailView as /design-systems/<id> with Korean chrome: the DESIGN.md body
- * is the canonical English file, byte for byte (shared loader), and the summary
- * — the meta / OG / JSON-LD description; not printed on the page since round 13 —
- * is a Korean sentence over values the page shows (ko-summary.ts), never a
- * translation of the English body or editorial.
+ * same BrandPage as /design-systems/<id> with Korean words: what its button copies
+ * is the canonical English file, byte for byte (shared loader), and the meta, OG and
+ * Article description is a Korean sentence over values the page shows
+ * (lib/brand-page/description.ts), never a translation of the English body or editorial.
  *
  * Scope: every Korean reference plus every verified one (lib/i18n/ko-detail.ts).
  * Anything else 404s here (dynamicParams = false) and its English page declares
  * no Korean twin.
  */
 
+import { serializeJsonLd } from "@/lib/json-ld";
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-// Chrome before the item view, so the item's CSS wins ties (see ../layout.tsx).
 import { SiteFooterA } from "@/components/brand-a/site-footer";
-import { SiteHeaderA } from "@/components/brand-a/site-header";
-import { DetailView } from "@/app/(en)/design-systems/[id]/detail-view";
-import { buildPreviewModel } from "@/app/(en)/design-systems/[id]/preview-tokens.server";
-import { logoFor } from "@/app/(en)/design-systems/archive-rows.server";
-import { ITEM_KO } from "@/components/brand-a/copy/item";
+import { BrandPage } from "@/components/brand-page/brand-page";
+import { BRAND_PAGE_COPY } from "@/components/brand-page/copy";
+import { TopBar } from "@/components/kit/top-bar";
+import { pageDescription } from "@/lib/brand-page/description";
+import { brandPage } from "@/lib/brand-page/page.server";
+import { pageTitle } from "@/lib/brand-page/title";
+import { shareCardUrl } from "@/lib/share-card/brand.server";
+import { getPopularity } from "@/lib/popularity.server";
 import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
-import { getDesignSystem, getRelatedReferences } from "@/lib/design-systems";
 import { loadDetail } from "@/lib/references/detail-loader.server";
+import { lastRead } from "@/lib/references/read-days.server";
+import { pagesRead } from "@/lib/references/pages-read";
 import { KO_DETAIL_IDS, hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
 import { KO_CATALOG_PATH, enDetailPath, koDetailPath } from "@/lib/i18n/ko-detail";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
-import { koDescription, koDetailTitle, koSummary } from "./ko-summary";
-import { RelatedReferences } from "@/app/(en)/design-systems/related-references";
 
 const SITE_URL = "https://oh-my-design.kr";
 
@@ -39,19 +41,13 @@ export async function generateStaticParams() {
   return KO_DETAIL_IDS.map((id) => ({ id }));
 }
 
-function load(id: string) {
-  if (!hasKoDetailId(id)) return null;
-  const detail = loadDetail(id);
+/** The page's model, asked for by the metadata and by the page; React keeps it for the request. */
+const load = cache(async (id: string) => {
+  const detail = hasKoDetailId(id) ? loadDetail(id) : null;
   if (!detail) return null;
-  const name = koName(id);
-  const summary = koSummary(name, {
-    primary: detail.primary,
-    fontFamily: detail.fontFamily,
-    mono: detail.mono,
-    radius: detail.radius,
-  });
-  return { detail, name, summary };
-}
+  const name = koName(id), page = brandPage(detail, name, "ko", await getPopularity());
+  return { detail, name, page, description: pageDescription(page) };
+});
 
 export async function generateMetadata({
   params,
@@ -59,13 +55,12 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const page = load(id);
-  if (!page) return { title: "레퍼런스를 찾을 수 없어요" };
-  const { name, summary } = page;
+  const loaded = await load(id);
+  if (!loaded) return { title: "레퍼런스를 찾을 수 없습니다" };
+  const { page, description } = loaded;
   const path = koDetailPath(id);
   const en = enDetailPath(id);
-  const title = koDetailTitle(name);
-  const description = koDescription(name, summary);
+  const title = pageTitle(page), image = shareCardUrl(page);
   return {
     title,
     description,
@@ -80,14 +75,13 @@ export async function generateMetadata({
       url: path,
       type: "article",
       locale: "ko_KR",
-      // The reference card is language-neutral (name, colour, tokens); there is no Korean variant.
-      images: [`/og/reference?id=${id}&lang=ko`],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`/og/reference?id=${id}&lang=ko`],
+      images: [image],
     },
   };
 }
@@ -98,31 +92,26 @@ export default async function KoreanDesignSystemPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const page = load(id);
-  if (!page) notFound();
-  const { detail, name, summary } = page;
-  const preview = buildPreviewModel(detail);
+  const loaded = await load(id);
+  if (!loaded) notFound();
+  const { detail, name, page, description } = loaded;
   const pageUrl = `${SITE_URL}${koDetailPath(id)}`;
   const enName = REGISTRY_BY_ID[id]?.name;
-  // Related references that have a Korean page, so Korean pages link among themselves.
-  const related = getRelatedReferences(id, 24, "ko").filter((r) => hasKoDetailId(r.id)).slice(0, 6);
 
-  // Article + BreadcrumbList, as on the English page. The FAQPage went with the
-  // evidence panel (round 11, #24): its answers are no longer shown as answers.
+  // Article + BreadcrumbList, as on the English page.
+  const modified = lastRead(id);
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "Article",
       inLanguage: "ko",
-      headline: ITEM_KO.h1(name),
-      description: summary,
+      headline: BRAND_PAGE_COPY.ko.h1(name),
+      description,
       mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
       about: { "@type": "Brand", name, ...(enName && enName !== name ? { alternateName: enName } : {}) },
-      ...(detail.referenceQuality.tokensExtractedAt || detail.referenceQuality.verifiedAt
-        ? { dateModified: detail.referenceQuality.tokensExtractedAt ?? detail.referenceQuality.verifiedAt ?? undefined }
-        : {}),
+      ...(modified ? { dateModified: modified } : {}),
       ...(detail.referenceAst?.evidence?.sources.length
-        ? { citation: detail.referenceAst.evidence.sources.map((source) => source.url) }
+        ? { citation: pagesRead(detail.referenceAst.evidence.sources) }
         : {}),
       author: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
       publisher: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
@@ -131,34 +120,17 @@ export default async function KoreanDesignSystemPage({
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_URL}/ko` },
-        { "@type": "ListItem", position: 2, name: ITEM_KO.crumb, item: `${SITE_URL}${KO_CATALOG_PATH}` },
-        { "@type": "ListItem", position: 3, name: ITEM_KO.h1(name), item: pageUrl },
-      ],
+      itemListElement: page.crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: `${SITE_URL}${c.href}` })),
     },
   ];
 
   return (
     <>
-      <SiteHeaderA locale="ko" current="ko" localeHrefs={{ en: enDetailPath(id), ko: koDetailPath(id) }} />
-      <div id="main">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <DetailView
-          locale="ko"
-          sharePath={koDetailPath(id)}
-          name={name}
-          detail={{ id: detail.id, designMd: detail.designMd }}
-          preview={preview}
-          official={getDesignSystem(detail.id)?.url ?? null}
-          logo={logoFor(detail.id)}
-        />
-        <RelatedReferences
-          locale="ko"
-          heading={ITEM_KO.related}
-          items={related.map((r) => ({ id: r.id, name: koName(r.id), href: koDetailPath(r.id) }))}
-        />
-      </div>
+      <TopBar locale="ko" section="brands" hrefs={{ en: enDetailPath(id), ko: koDetailPath(id) }} />
+      <main id="main">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+        <BrandPage page={page} designMd={detail.designMd} />
+      </main>
       <SiteFooterA locale="ko" current="ko" />
     </>
   );

@@ -1,0 +1,54 @@
+/* The collection of logos (components/logos). The tray, its cells, chips and search are in kit/kit.css; roles only. Every
+   logo stands here in its own colours and shape, on the ground it was drawn for. */
+.lg{max-width:1288px;margin:0 auto;padding:0 24px 120px}
+.lg-top{padding:72px 0 34px}
+.kit .lg h1{font-size:62px}
+.kit .lg-top p{max-width:42em;text-wrap:pretty}
+.lg-chips{margin-bottom:18px}
+.lg-cols{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:24px;align-items:start}
+.lg-grid{--cols:6}
+.kit .lg-cell{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;height:136px;padding:18px 10px 14px;border-radius:20px;font-size:14px;font-weight:560;line-height:1.5;color:var(--sq-ink-2);text-align:center}
+.lg-cell>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kit .lg-cell:not([aria-checked="true"]):hover{background:var(--sq-card);color:var(--sq-ink)}
+.kit .lg-cell[aria-checked="true"]{color:var(--sq-pick-ink)}
+.lg-mark{display:grid;place-items:center;max-width:100%;border-radius:14px}
+.lg-mark img{display:block;height:44px;max-width:92px;object-fit:contain;transition:transform .35s var(--ease)}
+.lg-mark[data-shape="fill"]:not([data-flat]) img,.lg-show[data-shape="fill"]:not([data-flat]) img{border-radius:11px}
+.lg-mark[data-ink]{padding:12px 14px;background:var(--sq-plate-ink)}
+.lg-mark[data-flat]{padding:6px;background:var(--sq-plate)}
+.lg-cell:hover .lg-mark:not([data-flat]) img{transform:translateY(-3px) scale(1.05)}
+.lg-none{padding:60px 0;text-align:center;color:var(--sq-ink-2)}
+/* the chosen one, beside the list */
+.kit .lg-side{position:sticky;margin:0;top:calc(var(--sq-header-h) + 12px)}
+.lg-show{display:grid;place-items:center;height:210px;background:var(--sq-plate)}
+.lg-show[data-ink]{background:var(--sq-plate-ink)}
+.lg-show img{display:block;height:74px;max-width:72%;object-fit:contain}
+.lg-files,.lg-note{padding:22px 24px}
+.kit .lg-files h2{margin:0;font-size:22px;letter-spacing:-.024em;line-height:1.35;text-align:left}
+.lg-files h2 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.lg-files>div{display:flex;align-items:center;gap:6px;padding-top:14px;font-size:15px;font-weight:560;line-height:1.4}
+.lg-files>div>span{flex:1;min-width:0}
+.kit .lg-note p{font-size:15px;line-height:1.65;color:var(--sq-ink-2)}
+.lg-note a{color:var(--sq-ink);font-weight:600}
+.lg-note a:hover{text-decoration:underline;text-underline-offset:3px}
+
+@media (prefers-color-scheme:dark){
+  /* a mark with dark parts keeps a white plate on a dark page */
+  html[data-scheme="device"] .lg-mark[data-shape="dark"]:not([data-ink]){padding:8px 12px;background:var(--sq-plate)}
+}
+@media (max-width:1080px){.lg-cols{grid-template-columns:minmax(0,1fr) 300px}.lg-grid{--cols:4}}
+@media (max-width:760px){
+  .lg{padding:0 14px 90px}
+  .lg-top{padding:44px 4px 24px}
+  .kit .lg h1{font-size:40px}
+  .lg-chips{margin-bottom:16px}
+  .lg-cols{display:flex;flex-direction:column-reverse;align-items:stretch;gap:12px}
+  .lg-grid{--cols-s:3}
+  .kit .lg-cell{height:118px;padding:14px 8px 10px;border-radius:18px}
+  .lg-mark img{max-width:78px}
+  .lg-mark[data-ink]{padding:10px 8px}
+  /* the picture goes with the page; the name and its files stay within reach above the list */
+  .kit .lg-side{z-index:5;top:calc(var(--sq-header-h) - 156px)}
+  .lg-show{height:150px}
+  .lg-files,.lg-note{padding:18px 20px}
+}

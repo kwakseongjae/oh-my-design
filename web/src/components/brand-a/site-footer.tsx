@@ -1,15 +1,24 @@
 import Link from "next/link";
+import { Mail } from "lucide-react";
 import { SITE_LOCALES, SITE_LOCALE_META, type SiteLocale } from "@/lib/i18n/site-locales";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { docsHref, type DocsLocale } from "@/lib/docs/locales";
-import { BLOG_ON_SUBDOMAIN, blogIndexHref, blogIndexUrl } from "@/lib/site";
+import { blogIndexHref } from "@/lib/site";
 import { ManageConsentButton } from "@/components/manage-consent-button";
 import { fmt, getCopy } from "./copy";
-import { GITHUB_MARK, NPM_URL, THREADS_MARK, THREADS_URL, getChromeCopy, type Mark } from "./copy/r11-chrome";
+import { CONTACT_EMAIL, GITHUB_MARK, NPM_URL, THREADS_MARK, THREADS_URL, X_MARK, X_URL, getChromeCopy, type Mark } from "./copy/r11-chrome";
+import { LocaleLink } from "./locale-switch";
 import { Logo } from "./logo";
-import { DOCS_LOCALE_OF, GITHUB_URL, skillsHrefFor } from "./site-header";
+import { DOCS_LOCALE_OF, blogHrefFor, blogLocaleOf, skillsHrefFor } from "@/components/site-links";
+import { FAQ_PATH, SUPPORT_PATH } from "@/components/kit/paths";
+import { GITHUB_URL } from "./site-header";
 import "./chrome.css";
 
+/** What the file is, and the questions about it. The first is written in Korean only, and the English footer says so. */
+const ABOUT: Partial<Record<SiteLocale, readonly { path: string; label: string; hrefLang?: "ko" }[]>> = {
+  en: [{ path: "/what-is-design-md", label: "What is DESIGN.md? (Korean)", hrefLang: "ko" }, { path: FAQ_PATH.en, label: "FAQ" }],
+  ko: [{ path: "/what-is-design-md", label: "DESIGN.md란?" }, { path: FAQ_PATH.ko, label: "자주 묻는 질문" }],
+};
 const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 
 function MarkIcon({ mark }: { mark: Mark }) {
@@ -22,7 +31,7 @@ function MarkIcon({ mark }: { mark: Mark }) {
 
 /**
  * Site-wide footer. Round 11 (#15, after Taste Skill's footer): on the left the logo, the
- * one-line intro and the GitHub and Threads icon links (official marks, copy/r11-chrome.ts);
+ * one-line intro and the icon links to GitHub, Threads, X and our mail (official marks, copy/r11-chrome.ts);
  * on the right three columns, Product, Open source and Language; one bottom line. Product also
  * links the /hangul launch page (owner, 2026-11-05): /ko/hangul on Korean pages, /hangul elsewhere,
  * the same contract as the docs skills list (cli-docs.ts). Its label is the command name in every locale.
@@ -52,9 +61,8 @@ export function SiteFooterA({
   const meta = SITE_LOCALE_META[locale];
   const o = (path: string) => `${origin}${path}`;
   const docs = docsLocale ?? DOCS_LOCALE_OF[locale];
-  // the blog is ko + en: Korean pages read the Korean blog, the others the English one
-  const blogLocale = locale === "ko" ? "ko" : "en";
-  const blogHref = BLOG_ON_SUBDOMAIN ? blogIndexUrl(blogLocale) : blogIndexHref(blogLocale);
+  const blogLocale = blogLocaleOf(locale);
+  const blogHref = blogHrefFor(locale);
   // the blog's own footer passes its index again; the Product column already has it
   const extras = extraLinks.filter((l) => l.href !== blogIndexHref(blogLocale));
   const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -78,6 +86,16 @@ export function SiteFooterA({
                   <MarkIcon mark={THREADS_MARK} />
                 </a>
               </li>
+              <li>
+                <a href={X_URL} target="_blank" rel="me noopener noreferrer" aria-label={t.x}>
+                  <MarkIcon mark={X_MARK} />
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`} aria-label={t.mail}>
+                  <Mail size={21} aria-hidden />
+                </a>
+              </li>
             </ul>
           </div>
           <nav className="sq-foot-col" aria-labelledby="sq-foot-product">
@@ -87,11 +105,13 @@ export function SiteFooterA({
               <li><Link href={o(skillsHrefFor(locale, docs))} prefetch={false}>{c.nav.skills}</Link></li>
               <li><Link href={o(locale === "ko" ? "/ko/hangul" : "/hangul")} prefetch={false} translate="no">/hangul</Link></li>
               <li><Link href={o(docsHref(docs))} prefetch={false}>{c.nav.docs}</Link></li>
+              {ABOUT[locale]?.map(({ path, label, hrefLang }) => <li key={path}><Link href={o(path)} prefetch={false} hrefLang={hrefLang}>{label}</Link></li>)}
               <li><Link href={o("/changelog")} prefetch={false}>{t.changelog}</Link></li>
               <li><a href={blogHref}>{t.blog}</a></li>
               {extras.map((l) => (
                 <li key={l.href}><a href={l.href}>{l.label}</a></li>
               ))}
+              <li><Link href={o(locale === "ko" ? SUPPORT_PATH.ko : SUPPORT_PATH.en)} prefetch={false}>{t.support}</Link></li>
             </ul>
           </nav>
           <nav className="sq-foot-col" aria-labelledby="sq-foot-oss">
@@ -107,9 +127,7 @@ export function SiteFooterA({
             <ul>
               {SITE_LOCALES.map((l) => (
                 <li key={l}>
-                  <a href={o(SITE_LOCALE_META[l].path)} lang={SITE_LOCALE_META[l].htmlLang} hrefLang={SITE_LOCALE_META[l].hreflang} aria-current={l === current ? "true" : undefined}>
-                    {SITE_LOCALE_META[l].label}
-                  </a>
+                  <LocaleLink to={l} from={locale} href={o(SITE_LOCALE_META[l].path)} current={l === current} />
                 </li>
               ))}
             </ul>

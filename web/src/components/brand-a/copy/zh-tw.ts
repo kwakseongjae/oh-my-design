@@ -113,7 +113,7 @@ export const ZH_TW: BrandCopy = {
       ],
       [
         "一定要用 CLI 嗎？",
-        "不用。任何參考都可以複製、下載，或直接從 <code>oh-my-design.kr/&lt;id&gt;/design.md</code> 取得原始檔。CLI 則會加上在 Claude Code、Codex、OpenCode 與 Cursor 中套用這份檔案的技能。"
+        "不用。任何參考都可以在頁面上複製，或直接從 <code>oh-my-design.kr/&lt;id&gt;/design.md</code> 取得原始檔。CLI 則會加上在 Claude Code、Codex、OpenCode 與 Grok Build 中套用這份檔案的技能。"
       ],
       [
         "檔案有多新？",

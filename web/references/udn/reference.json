@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "udn",
-    "name": "聯合新聞網",
+    "name": "udn",
+    "name_local": "聯合新聞網",
+    "name_source": "https://udn.com/news/index",
+    "name_checked": "2026-12-29",
     "country": "TW",
     "category": "consumer-tech",
     "homepage": "https://udn.com/news/index",

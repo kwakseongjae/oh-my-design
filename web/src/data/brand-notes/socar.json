@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "첫 화면에 예약 창을 바로 꺼내 놓고, 본문은 청회색으로 씁니다.",
+    "en": "The home page opens with a booking bar and uses blue grey for body text."
+  },
+  "lede": {
+    "ko": "쏘카는 홍보 문구 대신 시간과 장소를 고르는 예약 창부터 내밉니다.",
+    "en": "SOCAR puts the time and place pickers ahead of promotional copy."
+  },
+  "body": [
+    {
+      "ko": "흰 바탕에 검정 대신 푸른 기가 도는 청회색으로 본문을 적습니다. 연한 테두리는 뒤로 물리고 주요 예약 버튼에 파랑을 씁니다. 홈에서는 데스크톱에서도 가장 큰 제목을 작게 둡니다.",
+      "en": "Body text on white uses a cool blue grey in place of black. Pale borders step back, and blue marks the main booking button. Home headings stay compact even on desktop."
+    },
+    {
+      "ko": "시간 단추와 도시 타일의 모서리를 고르게 둥글렸습니다. 검색 버튼은 그보다 조금 덜 둥글립니다.",
+      "en": "Time buttons and city tiles share the same rounded corners. The search button is slightly less rounded."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "검정 대신 청회색 글자",
+        "en": "Blue grey in place of black"
+      },
+      "text": {
+        "ko": "제목과 본문, 메뉴의 기본 글자색은 같은 청회색입니다. 색을 바꾸지 않고 크기와 굵기로만 층을 나눕니다.",
+        "en": "Headings, body copy and menus share the same default shade of blue grey. Size and weight do the sorting instead of darker ink."
+      },
+      "on": "colors.foreground"
+    },
+    {
+      "title": {
+        "ko": "데스크톱에서도 작은 제목",
+        "en": "Compact desktop headings"
+      },
+      "text": {
+        "ko": "홈에서는 Pretendard로 가장 큰 제목을 {typography.h1.fontSize}까지만 키웁니다. 브랜드 센터에서는 IBM Plex Sans KR을 씁니다.",
+        "en": "The home page caps Pretendard headings at {typography.h1.fontSize}. The brand centre uses IBM Plex Sans KR."
+      },
+      "on": "typography.h1.fontSize"
+    },
+    {
+      "title": {
+        "ko": "고르게 맞춘 둥근 모서리",
+        "en": "Matching rounded corners"
+      },
+      "text": {
+        "ko": "이용 안내의 예약 버튼과 홈의 시간 단추, 도시 타일은 모서리가 {rounded.action}로 같습니다.",
+        "en": "The guide's booking button and the home page's time buttons and city tiles share {rounded.action} corners."
+      },
+      "on": "rounded.action"
+    },
+    {
+      "title": {
+        "ko": "누를 때 작아지는 버튼",
+        "en": "Buttons that shrink on press"
+      },
+      "text": {
+        "ko": "이용 안내에서 높이가 {components.primary-action.height}인 파란 예약 버튼을 누르면 살짝 작아지며 옅은 막이 덮입니다. 마우스를 올리기만 하면 모양이 바뀌지 않습니다.",
+        "en": "On the guide page, the {components.primary-action.height} blue booking button shrinks slightly under a pale film when pressed. Hovering alone leaves it unchanged."
+      },
+      "on": "components.primary-action"
+    }
+  ]
+}

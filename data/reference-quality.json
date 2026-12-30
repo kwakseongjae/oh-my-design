@@ -1,34 +1,23 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-10",
+  "generated_at": "2026-12-30",
   "generator": "scripts/build-reference-quality-data.mjs",
-  "count": 607,
+  "count": 619,
   "counts": {
-    "verified_v2": 437,
-    "partial": 89,
-    "legacy_snapshot": 81,
-    "total": 607
+    "verified_v2": 455,
+    "partial": 86,
+    "legacy_snapshot": 78,
+    "total": 619
   },
   "items": [
     {
-      "id": "104",
+      "id": "1111",
       "status": "verified_v2",
-      "verified_at": "2026-07-14",
-      "next_reverify_at": "2027-01-09",
-      "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 7,
-      "conflict_count": 0,
-      "reason_codes": []
-    },
-    {
-      "id": "1111-jobbank",
-      "status": "verified_v2",
-      "verified_at": "2026-11-03",
+      "verified_at": "2026-11-12",
       "next_reverify_at": "2027-05-02",
       "evidence_coverage": 1,
-      "surface_count": 1,
-      "source_count": 7,
+      "surface_count": 2,
+      "source_count": 12,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -64,8 +53,8 @@
       "verified_at": "2026-07-11",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 5,
-      "source_count": 8,
+      "surface_count": 10,
+      "source_count": 13,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -88,6 +77,17 @@
       "evidence_coverage": 1,
       "surface_count": 3,
       "source_count": 7,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
+      "id": "42maru",
+      "status": "verified_v2",
+      "verified_at": "2026-11-13",
+      "next_reverify_at": "2027-05-12",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 11,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -148,8 +148,8 @@
       "verified_at": "2026-07-12",
       "next_reverify_at": "2027-01-08",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 8,
+      "surface_count": 4,
+      "source_count": 9,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -196,6 +196,17 @@
       "evidence_coverage": 1,
       "surface_count": 1,
       "source_count": 6,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
+      "id": "aeon",
+      "status": "verified_v2",
+      "verified_at": "2026-11-12",
+      "next_reverify_at": "2027-05-11",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 8,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -335,8 +346,8 @@
       "verified_at": "2026-07-11",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 5,
-      "source_count": 6,
+      "surface_count": 11,
+      "source_count": 13,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -429,8 +440,8 @@
       "verified_at": "2026-07-12",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 5,
-      "source_count": 7,
+      "surface_count": 8,
+      "source_count": 10,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -453,8 +464,8 @@
       "verified_at": "2026-07-12",
       "next_reverify_at": "2027-01-08",
       "evidence_coverage": 1,
-      "surface_count": 5,
-      "source_count": 11,
+      "surface_count": 6,
+      "source_count": 12,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -2038,6 +2049,17 @@
       ]
     },
     {
+      "id": "genesis",
+      "status": "verified_v2",
+      "verified_at": "2026-11-13",
+      "next_reverify_at": "2027-05-12",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 6,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
       "id": "genie",
       "status": "verified_v2",
       "verified_at": "2026-09-30",
@@ -2308,6 +2330,17 @@
       "reason_codes": []
     },
     {
+      "id": "hankyung",
+      "status": "verified_v2",
+      "verified_at": "2026-11-13",
+      "next_reverify_at": "2027-05-12",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 10,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
       "id": "hashicorp",
       "status": "verified_v2",
       "verified_at": "2026-07-13",
@@ -2531,8 +2564,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 7,
+      "surface_count": 4,
+      "source_count": 8,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -2542,8 +2575,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 7,
+      "surface_count": 4,
+      "source_count": 8,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -2802,16 +2835,14 @@
     },
     {
       "id": "jobplanet",
-      "status": "partial",
-      "verified_at": "2026-07-02",
-      "next_reverify_at": null,
-      "evidence_coverage": 0,
-      "surface_count": 0,
-      "source_count": 0,
+      "status": "verified_v2",
+      "verified_at": "2026-11-14",
+      "next_reverify_at": "2027-05-13",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 6,
       "conflict_count": 0,
-      "reason_codes": [
-        "verification_v2_missing"
-      ]
+      "reason_codes": []
     },
     {
       "id": "jumpit",
@@ -2845,8 +2876,8 @@
       "verified_at": "2026-07-11",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 4,
-      "source_count": 6,
+      "surface_count": 7,
+      "source_count": 10,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -2856,8 +2887,8 @@
       "verified_at": "2026-07-12",
       "next_reverify_at": "2027-01-08",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 7,
+      "surface_count": 5,
+      "source_count": 9,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -2933,8 +2964,8 @@
       "verified_at": "2026-07-11",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 10,
+      "surface_count": 10,
+      "source_count": 27,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -3132,6 +3163,17 @@
       "reason_codes": []
     },
     {
+      "id": "koexpressway",
+      "status": "verified_v2",
+      "verified_at": "2026-11-12",
+      "next_reverify_at": "2027-05-11",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 4,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
       "id": "komoot",
       "status": "verified_v2",
       "verified_at": "2026-09-27",
@@ -3173,8 +3215,8 @@
       "verified_at": "2026-07-11",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 11,
-      "source_count": 12,
+      "surface_count": 12,
+      "source_count": 13,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -3195,8 +3237,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 7,
+      "surface_count": 4,
+      "source_count": 8,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -3332,8 +3374,8 @@
       "verified_at": "2026-07-11",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 14,
-      "source_count": 15,
+      "surface_count": 18,
+      "source_count": 20,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -3776,6 +3818,17 @@
       "reason_codes": []
     },
     {
+      "id": "modetour",
+      "status": "verified_v2",
+      "verified_at": "2026-11-13",
+      "next_reverify_at": "2027-05-12",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 4,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
       "id": "modusign",
       "status": "verified_v2",
       "verified_at": "2026-09-30",
@@ -3879,8 +3932,8 @@
       "verified_at": "2026-11-03",
       "next_reverify_at": "2027-05-02",
       "evidence_coverage": 1,
-      "surface_count": 1,
-      "source_count": 13,
+      "surface_count": 2,
+      "source_count": 15,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -3901,8 +3954,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-08",
       "evidence_coverage": 1,
-      "surface_count": 2,
-      "source_count": 2,
+      "surface_count": 3,
+      "source_count": 3,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -3982,8 +4035,8 @@
       "verified_at": "2026-07-11",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 7,
+      "surface_count": 8,
+      "source_count": 13,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -3993,8 +4046,8 @@
       "verified_at": "2026-09-30",
       "next_reverify_at": "2027-03-29",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 6,
+      "surface_count": 5,
+      "source_count": 8,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -4021,6 +4074,17 @@
       "reason_codes": []
     },
     {
+      "id": "nec",
+      "status": "verified_v2",
+      "verified_at": "2026-11-13",
+      "next_reverify_at": "2027-05-12",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 8,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
       "id": "neosapience",
       "status": "partial",
       "verified_at": "2026-06-26",
@@ -4035,17 +4099,14 @@
     },
     {
       "id": "netflix",
-      "status": "legacy_snapshot",
-      "verified_at": "2026-06-06",
-      "next_reverify_at": null,
-      "evidence_coverage": 0,
-      "surface_count": 0,
-      "source_count": 0,
+      "status": "verified_v2",
+      "verified_at": "2026-12-29",
+      "next_reverify_at": "2027-06-27",
+      "evidence_coverage": 1,
+      "surface_count": 3,
+      "source_count": 8,
       "conflict_count": 0,
-      "reason_codes": [
-        "token_source_unverified",
-        "verification_v2_missing"
-      ]
+      "reason_codes": []
     },
     {
       "id": "newspicks",
@@ -4066,6 +4127,17 @@
       "evidence_coverage": 1,
       "surface_count": 2,
       "source_count": 6,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
+      "id": "nhis",
+      "status": "verified_v2",
+      "verified_at": "2026-11-12",
+      "next_reverify_at": "2027-05-11",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 13,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -4104,17 +4176,14 @@
     },
     {
       "id": "nike",
-      "status": "legacy_snapshot",
-      "verified_at": "2026-06-06",
-      "next_reverify_at": null,
-      "evidence_coverage": 0,
-      "surface_count": 0,
-      "source_count": 0,
+      "status": "verified_v2",
+      "verified_at": "2026-12-29",
+      "next_reverify_at": "2027-06-27",
+      "evidence_coverage": 1,
+      "surface_count": 3,
+      "source_count": 6,
       "conflict_count": 0,
-      "reason_codes": [
-        "token_source_unverified",
-        "verification_v2_missing"
-      ]
+      "reason_codes": []
     },
     {
       "id": "nintendo",
@@ -4185,11 +4254,11 @@
     {
       "id": "notion",
       "status": "verified_v2",
-      "verified_at": "2026-07-13",
-      "next_reverify_at": "2027-01-09",
+      "verified_at": "2026-12-29",
+      "next_reverify_at": "2027-06-27",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 7,
+      "surface_count": 4,
+      "source_count": 9,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -4294,8 +4363,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 2,
-      "source_count": 6,
+      "surface_count": 3,
+      "source_count": 7,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -4572,16 +4641,14 @@
     },
     {
       "id": "peoplefund",
-      "status": "partial",
-      "verified_at": "2026-07-02",
-      "next_reverify_at": null,
-      "evidence_coverage": 0,
-      "surface_count": 0,
-      "source_count": 0,
+      "status": "verified_v2",
+      "verified_at": "2026-11-21",
+      "next_reverify_at": "2027-05-20",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 8,
       "conflict_count": 0,
-      "reason_codes": [
-        "verification_v2_missing"
-      ]
+      "reason_codes": []
     },
     {
       "id": "pepabo",
@@ -4652,8 +4719,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 4,
-      "source_count": 7,
+      "surface_count": 7,
+      "source_count": 10,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -4663,8 +4730,8 @@
       "verified_at": "2026-11-06",
       "next_reverify_at": "2027-05-05",
       "evidence_coverage": 1,
-      "surface_count": 1,
-      "source_count": 22,
+      "surface_count": 4,
+      "source_count": 25,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -4878,16 +4945,14 @@
     },
     {
       "id": "queenit",
-      "status": "partial",
-      "verified_at": "2026-06-26",
-      "next_reverify_at": null,
-      "evidence_coverage": 0,
-      "surface_count": 0,
-      "source_count": 0,
+      "status": "verified_v2",
+      "verified_at": "2026-11-22",
+      "next_reverify_at": "2027-05-20",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 13,
       "conflict_count": 0,
-      "reason_codes": [
-        "verification_v2_missing"
-      ]
+      "reason_codes": []
     },
     {
       "id": "quotabook",
@@ -4929,6 +4994,17 @@
       "status": "verified_v2",
       "verified_at": "2026-11-06",
       "next_reverify_at": "2027-05-05",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 11,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
+      "id": "rakus",
+      "status": "verified_v2",
+      "verified_at": "2026-11-13",
+      "next_reverify_at": "2027-05-12",
       "evidence_coverage": 1,
       "surface_count": 1,
       "source_count": 11,
@@ -5260,13 +5336,35 @@
       "reason_codes": []
     },
     {
+      "id": "saltlux",
+      "status": "verified_v2",
+      "verified_at": "2026-11-13",
+      "next_reverify_at": "2027-05-12",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 11,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
       "id": "samsung",
       "status": "verified_v2",
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 9,
+      "surface_count": 4,
+      "source_count": 10,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
+      "id": "samsungfire",
+      "status": "verified_v2",
+      "verified_at": "2026-11-12",
+      "next_reverify_at": "2027-05-11",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 10,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -5624,8 +5722,8 @@
       "verified_at": "2026-07-12",
       "next_reverify_at": "2027-01-08",
       "evidence_coverage": 1,
-      "surface_count": 5,
-      "source_count": 9,
+      "surface_count": 7,
+      "source_count": 11,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -5826,17 +5924,14 @@
     },
     {
       "id": "starbucks",
-      "status": "legacy_snapshot",
-      "verified_at": "2026-06-06",
-      "next_reverify_at": null,
-      "evidence_coverage": 0,
-      "surface_count": 0,
-      "source_count": 0,
+      "status": "verified_v2",
+      "verified_at": "2026-12-29",
+      "next_reverify_at": "2027-06-27",
+      "evidence_coverage": 1,
+      "surface_count": 3,
+      "source_count": 4,
       "conflict_count": 0,
-      "reason_codes": [
-        "token_source_unverified",
-        "verification_v2_missing"
-      ]
+      "reason_codes": []
     },
     {
       "id": "starling",
@@ -6252,8 +6347,8 @@
       "verified_at": "2026-07-11",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 11,
-      "source_count": 12,
+      "surface_count": 13,
+      "source_count": 17,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -6263,8 +6358,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 6,
+      "surface_count": 5,
+      "source_count": 8,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -6274,8 +6369,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-08",
       "evidence_coverage": 1,
-      "surface_count": 4,
-      "source_count": 9,
+      "surface_count": 6,
+      "source_count": 11,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -6382,6 +6477,17 @@
         "token_source_unverified",
         "verification_v2_missing"
       ]
+    },
+    {
+      "id": "tver",
+      "status": "verified_v2",
+      "verified_at": "2026-11-12",
+      "next_reverify_at": "2027-05-11",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 11,
+      "conflict_count": 0,
+      "reason_codes": []
     },
     {
       "id": "tving",
@@ -6583,6 +6689,17 @@
       "reason_codes": []
     },
     {
+      "id": "visitkorea",
+      "status": "verified_v2",
+      "verified_at": "2026-11-13",
+      "next_reverify_at": "2027-05-12",
+      "evidence_coverage": 1,
+      "surface_count": 1,
+      "source_count": 5,
+      "conflict_count": 0,
+      "reason_codes": []
+    },
+    {
       "id": "vocus",
       "status": "partial",
       "verified_at": "2026-06-17",
@@ -6656,8 +6773,8 @@
       "verified_at": "2026-07-12",
       "next_reverify_at": "2027-01-08",
       "evidence_coverage": 1,
-      "surface_count": 5,
-      "source_count": 10,
+      "surface_count": 7,
+      "source_count": 12,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -6955,8 +7072,8 @@
       "verified_at": "2026-07-11",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 10,
-      "source_count": 12,
+      "surface_count": 11,
+      "source_count": 13,
       "conflict_count": 0,
       "reason_codes": []
     },

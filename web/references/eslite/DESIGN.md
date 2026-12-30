@@ -1,5 +1,5 @@
 ---
-name: 誠品
+name: eslite
 colors:
   accent: '#917e57'
   canvas: '#ffffff'
@@ -50,13 +50,13 @@ components:
     use: Public expo-brand product-card shell; selector surface-3::[data-omd-capture=91].
 ---
 
-# Design System Inspiration of 誠品
+# Design System Inspiration of eslite
 
 ## Overview
 
 ### Visual Theme & Atmosphere
 
-誠品 began as a Taiwan cultural-bookstore project and has developed into an ecosystem spanning books, design goods, food, events, physical stores, and online commerce. Its own 35th-anniversary material presents the current chapter as “Live your Dream”: encounters and small stories are described as momentum toward a better everyday life. The public commerce evidence supplied here gives that cultural proposition a restrained interface expression. White fields, dark reading text, narrow gray hairlines, square product-card shells, and a quiet gold `#917e57` search accent keep dense retail choice legible rather than theatrical. The result feels editorial and calm: the interface makes room for books, objects, and maker stories to carry the visual interest. This is a reference for the captured public Eslite Online, brand-directory, and expo brand-catalog routes—not a claim about member, checkout, native-app, or physical-store systems.
+eslite (誠品) began as a Taiwan cultural-bookstore project and has developed into an ecosystem spanning books, design goods, food, events, physical stores, and online commerce. Its own 35th-anniversary material presents the current chapter as “Live your Dream”: encounters and small stories are described as momentum toward a better everyday life. The public commerce evidence supplied here gives that cultural proposition a restrained interface expression. White fields, dark reading text, narrow gray hairlines, square product-card shells, and a quiet gold `#917e57` search accent keep dense retail choice legible rather than theatrical. The result feels editorial and calm: the interface makes room for books, objects, and maker stories to carry the visual interest. This is a reference for the captured public Eslite Online, brand-directory, and expo brand-catalog routes—not a claim about member, checkout, native-app, or physical-store systems.
 
 **Key characteristics:**
 
@@ -153,7 +153,7 @@ The promoted public components are flat: the search field and product card both 
 
 ## Motion & Easing
 
-No first-party motion duration, easing curve, reduced-motion policy, or event transition was present in the supplied packet. No motion token is published for 誠品 in this reference.
+No first-party motion duration, easing curve, reduced-motion policy, or event transition was present in the supplied packet. No motion token is published for eslite in this reference.
 
 ## Components
 

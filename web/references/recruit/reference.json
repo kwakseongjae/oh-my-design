@@ -2,7 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "recruit",
-    "name": "リクルート",
+    "name": "Recruit",
+    "name_local": "リクルート",
+    "name_source": "https://www.recruit.co.jp/",
+    "name_checked": "2026-12-29",
     "country": "JP",
     "category": "productivity",
     "homepage": "https://www.recruit.co.jp/",

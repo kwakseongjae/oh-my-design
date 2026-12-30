@@ -8,6 +8,7 @@
  * 308 to /changelog#v<version> (next.config.ts).
  */
 
+import { serializeJsonLd } from "@/lib/json-ld";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import type { Metadata } from "next";
@@ -68,7 +69,7 @@ export default function ChangelogIndexPage() {
     <div className="min-h-screen bg-background text-foreground">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <SiteHeaderA />
@@ -83,10 +84,7 @@ export default function ChangelogIndexPage() {
         <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground mb-3">
           Changelog · {entries.length} releases
         </div>
-        <h1
-          className="text-4xl sm:text-5xl font-bold tracking-tight"
-          style={{ fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }}
-        >
+        <h1 className="sq-page-title">
           Release history
         </h1>
         <p className="text-muted-foreground mt-4 max-w-2xl leading-relaxed [overflow-wrap:anywhere]">

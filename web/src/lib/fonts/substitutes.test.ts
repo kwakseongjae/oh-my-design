@@ -16,7 +16,8 @@ const ids = readdirSync(REFS, { withFileTypes: true })
   .map((d) => d.name)
   .sort();
 
-type Face = { substitutes?: Record<string, { family: string; provider: string; label: string }> };
+type StandIn = { family: string; provider: string; label: string; forWeights?: string; setAt?: Record<string, number> };
+type Face = { substitutes?: Record<string, StandIn>; alternatives?: Record<string, StandIn[]> };
 type SidecarSub = { family: string; provider: string; label: string; cssUrl?: string; metrics?: { xHeightRatio?: number } };
 
 function frontmatter(id: string): Record<string, unknown> | null {
@@ -30,11 +31,13 @@ function sidecar(id: string): { fonts?: { substitutes?: Record<string, Record<st
 }
 
 describe("getSubstitutes", () => {
-  it("returns the measured Toss substitutes, Latin first, each labelled and loadable", () => {
+  it("returns the measured Toss substitutes, Latin first, the choice before the others, each labelled and loadable", () => {
     const subs = getSubstitutes("toss");
     expect(subs.map((s) => [s.brandFamily, s.script, s.family, s.provider])).toEqual([
       ["Toss Product Sans", "latin", "IBM Plex Sans", "google"],
+      ["Toss Product Sans", "latin", "Manrope", "google"],
       ["Toss Product Sans", "hangul", "Pretendard Variable", "other"],
+      ["Toss Product Sans", "hangul", "Asta Sans", "google"],
     ]);
     for (const s of subs) {
       expect(s.label).toBe(LABEL);
@@ -53,7 +56,8 @@ describe("getSubstitutes", () => {
   });
 
   it("returns nothing where no substitute was measured or none is needed", () => {
-    for (const id of ["karrot", "kakaobank", "banksalad", "freee", "104", "line", "pixiv", "stripe", "eslite", "no-such-reference"]) {
+    // KakaoBank and Banksalad left this list on 2026-12-29: Pretendard is free, but tools that take Google Fonts only need one
+    for (const id of ["freee", "thsr", "line", "pixiv", "stripe", "eslite", "no-such-reference"]) {
       expect(getSubstitutes(id), id).toEqual([]);
     }
   });
@@ -104,19 +108,44 @@ describe("substitute records agree between DESIGN.md and reference.json", () => 
     }
   });
 
-  it("a role stack that names a measured face lists its substitutes after it, Latin first (spec §6.4)", () => {
+  it("a role stack lists the company's own faces, then one stand-in per script that the role's weight does not turn into another (spec §6.4)", () => {
+    const fits = (s: StandIn, weight?: number) => {
+      if (weight === undefined) return !s.forWeights;
+      const [from, to] = s.forWeights?.split("–").map(Number) ?? [0, 1000];
+      return weight >= from && weight <= to && (s.setAt?.[weight] ?? weight) === weight;
+    };
     for (const id of ids) {
       const fm = frontmatter(id);
       const faces = ((fm?.fonts as { faces?: Record<string, Face> } | undefined)?.faces) ?? {};
-      for (const role of Object.values((fm?.typography as Record<string, { fontFamily?: string }> | undefined) ?? {})) {
+      for (const role of Object.values((fm?.typography as Record<string, { fontFamily?: string; fontWeight?: number | string }> | undefined) ?? {})) {
         const stack = role?.fontFamily?.split(",").map((f) => f.trim());
-        if (!stack) continue;
-        const subs = faces[stack[0]]?.substitutes;
-        if (!subs) continue;
-        const scripts = Object.keys(subs).sort((a, b) => (a === "latin" ? -1 : b === "latin" ? 1 : a.localeCompare(b)));
-        const expected = [stack[0], ...new Set(scripts.map((s) => subs[s].family))];
+        if (!stack?.some((name) => faces[name]?.substitutes)) continue;
+        const weight = role.fontWeight === undefined ? undefined : Number(role.fontWeight);
+        const standIns = new Map<string, string | null>(); // script -> the face, from the first of the company's faces that has one
+        let own = 0;
+        for (; own < stack.length - 1; own++) {
+          const face = faces[stack[own]];
+          if (own > 0 && (!face || [...standIns.values()].includes(stack[own]))) break;
+          for (const [script, choice] of Object.entries(face?.substitutes ?? {})) {
+            if (!standIns.has(script)) standIns.set(script, [choice, ...(face.alternatives?.[script] ?? []).filter((s) => s.forWeights)].find((s) => fits(s, weight))?.family ?? null);
+          }
+        }
+        const scripts = [...standIns.keys()].sort((a, b) => (a === "latin" ? -1 : b === "latin" ? 1 : a.localeCompare(b)));
+        const expected = [...new Set([...stack.slice(0, own), ...scripts.flatMap((s) => standIns.get(s) ?? [])])];
         expect(stack.slice(0, expected.length), `${id}: ${role.fontFamily}`).toEqual(expected);
       }
+    }
+  });
+});
+
+// Here and not beside scripts/fonts: it needs Google's DESIGN.md linter, which only web/ installs.
+describe("scripts/fonts/apply.mjs", () => {
+  it("is a no-op on the applied references and they pass v3 conformance", async () => {
+    const { applyReference } = await import("../../../../scripts/fonts/apply.mjs");
+    for (const id of ["toss", "karrot", "kakaobank", "banksalad", "freee", "thsr", "line", "pixiv", "stripe", "linear.app", "eslite"]) {
+      const r = applyReference(id);
+      expect(r.problems, id).toEqual([]);
+      expect(r.changed, `${id}: DESIGN.md / reference.json differ from what apply.mjs writes`).toBe(false);
     }
   });
 });

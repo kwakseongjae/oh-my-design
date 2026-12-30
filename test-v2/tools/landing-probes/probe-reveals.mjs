@@ -7,12 +7,10 @@
  * step (t+60ms and t+1200ms) and counts elements that moved from hidden/offset
  * to visible/neutral inside that window. That is the reveal cadence.
  */
-import { createRequire } from "node:module";
+import { launchBrowser } from "../../../web/scripts/lib/open-browser.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-const require = createRequire("/Users/kwakseongjae/Desktop/projects/oh-my-design/test-v2/tools/package.json");
-const { chromium } = require("playwright-core");
 const HERE = dirname(fileURLToPath(import.meta.url));
 const VIEWPORT = { width: 1440, height: 900 };
 
@@ -32,9 +30,8 @@ const agg = JSON.parse(readFileSync(join(HERE, "measurements.json"), "utf8"));
 const only = process.argv[2];
 for (const site of agg.sites) {
   if (only && site.site !== only) continue;
-  const browser = await chromium.launch({ channel: "chrome" });
-  const ctx = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, locale: site.site.startsWith("toss") || site.site.startsWith("apple") ? "ko-KR" : "en-US", colorScheme: "light",
-    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36" });
+  const browser = await launchBrowser();
+  const ctx = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, locale: site.site.startsWith("toss") || site.site.startsWith("apple") ? "ko-KR" : "en-US", colorScheme: "light" });
   const page = await ctx.newPage();
   const rec = { probedAt: new Date().toISOString(), perStep: [], error: null };
   try {

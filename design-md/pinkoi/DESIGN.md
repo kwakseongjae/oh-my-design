@@ -20,15 +20,79 @@ typography:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 20px
-    use: Measured category navigation and search input; declared font family unresolved
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: Category navigation and search field
   meta:
     fontSize: 13px
     fontWeight: 400
-    use: Measured homepage footer links
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: Measured homepage footer links (read 2026-11-06)
   overlay-title:
     fontSize: 16px
     fontWeight: 500
-    use: Measured white product title inside the hover overlay
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: Measured white product title inside the hover overlay (read 2026-11-06)
+  section-title:
+    fontSize: 30px
+    fontWeight: 600
+    lineHeight: 42px
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: Home section title
+  topic-title:
+    fontSize: 18px
+    fontWeight: 500
+    lineHeight: 25.2px
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: Home topic card
+  product-title:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 22.4px
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: Product title
+  menu-heading:
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 20px
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: Top menu, first entries
+  menu-item:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 14px
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: Category menu entry
+  legal:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 19.2px
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: Footer legal line
+  about-figure:
+    fontSize: 36px
+    fontWeight: 600
+    lineHeight: 40px
+    letterSpacing: 2px
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: About page, figures
+  about-title:
+    fontSize: 26px
+    fontWeight: 600
+    lineHeight: 28px
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: About page, section title
+  about-heading:
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 28px
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: About page, heading
+  about-body:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 28px
+    fontFamily: Helvetica Neue, PingFang TC, Geist, Noto Sans TC, sans-serif
+    use: About page, text
 rounded:
   none: 0px
   sm: 2px
@@ -104,6 +168,88 @@ components:
     hover: image scale 1.05; overlay opacity 0 to 1; arrow opacity 0 to 1 and translateX -20px to 0; anchor underline
     pressed: same measured changes as hover
     use: 'Product-image link, transparent on white #ffffff. Text colour and font describe its title child, revealed over a gradient on hover; anchor itself is #2e90b7 at 13px/400. No computed keyboard focus change within scope.'
+fonts:
+  roles:
+    sans: PingFang TC
+    latin: Helvetica Neue
+    japanese: Hiragino Kaku Gothic Pro
+    windows: Microsoft JhengHei
+  faces:
+    PingFang TC:
+      scripts:
+        - han-hant
+      evidence:
+        - live-surface-use
+      surface: Chinese text of www.pinkoi.com on Apple devices
+      platforms:
+        - web
+      source: https://www.pinkoi.com/
+      distribution: none-asserted
+      note: Apple's system face. Pinkoi loads no web font and names it after Helvetica Neue and Arial.
+      substitutes:
+        han-hant:
+          family: Noto Sans TC
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: Almost the same size and darkness, with the character forms used in Taiwan.
+      alternatives:
+        han-hant:
+          - family: LINE Seed TW
+            provider: other
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            setAt:
+              '500': 400
+              '600': 700
+            why: About the same size, and rounder, so it feels warmer. It has no medium weights.
+    Helvetica Neue:
+      scripts:
+        - latin
+      evidence:
+        - live-surface-use
+      surface: Latin and digits on Apple devices; first name of every stack
+      platforms:
+        - web
+      source: https://www.pinkoi.com/
+      distribution: none-asserted
+      note: Comes with macOS and iOS. A device without it falls to Helvetica or Arial.
+      substitutes:
+        latin:
+          family: Geist
+          provider: google
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: A similar build with flat stroke ends. Its lowercase is a little taller.
+      alternatives:
+        latin:
+          - family: Public Sans
+            provider: google
+            label: substitute — not the brand face
+            licence: OFL-1.1
+            why: Close in darkness and proportion, and plainer. It is a little wider.
+    Hiragino Kaku Gothic Pro:
+      scripts:
+        - kana
+      evidence:
+        - live-surface-use
+      surface: Japanese text of jp.pinkoi.com on Apple devices
+      platforms:
+        - web
+      source: https://jp.pinkoi.com/
+      distribution: none-asserted
+      note: Apple's system face; the stack goes on to Meiryo for Windows.
+    Microsoft JhengHei:
+      scripts:
+        - han-hant
+      evidence:
+        - declared-only
+      surface: Chinese text on Windows
+      platforms:
+        - web
+      source: https://www.pinkoi.com/
+      distribution: none-asserted
+      note: Named in the stack for Windows; not seen drawn, the reading was made on a Mac.
 ---
 
 # Design System Inspiration of Pinkoi
@@ -186,15 +332,15 @@ Coral is not exclusive to purchase: `#f16c5d` also appears in selected view icon
 
 ## Typography
 
-### Evidence classes
+### Faces by surface and script
 
-- **Official product use:** no opened typography document names a product typeface.
-- **Live-loaded:** the census returned `document.fonts` loaded faces `[]`. There is no verified loaded family to publish or render as a specimen.
-- **Official distributed assets:** no font asset or licence was established from the opened sources.
-- **Declared-only:** body and button computed stacks name `"Helvetica Neue", Helvetica, Arial, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif`. The homepage had no sampled H1. These declarations do not identify the actual rendered face.
-- **Unresolved:** the physical fonts selected for Latin and Han characters. Substitute: none chosen.
+| Surface | Traditional Han | Kana and kanji | Latin and digits | Who says so |
+|---|---|---|---|---|
+| www.pinkoi.com on Apple devices | PingFang TC | | Helvetica Neue | drawn by Chromium on macOS, 2026-12-29 |
+| jp.pinkoi.com on Apple devices | | Hiragino Kaku Gothic Pro | Helvetica Neue | drawn by Chromium on macOS, 2026-12-29 |
+| The same on Windows | Microsoft JhengHei | Meiryo | Arial, where Helvetica is missing | named in the stacks, not seen drawn |
 
-The production core CSS retains these locale declarations. They are CSS evidence, with no font specimens:
+Pinkoi loads no web font for text. It chooses a stack per language and lets each device draw it, Latin first:
 
 | Selector | Declared family stack |
 |---|---|
@@ -204,13 +350,42 @@ The production core CSS retains these locale declarations. They are CSS evidence
 | `.s-ja body` | `Helvetica Neue, Helvetica, Arial, ヒラギノ角ゴ Pro W3, Hiragino Kaku Gothic Pro, メイリオ, Meiryo, PingFang TC, sans-serif` |
 | `.s-th body` | `Helvetica Neue, Helvetica, Arial, Thonburi, Noto Sans Thai, Droid Sans Thai, sans-serif` |
 
-### Measured sizes and declared scale
+### Measured steps
 
-The measured category link 時尚潮流, login and search input are 14px/400; input and category navigation have 20px line height. The survey's 所有分類 navigation link is 14px/700. Footer links are 13px/400. The app link is 14px/500 with 1px letter spacing. The revealed product title is 16px/500 and white. Search submit is icon-only: text metrics are 0px/400 and its SVG is 24px square.
+Read 2026-12-29 at 1440px. No published type scale was found.
 
-The core sets body size to 13px and a base H1–H6 rule to 13px/700. Its product-card title rule is 14px/700, price 14px/500 in `#003354`, and original price 14px with a line-through. The utilities declare sizes 12, 13, 14, 16, 18, 22, 24, 26 and 30px, generally at line height 1.4, and weights 400, 500, 600 and 700. Utility values alone do not establish which heading receives each size.
+| Role | Surface | Size | Weight | Line height | Tracking |
+|---|---|---:|---:|---:|---:|
+| Figure | About page | 36px | 600 | 40px | 2px |
+| Section title | Home | 30px | 600 | 42px | normal |
+| Section title | About page | 26px | 600 | 28px | normal |
+| Topic card | Home | 18px | 500 | 25.2px | normal |
+| Heading | About page | 18px | 600 | 28px | normal |
+| Product title | Home | 16px | 500 | 22.4px | normal |
+| Text | About page | 16px | 400 | 28px | normal |
+| Category navigation, search field | Home | 14px | 400 | 20px | normal |
+| Top menu, first entries | Home | 14px | 700 | 20px | normal |
+| Category menu entry | Home | 13px | 400 | 14px | normal |
+| Legal line | Home | 12px | 500 | 19.2px | normal |
 
-The current core contains 35 literal `font-weight:700` declarations, one `700!important`, 14 `400`, 12 `500` and two `600`. These are source counts, not rendered-element counts. Letter spacing is not universally absent: the app link uses 1px, and several button rules declare spacing. Italic also occurs on product/store metadata; no exclusive quotation policy was established.
+The style sheet sets body to 13px and headings to 13px / 700 before anything else, and offers utilities at 12, 13, 14, 16, 18, 22, 24, 26 and 30px, mostly at line height 1.4, in weights 400, 500, 600 and 700. The product-card title rule is 14px / 700, its price 14px / 500 in `#003354`, and an old price is struck through at 14px. The app link is 14px / 500 with 1px letter spacing. The title revealed over a product image is 16px / 500 in white.
+
+| Evidence class | Pinkoi status |
+|---|---|
+| **Official product-use** | No typography document names a product face |
+| **Live surface-use** | PingFang TC, Helvetica Neue and Hiragino Kaku Gothic Pro, as macOS draws the stacks |
+| **Official distributed asset** | None |
+| **Declared-only** | Microsoft JhengHei, Heiti TC, Meiryo, the Simplified Chinese and Thai stacks |
+| **Unresolved** | The faces of the Pinkoi app and of its logo |
+
+### Brand face, substitute, safe default
+
+- **Brand face:** none is published. The look is the device's own: PingFang TC for Chinese with Helvetica Neue for Latin.
+- **Substitute for PingFang TC, not the brand face:** Noto Sans TC, the same size in the square to 0.1% and 2.5% darker, with the character forms Taiwan prescribes. If the page should feel warmer than Pinkoi does, LINE Seed TW is rounder at the same size, but has no weights 500 and 600.
+- **Substitute for Helvetica Neue, not the brand face:** Geist, a neo-grotesque with the same flat stroke ends, 1.4% wider with an x-height 3% taller. Public Sans is plainer and close in darkness, 2% wider.
+- **For Japanese pages, in place of Hiragino Kaku Gothic Pro, not the brand face:** IBM Plex Sans JP, equal in size and 2% darker. This was measured against Hiragino Kaku Gothic ProN, the same design with newer character forms.
+- The comparisons were made at 400 to 600, not at 700.
+- **Safe default (not the brand face):** none listed.
 
 ## Layout
 
@@ -301,7 +476,7 @@ No empty-cart, checkout, success-toast or submitted error flow was exercised. Th
 - Use the measured blue progression `#10567b` → `#064162` → `#003354` for that submit action.
 - Preserve the category link's parent underline rather than replacing it with a text-colour change.
 - Match the component: 2px product tiles, 4px app link, split-corner search. One universal radius loses these distinctions.
-- Keep font declarations separate from loaded-font evidence; no family specimen is available here.
+- Set each language in its own stack, Latin first; Pinkoi loads no web font, so the device's own face is the look.
 - Treat the semantic CSS matrix as declarations. It does not establish purchase exclusivity, an app-wide motion policy or measured states for unvisited controls.
 
 ## Voice & Tone
@@ -312,6 +487,6 @@ The inspected Traditional Chinese chrome uses concise functional labels: `搜尋
 
 “Build the Pinkoi header search at 40px high: white 432px field with 14px/400 text, `9px 34px 9px 14px` padding and `8px 0px 0px 8px` corners; attach a 68px icon button with `0px 8px 8px 0px` corners. Use `#10567b`, hover `#064162`, pressed `#003354`, and a white 24px search icon. Focus the field with a `#10567b` border and 1px inset shadow.”
 
-“Build a 280px square product-image link with 2px corners. On hover, scale the image to 1.05 and reveal a transparent-to-50%-black gradient, white 16px/500 product title and a circular arrow. Move the arrow from −20px to zero while fading it in. Keep the font family unresolved.”
+“Build a 280px square product-image link with 2px corners. On hover, scale the image to 1.05 and reveal a transparent-to-50%-black gradient, white 16px/500 product title and a circular arrow. Move the arrow from −20px to zero while fading it in. Set the title in PingFang TC with Helvetica Neue for Latin, or in Noto Sans TC with Geist, labeled as substitutes.”
 
 “Use the category label at 14px/400 in `#39393e`. Hover changes its parent LI's bottom border to 4px solid `#064162`; it does not recolour the label.”

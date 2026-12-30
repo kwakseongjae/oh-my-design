@@ -1,5 +1,5 @@
 ---
-name: ソフトバンク
+name: SoftBank
 colors:
   foreground: '#333333'
   heading: '#323232'
@@ -37,7 +37,7 @@ components:
     use: Static global-navigation li, selector surface-2::li, class sb-appshell-v1-header-nav_globalnav-item; 12 occurrences across enterprise and corporate surfaces
 ---
 
-# Design System Inspiration of ソフトバンク
+# Design System Inspiration of SoftBank
 
 ## Overview
 

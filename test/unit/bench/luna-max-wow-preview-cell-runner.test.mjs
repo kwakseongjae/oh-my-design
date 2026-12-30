@@ -796,7 +796,7 @@ describe.skip("Luna Max Wow Preview one-cell runner", () => {
       expect(result.status).toBe(mode === "failed" ? "failed" : "timeout"); expect(result.retry_calls).toBe(0); expect(result.evaluator).toMatchObject({ deterministic: true, ui_resolved: false, objective_score: 0, terminal_failure_projection: true }); expect(result.browser_calls).toBe(0);
       const terminal = mode === "failed" ? "FAILED.json" : "TIMEOUT.json"; expect(existsSync(join(f.materialized, `prepared-cells/cell-01/.benchmark/execution/${terminal}`))).toBe(true);
     }
-  }, 20_000);
+  });
 
   it("reconciles a started-without-terminal crash as infrastructure-invalid and never reruns it", () => {
     const f = fixture(); const execution = join(f.materialized, "prepared-cells/cell-01/.benchmark/execution"); mkdirSync(execution); json(join(execution, "STARTED.json"), { cell_id: "cell-01" });

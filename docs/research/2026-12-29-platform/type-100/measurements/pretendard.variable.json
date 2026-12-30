@@ -1,0 +1,73 @@
+{
+ "schema": 2,
+ "target": "pretendard.variable",
+ "reference": "kakaobank",
+ "family": "Pretendard Variable",
+ "page": "https://www.kakaobank.com/",
+ "status": 200,
+ "measured": "2026-12-29T08:26:36.367Z",
+ "sizePx": 16,
+ "weights": [
+  400,
+  700
+ ],
+ "genres": [
+  "sans"
+ ],
+ "class": null,
+ "platformFace": null,
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "hangul": "다람쥐 헌 쳇바퀴에 타고파"
+ },
+ "brand": {
+  "weightRange": "45 920 declared; intermediate weights render distinctly (variable wght axis)",
+  "weights": {
+   "400": {
+    "hangul": {
+     "inkDensity": 0.2288,
+     "xHeightRatio": 0.8459,
+     "avgAdvance": 0.7328,
+     "inkTop": 0.7808,
+     "inkBottom": 0.0651,
+     "inkWidth": 0.766,
+     "syllableAdvance": 0.8643,
+     "drawnBy": [
+      "PretendardVariable-Regular"
+     ]
+    }
+   },
+   "700": {
+    "hangul": {
+     "inkDensity": 0.3558,
+     "xHeightRatio": 0.8696,
+     "avgAdvance": 0.7286,
+     "inkTop": 0.7922,
+     "inkBottom": 0.0774,
+     "inkWidth": 0.7906,
+     "syllableAdvance": 0.8643,
+     "drawnBy": [
+      "PretendardVariable-Bold"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "hangul": {
+   "offered": 8,
+   "chosen": "Asta Sans",
+   "rule": "within 0.015 of the best score (0.0106), chosen among the ties for its build: the nearest in the score, and a variable font up to weight 800, as Pretendard is; by texture it would be IBM Plex Sans KR",
+   "ranked": [
+    { "family": "IBM Plex Sans KR", "provider": "google", "eligible": true, "score": 0.021, "advance": 0.0284, "xHeight": 0.0176, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0327, "xHeightRatio": 0.8621, "avgAdvance": 0.7514, "inkDensity": 0.2224, "drawnAt": [ 400, 700 ] },
+    { "family": "Asta Sans", "provider": "google", "eligible": true, "score": 0.0106, "advance": 0.0074, "xHeight": 0.0176, "weightMiss": 0, "class": "grotesk", "texture": 0.0398, "xHeightRatio": 0.838, "avgAdvance": 0.7253, "inkDensity": 0.2264, "drawnAt": [ 400, 700 ] },
+    { "family": "Noto Sans KR", "provider": "google", "eligible": true, "score": 0.0441, "advance": 0.0553, "xHeight": 0.0423, "weightMiss": 0, "class": "humanist", "texture": 0.0409, "xHeightRatio": 0.8815, "avgAdvance": 0.7708, "inkDensity": 0.2423, "drawnAt": [ 400, 700 ] },
+    { "family": "Nanum Gothic", "provider": "google", "eligible": true, "score": 0.071, "advance": 0.0929, "xHeight": 0.0632, "weightMiss": 0, "class": null, "texture": 0.0771, "xHeightRatio": 0.8991, "avgAdvance": 0.7986, "inkDensity": 0.2079, "drawnAt": [ 400, 700 ] },
+    { "family": "Gothic A1", "provider": "google", "eligible": true, "score": 0.077, "advance": 0.1239, "xHeight": 0.0388, "weightMiss": 0, "class": "humanist", "texture": 0.0457, "xHeightRatio": 0.8694, "avgAdvance": 0.8073, "inkDensity": 0.2227, "drawnAt": [ 400, 700 ] },
+    { "family": "Gowun Dodum", "provider": "google", "eligible": true, "score": 0.0922, "advance": 0.0626, "xHeight": 0.0137, "weightMiss": 0.5, "class": "humanist", "texture": 0.1872, "xHeightRatio": 0.8499, "avgAdvance": 0.7764, "inkDensity": 0.1787, "drawnAt": [ 400, 400 ] },
+    { "family": "Sunflower", "provider": "google", "eligible": true, "score": 0.104, "advance": 0.0323, "xHeight": 0.0831, "weightMiss": 0.5, "class": null, "texture": 0.1126, "xHeightRatio": 0.7858, "avgAdvance": 0.7543, "inkDensity": 0.1902, "drawnAt": [ 300, 700 ] },
+    { "family": "Orbit", "provider": "google", "eligible": true, "score": 0.1328, "advance": 0.1437, "xHeight": 0.0139, "weightMiss": 0.5, "class": "geometric", "texture": 0.1447, "xHeightRatio": 0.8651, "avgAdvance": 0.8357, "inkDensity": 0.2023, "drawnAt": [ 400, 400 ] }
+   ]
+  }
+ }
+}

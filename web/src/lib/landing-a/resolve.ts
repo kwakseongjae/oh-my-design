@@ -144,7 +144,10 @@ const host = (u: string) => {
 export const num = (x: unknown): number | null =>
   typeof x === "number" ? x : typeof x === "string" && /^-?[\d.]+(px)?$/.test(x.trim()) ? parseFloat(x) : null;
 
-export function resolveSlots(tokens: TokensLike | undefined, ver: VerificationLike | undefined, opts: { preferButton?: string; preferCard?: string } = {}): ResolvedSlots {
+/** Type tiers named for a slot by hand (picks.ts); each still needs a claimed size and weight. */
+export interface TypePick { readonly head?: string; readonly bod?: string; readonly small?: string }
+
+export function resolveSlots(tokens: TokensLike | undefined, ver: VerificationLike | undefined, opts: { preferButton?: string; preferCard?: string; preferType?: TypePick } = {}): ResolvedSlots {
   const t = tokens ?? {};
   const cl = ver?.claims ?? {};
   const surf = Object.fromEntries((ver?.surfaces ?? []).map((s) => [s.id, s.url]));
@@ -197,11 +200,14 @@ export function resolveSlots(tokens: TokensLike | undefined, ver: VerificationLi
   const heads = tiers.filter(([k]) => HEAD_RE.test(k)).sort((a, b) => num(b[1].size)! - num(a[1].size)!);
   // Largest heading that fits a phone screen; if every heading is display-sized, the smallest one.
   const headPreferred = heads.filter(([k]) => !/marketing|hero|banner|cover/.test(k));
+  const named = (k: string | undefined) => (k ? tiers.find(([x]) => x === k) : undefined);
   const head =
+    named(opts.preferType?.head) ??
     headPreferred.find(([, o]) => num(o.size)! <= 40) ??
     heads.find(([, o]) => num(o.size)! <= 40) ??
     (heads.length ? heads[heads.length - 1] : null);
   const bod =
+    named(opts.preferType?.bod) ??
     tiers.find(([k]) => /^body(-1|-md|-medium|-m|-base|-regular)?$/.test(k)) ??
     tiers.find(([k]) => /^body/.test(k)) ??
     tiers.find(([k]) => /paragraph|^p$|^text(-md|-base)?$|copy|^base$/.test(k)) ??
@@ -214,7 +220,7 @@ export function resolveSlots(tokens: TokensLike | undefined, ver: VerificationLi
     }
     return null;
   };
-  const small = firstTier(SMALL_TIER_RE);
+  const small = named(opts.preferType?.small) ?? firstTier(SMALL_TIER_RE);
   const label = firstTier(LABEL_TIER_RE);
 
   /* button */

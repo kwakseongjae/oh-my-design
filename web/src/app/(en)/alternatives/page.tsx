@@ -7,6 +7,7 @@
  * URLs 308 to /alternatives#<slug> (next.config.ts).
  */
 
+import { serializeJsonLd } from "@/lib/json-ld";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import type { Metadata } from "next";
@@ -80,7 +81,7 @@ const ALTS: Record<string, Alt> = {
     ],
     whenOmd: [
       "repo에 영구히 박힌 brand spec이 필요할 때",
-      "Claude Code · Cursor · Codex · OpenCode 등 자기가 쓰던 agent를 그대로 쓰고 싶을 때",
+      "Claude Code · Grok Build · Codex · OpenCode 등 자기가 쓰던 agent를 그대로 쓰고 싶을 때",
       "v0로 만든 결과를 DESIGN.md token으로 다시 칠해 일관성을 강제하고 싶을 때 (병행 가능)",
     ],
   },
@@ -193,7 +194,7 @@ function rowsFor(alt: Alt): { k: string; omd: string; them: string }[] {
   return [
     { k: "목적", omd: "AI agent가 매 요청마다 읽는 brand spec", them: alt.purpose },
     { k: "Output", omd: "DESIGN.md (markdown spec)", them: alt.output },
-    { k: "AI agent integration", omd: "Claude Code · Codex · Cursor · OpenCode 직결", them: alt.agent },
+    { k: "AI agent integration", omd: "Claude Code · Codex · Grok Build · OpenCode 직결", them: alt.agent },
     { k: "Brand voice", omd: "Core의 Content & Locales와 구조화 graph에서 명시", them: alt.voice },
     { k: "Install", omd: "`npx oh-my-design-cli@latest`", them: alt.install },
     { k: "Price", omd: "Free · MIT", them: alt.price },
@@ -228,7 +229,7 @@ export default function AlternativesPage() {
     <div className="min-h-screen bg-background text-foreground">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <SiteHeaderA />
@@ -244,10 +245,7 @@ export default function AlternativesPage() {
         <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground mb-3">
           Alternatives
         </div>
-        <h1
-          className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.05]"
-          style={{ fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }}
-        >
+        <h1 className="sq-page-title">
           oh-my-design <span className="text-muted-foreground">compared</span>
         </h1>
         <p className="mt-5 text-base sm:text-lg leading-relaxed text-muted-foreground">

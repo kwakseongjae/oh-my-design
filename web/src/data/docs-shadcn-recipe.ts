@@ -76,7 +76,7 @@ const en: ShadcnRecipeCopy = {
   stepsTitle: "Four steps",
   steps: [
     { title: "Pick a verified reference", body: "Open the archive and choose a reference marked Verified v2. Those carry a source for each value and a Known Gaps list. Partial and legacy references have fewer tokens and no measured gaps, so the skill has less to work with." },
-    { title: "Save its DESIGN.md", body: "At the top of the reference page, use Copy DESIGN.md or Download. Or fetch the raw file: it is the canonical DESIGN.md plus a two-line source footer.", command: OMD_RAW_DESIGN_MD },
+    { title: "Save its DESIGN.md", body: "At the top of the reference page, use Copy DESIGN.md. Or fetch the raw file: it is the canonical DESIGN.md plus a two-line source footer.", command: OMD_RAW_DESIGN_MD },
     { title: "Install shadcn's skill", body: "This is shadcn's documented install. The skill is called `shadcn` and has no slash command; your agent loads it when you ask for a shadcn/ui design system or mention a DESIGN.md. Its DESIGN.md workflow arrived in PR #12252 (merged 2026-10-09).", command: SHADCN_SKILL_INSTALL },
     { title: "Ask your agent", body: "Use plain language. The skill scaffolds the app (`init` with a style preset, then `add --all`), maps the tokens to shadcn's CSS variables, restyles component variants and writes a report. The prompt below asks it to keep OmD's font rule." },
   ],
@@ -118,7 +118,7 @@ const ko: ShadcnRecipeCopy = {
   stepsTitle: "네 단계",
   steps: [
     { title: "검증된 레퍼런스 고르기", body: "아카이브에서 Verified v2 표시가 있는 레퍼런스를 고르세요. 값마다 출처가 있고 Known Gaps 목록이 붙어 있어요. partial·legacy 레퍼런스는 토큰이 적고 측정된 공백 기록이 없어서 스킬이 쓸 재료가 줄어요." },
-    { title: "DESIGN.md 저장하기", body: "레퍼런스 페이지 위쪽의 'DESIGN.md 복사'나 '내려받기'를 누르세요. 원문 파일을 바로 받아도 돼요. 정본 DESIGN.md 끝에 출처 두 줄이 붙어 있어요.", command: OMD_RAW_DESIGN_MD },
+    { title: "DESIGN.md 저장하기", body: "레퍼런스 페이지 위쪽의 'DESIGN.md 복사'를 누르세요. 원문 파일을 바로 받아도 돼요. 정본 DESIGN.md 끝에 출처 두 줄이 붙어 있어요.", command: OMD_RAW_DESIGN_MD },
     { title: "shadcn 스킬 설치하기", body: "shadcn 문서에 있는 설치 명령이에요. 스킬 이름은 `shadcn`이고 슬래시 명령은 없어요. shadcn/ui 디자인 시스템을 요청하거나 DESIGN.md를 언급하면 에이전트가 알아서 불러와요. DESIGN.md 워크플로는 PR #12252(2026-10-09 머지)로 들어왔어요.", command: SHADCN_SKILL_INSTALL },
     { title: "에이전트에게 요청하기", body: "평소 말투로 요청하면 돼요. 스킬이 앱을 만들고(스타일 프리셋으로 `init`, 이어서 `add --all`), 토큰을 shadcn CSS 변수에 연결하고, 컴포넌트 variant를 고친 뒤 보고서를 써요. 아래 프롬프트는 OmD의 폰트 규칙을 지키라고 덧붙인 거예요." },
   ],
@@ -160,7 +160,7 @@ const ja: ShadcnRecipeCopy = {
   stepsTitle: "4 つの手順",
   steps: [
     { title: "検証済みのリファレンスを選ぶ", body: "アーカイブで Verified v2 と表示されたリファレンスを選びます。値ごとの出典と Known Gaps の一覧が付いています。partial や legacy のリファレンスはトークンが少なく、計測した欠落の記録もないため、スキルが使える材料が減ります。" },
-    { title: "DESIGN.md を保存する", body: "リファレンスページ上部の「Copy DESIGN.md」か「Download」を使います。原文ファイルを直接取得しても構いません。正本の DESIGN.md の末尾に出典が 2 行付いています。", command: OMD_RAW_DESIGN_MD },
+    { title: "DESIGN.md を保存する", body: "リファレンスページ上部の「Copy DESIGN.md」を使います。原文ファイルを直接取得しても構いません。正本の DESIGN.md の末尾に出典が 2 行付いています。", command: OMD_RAW_DESIGN_MD },
     { title: "shadcn のスキルを入れる", body: "shadcn のドキュメントにあるインストール方法です。スキル名は `shadcn` で、スラッシュコマンドはありません。shadcn/ui のデザインシステムを頼んだり DESIGN.md に触れたりすると、エージェントが自動で読み込みます。DESIGN.md のワークフローは PR #12252（2026-10-09 マージ）で追加されました。", command: SHADCN_SKILL_INSTALL },
     { title: "エージェントに頼む", body: "普段の言葉で頼めば十分です。スキルはアプリを用意し（スタイルプリセットで `init`、続けて `add --all`）、トークンを shadcn の CSS 変数に対応付け、コンポーネントの variant を直してからレポートを書きます。下のプロンプトは OmD のフォント規則を守るよう付け加えたものです。" },
   ],
@@ -202,7 +202,7 @@ const zhCn: ShadcnRecipeCopy = {
   stepsTitle: "四个步骤",
   steps: [
     { title: "选一个已验证的参考", body: "在资料库中选择标有 Verified v2 的参考。它们为每个值注明来源，并附有 Known Gaps 列表。partial 和 legacy 参考的令牌更少，也没有经过测量的缺口记录，技能能用的材料会少很多。" },
-    { title: "保存 DESIGN.md", body: "在参考页面顶部点击 Copy DESIGN.md 或 Download。也可以直接获取原始文件：它就是正式的 DESIGN.md，末尾附两行来源说明。", command: OMD_RAW_DESIGN_MD },
+    { title: "保存 DESIGN.md", body: "在参考页面顶部点击 Copy DESIGN.md。也可以直接获取原始文件：它就是正式的 DESIGN.md，末尾附两行来源说明。", command: OMD_RAW_DESIGN_MD },
     { title: "安装 shadcn 技能", body: "这是 shadcn 文档中的安装方式。技能名为 `shadcn`，没有斜杠命令；当你请求 shadcn/ui 设计系统或提到 DESIGN.md 时，智能体会自动加载它。DESIGN.md 工作流由 PR #12252（2026-10-09 合并）加入。", command: SHADCN_SKILL_INSTALL },
     { title: "让智能体去做", body: "用平常的话提出请求即可。技能会搭建应用（用风格预设执行 `init`，再执行 `add --all`），把令牌映射到 shadcn 的 CSS 变量，修改组件的 variant，最后写一份报告。下面的提示词额外要求它遵守 OmD 的字体规则。" },
   ],
@@ -244,7 +244,7 @@ const zhTw: ShadcnRecipeCopy = {
   stepsTitle: "四個步驟",
   steps: [
     { title: "挑一份已驗證的參考", body: "在典藏中選擇標示 Verified v2 的參考。每個值都附來源，也有 Known Gaps 清單。partial 與 legacy 參考的 token 較少，也沒有量測過的缺口紀錄，技能能用的素材會少很多。" },
-    { title: "儲存 DESIGN.md", body: "在參考頁面頂端點選 Copy DESIGN.md 或 Download。也可以直接取得原始檔：就是正式的 DESIGN.md，結尾附兩行來源說明。", command: OMD_RAW_DESIGN_MD },
+    { title: "儲存 DESIGN.md", body: "在參考頁面頂端點選 Copy DESIGN.md。也可以直接取得原始檔：就是正式的 DESIGN.md，結尾附兩行來源說明。", command: OMD_RAW_DESIGN_MD },
     { title: "安裝 shadcn 技能", body: "這是 shadcn 文件中的安裝方式。技能名稱是 `shadcn`，沒有斜線指令；當你要求 shadcn/ui 設計系統或提到 DESIGN.md 時，代理會自動載入。DESIGN.md 工作流程由 PR #12252（2026-10-09 合併）加入。", command: SHADCN_SKILL_INSTALL },
     { title: "交給代理處理", body: "用平常的說法提出要求就好。技能會建立應用程式（用風格預設執行 `init`，再執行 `add --all`），把 token 對應到 shadcn 的 CSS 變數，修改元件的 variant，最後寫一份報告。下面的提示詞另外要求它遵守 OmD 的字型規則。" },
   ],

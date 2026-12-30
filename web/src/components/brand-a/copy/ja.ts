@@ -113,7 +113,7 @@ export const JA: BrandCopy = {
       ],
       [
         "CLIは必須ですか？",
-        "いいえ。どのリファレンスもコピー・ダウンロードでき、<code>oh-my-design.kr/&lt;id&gt;/design.md</code> から原文を直接取得することもできます。CLIを入れると、Claude Code、Codex、OpenCode、Cursorでこのファイルを適用するスキルが加わります。"
+        "いいえ。どのリファレンスもページからコピーでき、<code>oh-my-design.kr/&lt;id&gt;/design.md</code> から原文を直接取得することもできます。CLIを入れると、Claude Code、Codex、OpenCode、Grok Buildでこのファイルを適用するスキルが加わります。"
       ],
       [
         "ファイルはどのくらい新しいですか？",

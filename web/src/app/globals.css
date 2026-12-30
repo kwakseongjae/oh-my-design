@@ -1,8 +1,9 @@
 @import "tailwindcss";
 @import "../styles/tw-animate.css";
 @import "../styles/shadcn.css";
-/* Rebrand concept A tokens (--sq-*), light + dark, and the Latin slices of Wanted Sans. */
+/* Rebrand concept A tokens (--sq-*) and the Latin slices of Wanted Sans, then the same roles in the dark. */
 @import "../styles/brand-a.css";
+@import "../styles/dark.css";
 
 /* Tailwind v4 source scanning.
    On Vercel with Root Directory = web/, there's no .git folder so
@@ -116,8 +117,8 @@
   --sidebar-ring: var(--sq-focus);
 }
 
-/* Light only (owner, 2026-10-16): nothing sets `.dark` any more, so no dark
-   blocks here; `dark:` utilities compile to selectors that never match. */
+/* Dark (owner, 2026-12-28) is a second value for the --sq-* roles, in styles/dark.css. Nothing sets
+   `.dark`: `dark:` utilities compile to selectors that never match. */
 
 /*
  * Proof sheet — the 2026-10 landing system (/, /ko, the landing header and
@@ -195,7 +196,8 @@ body:has([data-omd-paper]) {
     @apply bg-background text-foreground;
   }
   html {
-    /* light only: native controls, scrollbars and the canvas stay light under an OS dark preference */
+    /* native controls, scrollbars and the canvas stay light under an OS dark preference; styles/dark.css
+       turns this round where the build allows the dark */
     color-scheme: light;
     @apply font-sans;
     scroll-behavior: smooth;

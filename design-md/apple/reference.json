@@ -29,7 +29,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-19",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "apple-home",
@@ -60,6 +60,42 @@
         "kind": "design-system",
         "url": "https://developer.apple.com/design/human-interface-guidelines/components",
         "inspected": "2026-07-11"
+      },
+      {
+        "id": "hig-typography",
+        "kind": "design-system",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "apple-home-2026-12",
+        "kind": "marketing",
+        "url": "https://www.apple.com/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "apple-kr",
+        "kind": "marketing",
+        "url": "https://www.apple.com/kr/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "apple-jp",
+        "kind": "marketing",
+        "url": "https://www.apple.com/jp/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "apple-tw",
+        "kind": "marketing",
+        "url": "https://www.apple.com/tw/",
+        "inspected": "2026-12-29"
+      },
+      {
+        "id": "apple-cn",
+        "kind": "marketing",
+        "url": "https://www.apple.com.cn/",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -98,6 +134,48 @@
         "kind": "official-doc",
         "url": "https://developer.apple.com/design/human-interface-guidelines/components",
         "captured": "2026-07-11"
+      },
+      {
+        "id": "hig-typography-doc",
+        "kind": "official-doc",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "apple-live-2026-12",
+        "kind": "product-surface",
+        "url": "https://www.apple.com/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "apple-kr-live",
+        "kind": "product-surface",
+        "url": "https://www.apple.com/kr/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "apple-jp-live",
+        "kind": "product-surface",
+        "url": "https://www.apple.com/jp/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "apple-tw-live",
+        "kind": "product-surface",
+        "url": "https://www.apple.com/tw/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "apple-cn-live",
+        "kind": "product-surface",
+        "url": "https://www.apple.com.cn/",
+        "captured": "2026-12-29"
+      },
+      {
+        "id": "apple-fonts-page",
+        "kind": "official-doc",
+        "url": "https://developer.apple.com/fonts/",
+        "captured": "2026-12-29"
       }
     ],
     "claims": {
@@ -162,156 +240,6 @@
         "captured": "2026-07-11"
       },
       "colors.link-on-dark": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "fonts.roles.display": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "fonts.roles.text": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.display-hero.fontSize": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.display-hero.fontWeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.display-hero.lineHeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.display-hero.letterSpacing": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.section.fontSize": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.section.fontWeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.section.lineHeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.tile-heading.fontSize": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.tile-heading.fontWeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.tile-heading.lineHeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.tile-heading.letterSpacing": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.body.fontSize": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.body.fontWeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.body.lineHeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.body.letterSpacing": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.body-small.fontSize": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.body-small.fontWeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.body-small.lineHeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.body-small.letterSpacing": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.caption.fontSize": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.caption.fontWeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.caption.lineHeight": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "typography.caption.letterSpacing": {
         "surface_id": "apple-home",
         "source_id": "apple-live",
         "method": "computed-style",
@@ -616,6 +544,1188 @@
         "source_id": "hig-components-live",
         "method": "computed-style",
         "captured": "2026-07-11"
+      },
+      "fonts.roles.display": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.text": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.ios": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.macos": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.korean": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.japanese": {
+        "surface_id": "apple-jp",
+        "source_id": "apple-jp-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.traditional-chinese": {
+        "surface_id": "apple-tw",
+        "source_id": "apple-tw-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.simplified-chinese": {
+        "surface_id": "apple-cn",
+        "source_id": "apple-cn-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.mono": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-large-title.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-large-title.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-large-title.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-large-title.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-large-title.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-large-title.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-1.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-1.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-1.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-1.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-1.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-1.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-2.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-2.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-2.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-2.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-2.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-2.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-3.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-3.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-3.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-3.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-3.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-3.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-headline.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-headline.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-headline.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-headline.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-headline.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-headline.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-body.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-body.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-body.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-body.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-body.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-body.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-callout.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-callout.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-callout.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-callout.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-callout.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-callout.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-subhead.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-subhead.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-subhead.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-subhead.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-subhead.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-subhead.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-footnote.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-footnote.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-footnote.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-footnote.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-footnote.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-footnote.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-1.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-1.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-1.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-1.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-1.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-1.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-2.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-2.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-2.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-2.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-2.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-2.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-large-title.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-large-title.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-large-title.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-large-title.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-large-title.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-1.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-1.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-1.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-1.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-1.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-2.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-2.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-2.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-2.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-2.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-3.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-3.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-3.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-3.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-3.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-headline.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-headline.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-headline.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-headline.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-headline.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-body.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-body.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-body.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-body.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-body.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-callout.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-callout.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-callout.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-callout.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-callout.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-subheadline.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-subheadline.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-subheadline.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-subheadline.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-subheadline.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-footnote.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-footnote.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-footnote.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-footnote.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-footnote.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-1.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-1.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-1.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-1.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-1.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-2.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-2.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-2.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-2.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-2.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.display-hero.fontSize": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display-hero.fontWeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display-hero.lineHeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display-hero.letterSpacing": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.display-hero.fontFamily": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section.fontSize": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section.fontWeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section.lineHeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.section.fontFamily": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tile-heading.fontSize": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tile-heading.fontWeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tile-heading.lineHeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tile-heading.letterSpacing": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tile-heading.fontFamily": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tile-copy.fontSize": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tile-copy.fontWeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tile-copy.lineHeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tile-copy.letterSpacing": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.tile-copy.fontFamily": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.link.fontSize": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.link.fontWeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.link.lineHeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.link.letterSpacing": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.link.fontFamily": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.fontSize": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.fontWeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.lineHeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.letterSpacing": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body-small.fontFamily": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.fontSize": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.fontWeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.lineHeight": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.letterSpacing": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.fontFamily": {
+        "surface_id": "apple-home-2026-12",
+        "source_id": "apple-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-tile-heading.fontSize": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-tile-heading.fontWeight": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-tile-heading.lineHeight": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-tile-heading.letterSpacing": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-tile-heading.fontFamily": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-tile-copy.fontSize": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-tile-copy.fontWeight": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-tile-copy.lineHeight": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-tile-copy.letterSpacing": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-tile-copy.fontFamily": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-link.fontSize": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-link.fontWeight": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-link.lineHeight": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-link.fontFamily": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-caption.fontSize": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-caption.fontWeight": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-caption.lineHeight": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.korean-caption.fontFamily": {
+        "surface_id": "apple-kr",
+        "source_id": "apple-kr-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.japanese-tile-copy.fontSize": {
+        "surface_id": "apple-jp",
+        "source_id": "apple-jp-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.japanese-tile-copy.fontWeight": {
+        "surface_id": "apple-jp",
+        "source_id": "apple-jp-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.japanese-tile-copy.lineHeight": {
+        "surface_id": "apple-jp",
+        "source_id": "apple-jp-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.japanese-tile-copy.letterSpacing": {
+        "surface_id": "apple-jp",
+        "source_id": "apple-jp-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.japanese-tile-copy.fontFamily": {
+        "surface_id": "apple-jp",
+        "source_id": "apple-jp-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.japanese-caption.fontSize": {
+        "surface_id": "apple-jp",
+        "source_id": "apple-jp-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.japanese-caption.fontWeight": {
+        "surface_id": "apple-jp",
+        "source_id": "apple-jp-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.japanese-caption.lineHeight": {
+        "surface_id": "apple-jp",
+        "source_id": "apple-jp-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.japanese-caption.fontFamily": {
+        "surface_id": "apple-jp",
+        "source_id": "apple-jp-live",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontSize": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontWeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.lineHeight": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.letterSpacing": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.body.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "computed-style",
+        "captured": "2026-12-29"
       }
     },
     "conflicts": []
@@ -624,15 +1734,154 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 27,
+      "warnings": 50,
       "infos": 2
     },
     "byRule": {
+      "unknown-typography-property": 23,
       "extension-component-property": 19,
       "contrast-ratio": 1,
       "orphaned-tokens": 7
     },
     "findings": [
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-large-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-title-1.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-title-2.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-title-3.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-headline.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-callout.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-subhead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-footnote.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-caption-1.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-caption-2.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-large-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-title-1.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-title-2.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-title-3.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-headline.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-callout.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-subheadline.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-footnote.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-caption-1.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-caption-2.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
       {
         "severity": "warning",
         "rule": "broken-ref",
@@ -796,6 +2045,178 @@
         "message": "'link-on-dark' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "SF Pro Display": {
+        "latin": {
+          "family": "DM Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/DM+Sans",
+          "metrics": {
+            "xHeightRatio": 0.7086,
+            "avgAdvance": 0.4307,
+            "weightRange": "100–1000, variable wght axis",
+            "classification": "geometric",
+            "delta": {
+              "xHeightRatio": -0.0121,
+              "avgAdvance": 0.0038,
+              "score": 0.0141,
+              "texture": 0.0262,
+              "inkDensity": 0.1948,
+              "brandInkDensity": 0.1993,
+              "brandXHeightRatio": 0.7207,
+              "brandAvgAdvance": 0.4269,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 40,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.apple.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/apple.sf-display.json"
+            }
+          },
+          "reason": {
+            "ko": "큰 글자에서 너비와 높이가 거의 같습니다. 둥근 글자가 더 반듯한 원에 가까워 인상이 조금 가볍습니다.",
+            "en": "At large sizes the width and height are almost the same. Its round letters are closer to a true circle, so it feels a little lighter."
+          }
+        }
+      },
+      "SF Pro Text": {
+        "latin": {
+          "family": "Inter",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Inter",
+          "metrics": {
+            "xHeightRatio": 0.7434,
+            "avgAdvance": 0.4867,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": -0.0037,
+              "avgAdvance": -0.0024,
+              "score": 0.0112,
+              "texture": 0.0656,
+              "inkDensity": 0.2044,
+              "brandInkDensity": 0.1924,
+              "brandXHeightRatio": 0.7471,
+              "brandAvgAdvance": 0.4891,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 17,
+              "rule": "within 0.015 of the best score (0.0042), chosen among the ties for its build: the same upright grotesque skeleton, closed c, e and s with flat ends, and an optical-size axis like SF's; by texture it would be Open Sans",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.apple.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/apple.sf-text.json"
+            }
+          },
+          "reason": {
+            "ko": "곧게 선 뼈대와 평평한 획 끝이 같고 너비와 높이도 거의 같습니다. 화면에서는 조금 더 진하게 보입니다.",
+            "en": "The same upright build and flat stroke ends, with almost the same width and height. It looks a little darker on screen."
+          }
+        }
+      },
+      "SF Pro KR": {
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.838,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": 0.0318,
+              "avgAdvance": 0.061,
+              "score": 0.0579,
+              "texture": 0.0917,
+              "inkDensity": 0.2255,
+              "brandInkDensity": 0.254,
+              "brandXHeightRatio": 0.8062,
+              "brandAvgAdvance": 0.6643,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 17,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.apple.com/kr/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/apple.sf-kr.json"
+            }
+          },
+          "reason": {
+            "ko": "같은 크기에서 가장 가까운 한글입니다. 애플의 한글이 작게 그려져 있어 눈에 띄게 넓고 옅게 보입니다.",
+            "en": "The nearest Hangul at the same size. Apple draws its own small, so this looks clearly wider and lighter."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "SF Pro KR": {
+        "hangul": [
+          {
+            "family": "Pretendard Variable",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+            "licence": "OFL-1.1",
+            "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+            "metrics": {
+              "xHeightRatio": 0.8459,
+              "avgAdvance": 0.7328,
+              "weightRange": "45–920, variable wght axis",
+              "classification": "not stated by a first-party source",
+              "delta": {
+                "xHeightRatio": 0.0397,
+                "avgAdvance": 0.0685,
+                "score": 0.0686,
+                "texture": 0.0774,
+                "inkDensity": 0.2279,
+                "brandInkDensity": 0.254,
+                "brandXHeightRatio": 0.8062,
+                "brandAvgAdvance": 0.6643,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "400, 600",
+                "drawnAt": "400, 600",
+                "sizePx": 17,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.apple.com/kr/",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/apple.sf-kr.json"
+              }
+            },
+            "reason": {
+              "ko": "인터를 바탕으로 한 영문과 한 벌이라 애플의 영문과 한글이 함께 놓인 느낌에 가깝습니다. 글자는 더 넓습니다.",
+              "en": "Its Latin is based on Inter, so the pair feels close to Apple's Latin beside its Hangul. The letters are wider."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

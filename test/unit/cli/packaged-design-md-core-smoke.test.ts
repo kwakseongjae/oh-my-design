@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, inject, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import {
   existsSync,
@@ -9,11 +9,10 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { runSerializedPackageBuildAndPack } from './package-build-lock';
 
-const repoRoot = resolve(import.meta.dirname, '../../..');
+const { packedPaths, packageRoot, cli, installDir, doctorReport } = inject('packagedCli');
 const helpers = [
   'design-md-core-schema.cjs',
   'design-md-core-conformance.cjs',
@@ -99,54 +98,11 @@ afterEach(() => {
 describe('published DESIGN.md Core v2 compiler closure', () => {
   it('packs, installs, doctors four channels, and compiles a fresh adopted package offline', () => {
     root = mkdtempSync(join(tmpdir(), 'omd-packaged-core-v2-'));
-    const packDir = join(root, 'pack');
-    const consumerDir = join(root, 'consumer');
-    const installDir = join(root, 'all-channels');
-    mkdirSync(packDir, { recursive: true });
-    mkdirSync(consumerDir, { recursive: true });
-    mkdirSync(installDir, { recursive: true });
-
-    const packManifest = JSON.parse(runSerializedPackageBuildAndPack(repoRoot, packDir));
-    expect(packManifest).toHaveLength(1);
-    const packagedPaths = new Set(
-      packManifest[0].files.map((file: { path: string }) => file.path),
-    );
+    const packagedPaths = new Set(packedPaths);
     for (const helper of helpers) expect(packagedPaths.has(`scripts/${helper}`)).toBe(true);
     for (const schema of schemas) expect(packagedPaths.has(`spec/schema/${schema}`)).toBe(true);
 
-    const tarball = join(packDir, packManifest[0].filename);
-    writeFileSync(
-      join(consumerDir, 'package.json'),
-      `${JSON.stringify({ name: 'omd-core-v2-offline-consumer', private: true }, null, 2)}\n`,
-      'utf8',
-    );
-    run('npm', [
-      'install',
-      '--offline',
-      '--ignore-scripts',
-      '--no-package-lock',
-      '--no-audit',
-      '--no-fund',
-      tarball,
-    ], consumerDir);
-
-    const packageRoot = join(consumerDir, 'node_modules/oh-my-design-cli');
-    const cli = join(packageRoot, 'dist/bin/oh-my-design.js');
-    run(process.execPath, [
-      cli,
-      'install-skills',
-      '--dir', installDir,
-      '--agent', 'claude-code', 'codex', 'opencode', 'cursor',
-      '--all',
-    ], installDir);
-    writeFileSync(join(installDir, 'DESIGN.md'), '# Distribution activation\n', 'utf8');
-    const doctor = JSON.parse(run(process.execPath, [
-      cli,
-      'doctor',
-      '--dir', installDir,
-      '--json',
-      '--self-test',
-    ], installDir).stdout);
+    const doctor = JSON.parse(doctorReport);
     expect(doctor.state).toBe('ready');
     expect(doctor.channels.map((channel: { id: string; ready: boolean }) => ({
       id: channel.id,

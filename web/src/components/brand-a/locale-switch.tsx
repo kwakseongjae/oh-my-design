@@ -33,6 +33,12 @@ function remember(to: SiteLocale, from: SiteLocale | null, note = true) {
   }
 }
 
+/** A plain link to a page in another language that keeps the choice, as the picker does: `/` alone would follow the old one (src/proxy.ts). */
+export function LocaleLink({ to, from, href, current }: { to: SiteLocale; from: SiteLocale; href: string; current?: boolean }) {
+  const m = SITE_LOCALE_META[to];
+  return <a href={href} hrefLang={m.hreflang} lang={m.htmlLang} aria-current={current || undefined} onClick={() => remember(to, from, false)}>{m.label}</a>;
+}
+
 export interface LocaleSwitchText {
   lang: string;
   langTitle: string;
@@ -87,7 +93,8 @@ function warm(current: SiteLocale | null, origin: string, hrefs?: Partial<Record
     }
     if (hrefs) return;
     const phone = matchMedia("(max-width:900px)").matches;
-    for (const l of new Set(others.flatMap((x) => [...dropAssets(x, phone), posterOf(x, phone)]))) {
+    // English and Korean homes have no keyboard to fetch (components/home).
+    for (const l of new Set(others.filter((x) => x === "ja" || x === "zh-tw").flatMap((x) => [...dropAssets(x, phone), posterOf(x, phone)]))) {
       const img = new Image();
       img.decoding = "async";
       img.src = `${origin}${l}`;
@@ -97,48 +104,20 @@ function warm(current: SiteLocale | null, origin: string, hrefs?: Partial<Record
   }
 }
 
-type Hrefs = Partial<Record<SiteLocale, string>>;
-
-/**
- * The page's translated twins, read from its own <link rel="alternate" hreflang> tags —
- * the metadata that already declares the pair (design-systems/[id]/page.tsx), so the
- * switch can never point at a twin the page does not claim. Used by a shared layout
- * header that cannot see its page's params. `current` is the twin whose path is this page.
- */
-function twinsFromHead(): { hrefs: Hrefs; current: SiteLocale | null } | null {
-  const hrefs: Hrefs = {};
-  let current: SiteLocale | null = null;
-  for (const l of SITE_LOCALES) {
-    const el = document.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${SITE_LOCALE_META[l].hreflang}"]`);
-    if (!el) continue;
-    const u = new URL(el.href, location.href);
-    hrefs[l] = u.pathname;
-    if (u.pathname === location.pathname) current = l;
-  }
-  return Object.keys(hrefs).length > 1 ? { hrefs, current } : null;
-}
-
 export function LocaleSwitch({
-  current: currentProp,
+  current,
   t,
   origin = "",
-  hrefs: hrefsProp,
-  twins = false,
+  hrefs,
+  locales = SITE_LOCALES,
 }: {
   current: SiteLocale | null;
   t: LocaleSwitchText;
   origin?: string;
+  locales?: readonly SiteLocale[];
   /** Per-locale targets for a page with translated twins (the item page); landings otherwise. */
-  hrefs?: Hrefs;
-  /** Take the twins from this page's hreflang alternates (a layout header that cannot see the page). */
-  twins?: boolean;
+  hrefs?: Partial<Record<SiteLocale, string>>;
 }) {
-  const [found, setFound] = useState<{ hrefs: Hrefs; current: SiteLocale | null } | null>(null);
-  useEffect(() => {
-    if (twins && !hrefsProp) setFound(twinsFromHead());
-  }, [twins, hrefsProp]);
-  const hrefs = hrefsProp ?? found?.hrefs;
-  const current = currentProp ?? found?.current ?? null;
   const wrap = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -236,7 +215,7 @@ export function LocaleSwitch({
         </svg>
       </button>
       <ul ref={list} id="sq-lp-menu" className="sq-lp" role="menu" aria-label={t.lang} hidden={!open} onKeyDown={onKey}>
-        {SITE_LOCALES.map((l) => {
+        {locales.map((l) => {
           const m = SITE_LOCALE_META[l];
           const on = l === current;
           return (

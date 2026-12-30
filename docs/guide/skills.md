@@ -9,7 +9,7 @@ skill. Each name links to the `SKILL.md` the agent reads.
 - **[omd-init](../../skills/omd-init/SKILL.md)** — Starts your project's DESIGN.md from a
   company in the archive that fits your product. It keeps that company's tone,
   asks before deciding anything about your product, and points `CLAUDE.md`,
-  `AGENTS.md` and the Cursor rule at the result.
+  `AGENTS.md` and the Grok Build rule at the result.
 - **[omd-apply](../../skills/omd-apply/SKILL.md)** — Every UI change answers to DESIGN.md,
   including the vague ones like "make it warmer".
 - **[omd-autopilot](../../skills/omd-autopilot/SKILL.md)** — One prompt to a built, checked
@@ -59,5 +59,5 @@ skills the workflows call on their own (preference loop, shim sync, review and
 writing roles, live capture), the specialist sub-agents and the reference
 catalog. Internal skills aren't listed here. They work without being asked.
 
-What each agent receives (Cursor gets the portable skills, without sub-agents
+What each agent receives (Grok Build gets the portable skills, without sub-agents
 or hooks) is in [Install](install.md).

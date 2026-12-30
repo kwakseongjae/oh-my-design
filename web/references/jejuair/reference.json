@@ -3,6 +3,9 @@
   "catalog": {
     "id": "jejuair",
     "name": "Jeju Air",
+    "display_name_kr": "제주항공",
+    "display_name_kr_source": "https://apps.apple.com/kr/app/%EC%A0%9C%EC%A3%BC%ED%95%AD%EA%B3%B5/id373053637",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.jejuair.net/",

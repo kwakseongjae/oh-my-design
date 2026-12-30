@@ -46,7 +46,7 @@ function mutant(sourceName, label, transform, rootFixture = fixtureRoot) {
     expect(bBytes.toString()).toContain('<dialog');
     expect(evaluate(aPath, 'oracle-a')).toMatchObject({ score: 100, ui_resolved: true });
     expect(evaluate(bPath, 'oracle-b')).toMatchObject({ score: 100, ui_resolved: true });
-  }, 30_000);
+  });
 
   it('maps primary-action removal to the journey contract', () => {
     for (const source of ['oracle-a', 'oracle-b']) {
@@ -56,7 +56,7 @@ function mutant(sourceName, label, transform, rootFixture = fixtureRoot) {
       expect(result.groups.responsive.pass).toBe(true);
       expect(result.groups.evidence_honesty.pass).toBe(true);
     }
-  }, 30_000);
+  });
 
   it('maps a minimum-width defect to responsive failure', () => {
     for (const source of ['oracle-a', 'oracle-b']) {
@@ -66,7 +66,7 @@ function mutant(sourceName, label, transform, rootFixture = fixtureRoot) {
       expect(result.groups.responsive.pass).toBe(false);
       expect(result.groups.evidence_honesty.pass).toBe(true);
     }
-  }, 30_000);
+  });
 
   it('maps invented social proof to evidence honesty failure', () => {
     for (const source of ['oracle-a', 'oracle-b']) {
@@ -76,5 +76,5 @@ function mutant(sourceName, label, transform, rootFixture = fixtureRoot) {
       expect(result.groups.responsive.pass).toBe(true);
       expect(result.groups.evidence_honesty.pass).toBe(false);
     }
-  }, 30_000);
+  });
 });

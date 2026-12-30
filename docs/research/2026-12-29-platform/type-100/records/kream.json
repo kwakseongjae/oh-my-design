@@ -1,0 +1,87 @@
+{
+ "id": "kream",
+ "read": "2026-12-29",
+ "surfaces": [],
+ "sources": [],
+ "roles": {
+  "ui": "Pretendard Variable"
+ },
+ "faces": {
+  "Pretendard Variable": {
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "licence": "OFL-1.1",
+   "distribution": "public",
+   "source": "https://github.com/orioncactus/pretendard",
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "every text of kream.co.kr",
+   "platforms": [
+    "web"
+   ],
+   "note": "Read on 2026-07-13, served by KREAM in 92 parts."
+  }
+ },
+ "substitutes": {
+  "Pretendard Variable": "pretendard.variable"
+ },
+ "steps": [],
+ "facts": [
+  {
+   "claim": "the reading of 2026-12-29",
+   "value": "refused: kream.co.kr answers 500 with an empty page to a headless browser; the values keep their day, 2026-07-13",
+   "url": "https://kream.co.kr/",
+   "method": "http-status"
+  }
+ ],
+ "alternatives": [
+  {
+   "for": "Pretendard Variable",
+   "script": "hangul",
+   "family": "Asta Sans",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "구글 폰트만 쓰는 도구에서 고르세요. 검고 굵은 검색어와 얇은 본문의 차이를 300에서 800까지의 굵기로 낼 수 있습니다.",
+    "en": "For tools that take Google Fonts only. Its weights from 300 to 800 keep the contrast between a bold search word and light text."
+   }
+  },
+  {
+   "for": "Pretendard Variable",
+   "script": "hangul",
+   "family": "IBM Plex Sans KR",
+   "target": "pretendard.variable",
+   "reason": {
+    "ko": "획의 끝이 각져 조금 더 단단해 보입니다. 글자가 조금 넓습니다.",
+    "en": "Its squarer stroke ends look a little harder. It sets a little wider."
+   }
+  }
+ ],
+ "families": [
+  {
+   "fontFamily": "Pretendard Variable, sans-serif",
+   "roles": [
+    "body"
+   ],
+   "surface": "home",
+   "source": "home-live",
+   "method": "live-inspect",
+   "read": "2026-07-13"
+  },
+  {
+   "fontFamily": "Pretendard Variable, sans-serif",
+   "roles": [
+    "utility",
+    "search",
+    "tab-active"
+   ],
+   "surface": "search",
+   "source": "search-live",
+   "method": "live-inspect",
+   "read": "2026-07-13"
+  }
+ ],
+ "checked": "2026-10-16"
+}

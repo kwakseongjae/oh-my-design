@@ -3,6 +3,9 @@
   "catalog": {
     "id": "hyundaicard",
     "name": "Hyundai Card",
+    "display_name_kr": "현대카드",
+    "display_name_kr_source": "https://newsroom.hyundaicard.com/front/board/link/2294",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "fintech",
     "homepage": "https://www.hyundaicard.com",
@@ -28,7 +31,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-10-16",
+    "checked": "2026-12-29",
     "surfaces": [
       {
         "id": "home",
@@ -47,6 +50,12 @@
         "kind": "corporate-information",
         "url": "https://www.hyundaicard.com/about/ckh/ho/ckhho0101_01.hc",
         "inspected": "2026-07-13"
+      },
+      {
+        "id": "hyundaicard-home-2026-12",
+        "kind": "product",
+        "url": "https://www.hyundaicard.com/index.jsp",
+        "inspected": "2026-12-29"
       }
     ],
     "sources": [
@@ -91,6 +100,12 @@
         "kind": "product-surface",
         "url": "https://www.hyundaicard.com/index.jsp",
         "captured": "2026-10-16"
+      },
+      {
+        "id": "hyundaicard-home-type",
+        "kind": "product-surface",
+        "url": "https://www.hyundaicard.com/index.jsp",
+        "captured": "2026-12-29"
       }
     ],
     "claims": {
@@ -122,36 +137,6 @@
         "surface_id": "corporate-ceh",
         "source_id": "collector-ceh",
         "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "fonts.roles.sans": {
-        "surface_id": "home",
-        "source_id": "collector-home",
-        "method": "computed-style-fontfaceset-source",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.fontSize": {
-        "surface_id": "home",
-        "source_id": "collector-home",
-        "method": "computed-style-fontfaceset-source",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.fontWeight": {
-        "surface_id": "home",
-        "source_id": "collector-home",
-        "method": "computed-style-fontfaceset-source",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.lineHeight": {
-        "surface_id": "home",
-        "source_id": "collector-home",
-        "method": "computed-style-fontfaceset-source",
-        "captured": "2026-07-13"
-      },
-      "typography.hero.use": {
-        "surface_id": "home",
-        "source_id": "collector-home",
-        "method": "computed-style-fontfaceset-source",
         "captured": "2026-07-13"
       },
       "typography.corporate-hero.fontSize": {
@@ -200,30 +185,6 @@
         "surface_id": "home",
         "source_id": "collector-home",
         "method": "computed-style-fontfaceset-source",
-        "captured": "2026-07-13"
-      },
-      "typography.card-title.fontSize": {
-        "surface_id": "home",
-        "source_id": "collector-home",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.card-title.fontWeight": {
-        "surface_id": "home",
-        "source_id": "collector-home",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.card-title.lineHeight": {
-        "surface_id": "home",
-        "source_id": "collector-home",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
-      "typography.card-title.use": {
-        "surface_id": "home",
-        "source_id": "collector-home",
-        "method": "computed-style",
         "captured": "2026-07-13"
       },
       "spacing.nav-inline": {
@@ -1018,6 +979,210 @@
         "method": "computed-style",
         "selector": "a.btn56_defaultbg_boldtxt \"간편번호 등록\" (280 x 56) via probe-component-states.mjs --match #000000 matched on radius, padding; locale ko-KR",
         "captured": "2026-10-16"
+      },
+      "fonts.roles.display": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "fonts.roles.text": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontSize": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontWeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.lineHeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.fontFamily": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.hero.use": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.panel-title.fontSize": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.panel-title.fontWeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.panel-title.lineHeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.panel-title.fontFamily": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.panel-title.use": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.text-strong.fontSize": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.text-strong.fontWeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.text-strong.lineHeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.text-strong.fontFamily": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.text-strong.use": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.card-title.fontSize": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.card-title.fontWeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.card-title.lineHeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.card-title.fontFamily": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.card-title.use": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.text.fontSize": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.text.fontWeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.text.lineHeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.text.fontFamily": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.text.use": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.fontSize": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.fontWeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.lineHeight": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.fontFamily": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.caption.use": {
+        "surface_id": "hyundaicard-home-2026-12",
+        "source_id": "hyundaicard-home-type",
+        "method": "computed-style",
+        "captured": "2026-12-29"
+      },
+      "typography.corporate-hero.fontFamily": {
+        "surface_id": "corporate-ceh",
+        "source_id": "collector-ceh",
+        "method": "computed-style",
+        "captured": "2026-07-13"
+      },
+      "typography.nav.fontFamily": {
+        "surface_id": "home",
+        "source_id": "collector-home",
+        "method": "computed-style-fontfaceset-source",
+        "captured": "2026-07-13"
       }
     },
     "conflicts": []
@@ -1026,11 +1191,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 67,
+      "warnings": 71,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 4,
+      "unknown-typography-property": 8,
       "extension-component-property": 53,
       "missing-primary": 1,
       "contrast-ratio": 4,
@@ -1059,6 +1224,30 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.card-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.panel-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.text-strong.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.caption.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1440,6 +1629,217 @@
         "message": "'link-corporate' is defined but never referenced by any component."
       }
     ]
+  },
+  "fonts": {
+    "substitutes": {
+      "YouandiNewKr": {
+        "latin": {
+          "family": "Saira",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Saira:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Saira",
+          "metrics": {
+            "xHeightRatio": 0.7413,
+            "avgAdvance": 0.4796,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "superellipse",
+            "delta": {
+              "xHeightRatio": -0.0189,
+              "avgAdvance": 0.0032,
+              "score": 0.0131,
+              "texture": 0.0113,
+              "inkDensity": 0.2316,
+              "brandInkDensity": 0.2342,
+              "brandXHeightRatio": 0.7602,
+              "brandAvgAdvance": 0.4764,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "500",
+              "drawnAt": "500",
+              "sizePx": 18,
+              "rule": "best Google Fonts candidate; stack rule: Pretendard Variable also draws hangul and would override the Asta Sans substitute, so Latin candidates that cover hangul are excluded",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.hyundaicard.com/index.jsp",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundaicard.youandi-new.json"
+            }
+          },
+          "reason": {
+            "ko": "카드처럼 모서리를 둥글린 네모꼴 영문이 닮았습니다. 소문자 a는 두 층입니다.",
+            "en": "It shares the letters drawn as rounded rectangles, like a card. Its a has two storeys."
+          }
+        },
+        "hangul": {
+          "family": "Asta Sans",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Asta+Sans",
+          "metrics": {
+            "xHeightRatio": 0.8411,
+            "avgAdvance": 0.7253,
+            "weightRange": "300–800, variable wght axis",
+            "classification": "grotesk",
+            "delta": {
+              "xHeightRatio": 0.0149,
+              "avgAdvance": 0.007,
+              "score": 0.0119,
+              "texture": 0.0914,
+              "inkDensity": 0.2549,
+              "brandInkDensity": 0.3118,
+              "brandXHeightRatio": 0.8262,
+              "brandAvgAdvance": 0.7183,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "500",
+              "drawnAt": "500",
+              "sizePx": 18,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.hyundaicard.com/index.jsp",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundaicard.youandi-new.json"
+            }
+          },
+          "reason": {
+            "ko": "크기와 너비가 가장 가깝습니다. 획이 더 가늘고 자음의 네모난 표정은 사라집니다.",
+            "en": "Nearest in size and width. The strokes are thinner and the squared consonants are lost."
+          }
+        }
+      },
+      "Apple SD Gothic Neo": {
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8459,
+            "avgAdvance": 0.7328,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0056,
+              "avgAdvance": -0.0032,
+              "score": 0.006,
+              "texture": 0.0167,
+              "inkDensity": 0.2298,
+              "brandInkDensity": 0.2306,
+              "brandXHeightRatio": 0.8515,
+              "brandAvgAdvance": 0.736,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400, 600",
+              "drawnAt": "400, 600",
+              "sizePx": 15,
+              "rule": "non-Google candidate scores 0.0060 ≤ 0.8 × best Google 0.0159 (Asta Sans)",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.naver.com/",
+              "measured": "2026-12-29",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/platform.apple-sd-gothic-neo.json"
+            }
+          },
+          "reason": {
+            "ko": "본문에 씁니다. 애플 기기에서 보는 현대카드 사이트의 본문과 거의 같습니다.",
+            "en": "For text. It is almost the same as the text of the Hyundai Card site on an Apple device."
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "YouandiNewKr": {
+        "latin": [
+          {
+            "family": "Oxanium",
+            "provider": "google",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap",
+            "licence": "OFL-1.1",
+            "source": "https://fonts.google.com/specimen/Oxanium",
+            "metrics": {
+              "xHeightRatio": 0.7569,
+              "avgAdvance": 0.481,
+              "weightRange": "200–800, variable wght axis",
+              "classification": "superellipse",
+              "delta": {
+                "xHeightRatio": -0.0033,
+                "avgAdvance": 0.0046,
+                "score": 0.0065,
+                "texture": 0.072,
+                "inkDensity": 0.2174,
+                "brandInkDensity": 0.2342,
+                "brandXHeightRatio": 0.7602,
+                "brandAvgAdvance": 0.4764,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+                "sample": "The quick brown fox jumps over the lazy dog",
+                "weights": "500",
+                "drawnAt": "500",
+                "sizePx": 18,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.hyundaicard.com/index.jsp",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundaicard.youandi-new.json"
+              }
+            },
+            "reason": {
+              "ko": "네모꼴이 더 분명하고 너비가 거의 같습니다. 모서리를 깎아 더 기계적으로 보입니다.",
+              "en": "More plainly square and nearly as wide. Its cut corners look more mechanical."
+            }
+          }
+        ],
+        "hangul": [
+          {
+            "family": "Pretendard Variable",
+            "provider": "other",
+            "label": "substitute — not the brand face",
+            "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+            "licence": "OFL-1.1",
+            "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+            "metrics": {
+              "xHeightRatio": 0.8538,
+              "avgAdvance": 0.7314,
+              "weightRange": "45–920, variable wght axis",
+              "classification": "not stated by a first-party source",
+              "delta": {
+                "xHeightRatio": 0.0276,
+                "avgAdvance": 0.0131,
+                "score": 0.0221,
+                "texture": 0.0754,
+                "inkDensity": 0.2699,
+                "brandInkDensity": 0.3118,
+                "brandXHeightRatio": 0.8262,
+                "brandAvgAdvance": 0.7183,
+                "brandClassification": "not stated by a first-party source",
+                "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+                "sample": "다람쥐 헌 쳇바퀴에 타고파",
+                "weights": "500",
+                "drawnAt": "500",
+                "sizePx": 18,
+                "rule": "another choice within the tolerance, offered for its build",
+                "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+                "page": "https://www.hyundaicard.com/index.jsp",
+                "measured": "2026-12-29",
+                "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundaicard.youandi-new.json"
+              }
+            },
+            "reason": {
+              "ko": "조금 더 진해서 제목에 힘이 있습니다. 네모난 표정은 역시 사라집니다.",
+              "en": "A little darker, so titles keep their weight. The squared look is lost here too."
+            }
+          }
+        ]
+      }
+    }
   },
   "migration": {
     "from": "omd-0.1",

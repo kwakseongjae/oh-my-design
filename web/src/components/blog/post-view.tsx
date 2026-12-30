@@ -1,103 +1,82 @@
-/**
- * Post detail, rendered once per locale.
- */
-
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Markdown } from "@/components/markdown";
-import { BlogFooter } from "./blog-footer";
-import { BlogHeader } from "./blog-header";
-import { BlogHtmlLang } from "./blog-lang";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { CONNECT_PATH } from "@/components/kit/paths";
+import { TopBar } from "@/components/kit/top-bar";
 import { BLOG_CHROME, formatPostDate } from "@/lib/blog/i18n";
-import { OTHER_LOCALE, type PostLocale } from "@/lib/blog/locales";
+import type { PostLocale } from "@/lib/blog/locales";
 import type { BlogPost } from "@/lib/blog/posts";
+import { topicsOf } from "@/lib/blog/topics";
 import { blogIndexHref, blogPostHref, siteHref } from "@/lib/site";
+import { renderArticle } from "./article-markdown";
+import { BlogFooter } from "./blog-footer";
+import { Contents } from "./contents";
+import "./post.css";
 
-export function BlogPostView({
-  post,
-  locale,
-  availableLocales,
-}: {
+export function BlogPostView({ post, locale, availableLocales }: {
   post: BlogPost;
-  /** The locale of the *route* — may differ from the post's own locale. */
   locale: PostLocale;
   availableLocales: PostLocale[];
 }) {
-  const chrome = BLOG_CHROME[locale];
-  const other = OTHER_LOCALE[locale];
-  const switchTo = availableLocales.includes(other)
-    ? blogPostHref(post.slug, other)
-    : undefined;
+  const t = BLOG_CHROME[locale];
+  const hrefs = Object.fromEntries(availableLocales.map((l) => [l, blogPostHref(post.slug, l)]));
+  const { answer, measurement } = post;
+  const { body, figure, headings, services } = renderArticle(post);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <BlogHtmlLang locale={post.locale} />
-      <BlogHeader locale={locale} switchTo={switchTo} />
-
-      {/* Korean posts break between words, not syllables (/hangul HG-10: keep-all, paired with
-          overflow-wrap so a long token still wraps; klreq §7.1.1 allows it for the whole document).
-          Table cells take break-word instead of anywhere (HG-9: "break-word where min-content must
-          stay intact"), so a column grows to its longest word and the table's own overflow-x
-          wrapper scrolls, rather than splitting 프로|젝트. Scoped to Korean: keep-all would make
-          Chinese or Japanese runs unbreakable. */}
-      <article
-        id="main"
-        className={`mx-auto w-full min-w-0 max-w-3xl px-4 pt-12 pb-24 [overflow-wrap:anywhere] sm:px-6${post.locale === "ko" ? " [word-break:keep-all] [&_td]:[overflow-wrap:break-word] [&_th]:[overflow-wrap:break-word]" : ""}`}
-        lang={post.locale}
-      >
-        <Link
-          href={blogIndexHref(locale)}
-          className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" /> {chrome.allPosts}
-        </Link>
-
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <time
-            dateTime={post.date}
-            className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground"
-          >
-            {formatPostDate(post.date, locale)}
-          </time>
-          {post.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-border/60 px-2 py-0.5 text-[10px] text-muted-foreground"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <h1
-          className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl"
-          style={{ fontFamily: "var(--sq-f-en)" }}
-        >
-          {post.title}
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{post.description}</p>
-
-        <hr className="my-8 border-border/60" />
-
-        <Markdown content={post.body} />
-
-        <div className="mt-12 rounded-xl border border-border/60 bg-card/30 p-5">
-          <p className="text-sm font-semibold">{chrome.ctaTitle}</p>
-          <pre className="mt-3 overflow-x-auto rounded-lg bg-foreground/[0.04] p-4 font-mono text-[13px]">
-            npx oh-my-design-cli@latest
-          </pre>
-          <Link
-            href={siteHref("/docs/en")}
-            className="mt-3 inline-block text-sm font-medium text-primary hover:underline"
-          >
-            {chrome.ctaLink}
-          </Link>
-        </div>
-      </article>
-
-      <div className="mt-auto">
-        <BlogFooter locale={locale} />
-      </div>
-    </div>
+    <>
+      <TopBar locale={locale} section="blog" origin={siteHref("")} hrefs={hrefs} />
+      <main id="main" className="kit post" lang={post.locale}>
+        <article>
+          <header className="post-meta">
+            <Link href={blogIndexHref(locale)}><ArrowLeft aria-hidden /> {t.allPosts}</Link>
+            <div>
+              <time dateTime={post.date}>{formatPostDate(post.date, locale)}</time>
+              {post.updated && <span>{t.updated} <time dateTime={post.updated}>{formatPostDate(post.updated, locale)}</time></span>}
+              {topicsOf(post.tags).map((topic) => <span key={topic.id}>{topic.label[locale]}</span>)}            </div>
+          </header>
+          {headings.length > 0 && <Contents headings={headings} label={t.contents} />}
+          <div className="post-content">
+            <h1>{post.title}</h1>
+            <p className="post-lede">{post.description}</p>
+            {answer && (
+              <section className="post-box post-answer" aria-label={t.answer}>
+                <p className="post-label">{t.answer}</p>
+                <p className="post-value">{answer.value}</p>
+                <p className="post-finding">{answer.text}</p>
+                {answer.note && <p className="post-note">{answer.note}</p>}
+                {figure}
+              </section>
+            )}
+            <div className="post-body">{body}</div>
+            <footer>
+              {services.length > 0 && (
+                <section className="post-box post-services" aria-label={t.services}>
+                  <p className="post-label">{t.services}</p>
+                  <ul>{services.map(({ name, href }) => (
+                    <li key={href}><a href={href}>{name}</a></li>
+                  ))}</ul>
+                </section>
+              )}
+              {measurement && (
+                <section className="post-box post-record" aria-label={t.measurement}>
+                  <p className="post-label">{t.measurement}</p>
+                  <dl>
+                    <dt>{t.measured}</dt><dd><time dateTime={measurement.date}>{formatPostDate(measurement.date, locale)}</time></dd>
+                    <dt>{t.folder}</dt><dd><code>{measurement.folder}</code></dd>
+                    <dt>{t.calculation}</dt><dd><code>{measurement.calculation}</code></dd>
+                    <dt>{t.figures}</dt><dd><code>{measurement.figures}</code></dd>
+                  </dl>
+                </section>
+              )}
+              <div className="post-box post-connect">
+                <p>{t.ctaTitle}</p>
+                <Link href={siteHref(CONNECT_PATH[locale])}>{t.ctaLink} <ArrowRight aria-hidden /></Link>
+              </div>
+            </footer>
+          </div>
+        </article>
+      </main>
+      <BlogFooter locale={locale} />
+    </>
   );
 }

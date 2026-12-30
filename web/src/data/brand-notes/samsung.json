@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "흰 바탕에 검은 버튼을 놓고, 상단 메뉴와 사진을 넘기는 화살표에 파랑을 씁니다.",
+    "en": "Black buttons sit on white, and blue appears in the top menu and on carousel arrows."
+  },
+  "lede": {
+    "ko": "삼성전자 한국 사이트는 흰색과 옅은 회색 바탕에 기기 사진을 크게 놓습니다.",
+    "en": "Samsung's Korean site puts large device photos on white and pale grey backgrounds."
+  },
+  "body": [
+    {
+      "ko": "큰 기기 사진과 검은 글자가 흰 바탕과 옅은 회색 판 위에 그림자 없이 놓입니다. 홈의 구매하기 버튼은 모서리가 둥근 검은색입니다.",
+      "en": "Large device photos and black type sit flat on white and pale grey with no shadows. The Buy button on the home page is black with rounded ends."
+    },
+    {
+      "ko": "갤럭시의 One UI 지침은 슬라이더에 파랑을 지정합니다. 한국 웹사이트 홈의 기본 버튼은 검정입니다. 제목의 영문과 한글에는 서로 다른 삼성 전용 서체를 씁니다.",
+      "en": "Galaxy's One UI guidelines specify blue for sliders. The primary button on the Korean home page is black. English and Korean in headings use different Samsung typefaces."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "메뉴와 기기의 다른 파랑",
+        "en": "Two blues for menus and devices"
+      },
+      "text": {
+        "ko": "상단 메뉴에 마우스를 올리거나 누르거나 키보드로 옮겨 가면 글자와 선이 {colors.gnb-active} 파랑으로 바뀝니다. 갤럭시의 One UI는 모바일용 파랑을 따로 씁니다.",
+        "en": "Hovering, pressing or moving keyboard focus to a top menu item turns its text and bar blue {colors.gnb-active}. Galaxy's One UI has its own blue for mobile."
+      },
+      "on": "colors.gnb-active"
+    },
+    {
+      "title": {
+        "ko": "직접 그린 검은 점선",
+        "en": "A custom dotted focus line"
+      },
+      "text": {
+        "ko": "테두리 버튼은 마우스를 올리면 검은 바탕으로 바뀝니다. 키보드로 테두리 버튼을 고르면 검은 점선이 둘러집니다.",
+        "en": "Outline buttons fill solid black on hover. Keyboard focus draws a dotted black outline around the outline button."
+      },
+      "on": "components.outlined-cta"
+    },
+    {
+      "title": {
+        "ko": "올리면 열리는 구매 버튼",
+        "en": "A buy button hidden at rest"
+      },
+      "text": {
+        "ko": "홈의 제품 카드에서는 평소 구매하기 버튼이 보이지 않습니다. 마우스를 올리거나 키보드로 옮겨 가면 사진이 커지며 구매하기 버튼이 나타납니다.",
+        "en": "At rest the Buy button on a home product card is hidden. Hover or keyboard focus enlarges the photo and shows the buy button."
+      },
+      "on": "components.product-tile"
+    },
+    {
+      "title": {
+        "ko": "두 벌의 삼성 전용 서체",
+        "en": "Two Samsung typefaces"
+      },
+      "text": {
+        "ko": "제목의 영문은 Samsung Sharp Sans, 한글은 SamsungOneKorean을 씁니다. 한국어 본문과 버튼에는 SamsungOneKorean을 씁니다.",
+        "en": "Samsung Sharp Sans sets English in headings and SamsungOneKorean sets Korean. SamsungOneKorean sets Korean body text and buttons."
+      },
+      "on": "fonts.roles"
+    }
+  ]
+}

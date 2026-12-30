@@ -92,6 +92,7 @@ web/.sundae/
 packages/mcp/data/references/
 packages/mcp/data/reference-manifest.json
 packages/mcp/data/reference-ast.json
+packages/mcp/data/merged-references.json
 web/src/data/reference-ast.generated.json
 packages/mcp/dist/
 
