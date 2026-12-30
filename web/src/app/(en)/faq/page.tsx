@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     "v0 vs DESIGN.md",
     "AI 디자인 시스템",
     "Claude Code 디자인",
-    "Cursor 디자인 시스템",
+    "Grok Build 디자인 시스템",
   ],
   alternates: { canonical: `${SITE_URL}/faq` },
   openGraph: {
@@ -75,7 +75,7 @@ const SECTIONS: QASection[] = [
       },
       {
         q: "어떤 AI agent와 호환되나요?",
-        a: "Claude Code, Codex, OpenCode, Cursor가 1차 타깃이고 Gemini CLI도 동작합니다. skill 파일은 agent-agnostic markdown이라 새 agent가 등장해도 동일한 DESIGN.md를 그대로 읽도록 설계됐습니다. Cursor 2.4+에는 전용 채널(`--agent cursor`)로 호환 스킬 21개, 작은 DESIGN.md bootstrap rule, 공용 레퍼런스 카탈로그가 설치됩니다.",
+        a: "Claude Code, Codex, OpenCode, Grok Build가 1차 타깃이고 Gemini CLI도 동작합니다. skill 파일은 agent-agnostic markdown이라 새 agent가 등장해도 동일한 DESIGN.md를 그대로 읽도록 설계됐습니다. Grok Build에는 전용 채널(`--agent cursor`)로 호환 스킬 21개, 작은 DESIGN.md bootstrap rule, 공용 레퍼런스 카탈로그가 설치됩니다.",
       },
       {
         q: "Vibe coding이 뭔가요?",
@@ -92,8 +92,8 @@ const SECTIONS: QASection[] = [
         a: "프로젝트 루트에서 `npx oh-my-design-cli@latest`를 실행하고 감지된 코딩 에이전트 채널을 고르세요. 설치 중 외부 AI API 호출은 발생하지 않습니다. 이어서 `npx oh-my-design-cli@latest doctor`로 구성을 확인하고 에이전트를 한 번 재시작하면 됩니다. 자세한 흐름은 /docs를 참조하세요.",
       },
       {
-        q: "Cursor에서도 됩니까?",
-        a: "네. Cursor 2.4+ 채널은 `.cursor/skills/`에 호환 Agent Skills 21개를 설치하고, 작은 `.cursor/rules/omd-design.mdc` bootstrap과 공유 레퍼런스 카탈로그를 더합니다. 별도 전문 에이전트 정의와 hooks는 설치하지 않습니다. 구형 Cursor는 `--cursor-rule-only` 호환 모드를 쓸 수 있고, doctor가 두 구성을 각각 검사합니다.",
+        q: "Grok Build에서도 됩니까?",
+        a: "네. Grok Build 채널은 `.cursor/skills/`에 호환 Agent Skills 21개를 설치하고, 작은 `.cursor/rules/omd-design.mdc` bootstrap과 공유 레퍼런스 카탈로그를 더합니다. 별도 전문 에이전트 정의와 hooks는 설치하지 않습니다. 구형 Cursor는 `--cursor-rule-only` 호환 모드를 쓸 수 있고, doctor가 두 구성을 각각 검사합니다.",
       },
       {
         q: "무료인가요?",
@@ -101,7 +101,7 @@ const SECTIONS: QASection[] = [
       },
       {
         q: "제 디자인이 학습 데이터로 넘어가나요?",
-        a: "아니요. OmD는 추론 layer가 아니라 skill·markdown 파일을 사용자 머신에 복사하는 CLI일 뿐입니다. 모든 디자인 생성은 사용자가 이미 쓰고 있는 AI agent(Claude Code, Cursor 등) 안에서 일어나고, OmD 자체는 어떤 텔레메트리도 수집하지 않습니다.",
+        a: "아니요. OmD는 추론 layer가 아니라 skill·markdown 파일을 사용자 머신에 복사하는 CLI일 뿐입니다. 모든 디자인 생성은 사용자가 이미 쓰고 있는 AI agent(Claude Code, Grok Build 등) 안에서 일어나고, OmD 자체는 어떤 텔레메트리도 수집하지 않습니다.",
       },
     ],
   },

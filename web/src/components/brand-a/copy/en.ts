@@ -111,7 +111,7 @@ export const EN = {
       ],
       [
         "Do I need the CLI?",
-        "No. You can copy any reference from its page, or fetch it raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>. The CLI adds skills that apply the file inside Claude Code, Codex, OpenCode and Cursor."
+        "No. You can copy any reference from its page, or fetch it raw from <code>oh-my-design.kr/&lt;id&gt;/design.md</code>. The CLI adds skills that apply the file inside Claude Code, Codex, OpenCode and Grok Build."
       ],
       [
         "How current are the files?",

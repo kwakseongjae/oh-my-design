@@ -6,7 +6,7 @@
  * All nine are shown (owner, 2026-12-29), each to name the product beside its printed name. `asks_first` keeps the fact
  * that a company wants to be asked before that; its rule is in `terms_note`.
  */
-export type AgentId = "claude" | "claude-code" | "cursor" | "codex" | "chatgpt" | "dots" | "muse" | "grok-bot" | "pickle";
+export type AgentId = "claude" | "claude-code" | "grok-build" | "codex" | "chatgpt" | "dots" | "muse" | "grok-bot" | "pickle";
 
 export interface AgentMarkFile {
   /** Relative to public/. */
@@ -18,8 +18,8 @@ export interface AgentMarkFile {
 export interface AgentMark extends AgentMarkFile {
   /** Korean only where the company itself writes the name in Korean. */
   name: { en: string; ko: string };
-  /** Set when the company has renamed the product since; `name` is still the name this site uses. */
-  renamed?: { to: string; on: string; source_url: string };
+  /** The name it had before, which some people still look for. */
+  formerly?: { name: string; until: string; source_url: string };
   /** A symbol has air around it on the tile, an app icon is a tile itself, a figure is a character that nearly fills it. */
   kind: "symbol" | "app-icon" | "figure";
   /** The company's own version for dark backgrounds, where it publishes one. */
@@ -65,17 +65,17 @@ export const AGENT_MARKS: Record<AgentId, AgentMark> = {
     kind: "symbol", file: "agents/claude.svg", width: 94, height: 94,
     ...ANTHROPIC_KIT, source_path: "Anthropic media resources/Anthropic logos/Claude logos/3 Claude Spark/SVG/Claude Spark - Clay.svg",
   },
-  cursor: {
-    name: { en: "Cursor", ko: "Cursor" },
-    renamed: { to: "Grok Build", on: "2026-11-30", source_url: "https://forum.cursor.com/t/cursor-is-now-grok-build/179623" },
-    kind: "symbol", file: "agents/cursor.svg", width: 466.73, height: 532.09,
-    dark: { file: "agents/cursor-dark.svg", width: 466.73, height: 532.09 },
+  "grok-build": {
+    name: { en: "Grok Build", ko: "Grok Build" },
+    formerly: { name: "Cursor", until: "2026-11-30", source_url: "https://forum.cursor.com/t/cursor-is-now-grok-build/179623" },
+    kind: "symbol", file: "agents/grok-build.svg", width: 466.73, height: 532.09,
+    dark: { file: "agents/grok-build-dark.svg", width: 466.73, height: 532.09 },
     page_url: "https://cursor.com/brand",
     source_url: "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/brand/cursor-brand-assets.zip",
     source_path: "General Logos/Cube/SVG/CUBE_2D_{LIGHT,DARK}.svg",
-    captured: "2026-12-28",
+    captured: "2026-12-30",
     terms_url: "https://cursor.com/brand",
-    terms_note: "Offered for download to represent Cursor accurately. The page asks for no permission; its one rule is the name, Cursor and not Cursor AI. It has not been rewritten since the rename; the Grok Build app icon is the same cube.",
+    terms_note: "Offered for download to represent the product accurately. The page asks for no permission; its one rule is the name, Cursor and not Cursor AI. It has not been rewritten since the rename: grok.com/product/build hands out the same archive, and the Grok Build app icon is the same cube.",
   },
   codex: {
     name: { en: "Codex", ko: "Codex" },

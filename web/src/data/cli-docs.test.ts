@@ -99,7 +99,7 @@ describe("localized CLI docs", () => {
     const cursorSkillCount = SKILL_COUNT - 1;
     for (const locale of DOC_LOCALES) {
       const dictionary = CLI_DOCS[locale];
-      const cursor = dictionary.gettingStarted.channels.find((channel) => channel.name === "Cursor");
+      const cursor = dictionary.gettingStarted.channels.find((channel) => channel.name === "Grok Build");
 
       expect(dictionary.overview.lead, locale).toContain(String(REFERENCE_COUNT));
       // The installer writes the whole bundle; the overview says so and names the public part.

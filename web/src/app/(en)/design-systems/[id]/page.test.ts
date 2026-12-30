@@ -142,7 +142,7 @@ describe("English brand page body", () => {
     const connect = (await render("toss")).split('id="connect"')[1].split("</section>")[0];
     expect(connect.match(/role="radio"/g)).toHaveLength(9);
     expect(connect.split('aria-checked="true"')[1].split("</button>")[0]).toContain("<span>Claude Code</span>");
-    for (const name of ["Claude", "Codex", "ChatGPT", "dots", "Muse", "Cursor", "Grok Bot", "Pickle"]) expect(connect, name).toContain(`<span>${name}</span></button>`);
+    for (const name of ["Claude", "Codex", "ChatGPT", "dots", "Muse", "Grok Build", "Grok Bot", "Pickle"]) expect(connect, name).toContain(`<span>${name}</span></button>`);
     expect(connect).toContain("claude mcp add");
   });
 

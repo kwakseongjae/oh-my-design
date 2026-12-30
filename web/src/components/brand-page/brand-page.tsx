@@ -16,7 +16,7 @@ import { screensServicePath } from "@/components/screens/copy";
 import { ScreensNotice } from "@/components/screens/notice";
 import { SCREENS_NOTICE } from "@/components/screens/notice-copy";
 import { AGENT_MARKS } from "@/data/agent-marks";
-import { AGENTS, FIRST_AGENT, handoverOf, untriedLine } from "@/data/agents";
+import { AGENTS, FIRST_AGENT, handoverOf } from "@/data/agents";
 import type { About, BrandPageModel, Fact, LogoCard, ScreensSection, ShapeSection, TypeSection } from "@/lib/brand-page/page.server";
 import { faceFor } from "@/lib/brand-page/recorded";
 import { contrastRatio } from "@/lib/contrast";
@@ -346,7 +346,7 @@ function Connect({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
       <div className="kit-panel">
         <ConnectPanel
           reference={page.id} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT.brand)} label={t.agents.list} said={COPY_SAID[page.locale]}
-          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} />, untried: untriedLine(a, page.locale) }))}
+          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} /> }))}
         />
       </div>
     </section>

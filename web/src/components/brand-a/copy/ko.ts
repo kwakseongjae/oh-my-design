@@ -113,7 +113,7 @@ export const KO: BrandCopy = {
       ],
       [
         "CLI가 꼭 있어야 하나요?",
-        "아니요. 어떤 레퍼런스든 페이지에서 복사할 수 있고, <code>oh-my-design.kr/&lt;id&gt;/design.md</code>에서 원문을 바로 받을 수도 있어요. CLI는 Claude Code, Codex, OpenCode, Cursor 안에서 이 파일을 적용하는 스킬을 더해 줘요."
+        "아니요. 어떤 레퍼런스든 페이지에서 복사할 수 있고, <code>oh-my-design.kr/&lt;id&gt;/design.md</code>에서 원문을 바로 받을 수도 있어요. CLI는 Claude Code, Codex, OpenCode, Grok Build 안에서 이 파일을 적용하는 스킬을 더해 줘요."
       ],
       [
         "파일은 얼마나 최신인가요?",
