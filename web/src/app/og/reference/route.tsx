@@ -15,9 +15,9 @@ import { daysOf, isoDays } from "@/lib/references/read-days.server";
  */
 
 export async function GET(request: NextRequest) {
-  const id = request.nextUrl.searchParams.get("id") ?? "";
-  const loaded = loadReference(id);
+  const loaded = loadReference(request.nextUrl.searchParams.get("id") ?? "");
   if (!loaded) return new NextResponse("Reference not found", { status: 404 });
+  const { id } = loaded.entry; // the one that stayed, for a reference that was merged
 
   const editorial = getReferenceEnglishEditorial(id);
   const evolution = request.nextUrl.searchParams.get("artifact") === "evolution" && editorial

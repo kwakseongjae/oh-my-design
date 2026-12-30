@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import MERGED_REFERENCES from "./src/data/merged-references.json";
 
 // Mirrors src/lib/site.ts. next.config is loaded outside the tsconfig path
 // aliases, so it cannot import that module; __tests__/blog-redirects.test.ts
@@ -9,11 +10,6 @@ const BLOG_ON_SUBDOMAIN = process.env.NEXT_PUBLIC_BLOG_SUBDOMAIN === "1";
 // Docs locales, mirrored from src/lib/docs/locales.ts (DOC_LOCALES) for the same
 // reason; __tests__/docs-redirects.test.ts asserts they agree.
 const DOCS_LOCALE_PATTERN = "en|ko|ja|zh-cn|zh-tw";
-
-// Removed duplicate references → the reference that stayed, mirrored from
-// src/lib/merged-references.ts (MERGED_REFERENCES) for the same reason;
-// __tests__/merged-reference-redirects.test.ts asserts they agree.
-const MERGED_REFERENCES: Record<string, string> = { tokyo: "tokyo-metropolitan", "1111-jobbank": "1111" };
 
 const nextConfig: NextConfig = {
   trailingSlash: false,
@@ -122,6 +118,7 @@ const nextConfig: NextConfig = {
             { source: `/${removed}/design.md`, destination: `/${kept}/design.md`, permanent: true },
             { source: `/${removed}/brief.md`, destination: `/${kept}/brief.md`, permanent: true },
             { source: `/r/${removed}`, destination: `/r/${kept}`, permanent: true },
+            ...["en", "ko"].map((lang) => ({ source: `/b/${lang}/${removed}`, destination: `/b/${lang}/${kept}`, permanent: true })),
           ),
       ),
       // The first MCP connector's docs page (listed in the Connectors Directory

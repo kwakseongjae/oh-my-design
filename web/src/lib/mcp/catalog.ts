@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { REGISTRY, type RefEntry } from "@/data/registry.generated";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { hasKoDetail } from "@/lib/i18n/ko-detail";
-import { survivingReferenceId } from "@/lib/merged-references";
+import { MERGED_REFERENCES, survivingReferenceId } from "@/lib/merged-references";
 import { refusalSeen } from "@/lib/refusing-sites";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { descriptorIndex, hasHangul, searchFields, sectionsOf } from "./search-data.mjs";
@@ -242,7 +242,7 @@ function componentsOf(reference: Reference, selected?: string): Component[] {
 }
 
 /** Built once: id -> Claude-written search terms (all locales). Empty when the index is missing. */
-const descriptors = descriptorIndex(descriptorData, REGISTRY.map(({ id }) => id));
+const descriptors = descriptorIndex(descriptorData, REGISTRY.map(({ id }) => id), MERGED_REFERENCES);
 
 /** Unicode keywords over the catalog fields plus the build-time descriptor terms; verified first. */
 export function searchReferences(args: ToolInput<"search_references">) {
@@ -350,7 +350,7 @@ export function getComponentStates({ id, component, evidence }: ToolInput<"get_c
 }
 
 export function compareReferences({ ids, aspects = [...ASPECTS] }: ToolInput<"compare_references">) {
-  const references = unique(ids).map(load); // Reject any unknown id before returning a partial comparison.
+  const references = unique(ids.map(survivingReferenceId)).map(load); // Reject any unknown id before returning a partial comparison.
   const absent: string[] = [];
   const rows: { aspect: typeof ASPECTS[number]; path: string; values: Record<string, SourcedValue>; absent: string[] }[] = [];
   for (const aspect of unique(aspects) as typeof aspects) {

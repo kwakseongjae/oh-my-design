@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { dayBucket, getRedis } from "@/lib/kv";
+import { survivingReferenceId } from "@/lib/merged-references";
 import { knownReference } from "./catalog";
 import type { ToolName } from "./contracts";
 
@@ -54,7 +55,7 @@ export async function countToolCall(tool: ToolName, references: readonly string[
   try {
     const calls: Promise<unknown>[] = [redis.hincrby(toolsKey, tool, 1), redis.expire(toolsKey, COUNTER_TTL_SECONDS)];
     // Unknown ids can contain free text. Only public catalog ids are ever counted.
-    const ids = [...new Set(references.filter(knownReference))];
+    const ids = [...new Set(references.map(survivingReferenceId).filter(knownReference))];
     if (ids.length) calls.push(...ids.map((id) => redis.hincrby(refsKey, id, 1)), redis.expire(refsKey, COUNTER_TTL_SECONDS));
     await Promise.all(calls);
   } catch {

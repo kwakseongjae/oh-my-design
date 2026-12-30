@@ -9,6 +9,7 @@
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
 import { guidelineOf, ICON_BY_ID, LOGO_BY_ID, LOGO_REMOVAL_URL, refusedBy } from "@/lib/brand-logos";
 import { companiesNamed, LOGO_INDEX, logoEntry, TERMS, type LogoEntry } from "@/lib/logo-index.server";
+import { survivingReferenceId } from "@/lib/merged-references";
 import { summaryFor } from "./catalog";
 import { CatalogError, envelope, type ToolInput } from "./contracts";
 
@@ -16,9 +17,9 @@ const SITE = "https://oh-my-design.kr";
 const REMOVAL = { how: "A company can ask for its mark to be removed or shown differently with this form.", url: LOGO_REMOVAL_URL };
 const urlOf = (file: string) => `${SITE}/${file}`;
 
-export function getLogo({ id }: ToolInput<"get_logo">) {
-  const entry = logoEntry(id);
-  if (!entry) throw new CatalogError("unknown_reference", `Unknown id '${id}'. Use search_logos with the company's name.`);
+export function getLogo({ id: asked }: ToolInput<"get_logo">) {
+  const id = survivingReferenceId(asked), entry = logoEntry(id);
+  if (!entry) throw new CatalogError("unknown_reference", `Unknown id '${asked}'. Use search_logos with the company's name.`);
   const refused = refusedBy(id);
   const record = refused ?? LOGO_BY_ID.get(id);
   const icon = ICON_BY_ID.get(id);

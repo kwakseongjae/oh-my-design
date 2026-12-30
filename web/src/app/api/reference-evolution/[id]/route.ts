@@ -7,9 +7,9 @@ export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const { id } = await params;
+  const loaded = loadReference((await params).id);
+  const id = loaded?.entry.id ?? ""; // the one that stayed, for a reference that was merged
   const editorial = getReferenceEnglishEditorial(id);
-  const loaded = loadReference(id);
   if (!editorial || !loaded || loaded.quality.status !== "verified_v2") {
     return new NextResponse("Evolution artifact not available", { status: 404 });
   }

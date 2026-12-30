@@ -188,6 +188,68 @@
     ]
    }
   },
+  "1111-jobbank": {
+   "hash": "20f31339cf0a014b",
+   "terms": {
+    "en": [
+     "job search platform",
+     "employment website",
+     "job seekers and employers",
+     "resume matching",
+     "career services",
+     "blue search controls",
+     "red accent",
+     "white background",
+     "dense job listings",
+     "pale gray cards",
+     "practical legible",
+     "blue and red palette",
+     "traditional chinese"
+    ],
+    "ko": [
+     "구직 플랫폼",
+     "채용 사이트",
+     "구직자와 기업",
+     "이력서 매칭",
+     "커리어 서비스",
+     "파란 검색 버튼",
+     "빨간 포인트",
+     "흰 배경",
+     "촘촘한 공고 목록",
+     "연회색 카드",
+     "실용적인 느낌",
+     "파랑과 빨강"
+    ],
+    "ja": [
+     "求人サイト",
+     "転職プラットフォーム",
+     "求職者と企業",
+     "履歴書マッチング",
+     "キャリア支援",
+     "青い検索ボタン",
+     "赤のアクセント",
+     "白背景",
+     "高密度の求人一覧",
+     "淡いグレーのカード",
+     "実用的",
+     "青と赤"
+    ],
+    "zh": [
+     "求職平台",
+     "人力銀行網站",
+     "求職者與企業",
+     "履歷媒合",
+     "職涯服務",
+     "藍色搜尋按鈕",
+     "紅色點綴",
+     "白色背景",
+     "高密度職缺列表",
+     "淺灰卡片",
+     "實用易讀",
+     "藍紅配色"
+    ]
+   }
+  },
   "11st": {
    "hash": "09403d49650e49e0",
    "terms": {
