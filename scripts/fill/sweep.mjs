@@ -17,7 +17,7 @@ import { WEB } from "./page-model.mjs";
 import { elementsOf, findFixed, findParts, paintPage, readLayout, readPictures, readSurfaces, readTexts, STYLES, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
-const LONGEST = 7000, SCALE = 2;
+const LONGEST = 12000, SCALE = 2;
 
 const snapshot = (session) => session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true });
 /** The window's picture, or the whole page put together from windows: a window made taller lays some pages out anew. */
@@ -31,9 +31,9 @@ async function picture(page, width, height, fold) {
 const stand = (page) => page.evaluate(() => { const last = setTimeout(() => {}); for (let i = 0; i <= last; i++) { clearTimeout(i); clearInterval(i); } window.requestAnimationFrame = () => 0; addEventListener("scroll", (e) => e.stopImmediatePropagation(), true); for (const v of document.querySelectorAll("video")) v.pause(); }).then(() => page.waitForTimeout(700)).then(() => page.evaluate(() => { for (const a of document.getAnimations()) a.pause(); }));
 const cut = (image, [x, y, w, h], max) => { const left = Math.max(0, Math.round(x * SCALE)), top = Math.max(0, Math.round(y * SCALE)); return sharp(image).extract({ left, top, width: Math.max(1, Math.min(max.w * SCALE - left, Math.round(w * SCALE))), height: Math.max(1, Math.min(max.h * SCALE - top, Math.round(h * SCALE))) }); };
 /** The ink of a sign and where its shape stands in its box: what differs from the colour at the edge. */
-const sign = async (image, box, max) => {
+const sign = async (image, box, max, over = []) => {
   const { data, info } = await cut(image, box, max).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, at = (x, y) => [0, 1, 2].map((i) => data[(y * w + x) * 3 + i]), corners = [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)].sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]), ground = corners[2];
-  let x0 = w, y0 = h, x1 = -1, y1 = -1; const inks = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = at(x, y), d = Math.abs(c[0] - ground[0]) + Math.abs(c[1] - ground[1]) + Math.abs(c[2] - ground[2]); if (d < 60) continue; inks.push([d, c]); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  let x0 = w, y0 = h, x1 = -1, y1 = -1; const inks = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (over.some((b) => x > (b[0] - box[0]) * SCALE - 6 && x < (b[0] + b[2] - box[0]) * SCALE + 6 && y > (b[1] - box[1]) * SCALE - 4 && y < (b[1] + b[3] - box[1]) * SCALE + 4)) continue; const c = at(x, y), d = Math.abs(c[0] - ground[0]) + Math.abs(c[1] - ground[1]) + Math.abs(c[2] - ground[2]); if (d < 60) continue; inks.push([d, c]); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (!inks.length) return null; inks.sort((a, b) => b[0] - a[0]); const strong = inks.slice(0, Math.max(1, Math.round(inks.length * 0.4))), mean = [0, 1, 2].map((i) => Math.round(strong.reduce((n, [, c]) => n + c[i], 0) / strong.length));
   return { ink: "#" + mean.map((n) => n.toString(16).padStart(2, "0")).join(""), shape: [x0, y0, x1 - x0 + 1, y1 - y0 + 1].map((n) => n / SCALE) };
 };
@@ -55,6 +55,8 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
     mkdirSync(join(out, "parts"), { recursive: true });
     // A layout snapshot does not reach into a field: its words and their colour are written on it.
     await page.evaluate(() => { const pen = document.createElement("canvas").getContext("2d"); for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const s = getComputedStyle(e), p = e.value ? s : getComputedStyle(e, "::placeholder"); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: p.color, align: s.textAlign, size: parseFloat(s.fontSize), w: pen.measureText(words).width })); } });
+    // Where the visitor is said to be comes from this machine's line, not from the design: it is written over before anything is kept.
+    await page.evaluate(() => { const place = /[가-힣]{1,6}(?:특별자치시|특별시|광역시|시|군|구)\s+[가-힣0-9]{1,8}(?:동|읍|면|리|구|가)(?![가-힣])/g, walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.length < 60 && place.test(n.data)) n.data = n.data.replace(place, "○○시 ○○동"); });
     const vars = await page.evaluate(() => { const o = {}; for (const [k, v] of document.documentElement.computedStyleMap()) if (k.startsWith("--")) o[k] = String(v[0]).trim(); return o; });
     const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replace(/["']/g, "")} ${f.weight}`));
 
@@ -63,23 +65,24 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
     const window_ = { width, height: fold, fold }, met = elementsOf(await snapshot(session), window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
     writeFileSync(join(out, "view.png"), view);
     /* the page itself: what stays in place would lie over it */
-    const height = await page.evaluate((most) => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo(0, 0); return Math.min(most, document.documentElement.scrollHeight); }, LONGEST);
+    const tall = await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo(0, 0); return document.documentElement.scrollHeight; }), height = Math.min(tall, LONGEST);
     await page.waitForTimeout(150);
     const size = { width, height, fold }, els = elementsOf(await snapshot(session), size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
     writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
 
     const parts = [];
-    for (const [image, list, max] of [[view, findFixed(met), { w: width, h: fold }], [whole, findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands } of list) {
+    for (const [image, list, max] of [[view, findFixed(met), { w: width, h: fold }], [whole, findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands, varies } of list) {
       const tree = treeOf(el, f); if (!tree) continue;
       // The colour a photo gives at a glance; a sign keeps its own ink.
-      const toned = async (node) => { if (node.at) { const b = node.at; delete node.at; if (node.picture === "icon" || (node.picture === "drawing" && b[2] * b[3] < 16000)) { const s = await sign(image, b, max); if (s) { node.ink = s.ink; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); } } else if (node.picture) { const flat = b[2] > 40 && b[3] > 40 ? await tones(image, b, max, 0.6) : null, s = flat && (await sign(image, b, max)); if (s && s.shape[2] * s.shape[3] < b[2] * b[3] * 0.95) { node.ground = flat; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); node.tone = await tone(image, [b[0] + s.shape[0], b[1] + s.shape[1], s.shape[2], s.shape[3]], max); } else node.tone = await tone(image, b, max); } } for (const c of node.children ?? []) await toned(c); }; await toned(tree);
+      const over = []; (function letters(n) { for (const r of n.text?.runs ?? []) over.push([r[0] + f[0], r[1] + f[1], r[2], r[3]]); n.children?.forEach(letters); })(tree);
+      const toned = async (node) => { if (node.at) { const b = node.at; delete node.at; if (node.picture === "icon" || (node.picture === "drawing" && b[2] * b[3] < 16000)) { const s = await sign(image, b, max); if (s) { node.ink = s.ink; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); } } else if (node.picture) { const flat = b[2] > 40 && b[3] > 40 ? await tones(image, b, max, 0.6) : null, s = flat && (await sign(image, b, max, over)); if (s && s.shape[2] * s.shape[3] < b[2] * b[3] * 0.95) { node.ground = flat; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); node.tone = await tone(image, [b[0] + s.shape[0], b[1] + s.shape[1], s.shape[2], s.shape[3]], max); } else node.tone = await tone(image, b, max); } } for (const c of node.children ?? []) await toned(c); }; await toned(tree);
       // On a picture, the ground is what the picture shows around the part.
       const ground = el.on === "picture" ? (await tones(image, [f[0] - 4, f[1] - 4, f[2] + 8, f[3] + 8], max)) : el.on, id = parts.length + 1; await cut(image, f, max).png().toFile(join(out, "parts", `${id}.png`));
-      parts.push({ id, kind, n, ...(stands ? { stands } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
+      parts.push({ id, kind, n, ...(stands ? { stands } : {}), ...(varies?.length ? { varies } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
     }
     const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
     const data = {
-      url: page.url(), asked: url, read: new Date().toISOString(), seconds: 0, page: { ...size, ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
+      url: page.url(), asked: url, read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
       surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
       pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
       layout: readLayout(els, size), vars, parts,

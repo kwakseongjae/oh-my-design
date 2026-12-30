@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+/**
+ * One brand's sweeps in at most 8 KB of text and a few pictures, for one reader who names things.
+ *
+ *   node scripts/fill/look.mjs <folder with plan.sweep.json>
+ *
+ * Writes <folder>/read/: look.md, view-<screen>.jpg, parts-<n>.jpg (the parts, numbered as in look.md), look.json (what each
+ * pointer stands for) and the hash of every sweep it was made from: apply refuses a reading of another sweep.
+ */
+import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
+import { insideOf } from "./inside.mjs";
+import { WEB } from "./page-model.mjs";
+
+const MOST = 8192, round = (n) => Math.round(n * 10) / 10, pct = (n) => (n >= 0.0995 ? `${Math.round(n * 100)}%` : `${round(n * 100)}%`), fold = (map, key, make) => map.get(key) ?? map.set(key, make()).get(key);
+export const hashOf = (file) => createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 16);
+
+export function screensOf(home) {
+  const plan = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8"));
+  return { plan, screens: plan.surfaces.map((s) => { const file = join(home, "sweep", s.id, "sweep.json"); return { ...s, d: JSON.parse(readFileSync(file, "utf8")), hash: hashOf(file) }; }) };
+}
+
+/** Colours over all screens: what is seen of a fill as a share of the page, letters as a share of the letters. */
+function coloursOf(screens) {
+  const map = new Map(), of = (v) => fold(map, v, () => ({ value: v, area: 0, letters: 0, lines: 0, where: new Map(), at: new Set() }));
+  const say = (c, where, n) => c.where.set(where, (c.where.get(where) ?? 0) + n);
+  for (const { id, d } of screens) {
+    const letters = d.texts.reduce((n, t) => n + t.chars, 0), k = 1 / screens.length;
+    { const c = of(d.page.ground); c.area += (d.page.bare ?? 0) * k; c.at.add(id); say(c, "page", d.page.bare ?? 0); }
+    for (const s of d.surfaces) { if (s.on === "picture" && /rgba/.test(s.fill ?? "")) continue; // a veil over a picture
+      if (s.fill) { const c = of(s.fill); c.area += s.share * k; c.at.add(id); say(c, `fill ${Object.keys(s.tags)[0]}${s.near[0] ? ` "${s.near[0].slice(0, 12)}"` : ""}`, s.share + 0.0001 * s.n); } if (s.line) for (const v of new Set(s.line.match(/#[0-9a-f]{6}|rgba?\([^)]*\)/g) ?? [])) { const c = of(v); c.lines += s.n; c.at.add(id); say(c, `line ${Object.keys(s.tags)[0]}`, 0.0002 * s.n); } }
+    for (const t of d.texts) for (const [ink, n] of Object.entries(t.inks)) { const [color] = ink.split(" on "); if (color === "null") continue; const c = of(color); c.letters += (n / letters) * k; c.at.add(id); say(c, `${t.size}/${t.weight} "${t.sample.slice(0, 10)}"`, (n / letters) * 0.3); }
+  }
+  return [...map.values()].map((c) => ({ ...c, score: c.area + c.letters * 0.8 + c.lines * 0.002, where: [...c.where].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([w]) => w), on: [...c.at] })).sort((a, b) => b.score - a.score);
+}
+/** Type steps over all screens: family, size, weight, line height and tracking together, by letters. */
+function stepsOf(screens) {
+  const map = new Map();
+  for (const { id, d } of screens) { const letters = d.texts.reduce((n, t) => n + t.chars, 0); for (const t of d.texts) { const v = fold(map, [t.family, t.size, t.weight, t.line, t.track].join("|"), () => ({ family: t.family, size: t.size, weight: t.weight, line: t.line, track: t.track, share: 0, n: 0, tags: new Set(), ink: Object.keys(t.inks)[0].split(" on ")[0], sample: t.sample, at: new Set() })); v.share += t.chars / letters / screens.length; v.n += t.n; for (const g of Object.keys(t.tags).slice(0, 2)) v.tags.add(g); v.at.add(id); } }
+  return [...map.values()].map((v) => ({ ...v, tags: [...v.tags], on: [...v.at] })).sort((a, b) => b.share - a.share);
+}
+
+const HOLDS = ["panel", "header", "search", "footer", "navigation", "tabs", "hero", "dialog", "stays in place"], RANK = ["header", "search", "navigation", "tabs", "hero", "panel", "card", "field", "button", "row", "tile", "shortcut", "stays in place", "chip or tab", "icon button", "footer", "item", "dialog"];
+/** The parts a reader is asked about: none that only stands inside another, none that is plain words, one of each dress. */
+function partsOf(screens) {
+  const kept = [];
+  for (const { id, d } of screens) {
+    const holds = (q, p) => q !== p && !q.fixed === !p.fixed && q.w * q.h > p.w * p.h * 1.02 && p.x >= q.x - 2 && p.y >= q.y - 2 && p.x + p.w <= q.x + q.w + 2 && p.y + p.h <= q.y + q.h + 2;
+    for (const p of d.parts) {
+      const inside = insideOf(p), painted = inside.fill || inside.line || inside.shadow || inside.gradient, small = ["chip or tab", "item", "shortcut", "icon button"].includes(p.kind);
+      if ((!inside.children?.length && p.kind !== "tile") || !JSON.stringify(inside).match(/"kind":"(?:text|icon|picture)"/) || (small && !painted && p.kind !== "shortcut")) continue;
+      if (["icon button", "chip or tab", "tile", "panel", "navigation", "search", "tabs", "field"].includes(p.kind) && d.parts.some((q) => HOLDS.includes(q.kind) && q.h < 800 && holds(q, p))) continue;
+      const dress = ["button", "field", "chip or tab", "row", "icon button"].includes(p.kind) ? [p.kind === "field", inside.fill, inside.line, inside.corner, Math.round(p.h / 3)].join("|") : null, twin = dress && kept.find((k) => k.dress === dress); if (twin) { twin.also.push(`${id}/${p.id}`); twin.n += p.n; continue; }
+      kept.push({ at: `${id}/${p.id}`, screen: id, id: p.id, kind: p.kind, n: p.n, w: p.w, h: p.h, dress, also: [], inside, stands: p.stands });
+    }
+  }
+  const room = { header: 3, search: 2, navigation: 2, tabs: 2, hero: 2, panel: 7, card: 6, field: 2, button: 5, row: 2, tile: 1, shortcut: 1, "stays in place": 3, "chip or tab": 3, "icon button": 2, footer: 2 }, had = {};
+  return kept.sort((a, b) => RANK.indexOf(a.kind) - RANK.indexOf(b.kind) || b.n * b.w * b.h - a.n * a.w * a.h).filter((p) => (had[p.kind] = (had[p.kind] ?? 0) + 1) <= (room[p.kind] ?? 1));
+}
+const texts = (n) => [...(n.kind === "text" ? [n] : []), ...(n.children ?? []).flatMap(texts), ...(n.over ?? []).flatMap(texts)];
+export const slotsOf = (inside) => texts(inside).filter((t) => t.slot && !["price", "rate", "number", "date", "length", "address"].includes(t.slot));
+
+export function lookOf(screens) {
+  const colours = coloursOf(screens).slice(0, 26).map((c, i) => ({ ...c, at: `c${i + 1}` })), steps = stepsOf(screens).filter((s) => s.share > 0.002).slice(0, 24).map((s, i) => ({ ...s, at: `t${i + 1}` })), parts = partsOf(screens).slice(0, 34).map((p, i) => ({ p: `p${i + 1}`, ...p }));
+  const names = new Map(); for (const { d } of screens) for (const [k, v] of Object.entries(d.vars)) { const m = /^#([0-9a-f]{3,8})$/i.exec(v.trim()); const hex = m && (m[1].length === 3 ? "#" + [...m[1]].map((x) => x + x).join("") : v.trim()).toLowerCase(); if (hex) { const had = names.get(hex); if (!had || k.length < had.length) names.set(hex, k); } }
+  return { colours: colours.map((c) => ({ ...c, name: names.get(c.value) })), steps, parts };
+}
+
+function write8(screens, look) {
+  const short = Object.fromEntries(screens.map((s, i) => [s.id, String.fromCharCode(65 + i)])), at = (list) => (list.length === screens.length ? "all" : list.map((s) => short[s]).join(""));
+  const families = [...new Set(look.steps.map((s) => s.family))];
+  const text = (cut) => [
+    "## Screens", ...screens.map((s) => `${short[s.id]} ${s.id}: ${s.viewport === "desktop" ? 1440 : 390} wide, ${s.d.page.tall ?? s.d.page.height} tall; middle column ${s.d.layout.centred.slice(0, 2).map((v) => `${v.px}×${v.n}`).join(" ") || "none"}; side ${s.d.layout.left.slice(0, 2).map((v) => v.px).join("/")}; between blocks ${s.d.layout.between.slice(0, 3).map((v) => v.px).join("/") || "-"}; pictures ${pct(s.d.pictures.share)} (${Object.entries(s.d.pictures.kinds).map(([k, n]) => `${k} ${n}`).join(", ")})`),
+    "", "## Colours: area seen, letters written, borders; where; a name in the site's own CSS with this value", ...look.colours.slice(0, cut.c).map((c) => `${c.at} ${c.value} ${at(c.on)} ${[c.area > 0.0005 && `area ${pct(c.area)}`, c.letters > 0.0005 && `text ${pct(c.letters)}`, c.lines && `lines ${c.lines}`].filter(Boolean).join(", ")}; ${c.where.slice(0, cut.w).join("; ")}${c.name ? ` [${c.name.slice(0, 34)}]` : ""}`),
+    "", `## Type: size/weight, line, tracking, share of letters. Faces: ${families.map((f, i) => `${i + 1} ${f.slice(0, 40)}`).join("; ")}`, ...look.steps.slice(0, cut.t).map((s) => `${s.at} ${s.size}/${s.weight} ${s.line}${s.track ? ` ${s.track}` : ""} face ${families.indexOf(s.family) + 1} ${at(s.on)} ${pct(s.share)} ${s.tags.join(",")} ${s.ink} "${s.sample.slice(0, 14)}"`),
+    "", "## Parts, numbered as in the pictures. After \"words\": what stands in each open place, 1, 2, 3 …", ...look.parts.slice(0, cut.p).map((p) => { const slots = slotsOf(p.inside); return `${p.p} ${short[p.screen]} ${p.kind}${p.n > 1 ? ` ×${p.n}` : ""} ${Math.round(p.w)}×${Math.round(p.h)}${p.stands?.beside > 1 ? `, ${p.stands.beside} side by side` : ""}${slots.length ? `; words ${slots.slice(0, cut.s).map((t, i) => `${i + 1} "${t.words.trim().slice(0, 9)}"`).join(" ")}` : ""}`; }),
+  ].join("\n") + "\n";
+  let cut = { c: 26, w: 2, t: 24, p: 34, s: 7 }, out = text(cut); for (const next of [{ s: 5 }, { w: 1 }, { t: 20 }, { c: 22 }, { s: 4 }, { p: 26 }, { t: 17 }, { c: 19 }, { p: 22 }]) { if (Buffer.byteLength(out) <= MOST) break; cut = { ...cut, ...next }; out = text(cut); }
+  return { out, cut };
+}
+
+if (process.argv[1]?.endsWith("fill/look.mjs")) {
+  const home = resolve(process.argv[2]), { plan, screens } = screensOf(home), to = join(home, "read"), look = lookOf(screens); mkdirSync(to, { recursive: true });
+  const { out, cut } = write8(screens, look); writeFileSync(join(to, "look.md"), out);
+  const parts = look.parts.slice(0, cut.p);
+  writeFileSync(join(to, "look.json"), JSON.stringify({ id: plan.id, sweeps: Object.fromEntries(screens.map((s) => [s.id, s.hash])), colours: look.colours.slice(0, cut.c), steps: look.steps.slice(0, cut.t), parts }, null, 1) + "\n");
+  const sharp = createRequire(join(WEB, "package.json"))("sharp"); for (const s of screens) await sharp(join(home, "sweep", s.id, "view.png")).resize({ width: s.viewport === "desktop" ? 1100 : 390 }).jpeg({ quality: 80 }).toFile(join(to, `view-${s.id}.jpg`));
+  const browser = await launchBrowser(), page = await browser.newPage({ viewport: { width: 1500, height: 1100 }, deviceScaleFactor: 1 }), half = Math.ceil(parts.length / 2);
+  for (const [i, list] of [parts.slice(0, half), parts.slice(half)].entries()) {
+    const cell = (p) => { const k = Math.min(1, 460 / p.w, 420 / p.h); return `<figure><b>${p.p}</b><img src="data:image/png;base64,${readFileSync(join(home, "sweep", p.screen, "parts", `${p.id}.png`)).toString("base64")}" style="width:${p.w * k}px"></figure>`; };
+    await page.setContent(`<style>body{margin:12px;background:#dfe3ea;font:700 20px sans-serif;columns:3;column-gap:12px}figure{margin:0 0 14px;break-inside:avoid}b{display:block;color:#c00}img{display:block}</style>${list.map(cell).join("")}`); await page.waitForTimeout(200); await page.screenshot({ path: join(to, `parts-${i + 1}.jpg`), type: "jpeg", quality: 80, fullPage: true });
+  }
+  await browser.close(); console.log(`${plan.id}: look.md ${Buffer.byteLength(out)} bytes, colours ${cut.c}, steps ${cut.t}, parts ${parts.length} of ${screens.reduce((n, s) => n + s.d.parts.length, 0)}`);
+}

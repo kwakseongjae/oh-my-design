@@ -69,6 +69,8 @@ function seenLines(el) {
   });
 }
 const holderAfter = (holder, line, y) => (function any(e) { return e.texts.some((t) => t.lines.some((l) => Math.abs(l.b[1] + l.b[3] / 2 - y) <= 6 && l.b[0] > line.b[0] + 2)) || e.kids.some(any); })(holder);
+/** Words of the interface itself (a control, a tab, the navigation, the label of a field), against what the page is about today. */
+const own = (el) => { const inNav = within(el, ["nav", "navigation", "tablist", "header", "banner", "footer", "contentinfo"]), press = within(el, ["button", "tab", "label", "input", "textarea", "select", "menuitem", "option", "radio", "checkbox"]); if (inNav || press) return true; for (let e = el, n = 0; e && n < 3; e = e.parent, n++) if (e.name === "a") return e.vis[3] < 64 && Boolean(fillOf(e) || lineOf(e)) && wordsIn(e).length < 16; return false; };
 /** What is a picture: an image, a film, a drawing, or a background with a file. Small ones and drawings are signs. */
 export function pictureOf(el) {
   const small = Math.max(el.b[2], el.b[3]) <= ICON, vector = /\.svg(?:$|\?)|image\/svg/;
@@ -164,7 +166,7 @@ export function treeOf(root, frame = root.vis) {
       if (el.opacity < 0.98) n.opacity = Math.round(el.opacity * 100) / 100;
       const cut = el !== root && el.cut && (fill || picture || gradientOf(el) || el.texts.length) ? el.cut : null, sticks = cut && (cut.b[0] > el.b[0] + 1 || cut.b[1] > el.b[1] + 1 || cut.b[0] + cut.b[2] < el.b[0] + el.b[2] - 1 || cut.b[1] + cut.b[3] < el.b[1] + el.b[3] - 1);
       if (cut && (sticks || cut.round)) n.cut = { box: rel(cut.round && !sticks ? cut.of : cut.b), ...(cut.round ? { radius: cut.round } : {}) };
-      const letters = el.texts.length ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: inkOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
+      const letters = el.texts.length ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: inkOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), ...(own(el) && letters.reduce((n, l) => n + l.words.length, 0) < 28 ? { own: true } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
     }
     const pad = SIDES.map((side) => r1(px(el.s(`padding-${side}`)))); if (pad.some(Boolean)) n.pad = pad.join(" ");
     const flow = /grid/.test(el.s("display")) ? "grid" : /flex/.test(el.s("display")) ? (el.s("flex-direction").startsWith("column") ? "column" : "row") : null; if (flow && deep.length > 1) { n.flow = flow; const gap = [px(el.s("row-gap")), px(el.s("column-gap"))]; if (gap.some(Boolean)) n.gap = gap.map(r1).join(" "); }
@@ -180,8 +182,10 @@ export function treeOf(root, frame = root.vis) {
 const shape = (el, d = 3) => `${el.name}${paints(el) ? "*" : ""}${d ? `(${el.kids.filter((k) => k.shown).slice(0, 8).map((k) => shape(k, d - 1)).join("")})` : ""}`;
 /** How the items of a list stand: how many beside each other, and how far apart. */
 function standing(items) {
+  // Only what stands next to each other: a distance to the next one of its kind across something else says nothing.
+  const beside_ = (list, i, size) => { for (let k = 1; k < list.length; k++) { const gap = list[k].b[i] - list[k - 1].b[i] - list[k - 1].b[i + 2]; if (gap >= -1 && gap < size && list[k].parent === list[k - 1].parent && Math.abs(list[k].parent.kids.filter((e) => e.shown).indexOf(list[k]) - list[k].parent.kids.filter((e) => e.shown).indexOf(list[k - 1])) === 1) return r1(gap); } return null; };
   const [a] = items, rowOf = items.filter((k) => Math.abs(k.b[1] - a.b[1]) < 4).sort((x, y) => x.b[0] - y.b[0]), below = items.filter((k) => Math.abs(k.b[0] - a.b[0]) < 4).sort((x, y) => x.b[1] - y.b[1]);
-  const across = rowOf[1] ? r1(rowOf[1].b[0] - rowOf[0].b[0] - rowOf[0].b[2]) : null, down = below[1] ? r1(below[1].b[1] - below[0].b[1] - below[0].b[3]) : null;
+  const across = beside_(rowOf, 0, 120), down = beside_(below, 1, 120);
   return { beside: rowOf.length, ...(across !== null ? { across } : {}), ...(down !== null ? { down } : {}) };
 }
 
@@ -202,12 +206,12 @@ export function findParts(els, page) {
   const panels = shown.filter((e) => e.vis[2] > vw * 0.22 && e.vis[3] > 90 && e.vis[2] < vw * 0.99 && !pictureOf(e) && (lineOf(e) && !lineOf(e).includes("|") || shadowOf(e) || (fillOf(e) && fillOf(e) !== e.on && radiusOf(e))) && words(e).length > 8).sort((a, b) => a.vis[1] - b.vis[1]);
   // Panels in the same dress with the same kinds of text are one part, seen several times.
   const stylesIn = (el, set = new Set()) => { for (const t of el.texts) if (t.lines.length) { const y = typeOf(el); set.add(`${y.size}/${y.weight}/${inkOf(el)}`); } for (const k of el.kids) if (k.shown) stylesIn(k, set); return set; }, kinds = [];
-  for (const el of panels) { const dress = [Math.round(el.vis[2] / 8), fillOf(el), lineOf(el), radiusOf(el)].join("|"), styles = stylesIn(el), same = kinds.find((k) => k.dress === dress && [...styles].filter((s) => k.styles.has(s)).length / new Set([...styles, ...k.styles]).size > 0.6); if (same) same.items.push(el); else kinds.push({ dress, styles, items: [el] }); }
-  for (const k of kinds.slice(0, 10)) offer("panel", k.items[Math.min(1, k.items.length - 1)], k.items.length, k.items.length > 1 ? { stands: standing(k.items) } : {});
+  for (const el of panels) { const dress = [Math.round(el.vis[2] / 8), Boolean(fillOf(el)), Boolean(lineOf(el)), radiusOf(el)].join("|"), styles = stylesIn(el), same = kinds.find((k) => k.dress === dress && [...styles].filter((s) => k.styles.has(s)).length / new Set([...styles, ...k.styles]).size > 0.6); if (same) same.items.push(el); else kinds.push({ dress, styles, items: [el] }); }
+  for (const k of kinds.slice(0, 10)) offer("panel", k.items[Math.min(1, k.items.length - 1)], k.items.length, k.items.length > 1 ? { stands: standing(k.items), varies: new Set(k.items.map(fillOf)).size > 1 ? ["fill"] : [] } : {});
   const groups = new Map();
   for (const parent of shown) { const by = new Map(); for (const k of parent.kids) if (k.shown && !k.pseudo) fold(by, shape(k), () => []).push(k); for (const [key, g] of by) { if (g.length < 3 || (/^inline$/.test(g[0].s("display")) && !["a", "button"].includes(g[0].name) && !paints(g[0]))) continue; const b = g[1].b; if (area(b) < 700 || (!words(g[1]) && !JSON.stringify(shape(g[1])).match(/img|svg|video|\*/))) continue; const v = fold(groups, `${key}|${Math.round(b[2] / 24)}|${Math.round(b[3] / 24)}`, () => ({ items: g, n: 0, b })); v.n += g.length; } }
   const kindOf = (el) => { const [, , w, h] = el.vis, pic = (e) => ["photo", "film"].includes(pictureOf(e)) && e.vis[2] > 40 ? true : e.kids.some((k) => k.shown && pic(k)), has = pic(el), letters = words(el).length; return h < 60 && w < 260 && !has ? "chip or tab" : w > vw * 0.7 && h < 170 ? "row" : has ? (letters > 3 ? "card" : "tile") : Math.max(w, h) < 130 ? "shortcut" : h > 60 ? "card" : "item"; };
-  for (const g of [...groups.values()].sort((a, b) => b.n * area(b.b) - a.n * area(a.b)).slice(0, 14)) { const whole = g.items.filter((e) => area(e.vis) > area(e.b) * 0.97), el = whole[Math.min(1, whole.length - 1)] ?? g.items[0]; offer(kindOf(el), el, g.n, { stands: standing(g.items) }); }
+  for (const g of [...groups.values()].sort((a, b) => b.n * area(b.b) - a.n * area(a.b)).slice(0, 14)) { const whole = g.items.filter((e) => area(e.vis) > area(e.b) * 0.97), el = whole[Math.min(1, whole.length - 1)] ?? g.items[0]; offer(kindOf(el), el, g.n, { stands: standing(g.items), varies: new Set(g.items.map(fillOf)).size > 1 && kindOf(el) === "card" ? ["fill"] : [] }); }
   // A list whose single item is there as well says nothing more.
   for (const list of found.filter((p) => p.n > 1)) if (found.some((p) => p !== list && p.n > 1 && p.kind === list.kind && p.f[2] > list.f[2] * 0.9 && p.f[3] < list.f[3] * 0.6 && ["card", "row"].includes(p.kind))) found.splice(found.indexOf(list), 1);
   const looks = new Map();
