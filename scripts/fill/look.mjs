@@ -13,6 +13,7 @@ import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
+import { marksOf } from "../../web/src/lib/parts/list.mjs";
 import { insideOf } from "./inside.mjs";
 import { drawMarks } from "./marks.mjs";
 import { WEB } from "./page-model.mjs";
@@ -22,8 +23,16 @@ export const hashOf = (file) => createHash("sha256").update(readFileSync(file)).
 
 export function screensOf(home) {
   const plan = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8"));
-  return { plan, screens: plan.surfaces.map((s) => { const file = join(home, "sweep", s.id, "sweep.json"); return { ...s, d: JSON.parse(readFileSync(file, "utf8")), hash: hashOf(file) }; }) };
+  const screens = plan.surfaces.map((s) => {
+    const file = join(home, "sweep", s.id, "sweep.json"), d = JSON.parse(readFileSync(file, "utf8")); if (d.refused || d.failed) throw new Error(`${s.id} was not read, take it out of the plan or read it again: ${d.refused ?? d.failed}`);
+    // A sweep stands for the page its plan asks for, and for no other that had its name before.
+    const viewport = d.viewport ?? (d.page.width > 700 ? "desktop" : "phone"), differs = [d.asked !== s.url && `its sweep asked for ${d.asked}`, viewport !== (s.viewport ?? "phone") && `its sweep is of a ${viewport} page`, d.kind && d.kind !== (s.kind ?? "product") && `its sweep is of a ${d.kind} page`].filter(Boolean);
+    return { ...s, viewport, kind: s.kind ?? "product", final: d.url, d, hash: hashOf(file), problem: differs.length ? `${s.id}: ${differs.join(", ")}; sweep it again` : null };
+  });
+  return { plan, screens };
 }
+/** What a page was when it was looked at: a reading holds for these addresses, as the browser showed them in the end, and no others. */
+export const pagesOf = (screens) => Object.fromEntries(screens.map((s) => [s.id, { asked: s.url, url: s.final, viewport: s.viewport, kind: s.kind }]));
 
 /** Pages of the product itself. One that documents its system gives parts, and nothing else. */
 export const lived = (screens) => screens.filter((s) => s.kind !== "design-system");
@@ -66,6 +75,8 @@ function partsOf(screens) {
   const rank = (p) => (RANK.includes(p.kind) ? RANK.indexOf(p.kind) : RANK.length); // what a system documents comes after the product's own
   return kept.sort((a, b) => rank(a) - rank(b) || b.n * b.w * b.h - a.n * a.w * a.h).filter((p) => (had[p.kind] = (had[p.kind] ?? 0) + 1) <= (room[p.kind] ?? 2));
 }
+/** What tells a part from its neighbours when the page is read again. The words and marks of a reading are numbered: another count of them is another part. */
+export const partWas = (p) => { const inside = insideOf(p); return { kind: p.kind, w: p.w, h: p.h, y: p.y, fill: p.tree.fill, line: p.tree.line, open: slotsOf(inside).length, marks: marksOf(inside).length }; };
 const texts = (n) => [...(n.kind === "text" ? [n] : []), ...(n.children ?? []).flatMap(texts), ...(n.over ?? []).flatMap(texts)];
 export const slotsOf = (inside) => texts(inside).filter((t) => t.slot && !["price", "rate", "number", "date", "length", "address"].includes(t.slot));
 
@@ -89,11 +100,12 @@ function write8(screens, look) {
 }
 
 if (process.argv[1]?.endsWith("fill/look.mjs")) {
-  const home = resolve(process.argv[2]), { plan, screens } = screensOf(home), to = join(home, "read"), look = lookOf(screens); mkdirSync(to, { recursive: true });
+  const home = resolve(process.argv[2]), { plan, screens } = screensOf(home); const wrong = screens.map((s) => s.problem).filter(Boolean); if (wrong.length) { console.error(wrong.join("\n")); process.exit(1); }
+  const to = join(home, "read"), look = lookOf(screens); mkdirSync(to, { recursive: true });
   const { out, cut } = write8(screens, look); writeFileSync(join(to, "look.md"), out);
   const parts = look.parts.slice(0, cut.p);
-  writeFileSync(join(to, "look.json"), JSON.stringify({ id: plan.id, sweeps: Object.fromEntries(screens.map((s) => [s.id, s.hash])), colours: look.colours.slice(0, cut.c), steps: look.steps.slice(0, cut.t), parts }, null, 1) + "\n");
-  writeFileSync(join(to, "parts-were.json"), JSON.stringify(Object.fromEntries(screens.map((s) => [s.id, Object.fromEntries(s.d.parts.map((p) => [p.id, { kind: p.kind, w: p.w, h: p.h, y: p.y, fill: p.tree.fill, line: p.tree.line }]))])))) ;
+  writeFileSync(join(to, "look.json"), JSON.stringify({ id: plan.id, sweeps: Object.fromEntries(screens.map((s) => [s.id, s.hash])), pages: pagesOf(screens), colours: look.colours.slice(0, cut.c), steps: look.steps.slice(0, cut.t), parts }, null, 1) + "\n");
+  writeFileSync(join(to, "parts-were.json"), JSON.stringify(Object.fromEntries(screens.map((s) => [s.id, Object.fromEntries(s.d.parts.map((p) => [p.id, partWas(p)]))])))) ;
   const sharp = createRequire(join(WEB, "package.json"))("sharp"); for (const s of lived(screens)) await sharp(join(home, "sweep", s.id, "view.png")).resize({ width: s.viewport === "desktop" ? 1100 : 390 }).jpeg({ quality: 80 }).toFile(join(to, `view-${s.id}.jpg`));
   const browser = await launchBrowser(), page = await browser.newPage({ viewport: { width: 1500, height: 1100 }, deviceScaleFactor: 1 }), half = Math.ceil(parts.length / 2);
   for (const [i, list] of [parts.slice(0, half), parts.slice(half)].entries()) {

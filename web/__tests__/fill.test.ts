@@ -15,7 +15,7 @@ import { hashOf } from "../../scripts/fill/look.mjs";
 import { markFor } from "../../scripts/fill/marks.mjs";
 import { agreement, partsOf, plainColour } from "../../scripts/fill/published.mjs";
 import { elementsOf, findParts, STYLES } from "../../scripts/fill/page-read.mjs";
-import { refusalIn } from "../../scripts/fill/robots.mjs";
+import { refusalIn } from "../scripts/lib/robots.mjs";
 import { picture } from "../../scripts/fill/sweep.mjs";
 import { toCover } from "../../scripts/fill/veil.mjs";
 import { koreanOf, prepare, sourceOf, textOf } from "../../scripts/fill/write.mjs";
@@ -38,8 +38,8 @@ const read = (change: object = {}) => { writeFileSync(join(home, "reading.json")
 beforeAll(() => {
   home = mkdtempSync(join(tmpdir(), "omd-fill-test-")); mkdirSync(join(home, "sweep/form"), { recursive: true }); mkdirSync(join(home, "read"));
   writeFileSync(join(home, "plan.sweep.json"), JSON.stringify({ id: "karrot", surfaces: [{ id: "form", url: "https://made-up.example/form", viewport: "phone" }] })); writeFileSync(join(home, "official.json"), JSON.stringify(published));
-  const file = join(home, "sweep/form/sweep.json"); writeFileSync(file, JSON.stringify({ read: "2026-12-30T00:00:00.000Z", page: { width: 390, height: 844 }, surfaces: [{ fill: "#0a7f3f", on: "#ffffff" }], texts: [{ ...type, inks: { "#ffffff on #0a7f3f": 7 } }, ...["Pretendard", "Serif"].map((family) => ({ family, size: 20, weight: 700, line: 30, track: 0, sample: "Twice", inks: {} }))], pictures: { share: 0.2 }, layout: { centred: [{ px: 350, n: 4 }], left: [], between: [] }, states: {}, parts: [button, card] }));
-  writeFileSync(join(home, "read/look.json"), JSON.stringify({ sweeps: { form: hashOf(file) }, colours: [{ at: "c1", value: "#0a7f3f", area: 0.02, letters: 0, on: ["form"] }], steps: [{ at: "t1", ...type, share: 0.1, on: ["form"] }], parts: [button, card].map((p, i) => ({ p: `p${i + 1}`, screen: "form", id: p.id, n: p.n, w: p.w, h: p.h, stands: (p as typeof card).stands, inside: insideOf(p) })) }));
+  const file = join(home, "sweep/form/sweep.json"); writeFileSync(file, JSON.stringify({ asked: "https://made-up.example/form", url: "https://made-up.example/form", read: "2026-12-30T00:00:00.000Z", page: { width: 390, height: 844 }, surfaces: [{ fill: "#0a7f3f", on: "#ffffff" }], texts: [{ ...type, inks: { "#ffffff on #0a7f3f": 7 } }, ...["Pretendard", "Serif"].map((family) => ({ family, size: 20, weight: 700, line: 30, track: 0, sample: "Twice", inks: {} }))], pictures: { share: 0.2 }, layout: { centred: [{ px: 350, n: 4 }], left: [], between: [] }, states: {}, parts: [button, card] }));
+  writeFileSync(join(home, "read/look.json"), JSON.stringify({ sweeps: { form: hashOf(file) }, pages: { form: { asked: "https://made-up.example/form", url: "https://made-up.example/form", viewport: "phone", kind: "product" } }, colours: [{ at: "c1", value: "#0a7f3f", area: 0.02, letters: 0, on: ["form"] }], steps: [{ at: "t1", ...type, share: 0.1, on: ["form"] }], parts: [button, card].map((p, i) => ({ p: `p${i + 1}`, screen: "form", id: p.id, n: p.n, w: p.w, h: p.h, stands: (p as typeof card).stands, inside: insideOf(p) })) }));
 });
 afterAll(() => rmSync(home, { recursive: true, force: true }));
 

@@ -16,8 +16,8 @@ import { promises as dns } from "node:dns";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { launchBrowser, refusal, refusing, siteOf } from "../../web/scripts/lib/open-browser.mjs";
-import { shutOut } from "./robots.mjs";
+import { launchBrowser, openUrl, refusal, refusing, siteOf } from "../../web/scripts/lib/open-browser.mjs";
+import { ask, Refused } from "./fetch.mjs";
 
 const run = promisify(execFile), REFS = "web/references", UA = "design-source-finder/0.1 (automated)";
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i < 0 ? d : args.splice(i, 2)[1]; };
@@ -42,15 +42,11 @@ const KINDS = [
 ];
 const kindOf = (text) => (/\b(access|auth\w*|api|personal|bearer|refresh|counting)[-_ ]tokens?\b|token-(lifecycle|issuance)|\/(sso|saml|oauth)\b/i.test(text) ? undefined : KINDS.find(([, re]) => re.test(text))?.[0]);
 
-/** Services made to be asked by programs. Every other address is asked for its robots.txt first. */
-const OPEN = /^https:\/\/(itunes\.apple\.com|registry\.npmjs\.org|(cdn|data)\.jsdelivr\.net|data\.jsdelivr\.com)\//;
-
 async function get(url, { ms = 12000, head = false } = {}) {
   try {
-    const shut = OPEN.test(url) ? null : await shutOut(url); if (shut) return { status: 0, url, type: "", text: "", refused: shut };
-    const r = await fetch(url, { redirect: "follow", method: head ? "HEAD" : "GET", headers: { "user-agent": UA, accept: "*/*" }, signal: AbortSignal.timeout(ms) });
+    const r = await ask(url, { ms, method: head ? "HEAD" : "GET", headers: { "user-agent": UA, accept: "*/*" } });
     const text = head ? "" : (await r.text()).slice(0, 400_000); return { status: r.status, url: r.url, type: r.headers.get("content-type") ?? "", text, refused: refusal({ status: r.status, title: /<title[^>]*>([^<]*)/i.exec(text)?.[1] ?? "", text: text.length < 3000 ? text : "" }) };
-  } catch (e) { return { status: 0, url, type: "", text: "", error: e.name }; }
+  } catch (e) { return { status: 0, url, type: "", text: "", ...(e instanceof Refused ? { refused: e.message } : { error: e.name }) }; }
 }
 const json = async (url) => { const r = await get(url); try { return JSON.parse(r.text); } catch { return null; } };
 let ghLast = 0;
@@ -62,14 +58,12 @@ async function gh(path, search = false) {
 
 /** The links of a page as a visitor gets it, after the scripts have run. */
 async function linksOf(context, url) {
-  const shut = await shutOut(url); if (shut) return { status: 0, url, links: [], refused: shut };
   const page = await context.newPage();
   try {
-    const r = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }); await page.waitForTimeout(1800);
-    const moved = page.url() !== url && await shutOut(page.url()); if (moved) return { status: 0, url: page.url(), links: [], refused: moved };
+    const r = await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 30000, wait: 1800 });
     const seen = await page.evaluate(() => ({ title: document.title, text: (document.body?.innerText ?? "").slice(0, 2500), links: [...document.querySelectorAll("a[href]")].slice(0, 900).map((a) => [a.href, (a.innerText || a.getAttribute("aria-label") || a.title || "").trim().replace(/\s+/g, " ").slice(0, 80)]) }));
     return { status: r?.status() ?? 0, url: page.url(), ...seen, refused: refusal({ status: r?.status(), title: seen.title, text: seen.text.length < 400 ? seen.text : "" }) };
-  } catch (e) { return { status: 0, url, links: [], error: String(e.message ?? e).slice(0, 90) }; } finally { await page.close(); }
+  } catch (e) { return { status: 0, url, links: [], ...(e instanceof Refused ? { refused: e.message } : { error: String(e.message ?? e).slice(0, 90) }) }; } finally { await page.close(); }
 }
 
 /** An hour holds 5,000 questions to GitHub; near the end of them this waits for the next hour instead of finding nothing. */

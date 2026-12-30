@@ -36,6 +36,21 @@ export function lineChanges(before, after) {
   finally { rmSync(dir, { recursive: true }); }
 }
 
+const GENERIC = /^(?:serif|sans-serif|monospace|system-ui|ui-(?:serif|sans-serif|monospace|rounded)|cursive|fantasy|math|emoji)$/i, listOf = (stack) => String(stack).split(",").map((f) => f.replace(/["']/g, "").trim()).filter(Boolean);
+/**
+ * The stack of faces a step gets in the file. One the company publishes stands as it is published: its claim cites it. One read
+ * off a page is written the way spec/design-md-v3.md §6.4 has it, the company's faces, then the substitutes chosen for them: a
+ * stack that is in the file already is taken when the company's own faces in it are those of the page, in the same order; if none
+ * is, the page's own stack stands. A face the file has as declared only, never seen drawn, may be missing there. Null when the reading was cut short and nothing in the file fits it.
+ * stacks: those in the file; known: fonts.faces of the file.
+ */
+export function stackFor(family, from, stacks, known) {
+  const read = listOf(family), low = (list) => list.map((f) => f.toLowerCase()), same = (a, b) => low(a).join() === low(b).join(); if (from?.kind === "published") return stacks.find((s) => same(listOf(s), read)) ?? read.join(", ");
+  const chosen = new Set(low(Object.values(known).flatMap((f) => [...Object.values(f?.substitutes ?? {}), ...Object.values(f?.alternatives ?? {}).flat()].map((x) => x?.family)).filter(Boolean))), theirs = new Set(low(Object.keys(known).filter((f) => (known[f]?.evidence ?? []).join() !== "declared-only"))), cut = read.length === 4 && !GENERIC.test(read[3]);
+  const fits = stacks.find((s) => { const own = low(listOf(s)).filter((f, i) => i === 0 || (!GENERIC.test(f) && !chosen.has(f))), there = low(read), seen = own.filter((f) => there.includes(f)); return own[0] === there[0] && (cut || seen.length === own.length) && seen.every((f, i) => i === 0 || there.indexOf(f) > there.indexOf(seen[i - 1])) && there.every((f) => !theirs.has(f) || GENERIC.test(f) || own.includes(f)); });
+  return fits ?? (cut ? null : read.join(", "));
+}
+
 /**
  * The Korean of what the file says in English, for its page: web/src/data/brand-parts/<id>.json. Every colour, step, part and word
  * in round brackets has one, and only one; a page is no place for backticks.
@@ -48,12 +63,15 @@ export function koreanOf(c) {
 
 /* ─────────── the body ─────────── */
 
-/** The section of a heading, up to the next one of its level or above. */
-function cutOut(body, heading) { const level = /^#+/.exec(heading)[0].length, lines = body.split("\n"), from = lines.indexOf(heading); if (from < 0) return null; let to = from + 1; while (to < lines.length && !(/^#{1,6} /.test(lines[to]) && /^#+/.exec(lines[to])[0].length <= level)) to++; return { from, to, text: lines.slice(from, to).join("\n").trim() }; }
+/** The section of a heading, up to the next one of its level or above; with `within`, only inside that "## " section. */
+function cutOut(body, heading, within) { const level = /^#+/.exec(heading)[0].length, lines = body.split("\n"), start = within ? lines.indexOf(within) : -1, stop = within ? lines.findIndex((l, i) => i > start && /^## /.test(l)) : -1; if (within && start < 0) return null; const from = lines.indexOf(heading, start + 1); if (from < 0 || (stop >= 0 && from > stop)) return null; let to = from + 1; while (to < lines.length && !(/^#{1,6} /.test(lines[to]) && /^#+/.exec(lines[to])[0].length <= level)) to++; return { from, to, text: lines.slice(from, to).join("\n").trim() }; }
 const under = (body, heading, text) => { const lines = body.split("\n"), at = lines.indexOf(heading); if (at < 0) return `${body.trimEnd()}\n\n${heading}\n\n${text}\n`; // What stands right under the section's own heading stays there; ours comes after it, before the next heading.
   let to = at + 1; while (to < lines.length && !/^#{2,3} /.test(lines[to])) to++; lines.splice(to, 0, text, ""); return lines.join("\n"); };
 const address = (url) => url.replace(/^https?:\/\//, "").replace(/\/?(?:\?.*)?$/, "");
 const standing = ({ beside, across, down } = {}) => [beside > 1 && `${beside} stand beside each other${across ? `, ${across}px apart` : ""}`, down && `${down}px to the one below`].filter(Boolean).join("; ").replace(/^./, (x) => x.toUpperCase());
+
+/** How a section is written down in the record as ours: "Components › Feed card". Only what stands there is replaced or taken out by a later run. */
+const signed = (section, heading) => `${section.replace(/^#+ /, "")} › ${heading.replace(/^#+ /, "")}`, SIGNED = "- Sections written here: ", signedIn = (record) => new Set(record.split("\n").filter((l) => l.startsWith(SIGNED)).flatMap((l) => [...l.matchAll(/`([^`]+)`/g)].map((m) => m[1])));
 
 /** Our own sections, by heading: written new every time, so that a second run replaces the first. */
 function sections(c) {
@@ -74,22 +92,33 @@ export function prepare(id, c) {
   if (problems.length) return { problems };
 
   /* where: a surface and a source for each screen, and for each published file */
-  const have = (list, item, same) => { const known = list.find(same); if (known) return known; const id = list.some((x) => x.id === item.id) ? `${item.id}-${(item.inspected ?? item.captured).slice(0, 7)}` : item.id; const fresh = { ...item, id }; list.push(fresh); added.push(id); return fresh; };
+  const have = (list, item, same) => { const known = list.find(same); if (known) return known; let id = item.id; for (let n = 1; list.some((x) => x.id === id); n++) id = `${item.id}-${(item.inspected ?? item.captured).slice(0, 7)}${n > 1 ? `-${n}` : ""}`; const fresh = { ...item, id }; list.push(fresh); added.push(id); return fresh; };
   const placeOf = (from) => {
     if (from.date > v2.checked) v2.checked = from.date;
-    if (from.kind === "published") { const surface = have(v2.surfaces, { id: slug(from.name), kind: "design-system", url: from.url, inspected: from.date }, (s) => s.id === slug(from.name)), source = have(v2.sources, { id: `${slug(from.name)}-${slug(from.version)}-${slug(from.url.split("/").at(-1))}`, kind: "official-doc", url: from.url, captured: from.date }, (s) => s.url === from.url && s.captured === from.date); return { surface_id: surface.id, source_id: source.id }; }
+    if (from.kind === "published") { const file = slug(from.file), surface = have(v2.surfaces, { id: `${slug(from.name)}-${file}`, kind: "design-system", url: from.url, inspected: from.date }, (s) => s.url === from.url && s.inspected === from.date), source = have(v2.sources, { id: `${slug(from.name)}-${slug(from.version)}-${file}`, kind: "official-doc", url: from.url, captured: from.date }, (s) => s.url === from.url && s.captured === from.date); return { surface_id: surface.id, source_id: source.id }; }
     const surface = have(v2.surfaces, { id: from.screen, kind: from.surface, url: from.url, inspected: from.date }, (s) => s.url === from.url && s.inspected === from.date), source = have(v2.sources, { id: `${from.screen}-live`, kind: "product-surface", url: from.url, captured: from.date }, (s) => s.url === from.url && s.captured === from.date && s.kind === "product-surface"); return { surface_id: surface.id, source_id: source.id };
   };
   const claim = (path, from, selector) => { v2.claims[`tokens.${path}`] = { ...placeOf(from), method: from.kind === "published" ? "official-doc" : "computed-style", ...(selector ?? from.pointer ? { selector: selector ?? from.pointer } : {}), captured: from.date }; };
+  /** What a control is and what it is for are our words about what stands at that address: no value was measured for them. */
+  const editorial = (path, from, selector) => { v2.claims[`tokens.${path}`] = { ...placeOf(from), method: "editorial", ...(selector ? { selector } : {}), captured: from.date }; };
+
+  /* A later run of this reading writes its values and claims anew: what an earlier one took from these same places goes first, and so do the places that nothing cites any more. */
+  const places = new Set([...c.colors, ...c.type, ...c.rounded, ...c.parts].map((x) => x.from).concat(c.type.flatMap((t) => Object.values(t.fromOf ?? {})), c.controls.flatMap((x) => Object.values(x.from)), c.scales.flatMap((s) => s.rows.flatMap((r) => r.values.map((v) => v.from)))).map((f) => `${f.url} ${f.date}`)), earlier = (path) => { const known = v2.claims[`tokens.${path}`], source = known && v2.sources.find((s) => s.id === known.source_id); return Boolean(source) && places.has(`${source.url} ${known.captured}`); };
+  const drop = (group, name, path) => { named.add(path); delete tokens[group][name]; for (const key of Object.keys(v2.claims)) if (key === `tokens.${path}` || key.startsWith(`tokens.${path}.`)) delete v2.claims[key]; };
+  for (const x of c.colors) if (x.token && earlier(`colors.${x.name}`)) drop("colors", x.name, `colors.${x.name}`);
+  for (const t of c.type) if (earlier(`typography.${t.name}.size`)) drop("typography", t.name, `typography.${t.name}`); else if (earlier(`typography.${t.name}.use`)) { delete tokens.typography[t.name].use; delete v2.claims[`tokens.typography.${t.name}.use`]; }
+  for (const r of c.rounded) if (earlier(`rounded.${r.name}`)) drop("rounded", r.name, `rounded.${r.name}`);
+  for (const name of [...c.parts.filter((p) => p.recipe), ...c.controls].map((x) => x.name)) if (earlier(`components.${name}.type`)) drop("components", name, `components.${name}`);
+  const cited = (key, id) => Object.values(v2.claims).some((x) => x[key] === id), left = new Set(); for (const [list, key, day] of [["surfaces", "surface_id", "inspected"], ["sources", "source_id", "captured"]]) v2[list] = v2[list].filter((x) => { const stays = !places.has(`${x.url} ${x[day]}`) || cited(key, x.id); if (!stays) left.add(`${list} ${x.id}`); return stays; });
 
   /* values: a name that is there already with this value keeps its claim */
-  const first = (stack) => String(stack).split(",")[0].replace(/["']/g, "").trim().toLowerCase(), stackOf = (family) => Object.values(before.fm.tokens.typography ?? {}).map((t) => t?.family).find((stack) => typeof stack === "string" && first(stack) === first(family)) ?? family;
+  const stacks = Object.values(before.fm.tokens.typography ?? {}).map((t) => t?.family).filter((stack) => typeof stack === "string"), known = parseV3(readFileSync(join(dir, "DESIGN.md"), "utf8")).frontmatter.fonts?.faces ?? {};
   for (const x of c.colors) if (x.token && tokens.colors?.[x.name] === undefined) { (tokens.colors ??= {})[x.name] = x.value; claim(`colors.${x.name}`, x.from); named.add(`colors.${x.name}`); }
-  for (const t of c.type) { const old = tokens.typography?.[t.name]; if (old) { if (!old.use) { old.use = t.use.en; claim(`typography.${t.name}.use`, t.from); named.add(`typography.${t.name}.use`); } continue; } if (t.line === "normal") { problems.push(`${t.name}: a line height of "normal" is no value; leave the step out or take one that has a line height`); continue; }
-    const value = { size: t.size, weight: t.weight, lineHeight: `${t.line}px`, ...(t.track ? { tracking: `${t.track}px` } : {}), ...(t.family ? { family: stackOf(t.family) } : {}), use: t.use.en }; (tokens.typography ??= {})[t.name] = value; for (const k of Object.keys(value)) claim(`typography.${t.name}.${k}`, t.fromOf?.[k] ?? t.from); named.add(`typography.${t.name}`); }
+  for (const t of c.type) { const old = tokens.typography?.[t.name]; if (old) { if (!old.use) { old.use = t.use.en; editorial(`typography.${t.name}.use`, t.from); named.add(`typography.${t.name}.use`); } continue; } if (t.line === "normal") { problems.push(`${t.name}: a line height of "normal" is no value; leave the step out or take one that has a line height`); continue; }
+    const value = { size: t.size, weight: t.weight, lineHeight: `${t.line}px`, ...(t.track ? { tracking: `${t.track}px` } : {}), ...(t.family ? { family: stackFor(t.family, t.fromOf?.family ?? t.from, stacks, known) } : {}), use: t.use.en }; if (value.family === null) { problems.push(`${t.name}: its stack of faces was cut short when the page was read (${t.family}); sweep the page again`); continue; } (tokens.typography ??= {})[t.name] = value; for (const k of Object.keys(value)) (k === "use" ? editorial : claim)(`typography.${t.name}.${k}`, t.fromOf?.[k] ?? t.from); named.add(`typography.${t.name}`); }
   for (const r of c.rounded) if (tokens.rounded?.[r.name] === undefined) { (tokens.rounded ??= {})[r.name] = r.value; claim(`rounded.${r.name}`, r.from); named.add(`rounded.${r.name}`); }
-  const fresh = [...c.parts.filter((p) => p.recipe).map((p) => ({ name: p.name, values: { ...p.recipe, use: p.use.en }, from: () => p.from, at: `${p.cut.replace(/^sweep\/|\.png$/g, "").replace("/parts/", " part ")}` })), ...c.controls.map((x) => ({ name: x.name, values: x.values, from: (k) => x.from[k] ?? Object.values(x.from)[0] }))];
-  for (const x of fresh) { if (tokens.components?.[x.name] && !/ part |^(?:npm|gh|rootage):/.test(v2.claims[`tokens.components.${x.name}.type`]?.selector ?? "")) { problems.push(`${x.name} is in the file already, from another reading`); continue; } (tokens.components ??= {})[x.name] = x.values; for (const k of Object.keys(x.values)) claim(`components.${x.name}.${k}`, x.from(k), x.at); named.add(`components.${x.name}`); }
+  const fresh = [...c.parts.filter((p) => p.recipe).map((p) => ({ name: p.name, values: { ...p.recipe, use: p.use.en }, from: () => p.from, at: `${p.cut.replace(/^sweep\/|\.png$/g, "").replace("/parts/", " part ")}` })), ...c.controls.map((x) => ({ name: x.name, values: x.values, from: (k) => x.from[k] ?? Object.values(x.from)[0] })).filter((x) => x.from())];
+  for (const x of fresh) { if (tokens.components?.[x.name]) { problems.push(`${x.name} is in the file already, from another reading`); continue; } (tokens.components ??= {})[x.name] = x.values; for (const k of Object.keys(x.values)) (["type", "use"].includes(k) ? editorial : claim)(`components.${x.name}.${k}`, x.from(k), x.at); named.add(`components.${x.name}`); }
 
   /* what only tells how something was measured goes over to the evidence */
   const over = (what, text) => moved.push({ what, text }), take = (from, to, what, put) => { const lines = body.split("\n"), gone = lines.splice(from, to - from, ...(put ? [put] : [])); went.push(...gone); if (put) came.push(...put.split("\n")); over(what, gone.join("\n").trim()); body = lines.join("\n"); };
@@ -107,7 +136,14 @@ export function prepare(id, c) {
   for (let i; (i = body.split("\n").findIndex((l) => l.trim() === "<!--")) >= 0;) { const to = body.split("\n").findIndex((l, n) => n > i && l.trim() === "-->"); if (to < 0) break; take(i, to + 1, "a comment with sources"); }
 
   /* our sections */
-  for (const [section, heading, text] of sections(c)) { const old = cutOut(body, heading); if (old) { const lines = body.split("\n"); went.push(...lines.splice(old.from, old.to - old.from)); body = lines.join("\n"); } body = under(body, section, `${text}\n`); came.push(section, ...text.split("\n")); }
+  const mine = signedIn(kept), made_ = sections(c), titles = made_.map(([section, heading]) => signed(section, heading)), takeOut = (old) => { const lines = body.split("\n"); went.push(...lines.splice(old.from, old.to - old.from)); body = lines.join("\n"); };
+  for (const twice of new Set(titles.filter((t, i) => titles.indexOf(t) !== i))) problems.push(`"${twice}" would stand there twice; give one another title`);
+  // What an earlier run wrote and this one no longer has goes with it.
+  for (const title of mine) if (!titles.includes(title)) { const [section, heading] = title.split(" › "), old = cutOut(body, `### ${heading}`, `## ${section}`); if (old) takeOut(old); }
+  for (const [section, heading, text] of made_) {
+    const old = cutOut(body, heading, section); if (old && !mine.has(signed(section, heading)) && !wasOurs.test(old.text)) { problems.push(`"${heading}" stands in ${section} already, and not from here: give it another title, or move the old one by "moves"`); continue; }
+    if (old) takeOut(old); body = under(body, section, `${text}\n`); came.push(section, ...text.split("\n"));
+  }
   body = body.replace(/\n{3,}/g, "\n\n");
 
   /* a contrast below 4.5:1 is stated, as the format asks */
@@ -119,18 +155,18 @@ export function prepare(id, c) {
   for (const path of differences(parseV3(plain.designMd).frontmatter, parseV3(made.designMd).frontmatter)) if (!covered(path)) strays.push(`field ${path}`);
   const prose = lineChanges(parseV3(plain.designMd).body, parseV3(made.designMd).body), may = (line, list) => !line.trim() || list.some((l) => l.trim() === line.trim()); for (const line of prose.gone) if (!may(line, went) && !may(line, came)) strays.push(`line gone: ${line.slice(0, 90)}`); for (const line of prose.come) if (!may(line, came)) strays.push(`line come: ${line.slice(0, 90)}`);
   for (const path of differences(disk.side.verification_v2.claims, side.verification_v2.claims)) if (!covered(path)) strays.push(`claim ${path}`);
-  for (const list of ["surfaces", "sources"]) if (JSON.stringify(disk.side.verification_v2[list]) !== JSON.stringify(side.verification_v2[list].slice(0, disk.side.verification_v2[list].length))) strays.push(`${list} that were there`);
+  for (const list of ["surfaces", "sources"]) { const stayed = disk.side.verification_v2[list].filter((x) => !left.has(`${list} ${x.id}`)); if (JSON.stringify(stayed) !== JSON.stringify(side.verification_v2[list].slice(0, stayed.length))) strays.push(`${list} that were there`); }
   for (const key of ["catalog", "tokens", "fonts"]) if (differences(disk.side[key] ?? null, side[key] ?? null).length) strays.push(`reference.json ${key}`);
   problems.push(...strays.map((s) => `changes though nobody named it: ${s}`));
   // Read on these screens, now or in an earlier run of the same day.
   const ours = (path, from) => { const known = v2.claims[`tokens.${path}`], source = known && v2.sources.find((s) => s.id === known.source_id); return source?.url === from.url && known.captured === from.date; };
-  return { problems, dir, text, made, disk, added, moved, ours, low, words: korean.words };
+  return { problems, dir, text, made, disk, added, moved, ours, low, titles, words: korean.words };
 }
 
 /** The record beside the file: where each new thing was read, and what was moved out of the file. */
-function recordOf(c, { moved, ours }) {
+function recordOf(c, { moved, ours, titles }) {
   const at = (from) => (from.kind === "published" ? `\`${from.pointer}\`` : from.screen), proof = [`## Proof — ${c.read}, whole screens`, "", "Headless Chrome that says so, signed out, nothing pressed or sent. A value is the computed style of what was painted or, where a pointer stands beside it, what the company publishes.", "", ...c.sweeps.map((l) => `- ${l.screen}: ${l.url} · ${l.width} wide · ${l.date} · sweep ${l.hash}${l.kind === "design-system" ? " · the system's own documentation, only the parts it names" : ""}${l.system ? ` · ${l.system.shared} of its custom properties have the name of a published one; ${l.system.differ.length ? `${l.system.differ.length} differ: ${[...l.system.differ].sort((a, b) => a.page.length - b.page.length).slice(0, 2).map((d) => `\`${d.name}\` is ${d.page.slice(0, 60)}, published ${d.published.at(-1).slice(0, 60)}`).join("; ")}${l.system.differ.length > 2 ? " and others" : ""}` : "all have its value"}` : ""}`), "",
-    ...c.colors.filter((x) => !x.token || ours(`colors.${x.name}`, x.from)).map((x) => `- \`${x.token ? x.name : x.value}\`${x.token ? ` ${x.value}` : ""}: ${at(x.from)}${x.area >= 0.001 ? `, ${Math.round(x.area * 1000) / 10}% of what is seen` : ""}${x.letters >= 0.001 ? `, ${Math.round(x.letters * 1000) / 10}% of the letters` : ""}`), ...c.type.filter((t) => ours(`typography.${t.name}.size`, t.from)).map((t) => `- \`${t.name}\` ${t.size}px / ${t.weight} / ${t.line}px: ${at(t.from)}`), ...c.rounded.filter((r) => ours(`rounded.${r.name}`, r.from)).map((r) => `- \`${r.name}\` ${r.value}px: ${at(r.from)}`), ...c.scales.map((s) => `- ${s.title.en}: ${s.rows.flatMap((r) => r.values.map((v) => at(v.from))).join(", ")}`), ...c.parts.map((p) => `- ${p.title.en}: ${p.cut.replace(/^sweep\/|\.png$/g, "").replace("/parts/", ", part ")}, ${p.w} × ${p.h}px`), ""].join("\n");
+    ...c.colors.filter((x) => !x.token || ours(`colors.${x.name}`, x.from)).map((x) => `- \`${x.token ? x.name : x.value}\`${x.token ? ` ${x.value}` : ""}: ${at(x.from)}${x.area >= 0.001 ? `, ${Math.round(x.area * 1000) / 10}% of what is seen` : ""}${x.letters >= 0.001 ? `, ${Math.round(x.letters * 1000) / 10}% of the letters` : ""}`), ...c.type.filter((t) => ours(`typography.${t.name}.size`, t.from)).map((t) => `- \`${t.name}\` ${t.size}px / ${t.weight} / ${t.line}px: ${at(t.from)}`), ...c.rounded.filter((r) => ours(`rounded.${r.name}`, r.from)).map((r) => `- \`${r.name}\` ${r.value}px: ${at(r.from)}`), ...c.scales.map((s) => `- ${s.title.en}: ${s.rows.flatMap((r) => r.values.map((v) => at(v.from))).join(", ")}`), ...c.parts.map((p) => `- ${p.title.en}: ${p.cut.replace(/^sweep\/|\.png$/g, "").replace("/parts/", ", part ")}, ${p.w} × ${p.h}px`), "", `${SIGNED}${titles.map((t) => `\`${t}\``).join(", ")}`, ""].join("\n");
   return { proof, moved: moved.length ? [`## Moved out of DESIGN.md — ${c.read}`, "", "How values were measured and corrected, word for word as it stood in the file.", "", ...moved.flatMap(({ what, text }) => [`### From: ${what}`, "", text.replace(/^(#{1,4}) /gm, "#### ").replace(/^---$/gm, ""), ""])].join("\n") : "" };
 }
 

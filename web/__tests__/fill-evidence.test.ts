@@ -1,0 +1,146 @@
+/**
+ * What a filled reference may say, and where it says it is from (scripts/fill). Each case is a fault that was found once: a
+ * value nobody published, a claim that cites another file, a page that was never read. The screens and packages are made up.
+ */
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import * as carry from "../../scripts/fill/carry.mjs";
+import * as compiler from "../../scripts/fill/compile.mjs";
+import * as fetching from "../../scripts/fill/fetch.mjs";
+import { insideOf } from "../../scripts/fill/inside.mjs";
+import { hashOf } from "../../scripts/fill/look.mjs";
+import * as official from "../../scripts/fill/official.mjs";
+import { publishedOf } from "../../scripts/fill/published.mjs";
+import * as sweeping from "../../scripts/fill/sweep.mjs";
+import { prepare, sourceOf, stackFor } from "../../scripts/fill/write.mjs";
+
+type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any -- the tools are plain JavaScript and hand over plain objects
+const ko = (en: string) => ({ en, ko: "말" }), CHIP = "rootage:made-up.example/rootage@2.0.0/components/chip.json#", TYPE = "rootage:made-up.example/rootage@2.0.0/components/typography.json#", FACE = "npm:@made-up/css@1.2.3/base.css#--family";
+const row = (at: string, value: string) => ({ component: "x", prop: "x", value, at });
+const published = [
+  { ref: "npm:@made-up/css@1.2.3", rows: [{ name: "--family", value: "-apple-system, Made Up Sans, sans-serif", theme: "", at: FACE }], parts: [] },
+  { ref: "rootage:made-up.example/rootage@2.0.0", rows: [], parts: [row(CHIP + "/rest/bg", "#eeeeee"), row(CHIP + "/pressed/bg", "#123456"), row(CHIP + "/chosen/bg", "#222222"), row(CHIP + "/chosen/fg", "#ffffff"), row(CHIP + "/y", "12px"), row(CHIP + "/x", "16px"), row(CHIP + "/height", "36px"), row(TYPE + "/size", "18px"), row(TYPE + "/weight", "700"), row(TYPE + "/line", "1.5")] },
+];
+const text = (box: number[], words: string) => ({ box, z: 2, text: { family: "Pretendard, sans-serif", size: 16, weight: 600, line: 21, track: 0, color: "#111111", on: "#ffffff", own: true, runs: [[...box, words, 3]] } });
+const card = (id: number, w: number, h: number, radius: number, words: string, y = 100, kind = "card") => ({ id, kind, n: 1, x: 10, y, w, h, on: "#ffffff", tree: { box: [0, 0, w, h], z: 1, fill: "#fafafa", radius, children: [text([12, 12, 40, 21], words)] } });
+const reading = { look: { line: ko("One line."), paragraph: ko("One paragraph."), points: [ko("One point.")] }, colors: [] as Any[], type: [] as Any[], parts: [{ at: "p1", name: "made-up-card", title: ko("Made-up card"), use: ko("A card.") }] as Any[] };
+const chip = (at: object) => ({ name: "made-up-chip", type: "toggle", use: ko("A choice."), at });
+
+let home: string;
+const url = "https://made-up.example/form", surface = { id: "form", url, viewport: "phone" };
+/** The folder of a brand as the sweep and the look leave it; `page` and `plan` change what was swept and what is asked now. */
+function folder({ page = {}, plan = {}, parts = [card(1, 200, 100, 12, "Go")], surfaces = [{ ...surface, ...plan }] as Any[] } = {}) {
+  rmSync(home, { recursive: true, force: true }); for (const d of ["sweep/form", "read"]) mkdirSync(join(home, d), { recursive: true });
+  writeFileSync(join(home, "plan.sweep.json"), JSON.stringify({ id: "karrot", surfaces })); writeFileSync(join(home, "official.json"), JSON.stringify(published.map((ref) => ({ ...ref, read: "2026-12-30" }))));
+  const file = join(home, "sweep/form/sweep.json"); writeFileSync(file, JSON.stringify({ asked: url, url, read: "2026-12-30T00:00:00.000Z", page: { width: 390, height: 844 }, surfaces: [{ fill: "#0a7f3f", on: "#ffffff" }], texts: [], pictures: { share: 0 }, layout: { centred: [], left: [], between: [] }, states: {}, vars: {}, parts, ...page }));
+  writeFileSync(join(home, "read/look.json"), JSON.stringify({ sweeps: { form: hashOf(file) }, pages: { form: { asked: url, url, viewport: "phone", kind: "product", ...((page as Any).url ? { url: (page as Any).url } : {}) } }, colours: [{ at: "c1", value: "#0a7f3f", area: 0.1, letters: 0, on: ["form"] }], steps: [], parts: parts.map((p, i) => ({ p: `p${i + 1}`, at: `form/${p.id}`, screen: "form", id: p.id, n: p.n, w: p.w, h: p.h, inside: insideOf(p) })) }));
+}
+const compile = (change: object = {}, had = {}): Any => { writeFileSync(join(home, "reading.json"), JSON.stringify({ ...structuredClone(reading), ...change })); return compiler.compile(home, had); };
+/** What would be written into Karrot's file, joined: every claim with the addresses of its surface and its source. */
+const written = (change: object) => { const c = compile(change), made = prepare("karrot", c) as Any; expect(made.problems).toEqual([]); const side = JSON.parse(made.made.sidecarJson).verification_v2; return (path: string) => { const claim = side.claims[path], at = (list: string, id: string) => side[list].find((x: Any) => x.id === id); return { ...claim, surface: at("surfaces", claim.surface_id), source: at("sources", claim.source_id) }; }; };
+beforeAll(() => { home = mkdtempSync(join(tmpdir(), "omd-fill-evidence-")); folder(); });
+afterAll(() => { rmSync(home, { recursive: true, force: true }); vi.unstubAllGlobals(); });
+
+describe("a control has only values that were published", () => {
+  it.each([
+    ["a colour written into the name of a field", { pressed: { "fg #987654, bg": CHIP + "/pressed/bg" } }], ["a colour in place of a pointer", { pressed: { bg: "#987654" } }], ["no name for a value of a state", { pressed: CHIP + "/pressed/bg" }],
+    ["names where a field has one value", { bg: { "#987654": CHIP + "/rest/bg" } }], ["a number", { pressed: { bg: 7 } }], ["a list outside padding", { height: [CHIP + "/height", CHIP + "/y"] }],
+    ["values of one field from two files", { selected: { bg: CHIP + "/chosen/bg", fg: FACE } }],
+  ])("refuses %s", (_, at) => { const c = compile({ controls: [chip(at)] }); expect(c.wrong.length).toBeGreaterThan(0); expect(JSON.stringify(c.controls)).not.toContain("987654"); });
+  it("refuses a value written into a row of a scale", () => { const rows = (name: string, what: string) => compile({ scales: [{ title: ko("Levels"), use: ko("Ten."), rows: [{ name, at: { [what]: CHIP + "/rest/bg" } }] }] }).wrong; expect(rows("Level 1", "fill")).toEqual([]); expect(rows("Level 1", "letters #987654, fill")).toHaveLength(1); expect(rows("Level `#987654`", "fill")).toHaveLength(1); });
+  it("takes them by name", () => { const c = compile({ controls: [chip({ bg: CHIP + "/rest/bg", padding: [CHIP + "/y", CHIP + "/x"], selected: { bg: CHIP + "/chosen/bg", fg: CHIP + "/chosen/fg" } })] }); expect(c.wrong).toEqual([]); expect(c.controls[0].values).toMatchObject({ bg: "#eeeeee", padding: "12px 16px", selected: "bg #222222, fg #ffffff" }); });
+});
+
+describe("a claim cites the file it is from", () => {
+  const change = { controls: [chip({ bg: CHIP + "/rest/bg", height: CHIP + "/height", padding: [CHIP + "/y", CHIP + "/x"], selected: { bg: CHIP + "/chosen/bg", fg: CHIP + "/chosen/fg" } })], type: [{ at: { size: TYPE + "/size", weight: TYPE + "/weight", line: TYPE + "/line", family: FACE }, name: "madeUp7", use: ko("a title") }] };
+  it("with a surface and a source of its own for every published file", () => {
+    const of = written(change); for (const [path, file] of [["components.made-up-chip.height", "components/chip.json"], ["components.made-up-chip.backgroundColor", "components/chip.json"], ["typography.madeUp7.fontSize", "components/typography.json"], ["typography.madeUp7.fontFamily", "base.css"]]) { const claim = of(path); expect([path, claim.surface.url.endsWith(file), claim.source.url]).toEqual([path, true, claim.surface.url]); }
+  });
+  it("with every pointer a value was put together from", () => {
+    const of = written(change); expect(of("components.made-up-chip.selected").selector).toBe(`${CHIP}/chosen/bg; ${CHIP}/chosen/fg`); expect(of("components.made-up-chip.padding").selector).toBe(`${CHIP}/y; ${CHIP}/x`); expect(of("typography.madeUp7.lineHeight").selector).toBe(`${TYPE}/line; ${TYPE}/size`);
+  });
+  it("and says that a kind and a use are our words, not a measurement", () => { const of = written(change); for (const path of ["components.made-up-chip.type", "components.made-up-chip.use", "typography.madeUp7.use"]) { const { method, selector } = of(path); expect([path, method, selector]).toEqual([path, "editorial", undefined]); } });
+  it("again when it is written a second time, and leaves nothing of the first behind", () => {
+    const again = (prepare("karrot", compile()) as Any); expect(again.problems).toEqual([]); // the file as it stands is a second run already for what this branch wrote
+    const side = JSON.parse(readFileSync(resolve(__dirname, "../references/karrot/reference.json"), "utf8")).verification_v2;
+    for (const [path, claim] of Object.entries(side.claims) as [string, Any][]) { if (!/^(?:npm|gh|rootage):/.test(claim.selector ?? "")) continue; const file = /@[^/]+(\/[^#]+)#/.exec(claim.selector)![1], surface = side.surfaces.find((s: Any) => s.id === claim.surface_id), source = side.sources.find((s: Any) => s.id === claim.source_id); expect([path, surface.url.endsWith(file), source.url.endsWith(file)]).toEqual([path, true, true]); }
+  });
+});
+
+describe("a stack of faces", () => {
+  const family = (value: string) => { const at = "npm:@made-up/css@1.2.3/other.css#--stack"; writeFileSync(join(home, "official.json"), JSON.stringify([...published, { ref: "npm:@made-up/css@1.2.3", rows: [{ name: "--stack", value, theme: "", at }] }].map((ref) => ({ ...ref, read: "2026-12-30" })))); const c = compile({ type: [{ at: { size: TYPE + "/size", weight: TYPE + "/weight", line: TYPE + "/line", family: at }, name: "madeUp7", use: ko("a title") }] }), made = prepare("karrot", c) as Any; folder(); expect(made.problems).toEqual([]); return made.text.match(/madeUp7:[\s\S]*?family: (.+)/)[1].replace(/^['"]|['"]$/g, ""); };
+  const had = Object.values(sourceOf("karrot").fm.tokens.typography as Record<string, Any>).map((t) => t?.family).find((f) => typeof f === "string" && f.includes(",")) as string;
+  it("is the one that was read, also when one with the same first face is there", () => { const first = had.split(",")[0]; expect(family(`${first}, Another Face, serif`)).toBe(`${first}, Another Face, serif`); });
+  it("read off a page is written with the substitutes that were chosen for the company's faces, and only for those", () => {
+    const known = { "Brand Sans": { substitutes: { latin: { family: "Poppins" } } }, "Brand Text": { substitutes: { hangul: { family: "Asta Sans" } }, alternatives: { hangul: [{ family: "Pretendard Variable" }] } } }, stacks = ["Brand Sans, Brand Text, Poppins, Asta Sans, sans-serif", "Brand Text, Asta Sans, sans-serif", "Old Face, Device Face, sans-serif"], of = (family: string) => stackFor(family, { kind: "screen" }, stacks, known);
+    expect(of("Brand Text, Dotum, sans-serif")).toBe(stacks[1]); expect(of('"Brand Sans", "Brand Text", Dotum, sans-serif')).toBe(stacks[0]);
+    expect(of("Brand Sans, sans-serif")).toBe("Brand Sans, sans-serif"); expect(of("Brand Text, Brand Sans, sans-serif")).toBe("Brand Text, Brand Sans, sans-serif"); // another face of theirs, or another order, is another stack
+    expect(stackFor("Brand Text, Windows Face, sans-serif", { kind: "screen" }, stacks, { ...known, "Windows Face": { evidence: ["declared-only"] } })).toBe(stacks[1]);
+    expect(of("Old Face, New Face, serif")).toBe("Old Face, New Face, serif"); expect(of("Brand Sans, Brand Text, Dotum, Gulim")).toBe(stacks[0]); expect(of("New Face, Dotum, Gulim, Batang")).toBeNull(); // older sweeps kept four faces
+  });
+  it("is the one that is there when they differ in quotes and spaces alone", () => expect(family(had.split(",").map((f) => `"${f.replace(/["']/g, "").trim()}"`).join(" ,"))).toBe(had));
+});
+
+describe("a colour is from a page that was read", () => {
+  const colour = { colors: [{ at: "c1", name: "made-up-green", role: "accent", use: ko("the button") }] };
+  it("cites the address the page had in the end", () => { folder({ page: { url: "https://made-up.example/final" } }); expect(compile(colour)).toMatchObject({ wrong: [], colors: [{ from: { url: "https://made-up.example/final" } }] }); folder(); });
+  it.each([
+    ["another address", { plan: { url: "https://new.example/" } }], ["another width", { plan: { viewport: "desktop" } }], ["another kind of page", { plan: { kind: "corporate" }, page: { kind: "product" } }], ["an address that was not read then", { page: { asked: "https://old.example/" } }],
+  ])("refuses a sweep of %s under the same name", (_, how) => { folder(how); expect(compile(colour).wrong.join("\n")).toMatch(/^form/m); folder(); });
+  it("refuses a look that was made of other pages", () => { const file = join(home, "read/look.json"), look = JSON.parse(readFileSync(file, "utf8")); look.pages.form.url = "https://made-up.example/before"; writeFileSync(file, JSON.stringify(look)); expect(compile(colour).wrong.join()).toContain("form"); folder(); });
+  it.each([["refused", 3], ["failed", 1]])("keeps nothing of an earlier visit when the page is %s, and says so", async (how, code) => {
+    folder(); const plan = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8")); for (const [file, body] of [["sweep/form/view.png", "old"], ["screens/390/form.png", "old"], ["screens/390/form.elements.json", "[]"], ["screens/walk.json", JSON.stringify({ records: [{ key: "form", width: 390 }, { key: "other", width: 390 }] })]]) { mkdirSync(join(home, file, ".."), { recursive: true }); writeFileSync(join(home, file), body); }
+    const said = await (sweeping as Any).visit(null, home, plan, plan.surfaces[0], async () => ({ [how]: "a reason" })); expect(said.code).toBe(code); expect(readdirSync(join(home, "sweep/form"))).toEqual(["sweep.json"]); expect(JSON.parse(readFileSync(join(home, "sweep/form/sweep.json"), "utf8"))).toMatchObject({ asked: url, [how]: "a reason" });
+    expect(existsSync(join(home, "screens/390/form.png"))).toBe(false); expect(JSON.parse(readFileSync(join(home, "screens/walk.json"), "utf8")).records.map((r: Any) => r.key)).toEqual(["other"]); expect(() => compile(colour)).toThrow("a reason"); folder();
+  });
+});
+
+describe("an opening", () => {
+  it("with a claim about everything is held against the pictures again", () => { const look = { ...reading.look, points: [ko("The button is never blue."), ko("The button is black at rest.")] }; expect(compile({ look }).wide).toEqual(["The button is never blue."]); });
+});
+
+describe("a published name", () => {
+  const css = (text: string, file: string) => official.readCss(text, `npm:ui@1/${file}`), end = (rows: Any[], name: string, theme = "") => { const r = (official.resolve(rows).rows as Any[]).filter((x) => x.name === name && x.theme === theme).at(-1); return r.end ?? r.value; };
+  it("means what its own file says", () => expect(end([...css(":root{--ink:#111111}", "a.css"), ...css(":root{--ink:#222222;--text:var(--ink)}", "b.css")], "--text")).toBe("#222222"));
+  it("means what other files say only when they agree", () => { const text = css(":root{--text:var(--ink)}", "c.css"), a = css(":root{--ink:#111111}", "a.css"); expect(end([...a, ...text], "--text")).toBe("#111111"); expect(end([...a, ...css(":root{--ink:#111111}", "b.css"), ...text], "--text")).toBe("#111111"); expect(end([...a, ...css(":root{--ink:#222222}", "b.css"), ...text], "--text")).toBe("var(--ink)"); });
+  it("keeps to its theme before it falls back", () => { const rows = [...css(":root{--ink:#111111;--text:var(--ink)} .dark{--ink:#eeeeee;--text:var(--ink)} .dark{--edge:var(--line)} :root{--line:#cccccc}", "a.css")]; expect([end(rows, "--text"), end(rows, "--text", "dark"), end(rows, "--edge", "dark")]).toEqual(["#111111", "#eeeeee", "#cccccc"]); });
+  it("that leads in a circle is left as it is written", () => expect(end(css(":root{--a:var(--b);--b:var(--a)}", "a.css"), "--a")).toContain("var("));
+  it("was read on the day its file says", () => { folder(); expect(publishedOf(home, "karrot").at(FACE)).toMatchObject({ read: "2026-12-30" }); });
+});
+
+describe("a page that was read again", () => {
+  const was = (parts: Any[]) => ({ form: Object.fromEntries(parts.map((p) => [p.id, { kind: p.kind, w: p.w, h: p.h, y: p.y, fill: p.tree.fill, line: p.tree.line }])) }), look = (parts: Any[]) => ({ colours: [], steps: [], parts: parts.map((p, i) => ({ p: `p${i + 1}`, at: `form/${p.id}` })) });
+  const over = (before: Any[], after: Any[], given: object) => (carry as Any).carryOver({ reading: { colors: [], type: [], parts: [], ...structuredClone(given) }, old: look(before), was: was(before), now: look(after), screens: [{ id: "form", d: { parts: after } }] });
+  const before = [card(1, 200, 100, 12, "Card")], after = [card(1, 300, 48, 4, "Field", 20, "field"), card(2, 200, 100, 12, "Card")];
+  it("carries a corner to the place its part went to", () => { const { reading: r, lost } = over(before, after, { parts: [{ name: "card", at: "p1" }], rounded: [{ name: "card", at: "p1" }, { name: "again", at: "form/1" }, { name: "seed", at: CHIP + "/x" }] }); expect(lost).toEqual([]); expect([r.parts[0].at, ...r.rounded.map((x: Any) => x.at)]).toEqual(["form/2", "form/2", "form/2", CHIP + "/x"]); });
+  it("marks what is gone, so that nothing is written from it", () => { const { reading: r, lost } = over(before, [after[0]], { rounded: [{ name: "card", at: "p1" }] }); expect(lost).toHaveLength(1); folder(); expect(compile({ rounded: r.rounded }).wrong).toHaveLength(1); });
+  it("marks what could be either of two", () => { const twins = [card(1, 200, 100, 12, "Card", 400), card(2, 200, 100, 12, "Card", 460)], { lost } = over([card(1, 200, 100, 12, "Card", 430)], twins, { parts: [{ name: "card", at: "p1" }] }); expect(lost).toHaveLength(1); });
+});
+
+describe("a site is asked before every request", () => {
+  /** A made-up net: `shut` hosts refuse every robot; an address can lead to another. */
+  const net = (leads: Record<string, string>, shut: string[]) => { const asked: string[] = []; vi.stubGlobal("fetch", async (at: string) => { const { host, pathname, href } = new URL(at); asked.push(host + pathname); if (pathname === "/robots.txt") return new Response(shut.includes(host) ? "User-agent: *\nDisallow: /" : "", { status: 200 }); return leads[href] ? new Response(null, { status: 302, headers: { location: leads[href] } }) : new Response("{}", { status: 200 }); }); return asked; };
+  it("also when an open address leads to a shut one", async () => { const asked = net({ "https://open-a.example/kit.json": "https://shut-a.example/kit.json" }, ["shut-a.example"]); await expect((fetching as Any).ask("https://open-a.example/kit.json")).rejects.toThrow(/robots\.txt/); expect(asked).toContain("shut-a.example/robots.txt"); expect(asked).not.toContain("shut-a.example/kit.json"); });
+  it("also for the files of a design system", async () => { const asked = net({}, ["shut-b.example"]); expect(await (official as Any).read("rootage:https://shut-b.example/rootage")).toMatchObject({ files: 0 }); expect(asked).toEqual(["shut-b.example/robots.txt"]); });
+  it("before a page is opened", async () => { net({}, ["shut-c.example"]); const browser = { newContext: () => { throw new Error("opened"); } }; expect(await sweeping.sweep(browser as Any, { url: "https://shut-c.example/", viewport: "phone" } as Any, home)).toMatchObject({ refused: expect.stringContaining("robots.txt") }); });
+  it("by one set of rules", () => { const dir = resolve(__dirname, "../../scripts/fill"); expect(existsSync(join(dir, "robots.mjs"))).toBe(false); for (const f of readdirSync(dir).filter((f) => /\.mjs$/.test(f) && f !== "fetch.mjs")) expect([f, /(?<![\w.])fetch\(/.test(readFileSync(join(dir, f), "utf8"))]).toEqual([f, false]); });
+});
+
+describe("a state in words", () => {
+  const say = (...list: [string, string, string?][]) => compiler.stateWords(list.map(([what, to, on = "itself"]) => ({ on, what, from: "0px", to })));
+  it("is no change only when nothing was measured", () => { expect(say()).toBe("no change"); expect(say(["border-top-width", "2px"])).toBe("line 2px wide at the top"); expect(say(["something-new", "1"])).toBeNull(); });
+  it("that there are no words for is left out of the file and told", () => { folder({ page: { states: { button: { words: "Go", w: 10, h: 10, pressed: [{ on: "itself", what: "something-new", from: "0", to: "1" }], focus: [] } } } }); const c = compile({ states: { button: ["form"] } }); expect(c.unsaid.join()).toContain("something-new"); expect(JSON.stringify(c.states)).not.toContain("something-new"); expect(JSON.stringify(c.states)).toContain("no change"); folder(); });
+  it("says all of it", () => {
+    expect(say(["border-top-width", "2px"], ["border-bottom-width", "2px"], ["border-top-color", "rgb(0, 0, 0)"], ["border-bottom-color", "rgb(0, 0, 0)"])).toBe("line 2px wide, line #000000"); expect(say(["border-top-color", "rgb(0, 0, 0)"], ["border-bottom-color", "rgb(255, 255, 255)"])).toBe("line #000000 at the top, line #ffffff at the foot");
+    expect(say(["outline-color", "rgb(0, 0, 0)"])).toBe("ring #000000"); expect(say(["background-color", "rgb(0, 0, 0)", "around 1"])).toBe("fill of its box #000000"); expect(say(["border-bottom-color", "rgb(0, 0, 0)", "around 2"])).toBe("line of its box #000000 at the foot");
+  });
+});
+
+describe("a section of the file", () => {
+  const kream = sourceOf("kream").body, first = (title: string, more: object[] = []) => prepare("kream", { ...compile({ parts: [{ ...reading.parts[0], title: ko(title) }, ...more] }), id: "kream" }) as Any;
+  it("that somebody else wrote is not replaced by a part of the same title", () => { expect(kream).toContain("\n### Header\n"); expect(first("Header").problems.join("\n")).toContain('"### Header" stands'); });
+  it("does not stand there twice", () => expect(first("One card", [{ ...reading.parts[0], name: "another", title: ko("One card") }]).problems.join("\n")).toContain("One card"));
+  it("is new where no other has its title", () => { const made = first("One card"); expect(made.problems.filter((p: string) => /stands|twice/.test(p))).toEqual([]); });
+});

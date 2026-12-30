@@ -14,11 +14,13 @@
 import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { ask } from "./fetch.mjs";
 
 const need = createRequire(new URL("../../web/package.json", import.meta.url)), postcss = need("postcss"), ts = need("typescript");
 const args = process.argv.slice(2), opt = (n) => { const i = args.indexOf(n); return i < 0 ? null : args.splice(i, 2)[1]; }, from = opt("--from"), out = opt("--out");
 const UA = { "user-agent": "design-source-finder/0.1 (automated)" };
-const text = async (u) => { try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(20000) }); return r.ok ? await r.text() : null; } catch { return null; } };
+/** Null for what is not there and for what refuses; a refusal is said on the way (open-browser.mjs). */
+const text = async (u) => { try { const r = await ask(u, { headers: UA }); return r.ok ? await r.text() : null; } catch { return null; } };
 const json = async (u) => { const t = await text(u); try { return t && JSON.parse(t.replace(/^\uFEFF/, "")); } catch { return null; } };
 
 /** GitHub through the signed-in command line: without it an hour holds sixty questions, and then a repository looks as if it were not there. */
@@ -63,12 +65,25 @@ export function readRootage(data, at) {
   if (data?.kind === "Tokens" || data?.kind === "TokenCollections") { const rows = []; for (const [name, t] of Object.entries(data.data?.tokens ?? {})) for (const [mode, v] of Object.entries(t.values ?? {})) rows.push({ name, value: typeof v === "object" && v ? (typeof v.value === "object" && v.value ? (v.value.value ?? "") + (v.value.unit ?? "") : String(v.value ?? "")) : String(v), theme: /dark/.test(mode) ? "dark" : "", at: at + "#" + name }); return { rows }; }
   return null;
 }
-/** Follow var(--a), {a.b} and $a.b to the value at the end; what leads nowhere stays as it is written. */
+/**
+ * Follow var(--a), {a.b} and $a.b to the value at the end. A name means what its own file says in the same theme; where that file
+ * is silent, what the others say, if they all say the same; and only then what stands without a theme, in the same order. What
+ * leads nowhere, in a circle, or to files that differ stays as it is written.
+ */
 export function resolve(rows, parts = []) {
-  const by = new Map(); for (const r of rows) { const k = r.theme + "|" + r.name; if (!by.has(k)) by.set(k, r); }
-  const see = (v, theme, deep = 0) => (deep > 8 ? v : v.replace(/var\((--[\w-]+)(?:\s*,[^()]*)?\)|\{([\w.\- ]+)\}|^(\$[\w.-]+)$/g, (all, a, b, c) => { const hit = by.get(theme + "|" + (a ?? b ?? c)) ?? by.get("|" + (a ?? b ?? c)); return hit ? see(hit.value, theme, deep + 1) : all; }));
-  const end = (r, theme = r.theme ?? "") => { const e = see(String(r.value), theme); return e === String(r.value) ? r : { ...r, end: e }; };
-  return { rows: rows.map((r) => end(r)), parts: parts.map((p) => end(p, "")) };
+  const fileOf = (r) => String(r.at ?? "").split("#")[0], key = (...of) => of.join("\n"), own = new Map(), all = new Map(), ends = new Map(), POINTS = /var\((--[\w-]+)(?:\s*,[^()]*)?\)|\{([\w.\- ]+)\}|^(\$[\w.-]+)$/g, open = (v) => new RegExp(POINTS.source).test(v);
+  for (const r of rows) { const theme = r.theme ?? "", mine = key(fileOf(r), theme, r.name), everyone = key(theme, r.name); for (const [map, k] of [[own, mine], [all, everyone]]) map.set(k, [...(map.get(k) ?? []), r]); }
+  /** What a name stands for, seen from a file and a theme; null when nothing settles it, or two things do. */
+  const find = (name, file, theme, on) => {
+    for (const t of new Set([theme, ""])) {
+      const here = own.get(key(file, t, name)), said = [...new Set((here ?? all.get(key(t, name)) ?? []).filter((r) => !on.includes(r)).map((r) => endOf(r, on)))]; if (said.length) return said.length === 1 ? said[0] : null;
+    }
+    return null;
+  };
+  const follow = (value, file, theme, on) => String(value).replace(POINTS, (as, a, b, c) => { const v = on.length > 12 ? null : find(a ?? b ?? c, file, theme, on); return v === null || open(v) ? as : v; });
+  function endOf(r, on = []) { if (!on.length && ends.has(r)) return ends.get(r); const v = follow(r.value, fileOf(r), r.theme ?? "", [...on, r]); if (!on.length) ends.set(r, v); return v; }
+  const said = (r, v) => { const { end: _, ...bare } = r; return v === String(r.value) ? bare : { ...bare, end: v }; };
+  return { rows: rows.map((r) => said(r, endOf(r))), parts: parts.map((p) => said(p, follow(p.value, fileOf(p), "", []))) };
 }
 
 export async function read(ref) {
@@ -82,6 +97,6 @@ export async function read(ref) {
 if (process.argv[1]?.endsWith("official.mjs")) {
   const refs = [...args]; if (from) for (const f of JSON.parse(readFileSync(from, "utf8")).finds) if (f.kind === "machine-readable") { const o = new URL(f.url).origin; if ((await json(o + "/rootage/index.json"))?.resources) refs.push("rootage:" + o + "/rootage"); }
   if (from) for (const f of JSON.parse(readFileSync(from, "utf8")).finds) { if (f.archived || !/^(design-system|tokens)$/.test(f.kind) || (f.pushed && Date.now() - Date.parse(f.pushed) > 2.5 * 365 * 864e5) /* untouched for years: an older product */) continue; const g = /^https:\/\/github\.com\/([^/]+\/[^/#?]+)$/.exec(f.url), n = /npmjs\.com\/package\/(.+)$/.exec(f.url); if (n && /css|token|theme|style|foundation|color|core|system|ui(-kit)?$|react$/i.test(n[1])) refs.push("npm:" + n[1]); if (g) refs.push("gh:" + g[1]); }
-  const got = []; for (const r of [...new Set(refs)].slice(0, 14)) { const x = await read(r); Object.assign(x, resolve(x.rows, x.parts)); got.push(x); console.log(x.ref.padEnd(64), "files", x.files, "values", x.rows.length, "still pointing", x.rows.filter((v) => /var\(|^\{|^\$/.test(v.end ?? v.value)).length, "component values", x.parts.length, "components", new Set(x.parts.map((p) => p.component)).size, x.note ?? ""); }
+  const got = []; for (const r of [...new Set(refs)].slice(0, 14)) { const x = { ...(await read(r)), read: new Date().toLocaleDateString("en-CA") }; Object.assign(x, resolve(x.rows, x.parts)); got.push(x); console.log(x.ref.padEnd(64), "files", x.files, "values", x.rows.length, "still pointing", x.rows.filter((v) => /var\(|^\{|^\$/.test(v.end ?? v.value)).length, "component values", x.parts.length, "components", new Set(x.parts.map((p) => p.component)).size, x.note ?? ""); }
   if (out) writeFileSync(out, JSON.stringify(got, null, 1));
 }

@@ -10,16 +10,17 @@
  * The same visit gives the screen archive its first screen: <plan folder>/screens/<width>/<screen>.png at twice the size, its
  * elements, and walk.json with address, title and time, in the shape tools/screen-archive reads. Pictures of other companies'
  * screens stay outside the repository; what is published, and what is masked, is decided there.
- * The browser says what it is (open-browser.mjs); a site that refuses is written down and left.
+ * The browser says what it is, and a site is asked before each request, also on the way to another address (open-browser.mjs).
+ * A page that refuses or fails is written down as that in its sweep.json, nothing of an earlier visit stays, and the run ends
+ * with 3 or 1.
  */
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { launchBrowser, phoneAgent, refusal } from "../../web/scripts/lib/open-browser.mjs";
+import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
 import { mostSeen, sketchAll } from "./icons.mjs";
-import { shutOut } from "./robots.mjs";
 import { elementsOf, findFixed, findNamed, findParts, mainControls, paintPage, readLayout, readPictures, readSurfaces, readTexts, saying, STYLES, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
@@ -97,15 +98,12 @@ export function keep(home, plan, surface, data) {
 }
 
 /** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. */
-export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR", parts: named }, out) {
-  const shut = await shutOut(url); if (shut) return { refused: shut };
+export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named }, out) {
+  const shut = await beforeOpening(url); if (shut) return { refused: shut.message };
   const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
   const context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
   try {
-    const page = await context.newPage(), answer = await page.goto(url, { waitUntil: "load", timeout: 45000 });
-    await page.waitForTimeout(2500);
-    const moved = page.url() !== url && await shutOut(page.url()); if (moved) return { refused: `leads to ${page.url()}: ${moved}` };
-    const no = refusal({ status: answer?.status(), headers: answer?.headers(), title: await page.title(), text: await page.evaluate(() => document.body?.innerText ?? "") }); if (no) return { refused: no };
+    const page = await context.newPage(), answer = await openUrl(page, url, { waitUntil: "load", timeout: 45000, wait: 2500 });
     // Down once and back, for what loads when it comes into sight.
     await page.evaluate(async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 110)); } scrollTo({ top: 0, behavior: "instant" }); }, LONGEST);
     await page.waitForTimeout(900);
@@ -142,7 +140,7 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
     const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
     writeFileSync(join(out, "elements.json"), JSON.stringify(elements, null, 1) + "\n");
     const data = {
-      url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
+      url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, viewport, kind, read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
       surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
       pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
       layout: readLayout(els, size), states, vars, parts,
@@ -150,17 +148,26 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
     data.seconds = Math.round((Date.now() - started) / 1000);
     writeFileSync(join(out, "sweep.json"), JSON.stringify(data, null, 1) + "\n");
     return data;
-  } finally { await context.close(); }
+  } catch (error) { if (error instanceof Refused) return { refused: error.message }; throw error; } finally { await context.close(); }
+}
+
+/** Everything an earlier visit left of a page: its data, its cuts, and its still with the record of it. */
+function forget(home, id) {
+  rmSync(join(home, "sweep", id), { recursive: true, force: true }); const stills = join(home, "screens"), walk = join(stills, "walk.json"); if (!existsSync(stills)) return;
+  for (const dir of readdirSync(stills, { withFileTypes: true }).filter((d) => d.isDirectory())) for (const end of ["png", "elements.json"]) rmSync(join(stills, dir.name, `${id}.${end}`), { force: true });
+  if (existsSync(walk)) { const was = JSON.parse(readFileSync(walk, "utf8")); writeFileSync(walk, JSON.stringify({ ...was, records: was.records.filter((r) => r.key !== id) }, null, 1) + "\n"); }
+}
+/** One page of a plan: read, or written down as refused or failed. An older reading never stands for it. `read`: for the tests. */
+export async function visit(browser, home, plan, surface, read = sweep) {
+  forget(home, surface.id); const out = join(home, "sweep", surface.id), d = await read(browser, { locale: plan.locale, ...surface }, out).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
+  if (why) { forget(home, surface.id); mkdirSync(out, { recursive: true }); writeFileSync(join(out, "sweep.json"), JSON.stringify({ asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) }, null, 1) + "\n"); return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}` }; }
+  if (surface.kind !== "design-system") keep(home, plan, surface, d);
+  return { code: 0, line: `${surface.id} ${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}` };
 }
 
 if (process.argv[1]?.endsWith("fill/sweep.mjs")) {
-  const args = process.argv.slice(2), planFile = resolve(args[0]), plan = JSON.parse(readFileSync(planFile, "utf8")), at = args.indexOf("--only"), only = at < 0 ? null : args[at + 1].split(",");
+  const args = process.argv.slice(2), planFile = resolve(args[0]), plan = JSON.parse(readFileSync(planFile, "utf8")), at = args.indexOf("--only"), only = at < 0 ? null : args[at + 1].split(","), codes = [];
   const browser = await launchBrowser();
-  for (const surface of plan.surfaces) {
-    if (only && !only.includes(surface.id)) continue;
-    const d = await sweep(browser, { locale: plan.locale, ...surface }, join(dirname(planFile), "sweep", surface.id)).catch((error) => ({ failed: String(error).slice(0, 300) }));
-    if (!d.refused && !d.failed && surface.kind !== "design-system") keep(dirname(planFile), plan, surface, d);
-    console.log(surface.id, d.refused ? `refused: ${d.refused}` : d.failed ? `failed: ${d.failed}` : `${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}`);
-  }
-  await Promise.race([browser.close(), new Promise((done) => setTimeout(done, 5000))]); process.exit(0);
+  for (const surface of plan.surfaces) { if (only && !only.includes(surface.id)) continue; const { code, line } = await visit(browser, dirname(planFile), plan, surface); codes.push(code); console.log(line); }
+  await Promise.race([browser.close(), new Promise((done) => setTimeout(done, 5000))]); process.exit(codes.includes(1) ? 1 : Math.max(0, ...codes));
 }

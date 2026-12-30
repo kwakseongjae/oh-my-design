@@ -81,7 +81,7 @@ export function pictureOf(el) {
 const inkOf = (el) => (el.fieldInk ? say(el.fieldInk) : null) ?? say(el.s("-webkit-text-fill-color")) ?? say(el.s("color"));
 const signInk = (el) => { if (masked(el)) return say(el.s("background-color")); for (const styles of el.svg ?? []) for (const key of ["fill", "stroke"]) { const c = say(styles[AT[key]]); if (c) return c; } return null; };
 const paints = (el) => Boolean(fillOf(el) || lineOf(el) || shadowOf(el) || gradientOf(el) || pictureOf(el));
-const typeOf = (el) => { const line = el.s("line-height"); return { family: el.s("font-family").split(",").slice(0, 4).map((f) => f.trim().replace(/["']/g, "")).join(", "), size: r2(px(el.s("font-size"))), weight: +el.s("font-weight"), line: line === "normal" ? "normal" : r2(px(line)), track: Math.round(px(el.s("letter-spacing")) * 100) / 100 }; };
+const typeOf = (el) => { const line = el.s("line-height"); return { family: el.s("font-family").split(",").map((f) => f.trim().replace(/["']/g, "")).join(", "), size: r2(px(el.s("font-size"))), weight: +el.s("font-weight"), line: line === "normal" ? "normal" : r2(px(line)), track: Math.round(px(el.s("letter-spacing")) * 100) / 100 }; };
 /** Words and pictures inside; a wrapper without a height of its own still holds what stands in it. */
 const wordsIn = (el) => [...(el.shown ? el.texts.flatMap((t) => t.lines.map((l) => l.words)) : []), ...el.kids.map(wordsIn)].join(" ").replace(/\s+/g, " ").trim();
 const holds = (el, test) => (el.shown && test(el)) || el.kids.some((k) => holds(k, test));
