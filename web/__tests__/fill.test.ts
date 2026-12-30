@@ -33,7 +33,7 @@ describe("a part in words", () => {
   it("is written without the words of the day and reads back whole", () => {
     const { wrong, parts } = read(); expect(wrong).toEqual([]);
     const lines: string[] = parts[1].lines; expect(lines.join("\n")).toContain("text (headline)"); expect(lines.join("\n")).not.toContain("news"); expect(parts[0].lines.join("\n")).toContain('text "Sign in": made-up-button');
-    const { root, strange } = fromLines(lines); expect(strange).toEqual([]); expect([root.w, root.h, root.corner, root.children.length]).toEqual([200, 260, "12px", 2]);
+    const { root, strange } = fromLines(lines) as unknown as { root: { w: number; h: number; corner: string; children: unknown[] }; strange: string[] }; expect(strange).toEqual([]); expect([root.w, root.h, root.corner, root.children.length]).toEqual([200, 260, "12px", 2]);
   });
   it("says what it does not understand", () => expect(fromLines(["- part: 10px × 10px · sparkling"]).strange).toHaveLength(1));
   it("names a published colour, and gives another one by its value", () => expect(toLines(insideOf(button), { color: (v: string) => (v === "#0a7f3f" ? "green" : undefined) })[0]).toContain("fill green"));
@@ -60,7 +60,7 @@ describe("a value the company publishes", () => {
   });
   it("goes into the file with that pointer as its evidence, and changes nothing nobody named", () => {
     const c = read({ colors: [{ at: POINTER, name: "made-up-orange", role: "accent", use: "the accent" }] }), { problems, made } = prepare("karrot", { ...c, wrong: [] });
-    expect(problems.filter((p: string) => !/states stand only/.test(p))).toEqual([]); const side = JSON.parse(made.sidecarJson).verification_v2, claim = side.claims["colors.made-up-orange"];
+    expect(problems.filter((p: string) => !/states stand only/.test(p))).toEqual([]); const side = JSON.parse(made!.sidecarJson).verification_v2, claim = side.claims["colors.made-up-orange"];
     expect(claim).toMatchObject({ method: "official-doc", selector: POINTER }); expect(side.sources.find((s: { id: string }) => s.id === claim.source_id)).toMatchObject({ kind: "official-doc", url: "https://cdn.jsdelivr.net/npm/@made-up/css@1.2.3/vars.css" });
   });
   it("reads all three kinds of pointer", () => {
