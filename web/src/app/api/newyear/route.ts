@@ -16,18 +16,24 @@ function answer(status: number, code: string, more: object = {}, headers: Header
 }
 const closed = () => answer(404, "closed");
 
-function full(verdict: Exclude<Verdict, "ok">): Response {
+/** `now` is the moment the verdict was asked for: a second later it may be another day. */
+function full(verdict: Exclude<Verdict, "ok">, now: Date): Response {
+  if (verdict === "lost") {
+    console.error("newyear: total_lost");
+    return closed();
+  }
   if (verdict === "event") return answer(410, "event_full");
-  const opens = opensAt();
-  return answer(429, `${verdict}_full`, { opensAt: opens.toISOString() }, { "retry-after": String(Math.ceil((opens.getTime() - Date.now()) / 1000)) });
+  const opens = opensAt(now);
+  return answer(429, `${verdict}_full`, { opensAt: opens.toISOString() }, { "retry-after": String(Math.ceil((opens.getTime() - now.getTime()) / 1000)) });
 }
 
 /** What the page asks before it offers the camera. Spends nothing. */
 export async function GET(request: Request): Promise<Response> {
   if (!isOpen()) return closed();
   try {
-    const { verdict, left } = await room(...deviceOf(request));
-    return Response.json({ code: verdict === "ok" ? "open" : `${verdict}_full`, left, opensAt: opensAt().toISOString() }, { headers: NO_STORE });
+    const now = new Date(), { verdict, left } = await room(...deviceOf(request), now);
+    if (verdict === "lost") return full(verdict, now);
+    return Response.json({ code: verdict === "ok" ? "open" : `${verdict}_full`, left, opensAt: opensAt(now).toISOString() }, { headers: NO_STORE });
   } catch {
     return answer(503, "busy");
   }
@@ -38,16 +44,18 @@ export async function POST(request: Request): Promise<Response> {
   if (!isOpen()) return closed();
   // The form around the photo takes a little more than the photo.
   if (Number(request.headers.get("content-length")) > MAX_BYTES + 16_384) return answer(422, "photo", { reason: "too_large" });
-  const form = await request.formData().catch(() => null);
-  const look = form?.get("look"), file = form?.get("photo");
-  if (!isLook(look) || !(file instanceof File)) return answer(400, "bad_request");
-  if (form?.get("consentPeople") !== "1" || form.get("consentAbroad") !== "1") return answer(400, "consent");
   try {
+    const tried = new Date(), { verdict } = await room(...deviceOf(request), tried, true);
+    if (verdict !== "ok") return full(verdict, tried);
+    const form = await request.formData().catch(() => null);
+    const look = form?.get("look"), file = form?.get("photo");
+    if (!isLook(look) || !(file instanceof File)) return answer(400, "bad_request");
+    if (form?.get("consentPeople") !== "1" || form.get("consentAbroad") !== "1") return answer(400, "consent");
     const photo = await preparePhoto(Buffer.from(await file.arrayBuffer()));
     if (typeof photo === "string") return answer(422, "photo", { reason: photo });
     const sample = await sampleOf(look);
-    const held = await hold(...deviceOf(request));
-    if (typeof held === "string") return full(held);
+    const asked = new Date(), held = await hold(...deviceOf(request), asked);
+    if (typeof held === "string") return full(held, asked);
     const result = await paint(look, sample, photo);
     await settle(held, result.usd, result.ok);
     if (result.ok) return new Response(new Uint8Array(result.picture), { headers: { ...NO_STORE, "content-type": "image/jpeg" } });

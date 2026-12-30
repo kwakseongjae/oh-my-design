@@ -1,38 +1,75 @@
+import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import nextConfig from "../../../../next.config";
-import { HOLD, PER_ADDRESS, PER_DEVICE } from "@/lib/newyear/budget.server";
+import { HOLD, PER_ADDRESS, PER_ADDRESS_TRIES, PER_DEVICE } from "@/lib/newyear/budget.server";
 import { LOOKS } from "@/lib/newyear/looks";
 import { LONG_SIDE, MAX_BYTES, sampleOf } from "@/lib/newyear/paint.server";
 
-/** The three scripts of budget.server.ts in JavaScript, each in one step as in the store, with a wait before it so that requests overlap. */
-const store = vi.hoisted(() => ({ values: new Map<string, number>(), expires: new Map<string, number>(), down: false }));
+/**
+ * The three scripts of budget.server.ts in JavaScript, each in one step as in the store, with a wait before it so that requests overlap.
+ * With NEWYEAR_LUA=1 the same tests run the scripts themselves, in pandoc's Lua (5.4; the store has 5.1).
+ */
+const store = vi.hoisted(() => ({ values: new Map<string, number>(), expires: new Map<string, number>(), down: false, meanwhile: () => {} }));
 vi.mock("@/lib/kv", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/kv")>(),
   getRedis: () => ({
     eval: async (script: string, keys: string[], args: number[]) => {
       await new Promise((resolve) => setTimeout(resolve, 1));
+      store.meanwhile();
       if (store.down) throw new Error("unreachable");
+      if (process.env.NEWYEAR_LUA) return runLua(script, keys, args);
       const get = (key: string) => store.values.get(key) ?? 0;
       const add = (key: string, by: number) => store.values.set(key, get(key) + by);
-      const [day, total, device, address, held] = keys;
+      const [day, total, device, address, held, tries] = keys;
       if (script.includes("'DEL'")) {
-        if (!store.values.delete(held)) return 0;
-        add(total, args[0]);
-        if (store.values.has(day)) add(day, args[0]);
+        if (!store.values.delete(held)) return 1;
+        const kept = store.values.has(total);
+        for (const key of [total, day]) if (store.values.has(key)) add(key, args[0]);
         if (!args[1]) for (const key of [device, address]) if (store.values.has(key)) add(key, -1);
-        return 1;
+        return kept ? 1 : 0;
       }
-      const [cost, dayLimit, totalLimit, perDevice, perAddress, ends, dayExpires] = args;
+      const [cost, dayLimit, totalLimit, perDevice, perAddress, ends, dayExpires, , maxTries, trying] = args;
       const left = Math.max(0, Math.min(perDevice - get(device), perAddress - get(address)));
-      const verdict = get(total) + cost > totalLimit ? "event" : get(day) + cost > dayLimit ? "day" : left === 0 ? "device" : "ok";
-      if (!script.includes("'SET'") || verdict !== "ok") return [verdict, left];
+      const verdict = store.values.has(day) && !store.values.has(total) ? "lost" : get(total) + cost > totalLimit ? "event" : get(day) + cost > dayLimit ? "day" : left === 0 ? "device" : "ok";
+      if (!script.includes("'SET'")) {
+        if (verdict === "ok" && get(tries) >= maxTries) return ["device", 0];
+        if (verdict === "ok" && trying) { add(tries, 1); store.expires.set(tries, ends); }
+        return [verdict, left];
+      }
+      if (verdict !== "ok") return [verdict, left];
       add(day, cost); add(total, cost); add(device, 1); add(address, 1); store.values.set(held, 1);
       store.expires.set(day, dayExpires).set(device, ends).set(address, ends);
       return ["ok", left - 1];
     },
   }),
 }));
+function runLua(script: string, keys: string[], args: number[]): unknown {
+  const list = (values: (string | number)[]) => `{${values.map((value) => `'${value}'`).join(",")}}`;
+  const program = `
+local values, expires = {${[...store.values].map(([key, value]) => `['${key}']='${value}'`).join(",")}}, {}
+local function add(key, by) values[key] = string.format('%d', tonumber(values[key] or '0') + tonumber(by)) return tonumber(values[key]) end
+local commands = {
+  GET = function(key) return values[key] or false end,
+  EXISTS = function(key) return values[key] and 1 or 0 end,
+  DEL = function(key) local had = values[key] and 1 or 0; values[key] = nil; return had end,
+  SET = function(key, value) values[key] = value return { ok = 'OK' } end,
+  INCRBY = add,
+  INCR = function(key) return add(key, 1) end,
+  DECR = function(key) return add(key, -1) end,
+  EXPIREAT = function(key, at) expires[key] = values[key] and at return values[key] and 1 or 0 end,
+}
+redis = { call = function(name, ...) return commands[name](...) end }
+KEYS, ARGV = ${list(keys)}, ${list(args)}
+local answer = (function() ${script} end)()
+if type(answer) == 'table' then print('list', answer[1], math.tointeger(answer[2])) else print('number', math.tointeger(answer)) end
+for key, value in pairs(values) do print('value', key, value) end
+for key, at in pairs(expires) do if at then print('expires', key, at) end end`;
+  const [answer, ...rest] = execFileSync("pandoc", ["lua", "-"], { input: program, encoding: "utf8" }).trim().split("\n").map((line) => line.split("\t"));
+  store.values.clear();
+  for (const [kind, key, value] of rest) (kind === "value" ? store.values : store.expires).set(key, Number(value));
+  return answer[0] === "list" ? [answer[1], Number(answer[2])] : Number(answer[1]);
+}
 const { GET, POST } = await import("./route");
 
 const SECRET_TEXT = "UPSTREAM-SAYS-THIS";
@@ -65,6 +102,7 @@ beforeEach(() => {
   store.values.clear();
   store.expires.clear();
   store.down = false;
+  store.meanwhile = () => {};
   said.length = 0;
   model.mockReset().mockImplementation(async () => paintedAnswer(0.056));
   vi.stubGlobal("fetch", model);
@@ -162,7 +200,8 @@ describe("what is asked of the visitor", () => {
       expect([response.status, await response.json()]).toEqual([422, { code: "photo", reason }]);
     }
     expect(model).not.toHaveBeenCalled();
-    expect(store.values.size).toBe(0);
+    // Only the tries were counted.
+    expect([...store.values].map(([key, value]) => [key.split(":")[3], value])).toEqual([["tries", cases.length]]);
   });
 });
 
@@ -190,6 +229,18 @@ describe("money", () => {
     expect(await (await status()).json()).toEqual({ code: "day_full", left: PER_DEVICE, opensAt: "2027-01-01T00:00:00.000Z" });
   });
 
+  it("the hour it opens belongs to the moment it was asked, also when the day ends before the answer", async () => {
+    vi.stubEnv("NEWYEAR_DAY_USD", "0");
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T08:59:59.990+09:00") });
+    for (const ask of [post, status]) {
+      vi.setSystemTime(new Date("2027-01-01T08:59:59.990+09:00"));
+      store.meanwhile = () => vi.setSystemTime(new Date("2027-01-01T09:00:00.010+09:00"));
+      const response = await ask();
+      if (ask === post) expect(response.headers.get("retry-after")).toBe("1");
+      expect(await response.json()).toMatchObject({ code: "day_full", opensAt: "2027-01-01T00:00:00.000Z" });
+    }
+  });
+
   it("a new day starts at 09:00 in Seoul, for the money and for the device; the event's total goes on", async () => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T08:59:00+09:00") });
     for (let i = 0; i < PER_DEVICE; i++) await post();
@@ -202,7 +253,7 @@ describe("money", () => {
   });
 
   it("the event's total ends it, without a day on which it opens again", async () => {
-    vi.stubEnv("NEWYEAR_TOTAL_USD", "0.17");
+    vi.stubEnv("NEWYEAR_TOTAL_USD", String((HOLD + 50_000) / 1e6));
     expect((await post()).status).toBe(200);
     const response = await post();
     expect([response.status, await response.json()]).toEqual([410, { code: "event_full" }]);
@@ -223,7 +274,7 @@ describe("money", () => {
     ["a broken connection says nothing", async () => { throw new TypeError("fetch failed"); }, HOLD],
     ["no picture, but a cost", async () => Response.json({ data: [], usage: { cost: 0.03 } }), 30_000],
     ["a picture without a cost", async () => paintedAnswer(), HOLD],
-    ["dearer than what was held", async () => paintedAnswer(0.2), 200_000],
+    ["dearer than what was held", async () => paintedAnswer(0.5), 500_000],
   ])("%s", async (_, reply, left) => {
     model.mockImplementation(reply);
     await post();
@@ -241,6 +292,37 @@ describe("money", () => {
     model.mockImplementation(async () => { store.down = true; return paintedAnswer(0.056); });
     expect((await post()).status).toBe(200);
     expect(spent("day:")).toBe(HOLD);
+    expect(said).toEqual(["newyear: not_settled 0.056"]);
+  });
+
+  it("a call dearer than what was held can pass the limit once; nothing is bought after it", async () => {
+    vi.stubEnv("NEWYEAR_DAY_USD", String(HOLD / 1e6));
+    model.mockImplementation(async () => paintedAnswer(0.5));
+    expect((await post()).status).toBe(200);
+    expect(await (await post()).json()).toMatchObject({ code: "day_full" });
+    expect(model).toHaveBeenCalledTimes(1);
+    expect(spent("day:")).toBe(500_000);
+  });
+
+  it("a total that is gone while the day has money in it closes the event, and a settlement does not make it again", async () => {
+    model.mockImplementation(async () => {
+      for (const key of store.values.keys()) if (key.endsWith("total")) store.values.delete(key);
+      return paintedAnswer(0.056);
+    });
+    expect((await post()).status).toBe(200);
+    expect(said).toEqual(["newyear: not_settled 0.056"]);
+    for (const response of [await post(), await status()]) expect([response.status, await response.json()]).toEqual([404, { code: "closed" }]);
+    expect(said.slice(1)).toEqual(["newyear: total_lost", "newyear: total_lost"]);
+    expect(model).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([["production", "omd:newyear:", "open"], ["preview", "omd:newyear:preview:", "day_full"], [undefined, "omd:newyear:local:", "day_full"]])("%s counts in its own keys with its own limits", async (place, root, code) => {
+    vi.stubEnv("VERCEL_ENV", place);
+    model.mockImplementation(async () => new Response("", { status: 502 }));
+    for (let i = 0; i < 10; i++) await post({}, { "x-forwarded-for": `198.51.100.${i}` });
+    expect([...store.values.keys()].every((key) => key.startsWith(root) && /^(day|total|device|address|hold|tries)(:|$)/.test(key.slice(root.length)))).toBe(true);
+    // Ten holds are three dollars.
+    expect(await (await status()).json()).toMatchObject({ code });
   });
 });
 
@@ -257,6 +339,17 @@ describe("three pictures a day for one device", () => {
     expect((await post({}, { "user-agent": "new" })).status).toBe(429);
   });
 
+  it("an address stops after sixty tries, before its photo is opened, even when none was painted", async () => {
+    const opened = vi.spyOn(FormData.prototype, "get");
+    for (let i = 0; i < PER_ADDRESS_TRIES; i++) expect((await post({ photo: Buffer.from("no picture") }, { "user-agent": `b${i}` })).status).toBe(422);
+    opened.mockClear();
+    const response = await post();
+    expect([response.status, await response.json()]).toEqual([429, { code: "device_full", opensAt: expect.any(String) }]);
+    expect(opened).not.toHaveBeenCalled();
+    expect(await (await status()).json()).toMatchObject({ code: "device_full", left: 0 });
+    expect((await post({}, { "x-forwarded-for": "198.51.100.1" })).status).toBe(200);
+  });
+
   it.each([["refused", async () => upstreamError(403)], ["failed", async () => new Response("", { status: 502 })]])("a %s picture does not count", async (_, reply) => {
     model.mockImplementation(reply);
     for (let i = 0; i < PER_DEVICE + 1; i++) await post();
@@ -270,7 +363,7 @@ describe("three pictures a day for one device", () => {
     expect(kept).not.toContain("203.0.113.7");
     expect(kept).not.toContain("phone");
     const ends = Date.parse("2027-01-02T09:00:00+09:00") / 1000;
-    for (const kind of ["device:", "address:"]) expect([...store.expires].find(([key]) => key.includes(kind))?.[1]).toBe(ends);
+    for (const kind of ["device:", "address:", "tries:"]) expect([...store.expires].find(([key]) => key.includes(kind))?.[1]).toBe(ends);
   });
 
   it("asking for the state spends nothing", async () => {
