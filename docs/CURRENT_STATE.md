@@ -6,11 +6,11 @@
 
 **첫 답에서 살아 있는 것** (원문: `docs/archive/state/CURRENT_STATE-2026-12-29-afternoon.md`): 브랜드 페이지의 일은 DESIGN.md를 잘 내주고 에이전트에게 잘 넘기는 것, 글은 펼치지 않고 복사만. 허락이 필요한 로고도 모두 로고로(흑백도 됨), 요청이 오면 내린다. 레퍼런스 확충과 MCP 고도화. 피클, Muse, dots에 실제로 연결해 시험. 한중일 자료가 많다는 느낌을 은근히. README와 소개 글도 고쳐도 된다.
 
-보고 페이지(지금 계정): https://claude.ai/artifact/SAbWM1iLc5GLYTwVLgYFFH (slug `cbcb6cec-045c-4ee0-832f-d5f300a2885c`, 판 `12/30-9`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
+보고 페이지(지금 계정): https://claude.ai/artifact/SAbWM1iLc5GLYTwVLgYFFH (slug `cbcb6cec-045c-4ee0-832f-d5f300a2885c`, 판 `12/30-11`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
 
-**아홉째 답(12/30 16:10):** 「홍보글 … 졸리로 만든것도 살려서 두개 글」, 「세번째 글은 살리고, 두번째 글은 앞에 두 글 반응보고」, 「나머진 추천대로 ㄱㄱ」. → 붕어빵 글 게시(16:16 Threads, 16:18 X, 주소와 답글 기록: `~/.omd-workers/video/together/posted.json`), 정답 답글은 19:21에 예약(이 세션 안의 예약이라 세션이 끊기면 손으로 단다). 버튼 퀴즈는 멈춤. **답 대기: 페이지 둘**(졸리 영상 글을 올릴 때, 추천 1/2 낮 / Vercel 프리뷰 설정을 대신 켜기). 승인된 것: 열두 느낌, OpenAI, 12/31 저녁에 열기, 하루 30달러, 붕어빵 골목, 둘째 블로그 글(영상 글 뒤), #186 합치고 104 내리기(예시가 바뀐 화면을 보여 준 뒤). 앞 답: 같은 폴더 `…-1625.md`.
+**아홉째 답(12/30 16:10):** 「홍보글 … 졸리로 만든것도 살려서 두개 글」, 「두번째 글은 앞에 두 글 반응보고」, 「나머진 추천대로 ㄱㄱ」. → 붕어빵 글을 내가 올려 버림(16:23 「내가 보고 올릴건데」). **글은 올리지도 예약하지도 지우지도 않는다. 준비만 하고 오너가 직접 올린다.** Threads 글은 내려감, X 글은 남음. 예약 취소. 버튼 퀴즈는 멈춤. 16:27 「첫 게시물은 X도 졸리 영상 버전」, 「본문 초안 다시」 → 초안 세 가지씩. 붕어빵은 둘째 글. **답 대기: 페이지 1~5번**. 승인된 것: 열두 느낌, OpenAI, 12/31 저녁에 열기, 하루 30달러, 붕어빵 골목, 둘째 블로그 글(영상 글 뒤), #186 합치고 104 내리기(예시가 바뀐 화면을 보여 준 뒤).
 
-**행사:** `docs/research/2026-12-30-newyear/plan.md`와 `styles.md`. 에이전트 newyear-page가 #188 가지에서 화면과 엔진을 만드는 중(지시서: 보고 폴더의 `newyear/brief-page/`), 끝나면 Astra 검수. 12/31 낮 프리뷰, 오너 확인 뒤 저녁에 열기. 옷은 바꾸지 않는다. `OMD_OPENAI_API_KEY`는 운영에만 있고 프리뷰에는 없다. 104는 remove-104가 #186 가지에서 내리는 중.
+**행사:** `docs/research/2026-12-30-newyear/plan.md`와 `styles.md`. 에이전트 newyear-page가 #188 가지에서 화면과 엔진을 만드는 중, 끝나면 Astra 검수. 12/31 낮 프리뷰, 오너 확인 뒤 저녁에 열기. 옷은 바꾸지 않는다. `OMD_OPENAI_API_KEY`는 운영에만 있고 프리뷰에는 없다. 104는 remove-104가 #186 가지에서 내리는 중.
 
 올릴 자료: `~/Downloads/omd-launch-1230/붕어빵/`, 글은 `~/.omd-workers/video/together/posts-bungeo.json`. 넷째, 다섯째 답: `docs/archive/state/CURRENT_STATE-2026-12-30-noon.md`(X는 영어, Threads는 한국어).
 
