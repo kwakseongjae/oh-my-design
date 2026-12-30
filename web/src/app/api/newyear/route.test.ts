@@ -234,8 +234,11 @@ describe("money", () => {
     const waiting = new Promise<void>((resolve) => { finish = resolve; });
     model.mockImplementation(async () => { await waiting; return paintedAnswer(0.056); });
     const all = Array.from({ length: 8 }, (_, i) => post({}, { "x-forwarded-for": `198.51.100.${i}` }));
-    await vi.waitFor(() => expect(model).toHaveBeenCalledTimes(2));
-    await expect(Promise.race(all).then((r) => r.status)).resolves.toBe(429);
+    // The money of a painting that is done counts at its real cost, so none may finish before the last request has asked.
+    const turnedAway: number[] = [];
+    for (const one of all) void one.then((r) => turnedAway.push(r.status));
+    await vi.waitFor(() => expect(turnedAway).toEqual(Array(6).fill(429)), { timeout: 20_000 });
+    expect(model).toHaveBeenCalledTimes(2);
     finish();
     expect((await Promise.all(all)).map((r) => r.status).sort()).toEqual([200, 200, 429, 429, 429, 429, 429, 429]);
     expect(spent("day:")).toBe(112_000);
@@ -392,6 +395,10 @@ describe("failures of unknown cost", () => {
 
   it("at once: the tenth stops the next, and those already painting are still settled", async () => {
     vi.stubEnv("VERCEL_ENV", "production");
+    const fail = model.getMockImplementation()!;
+    let finish = () => {};
+    const waiting = new Promise<void>((resolve) => { finish = resolve; });
+    model.mockImplementation(async (...call) => { if (model.mock.calls.length === 12) finish(); await waiting; return fail(...call); });
     await Promise.all(Array.from({ length: 12 }, (_, i) => post({}, from(i))));
     expect(spent("total")).toBe(12 * UNKNOWN);
     expect((await post({}, from(99))).status).toBe(503);
