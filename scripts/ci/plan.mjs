@@ -97,6 +97,7 @@ export const RULES = [
   ['web/__tests__/{catalog-integrity,reference-quality,reference-ast-fleet,evidence-integrity}.test.ts', 'catalog', 'web', 'types'],
   ['web/{__tests__/**,**.test.ts,**.test.tsx}', 'web', 'types'],
   ['web/scripts/**', 'core', 'package', 'catalog', 'web', 'types', 'capture', 'site'],
+  ['web/src/data/refusing-sites.json', 'core', 'package', 'catalog', 'web', 'types', 'capture', 'site'], // inside the collector that ships
   ['web/src/{lib,data}/**', 'core', 'catalog', 'web', 'types', 'capture', 'site'],
   ['web/public/schema/**', 'core', 'web', 'site'],
   ['web/public/llms*.txt', 'catalog', 'web', 'site'],
