@@ -107,10 +107,11 @@
 /* the window over the page, and the notice */
 .ny-window{width:min(480px,100vw - 32px);max-width:none;max-height:min(780px,100dvh - 32px);margin:auto;padding:0;border:0;border-radius:var(--sq-r-panel);background:var(--sq-paper);color:var(--sq-ink);overflow:auto;overscroll-behavior:contain}
 .ny-window::backdrop{background:rgba(19,19,26,.5)}
-.ny-window>div{padding:26px 22px 22px;outline:none}
+.ny-window>div{padding:26px 22px 0;outline:none}
+.ny-close{position:sticky;bottom:0;margin-top:12px;padding:12px 0 22px;background:linear-gradient(transparent,var(--sq-paper) 12px)}
 .ny-window h2{font-size:21px}
 .ny-window>div>p{margin-top:8px;font-size:15px;color:var(--sq-ink-2)}
-.ny-window .ny-btn{margin-top:12px}
+.ny-window a.ny-btn{margin-top:12px}
 .ny .ny-keep{width:100%;height:auto;margin-top:16px;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 .ny-notice dl{display:grid;gap:14px;margin:18px 0 8px}
 .ny-notice dt{font-size:13px;font-weight:600;line-height:1.5;color:var(--sq-ink-2)}
@@ -129,6 +130,7 @@
   .ny-row,.ny-chips,.ny-mini{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
   .ny-row{gap:10px;padding:9px 20px 6px;scroll-padding:0 20px}
   .ny-row button{width:min(150px,41vw)}
+  .ny-row button:only-child{width:210px}
   .ny-foot{position:sticky;bottom:0;margin-top:auto;padding:26px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--sq-paper) 24px)}
   .ny-foot .ny-fine{margin-top:11px}
   .ny-two{display:flex;flex-direction:column;padding:0 20px}
@@ -163,6 +165,7 @@
   .ny-rows h2{margin-bottom:10px;font-size:18px}
   .ny-row{gap:18px}
   .ny-row button{flex:1 1 0;min-width:0}
+  .ny-rows section:only-child{width:260px;margin-inline:auto}
   .ny-row img{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
   .ny-row button:hover img{transform:translateY(-4px)}
   .ny-foot{display:flex;flex-direction:column;align-items:center;margin-top:auto}

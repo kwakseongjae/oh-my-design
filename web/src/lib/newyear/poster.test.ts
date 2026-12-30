@@ -43,7 +43,7 @@ describe("the twelve looks", () => {
     expect(said.includes("AI로 그린 그림")).toBe(look !== "baemin");
   });
   /** Over the picture, on black or on white, whichever is worse; a box without a colour takes the picture's own. */
-  const GROUND: Partial<Record<Look, string>> = { toss: "#2f7df6", karrot: "#feede7", line: "#02c446", apple: "#f4f4f6", linear: "#08090a", baemin: "#0cefd3" };
+  const GROUND: Partial<Record<Look, string>> = { line: "#02c446", linear: "#08090a" };
   it.each(LOOKS)("%s: that line can be read, 4.5 to 1", (look) => {
     const { shapes } = poster(look), at = shapes.findIndex((shape) => shape.kind === "text" && shape.text.includes("oh-my-design.kr/2027")), line = shapes[at] as TextShape;
     const under = shapes.slice(0, at).findLast((shape) => shape.kind === "box" && shape.x <= leftOf(line) && shape.x + shape.w >= leftOf(line) + widthOf(line) && shape.y < line.y && shape.y + shape.h > line.y);

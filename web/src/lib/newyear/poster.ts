@@ -144,6 +144,7 @@ export function compose(look: Look, words: Words, measureType: MeasureType): Pos
       const beside = measureType(lines[0], set.type) * size < WIDTH - 62 - notice - 30 - 62;
       const bottom = title(set, beside ? box : { ...box, h: 270 }, { x: 62, top: beside ? 60 : 104, color: "#1a1c20" });
       text(`우리 동네 · 1월 1일${year ? " · 붉은 양의 해" : ""}`, pretendard(500, -0.02), { x: 68, top: bottom + 21, size: 36, color: "#868b94" });
+      shapes.push({ kind: "box", x: WIDTH - 62 - notice - 14, y: 62, w: notice + 28, h: 38, round: 10, color: ground });
       text(MADE_BY_AI, pretendard(500, -0.01), { x: WIDTH - 62, top: 70, size: 22, align: "right", color: "#7f6250" });
       clear = { below: bottom + 21 + 36 + 24, most: 200 };
       break;
@@ -182,7 +183,9 @@ export function compose(look: Look, words: Words, measureType: MeasureType): Pos
       shapes.push({ kind: "fade", y: HEIGHT * 0.88, h: HEIGHT * 0.12, from: 0.25, up: true });
       const bottom = title(set, box, { x: WIDTH / 2, top: 92 + slack * 0.455, align: "center", color: "#1d1d1f" });
       text("새해 복 많이 받으세요.*", pretendard(500, -0.025), { x: WIDTH / 2, top: bottom + 29, size: 42, align: "center", color: "#6e6e73" });
-      text(`* 복의 양은 사람에 따라 다를 수 있습니다. ${MADE_BY_AI}`, pretendard(500, -0.01), { x: WIDTH / 2, top: HEIGHT - 52, size: 22, align: "center", color: "#6e6e73" });
+      const foot = `* 복의 양은 사람에 따라 다를 수 있습니다. ${MADE_BY_AI}`, w = measureType(foot, pretendard(500, -0.01)) * 22 + 28;
+      shapes.push({ kind: "box", x: (WIDTH - w) / 2, y: HEIGHT - 60, w, h: 38, round: 10, color: ground });
+      text(foot, pretendard(500, -0.01), { x: WIDTH / 2, top: HEIGHT - 52, size: 22, align: "center", color: "#6e6e73" });
       clear = { below: bottom + 29 + 42 + 40, most: 140 };
       break;
     }

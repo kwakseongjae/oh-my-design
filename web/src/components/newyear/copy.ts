@@ -1,6 +1,6 @@
 /**
- * Words of the New Year page (해요체), approved with the mock-ups on 2026-12-30. The notice's words are the owner's, to the letter;
- * the line about the number in the browser came with the review of the same day.
+ * Words of the New Year page (해요체), approved with the mock-ups on 2026-12-30. The notice's words are the owner's; what they say
+ * about sending again and about the number in the browser came with the reviews of the same day.
  */
 import type { App } from "@/lib/newyear/browser";
 import type { Trouble } from "@/lib/newyear/ask";
@@ -13,7 +13,7 @@ export const ADDRESS = "https://oh-my-design.kr/2027";
 
 const inSeoul = (at: Date | number) => new Date(at).toLocaleDateString("sv", { timeZone: "Asia/Seoul" });
 const [, END_MONTH, END_DAY] = inSeoul(ENDS_AT).split("-").map(Number);
-const ENDED = `AI로 그리는 느낌은 ${END_MONTH}월 ${END_DAY}일 아침 9시까지였어요.`;
+const END = `${END_MONTH}월 ${END_DAY}일 아침 9시까지`, ENDED = `AI로 그리는 느낌은 ${END}였어요.`;
 
 export const COPY = {
   meta: {
@@ -36,7 +36,7 @@ export const COPY = {
     opening: "사진을 여는 중이에요",
     looks: "느낌",
     people: "저와 사진 속 모두가 만 19세 이상이고, 모두 동의했어요.",
-    abroad: "사진을 AI로 그리려고 미국의 OpenAI로 보내요. 저희는 남기지 않고, OpenAI는 최대 30일 보관할 수 있어요.",
+    abroad: "사진을 AI로 그리려고 미국 OpenAI로 보내요. 저희는 남기지 않고 OpenAI는 최대 30일, 법에 따라 더 보관해요.",
     more: "보내기 전에 읽을 안내",
     unticked: "두 가지에 모두 동의하면 만들 수 있어요.",
     home: ["사진이 휴대폰 밖으로 나가지 않아요", "배민 느낌은 AI 없이 이 화면에서 바로 만들어요. 아이와 함께 찍은 사진도 괜찮아요."],
@@ -97,9 +97,9 @@ export const COPY = {
       ["보내는 것", "고르신 사진 한 장과 느낌. 인사말과 이름은 보내지 않아요."],
       ["쓰는 까닭", "포스터 그림을 그리려고 보내요."],
       ["받는 곳", "OpenAI(미국)로 가요."],
-      ["보내는 때", "“포스터 만들기”를 누를 때 암호화된 연결로 보내요."],
+      ["보내는 때", "“포스터 만들기”를 누를 때 암호화된 연결로 보내요. 그림을 받지 못해 “다시 해 보기”를 누르면 사진을 한 번 더 보내요."],
       ["보관", "저희는 사진도 포스터도 저장하지 않아요. OpenAI는 나쁜 쓰임을 막으려고 보낸 내용을 최대 30일 보관할 수 있어요. 법에 따라 더 오래 보관할 수도 있어요. 학습에는 쓰지 않아요."],
-      ["브라우저에 남는 것", "하루 세 장까지 세려고 임의의 번호 하나를 넣어 두고, 아침 9시에 지워요."],
+      ["브라우저에 남는 것", "하루 세 장까지 세려고, 페이지를 열 때 임의의 번호 하나를 넣어 두고 아침 9시에 지워요."],
       ["원하지 않으면", "동의하지 않아도 돼요. ‘배민 느낌’은 사진을 보내지 않고 휴대폰 안에서 만들어요."],
       ["쓸 수 있는 사람", "만 19세 이상이에요."],
     ],
@@ -120,7 +120,7 @@ const counts = (counted: boolean | undefined) => ({ true: "이번 한 장은 하
 export function troubleWords({ code, counted, wait = 0, opensAt }: Trouble, now = new Date()): TroubleWords {
   // The day turns at nine, so after midnight it opens again today. After the last day it does not open again.
   const tomorrow = !opensAt || inSeoul(new Date(opensAt)) !== inSeoul(now), last = Boolean(opensAt) && new Date(opensAt!).getTime() >= ENDS_AT;
-  const opens = last ? "AI로 그리는 느낌은 오늘까지예요." : `AI로 그리는 느낌은 ${tomorrow ? "내일" : "오늘"} 아침 9시에 다시 열려요.`;
+  const opens = last ? `AI로 그리는 느낌은 ${END}예요.` : `AI로 그리는 느낌은 ${tomorrow ? "내일" : "오늘"} 아침 9시에 다시 열려요.`;
   const later = last ? START : { label: tomorrow ? "내일 다시 올게요" : "아침에 다시 올게요", act: "first" } as const, today = tomorrow ? "오늘" : "지금";
   switch (code) {
     case "refused": return { title: ["이 사진으로는", "그리지 못했어요"], text: `다른 사진을 골라 주세요. ${counts(counted)}`, actions: [OTHER_PHOTO, BAEMIN] };

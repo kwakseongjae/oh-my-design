@@ -13,7 +13,7 @@ export function Window({ label, close, onClose, children }: { label: string; clo
     <dialog ref={dialog} className="ny-window" aria-label={label} onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
       <div ref={inside} tabIndex={-1}>
         {children}
-        <button type="button" className="ny-btn ny-btn-quiet" onClick={() => dialog.current?.close()}>{close}</button>
+        <div className="ny-close"><button type="button" className="ny-btn ny-btn-quiet" onClick={() => dialog.current?.close()}>{close}</button></div>
       </div>
     </dialog>
   );

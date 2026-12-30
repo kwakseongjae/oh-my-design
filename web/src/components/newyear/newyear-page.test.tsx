@@ -9,7 +9,9 @@ import { LOOKS, LOOK_NAMES, type Look } from "@/lib/newyear/looks";
 import { START } from "@/lib/newyear/words";
 import { ADDRESS, NEWYEAR_PATH, troubleWords } from "./copy";
 import type { Consent } from "@/lib/newyear/ask";
+import { First } from "./first";
 import { PhotoStep } from "./photo-step";
+import { PosterStep } from "./poster-step";
 import { TroubleStep } from "./trouble-step";
 import { WordsForm } from "./words-form";
 
@@ -52,11 +54,11 @@ describe("while it is open", () => {
       "보내는 것 고르신 사진 한 장과 느낌. 인사말과 이름은 보내지 않아요.",
       "쓰는 까닭 포스터 그림을 그리려고 보내요.",
       "받는 곳 OpenAI(미국)로 가요.",
-      "보내는 때 “포스터 만들기”를 누를 때 암호화된 연결로 보내요.",
+      "보내는 때 “포스터 만들기”를 누를 때 암호화된 연결로 보내요. 그림을 받지 못해 “다시 해 보기”를 누르면 사진을 한 번 더 보내요.",
       "보관 저희는 사진도 포스터도 저장하지 않아요. OpenAI는 나쁜 쓰임을 막으려고 보낸 내용을 최대 30일 보관할 수 있어요. 법에 따라 더 오래 보관할 수도 있어요. 학습에는 쓰지 않아요.",
       "원하지 않으면 동의하지 않아도 돼요. ‘배민 느낌’은 사진을 보내지 않고 휴대폰 안에서 만들어요.",
       "쓸 수 있는 사람 만 19세 이상이에요.",
-      "브라우저에 남는 것 하루 세 장까지 세려고 임의의 번호 하나를 넣어 두고, 아침 9시에 지워요.",
+      "브라우저에 남는 것 하루 세 장까지 세려고, 페이지를 열 때 임의의 번호 하나를 넣어 두고 아침 9시에 지워요.",
       CONTACT_EMAIL,
     ]) expect(text).toContain(said);
   });
@@ -64,8 +66,8 @@ describe("while it is open", () => {
 
 describe("the consents", () => {
   const photo = { canvas: { width: 4, height: 3 } as HTMLCanvasElement, jpeg: new Blob() };
-  const step = (look: Look, consent: Consent) => renderToStaticMarkup(
-    <PhotoStep photo={photo} opening={false} look={look} consent={consent} notice={null} onLook={nothing} onConsent={nothing} onChange={nothing} onMake={nothing} />,
+  const step = (look: Look, consent: Consent, over = false) => renderToStaticMarkup(
+    <PhotoStep photo={photo} opening={false} over={over} look={look} consent={consent} notice={null} onLook={nothing} onConsent={nothing} onChange={nothing} onMake={nothing} />,
   );
   const ready = (html: string) => html.includes('aria-disabled="false"');
   it("are two, in the approved words, and both are needed", () => {
@@ -73,7 +75,7 @@ describe("the consents", () => {
     expect(html.match(/type="checkbox"/g)).toHaveLength(2);
     expect(html).not.toContain('checked=""');
     expect(html).toContain("저와 사진 속 모두가 만 19세 이상이고, 모두 동의했어요.");
-    expect(html).toContain("사진을 AI로 그리려고 미국의 OpenAI로 보내요. 저희는 남기지 않고, OpenAI는 최대 30일 보관할 수 있어요.");
+    expect(html).toContain("사진을 AI로 그리려고 미국 OpenAI로 보내요. 저희는 남기지 않고 OpenAI는 최대 30일, 법에 따라 더 보관해요.");
     expect(html).toContain('href="/2027/notice"');
     expect([[false, false], [true, false], [false, true], [true, true]].map(([people, abroad]) => ready(step("toss", { people, abroad })))).toEqual([false, false, false, true]);
   });
@@ -81,6 +83,14 @@ describe("the consents", () => {
     const html = step(look, { people: false, abroad: false });
     expect(html.includes('type="checkbox"')).toBe(look !== "baemin");
     expect(ready(html)).toBe(look === "baemin");
+  });
+  it("once the event is over no screen offers a look that needs them", () => {
+    const browser = { app: null, system: "ios" } as const, looks = (html: string) => new Set([...html.matchAll(/\/newyear\/([a-z]+)(?:-small)?\.webp/g)].map(([, look]) => look));
+    const poster = (look: Look) => renderToStaticMarkup(<PosterStep poster={{ look, picture: {} as HTMLCanvasElement }} slow={false} over typed={START} onTyped={nothing} browser={browser} swatches={[]} count={600} onMore={nothing} />);
+    expect(looks(renderToStaticMarkup(<First opening={false} over browser={browser} onBegin={nothing} />))).toEqual(new Set(["baemin"]));
+    expect(looks(step("baemin", { people: false, abroad: false }, true))).toEqual(new Set(["baemin"]));
+    expect(looks(poster("toss"))).toEqual(new Set(["baemin"]));
+    expect(poster("baemin")).not.toContain("같은 사진으로 하나 더");
   });
 });
 
@@ -104,6 +114,7 @@ describe("when there is no picture", () => {
   it("on the last day it does not say that it opens again", () => {
     const { text, actions } = troubleWords({ code: "day_full", opensAt: "2027-01-08T00:00:00.000Z" }, new Date("2027-01-07T12:00:00Z"));
     expect(text).not.toContain("다시 열려요");
+    expect(text).toContain("AI로 그리는 느낌은 1월 8일 아침 9시까지예요.");
     expect(actions.map(({ label }) => label)).toEqual(["배민 느낌으로 만들기", "처음으로"]);
   });
   it("it says whether one of the three is gone, or that nobody knows", () => {
