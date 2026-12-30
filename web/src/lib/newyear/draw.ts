@@ -151,9 +151,16 @@ function drawShape(context: Context, shape: Shape, scale: number, sky: () => str
   context.restore();
 }
 
-interface Sky { /** At which part of its height a picture stops being empty. */ start: number; color: string }
+interface Sky {
+  color: string;
+  /** Between which parts of its height the picture shows something; 0 and 1 when it does so up to the edge. */
+  start: number;
+  end: number;
+  /** Nothing is cut off at the left or the right. */
+  apart: boolean;
+}
 const skies = new WeakMap<Picture, Sky>();
-/** The plain upper part of a picture: its colour, and how far down it goes before something stands out from it. */
+/** The plain ground of a picture, by its first line, and where something stands out from it. */
 function skyOf(picture: Picture): Sky {
   let sky = skies.get(picture);
   if (!sky) {
@@ -161,13 +168,11 @@ function skyOf(picture: Picture): Sky {
     small.drawImage(picture, 0, 0, w, h);
     const { data } = small.getImageData(0, 0, w, h), at = (x: number, y: number, c: number) => data[(y * w + x) * 4 + c];
     const mean = [0, 1, 2].map((c) => { let sum = 0; for (let x = 0; x < w; x++) sum += at(x, 1, c); return Math.round(sum / w); });
-    let row = 0;
-    for (; row < h; row++) {
-      let apart = 0;
-      for (let x = 0; x < w; x++) if (Math.hypot(...mean.map((value, c) => at(x, row, c) - value)) > 44) apart++;
-      if (apart >= 3) break;
-    }
-    skies.set(picture, sky = { start: row / h, color: `#${mean.map((value) => value.toString(16).padStart(2, "0")).join("")}` });
+    const stands = (x: number, y: number) => Math.hypot(...mean.map((value, c) => at(x, y, c) - value)) > 44;
+    const rows = Array.from({ length: h }, (_, y) => { let count = 0; for (let x = 0; x < w; x++) if (stands(x, y)) count++; return count >= 3; });
+    const first = rows.indexOf(true), sides = [0, w - 1].flatMap((x) => rows.map((_, y) => stands(x, y)));
+    sky = { color: `#${mean.map((value) => value.toString(16).padStart(2, "0")).join("")}`, start: first < 0 ? 1 : first / h, end: (rows.lastIndexOf(true) + 1) / h, apart: sides.filter(Boolean).length < 2 };
+    skies.set(picture, sky);
   }
   return sky;
 }
@@ -175,6 +180,7 @@ function skyOf(picture: Picture): Sky {
 /** The picture fills the poster's width. Moved down, it leaves a strip that its own empty top, turned over, fills. */
 function drawPicture(context: Context, picture: Picture, { from, clear }: Poster) {
   const height = HEIGHT - from, scale = Math.max(WIDTH / picture.width, height / picture.height), w = picture.width * scale, h = picture.height * scale;
+  if (clear?.above) return drawBetween(context, picture, { w, h, below: clear.below, above: clear.above });
   const start = clear ? skyOf(picture).start * h : 0, down = clear ? Math.max(0, Math.min(clear.below - from - start, clear.most, start)) : 0;
   context.save();
   context.imageSmoothingQuality = "high";
@@ -184,6 +190,32 @@ function drawPicture(context: Context, picture: Picture, { from, clear }: Poster
     context.scale(1, -1);
     // One line over the seam.
     context.drawImage(picture, 0, 0, picture.width, (down + 1) / scale, 0, -1, w, down + 1);
+  }
+  context.restore();
+}
+
+/**
+ * Where a picture of things on one plain colour goes, so that all of them stand between two lines: moved, and made smaller if
+ * they are taller than that. Cut off at the bottom it stays down there; too tall all the same, it keeps clear of the upper line,
+ * where the faces are.
+ */
+export function between({ start, end, apart }: Omit<Sky, "color">, height: number, below: number, above: number): { size: number; y: number } {
+  const size = apart && end < 1 ? Math.min(1, Math.max(0.8, (above - below) / ((end - start) * height))) : 1;
+  const highest = below - start * height * size, lowest = above - end * height * size;
+  return { size, y: end === 1 ? Math.max(0, highest) : Math.max(highest, Math.min(lowest, 0)) };
+}
+
+/** Its ground goes on to the poster's edges. */
+function drawBetween(context: Context, picture: Picture, { w, h, below, above }: { w: number; h: number; below: number; above: number }) {
+  const { size, y } = between(skyOf(picture), h, below, above), wide = w * size, tall = h * size, x = (WIDTH - wide) / 2;
+  const across = [[0, 1, 0, x], [0, picture.width, x, wide], [picture.width - 1, 1, x + wide, WIDTH - x - wide]];
+  const down = [[0, 1, 0, y], [0, picture.height, y, tall], [picture.height - 1, 1, y + tall, HEIGHT - y - tall]];
+  context.save();
+  context.imageSmoothingQuality = "high";
+  // The edges first, a little longer than they need to be, so that no seam shows.
+  for (const [i, j] of [[0, 0], [2, 0], [0, 2], [2, 2], [1, 0], [1, 2], [0, 1], [2, 1], [1, 1]]) {
+    const [sx, sw, dx, dw] = across[i], [sy, sh, dy, dh] = down[j], lapX = i === 1 ? 0 : 1, lapY = j === 1 ? 0 : 1;
+    if (dw > 0.01 && dh > 0.01) context.drawImage(picture, sx, sy, sw, sh, dx - (i === 2 ? lapX : 0), dy - (j === 2 ? lapY : 0), dw + lapX, dh + lapY);
   }
   context.restore();
 }

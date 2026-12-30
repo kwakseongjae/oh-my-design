@@ -47,8 +47,8 @@ export interface Poster {
   from: number;
   /** What is behind the type and in front of the picture, and the type. */
   shapes: Shape[];
-  /** The picture may move down so that what it shows starts below this line, by no more than `most`. Not given: it stays. */
-  clear?: { below: number; most: number };
+  /** The picture may move down so that what it shows starts below this line, by no more than `most`; given `above`, it ends above that one too. Not given: it stays. */
+  clear?: { below: number; most: number; above?: number };
   /** Every word on it, by faces: what must have come before it is drawn. */
   texts: { text: string; faces: readonly Face[] }[];
   /** Said to the visitor: set in another face because of these syllables; left out because no face has them. */
@@ -166,10 +166,10 @@ export function compose(look: Look, words: Words, measureType: MeasureType): Pos
         if (answer.x > 330) for (const [i, note] of ["읽음", "오전 12:00"].entries()) text(note, plain("lineseed", 0), { x: 302, top: bottom - 72 + i * 32.4, size: 24, lineHeight: 1.35, align: "right", color: "#d2ffe3" });
       }
       const foot = `${year ? "2027 붉은 양의 해 · " : ""}${MADE_BY_AI}`, w = measureType(foot, plain("lineseed", -0.01)) * 22 + 32;
-      // Seen only when a long greeting has pushed the stickers down to it.
+      // Seen only when a sticker is cut off by the lower edge.
       shapes.push({ kind: "box", x: (WIDTH - w) / 2, y: HEIGHT - 62, w, h: 40, round: 20 });
       text(foot, plain("lineseed", -0.01), { x: WIDTH / 2, top: HEIGHT - 52, size: 22, align: "center", color: "#d2ffe3" });
-      clear = { below: bottom + 20, most: 120 };
+      clear = { below: bottom + 20, most: 120, above: HEIGHT - 72 };
       break;
     }
     case "apple": {

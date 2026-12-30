@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { between } from "./draw";
 import { canDraw, settable, type Face } from "./faces";
 import { fit } from "./fit";
 import { LOOKS, LOOK_NAMES, LOOK_ROWS, type Look } from "./looks";
@@ -72,6 +73,23 @@ describe("every greeting on every look", () => {
     const below = made.clear?.below ?? (look === "baemin" ? made.from : 440);
     for (const line of lines) expect(line.y).toBeLessThan(below);
   });
+});
+
+describe("라인's stickers stand between the bubbles and the last line", () => {
+  const at = (start: number, end: number, apart = true) => {
+    const { size, y } = between({ start: start / 1350, end: end / 1350, apart }, 1350, 364, 1278);
+    return { size, from: Math.round(y + start * size), to: Math.round(y + end * size) };
+  };
+  it("where they are when they fit, moved when they do not", () => {
+    expect(at(390, 1125)).toEqual({ size: 1, from: 390, to: 1125 });
+    expect(at(300, 1100)).toEqual({ size: 1, from: 364, to: 1164 });
+    expect(at(410, 1300)).toEqual({ size: 1, from: 388, to: 1278 });
+  });
+  it("smaller when they are too tall, but not when one is cut off at a side", () => {
+    expect(at(360, 1330)).toMatchObject({ from: 364, to: 1278 });
+    expect(at(360, 1330, false)).toMatchObject({ size: 1, from: 364 });
+  });
+  it("one that is cut off below stays at the lower edge", () => expect(at(405, 1350)).toEqual({ size: 1, from: 405, to: 1350 }));
 });
 
 describe("the faces", () => {
