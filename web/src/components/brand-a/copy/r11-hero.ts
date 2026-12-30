@@ -4,8 +4,8 @@
  * Round 12 (owner 2026-10-21): a keycap picks which company the hero chat shows, so the chat copy is
  * per card kind — what the company's product is (lib/landing-a/chat-data.server.ts KIND) — and names
  * the company through {name}, the name its keycap shows (Hangul only on /ko). Each locale still opens
- * on its own representative company (ko Toss, ja pixiv, en Linear, zh-tw 104), whose prompt reads
- * exactly as it did in round 11.
+ * on its own representative company (ko Toss, ja pixiv, en Linear, zh-tw udn), and the first three prompts read
+ * exactly as they did in round 11.
  * Names, amounts, dates and counts in the example cards are generic and made up; every colour, size,
  * radius and button value the cards render comes from the company's verified DESIGN.md tokens, never
  * from here.
@@ -32,7 +32,7 @@ export interface CardText {
 }
 
 /** What a company's product is decides its card (chat-data.server.ts KIND). */
-export const HERO_KINDS = ["transfer", "artwork", "issue", "job", "product", "booking", "article", "task"] as const;
+export const HERO_KINDS = ["transfer", "artwork", "issue", "product", "booking", "article", "task"] as const;
 export type HeroKind = (typeof HERO_KINDS)[number];
 
 /** One card kind's chat: the request, the reasoning and the card. {name} is the company. */
@@ -125,19 +125,6 @@ const KO: R11HeroCopy = {
           rows: [],
           tags: ["ENG-142", "진행 중"],
           cta: "내게 배정",
-        },
-      },
-      job: {
-        prompt: "{name} 스타일로 채용 공고 카드 만들어줘",
-        label: "예시 대화: 에이전트가 {name} DESIGN.md로 채용 공고 카드를 만드는 과정",
-        file: "JobCard.tsx",
-        think: "채용 공고 카드에는 직무, 회사, 급여, 지원 버튼이 들어가야 해요. {name} DESIGN.md를 읽고 색과 글자 크기, 버튼 값은 거기 적힌 그대로 쓸게요.",
-        card: {
-          title: "UI/UX 디자이너",
-          sub: "디자인 컨설팅 회사 · 서울",
-          rows: [["급여", "연봉 4,500만~6,000만 원"], ["경력", "3년 이상"]],
-          tags: [],
-          cta: "지원하기",
         },
       },
       product: {
@@ -265,19 +252,6 @@ const EN: R11HeroCopy = {
           cta: "Assign to me",
         },
       },
-      job: {
-        prompt: "Make a job card in {name}'s style",
-        label: "Example conversation: an agent builds a job card from {name}'s DESIGN.md",
-        file: "JobCard.tsx",
-        think: "A job card needs the role, the company, the pay and an apply button. I'll read {name}'s DESIGN.md and use its colours, type sizes and button values exactly as written.",
-        card: {
-          title: "UI/UX Designer",
-          sub: "Design consultancy · Remote",
-          rows: [["Salary", "$85k–$110k"], ["Experience", "3+ years"]],
-          tags: [],
-          cta: "Apply",
-        },
-      },
       product: {
         prompt: "Make a product carousel in {name}'s style",
         label: "Example conversation: an agent builds a product carousel from {name}'s DESIGN.md",
@@ -401,19 +375,6 @@ const JA: R11HeroCopy = {
           rows: [],
           tags: ["ENG-142", "進行中"],
           cta: "自分に割り当て",
-        },
-      },
-      job: {
-        prompt: "{name}風の求人カードを作って",
-        label: "会話の例：エージェントが{name}のDESIGN.mdから求人カードを作るまで",
-        file: "JobCard.tsx",
-        think: "求人カードには、職種、会社、給与、応募ボタンが要ります。{name}のDESIGN.mdを読み、色・文字サイズ・ボタンの値は書かれているとおりに使います。",
-        card: {
-          title: "UI/UXデザイナー",
-          sub: "デザインコンサルティング会社・東京都",
-          rows: [["給与", "年収 450万〜600万円"], ["経験", "3年以上"]],
-          tags: [],
-          cta: "応募する",
         },
       },
       product: {
@@ -541,19 +502,6 @@ const ZH_TW: R11HeroCopy = {
           cta: "指派給我",
         },
       },
-      job: {
-        prompt: "用{name}的風格做一張職缺卡片",
-        label: "對話範例：AI 程式助理用{name}的 DESIGN.md 做出職缺卡片",
-        file: "JobCard.tsx",
-        think: "職缺卡片需要職稱、公司、待遇和應徵按鈕。我先讀{name}的 DESIGN.md，色彩、字級和按鈕數值都照檔案寫的用。",
-        card: {
-          title: "UI/UX 設計師",
-          sub: "設計顧問公司・台北市",
-          rows: [["待遇", "月薪 45,000～60,000 元"], ["經歷", "3 年以上"]],
-          tags: [],
-          cta: "應徵",
-        },
-      },
       product: {
         prompt: "用{name}的風格做一個商品輪播",
         label: "對話範例：AI 程式助理用{name}的 DESIGN.md 做出商品輪播",
@@ -641,8 +589,8 @@ export function getR11Hero(locale: SiteLocale): R11HeroCopy {
 }
 
 /* kana, hanzi and full-width forms: in Traditional Chinese copy a Latin or digit edge of a name is
-   set off from them by a space ("用 KakaoBank 的風格", "我先讀 104人力銀行的 DESIGN.md"), as the
-   round-11 copy wrote "用 104 的風格"; Japanese runs them together ("pixiv風の…") and Korean and
+   set off from them by a space ("用 KakaoBank 的風格", "我先讀 KakaoBank 的 DESIGN.md");
+   Japanese runs them together ("pixiv風の…") and Korean and
    English templates already carry their spaces. */
 const CJK_CHAR = /[぀-ヿ㐀-鿿豈-﫿＀-￯]/;
 const LATIN_EDGE = /[A-Za-z0-9]/;

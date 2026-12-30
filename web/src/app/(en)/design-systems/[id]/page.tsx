@@ -48,10 +48,12 @@ function refName(id: string): string {
 /**
  * "{Name} DESIGN.md — Colors, Typography, Components" (owner decision 3,
  * 2026-10-20: the title and the h1 both say "{Name} DESIGN.md"; URLs unchanged).
- * The suffix steps down so the title stays within 60 characters where it can.
+ * The suffix steps down so the title stays within 60 characters where it can, and
+ * is left out where the file holds no values.
  */
-function detailTitle(name: string): string {
+function detailTitle(id: string, name: string): string {
   const head = `${name} DESIGN.md`;
+  if (!REGISTRY_BY_ID[id].tokens) return head;
   for (const tail of [" — Colors, Typography, Components", " — Colors & Typography"]) {
     if ((head + tail).length <= 60) return head + tail;
   }
@@ -84,7 +86,7 @@ export async function generateMetadata({
   const editorial = getReferenceEnglishEditorial(id);
   // "{Name} DESIGN.md" + a short suffix; no site suffix, as before: the brand
   // and the file name are the part a result needs to show.
-  const title = detailTitle(name);
+  const title = detailTitle(id, name);
   return {
     title,
     description: desc,

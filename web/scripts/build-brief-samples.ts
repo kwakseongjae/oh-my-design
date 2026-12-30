@@ -28,7 +28,7 @@ function sourceOf(entry: (typeof REGISTRY)[number]): BriefSource {
   return {
     id: entry.id, country: entry.country, name: entry.name, ...(/\p{Script=Hangul}/u.test(entry.displayName) ? { nameKo: entry.displayName } : {}),
     status: quality.status === "legacy_snapshot" ? "legacy" : quality.status, ...(quality.verifiedAt ? { verifiedAt: quality.verifiedAt } : {}),
-    urls: { page, raw: `${SITE}/${entry.id}/design.md`, ...(hasKoDetail(entry.country, quality.status) ? { page_ko: `${SITE}/ko/design-systems/${entry.id}` } : {}) },
+    urls: { page, raw: `${SITE}/${entry.id}/design.md`, ...(hasKoDetail(entry.id, entry.country, quality.status) ? { page_ko: `${SITE}/ko/design-systems/${entry.id}` } : {}) },
     frontmatter: (parseV3(markdown) as { frontmatter: Record<string, unknown> }).frontmatter, sections: sectionsOf(markdown),
     fromProse: entry.tokens?.source === "prose-derived", substituteMeasurements: sidecar.fonts?.substitutes, readOn: (path) => sidecar.verification_v2?.claims?.[path]?.captured,
   };

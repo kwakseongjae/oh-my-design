@@ -61,10 +61,10 @@ export interface RelatedRef {
   id: string;
   name: string;
   category: string;
-  primaryColor: string;
+  primaryColor?: string;
 }
 
-function hexToRgb(hex: string): [number, number, number] | null {
+function hexToRgb(hex = ""): [number, number, number] | null {
   const m = hex.replace("#", "").match(/.{2}/g);
   if (!m || m.length < 3) return null;
   return [parseInt(m[0], 16), parseInt(m[1], 16), parseInt(m[2], 16)];

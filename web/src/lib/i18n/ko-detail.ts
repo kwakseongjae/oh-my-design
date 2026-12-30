@@ -11,6 +11,10 @@
  * be the thin near-duplicate page IA-PLAN Phase 3 warns about, so it keeps
  * only its English page and declares no Korean pair.
  *
+ * One page is kept beside that scope: 104 had its Korean page while it was
+ * verified. Its values were taken out on 2026-12-30 (its site restricts
+ * automated tools), and the address goes on answering, with what is left.
+ *
  * This predicate is the single source for the Korean route's static params,
  * the hreflang pair on both pages, the sitemap and every link into a Korean
  * page. If two of those disagreed, a page would claim a twin that 404s.
@@ -18,13 +22,10 @@
 
 export type QualityStatus = "verified_v2" | "partial" | "legacy_snapshot";
 
-export function hasKoDetail(country: string, status: QualityStatus | undefined): boolean {
-  return country === "KR" || status === "verified_v2";
-}
+const KEPT: ReadonlySet<string> = new Set(["104"]);
 
-/** Same predicate over the search index's short tier code (v / p / l). */
-export function hasKoDetailShort(country: string, tier: "v" | "p" | "l"): boolean {
-  return country === "KR" || tier === "v";
+export function hasKoDetail(id: string, country: string, status: QualityStatus | undefined): boolean {
+  return country === "KR" || status === "verified_v2" || KEPT.has(id);
 }
 
 export const KO_CATALOG_PATH = "/ko/design-systems";

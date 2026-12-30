@@ -59,17 +59,6 @@ const COUNTRY_LABELS: Record<string, string> = {
   US: 'United States',
 };
 
-function extractPrimaryColor(md: string, fallback: string): string {
-  const section2 = md.match(/## 2\. Color Palette.*?\n([\s\S]*?)(?=## 3\.)/);
-  if (section2) {
-    const m = section2[1].match(/\*\*([^*]+)\*\*\s*\(`(#[0-9a-fA-F]{6})`\).*?(?:primary|brand|CTA|main)/i);
-    if (m) return m[2];
-    const first = section2[1].match(/`(#[0-9a-fA-F]{6})`/);
-    if (first) return first[1];
-  }
-  return fallback;
-}
-
 function extractBackground(md: string): string {
   const quickRef = md.match(/Quick Color Reference[\s\S]*?(?:Page\s+)?Background.*?[(`](#[0-9a-fA-F]{6})[)`]/i);
   if (quickRef) return quickRef[1];
@@ -152,15 +141,15 @@ export async function GET() {
       // 2026-09-30 this list skipped the last two and fell to a §2 regex, which
       // returned the first hex it found: the grid painted kakao #111111 and 11st
       // #FFFFFF while their detail pages showed #fee500 and #ff0038 (45 refs).
-      // The regex now runs only when a reference has no primary_color at all.
+      // Null for a reference that holds no values.
       return {
         id: e.id,
         name: e.displayName,
         category: CATEGORY_LABELS[e.category] || e.category,
         country: COUNTRY_LABELS[e.country] || e.country,
         countryCode: e.country, // raw 2-letter for client locale matching
-        primaryColor: resolvePrimaryColor(e) || extractPrimaryColor(md, e.primaryColor),
-        background: e.tokens?.colors?.canvas || e.tokens?.colors?.background || e.tokens?.color?.background || extractBackground(md),
+        primaryColor: resolvePrimaryColor(e),
+        background: e.tokens ? e.tokens.colors?.canvas || e.tokens.colors?.background || e.tokens.color?.background || extractBackground(md) : null,
         hot: hotIds.has(e.id),
         pop: popMap.get(e.id) ?? 0,        // select-counter score, for Popular sort + blend
         added: e.added ?? null,            // first-added date, for New sort + recency boost

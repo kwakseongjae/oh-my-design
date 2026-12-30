@@ -27,10 +27,12 @@ describe("resolvePrimaryColor", () => {
 
   it("matches the expression /api/references used before it was shared, for every reference", () => {
     const drift = REGISTRY.filter((e) => {
-      const old = e.tokens?.colors?.primary || e.tokens?.colors?.brand || e.tokens?.color?.primary || e.primaryColor;
+      const old = e.tokens?.colors?.primary || e.tokens?.colors?.brand || e.tokens?.color?.primary || e.primaryColor || null;
       return old !== resolvePrimaryColor(e);
     }).map((e) => e.id);
     expect(drift).toEqual([]);
+    // 104 holds no values, so there is none to give.
+    expect(REGISTRY.filter((e) => resolvePrimaryColor(e) === null).map((e) => e.id)).toEqual(REGISTRY.filter((e) => !e.tokens).map((e) => e.id));
   });
 });
 

@@ -82,7 +82,7 @@ export function summaryFor(asked: string): Summary {
   else absent.push("verified_at");
   if (quality.nextReverifyAt) summary.next_reverify_at = quality.nextReverifyAt;
   else absent.push("next_reverify_at");
-  if (hasKoDetail(entry.country, quality.status)) summary.urls.page_ko = `${SITE}/ko/design-systems/${id}`;
+  if (hasKoDetail(id, entry.country, quality.status)) summary.urls.page_ko = `${SITE}/ko/design-systems/${id}`;
   else absent.push("urls.page_ko");
   if (quality.status !== "verified_v2") {
     summary.trust = "unverified";

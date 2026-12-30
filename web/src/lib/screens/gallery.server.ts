@@ -41,7 +41,7 @@ export function readGallery(locale: GalleryLocale, env: Env = process.env): Gall
     const ref = REGISTRY_BY_ID[m.slug];
     if (!ref) return [];
     const name = locale === "ko" ? ref.displayName || ref.name : ref.name;
-    const href = detailHrefFor(locale, m.slug, hasKoDetail(ref.country, REFERENCE_QUALITY_BY_ID[m.slug]?.status));
+    const href = detailHrefFor(locale, m.slug, hasKoDetail(m.slug, ref.country, REFERENCE_QUALITY_BY_ID[m.slug]?.status));
     const shots: GalleryShot[] = m.cards
       .filter((c) => !c.blocked && c.stills.length > 0)
       .map((c) => ({ slug: m.slug, key: c.key, type: c.type, title: c.title, state: c.state, stills: c.stills }));

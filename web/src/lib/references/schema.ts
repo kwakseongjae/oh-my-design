@@ -33,8 +33,8 @@ export interface ReferenceAstIdentity {
   readonly country: string;
   readonly category: string;
   readonly homepage: string;
-  /** Brand/asset color. This is intentionally not the UI primary token. */
-  readonly brandColor: ReferenceAstValue<string>;
+  /** Brand/asset color. This is intentionally not the UI primary token. Null where the entry holds no values. */
+  readonly brandColor: ReferenceAstValue<string> | null;
   readonly logo: {
     readonly type: "favicon" | "simpleicons" | "github";
     readonly slug: string;
@@ -86,7 +86,7 @@ export interface ReferenceAst {
 }
 
 export interface ReferenceAstFoundations {
-  readonly brandColor: ReferenceAstValue<string>;
+  readonly brandColor: ReferenceAstValue<string> | null;
   readonly primary: ReferenceAstValue<string> | null;
   readonly canvas: ReferenceAstValue<string> | null;
   readonly foreground: ReferenceAstValue<string> | null;

@@ -50,7 +50,7 @@ export async function runListReferences(input: z.infer<typeof InputSchema>) {
       country: ref.ast?.identity.country ?? c,
       category: ref.ast?.identity.category ?? cat,
       primaryColor: ref.ast?.foundations.primary?.value ?? null,
-      brandColor: ref.ast?.foundations.brandColor.value ?? (fm.primary_color as string | undefined) ?? null,
+      brandColor: ref.ast?.foundations.brandColor?.value ?? (fm.primary_color as string | undefined) ?? null,
       qualityStatus: ref.ast?.quality.status ?? null,
       verifiedAt: ref.ast?.quality.verifiedAt ?? null,
       hasOfficialDs: officialDs,

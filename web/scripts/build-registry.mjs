@@ -51,14 +51,16 @@ function fail(file, msg) {
 }
 
 function validate(fm, file) {
-  for (const k of ['id','name','country','category','homepage','primary_color','verified']) {
+  // An entry that holds no values at all has no colour to name either (104: its site restricts automated tools).
+  const holdsValues = fm.tokens && Object.keys(fm.tokens).length > 0;
+  for (const k of ['id','name','country','category','homepage', ...(holdsValues || fm.primary_color !== undefined ? ['primary_color'] : []), 'verified']) {
     if (!fm[k] || typeof fm[k] !== 'string' || !fm[k].trim()) fail(file, `missing/invalid '${k}'`);
   }
   if (!VALID_COUNTRIES.has(fm.country)) fail(file, `country '${fm.country}' not in ${[...VALID_COUNTRIES].join('|')}`);
   if (!fm.logo || typeof fm.logo !== 'object') fail(file, `missing 'logo' object`);
   if (!VALID_LOGO_TYPES.has(fm.logo.type)) fail(file, `logo.type '${fm.logo.type}' invalid`);
   if (!fm.logo.slug || typeof fm.logo.slug !== 'string') fail(file, `logo.slug missing`);
-  if (!/^#[0-9a-fA-F]{6}$/.test(fm.primary_color)) fail(file, `primary_color '${fm.primary_color}' not hex`);
+  if (fm.primary_color !== undefined && !/^#[0-9a-fA-F]{6}$/.test(fm.primary_color)) fail(file, `primary_color '${fm.primary_color}' not hex`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fm.verified)) fail(file, `verified '${fm.verified}' not YYYY-MM-DD`);
   // Optional `added` = the date this reference first landed (drives the time-windowed
   // NEW badge). Distinct from `verified` (last re-checked), which bumps on re-audits.
@@ -134,7 +136,7 @@ for (const id of ids) {
   if (/^tokens:/m.test(fmYaml)) {
     try { fullFrontmatter = yaml.load(fmYaml); }
     catch (e) { fail(file, `has a 'tokens:' block but frontmatter is not valid YAML: ${e.message}`); }
-    if (fullFrontmatter && fullFrontmatter.tokens) {
+    if (fullFrontmatter && fullFrontmatter.tokens && Object.keys(fullFrontmatter.tokens).length) {
       validateTokens(fullFrontmatter.tokens, file);
       tokens = fullFrontmatter.tokens;
     }
@@ -146,7 +148,7 @@ for (const id of ids) {
     country: fm.country,
     category: fm.category,
     homepage: fm.homepage,
-    primaryColor: fm.primary_color,
+    ...(fm.primary_color ? { primaryColor: fm.primary_color } : {}),
     logo: { type: fm.logo.type, slug: fm.logo.slug },
     verified: fm.verified,
   };
@@ -185,7 +187,8 @@ const TYPES = `export interface RefEntry {
   readonly country: 'KR' | 'US' | 'JP' | 'TW' | 'CN' | 'UK' | 'DE' | 'FR' | 'IT' | 'FI' | 'NL' | 'SE' | 'ES' | 'LT' | 'NO' | 'DK' | 'AT' | 'EE' | 'CZ' | 'RO' | 'BE' | 'CH' | 'HK';
   readonly category: string;
   readonly homepage: string;
-  readonly primaryColor: string;
+  /** Absent only where the entry holds no values at all. */
+  readonly primaryColor?: string;
   readonly logo: { readonly type: 'favicon' | 'simpleicons' | 'github'; readonly slug: string };
   readonly verified: string;
   readonly added?: string;
@@ -225,7 +228,7 @@ const entryLines = entries.map(e => {
   const dsBlock = e.ds
     ? `, ds: { name: ${literal(e.ds.name)}, url: ${literal(e.ds.url)}, type: ${literal(e.ds.type)}, description: ${literal(e.ds.description)}${e.ds.ogImage ? `, ogImage: ${literal(e.ds.ogImage)}` : ''} }`
     : '';
-  return `  { id: ${literal(e.id)}, name: ${literal(e.name)}, displayName: ${literal(e.displayName)}${e.localName ? `, localName: ${literal(e.localName)}` : ''}, country: ${literal(e.country)}, category: ${literal(e.category)}, homepage: ${literal(e.homepage)}, primaryColor: ${literal(e.primaryColor)}, logo: { type: ${literal(e.logo.type)}, slug: ${literal(e.logo.slug)} }, verified: ${literal(e.verified)}${e.added ? `, added: ${literal(e.added)}` : ''}${e.tokens ? `, tokens: ${JSON.stringify(e.tokens)}` : ''}${dsBlock} }`;
+  return `  { id: ${literal(e.id)}, name: ${literal(e.name)}, displayName: ${literal(e.displayName)}${e.localName ? `, localName: ${literal(e.localName)}` : ''}, country: ${literal(e.country)}, category: ${literal(e.category)}, homepage: ${literal(e.homepage)}, ${e.primaryColor ? `primaryColor: ${literal(e.primaryColor)}, ` : ''}logo: { type: ${literal(e.logo.type)}, slug: ${literal(e.logo.slug)} }, verified: ${literal(e.verified)}${e.added ? `, added: ${literal(e.added)}` : ''}${e.tokens ? `, tokens: ${JSON.stringify(e.tokens)}` : ''}${dsBlock} }`;
 }).join(',\n');
 
 const out = `${header}\n\n${TYPES}\n\nexport const REGISTRY: readonly RefEntry[] = [\n${entryLines},\n] as const;\n\nexport const REGISTRY_BY_ID: Readonly<Record<string, RefEntry>> = Object.freeze(\n  Object.fromEntries(REGISTRY.map(e => [e.id, e]))\n);\n\n/** Convenience helper — single homepage URL by id (replaces homepage-urls.ts). */\nexport function getHomepageUrl(id: string): string | null {\n  return REGISTRY_BY_ID[id]?.homepage ?? null;\n}\n`;

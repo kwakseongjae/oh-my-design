@@ -18,7 +18,6 @@
 .sq-x-cf{font-size:var(--cf-fs);font-weight:var(--cf-fw);line-height:var(--cf-lh,normal);color:var(--cf-fg,inherit)}
 .sq-x-body{color:var(--body)}
 .sq-x-meta{color:var(--meta)}
-.sq-x-link{color:var(--link,inherit)}
 .sq-x-stack{display:flex;flex-direction:column;gap:4px}
 
 /* the claimed card: fill, radius, border, padding when the component names one */
@@ -53,10 +52,6 @@
 .sq-x-ledger{display:flex;flex-direction:column}
 .sq-x-entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:12px;padding-block:12px;border-bottom:1px solid var(--line,transparent)}
 .sq-x-entry:first-child{border-top:1px solid var(--line,transparent)}
-
-/* 104: postings on the company card */
-.sq-x-jobs{display:flex;flex-direction:column;gap:12px}
-.sq-x-job{display:flex;flex-direction:column;gap:2px;background:var(--c-bg,transparent);border:1px solid var(--c-bd,transparent);border-radius:var(--c-r,0);padding:var(--c-pad,16px)}
 
 /* LINE: chat rows, the unread count on the notification badge */
 .sq-x-chats{display:flex;flex-direction:column;gap:18px}

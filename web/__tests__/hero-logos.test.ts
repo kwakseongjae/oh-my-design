@@ -129,7 +129,7 @@ describe("hero keycaps", () => {
   it("picker chips: genuine logo where stored, else glyph", () => {
     const gen = getLandingData("en").gen;
     const logos = gen.filter((g) => g.logo).map((g) => g.id);
-    expect(logos).toEqual(["toss", "karrot", "kakaobank", "banksalad", "freee", "line", "104"]);
+    expect(logos).toEqual(["toss", "karrot", "kakaobank", "banksalad", "freee", "line"]);
     for (const g of gen.filter((x) => x.logo)) expect(svgText(g.logo!), g.id).toBeTruthy();
   });
 

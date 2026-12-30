@@ -1,7 +1,7 @@
 /* Round-11 journey copy (docs/REDESIGN_R11_PLAN_2026-10-20.md W2, owner items 8–11). Written natively
  * per locale in the same shape; Korean is plain 해요체. Sample-screen copy follows the page locale; names,
  * merchants and employers are generic, never real businesses or people. Amounts stay in the company's own
- * currency (KRW for the Korean picks, JPY for freee, TWD for 104), written the way each language writes it;
+ * currency (KRW for the Korean picks, JPY for freee), written the way each language writes it;
  * English writes "KRW", not ₩, which the self-hosted Pretendard subset does not carry (KakaoBank and
  * Banksalad set their screens in it). {f} = the brand face's family, {s} = a measured substitute's family. */
 import type { SiteLocale } from "@/lib/i18n/site-locales";
@@ -34,8 +34,6 @@ export interface JourneyCopy {
     readonly assets: { readonly caption: string; readonly total: string; readonly rows: readonly (readonly [string, string])[]; readonly cta: string };
     /** freee: accounting entries (date, description, amount) */
     readonly ledger: { readonly title: string; readonly rows: readonly Row3[]; readonly cta: string };
-    /** 104: job postings (title, employer, place and pay) */
-    readonly job: { readonly title: string; readonly jobs: readonly Row3[]; readonly cta: string };
     /** LINE: chat list (name, last message, time, unread count) */
     readonly chats: { readonly title: string; readonly rows: readonly (readonly [string, string, string, number])[] };
   };
@@ -97,14 +95,6 @@ const EN: JourneyCopy = {
         ["10/15", "Sales deposit", "+¥52,000"],
       ],
       cta: "Add entry",
-    },
-    job: {
-      title: "Jobs for you",
-      jobs: [
-        ["Frontend engineer", "A software company", "Taipei · NT$45,000–60,000/mo"],
-        ["UI designer", "A design studio", "New Taipei · NT$40,000–52,000/mo"],
-      ],
-      cta: "Apply",
     },
     chats: {
       title: "Chats",
@@ -175,14 +165,6 @@ const KO: JourneyCopy = {
       ],
       cta: "거래 추가",
     },
-    job: {
-      title: "추천 공고",
-      jobs: [
-        ["프론트엔드 개발자", "소프트웨어 회사", "타이베이 · 월 NT$45,000~60,000"],
-        ["UI 디자이너", "디자인 스튜디오", "신베이 · 월 NT$40,000~52,000"],
-      ],
-      cta: "지원하기",
-    },
     chats: {
       title: "대화",
       rows: [
@@ -252,14 +234,6 @@ const JA: JourneyCopy = {
       ],
       cta: "取引を登録",
     },
-    job: {
-      title: "おすすめの求人",
-      jobs: [
-        ["フロントエンドエンジニア", "ソフトウェア企業", "台北市・月給 NT$45,000〜60,000"],
-        ["UIデザイナー", "デザインスタジオ", "新北市・月給 NT$40,000〜52,000"],
-      ],
-      cta: "応募する",
-    },
     chats: {
       title: "トーク",
       rows: [
@@ -328,14 +302,6 @@ const ZH_TW: JourneyCopy = {
         ["10/15", "營收入帳", "+52,000 日圓"],
       ],
       cta: "新增交易",
-    },
-    job: {
-      title: "為你推薦的職缺",
-      jobs: [
-        ["前端工程師", "軟體公司", "台北市・月薪 45,000~60,000 元"],
-        ["UI 設計師", "設計工作室", "新北市・月薪 40,000~52,000 元"],
-      ],
-      cta: "立即應徵",
     },
     chats: {
       title: "聊天",

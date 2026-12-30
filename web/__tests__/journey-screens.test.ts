@@ -56,9 +56,9 @@ function render(id: string, locale: SiteLocale) {
 }
 
 describe("journey sample screens", () => {
-  it("covers the seven picks, each with its own screen kind", () => {
-    expect([...GEN_UI_IDS]).toEqual(["toss", "karrot", "kakaobank", "banksalad", "freee", "line", "104"]);
-    expect(new Set(Object.values(GEN_UI_SCREEN)).size).toBe(7);
+  it("covers the six picks, each with its own screen kind", () => {
+    expect([...GEN_UI_IDS]).toEqual(["toss", "karrot", "kakaobank", "banksalad", "freee", "line"]);
+    expect(new Set(Object.values(GEN_UI_SCREEN)).size).toBe(6);
     for (const id of GEN_UI_IDS) expect(genSpec(id, "en"), id).toBeTruthy();
   });
 
@@ -194,8 +194,8 @@ describe("journey faces", () => {
   it("never renders a proprietary or absent face as the brand's", () => {
     expect(modes("toss")).toEqual(["none", "none", "none", "none"]);
     expect(face("toss", "ko")).toMatchObject({ family: "Toss Product Sans", css: "var(--sq-f-ko)" });
-    expect(modes("104")).toEqual(["none", "none", "none", "none"]);
-    expect(face("104", "zh-tw")).toMatchObject({ family: null, css: "var(--sq-f-tc)" });
+    // a company that names no face at all: the page's own
+    expect(faceFor({ ...genSpec("toss", "zh-tw")!, famT: null, famD: null }, "zh-tw", [])).toMatchObject({ mode: "none", family: null, css: "var(--sq-f-tc)" });
   });
 
   it("uses a measured substitute only for its own script, labelled", () => {

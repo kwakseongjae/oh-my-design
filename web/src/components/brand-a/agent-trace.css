@@ -133,11 +133,9 @@ button.sq-at-row:focus-visible,.sq-at-sum:focus-visible{outline:2px solid var(--
 .sq-ex-ic-s{display:inline-grid;place-items:center;width:16px;height:16px}
 .sq-ex-ic-s svg{width:16px;height:16px}
 
-/* issue (Linear) · job (104): the company's own card component, its padding inline */
-.sq-ex-issue,.sq-ex-job{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:400px}
+/* issue (Linear): the company's own card component, its padding inline */
+.sq-ex-issue{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:400px}
 .sq-ex-issue>.sq-ex-btn{margin-top:12px}
-.sq-ex-kv{display:grid;width:100%;margin:4px 0 2px}
-.sq-ex-job>.sq-ex-btn{align-self:stretch;margin-top:12px}
 .sq-ex-prop img{display:block}
 /* a picked company's request re-enters (chat-demo.tsx keys the bubble by pick) */
 .sq-msg-new{animation:sq-at-rise .32s cubic-bezier(.2,.8,.2,1) both}

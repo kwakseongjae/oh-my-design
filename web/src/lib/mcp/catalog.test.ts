@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { REGISTRY } from "@/data/registry.generated";
 import { REFERENCE_QUALITY, REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
+import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { readReferenceSource } from "../../../scripts/lib/reference-source.mjs";
 import { compareReferences, getComponentStates, getDesignMd, getTokens, sectionsOf, summaryFor } from "./catalog";
 import { CATALOG, TOKEN_GROUPS } from "./contracts";
@@ -103,7 +104,7 @@ it("slices actual headings without cutting at code samples", () => {
 it("matches Korean detail routing and omits invented Hangul names for every reference", () => {
   for (const entry of REGISTRY) {
     const summary = summaryFor(entry.id);
-    expect(!!summary.urls.page_ko).toBe(entry.country === "KR" || REFERENCE_QUALITY_BY_ID[entry.id].status === "verified_v2");
+    expect(!!summary.urls.page_ko).toBe(hasKoDetailId(entry.id));
     expect(summary.display_name_ko).toBe(/[가-힣ᄀ-ᇿ㄰-㆏]/u.test(entry.displayName) ? entry.displayName : undefined);
   }
 });

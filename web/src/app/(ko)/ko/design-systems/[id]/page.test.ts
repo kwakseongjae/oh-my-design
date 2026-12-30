@@ -7,7 +7,7 @@ import { generateMetadata as generateEnMetadata } from "@/app/(en)/design-system
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { KO_DETAIL_IDS, koName } from "@/lib/i18n/ko-detail.server";
-import { detailHrefFor, hasKoDetailShort } from "@/lib/i18n/ko-detail";
+import { detailHrefFor, hasKoDetail } from "@/lib/i18n/ko-detail";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { brandNotes } from "@/lib/brand-page/notes.server";
 import { FIELDS, fieldOf } from "@/data/brand-fields";
@@ -24,9 +24,9 @@ async function render(id: string): Promise<string> {
 }
 
 describe("Korean item page scope", () => {
-  it("covers every Korean reference plus every verified one, and nothing else", async () => {
+  it("covers every Korean reference plus every verified one, keeps 104's address, and nothing else", async () => {
     const expected = REGISTRY.filter(
-      (r) => r.country === "KR" || REFERENCE_QUALITY_BY_ID[r.id]?.status === "verified_v2",
+      (r) => r.country === "KR" || r.id === "104" || REFERENCE_QUALITY_BY_ID[r.id]?.status === "verified_v2",
     ).map((r) => r.id);
     expect([...KO_DETAIL_IDS]).toEqual(expected);
     expect((await generateStaticParams()).map((p) => p.id)).toEqual(expected);
@@ -36,7 +36,7 @@ describe("Korean item page scope", () => {
 
   it("links from /ko to the Korean page only where one exists", () => {
     expect(detailHrefFor("ko", "toss", true)).toBe("/ko/design-systems/toss");
-    expect(detailHrefFor("ko", "x", hasKoDetailShort("US", "l"))).toBe("/design-systems/x");
+    expect(detailHrefFor("ko", "x", hasKoDetail("x", "US", "legacy_snapshot"))).toBe("/design-systems/x");
     expect(detailHrefFor("en", "toss", true)).toBe("/design-systems/toss");
   });
 });
