@@ -39,7 +39,7 @@
   .bp-roles .kit-all ul{grid-template-columns:1fr}
   .bp-stage{padding:26px 12px;min-height:120px}
   /* A desktop bar on a phone would be a thread: it stays legible and is moved with a finger. */
-  .bp-stage[data-wide]{display:block;overflow-x:auto;overscroll-behavior-x:contain}
+  .bp-stage[data-wide]{display:block;justify-items:start;overflow-x:auto;overscroll-behavior-x:contain}
   .bp-stage[data-wide] .bp-fit{--s:max(.56,min(1,tan(atan2(100cqw,calc(var(--w)*1px)))))}
   .bp-cap{padding:16px 18px 18px}
   .bp-sizes[data-placed] li{grid-template-columns:minmax(0,1fr);gap:3px;padding:13px 0}
