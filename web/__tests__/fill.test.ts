@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import sharp from "sharp";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { compile, stateWords } from "../../scripts/fill/compile.mjs";
 import { drawnWith, readFile_ } from "../../scripts/fill/file.mjs";
 import { inkOf, weigh } from "../../scripts/fill/icons.mjs";
@@ -14,7 +14,9 @@ import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
 import { hashOf } from "../../scripts/fill/look.mjs";
 import { markFor } from "../../scripts/fill/marks.mjs";
 import { agreement, partsOf, plainColour } from "../../scripts/fill/published.mjs";
+import { elementsOf, findParts, STYLES } from "../../scripts/fill/page-read.mjs";
 import { refusalIn } from "../../scripts/fill/robots.mjs";
+import { picture } from "../../scripts/fill/sweep.mjs";
 import { toCover } from "../../scripts/fill/veil.mjs";
 import { koreanOf, prepare, sourceOf, textOf } from "../../scripts/fill/write.mjs";
 import { renderReference } from "../../scripts/design-md-v3/writer.mjs";
@@ -109,6 +111,27 @@ describe("a site that refuses is not opened", () => {
   it("and is opened where the longest rule allows it, or where it says nothing", () => {
     const front = "User-agent: *\nDisallow: /\nAllow : /$"; expect([says(front), says(front, "/news")]).toEqual([null, "robots.txt shuts / for every robot"]);
     expect([says(""), says("User-agent: GPTBot\nDisallow: /"), says("User-agent: *\nDisallow: /*/search/\nDisallow: /a?b", "/ko/list")]).toEqual([null, null, null]); expect(says("User-agent: *\nDisallow: /*/search/", "/ko/search/x")).toContain("/*/search/");
+  });
+});
+
+describe("a page is photographed where it was read", () => {
+  /** A page of coloured bands, 50px each, that scrolls smoothly unless it is told to go at once; `stuck` never leaves the top, `shrinks` loses its foot when it is scrolled. */
+  const TALL = 700, FOLD = 200, WIDE = 10, band = (y: number) => 10 + Math.floor(y / 50) * 15;
+  const photograph = (kind = "") => {
+    let y = 0, tall = TALL; vi.stubGlobal("scrollTo", (to: { top: number; behavior?: string } | number, down?: number) => { const top = typeof to === "number" ? down! : to.top; if (kind === "shrinks" && top > 0) tall = 500; vi.stubGlobal("document", { documentElement: { scrollHeight: tall } }); if (kind !== "stuck" && typeof to === "object" && to.behavior === "instant") y = Math.min(top, tall - FOLD); vi.stubGlobal("scrollY", y); });
+    vi.stubGlobal("scrollY", 0); vi.stubGlobal("innerHeight", FOLD); vi.stubGlobal("document", { documentElement: { scrollHeight: tall } });
+    const page = { evaluate: async (does: (v?: unknown) => unknown, given?: unknown) => does(given), waitForTimeout: async () => {}, screenshot: async () => { const rows = Buffer.alloc(WIDE * 2 * FOLD * 2 * 3); for (let r = 0; r < FOLD * 2; r++) rows.fill(band(y + r / 2), r * WIDE * 6, (r + 1) * WIDE * 6); return sharp(rows, { raw: { width: WIDE * 2, height: FOLD * 2, channels: 3 } }).png().toBuffer(); } };
+    return picture(page, WIDE, TALL, FOLD).finally(() => vi.unstubAllGlobals());
+  };
+  it("whole, with every height in its place, also when it scrolls smoothly", async () => {
+    const { data, info } = await sharp(await photograph()).raw().toBuffer({ resolveWithObject: true }); expect(info.height).toBe(TALL * 2); expect([25, 225, 410, 560, 690].map((y) => data[y * 2 * info.width * info.channels])).toEqual([25, 225, 410, 560, 690].map(band));
+  });
+  it("or not at all", async () => { await expect(photograph("stuck")).rejects.toThrow("does not go where it is sent"); await expect(photograph("shrinks")).rejects.toThrow("was 700px tall when it was read and is 500px"); });
+  it("and nothing outside the window is a part of it", () => {
+    const strings = ["", "html", "body", "button", "rgb(10, 127, 63)", "block", "static", "visible", "1", "none", "solid", "0px", "16px", "rgb(255, 255, 255)", "#text", "Buy", "Off"], at = (s: string) => strings.indexOf(s), style = (fill = "") => STYLES.map((name: string) => at(name === "background-color" ? fill : ({ display: "block", position: "static", visibility: "visible", opacity: "1", "overflow-x": "visible", "overflow-y": "visible", transform: "none", "font-size": "16px", color: "rgb(255, 255, 255)" } as Record<string, string>)[name] ?? ""));
+    const boxes = [[0, 0, 390, 800], [0, 0, 390, 800], [20, 100, 160, 48], [60, 114, 40, 20], [420, 200, 160, 48], [460, 214, 40, 20]], none = { index: [], value: [] };
+    const doc = { nodes: { parentIndex: [-1, 0, 1, 2, 1, 4], nodeType: [1, 1, 1, 3, 1, 3], nodeName: ["html", "body", "button", "#text", "button", "#text"].map(at), backendNodeId: [1, 2, 3, 4, 5, 6], attributes: [[], [], [], [], [], []], pseudoType: none, currentSourceURL: none }, layout: { nodeIndex: [0, 1, 2, 3, 4, 5], bounds: boxes, text: [-1, -1, -1, at("Buy"), -1, at("Off")], paintOrders: [0, 1, 2, 3, 4, 5], styles: [style(), style(), style("rgb(10, 127, 63)"), [], style("rgb(10, 127, 63)"), []] }, textBoxes: { layoutIndex: [3, 5], bounds: [boxes[3], boxes[5]], start: [0, 0], length: [3, 3] } };
+    const page = { width: 390, height: 800, fold: 800 }, els = elementsOf({ strings, documents: [doc] }, page); expect(els.filter((e: { name: string }) => e.name === "button").map((e: { shown: boolean }) => e.shown)).toEqual([true, false]); expect(findParts(els, page).map((p: { f: number[] }) => p.f)).toEqual([[20, 100, 160, 48]]);
   });
 });
 

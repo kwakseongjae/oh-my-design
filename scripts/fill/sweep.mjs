@@ -26,12 +26,15 @@ const sharp = createRequire(join(WEB, "package.json"))("sharp");
 const LONGEST = 12000, SCALE = 2;
 
 const snapshot = (session) => session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true });
-/** The window's picture, or the whole page put together from windows: a window made taller lays some pages out anew. */
-async function picture(page, width, height, fold) {
+/** To a place on the page at once: a page may ask for smooth scrolling, and would still be on its way when it is photographed. Says where it stands, and where it should. */
+const moveTo = async (page, y) => { await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y); await page.waitForTimeout(120); return page.evaluate((y) => ({ at: scrollY, due: Math.min(y, Math.max(0, document.documentElement.scrollHeight - innerHeight)) }), y); };
+/** The window's picture, or the whole page put together from windows: a window made taller lays some pages out anew. One that does not show the whole page is no picture of it: every cut would show another place. */
+export async function picture(page, width, height, fold) {
   const shot = () => page.screenshot({ animations: "allow", scale: "device" }); if (height <= fold) return shot();
-  const pieces = []; for (let y = 0; y < height; y += fold) { const at = await page.evaluate((y) => { scrollTo(0, y); return scrollY; }, y); await page.waitForTimeout(120); pieces.push({ input: await shot(), top: Math.round(at * SCALE), left: 0 }); }
-  await page.evaluate(() => scrollTo(0, 0));
-  const most = Math.max(...pieces.map((p) => p.top)) + fold * SCALE; return sharp(await sharp({ create: { width: width * SCALE, height: most, channels: 3, background: "#fff" } }).composite(pieces).png({ compressionLevel: 1 }).toBuffer()).extract({ left: 0, top: 0, width: width * SCALE, height: Math.min(most, height * SCALE) }).png({ compressionLevel: 1 }).toBuffer();
+  const pieces = []; for (let y = 0; y < height; y += fold) { const { at, due } = await moveTo(page, y); if (Math.abs(at - due) > 2) throw new Error(`the page does not go where it is sent: ${due}px asked, it stands at ${Math.round(at)}px`); pieces.push({ input: await shot(), top: Math.round(at * SCALE), left: 0 }); }
+  await moveTo(page, 0);
+  const most = Math.max(...pieces.map((p) => p.top)) + fold * SCALE; if (most < (height - 2) * SCALE) throw new Error(`the page was ${height}px tall when it was read and is ${Math.round(most / SCALE)}px in the picture`);
+  return sharp(await sharp({ create: { width: width * SCALE, height: most, channels: 3, background: "#fff" } }).composite(pieces).png({ compressionLevel: 1 }).toBuffer()).extract({ left: 0, top: 0, width: width * SCALE, height: Math.min(most, height * SCALE) }).png({ compressionLevel: 1 }).toBuffer();
 }
 /** Nothing moves between the data and the picture: timers stop, films and animations stand. */
 const stand = (page) => page.evaluate(() => { const last = setTimeout(() => {}); for (let i = 0; i <= last; i++) { clearTimeout(i); clearInterval(i); } window.requestAnimationFrame = () => 0; addEventListener("scroll", (e) => e.stopImmediatePropagation(), true); for (const v of document.querySelectorAll("video")) v.pause(); }).then(() => page.waitForTimeout(700)).then(() => page.evaluate(() => { for (const a of document.getAnimations()) a.pause(); }));
@@ -104,7 +107,7 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
     const moved = page.url() !== url && await shutOut(page.url()); if (moved) return { refused: `leads to ${page.url()}: ${moved}` };
     const no = refusal({ status: answer?.status(), headers: answer?.headers(), title: await page.title(), text: await page.evaluate(() => document.body?.innerText ?? "") }); if (no) return { refused: no };
     // Down once and back, for what loads when it comes into sight.
-    await page.evaluate(async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 110)); } scrollTo(0, 0); }, LONGEST);
+    await page.evaluate(async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 110)); } scrollTo({ top: 0, behavior: "instant" }); }, LONGEST);
     await page.waitForTimeout(900);
     const session = await context.newCDPSession(page);
     mkdirSync(join(out, "parts"), { recursive: true });
@@ -120,7 +123,7 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
     const window_ = { width, height: fold, fold }, met = elementsOf(await snapshot(session), window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
     writeFileSync(join(out, "view.png"), view); const elements = await page.evaluate(elementsIn), shotAt = new Date().toISOString();
     /* the page itself: what stays in place would lie over it */
-    const tall = await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo(0, 0); return document.documentElement.scrollHeight; }), height = Math.min(tall, LONGEST);
+    const tall = await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo({ top: 0, behavior: "instant" }); return document.documentElement.scrollHeight; }), height = Math.min(tall, LONGEST);
     await page.waitForTimeout(150);
     const size = { width, height, fold }, els = elementsOf(await snapshot(session), size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
     writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
