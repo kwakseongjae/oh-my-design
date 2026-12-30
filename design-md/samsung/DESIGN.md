@@ -361,7 +361,7 @@ The home is a shop window: devices are photographed large, on white or on a pale
 
 - In the phone list the buy button is black at rest and turns white with a black outline while it has the focus. The button under it is the same pill, white with a black outline.
 - Product tiles on the home are pale grey without an outline. The card about membership points in the phone list is white, with a thin grey outline.
-- Large headings ask for Samsung Sharp Sans, which has no Hangul: it draws their Latin letters and digits, and SamsungOne Korean draws their Hangul and most other text. Most lines are either regular or bold.
+- Section headings and the titles of product tiles ask for Samsung Sharp Sans, which has no Hangul: it draws their Latin letters and digits, and SamsungOne Korean draws their Hangul. Most other text is SamsungOne Korean. Most lines are either regular or bold.
 - Colour comes in small notes: blue for NEW, teal for the discount and the points one earns.
 - In the hero, the lesser link is a bold word with a line under it, beside the pill button.
 

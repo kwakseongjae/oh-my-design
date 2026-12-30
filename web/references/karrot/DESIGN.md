@@ -619,14 +619,14 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-White pages, small charcoal type, and orange on the main button.
+White pages, small charcoal type, and orange on the Sell and app buttons.
 
-On the site outside Korea, listings lie straight on the white page: a square photo with small corners and a hairline edge, then price, title and place. No box or shadow is drawn around a listing. Charcoal does most of the work there, from headings and prices to the outline of the search bar. Orange fills the buttons that sell and that fetch the app. In SEED's examples grey fills are pale, and the chosen chip is charcoal. The company's own site slows down: headings large in its own typeface, big photos of neighbours, and tiles in pale tints.
+On the site outside Korea, listings lie straight on the white page: a square photo with small corners and a hairline edge, then price, title and place. No box or shadow is drawn around a listing. Charcoal does most of the work there, from headings and prices to the outline of the search bar at rest. Orange fills the buttons that sell and that fetch the app. In SEED's examples grey fills are pale, and a solid chip turns charcoal once it is chosen. The company's own site slows down: headings large in its own typeface, big photos of neighbours, and tiles in pale tints.
 
-- In SEED's examples a chosen chip is filled dark and a chosen tab has a dark line under it. On the site outside Korea the chosen category has a pale grey fill.
+- In SEED's examples a solid chip is filled dark once it is chosen, an outlined one gets a charcoal outline, and a chosen tab has a dark line under it. On the site outside Korea the chosen category has a pale grey fill.
 - In a listing the price comes first under the photo, in bold. The place closes it, small and grey.
 - The manner temperature has a colour scale of its own: ten steps from grey over orange to red.
-- SEED draws the outlines of its fields and chips in a see-through navy. The company site draws its lines in a solid pale grey.
+- At rest, SEED's fields and outlined chips have a see-through navy outline. The company site draws its lines in a solid pale grey.
 - Two typefaces were seen: the device's own on the site outside Korea and in SEED's examples, Karrot Sans leading on the company's pages.
 
 This is our reading of the screens, not the company's own words.
@@ -992,7 +992,7 @@ Logo on the left; on the right a plain link, the orange button, an outlined butt
 
 ### Search bar, US web
 
-Place and distance on the left, then the field, then a round button. The outline is charcoal at rest too.
+Place and distance on the left, then the field, then a round button. The outline is charcoal at rest and turns orange while the field has the focus.
 
 - part: 744px × 60px · pad 0px 16px · gap 16px · pushed apart after 4 · row · fill canvas · corner round · shadow rgba(0, 0, 0, 0.1) 0px 2px 10px 0px, rgb(26, 28, 32) 0px 0px 0px 2px
   - icon (map-pin, regular): 14px × 15px · foreground
