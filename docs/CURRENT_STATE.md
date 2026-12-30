@@ -2,18 +2,20 @@
 
 세션을 시작할 때 `scripts/context_restore.sh`가 이 파일을 통째로 낸다. 5,500바이트를 넘으면 커밋이 막힌다(`scripts/check-session-docs.mjs`). 끝난 것은 `docs/archive/state/`로 글자 그대로 옮긴다. 방향은 `docs/ROADMAP.md`, 오너 몫은 `docs/AUTONOMY_LOOP.md` §1–2.
 
-## 지금 (2026-12-30 18:45)
+## 지금 (2026-12-30 19:45)
 
 **첫 답에서 살아 있는 것**(원문: `…-2026-12-29-afternoon.md`): 브랜드 페이지의 일은 DESIGN.md를 잘 내주고 에이전트에게 잘 넘기는 것, 글은 펼치지 않고 복사만. 허락이 필요한 로고도 모두 로고로(흑백도 됨), 요청이 오면 내린다. 레퍼런스 확충과 MCP 고도화. 한중일 자료가 많다는 느낌을 은근히. README와 소개 글도 고쳐도 된다.
 
-보고 페이지(지금 계정): https://claude.ai/artifact/SAbWM1iLc5GLYTwVLgYFFH (slug `cbcb6cec-045c-4ee0-832f-d5f300a2885c`, 판 `12/30-16`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
+보고 페이지(지금 계정): https://claude.ai/artifact/SAbWM1iLc5GLYTwVLgYFFH (slug `cbcb6cec-045c-4ee0-832f-d5f300a2885c`, 판 `12/30-17`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`).
 
-**열한째 답(12/30 17:06):** 「아이콘만 해서 살짝 겹쳐봐 … 나머진 ㄱㄱ 추천대로 하자. OG쪽도 초기화 까지 해주고.」 → #189 합치고 운영 확인. 단계는 번호 목록, 홈 그림은 첫 화면 그대로, 브랜드 그림은 버튼과 색, 제목은 모두 → **#190**, 17:54 「추천대로 … 일단 og 머지부터」로 합치고 17:57 운영 확인. #186(104와 1111 정리, 619곳)은 18:14, #191(자주 묻는 질문 한·영)은 18:22에 합치고 운영 확인. 옛 공유 그림 지우기는 오너가 직접 했다. **열두째 답(18:20):** 「이제 다음 목표는 뭐야 … 하나에 매몰되기 보다는 다각도로 하고 싶어」 → 제안: 많이 찾는 열 곳(토스, 애플, 당근, KRDS, 삼성, 현대카드, 네이버, 카카오, 29CM, 토스뱅크)을 레퍼런스 · 연동 · 스킬 · 에셋 네 갈래로 두 주씩. **답 대기: 페이지 1~2번**(나누는 방식, 수업용 꾸러미 시안). 고르시면 `docs/ROADMAP.md` §5를 고친다.
+**12/30에 나간 것:** #189, #190(공유 그림과 제목, 17:57), #186(104와 1111 정리, 619곳, 18:14), #191(자주 묻는 질문 한·영, 18:22). 모두 운영 확인. 옛 공유 그림 지우기는 오너가 직접 했다.
+
+**열셋째 답(19:20): 둘 다 추천대로**, 비전공자 안내 페이지(수업용과 한 장), 열 곳을 당근급으로, 그 스킬과 파이프라인, Neon과 Opus 배분 → `docs/ROADMAP.md` §5 「다음 두 주」, `docs/research/2026-12-30-ten/PLAN.md`. 도는 것: fill-builder(`feat/fill-references`, 네이버·현대카드 시험), Neon `read-states`(`feat/read-states`). 자료 `~/.omd-workers/reports/2026-12-30-ten/`. **답 대기: 페이지 1~2번**(개인정보 문단, OpenAI 한도).
 **링크드인:** 오너가 직접 올린다(17:55). 자료는 `~/Downloads/omd-launch-1230/졸리영상/LinkedIn/`.
 **글은 올리지도 예약하지도 지우지도 않는다. 준비만 하고 오너가 직접 올린다**(12/30 16:23). 첫 글, 붕어빵 글, X 글, 피클은 오너가 한다.
 앞서 승인된 것(아홉째 답, 원문 `docs/archive/state/CURRENT_STATE-2026-12-30-1625.md`): 열두 느낌, OpenAI, 12/31 저녁에 열기, 하루 30달러, 붕어빵 골목, 둘째 블로그 글(내기 전에 보여 준다), #186 합치고 104 내리기(예시가 바뀐 화면을 보여 준 뒤). 버튼 퀴즈는 멈춤.
 
-**행사:** `docs/research/2026-12-30-newyear/plan.md`와 `styles.md`. 화면 완성(프리뷰에서 됨). Astra 검수 FAIL → newyear-page가 고치는 중(`newyear/review/fixes-1.md`), 다시 검수. 12/31 낮 프리뷰, 오너 확인 뒤 저녁에 열기. 옷은 바꾸지 않는다. `OMD_OPENAI_API_KEY`는 운영과 프리뷰, `NEWYEAR_OPEN=1`은 프리뷰에만(12/30 16:57).
+**행사:** `docs/research/2026-12-30-newyear/plan.md`와 `styles.md`. 화면 완성(프리뷰에서 됨). Astra 검수 FAIL → newyear-page가 고치는 중(`newyear/review/fixes-2.md`), 다시 검수. 12/31 낮 프리뷰, 오너 확인 뒤 저녁에 열기. 옷은 바꾸지 않는다. `OMD_OPENAI_API_KEY`는 운영과 프리뷰, `NEWYEAR_OPEN=1`은 프리뷰에만(12/30 16:57).
 
 **열린 PR:** #188 행사(닫힌 채) · #165 #166 #168 일본어(폰 메뉴 B 뒤) · #129 충돌 · #102.
 
