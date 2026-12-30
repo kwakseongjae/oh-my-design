@@ -107,6 +107,8 @@ export interface Paint {
   readonly outline?: string;
   readonly outlineOffset?: string;
   readonly opacity?: number;
+  readonly transform?: string;
+  readonly underline?: string;
 }
 
 export interface DrawnState {
@@ -261,16 +263,27 @@ export function recordedLength(raw?: string): string | undefined {
   return /^\d+(?:\.\d+)?(px|rem|em)$/.test(v) ? v : undefined;
 }
 
+/** True when one comma-separated box-shadow layer is plain CSS (2–4 lengths, optional `inset`, optional colour). */
+function isShadowLayer(layer: string): boolean {
+  const rest = layer.replace(/#[0-9a-f]{3,8}\b/gi, " ").replace(/(?:rgba?|hsla?)\([^)]*\)/gi, " ");
+  const tokens = rest.trim().split(/\s+/).filter(Boolean);
+  let lengths = 0;
+  for (const tok of tokens) {
+    if (/^(?:inset|transparent)$/i.test(tok)) continue;
+    if (/^-?(?:\d+\.?\d*|\.\d+)(?:px|rem|em)?$/i.test(tok)) { lengths++; continue; }
+    return false;
+  }
+  return lengths >= 2 && lengths <= 4;
+}
+
 /** A recorded shadow as CSS when it is a plain box-shadow list (or `none`); prose stays text. */
 export function cssShadow(raw?: string): string | undefined {
   if (!raw) return undefined;
-  const v = raw.replace(/`/g, "").trim();
+  const v = raw.replace(/`/g, "").replace(/\.$/, "").trim();
   if (!v) return undefined;
   if (/^none$/i.test(v)) return "none";
-  const rest = v.replace(/#[0-9a-f]{3,8}\b/gi, " ").replace(/(?:rgba?|hsla?)\([^)]*\)/gi, " ");
-  if (!/\d/.test(rest) || /[^\s\d.,%a-z-]/i.test(rest)) return undefined;
-  const words = rest.match(/[a-z]+/gi) ?? [];
-  return words.every((w) => /^(?:px|rem|em|inset|transparent)$/i.test(w)) ? v : undefined;
+  const layers = splitOutsideParens(v, ",");
+  return layers.length > 0 && layers.every(isShadowLayer) ? v : undefined;
 }
 
 /** A recorded size in px (`14`, `"30px"`); other units are not converted. */
@@ -500,27 +513,44 @@ export function parseFontShorthand(raw?: string): { size?: number; weight?: numb
 /* ─────────── states ─────────── */
 
 const COLOR = "#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})|(?:rgba?|hsla?)\\([\\d.\\s,%/]+\\)";
+const RGBA = "rgba?\\(\\s*([\\d.]+)[\\s,]+([\\d.]+)[\\s,]+([\\d.]+)[\\s,/]+([\\d.]+)(%?)\\s*\\)";
 const LENGTH = "-?\\d*\\.?\\d+px";
-const CLAUSES: readonly [RegExp, (m: RegExpMatchArray, rest: Paint) => Paint][] = [
-  [new RegExp(`^bg stays (?:${COLOR}|transparent)$`, "i"), () => ({})],
-  [new RegExp(`^bg:? (${COLOR}|transparent)$`, "i"), (m) => ({ fill: m[1] })],
-  [new RegExp(`^fg:? (${COLOR})$`, "i"), (m) => ({ text: m[1] })],
-  [new RegExp(`^border:? (${LENGTH}) (solid|dashed|dotted) (${COLOR})$`, "i"), (m) => ({ border: `${m[1]} ${m[2]} ${m[3]}` })],
-  [/^opacity:? (0?\.\d+|1)$/i, (m) => ({ opacity: Number(m[1]) })],
-  [new RegExp(`^overlay (${COLOR}) at (0?\\.\\d+|1) via ::(?:before|after)$`, "i"), (m, rest) => ({ fill: `color-mix(in srgb, ${m[1]} ${Math.round(Number(m[2]) * 1000) / 10}%, ${rest.fill ?? "transparent"})` })],
-  [new RegExp(`^outline:? (${LENGTH}) (solid|dashed|dotted) (${COLOR})$`, "i"), (m) => ({ outline: `${m[1]} ${m[2]} ${m[3]}` })],
-  [new RegExp(`^(?:outline-)?offset:? (${LENGTH})$`, "i"), (m) => ({ outlineOffset: m[1] })],
-];
+const OFFSET = `${LENGTH}|0`;
+const LINE_STYLE = "solid|dashed|dotted|double";
+const UNCHANGED_PROP = "(?:(?:base|computed) )?(?:bg|background(?:-color)?|fill|fg|foreground|text|label|border|colours?|colors?)";
+const SHADOW_HEAD = /^(?:(?:self|authored)\s+)?(?:box[- ]?shadow|shadow|ring):?\s+/i;
 
-/** Splits at `;`, and at `,` outside brackets. */
-function clausesOf(value: string): string[] {
+const namedColor = (c: string) => (/^black$/i.test(c) ? "#000000" : /^white$/i.test(c) ? "#ffffff" : c);
+
+/** Replaces the colour of a control's recorded border, keeping its width and style; null when none is recorded. */
+function recolorBorder(color: string, rest: Paint): Paint | null {
+  const head = rest.border?.match(/^(\S+\s+(?:solid|dashed|dotted|double))\b/i)?.[1];
+  return head ? { border: `${head} ${color}` } : null;
+}
+
+/** A colour laid over the resting fill as `color-mix()`; null on a gradient, where CSS cannot mix. */
+function mixOverlay(color: string, alpha: number, rest: Paint): Paint | null {
+  if (/gradient/.test(rest.fill ?? "")) return null;
+  const pct = Math.round(alpha * 1000) / 10;
+  return { fill: `color-mix(in srgb, ${namedColor(color)} ${pct}%, ${rest.fill ?? "transparent"})` };
+}
+
+/** A translucent `rgba(...)` laid over the resting fill; null when opaque or over a gradient. */
+function mixRgbaOverlay(m: RegExpMatchArray, rest: Paint): Paint | null {
+  const a = Number(m[4]) / (m[5] ? 100 : 1);
+  if (!Number.isFinite(a) || a <= 0 || a > 1) return null;
+  return mixOverlay(`rgb(${m[1]}, ${m[2]}, ${m[3]})`, a, rest);
+}
+
+/** Splits `value` on any single-character separator in `seps` outside parentheses. */
+function splitOutsideParens(value: string, seps: string): string[] {
   const out: string[] = [];
   let depth = 0, from = 0;
   for (let i = 0; i <= value.length; i++) {
     const ch = value[i];
     if (ch === "(") depth++;
     else if (ch === ")") depth--;
-    else if (i === value.length || (depth === 0 && (ch === ";" || ch === ","))) {
+    else if (i === value.length || (depth === 0 && seps.includes(ch))) {
       out.push(value.slice(from, i).trim());
       from = i + 1;
     }
@@ -529,8 +559,142 @@ function clausesOf(value: string): string[] {
 }
 
 /** The layers of a shadow, and those that are a plain ring (no offset, no blur). */
-const layersOf = (shadow: string) => clausesOf(shadow.replaceAll(";", " "));
-const isRing = (layer: string) => /^0(?:px)? 0(?:px)? 0(?:px)? \d+px$/.test(layer.replace(new RegExp(COLOR, "gi"), "").replace(/\s+/g, " ").trim());
+const layersOf = (shadow: string) => splitOutsideParens(shadow.replaceAll(";", " "), ",");
+const isRing = (layer: string) => /^0(?:px)? 0(?:px)? 0(?:px)? \d*\.?\d+px$/.test(layer.replace(new RegExp(COLOR, "gi"), "").replace(/\s+/g, " ").trim());
+
+function ringShadow(raw: string, rest: Paint): Paint | null {
+  const css = cssShadow(raw);
+  if (!css || css === "none") return null;
+  const kept = layersOf(rest.shadow ?? "").filter((layer) => layer && !isRing(layer));
+  return { shadow: [css, ...kept].join(", ") };
+}
+
+const normOffset = (raw: string) => (raw === "0" ? "0px" : raw);
+
+const CLAUSES: readonly [RegExp, (m: RegExpMatchArray, rest: Paint) => Paint | null][] = [
+  // Unchanged / adds nothing to see (only when the words explicitly say so).
+  [new RegExp(`^(?:the )?${UNCHANGED_PROP}(?: and ${UNCHANGED_PROP})* (?:stays|remains) (?:(?:${LENGTH} (?:${LINE_STYLE}) )?(?:${COLOR}|transparent))$`, "i"), () => ({})],
+  [new RegExp(`^(?:the )?(?:rest )?${UNCHANGED_PROP}(?:(?:, | and )${UNCHANGED_PROP})* (?:unchanged|retained)$`, "i"), () => ({})],
+  [/^no (?:additional|further)(?: measured)? change (?:from|versus) hover$/i, () => ({})],
+  [new RegExp(`^(?:outline:? (?:(?:${COLOR}) )?auto(?: ${LENGTH})?|(?:outline )?browser default (?:focus )?ring(?: \\(outline(?:-style)? auto\\))?)$`, "i"), () => ({})],
+  // Fill and text.
+  [new RegExp(`^(?:bg|background(?:-color)?):? (${COLOR}|transparent)$`, "i"), (m) => ({ fill: m[1] })],
+  [new RegExp(`^(${COLOR}|transparent) (?:bg|background)$`, "i"), (m) => ({ fill: m[1] })],
+  [new RegExp(`^(?:fg|foreground|color|text|label):? (${COLOR})$`, "i"), (m) => ({ text: m[1] })],
+  [new RegExp(`^(${COLOR}) (?:fg|foreground|text|label)$`, "i"), (m) => ({ text: m[1] })],
+  [new RegExp(`^(?:(bg|background)|(fg|foreground|text|label)) and border (${COLOR})$`, "i"), (m, rest) => {
+    const border = recolorBorder(m[3], rest);
+    return border ? { ...(m[1] ? { fill: m[3] } : { text: m[3] }), ...border } : null;
+  }],
+  // Border (full width+colour, colour-only when resting border is known, or none).
+  [new RegExp(`^border:? (${LENGTH}) (?:(${LINE_STYLE}) )?(${COLOR}|transparent)$`, "i"), (m) => ({ border: `${m[1]} ${m[2] ?? "solid"} ${m[3]}` })],
+  [new RegExp(`^(${LENGTH}) (${LINE_STYLE}) (${COLOR}|transparent) border$`, "i"), (m) => ({ border: `${m[1]} ${m[2]} ${m[3]}` })],
+  [new RegExp(`^(?:border(?:-color)?:? (${COLOR}|transparent)|(${COLOR}|transparent) border)$`, "i"), (m, rest) => recolorBorder(m[1] ?? m[2], rest)],
+  [/^border:? none$/i, () => ({ border: "none" })],
+  // Shadow and ring.
+  [/^ring:? (.+)$/i, (m, rest) => ringShadow(m[1], rest)],
+  [/^(?:authored )?(?:box[- ]?shadow|shadow):? (.+)$/i, (m) => { const css = cssShadow(m[1]); return css ? { shadow: css } : null; }],
+  [/^(inset .+)$/i, (m) => { const css = cssShadow(m[1]); return css ? { shadow: css } : null; }],
+  // Overlays laid over the fill.
+  [new RegExp(`^overlay (?:(?:layer|::(?:before|after)) )?(${COLOR}|black|white) (?:at |opacity )(?:(?:0?\\.\\d+|1|0)\\s*(?:->|→)\\s*)?(0?\\.\\d+|1)(?: via ::(?:before|after))?$`, "i"), (m, rest) => mixOverlay(m[1], Number(m[2]), rest)],
+  [new RegExp(`^(?:(black|white) )?::(?:before|after) overlay (?:\\((${COLOR}|black|white)\\) )?(?:at )?opacity (?:(?:0?\\.\\d+|1|0)\\s*(?:->|→)\\s*)?(0?\\.\\d+|1)$`, "i"), (m, rest) => (m[1] || m[2] ? mixOverlay(m[1] ?? m[2], Number(m[3]), rest) : null)],
+  [new RegExp(`^(?:(?:black|white|::(?:before|after)) )?overlay (?:(?:::(?:before|after)) )?${RGBA}(?: via ::(?:before|after)| over the full box)?$`, "i"), (m, rest) => mixRgbaOverlay(m, rest)],
+  // Outline and offset.
+  [new RegExp(`^outline:? (${LENGTH}) (${LINE_STYLE}) (${COLOR})(?: (?:at|with) (${OFFSET}) offset| off(?:set)? (${OFFSET}))?$`, "i"), (m) => ({ outline: `${m[1]} ${m[2]} ${m[3]}`, ...(m[4] || m[5] ? { outlineOffset: normOffset(m[4] ?? m[5]) } : {}) })],
+  [new RegExp(`^outline:? (${COLOR}) (${LINE_STYLE}) (${LENGTH})(?: off(?:set)? (${OFFSET}))?$`, "i"), (m) => ({ outline: `${m[3]} ${m[2]} ${m[1]}`, ...(m[4] ? { outlineOffset: normOffset(m[4]) } : {}) })],
+  [new RegExp(`^(?:authored )?(${LENGTH}) (${LINE_STYLE}) (${COLOR}) outline(?: (?:at|with) (${OFFSET}) offset| off(?:set)? (${OFFSET}))?$`, "i"), (m) => ({ outline: `${m[1]} ${m[2]} ${m[3]}`, ...(m[4] || m[5] ? { outlineOffset: normOffset(m[4] ?? m[5]) } : {}) })],
+  [/^outline:? none$/i, () => ({ outline: "none" })],
+  [new RegExp(`^(?:(?:outline-)?offset:? (${OFFSET})|(${OFFSET}) offset)$`, "i"), (m) => ({ outlineOffset: normOffset(m[1] ?? m[2]) })],
+  // Opacity, underline and transform of the control itself.
+  [/^opacity:? (0?\.\d+|1)$/i, (m) => ({ opacity: Number(m[1]) })],
+  [new RegExp(`^(?:(?:computed )?(?:text-decoration|deco):? )?underline(?: (solid|dashed|dotted|double|wavy))?(?: (${COLOR}))?$`, "i"), (m) => ({ underline: ["underline", m[1], m[2]].filter(Boolean).join(" ") })],
+  [/^(?:transform:? )?(none|translate[XY]?\(\s*-?\d*\.?\d+(?:px|%)(?:\s*,\s*-?\d*\.?\d+(?:px|%))?\s*\)|scale[XY]?\(\s*\d*\.?\d+(?:\s*,\s*\d*\.?\d+)?\s*\)|matrix\(\s*-?\d*\.?\d+(?:\s*,\s*-?\d*\.?\d+){5}\s*\))$/i, (m) => ({ transform: m[1] })],
+];
+
+/** Remarks that name another element, a side, or an extra change must never be stripped as harmless notes. */
+const NON_SELF_REMARK =
+  /\+\d+\s+nested-layer|wrapper|parent|ancestor|descendant|child|arrow|icon|image|sprite|label\s+span|\bspan\b|bottom|top|left|right|side|edge|title\s+link|::(?:before|after)|->|→|\bwhile\b|\bwhen\b/i;
+const CSS_IN_REMARK = /\b(?:bg|background|fg|foreground|color|border|shadow|outline|opacity|transform|scale|translate|matrix)\b/i;
+const HARMLESS_CSS_REMARK = /\b(?:unchanged|stays|remains|no outline|no ring|not the browser ring|authored|same as)\b/i;
+
+function isHarmlessRemark(inside: string): boolean {
+  if (NON_SELF_REMARK.test(inside)) return false;
+  return !CSS_IN_REMARK.test(inside) || HARMLESS_CSS_REMARK.test(inside);
+}
+
+/** Removes trailing qualifier notes (`on :focus-visible`, `— measured YYYY-MM-DD`, harmless bracketed remarks). */
+function stripTrailingRemarks(raw: string): string {
+  let v = raw.replace(/[`'"]/g, "").trim();
+  for (;;) {
+    const prev = v;
+    v = v.replace(/(?<!\.)\.$/, "").trim();
+    v = v.replace(/\s+on :focus-visible$/i, "").trim();
+    v = v.replace(/\s+[—–-]\s*measured \d{4}-\d{2}-\d{2}$/i, "").trim();
+    const paren = /\s+\(([^()]+)\)$/.exec(v);
+    if (paren && isHarmlessRemark(paren[1])) v = v.slice(0, paren.index).trim();
+    if (v === prev) return v;
+  }
+}
+
+const CONJ_SPLIT = new RegExp(
+  `(?<=(?:${COLOR}|transparent|px|(?:${COLOR})\\s+(?:bg|background|fg|foreground|text|label|border)))\\s+(?:with|and)\\s+(?=(?:${COLOR}|\\d|bg\\b|background|fg\\b|foreground|text\\b|label\\b|border|outline|box[- ]?shadow|shadow|ring|inset|underline|transform|translate|scale|matrix|opacity))`,
+  "gi",
+);
+
+/** Splits at `;`, `,`, and ` + ` outside brackets, keeping comma-separated shadow layers inside their shadow clause. */
+function clausesOf(value: string): string[] {
+  // "bg #f3f4f5 fg #d1d3d8 border #b1b8be" is separate clauses too.
+  const spaced = value.replace(/(?<=#[0-9a-f]{3,8}|\)) (?=(?:fg|text|border):? (?:#|rgba?|hsla?))/gi, ", ");
+  const pieces: { sep: string; text: string }[] = [];
+  let depth = 0, from = 0, sep = "";
+  for (let i = 0; i <= spaced.length; i++) {
+    const ch = spaced[i];
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    else if (i === spaced.length || (depth === 0 && (ch === ";" || ch === ","))) {
+      pieces.push({ sep, text: spaced.slice(from, i).trim() });
+      sep = ch ?? "";
+      from = i + 1;
+    } else if (depth === 0 && spaced.slice(i, i + 3) === " + ") {
+      pieces.push({ sep, text: spaced.slice(from, i).trim() });
+      sep = "+";
+      from = i + 3;
+      i += 2;
+    }
+  }
+  // Commas inside a shadow list do not separate clauses.
+  const merged: string[] = [];
+  for (const { sep: s, text } of pieces) {
+    const prev = merged.at(-1);
+    const arrowLayer = prev && !/->|→/.test(prev) && /^(.+?)\s*(?:->|→)\s*(.+)$/.exec(text);
+    const continuesShadow = s === "," && prev && SHADOW_HEAD.test(prev) && (
+      isShadowLayer(text) || (arrowLayer && isShadowLayer(arrowLayer[1]) && (/^none$/i.test(arrowLayer[2]) || isShadowLayer(arrowLayer[2])))
+    );
+    if (continuesShadow) merged[merged.length - 1] = `${prev}, ${text}`;
+    else merged.push(text);
+  }
+  return merged.flatMap((part) => (part ? part.split(CONJ_SPLIT).map((c) => c.trim()) : []));
+}
+
+const BEFORE_WORDS = /^(?:none|transparent|solid|dashed|dotted|double|inset|underline|off|matrix|translate[xy]?|scale[xy]?|px|rem|em)$/i;
+const TRANSITION_CLAUSE =
+  /^(?:self\s+)?(bg|background(?:-color)?|fg|foreground|color|text|label|border(?:-color)?|box[- ]?shadow|shadow|outline|deco|text-decoration|transform|opacity):?\s+(.+?)\s*(?:->|→)\s*(.+)$/i;
+
+/** Rewrites `self prop: before -> after` to `prop: after` when `before` is a plain CSS value; drops harmless bracket notes. */
+function unwrapClause(clause: string): string {
+  let c = clause.replace(/\s+\((?:self,\s*)?label\)$/i, "").trim();
+  const paren = /\s+\(([^()]+)\)$/.exec(c);
+  if (paren && isHarmlessRemark(paren[1])) c = c.slice(0, paren.index).trim();
+  const tr = !/^overlay\b/i.test(c) ? TRANSITION_CLAUSE.exec(c) : null;
+  if (tr) {
+    const [, prop, before, after] = tr;
+    if (!/->|→/.test(before) && !/->|→/.test(after)) {
+      const words = before.replace(new RegExp(COLOR, "gi"), " ").match(/[a-z]+/gi) ?? [];
+      if (words.every((w) => BEFORE_WORDS.test(w))) return `${prop}: ${after.trim()}`;
+    }
+  }
+  return c.replace(/^self\s+/i, "");
+}
 
 /**
  * A recorded state as CSS, or null. The whole value has to read as one of a closed list: a colour, or clauses such as
@@ -539,24 +703,20 @@ const isRing = (layer: string) => /^0(?:px)? 0(?:px)? 0(?:px)? \d+px$/.test(laye
  * focus, or on a control with no fill, it could be a ring, a border or the label, so it is not drawn there.
  */
 export function paintOf(key: StateKey, recorded: string, rest: Paint): Paint | null {
-  const value = recorded.replace(/[`'"]/g, "").replace(/\s+\([^()]*\)$/, "").trim();
+  const value = stripTrailingRemarks(recorded);
   if (!value) return null;
   const filled = Boolean(rest.fill) && rest.fill !== "transparent";
   if (isColorLiteral(value)) return key === "focus" || !filled ? null : { fill: value };
-  if (/gradient/.test(rest.fill ?? "") && /^overlay/i.test(value)) return null;
-  const ring = /^(?:ring|box-shadow):? (.+)$/i.exec(value);
-  if (ring) {
-    const css = cssShadow(ring[1]);
-    if (!css || css === "none") return null;
-    const kept = layersOf(rest.shadow ?? "").filter((layer) => layer && !isRing(layer));
-    return { shadow: [css, ...kept].join(", ") };
-  }
   let paint: Paint = {};
-  // "bg #f3f4f5 fg #d1d3d8" is two clauses too.
-  for (const clause of clausesOf(value.replace(/(?<=\w) (?=fg:? #)/gi, ", "))) {
-    const read = CLAUSES.map(([re, make]) => ({ m: clause.match(re), make })).find(({ m }) => m);
-    if (!read?.m) return null;
-    paint = { ...paint, ...read.make(read.m, rest) };
+  for (const rawClause of clausesOf(value)) {
+    const clause = unwrapClause(rawClause);
+    let delta: Paint | null | undefined;
+    for (const [re, make] of CLAUSES) {
+      const m = clause.match(re);
+      if (m) { delta = make(m, rest); break; }
+    }
+    if (!delta) return null;
+    paint = { ...paint, ...delta };
   }
   return Object.keys(paint).length ? paint : null;
 }
@@ -577,11 +737,21 @@ function onWhite(color: string | undefined): readonly number[] | null {
   return [rgb[1], rgb[2], rgb[3]].map((c) => Number(c) * alpha + 255 * (1 - alpha));
 }
 
+const IDENTITY_MATRIX = /^matrix\(\s*1\s*,\s*0\s*,\s*0\s*,\s*1\s*,\s*0\s*,\s*0\s*\)$/i;
+
 /** False when a state would look the same as rest on the page: a picture of no change says nothing. */
 function showsChange(paint: Paint, rest: Paint): boolean {
-  const changed = (Object.keys(paint) as (keyof Paint)[]).filter((k) => paint[k] !== rest[k]);
-  if (changed.length !== 1 || changed[0] !== "fill") return changed.length > 0;
-  const a = onWhite(paint.fill), b = onWhite(rest.fill);
+  const same = (k: keyof Paint): boolean => {
+    const a = paint[k], b = rest[k];
+    if (a === b) return true;
+    if ((k === "shadow" || k === "outline" || k === "transform" || k === "underline") && a === "none" && !b) return true;
+    if (k === "opacity" && a === 1 && b === undefined) return true;
+    if (k === "transform" && typeof a === "string" && IDENTITY_MATRIX.test(a) && !b) return true;
+    return false;
+  };
+  const changed = (Object.keys(paint) as (keyof Paint)[]).filter((k) => !same(k));
+  if (changed.length !== 1 || (changed[0] !== "fill" && changed[0] !== "text")) return changed.length > 0;
+  const a = onWhite(paint[changed[0]]), b = onWhite(rest[changed[0]]);
   return !a || !b || a.some((c, i) => Math.abs(c - b[i]) >= 6);
 }
 
@@ -661,7 +831,7 @@ export function toldOf(v: ComponentVariant): ToldButton | null {
   if (NOT_ONE_TO_TELL.test(v.name) || !((fill && !clear) || parseFloat(radius ?? "") > 0 || (left > 0 && right > 0))) return null;
   const states = recordedStates(v).flatMap(([key, recorded]) => {
     const value = recorded.replace(/[`'"]/g, "").trim(), paint = isColorLiteral(value) ? value : paintOf(key, value, {});
-    return paint && paint !== fill && (typeof paint === "string" || !/color-mix/.test(paint.fill ?? "")) ? [{ key, paint }] : [];
+    return paint && paint !== fill && (typeof paint === "string" || (!/color-mix/.test(paint.fill ?? "") && showsChange(paint, {}))) ? [{ key, paint }] : [];
   });
   const border = recordedLine(v.border) ?? colour(v.border);
   const told = { ...(fill ? { fill } : {}), ...(text ? { text } : {}), ...(border ? { border } : {}), ...(radius ? { radius } : {}), ...(height ? { height } : {}), ...(padding ? { padding } : {}) };

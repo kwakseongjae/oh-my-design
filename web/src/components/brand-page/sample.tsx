@@ -4,7 +4,7 @@ import { sidePadding } from "./copy";
 import { InFace } from "./faces";
 import "./sample.css";
 
-const VARS: readonly [keyof Paint, string][] = [["fill", "bg"], ["text", "fg"], ["border", "bd"], ["shadow", "sh"], ["outline", "ol"], ["outlineOffset", "oo"], ["opacity", "op"]];
+const VARS: readonly [keyof Paint, string][] = [["fill", "bg"], ["text", "fg"], ["border", "bd"], ["shadow", "sh"], ["outline", "ol"], ["outlineOffset", "oo"], ["opacity", "op"], ["transform", "tf"], ["underline", "ul"]];
 /** A state's paint as custom properties, so that the real pointer and the real keyboard bring it out (brand-page.css). */
 const vars = (paint: Paint, prefix = "") => Object.fromEntries(VARS.flatMap(([key, name]) => (paint[key] === undefined ? [] : [[`--${prefix}${name}`, paint[key]]])));
 
