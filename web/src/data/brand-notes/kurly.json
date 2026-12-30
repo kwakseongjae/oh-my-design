@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "흰 장보기 목록에서 고른 탭과 마우스를 올린 메뉴에 깊은 보라를 씁니다.",
+    "en": "On a white grocery grid, deep purple marks selected tabs and menu links under the pointer."
+  },
+  "lede": {
+    "ko": "컬리는 탭 글자와 메뉴 밑줄에 깊은 보라를 씁니다.",
+    "en": "Kurly uses deep purple for tab text and menu underlines."
+  },
+  "body": [
+    {
+      "ko": "흰 바탕에 짙은 회색 Pretendard 글자로 상품 목록을 펼칩니다. 신상품 목록의 상품 묶음 틀에는 배경과 테두리, 그림자가 없습니다. 모서리도 둥글리지 않습니다.",
+      "en": "Dark grey Pretendard sets the product grid on white. New product list containers have no fill, border or shadow. Their corners stay square."
+    },
+    {
+      "ko": "깊은 보라는 선택한 탭이나 마우스를 올린 링크에 씁니다. 신상품 목록의 흰 버튼은 모서리를 조금 둥글리고 가는 회색 선을 두르며 그림자는 쓰지 않습니다.",
+      "en": "Deep purple marks selected tabs and links under the pointer. White buttons in the new products list have slightly rounded corners, thin grey lines and no shadow."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "탭과 메뉴의 보라",
+        "en": "Purple on tabs and menus"
+      },
+      "text": {
+        "ko": "상품 목록은 흰 바탕에 짙은 회색 글자를 씁니다. 고른 탭과 마우스를 올리거나 누른 머리글 링크에 깊은 보라를 씁니다.",
+        "en": "Product lists use dark grey type on white. Deep purple marks selected tabs and header links on hover or press."
+      },
+      "on": "colors.primary"
+    },
+    {
+      "title": {
+        "ko": "색과 굵기가 바뀌는 탭",
+        "en": "Tabs that shift colour and weight"
+      },
+      "text": {
+        "ko": "고르지 않은 탭은 연한 회색 보통 굵기입니다. 고르거나 마우스를 올리면 보라색 중간 굵기로 바뀝니다.",
+        "en": "Unselected category tabs sit in light grey regular type. Selecting or hovering turns them purple and raises the weight to medium."
+      },
+      "on": "components.category-tab"
+    },
+    {
+      "title": {
+        "ko": "올리면 그어지는 보라 밑줄",
+        "en": "Purple underlines on hover"
+      },
+      "text": {
+        "ko": "머리글 링크는 평소 짙은 회색입니다. 마우스를 올리거나 누르면 글자와 밑줄이 함께 보라색이 됩니다.",
+        "en": "Header links rest in dark grey. Hovering or pressing turns both the text and bottom line purple."
+      },
+      "on": "components.header-nav-link"
+    },
+    {
+      "title": {
+        "ko": "작은 모서리와 그림자 없음",
+        "en": "Small corners, no shadows"
+      },
+      "text": {
+        "ko": "신상품 목록의 흰 버튼은 가는 회색 선에 모서리가 {rounded.sm}입니다. 상품 묶음에도 그림자가 없습니다.",
+        "en": "White buttons in the new products list have a thin grey line and {rounded.sm} corners. Product list containers cast no shadow either."
+      },
+      "on": "rounded.sm"
+    }
+  ]
+}

@@ -3,7 +3,6 @@ name: Kakao
 colors:
   login: '#fee500'
   login-symbol: '#000000'
-  login-label: '#000000'
   marketing: '#fae100'
   dark-marketing: '#111111'
   canvas: '#ffffff'
@@ -643,9 +642,3 @@ The tone changes by surface. Corporate and culture pages can be optimistic and c
 - “Treat any KakaoTalk in-app component as an unverified extension unless native product evidence is supplied.”
 
 ## Governance
-
-### Known Gaps
-
-- **Contrast, `search-control`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `service-card`.** Text `#111111` on `#00000000` measures 1.11:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `milestone-service-link`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

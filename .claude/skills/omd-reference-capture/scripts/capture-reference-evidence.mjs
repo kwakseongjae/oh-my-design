@@ -162190,8 +162190,7 @@ function projectLegacyFrontmatter(v3, sidecar = {}) {
   fm.tokens = tokens;
   return applyOrder(fm, mig.order ?? {});
 }
-function projectLegacyMarkdown(v3Text, sidecar) {
-  const parsed = parseV3(v3Text);
+function projectLegacyMarkdown(v3Text, sidecar, parsed = parseV3(v3Text)) {
   if (!parsed) throw new Error("not a DESIGN.md v3 file");
   const fm = projectLegacyFrontmatter(parsed.frontmatter, sidecar);
   return `---
@@ -162207,9 +162206,6 @@ var CORE_MARKER = "<!-- design-md:section ";
 function isCoreV2Markdown(markdown2) {
   return markdown2.includes(CORE_MARKER);
 }
-function isV3Markdown(markdown2) {
-  return parseV3(markdown2) !== null;
-}
 function readReferenceSidecar(referenceDir) {
   const sidecarPath = join(referenceDir, "reference.json");
   if (!existsSync(sidecarPath)) return null;
@@ -162218,12 +162214,13 @@ function readReferenceSidecar(referenceDir) {
 function readReferenceSource(referenceDir) {
   const designPath2 = join(referenceDir, "DESIGN.md");
   const onDisk = readFileSync(designPath2, "utf8");
-  if (isV3Markdown(onDisk)) {
+  const v3 = parseV3(onDisk);
+  if (v3) {
     const sidecar = readReferenceSidecar(referenceDir);
     if (!sidecar) {
       throw new Error(`${designPath2}: DESIGN.md v3 without ${join(referenceDir, "reference.json")}. A catalog reference keeps its identity and evidence in the sidecar.`);
     }
-    return { markdown: projectLegacyMarkdown(onDisk, sidecar), format: "v3", reconstructed: false, projected: true };
+    return { markdown: projectLegacyMarkdown(onDisk, sidecar, v3), format: "v3", reconstructed: false, projected: true };
   }
   if (!isCoreV2Markdown(onDisk)) {
     return { markdown: onDisk, format: "legacy", reconstructed: false, projected: false };
@@ -162263,6 +162260,9 @@ ${block}---
 ${coreBody.replace(/^\uFEFF/, "")}`;
 }
 
+// web/scripts/lib/open-browser.mjs
+init_esm_shims();
+
 // web/node_modules/playwright-core/index.mjs
 init_esm_shims();
 var import_index = __toESM2(require_playwright_core(), 1);
@@ -162275,6 +162275,90 @@ var errors = import_index.default.errors;
 var request2 = import_index.default.request;
 var _electron = import_index.default._electron;
 var _android = import_index.default._android;
+
+// web/scripts/lib/open-browser.mjs
+var REFUSED_EXIT = 3;
+async function launchBrowser({ headless = true, executablePath = process.env.OMD_CHROME_PATH, bundled = false } = {}) {
+  const browser2 = await chromium.launch({ headless, ...bundled ? {} : executablePath ? { executablePath } : { channel: "chrome" } });
+  const newContext = browser2.newContext.bind(browser2);
+  browser2.newContext = async (options2 = {}) => {
+    const header = Object.entries(options2.extraHTTPHeaders ?? {}).find(([name]) => name.toLowerCase() === "user-agent");
+    for (const agent of [options2.userAgent, header?.[1]]) {
+      if (agent !== void 0 && !agent.includes("HeadlessChrome")) throw new Error(`a measuring tool says what it is; this user agent does not: ${agent}`);
+    }
+    const context3 = await newContext(options2);
+    context3.on("response", noticeRefusal);
+    return context3;
+  };
+  return browser2;
+}
+var REFUSING_STATUS = /* @__PURE__ */ new Set([403, 429]);
+var REFUSING_WORDS = /access denied|forbidden|just a moment|attention required|captcha|are you (a )?robot|unusual traffic|request blocked|request unsuccessful|비정상적인 접근|접근이 거부|접근 제한/i;
+function refusal({ status = null, headers = {}, title = "", text: text2 = "" }) {
+  if (REFUSING_STATUS.has(status)) return `HTTP ${status}`;
+  if (headers["cf-mitigated"] === "challenge") return "a challenge page";
+  if (REFUSING_WORDS.test(title) || text2.length < 800 && REFUSING_WORDS.test(text2)) return `a page titled "${title.slice(0, 60)}"`;
+  return null;
+}
+function siteOf(url) {
+  const { hostname } = new URL(url);
+  if (/\.(?:github\.io|notion\.site)$|^[\d.]+$/.test(hostname)) return hostname;
+  const labels = hostname.split(".");
+  const [second, top] = labels.slice(-2);
+  return labels.slice(/^(ac|co|com|edu|go|gov|ne|net|or|org)$/.test(second) && top?.length === 2 ? -3 : -2).join(".");
+}
+var Refused = class extends Error {
+  /** @param {string} asked @param {string} answered the address that refused, after any redirect */
+  constructor(asked, answered, why, status = null) {
+    const day = (/* @__PURE__ */ new Date()).toLocaleDateString("en-CA");
+    const host = new URL(answered).hostname, from = new URL(asked).hostname;
+    super(`${host} refuses an automated browser (${why}, ${day})${from === host ? "" : `, asked for ${from}`}; its reading ends here`);
+    this.name = "Refused";
+    this.record = { message: this.message, sites: [.../* @__PURE__ */ new Set([siteOf(asked), siteOf(answered)])], status, day };
+  }
+};
+var refused = /* @__PURE__ */ new Map();
+var refusalOf = (...urls) => urls.filter(Boolean).map((url) => refused.get(siteOf(url))).find(Boolean) ?? null;
+function refuse(error) {
+  if (error.record.sites.every((site) => refused.has(site))) return;
+  for (const site of error.record.sites) if (!refused.has(site)) refused.set(site, error);
+  console.error(error.message);
+  process.exitCode = REFUSED_EXIT;
+}
+function noticeRefusal(response2) {
+  try {
+    const request3 = response2.request();
+    if (!request3.isNavigationRequest() || request3.frame().parentFrame()) return;
+    const why = refusal({ status: response2.status(), headers: response2.headers() });
+    if (!why) return;
+    let first = request3;
+    while (first.redirectedFrom()) first = first.redirectedFrom();
+    refuse(new Refused(first.url(), response2.url(), why, response2.status()));
+  } catch {
+  }
+}
+async function checkRefusal(page2, response2, url) {
+  const seen = await page2.evaluate(() => ({ title: document.title, text: (document.body?.innerText ?? "").slice(0, 800) })).catch(() => ({}));
+  const status = response2?.status() ?? null;
+  const answered = [page2.url(), response2?.url(), url].find((at) => at && /^https?:/.test(at)) ?? url;
+  const why = refusal({ status, headers: response2?.headers(), ...seen });
+  if (why) refuse(new Refused(url, answered, why, status));
+  const error = refusalOf(url, answered);
+  if (!error) return;
+  refused.set(siteOf(url), error);
+  throw error;
+}
+async function openUrl(page2, url, { wait: wait2 = 0, ...options2 } = {}) {
+  const before = refusalOf(url);
+  if (before) throw before;
+  const response2 = await page2.goto(url, options2);
+  await checkRefusal(page2, response2, url);
+  if (wait2) {
+    await page2.waitForTimeout(wait2);
+    await checkRefusal(page2, response2, url);
+  }
+  return response2;
+}
 
 // web/src/lib/references/evidence.ts
 init_esm_shims();
@@ -163129,7 +163213,7 @@ async function captureInteractions(page2, surfaceId) {
     const before = new URL(beforeUrl);
     const after = new URL(page2.url());
     if (`${after.origin}${after.pathname}${after.search}` !== `${before.origin}${before.pathname}${before.search}`) {
-      await page2.goto(beforeUrl, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(() => null);
+      await openUrl(page2, beforeUrl, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(unlessRefused);
       await page2.waitForTimeout(180);
       return;
     }
@@ -163238,6 +163322,10 @@ var ROUTE_BUDGET_MS = Number(option("--route-budget-ms") ?? "300000");
 var TOTAL_BUDGET_MS = Number(option("--total-budget-ms") ?? "900000");
 var StepTimeout = class extends Error {
 };
+function unlessRefused(error) {
+  if (error instanceof Refused) throw error;
+  return null;
+}
 function withTimeout(work, ms, label) {
   work.catch(() => {
   });
@@ -163247,11 +163335,8 @@ function withTimeout(work, ms, label) {
   });
   return Promise.race([work, expiry]).finally(() => clearTimeout(timer));
 }
-var browser = await chromium.launch({ executablePath: chromePath, headless: true, args: ["--disable-http2"] });
-var context2 = await browser.newContext({
-  userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36",
-  viewport: { width: 1440, height: 900 }
-});
+var browser = await launchBrowser({ executablePath: chromePath });
+var context2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 var cssByUrl = /* @__PURE__ */ new Map();
 async function collectCss(response2) {
   const contentType = response2.headers()["content-type"] ?? "";
@@ -163270,8 +163355,13 @@ var allFaces = [];
 var stateEvidence = {};
 var interactionEvidence = [];
 var discovery = { routes: [], fontOrLicenseUrls: [], publicDesignSystemUrls: [] };
-await page.goto(homepage, { waitUntil: "domcontentloaded", timeout: 45e3 });
-await page.waitForTimeout(1200);
+try {
+  await openUrl(page, homepage, { waitUntil: "domcontentloaded", timeout: 45e3, wait: 1200 });
+} catch (error) {
+  if (!(error instanceof Refused)) throw error;
+  await browser.close();
+  process.exit(REFUSED_EXIT);
+}
 await dismissObstructions(page);
 await waitForRender(page);
 discovery = await discoverRoutes(page, homepage);
@@ -163281,7 +163371,7 @@ var currentStep = "navigate";
 async function captureRoute(index, url) {
   currentStep = "navigate";
   if (index > 0) {
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(() => null);
+    await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(unlessRefused);
     await page.waitForTimeout(900);
     await dismissObstructions(page);
     currentStep = "render-wait";
@@ -163337,7 +163427,7 @@ async function replacePage(url) {
   });
   page = await context2.newPage();
   page.on("response", collectCss);
-  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(() => null);
+  await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 45e3 }).catch(unlessRefused);
   await page.waitForTimeout(900);
   await dismissObstructions(page);
   await waitForRender(page);
@@ -163352,6 +163442,11 @@ for (const [index, url] of routeUrls.entries()) {
   try {
     captured = await withTimeout(captureRoute(index, url), ROUTE_BUDGET_MS, url);
   } catch (error) {
+    if (error instanceof Refused) {
+      if (refusalOf(homepage, ...surfaces.map((surface) => surface.url))) break;
+      skippedRoutes.push({ url, reason: error.message });
+      continue;
+    }
     if (!(error instanceof StepTimeout)) throw error;
     skippedRoutes.push({ url, reason: `no result within ${ROUTE_BUDGET_MS}ms (stuck at: ${currentStep})` });
     console.error(`[reference-evidence] skipped ${url}: stuck at ${currentStep} past ${ROUTE_BUDGET_MS}ms; replacing the page`);
@@ -163381,6 +163476,7 @@ for (const [index, url] of routeUrls.entries()) {
 await withTimeout(browser.close(), 15e3, "browser.close").catch(() => {
   console.error("[reference-evidence] browser.close did not finish in 15s; exiting after the bundle is written");
 });
+if (refusalOf(homepage, ...surfaces.map((surface) => surface.url))) process.exit(REFUSED_EXIT);
 for (const [cssUrl, css] of cssByUrl) allFaces.push(...fontSources(css, cssUrl));
 var mergedFaces = /* @__PURE__ */ new Map();
 for (const face of allFaces) {

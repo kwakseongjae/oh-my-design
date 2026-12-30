@@ -1,11 +1,11 @@
 {
   "line": {
-    "ko": "촘촘한 글자와 넓은 흰 바탕을 초록 하나로 묶습니다.",
-    "en": "Close type on plenty of white, held together by one green."
+    "ko": "촘촘한 글자와 흰 바탕을 로고의 초록으로 묶습니다.",
+    "en": "Close type on white, held together by the green of the logo."
   },
   "lede": {
-    "ko": "네이버는 많이 보여 주되, 초록 하나로 어디에 있는지 알게 합니다.",
-    "en": "NAVER shows a great deal and uses one green to tell you where you are."
+    "ko": "네이버는 많이 보여 주되, 로고의 초록으로 어디에 있는지 알게 합니다.",
+    "en": "NAVER shows a great deal and uses the green of its logo to tell you where you are."
   },
   "body": [
     {
@@ -31,8 +31,8 @@
     },
     {
       "title": {
-        "ko": "누르는 글은 파랑",
-        "en": "Links are blue"
+        "ko": "검색 결과의 파란 링크",
+        "en": "Blue links in search results"
       },
       "text": {
         "ko": "검색 결과에서는 초록이 아니라 파란 글자가 링크입니다.",
@@ -46,19 +46,19 @@
         "en": "Small, close type"
       },
       "text": {
-        "ko": "첫 화면의 메뉴 글자는 {typography.portal-ui.fontSize}입니다.",
-        "en": "Text in the portal's interface is {typography.portal-ui.fontSize}."
+        "ko": "포털 첫 화면에서 누르는 글자의 기본 크기는 {typography.portal-ui.fontSize}입니다.",
+        "en": "The general text size for controls on the portal home is {typography.portal-ui.fontSize}."
       },
       "on": "typography.portal-ui.fontSize"
     },
     {
       "title": {
-        "ko": "각진 검색창",
-        "en": "A square search field"
+        "ko": "각진 검색 입력란",
+        "en": "Square corners on the search input"
       },
       "text": {
-        "ko": "높이 {components.search-input.height}이고 모서리를 둥글리지 않습니다.",
-        "en": "{components.search-input.height} high, with corners left square."
+        "ko": "포털 첫 화면의 검색창 안쪽 입력란은 높이 {components.search-input.height}이고 모서리를 둥글리지 않습니다.",
+        "en": "The input inside the portal home's search bar is {components.search-input.height} high, with corners left square."
       },
       "on": "components.search-input.height"
     }

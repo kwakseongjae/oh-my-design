@@ -15,6 +15,7 @@
 
 import type { ComponentType, ComponentVariant } from "@/lib/extract-tokens";
 import type { FontLicense } from "@/lib/font-registry";
+import { leadColor } from "@/lib/lead-color";
 
 /* ─────────── model ─────────── */
 
@@ -42,10 +43,21 @@ export interface ColorGroup {
 }
 
 export interface ColorModel {
-  /** The brand colour drawn large: the `primary` / `brand` key, else `accent`. Never chosen by hue. */
+  /** The main colour, when the file names one (lib/lead-color.ts). */
   readonly lead: Swatch | null;
   readonly groups: readonly ColorGroup[];
   readonly ramps: readonly Ramp[];
+}
+
+/** How a sample asks for its face. It is shown once every web face it needs is here (components/brand-page/faces.tsx). */
+export interface Face {
+  readonly css: string;
+  /** The web faces in it, by the name their stylesheet gives them. */
+  readonly needs: readonly string[];
+  /** Set when the face comes with a device: which face, on what, and the web face every other device shows. */
+  readonly device?: { readonly name: string; readonly on: "apple" | "some"; readonly instead: string };
+  /** Set when it is not the recorded face at all but this one, which the page has to name. */
+  readonly another?: string;
 }
 
 export interface FontFace {
@@ -58,17 +70,13 @@ export interface FontFace {
   /** Only when the font registry has a record of the face; an unknown face claims no licence. */
   readonly license?: FontLicense;
   readonly source?: { readonly name: string; readonly url: string; readonly installable: boolean };
-  /** CSS font-family when this face loads in the browser (open web font or the OS face it names). */
-  readonly live?: string;
-  /** Comes with some operating systems and has no web font: it shows as itself only on a device that has it. */
-  readonly device?: true;
+  /** How it is drawn here; absent when it is not. */
+  readonly live?: Face;
   /** Set when what loads goes by another name than the recorded face ("LINE Seed" loads as LINE Seed JP): which, and from where. */
   readonly edition?: { readonly name: string; readonly from: string };
 }
 
-export interface Specimen {
-  /** CSS font-family of a face that loads. */
-  readonly css: string;
+export interface Specimen extends Face {
   readonly text: string;
   readonly lang: string;
 }
@@ -82,7 +90,9 @@ export interface TypeStep {
   /** Letter-spacing; `css` only when the reference records a unit. */
   readonly tracking?: { readonly css?: string; readonly label: string };
   readonly use?: string;
-  /** Present only when the role's own face loads. */
+  /** The family it is set in, when the file says which. */
+  readonly face?: string;
+  /** Present only when that face is drawn here. */
   readonly specimen?: Specimen;
 }
 
@@ -122,10 +132,30 @@ export interface ComponentSample {
   readonly font?: string;
   readonly fontSize?: number;
   readonly fontWeight?: number;
-  /** CSS family for the label, only when the face the component records (or the reference's one face) loads. */
-  readonly family?: string;
+  /** For the label: the face the component records, or the reference's one face, when it is drawn here. */
+  readonly family?: Face;
+  /** The site it was read on. */
+  readonly site?: string;
   /** The states whose recorded value can be drawn and looks different from rest. */
   readonly states: readonly DrawnState[];
+}
+
+/**
+ * A button that is not drawn because one of the values a drawing needs (its background, its label colour, its corners or
+ * its size) is not recorded, or is one this page cannot draw: the values that are there, to be read instead of seen.
+ */
+export interface ToldButton {
+  readonly name: string;
+  readonly fill?: string;
+  readonly text?: string;
+  /** Its line as recorded: a width with its colour, or the colour alone. */
+  readonly border?: string;
+  readonly radius?: string;
+  readonly height?: string;
+  readonly padding?: string;
+  readonly site?: string;
+  /** Each state as its parts, or as the one colour recorded for it, whose place the file does not say. */
+  readonly states: readonly { readonly key: StateKey; readonly paint: Paint | string }[];
 }
 
 /** Distances, corners and shadows, each list from small to large and without a repeat. */
@@ -144,14 +174,17 @@ export interface Recorded {
   readonly shape: ShapeModel;
   /** Every component that can be drawn, in the author's order. */
   readonly components: readonly ComponentSample[];
-  /** Web-font stylesheets for the faces above that load. */
-  readonly stylesheets: readonly string[];
+  /** The buttons that cannot be drawn for want of one value, in the same order. */
+  readonly told: readonly ToldButton[];
 }
 
-export const NOTHING_RECORDED: Recorded = { colors: null, fonts: [], scale: [], shape: { spacing: [], corners: [], shadows: [] }, components: [], stylesheets: [] };
+export const NOTHING_RECORDED: Recorded = { colors: null, fonts: [], scale: [], shape: { spacing: [], corners: [], shadows: [] }, components: [], told: [] };
 
 /** The device's own interface font, however a file writes it; not a face with a name. */
 export const isSystemFace = (family: string) => /^["']?(?:system\b|system-ui|-apple-system|BlinkMacSystemFont|ui-[a-z-]+|(?:sans-serif|serif|monospace)\s*(?:,|$))/i.test(family.trim());
+
+/** A face by its name, without what its variable file adds to it. */
+export const plainName = (family: string) => family.replace(/ Variable$/, "");
 
 /** The first family of a stack, bare. */
 export const firstFamily = (stack: string) => stack.split(",")[0].replace(/['"]/g, "").trim();
@@ -185,16 +218,17 @@ export function firstColor(raw?: string): string | undefined {
   return m ? m[1] : undefined;
 }
 
-/** A gradient the variant's own prose records ("radial gradient #64cedb to #15a6b7"). */
-function recordedGradient(v: ComponentVariant): string | undefined {
-  const text = [v.bg, v.use, ...Object.values(v.extras ?? {})].filter(Boolean).join(" ");
-  if (!/gradient/i.test(text)) return undefined;
-  const hexes = text.match(/#[0-9a-fA-F]{6}/g);
-  if (!hexes || hexes.length < 2) return undefined;
-  return /radial/i.test(text)
-    ? `radial-gradient(circle at 30% 30%, ${hexes[0]}, ${hexes[1]})`
-    : `linear-gradient(135deg, ${hexes[0]}, ${hexes[1]})`;
+/** A recorded fill that is one whole CSS gradient, as it is recorded: its angle, every stop and every position. */
+export function cssGradient(raw?: string): string | undefined {
+  const v = raw?.replace(/`/g, "").trim() ?? "";
+  if (!/^(?:repeating-)?(?:linear|radial|conic)-gradient\(.*\)$/i.test(v)) return undefined;
+  const rest = v.slice(v.indexOf("(") + 1, -1).replace(new RegExp(COLOR, "gi"), " ");
+  // Only the words of the syntax, and no bracket left open or shut: a description of a gradient is not one.
+  return !/[()]/.test(rest) && (rest.match(/[a-z]+/gi) ?? []).every((word) => /^(?:to|top|right|bottom|left|center|at|from|in|circle|ellipse|closest|farthest|side|corner|deg|turn|rad|grad|px|transparent)$/i.test(word)) ? v : undefined;
 }
+
+/** What a control stands on at rest: only the value recorded for its background, never one read out of a state or a description. */
+const restingFill = (raw?: string) => (/gradient/i.test(raw ?? "") ? cssGradient(raw) : firstColor(raw));
 
 /** A recorded radius as CSS, or undefined. Never a default. */
 export function recordedRadius(raw?: string | number): string | undefined {
@@ -212,6 +246,12 @@ export function recordedRadius(raw?: string | number): string | undefined {
     .map((tok) => (/^\d+(?:\.\d+)?$/.test(tok) ? `${tok}px` : tok))
     .join(" ");
   return /^[\d.]+(px|rem|em|%)?(\s+[\d.]+(px|rem|em|%)?){0,3}$/.test(out) ? out : undefined;
+}
+
+/** A recorded padding as CSS: one to four lengths. "0px 16px" keeps its zero: that is a value too. */
+export function recordedPadding(raw?: string): string | undefined {
+  const v = cssValue(raw)?.split(/\s+/).map((part) => (/^\d+(?:\.\d+)?$/.test(part) ? `${part}px` : part)).join(" ");
+  return v && /^\d*\.?\d+(?:px|rem|em|%)(?:\s+\d*\.?\d+(?:px|rem|em|%)){0,3}$/.test(v) ? v : undefined;
 }
 
 export function recordedLength(raw?: string): string | undefined {
@@ -281,9 +321,6 @@ const BRAND_KEY = /^(?:primary|brand|accent)(?:[-_]|$)|(?:^|[-_])brand(?:[-_]|$)
 const SURFACE_KEY =
   /(?:^|[-_])(?:canvas|background|bg|backdrop|surface|elevated|layer|card|sheet|panel|foreground|fg|text|body|heading|title|label|muted|subtle|disabled|placeholder|border|hairline|divider|outline|stroke|line|separator|ink|paper|white|black|overlay|scrim|neutral|gray|grey)(?:[-_]|$)/i;
 const RAMP_KEY = /^([a-z]+(?:[-_][a-z]+)*?)[-_]?(\d{1,4})$/i;
-/** Suffixes that mark a variant of the brand colour, not the brand colour itself. */
-const VARIANT_SUFFIX =
-  /^(?:hover|hovered|press|pressed|active|focus|focused|disabled|faded|light|lighter|lightest|dark|darker|darkest|deep|soft|subtle|weak|strong|ui|tint|shade|muted|bg|background|surface|text|fg|on|container|variant|alt|\d+)$/i;
 const HEX = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
 function groupOf(name: string): ColorGroupKey {
@@ -292,16 +329,6 @@ function groupOf(name: string): ColorGroupKey {
   if (BRAND_KEY.test(name)) return "brand";
   if (SURFACE_KEY.test(name)) return "surface";
   return "other";
-}
-
-function pickLead(brand: readonly Swatch[]): Swatch | null {
-  const exact = brand.find((s) => /^(?:primary|brand)$/i.test(s.name));
-  if (exact) return exact;
-  const named = brand.find((s) => {
-    const m = s.name.match(/^(?:primary|brand)[-_](.+)$/i);
-    return m ? !VARIANT_SUFFIX.test(m[1]) : false;
-  });
-  return named ?? brand.find((s) => /^accent$/i.test(s.name)) ?? null;
 }
 
 const GROUP_ORDER: readonly ColorGroupKey[] = ["brand", "surface", "status", "other"];
@@ -339,7 +366,7 @@ export function buildColorModel(colors: readonly Swatch[]): ColorModel | null {
     if (!grouped.has(key)) grouped.set(key, []);
     grouped.get(key)!.push({ name: c.name, hex: c.hex });
   }
-  const lead = pickLead(grouped.get("brand") ?? []);
+  const lead = leadColor(grouped.get("brand") ?? []);
   const groups = GROUP_ORDER.flatMap((key) => {
     const swatches = (grouped.get(key) ?? []).filter((s) => s !== lead);
     return swatches.length ? [{ key, swatches }] : [];
@@ -356,19 +383,18 @@ export interface RecordedTier {
   readonly lineHeight?: unknown;
   readonly tracking?: unknown;
   readonly use?: unknown;
+  /** The recorded stack; absent when the file does not say which face it is set in. */
   readonly family?: unknown;
-  /** It is set in a face of its own that the file does not name (a size for code beside faces for text). */
-  readonly faceless?: boolean;
 }
 
 /**
  * Every recorded role with a size, largest first (ties keep the reference's order). Weight, line
  * height and tracking appear only when recorded. `specimenFor` returns a specimen only for a face
- * that loads; a role without one keeps its metrics.
+ * that is drawn here; a role without one keeps its metrics.
  */
 export function buildTypeScale(
   tiers: readonly RecordedTier[],
-  specimenFor: (family: string | undefined) => Specimen | undefined,
+  specimenFor: (stack: string) => Specimen | undefined,
 ): TypeStep[] {
   return tiers
     .flatMap((t) => {
@@ -378,7 +404,8 @@ export function buildTypeScale(
       const lineHeight = lineHeightOf(t.lineHeight);
       const tracking = trackingOf(t.tracking);
       const use = typeof t.use === "string" && t.use.trim() ? t.use.trim() : undefined;
-      const specimen = t.faceless ? undefined : specimenFor(typeof t.family === "string" && t.family.trim() ? t.family : undefined);
+      const stack = typeof t.family === "string" && t.family.trim() ? t.family : undefined;
+      const specimen = stack ? specimenFor(stack) : undefined;
       return [{
         name: t.key,
         size,
@@ -386,6 +413,7 @@ export function buildTypeScale(
         ...(lineHeight ? { lineHeight } : {}),
         ...(tracking ? { tracking } : {}),
         ...(use ? { use } : {}),
+        ...(stack ? { face: firstFamily(stack) } : {}),
         // A specimen needs a recorded weight: drawing a role at a weight it does not record would be a guess.
         ...(specimen && weight ? { specimen } : {}),
       } satisfies TypeStep];
@@ -400,17 +428,28 @@ const SAMPLE = {
 
 /** Sample copy matched to the face's script, so no glyph falls back to another face. The system face has every script. */
 export function sampleFor(family: string, page: "en" | "ko" = "en"): { text: string; lang: string } {
-  if (/^(?:system|system[ -]ui.*)$/i.test(family)) return SAMPLE[page];
-  if (/\b(?:KR|Korean)\b|Pretendard|Nanum|Spoqa|SUIT|Apple SD Gothic|Malgun|Gothic A1|Wanted Sans/i.test(family)) {
+  if (isSystemFace(family)) return SAMPLE[page];
+  if (/\b(?:KR|Korean)\b|Pretendard|Nanum|Spoqa|SUIT|Apple SD Gothic|Malgun|Gothic A1|Asta Sans|Hahmlet|Wanted Sans/i.test(family)) {
     return SAMPLE.ko;
   }
-  if (/\bJP\b|Japanese|Hiragino|Yu Gothic|Meiryo|M PLUS|Kosugi|Sawarabi|Zen Kaku/i.test(family)) {
+  if (/\bJP\b|Japanese|Hiragino|Yu Gothic|Meiryo|M PLUS|Murecho|Kosugi|Sawarabi|Zen Kaku/i.test(family)) {
     return { text: "いろはにほへと ちりぬるを", lang: "ja" };
   }
   if (/\b(?:TC|HK)\b|PingFang TC|JhengHei/i.test(family)) return { text: "永和九年，歲在癸丑", lang: "zh-Hant" };
   if (/\bSC\b|PingFang SC|YaHei/i.test(family)) return { text: "永和九年，岁在癸丑", lang: "zh-Hans" };
   return SAMPLE.en;
 }
+
+/** Whether a face is known to hold the letters of a text. What it lacks the browser takes from another face, unsaid. */
+export function holds(family: string, text: string): boolean {
+  const { lang } = sampleFor(family, "ko");
+  return /[ㄱ-ㆎ가-힣]/.test(text) ? lang === "ko" : /[ぁ-ヿ]/.test(text) ? lang === "ja" : /[一-鿿]/.test(text) ? lang !== "en" && lang !== "ko" : true;
+}
+/** The face, if it can set this text whole. */
+export const faceFor = (face: Face | undefined, text: string): Face | undefined => (face?.needs.every((family) => holds(family, text)) ? face : undefined);
+
+/** A control's label: the one the file quotes ("송금하기"), else a plain word. */
+export const labelOf = (s: ComponentSample, word: string): string => /["'“”‘’「」]([^"'“”‘’「」]{1,18})["'“”‘’「」]/.exec(s.name)?.[1] ?? word;
 
 /**
  * Lines to set a scale in, from the largest size to the smallest: words of this site, not of the company. A face for one
@@ -513,7 +552,8 @@ export function paintOf(key: StateKey, recorded: string, rest: Paint): Paint | n
     return { shadow: [css, ...kept].join(", ") };
   }
   let paint: Paint = {};
-  for (const clause of clausesOf(value)) {
+  // "bg #f3f4f5 fg #d1d3d8" is two clauses too.
+  for (const clause of clausesOf(value.replace(/(?<=\w) (?=fg:? #)/gi, ", "))) {
     const read = CLAUSES.map(([re, make]) => ({ m: clause.match(re), make })).find(({ m }) => m);
     if (!read?.m) return null;
     paint = { ...paint, ...read.make(read.m, rest) };
@@ -545,34 +585,37 @@ function showsChange(paint: Paint, rest: Paint): boolean {
   return !a || !b || a.some((c, i) => Math.abs(c - b[i]) >= 6);
 }
 
-function statesOf(v: ComponentVariant, rest: Paint): DrawnState[] {
+const recordedStates = (v: ComponentVariant): [StateKey, string][] => {
   const bag: Record<string, string | undefined> = { ...v.extras, hover: v.hover, active: v.active, focus: v.focus, disabled: v.disabled };
-  return STATE_KEYS.flatMap((key) => {
-    const paint = bag[key] ? paintOf(key, bag[key], rest) : null;
+  return STATE_KEYS.flatMap((key) => (bag[key] ? [[key, bag[key]]] : []));
+};
+
+function statesOf(v: ComponentVariant, rest: Paint): DrawnState[] {
+  return recordedStates(v).flatMap(([key, recorded]) => {
+    const paint = paintOf(key, recorded, rest);
     return paint && showsChange(paint, rest) ? [{ key, paint }] : [];
   });
 }
 
 /* ─────────── drawing one component ─────────── */
 
+/** An outline counts only when it has a width ("0px #d4dee9" draws nothing) and is plain CSS. */
+function recordedLine(raw?: string): string | undefined {
+  const line = cssValue(raw);
+  return line && /^(?:\d*\.?\d+px|thin|medium|thick)(?:\s+(?:solid|dashed|dotted|double))?(?:\s+(?:[a-z]+\([^()]*\)|\S+))?$/i.test(line) && !/^0*\.?0+px/.test(line) ? line : undefined;
+}
+
 /** A variant is drawn only from its own recorded values: a radius, plus a fill or an outline to see. */
 export function sampleOf(
   type: ComponentType,
   v: ComponentVariant,
-  familyFor: (family: string | undefined) => string | undefined,
+  familyFor: (family: string | undefined) => Face | undefined,
 ): ComponentSample | null {
   const radius = recordedRadius(v.radius);
   if (!radius) return null;
-  const fill = firstColor(v.bg) ?? recordedGradient(v);
+  const fill = restingFill(v.bg);
   const text = firstColor(v.fg);
-  // An outline counts only when it has a width ("0px #d4dee9" draws nothing) and is plain CSS.
-  const rawBorder = cssValue(v.border);
-  const border =
-    rawBorder &&
-    /^(?:\d*\.?\d+px|thin|medium|thick)(?:\s+(?:solid|dashed|dotted|double))?(?:\s+(?:[a-z]+\([^()]*\)|\S+))?$/i.test(rawBorder) &&
-    !/^0*\.?0+px/.test(rawBorder)
-      ? rawBorder
-      : undefined;
+  const border = recordedLine(v.border);
   const recordedShadow = cssShadow(v.shadow);
   const shadow = recordedShadow === "none" ? undefined : recordedShadow;
   // A clear fill draws nothing: such a control is shown only when its outline is recorded.
@@ -591,7 +634,7 @@ export function sampleOf(
     ...(border ? { border, borderCss: withStyle(border) } : {}),
     radius,
     ...(recordedLength(v.height) ? { height: recordedLength(v.height) } : {}),
-    ...(cssValue(v.padding) ? { padding: cssValue(v.padding) } : {}),
+    ...(recordedPadding(v.padding) ? { padding: recordedPadding(v.padding) } : {}),
     ...(shadow ? { shadow } : {}),
     ...(v.font?.trim() ? { font: v.font.replace(/`/g, "").trim() } : {}),
     ...(font.size ? { fontSize: font.size } : {}),
@@ -599,6 +642,30 @@ export function sampleOf(
     ...(family ? { family } : {}),
     states: statesOf(v, { ...(fill ? { fill } : {}), ...(text ? { text } : {}), ...(border ? { border: withStyle(border) } : {}), ...(shadow ? { shadow } : {}) }),
   };
+}
+
+/** The files list as buttons, too, what a page is moved through with (its menu, links in the text, arrows, icons without a label) and one that is switched off. */
+const NOT_ONE_TO_TELL = /(?:^|-)(?:nav|menu|link|tab|icon|arrow|carousel|slider?|pager|scroll|toggle|trigger|close|disabled)(?:-|$)/i;
+const ANY_COLOR = /^(?:#[0-9a-f]{3,8}|(?:rgb|hsl|lab|lch|oklab|oklch)a?\([^()]+\))$/i;
+
+/** What to say of a button that sampleOf() cannot draw, or that has no size; null when it lacks nothing or there is too little to say. */
+export function toldOf(v: ComponentVariant): ToldButton | null {
+  // "lab(0 0 0 / 0.88)" is one value, and "#fff / #000" is not.
+  const colour = (raw?: string) => [raw?.replace(/`/g, "").trim(), cssValue(raw)].find((value) => value && ANY_COLOR.test(value));
+  // Where a gradient lies over a clear background, the background recorded is not the one a visitor sees.
+  const clear = /^transparent$/i.test(cssValue(v.bg) ?? ""), fill = clear ? (/gradient/i.test(v.use ?? "") ? undefined : "transparent") : cssGradient(v.bg) ?? colour(v.bg), text = colour(v.fg), radius = recordedRadius(v.radius);
+  const height = recordedLength(v.height), padding = recordedPadding(v.padding), [top, right = top, , left = right] = padding?.split(" ").map(parseFloat) ?? [0];
+  const readable = (value?: string) => value === "transparent" || /gradient/.test(value ?? "") || isColorLiteral(value);
+  if (readable(fill) && readable(text) && radius && (height || padding)) return null;
+  // Something of its own to see: a background, round corners, or room at both sides. Without them, it is a word on the page.
+  if (NOT_ONE_TO_TELL.test(v.name) || !((fill && !clear) || parseFloat(radius ?? "") > 0 || (left > 0 && right > 0))) return null;
+  const states = recordedStates(v).flatMap(([key, recorded]) => {
+    const value = recorded.replace(/[`'"]/g, "").trim(), paint = isColorLiteral(value) ? value : paintOf(key, value, {});
+    return paint && paint !== fill && (typeof paint === "string" || !/color-mix/.test(paint.fill ?? "")) ? [{ key, paint }] : [];
+  });
+  const border = recordedLine(v.border) ?? colour(v.border);
+  const told = { ...(fill ? { fill } : {}), ...(text ? { text } : {}), ...(border ? { border } : {}), ...(radius ? { radius } : {}), ...(height ? { height } : {}), ...(padding ? { padding } : {}) };
+  return Object.keys(told).length + states.length > 2 ? { name: v.name, ...told, states } : null;
 }
 
 /** Entries in the order of `keys` (the reference's authoring order); unlisted entries keep their place after them. */

@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "큰 검은 제목과 옅은 회색 구역으로 채우고, 노랑은 아껴 씁니다.",
+    "en": "Large black headlines and pale grey sections carry the site, with yellow used sparingly."
+  },
+  "lede": {
+    "ko": "카카오뱅크 사이트는 고유 노랑을 지키면서, 화면 대부분을 흑백으로 정리합니다.",
+    "en": "KakaoBank guards its yellow for identity and builds the public site in black and white."
+  },
+  "body": [
+    {
+      "ko": "첫 화면에는 아주 큰 검은 제목이 먼저 보입니다. 그림자는 쓰지 않습니다. 흰 바탕과 옅은 회색 구역, 가는 선으로 목록을 나눕니다.",
+      "en": "The home opens with oversized black headlines on white. Nothing casts a shadow. White backgrounds, pale grey sections and thin lines separate list items."
+    },
+    {
+      "ko": "카카오 계열과 구분되는 고유 노랑을 규칙으로 지킵니다. 하지만 공개 웹사이트의 주요 버튼에는 검정을 씁니다.",
+      "en": "Brand rules keep its own yellow distinct from other Kakao yellows. On the public site, though, key actions use black."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "바꿔 쓸 수 없는 노랑",
+        "en": "A yellow kept apart"
+      },
+      "text": {
+        "ko": "카카오뱅크만의 공식 노랑입니다. 비슷한 카카오 계열 노랑으로 대신 쓰지 못하게 정해 두었습니다.",
+        "en": "This is KakaoBank's official yellow. Brand rules forbid swapping in nearby Kakao yellows."
+      },
+      "on": "colors.primary"
+    },
+    {
+      "title": {
+        "ko": "제목과 본문의 크기 차이",
+        "en": "Headline and body sizes"
+      },
+      "text": {
+        "ko": "Pretendard Variable 하나로 첫 화면 제목을 {typography.hero.fontSize}까지 키웁니다. 본문과 크기 차이를 크게 둡니다.",
+        "en": "Pretendard Variable alone scales home headlines up to {typography.hero.fontSize}. The headlines are much larger than the body text."
+      },
+      "on": "typography.hero.fontSize"
+    },
+    {
+      "title": {
+        "ko": "그림자 없는 회색 구역",
+        "en": "Flat grey link rows"
+      },
+      "text": {
+        "ko": "관련 서비스 목록의 각 행은 그림자 없이 옅은 회색 바탕에 모서리가 {rounded.section}입니다.",
+        "en": "Related service rows have pale grey backgrounds, {rounded.section} corners and no shadows."
+      },
+      "on": "components.link-row"
+    },
+    {
+      "title": {
+        "ko": "회색으로 바뀌는 검은 버튼",
+        "en": "Black buttons that turn grey"
+      },
+      "text": {
+        "ko": "사이트의 주요 검은 버튼은 높이 {components.black-action.height}입니다. 마우스를 올리거나 누르면 짙은 회색으로 바뀝니다.",
+        "en": "The site's main black button is {components.black-action.height} high. Hovering or pressing turns it dark grey."
+      },
+      "on": "components.black-action"
+    }
+  ]
+}

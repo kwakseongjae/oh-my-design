@@ -3,6 +3,9 @@
   "catalog": {
     "id": "gov24",
     "name": "Government24",
+    "display_name_kr": "정부24",
+    "display_name_kr_source": "https://plus.gov.kr/",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "government",
     "homepage": "https://plus.gov.kr/",

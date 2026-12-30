@@ -53,6 +53,14 @@ it.each([["ソニー", "sony"], ["宏碁", "acer"], ["さくらインターネ�
   expect(first.match).toContain(/^[\x20-\x7e]+$/.test(query) ? "name" : "name_local");
 });
 
+it.each([["업비트", "upbit"], ["Upbit", "upbit"], ["벨로그", "velog"], ["강남언니", "gangnamunni"], ["Unni", "gangnamunni"], ["SOOP", "soop"]])("finds %s by its Hangul name and by its English one, and answers with the English one", async (query, id) => {
+  setIndex({ model: null, entries: {} });
+  const { results: [first] } = await search({ query, status: "any" });
+  expect(first.id).toBe(id);
+  expect(first.name).toMatch(/^[\x20-\x7e]+$/);
+  expect(first.match).toContain(/^[\x20-\x7e]+$/.test(query) ? "name" : "display_name_ko");
+});
+
 it("ranks the reference whose terms cover more of a vague query first", async () => {
   const result = await search({ query: "차분한 금융 앱" });
   expect(result.results[0].id).toBe("toss");

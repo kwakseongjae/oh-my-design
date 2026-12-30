@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
-import type { ComponentSample, Paint } from "@/lib/brand-page/recorded";
+import { labelOf, type ComponentSample, type Paint } from "@/lib/brand-page/recorded";
 import { contrastRatio } from "@/lib/contrast";
-import { hasSidePadding } from "./copy";
+import { sidePadding } from "./copy";
+import { InFace } from "./faces";
 import "./sample.css";
 
 const VARS: readonly [keyof Paint, string][] = [["fill", "bg"], ["text", "fg"], ["border", "bd"], ["shadow", "sh"], ["outline", "ol"], ["outlineOffset", "oo"], ["opacity", "op"]];
@@ -12,19 +13,20 @@ const vars = (paint: Paint, prefix = "") => Object.fromEntries(VARS.flatMap(([ke
 export function Sample({ sample: s, word, still = false }: { sample: ComponentSample; /** Its label when the file quotes none. */ word: string; still?: boolean }) {
   const paint = (...keys: string[]) => s.states.find((state) => keys.includes(state.key))?.paint ?? {};
   const hover = paint("hover"), press = paint("pressed", "active"), focus = paint("focus");
-  // A label the file quotes ("송금하기") is the control's own; otherwise a plain word stands in.
-  const label = /["'“”‘’「」]([^"'“”‘’「」]{1,18})["'“”‘’「」]/.exec(s.name)?.[1] ?? word;
+  const label = labelOf(s, word);
   const props = {
     className: "bp-pt",
     "data-type": s.type,
     style: {
       ...vars({ fill: s.fill, text: s.text, border: s.borderCss, shadow: s.shadow }), ...vars(hover, "h-"), ...vars(press, "a-"), ...vars(focus, "f-"),
       ...(focus.shadow && !focus.outline ? { "--f-ol": "none" } : {}),
-      borderRadius: s.radius, height: s.height, padding: s.type !== "input" && hasSidePadding(s) ? s.padding : undefined, fontFamily: s.family, fontSize: s.fontSize, fontWeight: s.fontWeight,
+      borderRadius: s.radius, height: s.height, padding: s.padding, fontSize: s.fontSize, fontWeight: s.fontWeight,
     } as CSSProperties,
   };
   const answers = !still && s.states.some((state) => ["hover", "pressed", "active", "focus"].includes(state.key));
-  return answers ? <button type="button" {...props}>{label}</button> : <span {...props}>{label}</span>;
+  // No padding at the sides means the control has a width of its own. Where that is not recorded the room is this page's.
+  const text = sidePadding(s) === 0 && s.type !== "input" ? <span className="bp-pt-room">{label}</span> : label;
+  return answers ? <InFace as="button" type="button" face={s.family} {...props}>{text}</InFace> : <InFace face={s.family} {...props}>{text}</InFace>;
 }
 
 /** The ground is white. White text on no fill would vanish there, and so would a white control with no edge. */

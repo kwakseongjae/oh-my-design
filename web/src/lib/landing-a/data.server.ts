@@ -7,6 +7,7 @@ import { chipLogo, heroCapsFor } from "./caps";
 import { GEN_UI_IDS, GEN_UI_PREFERRED_BUTTON, GEN_UI_PREFERRED_CARD, GEN_UI_PREFERRED_TYPE } from "./picks";
 import { CJK_RE, glyphOf, keycapTraits, resolveSlots, type TokensLike } from "./resolve";
 import { siteName } from "@/lib/i18n/display-name";
+import { daysOf } from "@/lib/references/read-days.server";
 import type { CapData, GenSpec, LandingData, LandingFacts, LogoCap } from "./types";
 
 /**
@@ -45,7 +46,7 @@ export function getFacts(): LandingFacts {
     cjkPct: Math.round((cjk / total) * 100),
     skills: SKILL_COUNT,
     legacyProse,
-    tossChk: (REFERENCE_VERIFICATION_BY_ID.toss?.checked ?? "").slice(0, 10),
+    tossRead: daysOf("toss"),
     tossNext: REFERENCE_QUALITY_BY_ID.toss?.nextReverifyAt ?? "",
   };
 }
@@ -79,7 +80,6 @@ export function capData(id: string, locale: SiteLocale | "en" = "en"): CapData |
     s: statusOf(id),
     role: k.role,
     hex: k.hex,
-    chk: ver?.checked?.slice(0, 10) ?? null,
     sf: ver?.surfaces?.length ?? 0,
     rk: k.rk,
     rv: k.rv,
@@ -119,7 +119,6 @@ export function genSpec(id: string, locale: SiteLocale | "en" = "en"): GenSpec |
       sf: q.surfaceCount,
       src: q.sourceCount,
       t1: q.tier1SourceCount,
-      chk: (ver.checked ?? "").slice(0, 10),
       next: q.nextReverifyAt ?? "",
     },
   };

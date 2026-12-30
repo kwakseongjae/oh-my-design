@@ -3,6 +3,7 @@
  * brands, Karrot's own page as the example, and the screens gallery. Nothing here is typed by hand but which companies
  * and which screens are drawn.
  */
+import { HOME_COPY } from "@/components/home/copy";
 import type { PageLocale } from "@/components/kit/paths";
 import { screenTypeName } from "@/components/screens/copy";
 import { FIELDS } from "@/data/brand-fields";
@@ -10,7 +11,9 @@ import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { enName } from "@/app/(en)/design-systems/archive-rows.server";
 import { shortName } from "@/lib/brand-card.server";
 import { brandList, type ListField, type ListRow } from "@/lib/brand-list.server";
-import { brandPage, type BrandPageModel } from "@/lib/brand-page/page.server";
+import { brandPage, labelled, webFaces, type BrandPageModel, type WebFaces } from "@/lib/brand-page/page.server";
+import type { ComponentSample } from "@/lib/brand-page/recorded";
+import { leadColor } from "@/lib/lead-color";
 import { koName } from "@/lib/i18n/ko-detail.server";
 import { logoPicture, type LogoPicture } from "@/lib/logo-picture.server";
 import type { Popularity } from "@/lib/popularity";
@@ -39,15 +42,26 @@ export interface HomeModel {
   fields: ListField[];
   fieldCount: number;
   example: BrandPageModel;
+  /** The control the example shows in its states and the talk makes: the first button of its page. */
+  button: ComponentSample | null;
+  /** The web faces those two are drawn in. */
+  faces: WebFaces;
   /** The first lines of its file, as they are. */
   file: string;
   screens: { services: number; shots: number; korean: boolean; tiles: { name: string; type: string; src: string; href: string }[] } | null;
 }
 
+/** The company's own main colour, as its page shows it; a file that names none casts a plain shade. */
+const glowOf = (id: string) => {
+  const colors = Object.entries(REGISTRY_BY_ID[id].tokens?.colors ?? {}).map(([name, hex]) => ({ name, hex }));
+  return (REGISTRY_BY_ID[id].tokens?.source === "prose-derived" ? null : leadColor(colors)?.hex) ?? "#13131a";
+};
+
 export function homeModel(locale: PageLocale, popularity: Popularity): HomeModel {
   const list = brandList(locale, popularity);
   const nameOf = (id: string) => shortName(locale === "ko" ? koName(id) : enName(REGISTRY_BY_ID[id]), locale);
   const detail = loadDetail(EXAMPLE)!;
+  const example = brandPage(detail, nameOf(EXAMPLE), locale, popularity), button = example.parts.map((p) => p.sample).find((s) => s.type === "button") ?? null;
   const inCountry = (code: string) => REGISTRY.filter((r) => r.country === code).length;
   return {
     locale,
@@ -55,13 +69,14 @@ export function homeModel(locale: PageLocale, popularity: Popularity): HomeModel
     countries: { KR: inCountry("KR"), JP: inCountry("JP"), TW: inCountry("TW") },
     around: AROUND.flatMap(([id, size, x, y, phone]) => {
       const logo = logoPicture(id);
-      return logo ? [{ id, logo, size, x, y, phone, glow: REGISTRY_BY_ID[id].primaryColor }] : [];
+      return logo ? [{ id, logo, size, x, y, phone, glow: glowOf(id) }] : [];
     }),
     named: ["toss", "karrot", "spotify"].map((id) => ({ name: nameOf(id), logo: logoPicture(id)! })),
     popular: list.popular.map((id) => list.rows.find((r) => r.id === id)!),
     fields: list.fields.slice(0, 8),
     fieldCount: Object.keys(FIELDS).length,
-    example: brandPage(detail, nameOf(EXAMPLE), locale, popularity),
+    example, button,
+    faces: webFaces(EXAMPLE, [{ face: example.type?.lead?.live, weight: 700, text: example.type?.lead?.glyphs ?? "" }, ...(button ? [labelled(button, HOME_COPY[locale].agents.made.button)] : [])]),
     file: detail.designMd.split("\n").slice(0, 5).join("\n"),
     screens: screensOf(locale, nameOf),
   };

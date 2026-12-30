@@ -2,13 +2,48 @@
  "id": "karrot",
  "read": "2026-12-29",
  "surfaces": [
-  { "id": "seed-current", "kind": "design-system", "url": "https://seed-design.io/foundations/typography", "inspected": "2026-12-29" },
-  { "id": "daangn-web", "kind": "product", "url": "https://www.daangn.com/kr/", "inspected": "2026-12-29" },
-  { "id": "daangn-company", "kind": "corporate", "url": "https://about.daangn.com/", "inspected": "2026-12-29" },
-  { "id": "seed-color", "kind": "design-system", "url": "https://seed-design.io/foundations/color/color-role", "inspected": "2026-12-29" },
-  { "id": "seed-action-button", "kind": "design-system", "url": "https://seed-design.io/components/action-button", "inspected": "2026-12-29" },
-  { "id": "seed-foundations", "kind": "design-system", "url": "https://seed-design.io/foundations/radius", "inspected": "2026-12-29" },
-  { "id": "seed-components", "kind": "design-system", "url": "https://seed-design.io/components", "inspected": "2026-12-29" }
+  {
+   "id": "seed-current",
+   "kind": "design-system",
+   "url": "https://seed-design.io/foundations/typography",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "daangn-web",
+   "kind": "product",
+   "url": "https://www.daangn.com/kr/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "daangn-company",
+   "kind": "corporate",
+   "url": "https://about.daangn.com/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "seed-color",
+   "kind": "design-system",
+   "url": "https://seed-design.io/foundations/color/color-role",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "seed-action-button",
+   "kind": "design-system",
+   "url": "https://seed-design.io/components/action-button",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "seed-foundations",
+   "kind": "design-system",
+   "url": "https://seed-design.io/foundations/radius",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "seed-components",
+   "kind": "design-system",
+   "url": "https://seed-design.io/components",
+   "inspected": "2026-12-29"
+  }
  ],
  "sources": [
   {
@@ -23,19 +58,40 @@
    "url": "https://seed-design.io/rootage/components/typography.json",
    "captured": "2026-12-29"
   },
-  { "id": "daangn-live", "kind": "product-surface", "url": "https://www.daangn.com/kr/", "captured": "2026-12-29" },
-  { "id": "daangn-company-live", "kind": "product-surface", "url": "https://about.daangn.com/", "captured": "2026-12-29" },
+  {
+   "id": "daangn-live",
+   "kind": "product-surface",
+   "url": "https://www.daangn.com/kr/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "daangn-company-live",
+   "kind": "product-surface",
+   "url": "https://about.daangn.com/",
+   "captured": "2026-12-29"
+  },
   {
    "id": "seed-color-roles",
    "kind": "official-doc",
    "url": "https://seed-design.io/llms/foundations/color/color-role.txt",
    "captured": "2026-12-29"
   },
-  { "id": "seed-palette", "kind": "official-doc", "url": "https://seed-design.io/llms/foundations/color/palette.txt", "captured": "2026-12-29" },
+  {
+   "id": "seed-palette",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/llms/foundations/color/palette.txt",
+   "captured": "2026-12-29"
+  },
   {
    "id": "seed-action-button-spec",
    "kind": "official-doc",
    "url": "https://seed-design.io/rootage/components/action-button.json",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "seed-action-button-page",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/llms/components/action-button.txt",
    "captured": "2026-12-29"
   },
   {
@@ -44,131 +100,311 @@
    "url": "https://seed-design.io/llms/react/getting-started/styling/fonts.txt",
    "captured": "2026-12-29"
   },
-  { "id": "seed-radius", "kind": "official-doc", "url": "https://seed-design.io/llms/foundations/radius.txt", "captured": "2026-12-29" },
-  { "id": "seed-spacing", "kind": "official-doc", "url": "https://seed-design.io/llms/foundations/spacing.txt", "captured": "2026-12-29" },
-  { "id": "seed-elevation", "kind": "official-doc", "url": "https://seed-design.io/llms/foundations/elevation.txt", "captured": "2026-12-29" },
+  {
+   "id": "seed-radius",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/llms/foundations/radius.txt",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "seed-spacing",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/llms/foundations/spacing.txt",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "seed-elevation",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/llms/foundations/elevation.txt",
+   "captured": "2026-12-29"
+  },
   {
    "id": "seed-text-input-spec",
    "kind": "official-doc",
    "url": "https://seed-design.io/rootage/components/text-input.json",
    "captured": "2026-12-29"
   },
-  { "id": "seed-tab-spec", "kind": "official-doc", "url": "https://seed-design.io/rootage/components/tab.json", "captured": "2026-12-29" },
-  { "id": "seed-tablist-spec", "kind": "official-doc", "url": "https://seed-design.io/rootage/components/tablist.json", "captured": "2026-12-29" },
-  { "id": "seed-snackbar-spec", "kind": "official-doc", "url": "https://seed-design.io/rootage/components/snackbar.json", "captured": "2026-12-29" },
-  { "id": "seed-component-index-v3", "kind": "official-doc", "url": "https://seed-design.io/components/llms.txt", "captured": "2026-12-29" }
+  {
+   "id": "seed-tab-spec",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/rootage/components/tab.json",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "seed-tablist-spec",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/rootage/components/tablist.json",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "seed-snackbar-spec",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/rootage/components/snackbar.json",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "seed-component-index-v3",
+   "kind": "official-doc",
+   "url": "https://seed-design.io/components/llms.txt",
+   "captured": "2026-12-29"
+  }
  ],
  "roles": {
-  "sans": ["System", "seed-current", "seed-typography-current", "official-doc"],
-  "ios": ["Apple SD Gothic Neo", "seed-current", "seed-typography-current", "official-doc"],
-  "android": ["Noto Sans KR", "seed-current", "seed-typography-current", "official-doc"],
-  "web": ["Pretendard Variable", "daangn-web", "daangn-live", "computed-style"],
-  "brand": ["Karrot Sans", "daangn-company", "daangn-company-live", "computed-style"]
+  "sans": [
+   "System",
+   "seed-current",
+   "seed-typography-current",
+   "official-doc"
+  ],
+  "ios": [
+   "Apple SD Gothic Neo",
+   "seed-current",
+   "seed-typography-current",
+   "official-doc"
+  ],
+  "web": [
+   "Pretendard Variable",
+   "daangn-web",
+   "daangn-live",
+   "computed-style"
+  ],
+  "brand": [
+   "Karrot Sans",
+   "daangn-company",
+   "daangn-company-live",
+   "computed-style"
+  ]
  },
  "faces": {
   "System": {
-   "name": "the system face of each phone (iOS Apple SD Gothic Neo, Android Noto Sans KR)",
-   "evidence": ["official-product-use"],
+   "name": "the system face of each phone",
+   "evidence": [
+    "official-product-use"
+   ],
    "surface": "the Karrot app",
    "source": "https://seed-design.io/foundations/typography",
    "distribution": "none-asserted",
-   "note": "SEED puts the platform's own face first and Pretendard behind it, for Windows. Its Android example is Noto Sans KR; makers and settings change it.",
-   "platforms": ["ios", "android"]
+   "note": "SEED puts the platform's own face first: Apple SD Gothic Neo on iOS. For Android it names no fixed face; Noto Sans KR is its example, and makers and settings change it. Pretendard stands behind, for Windows.",
+   "platforms": [
+    "ios",
+    "android"
+   ]
   },
   "Pretendard Variable": {
    "name": "Pretendard",
-   "scripts": ["hangul", "latin"],
-   "evidence": ["official-product-use", "live-surface-use"],
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
    "surface": "SEED on Windows; the Hangul of daangn.com and business.daangn.com",
    "source": "https://github.com/orioncactus/pretendard",
    "licence": "OFL-1.1",
    "distribution": "public",
    "note": "SEED names it for Windows only; daangn.com serves it to everyone and lists it after the system faces.",
-   "platforms": ["windows", "web"]
+   "platforms": [
+    "windows",
+    "web"
+   ]
   },
   "Apple SD Gothic Neo": {
-   "scripts": ["hangul"],
-   "evidence": ["official-product-use", "live-surface-use"],
+   "scripts": [
+    "hangul"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
    "surface": "the app on iOS and macOS: SEED asks for the platform's own face there",
    "source": "https://seed-design.io/foundations/typography",
    "distribution": "none-asserted",
    "note": "Apple's system face for Hangul, with San Francisco for Latin; it comes with the device and is not shipped with an app or a page.",
-   "platforms": ["ios", "macos"]
-  },
-  "Noto Sans KR": {
-   "scripts": ["hangul"],
-   "evidence": ["official-product-use"],
-   "surface": "the app on Android: SEED asks for the platform's own face there",
-   "source": "https://seed-design.io/foundations/typography",
-   "licence": "OFL-1.1",
-   "distribution": "public",
-   "note": "SEED's own example; the default face changes with the phone's maker, Android version and settings.",
-   "platforms": ["android"]
+   "platforms": [
+    "ios",
+    "macos"
+   ]
   },
   "Karrot Sans": {
-   "scripts": ["hangul", "latin"],
-   "evidence": ["official-product-use", "live-surface-use"],
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
    "surface": "brand: wordmark, titles and text on about.daangn.com and team.daangn.com",
    "source": "https://careers.daangn.com/blog/post/%EB%8B%B9%EA%B7%BC-%EB%A6%AC%EB%B8%8C%EB%9E%9C%EB%94%A9-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%B8%8C%EB%9E%9C%EB%93%9C/",
    "distribution": "none-asserted",
-   "note": "Made with Leedotype for the rebrand; no download or licence is offered.",
-   "platforms": ["web"]
+   "note": "Made with Leedotype for the rebrand. No public way to get it was found.",
+   "platforms": [
+    "web"
+   ]
   }
  },
- "substitutes": { "Karrot Sans": "karrot.karrot-sans", "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo" },
+ "substitutes": {
+  "Karrot Sans": "karrot.karrot-sans",
+  "Apple SD Gothic Neo": "platform.apple-sd-gothic-neo"
+ },
  "steps": [
   {
    "surface": "seed-current",
    "source": "seed-typography-current",
    "method": "official-doc",
    "roles": {
-    "t1": { "fontSize": "11px", "lineHeight": "15px" },
-    "t2": { "fontSize": "12px", "lineHeight": "16px" },
-    "t3": { "fontSize": "13px", "lineHeight": "18px" },
-    "t4": { "fontSize": "14px", "lineHeight": "19px" },
-    "t5": { "fontSize": "16px", "lineHeight": "22px" },
-    "t6": { "fontSize": "18px", "lineHeight": "24px" },
-    "t7": { "fontSize": "20px", "lineHeight": "27px" },
-    "t8": { "fontSize": "22px", "lineHeight": "30px" },
-    "t9": { "fontSize": "24px", "lineHeight": "32px" },
-    "t10": { "fontSize": "26px", "lineHeight": "35px" },
-    "t11": { "fontSize": "28px", "lineHeight": "38px" },
-    "t12": { "fontSize": "32px", "lineHeight": "42px" },
-    "t13": { "fontSize": "40px", "lineHeight": "52px" },
-    "t14": { "fontSize": "48px", "lineHeight": "60px" }
+    "t1": {
+     "fontSize": "11px",
+     "lineHeight": "15px"
+    },
+    "t2": {
+     "fontSize": "12px",
+     "lineHeight": "16px"
+    },
+    "t3": {
+     "fontSize": "13px",
+     "lineHeight": "18px"
+    },
+    "t4": {
+     "fontSize": "14px",
+     "lineHeight": "19px"
+    },
+    "t5": {
+     "fontSize": "16px",
+     "lineHeight": "22px"
+    },
+    "t6": {
+     "fontSize": "18px",
+     "lineHeight": "24px"
+    },
+    "t7": {
+     "fontSize": "20px",
+     "lineHeight": "27px"
+    },
+    "t8": {
+     "fontSize": "22px",
+     "lineHeight": "30px"
+    },
+    "t9": {
+     "fontSize": "24px",
+     "lineHeight": "32px"
+    },
+    "t10": {
+     "fontSize": "26px",
+     "lineHeight": "35px"
+    },
+    "t11": {
+     "fontSize": "28px",
+     "lineHeight": "38px"
+    },
+    "t12": {
+     "fontSize": "32px",
+     "lineHeight": "42px"
+    },
+    "t13": {
+     "fontSize": "40px",
+     "lineHeight": "52px"
+    },
+    "t14": {
+     "fontSize": "48px",
+     "lineHeight": "60px"
+    }
    },
-   "family": ["Apple SD Gothic Neo, Pretendard Variable, sans-serif", "seed-current", "seed-fonts-page", "official-doc"]
+   "family": [
+    "-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif",
+    "seed-current",
+    "seed-fonts-page",
+    "official-doc"
+   ]
   },
   {
    "surface": "seed-current",
    "source": "seed-rootage-typography",
    "method": "official-doc",
    "roles": {
-    "t12Bold": { "fontSize": "32px", "fontWeight": 700, "lineHeight": "42px", "use": "SEED: t12 in its bold weight, a large title; from the sm breakpoint up" },
-    "screenTitle": { "fontSize": "26px", "fontWeight": 700, "lineHeight": "35px", "use": "SEED: the main title of a screen" },
-    "articleBody": { "fontSize": "16px", "fontWeight": 400, "lineHeight": "24px", "use": "SEED: body text of a post or article" },
-    "articleNote": { "fontSize": "14px", "fontWeight": 400, "lineHeight": "22px", "use": "SEED: notes and secondary lists, not running text" }
+    "t12Bold": {
+     "fontSize": "32px",
+     "fontWeight": 700,
+     "lineHeight": "42px",
+     "use": "SEED: t12 in its bold weight, a large title; from the sm breakpoint up"
+    },
+    "screenTitle": {
+     "fontSize": "26px",
+     "fontWeight": 700,
+     "lineHeight": "35px",
+     "use": "SEED: the main title of a screen"
+    },
+    "articleBody": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "24px",
+     "use": "SEED: body text of a post or article"
+    },
+    "articleNote": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "22px",
+     "use": "SEED: notes and secondary lists, not running text"
+    }
    },
-   "family": ["Apple SD Gothic Neo, Pretendard Variable, sans-serif", "seed-current", "seed-fonts-page", "official-doc"]
+   "family": [
+    "-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif",
+    "seed-current",
+    "seed-fonts-page",
+    "official-doc"
+   ]
   },
   {
    "surface": "daangn-web",
    "source": "daangn-live",
    "method": "computed-style",
    "roles": {
-    "web-section": { "fontSize": "20px", "fontWeight": 700, "lineHeight": "27px", "use": "daangn.com section title" },
-    "web-item": { "fontSize": "16px", "fontWeight": 700, "lineHeight": "22px", "use": "daangn.com item title" },
-    "web-label": { "fontSize": "14px", "fontWeight": 500, "lineHeight": "19px", "use": "daangn.com navigation and labels" },
-    "web-meta": { "fontSize": "13px", "fontWeight": 400, "lineHeight": "18px", "use": "daangn.com counts and secondary lines" }
+    "web-section": {
+     "fontSize": "20px",
+     "fontWeight": 700,
+     "lineHeight": "27px",
+     "use": "daangn.com section title"
+    },
+    "web-item": {
+     "fontSize": "16px",
+     "fontWeight": 700,
+     "lineHeight": "22px",
+     "use": "daangn.com item title"
+    },
+    "web-label": {
+     "fontSize": "14px",
+     "fontWeight": 500,
+     "lineHeight": "19px",
+     "use": "daangn.com navigation and labels"
+    },
+    "web-meta": {
+     "fontSize": "13px",
+     "fontWeight": 400,
+     "lineHeight": "18px",
+     "use": "daangn.com counts and secondary lines"
+    }
    },
-   "family": ["Pretendard Variable, sans-serif", "daangn-web", "daangn-live", "computed-style"]
+   "family": [
+    "Pretendard Variable, sans-serif",
+    "daangn-web",
+    "daangn-live",
+    "computed-style"
+   ]
   },
   {
    "surface": "daangn-company",
    "source": "daangn-company-live",
    "method": "computed-style",
    "roles": {
-    "brand-hero": { "fontSize": "64px", "fontWeight": 700, "lineHeight": "84px", "fontFamily": "Karrot Sans, sans-serif", "use": "about.daangn.com first headline" },
+    "brand-hero": {
+     "fontSize": "64px",
+     "fontWeight": 700,
+     "lineHeight": "84px",
+     "fontFamily": "Karrot Sans, sans-serif",
+     "use": "about.daangn.com first headline"
+    },
     "brand-title": {
      "fontSize": "42px",
      "fontWeight": 700,
@@ -253,11 +489,35 @@
    "value": "s1 0px 1px 4px #00000080, s2 0px 2px 10px #000000ad, s3 0px 4px 16px #000000cc",
    "url": "https://seed-design.io/llms/foundations/elevation.txt"
   },
-  { "claim": "components", "value": "54 pages in the V3 index, against 34 names on v2", "url": "https://seed-design.io/components/llms.txt" },
+  {
+   "claim": "components",
+   "value": "54 pages in the V3 index, against 34 names on v2",
+   "url": "https://seed-design.io/components/llms.txt"
+  },
   {
    "claim": "error text of a field",
    "value": "14px / 400 / 19px, fg.critical #fa342c",
    "url": "https://seed-design.io/rootage/components/field.json"
+  },
+  {
+   "claim": "the face on Android",
+   "value": "the phone's own; Noto Sans KR is SEED's example, not an assignment",
+   "url": "https://seed-design.io/foundations/typography"
+  },
+  {
+   "claim": "motion: durations",
+   "value": "d1 50, d2 100, d3 150, d4 200, d5 250, d6 300ms; colour change and press shrink use d3 (was motion-instant 0, -fast 150, -standard 250, -slow 350, -page 300ms, which had no source)",
+   "url": "https://seed-design.io/llms/foundations/motion.txt"
+  },
+  {
+   "claim": "motion: curves",
+   "value": "linear, easing 0.35 0 0.35 1, enter 0 0 0.15 1, exit 0.35 0 1 1, enter-expressive 0.03 0.4 0.1 1, exit-expressive 0.35 0 0.95 0.55, pressed-scale as enter (was ease-enter, ease-exit and ease-standard, which had no source, with a ban on springs that SEED does not state)",
+   "url": "https://seed-design.io/llms/foundations/motion.txt"
+  },
+  {
+   "claim": "press shrink",
+   "value": "2px in height: scale (basis - 2) / basis, basis = max(height, width / 4, 24); none when the system reduces motion (was 98% for every card)",
+   "url": "https://seed-design.io/llms/foundations/feedback/scale.txt"
   }
  ],
  "alternatives": [
@@ -276,7 +536,10 @@
    "script": "hangul",
    "family": "Asta Sans",
    "target": "platform.apple-sd-gothic-neo",
-   "reason": { "ko": "구글 폰트에 있는 서체 가운데 가장 가까운 편입니다. 글자가 아주 조금 좁습니다.", "en": "One of the two nearest faces on Google Fonts. It sets a touch narrower." }
+   "reason": {
+    "ko": "구글 폰트에 있는 서체 가운데 가장 가까운 편입니다. 글자가 아주 조금 좁습니다.",
+    "en": "One of the two nearest faces on Google Fonts. It sets a touch narrower."
+   }
   },
   {
    "for": "Karrot Sans",
@@ -284,8 +547,8 @@
    "family": "Noto Sans KR",
    "target": "karrot.karrot-sans",
    "reason": {
-    "ko": "손으로 쓴 글씨에서 온 뼈대와 굵기가 닮았습니다. 끝이 살짝 들린 획과 큼직한 첫소리의 표정은 사라집니다.",
-    "en": "It shares the humanist build and nearly the same darkness. The lifted strokes and the large first consonants are lost."
+    "ko": "영문의 진하기가 거의 같고 글자는 조금 좁습니다. 획 끝의 기울기가 사라져 담백해 보입니다.",
+    "en": "Its Latin is almost as dark and a little narrower. The slanted stroke ends are lost, so it looks plainer."
    }
   },
   {
@@ -360,8 +623,7 @@
      "typography": "18px / 700 / 24px",
      "pressed": "bg #e14d00",
      "disabled": "bg #f3f4f5 fg #d1d3d8",
-     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined",
-     "use": "SEED Action Button, Brand Solid at size large: the primary action of a screen, one per screen"
+     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined"
     },
     "action-button-neutral": {
      "type": "button",
@@ -373,8 +635,7 @@
      "typography": "18px / 700 / 24px",
      "pressed": "bg #555d6d",
      "disabled": "bg #f3f4f5 fg #d1d3d8",
-     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined",
-     "use": "SEED Action Button, Neutral Solid at size large: the call to action on most screens"
+     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined"
     },
     "action-button-weak": {
      "type": "button",
@@ -386,7 +647,24 @@
      "typography": "18px / 700 / 24px",
      "pressed": "bg #eeeff1",
      "disabled": "bg #f3f4f5 fg #d1d3d8",
-     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined",
+     "states": "enabled, pressed, loading, disabled; loading keeps the pressed fill and shows a ring; no hover is defined"
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "seed-action-button",
+   "source": "seed-action-button-page",
+   "method": "official-doc",
+   "merge": true,
+   "values": {
+    "action-button": {
+     "use": "SEED Action Button, Brand Solid at size large: for connecting neighbours, such as chat, and core actions, such as posting; one per screen advised"
+    },
+    "action-button-neutral": {
+     "use": "SEED Action Button, Neutral Solid at size large: for most screens; one per screen advised"
+    },
+    "action-button-weak": {
      "use": "SEED Action Button, Neutral Weak at size large: every action that is not the call to action"
     }
    }
@@ -396,7 +674,9 @@
    "surface": "seed-color",
    "source": "seed-color-roles",
    "method": "official-doc-composited-on-canvas",
-   "values": { "hairline": "#efefef" }
+   "values": {
+    "hairline": "#efefef"
+   }
   },
   {
    "group": "rounded",
@@ -449,7 +729,11 @@
    "surface": "seed-foundations",
    "source": "seed-elevation",
    "method": "official-doc",
-   "values": { "shadow.s1": "0px 1px 4px 0px #00000014", "shadow.s2": "0px 2px 10px 0px #0000001a", "shadow.s3": "0px 4px 16px 0px #0000001f" }
+   "values": {
+    "shadow.s1": "0px 1px 4px 0px #00000014",
+    "shadow.s2": "0px 2px 10px 0px #0000001a",
+    "shadow.s3": "0px 4px 16px 0px #0000001f"
+   }
   },
   {
    "group": "components",
@@ -499,7 +783,12 @@
    "source": "seed-tablist-spec",
    "method": "official-doc",
    "merge": true,
-   "values": { "tabs": { "indicator": "2px #1a1c20", "border": "bottom 1px rgba(0, 0, 0, 0.063)" } }
+   "values": {
+    "tabs": {
+     "indicator": "2px #1a1c20",
+     "border": "bottom 1px rgba(0, 0, 0, 0.063)"
+    }
+   }
   },
   {
    "group": "components",
@@ -522,28 +811,103 @@
    }
   }
  ],
- "drop": ["colors.primary-hover", "components.box-button", "h1", "h2", "h3", "title", "body", "body-small"],
+ "drop": [
+  "colors.primary-hover",
+  "components.box-button",
+  "h1",
+  "h2",
+  "h3",
+  "title",
+  "body",
+  "body-small"
+ ],
  "was": {
-  "colors.primary": ["#ff6f0f", "2026-07-11"],
-  "colors.primary-hover": ["#ff9e66", "2026-07-11"],
-  "colors.primary-pressed": ["#ff9e66", "2026-07-11"],
-  "colors.background": ["#f2f3f6", "2026-07-11"],
-  "colors.surface": ["#f7f8fa", "2026-07-11"],
-  "colors.foreground": ["#212124", "2026-07-11"],
-  "colors.hairline": ["#eaebee", "2026-07-11"],
-  "colors.brand-tint": ["#fff5f0", "2026-07-11"],
-  "colors.error": ["#fa2314", "2026-07-11"],
-  "colors.info": ["#009ceb", "2026-07-11"],
-  "colors.success": ["#1aa174", "2026-07-11"],
-  "components.box-button": ["SEED v2, #ff6f0f, hover and pressed #ff9e66", "2026-09-17"],
-  "components.text-field": ["SEED v2, names of states only", "2026-07-11"],
-  "components.tabs": ["SEED v2, names of states only", "2026-07-11"],
-  "components.snackbar": ["SEED v2, names of states only", "2026-07-11"],
-  "h1": ["48px / 135%, 700", "2026-07-11"],
-  "h2": ["42px / 135%, 700", "2026-07-11"],
-  "h3": ["34px / 135%, 700", "2026-07-11"],
-  "title": ["24px / 135%, 700", "2026-07-11"],
-  "body": ["16px / 150%, 400", "2026-07-11"],
-  "body-small": ["14px / 150%, 400", "2026-07-11"]
- }
+  "colors.primary": [
+   "#ff6f0f",
+   "2026-07-11"
+  ],
+  "colors.primary-hover": [
+   "#ff9e66",
+   "2026-07-11"
+  ],
+  "colors.primary-pressed": [
+   "#ff9e66",
+   "2026-07-11"
+  ],
+  "colors.background": [
+   "#f2f3f6",
+   "2026-07-11"
+  ],
+  "colors.surface": [
+   "#f7f8fa",
+   "2026-07-11"
+  ],
+  "colors.foreground": [
+   "#212124",
+   "2026-07-11"
+  ],
+  "colors.hairline": [
+   "#eaebee",
+   "2026-07-11"
+  ],
+  "colors.brand-tint": [
+   "#fff5f0",
+   "2026-07-11"
+  ],
+  "colors.error": [
+   "#fa2314",
+   "2026-07-11"
+  ],
+  "colors.info": [
+   "#009ceb",
+   "2026-07-11"
+  ],
+  "colors.success": [
+   "#1aa174",
+   "2026-07-11"
+  ],
+  "components.box-button": [
+   "SEED v2, #ff6f0f, hover and pressed #ff9e66",
+   "2026-09-17"
+  ],
+  "components.text-field": [
+   "SEED v2, names of states only",
+   "2026-07-11"
+  ],
+  "components.tabs": [
+   "SEED v2, names of states only",
+   "2026-07-11"
+  ],
+  "components.snackbar": [
+   "SEED v2, names of states only",
+   "2026-07-11"
+  ],
+  "h1": [
+   "48px / 135%, 700",
+   "2026-07-11"
+  ],
+  "h2": [
+   "42px / 135%, 700",
+   "2026-07-11"
+  ],
+  "h3": [
+   "34px / 135%, 700",
+   "2026-07-11"
+  ],
+  "title": [
+   "24px / 135%, 700",
+   "2026-07-11"
+  ],
+  "body": [
+   "16px / 150%, 400",
+   "2026-07-11"
+  ],
+  "body-small": [
+   "14px / 150%, 400",
+   "2026-07-11"
+  ]
+ },
+ "dropFaces": [
+  "Noto Sans KR"
+ ]
 }

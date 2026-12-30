@@ -26,7 +26,7 @@ export function withoutEvidence<T extends object>(data: T): T & { evidence_left_
   return left ? { ...lean, evidence_left_out: EVIDENCE_LEFT_OUT } : lean;
 }
 
-export const TOKENS_SHORT = "Short form. Each value's source is an id in sources, and each stand-in's measurements are once, in fonts.substitutes. Name the groups you need to get a value's method, date and page beside it.";
+export const TOKENS_SHORT = "Short form. A value whose source is recorded carries its id, listed in sources; a value without one says unsourced, and asking again does not give it a source. Each stand-in's measurements are once, in fonts.substitutes. For the full form, with the method, date and page of each sourced value beside it, call get_tokens again with groups, for example groups: [\"colors\"].";
 
 type Evidence = { status?: string; source?: unknown };
 type TokenValue = { evidence?: Evidence; substitutes?: { family: string; script: string; label: string }[] };

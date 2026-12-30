@@ -17,69 +17,69 @@ typography:
     fontWeight: 700
     lineHeight: 24px
     letterSpacing: '-0.4px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: naver.com search field
   portal-ui:
     fontSize: 14.7px
     fontWeight: 500
     lineHeight: 17.85px
     letterSpacing: '-0.4px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
   search-tab:
     fontSize: 16px
     fontWeight: 600
     lineHeight: 21px
     letterSpacing: '-0.3px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: search result tabs
   search-title:
     fontSize: 18px
     fontWeight: 600
     lineHeight: 24px
     letterSpacing: '-0.3px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: search block title
   corporate-tab:
     fontSize: 20px
     fontWeight: 600
     lineHeight: 28px
     letterSpacing: '-0.6px'
-    fontFamily: InterVariable, NanumHuman, sans-serif
+    fontFamily: InterVariable, NanumHuman, IBM Plex Sans KR, sans-serif
     use: navercorp.com tabs and links
   portal-tab:
     fontSize: 16.8px
     fontWeight: 800
     lineHeight: 23px
     letterSpacing: '-0.4px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: naver.com section tabs
   portal-title:
     fontSize: 15.75px
     fontWeight: 800
     lineHeight: 22px
     letterSpacing: '-0.4px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: naver.com block title
   portal-headline:
     fontSize: 14.7px
     fontWeight: 500
     lineHeight: 20px
     letterSpacing: '-0.4px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: naver.com headline
   portal-body:
     fontSize: 13.65px
     fontWeight: 500
     lineHeight: 20px
     letterSpacing: '-0.4px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: naver.com shortcuts and lists, the most used size
   portal-label:
     fontSize: 12px
     fontWeight: 600
     lineHeight: 17.85px
     letterSpacing: '-0.4px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: naver.com table heads
   mobile-tab:
     fontSize: 16px
@@ -93,90 +93,90 @@ typography:
     fontWeight: 700
     lineHeight: 25.6px
     letterSpacing: '-0.5px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: m.naver.com lead story
   mobile-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 23.47px
     letterSpacing: '-0.5px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: m.naver.com story line
   mobile-meta:
     fontSize: 13.87px
     fontWeight: 400
     lineHeight: 19px
     letterSpacing: '-0.3px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: m.naver.com source and time
   search-link:
     fontSize: 19px
     fontWeight: 400
     lineHeight: 27px
     letterSpacing: '-0.3px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: search result link; the matched word is 700
   search-body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
     letterSpacing: '-0.3px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: search result text; the matched word is 700
   search-meta:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 19px
     letterSpacing: '-0.3px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: search result source and side links
   search-caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16px
     letterSpacing: '-0.3px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: search labels
   corporate-title:
     fontSize: 32px
     fontWeight: 600
     lineHeight: 42px
     letterSpacing: '-1px'
-    fontFamily: InterVariable, NanumHuman, sans-serif
+    fontFamily: InterVariable, NanumHuman, IBM Plex Sans KR, sans-serif
     use: navercorp.com section title
   corporate-heading:
     fontSize: 26px
     fontWeight: 600
     lineHeight: 35.98px
     letterSpacing: '-0.8px'
-    fontFamily: InterVariable, NanumHuman, sans-serif
+    fontFamily: InterVariable, NanumHuman, IBM Plex Sans KR, sans-serif
     use: navercorp.com card title
   corporate-body:
     fontSize: 18px
     fontWeight: 400
     lineHeight: 29.88px
     letterSpacing: '-0.5px'
-    fontFamily: InterVariable, NanumHuman, sans-serif
+    fontFamily: InterVariable, NanumHuman, IBM Plex Sans KR, sans-serif
     use: navercorp.com text
   corporate-nav:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 26px
     letterSpacing: '-0.5px'
-    fontFamily: InterVariable, NanumHuman, sans-serif
+    fontFamily: InterVariable, NanumHuman, IBM Plex Sans KR, sans-serif
     use: navercorp.com menu
   corporate-small:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 21.99px
     letterSpacing: '-0.3px'
-    fontFamily: InterVariable, NanumHuman, sans-serif
+    fontFamily: InterVariable, NanumHuman, IBM Plex Sans KR, sans-serif
     use: navercorp.com lists
   corporate-caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 18px
-    fontFamily: InterVariable, NanumHuman, sans-serif
+    fontFamily: InterVariable, NanumHuman, IBM Plex Sans KR, sans-serif
     use: navercorp.com labels
 rounded:
   sm: 4px
@@ -592,6 +592,7 @@ NAVER has drawn and given away typefaces since 2008, about 150 by its own count,
 - **Brand face:** NanumSquare Neo and NanumHuman, each on its own surface. Both can be installed free of charge. The portal and search have none: they are set in the device's own face.
 - **Substitute for Apple SD Gothic Neo, not the brand face:** Pretendard Variable, the same in width, height and darkness to within 1%. SUIT Variable matches the width and height exactly and sets 2% lighter. From Google Fonts only, IBM Plex Sans KR is nearest (2% wider).
 - **Substitute for NanumHuman, not the brand face, for tools that take Google Fonts only:** IBM Plex Sans KR has the same width and height but sets 13% lighter and loses the slanted, hand-made stroke ends. Noto Sans KR keeps more of the humanist build and is 3% wider.
+- For the device faces, 400 and 600 were compared, not 700 or 800.
 - **Safe default (not the brand face):** none listed; the faces above can be installed.
 
 ## Layout
@@ -818,12 +819,4 @@ Verified live samples:
 
 ### Known Gaps
 
-- **Contrast, `search-input`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-submit`.** Text `#2e2e2e` on `#00000000` measures 1.55:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `corporate-tab`.** Text `#1a1d24` on `#00000000` measures 1.25:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `portal-menu`.** Text `#2e2e2e` on `#00000000` measures 1.55:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `login-cta`.** Text `#ffffff` on `#03a94d` measures 3.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `portal-content-tab`.** Text `#00000080` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `service-shortcut`.** Text `#2e2e2e` on `#00000000` measures 1.55:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `subscribe-pill`.** Text `#406cdc` on `#00000000` measures 4.40:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `corporate-nav-link`.** Text `#1a1d24` on `#00000000` measures 1.25:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

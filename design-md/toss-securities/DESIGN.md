@@ -19,7 +19,7 @@ typography:
     fontWeight: 400
     lineHeight: 23.2px
     fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
-    use: Public WTS body, tab, menu, and dialog copy
+    use: Public WTS body, tab, menu, and dialog copy (read 2026-07-13)
   marketing-heading:
     fontSize: 18px
     fontWeight: 700
@@ -637,10 +637,3 @@ The public WTS samples use `#1a1f29` and `#4e5968` on light surfaces, while prim
 
 - **Contrast, `wts-primary-entry`.** Text `#ffffff` on `#3182f6` measures 3.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `investment-primary`.** Text `#ffffff` on `#3182f6` measures 3.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-tab`.** Text `#121f3378` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-segmented-radio`.** Text `#121f3378` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-content-card-link`.** Text `#4e5968` on `#00000000` measures 2.95:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-nav-link`.** Text `#161f2e9c` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-menu-trigger`.** Text `#1a1f29e3` on `#07194c0a` measures 1.02:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `wts-dialog-input`.** Text `#000c1ecc` on `#00000000` measures 1.07:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `investment-secondary`.** Text `#031228b3` on `#0220470d` measures 1.16:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

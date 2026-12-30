@@ -18,42 +18,42 @@ typography:
     fontWeight: 700
     lineHeight: 80
     fontFamily: YouandiNewKr, Saira, Asta Sans, sans-serif
-    use: Corporate-information h2 headings on the two captured routes
+    use: Corporate-information h2 headings on the two captured routes (read 2026-07-13)
   nav:
     fontSize: 18px
     fontWeight: 500
     lineHeight: 26
     fontFamily: YouandiNewKr, Saira, Asta Sans, sans-serif
-    use: Product-home second-level navigation links
+    use: Product-home second-level navigation links (read 2026-07-13)
   card-title:
     fontSize: 16px
     fontWeight: 500
     lineHeight: 22px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: title of a product card
   panel-title:
     fontSize: 20px
     fontWeight: 700
     lineHeight: 26px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: title of a panel
   text-strong:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 22px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: event titles and notices
   text:
     fontSize: 14px
     fontWeight: 500
     lineHeight: 20px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: running text and small actions
   caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: phone numbers and notes
 rounded:
   corporate-outline-action: 3px
@@ -326,7 +326,7 @@ Hyundai Card has used Youandi for its products and company documents since 2003,
 | `hero` | Youandi New | 40px | 52px | 600 | normal | headline of a group of cards | 2026-12-29 |
 | `panel-title` | device | 20px | 26px | 700 | normal | title of a panel | 2026-12-29 |
 | `nav` | Youandi New | 18px | 26px | 500 | normal | Product-home second-level navigation links | 2026-07-13 |
-| `card-title` | device | 16px | 22px | 500 | normal | — | 2026-12-29 |
+| `card-title` | device | 16px | 22px | 500 | normal | title of a product card | 2026-12-29 |
 | `text-strong` | device | 16px | 22px | 700 | normal | event titles and notices | 2026-12-29 |
 | `text` | device | 14px | 20px | 500 | normal | running text and small actions | 2026-12-29 |
 | `caption` | device | 12px | 16px | 400 | normal | phone numbers and notes | 2026-12-29 |
@@ -347,6 +347,7 @@ The menu size follows the width of the window: 17.4px / 26px at 1440px on 2026-1
 - **Substitute for its Latin, not the brand face:** Saira: rounded rectangles too, 0.7% wider and as dark. Oxanium is more plainly square, 1% wider and 7% lighter.
 - **Substitute for its Hangul, not the brand face:** Asta Sans, 1% wider and 18% lighter, or Pretendard Variable, 1.8% wider and 13% lighter. No open Hangul face measured here has the squared consonants.
 - **For the text:** Pretendard Variable, which matches Apple SD Gothic Neo to within 1%.
+- The stand-ins for Youandi New were compared at weight 500 only. The headings at 600 and 700 use the same faces without a comparison. For the text, 400 and 600 were compared, not 700.
 - **Safe default (not the brand face):** none listed.
 
 ## Layout
@@ -534,7 +535,3 @@ When using the verified current Hyundai Card web cues, prompt for a restrained b
 
 ### Known Gaps
 
-- **Contrast, `product-card-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `second-level-nav-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-open`.** Text `#0000007a` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `utility-link`.** Text `#5c5c5c` on `#00000000` measures 3.14:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

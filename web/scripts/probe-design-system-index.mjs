@@ -61,12 +61,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readReferenceSource } from "./lib/reference-source.mjs";
+import { refusal, refusalOf, refuse, Refused } from "./lib/open-browser.mjs";
 
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REFS = join(WEB, "references");
-
-const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-  + "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
 /** Below this, an llms.txt is a pointer rather than a roster — pega's had five. */
 const POINTER_ENTRY_CEILING = 12;
@@ -90,12 +88,15 @@ const dumpDir = argv.indexOf("--dump-urls") >= 0 ? argv[argv.indexOf("--dump-url
 const isHtml = (body) => /^\s*(?:<!doctype|<html)/i.test(body.slice(0, 200));
 
 async function get(url) {
+  if (refusalOf(url)) return null; // no second address on a site that refused the first
   try {
     const response = await fetch(url, {
-      headers: { "user-agent": UA, accept: "*/*" },
+      headers: { accept: "*/*" },
       redirect: "follow",
       signal: AbortSignal.timeout(15_000),
     });
+    const why = refusal({ status: response.status, headers: Object.fromEntries(response.headers) });
+    if (why) refuse(new Refused(url, response.url, why, response.status));
     if (!response.ok) return null;
     const body = await response.text();
     return isHtml(body) ? null : body;

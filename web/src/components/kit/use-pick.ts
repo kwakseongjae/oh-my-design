@@ -44,3 +44,23 @@ export function usePick(count: number, start: number, onPick?: (index: number, b
   });
   return { at, setAt, group, option, link };
 }
+
+/** Read on arrival, anchor navigation and history traversal. An invalid escape selects nothing. */
+export function watchHash(onChange: (hash: string) => void) {
+  const read = () => {
+    let hash = "";
+    try {
+      hash = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      // A truncated percent escape is not a field, company or agent.
+    }
+    onChange(hash);
+  };
+  read();
+  window.addEventListener("hashchange", read);
+  window.addEventListener("popstate", read);
+  return () => {
+    window.removeEventListener("hashchange", read);
+    window.removeEventListener("popstate", read);
+  };
+}

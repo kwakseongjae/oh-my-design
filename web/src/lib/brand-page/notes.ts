@@ -10,7 +10,7 @@
  * after it (how many).
  */
 import type { PageLocale } from "@/components/kit/paths";
-import type { ComponentSample, Recorded } from "./recorded";
+import type { ComponentSample, Face, Recorded } from "./recorded";
 
 export type Said = Readonly<Record<PageLocale, string>>;
 export interface BrandNotes {
@@ -21,6 +21,8 @@ export interface BrandNotes {
   points: readonly [NotePoint, NotePoint, NotePoint, NotePoint];
   /** What to ask an agent for, when the field's own example does not fit. */
   ask?: Said;
+  /** By component: in Korean, what the file keeps each of its two main buttons for. The English is the file's own words. */
+  uses?: Readonly<Record<string, string>>;
 }
 export interface NotePoint { title: Said; text: Said; on: string }
 
@@ -29,7 +31,7 @@ export type NoteValue =
   /** `of`: which field of a token it is ("letterSpacing"), when it is one. */
   | { kind: "value"; text: string; of?: string }
   | { kind: "range"; from: string; to: string }
-  | { kind: "names"; names: readonly string[]; css?: string }
+  | { kind: "names"; names: readonly string[]; face?: Face }
   | { kind: "part"; sample: ComponentSample }
   | { kind: "section" };
 
@@ -63,8 +65,8 @@ export function placeOf(on: string, { frontmatter, headings, recorded }: NoteSou
     const chosen = rest[1] ? [roles[rest[1]]] : Object.values(roles);
     const names = [...new Set(chosen.filter((f): f is string => typeof f === "string"))];
     if (rest[0] !== "roles" || !names.length) return null;
-    const css = names.length === 1 ? recorded.fonts.find((f) => f.family === names[0])?.live : undefined;
-    return { kind: "names", names: names.map(called), ...(css ? { css } : {}) };
+    const face = names.length === 1 ? recorded.fonts.find((f) => f.family === names[0])?.live : undefined;
+    return { kind: "names", names: names.map(called), ...(face ? { face } : {}) };
   }
   if (!rest.length) {
     if (group === "shadow") return Object.keys(all).length ? { kind: "names", names: Object.keys(all) } : null;

@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "첫 화면에는 공간 사진이 먼저 보이고, 하늘빛 파랑이 누를 곳을 알립니다.",
+    "en": "Room photos lead the home page, and sky blue marks where to press."
+  },
+  "lede": {
+    "ko": "오늘의집 첫 화면은 집 사진을 앞세우고 글자와 버튼은 차분하게 배치합니다.",
+    "en": "Ohouse puts room photos first on the home page and keeps text and controls understated."
+  },
+  "body": [
+    {
+      "ko": "상품 목록의 바깥 틀은 안쪽 여백 없이 투명합니다. 짙은 회색 글자가 뒤로 물러납니다. 글쓰기나 더보기 같은 버튼에는 하늘빛 파랑을 씁니다.",
+      "en": "Outer frames for product lists are transparent with no padding. Dark grey text stays in the background. Sky blue marks buttons like Post and More."
+    },
+    {
+      "ko": "글쓰기 버튼 모서리는 작게 둥글리고 상품 목록 틀에는 그림자를 쓰지 않습니다. 사진을 넘기는 둥근 화살표 버튼에는 그림자를 씁니다.",
+      "en": "The Post button has slightly rounded corners and product list frames have no shadow. Round arrows for browsing photos cast a shadow."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "상자 없는 상품 목록",
+        "en": "Product lists without boxes"
+      },
+      "text": {
+        "ko": "상품 목록 틀은 투명 바탕에 모서리가 {rounded.square}입니다. 안쪽 여백과 그림자가 없습니다.",
+        "en": "Product list containers stay transparent with {rounded.square} corners. They have no padding or shadow."
+      },
+      "on": "components.product-list-article"
+    },
+    {
+      "title": {
+        "ko": "글쓰기와 메뉴의 하늘빛",
+        "en": "Sky blue for posting and menus"
+      },
+      "text": {
+        "ko": "글쓰기 버튼과 더보기 버튼, 지금 연 메뉴 이름에 하늘빛 파랑을 씁니다.",
+        "en": "Sky blue marks the Post and More buttons and the current menu label."
+      },
+      "on": "colors.action"
+    },
+    {
+      "title": {
+        "ko": "선 대신 연한 파란 고리",
+        "en": "A pale blue ring instead of a line"
+      },
+      "text": {
+        "ko": "모서리 {rounded.sm}의 글쓰기 버튼입니다. 키보드로 고르면 선 대신 연한 하늘색 그림자 고리가 둘러집니다.",
+        "en": "The post button has {rounded.sm} corners. Keyboard focus adds a pale blue shadow ring in place of an outline."
+      },
+      "on": "components.compact-blue-action"
+    },
+    {
+      "title": {
+        "ko": "화살표에 드리운 그림자",
+        "en": "Shadows on carousel arrows"
+      },
+      "text": {
+        "ko": "목록 카드는 납작하게 둡니다. 사진을 넘기는 모서리 {rounded.full}의 화살표 버튼에 그림자를 씁니다.",
+        "en": "Listing cards sit flat. The carousel arrows have {rounded.full} corners and cast a soft shadow."
+      },
+      "on": "components.circular-floating-control"
+    }
+  ]
+}

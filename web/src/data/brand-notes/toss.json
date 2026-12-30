@@ -1,31 +1,31 @@
 {
   "line": {
-    "ko": "파랑은 누를 곳에만 쓰고, 글은 크고 쉽게 씁니다.",
-    "en": "Blue is kept for what you can press; the type is large and the words are plain."
+    "ko": "파랑은 누를 곳을 알리고, 글은 크고 쉽게 씁니다.",
+    "en": "Blue marks what you can press. The type is large and the words are plain."
   },
   "lede": {
-    "ko": "돈에 관한 결정이 무겁지 않게 보이도록, 토스는 말과 색을 덜어 냅니다.",
-    "en": "Toss takes words and colour away until a decision about money stops feeling heavy."
+    "ko": "돈에 관한 결정이 무겁지 않게 보이도록, 토스는 쉬운 말과 차분한 색을 씁니다.",
+    "en": "Toss uses plain words and calm colours to help decisions about money feel less daunting."
   },
   "body": [
     {
-      "ko": "흰 바탕과 푸른 기가 도는 회색 위에서, 파랑은 누를 곳을 알려 주는 일만 합니다. 제목은 크고 문장은 쉬워서 무엇을 묻는 화면인지 먼저 읽힙니다.",
-      "en": "On white and a slightly blue grey, blue has one job: to show what can be pressed. Titles are large and the language is plain, so you read what is being asked before anything else."
+      "ko": "흰 바탕과 푸른 기가 도는 회색 위에서, 파랑은 누를 곳을 알려 줍니다. 제목은 크고 문장은 쉽게 씁니다.",
+      "en": "On white and a slightly blue grey, blue shows what can be pressed. Titles are large and the language is plain."
     },
     {
-      "ko": "서체도 직접 만들었습니다. Toss Product Sans는 숫자와 기호, 한글을 한 문제로 놓고 그린 서체입니다. 버튼은 기다리는 중일 때와 쓸 수 없을 때의 모양까지 정해져 있습니다.",
-      "en": "The typeface is its own. Toss Product Sans was drawn with numbers, symbols and Korean as one problem. Buttons have a set look even for waiting and for being unavailable."
+      "ko": "서체도 산돌, 이도타입과 함께 직접 만들었습니다. Toss Product Sans는 숫자와 기호, 한글을 한 문제로 놓고 그린 서체입니다. TDS 모바일 버튼은 기다리는 중일 때와 쓸 수 없을 때의 모양까지 정해져 있습니다.",
+      "en": "Toss had its own typeface drawn, with Sandoll and later Leedotype. Toss Product Sans was drawn with numbers, symbols and Korean as one problem. TDS Mobile buttons have a set look even for waiting and for being unavailable."
     }
   ],
   "points": [
     {
       "title": {
-        "ko": "파랑은 누를 곳에만",
-        "en": "Blue is for pressing"
+        "ko": "주요 버튼의 파랑",
+        "en": "Blue for the main button"
       },
       "text": {
-        "ko": "장식으로 쓰지 않습니다. 파란 것은 누를 수 있는 것입니다.",
-        "en": "It is not decoration. If it is blue, it does something."
+        "ko": "장식으로 쓰지 않습니다. TDS 모바일의 주요 버튼을 이 파랑으로 채웁니다.",
+        "en": "It is not decoration. This blue fills the primary button in TDS Mobile."
       },
       "on": "colors.primary"
     },
@@ -35,8 +35,8 @@
         "en": "A typeface for finance"
       },
       "text": {
-        "ko": "금액과 기호가 한글 옆에서도 고르게 보이도록 그렸습니다.",
-        "en": "Drawn so that amounts and symbols sit evenly beside Korean text."
+        "ko": "한글 옆의 숫자는 보통 서체보다 크고 조금 굵게, 기호는 여백을 넉넉하게 그렸습니다.",
+        "en": "Beside Korean text the figures are larger and a little heavier than usual, with more room around symbols."
       },
       "on": "fonts.roles.sans"
     },
@@ -46,8 +46,8 @@
         "en": "Large, rounded buttons"
       },
       "text": {
-        "ko": "가장 큰 버튼은 높이 {components.tds-button.height}, 모서리 {rounded.button-xlarge}입니다.",
-        "en": "The largest is {components.tds-button.height} high with {rounded.button-xlarge} corners."
+        "ko": "TDS 모바일에서 가장 큰 버튼은 높이 {components.tds-button.height}, 모서리 {rounded.button-xlarge}입니다.",
+        "en": "The largest button in TDS Mobile is {components.tds-button.height} high with {rounded.button-xlarge} corners."
       },
       "on": "components.tds-button"
     },
@@ -57,8 +57,8 @@
         "en": "Closely spaced sizes"
       },
       "text": {
-        "ko": "제품 화면은 {typography.st13.fontSize}에서 {typography.t1.fontSize}까지 잘게 나누고, 줄 높이도 하나씩 정해 두었습니다.",
-        "en": "The product steps from {typography.st13.fontSize} to {typography.t1.fontSize}, each with its own line height."
+        "ko": "TDS 모바일의 기본 글자 크기는 {typography.st13.fontSize}에서 {typography.t1.fontSize}까지 잘게 나누고, 줄 높이도 하나씩 정해 두었습니다.",
+        "en": "The default TDS Mobile scale steps from {typography.st13.fontSize} to {typography.t1.fontSize}, each with its own line height."
       },
       "on": "typography.t1.fontSize"
     }

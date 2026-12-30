@@ -1,3 +1,8 @@
+import { readFileSync } from "node:fs";
+import { parseFragment } from "parse5";
+import * as switcher from "@/components/brand-a/locale-switch";
+import { SiteFooterA } from "@/components/brand-a/site-footer";
+import { SITE_LOCALES } from "@/lib/i18n/site-locales";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { FIELDS } from "@/data/brand-fields";
@@ -54,5 +59,55 @@ describe("the list of brands", () => {
     const posted = Object.values(GO_LINKS).filter((l) => l.to.startsWith("/ko/design-systems?")).map((l) => new URL(l.to, "https://x").searchParams);
     expect(posted.length).toBeGreaterThan(0);
     for (const params of posted) for (const [param, value] of params) if (param !== "utm_source" && !param.startsWith("utm")) expect(ko.some((g) => g.param === param && g.value === value), `${param}=${value}`).toBe(true);
+  });
+});
+
+describe("kit navigation", () => {
+  it("S10: each kit skip link lands on a main landmark and keeps its contrasting text", () => {
+    for (const page of Object.values(html)) expect(page.match(/<main id="main"/g)).toHaveLength(1);
+    const src = (path: string) => readFileSync(`src/${path}`, "utf8");
+    for (const path of ["components/home/home", "components/connect/connect-page", "components/logos/logos-page",
+      "app/(en)/design-systems/[id]/page", "app/(ko)/ko/design-systems/[id]/page"]) {
+      expect(src(path + ".tsx").match(/<main id="main"/g), path).toHaveLength(1);
+    }
+    expect(src("components/kit/kit.css")).toMatch(/\.kit \.sq-skip\s*\{[^}]*color:\s*var\(--sq-paper\)/);
+  });
+
+  it("S11: a closed combobox has no dangling references", () => {
+    for (const page of Object.values(html)) {
+      const input = page.match(/<input [^>]*role="combobox"[^>]*>/)?.[0];
+      expect(input).toContain('aria-expanded="false"');
+      expect(input).not.toMatch(/aria-controls|aria-activedescendant/);
+    }
+  });
+
+  it("S13: JSON-LD survives HTML parsing even with a closing tag in a company name", () => {
+    const jsonLd = { name: "A </script> <b>B</b> & C" };
+    const page = renderToStaticMarkup(<BrandList locale="en" list={brandList("en", NO_COUNTS)} jsonLd={jsonLd} />);
+    const script = parseFragment(page).childNodes.find((n) => n.nodeName === "main" || n.nodeName === "div");
+    if (!script || !("childNodes" in script)) throw new Error("Missing page body");
+    const data = script.childNodes.find((n) => n.nodeName === "script");
+    if (!data || !("childNodes" in data)) throw new Error("Missing JSON-LD");
+    const text = data.childNodes[0];
+    if (!("value" in text)) throw new Error("Missing JSON-LD text");
+    expect(text.value).not.toContain("<");
+    expect(JSON.parse(text.value)).toEqual(jsonLd);
+  });
+
+  it("brief 13.6: the footer links to the FAQ, introduction and localized docs", () => {
+    for (const locale of ["en", "ko"] as const) {
+      const footer = html[locale].split("<footer")[1];
+      for (const href of ["/faq", "/what-is-design-md", `/docs/${locale}`]) expect(footer).toContain(`href="${href}"`);
+    }
+  });
+
+  it("L1: every footer choice uses the same remembering link as the mobile menu", () => {
+    const link = vi.spyOn(switcher, "LocaleLink");
+    try {
+      renderToStaticMarkup(<SiteFooterA locale="ko" current="ko" />);
+      expect(link.mock.calls.map(([props]) => props.to)).toEqual(SITE_LOCALES);
+    } finally {
+      link.mockRestore();
+    }
   });
 });

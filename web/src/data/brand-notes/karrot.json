@@ -1,7 +1,7 @@
 {
   "line": {
-    "ko": "흰 바탕과 차분한 회색 위에서, 눌러야 할 곳만 주황입니다.",
-    "en": "On white and quiet greys, only what you press is orange."
+    "ko": "흰 바탕과 차분한 회색 위에서, 주황은 이웃을 잇는 버튼에 씁니다.",
+    "en": "On white and quiet greys, orange goes to the button that brings two neighbours together."
   },
   "lede": {
     "ko": "당근 화면에서 가장 먼저 보이는 것은 당근이 아니라, 이웃이 올린 물건입니다.",
@@ -9,23 +9,23 @@
   },
   "body": [
     {
-      "ko": "바탕은 희고 글자는 먹색에 가깝습니다. 주황은 눌러야 할 곳에만 나타납니다. 사진과 가격을 훑어 내려가다가도 다음에 할 일을 금방 찾게 됩니다.",
-      "en": "The ground is white and the text nearly black. Orange appears only where there is something to press, so the next step is easy to find while you scroll through photos and prices."
+      "ko": "밝은 화면은 바탕이 희고 글자는 먹색에 가깝습니다. 주요 버튼도 대부분의 화면에서는 짙은 회색입니다. 주황 버튼은 채팅처럼 이웃을 잇는 행동에, 한 화면에 하나만 씁니다.",
+      "en": "In light mode the ground is white and the text nearly black. On most screens the main button is dark grey too. The orange one is for an action that connects two neighbours, such as chat, and appears once on a screen."
     },
     {
-      "ko": "꾸밈은 적지만 규칙은 촘촘합니다. 색과 글자, 간격, 모서리까지 당근의 디자인 시스템 SEED가 정해 둡니다. 중고거래와 동네 소식, 모임이 한 앱처럼 보이는 까닭입니다.",
-      "en": "There is little decoration and a lot of rule. Colour, type, spacing and corners all come from SEED, the company's design system, which is why trading, local news and meet-ups feel like one app."
+      "ko": "꾸밈은 적지만 규칙은 촘촘합니다. 색과 글자, 간격, 모서리까지 당근의 디자인 시스템 SEED가 정해 둡니다.",
+      "en": "There is little decoration and a lot of detail in the rules. Colour, type, spacing and corners all come from SEED, the company's design system."
     }
   ],
   "points": [
     {
       "title": {
-        "ko": "주황은 누를 곳에만",
-        "en": "Orange means press here"
+        "ko": "주황은 이웃을 잇는 버튼에",
+        "en": "Orange for what connects neighbours"
       },
       "text": {
-        "ko": "큰 버튼과 지금 고른 것에 씁니다. 장식으로는 쓰지 않습니다.",
-        "en": "It marks the main button and what is selected. It is not used as decoration."
+        "ko": "채팅처럼 이웃과 이어지는 행동에 씁니다. 그 밖의 주요 버튼은 대부분 짙은 회색입니다.",
+        "en": "It is for actions such as chat, where two neighbours meet. Most other main buttons are dark grey."
       },
       "on": "colors.primary"
     },
@@ -35,8 +35,8 @@
         "en": "The phone's own typeface"
       },
       "text": {
-        "ko": "앱에서는 자기 서체를 내세우지 않습니다. 이웃의 글이 낯설어 보이지 않습니다.",
-        "en": "The app does not push a typeface of its own, so a neighbour's words never look foreign."
+        "ko": "휴대폰 앱에서는 기기의 서체를 씁니다. 당근의 자체 서체는 로고와 회사 소개에 씁니다.",
+        "en": "The mobile app uses the phone's own typeface. Karrot uses its own face for the wordmark and company pages."
       },
       "on": "## Typography"
     },
@@ -46,10 +46,10 @@
         "en": "Fourteen sizes of type"
       },
       "text": {
-        "ko": "본문은 {typography.articleBody.fontSize}, 화면 제목은 {typography.screenTitle.fontSize}입니다. 굵기는 세 가지만 씁니다.",
-        "en": "Body text is {typography.articleBody.fontSize} and screen titles {typography.screenTitle.fontSize}, in three weights only."
+        "ko": "SEED에서 글 본문은 {typography.articleBody.fontSize}, 화면 제목은 {typography.screenTitle.fontSize}입니다. 굵기는 세 가지입니다.",
+        "en": "In SEED article text is {typography.articleBody.fontSize} and screen titles are {typography.screenTitle.fontSize}. Each of the fourteen steps comes in three weights."
       },
-      "on": "## Typography"
+      "on": "typography.articleBody.fontSize"
     },
     {
       "title": {
@@ -57,10 +57,14 @@
         "en": "Flat at rest"
       },
       "text": {
-        "ko": "머리글의 버튼에는 그림자가 없습니다. 검색창과 메뉴처럼 위에 얹히는 것에만 씁니다.",
-        "en": "The buttons in the header have no shadow. Only what lies on top does, like the search field and the menu."
+        "ko": "당근 영문 사이트의 머리글 버튼은 평소에 그림자가 없습니다. 검색창 둘레와 국기 메뉴에는 그림자가 있습니다.",
+        "en": "On Karrot's English site the header buttons have no shadow at rest. The search field wrapper and the flag menu have shadows."
       },
       "on": "## Elevation & Depth"
     }
-  ]
+  ],
+  "uses": {
+    "action-button": "채팅처럼 이웃을 잇는 행동, 글쓰기 같은 핵심 행동에",
+    "action-button-neutral": "대부분의 화면에"
+  }
 }

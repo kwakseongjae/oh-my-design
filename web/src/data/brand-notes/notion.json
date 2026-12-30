@@ -1,0 +1,66 @@
+{
+  "line": {
+    "ko": "흰 바탕에 큰 검은 제목을 놓고, 첫 버튼은 검고 둥글게 둡니다.",
+    "en": "Large near-black headlines on white, and a first button that is black and fully round."
+  },
+  "lede": {
+    "ko": "Notion 소개 사이트는 글자와 버튼에 색을 쓰지 않고, 색은 그림에 맡깁니다.",
+    "en": "Notion's marketing site keeps colour out of its type and buttons and leaves it to the pictures."
+  },
+  "body": [
+    {
+      "ko": "첫 화면은 가운데로 모읍니다. 제목 아래에 한 문장과 버튼 두 개, 앱을 보여 주는 큰 그림이 이어집니다. 버튼은 양 끝이 둥글고, 카드는 모서리를 조금만 둥글립니다.",
+      "en": "The first screen is centred: a headline, one sentence, two buttons, then a large picture of the app. Buttons are fully round, while cards have only slightly rounded corners."
+    },
+    {
+      "ko": "소개 사이트는 2026년 하반기에 모습을 바꿨습니다. 도움말은 아직 예전 모습입니다. 도움말의 서체는 Notion Inter이고, 주요 버튼은 파랗고 모서리가 덜 둥급니다.",
+      "en": "The marketing site changed its look in the second half of 2026. The Help Center still has the earlier one: Notion Inter, and a blue main button with smaller corners."
+    }
+  ],
+  "points": [
+    {
+      "title": {
+        "ko": "자간을 그대로 둔 큰 제목",
+        "en": "Large headlines, normal spacing"
+      },
+      "text": {
+        "ko": "소개 페이지의 첫 제목은 Die Grotesk {typography.hero.fontSize}입니다. 굵기는 중간이고 자간은 좁히지 않습니다.",
+        "en": "The first headline of a marketing page is Die Grotesk at {typography.hero.fontSize}. It is medium in weight, with no tightened spacing."
+      },
+      "on": "typography.hero.fontSize"
+    },
+    {
+      "title": {
+        "ko": "검고 둥근 첫 버튼",
+        "en": "A first button in black"
+      },
+      "text": {
+        "ko": "무료로 시작하는 버튼은 검은색이고 높이는 {components.marketing-primary-action.height}입니다. 옆의 두 번째 버튼은 같은 모양에 옅은 회색입니다.",
+        "en": "The button to start free is black and {components.marketing-primary-action.height} high. The second one beside it has the same shape in a pale grey."
+      },
+      "on": "components.marketing-primary-action"
+    },
+    {
+      "title": {
+        "ko": "그림으로 채운 카드",
+        "en": "Cards filled with a picture"
+      },
+      "text": {
+        "ko": "홈에서는 고객의 작업 화면을 카드에 가득 채워 보여 줍니다. 모서리는 {rounded.card}이고 그림자는 아주 옅습니다.",
+        "en": "On the home page customers' workspaces fill whole cards. Their corners are {rounded.card} and the shadow is very soft."
+      },
+      "on": "rounded.card"
+    },
+    {
+      "title": {
+        "ko": "도움말에 남은 파랑",
+        "en": "Blue stays in the Help Center"
+      },
+      "text": {
+        "ko": "확인한 페이지 가운데 파란 버튼은 도움말에만 있습니다. 마우스를 올리면 한 톤 어두워집니다.",
+        "en": "Of the pages read, only the Help Center has a blue button. It turns a shade darker on hover."
+      },
+      "on": "components.docs-primary-action"
+    }
+  ]
+}

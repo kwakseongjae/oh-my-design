@@ -629,6 +629,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.ios-large-title.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.ios-title-1.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -654,6 +660,12 @@
         "captured": "2026-12-29"
       },
       "typography.ios-title-1.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-1.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -689,6 +701,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.ios-title-2.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.ios-title-3.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -714,6 +732,12 @@
         "captured": "2026-12-29"
       },
       "typography.ios-title-3.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-title-3.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -749,6 +773,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.ios-headline.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.ios-body.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -774,6 +804,12 @@
         "captured": "2026-12-29"
       },
       "typography.ios-body.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-body.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -809,6 +845,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.ios-callout.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.ios-subhead.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -834,6 +876,12 @@
         "captured": "2026-12-29"
       },
       "typography.ios-subhead.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-subhead.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -869,6 +917,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.ios-footnote.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.ios-caption-1.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -894,6 +948,12 @@
         "captured": "2026-12-29"
       },
       "typography.ios-caption-1.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.ios-caption-1.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -929,6 +989,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.ios-caption-2.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.mac-large-title.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -948,6 +1014,12 @@
         "captured": "2026-12-29"
       },
       "typography.mac-large-title.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-large-title.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -977,6 +1049,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.mac-title-1.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.mac-title-2.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -996,6 +1074,12 @@
         "captured": "2026-12-29"
       },
       "typography.mac-title-2.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-title-2.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -1025,6 +1109,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.mac-title-3.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.mac-headline.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -1044,6 +1134,12 @@
         "captured": "2026-12-29"
       },
       "typography.mac-headline.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-headline.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -1073,6 +1169,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.mac-body.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.mac-callout.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -1092,6 +1194,12 @@
         "captured": "2026-12-29"
       },
       "typography.mac-callout.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-callout.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -1121,6 +1229,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.mac-subheadline.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.mac-footnote.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -1140,6 +1254,12 @@
         "captured": "2026-12-29"
       },
       "typography.mac-footnote.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-footnote.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -1169,6 +1289,12 @@
         "method": "official-doc",
         "captured": "2026-12-29"
       },
+      "typography.mac-caption-1.use": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
       "typography.mac-caption-2.fontSize": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
@@ -1188,6 +1314,12 @@
         "captured": "2026-12-29"
       },
       "typography.mac-caption-2.fontFamily": {
+        "surface_id": "hig-typography",
+        "source_id": "hig-typography-doc",
+        "method": "official-doc",
+        "captured": "2026-12-29"
+      },
+      "typography.mac-caption-2.use": {
         "surface_id": "hig-typography",
         "source_id": "hig-typography-doc",
         "method": "official-doc",
@@ -1602,11 +1734,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 28,
+      "warnings": 50,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 1,
+      "unknown-typography-property": 23,
       "extension-component-property": 19,
       "contrast-ratio": 1,
       "orphaned-tokens": 7
@@ -1616,6 +1748,138 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-large-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-title-1.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-title-2.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-title-3.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-headline.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-callout.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-subhead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-footnote.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-caption-1.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ios-caption-2.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-large-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-title-1.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-title-2.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-title-3.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-headline.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-callout.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-subheadline.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-footnote.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-caption-1.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.mac-caption-2.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {

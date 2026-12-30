@@ -75,6 +75,7 @@ export const RULES = [
   ['{src,bin}/**', 'core', 'package', 'bench', 'web'],
   ['{tsup.config.ts,tsconfig.json,vitest.config.ts}', 'core', 'package', 'bench'],
   ['skills/*/SKILL.md', 'core', 'package', 'bench', 'web', 'site'],
+  ['skills/omd-reference-capture/**', 'core', 'package', 'bench', 'web', 'capture'],
   ['skills/**', 'core', 'package', 'bench', 'web'],
   ['agents/**', 'core', 'package', 'bench', 'site'],
   ['.claude/{hooks/**,settings.json}', 'core', 'package', 'bench'],
@@ -85,7 +86,8 @@ export const RULES = [
   ['scripts/gen-llms-full.cjs', 'core', 'site'],
   ['scripts/{analytics,activation,execution}/**', 'core'],
   ['scripts/{lang,fonts,design-md-v3,hangul}/**', 'core', 'web', 'types'],
-  ['scripts/{growth,workers,content,readme,site-audit,t1,collection-r4,bench}/**'],
+  ['scripts/{workers,t1}/**', 'web', 'capture'], // they read other people's sites: open-browser.test.ts, check-refusals.mjs
+  ['scripts/{growth,content,readme,site-audit,collection-r4,bench}/**'],
   ['scripts/ci/**', ...CHECKS],
   ['scripts/**', 'core', 'package', 'bench', 'catalog', 'web'],
   ['config/**', 'capture', 'web'],

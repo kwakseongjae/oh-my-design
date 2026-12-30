@@ -15,59 +15,59 @@ typography:
     fontWeight: 400
     lineHeight: 58px
     letterSpacing: '-0.4px'
-    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    fontFamily: HyundaiSansHeadKR, sans-serif
     use: section title of the product home
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.15
-    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
-    use: Observed product-surface text
+    fontFamily: HyundaiSansTextKR, sans-serif
+    use: Observed product-surface text (read 2026-07-13)
   action:
     fontSize: 16px
     fontWeight: 500
     lineHeight: 18.4px
     letterSpacing: '-0.4px'
-    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+    fontFamily: HyundaiSansTextKR, sans-serif
     use: button on a vehicle
   model-hero:
     fontSize: 72px
     fontWeight: 500
     lineHeight: 82px
     letterSpacing: '-0.25px'
-    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    fontFamily: HyundaiSansHeadKR, sans-serif
     use: model name on the first screen
   model-name:
     fontSize: 30px
     fontWeight: 400
     lineHeight: 37px
-    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    fontFamily: HyundaiSansHeadKR, sans-serif
     use: model name on a card
   promo-title:
     fontSize: 24px
     fontWeight: 400
     lineHeight: 36px
     letterSpacing: '-0.4px'
-    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    fontFamily: HyundaiSansHeadKR, sans-serif
     use: title of an event or a section
   spec-label:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 22px
-    fontFamily: HyundaiSansHeadKR, Geist, Asta Sans, sans-serif
+    fontFamily: HyundaiSansHeadKR, sans-serif
     use: 'name of a figure: price, mileage'
   spec-value:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 22px
-    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+    fontFamily: HyundaiSansTextKR, sans-serif
     use: the figure beside it
   quick-action:
     fontSize: 15px
     fontWeight: 500
     lineHeight: 15px
     letterSpacing: '-0.4px'
-    fontFamily: HyundaiSansTextKR, Red Hat Display, Pretendard Variable, sans-serif
+    fontFamily: HyundaiSansTextKR, sans-serif
     use: quote, consultation, test drive
   nav:
     fontSize: 16px
@@ -228,12 +228,18 @@ fonts:
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
+          setAt:
+            '400': 600
+            '500': 600
           why: At 600 it is as dark and as even. It sets a little wider.
         hangul:
           family: Asta Sans
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
+          setAt:
+            '400': 600
+            '500': 600
           why: At 600 it is nearest in size and width. It is lighter than the brand face.
       alternatives:
         latin:
@@ -241,12 +247,18 @@ fonts:
             provider: google
             label: substitute — not the brand face
             licence: OFL-1.1
+            setAt:
+              '400': 600
+              '500': 600
             why: At 600 it is nearer in size and width. Its slanted stroke ends make it a little softer.
         hangul:
           - family: Pretendard Variable
             provider: other
             label: substitute — not the brand face
             licence: OFL-1.1
+            setAt:
+              '400': 600
+              '500': 600
             why: At 600 it comes nearer to the darkness of the titles. 700 works too.
     HyundaiSansTextKR:
       name: Hyundai Sans Text KR
@@ -267,12 +279,18 @@ fonts:
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
+          setAt:
+            '400': 600
+            '500': 600
           why: At 600 it is almost as dark. The small letters are a little smaller.
         hangul:
           family: Pretendard Variable
           provider: other
           label: substitute — not the brand face
           licence: OFL-1.1
+          setAt:
+            '400': 600
+            '500': 600
           why: At 600 its size, width and darkness are all almost the same.
       alternatives:
         latin:
@@ -280,12 +298,18 @@ fonts:
             provider: google
             label: substitute — not the brand face
             licence: OFL-1.1
+            setAt:
+              '400': 500
+              '500': 500
             why: Its size and width are almost identical. At 600 it is darker, so 500 suits better.
         hangul:
           - family: Asta Sans
             provider: google
             label: substitute — not the brand face
             licence: OFL-1.1
+            setAt:
+              '400': 600
+              '500': 600
             why: It is on Google Fonts. Even at 600 it is a little lighter and slightly smaller.
 ---
 
@@ -354,11 +378,11 @@ Hyundai describes Hyundai Sans UI as a next-generation face for driving that inh
 | Role | Face | Size | Line height | Weight | Tracking | Use | Read |
 |---|---|---:|---:|---:|---:|---|---|
 | `model-hero` | Head, Medium | 72px | 82px | 500 | -0.25px | model name on the first screen | 2026-12-29 |
-| `display-h2` | Head, Medium | 44px | 58px | 400 | -0.4px | — | 2026-12-29 |
+| `display-h2` | Head, Medium | 44px | 58px | 400 | -0.4px | section title of the product home | 2026-12-29 |
 | `model-name` | Head, Medium | 30px | 37px | 400 | normal | model name on a card | 2026-12-29 |
 | `promo-title` | Head, Medium | 24px | 36px | 400 | -0.4px | title of an event or a section | 2026-12-29 |
 | `body` | Text, Medium | 16px | 18.4px | 400 | normal | Observed product-surface text | 2026-07-13 |
-| `action` | Text, Medium | 16px | 18.4px | 500 | -0.4px | — | 2026-12-29 |
+| `action` | Text, Medium | 16px | 18.4px | 500 | -0.4px | button on a vehicle | 2026-12-29 |
 | `spec-label` | Head, Medium | 16px | 22px | 400 | normal | name of a figure: price, mileage | 2026-12-29 |
 | `spec-value` | Text, Medium | 16px | 22px | 400 | normal | the figure beside it | 2026-12-29 |
 | `nav` | Head, Regular | 16px | 30px | 400 | normal | main menu | 2026-12-29 |
@@ -580,9 +604,3 @@ Apply only source-bound values: a navy vehicle action (`#002c5f`, white text, 0p
 
 ### Known Gaps
 
-- **Contrast, `primary-nav-trigger`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `external-link-sm`.** Text `#444444` on `#00000000` measures 2.16:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `quick-menu-link`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `slide-tab`.** Text `#666666` on `#00000000` measures 3.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `more-link`.** Text `#002c5f` on `#00000000` measures 1.53:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-disclosure-toggle`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

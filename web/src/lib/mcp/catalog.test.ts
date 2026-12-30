@@ -7,6 +7,7 @@ import { REFERENCE_QUALITY, REFERENCE_QUALITY_BY_ID } from "@/data/reference-qua
 import { readReferenceSource } from "../../../scripts/lib/reference-source.mjs";
 import { compareReferences, getComponentStates, getDesignMd, getTokens, sectionsOf, summaryFor } from "./catalog";
 import { CATALOG, TOKEN_GROUPS } from "./contracts";
+import { TOKENS_SHORT } from "./lean";
 import { MAX_RESPONSE_BYTES, toolResult } from "./response";
 import { TEXT_JSON_LIMIT, textOf } from "./text";
 
@@ -61,7 +62,7 @@ it("answers a token call without groups in the short form: every value, each wit
     const { groups: fullGroups, ...fullRest } = full;
     expect(rest, id).toEqual(fullRest); // the faces, with each measurement once, and what is absent
     expect(marks(lean), id).toBe(marks(full));
-    expect(note).toContain("Name the groups");
+    expect(note).toContain("call get_tokens again with groups");
     const listed = new Map(sources.map((s) => [s.id, s.url]));
     for (const [group, values] of Object.entries(fullGroups)) {
       expect(groups[group].map((v) => [v.path, v.value]), id).toEqual(values.map((v) => [v.path, v.value]));
@@ -73,6 +74,7 @@ it("answers a token call without groups in the short form: every value, each wit
     }
     short += JSON.stringify(lean).length; whole += JSON.stringify(full).length;
   }
+  expect(TOKENS_SHORT).toMatch(/a value without one says unsourced, and asking again does not give it a source/);
   expect(short / whole).toBeLessThan(0.5);
 });
 

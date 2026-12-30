@@ -171,7 +171,7 @@ async function capture(site, browser) {
   mkdirSync(join(dir, "styles"), { recursive: true });
   const meta = { id: site.id, url: site.url, why: site.why, capturedAt: new Date().toISOString(), viewport: VIEWPORT, errors: [] };
   const scripts = [], assets = [];
-  const ctx = await browser.newContext({ viewport: VIEWPORT, userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36", locale: "en-US" });
+  const ctx = await browser.newContext({ viewport: VIEWPORT, locale: "en-US" });
   const page = await ctx.newPage();
   await page.addInitScript(INIT);
   page.on("pageerror", (e) => meta.errors.push("pageerror: " + String(e).slice(0, 160)));

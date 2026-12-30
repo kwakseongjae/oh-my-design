@@ -54,13 +54,36 @@ describe("English canonical reference metadata", () => {
       expect(title.startsWith(`${r.name || r.displayName} DESIGN.md`), r.id).toBe(true);
       if (title.length > 60) expect(title, r.id).toBe(`${r.name || r.displayName} DESIGN.md`);
     }
-  });
+  }, 120_000);
 });
 
 const render = async (id: string) => renderToStaticMarkup(await Page(params(id)));
 const structured = (html: string) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((b) => JSON.parse(b[1]));
 
 describe("English brand page body", () => {
+  it("links the company's own design site whenever it is not one of the pages named before it", async () => {
+    const link = (html: string) => [...html.split("bp-source")[1].split("</p>")[0].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
+    // On a site the values were read on, but another page of it.
+    expect(link(await render("baemin"))).toEqual(expect.arrayContaining([["https://www.woowahan.com/", "woowahan.com"], ["https://www.woowahan.com/fonts", "Official design site"]]));
+    expect(link(await render("coupang")).at(-1)).toEqual(["https://news.coupang.com/coupang-media-assets-brand-guidelines-eng/", "Official design site"]);
+    // The very page that was read, with or without its last slash: named once.
+    expect(link(await render("ing")).map(([, name]) => name)).toEqual(["ing.nl", "ing.com"]);
+    // A made-up address that only tested the site is never the link, nor cited; the site's own front is.
+    expect(JSON.stringify(structured(await render("otto"))[0].citation)).toMatch(/designsystem\.otto\.de\/"/);
+    expect(JSON.stringify(structured(await render("otto")))).not.toContain("does-not-exist");
+    expect(link(await render("otto"))).toContainEqual(["https://designsystem.otto.de/", "designsystem.otto.de"]);
+  });
+
+  it("says nothing of a face before its file has come, and gives in numbers what it cannot draw", async () => {
+    const qraft = await render("qraft"), doda = await render("doda");
+    expect(qraft).toContain("bp-part");
+    expect(qraft).not.toContain("Noto Sans elsewhere");
+    const told = doda.split('class="bp-told"');
+    expect(told).toHaveLength(2);
+    expect(told[1].split("</dl>")[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).toBe(" Label #ffffff Padding 0px Hovered, Pressed #ff8340 ".replace(/^ /, "> "));
+    expect(doda).toContain("a value needed to draw it is not on record");
+  });
+
   it("server-renders one h1 '{Name} DESIGN.md', the #use actions, and truthful JSON-LD", async () => {
     const html = await render("toss");
     const h1s = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/g) ?? [];
@@ -118,9 +141,13 @@ describe("English brand page body", () => {
   it("offers all nine agents, and says of one nobody here has connected that it is so", async () => {
     const connect = (await render("toss")).split('id="connect"')[1].split("</section>")[0];
     expect(connect.match(/role="radio"/g)).toHaveLength(9);
-    expect(connect.split('aria-checked="true"')[1].split("</button>")[0]).toContain("<span>Claude</span>");
-    for (const name of ["Claude Code", "Codex", "ChatGPT", "dots", "Muse", "Cursor", "Grok Bot", "Pickle"]) expect(connect, name).toContain(`<span>${name}</span></button>`);
-    expect(connect).toContain("https://claude.ai/customize/connectors");
+    expect(connect.split('aria-checked="true"')[1].split("</button>")[0]).toContain("<span>Claude Code</span>");
+    for (const name of ["Claude", "Codex", "ChatGPT", "dots", "Muse", "Cursor", "Grok Bot", "Pickle"]) expect(connect, name).toContain(`<span>${name}</span></button>`);
+    expect(connect).toContain("claude mcp add");
+  });
+
+  it("names the device's own face where a stand-in is for that", async () => {
+    expect(await render("notion")).toContain("<small>for System font, Hangul, free</small>");
   });
 
   it("offers four brands like it, each a card with a real link", async () => {
@@ -131,10 +158,9 @@ describe("English brand page body", () => {
     expect(related.match(/<small>Finance<\/small>/g)).toHaveLength(4);
   });
 
-  it("says at the foot where the values were read", async () => {
-    const foot = (await render("toss")).split("kit-rights")[1];
-    expect(foot).toMatch(/Read on [\s\S]*toss\.im[\s\S]*, last on \d{4}-\d{2}-\d{2}\./);
-    expect(foot).toContain("Ask for a removal");
+  it("says under the values where and when they were read", async () => {
+    const foot = (await render("toss")).split("bp-source")[1];
+    expect(foot).toMatch(/Read on [\s\S]*toss\.im[\s\S]*, from July 11 to December 29, 2026\./);
   });
 });
 

@@ -12,6 +12,7 @@
  * no Korean twin.
  */
 
+import { serializeJsonLd } from "@/lib/json-ld";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -24,6 +25,8 @@ import { brandPage } from "@/lib/brand-page/page.server";
 import { getPopularity } from "@/lib/popularity.server";
 import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
 import { loadDetail } from "@/lib/references/detail-loader.server";
+import { lastRead } from "@/lib/references/read-days.server";
+import { pagesRead } from "@/lib/references/pages-read";
 import { KO_DETAIL_IDS, hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
 import { KO_CATALOG_PATH, enDetailPath, koDetailPath } from "@/lib/i18n/ko-detail";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
@@ -98,6 +101,7 @@ export default async function KoreanDesignSystemPage({
   const enName = REGISTRY_BY_ID[id]?.name;
 
   // Article + BreadcrumbList, as on the English page.
+  const modified = lastRead(id);
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -107,11 +111,9 @@ export default async function KoreanDesignSystemPage({
       description,
       mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
       about: { "@type": "Brand", name, ...(enName && enName !== name ? { alternateName: enName } : {}) },
-      ...(detail.referenceQuality.tokensExtractedAt || detail.referenceQuality.verifiedAt
-        ? { dateModified: detail.referenceQuality.tokensExtractedAt ?? detail.referenceQuality.verifiedAt ?? undefined }
-        : {}),
+      ...(modified ? { dateModified: modified } : {}),
       ...(detail.referenceAst?.evidence?.sources.length
-        ? { citation: detail.referenceAst.evidence.sources.map((source) => source.url) }
+        ? { citation: pagesRead(detail.referenceAst.evidence.sources) }
         : {}),
       author: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
       publisher: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
@@ -127,10 +129,10 @@ export default async function KoreanDesignSystemPage({
   return (
     <>
       <TopBar locale="ko" section="brands" hrefs={{ en: enDetailPath(id), ko: koDetailPath(id) }} />
-      <div id="main">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <main id="main">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <BrandPage page={page} designMd={detail.designMd} />
-      </div>
+      </main>
       <SiteFooterA locale="ko" current="ko" />
     </>
   );

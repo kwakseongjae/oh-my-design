@@ -9,6 +9,7 @@ import { REFERENCE_QUALITY_BY_ID } from "@/data/reference-quality.generated";
 import { KO_DETAIL_IDS, koName } from "@/lib/i18n/ko-detail.server";
 import { detailHrefFor, hasKoDetailShort } from "@/lib/i18n/ko-detail";
 import { loadDetail } from "@/lib/references/detail-loader.server";
+import { brandNotes } from "@/lib/brand-page/notes.server";
 import { FIELDS, fieldOf } from "@/data/brand-fields";
 
 const HANGUL = /[가-힣]/;
@@ -48,10 +49,10 @@ describe("Korean item page metadata", () => {
   });
 
   it("titles with the registry name when the registry has no Korean displayName", async () => {
-    // banksalad: no Hangul brand name anywhere in its DESIGN.md, so none is recorded.
-    expect(REGISTRY_BY_ID.banksalad.displayName).toBe(REGISTRY_BY_ID.banksalad.name);
-    const m = await generateMetadata(params("banksalad"));
-    expect(m.title).toBe(`${REGISTRY_BY_ID.banksalad.name} DESIGN.md — 색상·타이포그래피·컴포넌트`);
+    // kream: the company writes itself KREAM on its Korean pages too, so no Hangul name is recorded.
+    expect(REGISTRY_BY_ID.kream.displayName).toBe(REGISTRY_BY_ID.kream.name);
+    const m = await generateMetadata(params("kream"));
+    expect(m.title).toBe(`${REGISTRY_BY_ID.kream.name} DESIGN.md — 색상·타이포그래피·컴포넌트`);
   });
 
   it("titles with the Korean displayName when the registry has one", async () => {
@@ -122,7 +123,7 @@ describe("Korean item page body", () => {
 
   it("says under the h1 what our notes say, else only what the recorded colours say", async () => {
     const sub = async (id: string) => /<\/h1><p>([^<]+)<\/p>/.exec(await render(id))?.[1] ?? null;
-    expect(await sub("karrot")).toBe("흰 바탕과 차분한 회색 위에서, 눌러야 할 곳만 주황입니다.");
+    expect(await sub("karrot")).toBe(brandNotes("karrot")!.line!.ko);
     expect(await sub("goorm")).toBe("대표색은 파랑입니다. 흰 바탕에 검은 글자를 씁니다.");
     // danawa records no single text colour, so the sentence about text is left out.
     expect(await sub("danawa")).toBe("대표색은 파랑입니다.");

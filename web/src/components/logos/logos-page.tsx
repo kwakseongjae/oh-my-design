@@ -1,6 +1,5 @@
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import { LOGOS_PATH, type PageLocale } from "@/components/kit/paths";
-import { RightsNote } from "@/components/kit/rights-note";
 import { TopBar } from "@/components/kit/top-bar";
 import type { LogoRow } from "@/lib/logo-page.server";
 import { LogosView } from "./logos-view";
@@ -13,8 +12,7 @@ export function LogosPage({ locale, rows }: { locale: PageLocale; rows: readonly
   return (
     <>
       <TopBar locale={locale} section="logos" hrefs={LOGOS_PATH} />
-      <div id="main" className="kit" lang={locale}><LogosView locale={locale} rows={rows} /></div>
-      <RightsNote locale={locale} />
+      <main id="main" className="kit" lang={locale}><LogosView locale={locale} rows={rows} /></main>
       <SiteFooterA locale={locale} current={locale} />
     </>
   );

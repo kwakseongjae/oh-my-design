@@ -30,11 +30,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { chromium } from "playwright-core";
 import { CANDIDATES, poolFor } from "./candidates.mjs";
 import { TARGETS } from "./targets.mjs";
 import { ensureCandidateFiles, defaultCacheDir } from "./fetch-candidates.mjs";
 import { readFontInfo } from "./sfnt.mjs";
+import { checkRefusal, launchBrowser, openUrl, Refused } from "../../web/scripts/lib/open-browser.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -236,8 +236,9 @@ export async function openPage(browser, url) {
   page.on("response", (r) => {
     if (/\.(woff2?|otf|ttf)(\?|$)/i.test(r.url()) && !r.url().includes(FONT_ROUTE)) fontResponses.push({ status: r.status(), url: r.url() });
   });
-  const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 90_000 });
+  const resp = await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 90_000 });
   await page.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => {});
+  await checkRefusal(page, resp, url);
   await page.evaluate(() => document.fonts.ready.then(() => true));
   return { context, page, status: resp?.status() ?? null, finalUrl: page.url(), fontResponses };
 }
@@ -280,7 +281,7 @@ export async function measureTarget(targetId, { cacheDir = defaultCacheDir(), ou
   const pool = [...new Set(target.scripts.flatMap((s) => poolFor(s, target.kind)))];
   const files = await ensureCandidateFiles(cacheDir, pool);
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = await launchBrowser({ bundled: true });
   const startedAt = new Date().toISOString();
   try {
     const { context, page, status, finalUrl, fontResponses } = await openPage(browser, target.page);
@@ -359,7 +360,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const get = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
   const ids = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
   for (const id of ids.length ? ids : Object.keys(TARGETS)) {
-    const { file, record } = await measureTarget(id, { cacheDir: get("--cache") ?? defaultCacheDir(), outDir: get("--out") ?? DEFAULT_OUT });
+    const measured = await measureTarget(id, { cacheDir: get("--cache") ?? defaultCacheDir(), outDir: get("--out") ?? DEFAULT_OUT }).catch((error) => { if (error instanceof Refused) return null; throw error; });
+    if (!measured) continue;
+    const { file, record } = measured;
     const drawn = Object.entries(record.brand.weights).flatMap(([w, s]) => Object.entries(s).map(([sc, r]) => `${w}/${sc}:${r.drawn.ok ? "drawn" : "NOT DRAWN"}`));
     console.log(`${id}: ${file}\n  brand ${record.family} ${drawn.join(" ")}`);
   }

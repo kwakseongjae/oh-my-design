@@ -1,6 +1,6 @@
 # oh-my-design
 
-> 品質グレード付きのデザイン根拠を AI コーディングエージェントへ渡すオープンソース・ハーネス。Claude Code、Codex、OpenCode にはフルバンドルの 33 スキルと20のエージェント定義を、Cursor 2.4+ には互換 Agent Skills 32 個と小さなプロジェクト rule、ローカルカタログを導入します。品質グレード付き DESIGN.md 621件は verified_v2 454件、partial 86件、legacy 81件で、公開デモには verified_v2 を使います。
+> 品質グレード付きのデザイン根拠を AI コーディングエージェントへ渡すオープンソース・ハーネス。Claude Code、Codex、OpenCode にはフルバンドルの 33 スキルと20のエージェント定義を、Cursor 2.4+ には互換 Agent Skills 32 個と小さなプロジェクト rule、ローカルカタログを導入します。品質グレード付き DESIGN.md 621件は verified_v2 457件、partial 86件、legacy 78件で、公開デモには verified_v2 を使います。
 
 `npx skills add kwakseongjae/oh-my-design` が一覧に出すのは 12 の公開スキル（`omd-init`、`omd-apply`、`omd-autopilot`、`omd-feel`、`hangul`、`omd-restraint`、`omd-slop-audit`、`omd-humanize`、`omd-landing`、`omd-shader-hero`、`omd-cjk-type-shader`）です。残りはワークフローが自ら呼び出す内部スキルで、フルバンドルに含まれ、そのまま動作します。
 
@@ -24,7 +24,7 @@ npx oh-my-design-cli@latest doctor
 
 Cursor 2.4+ は `.cursor/skills/` から互換 OmD Agent Skills 32 個を読み込みます。導入後に Cursor を再起動し、自然言語で依頼するか `/omd-init` を明示的に呼び出してください。OmD のサブエージェント定義と起動 hooks は Cursor には導入しません。
 
-旧 Cursor で `--cursor-rule-only`（rule + カタログ互換モード）を使う場合は、https://oh-my-design.kr/design-systems/<id> のリファレンスページ（原文は https://oh-my-design.kr/<id>/design.md）から `DESIGN.md` をプロジェクトルートへダウンロードするか、Cursor に次のように依頼します。
+旧 Cursor で `--cursor-rule-only`（rule + カタログ互換モード）を使う場合は、https://oh-my-design.kr/design-systems/<id> のリファレンスページ（原文は https://oh-my-design.kr/<id>/design.md）から `DESIGN.md` をコピーしてプロジェクトルートに保存するか、Cursor に次のように依頼します。
 
 ```text
 Read .claude/data/references/toss/DESIGN.md and create a root DESIGN.md
@@ -37,7 +37,7 @@ for this product using confirmed values only. Keep unknown facts absent.
 
 - `DESIGN.md` がプロジェクトの正本です。
 - 不明な参照値をもっともらしい fallback で埋めません。
-- ユーザーは Home → `/design-systems/[id]` のリファレンスページで内容を確認し、DESIGN.md をコピー・ダウンロードします。
+- ユーザーは Home → `/design-systems/[id]` のリファレンスページで内容を確認し、DESIGN.md をコピーするか、エージェントをつなぎます。
 - 実際の製品ルートと状態を確認して完了です。
 
 Docs: https://oh-my-design.kr/docs/ja

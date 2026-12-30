@@ -1,6 +1,6 @@
 # oh-my-design
 
-> 把带质量等级的设计依据交给 AI 编程代理的开源工作流。Claude Code、Codex、OpenCode 可安装完整套件的 33 个技能和 20 个智能体定义；Cursor 2.4+ 会获得 32 个兼容 Agent Skills、精简的项目 rule 与本地目录，但不安装 OmD 子代理或 hooks。621 份带质量等级的 DESIGN.md 中 verified_v2 454 份、partial 86 份、legacy 81 份；公开演示请使用 verified_v2。
+> 把带质量等级的设计依据交给 AI 编程代理的开源工作流。Claude Code、Codex、OpenCode 可安装完整套件的 33 个技能和 20 个智能体定义；Cursor 2.4+ 会获得 32 个兼容 Agent Skills、精简的项目 rule 与本地目录，但不安装 OmD 子代理或 hooks。621 份带质量等级的 DESIGN.md 中 verified_v2 457 份、partial 86 份、legacy 78 份；公开演示请使用 verified_v2。
 
 `npx skills add kwakseongjae/oh-my-design` 列出的是 12 个公开技能（`omd-init`、`omd-apply`、`omd-autopilot`、`omd-feel`、`hangul`、`omd-restraint`、`omd-slop-audit`、`omd-humanize`、`omd-landing`、`omd-shader-hero`、`omd-cjk-type-shader`）。其余是工作流自行调用的内部技能，仍包含在完整套件中并正常运行。
 
@@ -24,7 +24,7 @@ npx oh-my-design-cli@latest doctor
 
 Cursor 2.4+ 会从 `.cursor/skills/` 加载 32 个兼容 OmD Agent Skills。安装后重启 Cursor，用自然语言提出需求，或直接调用 `/omd-init`。OmD 子代理定义与启动 hooks 不会安装到 Cursor。
 
-旧版 Cursor 使用 `--cursor-rule-only`（rule + 目录兼容模式）时，请从 https://oh-my-design.kr/design-systems/<id> 参考页面（原文位于 https://oh-my-design.kr/<id>/design.md）下载 `DESIGN.md` 到项目根目录，或向 Cursor 明确提出：
+旧版 Cursor 使用 `--cursor-rule-only`（rule + 目录兼容模式）时，请从 https://oh-my-design.kr/design-systems/<id> 参考页面（原文位于 https://oh-my-design.kr/<id>/design.md）复制 `DESIGN.md` 并保存到项目根目录，或向 Cursor 明确提出：
 
 ```text
 Read .claude/data/references/toss/DESIGN.md and create a root DESIGN.md
@@ -37,7 +37,7 @@ for this product using confirmed values only. Keep unknown facts absent.
 
 - `DESIGN.md` 是项目设计真源。
 - 未知参考值保持缺省，不用看似合理的 fallback 代替。
-- 用户从 Home 进入 `/design-systems/[id]` 参考页面查看内容，并复制或下载 DESIGN.md。
+- 用户从 Home 进入 `/design-systems/[id]` 参考页面查看内容，并复制 DESIGN.md 或连接智能体。
 - 验证真实产品路由与状态后才算完成。
 
 Docs: https://oh-my-design.kr/docs/zh-cn

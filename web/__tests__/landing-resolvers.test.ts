@@ -214,8 +214,8 @@ describe("round-11 sample-screen slots", () => {
     expect(by("karrot").surface?.k).toBe("components.listing-card.bg");
     expect(by("karrot").cardFont).toMatchObject({ k: "components.listing-card.font", size: 16, weight: 700 });
     expect(by("karrot").cardPad).toBeNull();
-    // karrot's sizes are SEED V3's by name: 32px bold is the step nearest the 34px of v2 (2026-12-29)
-    expect(by("karrot").head).toMatchObject({ k: "t12Bold", size: 32, weight: 700, lh: 42 / 32 });
+    // karrot's sizes are SEED V3's by name; the sample is as wide as a phone, so its title is SEED's title for a phone screen (2026-12-29)
+    expect(by("karrot").head).toMatchObject({ k: "screenTitle", size: 26, weight: 700, lh: 35 / 26 });
     expect(by("karrot").bod).toMatchObject({ k: "articleBody", size: 16, weight: 400, lh: 1.5 });
     expect(by("karrot").small).toMatchObject({ k: "articleNote", size: 14, weight: 400 });
     expect(by("kakaobank").sr).toMatchObject({ k: "components.link-row.radius", v: 16 });

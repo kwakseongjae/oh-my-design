@@ -4,6 +4,7 @@ import {
   buildColorModel,
   buildShape,
   buildTypeScale,
+  cssGradient,
   cssShadow,
   cssValue,
   inAuthorOrder,
@@ -11,6 +12,7 @@ import {
   lineHeightOf,
   paintOf,
   parseFontShorthand,
+  recordedPadding,
   recordedRadius,
   sampleOf,
   trackingOf,
@@ -75,9 +77,12 @@ describe("colours", () => {
     expect(m.groups.flatMap((g) => g.swatches.map((s) => s.name))).toEqual(["red1", "red2"]);
   });
 
-  it("chooses the lead only by key: primary or brand, else a named brand colour, else accent, else none", () => {
+  it("takes the main colour only where a name says so: primary or brand, else the one brand colour named after its hue", () => {
     expect(buildColorModel([{ name: "brand-red", hex: "#ff0038" }, { name: "on-brand", hex: "#ffffff" }])!.lead?.name).toBe("brand-red");
-    expect(buildColorModel([{ name: "primary-hover", hex: "#111111" }, { name: "accent", hex: "#533afd" }])!.lead?.name).toBe("accent");
+    expect(buildColorModel([{ name: "primary-hover", hex: "#111111" }, { name: "accent", hex: "#533afd" }])!.lead).toBeNull();
+    // A link is a link, and of two brand hues neither is called the main one.
+    expect(buildColorModel([{ name: "brand-link", hex: "#055393" }])!.lead).toBeNull();
+    expect(buildColorModel([{ name: "brand-red", hex: "#ff0038" }, { name: "brand-blue", hex: "#0067ac" }])!.lead).toBeNull();
     const silent = buildColorModel([{ name: "canvas", hex: "#ffffff" }, { name: "ink", hex: "#000000" }])!;
     expect(silent.lead).toBeNull();
     expect(silent.groups.map((g) => g.key)).toEqual(["surface"]);
@@ -120,7 +125,7 @@ describe("type scale", () => {
   });
 
   it("sets a specimen only in a face that loads, and only for a role with a recorded weight", () => {
-    const face = (family: string | undefined) => (family === "Inter" ? { css: '"Inter"', text: "Aa", lang: "en" } : undefined);
+    const face = (stack: string) => (stack === "Inter" ? { css: '"Inter"', needs: ["Inter"], text: "Aa", lang: "en" } : undefined);
     const steps = buildTypeScale(
       [
         { key: "a", size: 20, weight: 600, family: "Inter" },
@@ -162,6 +167,7 @@ describe("components", () => {
     expect(paintOf("hover", "bg #f3f4f5; fg #1a1c20", rest)).toEqual({ fill: "#f3f4f5", text: "#1a1c20" });
     expect(paintOf("pressed", "overlay #ffffff at 0.08 via ::before", rest)).toEqual({ fill: "color-mix(in srgb, #ffffff 8%, #ff6600)" });
     expect(paintOf("focus", "outline 2px solid #0066cc; offset 2px", rest)).toEqual({ outline: "2px solid #0066cc", outlineOffset: "2px" });
+    expect(paintOf("disabled", "bg #f3f4f5 fg #d1d3d8", rest)).toEqual({ fill: "#f3f4f5", text: "#d1d3d8" });
     // One part that does not read as CSS, and nothing is drawn: a description is never half read.
     expect(paintOf("hover", "bg #f3f4f5; lifts slightly", rest)).toBeNull();
     expect(paintOf("hover", "#273951 text with #95a4ba border", rest)).toBeNull();
@@ -200,13 +206,24 @@ describe("components", () => {
   it("sets a label in the face the component records only when it loads", () => {
     expect(parseFontShorthand("17px / 400 Noto Sans KR")).toEqual({ size: 17, weight: 400, family: "Noto Sans KR" });
     expect(parseFontShorthand("14px/400/20px operating-system stack")).toEqual({ size: 14, weight: 400, family: "operating-system stack" });
-    const loads = (f: string | undefined) => (f === "Noto Sans KR" ? '"Noto Sans KR"' : undefined);
+    const loads = (f: string | undefined) => (f === "Noto Sans KR" ? { css: '"Noto Sans KR"', needs: ["Noto Sans KR"] } : undefined);
     const a = sampleOf("button", v("kr", { bg: "#ffffff", fg: "#999999", border: "1px solid #eeeeee", radius: "50px", font: "17px / 400 Noto Sans KR" }), loads)!;
     const b = sampleOf("button", v("os", { bg: "#ff9100", fg: "#ffffff", radius: "4", font: "18px/700/42px operating-system stack" }), loads)!;
-    expect(a.family).toBe('"Noto Sans KR"');
+    expect(a.family?.css).toBe('"Noto Sans KR"');
     expect(b.family).toBeUndefined();
     expect(b.fontSize).toBe(18);
   });
+});
+
+it("keeps a recorded padding as it is, zero too, and takes no description for one", () => {
+  expect(["0px 16px", "0", "10px", "3px 11px", "0px 4px (label)"].map((p) => recordedPadding(p))).toEqual(["0px 16px", "0px", "10px", "3px 11px", "0px 4px"]);
+  expect(["48px height", "16x24", "16-24px", undefined].map((p) => recordedPadding(p))).toEqual([undefined, undefined, undefined, undefined]);
+});
+
+it("reads a gradient only when the whole value is one", () => {
+  expect(cssGradient("linear-gradient(140deg, #ff5a00 30%, #fd7931 70%)")).toBe("linear-gradient(140deg, #ff5a00 30%, #fd7931 70%)");
+  expect(cssGradient("linear-gradient(89deg, rgb(0, 161, 248) 0.78%, rgb(127, 56, 253) 99.22%)")).toContain("89deg");
+  for (const prose of ["radial gradient #64cedb to #15a6b7", "linear-gradient #3e97d3 → #1074cc", "linear-gradient(90deg, #111111, #222222) on hover", undefined]) expect(cssGradient(prose)).toBeUndefined();
 });
 
 it("orders entries by the author's keys and keeps unlisted ones after them", () => {

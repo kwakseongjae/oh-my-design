@@ -2,13 +2,13 @@
   "schema_version": 1,
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
-  "references_with_verification_v2": 454,
-  "sources": 4147,
+  "references_with_verification_v2": 457,
+  "sources": 4165,
   "sources_by_kind": {
-    "brand-asset": 284,
+    "brand-asset": 283,
     "license": 142,
-    "official-doc": 1997,
-    "product-surface": 1724
+    "official-doc": 2003,
+    "product-surface": 1737
   },
   "references": {
     "104": {
@@ -11572,6 +11572,12 @@
           "host": "www.karrotmarket.com"
         },
         {
+          "id": "seed-action-button-page",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "seed-design.io"
+        },
+        {
           "id": "seed-action-button-spec",
           "kind": "official-doc",
           "captured": "2026-12-29",
@@ -16715,6 +16721,60 @@
         }
       ]
     },
+    "netflix": {
+      "checked": "2026-12-29",
+      "claims": 0,
+      "sources": [
+        {
+          "id": "about",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "about.netflix.com"
+        },
+        {
+          "id": "culture",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "jobs.netflix.com"
+        },
+        {
+          "id": "dalton-maag",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "www.daltonmaag.com"
+        },
+        {
+          "id": "help-controls",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "help.netflix.com"
+        },
+        {
+          "id": "help-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "help.netflix.com"
+        },
+        {
+          "id": "home-controls",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.netflix.com"
+        },
+        {
+          "id": "home-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.netflix.com"
+        },
+        {
+          "id": "sign-in-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.netflix.com"
+        }
+      ]
+    },
     "newspicks": {
       "checked": "2026-09-22",
       "claims": 0,
@@ -16982,6 +17042,48 @@
           "kind": "product-surface",
           "captured": "2026-09-26",
           "host": "www.nhs.uk"
+        }
+      ]
+    },
+    "nike": {
+      "checked": "2026-12-29",
+      "claims": 0,
+      "sources": [
+        {
+          "id": "about",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "about.nike.com"
+        },
+        {
+          "id": "home-controls",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.nike.com"
+        },
+        {
+          "id": "home-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.nike.com"
+        },
+        {
+          "id": "membership-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.nike.com"
+        },
+        {
+          "id": "monotype",
+          "kind": "official-doc",
+          "captured": "2026-12-29",
+          "host": "www.monotype.com"
+        },
+        {
+          "id": "shoes-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.nike.com"
         }
       ]
     },
@@ -17502,7 +17604,7 @@
         {
           "id": "about",
           "kind": "official-doc",
-          "captured": "2026-07-13",
+          "captured": "2026-12-29",
           "host": "www.notion.com"
         },
         {
@@ -17514,23 +17616,23 @@
         {
           "id": "careers",
           "kind": "official-doc",
-          "captured": "2026-07-13",
+          "captured": "2026-12-29",
           "host": "www.notion.com"
         },
         {
-          "id": "help-live",
+          "id": "notion-help-controls",
           "kind": "product-surface",
-          "captured": "2026-07-13",
-          "host": "www.notion.com"
-        },
-        {
-          "id": "home-live",
-          "kind": "product-surface",
-          "captured": "2026-07-13",
+          "captured": "2026-12-29",
           "host": "www.notion.com"
         },
         {
           "id": "notion-help-type",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.notion.com"
+        },
+        {
+          "id": "notion-home-controls",
           "kind": "product-surface",
           "captured": "2026-12-29",
           "host": "www.notion.com"
@@ -17548,15 +17650,9 @@
           "host": "www.notion.com"
         },
         {
-          "id": "notioninter-assets",
-          "kind": "brand-asset",
-          "captured": "2026-07-13",
-          "host": "www.notion.com"
-        },
-        {
-          "id": "product-live",
+          "id": "notion-pricing",
           "kind": "product-surface",
-          "captured": "2026-07-13",
+          "captured": "2026-12-29",
           "host": "www.notion.com"
         }
       ]
@@ -23084,6 +23180,36 @@
           "kind": "product-surface",
           "captured": "2026-10-01",
           "host": "www.ssg.com"
+        }
+      ]
+    },
+    "starbucks": {
+      "checked": "2026-12-29",
+      "claims": 0,
+      "sources": [
+        {
+          "id": "home-controls",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.starbucks.com"
+        },
+        {
+          "id": "home-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.starbucks.com"
+        },
+        {
+          "id": "menu-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.starbucks.com"
+        },
+        {
+          "id": "rewards-live",
+          "kind": "product-surface",
+          "captured": "2026-12-29",
+          "host": "www.starbucks.com"
         }
       ]
     },

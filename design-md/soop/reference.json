@@ -2,8 +2,10 @@
   "format": "3.0.0",
   "catalog": {
     "id": "soop",
-    "name": "숲",
+    "name": "SOOP",
     "display_name_kr": "숲",
+    "name_source": "https://corp.sooplive.com/",
+    "name_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.sooplive.co.kr/",

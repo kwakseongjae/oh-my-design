@@ -42,7 +42,7 @@ export const descriptions = {
   get_design_brief: "Start here: one reference in 1,000 characters, each value copied from its file.",
   get_reference: "One reference's status, sections, counts and sources.",
   get_design_md: "The whole DESIGN.md, or only the sections named.",
-  get_tokens: "Tokens and faces. No groups: every value, short, with a source id. Named groups: in full.",
+  get_tokens: "Tokens and faces. No groups: every value, short, source id if known. Named groups: in full.",
   get_component_states: "Components at rest and their measured hover, pressed and focus values.",
   compare_references: "The same values of 2 to 4 references side by side.",
   search_logos: "Several companies' logos and icons in one call, by name or by country and category.",

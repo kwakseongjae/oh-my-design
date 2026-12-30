@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { CopyButton, type CopyLabels } from "@/components/brand-a/copy-button";
 import { HandoverButton } from "@/components/kit/handover";
-import { usePick } from "@/components/kit/use-pick";
+import { usePick, watchHash } from "@/components/kit/use-pick";
 import type { Handover } from "@/data/agents";
 import { event } from "@/lib/gtag";
 
@@ -26,14 +26,15 @@ export interface Choice {
 /** Every agent as a cell to pick, and under them the one picked. All of them are in the page; one is shown. */
 export function AgentChooser({ choices, start, label, said }: { choices: readonly Choice[]; start: number; label: string; said: Omit<CopyLabels, "copy"> }) {
   const shown = useRef<HTMLDivElement>(null);
-  const { at, setAt, group, option } = usePick(choices.length, start, (_, by) => {
+  const { at, setAt, group, option } = usePick(choices.length, start, (index, by) => {
+    window.history.replaceState(window.history.state, "", `#${choices[index].give.agent}`);
     // On a phone the answer is below the fold of the cells: bring it in. The arrow keys leave the page where it is.
     if (by === "press") requestAnimationFrame(() => shown.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   });
-  useEffect(() => {
-    const named = choices.findIndex((c) => `#${c.give.agent}` === location.hash);
-    if (named >= 0) setAt(named);
-  }, [choices, setAt]);
+  useEffect(() => watchHash((hash) => {
+    const named = choices.findIndex((c) => c.give.agent === hash);
+    setAt(named >= 0 ? named : start);
+  }), [choices, setAt, start]);
   return (
     <>
       <div className="kit-panel kit-agent-cells" {...group} aria-label={label}>

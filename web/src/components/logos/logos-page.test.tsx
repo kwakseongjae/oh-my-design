@@ -4,6 +4,7 @@ import { REGISTRY_BY_ID } from "@/data/registry.generated";
 import { LOGO_INDEX } from "@/lib/logo-index.server";
 import { logoNote, logoRows } from "@/lib/logo-page.server";
 import { NO_COUNTS } from "@/lib/popularity";
+import { visibleLogo } from "./logos-view";
 import { LogosPage } from "./logos-page";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }), usePathname: () => "/logos" }));
@@ -53,4 +54,11 @@ describe("the collection of logos", () => {
     expect(links).toEqual(all.flatMap((r) => (r.href ? [r.href] : [])));
     expect(html.match(/<button[^>]*lg-cell/g) ?? []).toHaveLength(all.filter((r) => !r.href).length);
   });
+});
+
+it("S7: the file panel follows the visible selection, first match or empty result", () => {
+  const shown = [row("karrot"), row("line")];
+  expect(visibleLogo(shown, "line")).toBe(row("line"));
+  expect(visibleLogo(shown, "toss")).toBe(row("karrot"));
+  expect(visibleLogo([], "toss")).toBeUndefined();
 });

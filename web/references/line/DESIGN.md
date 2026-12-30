@@ -17,78 +17,78 @@ typography:
     fontSize: 70px
     fontWeight: 700
     fontFamily: LINESeed, sans-serif
-    use: Public line.me Life on LINE heading
+    use: Public line.me Life on LINE heading (read 2026-07-11)
   marketing-service:
     fontSize: 60px
     fontWeight: 700
     lineHeight: 1.334
     fontFamily: LINESeed, sans-serif
-    use: Public line.me Messenger and Services headings
+    use: Public line.me Messenger and Services headings (read 2026-07-11)
   heading-1:
     fontSize: 24px
     fontWeight: 900
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger heading 1; Heavy
+    use: Messenger heading 1, Heavy; LINE gives 24 points, carried over to px one for one
   heading-2:
     fontSize: 17px
     fontWeight: 700
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger heading 2; Bold
+    use: Messenger heading 2, Bold; LINE gives 17 points, carried over to px one for one
   title-1:
     fontSize: 23px
     fontWeight: 700
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger title 1; Bold
+    use: Messenger title 1, Bold; LINE gives 23 points, carried over to px one for one
   title-3:
     fontSize: 16px
     fontWeight: 500
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger title 3; Medium or Semibold
+    use: Messenger title 3, Medium or Semibold; LINE gives 16 points, carried over to px one for one
   body-1:
     fontSize: 16px
     fontWeight: 400
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger body 1; Regular
+    use: Messenger body 1, Regular; LINE gives 16 points, carried over to px one for one
   body-2:
     fontSize: 14px
     fontWeight: 400
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger body 2; Regular
+    use: Messenger body 2, Regular; LINE gives 14 points, carried over to px one for one
   body-4:
     fontSize: 12px
     fontWeight: 400
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger body 4, the smallest recommended; Regular
+    use: Messenger body 4, the smallest recommended, Regular; LINE gives 12 points, carried over to px one for one
   heading-3:
     fontSize: 14px
     fontWeight: 700
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger heading 3; Bold
+    use: Messenger heading 3, Bold; LINE gives 14 points, carried over to px one for one
   heading-4:
     fontSize: 13px
     fontWeight: 400
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger heading 4; Regular
+    use: Messenger heading 4, Regular; LINE gives 13 points, carried over to px one for one
   title-2:
     fontSize: 19px
     fontWeight: 600
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger title 2; Semibold or Bold
+    use: Messenger title 2, Semibold or Bold; LINE gives 19 points, carried over to px one for one
   title-4:
     fontSize: 15px
     fontWeight: 500
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger title 4; Medium or Semibold
+    use: Messenger title 4, Medium or Semibold; LINE gives 15 points, carried over to px one for one
   title-5:
     fontSize: 14px
     fontWeight: 500
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger title 5; Medium or Semibold
+    use: Messenger title 5, Medium or Semibold; LINE gives 14 points, carried over to px one for one
   body-3:
     fontSize: 13px
     fontWeight: 400
     fontFamily: SF Pro Text, Roboto, sans-serif
-    use: Messenger body 3; Regular
+    use: Messenger body 3, Regular; LINE gives 13 points, carried over to px one for one
   corporate-heading:
     fontSize: 24px
     fontWeight: 700
@@ -501,7 +501,7 @@ So a Medium or Semibold in the scale below is an iOS weight: on Android LINE cou
 
 ### Scale: Messenger
 
-Published, in points. No line height or tracking is given. LINE calls the scale recommended, so that sizes and weights can be combined freely, but not below 12.
+Published, in points; the front matter writes the same numbers in px, because the format has no pt. No line height or tracking is given. LINE calls the scale recommended, so that sizes and weights can be combined freely, but not below 12.
 
 | Style | Size | Weight |
 |---|---:|---|
@@ -556,7 +556,7 @@ LINE describes it as a geometric typeface with some Gothic influences: the strai
 ### Brand face, substitute, safe default
 
 - **Brand face:** LINE Seed (captured as LINESeed) for headlines, campaigns and the company site. It can be installed as itself. Messenger product UI has no brand face: it uses each platform's own.
-- **Substitute:** none needed. For Japanese and Latin, LINE Seed JP comes straight from Google Fonts; for Korean, Thai and Traditional Chinese, from seed.line.me. If a relative is wanted instead of the face itself, M PLUS Rounded 1c (softer) and M PLUS 1p (square ends) have the same kana size, and Be Vietnam Pro comes nearest among Latin faces, 5% narrower; each would be a substitute, not the brand face.
+- **Substitute:** none needed. For Japanese and Latin, LINE Seed JP comes straight from Google Fonts; for Korean, Thai and Traditional Chinese, from seed.line.me. If a relative is wanted instead of the face itself, M PLUS Rounded 1c (softer) and M PLUS 1p (square ends) have the same kana size, and for Latin Be Vietnam Pro has the same round, open letters, 5% narrower. It is not the nearest in measure: Comfortaa is, 1.5% wider and 11% lighter. All were compared with LINE Seed JP. Each would be a substitute, not the brand face.
 - **Safe default (not the brand face):** none listed; the product UI face is already the platform's own.
 
 ## Layout
@@ -789,5 +789,4 @@ Treat the public 70px LINESeed headline as marketing typography. Do not transfer
 - **Contrast, `box-button-primary`.** Text `#ffffff` on `#06c755` measures 2.26:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `box-button-destructive`.** Text `#ffffff` on `#ff334b` measures 3.60:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `capsule-button`.** Text `#ffffff` on `#06c755` measures 2.26:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `tabs`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `notification-badge`.** Text `#ffffff` on `#06c755` measures 2.26:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

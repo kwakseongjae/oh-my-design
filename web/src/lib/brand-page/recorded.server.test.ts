@@ -51,20 +51,39 @@ describe("what the brand page may draw, from a reference's own tokens", () => {
       ["11StreetGothic", false],
     ]);
     expect(m.scale.every((s) => !s.specimen)).toBe(true);
-    expect(m.stylesheets.some((h) => decodeURIComponent(h).includes("family=Noto Sans KR"))).toBe(true);
+    expect(m.fonts[0].live).toEqual({ css: '"Noto Sans KR"', needs: ["Noto Sans KR"] });
   });
 
   it("line: the brand face loads under the name Google Fonts gives it, and the page is told which", () => {
     const face = model("line").fonts.find((f) => f.family === "LINESeed")!;
-    expect(face.live).toMatch(/^"LINE Seed JP"/);
+    expect(face.live).toEqual({ css: '"LINE Seed JP"', needs: ["LINE Seed JP"] });
     expect(face.license).toBe("OFL");
   });
 
-  it("stripe: records no face, so the column names none", () => {
+  it("stripe: records no face and no main colour, so the page names neither; its accent is an accent", () => {
     const m = model("stripe");
     expect(m.fonts).toEqual([]);
-    expect(m.colors?.lead?.name).toBe("accent");
+    expect(m.colors?.lead).toBeNull();
+    expect(m.colors?.groups[0].swatches.map((s) => s.name)).toContain("accent");
     expect(m.scale.map((s) => s.name)).toEqual(["heading", "body", "control"]);
+  });
+
+  it("puts a face we load ourselves behind one that only some devices have, and says which", () => {
+    const step = (id: string, locale: "en" | "ko", name: string) => recordedOf(loadDetail(id)!, locale).scale.find((s) => s.name === name)!.specimen!;
+    const karrot = recordedOf(loadDetail("karrot")!, "ko").scale.find((s) => s.specimen?.device)!.specimen!;
+    expect(karrot).toMatchObject({ lang: "ko", needs: ["Pretendard Variable"], device: { name: "Apple SD Gothic Neo", on: "apple", instead: "Pretendard" } });
+    expect(karrot.css).toBe('-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable"');
+    expect(step("apple", "ko", "section")).toMatchObject({ lang: "en", needs: ["DM Sans"], device: { name: "SF Pro Display", instead: "DM Sans" } });
+    // Nothing falls through to an interface face the page does not name, but where the file itself says "the system's".
+    for (const { id } of REGISTRY) for (const s of recordedOf(loadDetail(id)!).scale) if (s.specimen && /system-ui|sans-serif/.test(s.specimen.css)) expect(s.face, id).toMatch(/^(?:system|ui-|sans-serif|serif|monospace)/i);
+  });
+
+  it("draws a resting background only from the value recorded for it, whole", () => {
+    // Its gradient stands in a sentence about the hero behind it, and two colours in its pressed state.
+    expect(model("gaudiolab").components.find((c) => c.name === "button-outline")?.fill).toBeUndefined();
+    expect(model("payhere").components.find((c) => c.name === "floating-cta")!.fill).toBe("linear-gradient(290.64deg, #163bd8 6.63%, #3da7ff 107.33%)");
+    expect(model("pairs").components.find((c) => c.name === "button-signup")!.fill).toBe("linear-gradient(90deg, #70dfab, #3bd6cb, #20cfe3)");
+    for (const { id } of REGISTRY) for (const c of model(id).components) if (/gradient/.test(c.fill ?? "")) expect(loadDetail(id)!.designMd, `${id} ${c.name}`).toContain(c.fill!);
   });
 
   it("shows nothing for a reference whose tokens were written from prose", () => {

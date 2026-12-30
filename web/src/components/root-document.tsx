@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/json-ld";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AnalyticsInit } from "@/components/analytics-init";
@@ -109,7 +110,7 @@ export function RootDocument({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(blog ? BLOG_JSON_LD : SITE_JSON_LD) }}
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(blog ? BLOG_JSON_LD : SITE_JSON_LD) }}
         />
       </head>
       <body className="min-h-full flex flex-col">

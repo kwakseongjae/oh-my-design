@@ -3,6 +3,9 @@
   "catalog": {
     "id": "hogangnono",
     "name": "Hogangnono",
+    "display_name_kr": "호갱노노",
+    "display_name_kr_source": "https://hogangnono.com/",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://hogangnono.com",

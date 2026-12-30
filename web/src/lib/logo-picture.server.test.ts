@@ -21,9 +21,11 @@ describe("logo pictures", () => {
 
   it("draws a company that asks first only by the owner's decision, and then with no effect of ours", () => {
     for (const id of ["line", "cybozu", "loglass"]) expect(logoPicture(id), id).toMatchObject({ flat: true });
-    // The decision is about Cybozu's own mark; its product kintone, under the same rule, keeps its colours.
+    // The decision is about Cybozu's own mark; its product kintone, under the same rule, has no picture.
     expect(logoPicture("kintone")).toBeNull();
-    expect(tileFor("kintone")).toHaveProperty("colors");
+    // Its file's colours were written from prose, so its page shows none and its card has none either.
+    expect(tileFor("kintone")).toBeNull();
+    expect(tileFor("ably")).toMatchObject({ colors: ["#ff5160", "#1f1f1f"] });
     expect(logoPicture("karrot")).not.toHaveProperty("flat");
   });
 

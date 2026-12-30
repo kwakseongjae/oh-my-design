@@ -1,0 +1,481 @@
+{
+ "surfaces": [
+  {
+   "id": "home",
+   "kind": "marketing",
+   "url": "https://www.netflix.com/",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "sign-in",
+   "kind": "product-access",
+   "url": "https://www.netflix.com/login",
+   "inspected": "2026-12-29"
+  },
+  {
+   "id": "help",
+   "kind": "documentation",
+   "url": "https://help.netflix.com/en",
+   "inspected": "2026-12-29"
+  }
+ ],
+ "sources": [
+  {
+   "id": "home-live",
+   "kind": "product-surface",
+   "url": "https://www.netflix.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "home-controls",
+   "kind": "product-surface",
+   "url": "https://www.netflix.com/",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "sign-in-live",
+   "kind": "product-surface",
+   "url": "https://www.netflix.com/login",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "help-live",
+   "kind": "product-surface",
+   "url": "https://help.netflix.com/en",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "help-controls",
+   "kind": "product-surface",
+   "url": "https://help.netflix.com/en",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "about",
+   "kind": "official-doc",
+   "url": "https://about.netflix.com/en",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "culture",
+   "kind": "official-doc",
+   "url": "https://jobs.netflix.com/culture",
+   "captured": "2026-12-29"
+  },
+  {
+   "id": "dalton-maag",
+   "kind": "official-doc",
+   "url": "https://www.daltonmaag.com/portfolio/custom-fonts/netflix-sans.html",
+   "captured": "2026-12-29"
+  }
+ ],
+ "roles": {
+  "sans": [
+   "Netflix Sans",
+   "home",
+   "home-live",
+   "computed-style"
+  ]
+ },
+ "faces": {
+  "Netflix Sans": {
+   "scripts": [
+    "latin"
+   ],
+   "evidence": [
+    "official-product-use",
+    "live-surface-use"
+   ],
+   "surface": "every text read on netflix.com and in the Help Center; Dalton Maag also shows it in the app on a phone and on title cards",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.daltonmaag.com/portfolio/custom-fonts/netflix-sans.html",
+   "distribution": "none-asserted",
+   "note": "Drawn by Dalton Maag for Netflix, 2017 to 2023, for posters and subtitles alike. Dalton Maag lists it as exclusive to Netflix."
+  }
+ },
+ "substitutes": {
+  "Netflix Sans": "netflix.sans"
+ },
+ "alternatives": [
+  {
+   "for": "Netflix Sans",
+   "script": "latin",
+   "family": "Rubik",
+   "target": "netflix.sans",
+   "reason": {
+    "ko": "어깨가 반듯한 담백한 뼈대가 닮았고, 세 굵기 모두 진하기가 비슷합니다. 모서리가 살짝 둥급니다.",
+    "en": "The same plain, square-shouldered build, and as dark at all three weights. Its corners are slightly rounded."
+   }
+  },
+  {
+   "for": "Netflix Sans",
+   "script": "latin",
+   "family": "Inter",
+   "target": "netflix.sans",
+   "reason": {
+    "ko": "너비가 거의 같아 줄 길이가 그대로 남습니다. 본문은 조금 옅습니다.",
+    "en": "Almost the same width, so lines keep their length. Text is a little lighter."
+   }
+  }
+ ],
+ "values": [
+  {
+   "group": "colors",
+   "surface": "home",
+   "source": "home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "primary": "#e50914",
+    "primary-hover": "#c11119",
+    "primary-pressed": "#99161d",
+    "on-primary": "#ffffff",
+    "row-hover": "#414141"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "values": {
+    "canvas": "#000000",
+    "ink": "#ffffff",
+    "surface": "#232323",
+    "row": "#2d2d2d"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "sign-in",
+   "source": "sign-in-live",
+   "method": "computed-style",
+   "values": {
+    "footer": "#161616"
+   }
+  },
+  {
+   "group": "colors",
+   "surface": "help",
+   "source": "help-live",
+   "method": "computed-style",
+   "values": {
+    "help-canvas": "#ffffff",
+    "help-ink": "#221f1f",
+    "help-action": "#0f0f0f",
+    "help-footer": "#fafafa"
+   }
+  },
+  {
+   "group": "rounded",
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "values": {
+    "control": "4px",
+    "card": "8px",
+    "panel": "16px"
+   }
+  },
+  {
+   "group": "rounded",
+   "surface": "help",
+   "source": "help-live",
+   "method": "computed-style",
+   "values": {
+    "help-field": "2px"
+   }
+  },
+  {
+   "group": "spacing",
+   "surface": "home",
+   "source": "home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "xs": 4,
+    "sm": 6,
+    "md": 12,
+    "lg": 16,
+    "xl": 24
+   }
+  },
+  {
+   "group": "components",
+   "surface": "home",
+   "source": "home-controls",
+   "method": "live-state-probe",
+   "values": {
+    "primary-action": {
+     "type": "button",
+     "backgroundColor": "#e50914",
+     "textColor": "#ffffff",
+     "rounded": "4px",
+     "padding": "12px 24px",
+     "height": "56px",
+     "typography": "24px / 500",
+     "hover": "#c11119",
+     "pressed": "bg #99161d; fg rgba(255, 255, 255, 0.7)",
+     "focus": "outline 2px solid #ffffff; outline-offset 2px",
+     "use": "Get Started, the main button of the home page, beside the email field and again at the end, 213.3px wide."
+    },
+    "sign-in": {
+     "type": "button",
+     "backgroundColor": "#e50914",
+     "textColor": "#ffffff",
+     "rounded": "4px",
+     "padding": "4px 16px",
+     "height": "32px",
+     "typography": "14px / 500",
+     "hover": "#c11119",
+     "pressed": "bg #99161d; fg rgba(255, 255, 255, 0.7)",
+     "focus": "outline 2px solid #ffffff; outline-offset 2px",
+     "use": "Sign In in the header, 76.9px wide."
+    },
+    "quiet-action": {
+     "type": "button",
+     "backgroundColor": "rgba(128, 128, 128, 0.4)",
+     "textColor": "#ffffff",
+     "rounded": "4px",
+     "padding": "6px 16px",
+     "height": "40px",
+     "typography": "16px / 500",
+     "hover": "rgba(128, 128, 128, 0.3); 3% larger",
+     "pressed": "bg rgba(128, 128, 128, 0.3); fg rgba(255, 255, 255, 0.7); 3% larger",
+     "focus": "outline 2px solid #ffffff; outline-offset 2px",
+     "use": "Learn More on the panel about the plan with advertising."
+    },
+    "email-field": {
+     "type": "input",
+     "backgroundColor": "rgba(22, 22, 22, 0.7)",
+     "textColor": "#ffffff",
+     "border": "1px solid rgba(128, 128, 128, 0.7)",
+     "rounded": "4px",
+     "padding": "24px 16px 8px",
+     "height": "56px",
+     "typography": "16px / 400",
+     "hover": "no change seen",
+     "focus": "outline 2px solid #ffffff; outline-offset 2px; the label moves to the top of the field",
+     "use": "Email address beside Get Started, 366.8px wide. Fill and edge belong to a layer behind the input; the label is rgba(255, 255, 255, 0.7). Nothing was typed."
+    },
+    "title-card": {
+     "type": "card",
+     "backgroundColor": "#232323",
+     "textColor": "#ffffff",
+     "rounded": "8px",
+     "padding": "0px",
+     "height": "252px",
+     "hover": "1.05 times larger",
+     "pressed": "1.05 times larger",
+     "use": "A poster in the row Trending Now, 180 by 252px, with its rank beside it at 100px. Not opened."
+    },
+    "question-row": {
+     "type": "button",
+     "backgroundColor": "#2d2d2d",
+     "textColor": "#ffffff",
+     "padding": "24px",
+     "height": "84px",
+     "typography": "24px / 400",
+     "hover": "#414141",
+     "pressed": "#414141",
+     "focus": "outline 2px solid #ffffff; outline-offset 2px",
+     "use": "A question of the list at the end of the page, 1144px wide. The fill belongs to the heading around the button."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "values": {
+    "plan-panel": {
+     "type": "card",
+     "textColor": "#ffffff",
+     "rounded": "16px",
+     "use": "The panel about the plan with advertising, 1044 by 77px, on a dark violet picture."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "help",
+   "source": "help-controls",
+   "method": "live-state-probe",
+   "values": {
+    "help-action": {
+     "type": "button",
+     "backgroundColor": "#0f0f0f",
+     "textColor": "#ffffff",
+     "rounded": "4px",
+     "padding": "12px 20px",
+     "height": "48px",
+     "typography": "16px / 700",
+     "hover": "rgba(0, 0, 0, 0.7)",
+     "pressed": "bg rgba(0, 0, 0, 0.5); fg rgba(255, 255, 255, 0.7)",
+     "focus": "bg #000000; a 2px #000000 line just outside the edge",
+     "use": "Contact Us in the Help Center."
+    },
+    "help-join": {
+     "type": "button",
+     "textColor": "#000000",
+     "border": "1px solid rgba(182, 182, 182, 0.7)",
+     "rounded": "4px",
+     "padding": "5px 16px 6px",
+     "height": "34px",
+     "typography": "14px / 700",
+     "hover": "bg rgba(128, 128, 128, 0.2); border #000000",
+     "pressed": "bg rgba(128, 128, 128, 0.1); fg rgba(0, 0, 0, 0.7)",
+     "focus": "a 2px #000000 line just outside the edge",
+     "use": "Join Netflix in the header of the Help Center; Sign in beside it is the red button at 32px."
+    },
+    "help-search": {
+     "type": "input",
+     "backgroundColor": "#ffffff",
+     "textColor": "#000000",
+     "rounded": "2px",
+     "padding": "9px 16px 9px 52px",
+     "height": "42px",
+     "typography": "16px / 400",
+     "hover": "no change seen",
+     "focus": "no change seen on the input itself",
+     "use": "Search field of the Help Center, 596px wide, in a box with a soft shadow."
+    }
+   }
+  },
+  {
+   "group": "components",
+   "surface": "help",
+   "source": "help-live",
+   "method": "computed-style",
+   "values": {
+    "help-card": {
+     "type": "card",
+     "backgroundColor": "#ffffff",
+     "border": "1px solid rgba(128, 128, 128, 0.4)",
+     "rounded": "8px",
+     "padding": "12px 12px 0px",
+     "use": "A group of topics in the Help Center, 600px wide."
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "surface": "home",
+   "source": "home-live",
+   "method": "computed-style",
+   "family": [
+    "Netflix Sans, sans-serif",
+    "home",
+    "home-live",
+    "computed-style"
+   ],
+   "roles": {
+    "hero": {
+     "fontSize": "56px",
+     "fontWeight": 700,
+     "lineHeight": "70px",
+     "use": "headline of the home page"
+    },
+    "heading": {
+     "fontSize": "24px",
+     "fontWeight": 500,
+     "use": "Trending Now and the other heads of the home page"
+    },
+    "question": {
+     "fontSize": "24px",
+     "fontWeight": 400,
+     "use": "questions and answers at the end of the home page"
+    },
+    "lead": {
+     "fontSize": "20px",
+     "fontWeight": 500,
+     "use": "sentence under the headline"
+    },
+    "body": {
+     "fontSize": "16px",
+     "fontWeight": 400,
+     "lineHeight": "24px",
+     "use": "text beside the email field"
+    },
+    "footer": {
+     "fontSize": "14px",
+     "fontWeight": 400,
+     "lineHeight": "21px",
+     "use": "links of the footer"
+    },
+    "note": {
+     "fontSize": "12px",
+     "fontWeight": 400,
+     "use": "company details at the end"
+    }
+   }
+  },
+  {
+   "surface": "sign-in",
+   "source": "sign-in-live",
+   "method": "computed-style",
+   "family": [
+    "Netflix Sans, sans-serif",
+    "sign-in",
+    "sign-in-live",
+    "computed-style"
+   ],
+   "roles": {
+    "form-title": {
+     "fontSize": "32px",
+     "fontWeight": 700,
+     "use": "headline of the sign-in page"
+    }
+   }
+  },
+  {
+   "surface": "help",
+   "source": "help-live",
+   "method": "computed-style",
+   "family": [
+    "Netflix Sans, sans-serif",
+    "help",
+    "help-live",
+    "computed-style"
+   ],
+   "roles": {
+    "help-title": {
+     "fontSize": "40px",
+     "fontWeight": 800,
+     "lineHeight": "50px",
+     "use": "headline of the Help Center"
+    },
+    "help-group": {
+     "fontSize": "18px",
+     "fontWeight": 700,
+     "lineHeight": "27px",
+     "use": "head of a group of topics"
+    }
+   }
+  }
+ ],
+ "drop": [],
+ "families": [],
+ "facts": [
+  {
+   "claim": "Netflix Sans",
+   "value": "a custom family by Dalton Maag, 2017–2023; availability: exclusive to Netflix",
+   "url": "https://www.daltonmaag.com/portfolio/custom-fonts/netflix-sans.html"
+  },
+  {
+   "claim": "the brand site",
+   "value": "opens with a sign-in and a request for an account; not entered",
+   "url": "https://brand.netflix.com/en/"
+  },
+  {
+   "claim": "a path that does not exist",
+   "value": "leads to /NotFound, so the pages read are real pages",
+   "url": "https://www.netflix.com/zz-nonsense-path",
+   "method": "control"
+  }
+ ],
+ "id": "netflix",
+ "read": "2026-12-29"
+}

@@ -1,5 +1,5 @@
 ---
-name: 여기어때
+name: YEOGIEOTTAE
 colors:
   primary: '#1d8bff'
   canvas: '#ffffff'
@@ -295,7 +295,7 @@ fonts:
             why: Larger and wider. One step smaller, it fits the dense screens of Yeogiotte.
 ---
 
-# Design System Inspiration of 여기어때 (GoodChoice)
+# Design System Inspiration of YEOGIEOTTAE (여기어때)
 
 ## Overview
 
@@ -575,4 +575,3 @@ YDS 문서 컴포넌트와 별도로 제품 홈에서 측정한 컨트롤입니�
 - **Contrast, `search-cta`.** Text `#ffffff` on `#1d8bff` measures 3.39:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `box-button`.** Text `#ffffff` on `#1d8bff` measures 3.39:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `header-login-button`.** Text `#1d8bff` on `#ffffff` measures 3.39:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-field`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

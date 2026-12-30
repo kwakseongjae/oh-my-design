@@ -7,6 +7,7 @@
  * URLs 308 to /alternatives#<slug> (next.config.ts).
  */
 
+import { serializeJsonLd } from "@/lib/json-ld";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import type { Metadata } from "next";
@@ -228,7 +229,7 @@ export default function AlternativesPage() {
     <div className="min-h-screen bg-background text-foreground">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <SiteHeaderA />

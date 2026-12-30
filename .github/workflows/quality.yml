@@ -178,6 +178,9 @@ jobs:
       - *checkout
       - *checkout-again
       - uses: ./.github/actions/web-deps
+      # The probe films a scroll; without the recorder a refusal in the middle of a film cannot be tested.
+      - run: npx playwright-core install ffmpeg
+        working-directory: web
       - run: npm run capture:fixture:check
         working-directory: web
 

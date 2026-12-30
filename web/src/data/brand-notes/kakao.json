@@ -4,13 +4,13 @@
     "en": "Between white ground and black type, yellow says Kakao."
   },
   "lede": {
-    "ko": "노란색 하나로 카카오인 줄 알게 하고, 나머지는 검정과 흰색으로 비워 둡니다.",
-    "en": "One yellow tells you it is Kakao. Black and white leave the rest empty."
+    "ko": "회사 사이트에서는 노랑으로 카카오를 알리고, 검정과 흰색을 바탕에 둡니다.",
+    "en": "On the corporate site yellow says Kakao against black and white."
   },
   "body": [
     {
-      "ko": "회사 사이트는 흰 바탕에 짙은 글자를 큼직하게 놓습니다. 둥근 검색창과 알약 모양 메뉴가 딱딱해지기 쉬운 회사 소개를 부드럽게 만듭니다.",
-      "en": "The corporate site sets large dark type on white. A round search field and pill-shaped menus soften what could be a stiff company page."
+      "ko": "회사 사이트는 흰 바탕에 짙은 글자를 큼직하게 놓습니다. 검색 버튼은 동그랗고 메뉴는 알약 모양입니다.",
+      "en": "The corporate site sets large dark type on white. The search button is round and the menus are shaped like pills."
     },
     {
       "ko": "노랑은 사실 둘입니다. 홍보 화면에는 {colors.marketing}, 카카오 로그인 버튼에는 {colors.login}을 씁니다. 로그인 버튼은 다른 회사의 화면에도 놓이기 때문에 색과 말풍선, 글자까지 규칙으로 묶어 두었습니다.",
@@ -35,10 +35,10 @@
         "en": "One face for large, one for small"
       },
       "text": {
-        "ko": "제목에는 KakaoBig, 읽는 글에는 KakaoSmall을 씁니다.",
-        "en": "KakaoBig for titles, KakaoSmall for reading."
+        "ko": "회사 사이트의 제목에는 KakaoBig, 읽는 글에는 KakaoSmall을 씁니다.",
+        "en": "The corporate site uses KakaoBig for titles and KakaoSmall for reading."
       },
-      "on": "fonts.roles"
+      "on": "fonts.roles.display"
     },
     {
       "title": {
@@ -53,12 +53,12 @@
     },
     {
       "title": {
-        "ko": "둥근 검색창",
-        "en": "A round search field"
+        "ko": "둥근 검색 버튼",
+        "en": "A round search button"
       },
       "text": {
-        "ko": "높이 {components.search-control.height}에 모서리 {rounded.search}이라 양 끝이 반원이 됩니다.",
-        "en": "{components.search-control.height} high with {rounded.search} corners, so both ends are half circles."
+        "ko": "회사 사이트의 검색 버튼은 높이 {components.search-control.height}에 반지름 {rounded.search}인 원입니다.",
+        "en": "The corporate site's search button is a circle {components.search-control.height} high with a radius of {rounded.search}."
       },
       "on": "rounded.search"
     }

@@ -20,50 +20,50 @@ typography:
     fontSize: 32px
     fontWeight: 700
     lineHeight: 1.19
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
-    use: 'Design-guide page title (h3.title, #1e1e23, 38px line)'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: 'Design-guide page title (h3.title, #1e1e23, 38px line) (read 2026-09-30)'
   guide-subtitle:
     fontSize: 22px
     fontWeight: 700
     lineHeight: 1.27
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
-    use: 'Design-guide section title (h4.sub_title, #1e1e23, 28px line)'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: 'Design-guide section title (h4.sub_title, #1e1e23, 28px line) (read 2026-09-30)'
   guide-lede:
     fontSize: 15px
     fontWeight: 400
     lineHeight: 1.4
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
-    use: 'Design-guide description paragraph (p.description, #1e1e23, 21px line)'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: 'Design-guide description paragraph (p.description, #1e1e23, 21px line) (read 2026-09-30)'
   guide-nav:
     fontSize: 18px
     fontWeight: 500
     lineHeight: 1.33
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
-    use: Design-guide side navigation link (24px line); the current item is 700
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: Design-guide side navigation link (24px line); the current item is 700 (read 2026-09-30)
   top-nav:
     fontSize: 15px
     fontWeight: 400
     lineHeight: 21px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: top menu of the developer center; 700 on hover and for the current page
   guide-note:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.46
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
-    use: 'Bridge-guide annotation text (p.bridge_guide_text, #404048, 19px line)'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: 'Bridge-guide annotation text (p.bridge_guide_text, #404048, 19px line) (read 2026-09-30)'
   footer-link:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 20px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: footer links of the developer center
   prompt-title:
     fontSize: 22px
     fontWeight: 700
     lineHeight: 30px
     letterSpacing: '-0.5px'
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
     use: heading on the home of the developer center
   corporate-hero:
     fontSize: 53px
@@ -77,7 +77,7 @@ typography:
     fontWeight: 600
     lineHeight: 32px
     letterSpacing: '-0.5px'
-    fontFamily: NanumSquare, Noto Sans KR, sans-serif
+    fontFamily: NanumSquare, sans-serif
     use: line under that headline
   corporate-section:
     fontSize: 18px
@@ -89,13 +89,13 @@ typography:
     fontSize: 20px
     fontWeight: 600
     lineHeight: 28px
-    fontFamily: NanumSquare, Noto Sans KR, sans-serif
+    fontFamily: NanumSquare, sans-serif
     use: title of a news item
   corporate-menu:
     fontSize: 18px
     fontWeight: 600
     lineHeight: 21.6px
-    fontFamily: NanumSquare, Noto Sans KR, sans-serif
+    fontFamily: NanumSquare, sans-serif
     use: main menu
   corporate-address:
     fontSize: 14px
@@ -244,6 +244,8 @@ fonts:
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
+          setAt:
+            '600': 700
           why: It is on Google Fonts, just as wide and a little darker. Some of the squareness is lost.
       alternatives:
         hangul:
@@ -251,6 +253,8 @@ fonts:
             provider: other
             label: substitute — not the brand face
             licence: OFL-1.1
+            setAt:
+              '600': 700
             why: NAVER's own face of the same NanumSquare name, so the square look stays. It sets a little wider.
 ---
 
@@ -383,6 +387,7 @@ The developer pages ask for `-apple-system, system-ui, helvetica, "Apple SD Goth
 - **Brand face:** none for the product. NanumSquare for the company site: NAVER opens its Nanum fonts under the SIL Open Font License 1.1, but the list on [its licence page](https://help.naver.com/service/30016/contents/18088?osType=PC&lang=ko) names NanumSquare Round and Neo and not this cut, so check before passing the file on.
 - **Substitute for NanumSquare, not the brand face:** Noto Sans KR, as wide and 11% darker; set it at 700 where the site says 600. NanumSquareNeo, from NAVER's own open family, keeps the square look and sets 3.7% wider.
 - **For the developer pages:** Pretendard Variable, which matches Apple SD Gothic Neo to within 1%.
+- The comparisons were made at 400 and 600; the 700 of the developer center and the 900 of the company site were not compared.
 - **Safe default (not the brand face):** none listed.
 
 ## Layout

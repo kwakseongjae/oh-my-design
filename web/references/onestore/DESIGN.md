@@ -1,5 +1,5 @@
 ---
-name: 원스토어
+name: ONEstore
 colors:
   brand-surface: '#2a1f60'
   canvas: '#ffffff'
@@ -92,7 +92,7 @@ omitted:
     reason: No verified values in current evidence.
 ---
 
-# Design System Inspiration of 원스토어
+# Design System Inspiration of ONEstore (원스토어)
 
 ## Overview
 

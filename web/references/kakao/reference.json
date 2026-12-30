@@ -149,12 +149,6 @@
         "method": "official-doc-rendered-text",
         "captured": "2026-07-11"
       },
-      "colors.login-label": {
-        "surface_id": "login-guide",
-        "source_id": "login-guide-live",
-        "method": "official-doc-rendered-text",
-        "captured": "2026-07-11"
-      },
       "colors.marketing": {
         "surface_id": "corp-home",
         "source_id": "corp-home-live",
@@ -1472,7 +1466,7 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 74,
+      "warnings": 73,
       "infos": 2
     },
     "byRule": {
@@ -1480,7 +1474,7 @@
       "extension-component-property": 46,
       "missing-primary": 1,
       "contrast-ratio": 3,
-      "orphaned-tokens": 10
+      "orphaned-tokens": 9
     },
     "findings": [
       {
@@ -1878,12 +1872,6 @@
         "rule": "orphaned-tokens",
         "path": "colors.login-symbol",
         "message": "'login-symbol' is defined but never referenced by any component."
-      },
-      {
-        "severity": "warning",
-        "rule": "orphaned-tokens",
-        "path": "colors.login-label",
-        "message": "'login-label' is defined but never referenced by any component."
       },
       {
         "severity": "warning",

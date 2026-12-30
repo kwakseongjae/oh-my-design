@@ -10,61 +10,61 @@ typography:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 25.144px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Pretendard Variable, sans-serif'
     use: links and dates
   corporate-heading:
     fontSize: 38px
     fontWeight: 700
     lineHeight: 59.717px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Pretendard Variable, sans-serif'
     use: title of a business
   brand-display:
     fontSize: 48px
     fontWeight: 700
     lineHeight: 1
-    fontFamily: Pinkfong Baby Shark Font, DM Sans, sans-serif
-    use: One corporate-business h1 uses loaded BabyShark; official release calls the distributed family Pinkfong Baby Shark Font.
+    fontFamily: Pinkfong Baby Shark Font, sans-serif
+    use: One corporate-business h1 uses loaded BabyShark; official release calls the distributed family Pinkfong Baby Shark Font (read 2026-07-13)
   corporate-hero:
     fontSize: 50px
     fontWeight: 700
     lineHeight: 70px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Pretendard Variable, sans-serif'
     use: first line of the home page
   corporate-part:
     fontSize: 35px
     fontWeight: 700
     lineHeight: 55.0025px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Pretendard Variable, sans-serif'
     use: content, partnership, products
   corporate-menu:
     fontSize: 30px
     fontWeight: 700
     lineHeight: 64px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Pretendard Variable, sans-serif'
     use: open menu
   corporate-lead:
     fontSize: 22px
     fontWeight: 400
     lineHeight: 34.573px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Pretendard Variable, sans-serif'
     use: introduction of the company
   corporate-text:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 26.7155px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Pretendard Variable, sans-serif'
     use: text on the home page
   corporate-legal:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 22.001px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Pretendard Variable, sans-serif'
     use: footer
   corporate-item:
     fontSize: 24px
     fontWeight: 700
     lineHeight: 37.716px
-    fontFamily: Apple SD Gothic Neo, Pretendard Variable, sans-serif
+    fontFamily: '-apple-system, Pretendard Variable, sans-serif'
     use: title of a work
 rounded:
   none: 0px
@@ -199,27 +199,9 @@ components:
     use: Business-page translucent round chip (restyled antd round primary button) at surface-3::[data-omd-capture="26"]; what the chips switch or label is not in the dump
 fonts:
   roles:
-    corporate-ui: Apple SD Gothic Neo
+    corporate-ui: '-apple-system'
     brand-display: Pinkfong Baby Shark Font
   faces:
-    Apple SD Gothic Neo:
-      scripts:
-        - hangul
-      evidence:
-        - live-surface-use
-      surface: text and titles of the company site, on Apple devices
-      platforms:
-        - web
-      source: https://www.thepinkfongcompany.com/
-      distribution: none-asserted
-      note: Apple's system face, with San Francisco for Latin. The stack is the plain system one and names no Korean face.
-      substitutes:
-        hangul:
-          family: Pretendard Variable
-          provider: other
-          label: substitute — not the brand face
-          licence: OFL-1.1
-          why: For company text. It is almost the same as the site of The Pinkfong Company on an Apple device.
     Pinkfong Baby Shark Font:
       name: Pinkfong Baby Shark Font (핑크퐁 아기상어 서체)
       scripts:
@@ -238,6 +220,8 @@ fonts:
           provider: google
           label: substitute — not the brand face
           licence: OFL-1.1
+          setAt:
+            '700': 400
     Spoqa Han Sans Neo:
       scripts:
         - hangul
@@ -251,6 +235,26 @@ fonts:
       licence: OFL-1.1
       distribution: public
       note: The page still loads its Regular weight.
+    '-apple-system':
+      name: the device's own face
+      scripts:
+        - hangul
+        - latin
+      evidence:
+        - live-surface-use
+      surface: text and titles of the company site
+      platforms:
+        - web
+      source: https://www.thepinkfongcompany.com/
+      distribution: none-asserted
+      note: The page asks for the system face and names no Korean one, so each device draws its own. On the Mac of this reading that was San Francisco for Latin and Apple SD Gothic Neo for Hangul.
+      substitutes:
+        hangul:
+          family: Pretendard Variable
+          provider: other
+          label: substitute — not the brand face
+          licence: OFL-1.1
+          why: For company text. It is almost the same as the site of The Pinkfong Company on an Apple device.
 ---
 
 # Design System Inspiration of The Pinkfong Company
@@ -353,6 +357,7 @@ Three pieces of text on the company site were in Spoqa Han Sans Neo in July. The
 - **Substitute for its Latin, not the brand face:** DM Sans, 8% wider, with letters as tall and as dark. It has none of the fin triangles.
 - **Substitute for its Hangul:** none chosen. The nearest open display face, Do Hyeon, is outside the tolerance (score 0.117 against 0.10): it stands 28% taller and 46% darker.
 - **For the company site:** Pretendard Variable, which matches Apple SD Gothic Neo to within 1%.
+- Baby Shark has one weight, and DM Sans was compared with it at 400: use DM Sans at 400, also where the page asks for 700. For the company site, 400 and 600 were compared, not 700.
 - **Safe default (not the brand face):** none listed.
 
 ## Layout
@@ -548,8 +553,4 @@ For a public corporate Pinkfong concept, start from the evidence boundary: white
 - **Contrast, `corporate-primary-action`.** Text `#ffffff` on `#ff66af` measures 2.70:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `family-site-pill`.** Text `#8c8c8c` on `#ffffff` measures 3.36:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `business-outline-action`.** Text `#08c7ff` on `#ffffff` measures 1.98:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `header-nav-link`.** Text `#000000e0` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `header-submenu-trigger`.** Text `#000000e0` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-link`.** Text `#5a5a5a` on `#00000000` measures 3.04:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `history-collapse-header`.** Text `#000000e0` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `business-primary-action`.** Text `#ffffff` on `#ff66af` measures 2.70:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

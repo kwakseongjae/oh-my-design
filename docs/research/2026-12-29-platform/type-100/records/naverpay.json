@@ -137,7 +137,7 @@
    "source": "naverpay-developers-type",
    "method": "computed-style",
    "family": [
-    "Apple SD Gothic Neo, sans-serif",
+    "-apple-system, Apple SD Gothic Neo, sans-serif",
     "naverpay-developers-2026-12",
     "naverpay-developers-type",
     "computed-style"
@@ -200,7 +200,7 @@
  ],
  "families": [
   {
-   "fontFamily": "Apple SD Gothic Neo, sans-serif",
+   "fontFamily": "-apple-system, Apple SD Gothic Neo, sans-serif",
    "roles": [
     "guide-title",
     "guide-subtitle",

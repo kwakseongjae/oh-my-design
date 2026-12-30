@@ -18,6 +18,22 @@ export type GoLink = {
 };
 
 export const GO_LINKS: Record<string, GoLink> = {
+  "together-ko": {
+    to: "/ko/connect",
+    source: "threads",
+    medium: "social",
+    campaign: "20261230-together-film",
+    content: "ko",
+    note: "Launch film with Jolly and Claude Code, Karrot style; link in the last reply.",
+  },
+  "together-x": {
+    to: "/connect",
+    source: "x",
+    medium: "social",
+    campaign: "20261230-together-film",
+    content: "en",
+    note: "The same film in the style of Linear; link in the last reply.",
+  },
   "hangul-threads-ko": {
     to: "/ko/hangul",
     source: "threads",

@@ -13,14 +13,14 @@ typography:
     lineHeight: 1.5
     letterSpacing: 0px
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Repeated storefront body and product text
+    use: Repeated storefront body and product text (read 2026-07-12)
   nav:
     fontSize: 16px
     fontWeight: 500
     lineHeight: 1.375
     letterSpacing: 0px
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: 56px global-navigation store link
+    use: 56px global-navigation store link (read 2026-07-12)
   row-title:
     fontSize: 20px
     fontWeight: 600
@@ -448,6 +448,3 @@ Use only the evidence-backed subset: “Create a square MUSINSA STANDARD product
 ### Known Gaps
 
 - **Contrast, `search-input`.** Text `#8a8a8a` on `#ffffff` measures 3.45:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `home-tab-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `global-filter-toggle`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-keyword-tag`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

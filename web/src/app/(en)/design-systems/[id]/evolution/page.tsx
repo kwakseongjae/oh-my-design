@@ -1,9 +1,12 @@
+import { serializeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Download, ShieldCheck } from "lucide-react";
 import { ENGLISH_REFERENCE_IDS, getReferenceEnglishEditorial } from "@/lib/references/editorial";
+import { daysOf, isoDays } from "@/lib/references/read-days.server";
 import { loadReference } from "@/lib/references/repository.server";
+import { pagesRead } from "@/lib/references/pages-read";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { ReferenceShareButton } from "@/components/reference-share-button";
@@ -48,7 +51,7 @@ export default async function ReferenceEvolutionPage({ params }: { params: Promi
   const loaded = loadReference(id);
   if (!editorial || !loaded || loaded.quality.status !== "verified_v2") notFound();
 
-  const checked = loaded.ast?.evidence?.checkedAt ?? loaded.quality.verifiedAt;
+  const days = daysOf(id);
   // The item page's hand-off block: copy, or connect an agent.
   const usePath = `/design-systems/${id}#use`;
   const pageUrl = `${SITE_URL}/design-systems/${id}/evolution`;
@@ -59,8 +62,8 @@ export default async function ReferenceEvolutionPage({ params }: { params: Promi
     description: editorial.canonicalSummary,
     inLanguage: "en",
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
-    dateModified: checked ?? undefined,
-    citation: loaded.ast?.evidence?.sources.map((source) => source.url) ?? [],
+    dateModified: days?.to,
+    citation: pagesRead(loaded.ast?.evidence?.sources),
     author: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
   };
 
@@ -68,7 +71,7 @@ export default async function ReferenceEvolutionPage({ params }: { params: Promi
     <>
       <SiteHeaderA />
       <main id="main" className="min-h-screen bg-background text-foreground">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link href={`/design-systems/${id}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
@@ -98,7 +101,7 @@ export default async function ReferenceEvolutionPage({ params }: { params: Promi
 
           <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {[
-              ["Checked", checked ?? "Absent"],
+              ["Checked", days ? isoDays(days) : "Absent"],
               ["Claims", `${loaded.quality.evidenceClaimCount}/${loaded.quality.claimCount}`],
               ["Sources", String(loaded.quality.sourceCount)],
               ["Surfaces", String(loaded.quality.surfaceCount)],

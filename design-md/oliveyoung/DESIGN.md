@@ -15,14 +15,14 @@ typography:
     lineHeight: 20
     letterSpacing: '-0.56px'
     fontFamily: Montserrat, sans-serif
-    use: Storefront home body and navigation text
+    use: Storefront home body and navigation text (read 2026-07-13)
   corporate-display:
     fontSize: 25.2px
     fontWeight: 700
     lineHeight: 35.28
     letterSpacing: 0px
     fontFamily: CJONLYONENew, Be Vietnam Pro, Noto Sans KR, sans-serif
-    use: Corporate home display copy
+    use: Corporate home display copy (read 2026-07-13)
   corporate-section:
     fontSize: 48px
     fontWeight: 700
@@ -526,7 +526,3 @@ Both required catalog checks were attempted through built-in web open on 2026-07
 
 ### Known Gaps
 
-- **Contrast, `gnb-category-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `utility-link`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `category-menu-trigger`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-field`.** Text `#131518` on `#00000000` measures 1.15:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

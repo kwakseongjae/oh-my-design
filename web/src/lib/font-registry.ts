@@ -96,6 +96,7 @@ const NORMALIZE: Record<string, string> = {
 
   // LINE: the edition LY Corporation publishes on Google Fonts (github.com/google/fonts ofl/lineseedjp, copyright LY Corporation)
   "LINESeed": "LINE Seed JP",
+  "LINESeedJP": "LINE Seed JP",
   "LINE Seed": "LINE Seed JP",
 
   // Spotify

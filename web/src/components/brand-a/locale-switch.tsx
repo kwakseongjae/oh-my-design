@@ -34,9 +34,9 @@ function remember(to: SiteLocale, from: SiteLocale | null, note = true) {
 }
 
 /** A plain link to a page in another language that keeps the choice, as the picker does: `/` alone would follow the old one (src/proxy.ts). */
-export function LocaleLink({ to, from, href }: { to: SiteLocale; from: SiteLocale; href: string }) {
+export function LocaleLink({ to, from, href, current }: { to: SiteLocale; from: SiteLocale; href: string; current?: boolean }) {
   const m = SITE_LOCALE_META[to];
-  return <a href={href} hrefLang={m.hreflang} lang={m.htmlLang} onClick={() => remember(to, from, false)}>{m.label}</a>;
+  return <a href={href} hrefLang={m.hreflang} lang={m.htmlLang} aria-current={current || undefined} onClick={() => remember(to, from, false)}>{m.label}</a>;
 }
 
 export interface LocaleSwitchText {

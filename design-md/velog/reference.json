@@ -3,6 +3,9 @@
   "catalog": {
     "id": "velog",
     "name": "velog",
+    "display_name_kr": "벨로그",
+    "display_name_kr_source": "https://velog.io/",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "developer-tools",
     "homepage": "https://velog.io",

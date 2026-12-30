@@ -3,6 +3,9 @@
   "catalog": {
     "id": "melon",
     "name": "Melon",
+    "display_name_kr": "멜론",
+    "display_name_kr_source": "https://apps.apple.com/kr/app/%EB%A9%9C%EB%A1%A0-melon/id415597317",
+    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.melon.com",

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "revolut",
+  "url": "https://www.revolut.com/",
+  "read": "2026-12-29",
+  "answer": "403 to a browser that says it is headless; the file is left as it was"
+ },
+ {
+  "id": "openai",
+  "url": "https://openai.com/",
+  "read": "2026-12-29",
+  "answer": "403 to a browser that says it is headless; the file is left as it was"
+ },
+ {
+  "id": "discord",
+  "url": "https://discord.com/",
+  "read": "2026-12-29",
+  "answer": "403 to a browser that says it is headless; the file is left as it was"
+ }
+]

@@ -165,6 +165,7 @@ THROWS: no preserved original segments. This package cannot reproduce the legacy
 
 방법론 정정 하나는 이미 전달돼 있다: **403은 대개 헤드리스 탐지다.** 막힌 10개 중 8개가
 일반 브라우저 신원으로 200이 됐다. 재시도 없이 blocked로 적으면 천장을 실제보다 낮게 잡는다.
+(2026-12-29부터는 반대다: 거절하는 사이트는 다시 시도하지 않고 읽지 않은 것으로 적는다.)
 
 ---
 

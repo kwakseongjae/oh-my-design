@@ -1,0 +1,141 @@
+/**
+ * How a measuring tool here opens a browser, and how it reads a site that is not ours.
+ *
+ * The browser says what it is: no switch that hides automation, no patched navigator.webdriver, and where a tool sets a user
+ * agent, one with the word HeadlessChrome. (A visible window has Chrome's ordinary name; there only navigator.webdriver
+ * tells.) A site that refuses such a browser is not read by these tools: not again, not under another name,
+ * not at a second address (2026-12-29; until then they posed as an ordinary Chrome). Whether a refused site may be opened
+ * in the owner's own browser (docs/ASIDE_PIPELINE_2026-09-22.md) or in a visible window at night (docs/ROADMAP.md T0) is the
+ * owner's decision, not a tool's.
+ *
+ * web/__tests__/open-browser.test.ts holds what is handed to the browser; scripts/check-refusals.mjs runs the tools against
+ * a server that refuses.
+ */
+import { chromium } from "playwright-core";
+
+/** What a run ends with when a site refused. */
+export const REFUSED_EXIT = 3;
+
+/**
+ * The installed Chrome under its own name, or the one at OMD_CHROME_PATH; with `bundled` Playwright's own Chromium, which
+ * the font measurements were made in. There is no way to pass a switch, and a context with another user agent throws.
+ */
+export async function launchBrowser({ headless = true, executablePath = process.env.OMD_CHROME_PATH, bundled = false } = {}) {
+  const browser = await chromium.launch({ headless, ...(bundled ? {} : executablePath ? { executablePath } : { channel: "chrome" }) });
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async (options = {}) => {
+    const header = Object.entries(options.extraHTTPHeaders ?? {}).find(([name]) => name.toLowerCase() === "user-agent");
+    for (const agent of [options.userAgent, header?.[1]]) {
+      if (agent !== undefined && !agent.includes("HeadlessChrome")) throw new Error(`a measuring tool says what it is; this user agent does not: ${agent}`);
+    }
+    const context = await newContext(options);
+    context.on("response", noticeRefusal);
+    return context;
+  };
+  return browser;
+}
+
+/** For a site that picks its phone page by user agent: what Chrome sends on a phone, with the word headless in it. */
+export const phoneAgent = (browser) =>
+  `Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/${browser.version().split(".")[0]}.0.0.0 Mobile Safari/537.36`;
+
+/** Not 401: that asks for a sign-in, also from a person. */
+const REFUSING_STATUS = new Set([403, 429]);
+const REFUSING_WORDS = /access denied|forbidden|just a moment|attention required|captcha|are you (a )?robot|unusual traffic|request blocked|request unsuccessful|비정상적인 접근|접근이 거부|접근 제한/i;
+
+/**
+ * Why an answer is a refusal, or null. A page that is missing (404, 410) or broken (5xx) is not one, and neither is a
+ * full page that mentions a captcha: the words count in a title, or on a page with little else on it.
+ * @param {{ status?: number | null, headers?: Record<string, string>, title?: string, text?: string }} answer
+ */
+export function refusal({ status = null, headers = {}, title = "", text = "" }) {
+  if (REFUSING_STATUS.has(status)) return `HTTP ${status}`;
+  if (headers["cf-mitigated"] === "challenge") return "a challenge page";
+  if (REFUSING_WORDS.test(title) || (text.length < 800 && REFUSING_WORDS.test(text))) return `a page titled "${title.slice(0, 60)}"`;
+  return null;
+}
+
+/** The part of an address one owner holds: www.a.co.kr and shop.a.co.kr are both a.co.kr, a.github.io and b.github.io are two. */
+export function siteOf(url) {
+  const { hostname } = new URL(url);
+  if (/\.(?:github\.io|notion\.site)$|^[\d.]+$/.test(hostname)) return hostname;
+  const labels = hostname.split(".");
+  const [second, top] = labels.slice(-2);
+  return labels.slice(/^(ac|co|com|edu|go|gov|ne|net|or|org)$/.test(second) && top?.length === 2 ? -3 : -2).join(".");
+}
+
+export class Refused extends Error {
+  /** @param {string} asked @param {string} answered the address that refused, after any redirect */
+  constructor(asked, answered, why, status = null) {
+    const day = new Date().toLocaleDateString("en-CA");
+    const host = new URL(answered).hostname, from = new URL(asked).hostname;
+    super(`${host} refuses an automated browser (${why}, ${day})${from === host ? "" : `, asked for ${from}`}; its reading ends here`);
+    this.name = "Refused";
+    /** For the record, and for the program that started this one. */
+    this.record = { message: this.message, sites: [...new Set([siteOf(asked), siteOf(answered)])], status, day };
+  }
+}
+
+const refused = new Map();
+
+/** The refusal of the site of any of these addresses in this run, or null. */
+export const refusalOf = (...urls) => urls.filter(Boolean).map((url) => refused.get(siteOf(url))).find(Boolean) ?? null;
+
+/** One line, the exit code, and no more requests to the site that was asked or to the one that refused. */
+export function refuse(error) {
+  if (error.record.sites.every((site) => refused.has(site))) return;
+  for (const site of error.record.sites) if (!refused.has(site)) refused.set(site, error);
+  console.error(error.message);
+  process.exitCode = REFUSED_EXIT;
+}
+
+/** Any page of a context can be refused later: by a click, a reload, a second load. */
+function noticeRefusal(response) {
+  try {
+    const request = response.request();
+    if (!request.isNavigationRequest() || request.frame().parentFrame()) return;
+    const why = refusal({ status: response.status(), headers: response.headers() });
+    if (!why) return;
+    let first = request;
+    while (first.redirectedFrom()) first = first.redirectedFrom();
+    refuse(new Refused(first.url(), response.url(), why, response.status()));
+  } catch { /* a page that is already gone */ }
+}
+
+/**
+ * Throws Refused when the page in front of us is a refusal.
+ * @param {import("playwright-core").Page} page
+ * @param {import("playwright-core").Response | null | undefined} response
+ * @param {string} url
+ */
+export async function checkRefusal(page, response, url) {
+  const seen = await page.evaluate(() => ({ title: document.title, text: (document.body?.innerText ?? "").slice(0, 800) })).catch(() => ({}));
+  const status = response?.status() ?? null;
+  const answered = [page.url(), response?.url(), url].find((at) => at && /^https?:/.test(at)) ?? url;
+  const why = refusal({ status, headers: response?.headers(), ...seen });
+  if (why) refuse(new Refused(url, answered, why, status));
+  const error = refusalOf(url, answered);
+  if (!error) return;
+  // A page can move on to a site that has refused by itself; then the site that sent us there is not asked again either.
+  refused.set(siteOf(url), error);
+  throw error;
+}
+
+/**
+ * page.goto that ends at a refusal. It looks before the wait, so that a challenge gets no time to solve itself, and
+ * again after it. A site that refused once in this run is not asked again.
+ * @param {import("playwright-core").Page} page
+ * @param {string} url
+ * @param {NonNullable<Parameters<import("playwright-core").Page["goto"]>[1]> & { wait?: number }} [options]
+ */
+export async function openUrl(page, url, { wait = 0, ...options } = {}) {
+  const before = refusalOf(url);
+  if (before) throw before;
+  const response = await page.goto(url, options);
+  await checkRefusal(page, response, url);
+  if (wait) {
+    await page.waitForTimeout(wait);
+    await checkRefusal(page, response, url);
+  }
+  return response;
+}

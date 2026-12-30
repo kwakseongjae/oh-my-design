@@ -7,17 +7,17 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { preload } from "react-dom";
 import Link from "next/link";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
+import { Faces, InFace } from "@/components/brand-page/faces";
 import { Sample } from "@/components/brand-page/sample";
 import { AgentPicture, AgentTile } from "@/components/kit/agent-mark";
 import { BrandCard, FieldCard } from "@/components/kit/brand-card";
 import { centred } from "@/components/kit/centred";
 import { Icon } from "@/components/kit/icons";
 import { CONNECT_PATH } from "@/components/kit/paths";
-import { RightsNote } from "@/components/kit/rights-note";
 import { TopBar } from "@/components/kit/top-bar";
 import { SCREENS_PATH } from "@/components/screens/copy";
 import { AGENT_MARKS, type AgentId } from "@/data/agent-marks";
-import { AGENTS } from "@/data/agents";
+import { AGENTS, untriedLine } from "@/data/agents";
 import type { ComponentSample } from "@/lib/brand-page/recorded";
 import type { HomeModel } from "@/lib/home.server";
 import { catalogPathFor, detailHrefFor } from "@/lib/i18n/ko-detail";
@@ -38,8 +38,9 @@ export function Home({ home }: { home: HomeModel }) {
   return (
     <>
       <TopBar locale={locale} />
-      <div id="main" className="kit" lang={locale}>
+      <main id="main" className="kit" lang={locale}>
         <Hero home={home} t={t} />
+        <Faces faces={home.faces}>
         <div className="kit-w hm">
           <section aria-labelledby="find-heading">
             <Head id="find-heading" h2={t.find.h2} more={t.find.more} href={brands} rest={t.find.rest(home.countries)}
@@ -78,6 +79,7 @@ export function Home({ home }: { home: HomeModel }) {
                 <Link key={agent.id} className="kit-card kit-pick kit-agent-cell" href={`${CONNECT_PATH[locale]}#${agent.id}`} prefetch={false}>
                   <b>{AGENT_MARKS[agent.id].name[locale]}</b>
                   <small>{agent.way[locale]}</small>
+                  {agent.tested ? null : <small>{untriedLine(agent, locale, true)}</small>}
                   <AgentPicture id={agent.id} />
                 </Link>
               ))}
@@ -85,8 +87,8 @@ export function Home({ home }: { home: HomeModel }) {
             <Talk home={home} t={t} />
           </section>
         </div>
-      </div>
-      <RightsNote locale={locale} />
+        </Faces>
+      </main>
       <SiteFooterA locale={locale} current={locale} />
     </>
   );
@@ -129,19 +131,17 @@ function Hero({ home, t }: { home: HomeModel; t: HomeCopy }) {
 }
 
 /** One control as it looks at rest, hovered and pressed, drawn still: only the looks its file records. */
-function looksOf(samples: readonly ComponentSample[]): { key: "rest" | "hover" | "pressed"; sample: ComponentSample }[] {
+function looksOf(sample: ComponentSample | null): { key: keyof HomeCopy["example"]["states"]; sample: ComponentSample }[] {
   const has = (s: ComponentSample, ...keys: string[]) => s.states.find((state) => keys.includes(state.key))?.paint;
-  const buttons = samples.filter((s) => s.type === "button");
-  const sample = buttons.find((s) => has(s, "hover") && has(s, "pressed", "active")) ?? buttons[0];
   if (!sample) return [];
   const look = (paint: ReturnType<typeof has>): ComponentSample => ({ ...sample, ...(paint?.fill ? { fill: paint.fill } : {}), ...(paint?.text ? { text: paint.text } : {}), states: [] });
-  const hover = has(sample, "hover"), pressed = has(sample, "pressed", "active");
-  return [{ key: "rest", sample: look(undefined) }, ...(hover ? [{ key: "hover" as const, sample: look(hover) }] : []), ...(pressed ? [{ key: "pressed" as const, sample: look(pressed) }] : [])];
+  const states = [["hover", has(sample, "hover")], ["pressed", has(sample, "pressed", "active")]] as const;
+  return [{ key: "rest", sample: look(undefined) }, ...states.flatMap(([key, paint]) => (paint ? [{ key, sample: look(paint) }] : []))];
 }
 
 function Example({ home, t }: { home: HomeModel; t: HomeCopy }) {
   const { example: page, locale } = home, e = t.example;
-  const logos = page.logos.filter((l) => !l.onDark).slice(0, 2), looks = looksOf(page.parts.map((p) => p.sample));
+  const logos = page.logos.filter((l) => !l.onDark).slice(0, 2), looks = looksOf(home.button);
   const face = page.type?.lead, phones = page.screens?.phones.slice(0, 3) ?? [];
   return (
     <section aria-labelledby="example-heading">
@@ -161,7 +161,7 @@ function Example({ home, t }: { home: HomeModel; t: HomeCopy }) {
         </Cell>
         {face ? (
           <Cell title={e.type} sub={[face, ...page.type!.others].slice(0, 2).map((f) => f.name).filter(Boolean).join(", ")} className="hm-type">
-            {face.live && face.glyphs ? <strong style={{ fontFamily: face.live }}>{face.glyphs}</strong> : null}
+            {face.live && face.glyphs ? <InFace as="strong" face={face.live} only>{face.glyphs}</InFace> : null}
             <ul>{page.type!.rows.slice(0, 4).map((r) => <li key={r.size}><b>{r.size}px</b> {r.weight}</li>)}</ul>
           </Cell>
         ) : null}
@@ -197,7 +197,7 @@ function Cell({ title, sub, className, children }: { title: string; sub: string;
 
 /** An example of the talk with an agent, and what it makes. The values in it are the example brand's own. */
 function Talk({ home, t }: { home: HomeModel; t: HomeCopy }) {
-  const button = home.example.parts.map((p) => p.sample).find((s) => s.type === "button");
+  const { button } = home;
   if (!button?.fill || !button.height) return null;
   const { me, steps, said, made, example } = t.agents;
   const icons = ["search", "copy", "check"] as const;

@@ -5,6 +5,7 @@
  * lib/brand-page/page.server.ts and laid out in components/brand-page; metadata and JSON-LD are here.
  */
 
+import { serializeJsonLd } from "@/lib/json-ld";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -19,6 +20,8 @@ import { firstSentence } from "../archive-rows.server";
 import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { getReferenceEnglishEditorial } from "@/lib/references/editorial";
 import { loadDetail } from "@/lib/references/detail-loader.server";
+import { lastRead } from "@/lib/references/read-days.server";
+import { pagesRead } from "@/lib/references/pages-read";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { koDetailPath } from "@/lib/i18n/ko-detail";
 import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
@@ -125,9 +128,10 @@ export default async function DesignSystemDetailPage({
   const { detail, page, description } = loaded, name = refName(id);
   const pageUrl = `${SITE_URL}/design-systems/${id}`;
 
-  // Article (dateModified feeds freshness; the day is at the foot of the page) and
+  // Article (dateModified feeds freshness; the days are under the parts of the page) and
   // BreadcrumbList: brands, the field, the brand. The page itself shows no trail
   // (approved mock-up, 2026-12-29); its links lead to the same places.
+  const modified = lastRead(id);
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -137,14 +141,7 @@ export default async function DesignSystemDetailPage({
       description,
       mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
       about: { "@type": "Brand", name },
-      ...(detail.referenceQuality.tokensExtractedAt || detail.referenceQuality.verifiedAt
-        ? {
-            dateModified:
-              detail.referenceQuality.tokensExtractedAt
-              ?? detail.referenceQuality.verifiedAt
-              ?? undefined,
-          }
-        : {}),
+      ...(modified ? { dateModified: modified } : {}),
       additionalProperty: [
         {
           "@type": "PropertyValue",
@@ -153,7 +150,7 @@ export default async function DesignSystemDetailPage({
         },
       ],
       ...(detail.referenceAst?.evidence?.sources.length
-        ? { citation: detail.referenceAst.evidence.sources.map((source) => source.url) }
+        ? { citation: pagesRead(detail.referenceAst.evidence.sources) }
         : {}),
       author: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
       publisher: { "@type": "Organization", name: "oh-my-design", url: SITE_URL },
@@ -173,10 +170,10 @@ export default async function DesignSystemDetailPage({
   return (
     <>
       <TopBar locale="en" section="brands" hrefs={{ en: `/design-systems/${id}`, ...(hasKoDetailId(id) ? { ko: koDetailPath(id) } : {}) }} />
-      <div id="main">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <main id="main">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <BrandPage page={page} designMd={detail.designMd} />
-      </div>
+      </main>
       <SiteFooterA />
     </>
   );

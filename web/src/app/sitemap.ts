@@ -4,6 +4,7 @@ import { REGISTRY } from "@/data/registry.generated";
 import iconFiles from "@/data/brand-icons.json";
 import logoFiles from "@/data/brand-logos.json";
 import { ENGLISH_REFERENCE_IDS } from "@/lib/references/editorial";
+import { lastRead } from "@/lib/references/read-days.server";
 import { DOC_LOCALES, DOC_PAGES, docsHref } from "@/lib/docs/locales";
 import { getAllPosts, lastModified } from "@/lib/blog/posts";
 import { getChangelog } from "@/lib/changelog";
@@ -14,8 +15,9 @@ import { KO_CATALOG_PATH, koDetailPath } from "@/lib/i18n/ko-detail";
 import { HANGUL_PATH } from "@/components/hangul/copy";
 import { HANGUL_LANGUAGES } from "@/components/hangul/metadata";
 import { CONNECT_LANGUAGES } from "@/components/connect/metadata";
-import { CONNECT_PATH, LOGOS_PATH } from "@/components/kit/paths";
+import { CONNECT_PATH, LOGOS_PATH, SUPPORT_PATH } from "@/components/kit/paths";
 import { LOGOS_LANGUAGES } from "@/components/logos/metadata";
+import { SUPPORT_LANGUAGES } from "@/components/support/metadata";
 import { SCREENS_PATH, screensServicePath } from "@/components/screens/copy";
 import { publicManifest } from "@/lib/screens/public.server";
 import { screensPublished } from "@/lib/screens/source.server";
@@ -43,6 +45,7 @@ const absolute = (languages: Readonly<Record<string, string>>): Record<string, s
 
 const CONNECT_ALTERNATES = absolute(CONNECT_LANGUAGES);
 const LOGOS_ALTERNATES = absolute(LOGOS_LANGUAGES);
+const SUPPORT_ALTERNATES = absolute(SUPPORT_LANGUAGES);
 
 /** The newest of some days, or nothing at all: a field left out says less than a wrong one. */
 const newest = (days: readonly (string | null | undefined)[]): { lastModified?: Date } => {
@@ -93,6 +96,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       alternates: { languages: CONNECT_ALTERNATES },
     })),
+    ...[SUPPORT_PATH.en, SUPPORT_PATH.ko].map((path) => ({
+      url: `${siteUrl}${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: { languages: SUPPORT_ALTERNATES },
+    })),
     ...[LOGOS_PATH.en, LOGOS_PATH.ko].map((path) => ({
       url: `${siteUrl}${path}`,
       ...newest([logoFiles.generated_at, iconFiles.generated_at]),
@@ -133,7 +142,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const evolutionRoutes: MetadataRoute.Sitemap = ENGLISH_REFERENCE_IDS.map((id) => ({
     url: `${siteUrl}/design-systems/${id}/evolution`,
-    ...newest([REFERENCE_QUALITY_BY_ID[id]?.verifiedAt]),
+    ...newest([lastRead(id)]),
     changeFrequency: "monthly" as const,
     priority: 0.78,
   }));
@@ -161,19 +170,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
         })),
       ];
 
-  // Honest per-reference lastModified and priority from computed quality. A raw
-  // frontmatter date cannot promote trust or crawl priority by itself.
+  // lastModified is the last day a value of the reference was read (lib/references/read-days.server.ts), left out
+  // where no value has one; priority comes from computed quality.
   // A reference with a Korean page (lib/i18n/ko-detail.ts) lists both URLs, each
   // naming the pair (and x-default → English) as xhtml:link alternates, matching
   // the hreflang in both pages' <head>. Others keep a single English entry.
   const referenceRoutes: MetadataRoute.Sitemap = REGISTRY.flatMap(
     ({ id }) => {
       const quality = REFERENCE_QUALITY_BY_ID[id];
-      const modified = quality?.tokensExtractedAt ?? quality?.verifiedAt;
       const priority = quality?.status === "verified_v2" ? 0.85 : quality?.status === "partial" ? 0.75 : 0.6;
       const en = `${siteUrl}/design-systems/${id}`;
       const base = {
-        ...newest([modified]),
+        ...newest([lastRead(id)]),
         changeFrequency: quality?.status === "legacy_snapshot" ? "yearly" as const : "monthly" as const,
         priority,
       };

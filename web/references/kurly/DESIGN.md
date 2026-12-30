@@ -15,19 +15,19 @@ typography:
     fontWeight: 400
     lineHeight: 14px
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Repeated visible text and button default in the supplied desktop commerce capture.
+    use: Repeated visible text and button default in the supplied desktop commerce capture (read 2026-07-13)
   category-tab:
     fontSize: 18px
     fontWeight: 400
     lineHeight: 23.94px
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Inactive category tab in the home and new-products surfaces; selected and hover/pressed samples are separately observed.
+    use: Inactive category tab in the home and new-products surfaces; selected and hover/pressed samples are separately observed (read 2026-07-13)
   input:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 16px
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Captured form input, including the collector's error-state sample; letter-spacing -0.33px. Corrected 2026-09-29 from 20px, which no input sample records.
+    use: Captured form input, including the collector's error-state sample; letter-spacing -0.33px. Corrected 2026-09-29 from 20px, which no input sample records (read 2026-07-13)
   collection-name:
     fontSize: 28px
     fontWeight: 600
@@ -444,6 +444,4 @@ Kurly’s first-party introduction frames the service around careful selection, 
 
 ### Known Gaps
 
-- **Contrast, `header-nav-link`.** Text `#464c52` on `#00000000` measures 2.42:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `compact-list-control`.** Text `#b5b5b5` on `#f7f7f7` measures 1.91:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `outline-button`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

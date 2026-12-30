@@ -4,6 +4,7 @@ import { getRepoStars } from "@/lib/github-stars.server";
 import { REGION_ORDER } from "@/lib/landing-a/picks";
 import { SITE_LOCALE_META, type SiteLocale } from "@/lib/i18n/site-locales";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
+import { isoDays } from "@/lib/references/read-days.server";
 import { fmt, getCopy } from "./copy";
 import { getR10 } from "./copy/r10";
 import { CliSection } from "./cli-section";
@@ -42,6 +43,8 @@ const GH_ISSUES = `${GITHUB_URL}/issues`;
  * (hero-section, journey-section, cli-section, faq-section, close-section) and stylesheet, so the
  * parallel round-11 work streams never edit the same file (docs/REDESIGN_R11_PLAN_2026-10-20.md).
  */
+const BETWEEN_DAYS: Record<SiteLocale, string> = { en: " to ", ko: "~", ja: "〜", "zh-tw": " 至 " };
+
 export async function LandingA({ locale }: { locale: SiteLocale }) {
   const c = getCopy(locale);
   const r = getR10(locale);
@@ -55,7 +58,7 @@ export async function LandingA({ locale }: { locale: SiteLocale }) {
   preload(`/brand-a/hero-logos${set}-light-m.webp`, { as: "image", fetchPriority: "high", media: "(max-width: 900px)" });
   const data = getLandingData(locale);
   const F = data.facts;
-  const vars: Record<string, string | number> = { total: F.total, skills: F.skills, tossChk: F.tossChk, tossNext: F.tossNext };
+  const vars: Record<string, string | number> = { total: F.total, skills: F.skills, tossChk: F.tossRead ? isoDays(F.tossRead, BETWEEN_DAYS[locale]) : "", tossNext: F.tossNext };
   const f = (s: string) => fmt(s, vars);
   const htmlLang = SITE_LOCALE_META[locale].htmlLang;
   const first = REGION_ORDER[locale][0] as "KR" | "JP" | "TW";

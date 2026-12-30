@@ -12,16 +12,17 @@ import { AgentRow, AgentTile } from "@/components/kit/agent-mark";
 import { BrandCard } from "@/components/kit/brand-card";
 import { COPY_SAID } from "@/components/kit/copy-said";
 import { Mark } from "@/components/kit/mark";
-import { RightsNote } from "@/components/kit/rights-note";
 import { screensServicePath } from "@/components/screens/copy";
 import { ScreensNotice } from "@/components/screens/notice";
 import { SCREENS_NOTICE } from "@/components/screens/notice-copy";
 import { AGENT_MARKS } from "@/data/agent-marks";
-import { AGENTS, FIRST_AGENT, handoverOf, UNTRIED } from "@/data/agents";
-import type { About, BrandPageModel, Fact, LogoCard, Part, ScreensSection, ShapeSection, TypeSection } from "@/lib/brand-page/page.server";
+import { AGENTS, FIRST_AGENT, handoverOf, untriedLine } from "@/data/agents";
+import type { About, BrandPageModel, Fact, LogoCard, ScreensSection, ShapeSection, TypeSection } from "@/lib/brand-page/page.server";
+import { faceFor } from "@/lib/brand-page/recorded";
 import { contrastRatio } from "@/lib/contrast";
-import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, roleLine, spacingLine, valueLine, type BrandPageCopy } from "./copy";
+import { alternativeLine, BRAND_PAGE_COPY, cornerLine, faceLine, ownLine, partFaceLine, roleLine, spacingLine, toldLines, valueLine, type BrandPageCopy } from "./copy";
 import { CopyDoc, DocProvider } from "./doc";
+import { Faces, InFace, WhenHere } from "./faces";
 import { groundFor, Sample } from "./sample";
 import { centred } from "@/components/kit/centred";
 import { LOGO_WORDS, LogoDues } from "@/components/kit/logo-words";
@@ -34,9 +35,12 @@ const cols = (wide: number, narrow = 1) => ({ "--cols": wide, "--cols-s": narrow
 
 export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: string }) {
   const t = BRAND_PAGE_COPY[page.locale];
+  // A file written from prose shows no value, so nothing is said of where its values were read.
+  const values = Boolean(page.strip.length || page.facts.length || page.type || page.shape || page.parts.length || page.told.length);
   return (
     <DocProvider reference={page.id} md={designMd}>
-      <PageStart reference={page.id} stylesheets={page.stylesheets} />
+      <PageStart reference={page.id} />
+      <Faces faces={page.faces}>
       <div className="kit" lang={page.locale}>
         <div className="kit-w kit-end">
           <Hero page={page} t={t} />
@@ -45,7 +49,8 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
           {page.about ? <AboutSection about={page.about} t={t} /> : null}
           {page.type ? <Type type={page.type} t={t} /> : null}
           {page.shape ? <Shape shape={page.shape} t={t} /> : null}
-          {page.parts.length ? <Parts parts={page.parts} t={t} /> : null}
+          {page.parts.length || page.told.length ? <Parts page={page} t={t} /> : null}
+          {(values && page.source) || page.official ? <p className="kit-note bp-source"><Source page={values ? page : { ...page, source: null }} t={t} /></p> : null}
           {page.logos.length ? <Logos page={page} t={t} /> : null}
           {page.screens ? <Screens page={page} screens={page.screens} t={t} /> : null}
           <Asks page={page} t={t} />
@@ -63,7 +68,7 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
           <CopyDoc labels={t.copyShort} />
         </FollowBar>
       </div>
-      <RightsNote locale={page.locale} source={page.source || page.official ? <Source page={page} t={t} /> : undefined} />
+      </Faces>
     </DocProvider>
   );
 }
@@ -119,7 +124,7 @@ function AboutSection({ about, t }: { about: About; t: BrandPageCopy }) {
               <p>{text}</p>
               {value.kind === "color" ? <em><u style={{ background: value.hex, color: contrastRatio(value.hex, "#ffffff") >= 4.5 ? "#ffffff" : "#13131a" }}>{value.hex}</u></em>
                 : value.kind === "part" ? <em><Sample sample={value.sample} word={t.parts.sample.main} still /></em>
-                  : line ? <em style={value.kind === "names" && value.css ? { fontFamily: value.css } : undefined}>{line}</em> : null}
+                  : line ? <InFace as="em" face={value.kind === "names" ? faceFor(value.face, line) : undefined}>{line}</InFace> : null}
             </div>
           );
         })}
@@ -134,7 +139,9 @@ const FACE_SPAN: Record<number, readonly number[]> = { 1: [6], 2: [3, 3], 3: [2,
 
 function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
   const { lead, others, rows, alternatives } = type;
-  const line = rows.length ? t.type.set(type) : null, below = lead ? faceLine(t.type, lead, type) : "";
+  // The lines appear together: the sentence above them speaks of them all.
+  const needs = rows.flatMap((r) => r.specimen?.needs ?? []);
+  const line = rows.length ? t.type.set(type) : null, below = lead ? faceLine(t.type, lead, type) : "", before = lead ? faceLine(t.type, lead, type, false) : "";
   return (
     <section className="kit-sec" aria-labelledby="type-heading">
       <h2 id="type-heading">{t.type.title}</h2>
@@ -142,10 +149,10 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
         {lead ? (
           <div className="kit-card bp-face">
             <div>
-              <strong style={lead.live && lead.name ? { fontFamily: lead.live } : undefined}>{lead.name || t.system}</strong>
-              {below ? <p>{below}</p> : null}
+              <InFace as="strong" face={lead.name ? faceFor(lead.live, lead.name) : undefined}>{lead.name || t.system}</InFace>
+              <WhenHere needs={lead.live?.needs ?? []} otherwise={before ? <p>{before}</p> : null}>{below ? <p>{below}</p> : null}</WhenHere>
             </div>
-            {lead.live && lead.glyphs ? <div className="bp-glyphs" style={{ fontFamily: lead.live }} aria-hidden="true">{lead.glyphs}</div> : null}
+            {lead.live && lead.glyphs ? <InFace as="div" face={lead.live} only className="bp-glyphs" aria-hidden="true">{lead.glyphs}</InFace> : null}
           </div>
         ) : null}
         {others.map((face, i) => (
@@ -156,15 +163,20 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
         ))}
         {rows.length ? (
           <ul className="kit-card bp-sizes">
-            {line ? <li><small>{line}</small></li> : null}
-            {rows.map((r) => (
-              <li key={r.size}>
-                <code>{r.line ? `${r.size} / ${r.line}` : r.size}</code>
-                {r.specimen
-                  ? <span lang={r.specimen.lang} style={{ "--fz": `${r.size}px`, fontFamily: r.specimen.css, fontWeight: r.weight } as CSSProperties}>{r.specimen.text}</span>
-                  : <span className="bp-size"><i style={{ "--fz": `${r.size}px` } as CSSProperties} /><small>{t.type.step(r.name, r.weight)}</small></span>}
-              </li>
-            ))}
+            {line ? <li><WhenHere needs={needs} otherwise={<small>{t.type.onlySizes}</small>}><small>{line}</small></WhenHere></li> : null}
+            {rows.map((r) => {
+              const numbers = <span className="bp-size" data-room={r.specimen ? true : undefined} style={{ "--fz": `${r.size}px` } as CSSProperties}><i /><small>{t.type.step(r.name, r.weight)}</small></span>;
+              return (
+                <li key={r.size}>
+                  <code>{r.line ? `${r.size} / ${r.line}` : r.size}</code>
+                  {r.specimen ? (
+                    <WhenHere needs={needs} otherwise={numbers}>
+                      <span lang={r.specimen.lang} style={{ "--fz": `${r.size}px`, fontFamily: r.specimen.css, fontWeight: r.specimen.weight ?? r.weight } as CSSProperties}>{r.specimen.text}</span>
+                    </WhenHere>
+                  ) : numbers}
+                </li>
+              );
+            })}
           </ul>
         ) : null}
       </div>
@@ -173,11 +185,11 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
           <h3>{t.type.alternatives}</h3>
           {alternatives.map((a) => (
             <div key={a.family} className="kit-card">
-              <div lang={a.lang} style={{ fontFamily: a.css }}>{a.sample}</div>
+              <InFace as="div" face={a} only lang={a.lang} style={{ fontWeight: a.weight }}>{a.sample}</InFace>
               <strong>{a.family}</strong>
               {alternativeLine(t.type, a) ? <p>{alternativeLine(t.type, a)}</p> : null}
               <div className="bp-foot">
-                <small>{[lead && a.instead.includes(lead.name) ? null : t.type.instead(a.instead), ...a.scripts.map((s) => t.type.scripts[s]), a.free ? t.type.free : null].filter(Boolean).join(", ")}</small>
+                <small>{[lead && a.instead.includes(lead.name) ? null : t.type.instead(a.instead.map((n) => n || t.system)), ...a.scripts.map((s) => t.type.scripts[s]), a.free ? t.type.free : null].filter(Boolean).join(", ")}</small>
                 {a.code ? <CodeCopy text={a.code} labels={t.type.code} /> : null}
               </div>
             </div>
@@ -221,21 +233,42 @@ function Shape({ shape, t }: { shape: ShapeSection; t: BrandPageCopy }) {
   );
 }
 
-function Parts({ parts, t }: { parts: readonly Part[]; t: BrandPageCopy }) {
-  const own = ownLine(t.parts, parts.map((p) => p.sample));
+function Parts({ page: { parts, told, type }, t }: { page: BrandPageModel; t: BrandPageCopy }) {
+  const n = parts.length + told.length;
+  const samples = parts.map((p) => p.sample), own = ownLine(t.parts, samples), plain = samples.length ? ownLine(t.parts, samples, false) : undefined;
   return (
     <section className="kit-sec" aria-labelledby="parts-heading">
       <h2 id="parts-heading">{t.parts.title}</h2>
-      <div className="kit-panel" style={cols(parts.length === 4 ? 2 : parts.length)}>
-        {parts.map((part) => (
+      <div className="kit-panel" style={cols(n === 4 ? 2 : n)}>
+        {parts.map((part) => {
+          const face = partFaceLine(t.parts, part.sample.family, type?.lead?.live);
+          return (
           <div key={part.sample.name} className="kit-card bp-plate bp-part" data-ground={groundFor(part.sample)}>
             <Sample sample={part.sample} word={t.parts.sample[part.kind]} />
-            <small>{t.parts.kind[part.kind]}</small>
-            <small>{t.parts.spec(part.sample)}</small>
+            <div className="bp-said">
+              <small>{t.parts.kind[part.kind]}</small>
+              <small>{t.parts.spec(part.sample)}</small>
+              {part.use ? <small>{part.use}</small> : null}
+              {/* A product's button beside its marketing site's is not one set, so each part says where it was read. */}
+              {part.sample.site ? <small>{part.sample.site}</small> : null}
+              {face ? <WhenHere needs={part.sample.family!.needs}><small>{face}</small></WhenHere> : null}
+            </div>
+          </div>
+          );
+        })}
+        {told.map((part) => (
+          <div key={part.button.name} className="kit-card bp-plate bp-part">
+            <dl className="bp-told">{toldLines(t.parts, part).map(({ what, value }) => <div key={what}><dt>{what}</dt><dd>{value}</dd></div>)}</dl>
+            <div className="bp-said">
+              <small>{t.parts.kind[part.kind]}</small>
+              <small>{t.parts.spec({ height: part.button.height, radius: part.button.radius })}</small>
+              {part.button.site ? <small>{part.button.site}</small> : null}
+            </div>
           </div>
         ))}
       </div>
-      {own ? <p className="kit-note">{own}</p> : null}
+      {told.length ? <p className="kit-note">{t.parts.told}</p> : null}
+      <WhenHere needs={samples.flatMap((s) => s.family?.needs ?? [])} otherwise={plain ? <p className="kit-note">{plain}</p> : null}>{own ? <p className="kit-note">{own}</p> : null}</WhenHere>
     </section>
   );
 }
@@ -312,26 +345,29 @@ function Connect({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
       <h2 id="connect-heading">{t.agents.title}</h2>
       <div className="kit-panel">
         <ConnectPanel
-          reference={page.id} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT)} label={t.agents.list} said={COPY_SAID[page.locale]}
-          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} />, untried: a.steps ? null : UNTRIED[page.locale] }))}
+          reference={page.id} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT.brand)} label={t.agents.list} said={COPY_SAID[page.locale]}
+          agents={AGENTS.map((a) => ({ give: handoverOf(a, page.locale), name: AGENT_MARKS[a.id].name[page.locale], tile: <AgentTile id={a.id} />, untried: untriedLine(a, page.locale) }))}
         />
       </div>
     </section>
   );
 }
 
-/** Where the values were read, as one sentence at the foot: each site is a link to the page of it that was read. */
+/** One page, however its address is written. */
+const placeOf = (url: string) => { const { hostname, pathname, search } = new URL(url); return hostname.replace(/^www\./, "") + pathname.replace(/\/+$/, "") + search; };
+
+/** Where the values were read, as one sentence at the foot: each site is a link to the page of it that was read. The company's own design site is linked too, unless it is one of those pages. */
 function Source({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
   const { source, official } = page;
-  const own = official ? new URL(official).hostname.replace(/^www\./, "") : null;
-  const named = source?.hosts.some((h) => h.name === own) ?? false;
+  const isOfficial = (url: string) => official !== null && placeOf(url) === placeOf(official);
+  const named = source?.hosts.some((h) => isOfficial(h.url)) ?? false;
   return (
     <>
       {source ? (
         <>
           {t.source.before}
-          {source.hosts.map(({ name, url }, i) => <span key={name}>{i ? t.source.between : ""}{name === own ? <OfficialLink reference={page.id} href={url}>{name}</OfficialLink> : <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>}</span>)}
-          {t.source.after(source.more, source.checked)}
+          {source.hosts.map(({ name, url }, i) => <span key={name}>{i ? t.source.between : ""}{isOfficial(url) ? <OfficialLink reference={page.id} href={url}>{name}</OfficialLink> : <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>}</span>)}
+          {t.source.after(source.more, source.days)}
         </>
       ) : null}
       {official && !named ? <> <OfficialLink reference={page.id} href={official}>{t.source.official}</OfficialLink></> : null}
