@@ -56,5 +56,6 @@ if (process.argv[1]?.endsWith("fill/file.mjs")) {
   const over = await page.evaluate(() => [...document.querySelectorAll("section")].map((s) => { const f = s.querySelector(".fit"), d = f.firstElementChild; return [s.querySelector("h2").firstChild.data, Math.round(d.firstElementChild.getBoundingClientRect().height - f.getBoundingClientRect().height)]; })); await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 4000))]);
   if (process.argv.includes("--write")) put(id, c, result);
   console.log(`${process.argv.includes("--write") ? "written" : "dry run"}: ${gone.length} lines go, ${come.length} come, ${result.moved.length} passages to the evidence; new places: ${result.added.join(", ") || "none"}`);
+  if (c.waiting.length) console.log(`${id}: ${c.waiting.length} icons are not named: the icon set is not on this machine (web/node_modules/@phosphor-icons/core, or OMD_ICONS)`);
   console.log(`${id}: ${JSON.stringify(count(before))} → ${JSON.stringify(count(after))}; higher or lower than the site by px: ${over.filter(([, v]) => Math.abs(v) > 2).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}`); process.exit(0);
 }

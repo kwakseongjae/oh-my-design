@@ -18,6 +18,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { dirname, join, resolve } from "node:path";
 import { launchBrowser, phoneAgent, refusal } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
+import { sketchAll } from "./icons.mjs";
 import { shutOut } from "./robots.mjs";
 import { elementsOf, findFixed, findNamed, findParts, mainControls, paintPage, readLayout, readPictures, readSurfaces, readTexts, saying, STYLES, treeOf } from "./page-read.mjs";
 
@@ -131,7 +132,7 @@ export async function sweep(browser, { url, viewport = "phone", locale = "ko-KR"
       const over = []; (function letters(n) { for (const r of n.text?.runs ?? []) over.push([r[0] + f[0], r[1] + f[1], r[2], r[3]]); n.children?.forEach(letters); })(tree);
       const toned = async (node) => { if (node.at) { const b = node.at; delete node.at; if (node.picture === "icon" || (node.picture === "drawing" && b[2] * b[3] < 16000)) { const s = await sign(image, b, max); if (s) { node.ink = s.ink; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); } } else if (node.picture) { const flat = b[2] > 40 && b[3] > 40 ? await tones(image, b, max, 0.6) : null, s = flat && (await sign(image, b, max, over)); if (s && s.shape[2] * s.shape[3] < b[2] * b[3] * 0.95) { node.ground = flat; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); node.tone = await tone(image, [b[0] + s.shape[0], b[1] + s.shape[1], s.shape[2], s.shape[3]], max); } else node.tone = await tone(image, b, max); } } for (const c of node.children ?? []) await toned(c); }; await toned(tree);
       // On a picture, the ground is what the picture shows around the part.
-      const ground = el.on === "picture" ? (await tones(image, [f[0] - 4, f[1] - 4, f[2] + 8, f[3] + 8], max)) : el.on, id = parts.length + 1; await cut(image, f, max).png().toFile(join(out, "parts", `${id}.png`));
+      const ground = el.on === "picture" ? (await tones(image, [f[0] - 4, f[1] - 4, f[2] + 8, f[3] + 8], max)) : el.on, id = parts.length + 1; const file = join(out, "parts", `${id}.png`); await cut(image, f, max).png().toFile(file); await sketchAll(tree, file, SCALE);
       parts.push({ id, kind, n, ...(stands ? { stands } : {}), ...(varies?.length ? { varies } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
     }
     const states = named ? {} : await statesOf(session, page, mainControls(els), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));

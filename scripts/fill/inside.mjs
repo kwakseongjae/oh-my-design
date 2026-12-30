@@ -24,7 +24,7 @@ function itemsOf(tree, frame) {
     const at = [...path, ids++], from = out.length;
     const o = n.opacity ?? opacity, clip = n.cut ? cross(n.box, n.cut.box) : n.box, seen = cross(clip, frame), look = Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => n[k]).map((k) => [k, n[k]])), corner = n.radius ?? (n.cut?.radius && (n.picture || n.fill) ? n.cut.radius : undefined);
     if (!top && seen[2] > 0.4 && seen[3] > 0.4 && area(seen) > area(n.box) * 0.3) {
-      if (n.picture) out.push({ kind: ["icon", "small picture"].includes(n.picture) && !n.ground && Math.max(...n.box.slice(2)) <= 40 && n.picture === "icon" ? "icon" : "picture", of: n.picture, box: seen, off: n.box[0] + n.box[2] > frame[2] + 4 ? n.box.slice(2) : undefined, z: n.z, corner, ...look, ground: n.ground, tone: n.tone, ink: n.ink, shape: n.shape, opacity: o });
+      if (n.picture) out.push({ kind: ["icon", "small picture"].includes(n.picture) && !n.ground && Math.max(...n.box.slice(2)) <= 40 && n.picture === "icon" ? "icon" : "picture", of: n.picture, box: seen, off: n.box[0] + n.box[2] > frame[2] + 4 ? n.box.slice(2) : undefined, z: n.z, corner, ...look, ground: n.ground, tone: n.tone, ink: n.ink, shape: n.shape, sketch: n.sketch, opacity: o });
       else if (Object.keys(look).length) out.push(Math.min(seen[2], seen[3]) <= 2.5 && n.fill && !n.line ? { kind: "rule", box: seen, z: n.z, ink: n.fill } : { kind: "box", box: seen, off: n.box[0] + n.box[2] > frame[2] + 4 ? n.box.slice(2) : undefined, z: n.z, corner, ...look, pad: n.pad, opacity: o });
     }
     const t = n.text?.color ? n.text : null, runs = (t?.runs ?? []).filter((r) => r[4].trim() && over([r[0], r[1], r[2], r[3]], frame) > r[2] * r[3] * 0.3);
@@ -115,12 +115,15 @@ function space(node, frame) {
 const sizeOf = (n) => n.off ?? n.box.slice(2);
 const signature = (n) => (n.kind === "text" ? `t${n.type.size}/${n.type.weight}/${n.ink}` : n.kind === "icon" ? `i${Math.round(n.box[3] / 6)}` : n.kind === "rule" ? "r" : n.kind === "picture" ? `p${Math.round(sizeOf(n)[0] / 8)}x${Math.round(sizeOf(n)[1] / 8)}(${(n.children ?? []).map(signature)})` : `${n.kind}${n.kind === "box" ? `${n.fill}|${n.line}|${n.corner}` : ""}(${(n.children ?? []).map(signature)})`);
 export const textsOf = (n) => [...(n.kind === "text" ? [n] : []), ...(n.children ?? []).flatMap(textsOf)];
+const sketchesOf = (n) => [...(n.kind === "icon" ? [n.sketch] : []), ...(n.children ?? []).flatMap(sketchesOf)];
+/** Two icons are one drawing when their sketches hardly differ; one without a sketch is taken for the same. */
+const drawnAlike = (a, b) => { const p = sketchesOf(a), q = sketchesOf(b); return p.every((s, i) => !s || !q[i] || [...s].reduce((n, c, k) => n + Math.abs(parseInt(c, 16) - parseInt(q[i][k], 16)), 0) / (64 * 15) < 0.12); };
 /** What repeats is said once, with how many. */
 function repeat(node) {
   for (const k of node.children ?? []) repeat(k);
   const list = node.children ?? [], out = [], signs = list.map(signature);
   for (let i = 0; i < list.length;) {
-    let best = null; for (const p of [1, 2, 3]) { let n = 1; if (list.slice(i + 1, i + p).some((k) => k.pushed)) break; while (i + (n + 1) * p <= list.length && signs.slice(i, i + p).every((s, k) => s === signs[i + n * p + k] && !list[i + n * p + k].pushed)) n++; if (n >= (p === 1 ? 3 : 2) && (!best || n * p > best.n * best.p)) best = { n, p }; }
+    let best = null; for (const p of [1, 2, 3]) { let n = 1; if (list.slice(i + 1, i + p).some((k) => k.pushed)) break; while (i + (n + 1) * p <= list.length && signs.slice(i, i + p).every((s, k) => s === signs[i + n * p + k] && !list[i + n * p + k].pushed && drawnAlike(list[i + k], list[i + n * p + k]))) n++; if (n >= (p === 1 ? 3 : 2) && (!best || n * p > best.n * best.p)) best = { n, p }; }
     // A row that ends without its last divider still repeats.
     if (!best) { out.push(list[i++]); continue; }
     const unit = list.slice(i, i + best.p), all = list.slice(i, i + best.n * best.p), flow = node.flow ?? node.kind;

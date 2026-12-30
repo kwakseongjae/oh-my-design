@@ -35,9 +35,16 @@ export function alike(a, b) {
   const near = (m) => { const o = new Float32Array(m.length); for (let y = 0; y < SIDE; y++) for (let x = 0; x < SIDE; x++) { let v = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const px = x + dx, py = y + dy; if (px >= 0 && py >= 0 && px < SIDE && py < SIDE) v = Math.max(v, m[py * SIDE + px]); } o[y * SIDE + x] = v; } return o; }, na = near(a.out), nb = near(b.out); let hit = 0, all = 0;
   for (let i = 0; i < na.length; i++) { hit += Math.min(a.out[i], nb[i]) + Math.min(b.out[i], na[i]); all += a.out[i] + b.out[i]; } return all ? hit / all : 0;
 }
-/** The weight of a named icon nearest to the ink of a cut: { weight, score } or { problem }. */
+/** A drawing in 64 steps of ink, enough to tell a heart from a speech bubble: 8 × 8, each 0 to f. Null where there is no ink. */
+export async function sketch(png, box) { const ink = await inkOf(png, box).catch(() => null); if (!ink) return null; let s = ""; const K = SIDE / 8; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { let v = 0; for (let j = 0; j < K; j++) for (let i = 0; i < K; i++) v += ink.out[(y * K + j) * SIDE + x * K + i]; s += Math.min(15, Math.round((v / (K * K)) * 15)).toString(16); } return s; }
+/** Gives every icon in a part's tree its sketch, from the part's own cut. */
+export async function sketchAll(tree, png, scale) {
+  const { width, height } = await sharp(png).metadata(); await (async function walk(n) { if (n.picture === "icon") { const [x, y, w, h] = n.shape ?? n.box, left = Math.max(0, Math.floor((x - 1.5) * scale)), top = Math.max(0, Math.floor((y - 1.5) * scale)), box = [left, top, Math.min(width - left, Math.ceil((w + 3) * scale)), Math.min(height - top, Math.ceil((h + 3) * scale))]; if (box[2] > 4 && box[3] > 4) { const s = await sketch(png, box); if (s) n.sketch = s; } } for (const k of n.children ?? []) await walk(k); })(tree);
+}
+
+/** The weight of a named icon nearest to the ink of a cut: { weight, score } or { problem }. { later }: no set here to hold the name against, so it is not used. */
 export async function weigh(set, name, ink) {
-  if (!set) return { problem: "there is no icon set on this machine to hold the name against" }; if (!namesIn(set).has(name)) return { problem: `${name} is not an icon of the set` }; if (!ink) return { problem: `the cut of ${name} shows no ink` };
+  if (!set) return { later: true }; if (!namesIn(set).has(name)) return { problem: `${name} is not an icon of the set` }; if (!ink) return { problem: `the cut of ${name} shows no ink` };
   const tried = []; for (const weight of WEIGHTS) if (existsSync(fileOf(set, name, weight))) { const d = await drawing(set, name, weight); if (d) tried.push({ weight, score: alike(ink, d), off: Math.abs(d.cover - ink.cover) }); }
   const best = tried.sort((a, b) => b.score - b.off - (a.score - a.off))[0]; return best && best.score >= 0.45 ? { weight: best.weight, score: Math.round(best.score * 100) / 100 } : { problem: `${name} does not look like the cut (${Math.round((best?.score ?? 0) * 100)}% of the ink lies on it); try another name, or "own"` };
 }
