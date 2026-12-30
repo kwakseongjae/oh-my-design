@@ -36,10 +36,10 @@ const KINDS = [
   ["brand-guide", /brand[-_ ]?(guide|identity|asset|center|resource|kit)|브랜드 ?(가이드|리소스|센터|자산)|ブランド(ガイド|アセット)|品牌(指南|資源|规范|識別)|logo[-_ ]?(guide|download|usage)|media[-_ ]?kit|press[-_ ]?kit|\bbi\b.{0,6}\bci\b|\bci\b.{0,6}\bbi\b|\/(brand|ci|bi|logo)s?\/?$/i],
   ["font", /서체|폰트|フォント|字體|字体|typeface|\bfonts?\b/i],
   ["icons", /\bicons?\b|아이콘/i],
-  ["tokens", /\b(design-?)?tokens?\b|\btheme\b/i],
+  ["tokens", /\bdesign[-_ ]?tokens?\b|\b(css|colou?r|style|figma)[-_ ]?tokens?\b|(^|[\s/@-])tokens?($|\s*[-:(]).*\b(design|css|colou?r)|\btheme\b(?![=&])/i], // never an access token
   ["agent-file", /design\.md|llms(-full)?\.txt/i],
 ];
-const kindOf = (text) => KINDS.find(([, re]) => re.test(text))?.[0];
+const kindOf = (text) => (/\b(access|auth\w*|api|personal|bearer|refresh|counting)[-_ ]tokens?\b|token-(lifecycle|issuance)|\/(sso|saml|oauth)\b/i.test(text) ? undefined : KINDS.find(([, re]) => re.test(text))?.[0]);
 
 async function get(url, { ms = 12000, head = false } = {}) {
   try {
