@@ -15,8 +15,8 @@ const lineOf = (id: string, locale: "en" | "ko") => {
 };
 const DAY = "[A-Z][a-z]+ \\d{1,2}(?:, \\d{4})?";
 const SAID = {
-  en: new RegExp(`^This site refuses automated reading\\. The values were read on [^ ]+.*?,? (?:on ${DAY}|from ${DAY} to ${DAY})\\.`),
-  ko: /^이 사이트는 자동 읽기를 막습니다\. 값은 .+에서 (?:\d{4}년 \d{1,2}월 \d{1,2}일에|\d{4}년 \d{1,2}월 \d{1,2}일부터 .+까지) 읽은 것입니다\./,
+  en: new RegExp(`^This site refuses automated reading \\(seen on December 29, 2026\\)\\. The values were read on [^ ]+.*?,? (?:on ${DAY}|from ${DAY} to ${DAY})\\.`),
+  ko: /^이 사이트는 자동 읽기를 막습니다\(2026년 12월 29일 확인\)\. 값은 .+에서 (?:\d{4}년 \d{1,2}월 \d{1,2}일에|\d{4}년 \d{1,2}월 \d{1,2}일부터 .+까지) 읽은 것입니다\./,
 };
 
 describe("a site that refuses automated reading", () => {
@@ -27,6 +27,23 @@ describe("a site that refuses automated reading", () => {
       else expect(line, id).not.toMatch(/refuses|막습니다/);
     }
   }, 180_000);
+
+  it("is said with the sites its shown values were read on, not with a licence page or a site the reference keeps its values from", () => {
+    expect(lineOf("evaair", "ko")).toBe("이 사이트는 자동 읽기를 막습니다(2026년 12월 29일 확인). 값은 evaair.com에서 2026년 7월 13일에 읽은 것입니다.");
+    expect(lineOf("104", "en")).toBe("This site refuses automated reading (seen on December 29, 2026). The values were read on 104.com.tw, from July 13 to October 16, 2026.");
+  });
+
+  it("is still named as one where no site or no day is on record for the values", () => {
+    const line = (source: ReturnType<typeof brandPage>["source"], locale: "en" | "ko", refuses: string | null = "2026-12-29") => {
+      const detail = loadDetail("evaair")!, page = { ...brandPage(detail, "EVA Air", locale), source, refuses };
+      return renderToStaticMarkup(<BrandPage page={page} designMd={detail.designMd} />).match(/<p class="kit-note bp-source">(.*?)<\/p>/)?.[1].trim();
+    };
+    const day = { hosts: [], more: 0, days: { from: "2026-07-13", to: "2026-07-13" } }, days = { hosts: [], more: 0, days: { from: "2026-07-13", to: "2026-10-16" } };
+    expect(line(day, "ko")).toBe("이 사이트는 자동 읽기를 막습니다(2026년 12월 29일 확인). 값은 2026년 7월 13일에 읽은 것입니다.");
+    expect(line(days, "en")).toBe("This site refuses automated reading (seen on December 29, 2026). The values were read from July 13 to October 16, 2026.");
+    expect([line(day, "en", null), line(days, "ko", null)]).toEqual(["Read on July 13, 2026.", "값은 2026년 7월 13일부터 10월 16일까지 확인했습니다."]);
+    expect([line(null, "ko"), line(null, "en", null)]).toEqual(["이 사이트는 자동 읽기를 막습니다(2026년 12월 29일 확인).", undefined]);
+  });
 
   it("is named as one in one line of what an agent gets", () => {
     for (const { id } of REGISTRY) for (const [lang, said] of [["en", /^The company's site refuses automated reading \(seen 2026-12-29\)\.$/gm], ["ko", /^회사 사이트가 자동 읽기를 막아요 \(2026-12-29 확인\)\.$/gm]] as const)

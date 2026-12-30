@@ -67,11 +67,12 @@ describe("English brand page body", () => {
     expect(link(await render("baemin"))).toEqual(expect.arrayContaining([["https://www.woowahan.com/", "woowahan.com"], ["https://www.woowahan.com/fonts", "Official design site"]]));
     expect(link(await render("coupang")).at(-1)).toEqual(["https://news.coupang.com/coupang-media-assets-brand-guidelines-eng/", "Official design site"]);
     // The very page that was read, with or without its last slash: named once.
-    expect(link(await render("ing")).map(([, name]) => name)).toEqual(["ing.nl", "ing.com"]);
+    expect(link(await render("ing")).map(([, name]) => name)).toEqual(["ing.nl"]);
+    expect(link(await render("line")).map(([, name]) => name)).toEqual(["line.me", "designsystem.line.me", "lycorp.co.jp"]);
     // A made-up address that only tested the site is never the link, nor cited; the site's own front is.
     expect(JSON.stringify(structured(await render("otto"))[0].citation)).toMatch(/designsystem\.otto\.de\/"/);
     expect(JSON.stringify(structured(await render("otto")))).not.toContain("does-not-exist");
-    expect(link(await render("otto"))).toContainEqual(["https://designsystem.otto.de/", "designsystem.otto.de"]);
+    expect(link(await render("otto"))).toEqual([["https://www.otto.de/", "otto.de"], ["https://designsystem.otto.de", "Official design site"]]);
   });
 
   it("says nothing of a face before its file has come, and gives in numbers what it cannot draw", async () => {

@@ -50,7 +50,7 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
           {page.type ? <Type type={page.type} t={t} /> : null}
           {page.shape ? <Shape shape={page.shape} t={t} /> : null}
           {page.parts.length || page.told.length ? <Parts page={page} t={t} /> : null}
-          {(values && page.source) || page.official ? <p className="kit-note bp-source"><Source page={values ? page : { ...page, source: null }} t={t} /></p> : null}
+          {(values && page.source) || page.refuses || page.official ? <p className="kit-note bp-source"><Source page={values ? page : { ...page, source: null }} t={t} /></p> : null}
           {page.logos.length ? <Logos page={page} t={t} /> : null}
           {page.screens ? <Screens page={page} screens={page.screens} t={t} /> : null}
           <Asks page={page} t={t} />
@@ -356,14 +356,16 @@ function Connect({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
 /** One page, however its address is written. */
 const placeOf = (url: string) => { const { hostname, pathname, search } = new URL(url); return hostname.replace(/^www\./, "") + pathname.replace(/\/+$/, "") + search; };
 
-/** Where the values were read, as one sentence at the foot, or two where the site refuses automated reading: each site is a link to the page of it that was read. The company's own design site is linked too, unless it is one of those pages. */
+/** Where the values were read, as one sentence at the foot, after another where the site refuses automated reading: each site is a link to a page of it that a value was read on. The company's own design site is linked too, unless it is one of those pages. */
 function Source({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
   const { source, official } = page, said = page.refuses ? t.source.refuses : t.source;
   const isOfficial = (url: string) => official !== null && placeOf(url) === placeOf(official);
   const named = source?.hosts.some((h) => isOfficial(h.url)) ?? false;
   return (
     <>
-      {source ? (
+      {page.refuses ? t.source.refuses.said(page.refuses) : null}
+      {source && !source.hosts.length && source.days ? said.bare(source.days) : null}
+      {source?.hosts.length ? (
         <>
           {said.before}
           {source.hosts.map(({ name, url }, i) => <span key={name}>{i ? t.source.between : ""}{isOfficial(url) ? <OfficialLink reference={page.id} href={url}>{name}</OfficialLink> : <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>}</span>)}

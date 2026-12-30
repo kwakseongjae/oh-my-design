@@ -47,10 +47,13 @@ export interface BrandPageCopy {
   ask: { title: string; kind: Record<AskKind, string>; copy: CopyLabels };
   agents: { title: string; list: string };
   near: string;
-  source: { before: string; between: string; /** What ends the sentence: how many more sites, and the days. */ after: (more: number, days: ReadDays | null) => string; official: string;
-    /** The same sentence where the site refuses automated reading, that fact first. */
-    refuses: { before: string; after: (more: number, days: ReadDays | null) => string } };
+  source: ReadCopy & { between: string; official: string;
+    /** Where the site refuses automated reading: that first, with the day it was seen, then the same sentence in its own words. */
+    refuses: ReadCopy & { said: (day: string) => string } };
 }
+
+/** The sentence on where and when the values were read: what stands before the sites, what ends it (how many more, and the days), and the whole of it where no site is on record. */
+interface ReadCopy { before: string; after: (more: number, days: ReadDays | null) => string; bare: (days: ReadDays) => string }
 
 type OwnPart = "face" | "size" | "weight" | "padding" | "width";
 
@@ -132,18 +135,27 @@ const list = (names: readonly string[], and: string) => (names.length < 2 ? name
 /* The days are plain numbers in the files, so they are written out here without a time zone in the way. */
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const day = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return { y, m, d }; };
+const enDay = (iso: string) => { const { y, m, d } = day(iso); return `${MONTHS[m - 1]} ${d}, ${y}`; };
 function enDays({ from, to }: ReadDays): string {
-  const a = day(from), b = day(to), last = `${MONTHS[b.m - 1]} ${b.d}, ${b.y}`;
-  return from === to ? ` on ${last}` : `, from ${MONTHS[a.m - 1]} ${a.d}${a.y === b.y ? "" : `, ${a.y}`} to ${last}`;
+  const a = day(from);
+  return from === to ? `on ${enDay(to)}` : `from ${a.y === day(to).y ? `${MONTHS[a.m - 1]} ${a.d}` : enDay(from)} to ${enDay(to)}`;
 }
+const koDay = (iso: string) => { const { y, m, d } = day(iso); return `${y}년 ${m}월 ${d}일`; };
 function koDays({ from, to }: ReadDays): string {
-  const a = day(from), b = day(to), first = `${a.y}년 ${a.m}월 ${a.d}일`;
+  const a = day(from), b = day(to), first = koDay(from);
   return from === to ? `${first}에 ` : `${first}부터 ${a.y === b.y ? "" : `${b.y}년 `}${b.m}월 ${b.d}일까지 `;
 }
 
-/** What ends the sentence on where the values were read. */
-const enAfter = (more: number, days: ReadDays | null) => `${more ? ` and ${more} more` : ""}${days ? enDays(days) : ""}.`;
-const koAfter = (read: string) => (more: number, days: ReadDays | null) => `${more ? ` 외 ${more}곳` : ""}에서 ${days ? koDays(days) : ""}${read}`;
+const enRead = (read: string): ReadCopy => ({
+  before: `${read} on `,
+  after: (more, days) => `${more ? ` and ${more} more` : ""}${days ? `${days.from === days.to ? "" : ","} ${enDays(days)}` : ""}.`,
+  bare: (days) => `${read} ${enDays(days)}.`,
+});
+const koRead = (read: string): ReadCopy => ({
+  before: "값은 ",
+  after: (more, days) => `${more ? ` 외 ${more}곳` : ""}에서 ${days ? koDays(days) : ""}${read}`,
+  bare: (days) => `값은 ${koDays(days)}${read}`,
+});
 
 export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
   en: {
@@ -208,8 +220,8 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     agents: { title: "Connect the agent you use", list: "Agents" },
     near: "Similar companies",
     source: {
-      before: "Read on ", between: ", ", after: enAfter, official: "Official design site",
-      refuses: { before: "This site refuses automated reading. The values were read on ", after: enAfter },
+      ...enRead("Read"), between: ", ", official: "Official design site",
+      refuses: { ...enRead("The values were read"), said: (day) => `This site refuses automated reading (seen on ${enDay(day)}). ` },
     },
   },
   ko: {
@@ -273,8 +285,8 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     agents: { title: "쓰던 에이전트에 연결하세요", list: "에이전트" },
     near: "비슷한 기업",
     source: {
-      before: "값은 ", between: ", ", after: koAfter("확인했습니다."), official: "공식 디자인 사이트",
-      refuses: { before: "이 사이트는 자동 읽기를 막습니다. 값은 ", after: koAfter("읽은 것입니다.") },
+      ...koRead("확인했습니다."), between: ", ", official: "공식 디자인 사이트",
+      refuses: { ...koRead("읽은 것입니다."), said: (day) => `이 사이트는 자동 읽기를 막습니다(${koDay(day)} 확인). ` },
     },
   },
 };
