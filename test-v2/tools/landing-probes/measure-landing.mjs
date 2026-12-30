@@ -14,7 +14,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const require = createRequire("/Users/kwakseongjae/Desktop/projects/oh-my-design/test-v2/tools/package.json");
+const require = createRequire(new URL("../../../web/package.json", import.meta.url));
 const sharp = require("sharp");
 
 const HERE = dirname(fileURLToPath(import.meta.url));

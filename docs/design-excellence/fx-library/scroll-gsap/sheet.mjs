@@ -1,9 +1,9 @@
 /** sheet.mjs — 우리 레시피 + 레퍼런스 사이트를 스크롤 깊이별로 캡처해 한 장의 콘택트 시트로 만든다. */
-import { mkdirSync, writeFileSync } from "node:fs"; import { join, resolve } from "node:path"; import { pathToFileURL } from "node:url";
+import { mkdirSync, writeFileSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
 const HERE = process.cwd(); const OUT = join(HERE, "shots"); mkdirSync(OUT, { recursive: true });
-const { chromiumRuntime } = await import(pathToFileURL(resolve(HERE, "../../../test-v2/tools/lib/browser.mjs")).href);
-const { chromium, launchOptions } = chromiumRuntime();
-const b = await chromium.launch(launchOptions);
+// 자동 읽기를 거절한 사이트 목록을 아는 공용 도구로만 연다. 그것이 없는 곳(npm 패키지, 스킬 사본)에서는 시작하지 않는다.
+const { launchBrowser } = await import("../../../../web/scripts/lib/open-browser.mjs");
+const b = await launchBrowser();
 const cells = [];
 const shoot = async (url, tag, fracs) => {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
