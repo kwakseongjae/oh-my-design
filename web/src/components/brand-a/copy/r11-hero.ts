@@ -4,8 +4,8 @@
  * Round 12 (owner 2026-10-21): a keycap picks which company the hero chat shows, so the chat copy is
  * per card kind — what the company's product is (lib/landing-a/chat-data.server.ts KIND) — and names
  * the company through {name}, the name its keycap shows (Hangul only on /ko). Each locale still opens
- * on its own representative company (ko Toss, ja pixiv, en Linear, zh-tw udn), and the first three prompts read
- * exactly as they did in round 11.
+ * on its own representative company (ko Toss, ja pixiv, en Linear, zh-tw thsr), and the first three
+ * prompts read exactly as they did in round 11.
  * Names, amounts, dates and counts in the example cards are generic and made up; every colour, size,
  * radius and button value the cards render comes from the company's verified DESIGN.md tokens, never
  * from here.

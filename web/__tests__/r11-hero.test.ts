@@ -312,7 +312,7 @@ describe("copy: one shape in four locales", () => {
     expect(p("ko")).toBe("토스 스타일로 송금 완료 카드 만들어줘");
     expect(p("ja")).toBe("pixiv風の作品カードを作って");
     expect(p("en")).toBe("Make an issue card in Linear's style");
-    expect(p("zh-tw")).toBe("用聯合新聞網的風格做一張新聞列表卡片");
+    expect(p("zh-tw")).toBe("用台灣高鐵的風格做一張預訂確認卡片");
   });
 
   it("names go into running text the locale's way (Traditional Chinese sets Latin and digits off with a space)", () => {
@@ -441,7 +441,7 @@ describe("rendered: the hero chat, the keyboard and the CLI section", async () =
       const buttons = [...html.matchAll(/<button type="button" aria-pressed="(true|false)" aria-controls="chat" lang="[^"]+">([^<]+)<\/button>/g)];
       expect(buttons.length, l).toBe(caps.filter((c) => c.row >= 0).length);
       const pressed = buttons.filter((b) => b[1] === "true").map((b) => b[2]);
-      // the opening company is pressed where it has a key (ko Toss, ja pixiv, zh-tw udn); Linear has none
+      // the opening company is pressed where it has a key (ko Toss, ja pixiv); Linear and thsr have none
       const own = caps.find((c) => c.id === CHAT_COMPANY[l]);
       expect(pressed, l).toEqual(own ? [own.n] : []);
     }

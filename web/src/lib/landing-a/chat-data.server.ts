@@ -31,8 +31,8 @@ import { num, resolveSlots, type ButtonSlot, type Claimed, type ResolvedSlots, t
  *   EN  linear.app 13/14 (surface is "transparent", not a fill) · stripe 13/14 (no UI face)
  *       → tie; no official logo for either → Linear's button is `primary-action` (the get-started
  *       pill), Stripe's only claimed buttons are Docs controls (`docs-search-prompt`) → Linear.
- *   TW  udn 12/14 (no surface, no card radius) · eslite 7/14 (no heading tier, no button) → udn. (104, chosen here in
- *       2026-10, has no values since 2026-12-30: its site refuses automated tools.)
+ *   TW  thsr 13/14 (no surface) · udn 12/14 (no surface, no card radius) → thsr. (104, chosen here in 2026-10, has no
+ *       values since 2026-12-30: its site restricts automated tools.)
  *
  * Round 12 (owner 2026-10-21): a keycap picks the chat's company. Every company on the locale's
  * keyboard (data/hero-caps.json) gets a card, built here for the locale's caps plus its opening
@@ -147,8 +147,8 @@ export interface HeroChat {
 }
 
 /** Owner decision 4 (KR, JP) and the measured picks below (EN, TW). */
-export const CHAT_COMPANY: Readonly<Record<SiteLocale, string>> = { ko: "toss", ja: "pixiv", en: "linear.app", "zh-tw": "udn" };
-export const CHAT_CANDIDATES = { en: ["stripe", "linear.app"], "zh-tw": ["udn", "eslite"] } as const;
+export const CHAT_COMPANY: Readonly<Record<SiteLocale, string>> = { ko: "toss", ja: "pixiv", en: "linear.app", "zh-tw": "thsr" };
+export const CHAT_CANDIDATES = { en: ["stripe", "linear.app"], "zh-tw": ["thsr", "udn"] } as const;
 
 /**
  * The card each company's chat ends in, by what its product is (round 12). Fintech (Toss, KakaoBank,
@@ -162,7 +162,7 @@ export const KIND: Readonly<Record<string, HeroKind>> = {
   pixiv: "artwork",
   "linear.app": "issue",
   kream: "product", kurly: "product", class101: "product", booth: "product", eslite: "product", poya: "product", "familymart-tw": "product",
-  socar: "booking", yanolja: "booking", toyota: "booking", "china-airlines": "booking", evaair: "booking",
+  socar: "booking", yanolja: "booking", toyota: "booking", "china-airlines": "booking", evaair: "booking", thsr: "booking",
   udn: "article",
   channeltalk: "task", chatwork: "task", caddi: "task", freee: "task",
 };
