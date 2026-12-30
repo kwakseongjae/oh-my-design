@@ -162397,7 +162397,7 @@ function refusal({ status = null, headers = {}, title = "", text: text2 = "" }) 
   return null;
 }
 function siteOf(url) {
-  const { hostname } = new URL(url);
+  const hostname = new URL(url).hostname.replace(/\.+$/, "");
   if (/\.(?:github\.io|notion\.site)$|^[\d.]+$/.test(hostname)) return hostname;
   const labels = hostname.split(".");
   const [second, top] = labels.slice(-2);

@@ -298,7 +298,7 @@ describe("every brand page", () => {
       // What a reader sees on the page, as the claims in reference.json name it. The body size among the facts can be a step the list of sizes leaves out.
       const body = page.facts.find((f) => f.kind === "body"), scale = recordedOf(detail, page.locale).scale;
       const steps = [...(page.type?.rows ?? []).map((r) => r.name), ...(body ? scale.filter((s) => `${s.size}px` === body.size && !page.type?.rows.some((r) => r.name === s.name)).map((s) => s.name) : [])];
-      const seen = [...page.strip.map((c) => `colors.${c.name}`), ...steps.map((name) => `typography.${name}`), ...(page.shape ? ["spacing", "rounded", "shadow"] : []), ...page.parts.map((p) => `components.${p.sample.name}`), ...page.told.map((p) => `components.${p.button.name}`)];
+      const seen = [...page.strip.map((c) => `colors.${c.name}`), ...steps.map((name) => `typography.${name}`), ...[page.type?.lead, ...(page.type?.others ?? [])].flatMap((f) => f?.roles ?? []).map((role) => `typography.family.${role}`), ...(page.shape ? ["spacing", "rounded", "shadow"] : []), ...page.parts.map((p) => `components.${p.sample.name}`), ...page.told.map((p) => `components.${p.button.name}`)];
       // Where a claim says its value was read: the page it was measured on, or the document it was taken from.
       const at = new Set((evidence?.claims ?? []).filter((c) => seen.some((path) => `${c.claimPath}.`.startsWith(`tokens.${path}.`))).map((c) => (c.method.startsWith("computed-style") ? evidence!.surfaces.find((s) => s.id === c.surfaceId) : evidence!.sources.find((s) => s.id === c.sourceId))!.url));
       // In the order they were read: a site that is read again later does not lose its place.
@@ -311,6 +311,10 @@ describe("every brand page", () => {
     expect(named("104")).toEqual(["104.com.tw", 0]); // corp.104.com.tw is on file for the company's story
     expect(named("intuit")).toEqual(["design.intuit.com", 0]); // and not the host of the font file it loads
     expect(named("samsung")).toEqual(["samsung.com", "developer.samsung.com", 0]); // one value is from the document
+    // A typeface the page names is a value too, with a site of its own.
+    expect(named("pinkoi")).toEqual(["pinkoi.com", "jp.pinkoi.com", 0]);
+    expect(named("socar")).toEqual(["socar.kr", "design.socar.kr", 0]);
+    expect(named("naver")).toEqual(["naver.com", "search.naver.com", "navercorp.com", 2]);
   });
 
   it("sets a size that names no face in the only face for text, and never in one for code", () => {

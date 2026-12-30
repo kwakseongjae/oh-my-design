@@ -525,6 +525,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   /** What this page shows, as the claims name it. */
   const shown = [
     ...strip.map((s) => `colors.${s.name}`), ...(type?.rows ?? []).map((r) => `typography.${r.name}`), ...(body ? [`typography.${body.name}`] : []),
+    ...[type?.lead, ...(type?.others ?? [])].flatMap((f) => f?.roles ?? []).map((role) => `typography.family.${role}`),
     ...(shape ? ["spacing", "rounded", "shadow"] : []), ...[...parts.map((p) => p.sample), ...told.map((p) => p.button)].map(({ name }) => `components.${name}`),
   ].map((path) => `tokens.${path}`);
   const evidence = detail.referenceAst?.evidence;

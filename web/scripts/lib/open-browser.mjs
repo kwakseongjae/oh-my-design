@@ -65,7 +65,8 @@ export function refusal({ status = null, headers = {}, title = "", text = "" }) 
 
 /** The part of an address one owner holds: www.a.co.kr and shop.a.co.kr are both a.co.kr, a.github.io and b.github.io are two. */
 export function siteOf(url) {
-  const { hostname } = new URL(url);
+  // "a.com." is a.com to every server.
+  const hostname = new URL(url).hostname.replace(/\.+$/, "");
   if (/\.(?:github\.io|notion\.site)$|^[\d.]+$/.test(hostname)) return hostname;
   const labels = hostname.split(".");
   const [second, top] = labels.slice(-2);

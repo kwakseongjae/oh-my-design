@@ -131,6 +131,7 @@ describe("a refusal", () => {
   it("holds for the whole site, and not for its neighbours on a shared host", () => {
     expect(siteOf("https://www.example.co.kr/a")).toBe(siteOf("https://shop.example.co.kr/"));
     expect(siteOf("https://www.example.com/")).toBe("example.com");
+    expect(siteOf("https://www.example.com./")).toBe("example.com");
     expect(siteOf("https://one.com/")).not.toBe(siteOf("https://two.com/"));
     expect(siteOf("https://one.github.io/")).not.toBe(siteOf("https://two.github.io/"));
   });
@@ -211,7 +212,7 @@ describe("a site on the list that something leads to", () => {
   });
 
   it("is not asked for by a tool without a browser, at the first address or at the end of a redirect", async () => {
-    const asked: string[] = [], leads: Record<string, string> = { "https://moved.test/a": "/b", "https://moved.test/b": `https://www.${sites[1]}/x`, "https://fine.test/": "https://fine.test/home" };
+    const asked: string[] = [], leads: Record<string, string> = { "https://moved.test/a": "/b", "https://moved.test/b": `https://www.${sites[1]}/x`, "https://dot.test/": `https://${sites[3]}./`, "https://fine.test/": "https://fine.test/home" };
     vi.stubGlobal("fetch", async (url: string, options: RequestInit) => {
       asked.push(url);
       expect(options.redirect).toBe("manual");
@@ -220,8 +221,9 @@ describe("a site on the list that something leads to", () => {
     await expect(fetchUrl(`https://www.${sites[2]}/`)).rejects.toBeInstanceOf(Refused);
     await expect(fetchUrl("https://moved.test/a", { headers: { accept: "*/*" } })).rejects.toThrow(`www.${sites[1]} refuses an automated browser (on record, ${record.seen}), asked for moved.test`);
     await expect(fetchUrl("https://moved.test/c")).rejects.toBeInstanceOf(Refused);
+    await expect(fetchUrl("https://dot.test/")).rejects.toBeInstanceOf(Refused);
     expect(await (await fetchUrl("https://fine.test/")).text()).toBe("here");
-    expect(asked).toEqual(["https://moved.test/a", "https://moved.test/b", "https://fine.test/", "https://fine.test/home"]);
+    expect(asked).toEqual(["https://moved.test/a", "https://moved.test/b", "https://dot.test/", "https://fine.test/", "https://fine.test/home"]);
     vi.unstubAllGlobals();
   });
 });
