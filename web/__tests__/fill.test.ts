@@ -181,7 +181,7 @@ it("says a state in words, and leaves the browser's own ring to the browser", ()
 
 it("asks for the Korean of everything, once and without backticks", () => {
   const say = (en: string, ko?: string) => ({ en, ko }), part = (name: string, slots: object) => ({ name, title: say(name, "카드"), use: say("", "이야기 하나입니다."), on: "#ffffff", slots }), c = { read: "2026-12-30", colors: [{ name: "canvas", value: "#ffffff", token: true, use: say("", "바탕") }], type: [], parts: [part("card", { author: "글쓴이" })] };
-  expect(koreanOf(c)).toEqual({ problems: [], words: { read: "2026-12-30", colors: { canvas: "바탕" }, type: {}, parts: { card: { title: "카드", use: "이야기 하나입니다.", on: "canvas" } }, slots: { author: "글쓴이" } } });
+  expect(koreanOf(c)).toEqual({ problems: [], words: { read: "2026-12-30", colors: { canvas: "바탕" }, type: {}, parts: { card: { title: "카드", use: "이야기 하나입니다.", on: "canvas" } }, slots: { author: "글쓴이" } } }); expect(koreanOf({ ...c, opening: "card" }).words).toMatchObject({ read: "2026-12-30", opening: "card" });
   expect(koreanOf({ ...c, parts: [...c.parts, part("row", { author: "작가" })] }).problems[0]).toContain("in one part and"); expect(koreanOf({ ...c, type: [{ name: "body", use: say("text") }] }).problems).toEqual(["body has no Korean"]); expect(koreanOf({ ...c, type: [{ name: "body", use: say("", "`canvas` 위") }] }).problems[0]).toContain("backtick");
 });
 
@@ -230,6 +230,7 @@ describe("the files that have parts", () => {
   });
   it.each(withParts)("%s: has the Korean of everything it says, and of nothing it does not say", (id) => {
     const md = readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8"), file = readFile_(md), text = readFileSync(resolve(__dirname, `../src/data/brand-parts/${id}.json`), "utf8"), ko = JSON.parse(text) as Record<"colors" | "type" | "parts" | "slots", Record<string, unknown>>, roles = md.slice(md.indexOf("\n### By role\n"), md.indexOf("\n#", md.indexOf("\n### By role\n") + 5));
+    const { opening } = JSON.parse(text) as { opening?: string }; if (opening !== undefined) expect(file.parts.map((p) => p.title)).toContain(opening);
     expect(text).not.toContain("`"); expect(Object.keys(ko.parts).sort()).toEqual(file.parts.map((p) => p.title).sort()); expect(Object.keys(ko.colors).sort()).toEqual([...roles.matchAll(/^- `([^`]+)`/gm)].map((m) => m[1]).sort());
     // Every use that was read on the day of these words has its Korean, and no Korean stands without a use. A use of an earlier reading may have none: the page leaves that step out.
     const { claims } = (JSON.parse(readFileSync(join(REFERENCES, id, "reference.json"), "utf8")) as { verification_v2: { claims: Record<string, { captured: string }> } }).verification_v2, used = file.type.filter((s) => s.use).map((s) => s.name), day = (JSON.parse(text) as { read: string }).read;

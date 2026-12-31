@@ -143,6 +143,7 @@ Page: https://oh-my-design.kr/design-systems/samsung
 Full file: https://oh-my-design.kr/samsung/design.md
 Values checked 2026-07-13 to 2026-12-29 by oh-my-design on public screens. Not made or approved by the company.
 
+- First screen (Hero, desktop home): A photo fills the whole width; the name of the device is part of the picture, the text and the buttons lie on it.
 - Canvas: #ffffff (canvas)
 - Text: #000000 (foreground)
 - Buttons: see components in the full file

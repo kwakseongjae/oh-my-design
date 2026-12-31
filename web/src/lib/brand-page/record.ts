@@ -11,7 +11,7 @@ export type RoleKey = "grounds" | "text" | "lines" | "accents" | "status";
 export interface RoleColor { value: string; use: string }
 export interface RoleGroup { key: RoleKey; colors: RoleColor[] }
 /** data/brand-parts/<id>.json, written by scripts/fill: that a file is there says that the reference was filled this way. `on`: the ground a part stands on, as its file names it. `slots`: the words in round brackets, which say what stands there. */
-export interface PartWords { read: string; colors: Record<string, string>; type: Record<string, string>; parts: Record<string, { title: string; use: string; on?: string }>; slots: Record<string, string>; /** By the part's name: samples for texts of several lines, and what we draw where the page has a sign of its own. */ samples?: Record<string, NonNullable<PartLook["samples"]>>; ours?: Record<string, NonNullable<PartLook["ours"]>> }
+export interface PartWords { read: string; /** The part that opens the company's page, by its English title; absent when none was read. The brief takes its first line from it. */ opening?: string; colors: Record<string, string>; type: Record<string, string>; parts: Record<string, { title: string; use: string; on?: string }>; slots: Record<string, string>; /** By the part's name: samples for texts of several lines, and what we draw where the page has a sign of its own. */ samples?: Record<string, NonNullable<PartLook["samples"]>>; ours?: Record<string, NonNullable<PartLook["ours"]>> }
 export interface DrawnPart { title: string; use: string; html: string; width: number; height: number; ground: string | null; copy: string; noLogo: boolean }
 
 const COLOR = /^(?:#[0-9a-f]{3,8}|(?:rgb|hsl|oklch|oklab)a?\([\d.,%/ a-z-]+\))$/i;

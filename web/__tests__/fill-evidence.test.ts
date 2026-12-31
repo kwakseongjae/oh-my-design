@@ -50,6 +50,13 @@ const written = (change: object) => { const c = compile(change), made = prepare(
 beforeAll(() => { home = mkdtempSync(join(tmpdir(), "omd-fill-evidence-")); folder(); });
 afterAll(() => { rmSync(home, { recursive: true, force: true }); vi.unstubAllGlobals(); });
 
+it("takes as the opening only a part of the first page of the plan", () => {
+  expect(compile()).toMatchObject({ wrong: [], opening: undefined }); expect(compile({ opening: "made-up-card" })).toMatchObject({ wrong: [], opening: "Made-up card" }); expect(compile({ opening: "another" }).wrong).toEqual(["opening: another is no part of form, the first page of the plan"]);
+  // The same part, read on a page that comes second in the plan.
+  folder({ surfaces: [{ ...surface, id: "home" }, surface] }); mkdirSync(join(home, "sweep/home")); const sweep = join(home, "sweep/home/sweep.json"), at = join(home, "read/look.json"), look = JSON.parse(readFileSync(at, "utf8")); writeFileSync(sweep, readFileSync(join(home, "sweep/form/sweep.json"))); writeFileSync(at, JSON.stringify({ ...look, sweeps: { ...look.sweeps, home: hashOf(sweep) }, pages: { home: look.pages.form, ...look.pages } }));
+  const { wrong } = compile({ opening: "made-up-card" }); folder(); expect(wrong).toEqual(["opening: made-up-card is no part of home, the first page of the plan"]);
+});
+
 describe("a control has only values that were published", () => {
   it.each([
     ["a colour written into the name of a field", { pressed: { "fg #987654, bg": CHIP + "/pressed/bg" } }], ["a colour in place of a pointer", { pressed: { bg: "#987654" } }], ["no name for a value of a state", { pressed: CHIP + "/pressed/bg" }],
