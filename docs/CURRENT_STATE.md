@@ -4,7 +4,7 @@
 
 ## 지금 (2027-01-01 04:00)
 
-보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-04`, 버전 `1798743229-25af`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v25/`~`v28/`).
+보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-05`, 버전 `1798743313-1dcf`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v25/`~`v28/`).
 
 **오너 답을 기다리는 것(보고 페이지 열두 장):** 전자책 일곱(흐름, 글, 조판, 게시물 싣기, 결과 공개, 자동 발행 이야기, 제목과 표지), 합칠 것 둘(#200, #201), 급하지 않은 셋(무료 부분, `/ko/try`, 새해 포스터 코드).
 
