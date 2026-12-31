@@ -1,5 +1,6 @@
 {
  "read": "2026-12-31",
+ "opening": "Part of the home page, desktop",
  "colors": {
   "canvas": "화면과 상단 바, 푸터의 바탕",
   "surface": "첫 화면에서 글이 놓이는 크림색 면",

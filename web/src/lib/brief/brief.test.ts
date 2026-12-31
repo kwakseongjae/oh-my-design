@@ -263,6 +263,41 @@ describe("the main button", () => {
   });
 });
 
+describe("the first screen", () => {
+  const LINE = /^- (?:First screen \(|첫 화면\().*\n/m;
+  const without = { colors: { canvas: "#ffffff", foreground: "#111111" } };
+  const sections = [{ title: "Components", markdown: "### Opening, desktop\n\nA photo from edge to edge.\n\n- part: 1440 × 700px\n" }];
+  const words = { opening: "Opening, desktop", parts: { "Opening, desktop": { use: "화면을 채운 사진입니다." } } };
+
+  it("comes right after the head, in the words of the file, by the name it has there", () => {
+    expect(briefOf("tving").text).toMatch(/Not made or approved by the company\.\n\n- First screen \(Opening picture, desktop\): One show at a time, with the next one showing at the right edge\. .*\n- Canvas: /);
+    expect(fileOf("tving")).toContain(`### Opening picture, desktop\n\n${/^- First screen \([^)]*\): (.*)$/m.exec(briefOf("tving").text)![1]}\n`);
+    expect(briefOf("tving", { lang: "ko" }).text).toMatch(/승인한 자료가 아니에요\.\n\n- 첫 화면\(Opening picture, desktop\): 한 번에 작품 하나를 보여 주고 오른쪽 끝에 다음 작품이 살짝 보입니다\. .*\n- 바탕: /);
+    for (const id of ["naver", "samsung", "starbucks", "tving"]) expect(briefOf(id, { lang: "ko" }).text, id).toMatch(LINE);
+  });
+
+  it("is there only where someone wrote down which part it is, and nothing else changes by it", () => {
+    for (const id of ["karrot", "hyundai", "toss"]) for (const lang of ["en", "ko"] as const) expect(briefOf(id, { lang }).text, id).not.toMatch(LINE);
+    for (const lang of ["en", "ko"] as const) for (const purpose of [undefined, ...BRIEF_PURPOSES]) {
+      const of = (extra: Partial<BriefSource>) => buildBrief(source(without, extra), { lang, for: purpose }), before = of({ sections });
+      expect(of({ sections, words: { parts: words.parts } })).toEqual(before);
+      expect(of({ sections, words: { ...words, opening: "Another part" } })).toEqual(before);
+      const after = of({ sections, words });
+      expect(after.text).toMatch(LINE);
+      expect({ ...after, text: after.text.replace(LINE, "") }).toEqual(before);
+    }
+  });
+
+  it("gives way to all the rest where the brief is full", () => {
+    const rules = { title: "Do's and Don'ts", markdown: `### Do\n\n- Use ${"wide ".repeat(20)}margins.\n- Use ${"calm ".repeat(20)}pictures.\n\n### Don't\n\n- Use ${"loud ".repeat(20)}colours.\n` };
+    const before = buildBrief(source(without, { sections: [...sections, rules] })), after = buildBrief(source(without, { sections: [{ title: "Components", markdown: sections[0].markdown.replace("edge to edge", `edge ${"to edge ".repeat(40)}`) }, rules], words }));
+    expect(before.text).toContain("- Don't: Use loud");
+    expect(after).toEqual(before);
+    // Naver's English brief is full of rules; the Korean one has the room.
+    expect(briefOf("naver").text).not.toMatch(LINE);
+  });
+});
+
 describe("colours, faces and rules", () => {
   it("does not call a colour the text when it cannot be read on the canvas", () => {
     expect(value("sixt", "text")).toBe("#1a1a1a"); // foreground is #ffffff there, for dark photos
