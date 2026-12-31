@@ -842,9 +842,9 @@ Text at the top left, small, in white; the product fills the lower half. A small
     - text (one line about it): label · surface
     - row: 8px after the one before
       - text (price text): caption · surface · 3 lines
-      - text (note mark): 7.2px/400 line 9.6px track -0.12px · surface · top
+      - text (first note mark): 7.2px/400 line 9.6px track -0.12px · surface · top
     - icon (chevron-right, bold): 24px × 24px · #d6d6d7 · right
-    - text (note mark): 7.2px/400 line 9.6px track -0.12px · surface · laid over at top 145.1px left 137.8px
+    - text (second note mark): 7.2px/400 line 9.6px track -0.12px · surface · laid over at top 145.1px left 137.8px
     - box: 24px × 24px · fill #333336 · corner round · shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset · laid under at bottom 16px right 16px
 
 ### Store card, phone
@@ -872,13 +872,13 @@ White, with a soft shadow. Name, picture, the colours it comes in as small discs
   - text (price and monthly price): body-small · foreground · 28px after the one before
   - row: 0px after the one before
     - text (months to pay): body-small · foreground
-    - text (note mark): 8.4px/400 line 10.8px track -0.22px · foreground · top
+    - text (first note mark): 8.4px/400 line 10.8px track -0.22px · foreground · top
   - row: full · gap 6px · 0px after the one before
     - column: plain
       - text (monthly rent): ribbon · foreground · centre
       - row: plain
         - text (plan it needs): ribbon · foreground
-        - text (note mark): 8.4px/400 line 12px track -0.22px · foreground · top
+        - text (second note mark): 8.4px/400 line 12px track -0.22px · foreground · top
     - box: 43px × 24px · content in the middle · row · fill primary · corner round · bottom
       - text "Buy": caption · surface
 
@@ -1006,7 +1006,8 @@ to every platform.
 
 | Component | Verified state evidence |
 |---|---|
-| Marketing buttons | default geometry captured; hover/pressed/disabled not retained |
+| Marketing Primary | read on the home page on 2026-12-31: hover `#0076df`, pressed `#006edb`, keyboard focus a 2px `#0071e3` ring 3px away; disabled not read |
+| Other marketing buttons | default geometry captured; hover, pressed and disabled not read |
 | Product gallery tab | selected and unselected thumbnail states |
 | HIG reference card | default documentation state only |
 

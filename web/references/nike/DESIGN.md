@@ -290,7 +290,7 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-One photo over the full width, two words in heavy white capitals, a small white button; everything around it is white, near-black and grey.
+One photo over the full width, two lines of heavy white capitals, a small white button; everything around it is white, near-black and grey.
 
 The home page alternates. A full-width photo with capitals and white buttons gives way to three tall pictures close beside each other, each with a word or two below. Between them come the marks of the lines, such as the Jumpman, alone in the middle of a white band; rows of shoes on pale grey that run past the edge; tiny shoes with their names; and stories with a title and a few lines. Photos have square corners; the buttons on them are round. On a phone the list of shoes fills the screen from edge to edge, two beside each other with a hair of white between them. Under most of them lies a strip of the same shoe in other colours, then small lines for news, name, kind and price.
 
@@ -436,7 +436,6 @@ Read at 1440px wide. Pages keep 48px free on each side, so the content is 1344px
 ### Columns and margins
 
 - www.nike.com, 1440 wide: content 1344px; 48px from the edge; 16, 48px between blocks
-- www.nike.com/w/mens-shoes-nik1zy7ok, 390 wide: 
 - www.nike.com/membership, 390 wide: content 342px; 24px from the edge; 84, 48px between blocks
 
 ### Pictures
@@ -458,7 +457,7 @@ The controls read on the home page declare no transition: fill and line change a
 
 ## Components
 
-Read at 1440 by 1000px with a real pointer. The page opens with a cookie panel that offers Accept All or a choice; neither was pressed. The panel was hidden for the reading, and it keeps the keyboard to itself, so **no keyboard focus could be read**. No link was followed.
+The table below was read on 2026-12-29 at 1440 by 1000px with a real pointer. The page opens with a cookie panel that offers Accept All or a choice; neither was pressed. For that reading the panel was hidden. It keeps the keyboard to itself, so **no keyboard focus could be read**. No link was followed. The parts were read on 2026-12-31 with the panel left as it was.
 
 | Component | Height and corners | Padding and type | At rest |
 |---|---|---|---|

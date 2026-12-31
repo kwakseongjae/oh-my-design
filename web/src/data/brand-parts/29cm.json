@@ -95,6 +95,7 @@
   "brand": "브랜드",
   "product name": "상품 이름",
   "discount and price": "35% 62,300",
+  "label": "상품 표시",
   "price alone": "189,000",
   "likes": "1.2만",
   "rank": "1",
@@ -132,16 +133,16 @@
   "Story with goods, desktop": {
    "product name": [
     {
-     "en": "Wool blend turtleneck, soft and loose",
-     "ko": "부드러운 울 혼방 터틀넥 니트, 넉넉한 소매"
+     "en": "Wool blend jumper with a round neck",
+     "ko": "부드러운 울 혼방 니트, 둥근 목선의 기본형"
     },
     {
-     "en": "Quilted jacket in cream with pockets",
-     "ko": "가벼운 누빔 재킷 크림, 단추 여밈 큰 주머니"
+     "en": "Long wool coat with buttons and pockets",
+     "ko": "단추로 여미는 긴 모직 코트, 양옆 큰 주머니"
     },
     {
-     "en": "Wide cotton trousers, long in the leg",
-     "ko": "허리끈이 있는 넉넉한 면바지, 발목 덮는 기장"
+     "en": "Shirts and knits in several colours",
+     "ko": "여러 색 셔츠와 니트, 계절마다 골라 입기"
     }
    ],
    "line about the story": [
@@ -149,13 +150,45 @@
      "en": "Clothes for the season, gathered in one place.",
      "ko": "계절에 어울리는 옷을 한자리에 모았어요."
     }
+   ],
+   "label": [
+    {
+     "en": "Tag",
+     "ko": "표시"
+    },
+    {
+     "en": "Longer label",
+     "ko": "조금 긴 표시"
+    },
+    {
+     "en": "New",
+     "ko": "하나"
+    },
+    {
+     "en": "Longer label",
+     "ko": "조금 긴 표시"
+    },
+    {
+     "en": "Longer label",
+     "ko": "조금 긴 표시"
+    }
    ]
   },
   "Product in the ranking, phone": {
    "name on two lines": [
     {
-     "en": "Brushed cotton pyjama set",
-     "ko": "부드러운 기모 잠옷 상하의 세트"
+     "en": "Long wool coat with buttons",
+     "ko": "단추로 여미는 긴 모직 코트"
+    }
+   ],
+   "label": [
+    {
+     "en": "Tag",
+     "ko": "표시"
+    },
+    {
+     "en": "Longer label",
+     "ko": "조금 긴 표시"
     }
    ]
   },
@@ -166,6 +199,24 @@
      "ko": "오래 신는 신발을 만드는 사람들"
     }
    ]
+  }
+ },
+ "ours": {
+  "Story with goods, desktop": {
+   "2": {
+    "picture": "model-knit"
+   },
+   "4": {
+    "picture": "coat"
+   },
+   "6": {
+    "picture": "rail"
+   }
+  },
+  "Product in the ranking, phone": {
+   "1": {
+    "picture": "coat"
+   }
   }
  }
 }

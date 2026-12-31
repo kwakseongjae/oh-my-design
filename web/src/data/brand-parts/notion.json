@@ -103,12 +103,13 @@
   "plan price": "가격",
   "what the plan does": "요금제 설명",
   "what it holds": "담긴 것",
+  "what comes on top": "더해지는 것",
   "question": "질문",
   "kind of template": "템플릿 종류",
   "number of templates": "템플릿 개수",
   "template name": "템플릿 이름",
   "maker": "만든 사람",
-  "template price": "무료",
+  "template price": "가격",
   "sign of the maker": "만든 사람 표시",
   "consultant": "컨설턴트 이름",
   "what they offer": "소개",
@@ -198,8 +199,8 @@
   "Consultant, phone": {
    "what they offer": [
     {
-     "en": "Helps small teams set up a shared place for notes, plans and tasks, and shows everyone how to keep it tidy.",
-     "ko": "작은 팀이 메모와 일정, 할 일을 함께 쓰는 공간을 만들도록 돕고, 모두가 정리하며 쓰는 방법을 알려 드립니다."
+     "en": "What the consultant does and for how long, on three lines. A longer text is cut after the third and ends in dots.",
+     "ko": "컨설턴트가 하는 일과 경력을 이 자리에 세 줄로 적습니다. 글이 더 길면 셋째 줄에서 끊고 점으로 끝냅니다."
     }
    ]
   }

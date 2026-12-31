@@ -495,8 +495,6 @@ The captured radius vocabulary is 2px, 4px, 10px, and 9999px, plus square 0px su
 
 ### Columns and margins
 
-- www.29cm.co.kr, 1440 wide: pictures covered 46% of the first 12000px, all that was read of a page 12659px tall
-- www.29cm.co.kr/best-products, 390 wide: pictures covered 0% of the page when it was read
 - www.29cm.co.kr/products/3970725, 390 wide: content 350px; 20px from the edge; 16px between blocks
 - www.29cm.co.kr/29magazine, 390 wide: content 350px; 20px from the edge; 20px between blocks; pictures covered 23% of the page when it was read
 
@@ -576,11 +574,11 @@ One wide photo, a bold title and a line, then three goods as rows with a thin li
       - text (discount and price): product-price · foreground · first words accent
       - row: gap 3px · 3.1px after the one before
         - box: 25.3px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
-          - text "쿠폰": caption · foreground
+          - text (label): caption · foreground
         - box: 70.6px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
-          - text "조건부 무료배송": caption · foreground
+          - text (label): caption · foreground
         - box: 25.3px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
-          - text "단독": caption · foreground
+          - text (label): caption · foreground
     - column: gap 2px
       - icon (heart, light): 20px × 18px · ink-tertiary · centre
       - text (likes): count · ink-tertiary · centre
@@ -593,7 +591,7 @@ One wide photo, a bold title and a line, then three goods as rows with a thin li
       - text (product name): product-name · foreground
       - text (price alone): product-price · foreground
       - box: 70.6px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px · 3.1px after the one before
-        - text "조건부 무료배송": caption · foreground
+        - text (label): caption · foreground
     - column: gap 2px
       - icon (heart, light): 20px × 18px · ink-tertiary · centre
       - text (likes): count · ink-tertiary · centre
@@ -604,7 +602,7 @@ One wide photo, a bold title and a line, then three goods as rows with a thin li
       - text (product name): product-name · foreground
       - text (discount and price): product-price · foreground · first words accent
       - box: 70.6px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px · 3.1px after the one before
-        - text "조건부 무료배송": caption · foreground
+        - text (label): caption · foreground
     - column: gap 2px
       - icon (heart, light): 20px × 18px · ink-tertiary · centre
       - text (likes): count · ink-tertiary · centre
@@ -632,9 +630,9 @@ One of three beside each other. The rank stands on a black square in the corner 
     - text (stars and reviews): meta · ink-tertiary
   - row: gap 2px · set in 8px · 10.4px after the one before
     - box: 25.3px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
-      - text "쿠폰": caption · foreground
+      - text (label): caption · foreground
     - box: 70.6px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
-      - text "조건부 무료배송": caption · foreground
+      - text (label): caption · foreground
 
 ### Top bar with a search field, phone
 

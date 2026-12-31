@@ -428,7 +428,7 @@ KRDS가 거부하는 것: 정부 사이트마다 다른 표기와 배치(이전�
 ### Brand
 
 - **Government Blue** (`#256EF4`): Primary brand color — buttons, active links, primary CTA, focus rings.
-- **Primary Deep** (`#0B50D0`): Primary text on light surface, secondary-button text, pressed state.
+- **Primary Deep** (`#0B50D0`): Primary text on light surface, secondary-button text, the main button under the pointer. Pressed it is `#083891`.
 - **Navy** (`#346FB2`): Secondary brand color — side menu, segmented controls, header secondary.
 - **Government Red (Point)** (`#D63D4A`): Restricted accent — emphasis badges, critical alerts only.
 
@@ -467,8 +467,8 @@ KRDS의 색상 시스템은 **표준형 스타일(Standard Style)** 기준으로
 | 30 | `#86AFF9` | `--krds-color-light-primary-30` | disabled-on-primary, 보조 그래픽 |
 | 40 | `#4C87F6` | `--krds-color-light-primary-40` | 보조 액션 / 비활성 보더 |
 | **50** | **`#256EF4`** | `--krds-color-light-primary-50` | **Primary 액션 — 버튼 배경, 활성 링크, 활성 탭. 정부의 행위(action) 컬러** |
-| **60** | **`#0B50D0`** | `--krds-color-light-primary-60` | Primary text on light surface, Secondary 버튼 텍스트, pressed 상태 |
-| 70 | `#083891` | `--krds-color-light-primary-70` | 강한 강조 텍스트 |
+| **60** | **`#0B50D0`** | `--krds-color-light-primary-60` | Primary text on light surface, Secondary 버튼 텍스트, 주 버튼 hover |
+| 70 | `#083891` | `--krds-color-light-primary-70` | 강한 강조 텍스트, 주 버튼 pressed |
 | 80 | `#052561` | `--krds-color-light-primary-80` | 진한 정보 컨테이너 |
 | 90 | `#03163A` | `--krds-color-light-primary-90` | 다크 표면 |
 | 95 | `#020F27` | `--krds-color-light-primary-95` | 다크 모드 본문 배경 |
@@ -494,10 +494,10 @@ KRDS의 색상 시스템은 **표준형 스타일(Standard Style)** 기준으로
 | 10 | `#E6E8EA` | divider 약 | — |
 | 20 | `#CDD1D5` | **Disabled 표면 배경 / 보더 약** | input disabled bg |
 | 30 | `#B1B8BE` | 카드·패널 보더 (subtle) | `--krds-color-border-gray-light` |
-| 40 | `#8A949E` | bg-disabled, disabled badge | — |
+| 40 | `#8A949E` | bg-disabled, disabled badge, 빈 입력칸의 예시 | — |
 | 50 | `#6D7882` | 보조 텍스트 (caption/meta) | — |
 | 60 | `#58616A` | **표준 보더 (input·tertiary 버튼)** | `--krds-color-border-gray` |
-| 70 | `#464C53` | 보조 텍스트 (placeholder, GNB 비활성) | `--krds-color-text-subtle` |
+| 70 | `#464C53` | 보조 텍스트 (입력칸 이름, GNB 비활성) | `--krds-color-text-subtle` |
 | 80 | `#33363D` | 강한 텍스트 / divider |
 | 90 | `#1E2124` | **본문 / H1 텍스트** | `--krds-color-text-basic` |
 | 95 | `#131416` | 다크 표면 |
@@ -613,7 +613,7 @@ KRDS는 **Display / Heading / Body** 3계층 + Navigation / Label 시멘틱 토�
 
 ### Columns and margins
 
-- www.krds.go.kr/html/site/index.html, 1440 wide: content 1248px; 96px from the edge; 80px between blocks; pictures covered 34% of the page when it was read
+- www.krds.go.kr/html/site/index.html, 1440 wide: content 1200px; 120px from the edge; 80px between blocks; pictures covered 34% of the page when it was read
 - www.krds.go.kr/html/site/index.html, 390 wide: content 358px; 16px from the edge; 64px between blocks; pictures covered 40% of the page when it was read
 
 ### Pictures
@@ -854,7 +854,7 @@ White cards with a thin edge and a soft shadow. The label at the left has the co
 
 ### Card in a list, KRDS component
 
-One service or notice of a list. A pale badge, two quiet actions with icons, a large title with a chevron, a line of text, the period, the second button at the right, and tags below a line.
+One service or notice of a list. A pale badge, two buttons, each an icon with a word, a large title with a chevron, a line of text, the period, the second button at the right, and tags below a line.
 
 - part: 370px × 350.5px · pad 27.3px 25px 25px · gap 12px · fill canvas · line 1px solid hairline · corner 12px
   - row: gap 7px · pushed apart after 1 · set in 0px 3px
@@ -948,11 +948,11 @@ Discs on one line, the number and the name below. A finished step is grey with a
   - row: full · gap 215px · 0px after the one before
     - 5 × text (name of the step): heading-xxsmall · foreground
   - box: 20px × 20px · fill muted · line 1px solid muted · corner round · laid over at top 0px left 0px
-  - icon (circle-check, fill): 20px × 20px · muted · laid over at top 0px left 0px
+  - app icon (check, bold, canvas on muted): 20px × 20px · corner round · laid over at top 0px left 0px
   - box: 20px × 20px · fill muted · line 1px solid muted · corner round · laid over at top 0px left 284px
-  - icon (circle-check, fill): 20px × 20px · muted · laid over at top 0px left 284px
+  - app icon (check, bold, canvas on muted): 20px × 20px · corner round · laid over at top 0px left 284px
   - box: 20px × 20px · fill muted · line 1px solid muted · corner round · laid over at top 0px left 568px
-  - icon (circle-check, fill): 20px × 20px · muted · laid over at top 0px left 568px
+  - app icon (check, bold, canvas on muted): 20px × 20px · corner round · laid over at top 0px left 568px
   - box: 284px × 3px · fill divider · laid under at top 8.5px right 283px
 
 ### Questions that open, KRDS component
@@ -1090,7 +1090,7 @@ White pills with a pale edge, the word and a small cross on a pale disc. The sam
 - Disabled: bg `#CDD1D5` (Gray 20) / text `#6D7882` (Gray 50) / border 1px `#B1B8BE` (Gray 30) / `aria-disabled="true"`
 - Use: 일반 텍스트 입력 (`component_09_03.html`) — height 56px default
 
-상태 — Required: 라벨 옆 빨간 별표(`*` Danger 50 `#DE3412`) + `aria-required="true"`. Error: border 2px solid `#DE3412` + helper text Danger 50 + `aria-invalid="true"` + 에러 영역 자동 포커스 이동.
+상태 — Required: 라벨 옆 빨간 별표(`*` Danger 50 `#DE3412`) + `aria-required="true"`. Error: 테두리 2px solid `#DE3412`, 아래 메시지 13px / 400 `#BD2C0F` + `aria-invalid="true"` + 에러 영역 자동 포커스 이동.
 
 사이즈 스케일 (height / radius / padding / font / border):
 | Size | Height | Radius | Padding | Font | 기본 보더 |
@@ -1395,33 +1395,21 @@ White pills with a pale edge, the word and a small cross on a pale disc. The sam
 
 §4 노트 — 모든 컴포넌트는 `--krds-light-*` (일반 모드)와 `--krds-high-contrast-*` (선명한 화면 모드) 두 토큰 레이어를 동시에 가지며, 다크 모드 전환은 같은 컴포넌트가 토큰만 바꿔 끼우는 방식으로 동작합니다.
 
-### Published component roster (34 not yet measured)
+### Published component roster (25 without values here)
 
-KRDS publishes **55 components**, enumerated on its own roster page
-(`component_summary.html`). This reference cites **21** of them by their real page id and
-carries measured values for those; the other **34 are named by KRDS and carry no measured
-values here**:
+KRDS publishes **55 components**, enumerated on its own roster page (`component_summary.html`). For **25** of them this file has no values; the others are described above or cited by their page id. The 25:
 
-Masthead, Header, Footer, Skip link, Main menu, Breadcrumb, Side navigation, In-page
-navigation, Pagination, Structured list, Disclosure, Image, Carousel, Table, Text list,
-Favicon, Link, Checkbox, Toggle switch, Help panel, Tutorial panel, Contextual help, Coach
-mark, Tooltip, TTS, Language switcher, Resize, Visually hidden, Range slider, Back button,
-Bottom sheet, Quantity toggle, Tab bars, Splash screen.
+Masthead, Header, Footer, Skip link, Main menu, In-page navigation, Disclosure, Image, Carousel, Table, Text list, Favicon, Link, Tutorial panel, Contextual help, TTS, Language switcher, Resize, Visually hidden, Range slider, Back button, Bottom sheet, Quantity toggle, Tab bars, Splash screen.
 
-They are listed so the gap is visible, not to imply coverage. No token, state, geometry or
-metric is asserted for any of them. Several — Help panel, Tutorial panel, Coach mark, TTS,
-Visually hidden, Resize — are accessibility and guidance components with no equivalent in a
-commercial design system, which is part of what makes KRDS worth reading.
+They are listed so the gap is visible, not to imply coverage. No token, state, geometry or metric is asserted for any of them. Several (Tutorial panel, TTS, Visually hidden, Resize) are accessibility and guidance components with no equivalent in a commercial design system, which is part of what makes KRDS worth reading.
 
-The roster was found by reading the index the sitemap points at. The sitemap reaches 44
-component URLs with opaque ids (`component_04_07.html`); only the roster page maps those ids
-to names, and it lists 55.
+The roster was found by reading the index the sitemap points at. The sitemap reaches 44 component URLs with opaque ids (`component_04_07.html`); only the roster page maps those ids to names, and it lists 55.
 
 ### States
 
 | State | What was measured |
 |---|---|
-| **Error (입력칸)** | 테두리가 **2px solid `#DE3412`**(Danger 50)로 바뀝니다. |
+| **Error (입력칸)** | 테두리가 **2px solid `#DE3412`**(Danger 50)로 바뀌고, 아래 메시지는 13px / 400 `#BD2C0F`입니다. |
 | **Error (select)** | 테두리가 **2px solid `#AB2B36`**(Point 60)입니다. 입력칸의 오류 색과 다릅니다. |
 | **Disabled (입력칸, select)** | 배경 `#CDD1D5`(Gray 20), 테두리 1px `#B1B8BE`, 입력칸 글자 `#6D7882`. |
 | **Focus (입력칸)** | 테두리는 그대로 두고 `box-shadow: 0 0 0 4px #256EF4`를 두릅니다. |
@@ -1488,10 +1476,12 @@ KRDS의 보이스는 **공공 서비스 안내 데스크의 화법**입니다 �
 
 ### Quick Color Reference
 - Primary action: `#256EF4` (primary-50)
-- Primary pressed / link text: `#0B50D0` (primary-60)
+- Primary hover / link text: `#0B50D0` (primary-60)
+- Primary pressed: `#083891` (primary-70)
 - Primary subtle bg: `#ECF2FE` (primary-5)
 - Body text: `#1E2124` (gray-90)
-- Secondary text / placeholder: `#464C53` (gray-70)
+- Secondary text: `#464C53` (gray-70)
+- Placeholder: `#8A949E` (gray-40)
 - Border strong: `#58616A` (gray-60)
 - Border subtle: `#B1B8BE` (gray-30)
 - Disabled surface: `#CDD1D5` (gray-20)
@@ -1501,8 +1491,8 @@ KRDS의 보이스는 **공공 서비스 안내 데스크의 화법**입니다 �
 
 ### Example Component Prompts
 - "Primary 버튼 xlarge: `#256EF4` 배경 / 흰색 텍스트 / 19px·400 / 8px radius / 0 24px padding / 64px 높이. Hover `#0B50D0`, pressed `#083891`, focus ring 4px `#256EF4`."
-- "필수 입력 텍스트 필드 large: 흰색 배경 / `#58616A` 1px 보더 / 8px radius / 17~19px·400 / 56px 높이 / `#464C53` placeholder / focus 시 `#256EF4` 4px halo. 라벨 옆 빨간 별표(*) + `aria-required`."
-- "Error 텍스트 필드: 동일 + 보더 `2px solid #DE3412` + 하단 helper text `#DE3412` 15px·400 + `aria-invalid='true'` + 에러 영역 자동 포커스."
+- "필수 입력 텍스트 필드 large: 흰색 배경 / `#58616A` 1px 보더 / 8px radius / 19px·400 / 56px 높이 / `#8A949E` placeholder / focus 시 `#256EF4` 4px halo. 라벨 옆 빨간 별표(*) + `aria-required`."
+- "Error 텍스트 필드: 동일 + 보더 `2px solid #DE3412` + 하단 메시지 `#BD2C0F` 13px·400 + `aria-invalid='true'` + 에러 영역 자동 포커스."
 - "Light Primary 안내 패널: `#ECF2FE` 배경 / 8px radius / 16px 24px padding / `#0B50D0` 강조 + `#1E2124` 본문."
 - "Outline Primary 배지: 투명 / `#0B50D0` 텍스트 / `#256EF4` 1px 보더 / 4px radius / 0 8px padding / 15px·400 / 24px 높이."
 - "Tertiary 버튼 large: 투명 / `#1E2124` / `#58616A` 1px / 8px radius / 0 20px / 56px. 취소·초기화·닫기."

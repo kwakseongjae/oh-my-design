@@ -397,7 +397,7 @@ Neon lime is retained only as a captured customer-card editorial sibling, not a 
 ### Columns and margins
 
 - linear.app, 1440 wide: content 1344px; 48px from the edge; 96px between blocks; pictures covered 28% of the page when it was read
-- linear.app/pricing, 390 wide: content 342px; 24px from the edge; 64px between blocks; pictures covered 0% of the page when it was read
+- linear.app/pricing, 390 wide: content 342px; 24px from the edge; 64px between blocks; pictures covered less than 1% of the page when it was read
 - linear.app/changelog, 390 wide: content 342px; 24px from the edge; 20, 32px between blocks; pictures covered 10% of the first 12000px, all that was read of a page 23227px tall
 - linear.app/customers, 390 wide: content 342px; 24px from the edge; pictures covered 13% of the page when it was read
 
@@ -474,7 +474,7 @@ The heart of the home page: one hairline frame holds a wide cell and a narrow on
 
 ### Step of the work, desktop
 
-One of four in a row, joined by small arrows: a hairline box with a grey sign and one word. 3 stand beside each other, 64px apart.
+One of four in a row, joined by small arrows: a hairline box with a grey sign and one word. 64px apart.
 
 - part: 288px × 64px · pad left 30.5px · gap 15px · row · corner 8px · shadow rgba(255, 255, 255, 0.08) 0px 0px 0px 1px inset
   - icon (file, bold): 15px × 18px · quiet

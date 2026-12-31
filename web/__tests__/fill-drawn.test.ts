@@ -1,0 +1,47 @@
+/**
+ * What a drawing looks like once a browser has laid it out: where things stand, what is cut off, what can be seen. The other
+ * tests of the lists read styles; a style is no place. Skipped only where no Chrome is installed.
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import sharp from "sharp";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
+import { launchBrowser } from "../scripts/lib/open-browser.mjs";
+import { drawing } from "../src/lib/parts/drawing.mjs";
+
+type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any -- the tools are plain JavaScript and hand over plain objects
+let browser: Any = null, page: Any = null;
+beforeAll(async () => { browser = await launchBrowser().catch((e: Error) => { if (/not found|doesn't exist|Executable/i.test(e.message)) return null; throw e; }); page = await browser?.newPage({ viewport: { width: 1500, height: 900 } }); }, 60_000);
+afterAll(async () => { /* closing can hang on a Mac; the process takes it along */ await Promise.race([browser?.close(), new Promise((r) => setTimeout(r, 4000))]); });
+
+const look = { brand: "x", part: "Card", colors: {}, typography: {}, face: "sans-serif", ko: false, logo: {}, slots: {} }, kept = { icons: {}, stock: [{ name: "scene", words: ["scene"], plain: false }] };
+const lay = (html: string) => page.setContent(`<body style="margin:0;background:#fff">${html}`);
+/** Every text as it stands: from its first to its last letter, and whether its own box shows all of it. */
+const texts = (): Promise<{ words: string; left: number; right: number; top: number; bottom: number; whole: boolean }[]> => page.evaluate(() => [...document.querySelectorAll("span")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3)).map((e) => { const r = document.createRange(); r.selectNodeContents(e); const at = r.getBoundingClientRect(), box = e.getBoundingClientRect(); return { words: e.textContent!, left: at.left, right: at.right, top: at.top, bottom: at.bottom, whole: at.left >= box.left - 0.5 && at.right <= box.right + 0.5 }; }));
+/** A part of a written file, drawn as the page draws it. */
+async function partOf(id: string, title: string) { const words = JSON.parse(readFileSync(resolve(__dirname, `../src/data/brand-parts/${id}.json`), "utf8")), file = readFile_(readFileSync(resolve(__dirname, `../references/${id}/DESIGN.md`), "utf8")), { look: own, kept: with_ } = await drawnWith(id, file, words), part = file.parts.find((p: Any) => p.title === title)!; expect(part, title).toBeDefined(); return drawing(part.lines.join("\n"), { ...inPart(own, title, words), ko: true }, with_)!; }
+
+describe("a drawing in a browser", () => {
+  it("has words that are pushed to the foot of a picture at its foot, and those at the head at its head", async (ctx) => {
+    if (!page) return ctx.skip(); await lay(drawing(["- part: 440px × 400px", "  - picture (photo: scene of a lane, tall, by the company): full × 400px · pad 20px 20px 30px · pushed apart", '    - text "Beta": 14px/400 line 20px · #ffffff', '    - text "What it is": 14px/400 line 20px · #ffffff'].join("\n"), look, kept)!.html);
+    const [head, foot] = await texts(); expect([head.words, foot.words]).toEqual(["Beta", "What it is"]); expect(head.top).toBeGreaterThanOrEqual(18); expect(head.bottom).toBeLessThan(45); expect(foot.bottom).toBeGreaterThan(360); expect(foot.bottom).toBeLessThanOrEqual(372);
+  });
+  it("shows the site's own words whole in a row that is too narrow, and shortens the sample", async (ctx) => {
+    if (!page) return ctx.skip(); await lay(drawing(["- part: 200px × 40px · gap 16px · row", '  - text "Featured": 14px/400 · #111111', '  - 2 × text "SaaS | AI": 14px/400 · #111111', "  - text (name of the thing): 14px/400 · #111111"].join("\n"), look, kept)!.html);
+    const all = await texts(); expect(all.map((t) => [t.words, t.whole])).toEqual([["Featured", true], ["SaaS", true], ["AI", true], ["Name of the thing", false]]); all.slice(1).forEach((t, i) => expect(t.left).toBeGreaterThan(all[i].right));
+  });
+  it("shows a centred name whole that is a hair wider than its column, in the middle", async (ctx) => {
+    if (!page) return ctx.skip(); const at = async (w: number) => { await lay(drawing([`- part: ${w}px × 60px`, "  - text (name): 15px/500 line 15px · #111111 · centre"].join("\n"), look, kept)!.html); return (await texts())[0]; }, wide = await at(300), need = wide.right - wide.left; expect((wide.left + wide.right) / 2).toBeCloseTo(150, 0);
+    const tight = await at(Math.floor(need) - 1); expect(tight.whole).toBe(true);
+  });
+  it("shows the check of a finished step in KRDS on its grey disc", async (ctx) => {
+    if (!page) return ctx.skip(); const { html } = await partOf("krds", "Steps of an application, KRDS component"); await lay(html);
+    const seen = async (x: number) => { const { data } = await sharp(await page.screenshot({ clip: { x, y: 0, width: 20, height: 20 } })).removeAlpha().raw().toBuffer({ resolveWithObject: true }); let light = 0, grey = 0; for (let y = 4; y < 16; y++) for (let k = 4; k < 16; k++) { const i = (y * 20 + k) * 3, v = data[i]; if (v > 200) light++; else if (Math.abs(v - 0x6d) < 12) grey++; } return { light, grey }; };
+    for (const x of [0, 284, 568]) { const { light, grey } = await seen(x); expect(light, `the check at ${x}`).toBeGreaterThan(5); expect(grey, `the disc at ${x}`).toBeGreaterThan(60); }
+  });
+  it("has the hearts of 29CM's three goods under each other, however long the names are", async (ctx) => {
+    if (!page) return ctx.skip(); const { html } = await partOf("29cm", "Story with goods, desktop"); await lay(html);
+    const hearts: number[] = await page.evaluate(() => [...document.querySelectorAll("svg")].map((e) => e.getBoundingClientRect().left)); expect(hearts).toHaveLength(3); expect(Math.max(...hearts) - Math.min(...hearts)).toBeLessThan(1);
+  });
+});

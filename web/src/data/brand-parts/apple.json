@@ -106,7 +106,8 @@
   "genre and one line": "장르와 소개 한 줄",
   "model": "모델 이름",
   "price text": "가격 안내",
-  "note mark": "1",
+  "first note mark": "1",
+  "second note mark": "2",
   "kind of help": "도움말 종류",
   "card title": "카드 제목",
   "price and monthly price": "가격 또는 월 납부액",
@@ -142,26 +143,26 @@
   "Card to buy a model, phone": {
    "price and monthly price": [
     {
-     "en": "Price, or a price by the month",
-     "ko": "가격, 또는 달마다 나눠 내는 금액"
+     "en": "The full price, or one by the month",
+     "ko": "한 번에 내는 가격, 또는 다달이 내는"
     }
    ],
    "monthly rent": [
     {
-     "en": "The price by the month to lease it",
-     "ko": "빌려 쓸 때 다달이 내는 가격과 기간"
+     "en": "The price by the month to lease it,",
+     "ko": "빌려 쓰면 다달이 내는 금액, 정한 기간,"
     }
    ],
    "plan it needs": [
     {
-     "en": "and the plan it needs",
-     "ko": "그때 필요한 요금제"
+     "en": "with the plan it needs",
+     "ko": "함께 쓰는 요금제"
     }
    ],
    "months to pay": [
     {
-     "en": "for how long",
-     "ko": "내는 기간"
+     "en": "for a set time",
+     "ko": "금액과 기간"
     }
    ]
   }

@@ -662,7 +662,7 @@ A white box with a thick pale edge. A title says for whom, then name, price, a l
     - text (what the plan does): body · rgba(0, 0, 0, 0.898) · 2 lines
     - box: full × 36px · pad 6px 14px · fill surface · corner round · 16px after the one before
       - text "Get started": 16px/500 line 24px · ink · centre
-  - text "Everything in Free, and:": 13px/700 line 20px · rgba(0, 0, 0, 0.898) · 23.5px after the one before
+  - text (what comes on top): 13px/700 line 20px · rgba(0, 0, 0, 0.898) · 23.5px after the one before
   - 6 × row: gap 10px · set in 2px
     - icon (check, bold): 11.5px × 8.5px · #1a1a1a
     - text (what it holds): plan-note · rgba(0, 0, 0, 0.898)

@@ -56,7 +56,7 @@
   },
   "Card in a list, KRDS component": {
    "title": "구조화 목록 카드, KRDS 컴포넌트",
-   "use": "목록에 놓이는 서비스나 공고 하나입니다. 옅은 배지, 아이콘이 붙은 담백한 동작 두 개, 꺾쇠가 붙은 큰 제목, 한 줄 설명, 기간, 오른쪽의 둘째 버튼, 선 아래의 태그 순서입니다.",
+   "use": "목록에 놓이는 서비스나 공고 하나입니다. 옅은 배지, 아이콘과 글자로 된 버튼 두 개, 꺾쇠가 붙은 큰 제목, 한 줄 설명, 기간, 오른쪽의 둘째 버튼, 선 아래의 태그 순서입니다.",
    "on": "canvas"
   },
   "Field with its name and help, KRDS component": {
@@ -114,7 +114,7 @@
   "example": "예: 세종대로 209",
   "chosen": "고른 항목",
   "not chosen": "다른 항목",
-  "cannot be chosen": "닫힌 항목",
+  "cannot be chosen": "고를 수 없는 항목",
   "name of the step": "단계 이름",
   "answer": "답변",
   "question": "질문 제목",
