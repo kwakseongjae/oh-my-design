@@ -4,7 +4,7 @@
 
 ## 지금 (2026-12-31 13:35)
 
-보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `12/31-02`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v23/`).
+보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `12/31-03`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v24/`).
 
 **마지막 말씀(12/31 12:29):** 「부품 보다는 컴포넌트라는 용어가 어울리는거 같아. 나머진 좋네. 추천대로 ㄱㄱ」 → 읽는 글에는 모두 컴포넌트라고 쓴다. 카드 1~5를 추천대로 했다.
 - 합침: #195 브랜드 페이지, #194 `/ko/try`, #196 실제 화면 13곳 118개. 열 곳의 파일은 저장소에서 지웠고 예전 주소는 모음으로 간다(307).
@@ -12,8 +12,8 @@
 - 앱은 오너의 신호 전까지 하지 않는다(12/30 22:16).
 
 **오너의 최종 확인을 기다리는 것**
-1. #197(초안, `feat/screens-gallery`): `/ko/screens`를 화면 종류별로. CI 통과. 보고 페이지에 전후 그림을 올리고 여쭌다.
-2. `feat/fill-web-1`(작업 폴더 fill-references): 스타벅스, 쏘카, 티빙, 뱅크샐러드, LG유플러스, 현대. Opus(fill-builder)가 마무리 중(`47573e32a` 뒤로 커밋 안 한 파일 있음). 끝나면 main을 합치고, 그림을 직접 보고, PR 초안과 전후 그림을 올린다. 자료 `~/.omd-workers/fill/2026-12-31/<id>`.
+1. #197(초안, `feat/screens-gallery`): `/ko/screens`를 화면 종류별로. CI 통과. 보고 페이지 1번. 2번은 네이버 로고를 로고 페이지에서 빼는 일(추천: 뺀다. `logo-index.server.ts`의 withheld 자리).
+2. `feat/fill-web-1`(작업 폴더 fill-references): 스타벅스, 쏘카, 티빙, 뱅크샐러드, LG유플러스, 현대. Opus(fill-builder)가 마무리 중(main 합침 `3e2aadcbd`, 회색 점과 되풀이 문장 등 여덟 가지를 16시까지 고치는 중). 끝나면 main을 합치고, 그림을 직접 보고, PR 초안과 전후 그림을 올린다. 자료 `~/.omd-workers/fill/2026-12-31/<id>`.
 
 **행사 열기:** 세션 예약 `f41dd5e0`(31일 17:43). 세션이 바뀌면 다시 건다: `/2027`이 닫혀 있는지 → 운영에 `NEWYEAR_OPEN=1` → 17:50쯤 지금 main을 다시 배포 → 화면, 제13조, 포스터 한 장, 390px 확인. 1/8 09:00에 저절로 닫힌다. 하루 30달러, 모두 240달러. 실제 아이폰은 못 봤다.
 
