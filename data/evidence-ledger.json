@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 455,
-  "sources": 4168,
+  "sources": 4189,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
     "official-doc": 2004,
-    "product-surface": 1739
+    "product-surface": 1760
   },
   "references": {
     "1111": {
@@ -1692,7 +1692,7 @@
       ]
     },
     "banksalad": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
         {
@@ -1744,6 +1744,12 @@
           "host": "www.banksalad.com"
         },
         {
+          "id": "cards-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.banksalad.com"
+        },
+        {
           "id": "contents-live",
           "kind": "product-surface",
           "captured": "2026-07-12",
@@ -1756,9 +1762,21 @@
           "host": "www.banksalad.com"
         },
         {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.banksalad.com"
+        },
+        {
           "id": "loan-live",
           "kind": "product-surface",
           "captured": "2026-07-12",
+          "host": "www.banksalad.com"
+        },
+        {
+          "id": "loans-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.banksalad.com"
         },
         {
@@ -10080,13 +10098,25 @@
       ]
     },
     "hyundai": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
+        {
+          "id": "build-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.hyundai.com"
+        },
         {
           "id": "design",
           "kind": "official-doc",
           "captured": "2026-07-13",
+          "host": "www.hyundai.com"
+        },
+        {
+          "id": "detail-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.hyundai.com"
         },
         {
@@ -10102,6 +10132,12 @@
           "host": "www.hyundai.com"
         },
         {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.hyundai.com"
+        },
+        {
           "id": "hyundai-home-type",
           "kind": "product-surface",
           "captured": "2026-12-29",
@@ -10111,6 +10147,12 @@
           "id": "ioniq6-live",
           "kind": "product-surface",
           "captured": "2026-09-21",
+          "host": "www.hyundai.com"
+        },
+        {
+          "id": "models-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.hyundai.com"
         },
         {
@@ -13386,9 +13428,21 @@
       ]
     },
     "lguplus": {
-      "checked": "2026-10-16",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
+        {
+          "id": "event-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "m.lguplus.com"
+        },
+        {
+          "id": "home-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "m.lguplus.com"
+        },
         {
           "id": "home-probe-2026-10-16",
           "kind": "product-surface",
@@ -13420,10 +13474,22 @@
           "host": "www.lguplus.com"
         },
         {
+          "id": "phones-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "m.lguplus.com"
+        },
+        {
           "id": "pretendard-license",
           "kind": "license",
           "captured": "2026-07-14",
           "host": "github.com"
+        },
+        {
+          "id": "roaming-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "m.lguplus.com"
         }
       ]
     },
@@ -22722,7 +22788,7 @@
       ]
     },
     "socar": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
         {
@@ -22730,6 +22796,12 @@
           "kind": "brand-asset",
           "captured": "2026-07-12",
           "host": "design.socar.kr"
+        },
+        {
+          "id": "cars-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.socar.kr"
         },
         {
           "id": "fare-live",
@@ -22753,6 +22825,18 @@
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-12",
+          "host": "www.socar.kr"
+        },
+        {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.socar.kr"
+        },
+        {
+          "id": "place-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.socar.kr"
         },
         {
@@ -23190,7 +23274,7 @@
       ]
     },
     "starbucks": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
         {
@@ -23206,15 +23290,33 @@
           "host": "www.starbucks.com"
         },
         {
+          "id": "home-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.starbucks.com"
+        },
+        {
           "id": "menu-live",
           "kind": "product-surface",
           "captured": "2026-12-29",
           "host": "www.starbucks.com"
         },
         {
+          "id": "menu-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.starbucks.com"
+        },
+        {
           "id": "rewards-live",
           "kind": "product-surface",
           "captured": "2026-12-29",
+          "host": "www.starbucks.com"
+        },
+        {
+          "id": "rewards-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.starbucks.com"
         }
       ]
@@ -25140,7 +25242,7 @@
       ]
     },
     "tving": {
-      "checked": "2026-07-13",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
         {
@@ -25162,9 +25264,33 @@
           "host": "www.tving.com"
         },
         {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.tving.com"
+        },
+        {
+          "id": "kbo-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.tving.com"
+        },
+        {
           "id": "live-live",
           "kind": "product-surface",
           "captured": "2026-07-13",
+          "host": "www.tving.com"
+        },
+        {
+          "id": "live-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.tving.com"
+        },
+        {
+          "id": "login-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.tving.com"
         },
         {

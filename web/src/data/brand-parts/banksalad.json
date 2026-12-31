@@ -1,0 +1,136 @@
+{
+ "read": "2026-12-31",
+ "colors": {
+  "canvas": "화면과 목록, 카드의 바탕. 초록 위의 글자",
+  "section-band": "첫 화면 구역 사이의 띠",
+  "partner-band": "첫 화면 푸터 위의 제휴 안내 띠",
+  "hero-mint": "휴대폰 첫 화면 넘김 배너에서 초록 장의 바탕",
+  "tag-fill": "대출 특징을 적은 꼬리표",
+  "filter-fill": "대출 목록의 조건 버튼",
+  "ink-strong": "큰 제목, 금리, 한도, 금융사 이름",
+  "foreground": "PC 첫 화면의 메뉴, 푸터의 제목",
+  "home-ink": "첫 화면의 본문과 카드. 카드 목록에서 고르지 않은 조건",
+  "filter-ink": "대출 목록의 조건 버튼과 고른 정렬",
+  "card-ink": "카드 목록의 카드 이름과 혜택",
+  "secondary": "푸터 링크",
+  "neutral": "큰 문장 위의 한 줄, 대출 특징 꼬리표, 카드사 선택 버튼",
+  "fee-ink": "카드의 연회비와 전월실적 꼬리표. 고른 탭 아래의 줄",
+  "partner-ink": "제휴 안내 띠의 글",
+  "company-ink": "푸터의 회사 정보",
+  "muted": "대출 목록에서 고르지 않은 정렬",
+  "tab-rest": "카드 목록 위에서 고르지 않은 탭",
+  "line": "대출 사이의 줄. 카드 연회비 꼬리표의 바탕으로도 씁니다",
+  "border": "카드사 선택 버튼의 테두리, 휴대폰 푸터의 줄",
+  "primary": "휴대폰 첫 화면의 알약 버튼, 목록의 혜택 금액과 개수",
+  "action": "카드 목록에서 고른 조건과 이벤트 표시. 앞서 읽은 대출 버튼"
+ },
+ "type": {
+  "hero-figure": "PC 넘김 배너의 굵은 줄",
+  "hero-lead": "PC 넘김 배너의 가벼운 첫 줄",
+  "phone-hero": "휴대폰 넘김 배너의 제목",
+  "statement": "첫 화면 가운데의 큰 문장",
+  "hero-text": "PC 넘김 배너 제목 아래의 한 줄",
+  "list-title": "카드 목록과 대출 목록의 제목",
+  "app-banner": "첫 화면 앱 안내 사진 위의 글",
+  "rate": "대출의 금리와 한도",
+  "rank": "첫 세 대출의 순위 숫자",
+  "phone-section": "휴대폰 첫 화면의 구역 제목",
+  "compact-action": "휴대폰 넘김 배너의 알약 버튼 두 개",
+  "eyebrow": "첫 화면 큰 문장 위의 한 줄",
+  "card-name": "카드 목록의 카드 이름",
+  "card-benefit": "카드의 월 혜택, 고르지 않은 탭",
+  "label": "PC 첫 화면의 메뉴, 대출 목록의 정렬, 눈에 띄는 이름과 버튼",
+  "tile-title": "첫 화면 카드의 서비스 이름, 두 장점의 제목",
+  "body": "첫 화면의 본문, 상품 화면의 본문과 목록",
+  "lender": "금융사 이름",
+  "row-text": "대출 상품 이름, 카드의 혜택",
+  "small-bold": "조건 버튼, 고른 조건, 푸터의 제목",
+  "caption": "푸터 링크, 짧은 보조 글",
+  "partner-text": "제휴 안내 띠의 글",
+  "tag": "대출 특징을 적은 꼬리표",
+  "fee-tag": "카드의 연회비와 전월실적 꼬리표, 저작권 문구",
+  "footnote": "푸터의 회사 정보"
+ },
+ "parts": {
+  "Top bar, desktop home": {
+   "title": "PC 첫 화면 상단 바",
+   "use": "왼쪽에 로고, 이어서 굵은 검은 글자의 메뉴가 놓입니다. 아래에 줄이 없습니다.",
+   "on": "canvas"
+  },
+  "Top bar, phone": {
+   "title": "휴대폰 상단 바",
+   "use": "왼쪽에 로고, 오른쪽에 메뉴 버튼이 있습니다. 화면을 내려도 제자리에 있습니다.",
+   "on": "canvas"
+  },
+  "Filled pill, phone home": {
+   "title": "초록 알약 버튼, 휴대폰 첫 화면",
+   "use": "넘김 배너의 버튼 두 개 가운데 첫째입니다. 옅은 그림자가 있습니다.",
+   "on": "hero-mint"
+  },
+  "Outlined pill, phone home": {
+   "title": "흰 알약 버튼, 휴대폰 첫 화면",
+   "use": "초록 버튼 아래에 놓이는 둘째 버튼입니다. 흰 바탕에 초록 테두리와 초록 글자를 씁니다.",
+   "on": "#e7f6ef"
+  },
+  "Home tile": {
+   "title": "첫 화면 카드",
+   "use": "PC 첫 화면에 넷이 나란히 섭니다. 그림, 상품 종류, 서비스 이름 순서이고 옅은 그림자가 테두리 노릇을 합니다.",
+   "on": "canvas"
+  },
+  "Card row, card list": {
+   "title": "카드 한 줄, 카드 목록",
+   "use": "신용카드 하나입니다. 왼쪽에 카드 앞면을 세우고, 이름, 초록색 월 혜택, 회색 꼬리표 두 개, 혜택 두 줄, 이벤트 표시를 차례로 놓습니다.",
+   "on": "canvas"
+  },
+  "Issuer button, card list": {
+   "title": "카드사 선택 버튼, 카드 목록",
+   "use": "제목 옆에서 카드사를 고르는 조용한 버튼입니다. 옅은 테두리만 있고 채우지 않습니다.",
+   "on": "canvas"
+  },
+  "Filter button, loan list": {
+   "title": "조건 버튼, 대출 목록",
+   "use": "목록 위에 한 줄로 서는 조건입니다. 줄은 휴대폰 화면 밖으로 이어집니다.",
+   "on": "canvas"
+  },
+  "Order switch, loan list": {
+   "title": "정렬 바꾸기, 대출 목록",
+   "use": "금리순과 한도순이 나란히 있습니다. 고른 쪽은 짙고 다른 쪽은 회색입니다.",
+   "on": "canvas"
+  },
+  "One of the first three loans": {
+   "title": "첫 세 대출의 한 줄",
+   "use": "왼쪽에 순위 숫자와 메달이 있고, 메달은 금, 은, 동입니다. 이어서 금융사 표시와 이름, 상품 이름, 금리, 한도가 놓입니다.",
+   "on": "canvas"
+  },
+  "Loan row, loan list": {
+   "title": "대출 한 줄, 대출 목록",
+   "use": "넷째부터의 대출 하나입니다. 금융사 표시와 이름, 상품 이름, 금리와 한도가 놓이고, 특징이 있으면 아래에 회색 꼬리표로 붙습니다.",
+   "on": "canvas"
+  },
+  "Notice bar, loan list": {
+   "title": "안내 바, 대출 목록",
+   "use": "대출 목록 아래쪽에 떠 있고 화면을 내려도 제자리에 있습니다. 뒤가 살짝 비치는 짙은 바에 흰 글 한 줄과 초록 확인 글자가 놓입니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "kind of product": "상품 종류",
+  "service name": "서비스 이름",
+  "card name": "카드 이름",
+  "monthly benefit": "월 최대 혜택 45,000원",
+  "yearly fee": "연회비 15,000원",
+  "spending asked for": "전월실적 30만원 이상",
+  "first benefit": "편의점 5%",
+  "second benefit": "대중교통 10%",
+  "offer": "캐시백 행사",
+  "lender": "금융사 이름",
+  "loan name": "대출 상품 이름",
+  "rank": "1",
+  "interest rate": "5.12%",
+  "loan limit": "1억원",
+  "bank emblem": "은행 표시",
+  "feature": "상품 특징",
+  "way to apply": "비대면",
+  "notice": "안내 문장"
+ }
+}

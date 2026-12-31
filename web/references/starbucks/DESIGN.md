@@ -19,6 +19,9 @@ colors:
   gold: '#cba258'
   reserve: '#171717'
   on-reserve: '#f7f0e4'
+  deep-green: '#1e3932'
+  rewards-sage: '#e8e8d5'
+  rewards-brown: '#7a5231'
 typography:
   title:
     fontSize: 24px
@@ -97,6 +100,90 @@ typography:
     letterSpacing: '-0.16px'
     fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
     use: bar above the menu
+  phone-rewards-title:
+    fontSize: 28px
+    fontWeight: 700
+    lineHeight: 33.6px
+    letterSpacing: '-0.14px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: opening title of the Rewards page on a phone
+  phone-page-title:
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 33.24px
+    letterSpacing: '-0.14px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: title of the menu, headings of the Rewards page, on a phone
+  phone-title:
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 30.8px
+    letterSpacing: '-0.22px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: title in a part of the home page on a phone
+  band-title:
+    fontSize: 19px
+    fontWeight: 600
+    lineHeight: 33.25px
+    letterSpacing: '-0.19px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: sentence in the green band under the desktop header
+  footer-head:
+    fontSize: 19px
+    fontWeight: 400
+    lineHeight: 24.51px
+    letterSpacing: '-0.16px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: heading of a column in the desktop footer
+  phone-group:
+    fontSize: 19px
+    fontWeight: 700
+    lineHeight: 28.5px
+    letterSpacing: '-0.14px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: heading of a group in the phone menu, title of the status card
+  phone-lead:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 28px
+    letterSpacing: '-0.16px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: text under a title on the phone home page
+  phone-item:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: '-0.14px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: name in the phone menu, text under the opening title of Rewards
+  phone-action:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 16.8px
+    letterSpacing: '-0.14px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: buttons on a phone
+  phone-status-text:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 21px
+    letterSpacing: '-0.14px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: lines of the status card on a phone
+  phone-note:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 21px
+    letterSpacing: '-0.14px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: text of cards and steps on the Rewards page, on a phone
+  phone-tab:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 19.5px
+    letterSpacing: '-0.14px'
+    fontFamily: SoDoSans, Plus Jakarta Sans, sans-serif
+    use: tabs above the phone menu, conditions of Rewards
 rounded:
   pill: 50px
   group: 24px
@@ -266,16 +353,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-The Starbucks site is a wall of warm halves. On 2026-12-29 the home page of starbucks.com stacks full-width parts, each half photograph and half colour: the house green `#006242` with white text, or a cream (`#f5f1eb`) with green text. The text is centred, short, and set in SoDo Sans; the button under it is a thin green outline. Above them all a green band asks the one question that matters in the morning: start an order. [Home](https://www.starbucks.com/)
+Flat cream and deep green beside large photos of drinks, with thin-edged round buttons.
 
-Three greens share the work. `#006242` fills the green parts and the band under the header, with the button inside it. `#00754a` is the outline button, the filled button of the Rewards page and the focus ring. `#006241` is for the links in text. The Rewards page has a palette of its own around them: creams, a dark leaf green for headlines, gold and near-black for the higher levels.
+The home page is a stack of wide parts, each half photo and half flat colour: cream with green letters, or deep green with white ones. The parts have square corners and no shadow, and white lies between them. On a phone the photo goes on top and the text below it. The menu is plainer: white, a small cut-out of the drinks beside each name, a thin line under each heading, and a very dark green bar at the foot that asks for a café. The Rewards page is softer, with warm creams, large round corners and sketches in gold lines.
 
-**Key characteristics:**
-- Full-width parts, half picture and half colour, without rounded corners
-- Every button a full round with a thin edge, 33 to 41px high
-- SoDo Sans throughout, tightened by 1%; capitals and wide tracking only in the header
-- Cream in place of grey behind text
-- Large round corners (24 to 40px) on the Rewards page only
+- The greens share the work: a deep one fills the wide parts, a brighter one draws the buttons, and a very dark one is the bar at the foot of the phone menu.
+- On the home page the button takes its colour from what it lies on: a green edge on cream, white or a white edge on green, black in the white header.
+- In the parts of the home page the title is only a little larger than the text below it; its weight sets it apart. Both are centred and green on cream.
+- In the menu read on a phone a row is a small picture and a name. No price and no button stood in it.
+- On the Rewards page the status card is deep green with cream letters, and the benefits have line icons in front.
+
+This is our reading of the screens, not the company's own words.
+
+The look, the colours by role and the parts in this file were read on 30 December 2026 on starbucks.com, the edition for the United States: the home page on a desktop and on a phone, the menu and the Rewards page on a phone. The cookie notice was left as it was and is not described. The page of a single drink, the bag and the app were not read. about.starbucks.com refused, and the Korean site is not part of this file.
 
 ### Primary tasks
 
@@ -306,6 +396,38 @@ No design principles by Starbucks could be read. What the pages do, read on 2026
 The pages speak to guests who order for now and to members of Rewards at three levels. No individual persona was verified.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the pages, the header and the footer
+- `surface` (`#f5f1eb`): cream half of the parts of the home page
+- `band` (`#006242`): deep green parts and band of the home page, Green status card; letters on cream
+- `deep-green` (`#1e3932`): bar at the foot of the phone menu that asks for a café; text under the opening title of Rewards
+- `bar` (`#f9f9f9`): bar above the menu, conditions at the end of Rewards
+- `rewards-canvas` (`#fffcf7`): ground of the Rewards page
+- `rewards-surface` (`#f3e9d9`): opening of the Rewards page, tabs of what Stars buy, the part to join
+- `rewards-card` (`#f1ece4`): cards of partners on the Rewards page
+- `rewards-sage` (`#e8e8d5`): part of the Rewards page about the app
+
+**Text**
+- `rgba(0, 0, 0, 0.87)`: headings, names in the menu, links on white
+- `rgba(0, 0, 0, 0.58)`: links of the desktop footer, copyright line
+- `on-primary` (`#ffffff`): letters on green and on black
+- `rewards-ink` (`#2c3d28`): headings of the Rewards page
+- `rewards-text` (`#474542`): running text of the Rewards page
+- `on-reserve` (`#f7f0e4`): letters on the green status card
+- `rewards-brown` (`#7a5231`): line in capitals over the title of the Rewards page
+- `link` (`#006241`): links inside text on the Rewards page
+
+**Lines**
+- `rgba(0, 0, 0, 0.1)`: line under a heading of the menu, line across the footer
+- `bar-edge` (`#edebe9`): edge of the bar above the menu
+
+**Accents**
+- `primary` (`#00754a`): edge and letters of the thin-edged buttons, fill of the button to join on Rewards, line under the chosen tab
+- `ink` (`#000000`): button to join in the white header
+- `gold` (`#cba258`): card of Gold status
 
 ### Home and menu
 
@@ -362,7 +484,7 @@ Text on white is black with alpha: `rgba(0, 0, 0, 0.87)` for heads and text, `rg
 | `note` | SoDoSans | 14px | 21px | 400 | -0.16px | end of the footer; conditions of Rewards | 2026-12-29 |
 | `tab` | SoDoSans | 13px | 19.5px | 400 | -0.16px | bar above the menu | 2026-12-29 |
 
-- Almost all text is tightened by about 1%. Only the capitals of the header open, by 1.4px.
+- Almost all text is tightened by about 1%. The capitals of the header open by 1.4px; on a phone those over the title of Rewards open a little more.
 - 600 is for titles and buttons of the home page, 700 for the heads of the menu and of Rewards, 400 for reading.
 - The band under the header sets its button at 300, a weight the site does not serve; the page draws it in 400.
 
@@ -385,9 +507,22 @@ Text on white is black with alpha: `rgba(0, 0, 0, 0.87)` for heads and text, `rg
 
 Read at 1440px wide. The header is 100px high with the logo at the left. Parts of the home page fill the width, 420px high, split in two halves of 720px, with 32px of white between them; the green band is 110px high. On the Rewards page the content is 1264px wide and the three levels stand side by side as cards of 411px.
 
+### Columns and margins
+
+- www.starbucks.com, 1440 wide: content 1360px; 40px from the edge; 32px between blocks; pictures covered 28% of the page when it was read
+- www.starbucks.com, 390 wide: content 358px; 16px from the edge; 32px between blocks; pictures covered 28% of the page when it was read
+- www.starbucks.com/menu, 390 wide: content 358px; 16px from the edge; pictures covered 7% of the page when it was read
+- www.starbucks.com/rewards, 390 wide: content 358px; 16px from the edge; 32px between blocks; pictures covered 16% of the page when it was read
+
+### Pictures
+
+- Photo, in Part of the home page, desktop; Part of the home page, phone: Drinks and food close up, most of them on one strong colour, cut off at the edges of the part. No frame and no round corners.
+- Photo, in Group of the menu, phone: Two or so of a kind cut out on white, with a soft shadow at the foot.
+- Drawing, in Step of Rewards, phone; How to join, phone: Loose sketches in gold lines, without a fill.
+
 ### Responsive Behavior
 
-Only the desktop width of 1440px was read. How the header folds, and the sizes on a phone, are not known here.
+On a phone the header folds to the symbol and a menu sign. Each part of the home page puts its photo over its text, the columns of the footer fold into rows with a chevron, and the levels of Rewards stand beside each other and run past the edge of the screen. The parts read on a phone say so in their title.
 
 ## Elevation & Depth
 
@@ -429,11 +564,161 @@ Read at 1440 by 1000px with a real pointer and the Tab key. The site shows a coo
 - `partner-card`: A partner of Rewards, 411 by 282px.
 - `join-panel`: Free to join, easy to get started, 1264px wide.
 
----
-**Verified:** 2026-12-29
-**Tier 1 sources:** [home](https://www.starbucks.com/), [menu](https://www.starbucks.com/menu), [Rewards](https://www.starbucks.com/rewards); United States edition.
-**Earlier text:** until this day the file held values worked out from descriptions. None was kept without being read.
-**Conflicts unresolved:** none
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+
+### Top bar, desktop
+
+The symbol, four links in wide-set capitals, then a map pin with a link to find a café and two round buttons, one with an edge and one black.
+
+- part: 1440px × 100px · pad 0px 40px · gap 24px · pushed apart after 2 · row · fill canvas · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 2px 2px 0px, rgba(0, 0, 0, 0.07) 0px 0px 2px 0px
+  - logo (symbol): 51px × 51px
+  - 4 × text "MENU | REWARDS | GIFT CARDS | STARBUCKS® SHOP": header-menu · rgba(0, 0, 0, 0.9) · 40px after the one before
+  - icon (map-pin, fill): 15px × 21px · ink
+  - text "Find a café": header-action line 21px · rgba(0, 0, 0, 0.87) · 8px after the one before
+  - box: 78.5px × 32.8px · content in the middle · row · line 1px solid rgba(0, 0, 0, 0.87) · corner round · 20px after the one before
+    - text "Sign in": header-action · rgba(0, 0, 0, 0.87)
+  - box: 93.3px × 32.8px · content in the middle · row · fill ink · line 1px solid ink · corner round · 16px after the one before
+    - text "Join now": header-action · canvas
+
+### Part of the home page, desktop
+
+Half photo, half flat colour, from edge to edge. The next one has its sides the other way round, and further down the colour half is deep green with white letters.
+
+- part: 1440px × 420px · pad 0px 146.4px 0px 0px · pushed apart · row · fill surface
+  - picture (photo: drinks with whipped cream, wide, by the company): 720px × 420px
+  - column: gap 24px
+    - text (part title): title · band · centre
+    - text (part text): lead · band · 3 lines · centre
+    - box: 115.5px × 35.2px · content in the middle · row · line 1px solid primary · corner round · centre · 32.2px after the one before
+      - text "Order now": action · primary
+
+### Part of the home page, phone
+
+The same part on a phone: the photo on top, the text centred below it.
+
+- part: 390px × 495.1px · pad 0px 0px 32px · gap 32px · fill surface
+  - picture (photo: drinks with whipped cream, wide, by the company): full × 227.5px
+  - text (part title): phone-title · band · centre
+  - text (part text): phone-lead · band · 3 lines · centre · 23.9px after the one before
+  - box: 105.4px × 32.8px · content in the middle · row · line 1px solid primary · corner round · centre
+    - text "Order now": phone-action · primary
+
+### Tabs above the menu, phone
+
+Small words in a row on a pale grey bar. The one that is open has a thin line under it.
+
+- part: 356px × 51.5px · pad top 15.8px bottom 12px · gap 16px · row
+  - column: gap 3px
+    - text "Menu": phone-tab · rgba(0, 0, 0, 0.87)
+    - box: 35px × 1px · line 0 | 0 | 1px solid rgba(0, 0, 0, 0.87) | 0
+  - 3 × text "Featured | Previous | Favorites": phone-tab · rgba(0, 0, 0, 0.87) · top
+
+### Group of the menu, phone
+
+A bold heading, a thin line, then one row for each kind: a small cut-out on white and the name.
+
+- part: 358px × 277.5px · pad 0px 0px 24px · gap 32px
+  - text (group name): phone-group · rgba(0, 0, 0, 0.87)
+  - box: full × 1px · line 1px solid rgba(0, 0, 0, 0.1) | 0 | 0 | 0 · 16.8px after the one before
+  - row: gap 16px
+    - picture (photo: iced drinks, square, product shot on #ffffff): 72px × 72px · ground canvas
+    - text (kind of drink or food): phone-item · rgba(0, 0, 0, 0.87)
+  - row: gap 16px
+    - picture (photo: hot drinks, square, product shot on #ffffff): 72px × 72px · ground canvas
+    - text (kind of drink or food): phone-item · rgba(0, 0, 0, 0.87)
+
+### Bar to choose a café, phone
+
+Stays at the foot of the phone menu. On the left a line of text with a chevron, where one chooses a café; on the right a bag with a round handle.
+
+- part: 390px × 74px · content in the middle · gap 26px · row · fill deep-green
+  - box: 302px × 25px · pad 0px 4px 4.5px 0px · pushed apart · row · shadow rgba(255, 255, 255, 0.3) 0px -1.5px 0px 0px inset
+    - text "For item availability, choose a café": phone-note · rgba(255, 255, 255, 0.7)
+    - icon (chevron-down, light): 10px × 5px · canvas
+  - icon (own shape): 28px × 31px · #bbc4c1
+
+### Opening of Rewards, phone
+
+A line in brown capitals, the title, a short text and the filled green button, all centred. The photo below is cut to a tall oval.
+
+- part: 358px × 727.5px · pad 0px 7.5px · gap 16px
+  - text "STARBUCKS® REWARDS": 16px/700 line 24px track 1.6px · rewards-brown · centre
+  - text (opening title): phone-rewards-title · rewards-ink · 2 lines · centre
+  - text (opening text): phone-item · deep-green · 3 lines · centre
+  - box: 93.5px × 33px · content in the middle · row · fill primary · line 1px solid primary · corner round · centre
+    - text "Join now": phone-action · canvas
+  - picture (photo: coffee with milk poured in, tall, by the company): full × 443.3px · 40px after the one before
+
+### Tabs of Stars, phone
+
+What a number of Stars buys, one tab for each number. The chosen one stands on a thick green line.
+
+- part: 390px × 45px · pad top 7.5px left 16px · gap 22px · row
+  - column: gap 13px
+    - text "25★": 14px/700 line 21px · rewards-ink · centre
+    - box: 52.1px × 4px · fill primary
+  - 5 × text "60★ | 100★ | 200★ | 300★ | 400★": 14px/700 line 21px · rewards-ink · top · 10.8px after the one before
+
+### Status card, phone
+
+One level of Rewards with its list of benefits, each behind a line icon. Leaves and berries lie faintly along the foot. The card beside it, for Gold status, is gold.
+
+- part: 319px × 601.5px · pad 15.3px 0px 0px · gap 16px · fill band · corner 32px
+  - text (level): phone-group · on-reserve · centre
+  - text (Stars it takes): phone-status-text · on-reserve · centre · 4.3px after the one before
+  - row: gap 12px · set in 16.5px · 8px after the one before
+    - icon (own shape): 23.5px × 19px · on-reserve
+    - text (benefit): phone-status-text · on-reserve
+  - row: gap 14px · set in 19px · 19px after the one before
+    - icon (star, regular): 19px × 18px · on-reserve
+    - text (benefit): phone-status-text · on-reserve
+  - row: gap 13px · set in 18.5px · 19px after the one before
+    - icon (history, regular): 20.5px × 19px · on-reserve
+    - text (benefit): phone-status-text · on-reserve · 2 lines
+  - row: gap 13px · set in 19px 31.1px
+    - icon (own shape): 20px × 21px · on-reserve · top
+    - text (benefit): phone-status-text · on-reserve · 2 lines
+  - row: gap 14px · set in 19.5px 23.3px
+    - icon (trophy, regular): 18.5px × 20px · on-reserve · top
+    - text (benefit): phone-status-text · on-reserve · 2 lines
+  - row: gap 12px · set in 23.5px
+    - icon (own shape): 16.5px × 22px · on-reserve · top
+    - text (benefit): phone-status-text · on-reserve · 2 lines
+  - row: gap 18px · set in 20px
+    - icon (own shape): 14.5px × 20px · on-reserve
+    - text (benefit): phone-status-text · on-reserve
+  - picture (drawing: leaves with berries, wide, by the company): full × 76.1px · corner 32px · 114.4px after the one before
+
+### Partner card, phone
+
+The logo of a partner, what linking the two accounts brings, and a thin-edged button that leads to another site. 16px to the one below.
+
+- part: 358px × 274px · pad 24px 32px 32px · gap 22px · fill rewards-card · corner 32px
+  - picture (logo: partner logo, wide, by the company): 220px × 96px · ground rewards-card · centre
+  - text (what linking brings): phone-note · rewards-text · 2 lines · centre
+  - box: 137.5px × 34px · pad 0px 19.4px 0px 17px · gap 7px · row · line 1px solid primary · corner round · centre · 24.5px after the one before
+    - text "View details": phone-action · primary
+    - icon (external-link, regular): 12.5px × 12.5px · primary
+  - text (number): 10.5px/400 line 0px track -0.14px · rewards-text · laid over at bottom 104.7px right 61.2px
+
+### Step of Rewards, phone
+
+One of three steps under each other: a sketch in gold lines, a short bold name and a text, all centred.
+
+- part: 310px × 207px · pad 16px 24px 16.5px · gap 8px
+  - picture (drawing: sketch of gold stars, square, by the company): 72px × 72px · centre
+  - text (step name): 16px/700 line 24px track -0.14px · rewards-ink · centre
+  - text (step text): phone-note · rewards-text · 3 lines · centre
+
+### How to join, phone
+
+One of three beside each other in the part that asks to join: a gold sketch and a few bold words. 3 stand beside each other, 16px apart.
+
+- part: 115px × 124px · pad 0px 0px 10.5px · gap 20px
+  - picture (drawing: sketch of a person, square, by the company): 53px × 52px · centre
+  - text (way to join): 14px/700 line 21px track -0.14px · rewards-ink · 2 lines · centre
 
 ### States
 
@@ -463,8 +748,8 @@ The filled Join now of the Rewards page did not change under the pointer. Disabl
 ### Don't
 
 - Don't round the corners of the parts of the home page.
-- Don't set headlines in capitals; only the header has them.
-- Don't use gold or near-black outside the levels of Rewards.
+- Don't set headlines in capitals; they were seen in the menu of the header and on the line over the title of Rewards.
+- Don't use gold or near-black outside the Rewards page.
 - Don't use the greens as if they were one.
 
 ## Voice & Tone
@@ -484,4 +769,4 @@ Warm and brief, like a note on a board: a title with a wink ("One last toast bef
 
 - The history of the company is missing: about.starbucks.com refused the reading.
 - The page of a single drink, the bag and the app were not read.
-- The pages on a phone were not read.
+- On a phone the home page, the menu and the Rewards page were read at rest; no order was started and no level but Green was seen whole.

@@ -995,6 +995,170 @@
             "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-text.json"
           }
         }
+      },
+      {
+        "brandFamily": "HyundaiSansHeadKRR",
+        "script": "latin",
+        "family": "Geist",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Geist",
+        "reason": {
+          "ko": "400 굵기 그대로 진하기와 너비가 거의 같습니다.",
+          "en": "At its own 400 it is as dark and as wide."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7465,
+          "avgAdvance": 0.4731,
+          "weightRange": "100–900, variable wght axis",
+          "classification": "neo-grotesk",
+          "delta": {
+            "xHeightRatio": 0.0097,
+            "avgAdvance": -0.0004,
+            "score": 0.0055,
+            "texture": 0.0099,
+            "inkDensity": 0.2052,
+            "brandInkDensity": 0.2073,
+            "brandXHeightRatio": 0.7368,
+            "brandAvgAdvance": 0.4735,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400",
+            "drawnAt": "400",
+            "sizePx": 16,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.hyundai.com/kr/ko/e",
+            "measured": "2026-12-31",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-head-regular.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "HyundaiSansHeadKRR",
+        "script": "hangul",
+        "family": "Pretendard Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+        "reason": {
+          "ko": "500 굵기로 쓰면 진하기가 거의 같고 너비도 비슷합니다.",
+          "en": "At 500 it is as dark as the Regular of Head, and a hair wider."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8538,
+          "avgAdvance": 0.7314,
+          "weightRange": "45–920, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": 0.0094,
+            "avgAdvance": 0.0053,
+            "score": 0.008,
+            "texture": 0.0185,
+            "inkDensity": 0.2716,
+            "brandInkDensity": 0.2692,
+            "brandXHeightRatio": 0.8444,
+            "brandAvgAdvance": 0.7261,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400",
+            "drawnAt": "500",
+            "sizePx": 16,
+            "rule": "no eligible Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.hyundai.com/kr/ko/e",
+            "measured": "2026-12-31",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-head-regular-hangul.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "HyundaiSansTextKRR",
+        "script": "latin",
+        "family": "Red Hat Display",
+        "provider": "google",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300..900&display=swap",
+        "licence": "OFL-1.1",
+        "source": "https://fonts.google.com/specimen/Red+Hat+Display",
+        "reason": {
+          "ko": "400 굵기 그대로 진하기와 너비가 비슷합니다. 소문자가 조금 작습니다.",
+          "en": "At its own 400 it is nearly as dark and as wide. The small letters are a little smaller."
+        },
+        "metrics": {
+          "xHeightRatio": 0.7157,
+          "avgAdvance": 0.4531,
+          "weightRange": "300–900, variable wght axis",
+          "classification": "geometric",
+          "delta": {
+            "xHeightRatio": -0.0137,
+            "avgAdvance": -0.0047,
+            "score": 0.0124,
+            "texture": 0.0254,
+            "inkDensity": 0.1803,
+            "brandInkDensity": 0.185,
+            "brandXHeightRatio": 0.7294,
+            "brandAvgAdvance": 0.4578,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+            "sample": "The quick brown fox jumps over the lazy dog",
+            "weights": "400",
+            "drawnAt": "400",
+            "sizePx": 16,
+            "rule": "best Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.hyundai.com/kr/ko/e",
+            "measured": "2026-12-31",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-text-regular.json"
+          }
+        }
+      },
+      {
+        "brandFamily": "HyundaiSansTextKRR",
+        "script": "hangul",
+        "family": "Pretendard Variable",
+        "provider": "other",
+        "label": "substitute — not the brand face",
+        "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+        "licence": "OFL-1.1",
+        "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+        "reason": {
+          "ko": "400 굵기 그대로 쓰면 조금 옅고 너비는 비슷합니다.",
+          "en": "At its own 400 it is a little lighter and nearly as wide."
+        },
+        "metrics": {
+          "xHeightRatio": 0.8459,
+          "avgAdvance": 0.7328,
+          "weightRange": "45–920, variable wght axis",
+          "classification": "not stated by a first-party source",
+          "delta": {
+            "xHeightRatio": -0.0183,
+            "avgAdvance": 0.0067,
+            "score": 0.0129,
+            "texture": 0.0339,
+            "inkDensity": 0.2288,
+            "brandInkDensity": 0.2428,
+            "brandXHeightRatio": 0.8642,
+            "brandAvgAdvance": 0.7261,
+            "brandClassification": "not stated by a first-party source",
+            "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+            "sample": "다람쥐 헌 쳇바퀴에 타고파",
+            "weights": "400",
+            "drawnAt": "400",
+            "sizePx": 16,
+            "rule": "no eligible Google Fonts candidate",
+            "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+            "page": "https://www.hyundai.com/kr/ko/e",
+            "measured": "2026-12-31",
+            "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-text-regular.json"
+          }
+        }
       }
     ],
     "hyundaicard": [

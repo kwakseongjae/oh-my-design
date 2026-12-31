@@ -1,0 +1,129 @@
+{
+ "read": "2026-12-31",
+ "colors": {
+  "on-primary": "화면과 트림 카드 안 상자의 바탕. 남색과 청록 위의 글자",
+  "warm-ground": "첫 화면과 몇몇 구역의 바탕, 기능 사진 아래 글 상자",
+  "sand": "내 차 만들기의 머리. 회사 정보 판의 테두리",
+  "trim-fill": "트림 카드의 바탕",
+  "tag-off": "적용되지 않은 장비 위의 꼬리표",
+  "tag-change": "바꿀 수 있는 장비 위의 꼬리표",
+  "tag-rest": "색상 위에서 고르지 않은 트림",
+  "footer-fill": "PC와 휴대폰의 푸터",
+  "rgba(31, 45, 61, 0.4)": "카드와 사진 위의 네모난 화살표 버튼",
+  "ink": "제목, 차 이름, 본문, 메뉴",
+  "grey": "시작 가격, 고르지 않은 탭, 첫 화면 구역의 소개 글",
+  "shortcut-ink": "PC 첫 화면 바로가기의 이름",
+  "utility": "회사 정보 판의 링크",
+  "footer-text": "푸터의 링크와 안내",
+  "rgba(0, 0, 0, 0.5)": "내 차 만들기에서 아직 가지 않은 단계",
+  "line-soft": "트림 카드와 상점 상품의 테두리, 판 안의 줄",
+  "line": "휴대폰 상단 바 아래와 새 구역 위의 줄",
+  "primary": "주된 버튼, 차종 목록에서 고른 차종, 위쪽 줄에서 고른 탭, 트림 카드 위의 현재 점, 첫 화면의 링크",
+  "accent-teal": "둘째 줄에서 고른 탭, 고른 보기와 구동방식, 첫 화면의 점, NEW 표시, 알약 버튼",
+  "tag-off-ink": "적용되지 않은 장비를 알리는 글자",
+  "tag-change-ink": "바꿀 수 있는 장비를 알리는 글자"
+ },
+ "type": {
+  "model-hero": "PC 첫 화면 맨 위의 차 이름",
+  "display-h2": "PC 첫 화면의 구역 제목",
+  "phone-model": "휴대폰에서 사진 위에 놓는 차 이름",
+  "model-name": "PC 첫 화면 카드의 차 이름",
+  "phone-section": "모델 화면의 구역 제목",
+  "promo-title": "이벤트 제목",
+  "phone-subsection": "모델 화면 구역 안의 작은 제목",
+  "trim-name": "트림 이름",
+  "lineup-title": "차종 목록에서 무리 위의 차종 이름",
+  "phone-price": "모델 사진 위의 시작 가격",
+  "feature-title": "모델 화면의 기능 제목",
+  "long-text": "PC 첫 화면 구역 제목 아래의 소개 글",
+  "phone-lead": "모델 화면의 소개 글",
+  "pill": "휴대폰의 알약 버튼",
+  "quick-action": "PC 첫 화면 바로가기의 이름",
+  "phone-text": "모델 화면의 본문",
+  "option-name": "트림 카드의 장비 이름",
+  "small-action": "내 차 만들기 트림 카드의 버튼, 소식의 주제 칩",
+  "footer-note": "푸터의 수상과 인증 안내",
+  "status-tag": "트림 카드 장비 위의 꼬리표",
+  "note": "내 차 만들기의 작은 안내 글"
+ },
+ "parts": {
+  "First screen of a model, phone": {
+   "title": "모델 첫 화면, 휴대폰",
+   "use": "화면 끝까지 닿는 세로 사진입니다. 왼쪽 위 하늘 자리에 한 줄 소개, 차 이름, 시작 가격이 놓입니다.",
+   "on": "on-primary"
+  },
+  "Car in the lineup, phone": {
+   "title": "차종 목록의 차, 휴대폰",
+   "use": "둘씩 나란히 섭니다. 옆에서 본 차와 이름이 있고 대부분 시작 가격이 붙습니다. 새 차에는 표시가, 일부에는 온라인 구매 링크가 더 있습니다.",
+   "on": "on-primary"
+  },
+  "Section tabs, model page": {
+   "title": "구역 탭, 모델 화면",
+   "use": "모델 사진 아래 둘째 줄의 탭입니다. 고른 것은 청록 글자에 굵은 밑줄이 붙습니다.",
+   "on": "on-primary"
+  },
+  "Feature, model page": {
+   "title": "기능 소개, 모델 화면",
+   "use": "휴대폰 폭을 다 쓰는 사진 아래, 따뜻한 미색 바탕에 제목과 글이 놓입니다.",
+   "on": "warm-ground"
+  },
+  "Chosen view, model page": {
+   "title": "고른 보기, 모델 화면",
+   "use": "색상 위에서 외장과 내장을 바꿔 봅니다. 고른 쪽은 청록으로 채우고, 다른 쪽은 흰 바탕에 회색 테두리입니다. 둘 다 각집니다.",
+   "on": "on-primary"
+  },
+  "Top bar of the configurator, phone": {
+   "title": "내 차 만들기 상단 바, 휴대폰",
+   "use": "흰색 대신 모래색 바탕입니다. 로고, 작은 화살표가 붙은 모델 이름, 그 아래에 두 단계가 놓입니다. 아직 가지 않은 단계는 글자가 절반으로 옅습니다.",
+   "on": "on-primary"
+  },
+  "Trim card, configurator": {
+   "title": "트림 카드, 내 차 만들기",
+   "use": "트림 하나를 휴대폰 폭에 맞춰 보여 줍니다. 이름과 둥근 선택 표시, 가격 두 줄, 차, 휠, 장비 넷, 버튼 둘 순서입니다. 적용되지 않은 장비는 청회색 꼬리표와 회색 선 그림이고, 바꿀 수 있는 장비는 하늘색 꼬리표에 청록 더하기 표시가 붙습니다. 양쪽 끝에는 다음 트림으로 넘기는 네모난 화살표가 얹힙니다.",
+   "on": "on-primary"
+  },
+  "Second button, trim card": {
+   "title": "둘째 버튼, 트림 카드",
+   "use": "흰 바탕에 남색 테두리와 남색 글자입니다. 채운 버튼 바로 위에 같은 폭으로 놓입니다.",
+   "on": "trim-fill"
+  },
+  "Main button, trim card": {
+   "title": "주된 버튼, 트림 카드",
+   "use": "카드 폭을 거의 다 쓰는 남색 버튼이고 모서리를 조금 굴립니다.",
+   "on": "trim-fill"
+  },
+  "Teal pill, configurator": {
+   "title": "청록 알약 버튼, 내 차 만들기",
+   "use": "트림 카드 아래에 둘이 나란히 서는 도움 버튼입니다. 청록 아이콘과 글자, 청록 테두리, 오른쪽 아래로 옅은 그림자가 있습니다.",
+   "on": "on-primary"
+  },
+  "Shortcut, desktop home": {
+   "title": "바로가기, PC 첫 화면",
+   "use": "첫 화면 아래쪽에 견적, 상담, 시승 등이 한 줄로 섭니다. 가는 선 그림 아래에 짧은 이름이 붙습니다.",
+   "on": "#f5f2f0"
+  },
+  "Choice by age, desktop home": {
+   "title": "나이대 고르기, PC 첫 화면",
+   "use": "많이 팔린 차를 구매자 나이대로 나눠 봅니다. 고른 것은 청록이고, 사이에 가는 세로줄이 섭니다.",
+   "on": "on-primary"
+  }
+ },
+ "slots": {
+  "one line about the car": "차를 소개하는 한 줄",
+  "model name": "차 이름",
+  "starting price": "45,000,000원 부터",
+  "lowest price": "2,350 만원~",
+  "link to an online shop": "온라인 구매 바로가기",
+  "name of the feature": "기능 이름",
+  "text about the feature": "기능 설명",
+  "first step": "01",
+  "second step": "02",
+  "trim name": "트림 이름",
+  "wheels": "19인치 휠",
+  "equipment": "장비 이름",
+  "equipment to change": "바꿀 수 있는 장비",
+  "price before tax benefit": "52,000,000 원",
+  "price after tax benefit": "49,400,000 원",
+  "task": "바로가기"
+ }
+}

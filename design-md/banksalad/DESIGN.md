@@ -8,6 +8,21 @@ colors:
   secondary: '#555c68'
   muted: '#9fa4b0'
   line: '#f0f2f5'
+  section-band: '#f6f7f9'
+  partner-band: '#f0f6f8'
+  hero-mint: '#eafaf3'
+  tag-fill: '#ebeef2'
+  filter-fill: '#f4f5f7'
+  ink-strong: '#191b1f'
+  home-ink: '#272a30'
+  filter-ink: '#333a44'
+  card-ink: '#444b55'
+  neutral: '#606874'
+  fee-ink: '#646d7a'
+  partner-ink: '#5c818a'
+  company-ink: '#878e9c'
+  tab-rest: '#bbc0ca'
+  border: '#e5e8ed'
 typography:
   heading:
     fontSize: 20px
@@ -21,21 +36,22 @@ typography:
     fontWeight: 400
     lineHeight: 1.5
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Shared product body and list content (read 2026-07-12)
+    use: running text of the home page, body and lists of the product pages
+    letterSpacing: '-0.08px'
   label:
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.625
     letterSpacing: '-0.08px'
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Prominent product labels and actions (read 2026-07-12)
+    use: menu of the desktop home, order of the loan list, prominent labels and buttons
   caption:
     fontSize: 14px
     fontWeight: 500
     lineHeight: 1.43
     letterSpacing: '-0.07px'
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Product metadata and helper text (read 2026-07-12)
+    use: links of the footer, short supporting lines
   hero:
     fontSize: 52px
     fontWeight: 700
@@ -62,11 +78,140 @@ typography:
     letterSpacing: '-0.06px'
     fontFamily: Pretendard, Asta Sans, sans-serif
     use: footer and company details
+  hero-figure:
+    fontSize: 52px
+    fontWeight: 800
+    lineHeight: 60px
+    letterSpacing: 0.5px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: bold line of the desktop carousel
+  hero-lead:
+    fontSize: 52px
+    fontWeight: 500
+    lineHeight: 60px
+    letterSpacing: 0.5px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: lighter first line of the desktop carousel
+  phone-hero:
+    fontSize: 36px
+    fontWeight: 700
+    lineHeight: 41px
+    letterSpacing: 0.5px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: headline of the phone carousel
+  hero-text:
+    fontSize: 24px
+    fontWeight: 500
+    lineHeight: 28px
+    letterSpacing: 0.5px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: line under the headline of the desktop carousel
+  list-title:
+    fontSize: 24px
+    fontWeight: 800
+    lineHeight: 32px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: title of the card list and the loan list
+  app-banner:
+    fontSize: 24px
+    fontWeight: 500
+    lineHeight: 32px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: words over the photo of the app on the home page
+  rate:
+    fontSize: 22px
+    fontWeight: 800
+    lineHeight: 32px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: rate and limit of a loan
+  rank:
+    fontSize: 20px
+    fontWeight: 800
+    lineHeight: 28px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: number of the first three loans
+  phone-section:
+    fontSize: 20px
+    fontWeight: 500
+    lineHeight: 28px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: section title of the phone home
+  eyebrow:
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 26px
+    letterSpacing: '-0.09px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: line above a statement of the home page
+  card-name:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 28px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: name of a card on the card list
+  card-benefit:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 26px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: monthly benefit of a card, tab not chosen
+  tile-title:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 24px
+    letterSpacing: '-0.08px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: service names on the home tiles, headings of the two strengths
+  lender:
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 23px
+    letterSpacing: '-0.07px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: name of a lender
+  row-text:
+    fontSize: 15px
+    fontWeight: 500
+    lineHeight: 23px
+    letterSpacing: '-0.07px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: name of a loan, benefits of a card
+  small-bold:
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 20px
+    letterSpacing: '-0.07px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: filter buttons, chosen filters, headings of the footer
+  partner-text:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 21px
+    letterSpacing: '-0.07px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: text on the band for partners
+  tag:
+    fontSize: 13px
+    fontWeight: 700
+    lineHeight: 18px
+    letterSpacing: '-0.06px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: tags with the features of a loan
+  fee-tag:
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 20px
+    letterSpacing: '-0.06px'
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: fee and spending tags of a card, copyright line
 rounded:
   chip: 6px
   action: 16px
   card: 24px
   full: 9999px
+  tile: 2px
+  tag: 8px
+  filter: 12px
 spacing:
   sm: 8
   md: 12
@@ -84,7 +229,6 @@ components:
     hover: 'overlay ::after #000000 opacity 0→0.04; bg stays #06a96c'
     pressed: 'overlay ::after #000000 opacity 0→0.04 (same as hover)'
     focus: 'no visible indication: outline none and no other property changes (measured 2026-09-29)'
-    states: default captured 2026-07-12; hover, pressed and keyboard focus measured 2026-09-29 on the same loan-flow button (real :hover, :active, and Tab to :focus-visible); every change is instant (transition all 0s)
     use: Full-width primary action in the public interest-rate flow
   filter-chip:
     type: button
@@ -112,7 +256,6 @@ components:
     hover: no visible change (measured 2026-09-29)
     pressed: no visible change (measured 2026-09-29)
     focus: 'no visible indication: outline none and no other property changes (measured 2026-09-29)'
-    states: default captured 2026-07-12; hover, pressed and keyboard focus measured 2026-09-29; the expanded state was not opened
     use: Expandable disclosure row on a public card product detail
   gnb-link:
     type: tab
@@ -124,7 +267,6 @@ components:
     hover: 'fg #13bd7e'
     pressed: 'fg #13bd7e'
     focus: 'no visible indication: outline none and no other property changes (measured 2026-09-29)'
-    states: 'hover and pressed state samples captured 2026-07-12 on all 11 header links across four surfaces (44 of 44 read fg #13bd7e); re-measured 2026-09-29 on ''카드'' with real :hover and :active; keyboard focus measured 2026-09-29'
     use: Sticky desktop header menu link (카드, 대출, 예적금, 무료 건강 검사 …)
   hero-pill-cta:
     type: button
@@ -138,7 +280,6 @@ components:
     hover: no visible change (measured 2026-09-29)
     pressed: no visible change (measured 2026-09-29)
     focus: 'no visible indication: outline none and no other property changes (measured 2026-09-29)'
-    states: default captured 2026-07-12; hover, pressed and keyboard focus measured 2026-09-29 (the hero carousel auto-advances, so the pill was read 1.5 s after load)
     use: Home hero carousel pill '뱅크샐러드 사용해보기'; other slides recolour the same pill
   hero-outline-pill:
     type: button
@@ -153,7 +294,6 @@ components:
     hover: no visible change (measured 2026-09-29)
     pressed: no visible change (measured 2026-09-29)
     focus: 'no visible indication: outline none and no other property changes (measured 2026-09-29)'
-    states: default captured 2026-07-12; hover, pressed and keyboard focus measured 2026-09-29 in a run with this control alone
     use: Home hero secondary pill '서비스 더 알아보기'
   safety-link-card:
     type: card
@@ -168,7 +308,6 @@ components:
     hover: no visible change (measured 2026-09-29)
     pressed: no visible change (measured 2026-09-29)
     focus: 'no visible indication: outline none and no other property changes (measured 2026-09-29)'
-    states: default captured 2026-07-12 (three link cards, 564px and 272px wide); hover, pressed and keyboard focus measured 2026-09-29 on the first
     use: Customer-safety report link card (명의 도용 의심 …); a different element from safety-card, the 158px guidance list card
   carousel-indicator:
     type: button
@@ -176,7 +315,7 @@ components:
     rounded: 9999px
     size: 36px x 8px
     shadow: 0 2px 8px rgba(0,0,0,0.1)
-    states: default captured 2026-07-12 (the current page's dot); the 2026-09-29 survey reads the other dots at 8px x 8px; no pointer-state sample
+    states: read at rest only
     use: Home hero banner page dot ('N페이지 배너 보기')
   footer-link:
     type: tab
@@ -225,19 +364,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Banksalad is a Korean data-driven financial platform that helps people compare products, understand credit and spending, and connect finance with a broader health-asset proposition. Its current public web surfaces feel informational rather than decorative: a white `#ffffff` canvas, dense but readable Pretendard typography, near-black `#111111` content, and green actions that keep comparison and next steps visible. The most repeated current accent is `#13bd7e`, while a consequential full-width loan action uses the deeper `#06a96c`. This reference follows the live product surfaces and the official Banksalad Product Language publications separately, preserving BPL's collaboration philosophy without pretending its 2020 component values are necessarily identical to today's public web implementation.
+White lists with heavy black figures, and green on benefits, counts and chosen filters.
 
-Current geometry is role-specific rather than governed by one sharp-corner default. The content directory uses a compact 6px green chip, the public loan action uses a 16px radius, customer-safety cards use 24px corners with a `#f0f2f5` border, and a carousel indicator uses a full pill. Plain lists and disclosure rows remain square. The earlier claim that 2px was the dominant current system came from a legacy CSS bundle and is not promoted in this pass.
+The rows of the card and loan lists lie straight on white. Loans are parted by a hairline, cards by empty space. In a loan row the rate and the limit are the largest letters, near black. In a card row the monthly benefit stands in green under the name. The home page is looser: centred statements, a carousel whose ground was sky blue on the desktop and mint on the phone, and drawings beside photos.
 
-Typography is consistently Pretendard across the five inspected surfaces. The collector matched loaded Pretendard font faces to 603 visible elements spanning body, headings, buttons, cards, and list items. `swiper-icons` was declared but not used for visible text. BM JUA was not declared or visibly used in this fresh capture, so it is not a current UI or marketing token; its earlier promotion has been removed. The observed hierarchy relies mainly on 16px body and labels, 14px supporting copy, and 18–20px headings with 400/500/700 weights.
+- The rate and the limit of a loan stand beside each other in one size and weight, both without colour.
+- On the card list a chosen filter is told by bold green letters, without a box around it.
+- The first three loans carry a number and a medal in gold, silver and bronze.
+- Small facts sit in grey tags: round ones for the fee and the spending a card asks for, softer corners for the features of a loan.
+- Pale grey bands part some sections of the home page.
 
-**Key Characteristics:**
-- Loaded Pretendard across all five current public web surfaces
-- Current accent `#13bd7e`; deeper action green `#06a96c`
-- White `#ffffff` canvas with `#111111` foreground, `#555c68` secondary text, and `#9fa4b0` muted metadata
-- Role-specific 6px / 16px / 24px / full-pill geometry
-- 8px, 12px, 16px, and 24px as recurring useful spacing values
-- Public product evidence covers buttons, cards, and list/disclosure rows; inputs, charts, dialogs, and authenticated app states remain unpromoted
+This is our reading of the screens, not the company's own words.
+
+The look, the colours by role, the parts and the columns rest on the home page at two widths and on the card and loan lists at phone width, read at the end of December 2026. Each list was read for its first 12,000 pixels. What this file says about the loan action, the safety page, the contents page and the card detail comes from earlier readings. The app was not read, and www.banksaladfs.com refused the visit.
 
 ### Primary tasks
 
@@ -278,6 +417,38 @@ Banksalad does not publish validated demographic personas in the sources used fo
 These are observable jobs, not invented people. Names, ages, quotes, income, behavior frequency, and authenticated-app habits require separate user research.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the pages, rows and tiles; letters on green
+- `section-band` (`#f6f7f9`): bands between the sections of the home page
+- `partner-band` (`#f0f6f8`): band with a word to partners, above the footer of the home page
+- `hero-mint` (`#eafaf3`): ground of the green slide in the carousel of the phone home
+- `tag-fill` (`#ebeef2`): tags with the features of a loan
+- `filter-fill` (`#f4f5f7`): filter buttons of the loan list
+
+**Text**
+- `ink-strong` (`#191b1f`): headlines, rates, limits, names of lenders
+- `foreground` (`#111111`): menu of the desktop home, headings of the footer
+- `home-ink` (`#272a30`): text and tiles of the home page; filters not chosen on the card list
+- `filter-ink` (`#333a44`): filter buttons and the chosen order on the loan list
+- `card-ink` (`#444b55`): names and benefits on the card list
+- `secondary` (`#555c68`): links of the footer
+- `neutral` (`#606874`): line above a statement, tags of a loan, issuer button
+- `fee-ink` (`#646d7a`): fee and spending tags of a card; line under the chosen tab
+- `partner-ink` (`#5c818a`): text on the band for partners
+- `company-ink` (`#878e9c`): company details at the foot of the page
+- `muted` (`#9fa4b0`): order not chosen on the loan list
+- `tab-rest` (`#bbc0ca`): tab not chosen at the top of the card list
+
+**Lines**
+- `line` (`#f0f2f5`): line between two loans; also the fill of the fee tags of a card
+- `border` (`#e5e8ed`): outline of the issuer button, line in the phone footer
+
+**Accents**
+- `primary` (`#13bd7e`): pills of the phone home, benefit figures and counts of the lists
+- `action` (`#06a96c`): chosen filters and the event badge on the card list; the loan action of an earlier reading
 
 ### Primary
 - **Current accent** (`#13bd7e`): repeated green text and border color across home, contents, loan, and card-detail surfaces.
@@ -322,8 +493,8 @@ The page asks for `Pretendard, -apple-system, system-ui, Roboto, "Helvetica Neue
 | `caption` | Pretendard | 14px | 20.02px | 500 | -0.07px | Product metadata and helper text | 2026-07-12 |
 | `footnote` | Pretendard | 12px | 18px | 500 | -0.06px | footer and company details | 2026-12-29 |
 
-- 400 is for reading, 500 for supporting lines and 700 for what a person decides on.
-- Text up to 16px is set a hair tight (-0.06 to -0.08px); the 52px headline is set a little open (+0.5px).
+- 400 is for reading, 500 for supporting lines, 700 for names and buttons, and 800 for the rates, limits and titles of the lists.
+- Most text up to 16px is set a hair tight (-0.06 to -0.08px); names and benefits on the card list are not. The 52px headline is set a little open (+0.5px).
 - banksalad.com/contents, read in July, answered 404 on 2026-12-29.
 
 | Evidence class | Banksalad status |
@@ -341,6 +512,20 @@ The page asks for `Pretendard, -apple-system, system-ui, Roboto, "Helvetica Neue
 - **Safe default (not the brand face):** none listed; install Pretendard itself.
 
 ## Layout
+
+### Columns and margins
+
+- www.banksalad.com, 1440 wide: content 958px; 241px from the edge; 12px between blocks; pictures covered 26% of the page when it was read
+- www.banksalad.com, 390 wide: content 370px; 10px from the edge; 12px between blocks; pictures covered 32% of the page when it was read
+- www.banksalad.com/chart/cards, 390 wide: pictures covered 6% of the page when it was read
+- www.banksalad.com/chart/loans, 390 wide: content 350px; 20px from the edge; pictures covered 3% of the page when it was read
+
+### Pictures
+
+- Drawing, in Home tile: Renderings of cards, shields and a torch on a plain or fading ground; one of the four is a photo of hands on a phone. They fill the top of the tile from edge to edge.
+- Photo, in Card row, card list: The face of the card as its issuer made it, upright and small, without a frame.
+- Logo, in One of the first three loans; Loan row, loan list: Round signs of banks and insurers, one size for both kinds of row.
+- Photo, in the app banner of the home page: A hand holds a phone with the app before a dark, blurred ground, as wide as the page.
 
 ### Spacing
 
@@ -363,11 +548,11 @@ There is no single corner for everything; each part has its own.
 
 Loan action 56px, hero pills 41 and 43px, header links a 26px line box.
 
-Column widths, breakpoints and the layout on a phone were not measured.
+Breakpoints were not measured. The columns that were read stand under Columns and margins.
 
 ## Elevation & Depth
 
-Most of a page is flat: white surfaces, and a 1px `#f0f2f5` line around the safety cards. Three shadows were measured.
+Most of a page is flat: white surfaces, and a 1px `#f0f2f5` line around the safety cards. The tiles of the home page draw their edge as a faint shadow (Home tile, under Components). Three more shadows were measured.
 
 | Shadow | On |
 |---|---|
@@ -389,6 +574,148 @@ One current public accordion panel exposed a `350ms` height/opacity transition u
 
 ## Components
 
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+
+### Top bar, desktop home
+
+The logo on the left, then the menu in bold black letters. There is no line under it.
+
+- part: 1440px × 85px · pad left 32px · gap 44px · row · fill canvas
+  - logo (combined): 141px × 23px
+  - 8 × text "카드 | 대출 | 예적금 | 연금·투자 | 무료 건강 검사 | 건강 보험 | 자동차보험 | 돈이 된다! 머니피드": label · foreground · 66px after the one before
+
+### Top bar, phone
+
+The logo on the left, the menu on the right. It stays in place while the page moves.
+
+- part: 390px × 60px · pad 0px 24px 0px 20px · pushed apart · row · fill canvas
+  - logo (combined): 141px × 23px
+  - icon (menu, light): 16px × 14.5px · #000000
+
+### Filled pill, phone home
+
+The first of the two buttons in the carousel. It casts a soft shadow.
+
+- part: 200px × 41px · content in the middle · row · fill primary · corner round · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.15) 0px 4px 9px 0px
+  - text "뱅크샐러드 사용해보기": compact-action · canvas
+
+### Outlined pill, phone home
+
+The second button, under the filled one: white, with a green line and green letters.
+
+- part: 175.3px × 43px · content in the middle · row · fill canvas · line 1px solid primary · corner round · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.15) 0px 4px 9px 0px
+  - text "서비스 더 알아보기": compact-action · primary
+
+### Home tile
+
+Four beside each other on the desktop home: a picture, the kind of product, the service. A faint shadow draws the edge. 4 stand beside each other, 16px apart.
+
+- part: 208.5px × 210px · pad 0px 0px 16.5px · gap 16px · fill canvas · corner 2px · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.26) 0px 0px 2px 0px
+  - picture (drawing: credit cards with coins, wide, by the company): full × 130px · corner 2px
+  - text (kind of product): body · home-ink · set in 12px 12px
+  - text (service name): tile-title · home-ink · set in 12px 12px · 0px after the one before
+
+### Card row, card list
+
+One credit card: its face upright on the left, then the name, the monthly benefit in green, two grey tags, two benefits and an offer.
+
+- part: 390px × 228px · pad 27.5px 59.5px 24px 24px · gap 20px · row
+  - picture (photo: credit card, tall, by advertisers): 57px × 90px · top
+  - column: gap 8px
+    - text (card name): card-name · card-ink
+    - text (monthly benefit): card-benefit · primary · 2px after the one before
+    - row: gap 2px · 6.5px after the one before
+      - box: 103.7px × 20px · content in the middle · row · fill line · corner round
+        - text (yearly fee): fee-tag · fee-ink
+      - box: 123.8px × 20px · content in the middle · row · fill line · corner round
+        - text (spending asked for): fee-tag · fee-ink
+    - row: gap 5px
+      - icon (store, fill): 16px × 14px · #f05f59
+      - text (first benefit): row-text · card-ink
+    - row: gap 6px · set in 3.5px
+      - icon (smartphone, fill): 12.5px × 15px · #4a535c
+      - text (second benefit): row-text · card-ink
+    - box: 87.3px × 24px · content in the middle · row · fill linear-gradient(90deg, rgb(19, 189, 126) 0%, rgb(15, 201, 186) 100%) · corner 6px
+      - text (offer): small-bold · canvas
+
+### Issuer button, card list
+
+A quiet button beside the title, for choosing the card company: a pale line, no fill.
+
+- part: 89.3px × 38px · content in the middle · row · line 1px solid border · corner 12px
+  - text "카드사 선택": small-bold · neutral
+
+### Filter button, loan list
+
+Conditions in one row above the list; the row runs past the edge of the phone. 4 stand beside each other, 8px apart.
+
+- part: 91.3px × 36px · content in the middle · gap 6px · row · fill filter-fill · corner 12px
+  - text "대출 종류": small-bold · filter-ink
+  - icon (chevron-down, regular): 9px × 6px · filter-ink
+
+### Order switch, loan list
+
+Two orders beside each other, by rate or by limit. The chosen one is dark, the other grey.
+
+- part: 118.5px × 26px · pad 0px 0px 0px 2.5px · gap 11px · row
+  - icon (arrow-down-up, bold): 15px × 15px · muted
+  - text "금리순": label · filter-ink
+  - text "한도순": label · muted · 8px after the one before
+
+### One of the first three loans
+
+Number and medal on the left; the medal is gold, silver or bronze. Then the sign of the lender, its name, the loan, the rate and the limit.
+
+- part: 350px × 150px · pad 23.5px 0px 0px · gap 8px
+  - row: gap 19px · set in 3.3px
+    - column: gap 6px
+      - text (rank): rank · #000000
+      - icon (award, fill): 13px × 17px · #ffbe4c
+    - picture (logo: bank emblem, square, by advertisers): 40px × 40px
+    - column: top · 16px after the one before
+      - text (lender): lender · ink-strong
+      - text (loan name): row-text · ink-strong
+  - row: pushed apart · set in 92px 44.9px
+    - text (interest rate): rate · ink-strong
+    - text (loan limit): rate · ink-strong
+  - rule: full × 1px · line · 35px after the one before
+
+### Loan row, loan list
+
+One loan from the fourth place on: the sign of the lender, its name, the loan, the rate and the limit. Features stand below in grey tags where there are any.
+
+- part: 350px × 174px · pad 23.5px 0px 0px · gap 13px
+  - row: gap 16px
+    - picture (logo: bank emblem, square, by advertisers): 40px × 40px
+    - column: plain
+      - text (lender): lender · ink-strong
+      - text (loan name): row-text · ink-strong
+  - row: pushed apart · set in 56px 129.3px
+    - text (interest rate): rate · ink-strong
+    - text (loan limit): rate · ink-strong
+  - row: gap 6px · set in 56px
+    - box: 112.5px × 24px · content in the middle · row · fill tag-fill · corner 8px
+      - text (feature): tag · neutral
+    - box: 45.5px × 24px · content in the middle · row · fill tag-fill · corner 8px
+      - text (way to apply): tag · neutral
+  - rule: full × 1px · line · 23px after the one before
+
+### Notice bar, loan list
+
+Stays at the foot of the loan list while the page moves: a dark bar that lets a little of the list through, one line in white and a green word to confirm.
+
+- part: 390px × 72px · pad 4px 0px 20px · content in the middle · row
+  - box: 350px × 48px · pad 0px 20px · pushed apart · row · fill rgba(51, 55, 63, 0.9) · corner 16px
+    - text (notice): partner-text line 20px · canvas
+    - text "확인": small-bold · action
+
+### Main button and field
+
+- Button "뱅크샐러드 사용해보기", 200 × 41px, phone: pressed: no change; focus: no change.
+- Button "대출 종류", 91 × 36px, phone: pressed: no change; focus: no change.
+
 ### Current verified components
 
 **Primary Loan Action**
@@ -401,7 +728,6 @@ One current public accordion panel exposed a `350ms` height/opacity transition u
 - Hover: a full-size black `::after` overlay goes from opacity 0 to 0.04; the fill stays `#06a96c`
 - Pressed: the same overlay at 0.04 (pressed equals hover)
 - Focus: no visible indication — `outline-style: none`, and no other property changes (measured 2026-09-29 after real Tab presses, `:focus-visible` matched)
-- States: default captured 2026-07-12; hover, pressed and focus measured 2026-09-29 on the same loan-flow button; every change is instant (`transition: all 0s`)
 - Use: Full-width primary action in the public interest-rate flow
 
 **Content Filter Chip**
@@ -410,7 +736,6 @@ One current public accordion panel exposed a `350ms` height/opacity transition u
 - Radius: 6px
 - Padding: 10px 12px
 - Font: 16px / 500 / Pretendard
-- States: default captured 2026-07-12; no safe active interaction expansion. The `/contents` surface answered HTTP 404 on 2026-09-29 (four attempts), so these values could not be re-measured and stay as captured
 - Use: Category and filter action on the public contents directory
 
 **Customer Safety Card**
@@ -472,9 +797,9 @@ None of the six controls probed on 2026-09-29 shows a visible keyboard focus ind
 
 ### Do
 - Use `#13bd7e` for the accent (chips, the hero pill, header links under the pointer) and `#06a96c` for the full-width action that moves a person forward.
-- Set text in `#111111`, supporting copy in `#555c68` and metadata in `#9fa4b0`, on white.
+- Set headlines, figures and names in `ink-strong`, menus and footer headings in `#111111`, supporting copy in `#555c68` and metadata in `#9fa4b0`, on white.
 - Give each part its own corner: 6px chip, 16px action, 24px card, square rows.
-- Use Pretendard, 400 for reading, 500 for supporting lines, 700 for headings and actions.
+- Use Pretendard, 400 for reading, 500 for supporting lines, 700 for names and buttons, 800 for rates, limits and list titles.
 - Name the outcome in an action, as in 내 대출금리 조회.
 - State that a page shows a comparison, and put its conditions beside it.
 
@@ -487,8 +812,6 @@ None of the six controls probed on 2026-09-29 shows a visible keyboard focus ind
 ## Voice & Tone
 
 Current public copy is direct, explanatory, and comparison-oriented. The home page connects financial and health assets; the contents directory names products, benefits, and comparison tasks explicitly; customer-safety copy gives the risk and the next action. This supports a factual Korean product voice, but it does not establish the invented notification, validation, or authenticated-app copy previously included here.
-
-
 
 Verified samples:
 
@@ -505,7 +828,7 @@ No complete official voice-and-tone manual was found. Push notifications, authen
 - Accent: `#13bd7e`
 - Full-width action: `#06a96c`, white label
 - Canvas: `#ffffff`
-- Text: `#111111`; supporting `#555c68`; metadata `#9fa4b0`
+- Text: `ink-strong` for headlines and figures, `#111111` for menus; supporting `#555c68`; metadata `#9fa4b0`
 - Card line: `#f0f2f5`
 - Font: Pretendard
 
