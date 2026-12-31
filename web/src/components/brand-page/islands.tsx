@@ -11,7 +11,7 @@ import { usePick } from "@/components/kit/use-pick";
 import type { Handover } from "@/data/agents";
 import { copyText } from "@/lib/clipboard";
 import { trackDetailView, trackExternalClick } from "@/lib/design-systems/analytics";
-import { opensAt, thingsIn } from "@/lib/brand-page/opens";
+import { opensAt, standsAt, thingsIn } from "@/lib/brand-page/opens";
 import type { StripColor } from "@/lib/brand-page/page.server";
 import { trackAgentCopy, trackAgentPick, trackAskCopy, trackPartCopy } from "./analytics";
 
@@ -56,17 +56,20 @@ export function ColorStrip({ colors, copied }: { colors: readonly (StripColor & 
   );
 }
 
-/** The ground a wide part stands on. On a phone it is moved with a finger, and opens where there is something to see. */
+/** The ground a wide part stands on. On a phone it is moved with a finger; it opens where there is something to see, once, and stays where it is moved to. */
 export function WideStage(props: ComponentProps<"div">) {
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const phone = matchMedia("(max-width:760px)"), open = () => {
-      const el = stage.current, part = el?.querySelector<HTMLElement>("[inert] > *");
-      if (el && part && phone.matches && el.scrollWidth > el.clientWidth + 1) el.scrollLeft = opensAt(thingsIn(el, part), part.getBoundingClientRect().width);
+    const el = stage.current, part = el?.querySelector<HTMLElement>("[inert] > *"), phone = matchMedia("(max-width:760px)");
+    if (!el || !part) return;
+    let left: number | undefined;
+    const wide = () => phone.matches && el.scrollWidth > el.clientWidth + 1, moved = () => { if (wide()) left = el.scrollLeft; }, open = () => {
+      if (wide()) left = el.scrollLeft = standsAt(left, el.scrollLeft, () => opensAt(thingsIn(el, part), part.getBoundingClientRect().width));
     };
     open();
     phone.addEventListener("change", open);
-    return () => phone.removeEventListener("change", open);
+    el.addEventListener("scroll", moved, { passive: true });
+    return () => { phone.removeEventListener("change", open); el.removeEventListener("scroll", moved); };
   }, []);
   return <div ref={stage} data-wide {...props} />;
 }

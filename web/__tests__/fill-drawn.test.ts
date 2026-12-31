@@ -1,6 +1,6 @@
 /**
  * What a drawing looks like once a browser has laid it out: where things stand, what is cut off, what can be seen. The other
- * tests of the lists read styles; a style is no place. Skipped only where no Chrome is installed.
+ * tests of the lists read styles; a style is no place. Passed over on a machine without Chrome, and failed in CI without one.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -12,7 +12,8 @@ import { drawing } from "../src/lib/parts/drawing.mjs";
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any -- the tools are plain JavaScript and hand over plain objects
 let browser: Any = null, page: Any = null;
-beforeAll(async () => { browser = await launchBrowser().catch((e: Error) => { if (/not found|doesn't exist|Executable/i.test(e.message)) return null; throw e; }); page = await browser?.newPage({ viewport: { width: 1500, height: 900 } }); }, 60_000);
+const chrome = (open: () => Promise<Any>, must: boolean) => open().catch((e: Error) => { if (!must && /not found|doesn't exist|Executable/i.test(e.message)) return null; throw e; });
+beforeAll(async () => { browser = await chrome(launchBrowser, Boolean(process.env.CI)); page = await browser?.newPage({ viewport: { width: 1500, height: 900 } }); }, 60_000);
 afterAll(async () => { /* closing can hang on a Mac; the process takes it along */ await Promise.race([browser?.close(), new Promise((r) => setTimeout(r, 4000))]); });
 
 const look = { brand: "x", part: "Card", colors: {}, typography: {}, face: "sans-serif", ko: false, logo: {}, slots: {} }, kept = { icons: {}, stock: [{ name: "scene", words: ["scene"], plain: false }] };
@@ -22,6 +23,7 @@ const texts = (): Promise<{ words: string; left: number; right: number; top: num
 /** A part of a written file, drawn as the page draws it. */
 async function partOf(id: string, title: string) { const words = JSON.parse(readFileSync(resolve(__dirname, `../src/data/brand-parts/${id}.json`), "utf8")), file = readFile_(readFileSync(resolve(__dirname, `../references/${id}/DESIGN.md`), "utf8")), { look: own, kept: with_ } = await drawnWith(id, file, words), part = file.parts.find((p: Any) => p.title === title)!; expect(part, title).toBeDefined(); return drawing(part.lines.join("\n"), { ...inPart(own, title, words), ko: true }, with_)!; }
 
+it("is not passed over in CI, where nobody would see it", async () => { const none = () => Promise.reject(new Error("Chromium distribution 'chrome' is not found at /opt/google/chrome/chrome")); expect(await chrome(none, false)).toBeNull(); await expect(chrome(none, true)).rejects.toThrow("not found"); });
 describe("a drawing in a browser", () => {
   it("has words that are pushed to the foot of a picture at its foot, and those at the head at its head", async (ctx) => {
     if (!page) return ctx.skip(); await lay(drawing(["- part: 440px × 400px", "  - picture (photo: scene of a lane, tall, by the company): full × 400px · pad 20px 20px 30px · pushed apart", '    - text "Beta": 14px/400 line 20px · #ffffff', '    - text "What it is": 14px/400 line 20px · #ffffff'].join("\n"), look, kept)!.html);
@@ -34,6 +36,15 @@ describe("a drawing in a browser", () => {
   it("shows a centred name whole that is a hair wider than its column, in the middle", async (ctx) => {
     if (!page) return ctx.skip(); const at = async (w: number) => { await lay(drawing([`- part: ${w}px × 60px`, "  - text (name): 15px/500 line 15px · #111111 · centre"].join("\n"), look, kept)!.html); return (await texts())[0]; }, wide = await at(300), need = wide.right - wide.left; expect((wide.left + wide.right) / 2).toBeCloseTo(150, 0);
     const tight = await at(Math.floor(need) - 1); expect(tight.whole).toBe(true);
+  });
+  it("leaves the room between two that are pushed apart as wide as the gap, in a row and in a column", async (ctx) => {
+    if (!page) return ctx.skip(); const look_ = { ...look, samples: { line: [{ en: "A sentence that is much longer than the room it has in this row", ko: "" }] } }, at = () => page.evaluate(() => { const [first, last] = [...document.querySelectorAll("[data-x] > *")].filter((e) => !/^flex:1/.test(e.getAttribute("style") ?? "")).map((e) => e.getBoundingClientRect()); return { room: [last.left - first.right, last.top - first.bottom], end: [last.right, last.bottom] }; }), show = (lines: string[]) => lay(drawing(lines.join("\n"), look_, kept)!.html.replace("<div", "<div data-x"));
+    await show(["- part: 300px × 40px · gap 20px · pushed apart · row", "  - text (line): 14px/400 line 20px · #111111", "  - box: 20px × 20px · fill #111111"]); expect(await at()).toMatchObject({ room: [20, expect.anything()], end: [300, expect.anything()] });
+    await show(["- part: 300px × 120px · gap 20px · pushed apart", "  - box: 40px × 80px · fill #cccccc", "  - box: 20px × 20px · fill #111111"]); expect(await at()).toMatchObject({ room: [expect.anything(), 20], end: [expect.anything(), 120] });
+  });
+  it("has the room for the two lines of SOCAR's service card that was measured there", async (ctx) => {
+    if (!page) return ctx.skip(); const { html } = await partOf("socar", "Service card, desktop"); await lay(html); for (const t of await texts()) expect(t.whole, t.words).toBe(true);
+    const room: number = await page.evaluate(() => { const spans = [...document.querySelectorAll("span")]; for (const e of spans) e.textContent = "word ".repeat(60); return spans[0].parentElement!.getBoundingClientRect().width; }); expect(room).toBeGreaterThan(152.4);
   });
   it("shows the check of a finished step in KRDS on its grey disc", async (ctx) => {
     if (!page) return ctx.skip(); const { html } = await partOf("krds", "Steps of an application, KRDS component"); await lay(html);

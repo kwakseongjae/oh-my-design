@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { firstSeen, opensAt, type Thing } from "./opens";
+import { firstSeen, opensAt, standsAt, type Thing } from "./opens";
 
 /** A thing in a part 800 wide that begins at 12, as the ground of the stage leaves it on a phone. */
 const PART = 800, at = (left: number, width: number, more: Partial<Thing> = {}): Thing => ({ left, width, height: 40, ...more });
@@ -24,5 +24,15 @@ describe("where a part wider than the phone opens", () => {
     expect(firstSeen([at(12, 800, { height: 400, photo: { fit: "cover", ratio: 1 } }), words], PART)).toBe(12);
     expect(firstSeen([at(12, 800, { height: 400, photo: { fit: "contain", ratio: 1 } }), words], PART)).toBe(212);
     expect(firstSeen([at(12, 300, { height: 400, photo: { fit: "contain", ratio: 1 } }), words], PART)).toBe(12);
+  });
+});
+
+describe("where it stands after that", () => {
+  const first = () => 270;
+  it("opens at the first thing once, and not where the reader has moved it already", () => {
+    expect(standsAt(undefined, 0, first)).toBe(270); expect(standsAt(undefined, 120, first)).toBe(120);
+  });
+  it("comes back to where the reader left it, also at its left edge", () => {
+    expect(standsAt(64, 0, first)).toBe(64); expect(standsAt(0, 0, first)).toBe(0);
   });
 });

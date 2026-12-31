@@ -28,6 +28,12 @@ export function opensAt(things: readonly Thing[], part: number): number {
   return Number.isFinite(first) && first > MARGIN * 2 ? Math.round(first - MARGIN) : 0;
 }
 
+/**
+ * How far it is moved when a phone's width begins: where the reader left it (`left`; a wider window, a phone on its side, has
+ * room for all of it and forgets that), else where it stands, else at the first thing.
+ */
+export const standsAt = (left: number | undefined, now: number, first: () => number): number => left ?? (now || first());
+
 /** The elements of a drawn part as they stand on the page. */
 export function thingsIn(stage: HTMLElement, part: HTMLElement): Thing[] {
   const from = stage.getBoundingClientRect().left - stage.scrollLeft, words = document.createRange();

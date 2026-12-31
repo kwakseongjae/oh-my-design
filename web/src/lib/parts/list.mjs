@@ -21,8 +21,8 @@ export const px = (v) => `${r1(v)}px`;
 /** Lucide's drawings with a stroke of 1, 1.5, 2 and 2.5, and with the closed shapes filled. */
 export const WEIGHTS = ["thin", "light", "regular", "bold", "fill"], LOGOS = ["wordmark", "symbol", "combined"], SHAPES = ["square", "wide", "tall", "round"], KINDS = ["photo", "film", "drawing", "logo"], MAKERS = ["users", "the company", "the press", "advertisers"];
 
-/** Words that are said in turn stand in one pair of quotation marks, parted by " | "; a line that belongs to the words is written " \\| ". */
-export const inOne = (words) => words.map((w) => w.replaceAll(" | ", " \\| ")).join(" | "), oneByOne = (said) => said.split(" | ").map((w) => w.replaceAll(" \\| ", " | "));
+/** Words that are said in turn stand in one pair of quotation marks, parted by " | "; an upright line or a backslash that belongs to the words has a backslash before it. */
+export const inOne = (words) => words.map((w) => w.replace(/[\\|]/g, "\\$&")).join(" | "), oneByOne = (said) => (said.match(/\\[\\|]| \| |[^]/g) ?? []).reduce((words, v) => { if (v === " | ") words.push(""); else words[words.length - 1] += v.length === 2 ? v[1] : v; return words; }, [""]);
 
 /** Every icon and picture of a part in reading order; what repeats stands once. */
 export function marksOf(tree) { const out = []; if (tree) (function walk(n) { if (n.kind === "icon" || n.kind === "picture") out.push(n); n.children?.forEach(walk); n.over?.forEach(walk); })(tree); return out; }
@@ -59,7 +59,7 @@ export function fromLines(lines) {
       else if (["centre", "right", "top", "bottom"].includes(field)) n.stands = field; else if ((v = /^(-?[\d.]+)px after the one before$/.exec(field))) n.before = +v[1]; else if ((v = /^(\d+) lines$/.exec(field))) n.rows = +v[1]; else if ((v = /^opacity ([\d.]+)$/.exec(field))) n.opacity = +v[1]; else if ((v = /^turned (-?\d+)°$/.exec(field))) n.turned = +v[1]; else if (kind === "text" && (v = /^(first|last|some) words (.+)$/.exec(field))) { if (v[1] === "some") (n.some ??= []).push(v[2]); else n[v[1]] = v[2]; } else if (["underline", "line-through"].includes(field)) n.deco = field;
       else if (kind === "text" && !n.type) n.type = field; else if (["text", "rule", "icon", "logo"].includes(kind) && !n.ink) n.ink = field; else strange.push(`${field}  in  ${raw.trim()}`);
     }
-    if (kind === "text" && !n.type) strange.push(raw); stack.length = depth; if (depth) stack[depth - 1].children.push(n); else root = n; stack[depth] = n;
+    if ((kind === "text" && !n.type) || /* nothing stands before the part itself */ (!depth && n.before !== undefined)) strange.push(raw); stack.length = depth; if (depth) stack[depth - 1].children.push(n); else root = n; stack[depth] = n;
   }
   return { root, strange };
 }
