@@ -21,7 +21,13 @@ export interface PartLook {
   logo: Partial<Record<"wordmark" | "symbol" | "combined", LogoFile[]>>;
   /** The Korean of the words in round brackets. One with a digit in it is a value ("36.5°C") and stands in English too. */
   slots?: Record<string, string>;
+  /** Our own sentences for the texts of several lines, by the word in round brackets, taken in turn. */
+  samples?: Record<string, readonly { ko: string; en: string }[]>;
+  /** What stands where the page has a sign or a picture that no file here is, by its number among the icons and pictures of the part. */
+  ours?: Record<string, OurSign>;
 }
+/** An icon of Lucide (another for each repeat), one of our pictures, a word as text, or nothing. */
+export interface OurSign { icon?: string | string[]; picture?: string; word?: { ko: string; en: string }; /** The word stands on a tag of the sign's ink. */ tag?: boolean; /** A colour of the file. */ ink?: string; skip?: boolean }
 
 /** Null when the list has no size, or says something the drawing does not know. */
 export function drawPart(part: Part, look: PartLook): { html: string; width: number; height: number; /** A logo stands in it that no kept file has. */ noLogo: boolean } | null {

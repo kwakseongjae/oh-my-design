@@ -293,6 +293,37 @@ describe("the account of a control's states", () => {
   });
 });
 
+describe("what we put where the page had something of its own", () => {
+  const list = (more: string[]) => ["- part: 300px × 200px · fill #ffffff", ...more.map((l) => `  - ${l}`)].join("\n"), kept = { icons: { gift: { box: [0, 0, 24, 24], shapes: [{ as: "line", svg: "<path d=\"M1 1\"/>" }] }, coins: { box: [0, 0, 24, 24], shapes: [{ as: "line", svg: "<path d=\"M2 2\"/>" }] } }, stock: [{ name: "scene", words: ["scene"], plain: false }, { name: "stars", words: ["stars"], plain: true, kind: "drawing" }, { name: "leaves", words: ["leaves"], plain: false, kind: "drawing" }] };
+  const draw = (lines: string[], more: object = {}) => drawing(list(lines), { brand: "x", part: "Card", colors: { ink: "#112233" }, typography: {}, face: "sans-serif", ko: true, logo: {}, slots: { benefit: "혜택" }, ...more }, kept)!;
+  const LONG = "text (benefit): 14px/400 line 20px · #111111 · 2 lines", samples = { benefit: [{ ko: "첫 문장입니다.", en: "A first line." }, { ko: "둘째 문장입니다.", en: "A second one." }] };
+  it("a text of several lines is a sample in turn, in the page's language, or else its name and nothing else", () => {
+    const { html } = draw([LONG, LONG, "2 × " + LONG], { samples }); expect([...html.matchAll(/>([^<>]+)<\/span>/g)].map((m) => m[1])).toEqual(["첫 문장입니다.", "둘째 문장입니다.", "첫 문장입니다.", "둘째 문장입니다."]); expect(draw([LONG], { samples, ko: false }).html).toContain(">A first line.<");
+    expect(draw([LONG]).html).toContain(">혜택<"); expect(draw([LONG], { ko: false }).html).toContain(">Benefit<");
+  });
+  it("a sign of their own shape is the icon that is nearest, in the ink that was read, a word, or nothing", () => {
+    const SIGN = "icon (own shape): 20px × 18px · #0a7f3f", icon = draw([SIGN], { ours: { 1: { icon: "gift" } } }); expect(icon.html).toMatch(/width:20px;flex:none;height:18px;color:#0a7f3f[^>]*><svg/); expect(icon.html).toContain("M1 1"); expect(icon.without).toEqual([]);
+    const tag = draw([SIGN], { ours: { 1: { word: { ko: "무료", en: "Free" }, tag: true } } }).html; expect(tag).toMatch(/background:#0a7f3f[^>]*><b[^>]*>무료</); const word = draw([SIGN], { ours: { 1: { word: { ko: "1", en: "1" } } } }).html; expect(word).toMatch(/color:#0a7f3f[^>]*>1</);
+    for (const none of [draw([SIGN], { ours: { 1: { skip: true } } }), draw([SIGN])]) { expect(none.html).toMatch(/width:20px;flex:none;height:18px;display:block"><\/i>/); expect(none.html).not.toContain("scale(.5)"); } expect(draw([SIGN]).without.join()).toContain("own shape");
+  });
+  it("a picture may be one of ours, an icon on a pale tile for another's mark, or a title set as text", () => {
+    const MARK = "picture (logo: bank emblem, square, by advertisers): 40px × 40px", TITLE = "picture (logo: drawn show title, wide, by the company): 200px × 50px", bank = draw([MARK, MARK], { ours: { 2: { icon: "gift" } } }); expect(bank.html.match(/<svg/g)).toHaveLength(1); expect(bank.without).toHaveLength(1);
+    expect(draw([TITLE], { ours: { 1: { picture: "scene" } } }).html).toContain('src="/stock/scene.webp"'); const title = draw([TITLE], { ours: { 1: { word: { ko: "작품 제목", en: "Show title" }, ink: "ink" } } }).html; expect(title).toMatch(/color:#112233[^>]*>작품 제목</); expect(+/font:\d+ ([\d.]+)px/.exec(title.slice(title.indexOf("<b")))![1]).toBeGreaterThan(30);
+    // It lies under what stands on it, and starts where its place starts; in the middle only where the place's own line is.
+    expect(title).toMatch(/<i style="position:absolute;inset:0;[^"]*justify-content:flex-start[^"]*"><b/); expect(drawing(["- part: 300px × 200px · content in the middle · row", `  - ${TITLE}`].join("\n"), { brand: "x", part: "Card", colors: { ink: "#112233" }, typography: {}, face: "sans-serif", ko: true, logo: {}, slots: {}, ours: { 1: { word: { ko: "작품 제목", en: "Show title" }, ink: "ink" } } }, kept)!.html).toMatch(/inset:0;[^"]*justify-content:center[^"]*"><b/);
+    const ROW = "3 × picture (drawing: car in grey lines, square, by the company): 42px × 42px", three = draw([ROW], { ours: { 1: { icon: ["gift", "coins"] } } }).html; expect([three.split("M1 1").length - 1, three.split("M2 2").length - 1]).toEqual([2, 1]);
+  });
+  it("a picture that is clear around its shape has no ground that was not read", () => { const stars = (more: string) => draw([`picture (drawing: stars, square, by the company): 40px × 40px${more}`]).html; expect(stars("")).toContain("background:transparent"); expect(stars("")).not.toContain("#c9ced8"); expect(stars(" · ground #fafafa")).toContain("background:#fafafa"); expect(draw(["picture (drawing: leaves, wide, by the company): 100px × 40px · corner 32px"]).html).not.toContain("#c9ced8"); });
+  it("is told by the reading, and a place of several lines without a sample is reported", () => {
+    const text2 = { box: [12, 12, 160, 40], z: 2, text: { family: "Pretendard, sans-serif", size: 14, weight: 400, line: 20, track: 0, color: "#111111", on: "#ffffff", runs: [[12, 12, 160, 20, "Their own words of", 3], [12, 32, 100, 20, "the day", 3]] } }, sign = { box: [12, 70, 20, 20], z: 4, picture: "icon", ink: "#0a7f3f", shape: [12, 70, 20, 20] };
+    const part = { id: 1, kind: "card", n: 1, x: 0, y: 0, w: 200, h: 120, on: "#ffffff", tree: { box: [0, 0, 200, 120], z: 1, fill: "#fafafa", children: [text2, sign] } }; folder({ parts: [part] });
+    const of = (more: object, ours?: object) => compile({ parts: [{ ...reading.parts[0], words: { 1: { en: "benefit", ko: "혜택" } }, marks: { 1: { own: true, ...(ours && { ours }) } }, ...more }] }), one = { en: "A quiet corner.", ko: "조용한 자리입니다." };
+    expect(of({}).bare).toEqual(["made-up-card: benefit"]); const good = of({ samples: { benefit: one } }, { icon: "gift" }); expect([good.wrong, good.bare]).toEqual([[], []]); expect(good.parts[0]).toMatchObject({ samples: { benefit: [one] }, ours: { 1: { icon: "gift" } } }); const words = (prepare("karrot", good) as Any).words; expect(words.samples["Made-up card"]).toEqual({ benefit: [one] }); expect(words.ours["Made-up card"]).toEqual({ 1: { icon: "gift" } });
+    for (const [what, samples] of [["a number", { benefit: { ...one, en: "Only 3 left." } }], ["no Korean", { benefit: { en: "A corner." } }], ["their words", { benefit: { ...one, en: "Their own words of the day" } }], ["another place", { offer: one }]] as const) expect([what, of({ samples }).wrong.length]).toEqual([what, 1]);
+    for (const ours of [{ icon: "no-such-icon" }, { picture: "no-such-picture" }, { word: "1" }, { word: one, ink: "#123456" }, {}]) expect([ours, of({ samples: { benefit: one } }, ours).wrong.length]).toEqual([ours, 1]); folder();
+  });
+});
+
 describe("a step the file has", () => {
   it("is found again when its line height has no unit", () => {
     const at = join(home, "read/look.json"), step = { family: "Made Up Sans", size: 16, weight: 400, line: 24, track: 0 }; folder(); writeFileSync(at, JSON.stringify({ ...JSON.parse(readFileSync(at, "utf8")), steps: [{ at: "t1", ...step, share: 1, on: ["form"] }] }));

@@ -353,6 +353,9 @@ const firstChoices = (id: string, face: ShownFace | undefined): string[] => {
   return all.filter((s, i) => all.findIndex((o) => o.script === s.script) === i).map((s) => s.family);
 };
 
+/** Names of faces, each once: files spell the same family "Pretendard" and "pretendard"; the one written with a capital stays. */
+const facesOnce = (names: Iterable<string>) => { const seen = new Map<string, string>(); for (const n of names) { const key = n.toLowerCase(); if (!seen.has(key) || seen.get(key) === key) seen.set(key, n); } return [...seen.values()]; };
+
 function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Data, locale: PageLocale, words: PartWords | null, only?: ReadonlySet<string>): TypeSection | null {
   if (!recorded.fonts.length && !recorded.scale.length) return null;
   const { lead, others } = facesOf(recorded.fonts, records, locale);
@@ -391,7 +394,7 @@ function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Da
   return {
     lead, others: others.slice(0, 6), rows, alternatives,
     set: {
-      web: [...web], device: [...devices].map(([on, { names, rows: n }]) => ({ names: [...names], on, partly: n < drawn })),
+      web: facesOnce(web), device: [...devices].map(([on, { names, rows: n }]) => ({ names: facesOnce(names), on, partly: n < drawn })),
       standins: [...standins].map(([face, names]) => ({ face: nameOf(face), names: alternatives.map((a) => a.family).filter((n) => names.has(n)) })), left: rows.length - drawn,
     },
   };

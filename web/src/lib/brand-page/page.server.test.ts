@@ -31,6 +31,10 @@ describe("every brand page", () => {
     }
   });
 
+  it("names a face once, however its files spell it", () => {
+    for (const { page } of pages) for (const set of [page.type?.set, page.partType?.set]) if (set) for (const names of [set.web, ...set.device.map((d) => d.names), ...set.standins.map((s) => s.names)]) expect(new Set(names.map((n) => n.toLowerCase())).size, `${page.id} ${names}`).toBe(names.length);
+  });
+
   it("draws nothing from a file whose values were written from prose", () => {
     const prose = pages.filter(({ page }) => REGISTRY.find((r) => r.id === page.id)!.tokens?.source === "prose-derived");
     expect(prose.length).toBeGreaterThan(0);
