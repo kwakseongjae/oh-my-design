@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
-import { SiteHeaderA } from "@/components/brand-a/site-header";
+import { TopBar } from "@/components/kit/top-bar";
 import { readServiceScreens, screenServiceIds } from "@/lib/screens/gallery.server";
 import { SITE_ORIGIN } from "@/lib/site";
 import { SCREENS_PATH, screensServicePath, type ScreensLocale } from "./copy";
@@ -22,7 +22,7 @@ export function ServiceScreensPage({ locale, id }: { locale: ScreensLocale; id: 
   const paths = { en: screensServicePath("en", id), ko: screensServicePath("ko", id) };
   return (
     <div className="sq-root sq-root-page" lang={locale}>
-      <SiteHeaderA locale={locale} current={locale} localeHrefs={paths} />
+      <TopBar locale={locale} section="screens" hrefs={paths} />
       <main id="main" className="sq-wrap">
         <ServiceScreens
           model={model}

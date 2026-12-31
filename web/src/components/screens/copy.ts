@@ -21,7 +21,7 @@ export const SCREENS_NAV_LABEL: Record<ScreensLocale, string> = { en: "Screens",
 /** The two devices, by name only: never 390 or 1440 on a page (owner, round 2: 「1440 같은 숫자는 빼줘」). */
 export const DEVICE_NAME: Record<ScreensLocale, Record<Device, string>> = {
   en: { mobile: "Mobile", desktop: "Desktop" },
-  ko: { mobile: "모바일", desktop: "데스크톱" },
+  ko: { mobile: "휴대폰", desktop: "PC" },
 };
 
 /** A screen type's name on a page (lib/screens/screen-types.ts typeName). */
@@ -30,23 +30,13 @@ export const screenTypeName = (locale: ScreensLocale, type: string): string => t
 export interface GalleryCopy {
   meta: { title: string; description: string };
   h1: string;
-  lede: string;
-  /** The filter row's accessible name. */
-  filters: string;
-  country: string;
+  lede: (services: number, screens: number) => string;
   device: string;
-  category: string;
   type: string;
-  all: string;
   deviceName: Record<Device, string>;
   typeName: (type: string) => string;
-  /** The count at the right of the filter row. */
-  count: (screens: number, services: number) => string;
   /** Under a card: the category, when the registry has one, and the service's screens. */
   cardMeta: (category: string | null, screens: number) => string;
-  /** Nothing matches the filters. */
-  empty: string;
-  clear: string;
   /** The rights and takedown lines, shown once screens are published. */
   notice: ScreensNoticeCopy;
 }
@@ -54,44 +44,30 @@ export interface GalleryCopy {
 const EN: GalleryCopy = {
   meta: {
     title: "App screens of real products, by type",
-    description: "Screens of real products, gathered by service and by type. Each service's screens can be seen alongside its DESIGN.md.",
+    description: "Screens of real products, gathered by kind: home, list, detail, search, sign-in. Each opens beside the service's other screens and its DESIGN.md.",
   },
-  h1: "Product screens",
-  lede: "Screens of real products, gathered by service and by type. Open a service to see its screens alongside its DESIGN.md.",
-  filters: "Filters",
-  country: "Country",
+  h1: "Real screens",
+  lede: (services, screens) => `${screens === 1 ? "1 screen" : `${screens} screens`} of ${services === 1 ? "1 service" : `${services} services`}, gathered by kind.`,
   device: "Device",
-  category: "Category",
-  type: "Type",
-  all: "All",
+  type: "Kind of screen",
   deviceName: DEVICE_NAME.en,
   typeName: (type) => screenTypeName("en", type),
-  count: (s, n) => `${s === 1 ? "1 screen" : `${s} screens`} · ${n === 1 ? "1 service" : `${n} services`}`,
   cardMeta: (category, s) => [category, s === 1 ? "1 screen" : `${s} screens`].filter(Boolean).join(" · "),
-  empty: "No screens match these filters.",
-  clear: "Clear filters",
   notice: SCREENS_NOTICE.en,
 };
 
 const KO: GalleryCopy = {
   meta: {
     title: "앱 화면 모음 — 실제 서비스 화면을 종류별로",
-    description: "실제 서비스의 화면을 서비스별, 종류별로 모았습니다. 서비스마다 화면과 DESIGN.md를 함께 볼 수 있습니다.",
+    description: "실제 서비스의 화면을 홈, 목록, 상세, 검색, 로그인처럼 종류별로 모았습니다. 누르면 그 서비스의 다른 화면과 DESIGN.md를 함께 볼 수 있습니다.",
   },
-  h1: "서비스 화면",
-  lede: "실제 서비스의 화면을 서비스별, 종류별로 모았습니다. 서비스를 누르면 그 서비스의 화면과 DESIGN.md를 함께 볼 수 있습니다.",
-  filters: "필터",
-  country: "나라",
+  h1: "실제 화면",
+  lede: (services, screens) => `서비스 ${services}곳의 화면 ${screens}개를 종류별로 모았습니다.`,
   device: "기기",
-  category: "분야",
-  type: "종류",
-  all: "전체",
+  type: "화면 종류",
   deviceName: DEVICE_NAME.ko,
   typeName: (type) => screenTypeName("ko", type),
-  count: (s, n) => `화면 ${s}개 · 서비스 ${n}곳`,
   cardMeta: (category, s) => [category, `화면 ${s}개`].filter(Boolean).join(" · "),
-  empty: "이 조건에 맞는 화면이 없습니다.",
-  clear: "필터 지우기",
   notice: SCREENS_NOTICE.ko,
 };
 
@@ -171,7 +147,7 @@ export const SERVICE_SCREENS_COPY: Record<ScreensLocale, ServiceScreensCopy> = {
       title: (name) => `${name} product screens`,
       description: (name, s) => `${s === 1 ? "1 real screen" : `${s} real screens`} of ${name}, grouped by type, alongside ${name}'s DESIGN.md.`,
     },
-    back: "Product screens",
+    back: "Real screens",
     h1: (name) => `${name} product screens`,
     facts: (category, s, shot, signedOut) =>
       [category, s === 1 ? "1 screen" : `${s} screens`, shot ? `shot on ${shot}` : null, signedOut ? "signed out" : null].filter(Boolean).join(" · "),
@@ -198,7 +174,7 @@ export const SERVICE_SCREENS_COPY: Record<ScreensLocale, ServiceScreensCopy> = {
       title: (name) => `${name} 서비스 화면`,
       description: (name, s) => `${name}의 실제 화면 ${s}개를 종류별로 모았습니다. 화면과 함께 ${name} DESIGN.md를 볼 수 있습니다.`,
     },
-    back: "서비스 화면",
+    back: "실제 화면",
     h1: (name) => `${name} 서비스 화면`,
     facts: (category, s, shot, signedOut) =>
       [category, `화면 ${s}개`, shot ? `${koDate(shot)} 촬영` : null, signedOut ? "로그아웃 상태" : null].filter(Boolean).join(" · "),
