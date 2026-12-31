@@ -42,7 +42,8 @@ export function shownColor(value: string): string {
 type Map_ = Record<string, unknown>;
 /** The faces in the file that stand in for another, each with the script it is chosen for: family → "latin". */
 export function standInsOf(faces: Map_): Map<string, string> {
-  return new Map(Object.values(faces).flatMap((face) => Object.entries(((face as Map_ | null)?.substitutes ?? {}) as Map_).flatMap(([script, s]) => { const family = (s as Map_ | null)?.family; return typeof family === "string" ? [[family, script] as const] : []; })));
+  // For each script the one that was chosen, and further ones for the same script.
+  return new Map(Object.values(faces).flatMap((face) => ["substitutes", "alternatives"].flatMap((kind) => Object.entries(((face as Map_ | null)?.[kind] ?? {}) as Map_).flatMap(([script, given]) => [given].flat().flatMap((s) => { const family = (s as Map_ | null)?.family; return typeof family === "string" ? [[family, script] as const] : []; })))));
 }
 const labelled = (stack: unknown, standIns: ReadonlyMap<string, string>) => String(stack).split(",").map((name) => { const plain = name.trim().replace(/^["']|["']$/g, ""), script = standIns.get(plain); return script ? `${plain} (${script}: ${SUBSTITUTE_LABEL})` : name.trim(); }).join(", ");
 const typeLine = (standIns: ReadonlyMap<string, string>) => (raw: unknown) => { const t = (raw ?? {}) as Map_; return [[t.fontSize, t.lineHeight].filter(Boolean).join(" / "), t.fontWeight && `weight ${t.fontWeight}`, t.letterSpacing && t.letterSpacing !== "0px" && `tracking ${t.letterSpacing}`, t.fontFamily && labelled(t.fontFamily, standIns)].filter(Boolean).join(", "); };

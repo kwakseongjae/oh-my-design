@@ -3,7 +3,7 @@
  * file's own colours and type steps, and the icons and pictures of this repository (draw.ts for the page, scripts/fill for its
  * sheets). What stands in a picture's place is ours, chosen by the words of the list: never the company's.
  */
-import { marksOf, fromLines, px } from "./list.mjs";
+import { marksOf, fromLines, oneByOne, px } from "./list.mjs";
 
 const r1 = (n) => Math.round(n * 10) / 10, esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 /** A stable number for some words (FNV-1a): the same visit always shows the same pictures. */
@@ -24,7 +24,7 @@ function turnsAt(words, size, rows, room) { const wide = (s) => [...s].reduce((w
 
 /** `nth`: which of the places of this name in the part it is, to take their samples in turn. */
 function wordsFor(n, turn, look, nth) {
-  if (n.say !== undefined) return inTurn(n.say.split(" | "), turn);
+  if (n.say !== undefined) return inTurn(oneByOne(n.say), turn);
   // A word given with a digit in it is a value as the site writes it ("36.5°C"): it stands in every language.
   const samples = look.samples?.[n.slot], sample = samples?.length ? inTurn(samples, nth(n.slot))?.[look.ko ? "ko" : "en"] : undefined; if (sample) return sample;
   const given = look.slots?.[n.slot], real = REAL[n.slot]; if (/\d/.test(given ?? "")) return given; if (real) return inTurn(Array.isArray(real) ? real : real[look.ko ? "ko" : "en"], turn);

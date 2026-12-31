@@ -7,7 +7,7 @@
  *
  * Reading the list back and drawing it is what the page does too: web/src/lib/parts.
  */
-import { px, sayLaid, sayMark } from "../../web/src/lib/parts/list.mjs";
+import { inOne, px, sayLaid, sayMark } from "../../web/src/lib/parts/list.mjs";
 
 const r1 = (n) => Math.round(n * 10) / 10, near = (a, b, by = 2) => Math.abs(a - b) <= by;
 const cross = (a, b) => { const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]); return [x, y, Math.min(a[0] + a[2], b[0] + b[2]) - x, Math.min(a[1] + a[3], b[1] + b[3]) - y]; };
@@ -176,13 +176,13 @@ function space(node, frame) {
 
 const sizeOf = (n) => n.off ?? n.box.slice(2);
 /** What must agree for two things to be said once: how often each repeats what is in it and what lies over it count too, and a sign that is not seen is no sign. */
-const signature = (n) => `${n.n ?? ""}${n.kind === "text" ? `t${n.type.size}/${n.type.weight}/${n.ink}/${n.deco ?? ""}` : n.kind === "icon" ? `i${Math.round((n.room ?? n.box[3]) / 6)}/${n.ink ?? ""}` : n.kind === "rule" ? `r${n.turned ?? ""}` : n.kind === "picture" ? `p${Math.round(sizeOf(n)[0] / 8)}x${Math.round(sizeOf(n)[1] / 8)}` : n.kind === "box" ? `box${n.fill}|${n.line}|${n.corner}|${n.turned ?? ""}` : n.kind}(${(n.children ?? []).map(signature)})${n.over?.length ? `+(${n.over.map(signature)})` : ""}`;
+const signature = (n) => `${n.n ?? ""}${n.kind === "text" ? `t${Object.values(n.type).join("/")}/${n.ink}/${n.deco ?? ""}` : n.kind === "icon" ? `i${Math.round((n.room ?? n.box[3]) / 6)}/${n.ink ?? ""}` : n.kind === "rule" ? `r${n.turned ?? ""}` : n.kind === "picture" ? `p${Math.round(sizeOf(n)[0] / 8)}x${Math.round(sizeOf(n)[1] / 8)}` : n.kind === "box" ? `box${n.fill}|${n.line}|${n.corner}|${n.turned ?? ""}` : n.kind}(${(n.children ?? []).map(signature)})${n.over?.length ? `+(${n.over.map(signature)})` : ""}`;
 export const textsOf = (n) => [...(n.kind === "text" ? [n] : []), ...[...(n.children ?? []), ...(n.over ?? [])].flatMap(textsOf)];
 const sketchesOf = (n) => [...(n.kind === "icon" ? [n.sketch] : []), ...(n.children ?? []).flatMap(sketchesOf)];
 /** Two icons are one drawing when their sketches hardly differ; one without a sketch is taken for the same. */
 const drawnAlike = (a, b) => { const p = sketchesOf(a), q = sketchesOf(b); return p.every((s, i) => !s || !q[i] || [...s].reduce((n, c, k) => n + Math.abs(parseInt(c, 16) - parseInt(q[i][k], 16)), 0) / (64 * 15) < 0.12); };
 /** The words of what repeats, as the list has them: each in its order, or as many as come again and again in the same one. */
-export const sayMany = (words) => { const n = words.findIndex((_, p) => p && words.every((w, i) => w === words[i % p])); return (n > 0 ? words.slice(0, n) : words).join(" | "); };
+export const sayMany = (words) => { const n = words.findIndex((_, p) => p && words.every((w, i) => w === words[i % p])); return inOne(n > 0 ? words.slice(0, n) : words); };
 /** What stands once for several holds for each of them: boxes, pictures and lines of one size, texts of as many lines, and those in them. */
 const sizedAlike = (a, b) => (a.kind !== "text" || a.rows === b.rows) && (!["box", "picture", "rule"].includes(a.kind) || [0, 1].every((i) => near(sizeOf(a)[i], sizeOf(b)[i], 1.05))) && ["children", "over"].every((what) => (a[what] ?? []).every((k, i) => !b[what]?.[i] || sizedAlike(k, b[what][i])));
 /** What repeats is said once, with how many. */
@@ -195,7 +195,7 @@ function repeat(node) {
     if (!best) { out.push(list[i++]); continue; }
     const unit = list.slice(i, i + best.p), all = list.slice(i, i + best.n * best.p), flow = node.flow ?? node.kind;
     const before = unit[0].before, one = best.p === 1 ? unit[0] : { kind: flow, box: bounds(unit.map((u) => u.box)), children: unit.map((u, k) => (k ? u : { ...u, before: undefined })), gap: base || undefined }; if (best.p === 1) { const same = (key) => all.every((k) => JSON.stringify(k[key]) === JSON.stringify(one[key])); if (one.kind === "box" && !same("fill")) one.varies = "fill"; }
-    /* the words of each, in order; of a row of rows, those of the first row, then the second */ const mine = textsOf(one), theirs = Array.from({ length: best.n }, (_, k) => all.slice(k * best.p, (k + 1) * best.p).flatMap(textsOf)), said = mine.map((_, k) => theirs.flatMap((x) => x[k].many ?? [x[k].words.trim()])); mine.forEach((t, k) => { t.many = said[k]; });
+    /* the words of each, in order; of a row of rows, those of the first row, then the second */ const mine = textsOf(one), theirs = Array.from({ length: best.n }, (_, k) => all.slice(k * best.p, (k + 1) * best.p).flatMap(textsOf)), said = mine.map((_, k) => theirs.flatMap((x) => x[k].many ?? [x[k].words.trim()])); mine.forEach((t, k) => { t.many = said[k]; /* words of the interface are copied into the file; where one of them is content, none is */ t.own = theirs.every((x) => x[k].own); });
     // The room between those that repeat is the gap of what holds them: of the node itself when it holds nothing else, else of a row or a column of their own.
     const between = room(i + best.p), alone = best.n * best.p === list.length, last = best.p > 1 && list[i + best.n * best.p] && signature(list[i + best.n * best.p]) === signs[i];
     if (near(between, base, 1.05)) out.push({ ...one, n: best.n, before, pushed: unit[0].pushed }); else if (alone) { node.gap = Math.round(between); out.push({ ...one, n: best.n }); } else out.push({ kind: flow, box: bounds(all.map((k) => k.box)), children: [{ ...one, n: best.n, before: undefined }], gap: Math.round(between), before, pushed: unit[0].pushed, stands: one.stands, fills: one.fills }); if (all.at(-1).off) node.past = true; i += best.n * best.p;

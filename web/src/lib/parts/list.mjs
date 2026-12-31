@@ -21,6 +21,9 @@ export const px = (v) => `${r1(v)}px`;
 /** Lucide's drawings with a stroke of 1, 1.5, 2 and 2.5, and with the closed shapes filled. */
 export const WEIGHTS = ["thin", "light", "regular", "bold", "fill"], LOGOS = ["wordmark", "symbol", "combined"], SHAPES = ["square", "wide", "tall", "round"], KINDS = ["photo", "film", "drawing", "logo"], MAKERS = ["users", "the company", "the press", "advertisers"];
 
+/** Words that are said in turn stand in one pair of quotation marks, parted by " | "; a line that belongs to the words is written " \\| ". */
+export const inOne = (words) => words.map((w) => w.replaceAll(" | ", " \\| ")).join(" | "), oneByOne = (said) => said.split(" | ").map((w) => w.replaceAll(" \\| ", " | "));
+
 /** Every icon and picture of a part in reading order; what repeats stands once. */
 export function marksOf(tree) { const out = []; if (tree) (function walk(n) { if (n.kind === "icon" || n.kind === "picture") out.push(n); n.children?.forEach(walk); n.over?.forEach(walk); })(tree); return out; }
 
