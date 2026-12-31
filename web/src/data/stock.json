@@ -485,6 +485,7 @@
       "name": "model-coat",
       "words": ["coat", "clothes", "model", "fashion"],
       "plain": false,
+      "keep": "top",
       "width": 800,
       "height": 800
     },
@@ -492,6 +493,7 @@
       "name": "model-knit",
       "words": ["clothes", "knit", "model", "fashion"],
       "plain": false,
+      "keep": "top",
       "width": 1200,
       "height": 800
     },
@@ -506,6 +508,7 @@
       "name": "wet-track",
       "words": ["runners", "running", "track", "wet"],
       "plain": false,
+      "keep": "top",
       "width": 1200,
       "height": 800
     },
@@ -513,6 +516,7 @@
       "name": "athlete-tall",
       "words": ["athlete", "sportswear", "running"],
       "plain": false,
+      "keep": "top",
       "width": 800,
       "height": 1200
     },
@@ -520,6 +524,7 @@
       "name": "street-rest",
       "words": ["athlete", "resting", "breath"],
       "plain": false,
+      "keep": "top",
       "width": 800,
       "height": 1200
     },
@@ -537,6 +542,20 @@
       "kind": "drawing",
       "width": 900,
       "height": 600
+    },
+    {
+      "name": "app-dark",
+      "words": ["app", "window", "dark", "black"],
+      "plain": false,
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "name": "sole-mould",
+      "words": ["sole", "mould", "metal"],
+      "plain": false,
+      "width": 1200,
+      "height": 800
     }
   ]
 }

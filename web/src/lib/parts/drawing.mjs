@@ -19,6 +19,8 @@ const REAL = {
 /** The names the script gives a place that nobody named. */
 const PLACE = { title: "제목", text: "설명", name: "이름" };
 const inTurn = (list, turn) => list[turn % list.length];
+/** Words that would fill fewer lines than the place had: the width at which they turn over as often. 0 where they do so by themselves, or cannot. */
+function turnsAt(words, size, rows, room) { const wide = (s) => [...s].reduce((w, c) => w + (c > "\u1100" ? 0.88 : c === " " ? 0.27 : c >= "A" && c <= "Z" ? 0.68 : 0.54), 0) * size, all = wide(words); return !words.includes(" ") || !room || all > (rows - 1) * room * 0.94 ? 0 : Math.round(Math.max((all / rows) * 1.22, ...words.split(" ").map((w) => wide(w) * 1.12))); }
 
 /** `nth`: which of the places of this name in the part it is, to take their samples in turn. */
 function wordsFor(n, turn, look, nth) {
@@ -61,7 +63,7 @@ const isShot = (mark) => /^product shot/.test(mark.by), pale = (color) => { cons
 /** The pictures that show what the list says, the nearest first; none when no picture shows the thing itself. Cut-outs only for product shots and pale grounds; a drawing only where one stands ("kind": "drawing" in stock.json). */
 export function fitting(mark, ground, stock) {
   if (mark.kind === "logo") return []; const { thing, rest } = subjectOf(mark.shows), drawn = mark.kind === "drawing", shot = isShot(mark);
-  return stock.filter((s) => (drawn ? s.kind === "drawing" : s.kind !== "drawing" && (shot ? s.plain : !s.plain || pale(ground)))).map((s) => ({ s, words: new Set(s.words.flatMap((w) => w.split(" ")).map(single)) })).filter(({ words }) => thing.length && thing.every((w) => words.has(w))).map(({ s, words }) => ({ name: s.name, plain: s.plain, width: s.width ?? 800, height: s.height ?? 800, near: rest.filter((w) => words.has(w)).length })).sort((a, b) => b.near - a.near);
+  return stock.filter((s) => (drawn ? s.kind === "drawing" : s.kind !== "drawing" && (shot ? s.plain : !s.plain || pale(ground)))).map((s) => ({ s, words: new Set(s.words.flatMap((w) => w.split(" ")).map(single)) })).filter(({ words }) => thing.length && thing.every((w) => words.has(w))).map(({ s, words }) => ({ name: s.name, plain: s.plain, width: s.width ?? 800, height: s.height ?? 800, keep: s.keep, near: rest.filter((w) => words.has(w)).length })).sort((a, b) => b.near - a.near);
 }
 
 /** A company's logo files by kind: those of the collection (data/brand-logos.json), then those kept for its parts alone (data/part-logos.json). */
@@ -105,7 +107,7 @@ export function drawing(inside, given, kept) {
   /** What we put where the page has something of its own that no file here is: an icon, a word set to the height of its place, or nothing. Null when nobody said. */
   const oursAt = (n, turn) => {
     const said = look.ours?.[n.at], size = (part) => `width:${part};height:${part}`; if (!said) return null; if (said.skip) return ""; const word = said.word?.[look.ko ? "ko" : "en"], name = said.icon && inTurn([said.icon].flat(), turn), icon = name && kept.icons[name];
-    if (word) { const em = [...word].reduce((w, c) => w + (c > "\u1100" ? 0.95 : 0.62), 0), ink = said.ink ? color(said.ink) : said.tag ? (light(color(n.ink)) ? "#111111" : "#ffffff") : n.ink ? color(n.ink) : "#8b93a1", [w, h] = [n.w > 0 ? n.w : 300, n.h]; return `<b style="font:700 ${r1(Math.min(h * (said.tag ? 0.56 : 0.76), (w * (said.tag ? 0.74 : 1)) / em))}px/1 ${look.face.replace(/"/g, "'")};color:${ink};white-space:nowrap">${esc(word)}</b>`; }
+    if (word) { const em = [...word].reduce((w, c) => w + (c > "\u1100" ? 0.95 : 0.62), 0), ink = said.ink ? color(said.ink) : said.tag ? (light(color(n.ink)) ? "#111111" : "#ffffff") : n.ink ? color(n.ink) : "#8b93a1", [w, h] = [n.w > 0 ? n.w : 300, n.h]; return `<b style="font:700 ${r1(Math.min(h * (said.tag ? 0.56 : /* the ink of a drawn word is as high as its letters, not as its line */ n.kind === "icon" ? 1.25 : 0.76), (w * (said.tag ? 0.74 : 1)) / em))}px/1 ${look.face.replace(/"/g, "'")};color:${ink};white-space:nowrap">${esc(word)}</b>`; }
     return icon ? iconSvg(icon, "regular", `p${numberOf(`${key}/ours/${n.at}/${turn}/${name}`).toString(36)}`, `display:block;${size(n.kind === "icon" ? "100%" : "56%")}`) : null;
   };
   const lack = (what, n) => { const said = `${what}, ${n.w === "full" ? "full width" : px(n.w)} × ${px(n.h)}`; if (!without.includes(said)) without.push(said); };
@@ -115,12 +117,18 @@ export function drawing(inside, given, kept) {
     const list = fitting(n.mark, n.ground && color(n.ground), kept.stock), at = `${key}/${place++}`; if (!list.length) return null;
     const least = Math.min(...list.map((p) => used.filter((u) => u === p.name).length)), left = list.filter((p) => used.filter((u) => u === p.name).length === least), best = left.filter((p) => p.near === left[0].near).sort((a, b) => numberOf(`${at}/${a.name}`) - numberOf(`${at}/${b.name}`))[0]; used.push(best.name); return best;
   };
+  /** About how high a thing stands: a text by its lines, a row by its highest, a column by all of them. */
+  const tallOf = (n) => { if (n.h) return n.h; if (n.kind === "text") { const t = typeOf(n.type); return (n.rows ?? 1) * (t.line ?? t.size * 1.2); } const kids = n.children.filter((k) => !k.laid); return n.kind === "row" ? Math.max(0, ...kids.map(tallOf)) : stackOf(kids, n.gap); }, stackOf = (kids, gap = 0) => kids.reduce((sum, k, i) => sum + tallOf(k) * (k.n ?? 1) + gap * ((k.n ?? 1) - 1) + (i ? k.before ?? gap : 0), 0), speaks = (n) => n.kind === "text" || n.children.some(speaks);
+  /** The room that letters take at the head and at the foot of a picture whose words are pushed apart. */
+  const lettersAt = (n, kids, row, [head, foot]) => (row ? ["top", "bottom"].map((side, i) => Math.max(0, ...kids.filter((k) => k.stands === side && speaks(k)).map((k) => [head, foot][i] + tallOf(k)))) : [kids.slice(0, n.apart), kids.slice(n.apart)].map((group, i) => (group.some(speaks) ? [head, foot][i] + stackOf(group, n.gap) : 0)));
   /** Letters that lie on the picture itself, not on a box in it. */
   const lettersOn = (n) => n.children.flatMap((k) => (k.kind === "text" ? [color(k.ink)] : k.kind === "box" && k.fill ? [] : lettersOn(k)));
 
   // A sharp shadow around the part is its outline: it is drawn outside the box, and the drawing has room for it.
   const around = Math.max(0, ...(root.shadow ?? "").split(/,(?![^(]*\))/).filter((s) => !/\binset\b/.test(s)).map((s) => s.replace(/rgba?\([^)]*\)|#[0-9a-f]+/i, "").trim().split(/\s+/).map(parseFloat)).filter(([, , blur, spread]) => blur === 0 && spread > 0).map((v) => v[3]));
 
+  /** The room inside each thing, at most: a text shorter than its place turns over where the site did only when it is held in. */
+  const innerOf = new Map(); (function rooms(n, w) { const own = typeof n.w === "number" ? n.w : w, [, right, , left] = n.pad ? sides(n.pad) : [0, 0, 0, 0], inner = own - right - left - (n.inset?.[0] > 0 ? n.inset[0] : 0); innerOf.set(n, inner); for (const k of n.children) rooms(k, inner); })(root, root.w);
   const html = (function walk(n, parent, again, turn = 0) {
     if (n.n && !again) turn *= n.n; // a row of rows: the second goes on where the first ended
     const row = n.kind === "row" || n.flow === "row", inRow = parent && (parent.kind === "row" || parent.flow === "row"), css = ["box-sizing:border-box", "min-width:0"], styled = (...more) => [...css, ...more].filter(Boolean).join(";").replace(/"/g, "'");
@@ -135,7 +143,7 @@ export function drawing(inside, given, kept) {
     const lines = n.line?.split(" | ") ?? [], thick = (v) => parseFloat(v) || 0; if (lines.length === 1) css.push(`outline:${paint(n.line)}`, `outline-offset:-${thick(n.line)}px`);
     const edges = lines.length === 4 ? lines.flatMap((v, i) => (v === "0" ? [] : [`inset ${[`0 ${thick(v)}px`, `-${thick(v)}px 0`, `0 -${thick(v)}px`, `${thick(v)}px 0`][i]} 0 0 ${paint(v.replace(/^\S+ \S+ /, ""))}`])) : [], shades = [...edges, n.shadow].filter(Boolean); if (shades.length) css.push(`box-shadow:${shades.join(", ")}`);
     const once = (() => {
-      if (n.kind === "text") { const t = typeOf(n.type), rows = n.rows ?? 1; return `<span style="${styled(`font:${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} ${t.family}`, `letter-spacing:${t.track}px`, `color:${color(n.ink)}`, rows > 1 ? `overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rows}${t.line ? `;min-height:${r1(t.line * rows)}px` : ""}` : "overflow-x:clip;white-space:nowrap;text-overflow:ellipsis", /* the site's own word was seen whole; a sample may be shorter than its place */ inRow && rows === 1 && n.say !== undefined && "flex:none", n.stands === "centre" && !inRow && "max-width:100%;text-align:center", n.deco && `text-decoration:${n.deco}`)}">${dressed(n, wordsFor(n, turn, look, nth), color, (said) => { if (!without.includes(said)) without.push(said); })}</span>`; }
+      if (n.kind === "text") { const t = typeOf(n.type), rows = n.rows ?? 1, words = wordsFor(n, turn, look, nth), over = rows > 1 && !inRow ? turnsAt(words, t.size, rows, innerOf.get(parent)) : 0, /* lines closer than the letters are high would be cut at the top: Hangul fills more of its line than Latin capitals */ [up, down] = rows > 1 && t.line && t.line < t.size * 1.15 ? [t.size * 0.2, t.size * 0.06] : [0, 0]; return `<span style="${styled(`font:${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} ${t.family}`, `letter-spacing:${t.track}px`, `color:${color(n.ink)}`, rows > 1 ? `overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rows}${t.line ? `;min-height:${r1(t.line * rows + up + down)}px` : ""}${up ? `;padding:${r1(up)}px 0 ${r1(down)}px;margin-top:${r1((n.before !== undefined && !again && !inRow ? n.before - (parent.gap ?? 0) : 0) - up)}px;margin-bottom:${r1(-down)}px` : ""}` : "overflow-x:clip;white-space:nowrap;text-overflow:ellipsis", /* the site's own word was seen whole; a sample may be shorter than its place */ inRow && rows === 1 && n.say !== undefined && "flex:none", n.stands === "centre" && !inRow && "max-width:100%;text-align:center", over && `max-width:${over}px`, n.deco && `text-decoration:${n.deco}`)}">${dressed(n, words, color, (said) => { if (!without.includes(said)) without.push(said); })}</span>`; }
       if (n.kind === "rule") return `<i style="${styled(`background:${color(n.ink)}`, "display:block")}"></i>`;
       if (n.kind === "icon") {
         const m = n.mark, name = m?.icon ?? m?.app, icon = name && kept.icons[name], id = `p${numberOf(`${key}/${place++}/${name}`).toString(36)}`;
@@ -161,8 +169,8 @@ export function drawing(inside, given, kept) {
         // The picture lies under what stands on it, and is darker where the letters on it are light.
         css.push(laid ? "" : "position:relative", "isolation:isolate", "overflow:hidden", `background:${ground ?? (pale ? "#6d7480" : m?.kind === "logo" ? "transparent" : "#c9ced8")}`);
         // A cut-out, clear around its shape, keeps clear of the letters at the top or the foot of its place.
-        const [head, , foot] = own?.plain && kidsOf.length && n.pad ? sides(n.pad) : [], room = foot > n.h / 2 ? [r1(n.h - foot), 0] : head > n.h / 2 ? [0, r1(n.h - head)] : [0, 0];
-        if (own) under = `<img src="/stock/${own.name}.webp" width="${own.width}" height="${own.height}" loading="lazy" alt="" style="position:absolute;top:${room[0]}px;left:0;z-index:-1;width:100%;height:${room[0] + room[1] ? `calc(100% - ${room[0] + room[1]}px)` : "100%"};object-fit:${own.plain ? "contain" : `cover${pale ? ";filter:brightness(.62)" : ""}`}">`;
+        const [head, , foot] = own?.plain && kidsOf.length && n.pad ? sides(n.pad) : [], beside = own?.plain && n.apart && n.pad ? lettersAt(n, kidsOf, row, [head, foot]) : [0, 0], room = beside[0] + beside[1] && beside[0] + beside[1] < n.h * 0.65 ? beside : foot > n.h / 2 ? [r1(n.h - foot), 0] : head > n.h / 2 ? [0, r1(n.h - head)] : [0, 0];
+        if (own) under = `<img src="/stock/${own.name}.webp" width="${own.width}" height="${own.height}" loading="lazy" alt="" style="position:absolute;top:${room[0]}px;left:0;z-index:-1;width:100%;height:${room[0] + room[1] ? `calc(100% - ${room[0] + room[1]}px)` : "100%"};object-fit:${own.plain ? "contain" : `cover${own.keep === "top" ? ";object-position:50% 0" : ""}${pale ? ";filter:brightness(.62)" : ""}`}">`;
         else if (ours !== null) under = ours && `<i style="position:absolute;inset:0;z-index:-1;display:flex;align-items:center;justify-content:${ours.startsWith("<b") && !parent?.centred ? "flex-start" : "center"};font-style:normal;color:#8b93a1">${ours}</i>`;
         else if (m?.kind === "logo") { css.push("align-items:center", "justify-content:center"); const wide = m.shape === "wide", name = look.ko ? look.slots?.[m.shows] ?? m.shows : m.shows[0].toUpperCase() + m.shows.slice(1), em = [...name].reduce((w, c) => w + (c > "\u1100" ? 0.95 : 0.66), 0); under = wide ? `<b style="font:700 ${r1(Math.min(12, n.h * 0.6, n.w > 0 ? n.w / em : 12))}px/1 ${look.face.replace(/"/g, "'")};color:#8b93a1;white-space:nowrap">${esc(name)}</b>` : ""; }
       }
