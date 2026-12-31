@@ -342,6 +342,31 @@ describe("things of one look and another size", () => {
   it("and once when they differ by less than a line", () => expect(said(85.8, 86.4, 85.8)).toContain("3 × box: 85.8px × 36px"));
 });
 
+describe("what the front page of a dark site showed", () => {
+  const word = (box: number[], words: string, more: object = {}, own = true) => ({ box, z: 20, text: { family: "Inter, sans-serif", size: 14, weight: 400, line: 20, track: 0, color: "#f7f8f8", on: "#08090a", own, runs: [[...box, words, 20]], ...more } }), part = (w: number, h: number, tree: object) => ({ id: 1, kind: "panel", n: 1, x: 0, y: 0, w, h, on: "#08090a", tree: { box: [0, 0, w, h], z: 1, ...tree } }) as Any;
+  const back = (p: Any) => { const lines = toLines(insideOf(p)), read = fromLines(lines); expect(read.strange).toEqual([]); expect(linesOf(read.root)).toEqual(lines); return lines.join("\n"); }, look = { brand: "x", part: "Card", colors: {}, typography: {}, face: "sans-serif", ko: false, logo: {}, slots: {} }, kept = { icons: {}, stock: [{ name: "scene", words: ["scene"], plain: false }, { name: "lane", words: ["lane"], plain: false }] };
+  /** A picture in a box a hair larger, with a drawing over it, words at its head and at its foot. */
+  const cell = part(600, 400, { children: [{ box: [100, 1, 440, 398], z: 2, fill: "#101213", children: [{ box: [100, 1, 440, 396.6], z: 3, picture: "photo", ground: "#08090a" }, { box: [99, 0, 442, 398.6], z: 4, picture: "drawing", ink: "#000000", ground: "#08090a" }, word([120, 20, 40, 20], "Beta"), word([120, 350, 200, 20], "What it is")] }, word([10, 10, 40, 20], "Side")] });
+  it("reads back when words are pushed to the foot of a picture that lies on a box, and is drawn with the words at the foot", () => {
+    const list = back(cell); expect(list).toContain("pushed apart"); expect(list.match(/picture \(/g)).toHaveLength(1); expect(list).not.toContain("laid over");
+    const { html } = drawing(list, look, kept)!; expect(html).toMatch(/position:absolute;inset:0;z-index:-2[^>]*><\/div>/);
+  });
+  it("reads back when a word hangs out to the left of its column", () => { const list = back(part(342, 200, { children: [{ box: [0, 80, 342, 40], z: 2, children: [word([-4, 80, 94, 40], "Now", { size: 40, line: 40 }), { box: [300, 90, 18, 18], z: 9, picture: "icon", ink: "#8a8f98", shape: [300, 90, 18, 18] }] }, word([0, 150, 340, 20], "All of the news")] })); expect(list).toContain("set in -4px 22px"); });
+  it("leaves out words that run down the side: which way they are turned was not read", () => { const list = back(part(440, 600, { children: [{ box: [0, 0, 440, 540], z: 2, picture: "photo" }, word([409, 24, 13, 121.7], "A name, Sprinter", {}, false), word([0, 560, 74, 20], "Clothing", {}, false)] })); expect(list).toContain("text (title)"); expect(list.match(/text/g)).toHaveLength(1); expect(list).not.toContain("pad 75"); expect(back(part(200, 80, { children: [word([10, 10, 9, 20], "A", {}, false), word([10, 40, 60, 20], "Clothing")] })).match(/text/g)).toHaveLength(2); });
+  it("shows the site's own words whole in a row that is too narrow, and only shortens samples", () => {
+    const draw = (lines: string[]) => drawing(["- part: 200px × 40px · gap 16px · row", ...lines].join("\n"), look, kept)!.html, own = draw(['  - text "Featured": 14px/400 · #111111', '  - 3 × text "SaaS | AI | Fintech": 14px/400 · #111111', "  - text (name): 14px/400 · #111111"]);
+    for (const w of ["Featured", "SaaS", "AI", "Fintech"]) expect(new RegExp(`<span style="([^"]*)">${w}<`).exec(own)![1]).toContain("flex:none"); expect(/<span style="([^"]*)">Name</.exec(own)![1]).not.toContain("flex:none");
+  });
+  it("shows a plain tile where none of our pictures fits, never another subject", () => {
+    const at = (more: string) => drawing(["- part: 300px × 200px", `  - picture (photo: shoe being made, wide, by the company): 300px × 100px${more}`].join("\n"), look, kept)!; for (const more of ["", " · ground #ececec"]) { expect(at(more).html).not.toContain("<img"); expect(at(more).without.join()).toContain("shoe being made"); } expect(at(" · ground #ececec").html).toContain("background:#ececec");
+  });
+  it("keeps the place of the rest when a place is empty, and takes a ground from the picture itself", () => {
+    const field = { id: 1, kind: "card", n: 1, x: 0, y: 0, w: 342, h: 56, on: "#ffffff", tree: { box: [0, 0, 342, 56], z: 1, line: "1px solid #dddddd", children: [{ box: [25, 16, 22, 24], z: 3, picture: "icon" }, { box: [63, 18, 161, 20], z: 4, text: { family: "Pretendard, sans-serif", size: 16, weight: 400, line: 20, track: 0, color: "#111111", on: "#ffffff", own: true, runs: [[63, 18, 161, 20, "Search for anything", 4]] } }] } };
+    folder({ parts: [field] }); const empty = compile({ parts: [{ ...reading.parts[0], words: undefined, marks: { 1: { none: true } } }] }); expect(empty.wrong).toEqual([]); expect(empty.parts[0].lines.join("\n")).toMatch(/pad left 63px/);
+    const shoe = { ...field, h: 200, tree: { box: [0, 0, 342, 200], z: 1, children: [{ box: [0, 0, 342, 180], z: 3, picture: "photo", ground: "#ececec" }] } }; folder({ parts: [shoe] }); const of = (on: string) => compile({ parts: [{ ...reading.parts[0], words: undefined, marks: { 1: { shows: { en: "shoe from the side", ko: "신발 옆모습" }, by: `product shot on ${on}` } } }] }).wrong; expect(of("#ececec")).toEqual([]); expect(of("#ececed")).toHaveLength(1); folder();
+  });
+});
+
 describe("what we put where the page had something of its own", () => {
   const list = (more: string[]) => ["- part: 300px × 200px · fill #ffffff", ...more.map((l) => `  - ${l}`)].join("\n"), kept = { icons: { gift: { box: [0, 0, 24, 24], shapes: [{ as: "line", svg: "<path d=\"M1 1\"/>" }] }, coins: { box: [0, 0, 24, 24], shapes: [{ as: "line", svg: "<path d=\"M2 2\"/>" }] } }, stock: [{ name: "scene", words: ["scene"], plain: false }, { name: "stars", words: ["stars"], plain: true, kind: "drawing" }, { name: "leaves", words: ["leaves"], plain: false, kind: "drawing" }] };
   const draw = (lines: string[], more: object = {}) => drawing(list(lines), { brand: "x", part: "Card", colors: { ink: "#112233" }, typography: {}, face: "sans-serif", ko: true, logo: {}, slots: { benefit: "혜택" }, ...more }, kept)!;

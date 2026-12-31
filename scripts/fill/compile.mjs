@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fromLines, linesOf, marksOf } from "../../web/src/lib/parts/list.mjs";
-import { insideOf, sayMany, textsOf, toLines } from "./inside.mjs";
+import { insideOf, leaveOut, sayMany, textsOf, toLines } from "./inside.mjs";
 import { datesIn, dayOf } from "./day.mjs";
 import { WEB } from "./page-model.mjs";
 import { lucideNames } from "../../web/scripts/lib/lucide.mjs";
@@ -76,11 +76,11 @@ export function compile(home, published = {}, weighed = null) {
     for (const [n, said] of Object.entries(p.marks ?? {})) {
       const node = marks[+n - 1], key = `${p.name}.${n}`; if (!node) { wrong.push(`${p.name}: there is no mark ${n}`); continue; }      const colour = said.ink && colors.find((x) => x.name === said.ink)?.value; if (said.ink && !colour) wrong.push(`${key}: ${said.ink} is not a colour of this reading`);
       const weigh = (name) => { const sign = node.kind === "picture" ? marksOf({ children: node.children }).find((k) => k.kind === "icon") ?? node : node; toWeigh.push({ key, part: p.name, name, ink: sign.ink, said: { filled: said.filled, colour, none: said.none }, cut, w: hit.w, box: sign.shape ?? sign.box }); return weighed?.[key] ?? { weight: "regular" }; };
-      const under = /^product shot on (.+)$/.exec(said.by ?? "")?.[1]; if (under && !screens.some((s) => s.d.surfaces.some((x) => x.fill === under)) && !look.colours.some((x) => x.value === under)) wrong.push(`${key}: no ground of ${under} was read`);
+      const under = /^product shot on (.+)$/.exec(said.by ?? "")?.[1]; if (under && node.ground !== under && !screens.some((s) => s.d.surfaces.some((x) => x.fill === under)) && !look.colours.some((x) => x.value === under)) wrong.push(`${key}: no ground of ${under} was read`);
       const { mark, none, problem } = markFor(node, said, weigh); if (problem) wrong.push(`${key}: ${problem}`); else if (none) empty.add(node); else { node.mark = mark; if (said.logo && !said.plain) delete mark.ink; /* the name of another's logo is written in its place; what a photo shows only chooses the picture */ if (mark.kind === "logo" && said.shows.ko) local[said.shows.en] = said.shows.ko; }
     }
     // A place that holds a sign only at times, and holds none here, is not in the list; the box around it is.
-    if (empty.size) (function clear(n) { if (!n.children) return; n.children = n.children.filter((k) => !empty.has(k)); if (!n.children.length) for (const k of ["children", "flow", "centred", "space"]) delete n[k]; else n.children.forEach(clear); })(hit.inside);
+    if (empty.size) leaveOut(hit.inside, empty);
     const ours = {}; for (const [n, { ours: said }] of Object.entries(p.marks ?? {})) if (said) { const why = oursWrong(said), at = marksOf(hit.inside).indexOf(marks[+n - 1]) + 1; if (why) wrong.push(`${p.name}.${n}: ${why}`); else if (at) ours[at] = said; }
     const places = textsOf(hit.inside).filter((t) => t.slot && !t.say), samples = {}; for (const [slot, given] of Object.entries(p.samples ?? {})) {
       const list = [given].flat(), own = places.filter((t) => t.slot === slot), why = !own.length ? "does not stand there" : !list.length || !list.every(told) ? "needs its sample in both languages" : list.some((s) => /[\d%$₩]/.test(s.en + s.ko)) ? "has a number in its sample" : own.some((t) => (t.many ?? [t.words]).some((w) => plainly(w).length > 5 && list.some((s) => [s.en, s.ko].some((v) => plainly(v).includes(plainly(w)) || plainly(w).includes(plainly(v)))))) ? "has the page's own words in its sample" : null;

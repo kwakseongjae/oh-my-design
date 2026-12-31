@@ -111,8 +111,8 @@ export function drawing(inside, given, kept) {
   const lack = (what, n) => { const said = `${what}, ${n.w === "full" ? "full width" : px(n.w)} × ${px(n.h)}`; if (!without.includes(said)) without.push(said); };
   /** Another picture each time while others fit, the nearest of them first; among equals the hash of brand, part and place decides. */
   const pictureFor = (n) => {
-    // Where no picture of ours shows the thing itself, another of them stands in, and the place is named in `without`: never one of a person, who would be taken for the author.
-    const near = fitting(n.mark, n.ground && color(n.ground), kept.stock), other = near.length || !["photo", "film"].includes(n.mark.kind) || isShot(n.mark) ? [] : kept.stock.filter((s) => !s.plain && s.kind !== "drawing" && !s.people && !s.words.includes("person")).map((s) => ({ name: s.name, width: s.width ?? 800, height: s.height ?? 800, near: 0, other: true })), list = near.length ? near : other, at = `${key}/${place++}`; if (!list.length) return null;
+    // Where no picture of ours shows the thing itself, the place is a plain tile and is named in `without`: another subject would say something the page did not.
+    const list = fitting(n.mark, n.ground && color(n.ground), kept.stock), at = `${key}/${place++}`; if (!list.length) return null;
     const least = Math.min(...list.map((p) => used.filter((u) => u === p.name).length)), left = list.filter((p) => used.filter((u) => u === p.name).length === least), best = left.filter((p) => p.near === left[0].near).sort((a, b) => numberOf(`${at}/${a.name}`) - numberOf(`${at}/${b.name}`))[0]; used.push(best.name); return best;
   };
   /** Letters that lie on the picture itself, not on a box in it. */
@@ -135,7 +135,7 @@ export function drawing(inside, given, kept) {
     const lines = n.line?.split(" | ") ?? [], thick = (v) => parseFloat(v) || 0; if (lines.length === 1) css.push(`outline:${paint(n.line)}`, `outline-offset:-${thick(n.line)}px`);
     const edges = lines.length === 4 ? lines.flatMap((v, i) => (v === "0" ? [] : [`inset ${[`0 ${thick(v)}px`, `-${thick(v)}px 0`, `0 -${thick(v)}px`, `${thick(v)}px 0`][i]} 0 0 ${paint(v.replace(/^\S+ \S+ /, ""))}`])) : [], shades = [...edges, n.shadow].filter(Boolean); if (shades.length) css.push(`box-shadow:${shades.join(", ")}`);
     const once = (() => {
-      if (n.kind === "text") { const t = typeOf(n.type), rows = n.rows ?? 1; return `<span style="${styled(`font:${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} ${t.family}`, `letter-spacing:${t.track}px`, `color:${color(n.ink)}`, rows > 1 ? `overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rows}${t.line ? `;min-height:${r1(t.line * rows)}px` : ""}` : "overflow-x:clip;white-space:nowrap;text-overflow:ellipsis", n.stands === "centre" && !inRow && "max-width:100%;text-align:center", n.deco && `text-decoration:${n.deco}`)}">${dressed(n, wordsFor(n, turn, look, nth), color, (said) => { if (!without.includes(said)) without.push(said); })}</span>`; }
+      if (n.kind === "text") { const t = typeOf(n.type), rows = n.rows ?? 1; return `<span style="${styled(`font:${t.weight} ${t.size}px/${t.line === undefined ? "normal" : `${t.line}px`} ${t.family}`, `letter-spacing:${t.track}px`, `color:${color(n.ink)}`, rows > 1 ? `overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rows}${t.line ? `;min-height:${r1(t.line * rows)}px` : ""}` : "overflow-x:clip;white-space:nowrap;text-overflow:ellipsis", /* the site's own word was seen whole; a sample may be shorter than its place */ inRow && rows === 1 && n.say !== undefined && "flex:none", n.stands === "centre" && !inRow && "max-width:100%;text-align:center", n.deco && `text-decoration:${n.deco}`)}">${dressed(n, wordsFor(n, turn, look, nth), color, (said) => { if (!without.includes(said)) without.push(said); })}</span>`; }
       if (n.kind === "rule") return `<i style="${styled(`background:${color(n.ink)}`, "display:block")}"></i>`;
       if (n.kind === "icon") {
         const m = n.mark, name = m?.icon ?? m?.app, icon = name && kept.icons[name], id = `p${numberOf(`${key}/${place++}/${name}`).toString(36)}`;
@@ -148,7 +148,7 @@ export function drawing(inside, given, kept) {
         // Another cut of a logo is another logo: without the file of its proportions the place stays empty, and `without` names it. So does a sign of their own for which nobody chose one of ours.
         return `<i style="${styled("display:block")}"></i>`;
       }
-      if (n.plate) css.push("position:relative", "z-index:-2");
+      if (n.plate) css.push("position:absolute", "inset:0", "z-index:-2");
       if (n.grid) { css.push("display:grid", `grid-template-columns:repeat(${n.grid[0]},1fr)`, `grid-auto-rows:${r1(n.h / n.grid[1])}px`, "overflow:hidden"); const cell = `display:flex;align-items:center;justify-content:center;${n.ruled ? `box-shadow:0 0 0 .5px ${color(n.ruled)}` : ""}`; return `<div style="${styled()}">${kidsOf.map((k) => Array.from({ length: k.n ?? 1 }, (_, i) => `<div style="${cell}">${walk({ ...k, n: undefined }, n, false, i)}</div>`).join("")).join("")}${lying.map((k) => walk(k, n, false, turn)).join("")}</div>`; }
       css.push("display:flex", `flex-direction:${row ? "row" : "column"}`, row || n.centred ? "align-items:center" : "align-items:flex-start"); if (n.centred && row) css.push("justify-content:center"); if (n.pad) css.push(`padding:${n.pad}`); if (n.gap) css.push(`gap:${n.gap}px`); if (["row", "column"].includes(n.kind) && !n.stands && !inRow && !n.inset) css.push("width:100%");
       let under = "";
@@ -157,7 +157,7 @@ export function drawing(inside, given, kept) {
       if (n.kind === "picture") {
         const m = n.mark, said = look.ours?.[n.at], ours = m ? oursAt(n, turn) : null, chosen = said?.picture && kept.stock.find((s) => s.name === said.picture), own = chosen ? { width: 800, height: 800, ...chosen } : m && ours === null ? pictureFor(n) : null, pale = lettersOn(n).some(light), another = m?.kind === "logo" && m.shape !== "wide";
         // Around the shape of a cut-out one sees what it lies on; no ground is put there that was not read.
-        const shot = /^product shot on (#[0-9a-f]{6})$/.exec(m?.by ?? "")?.[1], ground = plate ? "transparent" : n.ground ? color(n.ground) : shot && ours === null ? shot : (own && (own.plain || m?.kind === "drawing") && !pale) || (ours !== null && !(another && ours)) ? "transparent" : another ? "#eef1f5" : undefined; if ((!own || own.other) && ours === null) lack(m ? `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}` : `picture (${n.of})`, n);
+        const shot = /^product shot on (#[0-9a-f]{6})$/.exec(m?.by ?? "")?.[1], ground = plate ? "transparent" : n.ground ? color(n.ground) : shot && ours === null ? shot : (own && (own.plain || m?.kind === "drawing") && !pale) || (ours !== null && !(another && ours)) ? "transparent" : another ? "#eef1f5" : undefined; if (!own && ours === null) lack(m ? `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}` : `picture (${n.of})`, n);
         // The picture lies under what stands on it, and is darker where the letters on it are light.
         css.push(laid ? "" : "position:relative", "isolation:isolate", "overflow:hidden", `background:${ground ?? (pale ? "#6d7480" : m?.kind === "logo" ? "transparent" : "#c9ced8")}`);
         // A cut-out, clear around its shape, keeps clear of the letters at the top or the foot of its place.

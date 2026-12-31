@@ -290,7 +290,6 @@
       "name": "steering",
       "words": ["steering", "wheel", "car", "driving", "inside", "dashboard"],
       "plain": false,
-      "people": true,
       "width": 1200,
       "height": 800
     },
@@ -305,7 +304,6 @@
       "name": "poster-1",
       "words": ["poster", "show", "film"],
       "plain": false,
-      "people": true,
       "width": 600,
       "height": 900
     },
@@ -313,7 +311,6 @@
       "name": "poster-2",
       "words": ["poster", "show", "film"],
       "plain": false,
-      "people": true,
       "width": 600,
       "height": 900
     },
@@ -321,7 +318,6 @@
       "name": "poster-3",
       "words": ["poster", "show", "film"],
       "plain": false,
-      "people": true,
       "width": 600,
       "height": 900
     },
@@ -329,7 +325,6 @@
       "name": "scene",
       "words": ["scene", "show", "film", "street", "night"],
       "plain": false,
-      "people": true,
       "width": 1440,
       "height": 960
     },
@@ -337,7 +332,6 @@
       "name": "studio",
       "words": ["still", "broadcast", "television", "studio", "talk"],
       "plain": false,
-      "people": true,
       "width": 1200,
       "height": 800
     },
@@ -345,7 +339,6 @@
       "name": "baseball",
       "words": ["baseball", "ball", "sport", "player"],
       "plain": false,
-      "people": true,
       "width": 800,
       "height": 800
     },
@@ -353,7 +346,6 @@
       "name": "stadium",
       "words": ["stadium", "sport", "field", "match", "night"],
       "plain": false,
-      "people": true,
       "width": 1200,
       "height": 800
     },
@@ -361,7 +353,6 @@
       "name": "broadcast-2",
       "words": ["still", "ceremony", "awards", "stage"],
       "plain": false,
-      "people": true,
       "width": 1200,
       "height": 800
     },
@@ -417,7 +408,6 @@
       "words": ["sketch", "person", "account"],
       "plain": true,
       "kind": "drawing",
-      "people": true,
       "width": 480,
       "height": 480
     },
@@ -495,7 +485,6 @@
       "name": "model-coat",
       "words": ["coat", "clothes", "model", "fashion"],
       "plain": false,
-      "people": true,
       "width": 800,
       "height": 800
     },
@@ -503,9 +492,51 @@
       "name": "model-knit",
       "words": ["clothes", "knit", "model", "fashion"],
       "plain": false,
-      "people": true,
       "width": 1200,
       "height": 800
+    },
+    {
+      "name": "running-shoe",
+      "words": ["shoe", "sneaker", "running shoe", "side"],
+      "plain": true,
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "wet-track",
+      "words": ["runners", "running", "track", "wet"],
+      "plain": false,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "athlete-tall",
+      "words": ["athlete", "sportswear", "running"],
+      "plain": false,
+      "width": 800,
+      "height": 1200
+    },
+    {
+      "name": "street-rest",
+      "words": ["athlete", "resting", "breath"],
+      "plain": false,
+      "width": 800,
+      "height": 1200
+    },
+    {
+      "name": "document",
+      "words": ["page", "document", "template"],
+      "plain": false,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "checklist",
+      "words": ["checklist", "ink", "black", "lines"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 900,
+      "height": 600
     }
   ]
 }

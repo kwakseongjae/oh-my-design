@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Makes a picture of ours that was made on white (src/data/stock.json, "plain") clear around its shape, in place. White is taken
- * out by how white it is, so soft shadows stay soft; what is darker keeps its colour whole. One that is clear already is left.
+ * out by how white it is, so soft shadows stay soft; what is darker, or pale with a colour of its own, stays whole. One that is
+ * clear already is left.
  *
  *   node scripts/cut-stock.mjs <name>…
  */
@@ -21,7 +22,7 @@ for (const name of process.argv.slice(2)) {
     return Math.max(1.06, Math.min(1.12, 257 / edge.sort((a, b) => a - b)[Math.floor(edge.length * 0.05)]));
   });
   for (let i = 0; i < width * height; i++) {
-    const c = [0, 1, 2].map((k) => Math.min(255, data[i * 3 + k] * gain[k])), white = Math.min(...c), t = Math.max(0, Math.min(1, (white - 170) / 65)), alpha = 1 - (t * t * (3 - 2 * t) * white) / 255;
+    const c = [0, 1, 2].map((k) => Math.min(255, data[i * 3 + k] * gain[k])), white = Math.min(...c), tint = Math.max(0, Math.min(1, (Math.max(...c) - white - 6) / 10)), t = Math.max(0, Math.min(1, (white - 170) / 65)) * (1 - tint), alpha = 1 - (t * t * (3 - 2 * t) * white) / 255;
     for (let k = 0; k < 3; k++) out[i * 4 + k] = alpha <= 0 ? 0 : Math.max(0, Math.min(255, Math.round((c[k] - 255 * (1 - alpha)) / alpha)));
     out[i * 4 + 3] = Math.round(alpha * 255);
   }
