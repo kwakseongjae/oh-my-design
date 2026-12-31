@@ -20,6 +20,11 @@ colors:
   warning: '#ffb114'
   success: '#228738'
   information: '#0b78cb'
+  surface-secondary: '#eef2f7'
+  placeholder: '#8a949e'
+  secondary-text: '#052b57'
+  divider: '#cdd1d5'
+  secondary-strong: '#063a74'
 typography:
   display-large:
     fontSize: 60px
@@ -104,11 +109,55 @@ typography:
     lineHeight: '1.5'
     fontFamily: Pretendard GOV, Asta Sans, sans-serif
     use: h5, the smallest title
+  site-banner:
+    fontSize: 44px
+    fontWeight: 700
+    lineHeight: 66px
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: title in the banner of the home page
+  site-heading:
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 60px
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: headings of the home page on a desktop
+  phone-banner:
+    fontSize: 32px
+    fontWeight: 700
+    lineHeight: 48px
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: title in the banner on a phone
+  phone-heading:
+    fontSize: 28px
+    fontWeight: 700
+    lineHeight: 42px
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: headings of the home page on a phone
+  list-title:
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 33px
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: title of a card in a list
+  site-lead:
+    fontSize: 22px
+    fontWeight: 400
+    lineHeight: 33px
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: text in the banner of the home page
+  badge:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 24px
+    fontFamily: Pretendard GOV, Asta Sans, sans-serif
+    use: word in a badge
 rounded:
   sm: 4px
   md: 6px
   lg: 8px
   full: 1000px
+  notice: 10px
+  list-card: 12px
 spacing:
   xs: 2
   sm: 4
@@ -288,23 +337,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-KRDS는 대한민국 행정·공공기관 웹·앱이 공유하는 정부 표준 디자인 시스템입니다. 화면은 마케팅 브랜드가 아니라 **공공 서비스의 도구**처럼 보이도록 설계되었습니다 — 순백 배경(`#ffffff`) 위에 거의 검정에 가까운 본문(`#1E2124`), 그리고 신뢰감을 주는 정부 블루(`#256EF4`)가 단 하나의 강조색으로 작동합니다. 강조색은 그래픽 장식이 아니라 행위(action), 즉 "신청", "확인", "다음 단계"가 있는 자리에만 나타납니다. 영역 분리는 그림자가 아니라 **얇은 회색 보더**(`#58616A` 1px / `#B1B8BE` 1px / `#CDD1D5` 1px)와 **8px 라운드**로 처리되어, 시각적 무게가 일관되게 가라앉아 있습니다. 이 절제는 기관별 취향보다 시민의 예측 가능성과 접근성을 먼저 두는 공공 제품의 정체성입니다.
+White pages with large plain text, thin grey lines and two blues: a bright one for what you do, a navy one for where you are.
 
-이 시스템은 "디지털 정부서비스 UI/UX 가이드라인"을 표준 토큰·컴포넌트로 정착시킨 것으로, 행정안전부(MOIS)가 2024년 4월에 공식 배포했습니다 ([행정안전부 보도자료](https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=115144)). 분위기를 한 줄로 요약하면 **"읽기 쉽고, 예측 가능하며, 접근성을 우선하는 공공 유틸리티"**입니다. 화려한 일러스트, 그라데이션, 톤다운된 마케팅 영문 카피, 과장된 모션은 의도적으로 배제되어 있습니다.
+A narrow pale strip with the national flag opens the site and says that it is run by the government. Below it stand the emblem, a search and one row of menu words, each with a chevron, between two thin lines. The home page has a single dark blue banner with a drawing of blocks; the rest is white, set in cards with a thin grey edge and round corners. The published components keep the same restraint. A field has its name above it and its help below it, a notice carries its colour in one small label beside bold black text, and a chosen thing gets a pale blue ground with a blue edge. Text starts large and gains rank by weight more than by colour.
 
-**Key Characteristics:**
-- 정부 블루 Primary 50 `#256EF4`(액션) + Primary 60 `#0B50D0`(텍스트·pressed) + Primary 5 `#ECF2FE`(약한 배경) — Primary는 11단계(5~95) 명도 팔레트로 정의되어 있고, 모든 UI는 이 중 3~4단계만 사용
-- **Pretendard GOV** 단일 폰트 패밀리 (한글·라틴·숫자 일체) — 시스템 한글 폴백 포함
-- 본문 기본 17px·400 / 1.5 line-height, 페이지 제목 H1 xlarge = **40px(PC) / 28px(mobile)**·700 — Display(36/44/60), Heading(15~40), Body(13~19) 세 레이어 스케일
-- 5단계 컴포넌트 사이즈 (xsmall · small · medium · large · xlarge) — 버튼·인풋·셀렉트·태그 전반에 동일 적용
-- **글자·화면 표시 설정** UI 내장 — 사용자가 폰트 크기를 90% / 100% / 110% / 130% / 150%로 직접 확대 (`--krds-zoom-*`)
-- 라운드 스케일: 2px / 4px / 6px / 8px / 10px / 12px / 1000px — 그림자는 거의 사용하지 않음 (`--krds-box-shadow-outline`만 focus용)
-- 컨텐츠 폭 1200px (gutter 24px) + 4단계 브레이크포인트 (small 360 / medium 768 / large 1024 / xlarge 1280) — 정부 사이트의 표준 와이드 레이아웃
-- **매직 넘버 컬러 시스템** — 명도 단계별로 WCAG 대비율을 보장: 매직넘버 40=3:1, 50=4.5:1, 70=7:1, 90=15:1. 토큰 단계부터 KWCAG 2.1 / WCAG 2.1 AA 준수가 강제됨
-- 시스템 컬러 4종 — Danger `#DE3412` / Warning `#FFB114` / Success `#228738` / Information `#0B78CB` (모두 50단계 base, light/high-contrast 토큰 레이어 자동 매핑)
-- **선명한 화면 모드(High-contrast mode) 내장** — 일반 모드와 동일 컴포넌트가 `--krds-color-high-contrast-*` 레이어 한 줄 교체만으로 전환
+- Two blues have two jobs. The bright one fills the main button and marks a chosen option; navy marks the open tab, the current page number and an open question.
+- What can be typed in or pressed has a dark grey edge, clearly stronger than the pale edge of a card.
+- A notice says what it is in three ways at once: the colour of a label, a sign and a word inside it.
+- Fields carry their name above the box and a line of help with a round sign below it, also when nothing is wrong.
+- Running text on the site is larger than on most company pages and has a line and a half of room; a title differs from it by weight more than by size.
 
-**디지털 포용·접근성 강령 (Accessibility Mandate).** KRDS는 시각적 선호가 아니라 **법적·정책적 의무**에서 출발합니다. 대한민국 「장애인차별금지 및 권리구제 등에 관한 법률」(장차법)과 「웹 접근성 국가표준 KWCAG 2.1 (KS X OT 0003)」이 공공기관 웹·앱에 WCAG 2.1 AA 동등 이상의 접근성을 요구하며, KRDS는 이를 토큰·컴포넌트 단계부터 강제하는 기술 표준 역할을 합니다. 행정안전부는 KRDS를 "**누구나 쉽게 사용할 수 있는 공공 웹·앱**"의 구현 수단으로 정의했고 ([행정안전부 보도자료](https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=115144)), 라이브 사이트 푸터에는 **웹 접근성 인증 마크**가 상시 표시됩니다 ([기본 패턴 summary](https://www.krds.go.kr/html/site/global/global_summary.html) 페이지 푸터 확인). 따라서 색대비 4.5:1 (매직넘버 50), 4px focus halo, 사용자 줌 90~150%, 선명한 화면 모드는 "권고"가 아니라 KRDS의 **기본 동작**입니다.
+This is our reading of the screens, not the company's own words.
+
+Colours are taken from the token file that KRDS publishes on GitHub. The components were read on 31 December 2026 from the published React storybook, where each stands alone with sample words, most of them at phone width; the top bar and the card come from the home page of krds.go.kr on a desktop. Pages of single ministries that use the system were not read. The mode with high contrast is published as a second set of tokens and is not shown in the parts.
 
 ### Primary tasks
 
@@ -348,6 +393,38 @@ KRDS가 거부하는 것: 정부 사이트마다 다른 표기와 배치(이전�
 
 ## Colors
 
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of pages, cards and fields
+- `surface` (`#f4f5f6`): footer of the site, third button under the pointer
+- `surface-primary` (`#ecf2fe`): second button, chosen chip, pale badge
+- `surface-secondary` (`#eef2f7`): strip with the flag at the top, open question of an accordion
+
+**Text**
+- `foreground` (`#1e2124`): titles, words of the third button, notices
+- `body` (`#464c53`): running text, names of fields, tabs that are not open
+- `muted` (`#6d7882`): captions, words of what cannot be used; ground of a finished step
+- `placeholder` (`#8a949e`): example inside an empty field
+- `on-primary` (`#ffffff`): letters on blue, navy and the notice labels
+- `secondary-text` (`#052b57`): word of the open tab, title of an open question
+
+**Lines**
+- `border-strong` (`#58616a`): edge of fields, checkboxes and the third button
+- `hairline` (`#b1b8be`): edge of a card in a list and of a chip, line under tabs
+- `divider` (`#cdd1d5`): lines of the top bar, edge of cards on the site and of tags; ground of what cannot be used
+
+**Accents**
+- `primary` (`#256ef4`): main button, checked box, edge of what is chosen, ring of keyboard focus
+- `primary-hover` (`#0b50d0`): main button under the pointer; words of the second button and of badges
+- `primary-deep` (`#083891`): main button while pressed
+- `secondary-strong` (`#063a74`): bar under the open tab, square of the current page number
+
+**Status**
+- `danger` (`#de3412`): label of an urgent notice, edge of a field with an error
+- `success` (`#228738`): label of a safety notice
+- `information` (`#0b78cb`): label of a notice that informs
+
 ### Brand
 
 - **Government Blue** (`#256EF4`): Primary brand color — buttons, active links, primary CTA, focus rings.
@@ -364,7 +441,7 @@ KRDS가 거부하는 것: 정부 사이트마다 다른 표기와 배치(이전�
 ### Foreground (Text)
 
 - **Body Text** (`#1E2124`): Primary body text and H1 headlines.
-- **Subtle Text** (`#464C53`): Placeholder, inactive GNB items.
+- **Subtle Text** (`#464C53`): Running text, field names, inactive GNB items. The example inside an empty field is lighter, `#8A949E` (Gray 40).
 - **Caption Text** (`#6D7882`): Captions, meta, helper text.
 
 ### Semantic
@@ -534,6 +611,16 @@ KRDS는 **Display / Heading / Body** 3계층 + Navigation / Label 시멘틱 토�
 
 ## Layout
 
+### Columns and margins
+
+- www.krds.go.kr/html/site/index.html, 1440 wide: content 1248px; 96px from the edge; 80px between blocks; pictures covered 34% of the page when it was read
+- www.krds.go.kr/html/site/index.html, 390 wide: content 358px; 16px from the edge; 64px between blocks; pictures covered 40% of the page when it was read
+
+### Pictures
+
+- Drawing, in Topic card of krds.go.kr, desktop: Flat shapes and small diagrams in three greys with a blue tint, without people or photos.
+- Drawing, in banner of the home page: A drawing in depth on dark blue: a pyramid and blocks on a grid, lit in bright blue. It is the darkest thing on the site.
+
 ### Spacing System — 8-Point Grid
 
 `--krds-padding-*` 스케일 (라이브 토큰):
@@ -577,7 +664,7 @@ KRDS는 **Display / Heading / Body** 3계층 + Navigation / Label 시멘틱 토�
 
 ### Whitespace Philosophy
 - **밀도 < 여백**: 정부 사이트는 한 화면에 많은 정보를 보여줘야 하지만, KRDS는 그 안에서도 **충분한 vertical rhythm**을 유지합니다. 섹션 간 64~80px (padding-9 + padding-10 조합)의 여백이 시각적 피로를 줄입니다.
-- **그림자보다 보더**: 영역 분리는 거의 항상 1px 보더(`#58616A` 강 / `#B1B8BE` 약 / `#CDD1D5` 부드러움)와 라운드로 처리. 그림자는 모달 / 드롭다운 / 툴팁에만 한정.
+- **그림자보다 보더**: 영역 분리는 거의 항상 1px 보더(`#58616A` 강 / `#B1B8BE` 약 / `#CDD1D5` 부드러움)와 라운드로 처리. 그림자는 모달 / 드롭다운 / 툴팁에 쓰고, 긴급 공지 카드에 옅게 하나 더 둡니다.
 - **GNB 56px / x-large CTA 64px**: 헤더 높이와 핵심 액션 높이가 비례 — 누르기 쉬운 크기를 우선.
 
 ### Border Radius Scale (라이브 토큰)
@@ -700,78 +787,221 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 4. **사이드 메뉴 폭 변경.** width `400ms / ease` (`--krds-transition-collapse-width`).
 5. **Reduce motion.** 모든 위 전환이 0ms 즉시. 백드롭은 그대로 표시되되 fade 없이 즉시 가시화.
 
-<!--
-OmD v0.1 Sources — KRDS DESIGN.md (rebuilt 2026-05-08, deep-pass)
-
-Tier 1 — Live DOM (playwright getComputedStyle, 2026-05):
-- https://www.krds.go.kr/html/site/index.html (홈)
-- https://www.krds.go.kr/html/site/style/style_02.html (색상 — 11단계 × 8 컬러군 full palette, 매직넘버)
-- https://www.krds.go.kr/html/site/style/style_03.html (타이포그래피 — Display/Heading/Body 스케일 + Navigation/Label 토큰)
-- https://www.krds.go.kr/html/site/style/style_05.html (레이아웃 — 4 브레이크포인트, 1200px 컨테이너, 8-pt grid)
-- https://www.krds.go.kr/html/site/component/component_05_02.html (버튼 — Primary/Secondary/Tertiary/Text/Icon × xsmall~xlarge)
-- https://www.krds.go.kr/html/site/component/component_09_03.html (텍스트 입력 — 5 사이즈 × 4 상태)
-- https://www.krds.go.kr/html/site/component/component_06_03.html (셀렉트 — error border #AB2B36)
-- https://www.krds.go.kr/html/site/component/component_06_04.html (태그 필터 칩 — pill 40/32/24)
-- https://www.krds.go.kr/html/site/component/component_04_05.html (모달 — radius 12px, padding 40px)
-- https://www.krds.go.kr/html/site/component/component_04_06.html (배지 — outline/bg × 9 의미 × 18 변형)
-
-Token extraction (live --krds-*):
-- Color palette: --krds-color-light-{primary,secondary,gray,point,danger,warning,success,information}-{5,10,20,30,40,50,60,70,80,90,95}
-- Radius: small(4) / medium1-2(6) / medium3-4(8) / large(10) / xlarge(12) / max(1000)
-- Padding: 1=2, 2=4, 3=8, 4=10, 5=12, 6=16, 7=20, 8=24, 9=32, 10=40
-- Size-height: 2=16, 3=20, 4=24, 5=32, 6=40, 7=48, 8=56, 9=64, 10=72, 11=80
-- Icon: xsmall=16, small=16, medium=20, large=24, xlarge=24
-- Modal sizes: small=400, medium=560, large=760
-- Transitions: base=0.4s ease-in-out / fade=opacity 0.4s linear / collapse=max-height 0.4s ease
-- Focus halo: --krds-box-shadow-outline: 0 0 0 0.4rem #256EF4
-- Font: --krds-font-family-base: Pretendard GOV / weight 400/700 / line-height 1.5 / letter-spacing 0
-
-Tier 2 — Cross-check:
-- getdesign.md/krds: no record / styles.refero.design: no record (정부 시스템 미수록)
-- KRDS 자체가 정부 발행 canonical token catalog (Tier 1 = canonical)
-
-Tier 3 — Philosophy / WebSearch:
-- 행정안전부 보도자료, 대한민국 정책브리핑, MOIS 영문 공지
-- Design Compass (KR/EN), HEROPY.DEV, 나무위키
-- TPGi (장차법·KWCAG), AAAtraq (2025 a11y 동향)
-- 비교 좌표: GOV.UK / USWDS / Singapore GDS
-
-Phase 3 surfaces (basic + service patterns, 2026-05-08 deep-walk):
-- https://www.krds.go.kr/html/site/global/global_summary.html (기본 패턴 인덱스 — 12 패턴 enumeration)
-- https://www.krds.go.kr/html/site/global/global_01..12.html (12 기본 패턴 상세 — 모두 200, 각각 title + purpose 추출)
-- https://www.krds.go.kr/html/site/service/service_summary.html (서비스 패턴 인덱스 — 5 패턴)
-- https://www.krds.go.kr/html/site/service/service_01_01.html … service_05_01.html (5 서비스 패턴 상세 — 모두 200, journey node 추출)
-- pattern_summary.html / intro_*.html / intro_summary.html / main_index.html → 404 (별도 principles/inclusion 페이지 미공개 — 디지털 포용 콘텐츠는 global_summary 푸터의 웹 접근성 인증 마크 + KRDS 미션 문구로 입증)
-
-Rebuild diff vs prior pass:
-- §2: Primary 50/60 분리 명시(이전 "정부 블루 + 정부 블루 딥" 표기 → 11단계 명도 팔레트 + 매직넘버)
-- §2: System color 추가 (Danger #DE3412 / Success #228738 / Information #0B78CB / Warning #FFB114·#9E6A00 / Point #D63D4A)
-- §3: Display/Heading/Body 3-layer scale 전체 표 추가 (이전 7행 → 30+행)
-- §3: H1 = 40px (이전 34px → 40px 정정)
-- §4 Buttons: 5단계 크기 라이브 측정값 (xsmall 4px/15px·400/32px ... xlarge 8px/19px·400/64px)
-- §4 Inputs: 정확한 5 사이즈 측정값, error 2px solid #DE3412 (이전 "1.5px" → 2px 정정), disabled bg #CDD1D5 (이전 "#F4F6F8" → #CDD1D5 정정)
-- §4 신규: Select, Tag(필터 칩), Toggle Switch, Checkbox, Radio, Tabs, Toast/Snackbar, Tooltip, Step Indicator, Pagination 추가
-- §4 Modal: radius 12px (이전 "--krds-radius-xlarge1 대형 라운드" 모호 → 12px 명시), sizes 400/560/760
-- §4 Badge: 9개 의미 × outline/filled = 18 변형 표 완성 (이전 4개 → 18개)
-- §5: 4 breakpoints + columns/gutter/margin 정확 측정 (small 4/16/16 → medium 8/16/24 → large 12/24/24 → xlarge 12/24/24)
-- §5: 8-pt grid 명시, padding 1~10 토큰 매핑 추가
-- §5: Border radius 7단계 (이전 5단계 → 2/4/6/8/10/12/1000)
-- §15: motion-collapse-width 추가, signature motion 5개 (이전 4개)
--->
-
----
-
-**Verified:** 2026-07-11 (8-surface live recapture + still-fresh layout/tag official evidence)
-**Tier 1 sources:** https://www.krds.go.kr/html/site/index.html · https://www.krds.go.kr/html/site/style/style_02.html · https://www.krds.go.kr/html/site/style/style_03.html · https://www.krds.go.kr/html/site/style/style_05.html · https://www.krds.go.kr/html/site/component/component_05_02.html · https://www.krds.go.kr/html/site/component/component_09_03.html · https://www.krds.go.kr/html/site/component/component_06_03.html · https://www.krds.go.kr/html/site/component/component_06_04.html · https://www.krds.go.kr/html/site/component/component_04_05.html · https://www.krds.go.kr/html/site/component/component_04_06.html
-**Tier 2 sources:** https://getdesign.md/krds (rendered `No designs found`) · https://styles.refero.design/?q=KRDS (no rendered `/style/` result in available path)
-**Tier 3 (Philosophy):** 행정안전부 보도자료, 대한민국 정책브리핑, Design Compass(KR/EN), TPGi(KWCAG·장차법), AAAtraq(2025 a11y 동향), GOV.UK / USWDS / Singapore GDS 비교 좌표.
-**Style ref:** `yeogiotte` (한국 공공·민간 정중한 한국어 톤 참조), `karrot` (한국 voice 형식 참조).
-미재수집 컴포넌트는 conflict로 덮지 않고 machine token에서 제외했다.
-**Conflicts unresolved:** none
-
 ## Components
 
-KRDS 컴포넌트는 5단계 크기 토큰(xsmall/small/medium/large/xlarge)을 공유하며 모든 변형이 `aria-disabled` / 키보드 포커스 / 4px focus-ring halo를 기본 제공합니다. 각 variant 블록은 default 크기(Button=medium, Input=large, Select=large)의 측정값을 기준으로 하고, 크기 스케일은 표/프로즈로 보조합니다.
+KRDS 컴포넌트는 5단계 크기 토큰(xsmall/small/medium/large/xlarge)을 공유하며 모든 변형이 `aria-disabled` / 키보드 포커스 / 4px focus-ring halo를 기본 제공합니다. 각 variant 블록은 default 크기(Button=medium, Input=large, Select=large)의 측정값을 기준으로 하고, 크기 스케일은 표/프로즈로 보조합니다. 공개된 React 스토리북은 버튼을 large(56px)로 그립니다.
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+
+### Top bar of krds.go.kr, desktop
+
+Small links at the right, the emblem and a search below them, then one row of bold menu words with chevrons between two thin lines.
+
+- part: 1440px × 170px · pad 12.8px 0px 1px · gap 8px · fill canvas · line 0 | 0 | 1px solid divider | 0
+  - row: gap 4px · set in 1112.2px 123px
+    - icon (globe, regular): 14px × 14px · foreground
+    - text "English": body-small · foreground
+    - rule: 1px × 16px · divider · 15px after the one before
+    - icon (own shape): 13px × 12px · foreground · 16.5px after the one before
+    - text "글자·화면 설정": body-small · foreground · 5.3px after the one before
+  - row: pushed apart · set in 120px 132px
+    - logo (combined): 132px × 39.5px
+    - column: gap 5px
+      - icon (search, regular): 15.5px × 15.5px · foreground · centre
+      - text "통합검색": heading-xsmall · foreground · centre
+  - box: full × 58px · pad 0px 270.6px 0px 136px · gap 51px · row · fill canvas · line 1px solid divider | 0 | 1px solid divider | 0 · 16.8px after the one before
+    - 7 × row: gap 12px
+      - text "시작하기 | 디자인 스타일 | 컴포넌트 | 기본 패턴 | 서비스 패턴 | 소식·소통 | KRDS 소개": heading-small · body
+      - icon (chevron-down, light): 13px × 8.5px · body
+
+### Topic card of krds.go.kr, desktop
+
+One of three beside each other: a flat drawing in grey blues on top, a bold title with a chevron and two lines of text in a thin-edged box below. 3 stand beside each other, 24px apart.
+
+- part: 384px × 340.5px · fill canvas · corner 12px
+  - picture (drawing: shapes on grey blue, wide, by the company): full × 180px · corner 12px 12px 0px 0px
+  - box: full × 160.5px · pad 31.3px 33px 33.8px · gap 16px · line 0 | 1px solid divider | 1px solid divider | 1px solid divider · corner 0px 0px 12px 12px
+    - row: gap 11px
+      - text (topic): heading-small · foreground
+      - icon (chevron-right, light): 10px × 16px · foreground
+    - text (text of the topic): body-medium · body · 2 lines
+
+### Urgent notices, KRDS component
+
+White cards with a thin edge and a soft shadow. The label at the left has the colour, a sign and a word: red for danger, green for safety, blue for information. The notice itself is bold and black.
+
+- part: 390px × 247px · pad 16px · gap 10px
+  - box: full × 65px · pad 0px 21px 0px 13px · gap 16px · pushed apart after 2 · row · fill canvas · line 1px solid divider · corner 10px · shadow rgba(0, 0, 0, 0.05) 0px 0px 2px 0px, rgba(0, 0, 0, 0.08) 0px 4px 8px 0px
+    - box: 65.9px × 39px · content in the middle · gap 6px · row · fill danger · corner 6px
+      - icon (siren, fill): 17px × 16.5px · canvas
+      - text "긴급": heading-xxsmall · canvas
+    - text (notice): heading-xsmall · foreground
+    - icon (chevron-right, light): 8.5px × 13px · foreground
+  - box: full × 65px · pad 0px 21px 0px 13px · gap 16px · pushed apart after 2 · row · fill canvas · line 1px solid divider · corner 10px · shadow rgba(0, 0, 0, 0.05) 0px 0px 2px 0px, rgba(0, 0, 0, 0.08) 0px 4px 8px 0px
+    - box: 65.9px × 39px · content in the middle · gap 6px · row · fill success · corner 6px
+      - icon (triangle-alert, fill): 17px × 15px · canvas
+      - text "안전": heading-xxsmall · canvas
+    - text (notice): heading-xsmall · foreground
+    - icon (chevron-right, light): 8.5px × 13px · foreground
+  - box: full × 65px · pad 0px 21px 0px 13px · gap 16px · pushed apart after 2 · row · fill canvas · line 1px solid divider · corner 10px · shadow rgba(0, 0, 0, 0.05) 0px 0px 2px 0px, rgba(0, 0, 0, 0.08) 0px 4px 8px 0px
+    - box: 65.9px × 39px · content in the middle · gap 6px · row · fill information · corner 6px
+      - icon (info, fill): 17px × 17px · canvas
+      - text "안내": heading-xxsmall · canvas
+    - text (notice): heading-xsmall · foreground
+    - icon (chevron-right, light): 8.5px × 13px · foreground
+
+### Card in a list, KRDS component
+
+One service or notice of a list. A pale badge, two quiet actions with icons, a large title with a chevron, a line of text, the period, the second button at the right, and tags below a line.
+
+- part: 370px × 350.5px · pad 27.3px 25px 25px · gap 12px · fill canvas · line 1px solid hairline · corner 12px
+  - row: gap 7px · pushed apart after 1 · set in 0px 3px
+    - box: 41.9px × 24px · content in the middle · row · fill surface-primary · corner 4px
+      - text (kind): badge · primary-hover
+    - icon (share-2, regular): 15px × 15px · foreground
+    - text "공유하기": body-medium · foreground
+    - icon (heart, regular): 17px × 15px · foreground · 23.5px after the one before
+    - text "찜하기": body-medium · foreground · 5.8px after the one before
+  - row: gap 10px · 19.2px after the one before
+    - text (name of the service): list-title · foreground
+    - icon (chevron-right, regular): 10px × 16px · foreground
+  - text (short text): body-medium · body
+  - row: gap 8px
+    - text "신청 기간": heading-xsmall · foreground
+    - text (period): body-medium · foreground
+  - box: 107.7px × 56px · content in the middle · row · fill surface-primary · line 1px solid primary · corner 8px · right · 24.8px after the one before
+    - text "신청하기": body-large · primary-hover
+  - box: full × 49px · pad 17px 198.2px 0px 0px · gap 8px · row · line 1px solid divider | 0 | 0 | 0 · 16px after the one before
+    - box: 56.9px × 32px · pad 4.6px 10px 4.9px · fill canvas · line 1px solid divider · corner round
+      - text (tag): body-small · foreground
+    - box: 56.9px × 32px · pad 4.6px 10px 4.9px · fill canvas · line 1px solid divider · corner round
+      - text (tag): body-small · foreground
+
+### Field with its name and help, KRDS component
+
+The name stands above the box, the help with a round sign below it. The edge of the box is dark grey and the example inside is a lighter grey.
+
+- part: 400px × 117px · gap 9px
+  - text (name of the field): body-medium · body
+  - box: full × 56px · pad 13.8px 16px · fill canvas · line 1px solid border-strong · corner 8px
+    - text (example): body-large · placeholder
+  - row: gap 5px · 7.8px after the one before
+    - icon (circle-alert, regular): 14px × 14px · foreground
+    - text (help): body-xsmall · body
+
+### Checkboxes, KRDS component
+
+Four states beside each other: at rest, checked, not usable, checked and not usable. Checked is filled with blue. What cannot be used is grey, and the last one keeps its check in a darker grey.
+
+- part: 412px × 29.5px · pad 0px 0px 4.8px · gap 8px · row
+  - box: 20px × 20px · fill canvas · line 1px solid border-strong · corner 4px
+  - text "기본": body-medium · foreground
+  - box: 20px × 20px · content in the middle · row · fill primary · line 1px solid primary · corner 4px · 20px after the one before
+    - icon (check, bold): 10.5px × 9.5px · canvas
+  - text "선택됨": body-medium · foreground
+  - box: 20px × 20px · fill divider · line 1px solid placeholder · corner 4px · 20px after the one before
+  - text "비활성화": body-medium · placeholder
+  - box: 20px × 20px · pad 4.5px 0px 6.5px · content in the middle · row · fill divider · line 1px solid placeholder · corner 4px · 20px after the one before
+    - icon (check, bold): 9.5px × 9px · placeholder
+  - text "선택된 비활성화": body-medium · placeholder
+
+### Chips to choose from, KRDS component
+
+The chosen one has a pale blue ground, a blue edge and a small check; the others are white with a grey edge, and what cannot be chosen is filled with grey.
+
+- part: 563.3px × 48px · gap 20px · row
+  - box: 180.3px × 48px · content in the middle · gap 6px · row · fill surface-primary · line 1px solid primary · corner 6px
+    - icon (check, bold): 13.5px × 12.5px · primary
+    - text (chosen): body-medium · primary-hover
+  - box: 171.3px × 48px · content in the middle · row · fill canvas · line 1px solid hairline · corner 6px
+    - text (not chosen): body-medium · foreground
+  - box: 171.6px × 48px · content in the middle · row · fill divider · line 1px solid hairline · corner 6px
+    - text (cannot be chosen): body-medium · muted
+
+### Tabs over the full width, KRDS component
+
+Equal thirds over a grey line. The open one is navy with a thick navy bar; the others keep the same weight in grey.
+
+- part: 600px × 56px · row
+  - box: 200px × 56px · pad 12px 0px 0px · gap 12px · line 0 | 0 | 2px solid hairline | 0
+    - text "타이틀 1": heading-small · secondary-text · centre
+    - box: full × 4px · fill secondary-strong
+  - box: 200px × 56px · pad 12px 4px 15.5px · line 0 | 0 | 2px solid hairline | 0
+    - text "타이틀 2": heading-small · body · centre
+  - box: 200px × 56px · pad 12px 4px 15.5px · line 0 | 0 | 2px solid hairline | 0
+    - text "타이틀 3": heading-small · body · centre
+
+### Steps of an application, KRDS component
+
+Discs on one line, the number and the name below. A finished step is grey with a check, the current one is a blue ring around a blue dot, the next ones are pale.
+
+- part: 1420px × 74px · pad 0px 214.9px 0.3px 0px · gap 12px
+  - row: pushed apart after 2 · set in 1px 49.1px
+    - 3 × box: 284px × 3px · fill muted
+    - box: 20px × 20px · content in the middle · row · fill canvas · line 3px solid primary · corner round
+      - box: 12px × 12px · fill primary · corner round
+    - box: 20px × 20px · fill #e6e8ea · line 1px solid divider · corner round
+  - row: gap 254px
+    - 5 × text "1단계 | 2단계 | 3단계 | 4단계 | 5단계": body-xsmall · body
+  - row: full · gap 215px · 0px after the one before
+    - 5 × text (name of the step): heading-xxsmall · foreground
+  - box: 20px × 20px · fill muted · line 1px solid muted · corner round · laid over at top 0px left 0px
+  - icon (circle-check, fill): 20px × 20px · muted · laid over at top 0px left 0px
+  - box: 20px × 20px · fill muted · line 1px solid muted · corner round · laid over at top 0px left 284px
+  - icon (circle-check, fill): 20px × 20px · muted · laid over at top 0px left 284px
+  - box: 20px × 20px · fill muted · line 1px solid muted · corner round · laid over at top 0px left 568px
+  - icon (circle-check, fill): 20px × 20px · muted · laid over at top 0px left 568px
+  - box: 284px × 3px · fill divider · laid under at top 8.5px right 283px
+
+### Questions that open, KRDS component
+
+Between two thin lines. The open question lies on a pale grey blue with round corners and turns navy; the closed ones are bold black words with a chevron.
+
+- part: 370px × 273.5px · pad 9px 0px 25.8px · line 1px solid divider | 0 | 1px solid divider | 0
+  - box: full × 57.5px · pad 0px 19.5px 0px 16px · pushed apart · row · fill surface-secondary · corner 10px 10px 0px 0px
+    - text (question): heading-xsmall · secondary-text
+    - icon (chevron-up, light): 13px × 8.5px · #33363d
+  - box: full × 67px · pad 0px 16px 16.8px · fill surface-secondary · corner 0px 0px 10px 10px
+    - text (answer): body-medium · foreground · 2 lines
+  - row: pushed apart · set in 16px 19.5px · 23.3px after the one before
+    - text (question): heading-xsmall · foreground
+    - icon (chevron-down, light): 13px × 8.5px · #33363d
+  - row: pushed apart · set in 16px 19.5px · 40px after the one before
+    - text (question): heading-xsmall · foreground
+    - icon (chevron-down, light): 13px × 8.5px · #33363d
+
+### Pages of a list, KRDS component
+
+Plain grey numbers in the middle, the current one white on a navy square with small round corners. Previous and next are written out beside a chevron.
+
+- part: 1420px × 40px · content in the middle · gap 23px · row
+  - icon (chevron-left, light): 8.5px × 13px · body
+  - text "이전": body-medium · body · 6px after the one before
+  - row: gap 38px · 31.1px after the one before
+    - 3 × text "1 | 2 | 3": body-medium · body
+  - box: 40px × 40px · pad 6.6px 0px 8px · fill secondary-strong · corner 6px
+    - text (current page): heading-xsmall · canvas · centre
+  - text (next page): body-medium · body
+  - icon (ellipsis, thin): 15px × 3px · foreground · 27.6px after the one before
+  - text (last page): body-medium · body
+  - text "다음": body-medium · body · 26.2px after the one before
+  - icon (chevron-right, light): 8.5px × 13px · body · 6px after the one before
+
+### Tags that can be taken away, KRDS component
+
+White pills with a pale edge, the word and a small cross on a pale disc. The same tag comes in three sizes.
+
+- part: 236.2px × 40px · gap 8px · row
+  - 3 × box: 73.4px × 40px · content in the middle · gap 3px · row · fill canvas · line 1px solid divider · corner round
+    - text (tag): body-medium line 17px · foreground
+    - icon (own shape): 13px × 13px · #33363d
+
+### Main button and field
+
+- Button "시작하기", 116 × 64px, desktop: hover: fill primary-hover; pressed: fill primary-deep; focus: fill primary-deep, shadow #256ef4 0px 0px 0px 4px, ring 2px solid.
+- Button "시작하기", 116 × 64px, phone: pressed: fill primary-deep; focus: fill primary-deep, shadow #256ef4 0px 0px 0px 4px, ring 2px solid.
 
 ### Buttons
 
@@ -851,7 +1081,7 @@ KRDS 컴포넌트는 5단계 크기 토큰(xsmall/small/medium/large/xlarge)을 
 
 **Text Input**
 - Background: `#FFFFFF`
-- Text: `#464C53` (Gray 70, placeholder 포함)
+- Text: `#464C53` (Gray 70), 빈 칸의 예시는 `#8A949E` (Gray 40)
 - Border: 1px solid `#58616A`
 - Radius: 8px
 - Padding: 0 16px
@@ -966,18 +1196,17 @@ KRDS 컴포넌트는 5단계 크기 토큰(xsmall/small/medium/large/xlarge)을 
 - Use: 안내·도움말 패널 — "이 페이지에서는…", "도움말", 정보성 알림
 
 **Critical Alert**
-- Background: `#DE3412` (Danger 50)
-- Text: `#FFFFFF`
-- Radius: 0 (풀-블리드)
-- Padding: 페이지 폭 가득
-- Use: 페이지 상단 풀-블리드 긴급 공지 배너 (`component_04_02.html`) — 모바일 헤더 긴급 배지 높이 3.9rem (`--krds-critical-alerts--mobile-badge-size-height`)
+- Background: `#FFFFFF`, 1px `#CDD1D5`, 라운드 10px, 옅은 그림자
+- Label: `#DE3412` 긴급 / `#228738` 안전 / `#0B78CB` 안내, 흰 글자 15px·700과 아이콘, 라운드 6px, 높이 39px
+- Text: `#1E2124`, 17px·700
+- Use: 페이지 상단 긴급 공지 (`component_04_02.html`, 공개된 React 스토리북). 색은 왼쪽 표시에만 들어가고 카드 바탕은 흰색입니다
 
 **Accordion**
-- Background: `#FFFFFF`
-- Text: `#1E2124`
-- Border: 1px solid `#B1B8BE`
-- Radius: 8px
-- Use: 보더 분리 disclosure 패널 (`component_04_07.html` / `04_04`) — max-height 400ms ease 전환
+- Background: transparent, 펼친 항목은 `#EEF2F7`
+- Text: `#1E2124`, 펼친 항목의 제목은 `#052B57`, 17px·700
+- Border: 목록의 위와 아래에 1px `#CDD1D5`, 항목마다 두르는 테두리는 없음
+- Radius: 펼친 항목 10px
+- Use: 질문과 답을 펼치는 목록 (`component_04_07.html`, 공개된 React 스토리북)
 
 ### Modals
 
@@ -1096,13 +1325,13 @@ KRDS 컴포넌트는 5단계 크기 토큰(xsmall/small/medium/large/xlarge)을 
 
 ### Tabs
 
-소스: `component_04_10.html`. 수평 탭 라인 + 키보드 좌우 탐색 (`role="tablist"` / `aria-selected`).
+소스: `component_04_10.html`과 공개된 React 스토리북, KRDS CSS. 수평 탭 라인 + 키보드 좌우 탐색 (`role="tablist"` / `aria-selected`).
 
 **Horizontal Tab**
 - Background: transparent
-- Text: `#464C53` / 400 (비활성), `#256EF4` / 700 (활성)
-- Border: 활성 하단 2px solid `#256EF4`
-- Use: 페이지 내 섹션 전환 — 활성 탭만 하단 보더 강조
+- Text: `#464C53` / 700 (비활성), `#052B57` / 700 (활성)
+- Border: 아래 전체에 2px `#B1B8BE`, 활성 탭 아래에 4px 막대 `#063A74`
+- Use: 페이지 내 섹션 전환. 활성 탭은 글자색과 막대로 구분하고 굵기는 같습니다
 
 ### Toasts
 
@@ -1149,15 +1378,15 @@ KRDS 컴포넌트는 5단계 크기 토큰(xsmall/small/medium/large/xlarge)을 
 
 보조 내비게이션 (`component_03_*`). 캐노니컬 스키마에 1:1로 대응하지 않아 프로즈로 보존합니다.
 
-- **Pagination**: 숫자 버튼 40×40 / 활성 `#256EF4` 배경 + 흰색 / hover gray 5
+- **Pagination**: 숫자 버튼 40×40, 모서리 6px / 지금 쪽은 `#063A74` 배경에 흰색 700 / 나머지는 `#464C53`
 - **Breadcrumb**: 13px·400 / `#464C53` / `>` 구분자 / 마지막 항목 `#1E2124` (현재 위치)
-- **Side Menu**: 좌측 고정 / 활성 항목 좌측 4px bar `#256EF4` + 배경 `#ECF2FE` + 텍스트 `#0B50D0`/700
+- **Side Menu**: 좌측 고정 / 활성 항목 배경 `#EEF2F7`(Secondary 5) + 글자 `#052B57`(Secondary 80), KRDS CSS의 토큰 기준
 
 ### Step Indicator / Spinner
 
 진행 표시 (`component_07_*`). 캐노니컬 variant에 매핑되지 않으므로 프로즈로만 기록합니다 (참고용).
 
-- **단계 표시기**: 1→2→3 진행 표시. 활성 단계 `#256EF4` 배경 + 흰색 번호. 완료 단계 `#228738`(Success) 체크. 비활성 `#CDD1D5` 배경 + `#6D7882` 번호.
+- **단계 표시기**: 선 하나에 20px 원. 완료 단계는 `#6D7882` 원에 흰 체크, 지금 단계는 흰 원에 3px `#256EF4` 테와 파란 점, 남은 단계는 `#E6E8EA` 원. 번호와 이름은 원 아래에 적습니다.
 - **스피너**: 24/32/48px 원형 + `#256EF4` arc / `prefers-reduced-motion`에서 정적 상태 점선으로 대체.
 
 ### Mobile-only
@@ -1190,47 +1419,21 @@ to names, and it lists 55.
 
 ### States
 
-| State | Treatment |
+| State | What was measured |
 |---|---|
-| **Empty (검색 결과 없음)** | "검색 결과가 없습니다. 다른 키워드로 다시 시도해 주세요." + 검색어 초기화 버튼(Tertiary). 단순 "데이터가 없습니다"는 금지. |
-| **Empty (신청 내역 없음)** | "신청한 내역이 없습니다." + 다음 행동 안내 ("새 신청서 작성하기" Primary 버튼). |
-| **Loading (페이지 진입)** | 페이지 상단 진행 표시기(스피너 `component_07_02`) + 스켈레톤 블록 (`#F4F5F6` Gray 5). `aria-busy="true"`로 스크린 리더에 알림. |
-| **Loading (양식 제출)** | Primary 버튼이 비활성화 + 내부에 inline spinner. 텍스트는 "처리 중..."으로 변경. 같은 폼을 중복 제출하지 못하도록 disabled 처리. |
-| **Error (필드 검증)** | 입력 보더 **2px solid `#DE3412`** / helper text "올바른 형식이 아닙니다. example@domain.kr 형식으로 입력해 주세요." `aria-invalid="true"` + 에러 영역으로 자동 포커스 이동. |
-| **Error (select)** | 보더 **2px solid `#AB2B36`** (Point 60 — Danger와 시각 구분). |
-| **Error (제출 실패)** | 페이지 상단 알림 영역(긴급 공지 `component_04_02`)에 Danger 배지 + 메시지 + 재시도 버튼. 사용자가 입력한 값은 보존. |
-| **Error (서버·네트워크)** | 전체 화면 대체 메시지 — "일시적으로 서비스를 이용할 수 없습니다. 잠시 후 다시 시도해 주세요." + 새로고침 버튼 + 고객센터 안내 (전화 / 채팅). |
-| **Success (저장)** | 스낵바(`component_12_06`) "저장되었습니다." 3초 자동 닫힘. critical하지 않은 가벼운 확인. |
-| **Success (신청 완료)** | 전용 결과 화면 — "신청이 완료되었습니다." H1 + 접수번호 + 다음 단계 안내 + Primary 버튼 "신청 내역 확인하기". 모달이 아닌 페이지로 처리해 새로고침 / 북마크 가능. |
-| **Disabled** | 회색 배경(`#CDD1D5` Gray 20) + `#6D7882` 텍스트 + cursor: not-allowed. `aria-disabled="true"`. 비활성 사유를 보조 텍스트로 명시 ("주민등록번호를 먼저 입력해 주세요"). |
-| **Focus (키보드)** | 4px outline halo (`box-shadow: 0 0 0 4px #256EF4`). 모든 인터랙티브 요소에 예외 없이 적용 — KRDS의 가장 강한 a11y 규약. |
-| **High Contrast Mode** | `--krds-color-high-contrast-*` 토큰 레이어가 자동 활성화 — 보더 강도 증가, 텍스트 컬러 변환(`#FFFFFF` 본문 등), focus ring 굵기 증가. OS 설정 또는 헤더 "글자·화면 설정"에서 토글. (`style_09.html` 선명한 화면 모드) |
-| **사용자 줌 (90/100/110/130/150%)** | 헤더에서 사용자가 직접 선택. 모든 컴포넌트가 rem 단위(`font-size-base: 62.5%`)로 작성되어 비례 확대됨. 데스크톱 1200px 컨테이너는 150%에서도 가로 스크롤 없이 적응. |
+| **Error (입력칸)** | 테두리가 **2px solid `#DE3412`**(Danger 50)로 바뀝니다. |
+| **Error (select)** | 테두리가 **2px solid `#AB2B36`**(Point 60)입니다. 입력칸의 오류 색과 다릅니다. |
+| **Disabled (입력칸, select)** | 배경 `#CDD1D5`(Gray 20), 테두리 1px `#B1B8BE`, 입력칸 글자 `#6D7882`. |
+| **Focus (입력칸)** | 테두리는 그대로 두고 `box-shadow: 0 0 0 4px #256EF4`를 두릅니다. |
+| **선명한 화면 모드** | `--krds-color-high-contrast-*` 토큰 층이 같은 역할의 색을 대신합니다. 헤더의 「글자·화면 설정」에서 켭니다. |
+| **화면 크기 조절** | 같은 설정에서 90%부터 150%까지 고릅니다. 토큰은 `--krds-zoom-*`입니다. |
 
-#### Service Journey States (서비스 패턴 노드별 상태)
-
-KRDS 서비스 패턴 5종이 정의하는 사용자 여정 각 단계의 표준 상태 — 위 표가 "컴포넌트 상태"라면 아래 표는 "**여정 노드 상태**"입니다 ([service_summary](https://www.krds.go.kr/html/site/service/service_summary.html)).
-
-| Journey node | State / treatment |
-|---|---|
-| **방문 (Visit) — 진입** | 메인 화면 첫 인상 — 헤드라인(명사형 한 줄) + 핵심 액션 1개(Primary xlarge 64px) + 정보 카드 그리드. 익명 사용자 가정. |
-| **검색 — 입력 보조** | 검색 input xlarge(80px·24px·700) + 추천어·최근검색 dropdown. 키보드 첫 진입 시 focus halo 4px. |
-| **검색 — 결과 개수 확인** | 결과 상단에 "**총 N건**" 표시(Body large bold) — 0건 시 §14 Empty 상태 전환. |
-| **검색 — 결과 없음** | "검색 결과가 없습니다. 다른 키워드로 다시 시도해 주세요." + 검색어 초기화(Tertiary) + 검색 도움말(Text 버튼). |
-| **로그인 — 방식 선택** | 2개 이상 인증 수단을 동등 위계로 노출 — Primary 한 개로 좁히지 않음 (생체·다요소 사용자 다수). 도움말 토글 상시 노출. |
-| **로그인 — 자동 만료** | 세션 만료 직전 모달(small 400px·12px radius) + 연장 / 로그아웃 두 버튼 + 카운트다운(스크린리더 `aria-live="polite"`). |
-| **신청 — 다단계 양식** | 단계 표시기(`component_07_01`) 1→2→3 활성 `#256EF4` / 완료 `#228738`. 단계별 임시저장 버튼(Tertiary) 우상단 고정. |
-| **신청 — 자동입력** | 시스템 자동 입력값은 Gray 5(`#F4F5F6`) 배경 + readonly + "자동 입력된 정보입니다" 보조 텍스트. 수정 가능 시 잠금 해제 토글. |
-| **신청 — 첨부 진행** | 파일 업로드 진행 표시기 + 파일명 + 삭제 칩(Tag). 용량 초과 시 §14 Error(필드 검증) 동일 처리. |
-| **신청 — 제출 확인** | 모달 medium(560px) — "신청을 제출하시겠습니까?" + 최종 요약 + Primary "제출하기" / Tertiary "취소". 모달 외 영역은 백드롭 black/0.5. |
-| **신청 — 결과 페이지** | 모달 아님 — 새 페이지(URL 변경) — "신청이 완료되었습니다" H1 + 접수번호 + 다음 단계 + Primary "신청 내역 확인하기". |
-| **신청 — 처리 추적** | 진행 상태 배지(Information 진행 중 / Success 완료 / Warning 보완 요청 / Danger 반려) + 갱신 시각. |
-| **정책정보 — 신규/갱신 구분** | 자료 카드에 "신규"(Point 적색 배지 outline) 또는 "갱신"(Information 배지 outline) 라벨 — 같은 위계 안에서 색으로만 의미를 전달하지 않도록 텍스트 라벨 필수. |
+빈 화면, 불러오는 중, 저장과 신청이 끝난 화면, 서버 오류 화면은 읽지 못했습니다. 신청과 검색, 로그인의 단계는 위의 서비스 패턴에 있습니다.
 
 ## Do's and Don'ts
 
 ### Do
-- 정부 블루(`#256EF4`)는 **액션 자리에만** — Primary 버튼, 활성 링크, 활성 탭, focus ring, side-menu 활성 표시
+- 정부 블루(`#256EF4`)는 **액션 자리에만** — Primary 버튼, 활성 링크, 고른 항목, focus ring. 열린 탭과 지금 쪽 번호는 남색 `#063A74`
 - 본문은 17px / 400 / line-height 1.5 — 노안·저시력 사용자를 우선
 - 모든 인터랙티브 요소에 가시성 높은 4px outline focus ring 적용 (`--krds-box-shadow-outline`)
 - 양식 검증은 명시적 에러 라벨 + `aria-invalid` + 에러 영역 자동 포커스 + 2px border `#DE3412`
@@ -1313,7 +1516,7 @@ KRDS의 보이스는 **공공 서비스 안내 데스크의 화법**입니다 �
 3. 본문은 17px / 400 / 1.5 line-height가 기본 (16px이 아님)
 4. 컴포넌트 사이즈 5단계: xsmall(32) / small(40) / medium(48) / large(56) / xlarge(64) — 버튼·input·select 모두 동일
 5. 모든 인터랙티브 요소에 4px outline focus ring (`#256EF4`) 필수
-6. 그림자 사용은 모달 / 드롭다운 / 툴팁으로 한정 — 카드는 보더로
+6. 그림자 사용은 모달 / 드롭다운 / 툴팁 / 긴급 공지로 한정 — 카드는 보더로
 7. `aria-*` 속성, 키보드 탐색, KWCAG 2.1 AA 색대비를 토큰 단계부터 만족시킬 것
 8. 일반 모드와 선명한 화면 모드 두 토큰 레이어를 동시에 검증
 9. 모션은 400ms / ease-in-out 표준, `prefers-reduced-motion: reduce`에서 즉시 전환
@@ -1323,4 +1526,3 @@ KRDS의 보이스는 **공공 서비스 안내 데스크의 화법**입니다 �
 ## Governance
 
 ### Known Gaps
-

@@ -1,0 +1,171 @@
+{
+ "read": "2026-12-31",
+ "colors": {
+  "canvas": "화면의 바탕. 고객의 말 카드 위의 글자",
+  "panel": "앱 그림 위에 겹친 창",
+  "rgba(255, 255, 255, 0.05)": "둘째 버튼. 줄 사이와 푸터 위의 선",
+  "quote-white": "고객의 말 카드, 첫 화면 위의 소식 띠",
+  "quote-lime": "고객의 말 카드",
+  "foreground": "제목, 이름, 고른 탭",
+  "secondary": "본문, 요금제에 담긴 것, 칸 문장의 첫머리",
+  "muted": "메뉴, 제목의 둘째 줄, 푸터의 링크",
+  "quiet": "작은 주석, 링크 뒤의 화살표",
+  "on-primary-action": "주 버튼의 글자",
+  "rgba(255, 255, 255, 0.08)": "칸의 테두리, 상단 바 아래의 선",
+  "edge-strong": "칸 안의 둥근 화살표 테두리, 상단 바의 세로줄",
+  "primary-action": "주 버튼",
+  "primary": "요금 화면의 월간, 연간 스위치"
+ },
+ "type": {
+  "closing": "데스크톱 첫 화면의 마지막 제목",
+  "display": "휴대폰 화면의 큰 제목",
+  "opening": "데스크톱 첫 화면의 첫 제목",
+  "phone-closing": "휴대폰 화면의 마지막 제목",
+  "section": "데스크톱 첫 화면의 묶음 제목과 둘째 줄",
+  "quote": "고객의 말",
+  "heading": "요금제 이름, 변경 이력의 글 제목",
+  "phone-group": "휴대폰 요금 비교의 묶음 이름",
+  "phone-story-title": "휴대폰 고객 이야기의 제목",
+  "phone-entry-heading": "휴대폰 변경 이력 글 안의 소제목",
+  "claim-lead": "칸 문장의 첫머리",
+  "claim": "칸 문장의 나머지",
+  "phone-price": "휴대폰 요금 화면의 가격",
+  "action": "큰 버튼",
+  "strong": "변경 이력 항목의 첫머리",
+  "body": "변경 이력의 본문, 요금 비교의 줄",
+  "phone-row": "휴대폰 고객 목록의 이름",
+  "phone-tab": "휴대폰 화면 제목 아래의 탭, 이야기 아래의 링크",
+  "phone-action": "휴대폰 요금 화면의 버튼",
+  "navigation": "메뉴, 요금제에 담긴 것",
+  "footer-head": "푸터의 묶음 제목",
+  "footer-link": "푸터의 링크",
+  "mono-label": "고객 로고 위에 대문자로 적은 한 줄, Berkeley Mono"
+ },
+ "parts": {
+  "Top bar, desktop": {
+   "title": "상단 바, 데스크톱",
+   "use": "왼쪽에 로고, 오른쪽에 작은 회색 단어 여섯 개와 세로줄, 로그인, 옅은 회색의 둥근 버튼이 놓입니다. 아래는 가는 선으로 닫습니다.",
+   "on": "canvas"
+  },
+  "Main button, desktop": {
+   "title": "주 버튼, 데스크톱",
+   "use": "첫 화면의 첫 버튼입니다. 옅은 회색에 완전히 둥글고 글자는 검정입니다.",
+   "on": "canvas"
+  },
+  "Second button, desktop": {
+   "title": "둘째 버튼, 데스크톱",
+   "use": "주 버튼 옆에 놓입니다. 화면과 거의 같은 어둠에 위쪽 가장자리만 희미하게 밝고, 글자는 흰색입니다.",
+   "on": "canvas"
+  },
+  "Two cells in one frame, desktop": {
+   "title": "한 틀에 든 두 칸, 데스크톱",
+   "use": "첫 화면의 중심입니다. 가는 선으로 두른 틀 하나에 넓은 칸과 좁은 칸을 둡니다. 제품 화면은 어두운 바탕 위에 어둡게 놓이고 가장자리로 갈수록 흐려집니다. 아래에는 앞 단어만 밝고 나머지는 회색인 문장과 둥근 버튼이 있고, 새로 나온 것에는 아주 작은 표시가 붙습니다.",
+   "on": "canvas"
+  },
+  "Step of the work, desktop": {
+   "title": "일의 단계, 데스크톱",
+   "use": "작은 화살표로 이어진 네 개 가운데 하나입니다. 가는 선으로 두른 칸에 회색 표시와 단어 하나가 들어갑니다.",
+   "on": "canvas"
+  },
+  "Words of a customer, desktop": {
+   "title": "고객의 말, 데스크톱",
+   "use": "어두운 화면 위의 밝은 카드입니다. 가늘고 큰 검은 글씨의 인용이 위쪽을 채우고 따옴표는 왼쪽으로 살짝 나갑니다. 아래에는 회사 표시와 이름, 직함이 놓입니다.",
+   "on": "canvas"
+  },
+  "Top bar, phone": {
+   "title": "상단 바, 휴대폰",
+   "use": "화면 위에 붙어 있습니다. 로고, 회색 로그인, 옅은 회색의 둥근 버튼, 두 줄짜리 메뉴 표시가 놓입니다.",
+   "on": "canvas"
+  },
+  "Title with tabs, phone": {
+   "title": "탭이 붙은 제목, 휴대폰",
+   "use": "아주 큰 단어 하나 아래에 작은 탭이 오른쪽 밖으로 이어집니다. 고른 탭은 흰색, 나머지는 회색이고 밑줄은 없습니다.",
+   "on": "canvas"
+  },
+  "What a plan holds, phone": {
+   "title": "요금제에 담긴 것, 휴대폰",
+   "use": "목록의 한 줄입니다. 체크가 든 작은 원 뒤에 짧은 글이 옵니다. 가격 아래에 상자 없이 줄지어 놓입니다.",
+   "on": "canvas"
+  },
+  "Customer story, phone": {
+   "title": "고객 이야기, 휴대폰",
+   "use": "고객사의 색을 칠한 판 가운데에 로고를 놓고, 아래에 두 줄 제목과 화살표가 붙은 회색 링크를 둡니다. 모서리는 조금만 굴리고 테두리는 없습니다.",
+   "on": "canvas"
+  },
+  "Row in the list of customers, phone": {
+   "title": "고객 목록의 한 줄, 휴대폰",
+   "use": "위에 가는 선이 있고, 회사의 회색 표시와 이름, 오른쪽에 바깥을 가리키는 화살표가 붙은 링크가 놓입니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "name and sentence": "이름과 한 문장",
+  "step": "계획",
+  "quote": "인용문",
+  "person": "이름",
+  "job and company": "직함, 회사",
+  "sign of the company": "회사 표시",
+  "what it holds": "요금제에 담긴 것",
+  "story title": "이야기 제목",
+  "link to the story": "이야기 읽기 →",
+  "customer logo": "고객사 로고",
+  "customer": "고객사 이름"
+ },
+ "samples": {
+  "Two cells in one frame, desktop": {
+   "name and sentence": [
+    {
+     "en": "Workspace. One sentence about what this part of the product does, on two lines.",
+     "ko": "작업대. 제품의 이 화면에서 무엇을 할 수 있는지 한 문장으로 적습니다. 길어도 두 줄입니다."
+    },
+    {
+     "en": "Helper. A shorter sentence for the narrow cell.",
+     "ko": "도우미. 좁은 칸에는 더 짧은 문장을 두 줄로 놓습니다."
+    }
+   ]
+  },
+  "Words of a customer, desktop": {
+   "quote": [
+    {
+     "en": "What a customer says about the product stands here, large and word for word.”",
+     "ko": "고객이 제품을 두고 한 말을 이 자리에 크게, 말한 그대로 옮깁니다. 이름은 아래에 적습니다.”"
+    }
+   ]
+  },
+  "Customer story, phone": {
+   "story title": [
+    {
+     "en": "The story of one team, told in a title of two lines",
+     "ko": "한 팀이 일하는 방식을 바꾼 이야기를 두 줄 제목으로 적습니다"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Words of a customer, desktop": {
+   "1": {
+    "icon": "building-2"
+   }
+  },
+  "Top bar, phone": {
+   "2": {
+    "icon": "equal"
+   }
+  },
+  "Customer story, phone": {
+   "1": {
+    "word": {
+     "en": "The customer's logo stands here",
+     "ko": "여기에 고객사의 로고가 놓입니다"
+    },
+    "ink": "foreground"
+   }
+  },
+  "Row in the list of customers, phone": {
+   "1": {
+    "icon": "cloud",
+    "filled": true
+   }
+  }
+ }
+}

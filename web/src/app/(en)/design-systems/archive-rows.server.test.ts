@@ -178,7 +178,7 @@ describe("archive summaries", () => {
   });
 
   it("marks the language of a summary written in Korean", () => {
-    expect(textLang(summaryOf("krds"), "KR")).toBe("ko");
+    expect(textLang(summaryOf("megabox"), "KR")).toBe("ko");
     expect(textLang(summaryOf("toss"), "KR")).toBe("en");
   });
 });

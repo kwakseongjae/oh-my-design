@@ -36,7 +36,7 @@ describe("a place in the file", () => {
     expect(placeOf("typography.body.fontSize", source)).toEqual({ kind: "value", text: "17px", of: "fontSize" });
     expect(placeOf("typography", source)).toEqual({ kind: "range", from: "10px", to: "56px" });
     expect(placeOf("spacing", source)).toEqual({ kind: "range", from: "8px", to: "21px" });
-    expect(placeOf("typography#", source)).toEqual({ kind: "value", text: "36" });
+    expect(placeOf("typography#", source)).toEqual({ kind: "value", text: "46" });
     expect(placeOf("components.marketing-primary", source)).toMatchObject({ kind: "part", sample: { name: "marketing-primary" } });
     expect(placeOf("fonts.roles", source)).toMatchObject({ kind: "names", names: expect.arrayContaining(["SF Pro Display", "SF Pro Text", "SF Mono"]) });
     expect(placeOf("## Elevation & Depth", source)).toEqual({ kind: "section" });

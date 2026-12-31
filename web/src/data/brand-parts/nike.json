@@ -1,0 +1,145 @@
+{
+ "read": "2026-12-31",
+ "colors": {
+  "canvas": "화면의 바탕, 사진 위의 버튼",
+  "surface": "첫 화면에서 신발 뒤의 바탕, 화면 위의 소식 띠",
+  "ink": "이름, 제목, 가격, 링크",
+  "muted": "신발의 종류, 내리기 전 가격, 푸터의 링크",
+  "on-primary": "사진 위의 대문자와 문장",
+  "border": "질문 사이의 줄, 푸터 묶음 사이의 줄",
+  "primary": "누를 수 있는 단어 밑의 줄, 고른 신발 색 아래의 줄",
+  "new": "신발이 새로 나왔거나 어떻게 팔리는지 알리는 한 줄",
+  "sale": "목록의 내린 가격"
+ },
+ "type": {
+  "poster": "데스크톱에서 사진 위나 흰 화면에 놓는 대문자",
+  "phone-poster": "휴대폰에서 사진 위에 놓는 대문자",
+  "heading": "데스크톱 첫 화면의 큰 묶음 제목",
+  "title": "첫 화면의 줄 제목, 멤버십 화면의 제목",
+  "phone-list-title": "휴대폰 신발 목록의 제목",
+  "subtitle": "사진 아래의 단어나 이름, 멤버십 화면의 질문",
+  "lead": "큰 제목 아래의 한 줄",
+  "header-menu": "메뉴, 푸터 위의 링크",
+  "label": "버튼, 목록 위의 종류",
+  "body": "사진 위의 문장, 이야기의 글",
+  "phone-price": "휴대폰 목록의 가격",
+  "phone-old-price": "휴대폰 목록에서 내리기 전 가격",
+  "menu": "푸터의 링크",
+  "phone-item-name": "휴대폰 목록의 새 소식과 신발 이름",
+  "phone-item-kind": "휴대폰 목록의 신발 종류",
+  "icon-name": "첫 화면의 아주 작은 신발 아래 이름",
+  "note": "사진 가장자리의 선수 이름, 작은 링크"
+ },
+ "parts": {
+  "Opening photo, desktop": {
+   "title": "첫 사진, 데스크톱",
+   "use": "화면 끝까지 채운 사진입니다. 왼쪽 아래에 두 줄 대문자, 한 문장, 흰 버튼이 사진 위에 바로 놓입니다.",
+   "on": "canvas"
+  },
+  "Tall photo with a word below, desktop": {
+   "title": "아래에 단어를 단 긴 사진, 데스크톱",
+   "use": "셋이 바짝 붙어 놓이는 것 가운데 하나입니다. 선수를 찍은 세로 사진 아래에 한두 단어가 붙습니다. 이 사진에는 가장자리에 이름이 아주 작게 세로로 적혀 있습니다.",
+   "on": "canvas"
+  },
+  "New shoe, desktop": {
+   "title": "새 신발, 데스크톱",
+   "use": "옅은 회색 정사각형 위에 신발 옆모습을 놓고 아래에 이름을 적습니다. 가격도 버튼도 없습니다.",
+   "on": "canvas"
+  },
+  "Tiny shoe with its name, desktop": {
+   "title": "이름을 단 작은 신발, 데스크톱",
+   "use": "한 줄에 여덟 개씩 놓이는 것 가운데 하나입니다. 흰 바탕의 작은 신발과 굵은 이름을 가운데로 맞춥니다.",
+   "on": "canvas"
+  },
+  "Story, desktop": {
+   "title": "이야기, 데스크톱",
+   "use": "가로 사진과 제목, 담백한 두 줄 글입니다. 다음 이야기와 바짝 붙어 놓입니다.",
+   "on": "canvas"
+  },
+  "Top bar, phone": {
+   "title": "상단 바, 휴대폰",
+   "use": "왼쪽에 스우시, 오른쪽에 가는 검은 아이콘 네 개가 놓입니다. 작은 별이 붙은 검색, 계정, 장바구니, 메뉴입니다. 아래에 줄은 없습니다.",
+   "on": "canvas"
+  },
+  "Kinds above a list, phone": {
+   "title": "목록 위의 종류, 휴대폰",
+   "use": "채움이나 줄 없이 글자만 한 줄로 놓고 오른쪽 밖으로 이어집니다.",
+   "on": "canvas"
+  },
+  "Shoe in the list, phone": {
+   "title": "목록의 신발, 휴대폰",
+   "use": "여백 없이 화면 절반을 씁니다. 사진, 고른 것 아래에 검은 줄이 있는 다른 색의 작은 사진 줄, 주홍으로 적은 새 소식, 이름, 회색으로 적은 종류, 가격 순서입니다.",
+   "on": "canvas"
+  },
+  "Opening photo, phone": {
+   "title": "첫 사진, 휴대폰",
+   "use": "데스크톱과 같은 구성을 휴대폰 크기로 줄였습니다. 사진 아래쪽에 두 줄 대문자, 두 줄 문장, 흰 버튼이 놓입니다.",
+   "on": "canvas"
+  },
+  "Underlined word, phone": {
+   "title": "밑줄 친 단어, 휴대폰",
+   "use": "흰 화면에서 쓰는 조용한 버튼입니다. 가는 검은 줄 위에 중간 굵기의 단어 하나를 놓습니다.",
+   "on": "canvas"
+  },
+  "Open group of the footer, phone": {
+   "title": "펼친 푸터 묶음, 휴대폰",
+   "use": "위를 가리키는 꺾쇠가 붙은 어두운 제목 아래에 회색 링크가 한 줄씩 이어지고, 끝에 옅은 줄이 있습니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "capitals": "큰 제목",
+  "one sentence": "한 문장",
+  "part of the shop": "매장 분류",
+  "shoe": "신발 이름",
+  "line of shoes": "신발 이름",
+  "story title": "이야기 제목",
+  "story text": "이야기 소개",
+  "news": "신상품",
+  "kind of shoe": "남성 신발",
+  "shoe price": "$90",
+  "sentence on two lines": "두 줄 문장"
+ },
+ "samples": {
+  "Opening photo, desktop": {
+   "capitals": [
+    {
+     "en": "RUNNING IN THE EARLY COLD",
+     "ko": "추운 새벽 트랙을 달리는 사람들"
+    }
+   ]
+  },
+  "Story, desktop": {
+   "story text": [
+    {
+     "en": "How the sole of a running shoe is made, from the first drawing to the first run.",
+     "ko": "달리기 신발의 밑창이 첫 그림에서 첫 달리기까지 어떻게 만들어지는지 따라가 봅니다."
+    }
+   ]
+  },
+  "Opening photo, phone": {
+   "capitals": [
+    {
+     "en": "BREATHE OUT, THEN GO",
+     "ko": "숨을 고르고 다시 달려요"
+    }
+   ],
+   "sentence on two lines": [
+    {
+     "en": "For people who like to run, train and play, alone or with others.",
+     "ko": "혼자서든 여럿이든, 달리고 운동하고 노는 것을 좋아하는 분을 위한 자리입니다."
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Top bar, phone": {
+   "2": {
+    "icon": "search"
+   },
+   "4": {
+    "icon": "shopping-bag"
+   }
+  }
+ }
+}

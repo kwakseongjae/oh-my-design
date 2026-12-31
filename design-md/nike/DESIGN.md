@@ -74,6 +74,54 @@ typography:
     lineHeight: 31.2px
     fontFamily: Helvetica Now Text Medium, Host Grotesk, sans-serif
     use: title of a product list
+  phone-poster:
+    fontSize: 40px
+    fontWeight: 500
+    lineHeight: 36px
+    fontFamily: Nike Futura ND, Helvetica Now Text Medium, Helvetica, Arial, sans-serif
+    use: capitals over a photo, on a phone
+  phone-list-title:
+    fontSize: 20px
+    fontWeight: 500
+    lineHeight: 26px
+    fontFamily: Helvetica Now Text Medium, Host Grotesk, sans-serif
+    use: title of a list of shoes, on a phone
+  header-menu:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 28px
+    fontFamily: Helvetica Now Text Medium, Host Grotesk, sans-serif
+    use: menu and links above the footer
+  phone-price:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 20px
+    fontFamily: Helvetica Now Text Medium, Host Grotesk, sans-serif
+    use: price in the list, on a phone
+  phone-old-price:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: Helvetica Now Text, Host Grotesk, sans-serif
+    use: price before it was lowered, on a phone
+  phone-item-name:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 20px
+    fontFamily: Helvetica Now Text Medium, Host Grotesk, sans-serif
+    use: news and name of a shoe in the list, on a phone
+  phone-item-kind:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: Helvetica Now Text, Host Grotesk, sans-serif
+    use: kind of a shoe in the list, on a phone
+  icon-name:
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 18px
+    fontFamily: Helvetica Now Text, Host Grotesk, sans-serif
+    use: name under a tiny shoe on the home page
 rounded:
   none: 0px
   menu: 8px
@@ -242,16 +290,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Nike's shop is pictures first. On 2026-12-29 the home page of nike.com opens with one photograph over the full width, two words in heavy capitals set tighter than their own height (76px on a line of 68.4px), a sentence and a small white button. Everything around the pictures is white, near-black (`#111111`) and grey. [Home](https://www.nike.com/)
+One photo over the full width, two words in heavy white capitals, a small white button; everything around it is white, near-black and grey.
 
-Three voices of type divide the work. Nike Futura ND shouts: in white over pictures, and once in near-black on the white page (Trending). Helvetica Now in Medium names things: menus, buttons, products, prices. Helvetica Now in Regular explains. Colour outside the pictures is a signal: green for a lower price, red-orange for something new.
+The home page alternates. A full-width photo with capitals and white buttons gives way to three tall pictures close beside each other, each with a word or two below. Between them come the marks of the lines, such as the Jumpman, alone in the middle of a white band; rows of shoes on pale grey that run past the edge; tiny shoes with their names; and stories with a title and a few lines. Photos have square corners; the buttons on them are round. On a phone the list of shoes fills the screen from edge to edge, two beside each other with a hair of white between them. Under most of them lies a strip of the same shoe in other colours, then small lines for news, name, kind and price.
 
-**Key characteristics:**
-- Full-width pictures with square corners; the controls on them are round
-- `#111111` in place of black, for text, icons and dark buttons
-- Capitals in Nike Futura ND at 76px with a line height of 0.9
-- Every menu, button and price in Helvetica Now Medium at 12 to 16px
-- No shadow on cards or buttons; a product stands on the page without a frame
+- Capitals in a face of its own are set so tight that two lines nearly touch. They mostly lie at the lower left of a photo, with a plain sentence and white buttons below them.
+- Pictures stand close together with narrow gaps and no frame, no round corners and no shadow. Where a row holds more than three, the next one is cut by the edge of the screen.
+- Under a picture there is little: one word for a part of the shop, a name for a shoe.
+- In the list on a phone colour marks two things: red-orange for what is new, green for a lower price.
+- Shoes are shown from the side on pale grey, all at one height, so that a list reads like a shelf.
+
+This is our reading of the screens, not the company's own words.
+
+The look, the colours by role and the parts in this file were read on 31 December 2026 on nike.com, the edition for the United States, signed out: the home page on a desktop; a list of men's shoes and the membership page on a phone. A cookie panel lay over the first screen of each page and blurred what was behind it, and a small panel offered another country; both were left as they were and are not described. The desktop header stood behind that blur, so it keeps what an earlier reading said. The list is long and only its first part was pictured. The page of one shoe, the bag, the checkout and the apps were not opened.
 
 ### Primary tasks
 
@@ -280,6 +331,27 @@ No design principles published by Nike were found. What the pages do, read on 20
 About Nike names them itself: kids, pros, dreamers, women, teams, coaches, men, beginners, girls, rebels, athletes. No individual persona was verified.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the pages, button on a picture
+- `surface` (`#f5f5f5`): ground behind a shoe on the home page, strip of news above a page
+
+**Text**
+- `ink` (`#111111`): names, titles, prices, links
+- `muted` (`#707072`): kind of a shoe, old price, links of the footer
+- `on-primary` (`#ffffff`): capitals and sentences on a photo
+
+**Lines**
+- `border` (`#e5e5e5`): lines between questions and groups of the footer
+
+**Accents**
+- `primary` (`#111111`): line under a word that can be pressed, line under the chosen colour of a shoe
+
+**Status**
+- `new` (`#d33918`): line that says a shoe is new or how it sells
+- `sale` (`#007d48`): lower price in the list
 
 ### Pages
 
@@ -339,7 +411,7 @@ Text over pictures is `#ffffff`.
 
 - The capitals are set with a line height of 0.9: two lines nearly touch.
 - Medium is a file of its own, not a weight of the text face; the pages ask for it at 500.
-- A product's name, kind and price share 16px / 24px; only the face and the colour differ.
+- In a list on a desktop a product's name, kind and price share 16px / 24px; only the face and the colour differ. On a phone the name and the kind are 14px and the price 16px, on lines of 20px.
 - Tracking is normal at every size.
 
 | Evidence class | Nike status |
@@ -361,9 +433,20 @@ Text over pictures is `#ffffff`.
 
 Read at 1440px wide. Pages keep 48px free on each side, so the content is 1344px wide; the first picture takes the full width at 700px high. Pictures of a row are 440px wide, three beside each other with 12px between them. In a product list a card is 348 by 568px. The header is 60px high, with a grey bar above it.
 
+### Columns and margins
+
+- www.nike.com, 1440 wide: content 1344px; 48px from the edge; 16, 48px between blocks
+- www.nike.com/w/mens-shoes-nik1zy7ok, 390 wide: 
+- www.nike.com/membership, 390 wide: content 342px; 24px from the edge; 84, 48px between blocks
+
+### Pictures
+
+- Photo, in Opening photo, desktop; Opening photo, phone; Tall photo with a word below, desktop: Athletes at work or catching their breath, close, in cold light, with strong contrast. The place for the words is dark.
+- Photo, in New shoe, desktop; Tiny shoe with its name, desktop; Shoe in the list, phone: One shoe from the side, toe to the left or the right, on pale grey or white, with a faint shadow under the sole.
+
 ### Responsive Behavior
 
-Only the desktop width of 1440px was read. How the header folds, and the sizes on a phone, are not known here.
+On a phone the header folds to the Swoosh and four icons. Capitals over a photo go down to 40px on a line of 36px. A list shows two shoes in a row from edge to edge, the groups of the footer open and close, and margins of text are 24px. The parts read on a phone say so in their title. No width between a phone and a desktop was read.
 
 ## Elevation & Depth
 
@@ -395,11 +478,119 @@ Read at 1440 by 1000px with a real pointer. The page opens with a cookie panel t
 - `menu-panel`: The small menu for the country at the foot of the page, 202px wide, with a soft shadow.
 - `question-row`: What is Nike Membership? and the questions after it, 1344px wide with a 1px #e5e5e5 line. Not opened.
 
----
-**Verified:** 2026-12-29
-**Tier 1 sources:** [home](https://www.nike.com/), [a product list](https://www.nike.com/w/mens-shoes-nik1zy7ok), [membership](https://www.nike.com/membership); United States edition. [About Nike](https://about.nike.com/en) for the story.
-**Earlier text:** until this day the file held values worked out from descriptions. None was kept without being read.
-**Conflicts unresolved:** none
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+
+### Opening photo, desktop
+
+A photo from edge to edge. Capitals on two lines, a sentence and a white button stand at the lower left, directly on the picture.
+
+- part: 1440px × 700px
+  - picture (photo: runners on a wet track, wide, by the company): full × 700px · pad 422.5px 0px 48px 48px · gap 8px
+    - text (capitals): poster · canvas · 2 lines
+    - text (one sentence): body · canvas
+    - box: 71.1px × 36px · content in the middle · row · fill canvas · corner round · 24.5px after the one before
+      - text "Shop": label · ink
+
+### Tall photo with a word below, desktop
+
+One of three close beside each other: a tall photo of an athlete with a word or two below. Here the name runs down the edge in tiny letters. 3 stand beside each other, 12px apart.
+
+- part: 440px × 633px · gap 36px
+  - picture (photo: athlete in running clothes, tall, by the company): full × 573px
+  - text (part of the shop): subtitle · ink
+
+### New shoe, desktop
+
+A shoe from the side on a pale grey square, its name below. No price and no button. 4 stand beside each other, 12px apart.
+
+- part: 440px × 500px · gap 36px
+  - picture (photo: shoe from the side, square, product shot on #f5f5f5): full × 440px · ground surface
+  - text (shoe): subtitle · ink
+
+### Tiny shoe with its name, desktop
+
+One of eight in a row: a small cut-out on white and a bold name, both centred. 8 stand beside each other, 4px apart.
+
+- part: 108px × 100px · pad 0px 18px 10.5px
+  - picture (photo: shoe from the side, square, product shot on #ffffff): full × 72px · ground canvas
+  - text (line of shoes): icon-name · ink · centre
+
+### Story, desktop
+
+A wide photo, a title and two lines of plain text. It stands close to the next one. 4 stand beside each other, 12px apart.
+
+- part: 440px × 413.7px · pad 0px 0px 24.5px · gap 16px
+  - picture (photo: sole in a mould, wide, by the company): full × 293.7px
+  - text (story title): subtitle · ink
+  - text (story text): body · ink · 2 lines · 8px after the one before
+
+### Top bar, phone
+
+The Swoosh at the left and four thin black icons at the right: search with a small star, account, bag, menu. No line below.
+
+- part: 390px × 60px · pad 0px 33px 0px 14.3px · gap 22px · pushed apart after 1 · row · fill canvas
+  - logo (symbol): 58.5px × 21px · ink
+  - box: 36px × 36px · content in the middle · row · fill canvas · corner round
+    - icon (own shape): 20px × 22.5px · ink
+  - icon (user, regular): 18px × 18px · ink · 13px after the one before
+  - icon (own shape): 18px × 18px · ink
+  - icon (menu, light): 18px × 15px · ink
+
+### Kinds above a list, phone
+
+Plain words in one row that runs past the right edge, without a fill or a line.
+
+- part: 390px × 40px · pad top 1.5px bottom 14.5px left 20px · gap 32px · row
+  - 4 × text "Jordan | Lifestyle | Running | Basketball": label · ink
+
+### Shoe in the list, phone
+
+Half the width of the screen without a margin. Photo, a strip of small ones in other colours with a black line under the chosen one, then news in red-orange, name, kind in grey and price. 2 stand beside each other.
+
+- part: 195px × 356px · pad 0px 3px 19.5px 0px · gap 1px
+  - picture (photo: shoe from the side, square, product shot on #ececec): full × 192px · ground #ececec
+  - row: full · gap 1px
+    - column: gap 3px
+      - picture (photo: shoe from the side, square, product shot on #ececec): 48px × 48px · ground #ececec
+      - rule: 48px × 2px · ink
+    - picture (photo: shoe from the side, square, product shot on #ececec): 48px × 48px · ground #ececec · top
+    - picture (photo: shoe from the side, square, product shot on #ececec): 48px × 48px · ground #ececec · top
+    - picture (photo: shoe from the side, square, product shot on #f8f8f8): 45px × 48px · ground #f8f8f8 · top
+  - text (news): phone-item-name · new · set in 12px · 4.5px after the one before
+  - text (shoe): phone-item-name · ink · set in 12px 12px
+  - text (kind of shoe): phone-item-kind · muted · set in 12px 12px
+  - text (shoe price): phone-price · ink · set in 12px · 4px after the one before
+  - box: 44px × 58px · fill linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(255, 255, 255) 20px, rgb(255, 255, 255) 44px) · laid over at bottom 105px right 3px
+
+### Opening photo, phone
+
+The same as on a desktop at the size of a phone: capitals on two lines, a sentence on two lines and the white button at the foot of the photo.
+
+- part: 390px × 471px
+  - picture (photo: athlete resting in a street, tall, by the company): full × 471px · pad 259px 24px 24px · gap 8px
+    - text (capitals): phone-poster · canvas · 2 lines
+    - text (sentence on two lines): body · canvas · 2 lines
+    - box: 90.7px × 36px · content in the middle · row · fill canvas · corner round · 24.5px after the one before
+      - text "Sign Up": label · ink
+
+### Underlined word, phone
+
+A quiet action on the white page: one word in medium weight on a thin black line.
+
+- part: 57.5px × 25px · pad 0px 0px 1.5px · line 0 | 0 | 1px solid ink | 0 · shadow rgb(17, 17, 17) 0px 0px 0px 0px inset
+  - text "Explore": label · ink
+
+### Open group of the footer, phone
+
+A dark heading with a chevron that points up, grey links one under the other, and a pale line at the end.
+
+- part: 342px × 333px · pad 24px 0px 42px · gap 12px · shadow rgb(229, 229, 229) 0px -1px 0px 0px inset
+  - row: pushed apart · set in 0px 4.5px
+    - text "Resources": menu · ink
+    - icon (chevron-up, light): 15px × 8.5px · ink
+  - 7 × text "Gift Cards | Corporate Sales | Find a Store | Membership | Product News | Magazine | Site Feedback": menu · muted · 27px after the one before
 
 ### States
 
@@ -446,4 +637,4 @@ Commands and few words. Over pictures two or three words in capitals, then one s
 
 - Keyboard focus was not read, because the cookie panel holds the keyboard.
 - The page of a single product, the bag and the checkout were not read.
-- The apps and the page on a phone were not read.
+- The apps were not read. On a phone only a list of shoes and the membership page were read, at rest.

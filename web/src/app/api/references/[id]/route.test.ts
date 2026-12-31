@@ -67,17 +67,17 @@ describe.sequential("GET /api/references/[id] AST contract", () => {
       // assertion is that the evidence block reaches the API at all; if this
       // date fails again, read the fixture's `verification_v2.checked` and
       // match it rather than assuming a regression.
-      checkedAt: "2026-12-29",
+      checkedAt: "2026-12-31",
       conflictCount: 0,
     });
-    // Thirteen since 2026-12-29, when the type was read again: the HIG typography page, the fonts page, apple.com and
+    // Seventeen since 2026-12-31, when four whole pages were read for the parts. Thirteen since 2026-12-29, when the type was read again: the HIG typography page, the fonts page, apple.com and
     // four country sites. Before that six: the July marketing capture, its 2026-09-17 state re-verification kept
     // as its own source rather than folded in, the store product page, two Human
     // Interface Guidelines pages, and the 2026-09-19 HIG component index behind
     // the §4 roster. A count that grows when the reference gains a source is
     // working as intended — read the fixture before treating a change here as a
     // regression.
-    expect(contract?.evidence?.sources).toHaveLength(13);
+    expect(contract?.evidence?.sources).toHaveLength(17);
     expect(contract?.evidence?.claims.find((claim) => claim.claimPath === "tokens.colors.primary")).toMatchObject({
       surfaceId: "apple-home",
       sourceId: "apple-live",

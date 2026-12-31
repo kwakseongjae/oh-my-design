@@ -1,0 +1,224 @@
+{
+ "read": "2026-12-31",
+ "colors": {
+  "canvas": "화면의 바탕, 회색 카드 위의 흰 버튼",
+  "surface": "둘째 버튼, 마켓플레이스와 도움말의 카드, 요금제의 테두리",
+  "plan-layer": "앞세우는 요금제, 도움말의 추천 주제",
+  "rgba(0, 0, 0, 0.05)": "첫 화면과 요금 화면 상단 바의 버튼",
+  "rgba(35, 131, 226, 0.04)": "마켓플레이스에서 앞세우는 묶음",
+  "rgba(0, 0, 0, 0.95)": "제목, 상단 바의 링크",
+  "rgba(0, 0, 0, 0.898)": "본문, 질문, 푸터의 링크",
+  "rgba(0, 0, 0, 0.54)": "작은 제목 아래의 글, 푸터의 묶음 제목, 검색창의 예시",
+  "help-link": "마켓플레이스의 가격과 짧은 설명",
+  "ink": "요금제 이름, 가격, 둘째 버튼의 글자",
+  "on-primary": "검정과 파랑 위의 글자",
+  "rgba(0, 0, 0, 0.1)": "질문 사이의 줄, 흰 버튼의 테두리",
+  "rgba(0, 0, 0, 0.08)": "도움말 검색창과 안내 카드의 테두리",
+  "primary": "첫 화면과 요금 화면의 주 버튼",
+  "help-action": "마켓플레이스와 도움말 상단 바의 버튼",
+  "focus-ring": "첫 화면과 요금 화면의 키보드 초점 테두리. 작은 주석"
+ },
+ "type": {
+  "hero": "데스크톱 첫 화면의 첫 제목",
+  "heading": "데스크톱 첫 화면의 묶음 제목",
+  "phone-help-title": "휴대폰 도움말의 큰 제목",
+  "phone-page-title": "휴대폰 요금 화면의 큰 제목",
+  "help-heading": "휴대폰 마켓플레이스의 큰 제목, 도움말의 큰 묶음 제목",
+  "phone-plan-title": "휴대폰 요금 화면에서 요금제가 무엇을 위한 것인지 적은 제목",
+  "phone-section": "휴대폰 마켓플레이스와 도움말의 묶음 제목",
+  "phone-plan-name": "휴대폰 요금 화면의 요금제 이름과 가격",
+  "phone-panel-title": "휴대폰 마켓플레이스에서 앞세우는 묶음의 제목",
+  "help-group": "도움말 주제의 제목",
+  "phone-card-title": "휴대폰 마켓플레이스 카드의 제목",
+  "lead": "첫 화면 제목 아래의 한 줄",
+  "action": "큰 버튼, 첫 화면의 작은 제목",
+  "body": "첫 화면에서 작은 제목 아래의 글",
+  "phone-question": "휴대폰 요금 화면의 질문",
+  "help-text": "마켓플레이스와 도움말의 본문",
+  "help-link": "템플릿 이름, 마켓플레이스 묶음 제목 아래의 글",
+  "label": "상단 바와 푸터의 링크",
+  "phone-card-text": "휴대폰 마켓플레이스 카드의 글, 도움말의 추천 주제",
+  "phone-switch": "휴대폰 요금 화면의 월간, 연간 고르기",
+  "plan-note": "요금제에 담긴 것, 가격의 단위",
+  "phone-meta": "마켓플레이스의 작은 주석, 도움말 푸터의 묶음 제목",
+  "footnote": "첫 화면과 요금 화면 푸터의 묶음 제목"
+ },
+ "parts": {
+  "Top bar, desktop": {
+   "title": "상단 바, 데스크톱",
+   "use": "흰 바탕에 납작합니다. 왼쪽에 링크 네 개, 한가운데에 심벌, 오른쪽에 링크 두 개와 계정 표시, 옅은 회색의 둥근 버튼이 놓입니다.",
+   "on": "canvas"
+  },
+  "Monthly or yearly, phone": {
+   "title": "월간과 연간 고르기, 휴대폰",
+   "use": "회색의 둥근 바탕 위에서 고른 쪽이 흰 알약으로 올라옵니다. 아래에는 얼마나 아끼는지 적은 한 줄과 통화를 고르는 작은 글자가 놓입니다.",
+   "on": "canvas"
+  },
+  "Two plans in one box, phone": {
+   "title": "한 칸에 든 요금제 두 개, 휴대폰",
+   "use": "옅고 두꺼운 테두리를 두른 흰 칸입니다. 누구를 위한 것인지 적은 제목 아래로 이름, 가격, 한 줄, 폭을 채운 회색 버튼, 체크 목록이 이어지고, 가는 줄 아래에 둘째 요금제가 나옵니다.",
+   "on": "canvas"
+  },
+  "Question on the pricing page, phone": {
+   "title": "요금 화면의 질문, 휴대폰",
+   "use": "굵은 한 줄 오른쪽에 더하기 표시가 있고 아래에 가는 줄이 있습니다. 화면에는 이런 줄이 여러 개 쌓입니다.",
+   "on": "canvas"
+  },
+  "Kind of template, phone": {
+   "title": "템플릿 종류, 휴대폰",
+   "use": "따뜻한 회색 카드에 색이 있는 표시, 종류 이름, 템플릿 개수가 놓입니다. 오른쪽 아래에는 미리 보기가 겹쳐 있고 카드 가장자리에서 잘립니다.",
+   "on": "canvas"
+  },
+  "Template, phone": {
+   "title": "템플릿, 휴대폰",
+   "use": "템플릿의 첫 화면을 그림으로 보여 주고, 아래에 만든 사람의 둥근 표시와 템플릿 이름, 만든 사람, 오른쪽에 가격이 놓입니다. 둘레에 테두리는 없습니다.",
+   "on": "canvas"
+  },
+  "Consultant, phone": {
+   "title": "컨설턴트, 휴대폰",
+   "use": "따뜻한 회색 카드에 둥근 표시, 굵은 이름, 세 줄 소개, 가는 테두리의 흰 버튼이 놓입니다.",
+   "on": "canvas"
+  },
+  "Topic of the Help Center, phone": {
+   "title": "도움말 주제, 휴대폰",
+   "use": "모서리를 크게 굴린 따뜻한 회색 카드입니다. 굵은 제목과 한 줄, 오른쪽 아래에 검은 먹선으로 그린 작은 그림이 있습니다.",
+   "on": "canvas"
+  },
+  "Search in the Help Center, phone": {
+   "title": "도움말 검색창, 휴대폰",
+   "use": "화면 제목 아래에 폭을 채우는 흰 알약 모양의 칸이고 테두리가 옅습니다.",
+   "on": "canvas"
+  },
+  "Way to get in touch, phone": {
+   "title": "문의 방법, 휴대폰",
+   "use": "검게 채운 표시, 굵은 제목, 회색 한 줄을 위아래로 놓고 카드로 두르지 않습니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "currency": "USD",
+  "what a year saves": "연간으로 내면 아끼는 금액",
+  "whom the plans are for": "누구를 위한 요금제인지",
+  "plan": "요금제 이름",
+  "plan price": "가격",
+  "what the plan does": "요금제 설명",
+  "what it holds": "담긴 것",
+  "question": "질문",
+  "kind of template": "템플릿 종류",
+  "number of templates": "템플릿 개수",
+  "template name": "템플릿 이름",
+  "maker": "만든 사람",
+  "template price": "무료",
+  "sign of the maker": "만든 사람 표시",
+  "consultant": "컨설턴트 이름",
+  "what they offer": "소개",
+  "sign of the consultant": "컨설턴트 표시",
+  "topic": "주제",
+  "line about the topic": "주제를 소개하는 한 줄",
+  "way to get in touch": "문의 방법",
+  "what it is for": "어떤 때 쓰는지"
+ },
+ "samples": {
+  "Two plans in one box, phone": {
+   "whom the plans are for": [
+    {
+     "en": "Plans for one kind of reader, in a short title",
+     "ko": "어떤 분께 맞는 요금제인지 알려 주는 제목"
+    }
+   ],
+   "what the plan does": [
+    {
+     "en": "Whom this plan suits, said in one or two plain lines.",
+     "ko": "이 요금제가 어떤 분께 맞는지 한두 줄로 담백하게 적습니다."
+    },
+    {
+     "en": "The same for the next plan, in the same place and size.",
+     "ko": "다음 요금제도 같은 자리에 같은 크기로 한두 줄 적습니다."
+    }
+   ],
+   "what it holds": [
+    {
+     "en": "One thing it holds",
+     "ko": "담긴 기능 하나"
+    },
+    {
+     "en": "Another one",
+     "ko": "또 다른 기능"
+    },
+    {
+     "en": "A short name",
+     "ko": "짧은 이름의 기능"
+    },
+    {
+     "en": "A name that is a little longer",
+     "ko": "조금 더 긴 이름의 기능"
+    },
+    {
+     "en": "How much one may use",
+     "ko": "쓸 수 있는 양"
+    },
+    {
+     "en": "A longer line that takes the whole width and then turns over",
+     "ko": "긴 설명은 폭을 다 쓰고 다음 줄로 넘어가 이렇게 두 줄이 됩니다"
+    },
+    {
+     "en": "One more thing",
+     "ko": "더해지는 기능 하나"
+    },
+    {
+     "en": "And another",
+     "ko": "더해지는 기능 둘"
+    },
+    {
+     "en": "A short one",
+     "ko": "짧은 이름"
+    },
+    {
+     "en": "A longer name",
+     "ko": "조금 긴 이름의 기능"
+    },
+    {
+     "en": "For a team",
+     "ko": "팀이 함께 쓰는 기능"
+    },
+    {
+     "en": "The last one",
+     "ko": "마지막 기능"
+    }
+   ]
+  },
+  "Question on the pricing page, phone": {
+   "question": [
+    {
+     "en": "How do I begin with a team?",
+     "ko": "팀과 함께 쓰려면 어떻게 시작하나요?"
+    }
+   ]
+  },
+  "Consultant, phone": {
+   "what they offer": [
+    {
+     "en": "Helps small teams set up a shared place for notes, plans and tasks, and shows everyone how to keep it tidy.",
+     "ko": "작은 팀이 메모와 일정, 할 일을 함께 쓰는 공간을 만들도록 돕고, 모두가 정리하며 쓰는 방법을 알려 드립니다."
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Kind of template, phone": {
+   "1": {
+    "icon": "sparkles"
+   }
+  },
+  "Template, phone": {
+   "2": {
+    "icon": "building-2"
+   }
+  },
+  "Consultant, phone": {
+   "1": {
+    "icon": "building-2"
+   }
+  }
+ }
+}
