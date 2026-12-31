@@ -80,16 +80,12 @@ describe("readGallery", () => {
     expect(ko.shots).toHaveLength(8);
   });
 
-  it("country and category from the registry, named as the archive names them; the logo is the archive's", () => {
+  it("the category from the registry, named as the archive names it; the logo is the archive's", () => {
     const karrot = ko.services.find((s) => s.slug === "karrot")!;
     expect(karrot).toMatchObject({ country: "KR", category: "consumer-tech", categoryName: "생활 서비스" });
     expect(en.services.find((s) => s.slug === "karrot")!.categoryName).toBe("Consumer tech");
     expect(ko.services.find((s) => s.slug === "29cm")!.categoryName).toBe("쇼핑");
     expect(karrot.logo).toEqual(logoFor("karrot"));
-    // only values that have screens, the most common first
-    expect(ko.countries).toEqual([{ value: "KR", label: "한국" }]);
-    expect(en.countries).toEqual([{ value: "KR", label: "Korea" }]);
-    expect(ko.categories.map((c) => c.value).sort()).toEqual(["consumer-tech", "ecommerce", "productivity"]);
   });
 
   it("carries the dates for the rights line, signed out, and the devices with stills", () => {

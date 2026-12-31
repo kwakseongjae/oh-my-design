@@ -310,8 +310,8 @@ describe("published: the pages", () => {
     publish();
     const ko = renderToStaticMarkup(createElement(SiteHeaderA, { locale: "ko" }));
     const menu = ko.slice(ko.indexOf('class="sq-menu"'), ko.indexOf("</nav>"));
-    expect(menu.match(/<a [^>]*>[^<]+<\/a>/g)!.map((a) => a.replace(/<[^>]+>/g, ""))).toEqual(["아카이브", "로고", "서비스 화면", "스킬", "문서", "블로그"]);
-    expect(menu).toContain('href="/ko/screens">서비스 화면</a>');
+    expect(menu.match(/<a [^>]*>[^<]+<\/a>/g)!.map((a) => a.replace(/<[^>]+>/g, ""))).toEqual(["아카이브", "로고", "화면", "스킬", "문서", "블로그"]);
+    expect(menu).toContain('href="/ko/screens">화면</a>');
     expect(renderToStaticMarkup(createElement(SiteHeaderA, { locale: "en" }))).toContain('href="/screens">Screens</a>');
     for (const locale of ["ja", "zh-tw"] as const) expect(renderToStaticMarkup(createElement(SiteHeaderA, { locale }))).not.toMatch(/\/screens/);
   });
@@ -370,11 +370,11 @@ describe("published: a service's screens page", () => {
     publish();
     expect(serviceParams()).toEqual([{ id: "29cm" }, { id: "karrot" }, { id: "wanted" }]);
     const ko = serviceScreensMetadata("ko", "karrot", published);
-    expect(ko.title).toBe("당근 서비스 화면 — oh-my-design");
-    expect(ko.description).toBe("당근의 실제 화면 2개를 종류별로 모았습니다. 화면과 함께 당근 DESIGN.md를 볼 수 있습니다.");
+    expect(ko.title).toBe("당근 화면 — oh-my-design");
+    expect(ko.description).toBe("당근의 화면 2개를 종류별로 모았습니다. 화면과 함께 당근 DESIGN.md를 볼 수 있습니다.");
     expect(ko.robots).toEqual({ index: true, follow: true, noimageindex: true });
     expect(ko.alternates).toEqual({ canonical: "/ko/screens/karrot", languages: { en: "/screens/karrot", ko: "/ko/screens/karrot", "x-default": "/screens/karrot" } });
-    expect(serviceScreensMetadata("en", "karrot", published).title).toBe("Karrot product screens — oh-my-design");
+    expect(serviceScreensMetadata("en", "karrot", published).title).toBe("Karrot screens — oh-my-design");
     const urls = sitemap().map((r) => r.url);
     expect(urls).toContain("https://oh-my-design.kr/screens/karrot");
     expect(urls).toContain("https://oh-my-design.kr/ko/screens/karrot");

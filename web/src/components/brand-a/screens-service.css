@@ -4,7 +4,7 @@
    2026-11-21: page title .sq-page-title, section heading 26/760 (22 on a phone), controls md 40 (44 on touch), lg 48
    for the one main action. Prefix sq-svc-. */
 
-.sq-svc{padding-top:28px;padding-bottom:64px;word-break:keep-all;overflow-wrap:anywhere}
+.sq-svc{max-width:1240px;margin:0 auto;padding-top:28px;padding-bottom:64px;word-break:keep-all;overflow-wrap:anywhere}
 .sq-svc-back{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:15px;font-weight:600;color:var(--sq-ink-2);text-decoration:none}
 .sq-svc-back:hover{color:var(--sq-ink)}
 .sq-svc-back:focus-visible{outline:2px solid var(--sq-focus);outline-offset:2px;border-radius:var(--sq-r-inner)}
@@ -49,7 +49,7 @@
    the page empty. Each type is as wide as its tiles (wrapping inside itself past the page width), with its heading,
    count and download over them. Tiles keep one width on a device: mobile 220px (five fit across 1280), desktop
    396px (three); on a phone two mobile tiles or one desktop tile across, each type on its own row. */
-.sq-svc-groups{display:flex;flex-wrap:wrap;align-items:flex-start;gap:48px 40px;margin-top:40px}
+.sq-svc-groups{display:flex;flex-wrap:wrap;align-items:flex-start;gap:48px 35px;margin-top:40px}
 .sq-svc-bar + .sq-svc-groups{margin-top:32px}
 .sq-svc-group{flex:0 1 auto;min-width:0;max-width:100%;scroll-margin-top:calc(var(--sq-header-h) + 16px)}
 .sq-svc-gh{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;min-height:36px;margin-bottom:16px}
