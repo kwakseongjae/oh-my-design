@@ -26,8 +26,8 @@ const AROUND = [
   ["toss", 104, 6, 64, 4], ["spotify", 64, 17.5, 40, null], ["muji", 72, 3.5, 262, null], ["karrot", 92, 13.5, 372, 20.5], ["pinkoi", 56, 20.5, 226, null],
   ["airbnb", 100, 87, 74, 36.5], ["baemin", 74, 77.5, 46, 52.5], ["notion", 68, 92, 288, null], ["29cm", 90, 81, 366, 68.5], ["mercari", 56, 75.5, 236, 84.5],
 ] as const;
-/** One screen each of five services of the gallery. */
-const SCREENS = [["karrot", "home"], ["29cm", "best"], ["oliveyoung", "ranking"], ["musinsa", "category"], ["myrealtrip", "home"]] as const;
+/** One phone screen each of five services of the gallery; a test holds them against the published list. */
+export const SCREENS = [["29cm", "home"], ["starbucks", "menu"], ["hyundai", "detail"], ["banksalad", "home"], ["nike", "detail"]] as const;
 /** The brand taken apart on the home. */
 export const EXAMPLE = "karrot";
 

@@ -1,24 +1,23 @@
 import { describe, expect, it } from "vitest";
 import {
-  browse,
-  byCount,
   cardPicks,
   defaultFilter,
+  filterFor,
   filterQuery,
+  kindsOn,
   orderServices,
   parseFilter,
   screensPageHref,
   similarServices,
   smallSrc,
   stillOn,
-  typeOptions,
-  type Filter,
+  tilesOf,
   type GalleryModel,
   type GalleryService,
   type GalleryShot,
 } from "./gallery";
 
-/** The /screens gallery's and the screens pages' rules: the filters and their URL, the card's stills, the type view, the
+/** The /screens gallery's and the screens pages' rules: the kinds, their address and tiles, a card's stills, the
  *  links to a service's screens page, similar services. */
 
 const still = (width: number, key: string, thumb = true) => ({ width, still: `/s/${width}-${key}.jpg`, thumb: thumb ? `/s/${width}-${key}.thumb.jpg` : null, full: null });
@@ -44,8 +43,6 @@ const service = (slug: string, extra: Partial<GalleryService> = {}): GalleryServ
   devices: ["mobile", "desktop"],
   ...extra,
 });
-const f = (x: Partial<Filter>): Filter => ({ country: null, device: "mobile", category: null, type: null, ...x });
-const cardsOf = (v: ReturnType<typeof browse>) => (v.kind === "services" ? v.cards : []);
 
 describe("a card's stills", () => {
   const shots = [
@@ -83,95 +80,56 @@ describe("a card's stills", () => {
   });
 });
 
-describe("filters", () => {
-  const model: Pick<GalleryModel, "services" | "shots" | "devices" | "countries" | "categories"> = {
-    services: [
-      service("kr1", { count: 3 }),
-      service("kr2", { category: "education", categoryName: "Education", count: 2 }),
-      service("jp1", { country: "JP", count: 1 }),
-      service("nocat", { category: null, categoryName: null, count: 1 }),
-    ],
+describe("one kind of screen at a time", () => {
+  const model: Pick<GalleryModel, "services" | "shots" | "devices"> = {
+    services: [service("kr1"), service("kr2", { category: "education" }), service("jp1", { country: "JP" }), service("nocat", { category: null, categoryName: null })],
     shots: [
-      shot("kr1", "home", "홈"),
       shot("kr1", "list", "목록"),
+      shot("kr1", "home", "홈"),
       shot("kr1", "web-only", "상세", { stills: [still(1440, "web-only")] }),
+      shot("kr1", "salary", "화면"),
       shot("kr2", "home", "홈", { stills: [still(390, "home")] }),
       shot("kr2", "list", "목록", { stills: [still(390, "list")] }),
       shot("jp1", "home", "홈"),
       shot("nocat", "home", "홈"),
     ],
     devices: ["mobile", "desktop"],
-    countries: [
-      { value: "KR", label: "Korea" },
-      { value: "JP", label: "Japan" },
-    ],
-    categories: [
-      { value: "ecommerce", label: "Commerce" },
-      { value: "education", label: "Education" },
-    ],
   };
+  const seen = (device: "mobile" | "desktop", type: string) => tilesOf(model, { device, type }).map((x) => `${x.service.slug}/${x.shot.key}/${x.still.width}`);
 
-  it("unfiltered: every service, on mobile, counting every screen of each (any width)", () => {
-    const all = browse(model, defaultFilter(model));
-    expect(all.kind).toBe("services");
-    expect(cardsOf(all).map((c) => c.service.slug)).toEqual(["kr1", "kr2", "jp1", "nocat"]);
-    expect(all.services).toBe(4);
-    expect(all.screens).toBe(7);
-    expect(cardsOf(all)[0].picks.map((p) => p.shot.key)).toEqual(["home", "list"]);
+  it("lists the kinds a device has, with counts; the search results stand with the search, a type of no kind under the catch-all", () => {
+    const more = { ...model, shots: [...model.shots, shot("kr2", "found", "검색 결과"), shot("kr2", "find", "검색"), shot("kr2", "map", "지도"), shot("kr2", "gone", "오류")] };
+    expect(kindsOn(more, "mobile").map((k) => `${k.type} ${k.count}`)).toEqual(["홈 4", "목록 2", "검색 2", "오류 1", "화면 2"]);
+    expect(kindsOn(model, "desktop").map((k) => `${k.type} ${k.count}`)).toEqual(["홈 3", "목록 1", "상세 1", "화면 1"]);
+    expect(tilesOf(more, { device: "mobile", type: "검색" }).map((t) => t.shot.key)).toEqual(["found", "find"]);
+    // every screen is under one kind
+    expect(kindsOn(more, "desktop").reduce((n, k) => n + k.count, 0)).toBe(more.shots.filter((s) => stillOn(s, "desktop")).length);
   });
-  it("country and category narrow the services; the device leaves out a service with no still on it", () => {
-    expect(cardsOf(browse(model, f({ country: "JP" }))).map((c) => c.service.slug)).toEqual(["jp1"]);
-    expect(cardsOf(browse(model, f({ category: "education" }))).map((c) => c.service.slug)).toEqual(["kr2"]);
-    const desktop = browse(model, f({ country: "KR", device: "desktop" }));
-    expect(cardsOf(desktop).map((c) => c.service.slug)).toEqual(["kr1", "nocat"]);
-    expect(desktop.screens).toBe(4);
-    expect(cardsOf(desktop)[0].picks.map((p) => p.shot.key)).toEqual(["home"]);
-    expect(browse(model, f({ country: "JP", category: "education" }))).toEqual({ kind: "services", cards: [], screens: 0, services: 0 });
+  it("shows one tile per screen of the kind on the device, services in gallery order", () => {
+    expect(seen("mobile", "홈")).toEqual(["kr1/home/390", "kr2/home/390", "jp1/home/390", "nocat/home/390"]);
+    expect(seen("desktop", "상세")).toEqual(["kr1/web-only/1440"]);
+    expect(seen("mobile", "상세")).toEqual([]);
   });
-  it("a type turns the cards into one tile per screen of that type on the device, counted as shown", () => {
-    const homes = browse(model, f({ type: "홈" }));
-    expect(homes.kind).toBe("type");
-    if (homes.kind !== "type") return;
-    expect(homes.tiles.map((x) => `${x.service.slug}/${x.shot.key}`)).toEqual(["kr1/home", "kr2/home", "jp1/home", "nocat/home"]);
-    expect(homes.tiles.every((x) => x.still.width === 390)).toBe(true);
-    expect([homes.screens, homes.services]).toEqual([4, 4]);
-    const details = browse(model, f({ type: "상세", device: "desktop" }));
-    expect([details.screens, details.services]).toEqual([1, 1]);
-    expect(browse(model, f({ type: "상세" }))).toEqual({ kind: "type", tiles: [], screens: 0, services: 0 });
-    expect(browse(model, f({ type: "목록", category: "education" })).screens).toBe(1);
+  it("opens on the first kind of the phone screens, and keeps the kind across devices only where there is one", () => {
+    expect(defaultFilter(model)).toEqual({ device: "mobile", type: "홈" });
+    expect(filterFor(model, "desktop", "목록")).toEqual({ device: "desktop", type: "목록" });
+    expect(filterFor(model, "mobile", "상세")).toEqual({ device: "mobile", type: "홈" });
+    expect(defaultFilter({ devices: ["desktop"], shots: model.shots })).toEqual({ device: "desktop", type: "홈" });
+    expect(defaultFilter({ devices: [], shots: [] })).toEqual({ device: "mobile", type: null });
   });
-  it("the type filter lists the types with screens under the other filters, with counts, in the fixed order", () => {
-    expect(typeOptions(model, f({}))).toEqual([
-      { type: "홈", count: 4 },
-      { type: "목록", count: 2 },
-    ]);
-    expect(typeOptions(model, f({ device: "desktop" }))).toEqual([
-      { type: "홈", count: 3 },
-      { type: "목록", count: 1 },
-      { type: "상세", count: 1 },
-    ]);
-    // the chosen type stays listed when the other filters leave none of it
-    expect(typeOptions(model, f({ type: "상세" }))).toContainEqual({ type: "상세", count: 0 });
-    // the catch-all 「화면」 is no type to browse by
-    expect(typeOptions({ ...model, shots: [...model.shots, shot("kr1", "salary", "화면")] }, f({})).some((x) => x.type === "화면")).toBe(false);
-  });
-  it("the default view has a bare URL; each filter adds its own parameter (types by their slug)", () => {
+  it("the bare address is the default view; a kind goes by its slug", () => {
     expect(filterQuery(defaultFilter(model), model)).toBe("");
-    expect(filterQuery(f({ country: "KR", device: "desktop", category: "education", type: "검색 결과" }), model)).toBe(
-      "country=kr&device=desktop&category=education&type=search-results",
-    );
-    expect(filterQuery(f({ category: "ecommerce" }), model)).toBe("category=ecommerce");
+    expect(filterQuery({ device: "desktop", type: "상세" }, model)).toBe("device=desktop&type=detail");
+    expect(filterQuery({ device: "mobile", type: "목록" }, model)).toBe("type=list");
   });
   it("reads a linked view back, and anything unknown as the default", () => {
-    expect(parseFilter("?country=kr&device=desktop&category=education&type=list", model)).toEqual({ country: "KR", device: "desktop", category: "education", type: "목록" });
-    expect(parseFilter("?country=zz&device=tv&category=nope&type=landing", model)).toEqual(defaultFilter(model));
-    // the round-1 names of the devices are not read
-    expect(parseFilter("?device=web", model).device).toBe("mobile");
-    expect(parseFilter("", model)).toEqual({ country: null, device: "mobile", category: null, type: null });
-  });
-  it("a gallery with desktop stills only opens on desktop", () => {
-    expect(defaultFilter({ devices: ["desktop"] }).device).toBe("desktop");
-    expect(parseFilter("?device=mobile", { ...model, devices: ["desktop"] }).device).toBe("desktop");
+    expect(parseFilter("?device=desktop&type=detail", model)).toEqual({ device: "desktop", type: "상세" });
+    expect(parseFilter("?device=tv&type=landing", model)).toEqual(defaultFilter(model));
+    // a type that stands under a kind goes to that kind
+    expect(parseFilter("?type=search-results", { ...model, shots: [...model.shots, shot("kr2", "found", "검색 결과")] }).type).toBe("검색");
+    // a kind only the other device has, and the filters of the gallery before this one
+    expect(parseFilter("?type=detail", model)).toEqual(defaultFilter(model));
+    expect(parseFilter("?country=kr&category=education&type=list", model)).toEqual({ device: "mobile", type: "목록" });
   });
   it("a service's screens page: the device in the query only when it is not the one the page opens on; a screen in the hash", () => {
     const both = service("a");
@@ -183,9 +141,6 @@ describe("filters", () => {
   it("similar services: the same category first, then the rest, in gallery order, never itself", () => {
     expect(similarServices(model, "kr1").map((s) => s.slug)).toEqual(["jp1", "kr2", "nocat"]);
     expect(similarServices(model, "nocat").map((s) => s.slug)).toEqual(["kr1", "kr2", "jp1"]);
-  });
-  it("options run by how many services have them", () => {
-    expect(byCount(["KR", "JP", "KR", null, "TW", "KR", "JP"])).toEqual(["KR", "JP", "TW"]);
   });
   it("services with an app as well as the web come first, then by name in the page's language", () => {
     const list = [

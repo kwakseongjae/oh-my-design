@@ -44,7 +44,7 @@ export interface ReadmeFacts {
 export function readmeText(f: ReadmeFacts, email: string = f.email ?? SCREENS_CONTACT_EMAIL): string {
   const takedown = screenRemovalHref(f.slug);
   const ko = [
-    `${f.names.ko} 서비스 화면 (oh-my-design)`,
+    `${f.names.ko} 화면 (oh-my-design)`,
     "",
     `화면의 권리는 각 회사에 있습니다. 이 묶음에는 ${f.names.ko}의 화면이 들어 있습니다.`,
     `출처: ${f.urls.ko}`,
