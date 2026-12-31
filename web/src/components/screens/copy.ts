@@ -16,7 +16,7 @@ export const SCREENS_PATH: Record<ScreensLocale, string> = { en: "/screens", ko:
 export const screensServicePath = (locale: ScreensLocale, id: string): string => `${SCREENS_PATH[locale]}/${id}`;
 
 /** The site header's link to the gallery, shown once screens are published (brand-a/site-header.tsx). */
-export const SCREENS_NAV_LABEL: Record<ScreensLocale, string> = { en: "Screens", ko: "서비스 화면" };
+export const SCREENS_NAV_LABEL: Record<ScreensLocale, string> = { en: "Screens", ko: "화면" };
 
 /** The two devices, by name only: never 390 or 1440 on a page (owner, round 2: 「1440 같은 숫자는 빼줘」). */
 export const DEVICE_NAME: Record<ScreensLocale, Record<Device, string>> = {
@@ -43,10 +43,10 @@ export interface GalleryCopy {
 
 const EN: GalleryCopy = {
   meta: {
-    title: "App screens of real products, by type",
+    title: "Screens of real products, by type",
     description: "Screens of real products, gathered by kind: home, list, detail, search, sign-in. Each opens beside the service's other screens and its DESIGN.md.",
   },
-  h1: "Real screens",
+  h1: "Screens",
   lede: (services, screens) => `${screens === 1 ? "1 screen" : `${screens} screens`} of ${services === 1 ? "1 service" : `${services} services`}, gathered by kind.`,
   device: "Device",
   type: "Kind of screen",
@@ -58,10 +58,10 @@ const EN: GalleryCopy = {
 
 const KO: GalleryCopy = {
   meta: {
-    title: "앱 화면 모음 — 실제 서비스 화면을 종류별로",
+    title: "화면 모음 — 실제 서비스 화면을 종류별로",
     description: "실제 서비스의 화면을 홈, 목록, 상세, 검색, 로그인처럼 종류별로 모았습니다. 누르면 그 서비스의 다른 화면과 DESIGN.md를 함께 볼 수 있습니다.",
   },
-  h1: "실제 화면",
+  h1: "화면",
   lede: (services, screens) => `서비스 ${services}곳의 화면 ${screens}개를 종류별로 모았습니다.`,
   device: "기기",
   type: "화면 종류",
@@ -144,11 +144,11 @@ export interface ServiceScreensCopy {
 export const SERVICE_SCREENS_COPY: Record<ScreensLocale, ServiceScreensCopy> = {
   en: {
     meta: {
-      title: (name) => `${name} product screens`,
-      description: (name, s) => `${s === 1 ? "1 real screen" : `${s} real screens`} of ${name}, grouped by type, alongside ${name}'s DESIGN.md.`,
+      title: (name) => `${name} screens`,
+      description: (name, s) => `${s === 1 ? "1 screen" : `${s} screens`} of ${name}, grouped by type, alongside ${name}'s DESIGN.md.`,
     },
-    back: "Real screens",
-    h1: (name) => `${name} product screens`,
+    back: "Screens",
+    h1: (name) => `${name} screens`,
     facts: (category, s, shot, signedOut) =>
       [category, s === 1 ? "1 screen" : `${s} screens`, shot ? `shot on ${shot}` : null, signedOut ? "signed out" : null].filter(Boolean).join(" · "),
     designMd: "View DESIGN.md",
@@ -171,11 +171,11 @@ export const SERVICE_SCREENS_COPY: Record<ScreensLocale, ServiceScreensCopy> = {
   },
   ko: {
     meta: {
-      title: (name) => `${name} 서비스 화면`,
-      description: (name, s) => `${name}의 실제 화면 ${s}개를 종류별로 모았습니다. 화면과 함께 ${name} DESIGN.md를 볼 수 있습니다.`,
+      title: (name) => `${name} 화면`,
+      description: (name, s) => `${name}의 화면 ${s}개를 종류별로 모았습니다. 화면과 함께 ${name} DESIGN.md를 볼 수 있습니다.`,
     },
-    back: "실제 화면",
-    h1: (name) => `${name} 서비스 화면`,
+    back: "화면",
+    h1: (name) => `${name} 화면`,
     facts: (category, s, shot, signedOut) =>
       [category, `화면 ${s}개`, shot ? `${koDate(shot)} 촬영` : null, signedOut ? "로그아웃 상태" : null].filter(Boolean).join(" · "),
     designMd: "DESIGN.md 보기",

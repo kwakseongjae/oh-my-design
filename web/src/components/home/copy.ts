@@ -18,7 +18,7 @@ export interface HomeCopy {
 export const HOME_COPY: Record<PageLocale, HomeCopy> = {
   en: {
     h1: ["The design of real products,", "for your agent"],
-    sub: (n) => `The colors, type and buttons of ${n} real services in Korea, Japan, Taiwan and beyond, collected as DESIGN.md. Their logos and real screens are here too.`,
+    sub: (n) => `The colors, type and buttons of ${n} real services in Korea, Japan, Taiwan and beyond, collected as DESIGN.md. Their logos and screens are here too.`,
     browse: "Find a brand", connect: "Connect an agent",
     find: {
       h2: "Find a brand", more: "See all", lead: (n) => ` and ${n} more.`,
@@ -28,9 +28,9 @@ export const HOME_COPY: Record<PageLocale, HomeCopy> = {
     example: {
       h2: "All of it from one place", lead: (name) => `Open ${name} and this is what you get.`, rest: "What we could not confirm is left out.",
       logo: ["Logo", "SVG files, and where they came from"], color: ["Color", "Values with their roles"], type: "Typography", parts: ["Components", "And how they change when pressed"],
-      screens: ["Real screens", "From the home to an empty result"], file: ["DESIGN.md", "All of the above in one file"], states: { rest: "At rest", hover: "Hovered", pressed: "Pressed" },
+      screens: ["Screens", "From the home to an empty result"], file: ["DESIGN.md", "All of the above in one file"], states: { rest: "At rest", hover: "Hovered", pressed: "Pressed" },
     },
-    screens: { h2: "Real screens", more: "See the screens", lead: (n, s, korean) => `${s} screens of ${n} ${korean ? "Korean " : ""}services.`, rest: "Home, search, detail and empty pages, side by side.", alt: (name, type) => `${name}, ${type}` },
+    screens: { h2: "Screens", more: "See the screens", lead: (n, s, korean) => `${s} screens of ${n} ${korean ? "Korean " : ""}services.`, rest: "Home, search, detail and empty pages, side by side.", alt: (name, type) => `${name}, ${type}` },
     agents: {
       h2: "In the agent you already use", more: "How to connect", lead: "Connect it once, then ask in your own words.", rest: "oh-my-design is free and needs no sign-in.", example: "Example",
       me: "Make a sign-up screen for a neighborhood club that looks like Karrot. Take the values from oh-my-design.", steps: [["search_references", "found Karrot"], ["get_design_brief", "read its colors, buttons and type"], [null, "made the screen with those values"]],
@@ -40,7 +40,7 @@ export const HOME_COPY: Record<PageLocale, HomeCopy> = {
   },
   ko: {
     h1: ["실제 서비스의 디자인을", "내 에이전트에게"],
-    sub: (n) => `한국, 일본, 대만을 비롯한 실제 서비스 ${n}곳의 색, 서체, 버튼을 DESIGN.md로 모았습니다. 로고와 실제 화면도 담았습니다.`,
+    sub: (n) => `한국, 일본, 대만을 비롯한 실제 서비스 ${n}곳의 색, 서체, 버튼을 DESIGN.md로 모았습니다. 로고와 화면도 담았습니다.`,
     browse: "브랜드 찾기", connect: "에이전트 연결",
     find: {
       h2: "브랜드 찾기", more: "전체 보기", lead: (n) => ` 외 ${n}곳.`,
@@ -50,9 +50,9 @@ export const HOME_COPY: Record<PageLocale, HomeCopy> = {
     example: {
       h2: "한 곳에서 모두 꺼냅니다", lead: (name) => `${name}을 열면 이런 것이 나옵니다.`, rest: "확인하지 못한 값은 비워 둡니다.",
       logo: ["로고", "SVG 파일과 받은 곳"], color: ["색", "역할과 함께 적힌 값"], type: "타이포그래피", parts: ["컴포넌트", "상태마다 달라지는 값까지"],
-      screens: ["실제 화면", "홈부터 빈 화면까지"], file: ["DESIGN.md", "위의 모두를 글 하나로"], states: { rest: "평소", hover: "올렸을 때", pressed: "눌렀을 때" },
+      screens: ["화면", "홈부터 빈 화면까지"], file: ["DESIGN.md", "위의 모두를 글 하나로"], states: { rest: "평소", hover: "올렸을 때", pressed: "눌렀을 때" },
     },
-    screens: { h2: "실제 화면", more: "화면 보기", lead: (n, s, korean) => `${korean ? "한국 " : ""}서비스 ${n}곳, ${s}장.`, rest: "홈, 검색, 상세, 빈 화면을 나란히 봅니다.", alt: (name, type) => `${name} ${type} 화면` },
+    screens: { h2: "화면", more: "화면 보기", lead: (n, s, korean) => `${korean ? "한국 " : ""}서비스 ${n}곳, ${s}장.`, rest: "홈, 검색, 상세, 빈 화면을 나란히 봅니다.", alt: (name, type) => `${name} ${type} 화면` },
     agents: {
       h2: "쓰던 에이전트에서 그대로", more: "연결 방법", lead: "한 번 연결하면 말로 부탁할 수 있습니다.", rest: "oh-my-design은 로그인 없이 무료입니다.", example: "예시",
       me: "당근 느낌으로 동네 모임 신청 화면을 만들어 줘. oh-my-design에서 값을 가져와서 써 줘.", steps: [["search_references", "당근을 찾았어요"], ["get_design_brief", "색, 버튼, 서체 값을 받았어요"], [null, "받은 값으로 화면을 만들었어요"]],

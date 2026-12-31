@@ -118,7 +118,7 @@ describe("gate open (a local folder in development)", () => {
   it("/ko/screens: one kind of screen across the services, on the phone first; a tile opens its service at that screen", () => {
     open();
     const html = renderToStaticMarkup(createElement(KoScreensPage));
-    expect(html).toContain("<h1>실제 화면</h1><p>서비스 3곳의 화면 9개를 종류별로 모았습니다.</p>");
+    expect(html).toContain("<h1>화면</h1><p>서비스 3곳의 화면 9개를 종류별로 모았습니다.</p>");
     // the kinds with their counts, the first chosen; the devices by word, no width in any label
     const bar = html.slice(html.indexOf('class="sg-bar"'), html.indexOf('class="kit-panel sg-wall"'));
     expect(plain(bar, "<button[^>]*>([^<]+)")).toEqual(["홈", "검색", "휴대폰", "PC"]);
@@ -166,7 +166,7 @@ describe("gate open (a local folder in development)", () => {
   it("/screens: English chrome and registry names", () => {
     open();
     const html = renderToStaticMarkup(createElement(EnScreensPage));
-    expect(html).toContain("<h1>Real screens</h1><p>9 screens of 3 services, gathered by kind.</p>");
+    expect(html).toContain("<h1>Screens</h1><p>9 screens of 3 services, gathered by kind.</p>");
     expect(html).toContain('href="/screens/karrot#home"');
     expect(html).toContain("Karrot</span>");
     expect(html).not.toContain("당근");
@@ -184,8 +184,8 @@ describe("gate open (a local folder in development)", () => {
   it("/ko/screens/karrot: back to the gallery, the name, the facts, DESIGN.md, the downloads, one device, types in order", async () => {
     open();
     const html = renderToStaticMarkup(await KoServicePage({ params: Promise.resolve({ id: "karrot" }) }));
-    expect(html).toMatch(/<a class="sq-svc-back" href="\/ko\/screens">.*실제 화면<\/a>/);
-    expect(html).toContain('<h1 class="sq-page-title">당근 서비스 화면</h1>');
+    expect(html).toMatch(/<a class="sq-svc-back" href="\/ko\/screens">.*화면<\/a>/);
+    expect(html).toContain('<h1 class="sq-page-title">당근 화면</h1>');
     expect(html).toContain('<p class="sq-svc-facts">생활 서비스 · 화면 3개 · 2026년 11월 21일 촬영 · 로그아웃 상태</p>');
     expect(html).toContain('<a class="sq-svc-btn sq-svc-btn-primary" href="/ko/design-systems/karrot">DESIGN.md 보기</a>');
     expect(html).toContain(">전체 내려받기</button>");
@@ -210,7 +210,7 @@ describe("gate open (a local folder in development)", () => {
   it("/screens/karrot: English names, the English item page", async () => {
     open();
     const html = renderToStaticMarkup(await EnServicePage({ params: Promise.resolve({ id: "karrot" }) }));
-    expect(html).toContain('<h1 class="sq-page-title">Karrot product screens</h1>');
+    expect(html).toContain('<h1 class="sq-page-title">Karrot screens</h1>');
     expect(html).toContain('<p class="sq-svc-facts">Consumer tech · 3 screens · shot on 2026-11-21 · signed out</p>');
     expect(html).toContain('href="/design-systems/karrot">View DESIGN.md</a>');
     expect(html).toContain('aria-label="Download the Search results screens"');
