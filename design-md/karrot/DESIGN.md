@@ -1259,15 +1259,15 @@ Karrot speaks like a trustworthy neighbor who just moved in next door: warm, pla
 | Context | Tone |
 |---|---|
 | CTAs | Short verb-first Korean (`판매하기`, `채팅하기`, `거래 완료`) / plain imperative English (`Sell`, `Chat`, `Apply`) |
-| Empty states | One warm line explaining *why it's empty* + one low-pressure suggestion. Never `데이터가 없습니다`. |
+| Empty states | Say that nothing is here and what to do next, so that people go on instead of leaving ([SEED, Result Section](https://seed-design.io/components/result-section), read 2027-01-01). |
 | Error messages | Specific, blameless, actionable. Prefer `다시 시도해 주세요` over `오류가 발생했습니다`. |
-| Success toasts | Past-tense single sentence (`거래가 완료되었어요`). Quiet, not celebratory. |
+| Success toasts | The result of what the person did, short, a noun and a verb: `게시글을 저장했어요`, not `게시글 저장 처리가 완료되었습니다` ([SEED, Snackbar](https://seed-design.io/components/snackbar), read 2027-01-01). |
 | Community guidelines | Second-person, direct, grounded in neighborhood norms. Reads like a house rule, not a ToS. |
 | Trust & safety | Calm, factual, never fearmongering. The goal is to keep people transacting, not to scare them off. |
 | Local / hyperlocal copy | Always name the neighborhood (`강남구 역삼동`, `Manhattan`). Proximity is the brand — surface it. |
 | Onboarding | One screen, one idea, one action. No bullet lists. No feature tours. |
 
-**Forbidden phrases.** `불편을 드려 죄송합니다`, `죄송하지만`, `데이터가 없습니다`, `오류가 발생했습니다`, `혁신적인`, English boilerplate like `Oops, something went wrong` or `We apologize for the inconvenience`. Marketing-speak bans: `amazing deals`, `best-in-class`, `revolutionary`, `world-class`. Emoji are permitted sparingly in community chat and stickers, but never in error messages, never in trust/safety copy, and never in financial/payment confirmations.
+**Forbidden phrases.** What SEED's own guide avoids: names of errors and other technical words (`서버 에러`, `unknown error`), short forms even where people say them (`끌올` for `끌어올리기`), honorifics that are not needed, and exclamation marks one after another ([SEED, Writing](https://seed-design.io/foundations/writing), read 2027-01-01).
 
 **Voice samples.**
 

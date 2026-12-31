@@ -372,7 +372,7 @@ KRDS가 거부하는 것: 정부 사이트마다 다른 표기와 배치(이전�
 ### Principles
 
 1. **접근성 우선 (Accessibility First).** KWCAG 2.1 AA / WCAG 2.1 AA가 법적 의무이며, KRDS는 토큰 단계부터 색대비 4.5:1(매직넘버 50), 키보드 탐색, 스크린 리더 보조 텍스트, focus 가시성(4px halo)을 강제합니다. 일반 모드와 선명한 화면 모드 두 토큰 레이어를 동시에 운영합니다. *UI implication:* 어떤 컴포넌트도 a11y 검수 없이 §4에 추가되지 않으며, color-only로 의미를 전달하는 패턴은 반려됩니다.
-2. **일관성 (Consistency).** 같은 행위는 모든 정부 사이트에서 같은 형태로 — Primary 버튼은 어디서나 `#256EF4` / 8px / 19px·400 / 64px(xlarge)입니다. *UI implication:* 부처별 / 사이트별 커스텀 컬러·라운드·폰트를 새로 만들지 않습니다. 브랜드 표시가 필요한 경우 헤더의 운영기관 식별자(`component_02_02`) 슬롯에 한정.
+2. **일관성 (Consistency).** 같은 행위는 모든 정부 사이트에서 같은 형태로 — Primary 버튼은 어디서나 `#256EF4`이고, 높이와 모서리와 글자 크기는 크기 단계를 따릅니다: xlarge 64px / 8px / 19px, large 56px / 8px / 19px, medium 48px / 6px / 17px. *UI implication:* 부처별 / 사이트별 커스텀 컬러·라운드·폰트를 새로 만들지 않습니다. 브랜드 표시가 필요한 경우 헤더의 운영기관 식별자(`component_02_02`) 슬롯에 한정.
 3. **명료성 (Clarity).** 한 화면이 하나의 결정을 안내해야 합니다. Primary 버튼은 한 화면에 하나, 양식 라벨은 명사형 1개, 검증 오류는 무엇 / 왜 / 어떻게 셋을 모두 제공. *UI implication:* "확인 / 취소 / 다음 / 이전"이 모두 같은 위계로 떠 있는 화면은 위계 재배치가 필요합니다.
 4. **안정성 (Predictability).** 정부 서비스는 처음 방문하는 사용자가 다수입니다 — 사이트마다 학습 곡선이 다시 시작되면 안 됩니다. 위치(헤더 / GNB / 푸터), 컴포넌트(버튼·입력·표·페이지네이션), 패턴(검색 / 신청 / 조회 / 결과)이 사이트를 옮겨도 동일하게 작동해야 합니다. *UI implication:* "신선한" 인터랙션, 비표준 컨트롤, 가독성을 희생한 시각 강조는 거부됩니다.
 5. **사용자 중심 (User-Centred).** "공급자(부처)의 업무 구조"가 아니라 **시민이 하려는 행위**를 기준으로 정보를 정렬합니다. KRDS의 컴포넌트 카테고리가 "아이덴티티 / 탐색 / 레이아웃 및 표현 / 액션 / 선택 / 피드백 / 도움 / 입력 / 설정 / 콘텐츠 / 모바일"로 구성된 것이 그 증거 — 모두 사용자가 하려는 행위 분류입니다. *UI implication:* IA 회의에서 "부서별로 묶자"가 아니라 "시민이 같은 시점에 함께 처리하는 일끼리 묶자"가 기준이 됩니다.
@@ -466,7 +466,7 @@ KRDS의 색상 시스템은 **표준형 스타일(Standard Style)** 기준으로
 | 20 | `#B1CEFB` | `--krds-color-light-primary-20` | divider, illustration 보조 |
 | 30 | `#86AFF9` | `--krds-color-light-primary-30` | disabled-on-primary, 보조 그래픽 |
 | 40 | `#4C87F6` | `--krds-color-light-primary-40` | 보조 액션 / 비활성 보더 |
-| **50** | **`#256EF4`** | `--krds-color-light-primary-50` | **Primary 액션 — 버튼 배경, 활성 링크, 활성 탭. 정부의 행위(action) 컬러** |
+| **50** | **`#256EF4`** | `--krds-color-light-primary-50` | **Primary 액션 — 버튼 배경, 활성 링크, 고른 항목. 정부의 행위(action) 컬러.** 열린 탭은 이 색이 아니라 글자 `#052B57`, 막대 `#063A74` |
 | **60** | **`#0B50D0`** | `--krds-color-light-primary-60` | Primary text on light surface, Secondary 버튼 텍스트, 주 버튼 hover |
 | 70 | `#083891` | `--krds-color-light-primary-70` | 강한 강조 텍스트, 주 버튼 pressed |
 | 80 | `#052561` | `--krds-color-light-primary-80` | 진한 정보 컨테이너 |
@@ -800,12 +800,12 @@ Each list is one part from the outside in: a row or a column with its padding an
 Small links at the right, the emblem and a search below them, then one row of bold menu words with chevrons between two thin lines.
 
 - part: 1440px × 170px · pad 12.8px 0px 1px · gap 8px · fill canvas · line 0 | 0 | 1px solid divider | 0
-  - row: gap 4px · set in 1112.2px 123px
+  - row: gap 1px · set in 1112.2px 123px
     - icon (globe, regular): 14px × 14px · foreground
     - text "English": body-small · foreground
     - rule: 1px × 16px · divider · 15px after the one before
     - icon (own shape): 13px × 12px · foreground · 16.5px after the one before
-    - text "글자·화면 설정": body-small · foreground · 5.3px after the one before
+    - text "글자·화면 설정": body-small · foreground
   - row: pushed apart · set in 120px 132px
     - logo (combined): 132px × 39.5px
     - column: gap 5px
@@ -857,13 +857,13 @@ White cards with a thin edge and a soft shadow. The label at the left has the co
 One service or notice of a list. A pale badge, two buttons, each an icon with a word, a large title with a chevron, a line of text, the period, the second button at the right, and tags below a line.
 
 - part: 370px × 350.5px · pad 27.3px 25px 25px · gap 12px · fill canvas · line 1px solid hairline · corner 12px
-  - row: gap 7px · pushed apart after 1 · set in 0px 3px
+  - row: gap 3px · pushed apart after 1 · set in 0px 3px
     - box: 41.9px × 24px · content in the middle · row · fill surface-primary · corner 4px
       - text (kind): badge · primary-hover
     - icon (share-2, regular): 15px × 15px · foreground
     - text "공유하기": body-medium · foreground
     - icon (heart, regular): 17px × 15px · foreground · 23.5px after the one before
-    - text "찜하기": body-medium · foreground · 5.8px after the one before
+    - text "찜하기": body-medium · foreground · 1.5px after the one before
   - row: gap 10px · 19.2px after the one before
     - text (name of the service): list-title · foreground
     - icon (chevron-right, regular): 10px × 16px · foreground
@@ -1437,7 +1437,7 @@ The roster was found by reading the index the sitemap points at. The sitemap rea
 - 한 화면에 두 개 이상의 Primary 버튼을 같은 위계로 두지 말 것 — 첫 번째 행위가 명확해야 함
 - 마케팅 카피·과장 표현 금지 — "혁신적인", "최고의", "감동의" 같은 수식어 금지
 - 모션을 강조 수단으로 쓰지 말 것 — `prefers-reduced-motion` 사용자가 다수
-- 정보 부재 상태에 "데이터가 없습니다" 같은 무미한 표현 금지 — 다음 행동을 안내할 것
+- 결과가 없는 검색 화면을 비워 두지 말 것 — 결과가 없다고 분명히 알리고 알맞은 대안을 함께 제공한다. KRDS [서비스 패턴 「검색」](https://www.krds.go.kr/html/site/service/service_02_01.html)의 필수 항목 (2027-01-01 읽음)
 - KWCAG 2.1 AA 미달 컬러 / 컴포넌트 사용 금지 (4.5:1 contrast 최소)
 - Body 사이즈와 H4/H5 사이즈(17/15px)가 충돌하는 위계는 weight 차이(700/400)로만 구분 — 컬러 강조 금지
 - 자체 폰트가 고딕 계열이 아니면 본문·제목에 사용 금지 (Display / 배너만 한정)
@@ -1454,12 +1454,10 @@ KRDS의 보이스는 **공공 서비스 안내 데스크의 화법**입니다 �
 | 양식 라벨 | 명사형 ("성명", "연락처", "주소"). 라벨이 곧 항목 이름. |
 | 필수 표시 | 라벨 옆 빨간 별표 + 스크린리더용 "필수 입력 항목입니다" 보조 텍스트. |
 | 검증 오류 | 무엇이 / 왜 / 어떻게 — "올바른 이메일 형식이 아닙니다. example@domain.kr 형식으로 입력해 주세요." |
-| 빈 상태 | "표시할 내용이 없습니다" + 다음 행동 안내. "데이터가 없습니다" 단독 사용 금지. |
-| 성공 메시지 | "신청이 완료되었습니다." 과거 종결형, 한 문장. 감탄사 없음. |
 | 도움말 | "이 항목은 ~을(를) 위해 수집됩니다." 수집 목적·근거를 평문으로 명시. |
 | 긴급 공지 | "현재 ~ 서비스가 일시 중단되었습니다. 자세한 내용은 공지사항을 확인해 주세요." 사실 + 다음 행동. |
 
-**금지 표현.** "혁신적인", "차세대", "최고의", "고객님께서는 ~해 주시기 바랍니다" (지나친 격식), "데이터가 없습니다", "오류가 발생했습니다" 단독 사용, "잘 모르시겠다면" (사용자 능력 평가), 영문 보일러플레이트 "Oops, something went wrong". 어려운 한자어·일본식 행정 용어는 **「쉬운 우리말 쓰기」(국립국어원·행정안전부 권장)** 원칙에 따라 평이한 한국어로 치환 (예: "기재하다" → "쓰다 / 적다", "취하한다" → "취소한다", "당해 연도" → "올해").
+**금지 표현.** 알림 문구에서 수식, 감탄, 홍보성 표현을 뺍니다 (KRDS [기본 패턴 「모바일 알림」](https://www.krds.go.kr/html/site/global/global_12.html), 2027-01-01 읽음). 어려운 한자어·일본식 행정 용어는 **「쉬운 우리말 쓰기」(국립국어원·행정안전부 권장)** 원칙에 따라 평이한 한국어로 치환 (예: "기재하다" → "쓰다 / 적다", "취하한다" → "취소한다", "당해 연도" → "올해").
 
 **Voice samples.**
 

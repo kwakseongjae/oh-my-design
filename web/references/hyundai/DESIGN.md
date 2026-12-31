@@ -720,11 +720,11 @@ Sand instead of white: the logo, the chosen model with a small arrow, and the tw
     - text (model name): 16px/500 line 16px track -0.4px · ink
     - icon (chevron-down, fill): 7px × 4.5px · ink
   - row: gap 50px
-    - box: 141.8px × 20px · pad left 3px · gap 24px · row · line 0 | 1px solid rgba(0, 0, 0, 0.3) | 0 | 0
+    - box: 141.8px × 20px · pad left 3px · gap 20px · row · line 0 | 1px solid rgba(0, 0, 0, 0.3) | 0 | 0
       - text (first step): 14px/400 line 14px track -0.4px · ink
       - text "모델 선택": 14px/400 line 14px track -0.4px · ink
     - text (second step): 14px/400 line 14px track -0.4px · rgba(0, 0, 0, 0.5)
-    - text "내 차 만들기": 14px/400 line 14px track -0.4px · rgba(0, 0, 0, 0.5) · 23.5px after the one before
+    - text "내 차 만들기": 14px/400 line 14px track -0.4px · rgba(0, 0, 0, 0.5) · 20px after the one before
 
 ### Trim card, configurator
 
