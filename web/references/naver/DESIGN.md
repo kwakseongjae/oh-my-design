@@ -11,6 +11,14 @@ colors:
   corporate-ink: '#1a1d24'
   corporate-muted: '#717680'
   login-fill: '#03a94d'
+  phone-ground: '#edf0f4'
+  surface-raised: '#f8f9fa'
+  keyword-tint: '#eaf3ff'
+  ink-strong: '#000000'
+  muted: '#737373'
+  portal-blue: '#3283fd'
+  rise: '#f4361e'
+  fall: '#2196f3'
 typography:
   portal-search:
     fontSize: 21px
@@ -178,6 +186,41 @@ typography:
     lineHeight: 18px
     fontFamily: InterVariable, NanumHuman, IBM Plex Sans KR, sans-serif
     use: navercorp.com labels
+  feed-title:
+    fontSize: 14.93px
+    fontWeight: 400
+    lineHeight: 20.27px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: title under a photo of the phone home
+  feed-text:
+    fontSize: 14.93px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: text in the panels and cards of the phone home
+  portal-row:
+    fontSize: 14.7px
+    fontWeight: 500
+    lineHeight: 21px
+    letterSpacing: '-0.4px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: title over two lines in a list of the desktop home
+  post-author:
+    fontSize: 13.87px
+    fontWeight: 600
+    lineHeight: 19px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: author of a post
+  post-meta:
+    fontSize: 12.8px
+    fontWeight: 400
+    lineHeight: 18px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: age of a post
 rounded:
   sm: 4px
   md: 8px
@@ -198,7 +241,7 @@ components:
     height: 58px
     padding: 17px 0
     typography: 21px / 700 / Apple SD Gothic Neo
-    states: 'autocomplete listbox expansion observed 2026-07-11; keyboard focus measured 2026-09-29 (Tab stop 15, :focus-visible matched) leaves the input and its six ancestors as at rest, with outline none; the 1px #03c75a ring belongs to the search assembly (div#search_area) and is there without focus; hover adds a shadow to that assembly, not to the input; the input is autofocused on load'
+    states: focus changes nothing on the field itself; a list of suggestions opens below it
     use: Portal-home search query input inside the branded search assembly
   search-submit:
     type: button
@@ -210,7 +253,6 @@ components:
     hover: opacity 0→0.5 blur(4px) glow layer, 0→1 two conic-gradient layers, 1→0 two pale gradient fills; image swap @img_ai_tab_light.png → @img_ai_tab_highlight.png
     pressed: opacity 0→0.5 blur(4px) glow layer, 0→1 two conic-gradient layers, 1→0 two pale gradient fills; image swap @img_ai_tab_light.png → @img_ai_tab_highlight.png
     focus: opacity 0→0.5 glow layer, 0→1 conic-gradient layers, 1→0 pale fills; image swap to @img_ai_tab_highlight.png; shown beside the browser default ring, which is not declared
-    states: 'default observed 2026-07-11; hover, pressed and keyboard focus measured 2026-09-29 with :hover, :active and :focus-visible matched: seven text-free layers inside the button change opacity. A blur(4px) glow layer (75 x 44) goes 0 → 0.5 and two 148 x 148 conic-gradient layers go 0 → 1, their gradient angle rotating between reads (no timing is stated); two pale linear-gradient fills, rgb(236, 247, 252) → rgb(232, 249, 245), go 1 → 0; the label image @img_ai_tab_light.png fades out while @img_ai_tab_highlight.png fades in. Pressed equals hover. Keyboard focus runs the same change next to the browser default ring (outline auto) and reverts on blur. Reproduced on a second load (corrected 2026-09-29: earlier text said every compared property stayed at rest, from a read that skipped empty layers)'
     use: Portal AI search control (button#search-ai-tab-button) beside the query field
   serp-tab:
     type: tab
@@ -248,7 +290,6 @@ components:
     shadow: 0 1px 2px rgba(0,0,0,0.06)
     hover: bg rgba(0, 0, 0, 0.06), shadow 0 2px 4px rgba(0, 0, 0, 0.12)
     pressed: bg rgba(0, 0, 0, 0.06), shadow 0 2px 4px rgba(0, 0, 0, 0.12)
-    states: 'hover and pressed measured 2026-09-29 on the portal-home previous button with :hover and :active matched (transition: all 0s): bg rgba(0, 0, 0, 0.06) and shadow 0 2px 4px rgba(0, 0, 0, 0.12); keyboard focus draws only the browser default ring (outline auto), so no focus value is declared; corrected 2026-09-29: earlier text said hover and pressed were not retained, and the 2026-09-17 check had measured a search-results control'
     use: Portal carousel previous/next control
   corporate-tab:
     type: tab
@@ -278,7 +319,6 @@ components:
     shadow: 0 2px 4px rgba(3, 199, 90, 0.12)
     hover: shadow 0 2px 4px rgba(3, 199, 90, 0.24); overlay rgba(0, 0, 0, 0.06) via ::before
     pressed: shadow 0 2px 4px rgba(3, 199, 90, 0.24); overlay rgba(0, 0, 0, 0.06) via ::before
-    states: 'default captured 2026-07-11 and the same on 2026-09-29; the fill is #03a94d, darker than brand green #03c75a, which tints only the shadow; hover and pressed measured 2026-09-29 with :hover and :active matched: shadow alpha 0.12 to 0.24 plus a rgba(0, 0, 0, 0.06) ::before overlay (transition: all 0s); keyboard focus draws only the browser default ring (outline auto), so no focus value is declared; no sign-in was attempted'
     use: Portal-home sign-in CTA (NAVER로그인, a.MyView-module__link_login); tracking -0.4px
     height: 56px
   search-assembly:
@@ -287,7 +327,6 @@ components:
     border: '1px solid #03c75a'
     hover: shadow 0 2px 4px rgba(0, 0, 0, 0.12)
     pressed: shadow 0 2px 4px rgba(0, 0, 0, 0.12)
-    states: 'measured 2026-09-29: the 1px #03c75a border is present at rest with focus elsewhere and stays through hover, press and keyboard focus; hover and pressed (:hover and :active matched on the input) add shadow 0 2px 4px rgba(0, 0, 0, 0.12) to this container; keyboard focus in the input (Tab stop 15) adds nothing; radius and size were not read, so none is declared'
     use: Portal-home search assembly (div#search_area) that frames the query input, AI search and input tools
   portal-content-tab:
     type: tab
@@ -298,7 +337,6 @@ components:
     selected: 'fg #000000'
     hover: underline rgba(0, 0, 0, 0.5)
     pressed: underline rgba(0, 0, 0, 0.5)
-    states: 'inactive rest, hover and pressed measured 2026-09-29 with :hover and :active matched (tab 엔터): an underline in rgba(0, 0, 0, 0.5) appears and the text colour stays; the selected tab reads fg #000000 in the 2026-07-11 capture (tab-selected); keyboard focus draws only the browser default ring (outline auto), so no focus value is declared'
     use: Portal-home content-header tab (role=tab) above the news and content feed; tracking -0.4px
   service-shortcut:
     type: button
@@ -308,7 +346,6 @@ components:
     typography: 13.65px / 500 / Apple SD Gothic Neo
     hover: background-position -156px -144px → -104px -144px (icon backdrop tile, span.service_icon::before, in its sprite)
     pressed: background-position -156px -144px → -104px -144px (icon backdrop tile, span.service_icon::before, in its sprite)
-    states: 'default captured 2026-07-11 (11 shortcuts, each 64 x 68); on 2026-09-29, with :hover and :active matched, hover and pressed move the icon''s 50 x 50 backdrop tile (span.service_icon::before) in its sprite sheet (sp_main.38ce5a51, 484 x 476) from background-position -156px -144px to -104px -144px, on 뉴스 and on 메일, while the glyph (::after) and the label stay; pixels were not diffed, so how the tile looks is not stated; the state probe does not compare background-position, so the value comes from a separate sprite check (corrected 2026-09-29: earlier text said the icon and label stayed at rest); keyboard focus does not move the tile and draws only the browser default ring (outline auto); font is the label (span.service_name), not the anchor (14.7px / 500)'
     use: 'Portal-home header service shortcut (a.link_service: icon plus label, e.g. 뉴스)'
   subscribe-pill:
     type: button
@@ -319,7 +356,7 @@ components:
     padding: 0px 5px 0px 7px
     height: 26px
     typography: 12.6px / 800
-    states: default captured 2026-07-11 on four items of the news tab (tab interaction captures); no pointer-state sample
+    states: read at rest only
     use: Portal-home press subscribe button in the news media tab (btn_subscribe, two characters); tracking -0.4px
   corporate-nav-link:
     type: tab
@@ -329,7 +366,6 @@ components:
     typography: 16px / 400 / InterVariable
     hover: font-weight 600
     pressed: font-weight 600
-    states: 'default, hover and pressed sampled 2026-07-11 on eight sibling links of the brand-resource page (surface-3 captures 1 to 8): weight 400 to 600 while the colour stays #1a1d24; focus not sampled (the 2026-09-29 probe covered the portal only)'
     use: NAVER Corp site header navigation link (a.nav__link) on the brand-resource page; tracking -0.5px
   serp-share-button:
     type: button
@@ -340,8 +376,18 @@ components:
     typography: 13px / 400 / Apple SD Gothic Neo
     hover: 'fg #595959'
     pressed: 'fg #595959'
-    states: 'default, hover and pressed sampled 2026-07-11 (surface-2::[data-omd-capture="17"]): fg #8c8c8c to #595959, the hover colour of the ten vertical tabs beside it; focus not sampled'
     use: Search-results share control at the end of the vertical-tab row (a.bt_share, role=button); tracking -0.3px
+  button-outline:
+    type: button
+    backgroundColor: transparent
+    textColor: '#2e2e2e'
+    border: 1px solid rgba(0, 0, 0, 0.1)
+    rounded: 22px
+    height: 44px
+    typography: 14.93px / 400
+    states: read at rest only
+    use: Wide outlined button under a block of the mobile home that brings more of the same (다른 이슈 더보기)
+    size: 350px x 44px
 fonts:
   roles:
     ui: Apple SD Gothic Neo
@@ -470,17 +516,17 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-NAVER is a Korean search and discovery platform whose public identity spans the portal home, search results, and a much broader family of local services. Its familiar green is the stable connective tissue, while each product surface optimizes independently for dense information retrieval, quick navigation, and local task completion. NAVER does not expose one public product design system that governs every service, so this reference deliberately separates three inspected domains: the portal home, search results, and the NAVER Corp brand-resource page. That separation preserves the recognizable company identity without turning a corporate font, a search-only pattern, or a portal measurement into a universal product rule.
+Dense white panels, small type and fine lines, with green on the search bar and the sign-in button.
 
-The official identity constant is NAVER Green (`#03C75A`). Product chrome is otherwise neutral and information-dense. The portal and search load no face for their text: they take the device's own, Apple SD Gothic Neo on a Mac or an iPhone and Malgun Gothic on Windows. The company site sets Hangul in NAVER's own NanumHuman and Latin in Inter. Values from one surface must not be silently generalized to the others.
+The blocks of the desktop home are white panels with a small corner, set apart by an outline so faint that it is drawn as a shadow. Sizes stay close together, so weight and grey decide what is read first. The phone home is softer: white pills and photos with rounded corners lie on a pale blue-grey that fades to white. Most of the colour on both comes from photos and service icons.
 
-**Key characteristics:**
-- Official brand green `#03C75A`, backed by the NAVER brand guide
-- Dense portal/search composition on white with dark gray text
-- The device's own face on the portal and in search: Apple SD Gothic Neo on Apple devices, Malgun Gothic named for Windows
-- NAVER's own NanumSquare Neo on the tab bar of the mobile home
-- NAVER's own NanumHuman with Inter on the company site
-- Search, filters, tabs, cards, menus, and paging controls grounded in live computed evidence
+- On the desktop home green marks the N, the outline of the search bar and the sign-in button. The weather panel also writes a fair air reading in green.
+- The panels of the desktop home are white on white, set apart by a faint outline and a very light shadow.
+- A section name on the desktop home is a little larger than the text below it, and much bolder.
+- In the tabs of the news stand the chosen one is black and the others are the same black at half strength, without a line or a fill.
+- Under the search bar, services stand as a row of icons in many colours, a short name below each.
+
+This is our reading of the screens, not the company's own words.
 
 ### Primary tasks
 
@@ -510,6 +556,32 @@ In product terms, this produces a useful tension: NAVER must remain instantly re
 NAVER has not published validated product personas for the inspected portal, search, and brand-resource surfaces. The evidence supports usage contexts instead: people entering a query and comparing results; portal visitors scanning news, shopping, maps, mail, and other destinations; and designers or partners retrieving official identity assets. These are task contexts, not demographic profiles. Implementations should validate the specific NAVER service, language, device, and task before turning them into research personas.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the pages and panels; letters on green
+- `phone-ground` (`#edf0f4`): top of the phone home; fades to white further down
+- `surface-raised` (`#f8f9fa`): footer, headline bar and widget board of the desktop home
+- `keyword-tint` (`#eaf3ff`): news under a rising search on the phone home
+
+**Text**
+- `ink-strong` (`#000000`): chosen tab, section names
+- `portal-ink` (`#2e2e2e`): running text of both home pages
+- `muted` (`#737373`): sources, times, small links
+- `rgba(0, 0, 0, 0.5)`: tabs of the desktop home that are not chosen
+
+**Lines**
+- `rgba(0, 0, 0, 0.08)`: lines inside a panel: grid of the news stand, head of a widget
+
+**Accents**
+- `brand` (`#03c75a`): the N and the outline of the desktop search bar
+- `login-fill` (`#03a94d`): sign-in button; darker than the green of the logo
+- `portal-blue` (`#3283fd`): names of advertisers, outline and magnifier of a rising search
+
+**Status**
+- `rise` (`#f4361e`): rising prices, LIVE, Sundays in the calendar
+- `fall` (`#2196f3`): falling prices
 
 ### Official identity
 - **NAVER Green** (`#03C75A`): official logo and identity color. The guide specifies RGB 3/199/90, CMYK 72/0/88/0, and Pantone 2270C.
@@ -603,9 +675,20 @@ NAVER has drawn and given away typefaces since 2008, about 150 by its own count,
 - Cards may use 12px rounding on search surfaces; utility controls range from square to fully circular.
 - Corporate pages use more generous rhythm and must not inherit portal density automatically.
 
+### Columns and margins
+
+- www.naver.com, 1440 wide: content 1280px; 80px from the edge; 16px between blocks; pictures covered 35% of the page when it was read
+- m.naver.com, 390 wide: content 370px; 10px from the edge; pictures covered 59% of the page when it was read
+
+### Pictures
+
+- Photo, in Feed card; Post: Photos posted by users. Rounded where two stand side by side, square where one fills the width.
+- Photo, in Article row, desktop home: Small and wide, with 4px corners, to the left of the title.
+- Icon, in Service shortcut: Filled icons in their own colours, one for each service.
+
 ### Responsive Behavior
 
-- The inspected evidence is desktop at 1440×900; mobile-native claims are intentionally absent.
+- The two home pages were read at 1440 and at 390 pixels wide; everything else is desktop. Nothing was read in the NAVER app.
 - Preserve 44px-or-larger touch targets when adapting dense portal utilities to narrow layouts.
 - Allow search-result cards to stack before shrinking readable Korean type.
 - Keep the search control visually dominant and avoid horizontal overflow in tab/filter rows.
@@ -625,16 +708,164 @@ The collector captured state changes but did not establish a canonical duration 
 
 Official product motion tokens were not found in the inspected public sources.
 
----
-
-**Verified:** 2026-07-11 (omd:migrate) · states re-measured 2026-09-29 (live portal-home probe)
-**Tier 1 sources:** https://www.naver.com/ · https://search.naver.com/search.naver?query=%EB%94%94%EC%9E%90%EC%9D%B8 · https://www.navercorp.com/company/brandGuide · https://www.navercorp.com/company/about
-**Tier 2 sources:** https://getdesign.md/naver (no importable record in available path) · https://styles.refero.design/?q=naver (no importable result in available path)
-**Tier 2 status:** unavailable; no Tier 2 value promoted
-**Conflicts unresolved:** none
-**Migration depth:** Apple-tier evidence graph; visual smoke pending
-
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+
+### Search bar, desktop home
+
+In the middle at the top of the page: the N, the field, a keyboard, a button for AI search. The green outline is there before one types.
+
+- part: 708px × 60px · pad 0px 10px 0px 28px · gap 16px · pushed apart after 2 · row · fill canvas · line 1px solid brand · corner round
+  - logo (symbol): 24px × 24px
+  - text "검색어를 입력해 주세요.": 21px/700 line 24px track -0.4px · #e5e5e5
+  - icon (keyboard, fill): 23px × 14.5px · #a3a3a3
+  - box: 71px × 40px · pad 0px 1.5px 0px 0px · fill linear-gradient(292deg, rgb(236, 247, 252) 52.18%, rgb(232, 249, 245) 77.2%) · corner round · 20px after the one before
+    - picture (drawing: AI search sign, wide, by the company): full × 40px · corner round
+      - box: 68px × 37px · fill linear-gradient(292deg, rgb(236, 247, 252) 52.18%, rgb(232, 249, 245) 77.2%) · corner round
+
+### Service shortcut
+
+A row of icons under the search bar, each with its name. 9 stand beside each other.
+
+- part: 64px × 68px · pad 0px 7px
+  - app icon (mail-open, fill, brand on canvas): full × 49px
+  - text "메일": portal-body · portal-ink · centre
+
+### Sign-in panel
+
+Top of the right column on the desktop home while one is signed out.
+
+- part: 420px × 164px · pad 20.5px 20px 18px · gap 14px · fill canvas · corner 8px · shadow rgba(0, 0, 0, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 1px 2px 0px
+  - text (one line of advice): portal-headline · portal-ink · centre
+  - box: full × 56px · content in the middle · gap 8px · row · fill login-fill · line 1px solid rgba(0, 0, 0, 0.06) · corner 4px · shadow rgba(3, 199, 90, 0.12) 0px 2px 4px 0px
+    - logo (wordmark): 71.5px × 14px · canvas
+    - text "로그인": portal-headline · canvas
+  - row: gap 12px · centre · 16px after the one before
+    - 2 × row: gap 12px
+      - text "아이디 찾기 | 비밀번호 찾기": portal-body · muted
+      - rule: 1px × 12px · rgba(0, 0, 0, 0.08)
+    - text "회원가입": portal-body · muted
+
+### News stand
+
+Tabs, a bar with one headline, a grid of newspaper logos and a pager in one white panel.
+
+- part: 830px × 426px · pad 17.5px 0px 0px · gap 18px · fill canvas · corner 8px · shadow rgba(0, 0, 0, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 1px 2px 0px
+  - row: gap 13px · set in 20px
+    - text "뉴스스탠드": portal-tab · ink-strong
+    - box: 4px × 4px · fill rgba(0, 0, 0, 0.15) · corner 2px · 7px after the one before
+    - 2 × row: gap 13px · 7px after the one before
+      - text "언론사편집 | 엔터": portal-tab · rgba(0, 0, 0, 0.5)
+      - rule: 1px × 15px · rgba(0, 0, 0, 0.15)
+    - text "스포츠": portal-tab · rgba(0, 0, 0, 0.5)
+    - box: 51.8px × 18px · content in the middle · gap 3px · row · fill rise · corner round · 5px after the one before
+      - icon (radio, thin): 13px × 9px · #fdd7d2
+      - text "LIVE": 11.55px/900 line 18px track -0.4px · canvas
+    - 2 × row: gap 13px
+      - rule: 1px × 15px · rgba(0, 0, 0, 0.15)
+      - text "게임 | 경제": portal-tab · rgba(0, 0, 0, 0.5)
+  - box: 790px × 50px · pad 0px 20px · gap 12px · pushed apart after 6 · row · fill surface-raised · corner 4px · set in 20px 20px
+    - text "전체언론사": portal-row line 26px · portal-ink
+    - icon (own shape): 8px × 5px · #404040 · 5px after the one before
+    - rule: 1px × 12px · rgba(0, 0, 0, 0.15)
+    - text (news agency): portal-row line 26px · portal-ink
+    - box: 3px × 3px · fill rgba(0, 0, 0, 0.15) · corner 1.5px · 5.9px after the one before
+    - text (headline): portal-row line 26px · portal-ink · 6px after the one before
+    - text "뉴스스탠드": portal-row line 26px · portal-ink
+    - rule: 1px × 12px · rgba(0, 0, 0, 0.15)
+    - text "뉴스홈": 14.7px/700 line 26px track -0.4px · portal-ink
+  - box: 790px × 224px · grid 6 × 4 · ruled rgba(0, 0, 0, 0.08) · line 1px solid rgba(0, 0, 0, 0.08) · corner 4px · centre
+    - 24 × picture (logo: newspaper name, wide, by the press): 59.5px × 20px · corner 4px
+  - box: full × 58px · pad 0px 20px 0px 301px · gap 31px · pushed apart after 3 · row · line 1px solid rgba(0, 0, 0, 0.08) | 0 | 0 | 0
+    - box: 36px × 36px · content in the middle · row · fill canvas · line 1px solid rgba(0, 0, 0, 0.15) · corner round · shadow rgba(0, 0, 0, 0.06) 0px 1px 2px 0px
+      - icon (chevron-left, bold): 7px × 10.5px · muted
+    - text (page): 13.65px/600 line 35px track -0.4px · muted · first words #406cdc · last words #c9c9c9
+    - box: 36px × 36px · content in the middle · row · fill canvas · line 1px solid rgba(0, 0, 0, 0.15) · corner round · shadow rgba(0, 0, 0, 0.06) 0px 1px 2px 0px
+      - icon (chevron-right, bold): 7px × 10.5px · muted
+    - icon (list, bold): 18px × 15px · #b3b6ba
+    - icon (layout-grid, fill): 15px × 15px · #3a67ea · 18px after the one before
+
+### Article row, desktop home
+
+One article: a photo, a title over two lines and its source. The rows stand in two columns. 2 stand beside each other.
+
+- part: 409px × 116px · pad 0px 4.4px 16px 28px · gap 16px · row
+  - picture (photo: car on a road, wide, by the press): 154px × 100px · corner 4px
+  - column: gap 4px
+    - text (article title): portal-row · portal-ink · 2 lines
+    - row: gap 6px
+      - picture (logo: news agency name, round, by the press): 20px × 20px · corner round
+      - text (source): portal-body · muted
+
+### Keyword of the hour
+
+A search word in a white bar with a blue outline, over the news that explains it.
+
+- part: 370px × 132px · pad 0px 0px 8px · gap 8px · fill keyword-tint · corner 12px
+  - box: full × 52px · pad 0px 218.2px 0px 18px · gap 8px · row · fill canvas · corner 12px · shadow rgb(50, 131, 253) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.04) 0px 0px 6px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px
+    - icon (search, bold): 15px × 15px · portal-blue
+    - text (search word): 16px/700 line 36px track -0.3px · portal-ink
+    - icon (own shape): 15px × 14.5px · rise · 6px after the one before
+  - row: gap 17px · set in 18px 8px
+    - text (text): feed-text · portal-ink · last words muted · 2 lines
+    - picture (photo: faces of two people, square, by the press): 64px × 64px · corner 12px
+
+### Feed card
+
+Two beside each other on the phone home; the author stands on the photo. 2 stand beside each other.
+
+- part: 190px × 240.5px · pad 0px 5px 12.6px · gap 7px
+  - picture (photo: clothes on a chart, square, by users): full × 180px · corner 12px · pad 12px 0px 0px · pushed apart
+    - icon (ellipsis, regular): 20px × 11.5px · canvas · set in 148px
+    - box: full × 64px · pad top 34px bottom 12px left 12px · gap 6px · row · fill linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0.34) 100%) · corner 0px 0px 12px 12px
+      - picture (photo: portrait of the author, round, by users): 18px × 18px · corner round
+      - text (author): 13.87px/700 line 18px track -0.3px · canvas
+  - text (title): feed-title · portal-ink · 2 lines · set in 2px
+
+### Story card, phone home
+
+A square photo on a card that takes its colour from the photo. Cards slide sideways. 2 stand beside each other.
+
+- part: 158.6px × 281.9px · pad 0px 0px 12px · gap 12px · fill #88724e (changes with the content) · corner 12px
+  - picture (photo: indoor swimming pool, square, by users): full × 158.6px · corner 12px
+  - text (story title): feed-text · canvas · 2 lines · set in 12px
+  - row: gap 6px · set in 12px · 41.3px after the one before
+    - picture (photo: portrait of the author, round, by users): 18px × 18px · corner round
+    - text (author): 14.93px/700 line 18px track -0.3px · canvas
+
+### Post
+
+One post fills the width of the phone home; the photo is square and goes from edge to edge.
+
+- part: 390px × 564px · pad 11.5px 0px 12.5px · gap 11px · fill canvas
+  - row: gap 10px · pushed apart after 2 · set in 10px 12px
+    - picture (photo: portrait of the author, round, by users): 32px × 32px · corner round
+    - column: plain
+      - text (author): post-author · portal-ink
+      - text (about the author): 11.73px/400 line 18px track -0.3px · portal-ink
+    - icon (ellipsis, light): 16px × 3px · portal-ink
+  - picture (photo: food from above, square, by users): full × 390px · pad 14px 14px 350px 337.5px · row
+    - box: 38.5px × 26px · content in the middle · row · fill rgba(0, 0, 0, 0.25) · corner round
+      - text (number): 11.73px/400 line 26px track -0.3px · canvas
+  - row: gap 4px · centre
+    - box: 6px × 6px · fill portal-blue · corner round
+    - 4 × box: 6px × 6px · fill #c9c9c9 · corner round
+  - row: gap 4px · pushed apart after 5 · set in 10px 10px
+    - icon (heart, regular): 24px × 21px · portal-ink
+    - text (number): post-author line 28px · portal-ink
+    - icon (message-circle-more, regular): 23px × 23px · portal-ink · 12px after the one before
+    - text (number): post-author line 28px · portal-ink
+    - icon (forward, regular): 25.5px × 22px · portal-ink · 12.1px after the one before
+    - icon (bookmark, bold): 17px × 20px · #2a2a2c
+  - text (text): mobile-meta · portal-ink · set in 12px 12px · 7.5px after the one before
+  - text (date): post-meta · muted · set in 12px 12px · 2px after the one before
+
+### Main button and field
+
+- Button "로그인", 380 × 56px, desktop: hover: shadow rgba(3, 199, 90, 0.24) 0px 2px 4px 0px, a layer over it rgba(0, 0, 0, 0.06); pressed: shadow rgba(3, 199, 90, 0.24) 0px 2px 4px 0px, a layer over it rgba(0, 0, 0, 0.06); focus: the browser's own ring.
 
 ### Portal Search
 
@@ -645,7 +876,6 @@ Official product motion tokens were not found in the inspected public sources.
 - Padding: 17px 0
 - Height: 58px
 - Font: 21px / 700 / Apple SD Gothic Neo
-- States: autocomplete listbox expansion observed on 2026-07-11. Keyboard focus (2026-09-29, Tab stop 15, `:focus-visible` matched) leaves the input and all six ancestors as at rest, with `outline: none`: as of 2026-09-29 the field has no focus indicator of its own. Hover and press add a shadow to the surrounding assembly, not to the input.
 - Use: Query field inside the portal's branded search assembly; it is autofocused on load
 
 **Search Assembly**
@@ -661,7 +891,6 @@ Official product motion tokens were not found in the inspected public sources.
 - Radius: 0px
 - Padding: 9px 9px 9px 10px
 - Height: 58px
-- States: default observed. Hover and pressed (2026-09-29, `:hover` and `:active` matched) run a layered glow inside the button: a `blur(4px)` glow layer fades in to opacity 0.5 and two conic-gradient layers to opacity 1, their gradient angle rotating; the two pale gradient fills (`rgb(236, 247, 252)` → `rgb(232, 249, 245)`) fade from 1 to 0; and the label image swaps from `@img_ai_tab_light.png` to `@img_ai_tab_highlight.png`. Pressed equals hover. Keyboard focus runs the same effect next to the browser's default ring. (Corrected 2026-09-29: an earlier reading skipped the button's empty layers and reported no pointer response; before that, "not retained" read as a capture gap.)
 - Use: the `AI 검색` control (`button#search-ai-tab-button`) adjacent to the query field
 
 ### Search Results
@@ -709,7 +938,6 @@ Official product motion tokens were not found in the inspected public sources.
 - Shadow: 0 1px 2px rgba(0,0,0,0.06)
 - Hover and pressed: bg `rgba(0, 0, 0, 0.06)` and shadow `0 2px 4px rgba(0, 0, 0, 0.12)` (2026-09-29, `:hover` and `:active` matched, `transition: all 0s`)
 - Focus: the browser's default ring only
-- States: corrected 2026-09-29. Earlier text said hover and pressed were not retained, and a 2026-09-17 check found background and text identical across states on a paging control; that check measured a search-results control (`#1C1C1C` text), not this portal-home button.
 - Use: Carousel previous/next action (`이전 페이지` / `다음 페이지`)
 
 **Overflow Menu**
@@ -739,7 +967,6 @@ Official product motion tokens were not found in the inspected public sources.
 - Background: transparent
 - Label: `#2E2E2E`, 13.65px / 500 / Apple SD Gothic Neo (the anchor is 14.7px / 500)
 - Size: 64 × 68px, icon plus label
-- States: on 2026-09-29 hover and pressed (`:hover`, `:active` matched) move the icon's backdrop tile in its sprite sheet from `background-position: -156px -144px` to `-104px -144px`; the glyph and the label stay, and 메일 does the same. Pixels were not compared, so how the tile looks is not stated. Focus does not move the tile and shows only the browser's default ring
 - Use: header service shortcuts (`a.link_service`, e.g. `뉴스`)
 
 **Subscribe Button**
@@ -765,21 +992,6 @@ Official product motion tokens were not found in the inspected public sources.
 - Text: `#1A1D24`, 16px / 400 / InterVariable, tracking -0.5px; height 26px
 - Hover and pressed: font-weight 600 while the colour stays `#1A1D24` (eight sibling links, 2026-07-11)
 - Use: NAVER Corp site header navigation (`a.nav__link`)
-
-### Keyboard focus (2026-09-29)
-
-A real Tab walk on the portal home reached six controls. Four of them (sign-in CTA, content tab, paging button, service shortcut) draw only the browser's default ring (`outline: auto`, rendered `#005fcc`). AI search draws that ring too and also runs its hover effect: the glow layers fade in, the pale fills fade out and the label image switches to `@img_ai_tab_highlight.png`, the only authored focus change among the six. The ring is Chrome's, not NAVER's, and no component carries it as a focus value. The query input showed no focus change at all: as of 2026-09-29 the portal's search field has no visible keyboard-focus indicator beyond the permanent green frame of its assembly.
-
-### States
-
-- **Hover / pressed:** captured on search tabs and utility actions (2026-07-11). On 2026-09-29, with `:hover` and `:active` matched, the paging button took bg `rgba(0, 0, 0, 0.06)` and shadow `0 2px 4px rgba(0, 0, 0, 0.12)`, the sign-in CTA a shadow alpha of 0.24 plus a `rgba(0, 0, 0, 0.06)` overlay, the content tab an underline and the search assembly a shadow; the AI search control fades in a blurred conic-gradient glow, fades out its pale fills and swaps its label image to `@img_ai_tab_highlight.png`, and the service shortcut moves its icon's backdrop tile in the sprite sheet (`-156px -144px` → `-104px -144px`).
-- **Focus:** walked with real Tab presses on 2026-09-29. Four controls show only the browser's default ring and the query input shows none. AI search shows the ring plus its authored hover effect (glow in, fills out, label image swap), the only authored focus style found.
-- **Selected:** captured on portal/search/corporate tabs.
-- **Expanded:** captured for the portal listbox/menu.
-- **Checked / unchecked:** captured for portal display controls and a search switch.
-- **Empty, loading, error, success, disabled:** no safe representative live evidence was captured in this run.
-
-Do not fill absent states with generic NAVER-looking values.
 
 ## Do's and Don'ts
 

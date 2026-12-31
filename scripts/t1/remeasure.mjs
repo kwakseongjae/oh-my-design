@@ -103,6 +103,8 @@ for (let k = 1; k <= runs && !calls.every(gone); k += 1) {
       "--browser", "headless", "--out", path.join(cdir, "states.json"), "--quiet", "--summary"];
     if (call.cfg.close?.length) flags.push("--close", call.cfg.close.join(","));
     if (call.cfg.hideOverlays) flags.push("--hide-overlays");
+    // A phone capture is read again as a phone: the same address can answer with another page at desktop width.
+    if (call.cfg.viewport === "phone") flags.push("--viewport", "phone");
     const p = spawnSync(process.execPath, [path.join(REPO, "web/scripts/probe-keyboard-states.mjs"), ...flags], { cwd: path.join(REPO, "web"), encoding: "utf8", timeout: 12 * 60e3 });
     writeFileSync(path.join(cdir, "summary.txt"), (p.stdout ?? "") + (p.stderr ?? ""));
     exits.push(p.status);

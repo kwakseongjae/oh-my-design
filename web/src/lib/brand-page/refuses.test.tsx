@@ -5,7 +5,7 @@ import { REGISTRY, REGISTRY_BY_ID } from "@/data/registry.generated";
 import { hasKoDetailId, koName } from "@/lib/i18n/ko-detail.server";
 import { briefOf } from "@/lib/mcp/catalog";
 import { loadDetail } from "@/lib/references/detail-loader.server";
-import { refusalSeen } from "@/lib/refusing-sites";
+import { refusalSeen, shutPlaces } from "@/lib/refusing-sites";
 import { brandPage } from "./page.server";
 
 /** The line under a page's values on where they were read, as a reader sees it. */
@@ -49,6 +49,18 @@ describe("a site that refuses automated reading", () => {
     for (const { id } of REGISTRY) for (const [lang, said] of [["en", /^The company's site refuses automated reading \(seen 2026-12-29\)\.$/gm], ["ko", /^회사 사이트가 자동 읽기를 막아요 \(2026-12-29 확인\)\.$/gm]] as const)
       expect(briefOf(id, { lang }).text.match(said)?.length ?? 0, `${id} ${lang}`).toBe(refusalSeen(id) ? 1 : 0);
   }, 60_000);
+
+  it("or only closes places in its robots.txt: then the page and the brief name those that values were read on", () => {
+    expect(lineOf("baemin", "ko")).toContain("자동 읽기를 막는 곳: www.baemin.com, ceo.baemin.com(2026년 12월 30일 확인).");
+    for (const { id } of REGISTRY) {
+      const at = shutPlaces(id), read = JSON.stringify(loadDetail(id)?.referenceAst?.evidence?.surfaces?.map((s) => s.url) ?? []);
+      if (at) for (const place of at.places) expect(read, `${id}: no value was read on ${place}`).toContain(place);
+      const brief = briefOf(id).text, said = brief.match(/^Closed to automated reading: .*$/gm) ?? [];
+      // The brief says it before any rule, and only a value takes its place.
+      if (!at) expect(said, id).toEqual([]); else if (!said.length) { expect(brief, id).not.toMatch(/^- Do(?:n't)?: /m); expect(brief.length, id).toBeGreaterThan(850); }
+      if (at) expect(lineOf(id, "en"), id).toContain(`Closed to automated reading: ${at.places.join(", ")}`);
+    }
+  }, 180_000);
 
   it("is not said of one that serves other countries only", () => {
     expect(["folio", "gousto"].map(refusalSeen)).toEqual([null, null]);

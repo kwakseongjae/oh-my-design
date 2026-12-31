@@ -12,7 +12,7 @@ const codexSafetyEntrypoints = [
   ['.agents/skills/omd-lab-01-designmd-impact/SKILL.md', 'CORE_V2_LEGACY_EXPERIMENT_BLOCKED'],
 ];
 
-const catalogSkills = ['omd-add-reference', 'omd-batch-launch', 'omd-component-harvest', 'omd-migrate', 'omd-token-backfill'];
+const catalogSkills = ['omd-add-reference', 'omd-batch-launch', 'omd-fill-reference', 'omd-migrate'];
 
 const sources = {
   learn: read('skills/omd-learn/SKILL.md'),

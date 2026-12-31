@@ -28,10 +28,16 @@ const asked = new Map(), webdriver = new Set();
 const server = createServer((request, response) => {
   const url = new URL(request.url, "http://shop.test");
   const name = url.pathname.slice(1);
+  if (name === "robots.txt") return response.writeHead(302, { location: "/rules" }).end();
+  if (name === "rules") {
+    const rules = request.headers.host.startsWith("localhost:") ? "User-agent: ClaudeBot\nDisallow: /by-name" : "User-agent: *\nDisallow: /\nAllow : /$";
+    return response.writeHead(200, { "content-type": "text/plain" }).end(rules);
+  }
   if (name === "seen") { webdriver.add(url.searchParams.get("webdriver")); return response.writeHead(204).end(); }
   if (!["document", "iframe"].includes(request.headers["sec-fetch-dest"])) return response.writeHead(404).end();
   const agents = asked.get(name) ?? asked.set(name, []).get(name);
   agents.push(request.headers["user-agent"]);
+  if (!name) return response.writeHead(200, { "content-type": "text/html" }).end(`<title>Front</title><iframe src="/inside?allow=9"></iframe><a target="_blank" href="/window">window</a><a href="/click">click</a>`);
   if (name.startsWith("hop")) return response.writeHead(302, { location: `http://127.0.0.1:${server.address().port}/end-${name}?allow=0` }).end();
   if (name === "refresh") return response.writeHead(200, { "content-type": "text/html" }).end(`<title>moving</title><meta http-equiv="refresh" content="0;url=http://127.0.0.1:${server.address().port}/kept-refresh">`);
   if (name === "leads") return response.writeHead(200, { "content-type": "text/html" }).end(LEADS(`http://127.0.0.1:${server.address().port}`));
@@ -86,6 +92,45 @@ async function shipped() {
   writeFileSync(stub, `#!/bin/sh\ntouch "${started}"\nexit 1\n`, { mode: 0o755 });
   const { code, lines } = await run(join(alone, "collector.mjs"), [`https://www.${site}/`, "--id", "listed", "--out", join(alone, "bundle.json")], { OMD_CHROME_PATH: stub });
   same("the shipped collector alone, a site on the list: exit, lines, browser started, bundle", [code, lines, existsSync(started), existsSync(join(alone, "bundle.json"))], [REFUSED_EXIT, 1, false, false]);
+}
+
+/** Only this server asks to be treated like a public site. Its two names give different answers. */
+async function robots() {
+  const env = { OMD_TEST_ROBOTS_PORT: String(port) }, front = `http://127.0.0.1:${port}/`;
+  const script = join(ROOT, "skills/omd-reference-capture/scripts/capture-reference-evidence.mjs");
+  for (const [url, reason] of [[at("by-name", 9), "/by-name for claudebot"], [front + "private", "/ for every robot"]]) {
+    const bundle = join(TMP, "shut.json");
+    const result = await run(script, [url, "--id", "closed", "--out", bundle], { ...env, OMD_CHROME_PATH: join(TMP, "no-browser") });
+    same(`collector, ${reason}`, [result.code, result.lines, result.said.includes("robots.txt shuts " + reason), existsSync(bundle)], [REFUSED_EXIT, 1, true, false]);
+  }
+  same("shut before launch", [count("by-name"), count("private")], [0, 0]);
+
+  const out = join(TMP, "robots.json");
+  const hop = await run(PROBE, [at("hop-robots", 9), "--survey", ...FAST, "--out", out], env);
+  same("probe, shut after redirect", [hop.code, hop.lines, count("hop-robots"), count("end-hop-robots"), json(out).boot.refused?.sites], [REFUSED_EXIT, 1, 1, 0, []]);
+
+  const browser = await launchBrowser(), spoken = console.error;
+  process.env.OMD_TEST_ROBOTS_PORT = env.OMD_TEST_ROBOTS_PORT;
+  console.error = () => {};
+  try {
+    const context = await browser.newContext(), page = await context.newPage();
+    await openUrl(page, front, { waitUntil: "load" });
+    same("front page and its frame", [await page.title(), await page.frames()[1]?.title(), count("inside")], ["Front", "A shop", 1]);
+    const opened = context.waitForEvent("page");
+    await page.click('a[target="_blank"]');
+    await (await opened).waitForTimeout(400);
+    const failed = page.waitForEvent("requestfailed", (request) => request.url() === front + "click");
+    await page.click('a[href="/click"]', { noWaitAfter: true });
+    await failed;
+    same("a window and a click, both shut", [count("window"), count("click"), refusing(front)], [0, 0, false]);
+    await openUrl(page, front, { waitUntil: "load" });
+    same("front page still open", await page.title(), "Front");
+  } finally {
+    await browser.close();
+    delete process.env.OMD_TEST_ROBOTS_PORT;
+    console.error = spoken;
+    process.exitCode = undefined;
+  }
 }
 
 /** Whatever leads to a site that refuses, it is not asked. 127.0.0.1 is made one here, so nobody's site is in this test. */
@@ -183,6 +228,7 @@ async function phone() {
 }
 
 try {
+  await robots();
   await Promise.all([probe(), listed(), shipped(), service(), runner(), collector(), others(), phone(), refreshed()]);
   await kept();
   const agents = new Set([...asked.values()].flat());
@@ -193,7 +239,7 @@ try {
 } finally {
   await new Promise((closed) => server.close(closed));
   rmSync(TMP, { recursive: true });
+  for (const problem of problems) console.error(`[refusals] ${problem}`);
 }
-for (const problem of problems) console.error(`[refusals] ${problem}`);
 if (problems.length) process.exitCode = 1;
 else console.log(`[refusals] ${[...asked.values()].flat().length} requests, each accounted for: a site that refuses is not asked again`);

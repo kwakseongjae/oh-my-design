@@ -11,11 +11,13 @@
  * Sites already known to refuse are on a list (web/src/data/refusing-sites.json) and are not opened at all, whatever leads to
  * them: an address, a redirect, a click, a new window or a frame. The list is part of this module, so the collector that
  * ships as a skill carries it, and a tool without it does not start. What another company's page loads into itself from
- * such a site (a picture, a script) is that page's own and is not stopped.
+ * such a site (a picture, a script) is that page's own and is not stopped. For robots.txt the same goes for frames:
+ * only the address of a top-level document is checked, and only that address can be shut.
  *
  * web/__tests__/open-browser.test.ts holds what is handed to the browser; scripts/check-refusals.mjs runs the tools against
  * a server that refuses.
  */
+import { shutOut } from "./robots.mjs";
 import { chromium } from "playwright-core";
 import list from "../../src/data/refusing-sites.json" with { type: "json" };
 
@@ -87,42 +89,78 @@ export class Refused extends Error {
 /** The sites on the list, with the day; those of a reference that left the catalogue too. */
 export const onRecord = new Map(Object.values({ ...list.references, ...list.removed }).flatMap(({ sites }) => sites.map((site) => [site, list.seen])));
 if (!onRecord.size) throw new Error("the list of sites that refuse (web/src/data/refusing-sites.json) is empty: nothing is opened without it");
-const refused = new Map();
+const refused = new Map(), refusedPages = new Map();
+const pageAddress = (url) => new URL(url).href.split("#")[0];
 /** Whether a site refused in this run or is on the list; says nothing and ends nothing. */
 export const refusing = (url) => { const site = siteOf(url); return refused.has(site) || onRecord.has(site); };
 
-/** The refusal of the site of any of these addresses, or null: in this run, or on the list, which ends a run in the same way. */
+/** A site on the list, a site that refused, or just the address robots.txt shut. */
 export function refusalOf(...urls) {
   for (const url of urls.filter(Boolean)) {
     const site = siteOf(url);
     if (!refused.has(site) && onRecord.has(site)) refuse(new Refused(url, url, "on record", null, onRecord.get(site)));
     if (refused.has(site)) return refused.get(site);
+    const page = refusedPages.get(pageAddress(url));
+    if (page) return page;
   }
   return null;
 }
 
-/** One line, the exit code, and no more requests to the site that was asked or to the one that refused. */
+/** One line per refusal. A caller that keeps its own list of sites must not add one for a robots rule. */
 export function refuse(error) {
-  if (error.record.sites.every((site) => refused.has(site))) return;
-  for (const site of error.record.sites) if (!refused.has(site)) refused.set(site, error);
+  if (error.record.address) {
+    if (refusedPages.has(error.record.address)) return;
+    refusedPages.set(error.record.address, error);
+  } else {
+    if (error.record.sites.every((site) => refused.has(site))) return;
+    for (const site of error.record.sites) if (!refused.has(site)) refused.set(site, error);
+  }
   console.error(error.message);
   process.exitCode = REFUSED_EXIT;
 }
 
-/** The refusal of a site that another address led to: it counts for the site that was asked as well, which is not asked again. */
+// A paused request has no Playwright page yet. Keep its reason for requestfailed, including on redirects.
+const shut = new Map();
 function ledTo(asked, target) {
+  const key = pageAddress(target);
+  if (!refusing(target) && shut.has(key)) {
+    if (refusedPages.has(key)) return refusedPages.get(key);
+    const error = new Refused(asked, target, shut.get(key));
+    error.record = { ...error.record, sites: [], address: key };
+    refuse(error);
+    return error;
+  }
   const site = siteOf(target), error = refused.get(site) ?? new Refused(asked, target, "on record", null, onRecord.get(site));
   refuse(error);
   refused.set(siteOf(asked), error);
   return error;
 }
 
-/** Every document a browser of ours is about to ask for is looked at first, each step of a redirect too. */
+async function barred(url) {
+  if (refusing(url)) return true;
+  const why = await shutOut(url);
+  if (why) shut.set(pageAddress(url), why);
+  return !!why || refusing(url);
+}
+
+/** Also used by the standalone collector before starting Chrome. */
+export async function beforeOpening(url, asked = url) {
+  return await barred(url) ? ledTo(asked, url) : null;
+}
+
 async function keepAway(browser) {
   const session = await browser.newBrowserCDPSession();
-  session.on("Fetch.requestPaused", ({ requestId, request }) => {
-    const [method, more] = refusing(request.url) ? ["Fetch.failRequest", { errorReason: "BlockedByClient" }] : ["Fetch.continueRequest", {}];
-    session.send(method, { requestId, ...more }).catch(() => {}); // a page that is already gone; what is not continued is not sent
+  session.on("Fetch.requestPaused", async ({ requestId, request, frameId }) => {
+    let stop = refusing(request.url);
+    if (!stop) {
+      // Chromium uses the page target id as its main frame id, even on a popup's first request.
+      // A child frame has no target or an "iframe" target. Ask while paused, before Playwright has a Page.
+      const targets = await session.send("Target.getTargets").catch(() => null);
+      const main = !targets || !frameId || targets.targetInfos.some((t) => t.type === "page" && t.targetId === frameId);
+      if (main) stop = await barred(request.url);
+    }
+    const [method, more] = stop ? ["Fetch.failRequest", { errorReason: "BlockedByClient" }] : ["Fetch.continueRequest", {}];
+    await session.send(method, { requestId, ...more }).catch(() => {}); // a page that is already gone
   });
   await session.send("Fetch.enable", { patterns: [{ urlPattern: "*", resourceType: "Document", requestStage: "Request" }] });
 }
@@ -132,7 +170,8 @@ const stopped = new WeakMap();
 /** A page of ours that is stopped has lost what it showed, so the reading ends; a frame in it or a window it opens has not. */
 async function noticeStop(request) {
   try {
-    if (!request.isNavigationRequest() || request.frame().parentFrame() || !refusing(request.url())) return;
+    if (!request.isNavigationRequest() || request.frame().parentFrame()) return;
+    if (!refusing(request.url()) && !shut.has(pageAddress(request.url()))) return;
     const page = request.frame().page();
     stopped.set(page, request.url());
     let first = request;
@@ -170,7 +209,7 @@ export async function checkRefusal(page, response, url) {
   const error = refusalOf(url, answered);
   if (!error) return;
   // A page can move on to a site that has refused by itself; then the site that sent us there is not asked again either.
-  refused.set(siteOf(url), error);
+  if (error.record.sites.length) refused.set(siteOf(url), error);
   throw error;
 }
 
@@ -182,10 +221,17 @@ export async function checkRefusal(page, response, url) {
  * @param {NonNullable<Parameters<import("playwright-core").Page["goto"]>[1]> & { wait?: number }} [options]
  */
 export async function openUrl(page, url, { wait = 0, ...options } = {}) {
-  const before = refusalOf(url);
+  const before = await beforeOpening(url);
   if (before) throw before;
   stopped.delete(page);
-  const response = await page.goto(url, options).catch((error) => { throw stopped.has(page) ? ledTo(url, stopped.get(page)) : error; });
+  // Chrome puts its own error page where a stopped one was, and that can cut in on the next address: asked for again, a few times.
+  const go = (left = 3) => page.goto(url, options).catch(async (error) => {
+    if (!left || stopped.has(page) || !/interrupted by another navigation to "chrome-error:/.test(error.message)) throw error;
+    await page.waitForTimeout(150);
+    return go(left - 1);
+  });
+  const response = await go()
+    .catch((error) => { throw stopped.has(page) ? ledTo(url, stopped.get(page)) : error; });
   await checkRefusal(page, response, url);
   if (wait) {
     await page.waitForTimeout(wait);
@@ -201,15 +247,14 @@ export async function openUrl(page, url, { wait = 0, ...options } = {}) {
  * @param {RequestInit} [options]
  */
 export async function fetchUrl(url, options = {}) {
-  const before = refusalOf(url);
-  if (before) throw before;
   for (let at = url, steps = 0; steps <= 20; steps++) {
+    const before = await beforeOpening(at, url);
+    if (before) throw before;
     const response = await fetch(at, { ...options, redirect: "manual" });
     const next = [301, 302, 303, 307, 308].includes(response.status) && response.headers.get("location");
     if (!next) return response;
     await response.body?.cancel();
     at = new URL(next, at).href;
-    if (refusing(at)) throw ledTo(url, at);
   }
   throw new Error(`${url}: more than 20 redirects`);
 }

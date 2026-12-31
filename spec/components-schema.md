@@ -176,4 +176,4 @@ tokens:
 
 - Component bg/fg hexes should reference colors already grounded in the prose — do not invent new hexes.
 - 6-digit `#rrggbb` only; space before every `{`; one component per line; valid YAML flow mappings.
-- `omd-component-harvest` emits this block. Flat-string `components:` values are legacy/summary and trigger the prose-§4 fallback.
+- `omd-fill-reference` emits this block. Flat-string `components:` values are legacy/summary and trigger the prose-§4 fallback.

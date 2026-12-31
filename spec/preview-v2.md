@@ -72,7 +72,7 @@ connects it.
 ### Non-Goals (this phase)
 - **NG1** — Live extraction from brand sites at render time. Tokens come from the
   committed DESIGN.md frontmatter only. Re-extraction is a separate pipeline
-  (omd:add-reference / omd:token-backfill), not part of the renderer.
+  (omd:add-reference / omd:fill-reference), not part of the renderer.
 - **NG2** — Editing/persisting tokens from the UI. Builder overrides remain
   ephemeral, session-scoped (as today via `applyOverrides`).
 - **NG3** — Runtime hosting of proprietary fonts. We only load fonts from public,

@@ -1,0 +1,255 @@
+{
+  "note": "Pictures made for this site, for the places where a brand's part holds a photograph. Nobody in them exists and nothing in them is a company's product. Made with OpenAI's image model, 2026-12-30 and 31.",
+  "pictures": [
+    {
+      "name": "sneakers",
+      "words": ["goods", "shoes", "sneakers", "fashion", "second-hand"],
+      "plain": false
+    },
+    {
+      "name": "chair",
+      "words": ["goods", "chair", "furniture", "home", "second-hand"],
+      "plain": false
+    },
+    {
+      "name": "lamp",
+      "words": ["goods", "lamp", "light", "furniture", "home"],
+      "plain": false
+    },
+    {
+      "name": "bicycle",
+      "words": ["goods", "bicycle", "bike", "transport", "second-hand"],
+      "plain": false
+    },
+    {
+      "name": "headphones",
+      "words": ["goods", "headphones", "audio", "electronics"],
+      "plain": false
+    },
+    {
+      "name": "camera",
+      "words": ["goods", "camera", "electronics", "second-hand"],
+      "plain": false
+    },
+    {
+      "name": "bag",
+      "words": ["goods", "bag", "leather", "fashion"],
+      "plain": false
+    },
+    {
+      "name": "coat",
+      "words": ["goods", "coat", "clothes", "jacket", "fashion"],
+      "plain": false
+    },
+    {
+      "name": "ceramics",
+      "words": ["goods", "cup", "mug", "bowl", "tableware", "home"],
+      "plain": false
+    },
+    {
+      "name": "plant",
+      "words": ["goods", "plant", "flower", "home"],
+      "plain": false
+    },
+    {
+      "name": "sofa",
+      "words": ["interior", "sofa", "furniture", "living", "home"],
+      "plain": false
+    },
+    {
+      "name": "toys",
+      "words": ["goods", "toy", "children", "blocks"],
+      "plain": false
+    },
+    {
+      "name": "phone",
+      "words": ["product", "phone", "smartphone", "device", "mobile"],
+      "plain": true
+    },
+    {
+      "name": "phones",
+      "words": ["product", "phone", "smartphone", "device", "mobile", "pair"],
+      "plain": true
+    },
+    {
+      "name": "laptop",
+      "words": ["product", "laptop", "computer", "pc", "device"],
+      "plain": true
+    },
+    {
+      "name": "earbuds",
+      "words": ["product", "earbuds", "audio", "device"],
+      "plain": true
+    },
+    {
+      "name": "watch",
+      "words": ["product", "watch", "wearable", "device"],
+      "plain": true
+    },
+    {
+      "name": "washer",
+      "words": ["product", "washer", "washing machine", "appliance", "laundry"],
+      "plain": true
+    },
+    {
+      "name": "tv",
+      "words": ["product", "tv", "television", "display", "monitor", "screen"],
+      "plain": true
+    },
+    {
+      "name": "fridge",
+      "words": ["product", "fridge", "refrigerator", "appliance", "kitchen"],
+      "plain": true
+    },
+    {
+      "name": "noodles",
+      "words": ["food", "noodles", "soup", "meal", "korean", "dish"],
+      "plain": false
+    },
+    {
+      "name": "bread",
+      "words": ["food", "bread", "bakery"],
+      "plain": false
+    },
+    {
+      "name": "salad",
+      "words": ["food", "salad", "bowl", "vegetables", "meal"],
+      "plain": false
+    },
+    {
+      "name": "coffee",
+      "words": ["food", "coffee", "drink", "cafe"],
+      "plain": false
+    },
+    {
+      "name": "fruit",
+      "words": ["food", "fruit", "grocery", "fresh"],
+      "plain": false
+    },
+    {
+      "name": "cake",
+      "words": ["food", "cake", "dessert", "sweet"],
+      "plain": false
+    },
+    {
+      "name": "alley",
+      "words": ["place", "alley", "street", "neighbourhood", "houses", "evening"],
+      "plain": false
+    },
+    {
+      "name": "cafe",
+      "words": ["place", "cafe", "interior", "shop"],
+      "plain": false
+    },
+    {
+      "name": "sea",
+      "words": ["place", "sea", "beach", "travel", "summer", "sky"],
+      "plain": false
+    },
+    {
+      "name": "trail",
+      "words": ["place", "forest", "autumn", "nature", "mountain", "walk"],
+      "plain": false
+    },
+    {
+      "name": "room",
+      "words": ["place", "hotel", "room", "bed", "stay", "travel"],
+      "plain": false
+    },
+    {
+      "name": "skyline",
+      "words": ["place", "city", "river", "evening", "travel", "bridge"],
+      "plain": false
+    },
+    {
+      "name": "woman",
+      "words": ["person", "woman", "portrait", "face", "profile"],
+      "plain": false
+    },
+    {
+      "name": "man",
+      "words": ["person", "man", "portrait", "face", "profile"],
+      "plain": false
+    },
+    {
+      "name": "elder",
+      "words": ["person", "older", "woman", "portrait", "face", "profile"],
+      "plain": false
+    },
+    {
+      "name": "friends",
+      "words": ["people", "group", "friends", "outdoors", "walk"],
+      "plain": false
+    },
+    {
+      "name": "cooking",
+      "words": ["people", "hands", "cooking", "kitchen", "food", "recipe"],
+      "plain": false
+    },
+    {
+      "name": "cat",
+      "words": ["animal", "cat", "pet"],
+      "plain": false
+    },
+    {
+      "name": "dog",
+      "words": ["animal", "dog", "pet"],
+      "plain": false
+    },
+    {
+      "name": "paper",
+      "words": ["abstract", "paper", "texture", "plain", "background"],
+      "plain": false
+    },
+    {
+      "name": "road",
+      "words": ["place", "road", "car", "drive", "travel", "hills"],
+      "plain": false
+    },
+    {
+      "name": "pair",
+      "words": ["people", "pair", "friends", "couple", "talk", "conversation"],
+      "plain": false
+    },
+    {
+      "name": "pool",
+      "words": ["place", "indoor", "swimming", "pool", "sport", "water"],
+      "plain": false
+    },
+    {
+      "name": "rail",
+      "words": ["goods", "clothes", "fashion", "shirt", "rail", "chart"],
+      "plain": false
+    },
+    {
+      "name": "hands-phone",
+      "words": ["product", "hands", "holding", "phone", "phones", "folding", "device"],
+      "plain": false,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "name": "tidying",
+      "words": ["people", "person", "woman", "tidying", "home", "room"],
+      "plain": false,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "name": "star",
+      "words": ["star", "ring", "badge", "benefit"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "name": "sparkle",
+      "words": ["ai", "search", "sign", "sparkle", "assistant"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 568,
+      "height": 320
+    }
+  ]
+}

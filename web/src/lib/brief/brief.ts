@@ -40,6 +40,8 @@ export interface BriefSource {
   readOn?: (path: string) => string | undefined;
   /** The day the company's site was seen to refuse automated reading. */
   refusedOn?: string;
+  /** Places among those the values were read on that robots.txt closes. */
+  shut?: { places: readonly string[]; day: string };
   urls: { page: string; page_ko?: string; raw: string };
   frontmatter: Data;
   sections: { title: string; markdown: string }[];
@@ -169,6 +171,7 @@ const COPY = {
     verified: (from?: string, to?: string) => `Values checked${from ? ` ${from}` : ""}${to && to !== from ? ` to ${to}` : ""} by oh-my-design on public screens. Not made or approved by the company.`,
     unverified: "UNVERIFIED: these values have not been re-checked. Not made or approved by the company.",
     refuses: (day: string) => `The company's site refuses automated reading (seen ${day}).`,
+    shut: (places: readonly string[], day: string) => `Closed to automated reading: ${places.join(", ")} (seen ${day}).`,
     canvas: "Canvas", text: "Text", button: "Main button", fill: "fill", label: "label", height: "height", radius: "radius", weight: "weight",
     brand: "Brand colour", notButton: "not the main button's colour", fills: (id: string) => `the fill of ${id}`,
     otherButtons: "Buttons: see components in the full file",
@@ -189,6 +192,7 @@ const COPY = {
     verified: (from?: string, to?: string) => `oh-my-design이 공개 화면에서 ${!from ? "" : to && to !== from ? `${from}부터 ${to}까지 ` : `${from}에 `}확인한 값이에요. 회사가 만들거나 승인한 자료가 아니에요.`,
     unverified: "미검증: 다시 확인하지 않은 값이에요. 회사가 만들거나 승인한 자료가 아니에요.",
     refuses: (day: string) => `회사 사이트가 자동 읽기를 막아요 (${day} 확인).`,
+    shut: (places: readonly string[], day: string) => `자동 읽기를 막는 곳: ${places.join(", ")} (${day} 확인).`,
     canvas: "바탕", text: "글자", button: "대표 버튼", fill: "배경", label: "글자", height: "높이", radius: "모서리", weight: "굵기",
     brand: "브랜드 색", notButton: "대표 버튼 색이 아님", fills: (id: string) => `${id}의 배경`,
     otherButtons: "버튼: 전문의 components에 있음",
@@ -337,6 +341,8 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     source.status === "verified_v2" ? t.verified(days[0] ?? source.verifiedAt, days.at(-1)) : t.unverified,
     ...(source.refusedOn ? [t.refuses(source.refusedOn)] : []),
   ];
+  // Places that robots.txt closes are said before any rule, and give way only to a value.
+  const shut = source.shut && !source.refusedOn ? t.shut(source.shut.places, source.shut.day) : null;
   const ordered = ORDER[options.for ?? "web"].flatMap((line) => (lines[line] ? [`- ${lines[line]}`] : []));
   const tail = [
     ...(options.for ? [t.units[options.for]] : []),
@@ -344,12 +350,14 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     DO_NOT_INVENT[lang],
   ];
   const rules = rulesOf(source);
+  let said = shut;
   const compose = (n: number) => {
     const shown = rules.slice(0, n).map((r) => `- ${r.kind === "do" ? t.do : t.dont}: ${r.text}`);
     const blocks = options.for === "message" ? [shown, ordered] : [ordered, shown];
-    return [head.join("\n"), ...blocks.filter((block) => block.length).map((block) => block.join("\n")), tail.join("\n")].join("\n\n") + "\n";
+    return [[...head, ...(said ? [said] : [])].join("\n"), ...blocks.filter((block) => block.length).map((block) => block.join("\n")), tail.join("\n")].join("\n\n") + "\n";
   };
   // The values, the addresses and the last sentence always fit; whole rules are dropped from the end until all does.
+  if (compose(0).length > BRIEF_LIMIT) said = null;
   let shown = rules.length;
   while (shown > 0 && compose(shown).length > BRIEF_LIMIT) shown--;
   if (!shown) notInBrief.push("rules");

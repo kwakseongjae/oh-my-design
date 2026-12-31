@@ -131,7 +131,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { checkRefusal, launchBrowser, openUrl, phoneAgent, refusalOf, REFUSED_EXIT } from "./lib/open-browser.mjs";
+import { checkRefusal, launchBrowser, openUrl, phoneAgent, Refused, refusalOf, REFUSED_EXIT } from "./lib/open-browser.mjs";
 
 // ───────────────────────────── arguments ─────────────────────────────
 const argv = process.argv.slice(2);
@@ -281,12 +281,13 @@ if (DPR) result.boot.deviceScaleFactor = DPR;
 let browser = null;
 let TABLE = null;
 let emitted = false;
+let stopped = null; // robots.txt can shut a redirect target and leave both the first address and its site open
 async function emitAndExit(code) {
   if (emitted) return;
   emitted = true;
   clearTimeout(watchdog);
   // A site that refuses is not read, also when it does so after the first load: what was read before goes too.
-  const refused = refusalOf(url, result.boot.finalUrl);
+  const refused = stopped ?? refusalOf(url, result.boot.finalUrl);
   if (refused) {
     code = REFUSED_EXIT;
     result.boot.refused = refused.record;
@@ -933,7 +934,7 @@ async function scrollVideo(dir, visual) {
       await new Promise((resolve) => setTimeout(resolve, 500));
       return { scrollY, pageHeight: height(), capped: height() > 12000 };
     }), Math.ceil(12000 / 120) * 60 + 1500, finishReserve);
-  } catch (e) { visual.errors.push(evidenceError(e)); }
+  } catch (e) { if (e instanceof Refused) stopped = e; visual.errors.push(evidenceError(e)); }
   finally {
     if (context) {
       try {
@@ -1022,7 +1023,7 @@ async function loadWithRetries() {
     const pg = await context.newPage();
     result.boot.loads++;
     let resp = null, gotoError = null, refused = null;
-    const look = () => checkRefusal(pg, resp, url).catch((e) => { refused = e; });
+    const look = () => checkRefusal(pg, resp, url).catch((e) => { refused = e; if (e instanceof Refused) stopped = e; });
     try { resp = await pg.goto(url, { waitUntil: "load", timeout: 45000 }); } catch (e) { gotoError = String(e.message || e).split("\n")[0].slice(0, 140); }
     await look();   // before the wait: a challenge gets no time to solve itself
     if (!refused) { await sleep(WAIT); await look(); }

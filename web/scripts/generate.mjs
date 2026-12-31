@@ -32,11 +32,12 @@ async function together(...steps) {
 const ast = (...args) => script("scripts/build-reference-ast.ts", ...args);
 const mcpCatalog = () => script("src/lib/mcp/build-catalog.ts");
 const quality = (...args) => script("scripts/build-reference-quality.mjs", ...args);
+const partIcons = (...args) => script("scripts/build-part-icons.mjs", ...args);
 
 try {
   await script("scripts/build-registry.mjs"); // the AST and the MCP catalog import what it writes
   if (mode === "--check") {
-    await together(quality("--check"), script("scripts/build-evidence-ledger.mjs", "--check"), ast(), mcpCatalog());
+    await together(quality("--check"), script("scripts/build-evidence-ledger.mjs", "--check"), partIcons("--check"), ast(), mcpCatalog());
     await together(
       ast("--check"),
       run("git", "diff", "--exit-code", "--", "src/data/registry.generated.ts", "src/data/catalog-meta.generated.ts",
@@ -44,7 +45,7 @@ try {
     );
   } else {
     await quality(); // the AST imports it too
-    await together(ast(), mcpCatalog(), ...(mode === "--write" ? [script("../scripts/gen-llms-full.cjs")] : []));
+    await together(ast(), mcpCatalog(), partIcons(), ...(mode === "--write" ? [script("../scripts/gen-llms-full.cjs")] : []));
     if (mode === "--reverify") await ast("--check");
   }
 } catch (error) {

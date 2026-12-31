@@ -3,7 +3,6 @@
   "catalog": {
     "id": "naver",
     "name": "Naver",
-    "display_name_kr": "네이버",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.naver.com",
@@ -18,7 +17,8 @@
       "url": "https://www.navercorp.com/company/brandGuide",
       "type": "brand",
       "description": "Official NAVER logo, color, and usage guidance; it is not a public product design system."
-    }
+    },
+    "display_name_kr": "네이버"
   },
   "tokens": {
     "source": "reconciled",
@@ -29,7 +29,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "surfaces": [
       {
         "id": "portal-home",
@@ -78,6 +78,18 @@
         "kind": "brand",
         "url": "https://hangeul.naver.com/",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "portal-phone",
+        "kind": "product",
+        "url": "https://m.naver.com/",
+        "inspected": "2026-12-30"
+      },
+      {
+        "id": "home",
+        "kind": "product",
+        "url": "https://www.naver.com/",
+        "inspected": "2026-12-30"
       }
     ],
     "sources": [
@@ -158,6 +170,18 @@
         "kind": "official-doc",
         "url": "https://hangeul.naver.com/font",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "portal-phone-live",
+        "kind": "product-surface",
+        "url": "https://m.naver.com/",
+        "captured": "2026-12-30"
+      },
+      {
+        "id": "home-live",
+        "kind": "product-surface",
+        "url": "https://www.naver.com/",
+        "captured": "2026-12-30"
       }
     ],
     "claims": {
@@ -391,13 +415,6 @@
         "method": "computed-style",
         "captured": "2026-07-11"
       },
-      "components.search-submit.states": {
-        "surface_id": "portal-home",
-        "source_id": "naver-probe",
-        "method": "live-state-probe",
-        "selector": "button#search-ai-tab-button at :hover, :active and :focus-visible",
-        "captured": "2026-09-29"
-      },
       "components.search-submit.hover": {
         "surface_id": "portal-home",
         "source_id": "naver-probe",
@@ -619,13 +636,6 @@
         "selector": "button.ContentPagingView-module__btn_prev 이전 페이지 at :active",
         "captured": "2026-09-29"
       },
-      "components.paging-button.states": {
-        "surface_id": "portal-home",
-        "source_id": "naver-probe",
-        "method": "live-state-probe",
-        "selector": "button.ContentPagingView-module__btn_prev 이전 페이지",
-        "captured": "2026-09-29"
-      },
       "components.paging-button.use": {
         "surface_id": "portal-home",
         "source_id": "portal-live",
@@ -793,13 +803,6 @@
         "selector": "a.MyView-module__link_login at :active",
         "captured": "2026-09-29"
       },
-      "components.login-cta.states": {
-        "surface_id": "portal-home",
-        "source_id": "naver-probe",
-        "method": "live-state-probe",
-        "selector": "a.MyView-module__link_login NAVER로그인",
-        "captured": "2026-09-29"
-      },
       "components.login-cta.use": {
         "surface_id": "portal-home",
         "source_id": "portal-live",
@@ -840,13 +843,6 @@
         "source_id": "naver-probe",
         "method": "live-state-probe",
         "selector": "div#search_area while input#query is at :active",
-        "captured": "2026-09-29"
-      },
-      "components.search-assembly.states": {
-        "surface_id": "portal-home",
-        "source_id": "naver-probe",
-        "method": "live-state-probe",
-        "selector": "div#search_area, sixth ancestor of input#query, rest with focus elsewhere",
         "captured": "2026-09-29"
       },
       "components.search-assembly.use": {
@@ -912,13 +908,6 @@
         "selector": "a[role=tab] 엔터 at :active",
         "captured": "2026-09-29"
       },
-      "components.portal-content-tab.states": {
-        "surface_id": "portal-home",
-        "source_id": "naver-probe",
-        "method": "live-state-probe",
-        "selector": "a[role=tab] 엔터 (ContentHeaderView tab), rest",
-        "captured": "2026-09-29"
-      },
       "components.portal-content-tab.use": {
         "surface_id": "portal-home",
         "source_id": "naver-probe",
@@ -960,13 +949,6 @@
         "method": "computed-style",
         "selector": "a.link_service 뉴스, span.service_name label",
         "captured": "2026-12-29"
-      },
-      "components.service-shortcut.states": {
-        "surface_id": "portal-home",
-        "source_id": "naver-probe",
-        "method": "live-state-probe",
-        "selector": "a.link_service 뉴스",
-        "captured": "2026-09-29"
       },
       "components.service-shortcut.hover": {
         "surface_id": "portal-home",
@@ -1108,13 +1090,6 @@
         "selector": "surface-3::[data-omd-capture=\"1\"]::state-pressed",
         "captured": "2026-07-11"
       },
-      "components.corporate-nav-link.states": {
-        "surface_id": "corporate-brand",
-        "source_id": "brand-live",
-        "method": "computed-style",
-        "selector": "surface-3::[data-omd-capture=\"1\"]",
-        "captured": "2026-07-11"
-      },
       "components.corporate-nav-link.use": {
         "surface_id": "corporate-brand",
         "source_id": "brand-live",
@@ -1176,13 +1151,6 @@
         "source_id": "search-live",
         "method": "computed-style-state-sample",
         "selector": "surface-2::[data-omd-capture=\"17\"]::state-pressed",
-        "captured": "2026-07-11"
-      },
-      "components.serp-share-button.states": {
-        "surface_id": "search-results",
-        "source_id": "search-live",
-        "method": "computed-style",
-        "selector": "surface-2::[data-omd-capture=\"17\"]",
         "captured": "2026-07-11"
       },
       "components.serp-share-button.use": {
@@ -2062,6 +2030,304 @@
         "source_id": "portal-live-2026-12",
         "method": "computed-style",
         "captured": "2026-12-29"
+      },
+      "components.button-outline.type": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-outline.backgroundColor": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-outline.textColor": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"; .comp_news_subscribe .cns_btn_refresh { color: var(--color-neutral-foreground-subtle-1) }",
+        "captured": "2026-12-30"
+      },
+      "components.button-outline.border": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-outline.rounded": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-outline.height": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-outline.typography": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-outline.states": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-outline.use": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
+        "captured": "2026-12-30"
+      },
+      "components.button-outline.size": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "selector": "div.comp_news_issue.comp_news_subscribe > div.cns_info > button.cns_btn_refresh \"다른 이슈 더보기 현재1 / 전체5\"",
+        "captured": "2026-12-30"
+      },
+      "colors.phone-ground": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "colors.surface-raised": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "colors.keyword-tint": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "colors.ink-strong": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "colors.muted": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "colors.portal-blue": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "colors.rise": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "colors.fall": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-title.fontSize": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-title.fontWeight": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-title.lineHeight": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-title.letterSpacing": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-title.fontFamily": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-title.use": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.fontSize": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.fontWeight": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.lineHeight": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.letterSpacing": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.fontFamily": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.feed-text.use": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.fontSize": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.fontWeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.lineHeight": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.letterSpacing": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.fontFamily": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.portal-row.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "editorial",
+        "captured": "2026-12-30"
+      },
+      "typography.post-author.fontSize": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.post-author.fontWeight": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.post-author.lineHeight": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.post-author.letterSpacing": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.post-author.fontFamily": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.post-author.use": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-30"
+      },
+      "typography.post-meta.fontSize": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.post-meta.fontWeight": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.post-meta.lineHeight": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.post-meta.letterSpacing": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.post-meta.fontFamily": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-30"
+      },
+      "typography.post-meta.use": {
+        "surface_id": "portal-phone",
+        "source_id": "portal-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-30"
       }
     },
     "conflicts": []
@@ -2070,15 +2336,15 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 113,
+      "warnings": 123,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 23,
-      "extension-component-property": 70,
+      "unknown-typography-property": 28,
+      "extension-component-property": 66,
       "missing-primary": 1,
-      "contrast-ratio": 9,
-      "orphaned-tokens": 10
+      "contrast-ratio": 10,
+      "orphaned-tokens": 18
     },
     "findings": [
       {
@@ -2221,6 +2487,36 @@
       },
       {
         "severity": "warning",
+        "rule": null,
+        "path": "typography.feed-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.feed-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.portal-row.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.post-author.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.post-meta.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
         "rule": "broken-ref",
         "path": "components.search-input.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
@@ -2260,12 +2556,6 @@
         "rule": "broken-ref",
         "path": "components.search-submit.focus",
         "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.search-submit.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -2366,12 +2656,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.paging-button.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.paging-button.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -2444,12 +2728,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.login-cta.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.login-cta.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -2476,12 +2754,6 @@
         "rule": "broken-ref",
         "path": "components.search-assembly.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.search-assembly.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -2516,12 +2788,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.portal-content-tab.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.portal-content-tab.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -2542,12 +2808,6 @@
         "rule": "broken-ref",
         "path": "components.service-shortcut.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.service-shortcut.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -2600,12 +2860,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.corporate-nav-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.corporate-nav-link.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -2630,13 +2884,31 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.serp-share-button.states",
+        "path": "components.serp-share-button.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-outline.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-outline.border",
+        "message": "'border' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.button-outline.states",
         "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.serp-share-button.use",
+        "path": "components.button-outline.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
@@ -2701,6 +2973,12 @@
       },
       {
         "severity": "warning",
+        "rule": "contrast-ratio",
+        "path": "components.button-outline",
+        "message": "textColor (#2e2e2e) on backgroundColor (#00000000) has contrast ratio 1.55:1, below WCAG AA minimum of 4.5:1."
+      },
+      {
+        "severity": "warning",
         "rule": "orphaned-tokens",
         "path": "colors.brand",
         "message": "'brand' is defined but never referenced by any component."
@@ -2758,6 +3036,54 @@
         "rule": "orphaned-tokens",
         "path": "colors.login-fill",
         "message": "'login-fill' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.phone-ground",
+        "message": "'phone-ground' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.surface-raised",
+        "message": "'surface-raised' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.keyword-tint",
+        "message": "'keyword-tint' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.ink-strong",
+        "message": "'ink-strong' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.muted",
+        "message": "'muted' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.portal-blue",
+        "message": "'portal-blue' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.rise",
+        "message": "'rise' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.fall",
+        "message": "'fall' is defined but never referenced by any component."
       }
     ]
   },
@@ -2985,6 +3311,11 @@
       "typography.search-tab.fontSize",
       "typography.search-title.fontSize",
       "typography.corporate-tab.fontSize",
+      "typography.feed-title.fontSize",
+      "typography.feed-text.fontSize",
+      "typography.portal-row.fontSize",
+      "typography.post-author.fontSize",
+      "typography.post-meta.fontSize",
       "rounded.sm",
       "rounded.md",
       "rounded.lg",

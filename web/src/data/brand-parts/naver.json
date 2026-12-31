@@ -1,0 +1,91 @@
+{
+ "read": "2026-12-30",
+ "colors": {
+  "canvas": "화면과 판의 바탕. 초록 위의 글자",
+  "phone-ground": "휴대폰 첫 화면 위쪽 바탕. 아래로 가며 흰색으로 풀립니다",
+  "surface-raised": "PC 첫 화면의 바닥글, 뉴스 제목 띠, 위젯 보드",
+  "keyword-tint": "휴대폰 첫 화면에서 뜨는 검색어 아래의 뉴스",
+  "ink-strong": "고른 탭, 구역 이름",
+  "portal-ink": "두 첫 화면의 본문",
+  "muted": "출처와 시간, 작은 링크",
+  "rgba(0, 0, 0, 0.5)": "PC 첫 화면에서 고르지 않은 탭",
+  "rgba(0, 0, 0, 0.08)": "판 안의 줄. 뉴스스탠드 칸, 위젯 머리 아래",
+  "brand": "N 표시와 PC 검색창 테두리",
+  "login-fill": "로그인 버튼. 로고의 초록보다 어둡습니다",
+  "portal-blue": "광고주 이름, 뜨는 검색어의 테두리와 돋보기",
+  "rise": "오른 값, LIVE 표시, 달력의 일요일",
+  "fall": "내린 값"
+ },
+ "type": {
+  "portal-tab": "PC 첫 화면에서 탭 노릇을 하는 구역 이름",
+  "feed-title": "휴대폰 첫 화면 사진 아래 제목",
+  "feed-text": "휴대폰 첫 화면 판과 카드의 글",
+  "portal-row": "PC 첫 화면 목록의 두 줄 제목",
+  "portal-headline": "PC 첫 화면 판의 제목과 이름",
+  "post-author": "글쓴이 이름",
+  "mobile-meta": "휴대폰 첫 화면 글의 본문",
+  "portal-body": "PC 첫 화면의 서비스 이름과 출처, 작은 링크",
+  "post-meta": "올린 지 지난 시간"
+ },
+ "parts": {
+  "Search bar, desktop home": {
+   "title": "PC 첫 화면 검색창",
+   "use": "화면 가운데 맨 위에 놓입니다. N 표시, 입력란, 키보드, AI 검색 버튼이 들어갑니다. 글자를 넣기 전에도 초록 테두리가 보입니다.",
+   "on": "canvas"
+  },
+  "Service shortcut": {
+   "title": "서비스 바로가기",
+   "use": "검색창 아래에 한 줄로 서는 아이콘. 저마다 이름이 붙습니다.",
+   "on": "canvas"
+  },
+  "Sign-in panel": {
+   "title": "로그인 판",
+   "use": "로그인하기 전 PC 첫 화면 오른쪽 맨 위에 놓입니다.",
+   "on": "canvas"
+  },
+  "News stand": {
+   "title": "뉴스스탠드",
+   "use": "탭, 제목 한 줄 띠, 언론사 로고 칸, 쪽 넘기기가 흰 판 하나에 들어갑니다.",
+   "on": "canvas"
+  },
+  "Article row, desktop home": {
+   "title": "글 한 줄, PC 첫 화면",
+   "use": "글 하나입니다. 사진, 두 줄 제목, 출처가 놓이고 두 열로 섭니다.",
+   "on": "canvas"
+  },
+  "Keyword of the hour": {
+   "title": "지금 뜨는 검색어",
+   "use": "파란 테두리의 흰 띠에 검색어가 있고, 아래에 관련 뉴스가 붙습니다.",
+   "on": "canvas"
+  },
+  "Feed card": {
+   "title": "피드 카드",
+   "use": "휴대폰 첫 화면에 둘씩 나란히 놓입니다. 글쓴이는 사진 위에 있습니다.",
+   "on": "phone-ground"
+  },
+  "Story card, phone home": {
+   "title": "이야기 카드, 휴대폰 첫 화면",
+   "use": "정사각형 사진 아래의 카드 색을 사진에서 가져옵니다. 옆으로 밀어 봅니다.",
+   "on": "canvas"
+  },
+  "Post": {
+   "title": "글 카드",
+   "use": "글 하나가 휴대폰 화면 폭을 다 씁니다. 사진은 정사각형이고 양 끝까지 닿습니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "one line of advice": "안내 한 줄",
+  "news agency": "언론사",
+  "headline": "제목",
+  "page": "언론사 더보기 2 /5",
+  "newspaper name": "신문 이름",
+  "article title": "글 제목",
+  "source": "출처",
+  "news agency name": "언론사 이름",
+  "search word": "검색어",
+  "author": "글쓴이",
+  "story title": "이야기 제목",
+  "about the author": "글쓴이 소개"
+ }
+}

@@ -28,6 +28,7 @@ import { groundFor } from "@/lib/brand-page/ground";
 import { Sample } from "./sample";
 import { centred } from "@/components/kit/centred";
 import { LOGO_WORDS, LogoDues } from "@/components/kit/logo-words";
+import { Roles, Tray } from "./record";
 import { AskCopy, CodeCopy, ColorStrip, ConnectPanel, FollowBar, LogoActions, OfficialLink, PageStart } from "./islands";
 import "@/components/brand-a/chrome.css";
 import "@/components/kit/kit.css";
@@ -49,10 +50,12 @@ export function BrandPage({ page, designMd }: { page: BrandPageModel; designMd: 
           {page.strip.length ? <ColorStrip copied={t.copied} colors={page.strip.map((c) => ({ ...c, copy: t.copyColor(c.label?.replaceAll("\u00ad", "") ?? c.name, c.hex) }))} /> : null}
           {page.facts.length ? <Facts facts={page.facts} t={t} /> : null}
           {page.about ? <AboutSection about={page.about} t={t} /> : null}
+          {page.roles.length ? <Roles roles={page.roles} t={t} /> : null}
+          {page.drawn.length ? <Tray page={page} t={t} /> : null}
           {page.type ? <Type type={page.type} t={t} /> : null}
           {page.shape ? <Shape shape={page.shape} t={t} /> : null}
           {page.parts.length || page.told.length ? <Parts page={page} t={t} /> : null}
-          {(values && page.source) || page.refuses || page.official ? <p className="kit-note bp-source"><Source page={values ? page : { ...page, source: null }} t={t} /></p> : null}
+          {(values && page.source) || page.refuses || page.shut || page.official ? <p className="kit-note bp-source"><Source page={values ? page : { ...page, source: null }} t={t} /></p> : null}
           {page.logos.length ? <Logos page={page} t={t} /> : null}
           {page.screens ? <Screens page={page} screens={page.screens} t={t} /> : null}
           <Asks page={page} t={t} />
@@ -164,18 +167,19 @@ function Type({ type, t }: { type: TypeSection; t: BrandPageCopy }) {
           </div>
         ))}
         {rows.length ? (
-          <ul className="kit-card bp-sizes">
+          <ul className="kit-card bp-sizes" data-placed={rows.some((r) => r.use) || undefined}>
             {line ? <li><WhenHere needs={needs} otherwise={<small>{t.type.onlySizes}</small>}><small>{line}</small></WhenHere></li> : null}
             {rows.map((r) => {
               const numbers = <span className="bp-size" data-room={r.specimen ? true : undefined} style={{ "--fz": `${r.size}px` } as CSSProperties}><i /><small>{t.type.step(r.name, r.weight)}</small></span>;
               return (
-                <li key={r.size}>
+                <li key={`${r.size} ${r.weight}`}>
                   <code>{r.line ? `${r.size} / ${r.line}` : r.size}</code>
                   {r.specimen ? (
                     <WhenHere needs={needs} otherwise={numbers}>
                       <span lang={r.specimen.lang} style={{ "--fz": `${r.size}px`, fontFamily: r.specimen.css, fontWeight: r.specimen.weight ?? r.weight } as CSSProperties}>{r.specimen.text}</span>
                     </WhenHere>
                   ) : numbers}
+                  {r.use ? <small>{r.use}</small> : null}
                 </li>
               );
             })}
@@ -374,6 +378,7 @@ function Source({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
           {said.after(source.more, source.days)}
         </>
       ) : null}
+      {page.shut ? <>{" "}{t.source.shut(page.shut)}</> : null}
       {official && !named ? <> <OfficialLink reference={page.id} href={official}>{t.source.official}</OfficialLink></> : null}
     </>
   );

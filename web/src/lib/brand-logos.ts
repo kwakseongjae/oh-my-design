@@ -31,6 +31,8 @@ export interface LogoRecord {
   license_note?: string;
   default_variant?: string;
   variants: Record<string, LogoVariant>;
+  /** What the company uses in another country's edition, by the same kinds: not in the collection, only where a part of that edition is drawn. */
+  elsewhere?: Record<string, LogoVariant>;
 }
 
 /** The form a company uses to have its mark removed or shown differently (.github/ISSUE_TEMPLATE/brand-owner.yml). */

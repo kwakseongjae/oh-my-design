@@ -1,0 +1,173 @@
+#!/usr/bin/env node
+/**
+ * Read whole pages as they are painted, one visit a screen, no model, no window.
+ *
+ *   node scripts/fill/sweep.mjs <plan.json> [--only <screen,…>]
+ *
+ * plan.json: { "id", "locale", "surfaces": [{ "id", "url", "viewport": "phone" | "desktop", "why" }] }. For each screen it writes
+ * <plan folder>/sweep/<screen>/: sweep.json (page-read.mjs), view.png (the window), page.png (the whole page, without what
+ * stays in place) and parts/<n>.png, each cut from the same picture the data was read beside: the page stands still for both.
+ * The same visit gives the screen archive its first screen: <plan folder>/screens/<width>/<screen>.png at twice the size, its
+ * elements, and walk.json with address, title and time, in the shape tools/screen-archive reads. Pictures of other companies'
+ * screens stay outside the repository; what is published, and what is masked, is decided there.
+ * The browser says what it is, and a site is asked before each request, also on the way to another address (open-browser.mjs).
+ * A page that refuses or fails is written down as that in its sweep.json, nothing of an earlier visit stays, and the run ends
+ * with 3 or 1.
+ */
+import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "../../web/scripts/lib/open-browser.mjs";
+import { WEB } from "./page-model.mjs";
+import { mostSeen, sketchAll } from "./icons.mjs";
+import { elementsOf, findFixed, findNamed, findParts, mainControls, paintPage, readLayout, readPictures, readSurfaces, readTexts, saying, STYLES, treeOf } from "./page-read.mjs";
+
+const sharp = createRequire(join(WEB, "package.json"))("sharp");
+const LONGEST = 12000, SCALE = 2;
+
+const snapshot = (session) => session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true });
+/** To a place on the page at once: a page may ask for smooth scrolling, and would still be on its way when it is photographed. Says where it stands, and where it should. */
+const moveTo = async (page, y) => { await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y); await page.waitForTimeout(120); return page.evaluate((y) => ({ at: scrollY, due: Math.min(y, Math.max(0, document.documentElement.scrollHeight - innerHeight)) }), y); };
+/** The window's picture, or the whole page put together from windows: a window made taller lays some pages out anew. One that does not show the whole page is no picture of it: every cut would show another place. */
+export async function picture(page, width, height, fold) {
+  const shot = () => page.screenshot({ animations: "allow", scale: "device" }); if (height <= fold) return shot();
+  const pieces = []; for (let y = 0; y < height; y += fold) { const { at, due } = await moveTo(page, y); if (Math.abs(at - due) > 2) throw new Error(`the page does not go where it is sent: ${due}px asked, it stands at ${Math.round(at)}px`); pieces.push({ input: await shot(), top: Math.round(at * SCALE), left: 0 }); }
+  await moveTo(page, 0);
+  const most = Math.max(...pieces.map((p) => p.top)) + fold * SCALE; if (most < (height - 2) * SCALE) throw new Error(`the page was ${height}px tall when it was read and is ${Math.round(most / SCALE)}px in the picture`);
+  return sharp(await sharp({ create: { width: width * SCALE, height: most, channels: 3, background: "#fff" } }).composite(pieces).png({ compressionLevel: 1 }).toBuffer()).extract({ left: 0, top: 0, width: width * SCALE, height: Math.min(most, height * SCALE) }).png({ compressionLevel: 1 }).toBuffer();
+}
+/** Nothing moves between the data and the picture: timers stop, films and animations stand. */
+const stand = (page) => page.evaluate(() => { const last = setTimeout(() => {}); for (let i = 0; i <= last; i++) { clearTimeout(i); clearInterval(i); } window.requestAnimationFrame = () => 0; addEventListener("scroll", (e) => e.stopImmediatePropagation(), true); for (const v of document.querySelectorAll("video")) v.pause(); }).then(() => page.waitForTimeout(700)).then(() => page.evaluate(() => { for (const a of document.getAnimations()) a.pause(); }));
+const cut = (image, [x, y, w, h], max) => { const left = Math.max(0, Math.round(x * SCALE)), top = Math.max(0, Math.round(y * SCALE)); return sharp(image).extract({ left, top, width: Math.max(1, Math.min(max.w * SCALE - left, Math.round(w * SCALE))), height: Math.max(1, Math.min(max.h * SCALE - top, Math.round(h * SCALE))) }); };
+/** The ink of a sign and where its shape stands in its box: what differs from the colour just outside the box. */
+export const sign = async (image, box, max, over = []) => {
+  const { data, info } = await cut(image, box, max).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, at = (x, y) => [0, 1, 2].map((i) => data[(y * w + x) * 3 + i]), around = await tones(image, [box[0] - 2, box[1] - 2, box[2] + 4, box[3] + 4], max), ground = [1, 3, 5].map((i) => parseInt(around.slice(i, i + 2), 16));
+  let x0 = w, y0 = h, x1 = -1, y1 = -1; const inks = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (over.some((b) => x > (b[0] - box[0]) * SCALE - 6 && x < (b[0] + b[2] - box[0]) * SCALE + 6 && y > (b[1] - box[1]) * SCALE - 4 && y < (b[1] + b[3] - box[1]) * SCALE + 4)) continue; const c = at(x, y), d = Math.abs(c[0] - ground[0]) + Math.abs(c[1] - ground[1]) + Math.abs(c[2] - ground[2]); if (d < 60) continue; inks.push([d, c]); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (!inks.length) return null; const most = inks.reduce((n, [d]) => Math.max(n, d), 0);
+  return { ink: mostSeen(inks.filter(([d]) => d > most / 2).map(([, c]) => c)), shape: [x0, y0, x1 - x0 + 1, y1 - y0 + 1].map((n) => n / SCALE) };
+};
+/** The colour that is seen most along the edge of a box. */
+const tones = async (image, box, max, least = 0) => { const { data, info } = await cut(image, box, max).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, n = new Map(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x += y < 2 || y > h - 3 ? 1 : w - 1 || 1) { const k = (y * w + x) * 3, c = [0, 1, 2].map((i) => data[k + i]), key = c.map((v) => v >> 3).join(); const v = n.get(key) ?? n.set(key, { c, n: 0 }).get(key); v.n++; } const all = [...n.values()], { c, n: most } = all.sort((a, b) => b.n - a.n)[0]; if (all.reduce((sum, v) => sum + v.n, 0) * least > most) return null; return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join(""); };
+const tone = async (image, box, max) => { const { data } = await cut(image, box, max).removeAlpha().resize(1, 1, { fit: "fill" }).raw().toBuffer({ resolveWithObject: true }); return "#" + [...data.slice(0, 3)].map((n) => n.toString(16).padStart(2, "0")).join(""); };
+
+/**
+ * What the stylesheet does to a control under a pointer, pressed and in keyboard focus. Nothing is pressed or written: the
+ * browser is told to treat it so, and a field is given the focus. What differs is read on the control, on its label, on its
+ * ::before and ::after and on the four boxes around it. No hover from a phone page: it is made for touch.
+ */
+async function statesOf(session, page, { button, field }, phone) {
+  await session.send("DOM.enable"); await session.send("CSS.enable"); await session.send("DOM.getDocument", { depth: 0 });
+  const out = {}, KEYS = ["background-color", "background-image", "color", "border-top-color", "border-bottom-color", "border-top-width", "border-bottom-width", "box-shadow", "opacity", "transform", "outline-style", "outline-color", "outline-width", "outline-offset", "text-decoration-line", "filter"];
+  for (const [what, el] of [["button", button], ["field", field]]) {
+    if (!el) continue;
+    const { nodeIds: [nodeId] } = await session.send("DOM.pushNodesByBackendIdsToFrontend", { backendNodeIds: [el.node] }), { object } = await session.send("DOM.resolveNode", { backendNodeId: el.node });
+    const look = async () => (await session.send("Runtime.callFunctionOn", { objectId: object.objectId, returnByValue: true, arguments: [{ value: KEYS }], functionDeclaration: `function (keys) {
+      const read = (e, p) => { const s = getComputedStyle(e, p); return p && (s.content === "none" || s.content === "normal") ? {} : Object.fromEntries(keys.map((k) => [k, s.getPropertyValue(k)])); }, o = { itself: read(this), before: read(this, "::before"), after: read(this, "::after") };
+      const label = [...this.querySelectorAll("*")].find((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())); if (label) o.label = read(label);
+      for (let e = this.parentElement, i = 1; e && e !== document.body && i <= 4; e = e.parentElement, i++) o["around " + i] = read(e); return o; }` })).result.value;
+    const rest = await look(), seen = (a, b) => Object.entries(b).flatMap(([on, now]) => Object.entries(now).filter(([k, v]) => a[on]?.[k] !== v && !(k === "color" && on.startsWith("around")) && !(/^outline-(?:color|width|offset)$/.test(k) && now["outline-style"] === "none") && !(/^border-(top|bottom)-color$/.test(k) && now[k.replace("color", "width")] === "0px")).map(([k, v]) => ({ on, what: k, from: a[on]?.[k], to: v }))).filter((d) => d.from !== undefined || !/^(?:none|0px|1|rgba\(0, 0, 0, 0\))$/.test(d.to) && /background|shadow|border/.test(d.what));
+    const states = {}; for (const [name, classes] of [...(phone ? [] : [["hover", ["hover"]]]), ["pressed", phone ? ["active"] : ["hover", "active"]], ["focus", ["focus", "focus-visible"]]]) {
+      if (name === "focus" && what === "field") await session.send("DOM.focus", { backendNodeId: el.node }).catch(() => {}); else await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: classes });
+      await page.waitForTimeout(450); states[name] = seen(rest, await look());
+      if (name === "focus" && what === "field") await session.send("Runtime.callFunctionOn", { objectId: object.objectId, functionDeclaration: "function () { this.blur(); }" }); else await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] }); await page.waitForTimeout(300);
+    }
+    out[what] = { words: (saying(el) || el.attrs.placeholder || el.attrs["aria-label"] || "").slice(0, 30), w: el.b[2], h: el.b[3], ...states };
+  }
+  return out;
+}
+
+/** Links, controls, headings and pictures of the window with what they are drawn in: the list link-tokens.mjs matches to a reference. */
+function elementsIn() {
+  const kinds = { a: "link", button: "button", input: "field", textarea: "field", select: "select", img: "image", h1: "heading1", h2: "heading2", h3: "heading3", nav: "nav", header: "header", footer: "footer" }, out = [], set = (v) => v && v !== "0px";
+  for (const el of document.querySelectorAll("a[href],button,input:not([type=hidden]),textarea,select,[role=button],[role=tab],[role=dialog],[role=search],h1,h2,h3,img,nav,header,footer")) {
+    const r = el.getBoundingClientRect(), s = getComputedStyle(el); if (out.length >= 500) break; if (r.width <= 1 || r.height <= 1 || r.top > innerHeight || s.visibility === "hidden" || s.display === "none" || +s.opacity <= 0.05) continue;
+    out.push({ type: el.getAttribute("role") || (kinds[el.tagName.toLowerCase()] ?? el.tagName.toLowerCase()), label: (el.getAttribute("aria-label") || el.getAttribute("alt") || el.getAttribute("placeholder") || el.innerText || el.getAttribute("title") || "").replace(/\s+/g, " ").trim().slice(0, 80), ...(el.tagName === "A" ? { href: String(el.href).slice(0, 200) } : {}),
+      style: { color: s.color, ...(s.backgroundColor !== "rgba(0, 0, 0, 0)" ? { background: s.backgroundColor } : {}), ...(set(s.borderTopWidth) && s.borderTopStyle !== "none" ? { border: s.borderTopColor } : {}), ...(set(s.borderTopLeftRadius) ? { radius: s.borderTopLeftRadius } : {}), fontSize: s.fontSize, fontWeight: s.fontWeight, fontFamily: s.fontFamily.split(",")[0].replace(/["']/g, "").trim() }, x: Math.round(r.left + scrollX), y: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height) });
+  }
+  return out;
+}
+const outside = (dir) => { try { execFileSync("git", ["-C", dir, "rev-parse", "--is-inside-work-tree"], { stdio: "pipe" }); return false; } catch { return true; } };
+/** The window of a sweep as a still of the screen archive. Never inside a repository. */
+export function keep(home, plan, surface, data) {
+  const width = data.page.width, dir = join(home, "screens", String(width)); mkdirSync(dir, { recursive: true }); if (!outside(dir)) throw new Error(`${dir} is inside a git work tree; stills are kept outside repositories`);
+  copyFileSync(join(home, "sweep", surface.id, "view.png"), join(dir, `${surface.id}.png`)); copyFileSync(join(home, "sweep", surface.id, "elements.json"), join(dir, `${surface.id}.elements.json`));
+  const file = join(home, "screens", "walk.json"), walk = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { slug: plan.id, name: plan.id, reference: plan.id, platform: "web", origin: new URL(plan.surfaces[0].url).origin, browser: "Chrome without a window, signed out", records: [] };
+  const { userAgent } = data, record = { key: surface.id, type: surface.type ?? null, title: data.page.title, note: surface.why ?? null, state: null, patterns: [], width, viewport: { width, height: data.page.fold }, scale: SCALE, userAgent, requested: surface.url, url: data.url, status: data.status, shotAt: data.shotAt, steps: [], errors: [], blocked: false };
+  walk.shot = data.shotAt.slice(0, 10); walk.records = [...walk.records.filter((r) => r.key !== surface.id || r.width !== width), record]; writeFileSync(file, JSON.stringify(walk, null, 1) + "\n");
+}
+
+/** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. */
+export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named }, out) {
+  const shut = await beforeOpening(url); if (shut) return { refused: shut.message };
+  const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
+  const context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
+  try {
+    const page = await context.newPage(), answer = await openUrl(page, url, { waitUntil: "load", timeout: 45000, wait: 2500 });
+    // Down once and back, for what loads when it comes into sight.
+    await page.evaluate(async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 110)); } scrollTo({ top: 0, behavior: "instant" }); }, LONGEST);
+    await page.waitForTimeout(900);
+    const session = await context.newCDPSession(page);
+    mkdirSync(join(out, "parts"), { recursive: true });
+    // A layout snapshot does not reach into a field: its words and their colour are written on it.
+    await page.evaluate(() => { const pen = document.createElement("canvas").getContext("2d"); for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const s = getComputedStyle(e), p = e.value ? s : getComputedStyle(e, "::placeholder"); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: p.color, align: s.textAlign, size: parseFloat(s.fontSize), w: pen.measureText(words).width })); } });
+    // Where the visitor is said to be comes from this machine's line, not from the design: it is written over before anything is kept.
+    await page.evaluate(() => { const place = /[가-힣]{1,6}(?:특별자치시|특별시|광역시|시|군|구)\s+[가-힣0-9]{1,8}(?:동|읍|면|리|구|가)(?![가-힣])/g, walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.length < 60 && place.test(n.data)) n.data = n.data.replace(place, "○○시 ○○동"); else if (/^\s*[가-힣]{2,5}\s*$/.test(n.data) && /^[^가-힣]*-?\d+(?:\.\d+)?\s*°/.test((n.parentElement?.parentElement?.textContent ?? "").trim().replace(/^[가-힣\s]*(?:온도|기온)\s*/, "")) && (n.parentElement.parentElement.textContent.trim().length < 24)) n.data = "○○"; });
+    const vars = await page.evaluate(() => { const o = {}; for (const [k, v] of document.documentElement.computedStyleMap()) if (k.startsWith("--")) o[k] = String(v[0]).trim(); return o; });
+    const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replace(/["']/g, "")} ${f.weight}`));
+
+    /* as a visitor meets it: with what stays in place */
+    await stand(page);
+    const window_ = { width, height: fold, fold }, met = elementsOf(await snapshot(session), window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
+    writeFileSync(join(out, "view.png"), view); const elements = await page.evaluate(elementsIn), shotAt = new Date().toISOString();
+    /* the page itself: what stays in place would lie over it */
+    const tall = await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo({ top: 0, behavior: "instant" }); return document.documentElement.scrollHeight; }), height = Math.min(tall, LONGEST);
+    await page.waitForTimeout(150);
+    const size = { width, height, fold }, els = elementsOf(await snapshot(session), size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
+    writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
+
+    const parts = [];
+    for (const [image, list, max] of [[view, named ? [] : findFixed(met), { w: width, h: fold }], [whole, named ? findNamed(els, named) : findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands, varies } of list) {
+      const tree = treeOf(el, f, ["panel", "card", "tile", "hero"].includes(kind) ? els : null); if (!tree) continue;
+      // The colour a photo gives at a glance; a sign keeps its own ink.
+      const over = []; (function letters(n) { for (const r of n.text?.runs ?? []) over.push([r[0] + f[0], r[1] + f[1], r[2], r[3]]); n.children?.forEach(letters); })(tree);
+      const toned = async (node) => { if (node.at) { const b = node.at; delete node.at; if (node.picture === "icon" || (node.picture === "drawing" && b[2] * b[3] < 16000)) { const s = await sign(image, b, max); if (s) { node.ink = s.ink; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); } } else if (node.picture) { const flat = b[2] > 40 && b[3] > 40 ? await tones(image, b, max, 0.6) : null, s = flat && (await sign(image, b, max, over)); if (s && s.shape[2] * s.shape[3] < b[2] * b[3] * 0.95) { node.ground = flat; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); node.tone = await tone(image, [b[0] + s.shape[0], b[1] + s.shape[1], s.shape[2], s.shape[3]], max); } else node.tone = await tone(image, b, max); } } for (const c of node.children ?? []) await toned(c); }; await toned(tree);
+      // On a picture, the ground is what the picture shows around the part.
+      const ground = el.on === "picture" ? (await tones(image, [f[0] - 4, f[1] - 4, f[2] + 8, f[3] + 8], max)) : el.on, id = parts.length + 1; const file = join(out, "parts", `${id}.png`); await cut(image, f, max).png().toFile(file); await sketchAll(tree, file, SCALE);
+      parts.push({ id, kind, n, ...(stands ? { stands } : {}), ...(varies?.length ? { varies } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
+    }
+    const states = named ? {} : await statesOf(session, page, mainControls(els), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));
+    const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
+    writeFileSync(join(out, "elements.json"), JSON.stringify(elements, null, 1) + "\n");
+    const data = {
+      url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, viewport, kind, /* of faces: none is left out (page-read.mjs) */ stacks: "whole", read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
+      surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
+      pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
+      layout: readLayout(els, size), states, vars, parts,
+    };
+    data.seconds = Math.round((Date.now() - started) / 1000);
+    writeFileSync(join(out, "sweep.json"), JSON.stringify(data, null, 1) + "\n");
+    return data;
+  } catch (error) { if (error instanceof Refused) return { refused: error.message }; throw error; } finally { await context.close(); }
+}
+
+/** Everything an earlier visit left of a page: its data, its cuts, and its still with the record of it. */
+function forget(home, id) {
+  rmSync(join(home, "sweep", id), { recursive: true, force: true }); const stills = join(home, "screens"), walk = join(stills, "walk.json"); if (!existsSync(stills)) return;
+  for (const dir of readdirSync(stills, { withFileTypes: true }).filter((d) => d.isDirectory())) for (const end of ["png", "elements.json"]) rmSync(join(stills, dir.name, `${id}.${end}`), { force: true });
+  if (existsSync(walk)) { const was = JSON.parse(readFileSync(walk, "utf8")); writeFileSync(walk, JSON.stringify({ ...was, records: was.records.filter((r) => r.key !== id) }, null, 1) + "\n"); }
+}
+/** One page of a plan: read, or written down as refused or failed. An older reading never stands for it. `read`: for the tests. */
+export async function visit(browser, home, plan, surface, read = sweep) {
+  forget(home, surface.id); const out = join(home, "sweep", surface.id), d = await read(browser, { locale: plan.locale, ...surface }, out).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
+  if (why) { forget(home, surface.id); mkdirSync(out, { recursive: true }); writeFileSync(join(out, "sweep.json"), JSON.stringify({ asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) }, null, 1) + "\n"); return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}` }; }
+  if (surface.kind !== "design-system") keep(home, plan, surface, d);
+  return { code: 0, line: `${surface.id} ${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}` };
+}
+
+if (process.argv[1]?.endsWith("fill/sweep.mjs")) {
+  const args = process.argv.slice(2), planFile = resolve(args[0]), plan = JSON.parse(readFileSync(planFile, "utf8")), at = args.indexOf("--only"), only = at < 0 ? null : args[at + 1].split(","), codes = [];
+  const browser = await launchBrowser();
+  for (const surface of plan.surfaces) { if (only && !only.includes(surface.id)) continue; const { code, line } = await visit(browser, dirname(planFile), plan, surface); codes.push(code); console.log(line); }
+  await Promise.race([browser.close(), new Promise((done) => setTimeout(done, 5000))]); process.exit(codes.includes(1) ? 1 : Math.max(0, ...codes));
+}

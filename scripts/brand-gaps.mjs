@@ -9,11 +9,9 @@
  * a saved one instead, which is needed once that page groups by field, and --save-order keeps the one just read.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pageModel } from "./fill/page-model.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), ".."), WEB = resolve(ROOT, "web");
 const LIVE = "https://oh-my-design.kr/design-systems";
 const arg = (name) => { const i = process.argv.indexOf(name); return i < 0 ? null : resolve(process.argv[i + 1]); };
 const out = arg("--out"), orderFile = arg("--order"), saveOrder = arg("--save-order");
@@ -26,39 +24,13 @@ async function liveOrder() {
 }
 const order = orderFile ? JSON.parse(readFileSync(orderFile, "utf8")) : await liveOrder();
 
-process.chdir(WEB); // the loaders read from the site's own folder
-const { createJiti } = await import(pathToFileURL(createRequire(resolve(WEB, "package.json")).resolve("jiti")).href);
-const jiti = createJiti(resolve(WEB, "gaps.mjs"), { alias: { "@": resolve(WEB, "src") }, jsx: true, fsCache: false });
-const load = (path) => jiti.import(resolve(WEB, path));
-const { REGISTRY } = await load("src/data/registry.generated.ts"), { loadDetail } = await load("src/lib/references/detail-loader.server.ts");
-const { brandPage, partsPresent, PAGE_PARTS } = await load("src/lib/brand-page/page.server.ts"), { parseV3 } = await import(pathToFileURL(resolve(WEB, "scripts/lib/design-md-v3.mjs")).href);
+const { REGISTRY, PAGE_PARTS, read } = await pageModel();
 const known = new Set(REGISTRY.map((r) => r.id)), ranked = order.ids.filter((id) => known.has(id));
 const unranked = [...known].filter((id) => !ranked.includes(id)).sort();
 if (ranked.length < known.size / 2) throw new Error(`only ${ranked.length} of ${known.size} references are in the order: is the live page still a list?`);
 if (saveOrder) writeFileSync(saveOrder, JSON.stringify({ source: order.source, read: order.read, ids: ranked }, null, 1) + "\n");
 
-/** Two parts are missing for more than one reason, and each asks for other work. */
-const STATE = /^(?:hover|pressed|active|focus|disabled|selected|checked|error)$/;
-const WHY = {
-  lines: (page) => {
-    const { type } = page;
-    if (!type?.rows.length) return "no sizes";
-    if (!type.lead) return "no face";
-    if (!type.rows.some((r) => r.weight)) return "no weight";
-    return [type.lead, ...type.others].some((f) => f.live) ? "sizes do not name their face" : "no stand-in";
-  },
-  states: (_, md) => {
-    if (!md.startsWith("---")) return "none";
-    const parts = Object.values(parseV3(md).frontmatter.components ?? {}).filter((c) => c && typeof c === "object");
-    return parts.some((c) => Object.keys(c).some((k) => STATE.test(k))) ? "in words only" : "none";
-  },
-};
-
-const names = new Map(REGISTRY.map((r) => [r.id, r.name]));
-const rows = [...ranked, ...unranked].map((id, i) => {
-  const detail = loadDetail(id), page = brandPage(detail, names.get(id), "en"), there = partsPresent(page), missing = PAGE_PARTS.filter((p) => !there[p]);
-  return { rank: i < ranked.length ? i + 1 : null, id, name: names.get(id), page, missing, why: Object.fromEntries(Object.entries(WHY).filter(([p]) => missing.includes(p)).map(([p, reason]) => [p, reason(page, detail.designMd)])) };
-});
+const rows = [...ranked, ...unranked].map((id, i) => ({ rank: i < ranked.length ? i + 1 : null, ...read(id) }));
 const lacking = (list, part) => list.filter((r) => r.missing.includes(part)).length;
 const first = rows.slice(0, 100), withScreens = rows.filter((r) => !r.missing.includes("screens")).map((r) => r.id);
 // Nothing is drawn from a file whose values were written from prose: one piece of work, not eleven.
@@ -84,7 +56,7 @@ Order: ${order.source}, read ${order.read}. A part is missing exactly when the p
 
 | Part | Missing in the first 100 | Missing in all ${rows.length} |
 |---|---:|---:|
-${PAGE_PARTS.flatMap((p) => [`| ${p} | ${lacking(first, p)} | ${lacking(rows, p)} |`, ...(WHY[p] ? because(p).map(([why, count]) => `| – ${why} | ${count(first)} | ${count(rows)} |`) : [])]).join("\n")}
+${PAGE_PARTS.flatMap((p) => [`| ${p} | ${lacking(first, p)} | ${lacking(rows, p)} |`, ...(rows.some((r) => r.why[p]) ? because(p).map(([why, count]) => `| – ${why} | ${count(first)} | ${count(rows)} |`) : [])]).join("\n")}
 | **every value (written from prose)** | ${first.filter((r) => PROSE.has(r.id)).length} | ${PROSE.size} |
 | **nothing missing** (screens and shadows aside) | ${whole(first)} | ${whole(rows)} |
 

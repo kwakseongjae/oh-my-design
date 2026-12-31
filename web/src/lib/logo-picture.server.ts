@@ -8,6 +8,8 @@
 import files from "@/data/logo-shapes.json";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
 import { asksFirst, ICON_BY_ID, LOGO_BY_ID, refusedBy, type LogoVariant } from "@/lib/brand-logos";
+import type { PartLook } from "@/lib/parts/draw";
+import { logoFiles } from "@/lib/parts/drawing.mjs";
 import { luminance } from "@/lib/contrast";
 import { paletteOf } from "@/app/(en)/design-systems/archive-rows.server";
 
@@ -68,6 +70,12 @@ function pictureOf(id: string): LogoPicture | null {
   const names = Object.keys(variants);
   const name = names.find((n) => !variants[n].dark_bg) ?? names[0];
   return name ? variantPicture(name, variants[name]) : null;
+}
+
+/** Each cut of a company's logo by its kind, for the places in its parts where that kind stands; none where the company forbids it. */
+export function partLogos(id: string): PartLook["logo"] {
+  if (refusedBy(id)) return {};
+  return logoFiles(LOGO_BY_ID.get(id)) as PartLook["logo"];
 }
 
 /** The recorded colours that show on a light tile, at most four. */

@@ -26,7 +26,7 @@ function definition<T extends ToolName>(tool: T) {
 }
 
 export function createMcpServer(): McpServer {
-  const server = new McpServer({ name: "oh-my-design", version: "2.4.0" }, { capabilities: { tools: {} }, instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "oh-my-design", version: "2.5.0" }, { capabilities: { tools: {} }, instructions: INSTRUCTIONS });
   type Data = Record<string, unknown>;
   async function call(tool: ToolName, run: () => Data | Promise<Data>, ids: readonly string[] = [], extra: (data: Data) => Parameters<typeof toolResult>[2] = () => ({})) {
     after(() => countToolCall(tool, ids));
