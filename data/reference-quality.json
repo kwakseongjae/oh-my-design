@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-30",
+  "generated_at": "2026-12-31",
   "generator": "scripts/build-reference-quality-data.mjs",
   "count": 619,
   "counts": {
@@ -464,8 +464,8 @@
       "verified_at": "2026-07-12",
       "next_reverify_at": "2027-01-08",
       "evidence_coverage": 1,
-      "surface_count": 6,
-      "source_count": 12,
+      "surface_count": 9,
+      "source_count": 15,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -2564,8 +2564,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 4,
-      "source_count": 8,
+      "surface_count": 8,
+      "source_count": 12,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -3352,8 +3352,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 6,
+      "surface_count": 7,
+      "source_count": 10,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -5722,8 +5722,8 @@
       "verified_at": "2026-07-12",
       "next_reverify_at": "2027-01-08",
       "evidence_coverage": 1,
-      "surface_count": 7,
-      "source_count": 11,
+      "surface_count": 10,
+      "source_count": 14,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -5928,8 +5928,8 @@
       "verified_at": "2026-12-29",
       "next_reverify_at": "2027-06-27",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 4,
+      "surface_count": 6,
+      "source_count": 7,
       "conflict_count": 0,
       "reason_codes": []
     },
@@ -6495,8 +6495,8 @@
       "verified_at": "2026-07-13",
       "next_reverify_at": "2027-01-09",
       "evidence_coverage": 1,
-      "surface_count": 3,
-      "source_count": 7,
+      "surface_count": 7,
+      "source_count": 11,
       "conflict_count": 0,
       "reason_codes": []
     },

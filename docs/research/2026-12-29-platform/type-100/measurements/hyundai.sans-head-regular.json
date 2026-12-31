@@ -1,0 +1,54 @@
+{
+ "schema": 2,
+ "target": "hyundai.sans-head-regular",
+ "reference": "hyundai",
+ "family": "HyundaiSansHeadKRR",
+ "page": "https://www.hyundai.com/kr/ko/e",
+ "status": 200,
+ "measured": "2026-12-31T03:49:22.462Z",
+ "sizePx": 16,
+ "weights": [
+  400
+ ],
+ "genres": [
+  "sans"
+ ],
+ "class": null,
+ "platformFace": null,
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "latin": "The quick brown fox jumps over the lazy dog"
+ },
+ "brand": {
+  "weightRange": "400 (1 static weights; intermediate weights snap to them, no wght axis)",
+  "weights": {
+   "400": {
+    "latin": {
+     "inkDensity": 0.2073,
+     "xHeightRatio": 0.7368,
+     "avgAdvance": 0.4735,
+     "capHeight": 0.68,
+     "xHeight": 0.501,
+     "ascender": 0.71,
+     "descender": 0.1888,
+     "digitAdvance": 0.599,
+     "digitsTabularByDefault": true,
+     "drawnBy": [
+      "HyundaiSansHeadKRRegular"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "latin": {
+   "offered": 2,
+   "chosen": "Geist",
+   "rule": "best Google Fonts candidate",
+   "ranked": [
+    { "family": "Geist", "provider": "google", "eligible": true, "score": 0.0055, "advance": 0.0008, "xHeight": 0.0132, "weightMiss": 0, "class": "neo-grotesk", "texture": 0.0099, "xHeightRatio": 0.7465, "avgAdvance": 0.4731, "inkDensity": 0.2052, "drawnAt": [ 400 ] },
+    { "family": "Radio Canada", "provider": "google", "eligible": true, "score": 0.0083, "advance": 0.0064, "xHeight": 0.013, "weightMiss": 0, "class": "humanist", "texture": 0.0113, "xHeightRatio": 0.7464, "avgAdvance": 0.4766, "inkDensity": 0.2049, "drawnAt": [ 400 ] }
+   ]
+  }
+ }
+}

@@ -6,6 +6,7 @@
 //   samples      other sample glyphs, for a web font cut down to the characters of its own page (NAVER's has no space)
 //   sameAs       a pool entry that is this very face
 //   only         "google" for a face anyone may install: its stand-in is for tools that take Google Fonts only
+//   among        only these: another cut of a face that has its stand-ins keeps them, and is measured for the weight it needs
 //   pick         among candidates the score does not separate, the one built like the brand face, with the reason
 export const TYPE_TARGETS = {
   "karrot.karrot-sans": { reference: "karrot", family: "Karrot Sans", page: "https://about.daangn.com/", scripts: ["latin", "hangul"], weights: [400, 700], sizePx: 16, genres: ["sans"],
@@ -43,6 +44,10 @@ export const TYPE_TARGETS = {
   "hyundaicard.youandi-new": { reference: "hyundaicard", family: "YouandiNewKr", page: "https://www.hyundaicard.com/index.jsp", scripts: ["latin", "hangul"], weights: [500], sizePx: 18, genres: ["sans", "square"] },
   "hyundai.sans-head": { reference: "hyundai", family: "HyundaiSansHeadKR", page: "https://www.hyundai.com/kr/ko/e", scripts: ["latin", "hangul"], weights: [500], drawAt: { 500: 600 }, sizePx: 30, genres: ["sans"] },
   "hyundai.sans-text": { reference: "hyundai", family: "HyundaiSansTextKR", page: "https://www.hyundai.com/kr/ko/e", scripts: ["latin", "hangul"], weights: [500], drawAt: { 500: 600 }, sizePx: 16, genres: ["sans"] },
+  // The Regular of both, under names of their own: measured at the size of the page's menu and text, against the stand-ins the Medium has.
+  "hyundai.sans-head-regular": { reference: "hyundai", family: "HyundaiSansHeadKRR", page: "https://www.hyundai.com/kr/ko/e", scripts: ["latin"], weights: [400], sizePx: 16, genres: ["sans"], among: ["Geist", "Radio Canada"] },
+  "hyundai.sans-head-regular-hangul": { reference: "hyundai", family: "HyundaiSansHeadKRR", page: "https://www.hyundai.com/kr/ko/e", scripts: ["hangul"], weights: [400], drawAt: { 400: 500 }, sizePx: 16, genres: ["sans"], among: ["Pretendard Variable"] },
+  "hyundai.sans-text-regular": { reference: "hyundai", family: "HyundaiSansTextKRR", page: "https://www.hyundai.com/kr/ko/e", scripts: ["latin", "hangul"], weights: [400], sizePx: 16, genres: ["sans"], among: ["Red Hat Display", "Heebo", "Pretendard Variable"] },
   "notion.die-grotesk": { reference: "notion", family: "Die Grotesk", page: "https://www.notion.com/", scripts: ["latin"], weights: [400, 500], sizePx: 16, genres: ["sans"],
     pick: { latin: { family: "Hanken Grotesk", why: "a plain grotesque with a two-storey a and level stroke ends, as in the Helvetica that Die Grotesk is drawn after" } } },
   "notion.inter": { reference: "notion", family: "NotionInter", page: "https://www.notion.com/", scripts: ["latin"], weights: [400, 600], sizePx: 16, genres: ["sans"],

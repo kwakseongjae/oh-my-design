@@ -1,0 +1,271 @@
+{
+ "read": "2026-12-31",
+ "colors": {
+  "canvas": "카드와 상단 바, 버튼의 바탕. 진분홍 위의 글자",
+  "home-ground": "휴대폰 첫 화면의 바탕, 전환 단추의 바탕",
+  "tile-fill": "휴대폰 첫 화면의 상품 카드, 휴대폰 목록의 바탕",
+  "plan-panel": "로밍 요금제를 담은 판",
+  "bill-frame": "휴대폰 카드에서 요금표를 두르는 틀",
+  "bill-strip": "요금표 안에서 휴대폰값을 적은 띠",
+  "switch-fill": "휴대폰 첫 화면 전환 단추에서 고른 쪽",
+  "ink": "요금표의 항목과 가격, 구역 제목, 로밍 탭",
+  "charcoal": "휴대폰, 요금제, 이벤트의 이름. 푸터의 바탕",
+  "bill-detail": "요금표의 할인 줄, 이벤트 날짜",
+  "cool-grey": "휴대폰과 요금제 각각의 값, 로밍 데이터 용량",
+  "switch-rest": "전환 단추에서 고르지 않은 쪽",
+  "chip-ink": "이벤트 목록에서 고르지 않은 칩",
+  "footer-link": "푸터의 링크와 저작권 문구",
+  "footer-head": "푸터 맨 위의 회사 정보 줄. 안쪽 화면 상단 바 아래의 줄에도 씁니다",
+  "bill-violet": "요금표에서 고른 쪽의 제목",
+  "card-line": "휴대폰 카드와 이벤트 카드의 테두리",
+  "control-line": "비교 버튼, 로밍 판, 고르지 않은 칩의 테두리",
+  "primary": "로밍 버튼, 고른 로밍 탭, 휴대폰 카드의 총 납부금액과 버튼",
+  "event-magenta": "이벤트 그림 위의 표시, 이벤트 목록에서 고른 칩",
+  "tag-magenta": "휴대폰 첫 화면의 테두리 꼬리표",
+  "discount-pink": "휴대폰 첫 화면 상품 카드에서 할인을 다 받았을 때의 값",
+  "filter-pink": "휴대폰 목록에서 고른 조건",
+  "tag-blue": "사은품과 혜택 종류를 적은 테두리 꼬리표",
+  "popular-fill": "인기 휴대폰 표시",
+  "new-fill": "새 휴대폰과 지원금 확대 표시"
+ },
+ "type": {
+  "home-price": "휴대폰 첫 화면 넓은 상품 카드의 월 요금",
+  "home-section": "휴대폰 첫 화면의 구역 제목",
+  "event-section": "이벤트 목록의 구역 제목",
+  "phone-name": "휴대폰 목록의 휴대폰 이름",
+  "phone-storage": "휴대폰 목록의 저장 용량",
+  "pass-price": "로밍 상품의 가격",
+  "tile-price": "휴대폰 첫 화면 휴대폰 카드의 월 요금, 묶음 상품의 이름",
+  "event-title": "이벤트 제목",
+  "tile-name": "휴대폰 첫 화면 휴대폰 카드의 이름",
+  "bill-total": "휴대폰 카드의 총 납부금액",
+  "plan-tab": "로밍 탭의 둘째 줄",
+  "tile-text": "휴대폰 첫 화면 묶음 상품의 한 줄 설명",
+  "switch": "휴대폰 첫 화면의 전환 단추",
+  "bill-total-label": "총 납부금액 옆의 글자",
+  "bill-price": "요금표에서 휴대폰과 요금제의 값",
+  "card-button": "휴대폰 카드의 버튼",
+  "shortcut": "휴대폰 첫 화면 바로가기의 이름",
+  "tile-meta": "휴대폰 첫 화면 휴대폰 카드의 저장 용량과 원래 가격",
+  "bill-name": "요금표의 휴대폰, 요금제 항목",
+  "filter": "휴대폰 목록의 조건",
+  "plan-fact": "로밍 요금제의 특징",
+  "bill-line": "요금표의 할인 줄",
+  "old-price": "요금표에서 줄을 그은 원래 가격",
+  "tile-share": "휴대폰 첫 화면 휴대폰 카드에서 휴대폰과 요금제 각각의 값",
+  "event-date": "이벤트 날짜",
+  "footer-text": "푸터 링크",
+  "bill-plan": "요금표의 요금제 이름"
+ },
+ "parts": {
+  "Top bar, phone home": {
+   "title": "상단 바, 휴대폰 첫 화면",
+   "use": "왼쪽에 로고, 오른쪽에 챗봇, 검색, 메뉴가 거의 검은 선으로 놓입니다.",
+   "on": "canvas"
+  },
+  "Top bar, inner page": {
+   "title": "안쪽 화면 상단 바",
+   "use": "로고 자리에 뒤로 가기와 화면 이름이 옵니다. 오른쪽 아이콘 셋은 그대로입니다.",
+   "on": "canvas"
+  },
+  "Shortcut, phone home": {
+   "title": "바로가기, 휴대폰 첫 화면",
+   "use": "검은 선 아이콘 아래에 짧고 굵은 이름이 붙습니다. 배너 아래의 옅은 판에 모여 있습니다.",
+   "on": "#fcfcfc"
+  },
+  "Switch, phone home": {
+   "title": "전환 단추, 휴대폰 첫 화면",
+   "use": "아래 카드에 보일 요금제 종류를 고릅니다. 회색 바탕 위에 놓이고, 선택한 항목은 검정에 가까운 짙은 회색입니다.",
+   "on": "home-ground"
+  },
+  "Phone tile, phone home": {
+   "title": "휴대폰 카드, 휴대폰 첫 화면",
+   "use": "주간 인기 휴대폰 하나입니다. 사진, 꼬리표, 이름, 용량, 휴대폰과 요금제의 값, 줄 그은 원래 가격, 월 요금이 차례로 옵니다.",
+   "on": "canvas"
+  },
+  "Bundle tile, phone home": {
+   "title": "묶음 상품 카드, 휴대폰 첫 화면",
+   "use": "인터넷과 TV를 묶은 상품입니다. 사은품을 적은 파란 꼬리표, 이름, 한 줄 설명, 월 요금이 오고, 할인을 받은 값은 분홍입니다.",
+   "on": "canvas"
+  },
+  "Filter, phone list": {
+   "title": "조건 버튼, 휴대폰 목록",
+   "use": "배너 아래에 흰색 알약 모양 버튼 네 개가 나란히 있습니다. 선택한 조건은 분홍 글자, 나머지는 회색 글자입니다.",
+   "on": "tile-fill"
+  },
+  "Phone card with its monthly bill, phone list": {
+   "title": "월 요금표가 든 휴대폰 카드, 휴대폰 목록",
+   "use": "목록의 휴대폰 하나입니다. 꼬리표, 이름, 용량, 색상, 사진 아래에 탭 두 개가 달린 회색 틀이 있고, 고른 탭은 희게 요금표와 이어집니다. 요금표에는 줄 그은 원래 가격과 월 요금, 회색 할인 줄, 진분홍 총액이 놓입니다. 틀 아래에서 비교하거나 신청하고, 품절이면 버튼 위에 검은 말풍선이 뜹니다.",
+   "on": "tile-fill"
+  },
+  "Chosen tab, roaming plans": {
+   "title": "고른 탭, 로밍 요금제",
+   "use": "두 줄 글자를 담은 높은 카드에 진분홍 테두리를 두릅니다. 옆 탭도 글자 스타일은 같고, 테두리만 가는 회색입니다.",
+   "on": "canvas"
+  },
+  "Roaming plans": {
+   "title": "로밍 요금제 판",
+   "use": "색 아이콘이 붙은 특징 셋이 먼저 오고, 상품마다 한 줄이 이어집니다. 용량을 적은 티켓 그림, 가격, 채운 신청 버튼이 놓입니다.",
+   "on": "canvas"
+  },
+  "Chosen chip, event list": {
+   "title": "고른 칩, 이벤트 목록",
+   "use": "이벤트 종류가 칩으로 여러 줄에 섭니다. 고른 것은 진분홍 테두리에 진분홍 글자, 나머지는 가는 회색 테두리에 짙은 글자입니다.",
+   "on": "canvas"
+  },
+  "Event card": {
+   "title": "이벤트 카드",
+   "use": "끝까지 닿는 넓은 그림 위에 채운 표시가 있고, 아래에 테두리 꼬리표 둘, 제목, 날짜가 옵니다.",
+   "on": "canvas"
+  },
+  "Footer, phone": {
+   "title": "휴대폰 푸터",
+   "use": "펼쳐 보는 회사 정보 줄, 가는 세로줄로 나눈 링크, 저작권 문구가 짙은 바탕에 놓입니다.",
+   "on": "charcoal"
+  }
+ },
+ "slots": {
+  "name of the page": "화면 이름",
+  "service": "서비스 이름",
+  "old price a month": "76,000",
+  "price a month": "61,000",
+  "phone name": "휴대폰 이름",
+  "storage": "256GB",
+  "share of the phone": "휴대폰 36,000원",
+  "share of the plan": "요금제 40,000원",
+  "price of the bundle": "55,000",
+  "gift": "사은품 10만원",
+  "bundle name": "묶음 상품 이름",
+  "one line about it": "상품을 설명하는 한 줄",
+  "price after discounts": "약정 할인 시 38,000원/월",
+  "discounts on the phone": "-20,000원/월",
+  "subsidy of the carrier": "-15,000원/월",
+  "subsidy of the shop": "-5,000원/월",
+  "plan name": "(요금제 이름)",
+  "discounts on the plan": "-20,000원/월",
+  "discount of a card": "ㄴ 제휴카드 할인",
+  "amount of that discount": "-20,000원/월",
+  "old price of the phone": "47,000",
+  "phone a month": "27,000원/월",
+  "old price of the whole phone": "1,128,000",
+  "price of the whole phone": "648,000원",
+  "old price of the plan": "69,000",
+  "old total": "116,000",
+  "plan a month": "49,000원/월",
+  "total a month": "76,000",
+  "sign of the AI helper": "AI 추천 표시",
+  "first fact": "요금제의 특징",
+  "second fact": "함께 쓰는 방법",
+  "third fact": "쓸 수 있는 나라",
+  "group of passes": "상품 묶음 이름",
+  "data": "10GB",
+  "price of a pass": "36,000원",
+  "time left": "D-5",
+  "kind of benefit": "혜택 종류",
+  "subject": "분류",
+  "event name": "행사 이름",
+  "first and last day": "2026-11-01 ~ 2026-11-30",
+  "copyright line": "저작권 문구"
+ },
+ "samples": {
+  "Shortcut, phone home": {
+   "service": [
+    {
+     "ko": "우리 집 인터넷",
+     "en": "Home internet"
+    }
+   ]
+  },
+  "Bundle tile, phone home": {
+   "bundle name": [
+    {
+     "en": "Internet and TV for the whole family at home",
+     "ko": "온 가족이 거실과 방에서 함께 쓰는 인터넷과 TV"
+    }
+   ]
+  },
+  "Roaming plans": {
+   "third fact": [
+    {
+     "ko": "가방을 싸기 전에 가는 나라와 머무는 날을 먼저 확인해 보세요",
+     "en": "Before you pack, check the country you are going to and how long you will stay"
+    }
+   ],
+   "data": [
+    {
+     "en": "2GB",
+     "ko": "2GB"
+    },
+    {
+     "en": "10GB",
+     "ko": "10GB"
+    },
+    {
+     "en": "20GB",
+     "ko": "20GB"
+    },
+    {
+     "en": "40GB",
+     "ko": "40GB"
+    },
+    {
+     "en": "6GB",
+     "ko": "6GB"
+    }
+   ],
+   "price of a pass": [
+    {
+     "en": "19,000원",
+     "ko": "19,000원"
+    },
+    {
+     "en": "36,000원",
+     "ko": "36,000원"
+    },
+    {
+     "en": "52,000원",
+     "ko": "52,000원"
+    },
+    {
+     "en": "73,000원",
+     "ko": "73,000원"
+    },
+    {
+     "en": "28,000원",
+     "ko": "28,000원"
+    }
+   ]
+  },
+  "Event card": {
+   "subject": [
+    {
+     "ko": "분류",
+     "en": "Topic"
+    }
+   ],
+   "kind of benefit": [
+    {
+     "en": "Benefit",
+     "ko": "혜택 종류"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Phone card with its monthly bill, phone list": {
+   "2": {
+    "word": {
+     "ko": "AI 추천",
+     "en": "AI pick"
+    },
+    "ink": "bill-violet"
+   },
+   "3": {
+    "skip": true
+   },
+   "6": {
+    "skip": true
+   }
+  }
+ }
+}

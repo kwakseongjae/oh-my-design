@@ -87,5 +87,66 @@
   "author": "글쓴이",
   "story title": "이야기 제목",
   "about the author": "글쓴이 소개"
+ },
+ "samples": {
+  "Article row, desktop home": {
+   "article title": [
+    {
+     "ko": "바다를 끼고 달리는 길, 차를 세우고 한참 바라본 곳들",
+     "en": "Along the coast by car, and where we stopped"
+    }
+   ]
+  },
+  "Keyword of the hour": {
+   "text": [
+    {
+     "ko": "늦은 밤까지 불을 켜 두는 동네 책방, 그곳을 찾는 사람들의 이야기를 들었다 어제",
+     "en": "A small bookshop that keeps its lights on late yesterday"
+    }
+   ],
+   "search word": [
+    {
+     "ko": "검색어",
+     "en": "Query"
+    }
+   ]
+  },
+  "Feed card": {
+   "title": [
+    {
+     "ko": "옷장을 비우고 남긴 옷, 고르는 기준 정리",
+     "en": "What stayed after clearing out the wardrobe"
+    }
+   ]
+  },
+  "Story card, phone home": {
+   "story title": [
+    {
+     "ko": "퇴근길에 들르는 동네 수영장",
+     "en": "The local pool on the way home"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "News stand": {
+   "2": {
+    "icon": "chevron-down"
+   }
+  },
+  "Article row, desktop home": {
+   "2": {
+    "icon": "newspaper"
+   }
+  },
+  "Keyword of the hour": {
+   "2": {
+    "word": {
+     "ko": "N",
+     "en": "N"
+    },
+    "tag": true
+   }
+  }
  }
 }

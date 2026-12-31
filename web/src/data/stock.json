@@ -1,5 +1,5 @@
 {
-  "note": "Pictures made for this site, for the places where a brand's part holds a photograph. Nobody in them exists and nothing in them is a company's product. Made with OpenAI's image model, 2026-12-30 and 31.",
+  "note": "Pictures made for this site, for the places where a brand's part holds a photograph. Nobody in them exists and nothing in them is a company's product. Made with OpenAI's image model, 2026-12-30 and 31. A picture that is \"plain\" is cut out: clear around its shape.",
   "pictures": [
     {
       "name": "sneakers",
@@ -249,6 +249,231 @@
       "plain": false,
       "kind": "drawing",
       "width": 568,
+      "height": 320
+    },
+    {
+      "name": "iced-drinks",
+      "words": ["food", "iced", "drinks", "glass"],
+      "plain": true,
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "hot-drinks",
+      "words": ["food", "hot", "drinks", "cup", "mug"],
+      "plain": true,
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "white-car",
+      "words": ["product", "car", "angle", "electric", "vehicle"],
+      "plain": true,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "car-side",
+      "words": ["product", "car", "side", "sedan", "vehicle"],
+      "plain": true,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "car-water",
+      "words": ["place", "car", "road", "water", "lake", "travel"],
+      "plain": false,
+      "width": 800,
+      "height": 1200
+    },
+    {
+      "name": "steering",
+      "words": ["steering", "wheel", "car", "driving", "inside", "dashboard"],
+      "plain": false,
+      "people": true,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "credit-card",
+      "words": ["credit", "card", "payment", "bank"],
+      "plain": false,
+      "width": 640,
+      "height": 960
+    },
+    {
+      "name": "poster-1",
+      "words": ["poster", "show", "film"],
+      "plain": false,
+      "people": true,
+      "width": 600,
+      "height": 900
+    },
+    {
+      "name": "poster-2",
+      "words": ["poster", "show", "film"],
+      "plain": false,
+      "people": true,
+      "width": 600,
+      "height": 900
+    },
+    {
+      "name": "poster-3",
+      "words": ["poster", "show", "film"],
+      "plain": false,
+      "people": true,
+      "width": 600,
+      "height": 900
+    },
+    {
+      "name": "scene",
+      "words": ["scene", "show", "film", "street", "night"],
+      "plain": false,
+      "people": true,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "name": "studio",
+      "words": ["still", "broadcast", "television", "studio", "talk"],
+      "plain": false,
+      "people": true,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "baseball",
+      "words": ["baseball", "ball", "sport", "player"],
+      "plain": false,
+      "people": true,
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "stadium",
+      "words": ["stadium", "sport", "field", "match", "night"],
+      "plain": false,
+      "people": true,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "broadcast-2",
+      "words": ["still", "ceremony", "awards", "stage"],
+      "plain": false,
+      "people": true,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "road-trip",
+      "words": ["place", "car", "trip", "road", "travel", "coast"],
+      "plain": false,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "coupons",
+      "words": ["coupons", "fan", "voucher"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "calendar",
+      "words": ["calendar", "stand", "date"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "stone-figure",
+      "words": ["stone", "figure", "tangerine", "island"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "helper",
+      "words": ["pixel", "mascot", "robot", "helper", "character"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 240,
+      "height": 240
+    },
+    {
+      "name": "gold-stars",
+      "words": ["sketch", "gold", "stars"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "gold-person",
+      "words": ["sketch", "person", "account"],
+      "plain": true,
+      "kind": "drawing",
+      "people": true,
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "cards-coins",
+      "words": ["credit", "cards", "coins"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 960,
+      "height": 640
+    },
+    {
+      "name": "gift",
+      "words": ["gift", "box", "coupons"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 960,
+      "height": 640
+    },
+    {
+      "name": "ticket",
+      "words": ["ticket", "data", "number"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "car-lines",
+      "words": ["car", "lines", "grey", "top"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "car-coin",
+      "words": ["car", "coin"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "leaves",
+      "words": ["leaves", "berries", "plant"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 960,
+      "height": 640
+    },
+    {
+      "name": "wheel",
+      "words": ["wheel", "tyre", "spokes"],
+      "plain": true,
+      "width": 320,
       "height": 320
     }
   ]

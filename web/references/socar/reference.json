@@ -3,7 +3,6 @@
   "catalog": {
     "id": "socar",
     "name": "SOCAR",
-    "display_name_kr": "쏘카",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.socar.kr",
@@ -19,7 +18,8 @@
       "type": "system",
       "description": "SOCAR's design system hub — Space Frame, SOCAR Blue, Sandoll Gothic Neo2 + Avenir typography, and mobility-flow component patterns.",
       "og_image": "https://design.socar.kr/og.jpg"
-    }
+    },
+    "display_name_kr": "쏘카"
   },
   "tokens": {
     "source": "reconciled",
@@ -30,7 +30,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2026-12-31",
     "surfaces": [
       {
         "id": "home",
@@ -73,6 +73,24 @@
         "kind": "product",
         "url": "https://www.socar.kr/guide",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "home-2026-12",
+        "kind": "product",
+        "url": "https://www.socar.kr/",
+        "inspected": "2026-12-31"
+      },
+      {
+        "id": "cars-phone",
+        "kind": "product",
+        "url": "https://www.socar.kr/cars",
+        "inspected": "2026-12-31"
+      },
+      {
+        "id": "place-phone",
+        "kind": "product",
+        "url": "https://www.socar.kr/rentacar/places/seoul-station?start=2026-12-31T04:30%2B09:00&end=2026-12-31T08:30%2B09:00",
+        "inspected": "2026-12-31"
       }
     ],
     "sources": [
@@ -141,6 +159,24 @@
         "kind": "product-surface",
         "url": "https://www.socar.kr/guide",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "home-live-2026-12",
+        "kind": "product-surface",
+        "url": "https://www.socar.kr/",
+        "captured": "2026-12-31"
+      },
+      {
+        "id": "cars-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.socar.kr/cars",
+        "captured": "2026-12-31"
+      },
+      {
+        "id": "place-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.socar.kr/rentacar/places/seoul-station?start=2026-12-31T04:30%2B09:00&end=2026-12-31T08:30%2B09:00",
+        "captured": "2026-12-31"
       }
     ],
     "conflicts": [],
@@ -212,10 +248,10 @@
         "captured": "2026-07-12"
       },
       "typography.h1.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "editorial",
+        "captured": "2026-12-31"
       },
       "typography.h2.fontSize": {
         "surface_id": "home",
@@ -236,10 +272,10 @@
         "captured": "2026-07-12"
       },
       "typography.h2.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "editorial",
+        "captured": "2026-12-31"
       },
       "typography.body.fontSize": {
         "surface_id": "home",
@@ -260,10 +296,10 @@
         "captured": "2026-07-12"
       },
       "typography.body.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "editorial",
+        "captured": "2026-12-31"
       },
       "typography.caption.fontSize": {
         "surface_id": "home",
@@ -284,10 +320,10 @@
         "captured": "2026-07-12"
       },
       "typography.caption.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "editorial",
+        "captured": "2026-12-31"
       },
       "spacing.xs": {
         "surface_id": "home",
@@ -412,13 +448,6 @@
         "selector": "a 웹에서 예약하기 at :focus-visible, Tab stop 17",
         "captured": "2026-09-29"
       },
-      "components.primary-action.states": {
-        "surface_id": "guide",
-        "source_id": "socar-probe-guide",
-        "method": "live-state-probe",
-        "selector": "a 웹에서 예약하기 (href /rentacar)",
-        "captured": "2026-09-29"
-      },
       "components.primary-action.use": {
         "surface_id": "guide",
         "source_id": "guide-live",
@@ -466,13 +495,6 @@
         "source_id": "home-live",
         "method": "live-inspect",
         "captured": "2026-07-12"
-      },
-      "components.search-action.states": {
-        "surface_id": "home",
-        "source_id": "socar-probe-home",
-        "method": "live-state-probe",
-        "selector": "button 검색 (disabled=true)",
-        "captured": "2026-09-29"
       },
       "components.search-action.use": {
         "surface_id": "home",
@@ -573,13 +595,6 @@
         "selector": "button 맨 위로 at :focus-visible, Tab stop 18",
         "captured": "2026-09-29"
       },
-      "components.floating-control.states": {
-        "surface_id": "guide",
-        "source_id": "socar-probe-guide",
-        "method": "live-state-probe",
-        "selector": "button 맨 위로 in div.tw-fixed",
-        "captured": "2026-09-29"
-      },
       "components.floating-control.use": {
         "surface_id": "home",
         "source_id": "home-live",
@@ -640,13 +655,6 @@
         "source_id": "socar-probe-home",
         "method": "live-state-probe",
         "selector": "a.tw-title2 예약하기 at :focus-visible, Tab stop 2",
-        "captured": "2026-09-29"
-      },
-      "components.nav-link.states": {
-        "surface_id": "home",
-        "source_id": "socar-probe-home",
-        "method": "live-state-probe",
-        "selector": "a.tw-title2 예약하기",
         "captured": "2026-09-29"
       },
       "components.nav-link.use": {
@@ -724,13 +732,6 @@
         "source_id": "socar-probe-home",
         "method": "live-state-probe",
         "selector": "input 대여 장소 검색 at :focus-visible, Tab stop 9, wrapper div.tw-group/input-wrapper",
-        "captured": "2026-09-29"
-      },
-      "components.search-input.states": {
-        "surface_id": "home",
-        "source_id": "socar-probe-home",
-        "method": "live-state-probe",
-        "selector": "input 대여 장소 검색",
         "captured": "2026-09-29"
       },
       "components.search-input.use": {
@@ -936,13 +937,6 @@
         "selector": "a.tw-flex 제주에서 빌리기 at :active",
         "captured": "2026-09-29"
       },
-      "components.jeju-entry-tile.states": {
-        "surface_id": "home",
-        "source_id": "socar-probe-home",
-        "method": "live-state-probe",
-        "selector": "a.tw-flex 제주에서 빌리기 (href /jeju)",
-        "captured": "2026-09-29"
-      },
       "components.jeju-entry-tile.use": {
         "surface_id": "home",
         "source_id": "socar-probe-home",
@@ -992,13 +986,6 @@
         "selector": "surface-3::[data-omd-capture=\"8\"]::state-pressed",
         "captured": "2026-07-12"
       },
-      "components.row-button.states": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"58\"]",
-        "captured": "2026-07-12"
-      },
       "components.row-button.use": {
         "surface_id": "home",
         "source_id": "home-live",
@@ -1046,13 +1033,6 @@
         "source_id": "service-live",
         "method": "computed-style-state-sample",
         "selector": "surface-2::[data-omd-capture=\"21\"]::state-pressed",
-        "captured": "2026-07-12"
-      },
-      "components.footer-link.states": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"73\"]",
         "captured": "2026-07-12"
       },
       "components.footer-link.use": {
@@ -1290,6 +1270,216 @@
         "source_id": "home-live",
         "method": "live-inspect",
         "captured": "2026-07-12"
+      },
+      "colors.surface-soft": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.offer-tint": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.chosen-tint": {
+        "surface_id": "cars-phone",
+        "source_id": "cars-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.heading-strong": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.screen-title": {
+        "surface_id": "cars-phone",
+        "source_id": "cars-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.placeholder": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.hairline-strong": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.tag-blue": {
+        "surface_id": "place-phone",
+        "source_id": "place-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.popular": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.main-offer-title.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.main-offer-title.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.main-offer-title.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.main-offer-title.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.main-offer-title.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.label.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.label.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.label.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.label.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.label.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.shortcut-name.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.shortcut-name.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.shortcut-name.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.shortcut-name.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.shortcut-name.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.notice-note.fontSize": {
+        "surface_id": "place-phone",
+        "source_id": "place-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.notice-note.fontWeight": {
+        "surface_id": "place-phone",
+        "source_id": "place-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.notice-note.lineHeight": {
+        "surface_id": "place-phone",
+        "source_id": "place-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.notice-note.fontFamily": {
+        "surface_id": "place-phone",
+        "source_id": "place-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.notice-note.use": {
+        "surface_id": "place-phone",
+        "source_id": "place-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "rounded.large": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
       }
     }
   },
@@ -1297,14 +1487,14 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 72,
+      "warnings": 78,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 10,
-      "extension-component-property": 53,
+      "unknown-typography-property": 15,
+      "extension-component-property": 45,
       "contrast-ratio": 5,
-      "orphaned-tokens": 4
+      "orphaned-tokens": 13
     },
     "findings": [
       {
@@ -1369,6 +1559,36 @@
       },
       {
         "severity": "warning",
+        "rule": null,
+        "path": "typography.main-offer-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.shortcut-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.small-action.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.notice-note.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
         "rule": "broken-ref",
         "path": "components.primary-action.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
@@ -1394,12 +1614,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.primary-action.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.primary-action.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1414,12 +1628,6 @@
         "rule": "broken-ref",
         "path": "components.search-action.disabled",
         "message": "'disabled' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.search-action.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1466,12 +1674,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.floating-control.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.floating-control.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1502,12 +1704,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.nav-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.nav-link.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1534,12 +1730,6 @@
         "rule": "broken-ref",
         "path": "components.search-input.focus",
         "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.search-input.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1622,12 +1812,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.jeju-entry-tile.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.jeju-entry-tile.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1642,12 +1826,6 @@
         "rule": "broken-ref",
         "path": "components.row-button.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.row-button.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1672,12 +1850,6 @@
         "rule": "broken-ref",
         "path": "components.footer-link.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.footer-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1738,6 +1910,60 @@
         "rule": "orphaned-tokens",
         "path": "colors.hairline",
         "message": "'hairline' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.surface-soft",
+        "message": "'surface-soft' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.offer-tint",
+        "message": "'offer-tint' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.chosen-tint",
+        "message": "'chosen-tint' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.heading-strong",
+        "message": "'heading-strong' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.screen-title",
+        "message": "'screen-title' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.placeholder",
+        "message": "'placeholder' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.hairline-strong",
+        "message": "'hairline-strong' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.tag-blue",
+        "message": "'tag-blue' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.popular",
+        "message": "'popular' is defined but never referenced by any component."
       }
     ]
   },
@@ -1850,10 +2076,16 @@
       "typography.h2.fontSize",
       "typography.body.fontSize",
       "typography.caption.fontSize",
+      "typography.main-offer-title.fontSize",
+      "typography.label.fontSize",
+      "typography.shortcut-name.fontSize",
+      "typography.small-action.fontSize",
+      "typography.notice-note.fontSize",
       "rounded.sm",
       "rounded.action",
       "rounded.card",
-      "rounded.full"
+      "rounded.full",
+      "rounded.large"
     ],
     "order": {
       "": [

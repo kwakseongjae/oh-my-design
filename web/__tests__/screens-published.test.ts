@@ -10,7 +10,7 @@ import EnServicePage, { generateStaticParams as serviceParams } from "@/app/(en)
 import KoServicePage from "@/app/(ko)/ko/screens/[id]/page";
 import { serviceScreensMetadata } from "@/components/screens/metadata";
 import { Home } from "@/components/home/home";
-import { homeModel } from "@/lib/home.server";
+import { homeModel, SCREENS } from "@/lib/home.server";
 import { NO_COUNTS } from "@/lib/popularity";
 import { SiteHeaderA } from "@/components/brand-a/site-header";
 import { screensMetadata } from "@/components/screens/metadata";
@@ -190,6 +190,9 @@ describe("the publishing script (collect)", () => {
     expect(committed.base).toMatch(/^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/screens$/);
     // taken out whole by the owner on 2026-11-22: a later upload must not bring them back unnoticed
     for (const s of committed.services) expect(["kurly", "ohouse"], s.slug).not.toContain(s.slug);
+    // The home names its five by hand. On 2026-12-31 four of them left the list and one picture stood there alone.
+    const phones = committed.services.flatMap((s: Loose) => s.records.filter((r: Loose) => r.width === 390).map((r: Loose) => `${s.slug}/${r.key}`));
+    expect(phones).toEqual(expect.arrayContaining(SCREENS.map(([slug, key]) => `${slug}/${key}`)));
   });
 });
 
@@ -313,10 +316,11 @@ describe("published: the pages", () => {
     for (const locale of ["ja", "zh-tw"] as const) expect(renderToStaticMarkup(createElement(SiteHeaderA, { locale }))).not.toMatch(/\/screens/);
   });
 
-  it("the home prints /screens-img and the small rendition where there is one, never the store's host", () => {
+  it("the home prints /screens-img, never the store's host", () => {
     publish();
     const html = home();
-    expect(html).toContain('src="/screens-img/karrot/390-home.thumb.jpg"');
+    // 29cm's small rendition is older than its still, so the still itself stands there
+    expect(html).toContain('src="/screens-img/29cm/390-home.jpg"');
     expect(html).not.toContain("store.example");
     expect(html).not.toContain("/screens-local/");
   });
