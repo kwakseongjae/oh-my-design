@@ -39,12 +39,15 @@ export function sayLaid(at) { const way = (...sides) => { const side = sides.fin
 const LAID = /^laid (over|under) (?:in the middle|at (?:(top|bottom) (-?[\d.]+)px|middle) (?:(left|right) (-?[\d.]+)px|middle))$/;
 const readLaid = (field) => { const m = LAID.exec(field); return m && { ...(m[1] === "under" ? { under: true } : {}), ...(m[2] ? { [m[2]]: +m[3] } : {}), ...(m[4] ? { [m[4]]: +m[5] } : {}) }; };
 
+/** A text has a name or its words, a picture and a sign say what they are, an icon may; a row, a box and a rule have neither. */
+const isNamed = (kind, what, say) => (kind === "text" ? Boolean(what || say) : say === undefined && (["picture", "app icon", "logo"].includes(kind) ? Boolean(what) : what === undefined || (kind === "icon" && what !== "")));
+
 const SIZE = /^(full|[\d.]+px) × ([\d.]+)px$/;
 /** Back from the file. What it does not understand it says, so that nothing is drawn by luck. */
 export function fromLines(lines) {
   const stack = [], strange = []; let root = null;
   for (const raw of lines) {
-    const m = /^(\s*)- (?:(\d+) × )?(part|box|row|column|text|rule|icon|app icon|logo|picture)(?: \(((?:[^()]|\([^()]*\))*)\)| "([^"]*)")?: (.*)$/.exec(raw), depth = m && m[1].length / 2; if (!m || !m[6].trim() || (depth ? !stack[depth - 1] : root)) { strange.push(raw); continue; }
+    const m = /^(\s*)- (?:(\d+) × )?(part|box|row|column|text|rule|icon|app icon|logo|picture)(?: \(((?:[^()]|\([^()]*\))*)\)| "([^"]*)")?: (.*)$/.exec(raw), depth = m && m[1].length / 2; if (!m || !m[6].trim() || !isNamed(m[3], m[4], m[5]) || (depth ? !stack[depth - 1] : root)) { strange.push(raw); continue; }
     const [, , many, kind, what, say, rest] = m, n = { kind: kind === "part" ? "box" : kind, ...(many ? { n: +many } : {}), children: [] }; if (kind === "text") Object.assign(n, say !== undefined ? { say } : { slot: what }); if (kind === "picture") n.of = what?.split(":")[0]; if (["app icon", "logo"].includes(kind) || (what && (kind === "icon" || (kind === "picture" && what.includes(":"))))) { n.mark = readMark(kind, what ?? ""); if (!n.mark) strange.push(`(${what})  in  ${raw.trim()}`); if (kind !== "picture") n.kind = "icon"; }
     // A comma or a dot inside a shadow stays with it: fields are parted by " · " only.
     for (const field of rest.split(" · ")) {

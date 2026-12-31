@@ -23,7 +23,7 @@ import { koreanOf, prepare, recordOf, sourceOf, textOf } from "../../scripts/fil
 import { renderReference } from "../../scripts/design-md-v3/writer.mjs";
 import { comesBack, lucide } from "../scripts/lib/lucide.mjs";
 import { drawPart, type PartLook } from "@/lib/parts/draw";
-import { drawing, fitting, subjectOf } from "@/lib/parts/drawing.mjs";
+import { drawing, fitting, iconSvg, subjectOf } from "@/lib/parts/drawing.mjs";
 import { fromLines, linesOf, marksOf, readMark, sayMark } from "@/lib/parts/list.mjs";
 import stock from "@/data/stock.json";
 
@@ -53,6 +53,11 @@ describe("a part in words", () => {
   it("says what it does not understand, also a line without a value and one without a place to stand", () => {
     const back = (...lines: string[]) => fromLines(["- part: 10px × 10px", ...lines]).strange; expect(fromLines(["- part: 10px × 10px · sparkling"]).strange).toHaveLength(1); expect(back("  - text (headline): ")).toHaveLength(1); expect(back("  - text (headline): 3 lines")).toHaveLength(1);
     expect(back("    - text (headline): 14px/400 · #111111")).toHaveLength(1); expect(back("   - text (headline): 14px/400 · #111111")).toHaveLength(1); expect(back("- text (headline): 14px/400 · #111111")).toHaveLength(1); expect(fromLines(["  - text (headline): 14px/400 · #111111"]).strange).toHaveLength(1); expect(back("  - text (headline): 14px/400 · #111111")).toEqual([]); expect(marksOf(fromLines(["- part: "]).root as never)).toEqual([]);
+  });
+  it("does not understand a text or a picture without a name, nor words on what has none, and draws nothing of such a list", () => {
+    const bare = { brand: "x", part: "Card", colors: {}, typography: {}, face: "sans-serif", logo: {}, slots: {} }, drawn = (line: string) => [true, false].map((ko) => drawing(`- part: 100px × 100px\n  - ${line}`, { ...bare, ko }, { icons: {}, stock: [] } as never) && "drawn");
+    for (const line of ["text: 14px/400 · brand", "text (): 14px/400 · brand", 'text "": 14px/400 · brand', "picture: 10px × 10px", "picture (): 10px × 10px", "logo: 10px × 10px", "app icon: 10px × 10px", "icon (): 10px × 10px", 'icon "x": 10px × 10px', "row (x): gap 4px", 'rule "x": 10px × 1px · #111111']) expect([line, fromLines(["- part: 100px × 100px", `  - ${line}`]).strange.length, ...drawn(line)]).toEqual([line, 1, null, null]);
+    for (const line of ["text (title): 14px/400 · #111111", 'text "Buy": 14px/400 · #111111', "picture (photo): 10px × 10px", "icon: 10px × 10px", "row: gap 4px"]) expect([line, ...drawn(line)]).toEqual([line, "drawn", "drawn"]);
   });
   it("lets a bare outline hold what lies in it, whichever is painted first", () => {
     const swatch = { ...button, w: 22, h: 22, tree: { box: [0, 0, 60, 60], z: 1, children: [{ box: [0, 0, 22, 22], z: 5, line: "1px solid #000000", radius: 11 }, { box: [3, 3, 16, 16], z: 4, fill: "#3b4e47", radius: 8 }, text([0, 40, 40, 20], "Green")] } }, lines = toLines(insideOf({ ...swatch, w: 60, h: 60 })); expect(lines[1]).toContain("- box: 22px × 22px · content in the middle · row · line"); expect(lines[2]).toMatch(/^ {4}- box: 16px/);
@@ -192,6 +197,8 @@ function elements(html: string) {
 }
 interface Beside { slots: Record<string, string>; samples?: Record<string, Record<string, { ko?: string; en?: string }[]>>; ours?: Record<string, Record<string, { icon?: string | string[]; picture?: string; word?: { ko: string; en: string }; skip?: boolean }>> }
 const besideOf = (id: string) => JSON.parse(readFileSync(resolve(__dirname, `../src/data/brand-parts/${id}.json`), "utf8")) as Beside;
+/** An icon as it is drawn, without what differs from place to place: its size there and the name of its mask. */
+const linesIn = (html: string) => /<svg .*?<\/svg>/.exec(html)?.[0].replace(/ (?:style="[^"]*"|id="[^"]*"|mask="[^"]*")/g, "");
 const said = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot);/g, (_, c: string) => ({ amp: "&", lt: "<", gt: ">", quot: '"' })[c]!);
 
 describe("the files that have parts", () => {
@@ -210,7 +217,7 @@ describe("the files that have parts", () => {
       (function same(n: Node_, el: ReturnType<typeof elements>, at: string, turn = 0) {
         const { style } = el, tall = style.height ?? style["min-height"]; if (typeof n.w === "number") expect([at, style.width]).toEqual([at, n.inset?.[1] === undefined || !style["margin-left"] ? `${n.w}px` : `calc(100% - ${Math.round((n.inset[0] + n.inset[1]) * 10) / 10}px)`]); if (n.h !== undefined) expect([at, tall]).toEqual([at, `${n.h}px`]);
         if (n.kind === "text") { const [, name, line] = /^([a-z][a-zA-Z0-9-]*)?(?:.*? line ([\d.]+)px)?/.exec(n.type!)!, step = steps[name], own = /^([\d.]+)px\/(\d+)/.exec(n.type!); expect([at, style.font?.startsWith(`${step?.fontWeight ?? own![2]} ${step?.fontSize ?? `${own![1]}px`}/${line ? `${line}px` : step?.lineHeight ?? "normal"} `), style.color]).toEqual([at, true, color(n.ink!)]); const word = wordOf(n as never, turn), stands = said(el.html); if (typeof word === "string") expect([at, stands]).toEqual([at, word]); else expect(stands, at).toMatch(word); return; }
-        const sign = ours[marks.indexOf(n) + 1]; if (sign?.word) expect(said(el.html), at).toContain(sign.word[lang]); else if (sign?.picture) expect(el.html, at).toContain(`/stock/${sign.picture}.webp`); else if (sign?.icon) expect(el.html, at).toContain("<svg "); if (n.kind === "icon") return; if (n.pad) expect([at, style.padding]).toEqual([at, n.pad]); if (n.gap) expect([at, style.gap]).toEqual([at, `${n.gap}px`]); if (n.fill && !/gradient/.test(n.fill)) expect([at, style.background]).toEqual([at, color(n.fill)]); if (n.corner) expect([at, style["border-radius"]]).toEqual([at, n.corner === "round" ? "999px" : n.corner]); if (n.shadow) expect([at, style["box-shadow"]?.endsWith(n.shadow)]).toEqual([at, true]); expect(Object.keys(style).filter((k) => /^border(?!-radius)/.test(k)), at).toEqual([]);
+        const sign = ours[marks.indexOf(n) + 1]; if (sign?.word) expect(said(el.html), at).toContain(sign.word[lang]); else if (sign?.picture) expect(el.html, at).toContain(`/stock/${sign.picture}.webp`); else { const mark = (n as { mark?: { icon?: string; app?: string; weight: string } }).mark, name = sign?.icon ? [sign.icon].flat()[turn % [sign.icon].flat().length] : mark?.icon ?? mark?.app, icon = name && (kept.icons as Record<string, unknown>)[name]; /* the very icon, not any */ if (sign?.icon || icon) expect([at, name, linesIn(el.html)]).toEqual([at, name, linesIn(iconSvg(icon, sign?.icon ? "regular" : mark!.weight, ""))]); } if (n.kind === "icon") return; if (n.pad) expect([at, style.padding]).toEqual([at, n.pad]); if (n.gap) expect([at, style.gap]).toEqual([at, `${n.gap}px`]); if (n.fill && !/gradient/.test(n.fill)) expect([at, style.background]).toEqual([at, color(n.fill)]); if (n.corner) expect([at, style["border-radius"]]).toEqual([at, n.corner === "round" ? "999px" : n.corner]); if (n.shadow) expect([at, style["box-shadow"]?.endsWith(n.shadow)]).toEqual([at, true]); expect(Object.keys(style).filter((k) => /^border(?!-radius)/.test(k)), at).toEqual([]);
         const cells = (n as { grid?: unknown }).grid; let i = 0; for (const k of n.children) { for (let c = 0; c < (k.n ?? 1); c++) { expect(el.children[i], at).toBeDefined(); const child = el.children[i++]; same(k, cells ? child.children[0] : child, `${at} > ${k.kind}`, k.n ? c : turn); } } expect([at, el.children.length]).toEqual([at, i]);
       })(p.root as never, elements(html), `${id}, ${p.title}`);
       expect(html).not.toMatch(/undefined|<script|\son[a-z]+=|https?:\/\/(?!www\.w3\.org\/2000\/svg)/); const PUBLIC = resolve(__dirname, "../public");
