@@ -4,7 +4,7 @@
  * button a brief calls the main one, with the file's words for it (docs/agent-doors/main-buttons.md).
  *   node --no-warnings --experimental-strip-types scripts/build-brief-samples.ts [--write]
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { REGISTRY } from "../src/data/registry.generated.ts";
@@ -25,13 +25,13 @@ function sourceOf(entry: (typeof REGISTRY)[number]): BriefSource {
   const markdown = readFileSync(join(web, "references", entry.id, "DESIGN.md"), "utf8");
   const sidecar = JSON.parse(readFileSync(join(web, "references", entry.id, "reference.json"), "utf8"));
   const quality = REFERENCE_QUALITY_BY_ID[entry.id];
-  const page = `${SITE}/design-systems/${entry.id}`;
+  const page = `${SITE}/design-systems/${entry.id}`, words = join(web, "src/data/brand-parts", `${entry.id}.json`);
   return {
     id: entry.id, country: entry.country, name: entry.name, ...(/\p{Script=Hangul}/u.test(entry.displayName) ? { nameKo: entry.displayName } : {}),
     status: quality.status === "legacy_snapshot" ? "legacy" : quality.status, ...(quality.verifiedAt ? { verifiedAt: quality.verifiedAt } : {}),
     urls: { page, raw: `${SITE}/${entry.id}/design.md`, ...(hasKoDetail(entry.country, quality.status) ? { page_ko: `${SITE}/ko/design-systems/${entry.id}` } : {}) },
     frontmatter: (parseV3(markdown) as { frontmatter: Record<string, unknown> }).frontmatter, sections: sectionsOf(markdown),
-    refusedOn: refusalSeen(entry.id) ?? undefined, fromProse: entry.tokens?.source === "prose-derived", substituteMeasurements: sidecar.fonts?.substitutes, readOn: (path) => sidecar.verification_v2?.claims?.[path]?.captured,
+    refusedOn: refusalSeen(entry.id) ?? undefined, fromProse: entry.tokens?.source === "prose-derived", substituteMeasurements: sidecar.fonts?.substitutes, readOn: (path) => sidecar.verification_v2?.claims?.[path]?.captured, ...(existsSync(words) ? { words: JSON.parse(readFileSync(words, "utf8")) } : {}),
   };
 }
 const sources = new Map(REGISTRY.map((entry) => [entry.id, sourceOf(entry)]));

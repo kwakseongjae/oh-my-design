@@ -7,6 +7,7 @@ import { MERGED_REFERENCES, survivingReferenceId } from "@/lib/merged-references
 import { refusalSeen, shutPlaces } from "@/lib/refusing-sites";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { descriptorIndex, hasHangul, searchFields, sectionsOf } from "./search-data.mjs";
+import { partWords } from "@/lib/brand-page/notes.server";
 import { buildBrief, type Brief, type BriefLang, type BriefPurpose } from "@/lib/brief/brief";
 import { namesIn, partsOf } from "@/lib/parts";
 import { mergedSteps, shortStandIns, shortTokens, withoutEvidence } from "./lean";
@@ -339,7 +340,7 @@ export function briefOf(asked: string, options: { lang?: BriefLang; for?: BriefP
   const brief = buildBrief({
     id, country: summary.country, name: summary.name, nameKo: summary.display_name_ko, status: summary.status, verifiedAt: summary.verified_at, urls: summary.urls,
     readOn: (path) => { const day = map(map(map(sidecar.verification_v2).claims)[path]).captured; return typeof day === "string" ? day : undefined; },
-    refusedOn: refusalSeen(id) ?? undefined, shut: shutPlaces(id) ?? undefined, frontmatter, sections, fromProse: entries.get(id)?.tokens?.source === "prose-derived", substituteMeasurements: map(sidecar.fonts).substitutes,
+    refusedOn: refusalSeen(id) ?? undefined, shut: shutPlaces(id) ?? undefined, frontmatter, sections, fromProse: entries.get(id)?.tokens?.source === "prose-derived", substituteMeasurements: map(sidecar.fonts).substitutes, words: partWords(id) ?? undefined,
   }, options);
   return { ...brief, summary };
 }

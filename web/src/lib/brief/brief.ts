@@ -12,6 +12,7 @@
 import { contrastRatio } from "../contrast.ts";
 import { leadColor } from "../lead-color.ts";
 import { isMeasuredSubstitute } from "../mcp/substitutes.ts";
+import { partsOf } from "../parts/index.ts";
 import { mainButtons, type MainButton, type Surface } from "./main-button.ts";
 
 export const BRIEF_LIMIT = 1000;
@@ -49,6 +50,8 @@ export interface BriefSource {
   fromProse?: boolean;
   /** reference.json's fonts.substitutes: brand face -> script -> measurement. */
   substituteMeasurements?: unknown;
+  /** data/brand-parts/<id>.json: `opening` names the part that opens the company's page, and `use` is the Korean of a part's description. */
+  words?: { opening?: string; parts: Record<string, { use: string }> };
 }
 export interface BriefValue { role: string; path: string; value: string }
 /** `notInBrief`: what this brief does not say. The full file may still have it, under a name the rules here do not map. */
@@ -156,6 +159,17 @@ export function rulesOf(source: BriefSource, max = 3): { kind: "do" | "dont"; te
   return taken.sort((a, b) => a.order - b.order).map(({ kind: which, text }) => ({ kind: which, text }));
 }
 
+// ---- the first screen ----------------------------------------------------------------------------------------------
+
+/** What the file says of the part that opens the page, word for word. Which part that is was written down by whoever read the page; it is never told from a title. */
+function openingOf({ words, sections }: BriefSource, lang: BriefLang): { name: string; said: string } | null {
+  const name = words?.opening;
+  const part = name && partsOf(sections.find((s) => s.title === "Components")?.markdown ?? "").find((p) => p.name === name);
+  if (!part) return null;
+  const said = lang === "ko" ? words.parts[name]?.use : part.about;
+  return said ? { name, said } : null;
+}
+
 // ---- the text ------------------------------------------------------------------------------------------------------
 
 /** Where a main button stands, when the file keeps another one elsewhere. */
@@ -172,7 +186,7 @@ const COPY = {
     unverified: "UNVERIFIED: these values have not been re-checked. Not made or approved by the company.",
     refuses: (day: string) => `The company's site refuses automated reading (seen ${day}).`,
     shut: (places: readonly string[], day: string) => `Closed to automated reading: ${places.join(", ")} (seen ${day}).`,
-    canvas: "Canvas", text: "Text", button: "Main button", fill: "fill", label: "label", height: "height", radius: "radius", weight: "weight",
+    opening: "First screen", canvas: "Canvas", text: "Text", button: "Main button", fill: "fill", label: "label", height: "height", radius: "radius", weight: "weight",
     brand: "Brand colour", notButton: "not the main button's colour", fills: (id: string) => `the fill of ${id}`,
     otherButtons: "Buttons: see components in the full file",
     surface: SURFACE_WORDS.en,
@@ -193,7 +207,7 @@ const COPY = {
     unverified: "미검증: 다시 확인하지 않은 값이에요. 회사가 만들거나 승인한 자료가 아니에요.",
     refuses: (day: string) => `회사 사이트가 자동 읽기를 막아요 (${day} 확인).`,
     shut: (places: readonly string[], day: string) => `자동 읽기를 막는 곳: ${places.join(", ")} (${day} 확인).`,
-    canvas: "바탕", text: "글자", button: "대표 버튼", fill: "배경", label: "글자", height: "높이", radius: "모서리", weight: "굵기",
+    opening: "첫 화면", canvas: "바탕", text: "글자", button: "대표 버튼", fill: "배경", label: "글자", height: "높이", radius: "모서리", weight: "굵기",
     brand: "브랜드 색", notButton: "대표 버튼 색이 아님", fills: (id: string) => `${id}의 배경`,
     otherButtons: "버튼: 전문의 components에 있음",
     surface: SURFACE_WORDS.ko,
@@ -350,10 +364,13 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     DO_NOT_INVENT[lang],
   ];
   const rules = rulesOf(source);
+  const opening = openingOf(source, lang);
   let said = shut;
+  let first: string[] = [];
   const compose = (n: number) => {
     const shown = rules.slice(0, n).map((r) => `- ${r.kind === "do" ? t.do : t.dont}: ${r.text}`);
-    const blocks = options.for === "message" ? [shown, ordered] : [ordered, shown];
+    const facts = [...first, ...ordered];
+    const blocks = options.for === "message" ? [shown, facts] : [facts, shown];
     return [[...head, ...(said ? [said] : [])].join("\n"), ...blocks.filter((block) => block.length).map((block) => block.join("\n")), tail.join("\n")].join("\n\n") + "\n";
   };
   // The values, the addresses and the last sentence always fit; whole rules are dropped from the end until all does.
@@ -361,5 +378,8 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
   let shown = rules.length;
   while (shown > 0 && compose(shown).length > BRIEF_LIMIT) shown--;
   if (!shown) notInBrief.push("rules");
+  // The first screen comes on top of all that: where there is no room for it, the brief is the same without it.
+  if (opening) first = [`- ${t.opening}${lang === "ko" ? "" : " "}(${opening.name}): ${opening.said}`];
+  if (compose(shown).length > BRIEF_LIMIT) first = [];
   return { text: compose(shown), values, notInBrief };
 }

@@ -69,6 +69,8 @@ describe("/find.md", () => {
 
   it("ships the files it searches with its function", () => {
     expect(config.outputFileTracingIncludes!["/find.md"]).toEqual(config.outputFileTracingIncludes!["/api/mcp"]);
+    // The brief of the MCP server reads there which part opens a brand's page.
+    expect(config.outputFileTracingIncludes!["/api/mcp"]).toContain("./src/data/brand-parts/*.json");
   });
 });
 
