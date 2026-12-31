@@ -110,6 +110,10 @@ describe("a value the company publishes", () => {
     expect(problems.filter((p: string) => !/states stand only/.test(p))).toEqual([]); const side = JSON.parse(made!.sidecarJson).verification_v2, claim = side.claims["colors.made-up-orange"];
     expect(claim).toMatchObject({ method: "official-doc", selector: POINTER }); expect(side.sources.find((s: { id: string }) => s.id === claim.source_id)).toMatchObject({ kind: "official-doc", url: "https://cdn.jsdelivr.net/npm/@made-up/css@1.2.3/vars.css" });
   });
+  it("takes the last sentence off a line, though what is left stands in the old one", () => {
+    const line = sourceOf("karrot").body.split("\n").find((l: string) => l.startsWith("What Karrot refuses:"))!, put = line.slice(0, line.lastIndexOf(". ") + 1), { problems, made, moved } = prepare("karrot", { ...read({ moves: [{ at: "What Karrot refuses:", put }] }), wrong: [] });
+    expect(problems.filter((p: string) => !/states stand only/.test(p))).toEqual([]); expect(made!.designMd.split("\n")).toContain(put); expect(made!.designMd).not.toContain(line); expect(moved!.map((m: { text: string }) => m.text)).toContain(line);
+  });
   it("reads all three kinds of pointer", () => {
     expect(partsOf("gh:owner/repo@abc123/a/b.json#x.y")).toMatchObject({ url: "https://github.com/owner/repo/blob/abc123/a/b.json", key: "x.y" }); expect(partsOf(published[0].parts[0].at)).toMatchObject({ version: "2.0.0", url: "https://made-up.example/rootage/components/button.json" });
     // A see-through one is written as a browser says it, so that the published value and the one on the page compare.
