@@ -25,7 +25,8 @@
 .hm-head a:not(.kit-pill):hover{text-decoration:underline;text-underline-offset:4px}
 .hm-find{max-width:372px;margin-bottom:18px}
 
-/* one brand taken apart */
+/* one brand taken apart: five cells (a brand none of whose screens are shown) close their second row */
+@media (min-width:761px){.hm-apart>:last-child:nth-child(3n+2){grid-column:span 2}}
 .hm-cell{height:256px;padding:20px 22px}
 .kit .hm-cell h3{font-size:17px;font-weight:620;letter-spacing:-.018em;line-height:1.4}
 .hm-cell>small{display:block}
