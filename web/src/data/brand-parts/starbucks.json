@@ -118,9 +118,119 @@
   "Stars it takes": "필요한 별 개수",
   "benefit": "혜택",
   "what linking brings": "계정을 이으면 얻는 것",
+  "note mark": "1",
   "partner logo": "제휴사 로고",
   "step name": "단계 이름",
   "step text": "단계 설명",
   "way to join": "가입 방법"
+ },
+ "samples": {
+  "Part of the home page, desktop": {
+   "part text": [
+    {
+     "ko": "볕이 드는 창가 자리에서 따뜻한 커피로 하루를 시작해 보세요. 고소한 빵을 곁들이면 아침이 한결 느긋해지고, 잠깐의 여유가 오후까지 이어집니다. 책 한 권을 챙겨 오면 더 좋습니다.",
+     "en": "Start the day with a warm coffee in a seat by the window. Add a fresh pastry and the morning slows down a little, and the calm lasts into the afternoon."
+    }
+   ]
+  },
+  "Part of the home page, phone": {
+   "part text": [
+    {
+     "ko": "볕이 드는 창가 자리에서 따뜻한 커피로 하루를 시작해 보세요. 고소한 빵을 곁들이면 아침이 한결 느긋해지고, 잠깐의 여유가 오후까지 이어집니다.",
+     "en": "Start the day with a warm coffee in a seat by the window. Add a fresh pastry and the morning slows down a little, and the calm lasts into the afternoon."
+    }
+   ]
+  },
+  "Opening of Rewards, phone": {
+   "opening title": [
+    {
+     "ko": "자주 찾는 카페에서 쌓아 가는 작은 즐거움",
+     "en": "Small pleasures that add up at your café"
+    }
+   ],
+   "opening text": [
+    {
+     "ko": "마실 때마다 별이 모이고, 모은 별은 좋아하는 메뉴로 바꿀 수 있습니다. 지금 얼마나 모았는지는 앱에서 바로 보입니다.",
+     "en": "Stars add up with every drink, and you can trade them for something you like. The app shows how many you have so far."
+    }
+   ]
+  },
+  "Status card, phone": {
+   "benefit": [
+    {
+     "ko": "생일에 받는 작은 디저트",
+     "en": "A small treat on your birthday"
+    },
+    {
+     "ko": "마실 때마다 모이는 별",
+     "en": "Stars with every drink"
+    },
+    {
+     "ko": "꾸준히 들르기만 하면 모아 둔 별이 사라지지 않고 그대로 남아 있습니다",
+     "en": "Your Stars stay with you as long as you keep coming by"
+    },
+    {
+     "ko": "가끔은 좋아하는 재료를 더해 나만의 음료로 만들어 보세요",
+     "en": "Now and then, add something you like and make the drink your own"
+    },
+    {
+     "ko": "새 메뉴 소식과 작은 놀이를 남들보다 먼저 만나 보세요",
+     "en": "Hear about new drinks and little games before anyone else does"
+    },
+    {
+     "ko": "카드에 미리 채워 두고 쓰면 별이 조금 더 빨리 모이기 시작합니다",
+     "en": "Stars add up a little faster when your card is topped up"
+    },
+    {
+     "ko": "개인 컵을 가져오면 별을 더",
+     "en": "More Stars with your own cup"
+    }
+   ]
+  },
+  "Partner card, phone": {
+   "what linking brings": [
+    {
+     "ko": "두 계정을 이으면 한쪽에서 쓴 만큼 다른 쪽에도 함께 쌓입니다",
+     "en": "Link the two accounts, and what you do in one also counts in the other"
+    }
+   ]
+  },
+  "Step of Rewards, phone": {
+   "step text": [
+    {
+     "ko": "앱을 열고 이름과 메일 주소를 적으면 됩니다. 이미 계정이 있다면 이 단계를 건너뛰고 바로 다음으로 넘어가세요.",
+     "en": "Open the app and enter your name and mail address. If you already have an account, go straight to the next step."
+    }
+   ]
+  },
+  "How to join, phone": {
+   "way to join": [
+    {
+     "ko": "앱을 내려받아 가입하기",
+     "en": "Join in the app on your phone"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Bar to choose a café, phone": {
+   "2": {
+    "icon": "shopping-bag"
+   }
+  },
+  "Status card, phone": {
+   "1": {
+    "icon": "cake-slice"
+   },
+   "4": {
+    "icon": "wand-sparkles"
+   },
+   "6": {
+    "icon": "coins"
+   },
+   "7": {
+    "icon": "cup-soda"
+   }
+  }
  }
 }

@@ -1,5 +1,5 @@
 {
- "note": "Written by scripts/build-part-icons.mjs from the names in web/references. Lucide, ISC License, Copyright (c) 2026 Lucide Icons and Contributors; some icons derive from Feather, MIT License, Copyright (c) 2013-present Cole Bemis.",
+ "note": "Written by scripts/build-part-icons.mjs from the names in web/references and web/src/data/brand-parts. Lucide, ISC License, Copyright (c) 2026 Lucide Icons and Contributors; some icons derive from Feather, MIT License, Copyright (c) 2013-present Cole Bemis.",
  "icons": {
   "arrow-down-up": {
    "box": [
@@ -81,6 +81,40 @@
     }
    ]
   },
+  "audio-lines": {
+   "box": [
+    2,
+    3,
+    20,
+    18
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"M2 10v3\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M6 6v11\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M10 3v18\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M14 8v7\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M18 5v13\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M22 10v3\"/>",
+     "as": "line"
+    }
+   ]
+  },
   "award": {
    "box": [
     6,
@@ -144,6 +178,32 @@
     {
      "svg": "<path d=\"M9 11v2\"/>",
      "as": "cut"
+    }
+   ]
+  },
+  "cake-slice": {
+   "box": [
+    3,
+    3.25,
+    18,
+    17.75
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"M16 13H3\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M16 17H3\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"m7.2 7.9-3.388 2.5A2 2 0 0 0 3 12.01V20a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-8.654c0-2-2.44-6.026-6.44-8.026a1 1 0 0 0-1.082.057L10.4 5.6\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<circle cx=\"9\" cy=\"7\" r=\"2\"/>",
+     "as": "solid"
     }
    ]
   },
@@ -312,6 +372,58 @@
     {
      "svg": "<circle cx=\"12\" cy=\"12\" r=\"10\"/>",
      "as": "solid"
+    }
+   ]
+  },
+  "coins": {
+   "box": [
+    2,
+    2,
+    20,
+    20
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M15 6h1v4\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"m6.134 14.768.866-.5 2 3.464\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<circle cx=\"16\" cy=\"8\" r=\"6\"/>",
+     "as": "solid"
+    }
+   ]
+  },
+  "cup-soda": {
+   "box": [
+    5,
+    2,
+    14,
+    20
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M5 8h14\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"m12 8 1-6h2\"/>",
+     "as": "line"
     }
    ]
   },
@@ -529,6 +641,40 @@
     }
    ]
   },
+  "landmark": {
+   "box": [
+    3,
+    2,
+    18,
+    20
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"M10 18v-7\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/>",
+     "as": "solid"
+    },
+    {
+     "svg": "<path d=\"M14 18v-7\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M18 18v-7\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M3 22h18\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M6 18v-7\"/>",
+     "as": "line"
+    }
+   ]
+  },
   "layout-grid": {
    "box": [
     3,
@@ -673,6 +819,32 @@
     }
    ]
   },
+  "newspaper": {
+   "box": [
+    2,
+    2,
+    20,
+    20
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"M15 18h-5\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M18 14h-8\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<rect width=\"8\" height=\"4\" x=\"10\" y=\"6\" rx=\"1\"/>",
+     "as": "solid"
+    }
+   ]
+  },
   "phone": {
    "box": [
     2,
@@ -735,6 +907,32 @@
     }
    ]
   },
+  "road": {
+   "box": [
+    2,
+    3,
+    20,
+    18
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"M12 17v4\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M12 5V3\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M12 9v3\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M2.077 18.449A2 2 0 0 0 4 21h16a2 2 0 0 0 1.924-2.55l-4-14A2 2 0 0 0 16 3H8a2 2 0 0 0-1.924 1.45z\"/>",
+     "as": "solid"
+    }
+   ]
+  },
   "router": {
    "box": [
     2,
@@ -769,6 +967,40 @@
     }
    ]
   },
+  "scan-eye": {
+   "box": [
+    3,
+    3,
+    18,
+    18
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<circle cx=\"12\" cy=\"12\" r=\"1\"/>",
+     "as": "hole"
+    },
+    {
+     "svg": "<path d=\"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0\"/>",
+     "as": "solid"
+    }
+   ]
+  },
   "search": {
    "box": [
     3,
@@ -783,6 +1015,28 @@
     },
     {
      "svg": "<circle cx=\"11\" cy=\"11\" r=\"8\"/>",
+     "as": "solid"
+    }
+   ]
+  },
+  "shopping-bag": {
+   "box": [
+    3,
+    2,
+    18,
+    20
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"M16 10a4 4 0 0 1-8 0\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M3.103 6.034h17.794\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/>",
      "as": "solid"
     }
    ]
@@ -1016,6 +1270,48 @@
     {
      "svg": "<circle cx=\"9\" cy=\"7\" r=\"4\"/>",
      "as": "solid"
+    }
+   ]
+  },
+  "wand-sparkles": {
+   "box": [
+    2,
+    2,
+    20,
+    20
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"/>",
+     "as": "solid"
+    },
+    {
+     "svg": "<path d=\"m14 7 3 3\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M5 6v4\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M19 14v4\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M10 2v2\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M7 8H3\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M21 16h-4\"/>",
+     "as": "cut"
+    },
+    {
+     "svg": "<path d=\"M11 3H9\"/>",
+     "as": "cut"
     }
    ]
   }

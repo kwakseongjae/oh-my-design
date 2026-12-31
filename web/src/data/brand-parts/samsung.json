@@ -106,5 +106,37 @@
   "price and discount": "1,250,000원 7%",
   "benefit": "혜택",
   "what one gets": "받는 혜택"
+ },
+ "samples": {
+  "Hero, desktop home": {
+   "one line of the offer": [
+    {
+     "ko": "새해를 준비하는 지금, 오래 쓸 기기를 천천히 골라 보세요",
+     "en": "A good time to choose what you will use for years"
+    }
+   ]
+  },
+  "Product card, phone list": {
+   "product name": [
+    {
+     "ko": "한 손에 들어오는 가벼운 휴대폰, 넓고 밝은 화면, 푸른 색상",
+     "en": "A light phone that fits one hand, wide bright screen, blue"
+    }
+   ],
+   "note": [
+    {
+     "ko": "받는 날짜는 주문한 뒤에 안내합니다. 색은 화면과 조금 다르게 보일 수 있습니다.",
+     "en": "The day of delivery is arranged after the order. Colours may look a little different."
+    }
+   ]
+  },
+  "Benefit card": {
+   "what one gets": [
+    {
+     "ko": "고르기 전에 둘 자리와 쓰임새를 함께 살펴보는 상담",
+     "en": "Talk through how you will use it and where it will stand"
+    }
+   ]
+  }
  }
 }

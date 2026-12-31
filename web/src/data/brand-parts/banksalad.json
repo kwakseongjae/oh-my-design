@@ -132,5 +132,17 @@
   "feature": "상품 특징",
   "way to apply": "비대면",
   "notice": "안내 문장"
+ },
+ "ours": {
+  "One of the first three loans": {
+   "2": {
+    "icon": "landmark"
+   }
+  },
+  "Loan row, loan list": {
+   "1": {
+    "icon": "landmark"
+   }
+  }
  }
 }

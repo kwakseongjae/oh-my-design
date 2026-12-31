@@ -72,7 +72,7 @@
   },
   "Live card, desktop": {
    "title": "라이브 카드, 데스크톱",
-   "use": "실시간으로 인기 있는 채널 하나입니다. 노란 꼬리표는 무료라는 뜻이고, 크고 기울어진 흰 숫자는 순위입니다. 가는 빨간 줄은 방송이 지난 만큼을 보여 줍니다.",
+   "use": "실시간으로 인기 있는 채널 하나입니다. 노란 꼬리표는 무료라는 뜻이고, 크고 굵은 흰 숫자는 순위입니다. 가는 빨간 줄은 방송이 지난 만큼을 보여 줍니다.",
    "on": "#070001"
   },
   "Chat panel, desktop": {
@@ -125,5 +125,58 @@
   "programme title card": "프로그램 제목",
   "video title": "영상 제목",
   "length": "12:34"
+ },
+ "samples": {
+  "Video, phone": {
+   "video title": [
+    {
+     "ko": "올해의 선수에게 듣는 수상 소감",
+     "en": "Winner of the year on the big night"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Opening picture, desktop": {
+   "2": {
+    "skip": true
+   },
+   "3": {
+    "word": {
+     "ko": "작품 제목",
+     "en": "Show title"
+    },
+    "ink": "foreground"
+   }
+  },
+  "Poster, phone": {
+   "2": {
+    "word": {
+     "ko": "단독",
+     "en": "Only here"
+    },
+    "ink": "foreground"
+   }
+  },
+  "Live card, desktop": {
+   "2": {
+    "word": {
+     "ko": "무료",
+     "en": "Free"
+    },
+    "tag": true
+   },
+   "3": {
+    "word": {
+     "ko": "1",
+     "en": "1"
+    }
+   }
+  },
+  "Channel in the list, desktop": {
+   "1": {
+    "picture": "studio"
+   }
+  }
  }
 }

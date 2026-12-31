@@ -162,5 +162,48 @@
   "event name": "행사 이름",
   "first and last day": "2026-11-01 ~ 2026-11-30",
   "copyright line": "저작권 문구"
+ },
+ "samples": {
+  "Shortcut, phone home": {
+   "service": [
+    {
+     "ko": "우리 집 인터넷",
+     "en": "Home internet"
+    }
+   ]
+  },
+  "Bundle tile, phone home": {
+   "bundle name": [
+    {
+     "ko": "온 가족이 함께 쓰는 휴대폰과 인터넷 묶음",
+     "en": "Phones and internet for the whole family together"
+    }
+   ]
+  },
+  "Roaming plans": {
+   "third fact": [
+    {
+     "ko": "아시아와 유럽, 북미의 여러 나라에서 쓸 수 있고 떠나기 전에 신청합니다",
+     "en": "For many countries in Asia, Europe and North America; apply before you leave"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Phone card with its monthly bill, phone list": {
+   "2": {
+    "word": {
+     "ko": "AI 추천",
+     "en": "AI pick"
+    },
+    "ink": "bill-violet"
+   },
+   "3": {
+    "skip": true
+   },
+   "6": {
+    "skip": true
+   }
+  }
  }
 }

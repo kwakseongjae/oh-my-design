@@ -701,7 +701,7 @@ The logo of a partner, what linking the two accounts brings, and a thin-edged bu
   - box: 137.5px × 34px · pad 0px 19.4px 0px 17px · gap 7px · row · line 1px solid primary · corner round · centre · 24.5px after the one before
     - text "View details": phone-action · primary
     - icon (external-link, regular): 12.5px × 12.5px · primary
-  - text (number): 10.5px/400 line 0px track -0.14px · rewards-text · laid over at bottom 104.7px right 61.2px
+  - text (note mark): 10.5px/400 line 0px track -0.14px · rewards-text · laid over at bottom 104.7px right 61.2px
 
 ### Step of Rewards, phone
 

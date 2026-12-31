@@ -311,7 +311,7 @@ Black pages filled with the pictures of shows, white headings, and red on the lo
 
 The home page is black; behind the row of popular live channels lies a dark red glow. A wide picture of one show opens it, a row of round shortcuts follows, and then come rows of upright posters that run past the right edge. The posters carry their titles in the picture, so there is little text besides a white heading over each row. The live page sets a player and its rows beside two charcoal panels, one for the chat and one for the channels. On a phone the sign-in page is a dark navy with a glow of red and teal at the top, and the KBO page opens on a stadium photo that fades into black.
 
-- Charts put a large slanted white numeral beside the foot of a poster, or over the corner of a live picture.
+- Charts put a large white numeral beside the foot of a poster, slanted there, or upright over the corner of a live picture.
 - Small tags on the posters say what one gets: NEW in red, partly free in yellow, for purchase in blue.
 - The sign-in button of the desktop header and the button to join on the sign-in page fade between red and pink. The other buttons of the sign-in page are the same pill in a see-through white.
 - A chosen chip on the KBO page turns white with black letters. A chosen channel tab on the live page gets a see-through white pill.
@@ -487,7 +487,7 @@ One show in a row of posters. The title is part of the picture. On some shows a 
 
 ### Live card, desktop
 
-One of the popular live channels. A yellow tag says that it is free, a large slanted white numeral gives the rank, and the thin red line shows how far the programme has run. 3 stand beside each other, 10px apart.
+One of the popular live channels. A yellow tag says that it is free, a large upright white numeral gives the rank, and the thin red line shows how far the programme has run. 3 stand beside each other, 10px apart.
 
 - part: 258.8px × 209.3px · pad 0px 0px 0.6px · gap 4px
   - picture (photo: still of a broadcast, wide, by the press): full × 145.6px · corner 8.8px · pad 3.8px 0px 0px · pushed apart
