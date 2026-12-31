@@ -3,20 +3,16 @@
  * client (gallery.server.ts fills it) and the pure rules they draw by. No fs and no registry here: the client imports
  * this file.
  *
- * The gallery is one card per service (owner, 2026-11-22: "누르면 들어가서 상세로 보는 형태"; the still b1-services in
- * tools/screen-archive/make-browse-mocks.mjs on the screens branch). Four filters narrow it: country and category from
- * the registry, the device, which decides which stills are shown, and the screen type, which turns the cards into one
- * tile per screen of that type (owner, round 2: "화면 종류 별로도 볼 수 있으면"). A card opens that service's screens
- * page (/screens/<id>); a tile opens it at that screen.
+ * The gallery is one kind of screen at a time, across every service (owner, 2026-12-31: by kind of screen, not by
+ * service): a tile is one screen, and opens its service's screens page (/screens/<id>) at that screen. The device decides
+ * which stills are shown; a type nobody has on a device is not offered there.
  *
- * What a screen is, everywhere it is counted on a card or in a sentence: one screen key of one service with at least
- * one still at any width, which is one card on the item page's tab. The device filter decides which services a view
- * holds (one with no still on that device is left out) and which stills are drawn, not what counts as a screen; in the
- * type view the count is the tiles shown.
+ * What a screen is, everywhere it is counted in a sentence: one screen key of one service with at least one still at any
+ * width, which is one card on the item page's tab. Beside a type the count is the tiles it shows.
  */
 
 import { DEVICES, deviceOf, stillOn, type Device, type ScreenCard, type ScreenStill } from "./model";
-import { OTHER_TYPE, compareTypes, typeFromParam, typeParam } from "./screen-types";
+import { NOT_FOUND_TYPE, OTHER_TYPE, typeFromParam, typeParam } from "./screen-types";
 
 export { DEVICES, deviceOf, stillOn, type Device };
 
@@ -60,13 +56,6 @@ export interface GalleryService {
   devices: Device[];
 }
 
-export interface FilterOption {
-  value: string;
-  label: string;
-  /** Shown beside the label in the open list only. */
-  count?: number;
-}
-
 export interface GalleryModel {
   /** In gallery order (orderServices). */
   services: GalleryService[];
@@ -78,9 +67,6 @@ export interface GalleryModel {
   signedOut: boolean;
   /** Devices with at least one still, mobile first. */
   devices: Device[];
-  /** Countries and categories that have screens, named in this language; "All" is the copy's. */
-  countries: FilterOption[];
-  categories: FilterOption[];
   /** The site publishes screens: the page adds its rights and takedown lines. */
   published: boolean;
 }
@@ -107,68 +93,65 @@ export function screensPageHref(service: Pick<GalleryService, "screensHref" | "d
   return `${service.screensHref}${q}${key ? `#${key}` : ""}`;
 }
 
-// ---- filters ----------------------------------------------------------------------------------------------------
+// ---- what is shown ----------------------------------------------------------------------------------------------
 
 export interface Filter {
-  /** A country code, or null for all. */
-  country: string | null;
   device: Device;
-  /** A category slug, or null for all. */
-  category: string | null;
-  /** A screen type (the walk's Korean word), or null: one card per service. */
+  /** One of the kinds (KINDS); null only when there is nothing to show. */
   type: string | null;
 }
 
-/** The unfiltered view, the canonical page: every country and category, service cards, on mobile when there are
- *  mobile stills. */
-export function defaultFilter(model: Pick<GalleryModel, "devices">): Filter {
-  return { country: null, device: defaultDevice(model.devices), category: null, type: null };
+/** The kinds the gallery is browsed by, in its order (owner-approved mock-up, 2026-12-31); every other type stands under 「기타」. */
+const KINDS = ["홈", "목록", "상세", "카테고리", "검색", "로그인", "이벤트", "고객센터", NOT_FOUND_TYPE, OTHER_TYPE];
+const kindOf = (type: string): string => (type === "검색 결과" ? "검색" : KINDS.includes(type) ? type : OTHER_TYPE);
+
+/** The kinds a device has screens of, and how many. */
+export function kindsOn(model: Pick<GalleryModel, "shots">, device: Device): { type: string; count: number }[] {
+  return KINDS.map((type) => ({ type, count: model.shots.filter((s) => kindOf(s.type) === type && stillOn(s, device)).length })).filter((k) => k.count);
 }
 
-/** Every type the gallery offers: the walk's types except the catch-all 「화면」, in the fixed order. */
-export function galleryTypes(model: Pick<GalleryModel, "shots">): string[] {
-  return [...new Set(model.shots.map((s) => s.type))].filter((t) => t && t !== OTHER_TYPE).sort(compareTypes);
+/** A kind on a device: the one asked for where the device has it, else the device's first. */
+export function filterFor(model: Pick<GalleryModel, "shots">, device: Device, type: string | null = null): Filter {
+  const types = kindsOn(model, device).map((k) => k.type);
+  return { device, type: type && types.includes(type) ? type : (types[0] ?? null) };
 }
 
-/** The filter a URL's query names. Anything it does not know falls back to the default for that filter. */
-export function parseFilter(query: string, model: Pick<GalleryModel, "devices" | "countries" | "categories" | "shots">): Filter {
+/** What the bare address shows, the canonical page. */
+export const defaultFilter = (model: Pick<GalleryModel, "devices" | "shots">): Filter => filterFor(model, defaultDevice(model.devices));
+
+/** The view an address names. Anything it does not know falls back to the default. */
+export function parseFilter(query: string, model: Pick<GalleryModel, "devices" | "shots">): Filter {
   const q = new URLSearchParams(query);
-  const base = defaultFilter(model);
-  const country = q.get("country")?.toUpperCase() ?? null;
-  const device = q.get("device");
-  const category = q.get("category");
-  return {
-    country: country && model.countries.some((c) => c.value === country) ? country : null,
-    device: device && (model.devices as string[]).includes(device) ? (device as Device) : base.device,
-    category: category && model.categories.some((c) => c.value === category) ? category : null,
-    type: typeFromParam(q.get("type"), galleryTypes(model)),
-  };
+  const device = model.devices.find((d) => d === q.get("device")) ?? defaultDevice(model.devices);
+  const type = typeFromParam(q.get("type"), [...KINDS, ...model.shots.map((s) => s.type)]);
+  return filterFor(model, device, type && kindOf(type));
 }
 
-/** The query that names a filter, without "?"; empty for the default view, so the canonical URL stays bare. */
-export function filterQuery(filter: Filter, model: Pick<GalleryModel, "devices">): string {
-  const q = new URLSearchParams();
-  if (filter.country) q.set("country", filter.country.toLowerCase());
-  if (filter.device !== defaultFilter(model).device) q.set("device", filter.device);
-  if (filter.category) q.set("category", filter.category);
-  if (filter.type) q.set("type", typeParam(filter.type));
+/** The query that names a view, without "?"; empty for the default one, so the canonical address stays bare. */
+export function filterQuery(filter: Filter, model: Pick<GalleryModel, "devices" | "shots">): string {
+  const q = new URLSearchParams(), base = defaultFilter(model);
+  if (filter.device !== base.device) q.set("device", filter.device);
+  if (filter.type && filter.type !== base.type) q.set("type", typeParam(filter.type));
   return q.toString();
 }
 
-/** The services a filter's country and category keep, in gallery order. */
-function servicesIn(model: Pick<GalleryModel, "services">, filter: Pick<Filter, "country" | "category">): GalleryService[] {
-  return model.services.filter((s) => (!filter.country || s.country === filter.country) && (!filter.category || s.category === filter.category));
+export interface Tile {
+  service: GalleryService;
+  shot: GalleryShot;
+  still: ScreenStill;
 }
 
-/** The types the type filter lists under the other filters, with how many screens each has on the device, in the
- *  fixed order. The chosen type stays listed (at 0) when the other filters leave none of it. */
-export function typeOptions(model: Pick<GalleryModel, "services" | "shots">, filter: Filter): { type: string; count: number }[] {
-  const slugs = new Set(servicesIn(model, filter).map((s) => s.slug));
-  const n = new Map<string, number>();
-  for (const s of model.shots) if (slugs.has(s.slug) && s.type !== OTHER_TYPE && stillOn(s, filter.device)) n.set(s.type, (n.get(s.type) ?? 0) + 1);
-  if (filter.type && !n.has(filter.type)) n.set(filter.type, 0);
-  return [...n.keys()].sort(compareTypes).map((type) => ({ type, count: n.get(type)! }));
+/** One tile per screen of the kind on the device: services in gallery order, each in its walk's order. */
+export function tilesOf(model: Pick<GalleryModel, "services" | "shots">, { device, type }: Filter): Tile[] {
+  return model.services.flatMap((service) =>
+    model.shots.flatMap((shot) => {
+      const still = shot.slug === service.slug && kindOf(shot.type) === type ? stillOn(shot, device) : null;
+      return still ? [{ service, shot, still }] : [];
+    }),
+  );
 }
+
+// ---- a service's card --------------------------------------------------------------------------------------------
 
 /** The screen types a card prefers, in order: home, then a list, then a detail (owner brief, 2026-11-22). */
 const PREFERRED = ["홈", "목록", "상세", "검색 결과"];
@@ -196,48 +179,6 @@ export function cardPicks<T extends Pick<GalleryShot, "type" | "state" | "stills
 export interface ServiceCard {
   service: GalleryService;
   picks: { shot: GalleryShot; still: ScreenStill }[];
-}
-
-export interface TypeTile {
-  service: GalleryService;
-  shot: GalleryShot;
-  still: ScreenStill;
-}
-
-export type BrowseView =
-  | { kind: "services"; cards: ServiceCard[]; screens: number; services: number }
-  | { kind: "type"; tiles: TypeTile[]; screens: number; services: number };
-
-/** The service cards a filter shows (no type chosen), in gallery order. */
-export function serviceCards(model: Pick<GalleryModel, "services" | "shots">, filter: Filter): ServiceCard[] {
-  return servicesIn(model, filter)
-    .map((service) => ({ service, picks: cardPicks(model.shots.filter((s) => s.slug === service.slug), filter.device) }))
-    .filter((c) => c.picks.length > 0);
-}
-
-/** What a filter shows and the filter row's count: service cards, or, with a type chosen, one tile per screen of that
- *  type on the device (services in gallery order, each in its walk's order). */
-export function browse(model: Pick<GalleryModel, "services" | "shots">, filter: Filter): BrowseView {
-  if (filter.type) {
-    const tiles: TypeTile[] = [];
-    for (const service of servicesIn(model, filter)) {
-      for (const shot of model.shots) {
-        if (shot.slug !== service.slug || shot.type !== filter.type) continue;
-        const still = stillOn(shot, filter.device);
-        if (still) tiles.push({ service, shot, still });
-      }
-    }
-    return { kind: "type", tiles, screens: tiles.length, services: new Set(tiles.map((t) => t.service.slug)).size };
-  }
-  const cards = serviceCards(model, filter);
-  return { kind: "services", cards, screens: cards.reduce((n, c) => n + c.service.count, 0), services: cards.length };
-}
-
-/** Filter options by how many services have them, most first; ties by the order given. */
-export function byCount(values: (string | null)[]): string[] {
-  const n = new Map<string, number>();
-  for (const v of values) if (v) n.set(v, (n.get(v) ?? 0) + 1);
-  return [...n.keys()].sort((a, b) => n.get(b)! - n.get(a)!);
 }
 
 /**

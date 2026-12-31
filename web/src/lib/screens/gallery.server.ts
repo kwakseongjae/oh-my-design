@@ -5,7 +5,7 @@
  *
  * A folder is a service only when its name is a reference id: the gallery's point is the screen beside that
  * company's DESIGN.md, so a walk with no reference behind it is left out rather than named from the walk.
- * Names, countries and categories are the registry's (name on the English page, displayName on the Korean one;
+ * Names and categories are the registry's (name on the English page, displayName on the Korean one;
  * category names as the archive writes them), never the walk's, and the logo is the archive's square mark (markFor).
  */
 
@@ -16,22 +16,11 @@ import { ARCHIVE_COPY } from "@/components/brand-a/copy/r11-archive";
 import { detailHrefFor, hasKoDetail } from "@/lib/i18n/ko-detail";
 import { screensServicePath } from "@/components/screens/copy";
 import { allScreens, screensOf } from "./source.server";
-import { byCount, orderServices, similarServices, type GalleryModel, type GalleryShot, type ServiceScreensModel } from "./gallery";
+import { orderServices, similarServices, type GalleryModel, type GalleryShot, type ServiceScreensModel } from "./gallery";
 import { devicesOf } from "./model";
 
 type Env = Record<string, string | undefined>;
 export type GalleryLocale = "en" | "ko";
-
-/** A country's name in the page's language: the archive's word for the four it names, else Intl's. */
-function countryName(code: string, locale: GalleryLocale): string {
-  const archive = ARCHIVE_COPY[locale].regions as Record<string, string>;
-  if (code !== "all" && code !== "other" && archive[code]) return archive[code];
-  try {
-    return new Intl.DisplayNames([locale], { type: "region" }).of(code === "UK" ? "GB" : code) ?? code;
-  } catch {
-    return code;
-  }
-}
 
 export function readGallery(locale: GalleryLocale, env: Env = process.env): GalleryModel | null {
   const all = allScreens(env);
@@ -81,8 +70,6 @@ export function readGallery(locale: GalleryLocale, env: Env = process.env): Gall
     shot: dates.length ? { from: dates[0], to: dates[dates.length - 1] } : null,
     signedOut: ordered.every((s) => s.model.signedOut),
     devices: devicesOf(shots),
-    countries: byCount(services.map((s) => s.country)).map((value) => ({ value, label: countryName(value, locale) })),
-    categories: byCount(services.filter((s) => s.categoryName).map((s) => s.category)).map((value) => ({ value, label: domains[value] })),
     published: ordered.some((s) => s.model.published),
   };
 }

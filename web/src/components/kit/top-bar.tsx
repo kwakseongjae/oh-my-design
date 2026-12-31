@@ -26,7 +26,7 @@ const COPY = {
 export function TopBar({ locale, section, hrefs, origin = "" }: {
   locale: PageLocale;
   /** The section this page belongs to. */
-  section?: "brands" | "logos" | "connect" | "blog";
+  section?: "brands" | "logos" | "screens" | "connect" | "blog";
   /** Prefix main-site paths when the blog lives on another host. */
   origin?: string;
   /** This page in both languages; a page that exists only in English names only that. Left out on the home, which every language has. */
