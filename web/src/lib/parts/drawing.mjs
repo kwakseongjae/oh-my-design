@@ -93,9 +93,9 @@ const light = (color) => { const m = /^#(..)(..)(..)$/.exec(color ?? "") ?? /^rg
 export function drawing(inside, given, kept) {
   const { root, strange } = fromLines(inside.split("\n")); if (!root || !(root.w > 0) || !root.h || strange.length || !tame(root)) return null;
   const look = { ...given, colors: tamed(given.colors), typography: Object.fromEntries(Object.entries(given.typography).map(([name, t]) => [name, t && typeof t === "object" ? tamed(t) : t])) };
-  const color = (v) => look.colors[v] ?? v, paint = (v) => v.replace(/[a-z][a-zA-Z0-9-]*(?![\w(])/g, (w) => look.colors[w] ?? w), num = (v) => (v === undefined || v === "normal" ? undefined : parseFloat(v));
+  const color = (v) => look.colors[v] ?? v, paint = (v) => v.replace(/[a-z][a-zA-Z0-9-]*(?![\w(])/g, (w) => look.colors[w] ?? w), num = (v) => (v === undefined || v === "normal" ? undefined : parseFloat(v)), /* a line height without a unit is so many times the size */ lineOf = (step) => { const v = num(step.lineHeight); return v && v <= 4 && !/px$/.test(step.lineHeight) ? r1(v * num(step.fontSize)) : v; };
   const typeOf = (said) => {
-    const m = /^([a-z][a-zA-Z0-9-]*)(?: line ([\d.]+)px)?$/.exec(said ?? ""), step = m && look.typography[m[1]]; if (step) return { size: num(step.fontSize), weight: +step.fontWeight, line: m[2] ? +m[2] : num(step.lineHeight), track: num(step.letterSpacing) ?? 0, family: step.fontFamily };
+    const m = /^([a-z][a-zA-Z0-9-]*)(?: line ([\d.]+)px)?$/.exec(said ?? ""), step = m && look.typography[m[1]]; if (step) return { size: num(step.fontSize), weight: +step.fontWeight, line: m[2] ? +m[2] : lineOf(step), track: num(step.letterSpacing) ?? 0, family: step.fontFamily };
     const own = /^([\d.]+)px\/(\d+)(?: line ([\d.]+)px)?(?: track (-?[\d.]+)px)?$/.exec(said ?? ""); return own ? { size: +own[1], weight: +own[2], line: num(own[3]), track: num(own[4]) ?? 0, family: look.face } : { size: 14, weight: 400, track: 0, family: look.face };
   };
   const key = `${look.brand}/${look.part}`, used = [], without = []; let place = 0;
@@ -110,13 +110,16 @@ export function drawing(inside, given, kept) {
   const lettersOn = (n) => n.children.flatMap((k) => (k.kind === "text" ? [color(k.ink)] : k.kind === "box" && k.fill ? [] : lettersOn(k)));
 
   // A sharp shadow around the part is its outline: it is drawn outside the box, and the drawing has room for it.
-  const around = Math.max(0, ...(root.shadow ?? "").split(/,(?![^(]*\))/).map((s) => s.replace(/rgba?\([^)]*\)|#[0-9a-f]+/i, "").trim().split(/\s+/).map(parseFloat)).filter(([, , blur, spread]) => blur === 0 && spread > 0).map((v) => v[3]));
+  const around = Math.max(0, ...(root.shadow ?? "").split(/,(?![^(]*\))/).filter((s) => !/\binset\b/.test(s)).map((s) => s.replace(/rgba?\([^)]*\)|#[0-9a-f]+/i, "").trim().split(/\s+/).map(parseFloat)).filter(([, , blur, spread]) => blur === 0 && spread > 0).map((v) => v[3]));
 
   const html = (function walk(n, parent, again, turn = 0) {
     const row = n.kind === "row" || n.flow === "row", inRow = parent && (parent.kind === "row" || parent.flow === "row"), css = ["box-sizing:border-box", "min-width:0"], styled = (...more) => [...css, ...more].filter(Boolean).join(";").replace(/"/g, "'");
+    const { laid } = n, lying = n.children.filter((k) => k.laid), kidsOf = n.children.filter((k) => !k.laid); if (lying.length) css.push(laid ? "" : "position:relative", "isolation:isolate");
+    // Out of the row: at its place in the box around it, over the rest or under it.
+    if (laid) { css.push("position:absolute", laid.under && "z-index:-1"); for (const [a, b, size, has] of [["top", "bottom", "height", n.h && n.kind !== "box"], ["left", "right", "width", n.w > 0]]) { const side = [a, b].find((s) => laid[s] !== undefined); css.push(...(side ? [`${side}:${laid[side]}px`] : [`${a}:0`, `${b}:0`, `margin-${a}:auto`, `margin-${b}:auto`, !has && `${size}:fit-content`])); } }
     if (n.w === "full") css.push(inRow ? "flex:1 1 0" : "width:100%"); else if (n.w) css.push(`width:${n.w}px`, "flex:none"); if (n.h) css.push(n.kind === "box" ? `min-height:${n.h}px` : `height:${n.h}px`);
     if (n.inset && !inRow) { css.push(`margin-left:${n.inset[0]}px`); if (n.inset[1] !== undefined) css.push(`width:calc(100% - ${r1(n.inset[0] + n.inset[1])}px)`); }
-    if (n.before !== undefined && !again) css.push(`${inRow ? "margin-left" : "margin-top"}:${r1(n.before - (parent.gap ?? 0))}px`); if (n.stands) css.push(`align-self:${{ centre: "center", right: "flex-end", top: "flex-start", bottom: "flex-end" }[n.stands]}`); if (n.opacity) css.push(`opacity:${n.opacity}`);
+    if (n.before !== undefined && !again) css.push(`${inRow ? "margin-left" : "margin-top"}:${r1(n.before - (parent.gap ?? 0))}px`); if (n.stands) css.push(`align-self:${{ centre: "center", right: "flex-end", top: "flex-start", bottom: "flex-end" }[n.stands]}`); if (n.opacity) css.push(`opacity:${n.opacity}`); if (n.turned) css.push(`transform:rotate(${n.turned}deg)`);
     if (n.corner) css.push(`border-radius:${n.corner === "round" ? "999px" : n.corner}`); if (n.fill) css.push(`background:${/gradient/.test(n.fill) ? n.fill : color(n.fill)}`); if (!parent) css.push("overflow:hidden", around && `margin:${around}px`);
     // Room inside a box was measured from its outer edge, so a line takes none of its own: an outline drawn inwards, or a shadow for single sides.
     const lines = n.line?.split(" | ") ?? [], thick = (v) => parseFloat(v) || 0; if (lines.length === 1) css.push(`outline:${paint(n.line)}`, `outline-offset:-${thick(n.line)}px`);
@@ -136,21 +139,24 @@ export function drawing(inside, given, kept) {
         return `<i style="${styled(`background:${n.ink ? color(n.ink) : "#8b93a1"}`, "border-radius:999px;transform:scale(.5);display:block;opacity:.6")}"></i>`;
       }
       if (n.plate) css.push("position:relative", "z-index:-2");
-      if (n.grid) { css.push("display:grid", `grid-template-columns:repeat(${n.grid[0]},1fr)`, `grid-auto-rows:${r1(n.h / n.grid[1])}px`, "overflow:hidden"); const cell = `display:flex;align-items:center;justify-content:center;${n.ruled ? `box-shadow:0 0 0 .5px ${color(n.ruled)}` : ""}`; return `<div style="${styled()}">${n.children.map((k) => Array.from({ length: k.n ?? 1 }, (_, i) => `<div style="${cell}">${walk({ ...k, n: undefined }, n, false, i)}</div>`).join("")).join("")}</div>`; }
+      if (n.grid) { css.push("display:grid", `grid-template-columns:repeat(${n.grid[0]},1fr)`, `grid-auto-rows:${r1(n.h / n.grid[1])}px`, "overflow:hidden"); const cell = `display:flex;align-items:center;justify-content:center;${n.ruled ? `box-shadow:0 0 0 .5px ${color(n.ruled)}` : ""}`; return `<div style="${styled()}">${kidsOf.map((k) => Array.from({ length: k.n ?? 1 }, (_, i) => `<div style="${cell}">${walk({ ...k, n: undefined }, n, false, i)}</div>`).join("")).join("")}${lying.map((k) => walk(k, n, false, turn)).join("")}</div>`; }
       css.push("display:flex", `flex-direction:${row ? "row" : "column"}`, row || n.centred ? "align-items:center" : "align-items:flex-start"); if (n.centred && row) css.push("justify-content:center"); if (n.pad) css.push(`padding:${n.pad}`); if (n.gap) css.push(`gap:${n.gap}px`); if (["row", "column"].includes(n.kind) && !n.stands && !inRow && !n.inset) css.push("width:100%");
       let under = "";
       // An empty box as large as the picture is what the picture lies on: over it, nothing of the picture would be seen.
-      const plate = n.kind === "picture" ? n.children.find((k) => k.kind === "box" && k.fill && !k.children.length && k.h >= n.h * 0.8 && (k.w === "full" || n.w === "full" || k.w >= n.w * 0.8)) : undefined;
+      const plate = n.kind === "picture" ? kidsOf.find((k) => k.kind === "box" && k.fill && !k.children.length && k.h >= n.h * 0.8 && (k.w === "full" || n.w === "full" || k.w >= n.w * 0.8)) : undefined;
       if (n.kind === "picture") {
         const m = n.mark, own = m && pictureFor(n), pale = lettersOn(n).some(light), ground = plate ? "transparent" : n.ground && color(n.ground); if (!own || own.other) lack(m ? `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}` : `picture (${n.of})`, n);
         // The picture lies under what stands on it, and is darker where the letters on it are light.
-        css.push("position:relative", "isolation:isolate", "overflow:hidden", `background:${ground ?? (pale ? "#6d7480" : m?.kind === "logo" ? "transparent" : "#c9ced8")}`);
+        css.push(laid ? "" : "position:relative", "isolation:isolate", "overflow:hidden", `background:${ground ?? (pale ? "#6d7480" : m?.kind === "logo" ? "transparent" : "#c9ced8")}`);
         // A cut-out keeps clear of the letters at the top or the foot of its place, and its own ground, a touch off white, goes.
-        const [head, , foot] = own?.plain && n.children.length && n.pad ? sides(n.pad) : [], room = foot > n.h / 2 ? [r1(n.h - foot), 0] : head > n.h / 2 ? [0, r1(n.h - head)] : [0, 0];
+        const [head, , foot] = own?.plain && kidsOf.length && n.pad ? sides(n.pad) : [], room = foot > n.h / 2 ? [r1(n.h - foot), 0] : head > n.h / 2 ? [0, r1(n.h - head)] : [0, 0];
         if (own) under = `<img src="/stock/${own.name}.webp" width="${own.width}" height="${own.height}" loading="lazy" alt="" style="position:absolute;top:${room[0]}px;left:0;z-index:-1;width:100%;height:${room[0] + room[1] ? `calc(100% - ${room[0] + room[1]}px)` : "100%"};object-fit:${own.plain ? "contain;mix-blend-mode:multiply;filter:brightness(1.06)" : `cover${pale ? ";filter:brightness(.62)" : ""}`}">`;
         else if (m?.kind === "logo") { css.push("align-items:center", "justify-content:center"); const wide = m.shape === "wide", name = look.ko ? look.slots?.[m.shows] ?? m.shows : m.shows[0].toUpperCase() + m.shows.slice(1), em = [...name].reduce((w, c) => w + (c > "\u1100" ? 0.95 : 0.66), 0); if (!wide) css.push("background:#dfe3ea"); under = wide ? `<b style="font:700 ${r1(Math.min(12, n.h * 0.6, n.w > 0 ? n.w / em : 12))}px/1 ${look.face.replace(/"/g, "'")};color:#8b93a1;white-space:nowrap">${esc(name)}</b>` : ""; }
       }
-      const kids = n.children.map((k) => walk(k === plate ? { ...k, plate: true } : k, n, false, turn)); if (n.apart) kids.splice(n.apart, 0, '<i style="flex:1"></i>'); if (n.apart && !row) css.push(n.h ? `height:${n.h}px` : "height:100%");
+      const kids = kidsOf.map((k) => walk(k === plate ? { ...k, plate: true } : k, n, false, turn)); if (n.apart) kids.splice(n.apart, 0, '<i style="flex:1"></i>'); if (n.apart && !row) css.push(n.h ? `height:${n.h}px` : "height:100%");
+      // The room of a row was measured to the pixel; words in another cut of the face are a hair wider, and would end in dots.
+      if (row && !n.apart && kidsOf.some((k) => k.kind === "text")) { const hair = (side, by) => `<i style="flex:none;margin-${side}:${r1(-by - (n.gap ?? 0))}px"></i>`; if (n.centred) kids.unshift(hair("right", 1)); kids.push(hair("left", n.centred ? 1 : 2)); }
+      kids.push(...lying.map((k) => walk(k, n, false, turn)));
       return `<div style="${styled()}">${under}${kids.join("")}</div>`;
     })();
     return !n.n || again ? once : once + Array.from({ length: n.n - 1 }, (_, k) => walk(n, parent, true, k + 1)).join("");

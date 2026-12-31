@@ -9,9 +9,11 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import * as carry from "../../scripts/fill/carry.mjs";
 import * as compiler from "../../scripts/fill/compile.mjs";
 import * as fetching from "../../scripts/fill/fetch.mjs";
+import { readFile_ } from "../../scripts/fill/file.mjs";
 import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
 import { hashOf, lookOf, pagesOf, screensOf } from "../../scripts/fill/look.mjs";
 import * as official from "../../scripts/fill/official.mjs";
+import { elementsOf, pictureOf, readTexts, STYLES, treeOf } from "../../scripts/fill/page-read.mjs";
 import { publishedOf } from "../../scripts/fill/published.mjs";
 import * as sweeping from "../../scripts/fill/sweep.mjs";
 import { prepare, sameFile, sourceOf, stackFor, stacksOf } from "../../scripts/fill/write.mjs";
@@ -223,12 +225,91 @@ describe("a section of the file", () => {
   it("is new where no other has its title", () => { const made = first("One card"); expect(made.problems.filter((p: string) => /stands|twice/.test(p))).toEqual([]); });
 });
 
+describe("what lies where, in a part", () => {
+  type Box = [number, number, number, number]; const tree = (w: number, h: number, children: object[]) => ({ id: 1, kind: "panel", n: 1, x: 0, y: 0, w, h, on: "#ffffff", tree: { box: [0, 0, w, h], z: 1, fill: "#f4f5f6", radius: 5, children } }), box = (b: Box, z: number, fill: string, children: object[] = []) => ({ box: b, z, fill, children }), say = (b: Box, z: number, words: string, own = true) => ({ box: b, z, text: { family: "Pretendard, sans-serif", size: 14, weight: 500, line: b[3], track: 0, color: "#111111", on: "#ffffff", own, runs: [[...b, words, z]] } }), icon = (b: Box, shape: Box, z: number) => ({ box: b, z, picture: "icon", ink: "#111111", shape, sketch: (z % 2 ? "0f" : "f0").repeat(32) }), said = (part: object) => { const lines = toLines(insideOf(part as Any)), { root, strange } = fromLines(lines); expect(strange).toEqual([]); expect(linesOf(root)).toEqual(lines); return lines; }, draw = (lines: string[]) => drawing(lines.filter((l) => !/ icon: /.test(l)).join("\n"), { brand: "x", part: "Card", colors: {}, typography: {}, face: "sans-serif", ko: true, logo: {}, slots: {} }, { icons: {}, stock: [] })!;
+  const PAIR = [box([11, 235, 338, 60], 2, "#ffffff", [say([30, 250, 100, 20], 3, "Wheel")]), box([11, 308, 338, 173], 4, "#ffffff", [say([30, 330, 100, 20], 5, "Roof")])], ARROWS = [box([0, 275, 44, 44], 8, "#1f2d3d"), box([316, 275, 44, 44], 9, "#1f2d3d")];
+  it("keeps the place of a thing laid over others, from the nearest corner of the box it lies in", () => {
+    const lines = said(tree(360, 594, [...PAIR, ...ARROWS])); expect(lines.filter((l) => l.includes("44px × 44px"))).toEqual(["  - box: 44px × 44px · fill #1f2d3d · laid over at middle left 0px", "  - box: 44px × 44px · fill #1f2d3d · laid over at middle right 0px"]); expect(lines[0]).toContain("gap 13px");
+    const bubble = said(tree(350, 621, [box([21, 175, 308, 362], 2, "#f1f2f5", [say([40, 190, 100, 20], 3, "Bill")]), box([230, 525, 99, 30], 9, "#000000", [say([240, 530, 79, 20], 10, "Sold out")]), box([21, 551, 308, 42], 4, "#ffffff", [say([140, 561, 70, 21], 5, "Tell me")])])); expect(bubble.find((l) => l.includes("#000000"))).toMatch(/^ {2}- box: 99px × 30px .*laid over at bottom 66px right 21px$/);
+  });
+  it("in the middle of it, and under it", () => { const seal = said(tree(300, 200, [box([20, 20, 260, 80], 2, "#ffffff"), box([20, 100, 260, 80], 3, "#eeeeee"), box([130, 80, 40, 40], 8, "#ff0000")])); expect(seal.at(-1)).toBe("  - box: 40px × 40px · fill #ff0000 · laid over in the middle"); const low = said(tree(300, 200, [box([100, 60, 180, 90], 2, "#ff0000"), say([20, 80, 200, 20], 5, "One line"), say([20, 110, 200, 20], 6, "Another")])); expect(low.at(-1)).toBe("  - box: 180px × 90px · fill #ff0000 · laid under at bottom 50px right 20px"); });
+  it("and is drawn there, out of the row", () => { const html = draw(said(tree(360, 594, [...PAIR, ...ARROWS]))).html; for (const side of ["left", "right"]) expect(html.match(new RegExp(`position:absolute;top:0;bottom:0;margin-top:auto;margin-bottom:auto;height:fit-content;${side}:0px`, "g"))).toHaveLength(1); expect(html).toMatch(/^<div style="[^"]*position:relative/); });
+  it("gives a sign the distances of its ink, not of the room for a finger", () => { const bar = said(tree(390, 56, [say([20, 18, 60, 20], 2, "Home"), icon([262, 8, 40, 40], [270, 18, 24, 20], 3), icon([302, 8, 40, 40], [312, 18, 20, 20], 4), icon([342, 8, 40, 40], [353, 21, 18, 14], 5)])); expect(bar[0]).toContain("gap 18px"); expect(bar.join()).toContain("21px after the one before"); });
+  it("writes no padding when there is none to name", () => { const lines = said({ ...tree(360, 60, []), tree: { box: [0, 0, 360, 60], z: 1, fill: "#f4f5f6", children: [say([0, 0, 120, 20], 2, "Name"), say([0, 40, 80, 20], 3, "Place")] } }); expect(lines[0]).not.toMatch(/pad\s*(?:·|$)/); });
+  it("gives a line its length where the column around it has none", () => { const menu = said(tree(390, 55, [say([20, 18, 60, 20], 2, "Model"), { box: [350, 19, 20, 18], z: 3, children: [0, 8, 16].map((y) => ({ box: [350, 19 + y, 20, 2], z: 4, fill: "#000000" })) }])); expect(menu.at(-1)).toMatch(/3 × rule: 20px × 2px/); });
+  it("says how far a leaf is turned, and draws it so", () => { const check = said(tree(100, 60, [{ box: [40, 20, 9, 6], z: 2, line: "0 | 0 | 1px solid #111111 | 1px solid #111111", turn: "0.707 -0.707 0.707 0.707" }, { box: [40, 40, 12, 1], z: 3, fill: "#999999", turn: "0.707 0.707 -0.707 0.707" }, { box: [60, 40, 12, 1], z: 3, fill: "#999999", turn: "2 0 0 2" }])); expect(check.join("\n")).toMatch(/box: 9px × 6px .*turned -45°/); expect(check.filter((l) => /rule/.test(l)).map((l) => /turned 45°/.test(l))).toEqual([true, false]); expect(draw(check).html.match(/transform:rotate\((?:-45|45)deg\)/g)).toHaveLength(2); });
+  it("does not call a row centred that begins where the rows around it begin", () => {
+    const row = (y: number, w: number, z: number) => [icon([20, y, 24, 24], [20, y, 24, 24], z), { ...say([60, y, w, 20], z + 1, "A line of words"), text: { ...say([60, y, w, 20], z + 1, "A line of words").text, runs: [[60, y, w, 20, "A line of words", z + 1], [60, y + 20, w - 30, 20, "in two rows", z + 1]] } }], rows = said(tree(300, 200, [box([0, 0, 300, 2], 1, "#111111"), ...row(10, 220, 2), ...row(70, 180, 4), ...row(130, 235, 6)])); expect(rows.filter((l) => /^ {2}- (?:\d × )?row/.test(l)).join("\n")).not.toContain("centre"); expect(rows.join("\n")).toContain("set in 20px");
+    expect(said(tree(300, 100, [...[icon([80, 10, 24, 24], [80, 10, 24, 24], 2), say([112, 12, 108, 20], 3, "Alone")]])).join("\n")).toContain("content in the middle");
+  });
+  it("gives cells beside each other the width in which their words turn over", () => {
+    const cell = (x: number, z: number, words: string[]) => ({ box: [x, 20, 84, 76], z, children: [box([x + 20, 20, 44, 22], z, "#eff2f7"), { box: [x, 60, 84, 18 * words.length], z: z + 1, text: { ...say([0, 0, 1, 18], z, "").text, align: "center", runs: words.map((w, i) => [x + 42 - w.length * 3, 62 + 18 * i, w.length * 6, 14, w, z + 1]) } }] }), lines = said(tree(252, 130, [cell(0, 2, ["Roof"]), cell(84, 4, ["Sound of the", "engine"]), cell(168, 6, ["Camera"])]));
+    expect(lines[1]).toMatch(/^ {2}- 3 × box: 84px × 76px/); expect(lines.join("\n")).not.toMatch(/column/); expect(said(tree(252, 130, [cell(0, 2, ["Roof"]), cell(84, 4, ["Sound"]), cell(168, 6, ["Camera"])])).join("\n")).not.toContain("box: 84px");
+  });
+  it("draws a line height without a unit as so many times the size, on the page and in the sheet", () => {
+    const step = (lineHeight: unknown) => drawing("- part: 200px × 60px · fill #ffffff\n  - text \"Go\": body · #111111", { brand: "x", part: "Card", colors: {}, typography: { body: { fontSize: "16px", fontWeight: 400, lineHeight } }, face: "sans-serif", ko: true, logo: {}, slots: {} }, { icons: {}, stock: [] })!.html; for (const line of [1.5, "1.5", "24px"]) expect(step(line)).toContain("16px/24px");
+    const file = readFile_("---\nname: X\ntypography:\n  body:\n    fontSize: 16px\n    fontWeight: 400\n    lineHeight: 1.5\n  title:\n    fontSize: 20px\n    fontWeight: 700\n    lineHeight: 28px\n---\n\n# X\n") as Any; expect(file.type.map((t: Any) => t.line)).toEqual([24, 28]);
+  });
+  it("leaves a hair of room in a row, or a text in another cut of its face ends in dots", () => {
+    const row = (more: string, kids = "  - text \"Rate\": 16px/700 line 26px · #111111\n  - text \"Limit\": 16px/700 line 26px · #888888") => draw([`- part: 118px × 26px · ${more}row`, ...kids.split("\n")]).html, end = /<i style="flex:none;margin-left:-13px"><\/i><\/div>$/; expect(row("gap 11px · ")).toMatch(end); expect(row("content in the middle · gap 11px · ")).toMatch(/^<div[^>]*><i style="flex:none;margin-right:-12px"><\/i>.*<i style="flex:none;margin-left:-12px"><\/i><\/div>$/);
+    expect(row("gap 11px · pushed apart · ")).not.toMatch(/margin-(?:left|right):-/); expect(row("gap 11px · ", "  - box: 20px × 20px · fill #111111\n  - box: 20px × 20px · fill #222222")).not.toMatch(/margin-(?:left|right):-/);
+  });
+  it("draws no room for a line that lies inside", () => { const of = (shadow: string) => draw([`- part: 100px × 40px · fill #ffffff · shadow ${shadow}`]); expect(of("rgb(50, 131, 253) 0px 0px 0px 1px inset").width).toBe(100); expect(of("rgb(50, 131, 253) 0px 0px 0px 1px").width).toBe(102); });
+});
+
 describe("a part that does not fill its frame", () => {
   const words = (x: number, y: number) => ({ box: [x, y, 60, 18], z: 3, text: { family: "Pretendard, sans-serif", size: 14, weight: 700, line: 18, track: 0, color: "#111111", on: "#ffffff", own: true, runs: [[x, y, 60, 18, "Book now", 3]] } }), SHADE = "rgba(0, 120, 255, 0.2) 0px 4px 12px 0px";
   const said = (w: number, h: number, tree: object) => toLines(insideOf({ id: 1, kind: "stays in place", n: 1, x: 0, y: 0, w, h, on: "#ffffff", tree: { z: 1, ...tree } }));
   it("keeps its ground, its corner and its shadow", () => { const bar = said(760, 54, { box: [24, 0, 712, 54], fill: "#ffffff", radius: 999, shadow: SHADE, children: [words(330, 18)] }); expect(bar[0]).toMatch(/^- part: 760px × 54px/); expect(bar[0]).not.toMatch(/fill|shadow|corner/); expect(bar[1]).toContain("712px × 54px"); for (const field of ["fill #ffffff", "corner round", `shadow ${SHADE}`]) expect(bar[1]).toContain(field); });
   it("does not lend them to the room around it", () => { const sheet = said(390, 844, { box: [0, 544, 390, 300], fill: "#fcfcfc", radius: "12 12 0 0", children: [words(20, 560)] }); expect(sheet[0]).not.toContain("fill"); expect(sheet[1]).toContain("× 300px"); expect(sheet[1]).toContain("fill #fcfcfc"); expect(said(390, 72, { box: [20, 4, 350, 48], fill: "rgba(51, 55, 63, 0.9)", radius: 16, children: [words(40, 20)] }).join()).toContain("fill rgba(51, 55, 63, 0.9)"); });
   it("and one that does has them as before", () => { const card = said(200, 60, { box: [0, 0, 200, 60], fill: "#eeeeee", radius: 8, children: [words(20, 20)] }); expect(card).toHaveLength(2); expect(card[0]).toContain("fill #eeeeee · corner 8px"); });
+});
+
+describe("places the script names by their form", () => {
+  it("can be named apart when a part has two of one", () => {
+    const n = (y: number, words: string, size = 14) => ({ box: [10, y, 60, 20], z: y, text: { family: "Pretendard, sans-serif", size, weight: 400, line: 20, track: 0, color: "#111111", on: "#ffffff", runs: [[10, y, 60, 20, words, y]] } }), steps = { id: 1, kind: "card", n: 1, x: 0, y: 0, w: 200, h: 120, on: "#ffffff", tree: { box: [0, 0, 200, 120], z: 1, fill: "#fafafa", children: [n(10, "01"), n(50, "02"), n(90, "38,000원", 16)] } };
+    folder({ parts: [steps] }); const of = (words: object) => compile({ parts: [{ ...reading.parts[0], words }] }), two = of({ "number 1": { en: "first step", ko: "01" }, "number 2": { en: "second step", ko: "02" }, price: { en: "price of it", ko: "12,000원" } }); expect(two.wrong).toEqual([]); expect(two.parts[0].lines.join()).toMatch(/text \(first step\).*text \(second step\).*text \(price of it\)/); expect(of({ number: { en: "step", ko: "01" } }).wrong.join()).toContain("number 1"); expect(of({ "number 3": { en: "step", ko: "03" } }).wrong).toHaveLength(1); folder();
+  });
+});
+
+describe("a sign without a file", () => {
+  /** One element in a bar: `own` are its styles, `words` what its font draws. */
+  const sign = (box: number[], own: Record<string, string>, words = "") => {
+    const strings = [""], at = (s: string) => { const i = strings.indexOf(s); return i < 0 ? strings.push(s) - 1 : i; }, style = (more: Record<string, string> = {}) => STYLES.map((name: string) => at(({ display: "block", position: "static", visibility: "visible", opacity: "1", "overflow-x": "visible", "overflow-y": "visible", transform: "none", "font-size": "18px", "font-family": "Signs", "font-weight": "400", "line-height": "18px", color: "rgb(17, 17, 17)", ...more } as Record<string, string>)[name] ?? "")), none = { index: [], value: [] }, text = words ? [3] : [];
+    const doc = { nodes: { parentIndex: [-1, 0, 1, ...text.map(() => 2)], nodeType: [1, 1, 1, ...text], nodeName: ["html", "body", "i", "#text"].slice(0, 3 + text.length).map(at), backendNodeId: [1, 2, 3, 4], attributes: [[], [], [], []], pseudoType: none, currentSourceURL: none }, layout: { nodeIndex: [0, 1, 2, ...text], bounds: [[0, 0, 390, 60], [0, 0, 390, 60], box, box], text: [-1, -1, -1, at(words)], paintOrders: [0, 1, 2, 3], styles: [style(), style({ "background-color": "rgb(255, 255, 255)" }), style(own), []] }, textBoxes: { layoutIndex: text, bounds: text.map(() => box), start: text.map(() => 0), length: text.map(() => words.length) } }, page = { width: 390, height: 60, fold: 60 }, els = elementsOf({ strings, documents: [doc] }, page), el = els.find((e: Any) => e.name === "i");
+    return { kind: pictureOf(el), ink: treeOf(el, [0, 0, 390, 60]) as Any, texts: readTexts(els) };
+  };
+  it("is one all the same: a letter of an icon font, a triangle made of borders", () => {
+    const glyph = sign([13, 12, 18, 18], {}, "\ue600"); expect(glyph.kind).toBe("icon"); expect(glyph.ink).toMatchObject({ picture: "icon", ink: "#111111" }); expect(glyph.ink.text).toBeUndefined(); expect(glyph.texts).toEqual([]); expect(sign([13, 12, 18, 18], {}, "A").kind).toBeNull();
+    const side = (name: string, w: string, c: string) => ({ [`border-${name}-width`]: w, [`border-${name}-style`]: "solid", [`border-${name}-color`]: c }), none = "rgba(0, 0, 0, 0)", black = "rgb(0, 0, 0)", arrow = sign([20, 20, 8, 5], { ...side("top", "5px", black), ...side("left", "4px", none), ...side("right", "4px", none) }); expect(arrow.kind).toBe("icon"); expect(arrow.ink).toMatchObject({ picture: "icon", ink: "#000000" }); expect(arrow.ink.line).toBeUndefined();
+    expect(sign([20, 20, 80, 5], { ...side("top", "5px", black) }).kind).toBeNull();
+  });
+});
+
+describe("a step the file has", () => {
+  it("is found again when its line height has no unit", () => {
+    const at = join(home, "read/look.json"), step = { family: "Made Up Sans", size: 16, weight: 400, line: 24, track: 0 }; folder(); writeFileSync(at, JSON.stringify({ ...JSON.parse(readFileSync(at, "utf8")), steps: [{ at: "t1", ...step, share: 1, on: ["form"] }] }));
+    const had = (lineHeight: unknown) => ({ typography: { body: { fontSize: "16px", fontWeight: 400, lineHeight } } }), of = (name: string, lineHeight: unknown) => compile({ type: [{ at: "t1", name, use: ko("text") }] }, had(lineHeight)).wrong.join(); for (const line of [1.5, "1.5", "24px"]) { expect(of("home-text", line)).toContain("already called body"); expect(of("body", line)).toBe(""); } expect(of("home-text", 1.4)).toBe(""); folder();
+  });
+  it("also when that was rounded, and not when the letters stand closer", () => {
+    const at = join(home, "read/look.json"), of = (step: object, had: object, name = "home-title") => { folder(); writeFileSync(at, JSON.stringify({ ...JSON.parse(readFileSync(at, "utf8")), steps: [{ at: "t1", family: "Made Up Sans", weight: 700, track: 0, ...step, share: 1, on: ["form"] }] })); const { wrong } = compile({ type: [{ at: "t1", name, use: ko("text") }] }, { typography: { h1: { fontWeight: 700, ...had } } }); folder(); return wrong.join(); };
+    expect(of({ size: 26, line: 36 }, { fontSize: "26px", lineHeight: 1.38 })).toContain("already called h1"); expect(of({ size: 26, line: 36 }, { fontSize: "26px", lineHeight: "35.88px" })).toBe(""); // px were not rounded so
+    const tight = { fontSize: "16px", lineHeight: 1.625, letterSpacing: "-0.08px" }; expect(of({ size: 16, line: 26, track: -0.08 }, tight)).toContain("already called h1"); expect(of({ size: 16, line: 26 }, tight)).toBe(""); expect(of({ size: 16, line: 26 }, tight, "h1")).toContain("h1 is already"); expect(of({ size: 16, line: 26, track: -0.08 }, { ...tight, letterSpacing: "-0.005em" })).toContain("already called h1");
+  });
+  it("gains what it did not say, from where that was read, and keeps the rest", () => {
+    const { fm } = sourceOf("karrot") as Any, [name, was] = Object.entries(fm.tokens.typography as Record<string, Any>).find(([, t]) => t.size && t.use && t.family && t.tracking === undefined)!, from = { kind: "screen", screen: "form", surface: "product", url, date: "2026-12-31", viewport: "phone" };
+    const made = prepare("karrot", { ...compile(), type: [{ name, size: parseFloat(was.size), weight: +was.weight, line: 7, track: -0.5, family: "Another Face", use: { en: "Our words.", ko: "말" }, from }] }) as Any; expect(made.problems).toEqual([]);
+    const { claims, sources } = JSON.parse(made.made.sidecarJson).verification_v2, before = JSON.parse(readFileSync(join(__dirname, "../references/karrot/reference.json"), "utf8")).verification_v2.claims, step = parseV3(made.made.designMd).frontmatter.typography[name], old = parseV3(readFileSync(join(__dirname, "../references/karrot/DESIGN.md"), "utf8")).frontmatter.typography[name];
+    expect(step).toEqual({ ...old, letterSpacing: "-0.5px" }); const added = claims[`typography.${name}.letterSpacing`]; expect(sources.find((s: Any) => s.id === added.source_id).url).toBe(url); expect(claims[`typography.${name}.fontSize`]).toEqual(before[`typography.${name}.fontSize`]);
+  });
+  it("is the same in a list whatever comes after its first face", () => {
+    const words = (family: string) => ({ id: 1, kind: "card", n: 1, x: 0, y: 0, w: 200, h: 60, on: "#ffffff", tree: { box: [0, 0, 200, 60], z: 1, fill: "#fafafa", children: [{ box: [10, 10, 60, 24], z: 2, text: { family, size: 16, weight: 400, line: 24, track: 0, color: "#111111", on: "#fafafa", own: true, runs: [[10, 10, 60, 24, "Go", 3]] } }] } }), at = join(home, "read/look.json");
+    const of = (family: string) => { folder({ parts: [words(family)] }); writeFileSync(at, JSON.stringify({ ...JSON.parse(readFileSync(at, "utf8")), steps: [{ at: "t1", family: "Made Up Sans, sans-serif", size: 16, weight: 400, line: 24, track: 0, share: 1, on: ["form"] }] })); const c = compile({ type: [{ at: "t1", name: "body", use: ko("text") }] }); folder(); return c.parts[0].lines.join(); }; expect(of("made up sans, made up sans Fallback")).toContain(": body"); expect(of("Another, sans-serif")).toContain("16px/400");
+  });
+});
+
+describe("the day of a reading", () => {
+  it("is the one in Seoul, in every claim and in the words of the page", () => { folder({ page: { read: "2026-12-30T19:20:37.777Z" } }); const c = compile({ colors: [{ at: "c1", name: "made-up-green", role: "accent", use: ko("the button") }] }); folder(); expect([c.read, c.colors[0].from.date, c.sweeps[0].date, c.layout[0].date]).toEqual(Array(4).fill("2026-12-31")); });
 });
 
 describe("the Korean of what a picture shows", () => {

@@ -47,7 +47,7 @@ const onDisk = (html) => html.replace(/url\('(\/brand-svg\/[^']+)'\)/g, (_, at) 
 /** Back from the file: tokens, and every part written as a list. */
 export function readFile_(text) {
   const { front, body } = split(text), num = (v) => (v === undefined ? undefined : parseFloat(v));
-  const colors = Object.entries(front.colors ?? {}).map(([name, value]) => ({ name, value: String(value) })), type = Object.entries(front.typography ?? {}).map(([name, t]) => ({ name, family: t.fontFamily ?? "sans-serif", size: num(t.fontSize), weight: +t.fontWeight, line: num(t.lineHeight), track: num(t.letterSpacing) ?? 0, use: t.use }));
+  const colors = Object.entries(front.colors ?? {}).map(([name, value]) => ({ name, value: String(value) })), type = Object.entries(front.typography ?? {}).map(([name, t]) => ({ name, family: t.fontFamily ?? "sans-serif", size: num(t.fontSize), weight: +t.fontWeight, line: num(t.lineHeight) <= 4 && !/px$/.test(t.lineHeight) ? Math.round(num(t.lineHeight) * num(t.fontSize) * 100) / 100 : num(t.lineHeight), track: num(t.letterSpacing) ?? 0, use: t.use }));
   const parts = body.split(/\n(?=### )/).flatMap((block) => { const lines = block.split("\n"), at = lines.findIndex((l) => l.startsWith("- part:")); if (at < 0) return []; let to = at; while (to < lines.length && /^\s*- /.test(lines[to])) to++; const list = lines.slice(at, to), { root, strange } = fromLines(list); return [{ title: lines[0].slice(4), lines: list, root, strange }]; });
   return { colors, type, parts, components: Object.keys(front.components ?? {}).length, rounded: Object.keys(front.rounded ?? {}).length, spacing: Object.keys(front.spacing ?? {}).length };
 }

@@ -152,7 +152,7 @@ type Node_ = { kind: string; n?: number; w?: number | "full"; h?: number; pad?: 
 /** The elements of a drawing, each with its style and what it holds; the filler between two pushed apart is left out. */
 function elements(html: string) {
   type El = { style: Record<string, string>; children: El[] }; const root: El = { style: {}, children: [] }, stack = [root];
-  for (const [, end, tag, attrs] of html.matchAll(/<(\/?)(div|span|i)\b([^>]*)>/g)) { if (end) { stack.pop(); continue; } const style = Object.fromEntries((/style="([^"]*)"/.exec(attrs)?.[1] ?? "").split(/;(?![^(]*\))/).filter(Boolean).map((v) => [v.slice(0, v.indexOf(":")), v.slice(v.indexOf(":") + 1)])), el: El = { style, children: [] }; if (!(tag === "i" && attrs.includes('"flex:1"'))) stack.at(-1)!.children.push(el); stack.push(el); }
+  for (const [, end, tag, attrs] of html.matchAll(/<(\/?)(div|span|i)\b([^>]*)>/g)) { if (end) { stack.pop(); continue; } const style = Object.fromEntries((/style="([^"]*)"/.exec(attrs)?.[1] ?? "").split(/;(?![^(]*\))/).filter(Boolean).map((v) => [v.slice(0, v.indexOf(":")), v.slice(v.indexOf(":") + 1)])), el: El = { style, children: [] }; if (!(tag === "i" && /"flex:(?:1"|none;margin-(?:left|right):-)/.test(attrs))) /* room between or after what is drawn */ stack.at(-1)!.children.push(el); stack.push(el); }
   return root.children[0];
 }
 
