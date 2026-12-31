@@ -1,0 +1,8 @@
+{
+  "note": "Files of a company's own logo that stand only where a part of its screens is drawn (lib/parts), taken from the page that the part is of. They are not in the collection (brand-logos.json): the logo pages and the logo tool do not hand them out.",
+  "files": {
+    "banksalad": { "combined": { "ref": "brand-svg/banksalad/combined.png", "width": 897, "height": 144, "source_url": "https://www.banksalad.com/", "seen": "2026-12-31" } },
+    "karrot": { "combined": { "ref": "brand-svg/karrot/combined-latin.svg", "width": 300, "height": 114, "source_url": "https://www.karrotmarket.com/", "seen": "2026-12-31" } },
+    "starbucks": { "symbol": { "ref": "brand-svg/starbucks/symbol.svg", "width": 62, "height": 62, "source_url": "https://www.starbucks.com/", "seen": "2026-12-31" } }
+  }
+}

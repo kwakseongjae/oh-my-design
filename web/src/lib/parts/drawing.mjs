@@ -62,10 +62,10 @@ export function fitting(mark, ground, stock) {
   return stock.filter((s) => (drawn ? s.kind === "drawing" : s.kind !== "drawing" && (shot ? s.plain : !s.plain || pale(ground)))).map((s) => ({ s, words: new Set(s.words.flatMap((w) => w.split(" ")).map(single)) })).filter(({ words }) => thing.length && thing.every((w) => words.has(w))).map(({ s, words }) => ({ name: s.name, plain: s.plain, width: s.width ?? 800, height: s.height ?? 800, near: rest.filter((w) => words.has(w)).length })).sort((a, b) => b.near - a.near);
 }
 
-/** A company's logo files by kind, out of its record in data/brand-logos.json: those of the collection, then those of its editions elsewhere. */
-export function logoFiles(record) {
+/** A company's logo files by kind: those of the collection (data/brand-logos.json), then those kept for its parts alone (data/part-logos.json). */
+export function logoFiles(variants, forParts) {
   const files = {};
-  for (const [kind, v] of [record?.variants, record?.elsewhere].flatMap((of) => Object.entries(of ?? {}))) if (!v.dark_bg) (files[kind] ??= []).push({ src: `/${v.ref}`, width: v.width, height: v.height });
+  for (const [kind, v] of [variants, forParts].flatMap((of) => Object.entries(of ?? {}))) if (!v.dark_bg) (files[kind] ??= []).push({ src: `/${v.ref}`, width: v.width, height: v.height });
   return files;
 }
 
@@ -103,7 +103,7 @@ export function drawing(inside, given, kept) {
   /** Another picture each time while others fit, the nearest of them first; among equals the hash of brand, part and place decides. */
   const pictureFor = (n) => {
     // Where no picture of ours shows the thing itself, another of them stands in, and the place is named in `without`: never one of a person, who would be taken for the author.
-    const near = fitting(n.mark, n.ground && color(n.ground), kept.stock), other = near.length || !["photo", "film"].includes(n.mark.kind) || isShot(n.mark) ? [] : kept.stock.filter((s) => !s.plain && s.kind !== "drawing" && !s.words.includes("person")).map((s) => ({ name: s.name, width: s.width ?? 800, height: s.height ?? 800, near: 0, other: true })), list = near.length ? near : other, at = `${key}/${place++}`; if (!list.length) return null;
+    const near = fitting(n.mark, n.ground && color(n.ground), kept.stock), other = near.length || !["photo", "film"].includes(n.mark.kind) || isShot(n.mark) ? [] : kept.stock.filter((s) => !s.plain && s.kind !== "drawing" && !s.people && !s.words.includes("person")).map((s) => ({ name: s.name, width: s.width ?? 800, height: s.height ?? 800, near: 0, other: true })), list = near.length ? near : other, at = `${key}/${place++}`; if (!list.length) return null;
     const least = Math.min(...list.map((p) => used.filter((u) => u === p.name).length)), left = list.filter((p) => used.filter((u) => u === p.name).length === least), best = left.filter((p) => p.near === left[0].near).sort((a, b) => numberOf(`${at}/${a.name}`) - numberOf(`${at}/${b.name}`))[0]; used.push(best.name); return best;
   };
   /** Letters that lie on the picture itself, not on a box in it. */
