@@ -537,8 +537,12 @@ A row over the videos of the KBO page. The chosen chip is white with bold black 
 - part: 358px × 45px · pad 9px 0px 0px · content in the middle · gap 7px · row
   - box: 59.9px × 36px · content in the middle · row · fill foreground · line 1px solid rgba(255, 255, 255, 0.1) · corner round
     - text "전체": chip-chosen · canvas
-  - 3 × box: 85.8px × 36px · content in the middle · row · fill chip-fill · line 1px solid rgba(255, 255, 255, 0.1) · corner round
-    - text "다시보기 | 하이라이트 | 주요 장면": chip · foreground-soft
+  - box: 85.8px × 36px · content in the middle · row · fill chip-fill · line 1px solid rgba(255, 255, 255, 0.1) · corner round
+    - text "다시보기": chip · foreground-soft
+  - box: 98.8px × 36px · content in the middle · row · fill chip-fill · line 1px solid rgba(255, 255, 255, 0.1) · corner round
+    - text "하이라이트": chip · foreground-soft
+  - box: 89.6px × 36px · content in the middle · row · fill chip-fill · line 1px solid rgba(255, 255, 255, 0.1) · corner round
+    - text "주요 장면": chip · foreground-soft
 
 ### Video, phone
 

@@ -335,6 +335,13 @@ describe("what is said once stands for each of them", () => {
   it("a product shot has the ground it was read on, also a black one", () => { const shot = (by: string) => drawing(`- part: 90px × 90px\n  - picture (photo: phone on black, square, product shot on ${by}): 60px × 60px`, { brand: "x", part: "Card", colors: {}, typography: {}, face: "sans-serif", ko: true, logo: {}, slots: {} }, { icons: {}, stock: [{ name: "phone", words: ["phone"], plain: true }] })!.html; expect(shot("#000000")).toContain("background:#000000"); expect(shot("#000000")).not.toContain("#6d7480"); });
 });
 
+describe("things of one look and another size", () => {
+  const chip = (x: number, w: number, words: string) => ({ box: [x, 10, w, 36], z: 3, fill: "#262626", radius: 18, children: [{ box: [x + 16, 18, w - 32, 20], z: 5, text: { family: "Pretendard, sans-serif", size: 14, weight: 400, line: 20, track: 0, color: "#ffffff", on: "#262626", own: true, runs: [[x + 16, 18, w - 32, 20, words, 5]] } }] });
+  const said = (...wide: number[]) => { let x = 10; const children = wide.map((w, i) => { const c = chip(x, w, ["Again", "Highlights", "Scenes"][i]); x += w + 6; return c; }); return toLines(insideOf({ id: 1, kind: "panel", n: 1, x: 0, y: 0, w: 390, h: 56, on: "#000000", tree: { box: [0, 0, 390, 56], z: 1, children } } as Any)).join("\n"); };
+  it("are written one by one, each with its own", () => { const list = said(85.8, 98.8, 89.6); for (const w of [85.8, 98.8, 89.6]) expect(list).toContain(`box: ${w}px × 36px`); expect(list).not.toContain("3 × "); });
+  it("and once when they differ by less than a line", () => expect(said(85.8, 86.4, 85.8)).toContain("3 × box: 85.8px × 36px"));
+});
+
 describe("what we put where the page had something of its own", () => {
   const list = (more: string[]) => ["- part: 300px × 200px · fill #ffffff", ...more.map((l) => `  - ${l}`)].join("\n"), kept = { icons: { gift: { box: [0, 0, 24, 24], shapes: [{ as: "line", svg: "<path d=\"M1 1\"/>" }] }, coins: { box: [0, 0, 24, 24], shapes: [{ as: "line", svg: "<path d=\"M2 2\"/>" }] } }, stock: [{ name: "scene", words: ["scene"], plain: false }, { name: "stars", words: ["stars"], plain: true, kind: "drawing" }, { name: "leaves", words: ["leaves"], plain: false, kind: "drawing" }] };
   const draw = (lines: string[], more: object = {}) => drawing(list(lines), { brand: "x", part: "Card", colors: { ink: "#112233" }, typography: {}, face: "sans-serif", ko: true, logo: {}, slots: { benefit: "혜택" }, ...more }, kept)!;
