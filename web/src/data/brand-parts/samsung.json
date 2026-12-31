@@ -1,0 +1,110 @@
+{
+ "read": "2026-12-30",
+ "colors": {
+  "canvas": "화면의 바탕. 검정 위의 글자",
+  "surface": "제품 칸과 카드, 제품 사진의 바탕",
+  "foreground": "거의 모든 글자와 아이콘, 채운 버튼",
+  "ink-label": "값 위의 작은 이름",
+  "ink-supporting": "제품 이름 아래 한 줄",
+  "border": "메뉴 줄 사이, 필터 버튼과 흰 카드의 테두리",
+  "divider": "상단 메뉴와 바닥글의 줄",
+  "divider-faint": "휴대폰 화면의 덩어리 사이 줄",
+  "rgba(0, 0, 0, 0.2)": "색상 견본의 가장자리",
+  "control-line": "비어 있는 체크 칸의 테두리",
+  "gnb-active": "제품 카드의 NEW 표시, 마우스를 올린 메뉴",
+  "legal-link": "바닥글 안내문의 링크",
+  "discount": "값 옆의 할인율",
+  "points": "사면 쌓이는 포인트"
+ },
+ "type": {
+  "phone-section": "휴대폰의 구역 제목",
+  "display": "PC 첫 화면 제품 칸의 제목",
+  "product-name": "PC 첫 화면의 제품 이름",
+  "phone-tile-title": "휴대폰 첫 화면 제품 칸의 제목",
+  "phone-product-name": "휴대폰의 제품 이름, 카드 제목",
+  "lead": "제품 이름 아래 한 줄",
+  "phone-hero-text": "휴대폰 첫 화면 대표 영역의 글",
+  "nav": "PC 상단 메뉴",
+  "phone-menu": "휴대폰 메뉴와 바닥글의 줄",
+  "action": "버튼과 밑줄 링크",
+  "list-name": "휴대폰 목록의 제품 이름",
+  "list-note": "제품 아래 안내",
+  "menu-head": "바닥글 메뉴의 머리",
+  "company-text": "바닥글의 회사 정보",
+  "legal": "PC 바닥글의 링크",
+  "list-meta": "휴대폰 목록의 색 이름과 작은 이름표"
+ },
+ "parts": {
+  "Header, desktop": {
+   "title": "PC 상단",
+   "use": "두 줄입니다. 위 줄 오른쪽에 작은 링크, 아래 줄에 로고와 메뉴, 아이콘 셋이 놓입니다.",
+   "on": "canvas"
+  },
+  "Hero, desktop home": {
+   "title": "PC 첫 화면 대표 영역",
+   "use": "사진이 화면 폭을 다 채웁니다. 기기 이름은 그림에 들어 있고, 글과 버튼은 그 위에 놓입니다.",
+   "on": "canvas"
+  },
+  "Product tile": {
+   "title": "제품 칸",
+   "use": "PC 첫 화면에 넷이 나란히 섭니다. 위 가운데에 이름, 아래에 기기가 있습니다.",
+   "on": "canvas"
+  },
+  "Recommended product": {
+   "title": "추천 제품",
+   "use": "회색 바탕 사진 아래 흰 바탕에 이름, 한 줄 설명, 값이 왼쪽부터 놓입니다.",
+   "on": "canvas"
+  },
+  "Product card, phone list": {
+   "title": "휴대폰 목록의 제품 카드",
+   "use": "고르는 데 필요한 것이 좁은 카드 하나에 들어 있습니다. 사진, 색상, 용량, 값, 버튼 둘입니다.",
+   "on": "canvas"
+  },
+  "Benefit card": {
+   "title": "혜택 카드",
+   "use": "휴대폰 목록에 있는 흰 바탕에 가는 테두리 카드입니다. 기기가 아니라 멤버십 포인트를 알립니다.",
+   "on": "canvas"
+  },
+  "Tabs of the list": {
+   "title": "목록 탭",
+   "use": "제품 갈래를 한 줄에 놓습니다. 고른 것 아래에 검은 줄이 섭니다.",
+   "on": "canvas"
+  },
+  "Menu row, phone": {
+   "title": "휴대폰 메뉴 줄",
+   "use": "눌러서 펼치는 바닥글 메뉴의 줄입니다.",
+   "on": "canvas"
+  },
+  "Buy, phone list": {
+   "title": "휴대폰 목록의 구매하기",
+   "use": "제품 카드의 채운 버튼. 카드 안 폭을 다 씁니다.",
+   "on": "surface"
+  },
+  "Learn more, phone list": {
+   "title": "휴대폰 목록의 더 알아보기",
+   "use": "채운 버튼 바로 아래에 같은 크기로 서고, 테두리만 있습니다.",
+   "on": "surface"
+  },
+  "Storage option": {
+   "title": "용량 고르기",
+   "use": "고른 용량에만 테두리가 있고, 나머지는 글자만 있습니다.",
+   "on": "surface"
+  }
+ },
+ "slots": {
+  "one line of the offer": "제안을 알리는 한 줄",
+  "product": "제품",
+  "product name": "제품 이름",
+  "one line about it": "한 줄 설명",
+  "price label": "판매가",
+  "badge": "신상품",
+  "model number": "모델 번호",
+  "colour name": "색 이름",
+  "note": "안내",
+  "points earned": "적립 예정 포인트 1,250P",
+  "rating and count": "4.8 /5 (312)",
+  "price and discount": "1,250,000원 7%",
+  "benefit": "혜택",
+  "what one gets": "받는 혜택"
+ }
+}

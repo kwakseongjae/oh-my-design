@@ -48,7 +48,7 @@ function parseArgs(argv) {
   return out;
 }
 
-function contrastGaps(lint) {
+export function contrastGaps(lint) {
   return contrastOnKnownGround(lint).map((f) => {
     const m = /textColor \((#[0-9a-f]+)\) on backgroundColor \((#[0-9a-f]+)\) has contrast ratio ([\d.]+):1/i.exec(f.message);
     const comp = f.path.replace(/^components\./, '');

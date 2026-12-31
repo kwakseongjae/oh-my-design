@@ -8,8 +8,9 @@
 | 역할 | 모델 · effort | 정의 | 동시 수 | 이 모델인 이유 |
 |---|---|---|---|---|
 | 지휘: 계획, 판정, 착지, 푸시, 오너 보고 | Fable 5.2 · high | 본 세션(`CLAUDE.md`) | 1 | 판단과 긴 맥락이 필요한 일. 가장 비싸므로 맡길 수 있는 일은 맡긴다 |
-| 레퍼런스 수집·작성(새 레퍼런스) | Codex `gpt-6.1-sol` · **medium**, 창 없는 캡처, 측정값은 스크립트가 컴파일 | `REFERENCE_ORDER_TEMPLATE.md` + `COMPILED_PARTS.md` + `scripts/workers/run-queue.sh`(`new` 항목의 기본값) | 4까지 | 라운드 4와 9차(2026-11-12): 측정값을 `compile-evidence.mjs`가 내면 컴포넌트는 effort와 무관하게 같다. 9차 7곳 전부 verified, 한 곳 9~13분(max 21분). `gpt-6-luna`는 컴포넌트를 떨어뜨리고 `gpt-6.1-terra`는 개요가 1/3, sol low는 개요 −27%라 쓰지 않는다. 아직 안 재 본 것: low·terra의 서술 정확도, 캡처 단계만 low |
-| 재검증(기존 레퍼런스) | Codex `gpt-6.1-sol` · max, 창 있는 캡처 | `make-reverify-order.py` | 4까지 | 새 방식으로 아직 안 돌려 봤다. 돌려 보기 전까지 그대로 둔다 |
+| 레퍼런스 채우기 · 고치기(있는 것) | 화면 고르기와 판단은 Opus 5.6 · high(`ref-write`), 역할 · 이름 · 아이콘과 사진이 무엇인지는 Neon · medium(`ref-refine`) 한 번, 값은 스크립트 | 내부 스킬 `omd-fill-reference` + `scripts/fill/` + `FILL_READ_BRIEF.md` | 브랜드 2곳씩 | 2026-12-30 네이버 · 삼성 · 당근으로 시험: 훑기 1~3분, Neon 한 번에 입력 4만 6천(캐시 제외) · 출력 1만 6천 토큰, 약 2분. 모델은 측정한 줄을 가리키기만 하므로 값을 틀리게 옮길 수 없다. 여러 곳을 묶어 Astra가 검수한다 |
+| 새 레퍼런스 수집·작성 | 역할은 `wm.py pick ref-capture` · `ref-write`(지금은 Opus 5.6) | `REFERENCE_ORDER_TEMPLATE.md` + `COMPILED_PARTS.md` | 2까지 | 11월까지는 Codex `gpt-6.1-sol` · medium이 맡았다(`scripts/workers/run-queue.sh`의 기본값도 아직 sol이다). sol은 은퇴했다(오너 2026-12-10, 12-29). 그때 잰 것: 측정값을 `compile-evidence.mjs`가 내면 컴포넌트는 모델 · effort와 무관하게 같고, 시간의 77%와 거의 모든 토큰이 원자료를 읽고 파일 전체를 다시 쓰는 데 들었다 |
+| 재검증(기존 레퍼런스) | 모델 없음이 먼저: `scripts/t1/remeasure.mjs`. 달라진 값만 위의 채우기로 고친다 | `omd-fill-reference` | 사이트당 1 | 옛 방식(Codex sol · max, 창 있는 캡처, `make-reverify-order.py`)은 쓰지 않는다 |
 | 착지 전 대조 | 모델 없음 | `scripts/t1/remeasure.mjs <id> --runs 1` | 사이트당 1 | 워커가 잰 컨트롤 전부를 창 없이 다시 잰다(9차: 778개 값 일치). 헤드라인 하나만 창 띄워 재던 일을 대신한다 |
 | 독립 검수 | Codex `gpt-6.1-sol` · high, 검수자 한 명에 3~4곳 | `make-review-order.py` + `FINAL_REVIEW_ORDER_TEMPLATE.md` | 2 | 9차: 각 7~8분, BLOCK 1 · WARN 7. 10월의 검수 3회는 max였고 high와 비교해 본 적은 없다 |
 | 재측정 | 모델 없음(스크립트) | `scripts/workers/remeasure.sh` | 사이트당 1 | 같은 것을 다시 재는 일에는 판단이 없어야 한다 |
@@ -43,7 +44,7 @@
 - low로 코드를 고치게 하면 실제 검사 없이 끝났다고 보고할 수 있다. 지시서에 "바뀐 명령을 실제로 돌린 출력"을 요구한다.
 - 생각을 줄이라는 문장은 효과가 없다. effort를 낮춘다.
 
-**Codex `gpt-6.1-sol` (레퍼런스 워커)**
+**수집하는 워커 모두**(11월까지 Codex `gpt-6.1-sol`에서 배운 것)
 - 지시서는 영어로, 한 폴더 안에서만 쓰게 한다. 브라우저는 `probe_page` 도구 하나뿐이다.
 - 남의 사이트를 여는 도구는 자동 브라우저임을 밝힌다. 거절하는 사이트(403, 429, 확인 화면, CAPTCHA)는 읽지 않는다. 다시 시도하지 않고, 이름을 바꾸거나 다른 주소로 돌아가지 않는다. 워커는 「자동 브라우저를 거절함」과 날짜를 적고 끝낸다(2026-12-29). 밤에 창을 띄워 읽을지(`docs/ROADMAP.md` T0), 오너의 브라우저로 읽을지(`docs/ASIDE_PIPELINE_2026-09-22.md`)는 오너가 정한다.
 - 지시서에 없는 것은 워커가 지어낸다. 배치에서 같은 종류의 수정이 두 번 나오면 손으로 고치지 말고 지시서나 착지 검사를 고친다.

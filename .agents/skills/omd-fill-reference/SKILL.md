@@ -1,0 +1,97 @@
+---
+name: omd-fill-reference
+description: "Fill or correct a catalog reference from what the company publishes and from its own pages: the look, colours by role, type steps, layout, six to twelve parts with their inside, icons and pictures by name. Writes are open and go through the DESIGN.md v3 writer. A model points at measured things and never types a value."
+argument-hint: "<id>"
+metadata:
+  internal: true
+---
+
+# omd:fill-reference — describe a whole page, not its controls
+
+**Catalog writes are open** in DESIGN.md v3. Tokens live in the frontmatter of `DESIGN.md`, their evidence in `reference.json`, the raw record in `.verification.md`.
+**The test that counts: every part drawn from the new file alone, beside its cut from the site.** If someone cannot draw the part from the text, the text is not done.
+
+## When
+- A reference is there and its page is thin, or a value may have changed. This skill.
+- **New company**: `omd:add-reference`, CREATE, for the story, the faces and the licence. Then here.
+- Web-centred companies. An app is not read until the owner has decided about it: `app-read.swift` confirms a value and makes none.
+- Not for logo files, stand-ins for a face or the screens archive: each has its own tool.
+
+## First: may it be read?
+Every tool here asks `robots.txt` before each request, and again for each address it is led to (`web/scripts/lib/open-browser.mjs`). A page that is shut to every robot, or to any of Claude's names, is left, and so is one whose robots.txt cannot be read.
+Look at the **host**, not the company: a portal can be open while its search and its sign-in are shut. Not again, not under another name, not through a person's browser. Say in the file what was not read.
+A page that refuses or fails is written down as that in its `sweep.json`, with nothing of an earlier visit beside it; the run ends with 3 or 1, and no look is made until the page is out of the plan or read.
+
+## The steps
+Work in a folder outside the repository: `H=~/.omd-workers/fill/<date>/<id>`.
+
+| Step | Who | What |
+|---|---|---|
+| 1 what the company publishes | `sources.mjs <id> --out $H`, then `official.mjs --from $H/<id>.json --out $H/official.json` | token and component files, each value with a pointer. Articles are leads for prose, never a value |
+| 2 which screens | **you** | `plan.sweep.json`, below |
+| 3 one visit a page | `sweep.mjs $H/plan.sweep.json` | every visible thing with its values, cuts of the parts, states of the main button and first field; the first screen for the archive in `$H/screens` |
+| 4 one look | `look.mjs $H` | `read/`: `look.md` (8 KB at most), pictures of the screens, the parts and the marks |
+| 5 one reading | Neon, `wm.py pick ref-refine`, in a folder with `read/` and `docs/workers/FILL_READ_BRIEF.md` | `read.json`: names, roles, what each icon and picture is. Pointers only |
+| 6 judge | **you**, beside the pictures | `reading.json` |
+| 7 draw | `file.mjs $H` | `DESIGN.after.md`, `after.json`, `parts.html` and `parts.png`. Nothing in the repository changes |
+| 8 write | `file.mjs $H --write` | the reference, its mirror, and the Korean of its page (`web/src/data/brand-parts/<id>.json`). A second run changes nothing |
+| 9 review | Astra, several brands at once | |
+
+Swept again? `carry.mjs $H` finds every pointer again by what it stood for, and marks as `lost` what is gone or could be either of two; nothing is written until you have pointed again.
+The look, the reading and the sweeps belong together: another address, width or kind of page under an old name is refused, and so is a sweep that does not say its kind (all from before 31 December 2026): sweep those again.
+A second reading touches the fields it gives and their evidence. A field it does not give stays, and `file.mjs` names it; what a page was measured not to have any more goes.
+
+```json
+{ "id": "…", "locale": "ko-KR", "surfaces": [
+  { "id": "home", "url": "https://…", "viewport": "desktop", "why": "the page that carries the look" },
+  { "id": "company", "url": "https://…", "viewport": "phone", "kind": "corporate", "why": "…" },
+  { "id": "seed-chip", "url": "https://…", "viewport": "phone", "kind": "design-system", "parts": ["seed-chip__root"], "why": "the system's own example" } ] }
+```
+- One desktop page that carries the look, and two or three phone pages where something is done.
+- `kind`: `product` when left out. What is read on one kind of page is not told of another; the title of a part says which it is from.
+- A company that documents its system draws its components live: name them in `parts` by the class it gives them. The page around them is not read as design.
+
+## The reading
+`c3`, `t2`, `p7` are numbers in `look.md`; `home/4` is any part, `home:#2196f3` any colour and `home:16.8/800/23` any step read there; `rootage:…#…`, `npm:…@version/file#--name` and `gh:…@commit/file#path` point into what the company publishes (`dark ` in front for the dark theme).
+- **look**: a line, a paragraph, three to five points, in English and Korean, marked in the file as our reading. **scope**: what was read and what was not, when a reader could think otherwise.
+- **colors** by role, each with where it is; **type** steps, each with what it is for; **rounded**; **scales**, a row of values published together; **controls**, a component whose fields are all published. A state is given by name, `"pressed": { "bg": "rootage:…" }` (`bg`, `fg`, `border`, `shadow`, `opacity`), padding as a list of two to four pointers.
+- **parts**: six to twelve a person would know the company by, never one that is cut in half, twice there, or an advertisement. `words` names the open places, `say` keeps words of the interface, `open` opens words that are content. `people`: words that name someone, for the sheet to cover.
+- **marks**: what each icon and picture is. The script holds an icon's name against Lucide's drawing and finds its weight and colour; a logo is always the genuine file, and only where its proportions are those that were measured.
+- **moves**: text that tells how something was measured goes over to `.verification.md`, word for word. Nothing is deleted.
+- **titles**: a title that stands in the file already, and not from here, is refused. Give the part another, or `moves` the old section first. The record keeps a list of the sections written here; only those are replaced or taken out by a later run.
+- A name the file has stays. A system that names its own steps (`t4Bold`) keeps its names.
+
+The compiler refuses a pointer that leads nowhere, a name for a value that has one, a size that stands there in two faces, a word of the day, a mark without a maker, a list that does not read back to the letter, a reading of another sweep, values of one field from two files, a colour typed into a sentence, a title or a name, the ground of a product shot that was not read, and any change nobody named.
+In the evidence every published value cites its own file and all its pointers. What a thing is and what it is for (`type`, `use`) are marked `editorial`: they are our words. A stack of faces is the one that was read; one that is in the file is kept only when the company's own faces are the same in the same order.
+
+## What is left to judgement
+- Everything has a Korean, without backticks. The Korean of a word for a value is a value that reads as a real one (`36.5°C`, `$25`), never the one that stood there.
+- The page draws the lists with the same code as the sheet (`web/src/lib/parts`), in pictures of our own chosen by the words of the list (`web/src/data/stock.json`). `file.mjs` says what has nothing to show: a picture that is missing is made, not replaced by a poor one.
+- A text with words of another weight or colour says where they stand: `first words …`, `last words …`, or `some words …` when they are in the middle, and then the drawing leaves them out. One word of the sample stands for them, so its Korean needs two words or more (`1,250,000원 7%`). A place that has its name from its form (`price`, `number`) is renamed in `words` by that name: `"price": { "en": "price and discount", "ko": "…" }`. `file.mjs` lists what is not shown.
+- Look at `parts.png` before `--write`. A part that draws badly is a wrong sweep or a wrong choice, not a detail: take another example, or leave it out.
+- Say what was seen, and on which page. "Never", "only" and "every" are usually wrong; `file.mjs` lists such sentences, and those with a size in them, to be held against the pictures and the states once more. A control seen at rest may look otherwise in use: read its states before you say what colour it is.
+- Two sources that differ both stand, each with its kind of page and its day.
+- Cuts and stills show other people's photos, posts and names. The sheet blurs photos and names by itself; look whether something is left. None of it goes into a commit.
+
+## After writing
+```bash
+node web/scripts/generate.mjs --reverify && node web/scripts/build-evidence-ledger.mjs && node scripts/build-reference-quality-data.mjs
+(cd web && npx tsx scripts/build-brief-samples.ts --write && npx vitest run) && npm test && node scripts/check-counts.mjs
+```
+Other scripts and pages read the lists: a part is a `### ` heading under `## Components`, its list starts with `- part:`, no two headings are alike. Whoever changes the words of a list tells them first.
+A page that changes visibly waits for the owner's yes.
+
+## What must never happen
+- A value typed by a model, a state nobody read, a stand-in face or a borrowed picture given as the company's own.
+- A sign-in, a form sent, terms or cookies accepted, a visible window, a page that refuses.
+- Files or values of other catalogues as a source. Pictures of other companies' screens in a commit.
+- `LEGACY_CATALOG_FORMAT_BLOCKED`: a `tokens:` block or numbered sections in a catalog file, a text patch on a v3 file, an edit of the `design-md/` mirror, of generated data or of a quality tier.
+
+## What a brand costs (measured 2026-12-30)
+| | Naver | Samsung | Karrot |
+|---|---:|---:|---:|
+| Sweep | 57 s, 4 pages | 66 s, 3 pages | 170 s, 12 pages |
+| Neon, one call: time | 114 s | 130 s | 113 s |
+| uncached input / cached / output tokens | 47 k / 122 k / 16 k | 48 k / 155 k / 17 k | 45 k / 119 k / 15 k |
+
+Naming the marks came later and is not in these numbers. Opus was not metered. Naver was written again from two of its four pages, because the other two refuse.

@@ -21,17 +21,19 @@ import { NO_COUNTS, type Popularity } from "@/lib/popularity";
 import { catalogPathFor } from "@/lib/i18n/ko-detail";
 import { hasKoDetailId } from "@/lib/i18n/ko-detail.server";
 import { logoNote, type LogoNote } from "@/lib/logo-page.server";
-import { logoPicture, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
+import { logoPicture, partLogos, variantPicture, type LogoPicture } from "@/lib/logo-picture.server";
 import { briefOf, sectionsOf } from "@/lib/mcp/catalog";
 import type { LoadedDetail } from "@/lib/references/detail-loader.server";
 import { pagesRead } from "@/lib/references/pages-read";
 import { spanOf, type ReadDays } from "@/lib/references/read-days.server";
-import { refusalSeen } from "@/lib/refusing-sites";
+import { refusalSeen, shutPlaces, type ShutPlaces } from "@/lib/refusing-sites";
 import { stillOn, type ScreenCard } from "@/lib/screens/model";
 import { screensOf } from "@/lib/screens/source.server";
 import { parseV3 } from "../../../scripts/lib/design-md-v3.mjs";
 import { placeOf, say, type NoteSource, type NoteValue } from "./notes";
-import { brandNotes } from "./notes.server";
+import { brandNotes, partWords } from "./notes.server";
+import { namesIn, partsOf as partsOfFile } from "@/lib/parts";
+import { drawnOf, hasOwnSizes, rolesOf, standInsOf, trayOf, type DrawnPart, type PartWords, type RoleGroup } from "./record";
 import { SCRIPT_LANG } from "./faces.server";
 import { faceFor, firstFamily, glyphsFor, isSystemFace, labelOf, lineFor, plainName, sampleFor, type ColorModel, type ComponentSample, type Face, type FontFace, type Swatch, type ToldButton, type TypeStep } from "./recorded";
 import { editionOf, recordedOf } from "./recorded.server";
@@ -47,6 +49,9 @@ const map = (value: unknown): Data => (value && typeof value === "object" && !Ar
 export interface StripColor { name: string; label: string | null; hex: string; on: string }
 export type Fact = { kind: "lead"; hex: string } | { kind: "faces"; names: string[] } | { kind: "body"; size: string; line: string | null };
 
+/** This site's own faces, for words of ours that no recorded face sets. */
+const OWN_FACE: Record<PageLocale, string> = { en: "var(--sq-f-en)", ko: "var(--sq-f-ko)" };
+
 export interface About { lede: string; body: string[]; points: { title: string; text: string; value: NoteValue }[] }
 
 /** What a person may do with a face. Null: nobody has found out. */
@@ -54,7 +59,7 @@ export type FaceTerms = "open" | "device" | "apple" | "paid" | "own" | "mixed" |
 export interface ShownFace extends FontFace { roles: string[]; /** The systems its file places it on: "ios", "android", "web". */ platforms: string[]; terms: FaceTerms; /** Its file says only where it is used, not that it is the main face: the page says where. */ placed?: true; /** Glyphs in its script, when it loads. */ glyphs?: string }
 /** Another face that can stand in for the brand's own. It is one everywhere it is named: the group it stands in says so. */
 export interface Alternative extends Face { family: string; /** The faces it stands in for, as the page names them. */ instead: string[]; sample: string; /** The weight the sample is set in, where its file says which it needs. */ weight?: number; lang: string; scripts: FontScript[]; free: boolean; reason: string | null; /** How far its letters are from the brand's, in percent. */ off: { height: number; width: number } | null; code: string | null }
-export interface TypeRow { size: number; line: string | null; name: string; weight?: number; /** `weight`: the one a stand-in needs to look like the recorded one. */ specimen?: Face & { text: string; lang: string; weight?: number } }
+export interface TypeRow { size: number; line: string | null; name: string; weight?: number; /** Where it stands, in a file that says so. */ use?: string; /** `weight`: the one a stand-in needs to look like the recorded one. */ specimen?: Face & { text: string; lang: string; weight?: number } }
 export interface TypeSection {
   lead: ShownFace | null;
   others: ShownFace[];
@@ -101,10 +106,18 @@ export interface BrandPageModel {
   picture: LogoPicture | null;
   line: string | null;
   strip: StripColor[];
+  /** The colours by what they are for, where the file says it. */
+  roles: RoleGroup[];
   facts: Fact[];
   about: About | null;
   type: TypeSection | null;
   shape: ShapeSection | null;
+  /** What the brand's screens are made of, drawn from the file's own lists, in six columns. */
+  drawn: { part: DrawnPart; span: number }[];
+  /** The type steps those parts name, and in which faces they are set here. */
+  partType: TypeSection | null;
+  /** Some of their texts have a size of their own and name no step: they are set in this site's face, and the page says so. */
+  ownSizes: boolean;
   parts: Part[];
   /** In the places the drawn parts leave free. */
   told: ToldPart[];
@@ -117,6 +130,8 @@ export interface BrandPageModel {
   source: { hosts: { name: string; url: string }[]; more: number; days: ReadDays | null } | null;
   /** The day the company's own site was seen to refuse automated reading; the page says so where it says when the values were read. */
   refuses: string | null;
+  /** Or the places among them that robots.txt closes. */
+  shut: ShutPlaces | null;
   official: string | null;
   faces: WebFaces;
   near: BrandCardData[];
@@ -338,7 +353,7 @@ const firstChoices = (id: string, face: ShownFace | undefined): string[] => {
   return all.filter((s, i) => all.findIndex((o) => o.script === s.script) === i).map((s) => s.family);
 };
 
-function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Data, locale: PageLocale): TypeSection | null {
+function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Data, locale: PageLocale, words: PartWords | null, only?: ReadonlySet<string>): TypeSection | null {
   if (!recorded.fonts.length && !recorded.scale.length) return null;
   const { lead, others } = facesOf(recorded.fonts, records, locale);
   const named = lead ? [lead, ...others] : [], alternatives = alternativesOf(id, named, records, locale);
@@ -355,7 +370,9 @@ function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Da
     return { names: used.filter((a) => drawn.includes(a)).map((a) => a.family), face: { css: drawn.map((a) => a.css).join(", "), needs: drawn.flatMap((a) => a.needs), lang: own.lang, ...(at(own) === weight ? {} : { weight: at(own) }) } };
   };
 
-  const steps = typeRows(recorded.scale), web = new Set<string>(), standins = new Map<string, Set<string>>(), devices = new Map<"apple" | "some", { names: Set<string>; rows: number }>();
+  // A file that says where each step stands shows those; another its sizes.
+  const inParts = only && recorded.scale.filter((s) => only.has(s.name));
+  const placed = words ? recorded.scale.filter((s, i, all) => words.type[s.name] && all.findIndex((o) => o.size === s.size && o.weight === s.weight && words.type[o.name]) === i).slice(0, 12) : [], steps = inParts ?? (placed.length ? placed : typeRows(recorded.scale)), web = new Set<string>(), standins = new Map<string, Set<string>>(), devices = new Map<"apple" | "some", { names: Set<string>; rows: number }>();
   const rows = steps.map((s, i): TypeRow => {
     const stood = !s.specimen && s.face && s.weight ? standing(s.face, s.weight) : null, set = s.specimen ?? stood?.face;
     if (stood) for (const name of stood.names) standins.set(s.face!, (standins.get(s.face!) ?? new Set()).add(name));
@@ -366,8 +383,8 @@ function typeOf(id: string, recorded: ReturnType<typeof recordedOf>, records: Da
       devices.set(device.on, { names: kind.names.add(device.name), rows: kind.rows + 1 });
     }
     return {
-      size: s.size, line: s.lineHeight ? tidy(s.lineHeight.label).replace(/px$/, "") : null, name: s.name, ...(s.weight ? { weight: s.weight } : {}),
-      ...(set ? { specimen: { css: set.css, needs: set.needs, ...(device ? { device } : {}), lang: set.lang, ...(stood?.face.weight ? { weight: stood.face.weight } : {}), text: lineFor(set.lang, steps.length < ROWS ? Math.round((i * 5) / Math.max(1, steps.length - 1)) : i) } } : {}),
+      size: s.size, line: s.lineHeight ? tidy(s.lineHeight.label).replace(/px$/, "") : null, name: s.name, ...(s.weight ? { weight: s.weight } : {}), ...(placed.length ? { use: locale === "ko" ? words!.type[s.name] : s.use } : {}),
+      ...(set ? { specimen: { css: set.css, needs: set.needs, ...(device ? { device } : {}), lang: set.lang, ...(stood?.face.weight ? { weight: stood.face.weight } : {}), text: lineFor(set.lang, steps.length < ROWS ? Math.round((i * 5) / Math.max(1, steps.length - 1)) : i % ROWS) } } : {}),
     };
   });
   const drawn = rows.filter((r) => r.specimen).length;
@@ -498,7 +515,8 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   const lead = recorded.colors?.lead ?? null, canvas = value("canvas");
   const strip = recorded.colors ? stripOf(recorded.colors) : [];
 
-  const type = typeOf(id, recorded, map(map(frontmatter.fonts).faces), locale);
+  const words = partWords(id), sections = sectionsOf(designMd), under = (title: string) => sections.find((s) => s.title === title)?.markdown ?? "";
+  const type = typeOf(id, recorded, map(map(frontmatter.fonts).faces), locale, words);
   const faces = type?.lead ? [type.lead, ...type.others].map((f) => f.name) : [];
   const bodies = BODIES(recorded.scale), body = bodies.find((s) => s.lineHeight) ?? bodies[0];
   const facts: Fact[] = [
@@ -511,11 +529,17 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   const near = getRelatedReferences(id, REGISTRY.length, locale, popularity).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
   const archive = catalogPathFor(locale);
 
+  /* The parts, and the faces their words are set in: as everywhere, the brand's own where it can be drawn, else one that is named as standing in. */
+  const components = under("Components"), typography = map(frontmatter.typography);
+  const partType = words ? typeOf(id, recorded, map(map(frontmatter.fonts).faces), locale, words, new Set(partsOfFile(components).flatMap((p) => [...namesIn(p.inside)]))) : null;
+  const setIn = new Map((partType?.rows ?? []).flatMap((r) => (r.specimen ? [[r.name, `${r.specimen.css}, ${OWN_FACE[locale]}`] as const] : [])));
+  const drawn = words ? trayOf(drawnOf({ id, brand: entry.name, components, colors: map(frontmatter.colors), typography, words, ko: locale === "ko", logo: partLogos(id), faces: { of: (step) => setIn.get(step) ?? OWN_FACE[locale], other: OWN_FACE[locale] }, standIns: standInsOf(map(map(frontmatter.fonts).faces)) })) : [];
+
   const about: About | null = notes ? {
     lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),
     points: notes.points.map((p) => ({ title: say(p.title[locale], source), text: say(p.text[locale], source), value: shownValue(placeOf(p.on, source), locale) })),
   } : null;
-  const mains = mainButtonsOf({ id, frontmatter, sections: sectionsOf(designMd) }), mainIds = mains.map((b) => b.id);
+  const mains = mainButtonsOf({ id, frontmatter, sections }), mainIds = mains.map((b) => b.id);
   const useOf = ({ id, purpose, surface }: MainButton) => (purpose ? (locale === "ko" ? notes?.uses?.[id] : purpose) : surface && SURFACE_WORDS[locale][surface]);
   const parts = partsOf(recorded.components, mainIds).map((p): Part => {
     const main = mains.length > 1 && mains.find((b) => b.id === p.sample.name), use = main && useOf(main);
@@ -554,10 +578,12 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
       const taken = strip.slice(0, i).some((c) => colourLabel(locale, c.name, c.hex, canvas) === label);
       return { name: s.name, label: taken ? null : label, hex: s.hex.toLowerCase(), on: bestTextOn(s.hex) };
     }),
+    roles: words ? rolesOf(under("Colors"), locale === "ko" ? words.colors : undefined) : [],
     facts,
     about,
     type,
     shape,
+    drawn, partType: drawn.length ? partType : null, ownSizes: drawn.length > 0 && partsOfFile(components).some((p) => hasOwnSizes(p.inside)),
     parts,
     told,
     logos: logosOf(id),
@@ -566,10 +592,11 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     asks: ASKS.map((kind) => ({ kind, text: `${kind === "screen" && notes?.ask ? say(notes.ask[locale], source) : ASK[locale][kind](name, field.make[locale])}. ${FROM_US[locale]}` })),
     source: hosts.length || days ? { hosts: hosts.slice(0, 3), more: Math.max(0, hosts.length - 3), days } : null,
     refuses: refusalSeen(id),
+    shut: shutPlaces(id),
     official: getDesignSystem(id)?.url ?? null,
     faces: webFaces(id, [
       ...(type?.lead ? [type.lead.glyphs ?? "", type.lead.name].flatMap((text) => (text ? [{ face: faceFor(type.lead!.live, text), weight: 700, text }] : [])) : []),
-      ...(type?.rows ?? []).flatMap((r) => (r.specimen ? [{ face: r.specimen, weight: r.specimen.weight ?? r.weight, text: r.specimen.text }] : [])),
+      ...[...(type?.rows ?? []), ...(partType?.rows ?? [])].flatMap((r) => (r.specimen ? [{ face: r.specimen, weight: r.specimen.weight ?? r.weight, text: r.specimen.text }] : [])),
       ...(type?.alternatives ?? []).map((a) => ({ face: a, weight: a.weight ?? 600, text: a.sample })),
       ...parts.map((p) => labelled(p.sample, copy.parts.sample[p.kind])),
       ...(about?.points ?? []).flatMap(({ value: v }) => {

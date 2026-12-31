@@ -50,8 +50,10 @@ describe("every brand page", () => {
       expect(page.facts.length, page.id).toBeLessThanOrEqual(3);
       expect(page.parts.length + page.told.length, page.id).toBeLessThanOrEqual(4);
       expect(page.logos.length, page.id).toBeLessThanOrEqual(3);
-      expect(page.type?.rows.length ?? 0, page.id).toBeLessThanOrEqual(6);
-      expect(new Set(page.type?.rows.map((r) => r.size)).size, page.id).toBe(page.type?.rows.length ?? 0);
+      // A file that says where each size stands shows up to twelve, and one size can stand in two weights.
+      const placed = page.type?.rows.some((r) => r.use);
+      expect(page.type?.rows.length ?? 0, page.id).toBeLessThanOrEqual(placed ? 12 : 6);
+      expect(new Set(page.type?.rows.map((r) => (placed ? `${r.size} ${r.weight}` : r.size))).size, page.id).toBe(page.type?.rows.length ?? 0);
       expect(page.type?.others.length ?? 0, page.id).toBeLessThanOrEqual(6);
       expect(page.shape?.shadows.length ?? 0, page.id).toBeLessThanOrEqual(3);
       expect(page.near, page.id).toHaveLength(4);
@@ -99,13 +101,13 @@ describe("every brand page", () => {
       }
       // One address for a face, and only faces something on the page is set in.
       expect(here.size, page.id).toBe(page.faces.sheets.length);
-      const used = [lead?.live, ...rows.map((r) => r.specimen), ...alternatives, ...page.parts.map((p) => p.sample.family), ...(page.about?.points ?? []).map((p) => (p.value.kind === "names" ? p.value.face : p.value.kind === "part" ? p.value.sample.family : undefined))].flatMap((f) => f?.needs ?? []);
+      const used = [lead?.live, ...rows.map((r) => r.specimen), ...(page.partType?.rows ?? []).map((r) => r.specimen), ...alternatives, ...page.parts.map((p) => p.sample.family), ...(page.about?.points ?? []).map((p) => (p.value.kind === "names" ? p.value.face : p.value.kind === "part" ? p.value.sample.family : undefined))].flatMap((f) => f?.needs ?? []);
       expect(new Set(here.keys()), page.id).toEqual(new Set(used));
     }
     // Every text is one that the faces asked for it hold: what they lack the browser would take from another, unsaid.
     for (const { page } of pages) for (const { needs, text } of page.faces.asks) expect(text && needs.some((f) => holds(f, text)), `${page.id} ${page.locale} ${needs}: ${text}`).toBe(true);
     const asked = (id: string) => pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.faces.asks;
-    expect(asked("karrot")).toEqual(expect.arrayContaining([{ weight: 700, text: "가나Aa" }, { weight: 700, text: "필요할 때 바로 찾습니다" }, { weight: 600, text: "가격 1,284" }].map((a) => ({ ...a, needs: ["Pretendard Variable"] }))));
+    expect(asked("karrot")).toEqual(expect.arrayContaining([{ weight: 700, text: "가나Aa" }, { weight: 500, text: "필요할 때 바로 찾습니다" }, { weight: 600, text: "가격 1,284" }].map((a) => ({ ...a, needs: ["Pretendard Variable"] }))));
     // One face for Latin and one for Hangul set a line together, and are asked for it together.
     expect(asked("toss")).toContainEqual({ needs: ["IBM Plex Sans", "Pretendard Variable"], weight: 700, text: "작아도 또렷하게" });
     // Pretendard has one address on every page.
@@ -114,8 +116,8 @@ describe("every brand page", () => {
 
   it("says what a visitor sees on any device where the face comes with some", () => {
     const line = (id: string, locale: "en" | "ko") => { const { type } = pages.find(({ page }) => page.id === id && page.locale === locale)!.page; return BRAND_PAGE_COPY[locale].type.set(type!); };
-    expect(line("naver", "ko")).toBe("아래 글은 Apple 기기에서는 Apple SD Gothic Neo 서체로, 다른 기기에서는 Pretendard 서체로 보입니다. 나머지는 크기만 보여 줍니다.");
-    expect(line("karrot", "ko")).toBe("아래 글은 Pretendard 서체로 그렸습니다. Apple 기기에서는 일부가 Apple SD Gothic Neo 서체로 보입니다. 여기서 그릴 수 없는 서체는 대신 쓸 수 있는 Noto Sans KR 서체로 그렸습니다. 나머지는 크기만 보여 줍니다.");
+    expect(line("naver", "ko")).toBe("아래 글은 Apple 기기에서는 Apple SD Gothic Neo 서체로, 다른 기기에서는 Pretendard 서체로 보입니다.");
+    expect(line("karrot", "ko")).toBe("아래 글은 Pretendard 서체로 그렸습니다. Apple 기기에서는 일부가 Apple SD Gothic Neo 서체로 보입니다. 여기서 그릴 수 없는 서체는 대신 쓸 수 있는 Noto Sans KR 서체로 그렸습니다.");
     // Android and some browsers answer "Arial" with another face, so it is not asked for and nothing is promised of it.
     expect(line("591", "en")).toBe("The lines below are set in Noto Sans.");
     const arial = pages.find(({ page }) => page.id === "591" && page.locale === "en")!.page.type!;
@@ -185,8 +187,8 @@ describe("every brand page", () => {
 
   it("says on which days the values it shows were read, from their own claims", () => {
     const said = (id: string, locale: "en" | "ko") => { const { source } = pages.find(({ page }) => page.id === id && page.locale === locale)!.page; return BRAND_PAGE_COPY[locale].source.after(source!.more, source!.days); };
-    expect(said("karrot", "ko")).toBe(" 외 1곳에서 2026년 7월 11일부터 12월 29일까지 확인했습니다.");
-    expect(said("karrot", "en")).toBe(" and 1 more, from July 11 to December 29, 2026.");
+    expect(said("karrot", "ko")).toBe(" 외 2곳에서 2026년 7월 11일부터 12월 30일까지 확인했습니다.");
+    expect(said("karrot", "en")).toBe(" and 2 more, from July 11 to December 30, 2026.");
     const t = BRAND_PAGE_COPY;
     expect([t.ko.source.after(0, { from: "2026-07-13", to: "2026-07-13" }), t.en.source.after(0, { from: "2026-07-13", to: "2026-07-13" })]).toEqual(["에서 2026년 7월 13일에 확인했습니다.", " on July 13, 2026."]);
     expect([t.ko.source.after(0, { from: "2026-12-30", to: "2027-01-02" }), t.en.source.after(0, { from: "2026-12-30", to: "2027-01-02" })]).toEqual(["에서 2026년 12월 30일부터 2027년 1월 2일까지 확인했습니다.", ", from December 30, 2026 to January 2, 2027."]);

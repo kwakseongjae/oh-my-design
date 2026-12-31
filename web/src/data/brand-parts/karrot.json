@@ -1,0 +1,132 @@
+{
+ "read": "2026-12-30",
+ "colors": {
+  "canvas": "화면과 상단 바, 카드의 바탕",
+  "background": "기본 안내, 사진 위 사이즈 표시, 덜 중요한 버튼, 쓸 수 없는 입력란",
+  "rgba(20, 39, 59, 0.05)": "고르지 않은 칩, 미국 웹의 앱 안내 판",
+  "neutral-solid": "고른 칩, 스낵바, 화면 대부분의 주 버튼",
+  "brand-tint": "강조한 목록 줄",
+  "tile-tint": "회사 사이트의 숫자 타일",
+  "foreground": "제목, 가격, 매물 이름, 아이콘. 검색창 테두리와 고른 탭의 줄",
+  "foreground-muted": "거리와 동네, 푸터 링크, 검색창 안내 글",
+  "muted": "목록의 둘째 줄, 입력란 아래 도움말, 고르지 않은 탭",
+  "placeholder": "빈 입력란의 안내 글",
+  "disabled": "지금 쓸 수 없는 것의 글자와 아이콘",
+  "on-primary": "주황과 먹색 위의 글자",
+  "rgba(0, 15, 51, 0.137)": "채우지 않은 버튼, 입력란, 칩의 테두리",
+  "rgba(0, 0, 0, 0.063)": "구역 사이와 탭 아래의 줄. 테두리로 쓰기에는 너무 옅음",
+  "company-line": "회사 사이트 카드의 테두리와 숫자 사이의 줄",
+  "focus-ring": "키보드로 고른 것을 두르는 SEED의 테두리",
+  "primary": "로고, 팔기와 앱 받기 버튼, 화면에서 가장 중요한 행동 하나",
+  "primary-pressed": "누르는 동안의 주황 버튼",
+  "error": "오류, 되돌릴 수 없는 일",
+  "warning": "주의",
+  "success": "완료, 확인",
+  "info": "도움이 되는 정보"
+ },
+ "type": {
+  "brand-phone-figure": "휴대폰에서 본 회사 사이트의 큰 숫자",
+  "brand-title": "회사 사이트 구역 제목",
+  "t12Bold": "미국 웹 앱 안내 판의 제목",
+  "brand-subtitle": "회사 사이트 소개 문장",
+  "brand-phone-title": "휴대폰에서 본 회사 사이트 구역 제목",
+  "t9Bold": "미국 웹 매물 목록의 제목",
+  "brand-phone-statement": "휴대폰에서 본 회사 사이트 소개 문장",
+  "t6Bold": "큰 버튼, 카테고리 탭",
+  "brand-card-title": "회사 사이트 카드와 타일의 제목",
+  "t5Bold": "매물 가격, 중간 크기 탭",
+  "t5Medium": "입력란 위 이름",
+  "t5Regular": "목록 줄의 제목, 입력란의 글",
+  "brand-body": "회사 사이트 본문",
+  "t4Bold": "작은 버튼과 중간 버튼, 작은 탭",
+  "t4Medium": "칩, 상단 바의 링크",
+  "t4Regular": "매물 이름, 안내 글, 입력란 아래 도움말",
+  "brand-note": "회사 사이트의 작은 글",
+  "t3Regular": "목록 줄의 둘째 줄",
+  "t2Regular": "매물의 거리와 동네",
+  "t1Bold": "사진 위 사이즈 표시, 매너온도"
+ },
+ "parts": {
+  "Top bar, US web": {
+   "title": "상단 바, 미국 웹",
+   "use": "왼쪽에 로고, 오른쪽에 글자 링크, 주황 버튼, 테두리 버튼, 나라 선택이 놓입니다.",
+   "on": "canvas"
+  },
+  "Search bar, US web": {
+   "title": "검색창, 미국 웹",
+   "use": "왼쪽에 동네와 거리, 이어서 입력란, 끝에 둥근 버튼이 있습니다. 테두리는 평소에 먹색이고, 입력란에 초점이 가면 주황이 됩니다.",
+   "on": "#fbfbfc"
+  },
+  "Category tab, US web": {
+   "title": "카테고리 탭, 미국 웹",
+   "use": "매물 목록 위에 한 줄로 섭니다. 고른 것만 옅은 회색으로 채웁니다.",
+   "on": "canvas"
+  },
+  "Listing, US web": {
+   "title": "매물, 미국 웹",
+   "use": "파는 물건 하나입니다. 옷과 신발은 사진 위에 사이즈가 붙습니다.",
+   "on": "canvas"
+  },
+  "List row, SEED": {
+   "title": "목록 줄, SEED",
+   "use": "설정, 사람, 선택지를 화면 폭 그대로 놓습니다. 양쪽 아이콘은 뺄 수 있습니다.",
+   "on": "canvas"
+  },
+  "Chip, SEED": {
+   "title": "칩, SEED",
+   "use": "필터와 선택지를 8px 간격으로 늘어놓습니다. 중간 크기이며, 작은 것은 높이 32px, 큰 것은 40px입니다.",
+   "on": "canvas"
+  },
+  "Chosen chip, SEED": {
+   "title": "고른 칩, SEED",
+   "use": "같은 칩을 고른 모습입니다. 어둡게 채우고 글자는 흰색입니다.",
+   "on": "canvas"
+  },
+  "Text field, SEED": {
+   "title": "입력란, SEED",
+   "use": "이름, 상자, 도움말이 8px 간격으로 놓입니다. 상자는 놓인 칸의 폭을 채웁니다.",
+   "on": "canvas"
+  },
+  "Notice, SEED": {
+   "title": "안내, SEED",
+   "use": "화면 안에 놓는 안내입니다. 파랑, 초록, 노랑, 빨강 판은 옅은 바탕에 같은 색의 짙은 글자를 씁니다.",
+   "on": "canvas"
+  },
+  "Manner temperature, SEED": {
+   "title": "매너온도, SEED",
+   "use": "이웃의 평가를 이름 옆에 온도로 보여 줍니다. 열 단계의 색은 Colors에 적었습니다.",
+   "on": "canvas"
+  },
+  "Figure, company site": {
+   "title": "숫자, 회사 사이트",
+   "use": "회사를 말해 주는 숫자 하나이고 아래에 얇은 줄이 있습니다. 데스크톱에서는 옅은 색 타일에 담깁니다.",
+   "on": "canvas"
+  },
+  "Neighbour's story, company site": {
+   "title": "이웃 이야기, 회사 사이트",
+   "use": "화면 폭을 채운 세로 사진, 짧은 글, 먹색 버튼입니다. 휴대폰 화면입니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "place and distance": "동네와 거리",
+  "category": "카테고리",
+  "size": "사이즈",
+  "price": "$25",
+  "item name": "물건 이름",
+  "distance and place": "1.2 mi · Oak Park",
+  "row name": "줄 제목",
+  "second line": "둘째 줄",
+  "choice": "선택지",
+  "help": "도움말",
+  "label": "이름",
+  "prompt": "안내 글",
+  "notice": "안내 글",
+  "temperature": "36.5°C",
+  "figure": "1,234만+",
+  "what is counted": "숫자의 이름",
+  "story title": "이야기 제목",
+  "story text": "이야기 글",
+  "link to the story": "이야기 더 보기"
+ }
+}

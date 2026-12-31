@@ -10,6 +10,14 @@ colors:
   carousel-arrow: '#007aff'
   one-ui-primary: '#0381fe'
   gnb-active: '#006bea'
+  ink-label: '#555555'
+  ink-supporting: '#666666'
+  divider: '#cccccc'
+  divider-faint: '#eeeeee'
+  control-line: '#8f8f8f'
+  legal-link: '#2189ff'
+  discount: '#00838f'
+  points: '#007d89'
 typography:
   display:
     fontSize: 24px
@@ -74,6 +82,71 @@ typography:
     letterSpacing: '-0.22px'
     fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
     use: footer links
+  phone-section:
+    fontSize: 26px
+    fontWeight: 700
+    lineHeight: 34.67px
+    fontFamily: Samsung Sharp Sans, SamsungOneKorean, Poppins, Asta Sans, sans-serif
+    use: section heading on the phone
+  phone-tile-title:
+    fontSize: 21.67px
+    fontWeight: 700
+    lineHeight: 29.25px
+    fontFamily: Samsung Sharp Sans, SamsungOneKorean, Poppins, Asta Sans, sans-serif
+    use: title of a product tile on the phone home
+  phone-product-name:
+    fontSize: 19.5px
+    fontWeight: 700
+    lineHeight: 26px
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: product name on the phone, heading of a card
+  phone-hero-text:
+    fontSize: 17.33px
+    fontWeight: 400
+    lineHeight: 23.83px
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: text of the hero on the phone
+  nav:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 20px
+    letterSpacing: '-0.32px'
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: main menu on the desktop
+  phone-menu:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 22px
+    letterSpacing: '-0.32px'
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: rows of the menu and the footer on the phone
+  list-name:
+    fontSize: 13px
+    fontWeight: 700
+    lineHeight: 17.33px
+    letterSpacing: '-0.26px'
+    fontFamily: Samsung Sharp Sans, SamsungOneKorean, Poppins, Asta Sans, sans-serif
+    use: product name in the phone list
+  list-note:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 17.33px
+    letterSpacing: '-0.26px'
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: notes under a product
+  company-text:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: company details in the footer
+  list-meta:
+    fontSize: 10.83px
+    fontWeight: 400
+    lineHeight: 15.17px
+    letterSpacing: '-0.22px'
+    fontFamily: SamsungOneKorean, Red Hat Display, Asta Sans, sans-serif
+    use: colour name and labels in the phone list
 rounded:
   sharp: 0px
   pill: 20px
@@ -101,7 +174,6 @@ components:
     height: 40px
     typography: 14px / 700 / SamsungOneKorean
     focus: 'outline 2px dotted #000000'
-    states: 'default captured 2026-07-13 (36 homepage occurrences); on 2026-09-29 hover and pressed matched :hover and :active and left fill, border and label at rest (transition: all 0s), so no hover or pressed value is declared; the probed first instance sits in a product tile''s 구매하기 row, which stays at opacity 0 until the tile is hovered, pressed or focused (see product-tile), so its visibility is the tile''s reveal, not a state of the pill; keyboard focus (Tab, :focus-visible matched) draws an authored 2px dotted #000000 outline at 0px offset'
     use: Samsung Korea homepage contained CTA (button.cta.cta-ntrns-fild, 구매하기)
   outlined-cta:
     type: button
@@ -115,7 +187,6 @@ components:
     hover: 'bg #000000, fg #ffffff'
     pressed: 'bg #000000, fg #ffffff'
     focus: 'outline 2px dotted #000000'
-    states: 'default captured 2026-07-13 (six homepage occurrences); hover and pressed measured 2026-09-29 with :hover and :active matched: the button inverts to bg #000000 and fg #ffffff (transition: background-color, border-color, color 0.2s linear, read after it ended); keyboard focus draws an authored 2px dotted #000000 outline at 0px offset and keeps the transparent fill'
     use: Samsung Korea homepage outlined CTA (button.cta.cta-outl)
   underlined-cta:
     type: button
@@ -126,7 +197,6 @@ components:
     typography: 14px / 700 / SamsungOneKorean
     pressed: fg rgba(0, 0, 0, 0.7)
     focus: 'outline 2px dotted #000000, 1px offset'
-    states: 'default captured 2026-07-13; the underline is a 1px #000000 ::after bar, not text-decoration; pressed fg rgba(0, 0, 0, 0.7) in the 2026-07-13 capture (home::[data-omd-capture="23"]::state-pressed) and again on 2026-09-29 with :active matched, while the bar stays #000000; hover matched :hover on 2026-09-29 and left every compared property at rest, so no hover value is declared; keyboard focus draws an authored 2px dotted #000000 outline at 1px offset'
     use: Samsung Korea homepage text CTA (a.cta.cta-undr, 더 알아보기)
   gnb-link:
     type: tab
@@ -138,7 +208,6 @@ components:
     hover: 'fg #006bea, 2px #006bea bar via ::before'
     pressed: 'fg #006bea, 2px #006bea bar via ::before'
     focus: 'fg #006bea, 2px #006bea bar, outline 2px dotted #000000 at 1px offset'
-    states: 'default captured 2026-07-13 on all three surfaces; pressed fg #006bea on every sampled navigation link in that capture (11 main and 3 utility links on each surface; hover was not sampled then); hover and pressed measured 2026-09-29 with :hover and :active matched: fg #006bea and a 2px #006bea ::before bar going from opacity 0 to 1, and they also open the white mega-menu panel (an ancestor pseudo, the menu list''s ::after, from 1440 x 0 at opacity 0 to 1440 x 406 at opacity 1); keyboard focus (Tab stop 5) shows the same blue text and bar plus an authored 2px dotted #000000 outline at 1px offset and does not open the panel; the blue text and bar stayed after focus moved to the next item, which suggests a script-applied current-item state (a lead, not a finding)'
     use: Samsung Korea global navigation link (a.nv00-gnb-v4__l0-menu-link, e.g. 모바일)
   search-trigger:
     type: button
@@ -150,7 +219,6 @@ components:
     hover: bg rgba(247, 247, 247, 0.3), border 1px rgba(0, 0, 0, 0.3)
     pressed: bg rgba(247, 247, 247, 0.3), border 1px rgba(0, 0, 0, 0.3)
     focus: 'outline 2px dotted #000000'
-    states: 'rest as read on the homepage with the header scrolled (2026-09-29) and as captured 2026-07-13 on the AI-products and brand-identity pages; at the homepage page top the same button reads bg rgba(247, 247, 247, 0.3) with a 1px rgba(0, 0, 0, 0.2) border; hover and pressed measured 2026-09-29 on the scrolled header with :hover and :active matched (border-color transition 0.5s, read after it ended), and the inner keyword text turns from #757575 to #000000; keyboard focus draws an authored 2px dotted #000000 outline at 0px offset; the 2026-07-13 pressed frames on the AI-products and brand-identity pages kept bg #f7f7f7, so no pressed value is asserted for those pages'
     use: Samsung Korea header search trigger (button.search__btn); the search input opens in a fixed layer behind a click and was not measured
   product-tile:
     type: card
@@ -161,14 +229,13 @@ components:
     hover: image scale(1.05); opacity 0→1 on the 구매하기 CTA row
     pressed: image scale(1.05); opacity 0→1 on the 구매하기 CTA row
     focus: 'outline 2px dotted #000000 at 1px offset; image scale(1.05); opacity 0→1 on the 구매하기 CTA row'
-    states: 'default captured 2026-07-13 (home captures 25, 27 and 29, each 342 x 342); hover, pressed and keyboard focus measured 2026-09-29 with :hover, :active and :focus-visible matched: the tile image scales to 1.05 and the tile''s 구매하기 CTA row (div.cta-line, 366 x 40) fades from opacity 0 to 1, so the contained CTA inside it stays invisible until the tile is hovered or focused; nothing recolours; focus adds an authored 2px dotted #000000 outline at 1px offset; fg and font are the h2 title label, not the anchor (16px / 400 / SamsungOneKorean)'
     use: Samsung Korea homepage product tile link (a.clickable, e.g. Galaxy S26 Ultra)
   product-media-card:
     type: card
     backgroundColor: '#ffffff'
     rounded: 20px
     size: 330px x 330px
-    states: default captured 2026-07-13 (12 occurrences on the AI-products page; a 684px-square variant also occurs); no pointer-state sample
+    states: read at rest only
     use: AI-products media wrapper (div.showcase-card-tab-card__img-wrap); not a general commerce-card template
   white-contained-cta:
     type: button
@@ -197,8 +264,18 @@ components:
     padding: 0px 32px
     height: 46px
     typography: 14px / 400 / SamsungOneKorean
-    states: 'default captured 2026-07-13; one link (surface-3::[data-omd-capture="20"]) has hover, pressed and focus frames at fg #555555, but no sibling link has a state frame and #555555 occurs nowhere at rest, so no state value is declared'
+    states: read at rest only
     use: Brand-identity page local navigation link (a.explore-lnb__link), tracking -0.28px
+  buy-button-phone:
+    type: button
+    backgroundColor: '#000000'
+    textColor: '#ffffff'
+    rounded: 54.2px
+    height: 34.5px
+    size: 132.3px x 34.5px
+    typography: 13px / 700 / SamsungOneKorean
+    focus: 'bg #ffffff, fg #000000, border #000000'
+    use: The filled button of a product card, as wide as the card allows.
 fonts:
   roles:
     display: Samsung Sharp Sans
@@ -278,18 +355,17 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Samsung Electronics presents consumer devices, services, and its Galaxy ecosystem across a broad public web estate. Its Korean public commerce and AI-product pages use a quiet product frame: white or pale-gray surfaces, black typography, contained black calls to action, and large device imagery. Samsung’s official brand story frames this product work within human-driven innovation and describes its expression as bold, genuine, contemporary, and playful; the captured commerce treatment is one restrained application of that wider identity rather than a substitute for it. The official One UI system is a separate platform domain, designed for comfortable and responsive experiences across Galaxy devices. This reference therefore preserves the observed public-web grammar while keeping One UI’s documented blue and component guidance separate from web-commerce claims. [Samsung brand story](https://www.samsung.com/sec/about-us/brand-identity/brand-story/) · [One UI overview](https://developer.samsung.com/one-ui/index.html)
+Black type on white, and large photos of the devices.
 
-The supplied 2026-07-13 evidence covers a Korean homepage, an AI-products page, and the Korean brand-identity page at one desktop viewport. The homepage provides the measured contained and outlined CTA patterns; the AI page provides the product-card and selected-tab patterns; the brand-identity page is retained as an official brand/documentation surface. It does not cover checkout, sign-in, native Galaxy apps, or a general Samsung component library. A targeted live probe of the homepage on 2026-09-29 added hover, pressed and keyboard-focus readings for six controls, and they show that Samsung draws its own focus indicator, a 2px dotted black outline, on every one of them.
+The home is a shop window: devices are photographed large, on white or on a pale grey, and the pictures cover most of the page. Headings and prices are black and mostly bold. The product tiles of the home have neither shadow nor outline; the grey fill sets them apart. The phone list packs the same black and white more tightly: two narrow cards stand beside each other, each with the photo, colours, storage, price and buttons.
 
-**Key characteristics:**
-- Black `#000000` contained CTA and primary text on the captured Korean public web surfaces
-- White `#ffffff` canvas and `#f7f7f7` product/search surface, with no representative box shadow
-- Samsung Sharp Sans for observed display headings and SamsungOneKorean for observed Korean UI/body text
-- 20px contained-CTA and AI-product media-card corners; 0px selected-tab title treatment
-- One UI blue `#0381fe` is an official mobile-system token, not a substitute for the captured commerce CTA
-- Keyboard focus is an authored `outline: 2px dotted #000000` on every probed control (2026-09-29), not the browser's ring
-- Navigation blue `#006bea` appears only as the global-navigation hover, press and focus colour
+- In the phone list the buy button is black at rest and turns white with a black outline while it has the focus. The button under it is the same pill, white with a black outline.
+- Product tiles on the home are pale grey without an outline. The card about membership points in the phone list is white, with a thin grey outline.
+- Section headings and the titles of product tiles ask for Samsung Sharp Sans, which has no Hangul: it draws their Latin letters and digits, and SamsungOne Korean draws their Hangul. Most other text is SamsungOne Korean. Most lines are either regular or bold.
+- Colour comes in small notes: blue for NEW, teal for the discount and the points one earns.
+- In the hero, the lesser link is a bold word with a line under it, beside the pill button.
+
+This is our reading of the screens, not the company's own words.
 
 ### Primary tasks
 
@@ -317,14 +393,40 @@ Samsung Korea public-web and Galaxy platform audiences may be added only with a 
 
 ## Colors
 
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the pages read; letters on black
+- `surface` (`#f7f7f7`): product tiles and cards, ground of the product photos
+
+**Text**
+- `foreground` (`#000000`): nearly all letters, icons, the filled button
+- `ink-label` (`#555555`): small label above a price
+- `ink-supporting` (`#666666`): one line under a product name
+
+**Lines**
+- `border` (`#dddddd`): lines between the rows of a menu, outline of the filter button and of a white card
+- `divider` (`#cccccc`): lines in the header menu and the footer
+- `divider-faint` (`#eeeeee`): line between parts of a phone page
+- `rgba(0, 0, 0, 0.2)`: edge of a colour swatch
+- `control-line` (`#8f8f8f`): outline of an empty checkbox
+
+**Accents**
+- `gnb-active` (`#006bea`): NEW on a product card; the menu item under the pointer
+- `legal-link` (`#2189ff`): links in the legal text of the footer
+
+**Status**
+- `discount` (`#00838f`): how much is taken off, beside the price
+- `points` (`#007d89`): points one earns with a purchase
+
 ### Captured Korean public web surfaces
 - **Primary action and foreground** (`#000000`): observed on the homepage contained CTA and across the AI-product card/title treatments.
 - **Canvas** (`#ffffff`): observed homepage and product-card background.
 - **Product/search surface** (`#f7f7f7`): observed on the AI page’s pressed search control and on official/commerce surface treatments.
 - **Muted text** (`#707070`): repeated computed text color in the supplied capture; retain for secondary content only.
 - **Border** (`#dddddd`): observed on homepage carousel-control chrome; not promoted as a universal product-card border.
-- **Carousel arrow** (`#007aff`): the icon colour of the two homepage carousel arrows (`button.swiper-button-prev` / `-next`, 40px circles on `#ffffff` with a 1px `#dddddd` border), the only captured elements that carry it. No text link carries it, so it is not a link colour (corrected 2026-09-29; the key was `link`). Whether it is the Swiper library's default theme colour rather than a Samsung choice is a lead, not a finding.
-- **Navigation active** (`#006bea`): global-navigation text and 2px bar on hover, press and keyboard focus. The 2026-07-13 capture shows it on the pressed frame of every sampled navigation link on all three surfaces; the 2026-09-29 probe shows it on hover, press and focus. It is never a rest colour, and it is neither the One UI blue nor the carousel-arrow blue.
+- **Carousel arrow** (`#007aff`): the icon colour of the two homepage carousel arrows (`button.swiper-button-prev` / `-next`, 40px circles on `#ffffff` with a 1px `#dddddd` border). It is not a link colour.
+- **Navigation active** (`#006bea`): global-navigation text and 2px bar on hover, press and keyboard focus; on the phone list also the NEW mark of a product card, at rest. It is neither the One UI blue nor the carousel-arrow blue.
 
 ### One UI documentation boundary
 - **One UI primary** (`#0381fe`): Samsung’s official One UI color guidance assigns it to floating action buttons and sliders. It belongs to the platform design-system source, not to the captured Korean commerce CTA. [Color system and usage](https://developer.samsung.com/one-ui/color/system.html)
@@ -378,6 +480,18 @@ Only two weights are served, 400 and 700. Product and price lines are bold and s
 
 The one captured desktop viewport repeatedly exposes 12px navigation insets, 24px horizontal CTA padding, and a 32px product-card text inset. Treat these as local, observed spacing values rather than a complete Samsung grid scale. The capture does not compare breakpoints, measure a checkout layout, or establish a universal product-listing grid.
 
+### Columns and margins
+
+- www.samsung.com/sec, 1440 wide: pictures covered 77% of the page when it was read
+- www.samsung.com/sec, 390 wide: content 342px; 24px from the edge; pictures covered 72% of the page when it was read
+- www.samsung.com/sec/smartphones/all-smartphones, 390 wide: content 342px; 24px from the edge; pictures covered 14% of the page when it was read
+
+### Pictures
+
+- Photo, in Hero, desktop home: Devices held in hands, on the white of the page, cut off by the lower edge.
+- Photo, in Product tile; Recommended product; Product card, phone list: One device, seen from the front, on the same pale grey; often with its reflection below.
+- Icon, in Header, desktop; Menu row, phone: Thin black lines, never filled.
+
 ### Responsive Behavior
 
 No viewport comparison was included in the supplied artifact. The values above describe the captured desktop surfaces only; no Samsung-specific mobile navigation, grid collapse, touch target, or breakpoint geometry is asserted.
@@ -400,6 +514,155 @@ The 2026-09-29 probe read the computed transitions of six homepage controls: the
 
 ## Components
 
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+
+### Header, desktop
+
+Two rows: small links at the right, below them the logo, the menu and three icons.
+
+- part: 1440px × 104px · pad 13.5px 24px 24px · gap 22px
+  - row: gap 16px · right
+    - text "고객지원": 14px/700 line 20px track -0.28px · foreground
+    - 3 × row: gap 16px
+      - text "비즈니스 | 사업자몰 | 패밀리몰": 14px/700 line 20px track -0.28px · foreground
+      - icon (arrow-up-right, thin): 11.5px × 12px · foreground · 3.9px after the one before
+    - text "삼성스토어": 14px/700 line 20px track -0.28px · foreground
+    - text "지속가능경영": 14px/700 line 20px track -0.28px · foreground
+  - row: full · gap 24px · pushed apart after 2
+    - logo (wordmark): 120px × 19px · foreground
+    - 11 × text "기획전 | 스마트폰/태블릿 | 웨어러블 | TV/영상·음향 | 주방가전 | 리빙가전 | PC/주변기기 | 하만 | 삼성 AI 구독 | AI 신혼가전 | 홀리데이": nav · foreground · 52px after the one before
+    - icon (search, light): 23px × 23px · foreground
+    - icon (shopping-cart, light): 23.5px × 22px · foreground · 16px after the one before
+    - icon (user, light): 16px × 22.5px · foreground · 20px after the one before
+
+### Hero, desktop home
+
+A photo fills the whole width; the name of the device is part of the picture, the text and the buttons lie on it.
+
+- part: 1440px × 975px · fill canvas
+  - picture (photo: hands holding folding phones, wide, by the company): full × 975px · pad 417px 60px 416px 760px · gap 24px
+    - text (one line of the offer): 32px/400 line 39px · foreground · 2 lines
+    - row: gap 24px
+      - column: gap 1px
+        - text "더 알아보기": action · foreground
+        - rule: full × 1px · foreground
+      - box: 97.6px × 40px · content in the middle · row · line 1px solid foreground · corner round
+        - text "구매하기": action · foreground
+
+### Product tile
+
+Four beside each other on the desktop home: a name in the middle at the top, the device below. 4 stand beside each other.
+
+- part: 366px × 342px · content in the middle · row
+  - picture (photo: washing machine from the front, square, product shot on #f7f7f7): 342px × 342px · ground surface · pad 23.5px 12px 286.5px
+    - text (product): display · foreground · centre
+
+### Recommended product
+
+Photo on grey, then name, one line and price on white, all from the left. 5 stand beside each other, 8px apart.
+
+- part: 312px × 506px · gap 24px
+  - picture (photo: phone from both sides, square, product shot on #f7f7f7): full × 312px · corner 8px · ground surface
+  - text (product name): product-name · foreground
+  - text (one line about it): lead · ink-supporting · 45.5px after the one before
+  - text (price label): 16px/400 line 21px · ink-label · 16.5px after the one before
+  - text (price): 20px/700 line 26px · foreground · 8px after the one before
+
+### Product card, phone list
+
+Everything needed to choose in one narrow card: photo, colours, storage, price, two buttons. 2 stand beside each other, 17.3px apart.
+
+- part: 160.3px × 654px · pad 12.8px 13px 13.8px 14px · gap 15px · fill surface · corner 17.3px
+  - text (badge): 10.83px/700 line 15.17px track -0.22px · gnb-active
+  - picture (photo: phone from both sides, square, product shot on #f7f7f7): full × 132px · ground surface · 0.1px after the one before
+  - row: gap 11px · centre
+    - box: 6.5px × 6.5px · fill foreground · corner round
+    - box: 4.3px × 4.3px · fill #b2b2b2 · corner round · 7.6px after the one before
+    - 3 × rule: 2.2px × 2.2px · #b2b2b2 · 9.8px after the one before
+  - text (product name): list-name · foreground · 3 lines
+  - text (model number): list-meta line 14.08px · foreground · 4px after the one before
+  - row: gap 4px · 10.9px after the one before
+    - icon (star, fill): 12.5px × 12px · #ffaa4e
+    - text (rating and count): list-note line 13px · foreground · first words 700
+  - text (colour name): list-meta · foreground
+  - box: 21.7px × 21.7px · content in the middle · row · line 1px solid foreground · corner round · 4.4px after the one before
+    - box: 15.7px × 15.7px · fill #3b4e47 (changes with the content) · line 1px solid rgba(0, 0, 0, 0.2) · corner round
+  - row: gap 15px · right · 11.9px after the one before
+    - text "256GB": list-meta line 10.83px · foreground
+    - box: 46.1px × 26px · pad 6.6px 0px 8.6px · content in the middle · row · line 1px solid foreground · corner 4.3px
+      - text "512GB": list-meta line 10.83px · foreground
+    - box: 26px × 28px · fill linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(247, 247, 247)) · 7.9px after the one before
+      - text "1TB": list-meta line 10.83px · foreground
+  - text (price label): 13px/700 line 17.33px track -0.26px · foreground · 12.3px after the one before
+  - row: gap 2px · 2.1px after the one before
+    - text (price and discount): 13px/700 line 19.5px track -0.32px · foreground · last words discount
+    - icon (circle-chevron-down, fill): 13px × 13px · foreground
+  - text (note): list-meta · foreground · 3 lines · 6.1px after the one before
+  - text (points earned): list-meta line 14.08px · foreground · last words points · 12.5px after the one before
+  - box: full × 34.5px · pad 7.9px 16.3px 9.2px · fill foreground · corner round · 13.6px after the one before
+    - text "구매하기": 13px/700 line 17.33px track -0.26px · canvas · centre
+  - box: full × 34.5px · pad 7.8px 16.3px 9.3px · line 1px solid foreground · corner round · 8.7px after the one before
+    - text "더 알아보기": 13px/700 line 17.33px track -0.26px · foreground · centre
+  - row: gap 7px · 12.7px after the one before
+    - box: 18.4px × 18.4px · fill rgba(255, 255, 255, 0.4) · line 1px solid control-line · corner 4px
+    - text "비교하기": list-note line 18.42px · foreground
+
+### Benefit card
+
+White with a thin outline, in the phone list. It tells of membership points, not of a device.
+
+- part: 303.3px × 296.8px · pad 35.6px 79.6px 41.1px 34.7px · gap 26px · line 1px solid border · corner 21.7px
+  - picture (drawing: star in a ring, square, by the company): 52px × 52px
+  - text (benefit): phone-product-name · foreground
+  - text (what one gets): 15.17px/400 line 19.5px track -0.27px · foreground · 2 lines · 7.8px after the one before
+  - text "자세히 보기": 17.33px/700 line 23.83px · foreground · 42.3px after the one before
+  - rule: 77.2px × 1px · foreground · 2.7px after the one before
+
+### Tabs of the list
+
+Kinds of phones in one row; a black bar stands under the chosen one.
+
+- part: 364px × 56.3px · pad top 16.5px bottom 12.9px · gap 26px · row
+  - column: gap 5px
+    - text "전체": 15.17px/700 line 19.5px track -0.38px · foreground
+    - rule: full × 2.2px · foreground
+  - 4 × text "갤럭시 S | 갤럭시 Z | 갤럭시 A | 비교하기": 15.17px/700 line 19.5px track -0.38px · foreground · top
+
+### Menu row, phone
+
+Rows of the footer menu that open downwards.
+
+- part: 342px × 57px · pushed apart · row · line 0 | 0 | 1px solid border | 0
+  - text "계정": phone-menu · foreground
+  - icon (chevron-down, thin): 18px × 10px · foreground
+
+### Buy, phone list
+
+The filled button of a product card, as wide as the card allows.
+
+- part: 132.3px × 34.5px · pad 7.9px 16.3px 9.2px · fill foreground · corner round
+  - text "구매하기": 13px/700 line 17.33px track -0.26px · canvas · centre
+
+### Learn more, phone list
+
+Stands right under the filled button, same size, only an outline.
+
+- part: 132.3px × 34.5px · pad 7.9px 16.3px 9.2px · line 1px solid foreground · corner round
+  - text "더 알아보기": 13px/700 line 17.33px track -0.26px · foreground · centre
+
+### Storage option
+
+The chosen size has an outline; the others are plain words.
+
+- part: 46.1px × 26px · pad 6.7px 0px 8.5px · content in the middle · row · line 1px solid foreground · corner 4.3px
+  - text "512GB": list-meta line 10.83px · foreground
+
+### Main button and field
+
+- Button "구매하기", 132 × 34px, phone: pressed: no change; focus: fill canvas, letters foreground, line foreground, the browser's own ring.
+
 ### Homepage calls to action
 
 **Contained CTA — Korean homepage**
@@ -411,7 +674,6 @@ The 2026-09-29 probe read the computed transitions of six homepage controls: the
 - Height: 40px
 - Font: 14px / 700 / SamsungOneKorean
 - Use: `home::[data-omd-capture="26"]`, class `cta cta-ntrns-fild`; 36 occurrences on the captured homepage.
-- Pointer states: on 2026-09-29 hover and pressed both matched (`:hover`, `:active`) and the fill, border and label stayed as at rest (`transition: all 0s`): the black pill does not respond to the pointer. The probed instance sits in a product tile's 구매하기 row, which stays at opacity 0 until the tile is hovered, pressed or focused; that reveal belongs to the tile (see Product tile).
 - Focus: authored `outline: 2px dotted #000000`, 0px offset (keyboard Tab, `:focus-visible` matched, 2026-09-29).
 
 **Outlined CTA — Korean homepage**
@@ -491,17 +753,6 @@ The 2026-09-29 probe read the computed transitions of six homepage controls: the
 - Padding: 0 32px; height 46px
 - Use: `a.explore-lnb__link`. One link has hover, pressed and focus frames at `#555555` in the 2026-07-13 capture, but no sibling has any and `#555555` appears nowhere at rest, so no state is declared.
 
-### Observed state boundaries
-
-The 2026-07-13 capture records the pressed underlined CTA and pressed global-navigation links on the homepage, pressed search controls on the AI and brand-identity surfaces, disabled carousel arrows on the homepage, three selected-tab interactions on the AI-products surface, and an expanded/menu-open brand-identity menu. The 2026-09-29 homepage probe (real pointer hover, mouse-down and a keyboard Tab walk, each confirmed by `:hover`, `:active` or `:focus-visible`) measured six controls: the contained, outlined and underlined CTAs, the navigation link, the search trigger and the product tile. **Keyboard focus is authored on all six: `outline: 2px dotted #000000`**, at 0px offset on the two CTA buttons and the search trigger and 1px on the text link, the navigation link and the tile. No error, dialog, toast, or checkout state is asserted.
-
----
-**Verified:** 2026-07-13 · states re-measured 2026-09-29 (live homepage probe)
-**Tier 1 sources:** https://www.samsung.com/sec/, https://www.samsung.com/sec/ai-products/, https://www.samsung.com/sec/about-us/brand-identity/, https://developer.samsung.com/one-ui/color/system.html, https://developer.samsung.com/design-system/font
-**Tier 2 sources:** https://getdesign.md/samsung and https://styles.refero.design/?q=samsung were both attempted through built-in web retrieval; both returned an internal error, so neither supplied a value or an absence determination.
-**Resolution note:** The prior universal e-commerce filter/input/card/shadow/state rules were removed because this packet did not observe their matching current component provenance. One UI blue remains documentation-only rather than a commerce CTA token.
-**Conflicts unresolved:** none
-
 ### Published component roster (8 published, none measured here)
 
 Samsung's One UI design guidance publishes **8 components**, read from its own navigation at
@@ -513,30 +764,6 @@ Eight is the real number and not a shortfall in the reading. One UI's published 
 mostly foundations rather than a component library: the same navigation carries structure,
 layout, colour, iconography, motion, sound and haptics, writing, accessibility, and large-screen
 and foldable guidance, and only these eight pages document components.
-
-### What this reference measured
-
-§4 carries eleven measured components from the Samsung Korea web: homepage CTAs, navigation,
-search trigger and product tiles; AI-products tabs, CTAs and media wrappers; brand-identity CTAs
-and navigation. Their classes (`tab__item-title`, `cta-outl`, `nv00-gnb-v4__l0-menu-link` and so
-on) are samsung.com's own, not One UI component classes. The `one-ui-` strings elsewhere in this
-file are a source id and a token name, not classes on a capture. None of the eight One UI
-components above carries a measured value here. (Corrected 2026-09-29: this paragraph said the
-tab was captured on a Samsung developer page; it was captured on `https://www.samsung.com/sec/ai-products/`.)
-
-### States
-
-| State | Captured evidence boundary |
-|---|---|
-| Selected tab | AI-products `tab__item-title` records `selected` and `tab-selected`; color/padding/type are retained in §4. |
-| Keyboard focus | Authored `outline: 2px dotted #000000` on all six controls probed on 2026-09-29 (0px offset on the CTA buttons and the search trigger, 1px on the links and the tile); the navigation link also turns `#006bea`, and the product tile also fades in its 구매하기 row. |
-| Hover / pressed | The outlined CTA inverts to `#000000` / `#ffffff`; the navigation link turns `#006bea` with a 2px bar and opens the white mega-menu panel; the search trigger turns bg `rgba(247, 247, 247, 0.3)` with a 1px `rgba(0, 0, 0, 0.3)` border; the product-tile image scales to 1.05 and its 구매하기 row fades in (opacity 0 → 1); the contained CTA itself does not respond. |
-| Pressed text CTA | The underlined CTA goes to fg `rgba(0, 0, 0, 0.7)` (2026-07-13 and 2026-09-29); hover leaves it at rest. |
-| Pressed search control | AI-products and brand-identity search controls record `pressed` in 2026-07-13 frames that kept `#f7f7f7`; no pressed value is asserted for those pages. |
-| Disabled carousel arrow | Homepage carousel arrows record `disabled`; no opacity or disabled-button rule is asserted. |
-| Expanded menu | Brand-identity navigation records `expanded` / `menu-open`; panel geometry and shadow were not promoted. |
-
-No current capture evidence supports universal loading, empty, form-error, success, skeleton, or modal-state rules.
 
 ## Do's and Don'ts
 
@@ -552,7 +779,7 @@ No current capture evidence supports universal loading, empty, form-error, succe
 - Do not apply One UI `#0381fe` as a replacement for the captured black public-web CTA.
 - Do not infer a product-card shadow, checkout field, generic filter control, or error state from unobserved variants.
 - Do not treat the brand-identity documentation page as native Galaxy-app evidence.
-- Do not use navigation blue `#006bea` as a rest or fill colour; it marks hover, press and focus on navigation only.
+- Do not fill anything with navigation blue `#006bea`: it is the ink of the NEW mark and of navigation under the pointer, pressed or in focus.
 
 ## Voice & Tone
 
@@ -573,4 +800,3 @@ Samsung’s official brand story calls its expression bold, genuine, contemporar
 ## Governance
 
 ### Known Gaps
-

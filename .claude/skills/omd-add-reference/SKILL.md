@@ -42,7 +42,8 @@ the generated data; it leaves out any that is not `verified_v2`.
 Read `readReferenceSource(dir).markdown` (`web/scripts/lib/reference-source.mjs`, the older shape),
 edit that, and hand it to `writeReference(dir, text)` in `scripts/design-md-v3/writer.mjs`. It converts,
 runs the same checks, and writes the file, the sidecar and the `design-md/` mirror, or nothing. A
-measured value changes only when a new measurement differs.
+measured value changes only when a new measurement differs. To fill what a page lacks from the
+company's own screens, use `omd:fill-reference`: it does all of this from measured rows.
 
 ## First, read the site's own index
 
