@@ -22,7 +22,7 @@ export const px = (v) => `${r1(v)}px`;
 export const WEIGHTS = ["thin", "light", "regular", "bold", "fill"], LOGOS = ["wordmark", "symbol", "combined"], SHAPES = ["square", "wide", "tall", "round"], KINDS = ["photo", "film", "drawing", "logo"], MAKERS = ["users", "the company", "the press", "advertisers"];
 
 /** Every icon and picture of a part in reading order; what repeats stands once. */
-export function marksOf(tree) { const out = []; (function walk(n) { if (n.kind === "icon" || n.kind === "picture") out.push(n); n.children?.forEach(walk); n.over?.forEach(walk); })(tree); return out; }
+export function marksOf(tree) { const out = []; if (tree) (function walk(n) { if (n.kind === "icon" || n.kind === "picture") out.push(n); n.children?.forEach(walk); n.over?.forEach(walk); })(tree); return out; }
 
 /** The bracket of a line, and back. */
 export function sayMark(m, color = (v) => v) { return m.own ? ["icon", "own shape"] : m.icon ? ["icon", `${m.icon}, ${m.weight}`] : m.app ? ["app icon", `${m.app}, ${m.weight}, ${color(m.ink)} on ${color(m.ground)}`] : m.logo ? ["logo", m.logo] : ["picture", `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}`]; }
@@ -44,8 +44,8 @@ const SIZE = /^(full|[\d.]+px) × ([\d.]+)px$/;
 export function fromLines(lines) {
   const stack = [], strange = []; let root = null;
   for (const raw of lines) {
-    const m = /^(\s*)- (?:(\d+) × )?(part|box|row|column|text|rule|icon|app icon|logo|picture)(?: \(((?:[^()]|\([^()]*\))*)\)| "([^"]*)")?: (.*)$/.exec(raw); if (!m) { strange.push(raw); continue; }
-    const [, lead, many, kind, what, say, rest] = m, n = { kind: kind === "part" ? "box" : kind, ...(many ? { n: +many } : {}), children: [] }; if (kind === "text") Object.assign(n, say !== undefined ? { say } : { slot: what }); if (kind === "picture") n.of = what?.split(":")[0]; if (["app icon", "logo"].includes(kind) || (what && (kind === "icon" || (kind === "picture" && what.includes(":"))))) { n.mark = readMark(kind, what ?? ""); if (!n.mark) strange.push(`(${what})  in  ${raw.trim()}`); if (kind !== "picture") n.kind = "icon"; }
+    const m = /^(\s*)- (?:(\d+) × )?(part|box|row|column|text|rule|icon|app icon|logo|picture)(?: \(((?:[^()]|\([^()]*\))*)\)| "([^"]*)")?: (.*)$/.exec(raw), depth = m && m[1].length / 2; if (!m || !m[6].trim() || (depth ? !stack[depth - 1] : root)) { strange.push(raw); continue; }
+    const [, , many, kind, what, say, rest] = m, n = { kind: kind === "part" ? "box" : kind, ...(many ? { n: +many } : {}), children: [] }; if (kind === "text") Object.assign(n, say !== undefined ? { say } : { slot: what }); if (kind === "picture") n.of = what?.split(":")[0]; if (["app icon", "logo"].includes(kind) || (what && (kind === "icon" || (kind === "picture" && what.includes(":"))))) { n.mark = readMark(kind, what ?? ""); if (!n.mark) strange.push(`(${what})  in  ${raw.trim()}`); if (kind !== "picture") n.kind = "icon"; }
     // A comma or a dot inside a shadow stays with it: fields are parted by " · " only.
     for (const field of rest.split(" · ")) {
       let v; if (field === "plain") continue; if ((v = readLaid(field))) { n.laid = v; continue; } if ((v = SIZE.exec(field))) Object.assign(n, { w: v[1] === "full" ? "full" : parseFloat(v[1]), h: +v[2] }); else if (field === "full") n.w = "full"; else if ((v = /^pad ((?:top|bottom|left).+)$/.exec(field))) { const s = Object.fromEntries([...v[1].matchAll(/(top|bottom|left) ([\d.]+px)/g)].map((m) => [m[1], m[2]])); n.pad = `${s.top ?? 0} 0 ${s.bottom ?? 0} ${s.left ?? 0}`; } else if ((v = /^pad (.+)$/.exec(field))) n.pad = v[1]; else if (field === "content in the middle") n.centred = true; else if ((v = /^grid (\d+) × (\d+)$/.exec(field))) n.grid = [+v[1], +v[2]]; else if ((v = /^ruled (.+)$/.exec(field))) n.ruled = v[1]; else if ((v = /^set in ([\d.]+)px(?: (-?[\d.]+)px)?$/.exec(field))) n.inset = [+v[1], v[2] === undefined ? undefined : +v[2]]; else if ((v = /^gap ([\d.]+)px$/.exec(field))) n.gap = +v[1]; else if (field === "row") n.flow = "row"; else if (field === "runs past the edge") n.past = true;
@@ -53,7 +53,7 @@ export function fromLines(lines) {
       else if (["centre", "right", "top", "bottom"].includes(field)) n.stands = field; else if ((v = /^(-?[\d.]+)px after the one before$/.exec(field))) n.before = +v[1]; else if ((v = /^(\d+) lines$/.exec(field))) n.rows = +v[1]; else if ((v = /^opacity ([\d.]+)$/.exec(field))) n.opacity = +v[1]; else if ((v = /^turned (-?\d+)°$/.exec(field))) n.turned = +v[1]; else if (kind === "text" && (v = /^(first|last|some) words (.+)$/.exec(field))) { if (v[1] === "some") (n.some ??= []).push(v[2]); else n[v[1]] = v[2]; } else if (["underline", "line-through"].includes(field)) n.deco = field;
       else if (kind === "text" && !n.type) n.type = field; else if (["text", "rule", "icon", "logo"].includes(kind) && !n.ink) n.ink = field; else strange.push(`${field}  in  ${raw.trim()}`);
     }
-    const depth = lead.length / 2; stack.length = depth; if (depth) stack[depth - 1].children.push(n); else root = n; stack[depth] = n;
+    if (kind === "text" && !n.type) strange.push(raw); stack.length = depth; if (depth) stack[depth - 1].children.push(n); else root = n; stack[depth] = n;
   }
   return { root, strange };
 }

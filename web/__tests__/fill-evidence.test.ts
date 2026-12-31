@@ -244,7 +244,7 @@ describe("what lies where, in a part", () => {
   });
   it("gives cells beside each other the width in which their words turn over", () => {
     const cell = (x: number, z: number, words: string[]) => ({ box: [x, 20, 84, 76], z, children: [box([x + 20, 20, 44, 22], z, "#eff2f7"), { box: [x, 60, 84, 18 * words.length], z: z + 1, text: { ...say([0, 0, 1, 18], z, "").text, align: "center", runs: words.map((w, i) => [x + 42 - w.length * 3, 62 + 18 * i, w.length * 6, 14, w, z + 1]) } }] }), lines = said(tree(252, 130, [cell(0, 2, ["Roof"]), cell(84, 4, ["Sound of the", "engine"]), cell(168, 6, ["Camera"])]));
-    expect(lines[1]).toMatch(/^ {2}- 3 × box: 84px × 76px/); expect(lines.join("\n")).not.toMatch(/column/); expect(said(tree(252, 130, [cell(0, 2, ["Roof"]), cell(84, 4, ["Sound"]), cell(168, 6, ["Camera"])])).join("\n")).not.toContain("box: 84px");
+    expect(lines.filter((l) => /^ {2}- box: 84px × 76px/.test(l))).toHaveLength(3); expect(lines.join("\n")).not.toMatch(/column/); expect(said(tree(252, 130, [cell(0, 2, ["Roof"]), cell(84, 4, ["Sound"]), cell(168, 6, ["Camera"])])).join("\n")).not.toContain("box: 84px");
   });
   it("draws a line height without a unit as so many times the size, on the page and in the sheet", () => {
     const step = (lineHeight: unknown) => drawing("- part: 200px × 60px · fill #ffffff\n  - text \"Go\": body · #111111", { brand: "x", part: "Card", colors: {}, typography: { body: { fontSize: "16px", fontWeight: 400, lineHeight } }, face: "sans-serif", ko: true, logo: {}, slots: {} }, { icons: {}, stock: [] })!.html; for (const line of [1.5, "1.5", "24px"]) expect(step(line)).toContain("16px/24px");

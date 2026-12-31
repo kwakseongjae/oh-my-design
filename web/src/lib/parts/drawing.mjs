@@ -24,7 +24,7 @@ const inTurn = (list, turn) => list[turn % list.length];
 function wordsFor(n, turn, look, nth) {
   if (n.say !== undefined) return inTurn(n.say.split(" | "), turn);
   // A word given with a digit in it is a value as the site writes it ("36.5°C"): it stands in every language.
-  const samples = look.samples?.[n.slot]; if (samples?.length) return inTurn(samples, nth(n.slot))[look.ko ? "ko" : "en"];
+  const samples = look.samples?.[n.slot], sample = samples?.length ? inTurn(samples, nth(n.slot))?.[look.ko ? "ko" : "en"] : undefined; if (sample) return sample;
   const given = look.slots?.[n.slot], real = REAL[n.slot]; if (/\d/.test(given ?? "")) return given; if (real) return inTurn(Array.isArray(real) ? real : real[look.ko ? "ko" : "en"], turn);
   return look.ko ? given ?? PLACE[n.slot] ?? n.slot : n.slot[0].toUpperCase() + n.slot.slice(1);
 }
