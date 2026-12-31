@@ -125,16 +125,16 @@
    ],
    "note": [
     {
-     "ko": "받는 날짜는 주문한 뒤에 안내합니다. 색은 화면과 조금 다르게 보일 수 있습니다.",
-     "en": "The day of delivery is arranged after the order. Colours may look a little different."
+     "ko": "사진의 색은 화면에 따라 조금 다르게 보일 수 있습니다. 크기는 표에서 확인해 주세요.",
+     "en": "Colours may look a little different on your screen. See the table for the size."
     }
    ]
   },
   "Benefit card": {
    "what one gets": [
     {
-     "ko": "고르기 전에 둘 자리와 쓰임새를 함께 살펴보는 상담",
-     "en": "Talk through how you will use it and where it will stand"
+     "ko": "어떤 제품이 맞을지 둘 자리와 쓰임새부터 적어 보세요",
+     "en": "Start by noting where it will stand and how you will use it"
     }
    ]
   }

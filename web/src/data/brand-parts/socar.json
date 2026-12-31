@@ -127,7 +127,7 @@
    "offer title": [
     {
      "ko": "가까운 곳에서 빌리는 차",
-     "en": "A car for the weekend, nearby"
+     "en": "Cars round the corner"
     }
    ]
   },
@@ -136,6 +136,14 @@
     {
      "ko": "처음 가는 길도 여유롭게, 바다를 따라 달리는 하루 여행",
      "en": "A day trip along the coast, on a road you have never driven"
+    }
+   ]
+  },
+  "Car, phone": {
+   "kind of car": [
+    {
+     "ko": "차 종류",
+     "en": "Small"
     }
    ]
   }

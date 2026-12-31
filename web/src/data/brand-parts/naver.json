@@ -93,7 +93,7 @@
    "article title": [
     {
      "ko": "바다를 끼고 달리는 길, 차를 세우고 한참 바라본 곳들",
-     "en": "Along the coast by car, and the places where we stopped to look"
+     "en": "Along the coast by car, and where we stopped"
     }
    ]
   },
@@ -101,7 +101,13 @@
    "text": [
     {
      "ko": "늦은 밤까지 불을 켜 두는 동네 책방, 그곳을 찾는 사람들의 이야기를 들었다 어제",
-     "en": "A small bookshop that keeps its lights on late, and the people who visit it yesterday"
+     "en": "A small bookshop that keeps its lights on late yesterday"
+    }
+   ],
+   "search word": [
+    {
+     "ko": "검색어",
+     "en": "Query"
     }
    ]
   },

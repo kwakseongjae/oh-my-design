@@ -183,8 +183,16 @@
   "Roaming plans": {
    "third fact": [
     {
-     "ko": "아시아와 유럽, 북미의 여러 나라에서 쓸 수 있고 떠나기 전에 신청합니다",
-     "en": "For many countries in Asia, Europe and North America; apply before you leave"
+     "ko": "가방을 싸기 전에 가는 나라와 머무는 날을 먼저 확인해 보세요",
+     "en": "Before you pack, check the country you are going to and how long you will stay"
+    }
+   ]
+  },
+  "Event card": {
+   "subject": [
+    {
+     "ko": "분류",
+     "en": "Topic"
     }
    ]
   }

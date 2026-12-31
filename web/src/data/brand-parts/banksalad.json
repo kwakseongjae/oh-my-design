@@ -133,6 +133,16 @@
   "way to apply": "비대면",
   "notice": "안내 문장"
  },
+ "samples": {
+  "Loan row, loan list": {
+   "way to apply": [
+    {
+     "ko": "비대면",
+     "en": "Online"
+    }
+   ]
+  }
+ },
  "ours": {
   "One of the first three loans": {
    "2": {
