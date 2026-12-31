@@ -86,6 +86,12 @@ const nextConfig: NextConfig = {
       // the builder was removed on 2026-10-13; they go straight to the catalog
       // now rather than chaining through the /builder redirect.)
       { source: "/curation", destination: "/design-systems", permanent: true },
+      // Screens taken down on 2026-12-31, of services that shut robots out. Not for good: they may come back another way.
+      ...["", "/ko"].map((locale) => ({
+        source: `${locale}/screens/:id(karrot|kyobobook|megabox|musinsa|myrealtrip|inflearn|jobplanet|oliveyoung|wanted|yanolja)`,
+        destination: `${locale}/screens`,
+        permanent: false,
+      })),
       { source: "/result/:typeCode", destination: "/design-systems", permanent: true },
       // Site pruning (2026-10-01, docs/REDESIGN_DECISIONS_2026-10-01.md R4).
       // Deleted pages that still drew human traffic over the prior 30 days
