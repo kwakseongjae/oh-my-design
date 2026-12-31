@@ -106,6 +106,77 @@ typography:
     lineHeight: 20px
     fontFamily: Die Grotesk, Hanken Grotesk, sans-serif
     use: pricing page, list of a plan
+  phone-help-title:
+    fontSize: 42px
+    fontWeight: 700
+    lineHeight: 48px
+    letterSpacing: '-1.5px'
+    fontFamily: NotionInter, Inter, system-ui, sans-serif
+    use: title of the Help Center, on a phone
+  phone-page-title:
+    fontSize: 40px
+    fontWeight: 600
+    lineHeight: 40px
+    fontFamily: Die Grotesk, Hanken Grotesk, system-ui, sans-serif
+    use: title of the pricing page, on a phone
+  phone-plan-title:
+    fontSize: 26px
+    fontWeight: 700
+    lineHeight: 32px
+    fontFamily: Die Grotesk, Hanken Grotesk, system-ui, sans-serif
+    use: what a plan is for, on a phone
+  phone-section:
+    fontSize: 26px
+    fontWeight: 700
+    lineHeight: 32px
+    letterSpacing: '-0.62px'
+    fontFamily: NotionInter, Inter, system-ui, sans-serif
+    use: headings of the marketplace and the Help Center, on a phone
+  phone-plan-name:
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 28px
+    fontFamily: Die Grotesk, Hanken Grotesk, system-ui, sans-serif
+    use: name and price of a plan, on a phone
+  phone-panel-title:
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 28px
+    letterSpacing: '-0.25px'
+    fontFamily: NotionInter, Inter, system-ui, sans-serif
+    use: title of a collection put forward in the marketplace, on a phone
+  phone-card-title:
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 28px
+    letterSpacing: '-0.12px'
+    fontFamily: NotionInter, Inter, system-ui, sans-serif
+    use: title of a card in the marketplace, on a phone
+  phone-question:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 24px
+    fontFamily: NotionInter, Inter, system-ui, sans-serif
+    use: question on the pricing page, on a phone
+  phone-card-text:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: NotionInter, Inter, system-ui, sans-serif
+    use: text on a card of the marketplace, suggested topics, on a phone
+  phone-switch:
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 20px
+    fontFamily: NotionInter, Inter, system-ui, sans-serif
+    use: choice between monthly and yearly, on a phone
+  phone-meta:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 16px
+    letterSpacing: 0.13px
+    fontFamily: NotionInter, Inter, system-ui, sans-serif
+    use: small notes of the marketplace, heads of the footer in the Help Center
 rounded:
   card: 12px
   pill: 9999px
@@ -328,16 +399,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Notion is an all-in-one workspace for notes, docs, project work, knowledge and work with AI agents. Its website was redesigned in the second half of 2026. On 2026-12-29 the first page is white, with near-black headlines up to 80px in Die Grotesk, fully round buttons, a black first button and a warm grey (`#f6f5f4`) for everything second. Colour is left to the pictures: the app is shown on a painted ground, and customers' workspaces stand in a row of picture cards. Notion's own history presents the product as an answer to scattered work tools; the first headline of the site now speaks of a brain shared by a team and its agents. [About Notion](https://www.notion.com/about) · [Home](https://www.notion.com/)
+Black type and round black buttons on white, warm pale grey for everything second, and colour that comes in through pictures.
 
-The site holds two designs at once. The marketing pages have the new one. The Help Center still has the one that all three pages read on 2026-07-13 had: Notion Inter, 8px corners and a blue main button (`#0075de`). The pricing page is between the two: its plans are in Die Grotesk, its comparison table and its questions in Notion Inter. The app itself is behind a sign-in and was not read; the picture of it on the home page is not used for any value here.
+The home page opens with a very large centred headline, one line and two round buttons, a black one and a grey one, above a picture of the app on a painted ground. Price and questions on a phone follow the same look: a plan is a white box with a pale edge and a list of small ticks, a question is a bold line with a plus. The marketplace of templates and the Help Center look like an older sibling. Their headlines are bolder and tighter, set in another face, and the button in the header is blue with small round corners. There, cards are filled with warm grey and hold a small ink drawing, a maker's sign or the first page of a template.
 
-**Key characteristics:**
-- White canvas, near-black text (`rgba(0,0,0,0.95)` for headlines, `rgba(0,0,0,0.898)` and `rgba(0,0,0,0.54)` for text)
-- A black round button for the first action, the same shape in `#f6f5f4` for the second
-- Die Grotesk at 500 for headlines with no tightened tracking; Notion Inter in the Help Center
-- Full rounds for controls, 12px for cards and pictures; 8px buttons and 16px cards in the Help Center
-- Blue only in the Help Center
+- The site has two looks at once. Home and pricing have round black buttons and a lighter headline; marketplace and help have a blue button with small corners and a bold, tight headline.
+- The logo stands in the middle of the desktop header, with links on both sides of it.
+- Greys are warm and there are few of them. Text is black that lets a little of the ground through, so its strength changes with what lies below it.
+- Help topics carry small drawings in black ink on grey, without colour and without people's photos.
+- A plan lists what it holds in very small type under a full-width button; the price is as large as the name of the plan.
+
+This is our reading of the screens, not the company's own words.
+
+The look, the colours by role and the parts in this file were read on 31 December 2026 on notion.com, signed out: the home page on a desktop; pricing, the marketplace of templates and the Help Center on a phone. The product itself is behind a sign-in and was not read; the app that the home page shows is a picture and gives no value here. A cookie panel lay over the lower half of each screen; it was left as it was and is not described. Prices came in Korean won, because the reading was made from Korea.
 
 ### Primary tasks
 
@@ -371,6 +445,32 @@ The following are product-role archetypes inferred from the first-party product 
 - **AI-assisted collaborator.** Works alongside AI features or agents while retaining ownership of work. Needs explicit intent, review, and source-aware guidance.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the pages, white buttons on grey cards
+- `surface` (`#f6f5f4`): second button, cards of the marketplace and the Help Center, edge of a plan
+- `plan-layer` (`#f9f9f8`): plan put forward, suggested topics of the Help Center
+- `rgba(0, 0, 0, 0.05)`: button in the header of home and pricing
+- `rgba(35, 131, 226, 0.04)`: collection put forward in the marketplace
+
+**Text**
+- `rgba(0, 0, 0, 0.95)`: headlines, links of the header
+- `rgba(0, 0, 0, 0.898)`: running text, questions, links of the footer
+- `rgba(0, 0, 0, 0.54)`: text under a small title, heads of the footer, example in the search field
+- `help-link` (`#615d59`): price and short text in the marketplace
+- `ink` (`#000000`): names of plans, prices, words of the second button
+- `on-primary` (`#ffffff`): words on black and on blue
+
+**Lines**
+- `rgba(0, 0, 0, 0.1)`: line between questions, edge of white buttons
+- `rgba(0, 0, 0, 0.08)`: edge of the search field and of the guides in the Help Center
+
+**Accents**
+- `primary` (`#000000`): main button of home and pricing
+- `help-action` (`#0075de`): button in the header of the marketplace and the Help Center
+- `focus-ring` (`#78736f`): ring of keyboard focus on home and pricing; small notes
 
 ### Marketing pages
 
@@ -406,6 +506,7 @@ The suggested topics under the search field are filled `#f9f9f8`, the topic card
 | notion.com, marketing pages | Die Grotesk | the device's own: Apple SD Gothic Neo on the Mac of the reading | drawn by Chromium on macOS, 2026-12-29 |
 | Pricing page | Die Grotesk for headlines and plans, Notion Inter for the comparison table and the questions | not read in Korean | drawn 2026-12-29 |
 | Help Center | Notion Inter | not read in Korean | drawn 2026-12-29 |
+| Marketplace of templates | Notion Inter | not read in Korean | drawn 2026-12-31 |
 | The app | not established | not established | behind a sign-in; the picture of it on the home page is set in the device's system face |
 
 **The website changed its face.** On 2026-07-13 the pages read (home, product and Help Center) were set in Notion Inter (`NotionInter`). By 2026-12-29 the marketing pages had moved to Die Grotesk, with lighter headlines and no tightened tracking, while the Help Center kept Notion Inter. Notion announced nothing about it that was found here; the name is the one its own style sheet gives.
@@ -459,9 +560,22 @@ The Help Center has a side menu of 280px and a column of 800px; its topic cards 
 
 The paddings read are 4, 8, 12, 16, 24 and 32px. The 6px 23px of the large buttons is 24px less their 1px border.
 
+### Columns and margins
+
+- www.notion.com, 1440 wide: content 1252px; 94px from the edge; 160px between blocks; pictures covered 26% of the page when it was read
+- www.notion.com/pricing, 390 wide: content 358px; 16px from the edge; pictures covered 1% of the page when it was read
+- www.notion.com/templates, 390 wide: content 342px; 24px from the edge; 16, 72px between blocks; pictures covered 22% of the first 12000px, all that was read of a page 12875px tall
+- www.notion.com/help, 390 wide: content 342px; 24px from the edge; pictures covered 6% of the page when it was read
+
+### Pictures
+
+- Photo, in opening of the home page: The app in a window on a painted ground in deep green and red, with large round corners.
+- Photo, in Kind of template, phone; Template, phone: The first page of a template, small and unretouched, cut off at the foot.
+- Drawing, in Topic of the Help Center, phone: Small things in black ink with a loose line, such as a clipboard, on warm grey.
+
 ### Responsive Behavior
 
-Only the desktop width was read. How the header folds, and the sizes on a phone, are not known here.
+On a phone the header folds to the symbol at the left, one button and a menu sign. Plans, templates and topics stand in one column with a small margin on each side. The parts read on a phone say so in their title. No width between a phone and a desktop was read.
 
 ## Elevation & Depth
 
@@ -486,6 +600,148 @@ The movement of pictures and pages was not read.
 ## Components
 
 Read on 2026-12-29 at 1440 by 1000px with a real pointer and the Tab key. No link was followed and no form was sent.
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Top bar, desktop
+
+White and flat. Four links at the left, the symbol in the middle, two links, a sign for the account and a pale round button at the right.
+
+- part: 1440px × 64px · pad 0px 94px 0px 106px · gap 30px · row · fill canvas · shadow rgba(0, 0, 0, 0) 0px 1px 0px 0px
+  - 4 × text "Product | How to | Enterprise | Resources": label · rgba(0, 0, 0, 0.95)
+  - icon (chevron-down, light): 9px × 5px · #0d0d0d · 6.9px after the one before
+  - logo (symbol): 34.5px × 36px · #0d0d0d · 259px after the one before
+  - text "Pricing": label · rgba(0, 0, 0, 0.95) · 277.1px after the one before
+  - text "Request a demo": label · rgba(0, 0, 0, 0.95)
+  - icon (circle-user-round, bold): 18px × 18px · #0d0d0d · 23.1px after the one before
+  - box: 91.1px × 32px · content in the middle · row · fill rgba(0, 0, 0, 0.05) · corner round · 19px after the one before
+    - text "Try Notion": 14px/500 line 20px · rgba(0, 0, 0, 0.95)
+
+### Monthly or yearly, phone
+
+A grey round track with the chosen half as a white pill on it. Below, a line about what one saves and a small choice of currency.
+
+- part: 358px × 94px · pad 0px 0px 7.5px · pushed apart
+  - box: full × 38px · pad 0px 4px 0px 49.2px · pushed apart · row · fill surface · line 4px solid surface · corner round
+    - text "Pay monthly": phone-switch · rgba(0, 0, 0, 0.5)
+    - box: 175px × 30px · content in the middle · row · fill canvas · corner round · shadow rgba(0, 0, 0, 0.016) 0px 0.7px 1.462px 0px, rgba(0, 0, 0, 0.03) 0px 3px 9px 0px
+      - text "Pay yearly": phone-switch · ink
+  - row: gap 11px · pushed apart after 1 · set in 0px 7.5px
+    - text (what a year saves): phone-card-text · ink
+    - text "Price in": phone-card-text · focus-ring
+    - text (currency): phone-switch · rgba(0, 0, 0, 0.898)
+    - icon (chevron-down, bold): 7px × 4.5px · #a39e98 · 6.5px after the one before
+
+### Two plans in one box, phone
+
+A white box with a thick pale edge. A title says for whom, then name, price, a line, a full-width grey button and a list with ticks; the second plan follows below a thin line.
+
+- part: 358px × 1025px · pad 33.5px 34px 42.5px · gap 8px · fill canvas · line 2px solid surface · corner 12px
+  - text (whom the plans are for): phone-plan-title · ink · 2 lines
+  - text (plan): phone-plan-name · ink · 32.5px after the one before
+  - row: gap 8px
+    - text (plan price): phone-plan-name · ink
+    - text "per seat / month": plan-note · rgba(0, 0, 0, 0.898) · bottom
+  - text (what the plan does): body · rgba(0, 0, 0, 0.898) · 2 lines
+  - box: full × 36px · pad 6px 14px · fill surface · corner round · 16px after the one before
+    - text "Sign up": 16px/500 line 24px · ink · centre
+  - text "Includes:": 13px/700 line 20px · rgba(0, 0, 0, 0.898) · 23.5px after the one before
+  - 5 × row: gap 10px · set in 2px
+    - icon (check, bold): 11.5px × 8.5px · #1a1a1a
+    - text (what it holds): plan-note · rgba(0, 0, 0, 0.898)
+  - row: gap 10px · set in 2px 9.4px
+    - icon (check, bold): 11.5px × 8.5px · #1a1a1a
+    - text (what it holds): plan-note · rgba(0, 0, 0, 0.898) · 2 lines
+  - box: full × 197px · pad 25px 0px 0px · gap 8px · line 1px solid rgba(0, 0, 0, 0.1) | 0 | 0 | 0 · 40.5px after the one before
+    - text (plan): phone-plan-name · ink
+    - row: gap 8px
+      - text (plan price): phone-plan-name · ink
+      - text "per seat / month": plan-note · rgba(0, 0, 0, 0.898) · bottom
+    - text (what the plan does): body · rgba(0, 0, 0, 0.898) · 2 lines
+    - box: full × 36px · pad 6px 14px · fill surface · corner round · 16px after the one before
+      - text "Get started": 16px/500 line 24px · ink · centre
+  - text (what comes on top): 13px/700 line 20px · rgba(0, 0, 0, 0.898) · 23.5px after the one before
+  - 6 × row: gap 10px · set in 2px
+    - icon (check, bold): 11.5px × 8.5px · #1a1a1a
+    - text (what it holds): plan-note · rgba(0, 0, 0, 0.898)
+
+### Question on the pricing page, phone
+
+One bold line with a plus at the right and a thin line below it. The page stacks several of them.
+
+- part: 358px × 57px · pad 0px 14px 0px 0px · pushed apart · row · line 0 | 0 | 1px solid rgba(0, 0, 0, 0.1) | 0
+  - text (question): phone-question · rgba(0, 0, 0, 0.898)
+  - icon (plus, bold): 14px × 13.5px · #1a1a1a
+
+### Kind of template, phone
+
+A warm grey card with a coloured sign, the kind and the number of templates. Previews lie on each other at the lower right and are cut off by the edge.
+
+- part: 342px × 351px · pad 25.5px 2px 2px 26px · gap 19px · fill surface · line 2px solid surface · corner 12px
+  - icon (own shape): 26px × 24px · #27918d · set in 3px
+  - text (kind of template): phone-card-title · rgba(0, 0, 0, 0.95)
+  - text (number of templates): 12px/400 line 16px track 0.13px · rgba(0, 0, 0, 0.898) · 5px after the one before
+  - box: 301px × 204.1px · fill canvas · line 1px solid rgba(0, 0, 0, 0.07) · corner 6px · shadow rgba(0, 0, 0, 0.04) 0px 4px 18px 0px, rgba(0, 0, 0, 0.027) 0px 2.025px 7.84688px 0px, rgba(0, 0, 0, 0.02) 0px 0.8px 2.925px 0px, rgba(0, 0, 0, 0.01) 0px 0.175px 1.04062px 0px · right · 27.5px after the one before
+  - box: 288px × 212.1px · fill canvas · line 1px solid rgba(0, 0, 0, 0.07) · corner 6px · shadow rgba(0, 0, 0, 0.04) 0px 4px 18px 0px, rgba(0, 0, 0, 0.027) 0px 2.025px 7.84688px 0px, rgba(0, 0, 0, 0.02) 0px 0.8px 2.925px 0px, rgba(0, 0, 0, 0.01) 0px 0.175px 1.04062px 0px · laid under at bottom 2px right 2px
+  - picture (photo: page of a template, wide, by users): 314px × 196.1px · corner 12px 0px 0px 0px · laid over at bottom 2px right 2px
+
+### Template, phone
+
+The first page of the template as a picture, below it the round sign of its maker, the name, the maker and the price at the right. No frame around it. 16px to the one below.
+
+- part: 342px × 223.5px · gap 8px
+  - picture (photo: page of a template, wide, by users): full × 179.5px · corner 6px
+  - row: full · gap 10px · pushed apart after 2
+    - picture (logo: sign of the maker, round, by users): 36px × 36px · corner round
+    - column: plain
+      - text (template name): help-link · rgba(0, 0, 0, 0.95)
+      - text (maker): 12px/400 line 16px track 0.13px · ink
+    - text (template price): 14px/500 line 20px · help-link · top
+
+### Consultant, phone
+
+A warm grey card with a round sign, a bold name, three lines of text and a white button with a thin edge.
+
+- part: 342px × 320px · pad 22px 26px · gap 40px · fill surface · line 2px solid surface · corner 12px
+  - picture (logo: sign of the consultant, round, by users): 80px × 80px · corner round
+  - text (consultant): phone-card-title · rgba(0, 0, 0, 0.95)
+  - text (what they offer): phone-card-text · ink · 3 lines · 4px after the one before
+  - box: 120.6px × 36px · content in the middle · row · fill canvas · line 1px solid rgba(0, 0, 0, 0.1) · corner 8px · 28.5px after the one before
+    - text "View profile": 16px/500 line 24px · rgba(0, 0, 0, 0.95)
+
+### Topic of the Help Center, phone
+
+A warm grey card with large corners: a bold title, one line, and a small drawing in black ink at the lower right. 28px to the one below.
+
+- part: 310px × 186px · pad 24px 24px 30px · gap 4px · fill surface · corner 16px
+  - text (topic): help-group · rgba(0, 0, 0, 0.95)
+  - text (line about the topic): phone-card-text · rgba(0, 0, 0, 0.898)
+  - picture (drawing: checklist in black ink, wide, by the company): 93.2px × 60px · ground surface · right · 20.5px after the one before
+
+### Search in the Help Center, phone
+
+A white pill with a pale edge under the title of the page, over the full width.
+
+- part: 342px × 56px · pad left 63px · row · line 1px solid rgba(0, 0, 0, 0.08) · corner round
+  - text "Search for anything…": 16px/400 · rgba(0, 0, 0, 0.54)
+
+### Way to get in touch, phone
+
+A solid black sign, a bold title and one grey line below each other, without a card around them. 16px to the one below.
+
+- part: 342px × 92px · pad 4.5px 15.9px 0px 0px · gap 5px
+  - icon (message-circle, fill): 27px × 27px · #0d0d0d · set in 4.5px
+  - text (way to get in touch): help-group · rgba(0, 0, 0, 0.95)
+  - text (what it is for): help-text · rgba(0, 0, 0, 0.54)
+
+### Main button and field
+
+- Button "Get Notion free", 162 × 44px, desktop: hover: fill rgba(0, 0, 0, 0.75); pressed: fill rgba(0, 0, 0, 0.898); focus: fill rgba(0, 0, 0, 0.75), ring focus-ring.
+- Button "Get started", 294 × 36px, phone: pressed: fill rgba(0, 0, 0, 0.898); focus: fill rgba(0, 0, 0, 0.75), ring focus-ring.
+- Button "Try Notion", 94 × 28px, phone: pressed: fill #005bab; focus: fill #005bab, ring help-action.
+- Field "Search for anything…", 278 × 32px, phone: focus: no change.
 
 ### Marketing pages
 
@@ -525,12 +781,6 @@ Read on 2026-12-29 at 1440 by 1000px with a real pointer and the Tab key. No lin
 
 A carousel arrow with nowhere to go is `rgba(0,0,0,0.3)` and marked `aria-disabled`. Loading, error, success and empty states were not seen.
 
----
-**Verified:** 2026-12-29
-**Tier 1 sources:** [home](https://www.notion.com/), [pricing](https://www.notion.com/pricing), [Help Center](https://www.notion.com/help), [Korean home](https://www.notion.com/ko) for Hangul. [notion.com/product](https://www.notion.com/product) shows the home page.
-**Earlier reading:** 2026-07-13, before the redesign: a blue main button of 36 and 38px with 8px corners, and Notion Inter on the three pages read. None of those values is current on the marketing pages.
-**Conflicts unresolved:** none
-
 ## Do's and Don'ts
 
 ### Do
@@ -538,7 +788,7 @@ A carousel arrow with nowhere to go is `rgba(0,0,0,0.3)` and marked `aria-disabl
 - Keep headlines at weight 500 with normal tracking, near black on white.
 - Set marketing headlines in Die Grotesk where it is licensed, or in Hanken Grotesk named as its substitute; use Inter for a Help Center look.
 - Let pictures carry the colour; keep buttons, cards and text neutral.
-- Use the blue `#0075de` with 8px corners only for a Help Center look.
+- Use the blue `#0075de` with 8px corners for the look of the Help Center and the marketplace of templates, not for home or pricing.
 
 ### Don't
 - Do not put the blue button of July on a marketing page.

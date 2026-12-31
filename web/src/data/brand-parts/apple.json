@@ -1,0 +1,267 @@
+{
+ "read": "2026-12-31",
+ "colors": {
+  "canvas": "첫 화면의 칸, 스토어의 바탕, 푸터",
+  "surface": "첫 화면 칸 사이의 띠, 스토어의 카드",
+  "canvas-dark": "첫 화면의 어두운 칸",
+  "directory": "휴대폰 iPhone 화면 끝의 링크 목록",
+  "rgba(210, 210, 215, 0.64)": "카드 줄 아래의 둥근 화살표",
+  "card-sign": "스토어 카드 아래 모서리의 둥근 표시",
+  "foreground": "제목, 이름, 본문",
+  "rgba(0, 0, 0, 0.88)": "맨 아래 링크 목록의 묶음 제목",
+  "rgba(0, 0, 0, 0.72)": "맨 아래 링크",
+  "rgba(0, 0, 0, 0.56)": "맨 아래 링크 위의 조건 안내",
+  "muted": "스토어 제목의 뒷부분, 스토어의 조건 안내",
+  "eyebrow": "스토어 카드 제목 위의 작은 대문자",
+  "on-primary": "파랑과 어두운 사진 위의 글자",
+  "rgba(0, 0, 0, 0.16)": "맨 아래 링크 위의 줄",
+  "list-line": "iPhone 화면에서 펼쳐지는 목록의 항목 사이 줄",
+  "primary": "주 버튼의 채움, 키보드 초점의 테두리",
+  "link": "글 속의 링크, 둘째 버튼의 테두리와 글자",
+  "link-on-dark": "어두운 사진 위 둘째 버튼의 테두리와 글자",
+  "new": "스토어 카드 제목 위에서 새것임을 알리는 말"
+ },
+ "type": {
+  "display-hero": "데스크톱 첫 화면을 여는 제품 이름",
+  "phone-page-title": "휴대폰 iPhone 화면과 스토어의 큰 제목",
+  "section": "데스크톱 첫 화면의 절반 폭 칸 제목",
+  "phone-model-title": "휴대폰 iPhone 화면의 모델 카드 이름과 묶음 제목",
+  "tile-heading": "데스크톱 첫 화면에서 제품 이름 아래의 한 줄",
+  "phone-shelf-title": "휴대폰 스토어의 카드 줄 제목, 구매 카드의 이름",
+  "tile-copy": "데스크톱 절반 폭 칸의 한 줄, 영상 장면의 제목",
+  "phone-card-title": "휴대폰 스토어 카드의 제목, 스토어 제목 아래의 한 줄",
+  "phone-model-line": "휴대폰 모델 카드에서 이름 아래의 한 줄",
+  "phone-tab-on": "휴대폰 모델 목록 위에서 고른 탭",
+  "body": "휴대폰 모델 목록 위의 탭, developer.apple.com의 본문",
+  "phone-item-name": "휴대폰 스토어 카드의 액세서리나 시계 이름",
+  "link": "데스크톱 첫 화면의 큰 버튼",
+  "label": "종류를 고르는 줄에서 작은 사진 아래의 이름, 스토어 카드의 둘째 줄",
+  "ribbon": "화면 제목 위의 소식 한 줄, 제목 아래의 링크",
+  "body-small": "작은 버튼, 스토어 카드의 글과 가격",
+  "eyebrow": "스토어 카드 제목 위의 대문자, 작은 글의 제목",
+  "caption": "조건 안내, 맨 아래 링크, 가장 작은 버튼"
+ },
+ "parts": {
+  "Menu bar, desktop": {
+   "title": "상단 바, 데스크톱",
+   "use": "화면 위에 붙어 있는 낮은 띠이고, 옅은 회색이 살짝 비칩니다. 심벌, 작은 단어 열한 개, 돋보기, 장바구니가 가운데에 고르게 놓입니다.",
+   "on": "canvas"
+  },
+  "Opening of the home page, desktop": {
+   "title": "첫 화면 머리, 데스크톱",
+   "use": "화면의 첫 칸입니다. 이름, 한 줄, 채운 버튼과 테두리 버튼이 오고, 아래에 제품을 크게 놓아 칸 끝에서 자릅니다.",
+   "on": "surface"
+  },
+  "Half-width block, desktop": {
+   "title": "절반 폭 칸, 데스크톱",
+   "use": "같은 칸을 절반 폭으로 줄여 둘씩 나란히 놓습니다. 이름 자리에 여기서는 로고가 오고, 두 줄 글과 작은 버튼 두 개, 그 아래에 제품이 놓입니다.",
+   "on": "surface"
+  },
+  "Film slide, desktop": {
+   "title": "영상 장면, 데스크톱",
+   "use": "양옆으로 넘치는 큰 장면 줄의 하나입니다. 왼쪽 아래에 옅은 색 알약 버튼과 흰 글 한 줄이 놓입니다.",
+   "on": "canvas"
+  },
+  "Model in a row, phone": {
+   "title": "모델 줄의 하나, 휴대폰",
+   "use": "오른쪽 밖으로 이어지는 줄의 하나입니다. 배경을 지운 작은 사진 아래에 이름이 오고, 테두리는 없습니다.",
+   "on": "surface"
+  },
+  "Model card, phone": {
+   "title": "모델 카드, 휴대폰",
+   "use": "휴대폰 iPhone 화면을 여는 카드입니다. 이름, 한 줄, 버튼 두 개를 가운데로 맞추고, 사진이 둥근 모서리까지 카드를 채웁니다.",
+   "on": "surface"
+  },
+  "Card of a new model, phone": {
+   "title": "새 모델 카드, 휴대폰",
+   "use": "왼쪽 위에 작은 흰 글이 놓이고 제품이 아래 절반을 채웁니다. 아래 모서리에는 작고 둥근 화살표가 있습니다.",
+   "on": "canvas"
+  },
+  "Store card, phone": {
+   "title": "스토어 카드, 휴대폰",
+   "use": "흰 카드에 옅은 그림자를 깝니다. 왼쪽 위에 작은 대문자 한 줄과 제목이, 아래에 배경을 지운 제품이 놓이고, 아래 모서리에는 작고 둥근 화살표가 있습니다.",
+   "on": "canvas"
+  },
+  "Card to buy a model, phone": {
+   "title": "구매 카드, 휴대폰",
+   "use": "흰 카드에 옅은 그림자를 깝니다. 이름, 사진, 고를 수 있는 색을 보여 주는 작은 원, 작은 글씨의 가격이 이어지고 가격 옆에 가장 작은 파란 버튼이 붙습니다.",
+   "on": "canvas"
+  },
+  "Tabs above the models, phone": {
+   "title": "모델 위 탭, 휴대폰",
+   "use": "글자만 한 줄로 놓고 옆으로 넘깁니다. 고른 것은 굵은 글자이고 줄이나 채움은 없습니다. 흐려지는 오른쪽 끝에 화살표가 겹쳐 있습니다.",
+   "on": "canvas"
+  },
+  "Links at the foot, desktop": {
+   "title": "맨 아래 링크, 데스크톱",
+   "use": "옅은 회색 위에 작은 링크를 다섯 줄 기둥으로 세웁니다. 묶음 제목은 같은 크기에 굵기만 다르고, 묶음 사이는 조금 더 띄웁니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "product name": "제품 이름",
+  "one line about it": "한 줄 설명",
+  "what it brings": "얻는 것",
+  "product logo": "제품 로고",
+  "genre and one line": "장르와 소개 한 줄",
+  "model": "모델 이름",
+  "price text": "가격 안내",
+  "first note mark": "1",
+  "second note mark": "2",
+  "kind of help": "도움말 종류",
+  "card title": "카드 제목",
+  "price and monthly price": "가격 또는 월 납부액",
+  "months to pay": "납부 기간",
+  "monthly rent": "월 대여 가격과 기간",
+  "plan it needs": "필요한 요금제"
+ },
+ "samples": {
+  "Half-width block, desktop": {
+   "what it brings": [
+    {
+     "en": "What the service brings, said in one short sentence.",
+     "ko": "이 서비스가 무엇을 주는지 짧은 한 문장으로 적습니다."
+    }
+   ]
+  },
+  "Card of a new model, phone": {
+   "price text": [
+    {
+     "en": "The price at once, or by the month for a set time. The price to lease it stands here as well.",
+     "ko": "한 번에 내는 가격과 달마다 내는 가격을 적습니다. 빌려 쓰는 가격도 이 자리에 이어집니다."
+    }
+   ]
+  },
+  "Store card, phone": {
+   "card title": [
+    {
+     "en": "Which one suits the way you use it?",
+     "ko": "내가 쓰는 방식에는 어떤 것이 맞을까요?"
+    }
+   ]
+  },
+  "Card to buy a model, phone": {
+   "price and monthly price": [
+    {
+     "en": "The full price, or one by the month",
+     "ko": "한 번에 내는 가격, 또는 다달이 내는"
+    }
+   ],
+   "monthly rent": [
+    {
+     "en": "The price by the month to lease it,",
+     "ko": "빌려 쓰면 다달이 내는 금액, 정한 기간,"
+    }
+   ],
+   "plan it needs": [
+    {
+     "en": "with the plan it needs",
+     "ko": "함께 쓰는 요금제"
+    }
+   ],
+   "months to pay": [
+    {
+     "en": "for a set time",
+     "ko": "금액과 기간"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Menu bar, desktop": {
+   "2": {
+    "word": {
+     "en": "Shop",
+     "ko": "상점"
+    }
+   },
+   "3": {
+    "word": {
+     "en": "New",
+     "ko": "신상"
+    }
+   },
+   "4": {
+    "word": {
+     "en": "All",
+     "ko": "전체"
+    }
+   },
+   "5": {
+    "word": {
+     "en": "Phone",
+     "ko": "휴대폰"
+    }
+   },
+   "6": {
+    "word": {
+     "en": "Music",
+     "ko": "음악"
+    }
+   },
+   "7": {
+    "word": {
+     "en": "Audio",
+     "ko": "소리"
+    }
+   },
+   "8": {
+    "word": {
+     "en": "Tablet",
+     "ko": "태블릿"
+    }
+   },
+   "9": {
+    "word": {
+     "en": "Home",
+     "ko": "집"
+    }
+   },
+   "10": {
+    "word": {
+     "en": "Films and TV",
+     "ko": "영화와 방송"
+    }
+   },
+   "11": {
+    "word": {
+     "en": "Accessory",
+     "ko": "액세서리"
+    }
+   },
+   "12": {
+    "word": {
+     "en": "Support",
+     "ko": "도움말"
+    }
+   }
+  },
+  "Half-width block, desktop": {
+   "2": {
+    "word": {
+     "en": "Product",
+     "ko": "제품 이름"
+    }
+   }
+  },
+  "Card of a new model, phone": {
+   "1": {
+    "picture": "phone"
+   }
+  },
+  "Card to buy a model, phone": {
+   "2": {
+    "word": {
+     "en": "●",
+     "ko": "●"
+    }
+   },
+   "3": {
+    "word": {
+     "en": "●",
+     "ko": "●"
+    }
+   }
+  }
+ }
+}

@@ -12,6 +12,11 @@ colors:
   secondary: '#515154'
   link: '#0066cc'
   link-on-dark: '#2997ff'
+  directory: '#fafafc'
+  card-sign: '#e8e8ed'
+  eyebrow: '#424245'
+  list-line: '#d2d2d7'
+  new: '#b64400'
 typography:
   display-hero:
     fontSize: 56px
@@ -19,17 +24,20 @@ typography:
     lineHeight: 60px
     letterSpacing: '-0.28px'
     fontFamily: SF Pro Display, DM Sans, sans-serif
+    use: name of the product that opens the desktop home page
   section:
     fontSize: 40px
     fontWeight: 600
     lineHeight: 44px
     fontFamily: SF Pro Display, DM Sans, sans-serif
+    use: title of a half-width block on the desktop home page
   tile-heading:
     fontSize: 28px
     fontWeight: 400
     lineHeight: 32px
     letterSpacing: 0.196px
     fontFamily: SF Pro Display, DM Sans, sans-serif
+    use: line under the product name on the desktop home page
   body:
     fontSize: 17px
     fontWeight: 400
@@ -43,12 +51,14 @@ typography:
     lineHeight: 18.0008px
     letterSpacing: '-0.224px'
     fontFamily: SF Pro Text, Inter, sans-serif
+    use: small buttons, text and price on a store card
   caption:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16.0005px
     letterSpacing: '-0.12px'
     fontFamily: SF Pro Text, Inter, sans-serif
+    use: conditions, links at the foot, the smallest buttons
   ios-large-title:
     fontSize: 34px
     fontWeight: 400
@@ -198,12 +208,14 @@ typography:
     lineHeight: 25px
     letterSpacing: 0.23px
     fontFamily: SF Pro Display, DM Sans, sans-serif
+    use: line in a half-width block, title of a film slide, on a desktop
   link:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 20px
     letterSpacing: '-0.37px'
     fontFamily: SF Pro Text, Inter, sans-serif
+    use: large buttons of the desktop home page
   korean-tile-heading:
     fontSize: 28px
     fontWeight: 400
@@ -237,10 +249,81 @@ typography:
     fontWeight: 400
     lineHeight: 17px
     fontFamily: SF Pro JP, sans-serif
+  phone-page-title:
+    fontSize: 48px
+    fontWeight: 600
+    lineHeight: 52.01px
+    letterSpacing: '-0.14px'
+    fontFamily: SF Pro Display, DM Sans, sans-serif
+    use: title of the iPhone page and of the store, on a phone
+  phone-model-title:
+    fontSize: 32px
+    fontWeight: 600
+    lineHeight: 36px
+    letterSpacing: 0.13px
+    fontFamily: SF Pro Display, DM Sans, sans-serif
+    use: name of a model on its card, headings of the iPhone page, on a phone
+  phone-shelf-title:
+    fontSize: 24px
+    fontWeight: 600
+    lineHeight: 28px
+    letterSpacing: 0.22px
+    fontFamily: SF Pro Display, DM Sans, sans-serif
+    use: heading over a row of cards in the store, name on a card to buy, on a phone
+  phone-card-title:
+    fontSize: 21px
+    fontWeight: 600
+    lineHeight: 25px
+    letterSpacing: 0.23px
+    fontFamily: SF Pro Display, DM Sans, sans-serif
+    use: title of a store card, line under the title of the store, on a phone
+  phone-model-line:
+    fontSize: 19px
+    fontWeight: 400
+    lineHeight: 23px
+    letterSpacing: 0.23px
+    fontFamily: SF Pro Display, DM Sans, sans-serif
+    use: line under the name on a model card, on a phone
+  phone-tab-on:
+    fontSize: 17px
+    fontWeight: 600
+    lineHeight: 25px
+    letterSpacing: '-0.37px'
+    fontFamily: SF Pro Text, Inter, sans-serif
+    use: chosen tab above the models, on a phone
+  phone-item-name:
+    fontSize: 17px
+    fontWeight: 600
+    lineHeight: 21px
+    letterSpacing: '-0.37px'
+    fontFamily: SF Pro Text, Inter, sans-serif
+    use: name of an accessory or a watch on a store card, on a phone
+  label:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 18px
+    letterSpacing: '-0.22px'
+    fontFamily: SF Pro Text, Inter, sans-serif
+    use: name under a small picture in a row of kinds, second line on a store card
+  ribbon:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: '-0.22px'
+    fontFamily: SF Pro Text, Inter, sans-serif
+    use: line of news above the title of a page, links under it
+  eyebrow:
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 16px
+    letterSpacing: '-0.12px'
+    fontFamily: SF Pro Text, Inter, sans-serif
+    use: capitals over the title of a store card, headings in small type
 rounded:
   control: 8px
   docs-card: 18px
   marketing-pill: 980px
+  phone-card: 28px
 spacing:
   compact: 8
   control-inline: 15
@@ -259,7 +342,7 @@ components:
     hover: '#0076df'
     pressed: '#006edb'
     focus: '0 0 0 2px #0071e3 outline'
-    states: hover, pressed and keyboard focus re-measured live 2026-09-17; the focus ring is the brand blue, not a user-agent default
+    states: hover, pressed and keyboard focus read on the home page; the focus ring is the brand blue
     use: large apple.com marketing CTA
   marketing-outline:
     type: button
@@ -445,16 +528,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Apple’s current design language makes hardware, software, content, and controls feel like one continuous system. On the public web, a small neutral palette, SF Pro optical families, and conspicuous blue actions leave product photography and page composition to carry most of the drama. Across Apple platforms, the newer Liquid Glass direction adds a translucent functional layer for controls and navigation while keeping content visually primary. The recognizable effect is not minimalism for its own sake: precise hierarchy, familiar behavior, platform harmony, and carefully limited ornament make complex capabilities feel immediately usable.
+One product at a time, centred on pale grey or white, with a large plain headline and two blue pill buttons above it.
 
-This reference distinguishes three evidence domains: `apple.com` marketing, Apple Store commerce/product UI, and the Human Interface Guidelines documentation website. HIG guidance may describe native-platform components, but the computed style of the HIG website is only evidence for its documentation chrome.
+The home page is a stack of full-width blocks in pale grey, kept apart by thin strips of white. In each one a name, one line and two buttons stand centred at the top, and the product rises from the foot of the block, cut off by its edge. Below come two columns of the same thing at a smaller size, then a row of film stills that runs past both edges. On a phone the iPhone page and the store turn to cards: large round corners, text at the top left or centred, a picture below, and the next card showing at the right. The store sets white cards on pale grey with a soft shadow. Conditions follow in small grey type and take up more length than the goods.
 
-**Key Characteristics:**
-- SF Pro Text for body and controls, SF Pro Display for large type; SF Pro KR, JP, TC and SC on the country sites
-- A published type scale for every platform: eleven styles on iOS, from Large Title 34 / 41 to Caption 2 11 / 13
-- Primary filled action `#0071e3`; text link `#0066cc`; dark-surface link `#2997ff`
-- 44px large pill and 36px compact pill coexist on the current homepage
-- HIG documentation cards use an 18px radius but are not native-platform component tokens
+- Headline, one line and two buttons stand centred over the product. The picture is the block itself, so there is no frame between text and product.
+- Blocks of the home page have square corners and no shadow. Cards on a phone have large round corners and run past the right edge of the screen.
+- Headings in the store have two tones: the first words are near-black and the rest is grey, in one size and one weight.
+- Blue marks what can be pressed. The first button is filled, the second has a thin edge in a slightly darker blue, and both are full pills.
+- In the store the price is set as small as the text around it. The name and the picture carry the card.
+
+This is our reading of the screens, not the company's own words.
+
+The look, the colours by role and the parts in this file were read on 31 December 2026 on apple.com, the edition for the United States: the home page on a desktop; the iPhone page, the store and the page to choose an iPhone on a phone. The three phone pages are long and only their first part was read. A bar in Korean offered another country; it was left as it was and is not described. The bag, the checkout, an account and the pages of other countries were not opened that day. The styles for iOS and macOS come from Apple's guidelines and not from these pages.
 
 ### Primary tasks
 
@@ -505,6 +591,37 @@ These are official design contexts from the Human Interface Guidelines, not inve
 - **Link on Dark** (`#2997ff`): brighter blue observed on dark Apple sections.
 
 Do not infer a universal native-platform semantic palette from these web values. HIG platform colors are dynamic and context-dependent; this pass records public web evidence.
+
+### By role
+
+**Grounds**
+- `canvas` (`#f5f5f7`): blocks of the home page, ground of the store, footer
+- `surface` (`#ffffff`): strips between the blocks of the home page, cards of the store
+- `canvas-dark` (`#000000`): dark blocks of the home page
+- `directory` (`#fafafc`): list of links at the end of the iPhone page, on a phone
+- `rgba(210, 210, 215, 0.64)`: round arrows under a row of cards
+- `card-sign` (`#e8e8ed`): round sign in the lower corner of a store card
+
+**Text**
+- `foreground` (`#1d1d1f`): headlines, names, running text
+- `rgba(0, 0, 0, 0.88)`: headings in the list of links at the foot
+- `rgba(0, 0, 0, 0.72)`: links at the foot
+- `rgba(0, 0, 0, 0.56)`: conditions above the links at the foot
+- `muted` (`#6e6e73`): second half of a store heading, conditions in the store
+- `eyebrow` (`#424245`): small capitals over the title of a store card
+- `on-primary` (`#ffffff`): letters on blue and on dark pictures
+
+**Lines**
+- `rgba(0, 0, 0, 0.16)`: line above the links at the foot
+- `list-line` (`#d2d2d7`): lines between the entries of a list that opens, on the iPhone page
+
+**Accents**
+- `primary` (`#0071e3`): fill of the main button, ring of keyboard focus
+- `link` (`#0066cc`): links in text, edge and letters of the second button
+- `link-on-dark` (`#2997ff`): edge and letters of the second button on a dark picture
+
+**Status**
+- `new` (`#b64400`): the word that says a thing is new, over the title of a store card
 
 ## Typography
 
@@ -603,19 +720,219 @@ What changes with the script: Korean and Japanese get more line height at the sa
 - Exact spacing promoted here is component-local: 8px and 15px for compact action padding; 11px and 21px for the large pill; 20px as a recurrent content cluster.
 - Avoid treating every sampled margin from Apple page composition as a universal system token.
 
+### Columns and margins
+
+- www.apple.com, 1440 wide: content 980px; 230px from the edge; 12px between blocks; pictures covered 62% of the page when it was read
+- www.apple.com/iphone, 390 wide: content 341px; 25px from the edge; pictures covered 15% of the first 12000px, all that was read of a page 32943px tall
+- www.apple.com/store, 390 wide: content 358px; 16px from the edge; pictures covered 21% of the first 12000px, all that was read of a page 29468px tall
+- www.apple.com/shop/buy-iphone, 390 wide: content 358px; 16px from the edge; pictures covered 20% of the first 12000px, all that was read of a page 29606px tall
+
+### Pictures
+
+- Photo, in Opening of the home page, desktop; Half-width block, desktop; Model card, phone: The product alone on the ground of the block, seen from the front or slightly turned, cut off at the foot.
+- Photo, in Model in a row, phone; Card to buy a model, phone: Small cut-outs on white, front and back of a model side by side.
+- Photo, in Film slide, desktop: Stills from films, sports and music, wide and dark at the foot, where the text lies.
+
 ### Responsive Behavior
 
-The homepage and store surface are responsive, but this pass does not promote universal breakpoints. Preserve control geometry at the inspected desktop surface, then use platform-specific HIG guidance when targeting iOS, macOS, watchOS, tvOS, or visionOS rather than scaling web values mechanically.
+On a phone the menu bar folds to the symbol, a magnifier, a bag and two lines. The iPhone page and the store set their titles at the left and put goods on cards of one width that run past the right edge of the screen, with two round arrows below. The parts read on a phone say so in their title. For iOS, macOS, watchOS, tvOS or visionOS use Apple's own guidance and do not scale these values.
 
 ## Elevation & Depth
 
-No shadow token is canonical in this revision. Captured primary and outline buttons reported no shadow, and HIG reference cards were flat in computed style. Product imagery and color contrast create depth on the inspected surfaces.
+On the home page blocks and buttons have no shadow; product pictures and the change of ground create depth. The cards of the store, read on a phone, carry one soft shadow on pale grey, and it is given with those cards. HIG reference cards were flat.
 
 ## Motion & Easing
 
 No exact Apple motion token is promoted from this web capture. Use relevant platform HIG guidance and reduced-motion support for native implementation; label any web animation duration or easing as a local extension until verified.
 
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Menu bar, desktop
+
+A low bar in translucent pale grey that stays in place. The symbol, eleven small words, a magnifier and a bag stand evenly spaced in the middle.
+
+- part: 1440px × 44px · content in the middle · gap 38px · row · fill rgba(245, 245, 247, 0.8)
+  - logo (symbol): 13px × 16.5px · #313132
+  - icon (own shape): 28.5px × 9.5px · #313132
+  - icon (own shape): 22.5px × 9px · #313132
+  - icon (own shape): 23px × 9.5px · #313132
+  - icon (own shape): 37px × 9.5px · #313132
+  - icon (own shape): 34px × 9.5px · #313132
+  - icon (own shape): 32.5px × 9.5px · #313132
+  - icon (own shape): 42px × 9.5px · #313132
+  - icon (own shape): 31.5px × 9px · #313132
+  - icon (own shape): 76.5px × 9px · #313132
+  - icon (own shape): 66px × 9.5px · #313132
+  - icon (own shape): 43.5px × 11.5px · #313132
+  - icon (search, light): 14px × 14px · #313132
+  - icon (shopping-bag, thin): 13px × 15px · #313132
+
+### Opening of the home page, desktop
+
+The first block of the page. Name, one line, a filled and an edged button, then the product large, cut off by the foot of the block.
+
+- part: 1440px × 692px · fill canvas
+  - picture (photo: phones on pale grey, wide, product shot on #f5f5f7): full × 692px · ground canvas · pad 55.5px 465.9px 477px 466px · gap 7px
+    - text (product name): display-hero · foreground · centre
+    - text (one line about it): tile-heading · foreground · centre
+    - row: gap 17px · centre · 17px after the one before
+      - box: 130.7px × 44px · content in the middle · row · fill primary · corner round
+        - text "Learn more": link · surface
+      - box: 140.6px × 44px · content in the middle · row · line 1px solid link · corner round
+        - text "Shop iPhone": link · link
+
+### Half-width block, desktop
+
+The same block at half the width, two beside each other: a name, here as a drawn logo, two lines of text, two small buttons, the product below.
+
+- part: 702px × 580px · fill canvas
+  - picture (photo: credit card on pale grey, wide, product shot on #f5f5f7): full × 580px · ground canvas · pad 57px 0px 381px · content in the middle · gap 12px
+    - column: full
+      - picture (logo: product logo, wide, by the company): 110px × 49px · ground canvas · centre
+      - text (what it brings): tile-copy · foreground · 2 lines · centre
+    - row: gap 14px · centre
+      - box: 104.3px × 36px · content in the middle · row · fill primary · corner round
+        - text "Learn more": body-small · surface
+      - box: 98.6px × 36px · content in the middle · row · line 1px solid link · corner round
+        - text "Apply now": body-small · link
+
+### Film slide, desktop
+
+One of a row of large stills that runs past both edges. A pale pill button and one line of white text lie at the lower left. 3 stand beside each other.
+
+- part: 943px × 523px · content in the middle · row
+  - picture (photo: scene from a film, wide, by the company): 930px × 523px · pad top 439px bottom 40px left 48px · gap 18px · row
+    - box: 135px × 44px · content in the middle · row · fill canvas · corner round
+      - text "Stream now": link · canvas-dark
+    - text (genre and one line): tile-copy · canvas · first words 700
+
+### Model in a row, phone
+
+One of a row that runs past the right edge: a small cut-out of the model and its name below, without a frame. 3 stand beside each other.
+
+- part: 96px × 94px · pad 0px 20px 0px 0px · gap 10px
+  - picture (photo: phones on white, wide, product shot on #ffffff): full × 66px · ground surface
+  - text (model): label · rgba(0, 0, 0, 0.8) · centre
+
+### Model card, phone
+
+Opens the iPhone page on a phone. Name, one line and two buttons are centred; the picture fills the card down to its round corners.
+
+- part: 321.3px × 480px · fill canvas · corner 28px
+  - picture (photo: phone in two hands, tall, product shot on #f5f5f7): full × 480px · corner 28px · ground canvas · pad 32px 70.5px 331px · gap 4px
+    - text (model): phone-model-title · foreground · centre
+    - text (one line about it): phone-model-line · foreground · centre
+    - row: full · gap 16px · 18px after the one before
+      - box: 60px × 36px · pad 9px 15px · line 1px solid link · corner round
+        - text "Buy": body-small · link · centre
+      - box: 104.3px × 36px · content in the middle · row · fill primary · corner round
+        - text "Learn more": body-small · surface
+
+### Card of a new model, phone
+
+Text at the top left, small, in white; the product fills the lower half. A small round arrow stands in the lower corner.
+
+- part: 309px × 450px · corner 28px · shadow rgba(0, 0, 0, 0.08) 2px 4px 12px 0px
+  - picture (photo: phone on black, tall, product shot on #000000): full × 450px · corner 28px · pad 51px 16px 16px 28px · gap 6px · pushed apart after 3
+    - text (model): phone-card-title · surface
+    - text (one line about it): label · surface
+    - row: 8px after the one before
+      - text (price text): caption · surface · 3 lines
+      - text (first note mark): 7.2px/400 line 9.6px track -0.12px · surface · top
+    - icon (chevron-right, bold): 24px × 24px · #d6d6d7 · right
+    - text (second note mark): 7.2px/400 line 9.6px track -0.12px · surface · laid over at top 145.1px left 137.8px
+    - box: 24px × 24px · fill #333336 · corner round · shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset · laid under at bottom 16px right 16px
+
+### Store card, phone
+
+White, with a soft shadow. Small capitals and a title at the top left, products cut out on white below, a small round arrow in the lower corner.
+
+- part: 309px × 450px · fill surface · corner 28px · shadow rgba(0, 0, 0, 0.08) 2px 4px 12px 0px
+  - picture (photo: phones side by side, tall, product shot on #ffffff): full × 450px · corner 28px · ground #f9f9fa · pad 28px 16px 16px 28px · pushed apart · row
+    - column: gap 7px · top
+      - text (kind of help): eyebrow · eyebrow
+      - text (card title): phone-card-title · foreground · 2 lines
+    - box: 24px × 24px · content in the middle · row · fill card-sign · corner round · shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset · bottom
+      - icon (arrow-up-right, bold): 8.5px × 8.5px · #666668
+
+### Card to buy a model, phone
+
+White, with a soft shadow. Name, picture, the colours it comes in as small discs, then the prices in small type beside the smallest blue button.
+
+- part: 309px × 450px · pad 50.5px 16px 16px 28px · gap 20px · fill surface · corner 28px · shadow rgba(0, 0, 0, 0.08) 2px 4px 12px 0px
+  - text (model): phone-shelf-title · foreground
+  - picture (photo: phones on white, square, product shot on #ffffff): 215.3px × 200px · corner 28px · ground surface · set in 18.9px
+  - row: gap 6px · set in 108.5px
+    - icon (own shape): 12px × 12px · #d9d8d8
+    - icon (own shape): 12px × 12px · #394452
+  - text (price and monthly price): body-small · foreground · 28px after the one before
+  - row: 0px after the one before
+    - text (months to pay): body-small · foreground
+    - text (first note mark): 8.4px/400 line 10.8px track -0.22px · foreground · top
+  - row: full · gap 6px · 0px after the one before
+    - column: plain
+      - text (monthly rent): ribbon · foreground · centre
+      - row: plain
+        - text (plan it needs): ribbon · foreground
+        - text (second note mark): 8.4px/400 line 12px track -0.22px · foreground · top
+    - box: 43px × 24px · content in the middle · row · fill primary · corner round · bottom
+      - text "Buy": caption · surface
+
+### Tabs above the models, phone
+
+Plain words in one row that moves sideways. The chosen one is set bolder; it has no line and no fill. An arrow lies over the faded right edge.
+
+- part: 390px × 60px · pad 16.5px 0px 18.5px 22px · gap 34px · row
+  - text "All Models": phone-tab-on · rgba(0, 0, 0, 0.8)
+  - text "Shopping Guides": body · rgba(0, 0, 0, 0.8)
+  - text "Ways to Save": body · rgba(0, 0, 0, 0.8)
+  - box: 58px × 60px · pad 0px 13px 0px 36.5px · row · fill linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(245, 245, 247) 22px) · laid over at middle right 0px
+    - icon (chevron-right, bold): 8.5px × 14px · #6c6c6c
+
+### Links at the foot, desktop
+
+Five columns of small links on pale grey. A group has a bold heading in the same size, and a little more room above the next one.
+
+- part: 980px × 459.9px · pad 20px 58.2px 0px 0px · gap 106px · row
+  - column: gap 10px
+    - text "Shop and Learn": eyebrow · rgba(0, 0, 0, 0.88)
+    - 11 × text "Store | Mac | iPad | iPhone | Watch | Vision | AirPods | Home | AirTag | Accessories | Gift Cards": caption · rgba(0, 0, 0, 0.72)
+    - text "Apple Wallet": eyebrow · rgba(0, 0, 0, 0.88) · 24px after the one before
+    - 4 × text "Wallet | Apple Card | Apple Pay | Apple Cash": caption · rgba(0, 0, 0, 0.72)
+  - column: gap 10px · top
+    - text "Account": eyebrow · rgba(0, 0, 0, 0.88)
+    - 3 × text "Manage Your Apple Account | Apple Store Account | iCloud.com": caption · rgba(0, 0, 0, 0.72)
+    - text "Entertainment": eyebrow · rgba(0, 0, 0, 0.88) · 24px after the one before
+    - 9 × text "Apple One | Apple TV | Apple Music | Apple Arcade | Apple Fitness+ | Apple News+ | Apple Podcasts | Apple Books | App Store": caption · rgba(0, 0, 0, 0.72)
+  - column: gap 10px · top · 39.2px after the one before
+    - text "Apple Store": eyebrow · rgba(0, 0, 0, 0.88)
+    - 13 × text "Find a Store | Genius Bar | Today at Apple | Group Reservations | Apple Camp | Apple Store App | Certified Refurbished | Apple Upgrade | Apple Trade In | Financing | Carrier Deals at Apple | Order Status | Shopping Help": caption · rgba(0, 0, 0, 0.72)
+  - column: gap 10px · top · 74.5px after the one before
+    - column: gap 24px
+      - 2 × column: gap 10px
+        - text "For Business | For Education": eyebrow · rgba(0, 0, 0, 0.88)
+        - text "Apple and Business | Apple and Education": caption · rgba(0, 0, 0, 0.72)
+        - text "Shop for Business | Shop for K-12": caption · rgba(0, 0, 0, 0.72)
+    - 2 × column: gap 10px
+      - text "Shop for College | Apple and Healthcare": caption · rgba(0, 0, 0, 0.72)
+      - text "For Healthcare | For Government": eyebrow · rgba(0, 0, 0, 0.88) · 24px after the one before
+    - text "Apple and Government": caption · rgba(0, 0, 0, 0.72)
+    - text "Shop for Veterans and Military": caption · rgba(0, 0, 0, 0.72)
+    - text "Shop for State and Local Employees": caption · rgba(0, 0, 0, 0.72) · 2 lines
+    - text "Shop for Federal Employees": caption · rgba(0, 0, 0, 0.72)
+  - column: gap 10px · top · 28.7px after the one before
+    - text "Apple Values": eyebrow · rgba(0, 0, 0, 0.88)
+    - 7 × text "Accessibility | Education | Environment | Inclusion and Diversity | Privacy | Racial Equity and Justice | Supply Chain Innovation": caption · rgba(0, 0, 0, 0.72)
+    - text "About Apple": eyebrow · rgba(0, 0, 0, 0.88) · 24px after the one before
+    - 7 × text "Newsroom | Apple Leadership | Career Opportunities | Investors | Ethics & Compliance | Events | Contact Apple": caption · rgba(0, 0, 0, 0.72)
+
+### Main button and field
+
+- Button "Learn more", 131 × 44px, desktop: hover: fill #0076df; pressed: fill #006edb; focus: ring 2px solid primary 3px away.
 
 ### apple.com Marketing Primary
 - Background: `#0071e3`
@@ -624,7 +941,7 @@ No exact Apple motion token is promoted from this web capture. Use relevant plat
 - Padding: 11px 21px
 - Height: 44px
 - Font: 17px / 400 / SF Pro Text
-- States: default captured; hover not retained
+- States: hover, pressed and keyboard focus are in the table of states
 - Use: large homepage marketing CTA
 
 ### apple.com Marketing Outline
@@ -661,14 +978,6 @@ No exact Apple motion token is promoted from this web capture. Use relevant plat
 - States: default documentation card; hover not retained
 - Use: HIG component-index navigation only. Do not present this as a native iOS or macOS card token.
 
----
-
-**Verified:** 2026-07-11 (verification v2, 4 current Apple-owned surfaces)
-**Tier 1 sources:** https://www.apple.com/ https://www.apple.com/shop/product/mw5g3am/a/siri-remote https://developer.apple.com/design/human-interface-guidelines/buttons https://developer.apple.com/design/human-interface-guidelines/components
-**Tier 2 sources:** https://styles.refero.design/style/a4f123f2 and https://styles.refero.design/style/c9cabb96 remain historical cross-checks only; https://getdesign.md/apple did not provide an importable current record in this run.
-**Surface split:** apple.com marketing, Apple Store product UI, and HIG documentation chrome are retained as separate evidence domains.
-**Conflicts unresolved:** none
-
 ### Published component roster (64 published, none measured here)
 
 The Apple Human Interface Guidelines publishes **64 components**, read from its own index at `https://developer.apple.com/design/human-interface-guidelines/components` on
@@ -697,7 +1006,8 @@ to every platform.
 
 | Component | Verified state evidence |
 |---|---|
-| Marketing buttons | default geometry captured; hover/pressed/disabled not retained |
+| Marketing Primary | read on the home page on 2026-12-31: hover `#0076df`, pressed `#006edb`, keyboard focus a 2px `#0071e3` ring 3px away; disabled not read |
+| Other marketing buttons | default geometry captured; hover, pressed and disabled not read |
 | Product gallery tab | selected and unselected thumbnail states |
 | HIG reference card | default documentation state only |
 
@@ -730,5 +1040,3 @@ Clarity does not mean stripping away character. Apple’s current principles pai
 - “Pair it with an outline action using transparent background and `#0066cc` text/border.”
 - “For a compact homepage tile, use the separately verified 36px / 8px 15px variant.”
 - “When building a native app, treat this web reference as inspiration and consult the relevant platform HIG instead of copying web geometry.”
-
-## Governance

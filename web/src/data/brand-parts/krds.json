@@ -1,0 +1,227 @@
+{
+ "read": "2026-12-31",
+ "colors": {
+  "canvas": "화면, 카드, 입력칸의 바탕",
+  "surface": "누리집의 푸터, 포인터를 올린 셋째 버튼",
+  "surface-primary": "둘째 버튼, 고른 칩, 옅은 배지",
+  "surface-secondary": "태극기가 있는 맨 위 띠, 아코디언의 펼친 질문",
+  "foreground": "제목, 셋째 버튼의 글자, 공지",
+  "body": "본문, 입력칸 이름, 열리지 않은 탭",
+  "muted": "설명, 쓸 수 없는 것의 글자. 끝난 단계의 바탕",
+  "placeholder": "빈 입력칸 속의 예시",
+  "on-primary": "파랑, 남색, 공지 표시 위의 글자",
+  "secondary-text": "열린 탭의 글자, 펼친 질문의 제목",
+  "border-strong": "입력칸, 체크박스, 셋째 버튼의 테두리",
+  "hairline": "목록 카드와 칩의 테두리, 탭 아래의 줄",
+  "divider": "상단 바의 선, 누리집 카드와 태그의 테두리. 쓸 수 없는 것의 바탕",
+  "primary": "주 버튼, 체크한 상자, 고른 것의 테두리, 키보드 초점의 테두리",
+  "primary-hover": "포인터를 올린 주 버튼. 둘째 버튼과 배지의 글자",
+  "primary-deep": "누르는 동안의 주 버튼",
+  "secondary-strong": "열린 탭 아래의 막대, 지금 쪽 번호의 네모",
+  "danger": "긴급 공지의 표시, 오류가 난 입력칸의 테두리",
+  "success": "안전 공지의 표시",
+  "information": "안내 공지의 표시"
+ },
+ "type": {
+  "site-banner": "누리집 첫 화면 배너의 제목",
+  "site-heading": "데스크톱 첫 화면의 묶음 제목",
+  "phone-banner": "휴대폰 첫 화면 배너의 제목",
+  "phone-heading": "휴대폰 첫 화면의 묶음 제목",
+  "list-title": "목록 카드의 제목",
+  "site-lead": "누리집 첫 화면 배너의 설명",
+  "heading-small": "상단 바의 메뉴, 카드 제목, 탭",
+  "body-large": "큰 버튼과 입력칸의 글자",
+  "heading-xsmall": "공지, 아코디언의 질문, 상단 바의 검색",
+  "body-medium": "본문, 입력칸 이름, 선택 항목",
+  "heading-xxsmall": "공지 표시 속의 말, 단계 이름",
+  "body-small": "태극기 띠, 상단 바의 작은 링크, 작은 태그",
+  "badge": "배지의 글자",
+  "body-xsmall": "입력칸 아래의 도움말, 단계 번호"
+ },
+ "parts": {
+  "Top bar of krds.go.kr, desktop": {
+   "title": "krds.go.kr 상단 바, 데스크톱",
+   "use": "오른쪽 위에 작은 링크, 그 아래에 로고와 검색, 가는 선 두 개 사이에 꺾쇠가 붙은 굵은 메뉴 한 줄이 놓입니다.",
+   "on": "canvas"
+  },
+  "Topic card of krds.go.kr, desktop": {
+   "title": "krds.go.kr 주제 카드, 데스크톱",
+   "use": "셋씩 나란히 놓이는 카드입니다. 위에는 회색 섞인 파랑으로 그린 평면 그림, 아래에는 가는 테두리 안에 꺾쇠가 붙은 굵은 제목과 두 줄 설명이 놓입니다.",
+   "on": "canvas"
+  },
+  "Urgent notices, KRDS component": {
+   "title": "긴급 공지, KRDS 컴포넌트",
+   "use": "가는 테두리와 옅은 그림자가 있는 흰 카드입니다. 왼쪽 표시에 색과 그림, 말이 함께 들어갑니다. 긴급은 빨강, 안전은 초록, 안내는 파랑이고 공지 내용은 굵은 검은 글자입니다.",
+   "on": "canvas"
+  },
+  "Card in a list, KRDS component": {
+   "title": "구조화 목록 카드, KRDS 컴포넌트",
+   "use": "목록에 놓이는 서비스나 공고 하나입니다. 옅은 배지, 아이콘과 글자로 된 버튼 두 개, 꺾쇠가 붙은 큰 제목, 한 줄 설명, 기간, 오른쪽의 둘째 버튼, 선 아래의 태그 순서입니다.",
+   "on": "canvas"
+  },
+  "Field with its name and help, KRDS component": {
+   "title": "이름과 도움말이 있는 입력칸, KRDS 컴포넌트",
+   "use": "칸 위에 이름을, 칸 아래에 둥근 표시가 붙은 도움말을 둡니다. 칸의 테두리는 짙은 회색이고 안의 예시는 더 옅은 회색입니다.",
+   "on": "canvas"
+  },
+  "Checkboxes, KRDS component": {
+   "title": "체크박스, KRDS 컴포넌트",
+   "use": "네 가지 상태를 나란히 보입니다. 기본, 선택됨, 비활성화, 선택된 비활성화입니다. 체크하면 파랑으로 채웁니다. 쓸 수 없는 것은 회색이고, 마지막 것은 체크가 더 짙은 회색으로 남습니다.",
+   "on": "canvas"
+  },
+  "Chips to choose from, KRDS component": {
+   "title": "선택 칩, KRDS 컴포넌트",
+   "use": "고른 것은 옅은 파란 바탕에 파란 테두리와 작은 체크가 붙습니다. 나머지는 흰 바탕에 회색 테두리이고, 고를 수 없는 것은 회색으로 채웁니다.",
+   "on": "canvas"
+  },
+  "Tabs over the full width, KRDS component": {
+   "title": "폭을 채우는 탭, KRDS 컴포넌트",
+   "use": "회색 선 위에 폭을 똑같이 나눠 놓습니다. 열린 탭은 남색 글자에 굵은 남색 막대가 붙고, 나머지는 같은 굵기의 회색 글자입니다.",
+   "on": "canvas"
+  },
+  "Steps of an application, KRDS component": {
+   "title": "단계 표시기, KRDS 컴포넌트",
+   "use": "선 하나에 원을 놓고 아래에 번호와 이름을 적습니다. 끝난 단계는 체크가 든 회색 원, 지금 단계는 파란 점을 두른 파란 테, 남은 단계는 옅은 회색 원입니다.",
+   "on": "canvas"
+  },
+  "Questions that open, KRDS component": {
+   "title": "아코디언, KRDS 컴포넌트",
+   "use": "가는 선 두 개 사이에 놓입니다. 펼친 질문은 모서리가 둥근 옅은 회청색 바탕에 남색 글자이고, 닫힌 질문은 꺾쇠가 붙은 굵은 검은 글자입니다.",
+   "on": "canvas"
+  },
+  "Pages of a list, KRDS component": {
+   "title": "페이지네이션, KRDS 컴포넌트",
+   "use": "가운데에 회색 숫자를 놓고, 지금 쪽은 모서리를 살짝 굴린 남색 네모에 흰 숫자로 적습니다. 이전과 다음은 꺾쇠 옆에 글로 적습니다.",
+   "on": "canvas"
+  },
+  "Tags that can be taken away, KRDS component": {
+   "title": "지울 수 있는 태그, KRDS 컴포넌트",
+   "use": "옅은 테두리를 두른 흰 알약 모양에 글자와, 옅은 원 위의 작은 엑스 표시가 있습니다. 같은 태그가 세 가지 크기로 나옵니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "topic": "주제 이름",
+  "text of the topic": "주제 설명",
+  "notice": "공지 내용",
+  "kind": "분류",
+  "name of the service": "서비스 이름",
+  "short text": "간단한 설명",
+  "tag": "#주거",
+  "period": "시작일 ~ 마감일",
+  "help": "도로명과 건물 번호를 적어 주세요",
+  "name of the field": "주소",
+  "example": "예: 세종대로 209",
+  "chosen": "고른 항목",
+  "not chosen": "다른 항목",
+  "cannot be chosen": "고를 수 없는 항목",
+  "name of the step": "단계 이름",
+  "answer": "답변",
+  "question": "질문 제목",
+  "current page": "4",
+  "next page": "5",
+  "last page": "10"
+ },
+ "samples": {
+  "Topic card of krds.go.kr, desktop": {
+   "text of the topic": [
+    {
+     "en": "How colour, type and space are used so that a page reads well for anyone.",
+     "ko": "누구나 편하게 읽을 수 있도록 색과 글자, 여백을 쓰는 방법을 정리했습니다."
+    }
+   ]
+  },
+  "Urgent notices, KRDS component": {
+   "notice": [
+    {
+     "en": "Something urgent",
+     "ko": "긴급한 소식 한 줄"
+    },
+    {
+     "en": "Something about safety",
+     "ko": "안전에 관한 소식 한 줄"
+    },
+    {
+     "en": "Something to know",
+     "ko": "알아 둘 소식 한 줄"
+    }
+   ]
+  },
+  "Card in a list, KRDS component": {
+   "short text": [
+    {
+     "en": "One line that says what the service is for",
+     "ko": "어떤 서비스인지 알려 주는 한 줄입니다"
+    }
+   ],
+   "tag": [
+    {
+     "en": "#housing",
+     "ko": "#주거"
+    },
+    {
+     "en": "#young",
+     "ko": "#청년"
+    }
+   ]
+  },
+  "Steps of an application, KRDS component": {
+   "name of the step": [
+    {
+     "en": "The terms",
+     "ko": "약관에 동의"
+    },
+    {
+     "en": "Your form",
+     "ko": "신청서 작성"
+    },
+    {
+     "en": "Documents",
+     "ko": "서류를 첨부"
+    },
+    {
+     "en": "Check it",
+     "ko": "내용을 확인"
+    },
+    {
+     "en": "All sent",
+     "ko": "신청을 완료"
+    }
+   ]
+  },
+  "Questions that open, KRDS component": {
+   "answer": [
+    {
+     "en": "The answer, in two or three plain sentences. What to do comes first.",
+     "ko": "답변을 두세 문장으로 담백하게 적습니다. 먼저 할 일을 앞에 두고, 자세한 설명은 뒤에 둡니다."
+    }
+   ],
+   "question": [
+    {
+     "en": "Can I change what I sent?",
+     "ko": "신청한 내용을 고칠 수 있나요?"
+    },
+    {
+     "en": "Which papers do I need?",
+     "ko": "어떤 서류가 필요한가요?"
+    },
+    {
+     "en": "How long does it take?",
+     "ko": "얼마나 걸리나요?"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Top bar of krds.go.kr, desktop": {
+   "2": {
+    "icon": "eye"
+   }
+  },
+  "Tags that can be taken away, KRDS component": {
+   "1": {
+    "icon": "circle-x"
+   }
+  }
+ }
+}

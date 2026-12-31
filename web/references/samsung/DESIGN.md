@@ -516,26 +516,26 @@ The 2026-09-29 probe read the computed transitions of six homepage controls: the
 
 ### How the parts below are written
 
-Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
 
 ### Header, desktop
 
 Two rows: small links at the right, below them the logo, the menu and three icons.
 
-- part: 1440px × 104px · pad 13.5px 24px 24px · gap 22px
-  - row: gap 16px · right
+- part: 1440px × 104px · pad 13.5px 24px 24.5px · gap 23px
+  - row: gap 19px · right
     - text "고객지원": 14px/700 line 20px track -0.28px · foreground
-    - 3 × row: gap 16px
+    - 3 × row: gap 19px · 16px after the one before
       - text "비즈니스 | 사업자몰 | 패밀리몰": 14px/700 line 20px track -0.28px · foreground
-      - icon (arrow-up-right, thin): 11.5px × 12px · foreground · 3.9px after the one before
+      - icon (arrow-up-right, thin): 11.5px × 12px · foreground · 5.4px after the one before
     - text "삼성스토어": 14px/700 line 20px track -0.28px · foreground
-    - text "지속가능경영": 14px/700 line 20px track -0.28px · foreground
-  - row: full · gap 24px · pushed apart after 2
+    - text "지속가능경영": 14px/700 line 20px track -0.28px · foreground · 16px after the one before
+  - row: gap 24px · pushed apart after 2 · set in 0px 4px
     - logo (wordmark): 120px × 19px · foreground
     - 11 × text "기획전 | 스마트폰/태블릿 | 웨어러블 | TV/영상·음향 | 주방가전 | 리빙가전 | PC/주변기기 | 하만 | 삼성 AI 구독 | AI 신혼가전 | 홀리데이": nav · foreground · 52px after the one before
     - icon (search, light): 23px × 23px · foreground
-    - icon (shopping-cart, light): 23.5px × 22px · foreground · 16px after the one before
-    - icon (user, light): 16px × 22.5px · foreground · 20px after the one before
+    - icon (shopping-cart, light): 23.5px × 22px · foreground · 16.5px after the one before
+    - icon (user, light): 16px × 22.5px · foreground
 
 ### Hero, desktop home
 
@@ -547,7 +547,7 @@ A photo fills the whole width; the name of the device is part of the picture, th
     - row: gap 24px
       - column: gap 1px
         - text "더 알아보기": action · foreground
-        - rule: full × 1px · foreground
+        - rule: 62.4px × 1px · foreground
       - box: 97.6px × 40px · content in the middle · row · line 1px solid foreground · corner round
         - text "구매하기": action · foreground
 
@@ -574,40 +574,40 @@ Photo on grey, then name, one line and price on white, all from the left. 5 stan
 
 Everything needed to choose in one narrow card: photo, colours, storage, price, two buttons. 2 stand beside each other, 17.3px apart.
 
-- part: 160.3px × 654px · pad 12.8px 13px 13.8px 14px · gap 15px · fill surface · corner 17.3px
+- part: 160.3px × 654px · pad 12.8px 14px 13.8px · gap 13px · fill surface · corner 17.3px
   - text (badge): 10.83px/700 line 15.17px track -0.22px · gnb-active
   - picture (photo: phone from both sides, square, product shot on #f7f7f7): full × 132px · ground surface · 0.1px after the one before
-  - row: gap 11px · centre
+  - row: gap 11px · centre · 15.1px after the one before
     - box: 6.5px × 6.5px · fill foreground · corner round
     - box: 4.3px × 4.3px · fill #b2b2b2 · corner round · 7.6px after the one before
     - 3 × rule: 2.2px × 2.2px · #b2b2b2 · 9.8px after the one before
-  - text (product name): list-name · foreground · 3 lines
+  - text (product name): list-name · foreground · 3 lines · 15px after the one before
   - text (model number): list-meta line 14.08px · foreground · 4px after the one before
   - row: gap 4px · 10.9px after the one before
     - icon (star, fill): 12.5px × 12px · #ffaa4e
     - text (rating and count): list-note line 13px · foreground · first words 700
-  - text (colour name): list-meta · foreground
+  - text (colour name): list-meta · foreground · 16.4px after the one before
   - box: 21.7px × 21.7px · content in the middle · row · line 1px solid foreground · corner round · 4.4px after the one before
     - box: 15.7px × 15.7px · fill #3b4e47 (changes with the content) · line 1px solid rgba(0, 0, 0, 0.2) · corner round
-  - row: gap 15px · right · 11.9px after the one before
+  - row: gap 15px · right
     - text "256GB": list-meta line 10.83px · foreground
     - box: 46.1px × 26px · pad 6.6px 0px 8.6px · content in the middle · row · line 1px solid foreground · corner 4.3px
       - text "512GB": list-meta line 10.83px · foreground
-    - box: 26px × 28px · fill linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(247, 247, 247)) · 7.9px after the one before
-      - text "1TB": list-meta line 10.83px · foreground
-  - text (price label): 13px/700 line 17.33px track -0.26px · foreground · 12.3px after the one before
-  - row: gap 2px · 2.1px after the one before
+    - text "1TB": list-meta line 10.83px · foreground
+  - text (price label): 13px/700 line 17.33px track -0.26px · foreground
+  - row: gap 5px · 2.1px after the one before
     - text (price and discount): 13px/700 line 19.5px track -0.32px · foreground · last words discount
     - icon (circle-chevron-down, fill): 13px × 13px · foreground
   - text (note): list-meta · foreground · 3 lines · 6.1px after the one before
-  - text (points earned): list-meta line 14.08px · foreground · last words points · 12.5px after the one before
-  - box: full × 34.5px · pad 7.9px 16.3px 9.2px · fill foreground · corner round · 13.6px after the one before
+  - text (points earned): list-meta line 14.08px · foreground · last words points
+  - box: full × 34.5px · pad 7.9px 16.3px 9.2px · fill foreground · corner round
     - text "구매하기": 13px/700 line 17.33px track -0.26px · canvas · centre
   - box: full × 34.5px · pad 7.8px 16.3px 9.3px · line 1px solid foreground · corner round · 8.7px after the one before
     - text "더 알아보기": 13px/700 line 17.33px track -0.26px · foreground · centre
-  - row: gap 7px · 12.7px after the one before
+  - row: gap 7px
     - box: 18.4px × 18.4px · fill rgba(255, 255, 255, 0.4) · line 1px solid control-line · corner 4px
     - text "비교하기": list-note line 18.42px · foreground
+  - box: 26px × 28px · fill linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(247, 247, 247)) · laid over at bottom 265.8px right 13px
 
 ### Benefit card
 
@@ -626,15 +626,15 @@ Kinds of phones in one row; a black bar stands under the chosen one.
 
 - part: 364px × 56.3px · pad top 16.5px bottom 12.9px · gap 26px · row
   - column: gap 5px
-    - text "전체": 15.17px/700 line 19.5px track -0.38px · foreground
-    - rule: full × 2.2px · foreground
+    - text "전체": 15.17px/700 line 19.5px track -0.38px · foreground · centre
+    - rule: 25px × 2.2px · foreground
   - 4 × text "갤럭시 S | 갤럭시 Z | 갤럭시 A | 비교하기": 15.17px/700 line 19.5px track -0.38px · foreground · top
 
 ### Menu row, phone
 
 Rows of the footer menu that open downwards.
 
-- part: 342px × 57px · pushed apart · row · line 0 | 0 | 1px solid border | 0
+- part: 342px × 57px · pad 16.5px 3px 18.5px 0px · pushed apart · row · line 0 | 0 | 1px solid border | 0
   - text "계정": phone-menu · foreground
   - icon (chevron-down, thin): 18px × 10px · foreground
 

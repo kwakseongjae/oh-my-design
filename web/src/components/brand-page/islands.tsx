@@ -1,7 +1,7 @@
 "use client";
 
 /** The small parts of the brand page that need the browser. Everything else on it is rendered once, on the server. */
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { CopyButton, type CopyLabels } from "@/components/brand-a/copy-button";
 import { HandoverButton } from "@/components/kit/handover";
 import { Icon } from "@/components/kit/icons";
@@ -11,6 +11,7 @@ import { usePick } from "@/components/kit/use-pick";
 import type { Handover } from "@/data/agents";
 import { copyText } from "@/lib/clipboard";
 import { trackDetailView, trackExternalClick } from "@/lib/design-systems/analytics";
+import { opensAt, standsAt, thingsIn } from "@/lib/brand-page/opens";
 import type { StripColor } from "@/lib/brand-page/page.server";
 import { trackAgentCopy, trackAgentPick, trackAskCopy, trackPartCopy } from "./analytics";
 
@@ -53,6 +54,24 @@ export function ColorStrip({ colors, copied }: { colors: readonly (StripColor & 
       ))}
     </div>
   );
+}
+
+/** The ground a wide part stands on. On a phone it is moved with a finger; it opens where there is something to see, once, and stays where it is moved to. */
+export function WideStage(props: ComponentProps<"div">) {
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = stage.current, part = el?.querySelector<HTMLElement>("[inert] > *"), phone = matchMedia("(max-width:760px)");
+    if (!el || !part) return;
+    let left: number | undefined;
+    const wide = () => phone.matches && el.scrollWidth > el.clientWidth + 1, moved = () => { if (wide()) left = el.scrollLeft; }, open = () => {
+      if (wide()) left = el.scrollLeft = standsAt(left, el.scrollLeft, () => opensAt(thingsIn(el, part), part.getBoundingClientRect().width));
+    };
+    open();
+    phone.addEventListener("change", open);
+    el.addEventListener("scroll", moved, { passive: true });
+    return () => { phone.removeEventListener("change", open); el.removeEventListener("scroll", moved); };
+  }, []);
+  return <div ref={stage} data-wide {...props} />;
 }
 
 /** Appears once the first screen is gone, with the same two actions. Until then nothing in it can be reached. */

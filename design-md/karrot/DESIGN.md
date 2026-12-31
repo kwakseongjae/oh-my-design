@@ -645,9 +645,9 @@ The look, the colours by role and the parts in this file rest on SEED's publishe
 
 Karrot (당근, *daangn*) launched in 2015 in Pangyo, South Korea, founded by Kim Yong-hyun and Kim Jae-hyun — both former Kakao engineers who had watched the open-marketplace model (Korean e-commerce giants, nationwide shipping, anonymous counterparties) fail the one job users actually cared about: trust. Their founding bet was that secondhand transactions are not a logistics problem; they are a **neighborhood problem**. The first version of the app hard-capped transactions to a **6 km radius** (later relaxed to 10 km in KR/JP, up to 50 km in North America), on the theory that if you can walk to the meeting, you can look the other person in the eye ([Crunchbase](https://www.crunchbase.com/organization/daangn-market), [KED Global](https://www.kedglobal.com/korean-startups/newsView/ked202407040005)).
 
-The product is built around that proximity constraint. Every listing surfaces the neighborhood name. Every match is geo-scoped. Every CTA assumes the buyer and seller will eventually stand in the same parking lot. The design language follows suit: a warm orange (`#ff6600`) that reads as a fresh carrot — not the corporate orange of enterprise dashboards, not the alarm orange of warnings — and, inside the app, the phone's own typeface, so that user content sounds like the neighborhood itself. The brand keeps a face of its own, Karrot Sans, for its name and its company pages. **Series D $162M August 2021** at **$2.7B valuation** made **Danggeun Market Inc.** Korea's **13th unicorn** (>1 trillion KRW). Earlier September 2019 raise: 40 billion KRW from **Altos Ventures + Goodwater Capital** (Silicon Valley). By early 2025 the company reports 40M+ cumulative registered users and 20M+ monthly active users across 1,400+ regions worldwide, with 227B KRW in cumulative funding ([Crunchbase — Karrot Market](https://www.crunchbase.com/organization/daangn-market), [KED Global — Korea's top flea market $180M](https://www.kedglobal.com/newsView/ked202102010008), [about.daangn.com](https://about.daangn.com)). <!-- about.daangn.com retrieved 2026-04 -->
+The product is built around that proximity constraint. Every listing surfaces the neighborhood name. Every match is geo-scoped. Every CTA assumes the buyer and seller will eventually stand in the same parking lot. The design language follows suit: a warm orange (`#ff6600`) and, inside the app, the phone's own typeface, so that user content sounds like the neighborhood itself. The brand keeps a face of its own, Karrot Sans, for its name and its company pages. **Series D $162M August 2021** at **$2.7B valuation** made **Danggeun Market Inc.** Korea's **13th unicorn** (>1 trillion KRW). Earlier September 2019 raise: 40 billion KRW from **Altos Ventures + Goodwater Capital** (Silicon Valley). By early 2025 the company reports 40M+ cumulative registered users and 20M+ monthly active users across 1,400+ regions worldwide, with 227B KRW in cumulative funding ([Crunchbase — Karrot Market](https://www.crunchbase.com/organization/daangn-market), [KED Global — Korea's top flea market $180M](https://www.kedglobal.com/newsView/ked202102010008), [about.daangn.com](https://about.daangn.com)). <!-- about.daangn.com retrieved 2026-04 -->
 
-What Karrot refuses: the anonymity of nationwide marketplaces (eBay, Coupang), the impersonal aesthetics of enterprise commerce (data-heavy dashboards, filter-rich search UIs), and the gamified engagement loops of consumer social (streaks, badges, algorithmic feeds). The brand's mission, stated on its own corporate page, is *"로컬의 모든 것을 연결해 동네의 숨은 가치를 기술로 깨우는"* — connecting everything local, awakening hidden neighborhood value through technology ([medium.com/daangn](https://medium.com/daangn)). Orange is the accent because the brand is supposed to feel like one warm thing in an otherwise neutral room.
+What Karrot refuses: the anonymity of nationwide marketplaces (eBay, Coupang), the impersonal aesthetics of enterprise commerce (data-heavy dashboards, filter-rich search UIs), and the gamified engagement loops of consumer social (streaks, badges, algorithmic feeds). The brand's mission, stated on its own corporate page, is *"로컬의 모든 것을 연결해 동네의 숨은 가치를 기술로 깨우는"* — connecting everything local, awakening hidden neighborhood value through technology ([medium.com/daangn](https://medium.com/daangn)).
 
 ### Principles
 
@@ -972,7 +972,7 @@ SEED splits motion by size. Micro motion, such as a button press or a field taki
 
 ### How the parts below are written
 
-Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
 
 ### Top bar, US web
 
@@ -981,10 +981,10 @@ Logo on the left; on the right a plain link, the orange button, an outlined butt
 - part: 1440px × 64px · pad 0px 16px · gap 6px · pushed apart after 1 · row · fill canvas
   - logo (combined): 80px × 27px
   - text "Sign In": t4Medium · foreground
-  - box: 71.5px × 36px · content in the middle · gap 4px · row · fill primary · corner round · 19.9px after the one before
+  - box: 71.5px × 36px · content in the middle · gap 5px · row · fill primary · corner round · 19.9px after the one before
     - icon (plus, bold): 11px × 11px · canvas
     - text "Sell": t4Bold · canvas
-  - box: 109.7px × 36px · content in the middle · gap 4px · row · line 1px solid rgba(0, 15, 51, 0.137) · corner round
+  - box: 109.7px × 36px · content in the middle · gap 5px · row · line 1px solid rgba(0, 15, 51, 0.137) · corner round
     - icon (info, bold): 13px × 13px · foreground
     - text "About us": t4Bold · foreground
   - box: 40px × 40px · content in the middle · row · line 1px solid rgba(0, 15, 51, 0.137) · corner round
@@ -994,9 +994,9 @@ Logo on the left; on the right a plain link, the orange button, an outlined butt
 
 Place and distance on the left, then the field, then a round button. The outline is charcoal at rest and turns orange while the field has the focus.
 
-- part: 744px × 60px · pad 0px 16px · gap 16px · pushed apart after 4 · row · fill canvas · corner round · shadow rgba(0, 0, 0, 0.1) 0px 2px 10px 0px, rgb(26, 28, 32) 0px 0px 0px 2px
+- part: 744px × 60px · pad 0px 16px 0px 17px · gap 16px · pushed apart after 4 · row · fill canvas · corner round · shadow rgba(0, 0, 0, 0.1) 0px 2px 10px 0px, rgb(26, 28, 32) 0px 0px 0px 2px
   - icon (map-pin, regular): 14px × 15px · foreground
-  - text (place and distance): t4Medium line 16.8px · foreground · 4px after the one before
+  - text (place and distance): t4Medium line 16.8px · foreground · 5px after the one before
   - rule: 1px × 20px · rgba(0, 15, 51, 0.137)
   - text "What are you looking for?": 18px/400 line 20px · foreground-muted
   - box: 36px × 36px · content in the middle · row · fill background · corner round
@@ -1025,7 +1025,7 @@ One thing for sale. In the listings read, clothes and shoes have a size tag on t
 
 A setting, a person or a choice, as wide as the screen. The icons on both sides can be left out.
 
-- part: 360px × 66px · pad 0px 16px · gap 12px · pushed apart after 2 · row
+- part: 360px × 66px · pad 0px 16.5px · gap 13px · pushed apart after 2 · row
   - icon (circle-user-round, regular): 21px × 21px · foreground
   - column: gap 2px
     - text (row name): t5Regular · foreground
@@ -1060,7 +1060,7 @@ Label, box and help, 8px apart. The box takes the width of its column.
 
 A hint inside the page. Blue, green, yellow and red versions pair a pale fill with dark letters of the same hue.
 
-- part: 316px × 85px · pad 0px 14px · pushed apart · row · fill background · corner 10px
+- part: 316px × 85px · pad 0px 17px 0px 14px · pushed apart · row · fill background · corner 10px
   - text (notice): t4Regular · foreground · 3 lines
   - icon (chevron-right, light): 8px × 13px · foreground
 
@@ -1087,7 +1087,7 @@ A tall picture from edge to edge, a short text and a charcoal button. This is th
   - picture (film: person tidying a room, tall, by the company): full × 580px
   - text (story title): 20px/700 line 30px track -0.6px · foreground · set in 24px 24px
   - text (story text): 14px/400 line 24px track -0.6px · foreground · 4 lines · set in 24px 24px · 8px after the one before
-  - box: 207.3px × 50px · content in the middle · gap 8px · row · fill foreground · corner round · set in 24px 158.7px · 26.5px after the one before
+  - box: 207.3px × 50px · pad 15px 0px 17px · content in the middle · gap 9px · row · fill foreground · corner round · set in 24px 158.7px · 26.5px after the one before
     - text (link to the story): 16px/400 · canvas
     - icon (arrow-right, light): 15px × 14.5px · canvas
 
@@ -1218,19 +1218,12 @@ Accordion, Action Button, Alert Dialog, Attachment Input, Avatar, Badge, Bottom 
 
 | State | Treatment |
 |---|---|
-| **Empty (no listings nearby)** | Warm one-line explanation (`아직 우리 동네에 올라온 물건이 없어요`) + one secondary CTA in neutral-weak (`내 동네 바꾸기` / change neighborhood). Never an illustration. Never `데이터가 없습니다`. |
-| **Empty (filter cleared)** | Single line of `gray-700` caption (`조건에 맞는 물건이 없어요`). No button — user resets the filter themselves. |
-| **Empty (new user, first paint)** | Single welcome sentence naming the user's detected neighborhood, plus a primary CTA `둘러보기` (browse) in Karrot Orange. No onboarding carousel. |
-| **Loading (first paint)** | Skeleton blocks at `gray-200` matching the final listing-card layout — 1:1 thumbnail box, two text lines, one metadata line. Shimmer at 1.2s with 8% white highlight. |
-| **Loading (infinite scroll)** | Bottom-of-list spinner in Karrot Orange, 24px diameter. No overlay. Existing cards stay visible. |
-| **Loading (refresh / pull-to-refresh)** | Pull-down reveals a carrot-glyph progress indicator in Karrot Orange; never a generic iOS spinner on branded surfaces. |
-| **Error (inline field)** | Input border becomes `#fa342c` (red-700) 2px, helper text below in red-700 14px. One actionable sentence (`동네를 다시 선택해 주세요`). |
+| **Error (inline field)** | SEED's Text Field when invalid: the 1px line becomes 2px `#fa342c` (red-700), and the message below it is `#fa342c`, 14 / 19px 400. |
 | **Error (snackbar)** | SEED's critical snackbar: `#2a3038` (gray-900) background, white 14px weight 400 text, a `#fa342c` icon, closes after 4 seconds. Bottom of the screen, 8px from the edges. |
-| **Error (network / server-blocking)** | Full-screen centered message in `gray-1000` 16px weight 600, `gray-800` 14px weight 400 subline, retry button in Karrot Orange. No illustration. |
-| **Success (inline flash)** | Brief 300ms flash of `#fff2ec` (carrot-100) behind the updated element, fading back to default. For routine confirmations (favorited, saved search). |
-| **Success (transaction complete)** | Dedicated confirmation screen — not a toast. `#079171` (positive green) check icon top-center, one-line past-tense sentence (`거래가 완료되었어요`), and a single primary button `매너 평가 남기기` (leave manner rating). |
-| **Skeleton** | `gray-200` blocks at exact final dimensions matching the listing-card layout (1:1 thumbnail, two text lines, one metadata line). Shimmer 1.2s with 8% white highlight. Never over the neighborhood-name metadata — that slot stays blank until resolved, so the UI never implies a location that hasn't been confirmed. |
-| **Disabled** | Button background drops to `gray-200`, text to `gray-500`. No color inversion. Geometry stays identical so re-enable is frame-stable. |
+| **Skeleton** | SEED's Skeleton: `#f3f4f5` (gray-200), corners of 0, 8 or 16px or fully round, and a shimmer of 1.5s. |
+| **Disabled** | SEED's Action Button: a solid fill becomes `#f3f4f5` (gray-200) and the label `#d1d3d8` (gray-500); the outlines and Ghost keep their empty fill. Only colours change. |
+
+The field, the skeleton and the disabled button are as SEED publishes them (rootage 3.6.2, read 2026-12-30). Empty, loading, success and network-error screens were not seen on the pages that were read.
 
 #### Measured interaction states — karrotmarket.com
 
@@ -1266,15 +1259,15 @@ Karrot speaks like a trustworthy neighbor who just moved in next door: warm, pla
 | Context | Tone |
 |---|---|
 | CTAs | Short verb-first Korean (`판매하기`, `채팅하기`, `거래 완료`) / plain imperative English (`Sell`, `Chat`, `Apply`) |
-| Empty states | One warm line explaining *why it's empty* + one low-pressure suggestion. Never `데이터가 없습니다`. |
+| Empty states | Say that nothing is here and what to do next, so that people go on instead of leaving ([SEED, Result Section](https://seed-design.io/components/result-section), read 2027-01-01). |
 | Error messages | Specific, blameless, actionable. Prefer `다시 시도해 주세요` over `오류가 발생했습니다`. |
-| Success toasts | Past-tense single sentence (`거래가 완료되었어요`). Quiet, not celebratory. |
+| Success toasts | The result of what the person did, short, a noun and a verb: `게시글을 저장했어요`, not `게시글 저장 처리가 완료되었습니다` ([SEED, Snackbar](https://seed-design.io/components/snackbar), read 2027-01-01). |
 | Community guidelines | Second-person, direct, grounded in neighborhood norms. Reads like a house rule, not a ToS. |
 | Trust & safety | Calm, factual, never fearmongering. The goal is to keep people transacting, not to scare them off. |
 | Local / hyperlocal copy | Always name the neighborhood (`강남구 역삼동`, `Manhattan`). Proximity is the brand — surface it. |
 | Onboarding | One screen, one idea, one action. No bullet lists. No feature tours. |
 
-**Forbidden phrases.** `불편을 드려 죄송합니다`, `죄송하지만`, `데이터가 없습니다`, `오류가 발생했습니다`, `혁신적인`, English boilerplate like `Oops, something went wrong` or `We apologize for the inconvenience`. Marketing-speak bans: `amazing deals`, `best-in-class`, `revolutionary`, `world-class`. Emoji are permitted sparingly in community chat and stickers, but never in error messages, never in trust/safety copy, and never in financial/payment confirmations.
+**Forbidden phrases.** What SEED's own guide avoids: names of errors and other technical words (`서버 에러`, `unknown error`), short forms even where people say them (`끌올` for `끌어올리기`), honorifics that are not needed, and exclamation marks one after another ([SEED, Writing](https://seed-design.io/foundations/writing), read 2027-01-01).
 
 **Voice samples.**
 

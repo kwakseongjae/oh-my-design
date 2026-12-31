@@ -29,7 +29,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2026-12-31",
     "surfaces": [
       {
         "id": "apple-home",
@@ -96,6 +96,30 @@
         "kind": "marketing",
         "url": "https://www.apple.com.cn/",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "iphone-phone",
+        "kind": "marketing",
+        "url": "https://www.apple.com/iphone/",
+        "inspected": "2026-12-31"
+      },
+      {
+        "id": "store-phone",
+        "kind": "storefront",
+        "url": "https://www.apple.com/store",
+        "inspected": "2026-12-31"
+      },
+      {
+        "id": "buy-phone",
+        "kind": "storefront",
+        "url": "https://www.apple.com/shop/buy-iphone",
+        "inspected": "2026-12-31"
+      },
+      {
+        "id": "home",
+        "kind": "marketing",
+        "url": "https://www.apple.com/",
+        "inspected": "2026-12-31"
       }
     ],
     "sources": [
@@ -176,6 +200,30 @@
         "kind": "official-doc",
         "url": "https://developer.apple.com/fonts/",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "iphone-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.apple.com/iphone/",
+        "captured": "2026-12-31"
+      },
+      {
+        "id": "store-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.apple.com/store",
+        "captured": "2026-12-31"
+      },
+      {
+        "id": "buy-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.apple.com/shop/buy-iphone",
+        "captured": "2026-12-31"
+      },
+      {
+        "id": "home-live",
+        "kind": "product-surface",
+        "url": "https://www.apple.com/",
+        "captured": "2026-12-31"
       }
     ],
     "claims": {
@@ -354,10 +402,10 @@
         "captured": "2026-07-11"
       },
       "components.marketing-primary.states": {
-        "surface_id": "apple-home",
-        "source_id": "apple-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
       },
       "components.marketing-primary.use": {
         "surface_id": "apple-home",
@@ -1726,6 +1774,444 @@
         "source_id": "hig-typography-doc",
         "method": "computed-style",
         "captured": "2026-12-29"
+      },
+      "colors.directory": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.card-sign": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.eyebrow": {
+        "surface_id": "buy-phone",
+        "source_id": "buy-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.list-line": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.new": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.display-hero.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.fontSize": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.fontWeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.lineHeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.letterSpacing": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.fontFamily": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.use": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.section.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-title.fontSize": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-title.fontWeight": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-title.lineHeight": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-title.letterSpacing": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-title.fontFamily": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-title.use": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.tile-heading.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-shelf-title.fontSize": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-shelf-title.fontWeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-shelf-title.lineHeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-shelf-title.letterSpacing": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-shelf-title.fontFamily": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-shelf-title.use": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.tile-copy.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.fontSize": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.fontWeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.lineHeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.letterSpacing": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.fontFamily": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.use": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-line.fontSize": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-line.fontWeight": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-line.lineHeight": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-line.letterSpacing": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-line.fontFamily": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model-line.use": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-tab-on.fontSize": {
+        "surface_id": "buy-phone",
+        "source_id": "buy-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-tab-on.fontWeight": {
+        "surface_id": "buy-phone",
+        "source_id": "buy-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-tab-on.lineHeight": {
+        "surface_id": "buy-phone",
+        "source_id": "buy-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-tab-on.letterSpacing": {
+        "surface_id": "buy-phone",
+        "source_id": "buy-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-tab-on.fontFamily": {
+        "surface_id": "buy-phone",
+        "source_id": "buy-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-tab-on.use": {
+        "surface_id": "buy-phone",
+        "source_id": "buy-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-item-name.fontSize": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-item-name.fontWeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-item-name.lineHeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-item-name.letterSpacing": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-item-name.fontFamily": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-item-name.use": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.link.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.label.fontSize": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.label.fontWeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.label.lineHeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.label.letterSpacing": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.label.fontFamily": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.label.use": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.ribbon.fontSize": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.ribbon.fontWeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.ribbon.lineHeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.ribbon.letterSpacing": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.ribbon.fontFamily": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.ribbon.use": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.body-small.use": {
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.eyebrow.fontSize": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.eyebrow.fontWeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.eyebrow.lineHeight": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.eyebrow.letterSpacing": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.eyebrow.fontFamily": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.eyebrow.use": {
+        "surface_id": "store-phone",
+        "source_id": "store-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.caption.use": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "rounded.phone-card": {
+        "surface_id": "iphone-phone",
+        "source_id": "iphone-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
       }
     },
     "conflicts": []
@@ -1734,20 +2220,50 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 50,
+      "warnings": 72,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 23,
+      "unknown-typography-property": 40,
       "extension-component-property": 19,
       "contrast-ratio": 1,
-      "orphaned-tokens": 7
+      "orphaned-tokens": 12
     },
     "findings": [
       {
         "severity": "warning",
         "rule": null,
+        "path": "typography.display-hero.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.section.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.tile-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
         "path": "typography.body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.body-small.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.caption.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1880,6 +2396,78 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.mac-caption-2.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.tile-copy.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.link.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-page-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-model-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-shelf-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-card-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-model-line.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-tab-on.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-item-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.ribbon.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.eyebrow.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -2043,6 +2631,36 @@
         "rule": "orphaned-tokens",
         "path": "colors.link-on-dark",
         "message": "'link-on-dark' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.directory",
+        "message": "'directory' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.card-sign",
+        "message": "'card-sign' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.eyebrow",
+        "message": "'eyebrow' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.list-line",
+        "message": "'list-line' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.new",
+        "message": "'new' is defined but never referenced by any component."
       }
     ]
   },
@@ -2230,9 +2848,20 @@
       "typography.body.fontSize",
       "typography.body-small.fontSize",
       "typography.caption.fontSize",
+      "typography.phone-page-title.fontSize",
+      "typography.phone-model-title.fontSize",
+      "typography.phone-shelf-title.fontSize",
+      "typography.phone-card-title.fontSize",
+      "typography.phone-model-line.fontSize",
+      "typography.phone-tab-on.fontSize",
+      "typography.phone-item-name.fontSize",
+      "typography.label.fontSize",
+      "typography.ribbon.fontSize",
+      "typography.eyebrow.fontSize",
       "rounded.control",
       "rounded.docs-card",
-      "rounded.marketing-pill"
+      "rounded.marketing-pill",
+      "rounded.phone-card"
     ],
     "order": {
       "": [

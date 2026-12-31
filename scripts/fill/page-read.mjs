@@ -4,7 +4,7 @@
  * by, each with its inside. No model and no guess: the browser gives every box, also those of ::before and ::after, every
  * line of text where it stands, and the order in which all of it is painted.
  */
-export const STYLES = ["display", "position", "visibility", "opacity", "overflow-x", "overflow-y", "clip", "clip-path", "transform", "color", "-webkit-text-fill-color", "background-color", "background-image", "background-size", "mask-image", "background-clip",
+export const STYLES = ["display", "position", "visibility", "opacity", "mix-blend-mode", "overflow-x", "overflow-y", "clip", "clip-path", "transform", "color", "-webkit-text-fill-color", "background-color", "background-image", "background-size", "mask-image", "background-clip",
   "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color",
   "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "padding-top", "padding-right", "padding-bottom", "padding-left", "flex-direction", "row-gap", "column-gap", "justify-content", "align-items",
   "font-family", "font-size", "font-weight", "line-height", "letter-spacing", "text-align", "text-decoration-line", "object-fit", "-webkit-line-clamp", "text-overflow", "background-origin", "width", "height", "fill", "stroke"];
@@ -104,7 +104,7 @@ export function paintPage(els, page) {
   items.forEach((item, z) => {
     if (item.text) { item.text.z = z; item.text.on = most(item.text.lines.flatMap(({ b }) => [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => [b[0] + b[2] * k, b[1] + b[3] / 2]))); return; }
     const { el } = item, [x, y, bw, bh] = el.vis; el.z = z; el.on = most([[x + 3, y + 3], [x + bw - 3, y + 3], [x + bw / 2, y + bh / 2], [x + 3, y + bh - 3], [x + bw - 3, y + bh - 3]]);
-    const picture = pictureOf(el), fill = rgba(el.s("background-color")); if (fillOf(el) && el !== body && el !== root) lay(el.vis, [fill[0], fill[1], fill[2], fill[3] * el.opacity], el.i);
+    const picture = pictureOf(el), fill = rgba(el.s("background-color")); /* a colour mixed into what is under it hides nothing */ const mixed = !/^(?:normal|)$/.test(el.s("mix-blend-mode") ?? ""); if (fillOf(el) && !mixed && el !== body && el !== root) lay(el.vis, [fill[0], fill[1], fill[2], fill[3] * el.opacity], el.i);
     if ((picture && picture !== "icon") || gradientOf(el)) lay(el.vis, IMAGE, el.i);
   });
   const share = new Map(); let bare = 0; for (const id of owner) if (id < 0) bare++; else share.set(id, (share.get(id) ?? 0) + 1);
@@ -186,13 +186,14 @@ export function treeOf(root, frame = root.vis, els = null) {
 }
 
 const shape = (el, d = 3) => `${el.name}${paints(el) ? "*" : ""}${d ? `(${el.kids.filter((k) => k.shown).slice(0, 8).map((k) => shape(k, d - 1)).join("")})` : ""}`;
-/** How the items of a list stand: how many beside each other, and how far apart. */
-function standing(items) {
+/** How the items of a list stand: how many beside each other, and how far apart. One of `shown` that is as large, in the same dress and in the same row counts as well, however it is built. */
+function standing(items, shown) {
   // Only what stands next to each other: a distance to the next one of its kind across something else says nothing.
   const beside_ = (list, i, size) => { for (let k = 1; k < list.length; k++) { const gap = list[k].b[i] - list[k - 1].b[i] - list[k - 1].b[i + 2]; if (gap >= -1 && gap < size && list[k].parent === list[k - 1].parent && Math.abs(list[k].parent.kids.filter((e) => e.shown).indexOf(list[k]) - list[k].parent.kids.filter((e) => e.shown).indexOf(list[k - 1])) === 1) return r1(gap); } return null; };
   const [a] = items, rowOf = items.filter((k) => Math.abs(k.b[1] - a.b[1]) < 4).sort((x, y) => x.b[0] - y.b[0]), below = items.filter((k) => Math.abs(k.b[0] - a.b[0]) < 4).sort((x, y) => x.b[1] - y.b[1]);
   const across = beside_(rowOf, 0, 120), down = beside_(below, 1, 120);
-  return { beside: rowOf.length, ...(across !== null ? { across } : {}), ...(down !== null ? { down } : {}) };
+  const dress = (e) => [...e.b.slice(2).map(Math.round), fillOf(e), lineOf(e), shadowOf(e), radiusOf(e)].join("|"), beside = (e, k) => e.b[0] + e.b[2] <= k.b[0] + 1 || k.b[0] + k.b[2] <= e.b[0] + 1, more = paints(a) && !pictureOf(a) ? shown.filter((e) => Math.abs(e.b[1] - a.b[1]) < 4 && !items.includes(e) && dress(e) === dress(a) && rowOf.every((k) => beside(e, k))) : [];
+  return { beside: rowOf.length + more.filter((e, i) => more.slice(0, i).every((k) => beside(e, k))).length, ...(across !== null ? { across } : {}), ...(down !== null ? { down } : {}) };
 }
 
 /** The parts worth a look, more than will be kept: which of them the page is recognised by is for a reader with the picture. */
@@ -222,11 +223,11 @@ export function findParts(els, page) {
   for (const el of panels) { const dress = [Math.round(el.vis[2] / 8), Boolean(fillOf(el)), Boolean(lineOf(el)), radiusOf(el)].join("|"), styles = stylesIn(el), same = kinds.find((k) => k.dress === dress && [...styles].filter((s) => k.styles.has(s)).length / new Set([...styles, ...k.styles]).size > 0.6); if (same) same.items.push(el); else kinds.push({ dress, styles, items: [el] }); }
   /** The example of a kind is the one with the most in it, among those one sees whole: a line that only some have is part of the kind. */
   const fullest = (items) => { const whole = items.filter((e) => area(e.vis) > area(e.b) * 0.97).slice(0, 16), photos = (e) => (e.shown && ["photo", "film"].includes(pictureOf(e)) ? 1 : 0) + e.kids.reduce((n, k) => n + photos(k), 0), count = (e) => stylesIn(e).size * 10 + Math.min(3, photos(e)) * 15 + Math.min(9, words(e).split(" ").length / 6); return (whole.length ? whole : items.slice(0, 1)).reduce((best, e) => (count(e) > count(best) + 5 ? e : best)); };
-  for (const k of kinds.slice(0, 10)) offer("panel", fullest(k.items), k.items.length, k.items.length > 1 ? { stands: standing(k.items), varies: new Set(k.items.map(fillOf)).size > 1 ? ["fill"] : [] } : {});
+  for (const k of kinds.slice(0, 10)) offer("panel", fullest(k.items), k.items.length, k.items.length > 1 ? { stands: standing(k.items, shown), varies: new Set(k.items.map(fillOf)).size > 1 ? ["fill"] : [] } : {});
   const groups = new Map();
   for (const parent of shown) { const by = new Map(); for (const k of parent.kids) if (k.shown && !k.pseudo) fold(by, shape(k), () => []).push(k); for (const [key, g] of by) { if (g.length < 3 || (/^inline$/.test(g[0].s("display")) && !["a", "button"].includes(g[0].name) && !paints(g[0]))) continue; const b = g[1].b; if (area(b) < 700 || (!words(g[1]) && !JSON.stringify(shape(g[1])).match(/img|svg|video|\*/))) continue; const v = fold(groups, `${key}|${Math.round(b[2] / 24)}|${Math.round(b[3] / 24)}`, () => ({ items: [], n: 0, b })); v.items.push(...g); v.n += g.length; } }
   const kindOf = (el) => { const [, , w, h] = el.vis, pic = (e) => ["photo", "film"].includes(pictureOf(e)) && e.vis[2] > 40 ? true : e.kids.some((k) => k.shown && pic(k)), has = pic(el), letters = words(el).length; return h < 60 && w < 260 && !has ? "chip or tab" : w > vw * 0.7 && h < 170 ? "row" : has ? (letters > 3 ? "card" : "tile") : Math.max(w, h) < 130 ? "shortcut" : h > 60 ? "card" : "item"; };
-  for (const g of [...groups.values()].sort((a, b) => b.n * area(b.b) - a.n * area(a.b)).slice(0, 14)) { const el = fullest(g.items); offer(kindOf(el), el, g.n, { stands: standing(g.items), varies: new Set(g.items.map(fillOf)).size > 1 && kindOf(el) === "card" ? ["fill"] : [] }); }
+  for (const g of [...groups.values()].sort((a, b) => b.n * area(b.b) - a.n * area(a.b)).slice(0, 14)) { const el = fullest(g.items); offer(kindOf(el), el, g.n, { stands: standing(g.items, shown), varies: new Set(g.items.map(fillOf)).size > 1 && kindOf(el) === "card" ? ["fill"] : [] }); }
   // A list whose single item is there as well says nothing more.
   for (const list of found.filter((p) => p.n > 1)) if (found.some((p) => p !== list && p.n > 1 && p.kind === list.kind && p.f[2] > list.f[2] * 0.9 && p.f[3] < list.f[3] * 0.6 && ["card", "row"].includes(p.kind))) found.splice(found.indexOf(list), 1);
   const looks = new Map();

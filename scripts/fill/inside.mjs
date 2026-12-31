@@ -7,7 +7,7 @@
  *
  * Reading the list back and drawing it is what the page does too: web/src/lib/parts.
  */
-import { px, sayLaid, sayMark } from "../../web/src/lib/parts/list.mjs";
+import { inOne, px, sayLaid, sayMark } from "../../web/src/lib/parts/list.mjs";
 
 const r1 = (n) => Math.round(n * 10) / 10, near = (a, b, by = 2) => Math.abs(a - b) <= by;
 const cross = (a, b) => { const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]); return [x, y, Math.min(a[0] + a[2], b[0] + b[2]) - x, Math.min(a[1] + a[3], b[1] + b[3]) - y]; };
@@ -37,10 +37,10 @@ function itemsOf(tree, frame, whole) {
       if (n.picture) out.push({ kind: sign ? "icon" : "picture", of: n.picture, box: sign && n.shape && !Object.keys(look).length ? cross(n.shape, frame) : seen, room: seen[3], off: n.box[0] + n.box[2] > frame[2] + 4 ? n.box.slice(2) : undefined, z: n.z, corner, ...look, ground: n.ground, tone: n.tone, ink: n.ink, shape: n.shape, sketch: n.sketch, opacity: o });
       else if (Object.keys(look).length) out.push(Math.min(seen[2], seen[3]) <= 2.5 && n.fill && !n.line ? { kind: "rule", box: seen, z: n.z, ink: n.fill, turned: turnOf(n.turn) } : { kind: "box", box: seen, off: n.box[0] + n.box[2] > frame[2] + 4 ? n.box.slice(2) : undefined, z: n.z, corner, ...look, pad: n.pad, opacity: o, turned: turnOf(n.turn) });
     }
-    const t = n.text?.color ? n.text : null, runs = (t?.runs ?? []).filter((r) => r[4].trim() && over([r[0], r[1], r[2], r[3]], frame) > r[2] * r[3] * 0.3);
+    const t = n.text?.color ? n.text : null, /* set down the side: which way it is turned was not read, so it is left out */ down = (r) => r[4].trim().length > 2 && r[3] > t.size * 2 && r[2] < t.size * 1.8, runs = (t?.runs ?? []).filter((r) => r[4].trim() && !down(r) && over([r[0], r[1], r[2], r[3]], frame) > r[2] * r[3] * 0.3);
     for (const own of n.children?.length ? besideOld(runs, n.children) : [runs]) if (own.length) {
       const runs = own, mids = [...new Set(runs.map((r) => Math.round((r[1] + r[3] / 2) / 4)))], line = t.line === "normal" ? runs[0][3] : t.line, b = bounds(runs), pad = (n.pad ?? "0 0 0 0").split(" ").map(Number), inner = [n.box[0] + pad[3], b[1], n.box[2] - pad[1] - pad[3], b[3]], rows = mids.length;
-      out.push({ kind: "text", box: [b[0], b[1] + b[3] / 2 - (rows > 1 ? b[3] - runs[0][3] + line : line) / 2, b[2], rows > 1 ? b[3] - runs[0][3] + line : line], wide: inner[2] > b[2] + 3 ? inner : null, z: runs[0][5] ?? n.z, words: runs.map((r) => r[4]).join(rows > 1 ? " " : ""), rows, own: t.own, opacity: o, align: t.align, clamp: t.clamp, deco: t.deco, type: { family: t.family, size: t.size, weight: t.weight, line: t.line, track: t.track }, ink: t.color, pieces: runs.map((r) => ({ x: r[0], y: r[1] + r[3] / 2, words: r[4], type: { family: t.family, size: t.size, weight: t.weight, line: t.line, track: t.track }, ink: t.color })) });
+      out.push({ kind: "text", box: [b[0], b[1] + b[3] / 2 - (rows > 1 ? b[3] - runs[0][3] + line : line) / 2, b[2], rows > 1 ? b[3] - runs[0][3] + line : line], wide: inner[2] > b[2] + 3 || /* words that turn over fill their room, however near the longest line comes to its edge */ (rows > 1 && b[0] >= inner[0] - 1 && !/center|right|end/.test(t.align ?? "")) ? inner : null, z: runs[0][5] ?? n.z, words: runs.map((r) => r[4]).join(rows > 1 ? " " : ""), rows, own: t.own, opacity: o, align: t.align, clamp: t.clamp, deco: t.deco, type: { family: t.family, size: t.size, weight: t.weight, line: t.line, track: t.track }, ink: t.color, pieces: runs.map((r) => ({ x: r[0], w: r[2], y: r[1] + r[3] / 2, words: r[4], type: { family: t.family, size: t.size, weight: t.weight, line: t.line, track: t.track }, ink: t.color })) });
     }
     for (const i of out.slice(from)) { i.path = at; if (lies) i.lies = true; }
     for (const c of n.children ?? []) walk(c, o, false, at, lies || c.lies);
@@ -48,6 +48,8 @@ function itemsOf(tree, frame, whole) {
   return out;
 }
 
+/** How far two pieces stand apart, in letters' size, when neither has a space between them of its own. */
+const apart = (a, b) => { const [l, r] = a.box[0] <= b.box[0] ? [a, b] : [b, a], end = [...l.pieces].sort((p, q) => q.y - p.y || q.x - p.x)[0].words, start = [...r.pieces].sort((p, q) => p.y - q.y || p.x - q.x)[0].words; return /\s$/.test(end) || /^\s/.test(start) ? 0 : (r.box[0] - l.box[0] - l.box[2]) / a.type.size; };
 /** Pieces of a text in the order one reads them, a row after the other. */
 function inOrder(pieces, line) { const rows = []; for (const p of [...pieces].sort((a, b) => a.y - b.y)) { const row = rows.at(-1); if (row && p.y - row[0].y < line / 2) row.push(p); else rows.push([p]); } return rows.map((r) => r.sort((a, b) => a.x - b.x)); }
 /**
@@ -59,12 +61,13 @@ function joinText(items) {
   for (const a of texts) { if (gone.has(a)) continue; for (const b of texts) {
     if (a === b || gone.has(b) || a.type.size !== b.type.size || a.type.line !== b.type.line || struck(a) !== struck(b)) continue;
     const beside = near(a.box[1] + a.box[3] / 2, b.box[1] + b.box[3] / 2, 3) && b.box[0] - (a.box[0] + a.box[2]) < a.type.size * 0.5 && a.box[0] - (b.box[0] + b.box[2]) < a.type.size * 0.5, woven = over(a.box, b.box) > 0 && (a.rows > 1 || b.rows > 1);
-    if (!beside && !woven) continue; gone.add(b); const box = bounds([a.box, b.box]), line = a.type.line === "normal" ? a.type.size * 1.2 : a.type.line; Object.assign(a, { box, rows: Math.max(1, Math.round(box[3] / line)), pieces: [...a.pieces, ...b.pieces], joined: line, own: a.own && b.own, wide: a.wide ?? b.wide });
+    if ((!beside && !woven) || /* wider than a space: two texts, as two links in a menu */ (!woven && apart(a, b) > 0.4)) continue; gone.add(b); const box = bounds([a.box, b.box]), line = a.type.line === "normal" ? a.type.size * 1.2 : a.type.line; Object.assign(a, { box, rows: Math.max(1, Math.round(box[3] / line)), pieces: [...a.pieces, ...b.pieces], joined: line, own: a.own && b.own, wide: a.wide ?? b.wide });
   } }
   for (const t of texts) if (t.joined && !gone.has(t)) {
-    const rows = inOrder(t.pieces, t.joined), key = (p) => `${p.type.weight}|${p.ink}`, letters = new Map(), looks = []; for (const p of rows.flat()) { letters.set(key(p), (letters.get(key(p)) ?? 0) + p.words.replace(/\s/g, "").length); if (!looks.length || key(looks.at(-1)) !== key(p)) looks.push(p); }
+    const rows = inOrder(t.pieces, t.joined), key = (p) => `${p.type.weight}|${p.ink}`, letters = new Map(), looks = [], many = []; for (const p of rows.flat()) { letters.set(key(p), (letters.get(key(p)) ?? 0) + p.words.replace(/\s/g, "").length); if (!looks.length || key(looks.at(-1)) !== key(p)) { looks.push(p); many.push(0); } many[many.length - 1] += p.words.split(/\s+/).filter(Boolean).length; }
     const most = Math.max(...letters.values()), main = rows.flat().find((p) => letters.get(key(p)) === most), look = (p) => (key(p) === key(main) ? undefined : { weight: p.type.weight, ink: p.ink }), within = new Map(looks.slice(1, -1).filter(look).map((p) => [key(p), look(p)]));
-    Object.assign(t, { words: rows.map((r) => r.map((p) => p.words).join("")).join(" "), type: main.type, ink: main.ink, first: look(looks[0]), last: looks.length > 1 ? look(looks.at(-1)) : undefined, also: within.size ? [...within.values()] : undefined });
+    /* room as wide as a space that no letter makes is one */ const spaced = (p, k, r) => (k && !/\s$/.test(r[k - 1].words) && !/^\s/.test(p.words) && p.x - r[k - 1].x - r[k - 1].w > p.type.size * 0.12 ? ` ${p.words}` : p.words);
+    Object.assign(t, { words: rows.map((r) => r.map(spaced).join("")).join(" "), type: main.type, ink: main.ink, first: look(looks[0]), last: looks.length > 1 ? look(looks.at(-1)) : undefined, also: within.size ? [...within.values()] : undefined, reach: many.filter((_, k) => look(looks[k])) });
   }
   for (const t of texts) { delete t.pieces; delete t.joined; }
   return items.filter((i) => !gone.has(i));
@@ -72,8 +75,10 @@ function joinText(items) {
 
 /** A box as large as a picture or another box under or over it is that thing's dress, or a veil over it. */
 function dress(items) {
-  const gone = new Set(), alike = (a, b) => [0, 1, 2, 3].every((i) => near(a.box[i], b.box[i], 1.2)), clear = (c) => /rgba/.test(c ?? "");
-  for (const p of items.filter((i) => i.kind === "picture")) for (const b of items) if (b.kind === "box" && !gone.has(b) && alike(p, b)) { gone.add(b); if (b.z < p.z) p.fill ??= clear(b.fill) ? undefined : b.fill; p.line ??= b.line; p.shadow ??= b.shadow; p.corner ??= b.corner; }
+  const gone = new Set(), alike = (a, b, by = 1.2) => [0, 1, 2, 3].every((i) => near(a.box[i], b.box[i], by)), clear = (c) => /rgba/.test(c ?? ""), shown = items.filter((i) => i.kind === "picture");
+  // A drawing laid on a photo of the same frame is a veil of it: one picture is seen.
+  for (const p of shown) for (const q of shown) if (q.of === "drawing" && p.of !== "drawing" && q.z > p.z && !gone.has(p) && alike(p, q, 2.5)) gone.add(q);
+  for (const p of shown) for (const b of items) if (b.kind === "box" && !gone.has(b) && alike(p, b)) { gone.add(b); if (b.z < p.z) p.fill ??= clear(b.fill) ? undefined : b.fill; p.line ??= b.line; p.shadow ??= b.shadow; p.corner ??= b.corner; }
   const boxes = items.filter((i) => i.kind === "box" && !gone.has(i)); for (const a of boxes) for (const b of boxes) if (a !== b && a.z < b.z && !gone.has(a) && !gone.has(b) && alike(a, b)) { const [stay, go] = clear(b.fill) || !b.fill ? [a, b] : [b, a]; gone.add(go); for (const k of /* under a fill that hides it nothing of the ground is seen */ stay === b ? ["line", "shadow", "corner"] : ["fill", "line", "shadow", "gradient", "corner"]) stay[k] ??= go[k]; }
   return items.filter((i) => !gone.has(i));
 }
@@ -96,7 +101,7 @@ const bands = (items) => [0.5, 3, 7].some((slack) => [0, 1].some((i) => split(it
  * a column; it has a place in the box that holds them all.
  */
 function lift(items) {
-  const others = (it) => items.filter((o) => o !== it && over(o.box, it.box) > 0), veil = (it) => it.kind === "box" && !it.items?.length, small = (a, b) => area(a.box) - area(b.box), above = (it) => others(it).every((o) => o.z <= it.z), crossing = items.filter((it) => others(it).length), list = crossing.length ? crossing : items;
+  const others = (it) => items.filter((o) => o !== it && over(o.box, it.box) > 0), veil = (it) => it.kind === "box" && (!it.items?.length || Boolean(it.gradient && !it.fill && above(it))), small = (a, b) => area(a.box) - area(b.box), above = (it) => others(it).every((o) => o.z <= it.z), crossing = items.filter((it) => others(it).length), list = crossing.length ? crossing : items;
   const it = [...list].sort((a, b) => veil(b) - veil(a) || small(a, b)).find((x) => { const rest = items.filter((o) => o !== x); return rest.length === 1 || bands(rest); }) ?? [...list].sort((a, b) => above(b) - above(a) || small(a, b))[0];
   return { it, under: others(it).length > 0 && others(it).every((o) => o.z > it.z) };
 }
@@ -113,33 +118,44 @@ function lay(items, frame, lifted) {
   const shared = items.reduce((n, it) => { let k = 0; while (k < n && it.path?.[k] === items[0].path[k]) k++; return k; }, items[0].path?.length ?? 0), whole = (groups) => { const of = new Map(); return groups.every((g, at) => g.every((it) => { const key = it.path?.[shared]; if (key === undefined) return true; const was = of.get(key) ?? at; of.set(key, was); return was === at; })); };
   for (const slack of [0.5, 3, 7]) for (const i of split(items, 1, slack).length > 1 && split(items, 0, slack).length > 1 && !whole(split(items, 1, slack)) && whole(split(items, 0, slack)) ? [0, 1] : [1, 0]) { const groups = split(items, i, slack); if (groups.length > 1) { const cells = i === 0 && cellsOf(groups), children = cells ? groups.map((g, k) => finish({ kind: "box", box: cells[k], z: g[0].z, path: g[0].path, items: g })) : groups.map((g) => lay(g, i === 1 ? [frame[0], bounds(g.map((x) => x.box))[1], frame[2], bounds(g.map((x) => x.box))[3]] : bounds(g.map((x) => x.box)), lifted)); return { kind: i === 1 ? "column" : "row", box: bounds(children.map((c) => c.box)), children }; } }
   const { it, under } = lift(items), on = under && it.kind === "box" && !it.items?.length ? items.find((p) => p.kind === "picture" && over(p.box, it.box) > area(it.box) * 0.95) : null;
-  // An empty box under a picture, no larger than it, is what the picture lies on: it goes with the picture.
-  if (on) on.liesOn = [...(on.liesOn ?? []), it]; else lifted.push({ ...it, under }); return lay(items.filter((o) => o !== it), frame, lifted);
+  // An empty box under a picture, no larger than it, is what the picture lies on: it goes with the picture, unless its colour is the picture's own ground.
+  if (on) { if (it.fill !== on.ground || it.line || it.shadow || it.gradient) on.liesOn = [...(on.liesOn ?? []), it]; } else lifted.push({ ...it, under }); return lay(items.filter((o) => o !== it), frame, lifted);
 }
-function finish({ liesOn: under, ...item }) { if (under) { const done = finish(item); return { ...done, over: [...(done.over ?? []), ...under] }; } if (item.items?.length) { const inner = inside(item.items, item.box); return { ...item, items: undefined, flow: inner.flow, grid: inner.grid, ruled: inner.ruled, children: inner.children, over: inner.over }; } return item; }
+function finish({ liesOn: under, ...item }) { if (under) { const done = finish(item); return { ...done, over: [...(done.over ?? []), ...under] }; } if (item.items?.length) { const inner = inside(item.items, item.box, item.kind); return { ...item, items: undefined, flow: inner.flow, grid: inner.grid, ruled: inner.ruled, children: inner.children, over: inner.over }; } return item; }
 /** The place of a thing in the box it lies in: the distance to the nearer edge each way, or the middle. */
 function placeIn(box, frame, under) {
   const way = (i, from, to) => { const a = r1(box[i] - frame[i]), b = r1(frame[i] + frame[i + 2] - box[i] - box[i + 2]); return near(a, b, 1.5) ? {} : Math.abs(a) <= Math.abs(b) ? { [from]: a } : { [to]: b }; };
   return { ...(under ? { under: true } : {}), ...way(1, "top", "bottom"), ...way(0, "left", "right") };
 }
-function inside(items, frame) {
+function inside(items, frame, host) {
   // A text that has the room of its column is as wide as it, when nothing stands beside it there.
   for (const t of items) if (t.wide && !t.stretched && t.wide[0] >= frame[0] - 1 && t.wide[0] + t.wide[2] <= frame[0] + frame[2] + 1 && !items.some((o) => o !== t && over(o.box, [t.wide[0], t.box[1], t.wide[2], t.box[3]]) > 0)) { t.full = [t.wide[0], t.wide[2]]; t.centre = /center/.test(t.align ?? "") || (!near(t.box[0], t.wide[0], 3) && near(t.box[0] + t.box[2] / 2, t.wide[0] + t.wide[2] / 2, 3)); }
   // Rules from edge to edge in both directions make a grid: its cells are known, and one of them stands for all.
   const across = items.filter((r) => r.kind === "rule" && r.box[2] > frame[2] * 0.9), down = items.filter((r) => r.kind === "rule" && r.box[3] > frame[3] * 0.9);
   if (across.length && down.length) { const cells = items.filter((r) => !across.includes(r) && !down.includes(r)).sort((a, b) => a.box[2] - b.box[2]); if (cells.length) return { flow: "grid", grid: [down.length + 1, across.length + 1], ruled: across[0].ink, children: [{ ...finish(cells[Math.floor(cells.length / 2)]), n: cells.length > 1 ? cells.length : undefined }], box: frame }; }
-  /* what stands over a part from outside its own element has its place in the frame, not in the row */ const guests = items.filter((i) => i.lies), lifted = guests.length < items.length ? guests.map((i) => ({ ...i, under: false })) : [], laid = lay(lifted.length ? items.filter((i) => !i.lies) : items, frame, lifted), above = lifted.length ? lifted.map(({ under, ...it }) => ({ ...finish(it), laid: placeIn(it.box, frame, under) })) : undefined;
+  // What stands over a part from outside its own element has its place in the frame, not in the row.
+  const guests = items.filter((i) => i.lies), here = guests.length < items.length ? items.filter((i) => !i.lies) : items, placed = here.length < items.length ? guests.map((i) => ({ ...i, under: false })) : [];
+  const lifted = [...placed], first = lay(here, frame, lifted), stray = host === "picture" && first.kind === "row" ? here.filter((it) => { const [y, h] = [first.box[1], first.box[3]], k = first.children.find((c) => c.kind === it.kind && c.box === it.box), free = [it.box[1] - y, y + h - it.box[1] - it.box[3]]; return k && !near(free[0], 0, 2) && !near(free[1], 0, 2) && !near(free[0], free[1], 4); }) : [];
+  // A row says top, middle or foot. What stands elsewhere on a picture has its place in the picture instead.
+  const alone = stray.length > 0 && stray.length < here.length, again = () => { lifted.splice(0, lifted.length, ...placed); for (const it of here) delete it.liesOn; const rest = lay(here.filter((it) => !stray.includes(it)), frame, lifted); lifted.push(...stray); return rest; }, laid = alone ? again() : first, /* what covers another stands after it */ order = lifted.reduce((out, it) => { const at = out.findIndex((o) => (o.z ?? 0) > (it.z ?? 0) && over(o.box, it.box) > 0); out.splice(at < 0 ? out.length : at, 0, it); return out; }, []), above = lifted.length ? order.map(({ under, ...it }) => ({ ...finish(it), laid: placeIn(it.box, frame, under) })) : undefined;
   return laid.kind === "row" || laid.kind === "column" ? { flow: laid.kind, children: laid.children, box: laid.box, over: above } : { flow: "column", children: [laid], box: laid.box, over: above };
 }
 
+/** Where words in a row end before their room does, what comes next stands after the room, and no letters move it. After how many things that is; 0 when nowhere, or in more places than one. */
+function roomIn(node) {
+  const kids = (node.flow ?? node.kind) === "row" ? (node.children ?? []) : [], ends = kids.slice(1).flatMap((next, i) => { const right = kids[i].box[0] + kids[i].box[2], room = Math.max(...textsOf(kids[i]).filter((t) => t.wide && !/center|right|end/.test(t.align ?? "")).map((t) => t.wide[0] + t.wide[2])); return room > right + 3 && room <= next.box[0] + 1 ? [i + 1] : []; }); return ends.length === 1 ? ends[0] : 0;
+}
+/** Rows under each other whose things begin at the same places are one kind: where one of them shows its room, the others have it too. */
+function shareRooms(kids) { const rows = kids.filter((k) => (k.flow ?? k.kind) === "row" && k.children?.length > 1), alike = (a, b) => a.children.length === b.children.length && a.children.every((k, i) => near(k.box[0], b.children[i].box[0])); for (const r of rows) r.room = roomIn(r); for (const r of rows) if (!r.room) r.room = rows.find((q) => q.room && alike(q, r))?.room ?? 0; }
+
 /** Padding, gaps and where things stand, from the places; then the places go. */
 function space(node, frame) {
-  for (const k of node.over ?? []) space(k, k.box); const kids = node.children; if (!kids?.length) return node; for (const k of kids) space(k, k.box); if (node.flow === "grid") return node;
+  for (const k of node.over ?? []) space(k, k.box); const kids = node.children; if (!kids?.length) return node; if ((node.flow ?? node.kind) === "column") shareRooms(kids); for (const k of kids) space(k, k.box); if (node.flow === "grid") return node;
   if (kids.length === 1 && !kids[0].full && node.flow === "column" && kids[0].kind !== "row" && kids[0].kind !== "column" && kids[0].box[2] < frame[2] - 3) node.flow = "row";
   const i = node.flow === "row" || node.kind === "row" ? 0 : 1, o = 1 - i, b = bounds(kids.map((k) => (k.full && i === 1 ? [k.full[0], k.box[1], k.full[1], k.box[3]] : k.box))), root = node.kind !== "row" && node.kind !== "column";
   const pad = [b[1] - frame[1], frame[0] + frame[2] - b[0] - b[2], frame[1] + frame[3] - b[1] - b[3], b[0] - frame[0]].map((v) => Math.max(0, r1(v))), content = root ? [frame[0] + pad[3], frame[1] + pad[0], frame[2] - pad[1] - pad[3], frame[3] - pad[0] - pad[2]] : frame;
   const gaps = kids.slice(1).map((k, n) => r1(k.box[i] - kids[n].box[i] - kids[n].box[i + 2])), size = content[i + 2];
-  if (gaps.length) { const wide = Math.max(...gaps); const next = Math.max(0, ...gaps.filter((v) => v !== wide)); if (wide > 28 && (wide > next * 3 || (wide > size * 0.22 && next < 24)) && (i === 0 || root) && gaps.filter((v) => v === wide).length === 1 && !(i === 1 && wide < size * 0.3)) { node.apart = gaps.indexOf(wide) + 1; kids[node.apart].pushed = true; } const rest = gaps.filter((_, n) => n + 1 !== node.apart), n = new Map(); for (const v of rest) { const k = Math.round(v); n.set(k, (n.get(k) ?? 0) + 1); } const most = [...n].sort((a, b) => b[1] - a[1])[0]?.[0]; if (most > 0) node.gap = most; rest.length && kids.slice(1).forEach((k, at) => { if (at + 1 !== node.apart && !near(gaps[at], most ?? 0, 1)) k.before = r1(gaps[at]); }); }
+  if (gaps.length) { const wide = Math.max(...gaps); const next = Math.max(0, ...gaps.filter((v) => v !== wide)); if (wide > 28 && (wide > next * 3 || (wide > size * 0.22 && next < 24)) && (i === 0 || root) && gaps.filter((v) => v === wide).length === 1 && !(i === 1 && wide < size * 0.3)) node.apart = gaps.indexOf(wide) + 1; else if (i === 0) node.apart = node.room || roomIn(node) || undefined; if (node.apart) kids[node.apart].pushed = true; const rest = gaps.filter((_, n) => n + 1 !== node.apart), n = new Map(); for (const v of rest) { const k = Math.round(v); n.set(k, (n.get(k) ?? 0) + 1); } const most = [...n].sort((a, b) => b[1] - a[1])[0]?.[0]; if (most > 0) node.gap = most; rest.length && kids.slice(1).forEach((k, at) => { if (at + 1 !== node.apart && !near(gaps[at], most ?? 0, 1)) k.before = r1(gaps[at]); }); }
   if (root) {
     // The same room on both sides of something that does not fill the box is not a padding: it stands in the middle.
     const filled = i === 1 && kids.some((k) => k.full || k.apart || k.kind === "box" || k.kind === "picture" || k.kind === "rule"), ragged = !node.apart && !filled && !(i === 0 && kids.at(-1).kind !== "text") && !near(pad[1], pad[3], 2);
@@ -147,9 +163,10 @@ function space(node, frame) {
     node.space = pad; if (ragged && pad[1] > 1) node.ragged = true;
   }
   /* rows that begin at one place stand there, whichever of them ends as far from the other side */ const begins = (k) => kids.some((q) => q !== k && q.kind === "row" && near(q.box[0], k.box[0], 5) && !near(q.box[0] + q.box[2], k.box[0] + k.box[2], 8));
+  /* begins where the column begins and ends before it does */ const leans = (q) => (q.full ? q.kind === "text" && !q.centre : near(q.box[0], content[0], 2) && !near(q.box[0] + q.box[2], content[0] + content[2], 2));
   for (const k of kids) {
     const kb = k.box, start = near(kb[o], content[o], 2), end = near(kb[o] + kb[o + 2], content[o] + content[o + 2], 2), mid = near(kb[o] + kb[o + 2] / 2, content[o] + content[o + 2] / 2, 2);
-    if (i === 1) { if (k.apart) { const left = r1(kb[0] - content[0]), right = r1(content[0] + content[2] - kb[0] - kb[2]); if (left > 1.5 || right > 1.5) k.inset = [left, right]; else k.fills = true; continue; } if (k.full ? k.centre : mid && !start && !(k.kind === "text" && k.rows > 1 && !/center/.test(k.align ?? "")) && !(k.kind === "row" && begins(k))) k.stands = "centre"; else if (end && !start && !k.full) k.stands = "right"; if ((start && end) || (k.full && near(k.full[1], content[2], 2))) k.fills = true;
+    if (i === 1) { if (k.apart) { const left = r1(kb[0] - content[0]), right = r1(content[0] + content[2] - kb[0] - kb[2]); if (left > 1.5 || right > 1.5) k.inset = [left, right]; else k.fills = true; continue; } if (k.full ? k.centre : mid && !start && !(k.kind === "text" && k.rows > 1 && !/center/.test(k.align ?? "")) && !(k.kind === "row" && begins(k))) k.stands = "centre"; else if (end && !start && !k.full) k.stands = "right"; else if (k.kind === "text" && start && end && !k.full && !node.centred && /center/.test(k.align ?? "") && !kids.some((q) => q !== k && leans(q))) k.stands = "centre"; /* it fills the column with these words; shorter ones stand in the middle */ if ((start && end) || (k.full && near(k.full[1], content[2], 2))) k.fills = true;
       // Set in from the column's edge.
       const from = k.full ? [k.full[0], k.full[0] + k.full[1]] : [kb[0], kb[0] + kb[2]], left = r1(from[0] - content[0]), right = r1(content[0] + content[2] - from[1]); if (!node.centred && !k.stands && left > 1.5) k.inset = k.full || k.apart || k.kind === "box" || (k.kind === "row" && k.children.length > 1 && right < content[2] * 0.12) ? [left, right] : [left]; }
     else if (!mid) k.stands = start ? "top" : end ? "bottom" : undefined;
@@ -158,26 +175,33 @@ function space(node, frame) {
 }
 
 const sizeOf = (n) => n.off ?? n.box.slice(2);
-const signature = (n) => (n.kind === "text" ? `t${n.type.size}/${n.type.weight}/${n.ink}/${n.deco ?? ""}` : n.kind === "icon" ? `i${Math.round((n.room ?? n.box[3]) / 6)}` : n.kind === "rule" ? `r${n.turned ?? ""}` : n.kind === "picture" ? `p${Math.round(sizeOf(n)[0] / 8)}x${Math.round(sizeOf(n)[1] / 8)}(${(n.children ?? []).map(signature)})` : `${n.kind}${n.kind === "box" ? `${n.fill}|${n.line}|${n.corner}|${n.turned ?? ""}` : ""}(${(n.children ?? []).map(signature)})`);
+/** The words of another look in a text: how they look, and whether they begin it, end it or stand in it. */
+const marked = (n) => (n.first || n.last || n.also ? JSON.stringify([n.first, n.last, n.also]) : "");
+/** What must agree for two things to be said once: how often each repeats what is in it and what lies over it count too, and a sign that is not seen is no sign. */
+const signature = (n) => `${n.n ?? ""}${n.kind === "text" ? `t${Object.values(n.type).join("/")}/${n.ink}/${n.deco ?? ""}${marked(n)}` : n.kind === "icon" ? `i${Math.round((n.room ?? n.box[3]) / 6)}/${n.ink ?? ""}` : n.kind === "rule" ? `r${n.turned ?? ""}` : n.kind === "picture" ? `p${Math.round(sizeOf(n)[0] / 8)}x${Math.round(sizeOf(n)[1] / 8)}` : n.kind === "box" ? `box${n.fill}|${n.line}|${n.corner}|${n.turned ?? ""}` : n.kind}(${(n.children ?? []).map(signature)})${n.over?.length ? `+(${n.over.map(signature)})` : ""}`;
 export const textsOf = (n) => [...(n.kind === "text" ? [n] : []), ...[...(n.children ?? []), ...(n.over ?? [])].flatMap(textsOf)];
 const sketchesOf = (n) => [...(n.kind === "icon" ? [n.sketch] : []), ...(n.children ?? []).flatMap(sketchesOf)];
 /** Two icons are one drawing when their sketches hardly differ; one without a sketch is taken for the same. */
 const drawnAlike = (a, b) => { const p = sketchesOf(a), q = sketchesOf(b); return p.every((s, i) => !s || !q[i] || [...s].reduce((n, c, k) => n + Math.abs(parseInt(c, 16) - parseInt(q[i][k], 16)), 0) / (64 * 15) < 0.12); };
-/** What stands once for several holds for each of them: boxes of one size, texts of as many lines, as many of what repeats inside. */
-const sameSize = (a, b) => a.n === b.n && (a.kind !== "box" || [0, 1].every((i) => near(sizeOf(a)[i], sizeOf(b)[i], 1.05))) && (a.kind !== "text" || a.rows === b.rows) && (a.children ?? []).every((k, i) => sameSize(k, b.children[i]));
+/** The words of what repeats, as the list has them: each in its order, or as many as come again and again in the same one. */
+export const sayMany = (words) => { const n = words.findIndex((_, p) => p && words.every((w, i) => w === words[i % p])); return inOne(n > 0 ? words.slice(0, n) : words); };
+/** What stands once for several holds for each of them: boxes, pictures and lines of one size, texts of as many lines, and those in them. Where the words are copied into the file, as many of them have another look. */
+const sizedAlike = (a, b) => (a.kind !== "text" || (a.rows === b.rows && (!a.own || !b.own || String(a.reach ?? "") === String(b.reach ?? "")))) && (!["box", "picture", "rule"].includes(a.kind) || [0, 1].every((i) => near(sizeOf(a)[i], sizeOf(b)[i], 1.05))) && ["children", "over"].every((what) => (a[what] ?? []).every((k, i) => !b[what]?.[i] || sizedAlike(k, b[what][i])));
 /** What repeats is said once, with how many. */
 function repeat(node) {
   for (const k of [...(node.children ?? []), ...(node.over ?? [])]) repeat(k);
-  const list = node.children ?? [], out = [], signs = list.map(signature);
+  const list = node.children ?? [], out = [], signs = list.map(signature), base = node.gap ?? 0, room = (k) => list[k].before ?? base;
   for (let i = 0; i < list.length;) {
-    let best = null; for (const p of [1, 2, 3]) { let n = 1; if (list.slice(i + 1, i + p).some((k) => k.pushed)) break; while (i + (n + 1) * p <= list.length && signs.slice(i, i + p).every((s, k) => s === signs[i + n * p + k] && !list[i + n * p + k].pushed && drawnAlike(list[i + k], list[i + n * p + k]) && sameSize(list[i + k], list[i + n * p + k]))) n++; if (n >= (p === 1 ? 3 : 2) && (!best || n * p > best.n * best.p)) best = { n, p }; }
+    let best = null; for (const p of [1, 2, 3]) { let n = 1; if (list.slice(i + 1, i + p).some((k) => k.pushed)) break; while (i + (n + 1) * p <= list.length && signs.slice(i, i + p).every((s, k) => s === signs[i + n * p + k] && !list[i + n * p + k].pushed && drawnAlike(list[i + k], list[i + n * p + k]) && sizedAlike(list[i + k], list[i + n * p + k]) && /* the same room before each */ (k ? near(room(i + n * p + k), room(i + k), 1.05) : n === 1 || near(room(i + n * p), room(i + p), 1.05)))) n++; if (n >= (p === 1 ? 3 : 2) && (!best || n * p > best.n * best.p)) best = { n, p }; }
     // A row that ends without its last divider still repeats.
     if (!best) { out.push(list[i++]); continue; }
     const unit = list.slice(i, i + best.p), all = list.slice(i, i + best.n * best.p), flow = node.flow ?? node.kind;
-    const before = unit[0].before, one = best.p === 1 ? unit[0] : { kind: flow, box: bounds(unit.map((u) => u.box)), children: unit.map((u, k) => (k ? u : { ...u, before: undefined })), gap: node.gap }; if (best.p === 1) { const same = (key) => all.every((k) => JSON.stringify(k[key]) === JSON.stringify(one[key])); if (one.kind === "box" && !same("fill")) one.varies = "fill"; }
-    const mine = textsOf(one), theirs = Array.from({ length: best.n }, (_, k) => all.slice(k * best.p, (k + 1) * best.p).flatMap(textsOf)); if (theirs.every((t) => t.length === mine.length)) mine.forEach((t, k) => { t.many = [...new Set(theirs.map((x) => x[k].words.trim()))].filter((w) => !w.endsWith("…")); });
-    out.push({ ...one, n: best.n, before, pushed: unit[0].pushed }); if (all.at(-1).off) node.past = true; i += best.n * best.p;
-    if (best.p > 1 && list[i] && signature(list[i]) === signs[i - best.n * best.p]) { out.push(list[i++]); }
+    const before = unit[0].before, one = best.p === 1 ? unit[0] : { kind: flow, box: bounds(unit.map((u) => u.box)), children: unit.map((u, k) => (k ? u : { ...u, before: undefined })), gap: base || undefined }; if (best.p === 1) { const same = (key) => all.every((k) => JSON.stringify(k[key]) === JSON.stringify(one[key])); if (one.kind === "box" && !same("fill")) one.varies = "fill"; }
+    /* the words of each, in order; of a row of rows, those of the first row, then the second */ const mine = textsOf(one), theirs = Array.from({ length: best.n }, (_, k) => all.slice(k * best.p, (k + 1) * best.p).flatMap(textsOf)), said = mine.map((_, k) => theirs.flatMap((x) => x[k].many ?? [x[k].words.trim()])); mine.forEach((t, k) => { t.many = said[k]; /* words of the interface are copied into the file; where one of them is content, none is */ t.own = theirs.every((x) => x[k].own); });
+    // The room between those that repeat is the gap of what holds them: of the node itself when it holds nothing else, else of a row or a column of their own.
+    const between = room(i + best.p), alone = best.n * best.p === list.length, last = best.p > 1 && list[i + best.n * best.p] && signature(list[i + best.n * best.p]) === signs[i];
+    if (near(between, base, 1.05)) out.push({ ...one, n: best.n, before, pushed: unit[0].pushed }); else if (alone) { node.gap = Math.round(between); out.push({ ...one, n: best.n }); } else out.push({ kind: flow, box: bounds(all.map((k) => k.box)), children: [{ ...one, n: best.n, before: undefined }], gap: Math.round(between), before, pushed: unit[0].pushed, stands: one.stands, fills: one.fills }); if (all.at(-1).off) node.past = true; i += best.n * best.p;
+    if (last) out.push(list[i++]);
   }
   if (list.length) { node.children = out; if (node.apart) node.apart = Math.max(1, out.findIndex((k) => k.pushed)); } return node;
 }
@@ -216,8 +240,18 @@ export function insideOf(part) {
   (function seen(n) { const g = n.fill && n.gradient && laidOver(n.gradient, n.fill); if (g) { n.gradient = g; delete n.fill; } n.children?.forEach(seen); n.over?.forEach(seen); })(root);
   // The largest letters are the title; short ones a name; long ones text.
   const texts = []; (function all(n) { if (n.kind === "text") texts.push(n); n.children?.forEach(all); n.over?.forEach(all); })(root); const weight = (x) => x.type.size * 100 + x.type.weight, top = Math.max(0, ...texts.filter((x) => !x.own && !slotOf(x.words)).map(weight));
-  for (const x of texts) { const form = slotOf(x.words); if (x.own && !form) x.say = (x.many ?? [x.words.trim()]).slice(0, 12).join(" | "); else x.slot = form ?? (weight(x) === top ? "title" : x.rows > 1 || x.words.trim().length > 16 ? "text" : "name"); }
+  for (const x of texts) { const form = slotOf(x.words); if (x.own && !form) x.say = sayMany(x.many ?? [x.words.trim()]); else x.slot = form ?? (weight(x) === top ? "title" : x.rows > 1 || x.words.trim().length > 16 ? "text" : "name"); }
   if (part.varies?.length) root.varies = part.varies[0]; if (part.n > 1) root.times = { n: part.n, ...part.stands }; return root;
+}
+
+/** Takes out the places that hold a sign only at times, and none here. The box around one stays, and the rest stands where it stood. */
+export function leaveOut(n, empty) {
+  n.over = n.over?.filter((k) => !empty.has(k)); n.over?.forEach((k) => leaveOut(k, empty)); const was = n.children; if (!was) return;
+  const rest = was.filter((k) => !empty.has(k)); if (!rest.length) { for (const k of ["children", "flow", "centred", "space", "gap", "apart"]) delete n[k]; return; } rest.forEach((k) => leaveOut(k, empty)); if (rest.length === was.length) return;
+  const i = (n.flow ?? n.kind) === "row" ? 0 : 1, moved = r1(rest[0].box[i] - was[0].box[i]), end = (k) => k.box[i] + (k.n ?? 1) * k.box[i + 2] + ((k.n ?? 1) - 1) * (n.gap ?? 0), pushed = n.apart && was.slice(n.apart).find((k) => rest.includes(k));
+  if (moved && n.space && n.centred && !i) { n.centred = false; n.ragged = true; n.space[3] = r1(rest[0].box[0] - n.box[0]); } else if (moved && n.space) n.space[i ? 0 : 3] = r1(n.space[i ? 0 : 3] + moved); else if (moved) n.inset = [r1((n.inset?.[0] ?? 0) + moved), ...(n.inset?.slice(1) ?? [])];
+  for (const [at, k] of rest.entries()) if (at && k !== pushed && was[was.indexOf(k) - 1] !== rest[at - 1]) k.before = r1(k.box[i] - end(rest[at - 1]));
+  n.children = rest; if (n.apart) { n.apart = rest.indexOf(pushed); if (n.apart < 1) delete n.apart; }
 }
 
 /* ─────────── in the file ─────────── */
@@ -227,7 +261,7 @@ const four = (p) => { const [t, r, b, l] = p; return (t === b && r === l ? (t ==
 export function toLines(node, names = {}) {
   const color = (v) => names.color?.(v) ?? v, type = (t) => names.type?.(t) ?? `${t.size}px/${t.weight}${t.line === "normal" ? "" : ` line ${t.line}px`}${t.track ? ` track ${t.track}px` : ""}`, out = [];
   const paint = (n) => [n.fill && `fill ${color(n.fill)}${n.varies === "fill" ? " (changes with the content)" : ""}`, n.gradient && `fill ${n.gradient}`, n.line && `line ${n.line.replace(/(?:#[0-9a-f]{6}|rgba?\([^)]*\))/gi, (c) => color(c))}`, n.corner !== undefined && `corner ${/ /.test(String(n.corner)) ? String(n.corner).split(" ").map((v) => `${v}px`).join(" ") : n.corner >= Math.min(...n.box.slice(2)) / 2 - 0.6 && n.corner > 2 ? "round" : px(n.corner)}`, n.shadow && `shadow ${n.shadow}`];
-  const flow = (n) => { const f = n.flow ?? n.kind; return [(n.ragged ? [0, 2, 3].some((k) => n.space[k] > 0.5) : n.space?.some((v) => v > 0.5)) && (n.ragged ? `pad ${[["top", 0], ["bottom", 2], ["left", 3]].filter(([, k]) => n.space[k] > 0.5).map(([side, k]) => `${side} ${px(n.space[k])}`).join(" ")}` : `pad ${four(n.space)}`), n.centred && "content in the middle", n.grid && `grid ${n.grid[0]} × ${n.grid[1]}`, n.ruled && `ruled ${color(n.ruled)}`, n.children?.length > 1 || n.children?.[0]?.n ? n.gap && `gap ${px(n.gap)}` : null, n.apart && (n.apart === 1 && n.children.length === 2 ? "pushed apart" : `pushed apart after ${n.apart}`)].concat(f === "row" && n.kind !== "row" ? ["row"] : [], n.past ? "runs past the edge" : []); };
+  const flow = (n) => { const f = n.flow ?? n.kind; return [(n.ragged ? [0, 2, 3].some((k) => n.space[k] > 0.5) : n.space?.some((v) => v > 0.5)) && (n.ragged ? `pad ${[["top", 0], ["bottom", 2], ["left", 3]].filter(([, k]) => n.space[k] > 0.5).map(([side, k]) => `${side} ${px(n.space[k])}`).join(" ")}` : `pad ${four(n.space)}`), n.centred && "content in the middle", n.grid && `grid ${n.grid[0]} × ${n.grid[1]}`, n.ruled && `ruled ${color(n.ruled)}`, n.children?.length > 1 || n.children?.[0]?.n ? n.gap && `gap ${px(n.gap)}` : null, n.apart && (n.apart === 1 && [...n.children, ...(n.over ?? [])].filter((k) => !k.laid).length === 2 ? "pushed apart" : `pushed apart after ${n.apart}`)].concat(f === "row" && n.kind !== "row" ? ["row"] : [], n.past ? "runs past the edge" : []); };
   const place = (n) => n.laid ? [sayLaid(n.laid)] : [n.stands, n.inset && `set in ${n.inset.map(px).join(" ")}`, n.before !== undefined && `${px(n.before)} after the one before`];
   /* what is turned around others is drawn straight: only a leaf is said to be turned */ const turned = (n) => n.turned && !n.children?.length && !n.over?.length && `turned ${n.turned}°`;
   const line = (depth, head, props) => out.push(`${"  ".repeat(depth)}- ${head}: ${props.flat().filter(Boolean).join(" · ") || "plain"}`);

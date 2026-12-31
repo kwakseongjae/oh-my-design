@@ -122,7 +122,7 @@ Basis: `use` = the button's own description calls it the primary or main action;
 | lemonbase | hero-primary-action | #ffffff |  | name | White hero and closing-band action (a) at home::[data-omd-capture="6"], 142 x 60; the label is a child p, #1a2128 18px / 700 / 28.08px Pretendard Bold |
 | lguplus | home-primary-cta | #e6007e |  | name | Public Home solid CTA at home::[data-omd-capture="19"] |
 | line | box-button-primary | #06c755 |  | use | Primary general action; official medium box-button geometry |
-| linear.app | primary-action | #e5e5e6 |  | use | Highest-priority public get-started action |
+| linear.app | primary-action | #e5e5e6 |  | use | Highest-priority public get-started action, as it stood in July 2026; the home page now draws it lower and with smaller words, see start-button |
 | liner | primary-button | #2c783c |  | name | 시작하기 in the header on home and pricing (84 x 40), Pro 선택하기 and Max 선택하기 on the plan cards (260 x 40) and 팀 플랜 시작하기 (156 x 40) at home::[data-omd-capture="6"]; the label s… |
 | loglass | button-primary | #2352c8 |  | name | 資料ダウンロード in the header — --color-cta-primary, deepening to --color-cta-primary-hover. Focus is the browser's ring. |
 | loom | button-primary | #1868db |  | use | Primary CTA (Get Loom for free, Download now, Learn more) |

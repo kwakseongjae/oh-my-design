@@ -655,7 +655,7 @@ The lists come first; each was read in December 2026 on the page its title names
 
 ### How the parts below are written
 
-Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
 
 ### First screen of a model, phone
 
@@ -807,7 +807,7 @@ Quote, advice, test drive and more in one row at the foot of the first screen: a
 
 - part: 100px × 100px · pad 25px 25px 2.3px · gap 8px
   - picture (drawing: car with a coin, square, by the company): full × 50px
-  - text (task): quick-action · shortcut-ink
+  - text (task): quick-action · shortcut-ink · centre
 
 ### Choice by age, desktop home
 

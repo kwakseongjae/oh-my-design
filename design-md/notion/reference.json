@@ -21,7 +21,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2026-12-31",
     "surfaces": [
       {
         "id": "notion-home-2026-12",
@@ -46,6 +46,24 @@
         "kind": "marketing",
         "url": "https://www.notion.com/pricing",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "help-phone",
+        "kind": "documentation",
+        "url": "https://www.notion.com/help",
+        "inspected": "2026-12-31"
+      },
+      {
+        "id": "pricing-phone",
+        "kind": "marketing",
+        "url": "https://www.notion.com/pricing",
+        "inspected": "2026-12-31"
+      },
+      {
+        "id": "templates-phone",
+        "kind": "marketplace",
+        "url": "https://www.notion.com/templates",
+        "inspected": "2026-12-31"
       }
     ],
     "sources": [
@@ -102,6 +120,24 @@
         "kind": "product-surface",
         "url": "https://www.notion.com/help",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "help-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/help",
+        "captured": "2026-12-31"
+      },
+      {
+        "id": "pricing-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/pricing",
+        "captured": "2026-12-31"
+      },
+      {
+        "id": "templates-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.notion.com/templates",
+        "captured": "2026-12-31"
       }
     ],
     "conflicts": [],
@@ -1431,6 +1467,366 @@
         "source_id": "notion-pricing",
         "method": "computed-style",
         "captured": "2026-12-29"
+      },
+      "typography.phone-help-title.fontSize": {
+        "surface_id": "help-phone",
+        "source_id": "help-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-help-title.fontWeight": {
+        "surface_id": "help-phone",
+        "source_id": "help-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-help-title.lineHeight": {
+        "surface_id": "help-phone",
+        "source_id": "help-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-help-title.letterSpacing": {
+        "surface_id": "help-phone",
+        "source_id": "help-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-help-title.fontFamily": {
+        "surface_id": "help-phone",
+        "source_id": "help-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-help-title.use": {
+        "surface_id": "help-phone",
+        "source_id": "help-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.fontSize": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.fontWeight": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.lineHeight": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.fontFamily": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-page-title.use": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-plan-title.fontSize": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-plan-title.fontWeight": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-plan-title.lineHeight": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-plan-title.fontFamily": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-plan-title.use": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.fontSize": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.fontWeight": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.lineHeight": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.letterSpacing": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.fontFamily": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.use": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-plan-name.fontSize": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-plan-name.fontWeight": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-plan-name.lineHeight": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-plan-name.fontFamily": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-plan-name.use": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-panel-title.fontSize": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-panel-title.fontWeight": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-panel-title.lineHeight": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-panel-title.letterSpacing": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-panel-title.fontFamily": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-panel-title.use": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.fontSize": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.fontWeight": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.lineHeight": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.letterSpacing": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.fontFamily": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-title.use": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-question.fontSize": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-question.fontWeight": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-question.lineHeight": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-question.fontFamily": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-question.use": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-text.fontSize": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-text.fontWeight": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-text.lineHeight": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-text.fontFamily": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-card-text.use": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-switch.fontSize": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-switch.fontWeight": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-switch.lineHeight": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-switch.fontFamily": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-switch.use": {
+        "surface_id": "pricing-phone",
+        "source_id": "pricing-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-meta.fontSize": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-meta.fontWeight": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-meta.lineHeight": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-meta.letterSpacing": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-meta.fontFamily": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-meta.use": {
+        "surface_id": "templates-phone",
+        "source_id": "templates-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
       }
     }
   },
@@ -1438,11 +1834,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 81,
+      "warnings": 92,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 15,
+      "unknown-typography-property": 26,
       "extension-component-property": 58,
       "orphaned-tokens": 8
     },
@@ -1535,6 +1931,72 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.plan-note.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-help-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-page-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-plan-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-section.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-plan-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-panel-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-card-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-question.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-card-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-switch.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-meta.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -2123,13 +2585,24 @@
       "typography.body.fontSize",
       "typography.action.fontSize",
       "typography.label.fontSize",
+      "typography.phone-help-title.fontSize",
+      "typography.phone-page-title.fontSize",
+      "typography.phone-plan-title.fontSize",
+      "typography.phone-section.fontSize",
+      "typography.phone-plan-name.fontSize",
+      "typography.phone-panel-title.fontSize",
+      "typography.phone-card-title.fontSize",
+      "typography.phone-question.fontSize",
+      "typography.phone-card-text.fontSize",
+      "typography.phone-switch.fontSize",
+      "typography.phone-meta.fontSize",
       "rounded.card",
       "rounded.pill",
-      "components.marketing-primary-action.rounded",
-      "components.help-search.rounded",
       "rounded.help-topic",
       "rounded.help-control",
-      "rounded.help-card"
+      "rounded.help-card",
+      "components.marketing-primary-action.rounded",
+      "components.help-search.rounded"
     ],
     "order": {
       "tokens": [

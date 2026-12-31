@@ -10,6 +10,10 @@ colors:
   primary-action: '#e5e5e6'
   on-primary-action: '#08090a'
   hairline: '#1c1d1e'
+  panel: '#131415'
+  quote-white: '#ffffff'
+  quote-lime: '#e4f222'
+  edge-strong: '#23252a'
 typography:
   display:
     fontSize: 48px
@@ -17,29 +21,160 @@ typography:
     lineHeight: 1
     letterSpacing: '-1.056px'
     use: Repeated public section display heading
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
   heading:
     fontSize: 24px
     fontWeight: 590
     lineHeight: 1.33
     letterSpacing: '-0.288px'
     use: Public feature and card heading
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
   body:
     fontSize: 15px
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: '-0.165px'
     use: Method and public descriptive body
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
   navigation:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: '-0.13px'
     use: Public navigation and compact product-preview labels
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
   mono:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.71
     use: Embedded public product-preview technical input
+  closing:
+    fontSize: 72px
+    fontWeight: 510
+    lineHeight: 72px
+    letterSpacing: '-1.44px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: last headline of the desktop home page
+  opening:
+    fontSize: 44px
+    fontWeight: 590
+    lineHeight: 44px
+    letterSpacing: '-0.44px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: first headline of the desktop home page
+  phone-closing:
+    fontSize: 38px
+    fontWeight: 510
+    lineHeight: 41.8px
+    letterSpacing: '-0.84px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: last headline of a page on a phone
+  section:
+    fontSize: 32px
+    fontWeight: 590
+    lineHeight: 40px
+    letterSpacing: '-0.16px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: heading and its second line on the desktop home page
+  quote:
+    fontSize: 32px
+    fontWeight: 400
+    lineHeight: 36px
+    letterSpacing: '-0.7px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: words of a customer
+  phone-group:
+    fontSize: 24px
+    fontWeight: 510
+    lineHeight: 31.92px
+    letterSpacing: '-0.29px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: group in the comparison of plans, on a phone
+  phone-story-title:
+    fontSize: 20px
+    fontWeight: 510
+    lineHeight: 26.6px
+    letterSpacing: '-0.24px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: title of a customer story, on a phone
+  phone-entry-heading:
+    fontSize: 20px
+    fontWeight: 590
+    lineHeight: 26.6px
+    letterSpacing: '-0.24px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: heading inside an entry of the changelog, on a phone
+  claim-lead:
+    fontSize: 18px
+    fontWeight: 510
+    lineHeight: 28px
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: first words of the sentence in a cell
+  claim:
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 28px
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: rest of the sentence in a cell
+  phone-price:
+    fontSize: 17px
+    fontWeight: 510
+    lineHeight: 27.2px
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: price of a plan, on a phone
+  action:
+    fontSize: 15px
+    fontWeight: 510
+    lineHeight: 40px
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: large buttons
+  strong:
+    fontSize: 15px
+    fontWeight: 590
+    lineHeight: 24px
+    letterSpacing: '-0.16px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: first words of a point in the changelog
+  phone-row:
+    fontSize: 14px
+    fontWeight: 510
+    lineHeight: 21px
+    letterSpacing: '-0.18px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: name in the list of customers, on a phone
+  phone-tab:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 21px
+    letterSpacing: '-0.18px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: tabs under the title of a page, link under a story, on a phone
+  phone-action:
+    fontSize: 13px
+    fontWeight: 510
+    lineHeight: 40px
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: buttons on the pricing page, on a phone
+  footer-head:
+    fontSize: 13px
+    fontWeight: 510
+    lineHeight: 22px
+    letterSpacing: '-0.13px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: heads of the footer
+  footer-link:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: '-0.13px'
+    fontFamily: Inter Variable, SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif
+    use: links of the footer
+  mono-label:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16.8px
+    fontFamily: Berkeley Mono, Fira Code, ui-monospace, monospace
+    use: line in capitals above the logos of customers, in Berkeley Mono
 rounded:
   product-control: 6px
   card: 8px
@@ -62,8 +197,7 @@ components:
     typography: 16px / 510
     hover: '#ffffff'
     pressed: '#ffffff'
-    states: hover and pressed re-measured live 2026-09-17 and share one value — the pill brightens to white; keyboard focus produces no visible change. Compact 32px variant remains local
-    use: Highest-priority public get-started action
+    use: Highest-priority public get-started action, as it stood in July 2026; the home page now draws it lower and with smaller words, see start-button
     focus: 'outline #5e69d1 solid 1px on :focus-visible'
   secondary-action:
     type: button
@@ -101,6 +235,18 @@ components:
     rounded: 8px
     padding: 24px 32px
     use: Large current customer-story card; lime sibling remains a surface-local editorial variant
+  start-button:
+    type: button
+    backgroundColor: '#e5e5e6'
+    textColor: '#08090a'
+    border: '1px solid #e5e5e6'
+    rounded: 9999px
+    height: 40px
+    size: 113.8px x 40px
+    typography: 15px / 510 / Inter Variable
+    hover: 'bg #ffffff'
+    pressed: 'bg #ffffff'
+    use: 'The first button of the home page: pale grey, fully round, black words.'
 fonts:
   roles:
     ui: Inter
@@ -139,16 +285,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Linear is a product-development system for planning and building software, and its public experience treats precision as atmosphere. The current pages use a deep `#08090a` canvas, near-white `#f7f8f8` type, narrow luminance steps for secondary information, and light-steel conversion actions rather than flooding the interface with its indigo identity color. Large Inter Variable headings compress at 48px/510 with negative tracking, while compact 13px navigation and embedded product previews create a tool-like layer beneath the editorial story.
+A near-black page with white and grey text, hairlines instead of boxes, and a pale grey button where others would put their colour.
 
-The distinctive part is the boundary between public marketing and inspectable product demonstration. The homepage embeds real-looking issue, menu, comment, and control compositions, but those samples do not authorize claims about every authenticated workspace state. Six safe menu expansions established current open/selected behavior for public nav and the embedded preview. Berkeley Mono was visibly used for six technical input/text elements. Tiempos Headline appeared once on a surface-local heading and is documented as an observation rather than promoted as the UI family. Linear's official Method and brand pages provide philosophy and identity context separately.
+On a desktop the dark page lies inside a thin white frame with rounded top corners, below a white strip of news. A headline at the left, two round buttons and a large picture of the app open the home page; the picture fades into the black at its foot. Further down, cells share one thin outline and one line between them, each with a dimmed piece of the app and a sentence below it that starts in white and goes on in grey. Between these dark parts stand quotes of customers on white, pale blue and lime, in large black letters. On a phone it all becomes one column: a very large title, small tabs, lists with ticks and rows parted by hairlines.
 
-**Key Characteristics:**
-- Dark-native public canvas with narrow neutral luminance hierarchy
-- Loaded Inter Variable across 1,728 visible elements; Berkeley Mono in technical preview roles
-- Light-steel pill as the main public CTA; indigo retained as identity evidence
-- 6px embedded product controls, 8px cards/menu rows, full-pill public actions
-- Current focus/hover/pressed and menu-open states captured across four routes
+- A heading and the line below it have one size and one weight; only the colour drops from white to grey.
+- The main button is pale grey with black words. The indigo of the brand is seen in small places, such as a switch on the pricing page.
+- Cells that belong together stand without a gap, inside one outline, with a single hairline between them.
+- Quotes break the dark page as bright cards. They use the same thin, large letters whatever the ground.
+- Pictures of the app are dimmed and fade out at the edges, so that the sentence under them is the brightest thing in the cell.
+
+This is our reading of the screens, not the company's own words.
+
+The look, the colours by role and the parts in this file were read on 31 December 2026 on linear.app, signed out: the home page on a desktop; pricing, the changelog and the customers page on a phone. The product itself is behind a sign-in and was not read; what the home page shows of it is a picture made for the site, and no value of the product is taken from it. The changelog is long and only its first half was pictured.
 
 ### Primary tasks
 
@@ -188,6 +337,30 @@ Project-specific names, team sizes, roles, metrics, and company stages are inten
 
 Neon lime is retained only as a captured customer-card editorial sibling, not a universal action or semantic token. Prior hover indigo and generic success colors are omitted without matching current interaction evidence.
 
+### By role
+
+**Grounds**
+- `canvas` (`#08090a`): ground of the pages; letters on the quotes
+- `panel` (`#131415`): window that lies over the picture of the app
+- `rgba(255, 255, 255, 0.05)`: second button; line between rows and above the footer
+- `quote-white` (`#ffffff`): quote of a customer, strip of news above the home page
+- `quote-lime` (`#e4f222`): quote of a customer
+
+**Text**
+- `foreground` (`#f7f8f8`): headlines, names, chosen tab
+- `secondary` (`#d0d6e0`): running text, what a plan holds, first words of a cell
+- `muted` (`#8a8f98`): menu, second line of a heading, links of the footer
+- `quiet` (`#62666d`): small notes, arrows after a link
+- `on-primary-action` (`#08090a`): words on the main button
+
+**Lines**
+- `rgba(255, 255, 255, 0.08)`: outline of the cells, line below the header
+- `edge-strong` (`#23252a`): edge of the round arrow in a cell, upright line in the header
+
+**Accents**
+- `primary-action` (`#e5e5e6`): main button
+- `primary` (`#5e6ad2`): switch between monthly and yearly on the pricing page
+
 ## Typography
 
 ### Font evidence boundary
@@ -221,9 +394,21 @@ Neon lime is retained only as a captured customer-card editorial sibling, not a 
 - Let large editorial typography and product demonstration alternate rather than stacking generic cards.
 - Preserve generous 24–32px card padding where customer stories become full compositions.
 
+### Columns and margins
+
+- linear.app, 1440 wide: content 1344px; 48px from the edge; 96px between blocks; pictures covered 28% of the page when it was read
+- linear.app/pricing, 390 wide: content 342px; 24px from the edge; 64px between blocks; pictures covered less than 1% of the page when it was read
+- linear.app/changelog, 390 wide: content 342px; 24px from the edge; 20, 32px between blocks; pictures covered 10% of the first 12000px, all that was read of a page 23227px tall
+- linear.app/customers, 390 wide: content 342px; 24px from the edge; pictures covered 13% of the page when it was read
+
+### Pictures
+
+- Drawing, in opening of the home page; cells of the home page: The app drawn for the site, dimmed, without a frame, fading into black at the foot or the side.
+- Photo, in first story of the customers page: Black and white, a person at work, with the logo of the customer in white on top.
+
 ### Responsive Behavior
 
-Public routes retain the dark canvas, pill navigation/actions, and type hierarchy as sections reflow. Authenticated workspace breakpoints and desktop-client layout remain unresolved.
+On a phone the page keeps the dark canvas and the round buttons and becomes one column with 24px on each side. The header folds to the logo, Log in, the main button and a menu sign; tabs under a title run past the edge. The parts read on a phone say so in their title. No width between a phone and a desktop was read, and the workspace behind the sign-in was not opened.
 
 ## Elevation & Depth
 
@@ -239,20 +424,135 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 
 No reusable current duration or easing curve is promoted. Menu expansion proves state change, not a universal animation token.
 
----
-
-**Verified:** 2026-07-12 (omd:migrate)
-**Tier 1 sources:** https://linear.app/ ; https://linear.app/method ; https://linear.app/customers ; https://linear.app/pricing ; https://linear.app/brand
-**Tier 2 attempts:** getdesign.md/linear supplied a directory snippet; Refero was used only to discover historical lime/indigo and radius conflicts
-**Conflicts unresolved:** none
-
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Top bar, desktop
+
+The logo at the left; six small grey words, an upright line, Log in and the pale round button at the right. A hairline closes it below.
+
+- part: 1440px × 73px · pad 0px 79px · gap 24px · pushed apart after 1 · row · fill linear-gradient(rgb(8, 9, 10) 0%, rgba(0, 0, 0, 0) 100%) · line 0 | 0 | 1px solid rgba(255, 255, 255, 0.08) | 0
+  - logo (combined): 88px × 22px · foreground
+  - 6 × text "Product | Resources | Customers | Pricing | Now | Contact": 13px/400 line 19.5px · muted
+  - rule: 1px × 16px · edge-strong · 29px after the one before
+  - text "Log in": 13px/400 line 19.5px · muted · 29px after the one before
+  - box: 72.9px × 32px · content in the middle · row · fill primary-action · line 1px solid primary-action · corner round · shadow rgba(0, 0, 0, 0) 0px 8px 2px 0px, rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px · 20px after the one before
+    - text "Sign up": phone-action line 32px · canvas
+
+### Main button, desktop
+
+The first button of the home page: pale grey, fully round, black words.
+
+- part: 113.8px × 40px · content in the middle · row · fill primary-action · line 1px solid primary-action · corner round · shadow rgba(0, 0, 0, 0) 0px 8px 2px 0px, rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px
+  - text "Get started": action · canvas
+
+### Second button, desktop
+
+Beside the main one: almost as dark as the page, with a faint light on its upper edge and white words.
+
+- part: 129.6px × 40px · content in the middle · row · fill rgba(255, 255, 255, 0.05) · corner round · shadow rgba(255, 255, 255, 0.03) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.6) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 4px 0px
+  - text "Contact sales": action · foreground
+
+### Two cells in one frame, desktop
+
+The heart of the home page: one hairline frame holds a wide cell and a narrow one. The product lies dark on dark and fades towards the edges. At the foot the first words of a sentence are bright and the rest is grey, with a round button at the right; a tiny label marks what is new.
+
+- part: 1344px × 642px · pad 0px 1px · gap 1px · row · fill rgba(255, 255, 255, 0.08) · line 1px solid rgba(255, 255, 255, 0.08) · corner 8px
+  - picture (photo: app window on black, wide, by the company): 894px × 638.6px · corner 8px · ground canvas · pad 34.5px 32px 30.6px · pushed apart
+    - text "Beta": 10px/510 · #828fff · set in 4px
+    - row: full · pushed apart
+      - text (name and sentence): claim · muted · first words 510 secondary · 2 lines
+      - box: 40px × 40px · content in the middle · row · line 1px solid edge-strong · corner round · bottom
+        - icon (arrow-right, regular): 11px × 9px · muted
+  - picture (photo: app window on black, tall, by the company): 447px × 638.6px · corner 8px · ground canvas · pad 551.5px 32px 30.6px · pushed apart · row
+    - text (name and sentence): claim · muted · first words 510 secondary · 2 lines
+    - box: 40px × 40px · content in the middle · row · line 1px solid edge-strong · corner round · bottom
+      - icon (arrow-right, regular): 11px × 9px · muted
+
+### Step of the work, desktop
+
+One of four in a row, joined by small arrows: a hairline box with a grey sign and one word. 64px apart.
+
+- part: 288px × 64px · pad left 30.5px · gap 15px · row · corner 8px · shadow rgba(255, 255, 255, 0.08) 0px 0px 0px 1px inset
+  - icon (file, bold): 15px × 18px · quiet
+  - text (step): 15px/510 line 24px track -0.16px · secondary
+
+### Words of a customer, desktop
+
+A bright card on the dark page. The quote fills the top in thin large black letters, its mark hanging out to the left; the sign of the company, the name and the job stand at the foot.
+
+- part: 432px × 480px · pad 23.5px 65.1px 13px 16px · pushed apart · fill quote-white (changes with the content) · corner 8px
+  - row: right
+    - text "“": quote · canvas · opacity 0.9 · top
+    - text (quote): quote · canvas · 4 lines · opacity 0.9
+  - row: gap 21px
+    - picture (logo: sign of the company, square, by users): 64px × 64px · corner 8px
+    - column: plain
+      - text (person): phone-row · canvas
+      - text (job and company): phone-tab · canvas · opacity 0.6
+
+### Top bar, phone
+
+Stays in place: the logo, Log in in grey, the pale round button and a menu sign of two lines.
+
+- part: 390px × 65px · pad 0px 20px 0px 23px · gap 20px · pushed apart after 1 · row · fill linear-gradient(rgb(8, 9, 10) 0%, rgba(0, 0, 0, 0) 100%) · line 0 | 0 | 1px solid rgba(255, 255, 255, 0.08) | 0
+  - logo (combined): 88px × 22px · foreground
+  - text "Log in": 13px/400 line 19.5px · muted
+  - box: 72.9px × 32px · content in the middle · row · fill primary-action · line 1px solid primary-action · corner round · shadow rgba(0, 0, 0, 0) 0px 8px 2px 0px, rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px
+    - text "Sign up": phone-action line 32px · canvas
+  - icon (own shape): 14px × 8px · foreground · 25px after the one before
+
+### Title with tabs, phone
+
+One very large word and small tabs below it that run past the right edge. The chosen tab is white, the others grey; there is no line under it.
+
+- part: 342px × 212.9px · pad 73.4px 0px 49px · gap 22px
+  - text "Customers": display · foreground
+  - row: gap 16px
+    - text "Featured": phone-tab · foreground
+    - 5 × text "SaaS | AI | Fintech | Consumer | Hardware": phone-tab · muted
+
+### What a plan holds, phone
+
+One line of a list: a small filled disc with a tick, then a few words. The lines stand below a price, without a box. 16px to the one below.
+
+- part: 342px × 19.5px · pad left 1px · gap 9px · row
+  - icon (circle-check, fill): 14px × 14px · secondary
+  - text (what it holds): navigation · secondary
+
+### Customer story, phone
+
+A panel in the colour of the customer with its logo in the middle, a title on two lines and a grey link with an arrow. Small corners, no edge. 48px to the one below.
+
+- part: 342px × 314.6px · gap 24px
+  - box: full × 192.4px · content in the middle · row · fill #3299cd · corner 4px
+    - picture (logo: customer logo, wide, by users): 273.6px × 67.3px · corner 4px
+  - text (story title): phone-story-title · foreground · 2 lines
+  - text (link to the story): phone-tab · muted · last words quiet
+
+### Row in the list of customers, phone
+
+A hairline above, the grey sign of the company, its name, and at the right a link with an arrow that points out.
+
+- part: 342px × 56px · gap 22px · pushed apart after 2 · row · line 1px solid rgba(255, 255, 255, 0.05) | 0 | 0 | 0
+  - icon (own shape): 20px × 14px · #7c7c7c
+  - text (customer): phone-row · secondary
+  - text "Visit site": phone-row · muted
+  - text "↗": phone-row · quiet · 8.1px after the one before
+
+### Main button and field
+
+- Button "Get started", 114 × 40px, desktop: hover: fill quote-white; pressed: fill quote-white, transform matrix(0.97, 0, 0, 0.97, 0, 0); focus: ring 1px solid #5e69d1 2px away.
+- Button "Get started", 168 × 40px, phone: pressed: transform matrix(0.97, 0, 0, 0.97, 0, 0); focus: ring 1px solid #5e69d1 2px away.
 
 ### Current verified components
 
 #### Primary and secondary public actions
 - Primary: `#e5e5e6` / `#08090a`; secondary: 5% white / `#f7f8f8`
-- Full-pill, 44px height, 0 20px, Inter 16px/510
+- Full-pill; 44px height, 0 20px, Inter 16px/510 in the reading of July 2026, 40px height with Inter 15px/510 on the home page read on 2026-12-31
 
 #### Navigation trigger
 - Transparent, `#8a8f98`, full-pill, 32px, 0 12px, Inter 13px/400

@@ -171,9 +171,10 @@ describe("every brand page", () => {
   it("sets each size in the stand-in meant for its weight, at the weight that needs", () => {
     const rowsOf = (id: string) => pages.find(({ page }) => page.id === id && page.locale === "ko")!.page.type!;
     const cm = rowsOf("29cm");
-    expect(cm.rows.filter((r) => r.weight! >= 700).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Hahmlet"'));
-    expect(cm.rows.filter((r) => r.weight! <= 500).map((r) => r.specimen!.css)).toEqual(Array(3).fill('"Reddit Sans", "Asta Sans"'));
-    expect(cm.set).toEqual({ web: [], device: [], standins: [{ face: "29CM Editorial", names: ["Asta Sans", "Reddit Sans", "Hahmlet"] }], left: 0 });
+    const heavy = cm.rows.filter((r) => r.weight === 700), light = cm.rows.filter((r) => r.weight! >= 300 && r.weight! <= 500); expect([heavy.length > 2, light.length > 2]).toEqual([true, true]);
+    for (const r of heavy) expect(r.specimen!.css, r.name).toBe('"Hahmlet"');
+    for (const r of light) expect(r.specimen!.css, r.name).toBe('"Reddit Sans", "Asta Sans"');
+    expect(cm.set).toEqual({ web: [], device: [], standins: [{ face: "29CM Editorial", names: ["Asta Sans", "Reddit Sans", "Hahmlet"] }], left: cm.rows.length - heavy.length - light.length }); // nothing was measured for 200, 600 and 800
     // Its file says 400 and 500 of the company's Medium look like 600, and 400 of its Regular like 500 in Head and like itself in Text.
     const needs: Record<string, number | undefined> = { HyundaiSansHeadKR: 600, HyundaiSansTextKR: 600, HyundaiSansHeadKRR: 500, HyundaiSansTextKRR: undefined }, faceOf = new Map(recordedOf(loadDetail("hyundai")!, "ko").scale.map((s) => [s.name, s.face!]));
     for (const r of rowsOf("hyundai").rows) expect([r.name, r.specimen!.weight]).toEqual([r.name, needs[faceOf.get(r.name)!]]);

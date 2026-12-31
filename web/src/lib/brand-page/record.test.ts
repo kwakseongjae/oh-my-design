@@ -37,6 +37,10 @@ describe("what a person copies of a part", () => {
     const text = partText("Samsung", "samsung", { name: "Card", about: "One card.", inside: '- part: 10px × 10px\n  - text "a": title · #000000' }, {}, typography, standIns);
     expect(text).toContain("SamsungOneKorean, Red Hat Display (latin: substitute — not the brand face), Asta Sans (hangul: substitute — not the brand face), sans-serif");
   });
+  it("a further stand-in for the same script as well", () => {
+    const standIns = standInsOf({ "29CM Editorial": { substitutes: { hangul: { family: "Wanted Sans" } }, alternatives: { hangul: [{ family: "Hahmlet" }, { family: "Asta Sans" }] } } });
+    const text = partText("29CM", "29cm", { name: "Menu", about: "A menu.", inside: '- part: 10px × 10px\n  - text "a": title · #000000' }, {}, { title: { fontSize: "22px", fontWeight: 700, fontFamily: '"29CM Editorial", Hahmlet, sans-serif' } }, standIns); expect(text).toContain('"29CM Editorial", Hahmlet (hangul: substitute — not the brand face), sans-serif');
+  });
   it("and a text with a size of its own is told from one with a step", () => {
     expect(hasOwnSizes('- part: 1px × 1px\n  - text "a": 13px/700 line 17.33px · #000000')).toBe(true);
     expect(hasOwnSizes('- part: 1px × 1px\n  - text "13px/700": title · #000000')).toBe(false);

@@ -12,6 +12,8 @@ colors:
   focus-outline: '#375fff'
   surface: '#f7f7f7'
   control-fill: '#f0f0f0'
+  black: '#000000'
+  story-line: '#d4d4d4'
 typography:
   nav-display:
     fontSize: 40px
@@ -115,6 +117,54 @@ typography:
     lineHeight: 19.6px
     fontFamily: 29CM Editorial, sans-serif
     use: Table head on a product page
+  phone-month:
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 33px
+    fontFamily: 29CM Editorial, sans-serif
+    use: month over the list of stories, on a phone
+  phone-list-title:
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 30px
+    fontFamily: 29CM Editorial, sans-serif
+    use: heading over the newest stories, on a phone
+  nav-light:
+    fontSize: 16px
+    fontWeight: 200
+    lineHeight: 22.4px
+    fontFamily: 29CM Editorial, sans-serif
+    use: two lighter entries at the end of the categories
+  action:
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 19.6px
+    fontFamily: 29CM Editorial, Hahmlet, sans-serif
+    use: button with an edge
+  phone-category:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 19.6px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: categories above the ranking, on a phone
+  phone-price-heavy:
+    fontSize: 13px
+    fontWeight: 800
+    lineHeight: 18.2px
+    fontFamily: 29CM Editorial, sans-serif
+    use: discount and price of goods suggested on the product page
+  count:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 16.32px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: likes beside a product row, rank on a photo
+  meta:
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 14.96px
+    fontFamily: 29CM Editorial, Reddit Sans, Asta Sans, sans-serif
+    use: likes and reviews in the ranking
 rounded:
   sm: 2px
   md: 4px
@@ -140,7 +190,6 @@ components:
     hover: no visible change (measured 2026-12-29)
     pressed: 'bg #f0f0f0'
     focus: 'outline 1px #375fff, offset 2px (authored, not the browser ring) — measured 2026-12-29'
-    states: 'rest, hover, pressed and keyboard focus measured on the home ''더보기'' on 2026-12-29, against the readings before the new face: the text and the pressed fill changed, the shape did not'
     use: Editorial more and brand-home action
   carousel-control:
     type: button
@@ -152,7 +201,6 @@ components:
     typography: 16px / 400
     hover: bg rgba(0,0,0,0.9)
     pressed: 'bg #27272a'
-    states: hover and pressed measured 2026-09-29 on the enabled next button (real :hover and :active); disabled look bg rgba(93,93,93,0.4), fg rgba(255,255,255,0.5), cursor not-allowed; keyboard focus not measured (the Tab walk moved the gallery and the button was disabled when reached)
     use: Product-image previous/next control
   product-grid-item:
     type: listItem
@@ -175,7 +223,6 @@ components:
     hover: no visible change (measured 2026-09-29)
     pressed: no authored change; the press focuses the field, so the browser default ring (not brand) appears — measured 2026-09-29
     focus: 'browser default ring (not brand); the border stays #dddddd — measured 2026-09-29'
-    states: default captured 2026-07-11; hover, pressed and keyboard focus measured 2026-09-29; no authored focus style
     use: Product-detail quantity field
   nav-display-link:
     type: tab
@@ -186,7 +233,6 @@ components:
     hover: '::before (parent) bar #000000, height 0→6px under the link; text colour unchanged'
     pressed: same bar as hover
     focus: browser default ring (not brand) — measured 2026-09-29; the bar is not drawn on focus
-    states: default captured 2026-07-11 (four links on each of five surfaces); hover and pressed measured 2026-09-29 on 'Showcase' in the scrolled header, where the link renders 24px / 700 and the bar is 116px wide; keyboard focus measured at page top
     use: Desktop editorial navigation (BEST, Showcase, 29Magazine …)
   period-chip:
     type: button
@@ -200,7 +246,6 @@ components:
     hover: no visible change (measured 2026-12-29)
     pressed: 'fg #8a8a8a (label)'
     focus: 'outline 1px #375fff, offset 1px (authored) — measured 2026-12-29'
-    states: 'rest, selected, hover, pressed and keyboard focus measured 2026-12-29 on ''일간'', against the readings before the new face: the greys changed, the shape did not'
     use: BEST ranking period chips (실시간, 일간, 주간, 월간)
   product-image-link:
     type: card
@@ -209,7 +254,6 @@ components:
     hover: no visible change (measured 2026-09-29)
     pressed: no visible change (measured 2026-09-29)
     focus: browser default ring (not brand) — measured 2026-09-29
-    states: default captured 2026-07-11 (40 on BEST); hover, pressed and keyboard focus measured 2026-09-29 on the first BEST item
     use: Image link of a BEST product item, inside product-grid-item (the rank badge is its label)
   buy-cta:
     type: button
@@ -219,7 +263,7 @@ components:
     padding: 12px 18px
     height: 44px
     typography: 14px / 700
-    states: default captured 2026-07-11 and seen again in the 2026-09-29 survey; never pressed (a purchase action), so no state is declared
+    states: at rest; it was not pressed
     use: Product-detail '바로 구매하기'
   quantity-stepper:
     type: button
@@ -236,7 +280,7 @@ components:
     rounded: 2px
     size: 74px x 74px
     selected: 'border 1px #000000'
-    states: default and selected captured 2026-07-11 and seen again in the 2026-09-29 survey; no pointer-state sample
+    states: the chosen one has a black edge
     use: Product option thumbnail (colour option), an a role=button
   editorial-tag:
     type: button
@@ -305,21 +349,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Across the current homepage, BEST catalog, 29Magazine, Showcase, and a public product-detail page, 29CM presents itself as a taste-led select shop and turns commerce into an editorial browsing experience. Large photography and oversized near-black navigation lead; product metadata is deliberately compact so curation and shopping efficiency coexist. The common canvas is `#ffffff`, the dominant ink is `#1f1f1f`, and the recurring neutral text colors are `#6a6a6a` and `#8a8a8a`, with `#303033` in the magazine. Before the redesign of October 2026 the ink was pure black. The only repeated chromatic accent found in the captured commerce surfaces is the orange-red sale text `#ff4800`.
+Large near-black words and full photos of clothes on white, with the facts of each product in very small type and one orange for discounts.
 
-The desktop home navigation is materially larger than the previous reference described: the captured link is `40px` at weight `700` with a `48px` line height. 29Magazine lead titles use `23px/600`, while BEST product metadata compresses to an `11px/700` brand, `12px/400` name, `13px/700` discount and price, and `10px/500` flags. This scale contrast—not a single three-step type ramp—is the current signature.
+The desktop home page opens with three or four words as large as a headline, which are the menu, and a row of small capitals below them. Posters follow edge to edge in columns of different widths, parted by thin lines of white and grey. Stories come next: one wide photo, a bold line, and three goods beneath it as rows with a thumbnail, a brand, a name and a price. On a phone the ranking packs three goods into a row, each with its number on a black square, while the magazine gives a whole width to one photo and one large title. The page ends on black with small white links.
 
-The four pages read on 2026-12-29 (home, BEST, 29Magazine, one product page) are set in the company's own 29CM Editorial, a face that is a sans serif when light and a serif when heavy; the capture of 2026-07-11 still showed Pretendard Variable. `campton` and `swiper-icons` appeared in font declarations but had zero observed usage. The captured surfaces remain mostly flat, but they are not radius-free: an editorial outline action uses 4px corners, product cards use 4px, a 10px chip radius exists, and product-gallery controls are fully round at 9999px.
+- The menu is the headline: the parts of the shop are written in the largest type of the home page, above everything else.
+- Goods and stories are set at opposite scales. A product has five lines of tiny type under its photo; a story has one large title and one line.
+- Discount and price stand in one line at one size. The percentage is orange and the price near-black, and the price has no currency sign in the lists read.
+- Facts such as a coupon or free delivery are small grey labels with barely rounded corners, in a row at the foot of a product.
+- Titles in the brand's own face turn serif as they get heavier, so the bold lines of a story look like print while the small facts stay plain.
 
-**Observed characteristics:**
-- Five public surfaces reconciled in one capture: storefront, BEST, 29Magazine, Showcase, and product detail
-- `#1f1f1f` and `#ffffff` dominate; `#ff4800` is sale text, not a filled pill
-- Primary family: 29CM Editorial, sans serif at 300 and serif at 800 (Pretendard Variable in the reading of 2026-07-11)
-- 40px/700 desktop editorial navigation and 23px/600 magazine story title
-- Compact commerce metadata from 10px to 13px
-- Flat containers with targeted 0px, 2px, 4px, 10px, and full-round geometry
-- Current outline border `#dddddd`; previous `#c4c4c4` claim was not retained
-- Component inventory is based on native buttons, inputs, and list items across multiple routes
+This is our reading of the screens, not the company's own words.
+
+The look, the colours by role and the parts in this file were read on 31 December 2026 on 29cm.co.kr, signed out: the home page on a desktop; the ranking, one product and the magazine on a phone. An offer to join lay over the lower half of the product page and an offer of the app over the foot of the ranking; both were left as they were and are not described, and the bar to buy behind them is left out. The bag, the order and the app were not opened.
 
 ### Primary tasks
 
@@ -351,6 +393,31 @@ No current first-party persona definitions were verified. Observable task contex
 
 ## Colors
 
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the pages
+- `surface` (`#f7f7f7`): ground behind product photos, search field of the magazine
+- `control-fill` (`#f0f0f0`): small buttons at rest on the product page
+- `rgba(0, 0, 0, 0.06)`: small labels for coupon and delivery
+- `black` (`#000000`): footer, square with the rank; letters of story titles
+
+**Text**
+- `foreground` (`#1f1f1f`): menu, names, prices
+- `ink-secondary` (`#303033`): line under a story title in the magazine
+- `muted` (`#6a6a6a`): filters, names of the tab bar, running text of the product page
+- `ink-tertiary` (`#8a8a8a`): likes and reviews, categories that are not chosen
+- `rgba(255, 255, 255, 0.5)`: legal text of the footer
+
+**Lines**
+- `border` (`#dddddd`): line above a product row, edge of the buttons
+- `story-line` (`#d4d4d4`): line above a story and edge of its label in the magazine
+- `rgba(0, 0, 0, 0.2)`: edge of the field to choose an option
+- `rgba(255, 255, 255, 0.19)`: line and round signs of the footer
+
+**Accents**
+- `accent` (`#ff4800`): discount in percent; on a phone also the small button that leads to the app
+
 ### Core
 Read again on 2026-12-29. Since the reading of July the greys have moved; the accent, the border and the focus color have not.
 
@@ -362,7 +429,7 @@ Read again on 2026-12-29. Since the reading of July the greys have moved; the ac
 - **Surface** — `#f7f7f7`: ground behind product images.
 - **Control fill** — `#f0f0f0`: chips at rest and the outline button when pressed.
 - **Border** — `#dddddd`: live outline-button and quantity-control border.
-- **Accent** — `#ff4800`: current discount percentage text on BEST and product-detail surfaces.
+- **Accent** — `#ff4800`: discount percentage in the lists and on the product page; on a phone it also fills the small button at the top that leads to the app.
 - **Focus outline** — `#375fff`: authored 1px keyboard-focus outline on the ghost outline action (offset 2px) and the BEST period chips (offset 1px), measured 2026-09-29. Nav links, product image links and the quantity input show the browser's default ring instead, so this is not a site-wide focus rule.
 
 The accent is rendered as text on a transparent background with 0px radius; it should not be reconstructed as the old `#ff0066` or `#ff003c` sale pill. Low-frequency page-specific values such as `#f4f4f4` were captured but remain evidence rather than canonical tokens because they were not sufficiently recurrent.
@@ -426,14 +493,25 @@ The canonical spacing samples are 2px, 4px, 8px, 16px, 24px, and 28px. They are 
 
 The captured radius vocabulary is 2px, 4px, 10px, and 9999px, plus square 0px surfaces. Fully round geometry is valid for image-carousel controls; the earlier rule that prohibited radii above 8px was incorrect.
 
+### Columns and margins
+
+- www.29cm.co.kr/products/3970725, 390 wide: content 350px; 20px from the edge; 16px between blocks
+- www.29cm.co.kr/29magazine, 390 wide: content 350px; 20px from the edge; 20px between blocks; pictures covered 23% of the page when it was read
+
+### Pictures
+
+- Photo, in Story with goods, desktop; Photo of a product, phone: One model on a plain, pale ground, standing or half length, in soft daylight.
+- Photo, in Product in the ranking, phone: Square, corners barely rounded; either a model or the goods alone on pale grey.
+- Photo, in Newest story, phone; Story in the list, phone: Scenes with a mood of their own, cropped close, with square corners.
+
 ### Responsive Behavior
 
-The July 11 evidence set validates current desktop layouts and component geometry. It does not provide enough controlled multi-viewport samples to canonize breakpoints or mobile transformations.
+On a phone the large menu gives way to the wordmark, a bag and a magnifier; the magazine adds a search field between them. The ranking keeps three goods in a row, the magazine puts one story under the other, and a bar with five icons stays at the foot. The parts read on a phone say so in their title.
 
 - Preserve image aspect ratio and metadata order when adapting product and story list items.
-- Keep the full 52px carousel control target when space permits; verify any compact mobile variant separately.
+- Keep the full 52px carousel control target when space permits.
 - Retain semantic list and button structure at every viewport.
-- Treat navigation collapse, mobile column counts, tablet gutters, and fixed-position help behavior as unestablished until a controlled multi-viewport capture is made.
+- Widths between a phone and a desktop were not read, so no breakpoint is given.
 
 ## Elevation & Depth
 
@@ -459,6 +537,186 @@ No canonical motion duration or easing curve was published or extracted in this 
 The evidence set records static default and pseudo-state snapshots only. Do not infer 150ms/250ms durations, cubic-bezier curves, image scaling, scroll reveals, stagger timing, toast dismissal, or reduced-motion substitutions from the visual captures. A future motion pass should record computed transition properties, animation names, durations, easing, and reduced-motion behavior per component.
 
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Menu, desktop
+
+The parts of the shop in the largest type of the page, a heavy magnifier at the right, and one row of small capitals for the categories. The last two entries are light and lean.
+
+- part: 1344px × 102px · pad 0px 0px 4.8px · gap 27px
+  - row: full · gap 20px · pushed apart
+    - 4 × text (part of the shop): nav-display · foreground
+    - icon (search, bold): 37px × 37px · black · top
+  - row: gap 20px
+    - 14 × text "BEST | WOMEN | MEN | INTERIOR | KITCHEN | ELECTRONICS | DIGITAL | BEAUTY | FOOD | LEISURE | KIDS | TICKET | CULTURE | EARTH": nav-category · foreground
+    - rule: 2px × 22px · #e4e4e4
+    - text "Event": nav-light · foreground
+    - text "Lookbook": nav-light · foreground
+
+### Story with goods, desktop
+
+One wide photo, a bold title and a line, then three goods as rows with a thin line above each. A dark label may lie on a thumbnail, a grey heart with the likes stands at the right. 2 stand beside each other.
+
+- part: 403px × 651.5px · pad 32px 24px · gap 10px
+  - picture (photo: coat on a model, wide, by the company): full × 236.7px · corner 2px
+  - text (story title): section-title · black
+  - text (line about the story): section-lead · black
+  - box: full × 81.5px · pad 11.2px 12.9px 0.3px 0px · gap 10px · pushed apart after 2 · row · line 1px solid border | 0 | 0 | 0 · 12.8px after the one before
+    - picture (photo: clothes on a model, square, by the company): 70px × 70px · corner 4px · pad 54px 27.4px 0px 0px · row
+      - box: 42.6px × 16px · content in the middle · row · fill foreground · corner 2px
+        - text (event): caption · canvas
+    - column: plain
+      - text (brand): product-brand · foreground
+      - text (product name): product-name · foreground
+      - text (discount and price): product-price · foreground · first words accent
+      - row: gap 3px · 3.1px after the one before
+        - box: 25.3px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
+          - text (label): caption · foreground
+        - box: 70.6px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
+          - text (label): caption · foreground
+        - box: 25.3px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
+          - text (label): caption · foreground
+    - column: gap 2px
+      - icon (heart, light): 20px × 18px · ink-tertiary · centre
+      - text (likes): count · ink-tertiary · centre
+  - box: full × 81.5px · pad 11.3px 12.6px 0.2px 0px · gap 10px · pushed apart after 2 · row · line 1px solid border | 0 | 0 | 0
+    - picture (photo: coat on a model, square, by the company): 70px × 70px · corner 4px · pad 54px 27.4px 0px 0px · row
+      - box: 42.6px × 16px · content in the middle · row · fill foreground · corner 2px
+        - text (event): caption · canvas
+    - column: plain
+      - text (brand): product-brand · foreground
+      - text (product name): product-name · foreground
+      - text (price alone): product-price · foreground
+      - box: 70.6px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px · 3.1px after the one before
+        - text (label): caption · foreground
+    - column: gap 2px
+      - icon (heart, light): 20px × 18px · ink-tertiary · centre
+      - text (likes): count · ink-tertiary · centre
+  - box: full × 81.5px · pad 11.3px 12.9px 0.2px 0px · gap 10px · pushed apart after 2 · row · line 1px solid border | 0 | 0 | 0
+    - picture (photo: clothes on a model, square, by the company): 70px × 70px · corner 4px
+    - column: plain
+      - text (brand): product-brand · foreground
+      - text (product name): product-name · foreground
+      - text (discount and price): product-price · foreground · first words accent
+      - box: 70.6px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px · 3.1px after the one before
+        - text (label): caption · foreground
+    - column: gap 2px
+      - icon (heart, light): 20px × 18px · ink-tertiary · centre
+      - text (likes): count · ink-tertiary · centre
+
+### Product in the ranking, phone
+
+One of three beside each other. The rank stands on a black square in the corner of the photo, a white heart in the other. Brand, name, discount and price, likes and stars, then small grey labels. 3 stand beside each other, 4px apart.
+
+- part: 124.7px × 273.5px · pad 0px 0px 15px · gap 9px
+  - picture (photo: clothes in a row, square, by the company): full × 124.7px · corner 4px · pad 0px 74.1px 8px 0px · pushed apart
+    - box: 24px × 24px · content in the middle · row · fill black · corner 4px
+      - text (rank): count · canvas
+    - box: 42.6px × 16px · content in the middle · row · fill foreground · corner 2px · right
+      - text (event): caption · canvas
+    - icon (heart, bold): 19px × 19px · canvas · laid over at top 10px right 8.5px
+  - row: gap 8px · set in 8px
+    - text (brand): list-brand · foreground
+    - icon (chevron-right, light): 5px × 9px · #575757
+  - text (name on two lines): list-name · foreground · 2 lines · set in 8px 4px · 2.5px after the one before
+  - text (discount and price): product-price · foreground · first words accent · set in 8px · 4px after the one before
+  - row: gap 3px · set in 8.5px · 5.6px after the one before
+    - icon (heart, fill): 10px × 9px · ink-tertiary
+    - text (likes): meta · ink-tertiary
+    - icon (star, fill): 9px × 9.5px · ink-tertiary
+    - text (stars and reviews): meta · ink-tertiary
+  - row: gap 2px · set in 8px · 10.4px after the one before
+    - box: 25.3px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
+      - text (label): caption · foreground
+    - box: 70.6px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
+      - text (label): caption · foreground
+
+### Top bar with a search field, phone
+
+The wordmark, a pale grey round field with a magnifier at its right end, and a filled bag. The ranking has the same bar without the field.
+
+- part: 358px × 32px · pad 0px 3px 0px 0px · gap 14px · row
+  - logo (wordmark): 57px × 14.5px
+  - box: 249px × 32px · pad 0px 10.5px 0px 219.5px · row · fill surface · corner round
+    - icon (search, regular): 19px × 19px · foreground
+  - icon (handbag, fill): 18px × 20px · #19191a · 17px after the one before
+
+### Tab bar, phone
+
+Stays at the foot of the screen on translucent white. Five thin grey icons with tiny names below them.
+
+- part: 390px × 51.5px · pad 8.5px 19.6px 6.3px 29px · gap 52px · row · fill rgba(255, 255, 255, 0.75)
+  - column: gap 3px
+    - icon (house, light): 20px × 20px · muted
+    - text "홈": 9px/500 line 13.5px · muted · centre
+  - column: gap 3px
+    - icon (layout-grid, light): 20px × 20px · muted · centre
+    - text "카테고리": 9px/500 line 13.5px · muted · centre
+  - column: gap 4px
+    - icon (search, light): 19px × 19px · muted
+    - text "검색": 9px/500 line 13.5px · muted · centre
+  - column: gap 4px · 56.8px after the one before
+    - icon (heart, light): 20px × 18px · muted · set in 1.7px
+    - text "좋아요": 9px/500 line 13.5px · muted · centre
+  - column: gap 3px · 46.8px after the one before
+    - icon (circle-user-round, light): 20px × 20px · muted · centre
+    - text "마이페이지": 9px/500 line 13.5px · muted · centre
+
+### Newest story, phone
+
+Photo without round corners, a large title, one line, and a thin-edged label with the series beside the date. 24px to the one below.
+
+- part: 350px × 320.8px · gap 14px
+  - picture (photo: shoes in the snow, wide, by the company): full × 208.1px
+  - text (title on one line): editorial-title · black
+  - text (line under the title): editorial-excerpt · ink-secondary · 4.6px after the one before
+  - row: gap 13px · 15.9px after the one before
+    - box: 83.2px × 25px · content in the middle · row · line 1px solid story-line · corner 2px
+      - text (series): 11px/400 · black
+    - text (date of the story): meta line 11px · black
+
+### Story in the list, phone
+
+An older story: a thin line above, the large title on two lines at the left, a small square photo at the right. 20px to the one below.
+
+- part: 350px × 149.6px · pad 20.6px 0px 0px · gap 22px · row · line 1px solid story-line | 0 | 0 | 0
+  - column: gap 5px
+    - text (title on two lines): editorial-title · black · 2 lines
+    - text (line under the title): editorial-excerpt · ink-secondary
+    - row: gap 13px · 15.9px after the one before
+      - box: 111.7px × 25px · content in the middle · row · line 1px solid story-line · corner 2px
+        - text (series): 11px/400 · black
+      - text (date of the story): meta line 11px · black
+  - picture (photo: shoes on a table, square, by the company): 105px × 105px · top
+
+### Photo of a product, phone
+
+The photo fills the width as a square. A white button at the lower left leads to similar goods and has two thumbnails behind it; the count of photos stands on a grey label at the right.
+
+- part: 390px × 390px
+  - picture (photo: clothes on a model, square, by the company): full × 390px · pad 342px 16px 16px 26px · pushed apart · row
+    - box: 32px × 32px · pad 1px · line 1px solid rgba(255, 255, 255, 0.38) · corner 4px · shadow rgba(0, 0, 0, 0.08) -2px 0px 6px 0px
+      - picture (photo: clothes on a model, square, by the company): full × 30px
+      - picture (photo: clothes on a model, square, by the company): 30px × 30px · laid under in the middle
+    - box: 35.2px × 28px · content in the middle · row · fill rgba(158, 158, 158, 0.5) · corner 4px
+      - text (place in the row): count · canvas
+    - box: 32px × 32px · pad 1px · line 1px solid rgba(255, 255, 255, 0.38) · corner 4px · shadow rgba(0, 0, 0, 0.08) -2px 0px 6px 0px · laid under at bottom 16px left 16px
+      - picture (photo: clothes on a model, square, by the company): full × 30px
+    - box: 92.3px × 32px · content in the middle · gap 5px · row · fill canvas · line 1px solid rgba(255, 255, 255, 0.38) · corner 4px · shadow rgba(0, 0, 0, 0.08) -2px 0px 6px 0px · laid over at bottom 16px left 36px
+      - text "비슷한 상품": count · muted
+      - icon (chevron-right, light): 5px × 9px · #8f8f8f
+
+### Field to choose an option, phone
+
+A white field with a thin edge over the full width: thumbnail, the option, a chevron at the right.
+
+- part: 350px × 56px · pad 0px 16px 0px 11px · gap 12px · pushed apart after 2 · row · fill canvas · line 1px solid rgba(0, 0, 0, 0.2) · corner 4px
+  - picture (photo: clothes on a model, square, by the company): 40px × 40px · corner 4px
+  - text (option): phone-category · foreground
+  - icon (chevron-down, light): 14.5px × 8.5px · black
 
 ### Ghost Outline
 - Type: button
@@ -558,15 +816,6 @@ The evidence set records static default and pseudo-state snapshots only. Do not 
 
 The collector found 68 component variants across the five routes: 40 button variants, 27 list-item variants, and one input variant. No safe click expansion was executed because the candidate interactions could mutate navigation or commerce state; pseudo-state capture still recorded disabled, focus, hover, and pressed variants where available. Its only carousel state frames sit on `surface-5::[data-omd-capture="17"]`, the previous button while disabled (`rgba(93,93,93,0.4)`), so they are not used as values; the hover, pressed and focus values above come from the 2026-09-29 live probe, which reads real `:hover`, `:active` and keyboard `:focus-visible`.
 
----
-
-**Verified:** 2026-07-11 (five-surface live recapture and deterministic reconciliation) · states re-measured 2026-09-29 (live probe of the home, BEST and product pages)
-**Tier 1 sources:** https://www.29cm.co.kr/ , https://www.29cm.co.kr/best-products?period=HOURLY&ranking=POPULARITY&gender=F&age=30 , https://www.29cm.co.kr/content/29magazine , https://www.29cm.co.kr/store/showcase , https://www.29cm.co.kr/products/3970725
-**Tier 2 sources:** https://getdesign.md/29cm returned “No designs found for 29cm”; https://styles.refero.design/?q=29CM exposed no 29CM-specific style result in the rendered search path inspected on 2026-07-11.
-**Conflicts unresolved:** none
-
-Current live evidence supersedes the prior pink accent, `#c4c4c4` outline, 22px/700 editorial title, and radius-ceiling assumptions.
-
 ### States
 
 | State | Verified treatment |
@@ -637,5 +886,3 @@ These observations establish interface examples, not a complete official writing
 Use the exact component evidence before extrapolating. If a requested state, viewport, or pattern is absent, mark it for capture rather than filling it with a generic commerce convention.
 
 ---
-
-## Governance

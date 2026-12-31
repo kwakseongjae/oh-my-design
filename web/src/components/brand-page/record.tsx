@@ -1,13 +1,13 @@
 /**
  * What a filled reference shows more than the others: its colours by what they are for, and the parts its screens are made
- * of, each drawn from the file's own list (lib/brand-page/record.ts). Rendered on the server; only the copy button is live.
+ * of, each drawn from the file's own list (lib/brand-page/record.ts). Rendered on the server; only the copy button and where a wide part opens on a phone are live.
  */
 import type { CSSProperties } from "react";
 import type { BrandPageModel } from "@/lib/brand-page/page.server";
 import { shownColor, type RoleGroup, type RoleKey } from "@/lib/brand-page/record";
 import type { BrandPageCopy } from "./copy";
 import { WhenHere } from "./faces";
-import { PartCopy } from "./islands";
+import { PartCopy, WideStage } from "./islands";
 import "./record.css";
 
 export function Roles({ roles, t }: { roles: readonly RoleGroup[]; t: BrandPageCopy }) {
@@ -41,20 +41,20 @@ export function Tray({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
     <section className="kit-sec" aria-labelledby="drawn-heading">
       <h2 id="drawn-heading">{t.record.parts}</h2>
       <div className="kit-panel bp-tray" style={{ "--cols": 6, "--cols-s": 1 } as CSSProperties}>
-        {page.drawn.map(({ part, span }) => (
+        {page.drawn.map(({ part, span }) => { const Stage = part.width > 600 ? WideStage : "div"; return (
           <div key={part.title} className="kit-card bp-drawn" style={{ "--span": span } as CSSProperties}>
-            <div className="bp-stage" data-wide={part.width > 600 || undefined} style={{ background: part.ground ?? undefined }}>
+            <Stage className="bp-stage" style={{ background: part.ground ?? undefined }}>
               {/* A picture to look at: nothing in it can be pressed, and its words are fillers. */}
               <div className="bp-fit" role="img" aria-label={part.title} style={{ "--w": part.width, "--h": part.height } as CSSProperties}>
                 <div inert dangerouslySetInnerHTML={{ __html: part.html }} />
               </div>
-            </div>
+            </Stage>
             <div className="bp-cap">
               <div><h3>{part.title}</h3><p>{part.use}</p></div>
               <PartCopy reference={page.id} part={part.title} text={part.copy} labels={t.copyShort} />
             </div>
           </div>
-        ))}
+        ); })}
       </div>
       <p className="kit-note">
         {t.record.note}

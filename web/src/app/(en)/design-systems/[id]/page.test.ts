@@ -128,7 +128,7 @@ describe("English brand page body", () => {
 
   it("keeps the order of the approved page when everything is there", async () => {
     const html = await render("apple");
-    expect([...html.matchAll(/<h2 id="([a-z]+)-heading"/g)].map((m) => m[1])).toEqual(["about", "type", "shape", "parts", "logo", "ask", "connect", "related"]);
+    expect([...html.matchAll(/<h2 id="([a-z]+)-heading"/g)].map((m) => m[1])).toEqual(["about", "colours", "drawn", "type", "shape", "parts", "logo", "ask", "connect", "related"]);
     expect(html).toContain("This is our reading of the file, not the company&#x27;s own words.");
   });
 

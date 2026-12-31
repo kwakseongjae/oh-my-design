@@ -44,13 +44,20 @@ const GENERIC = /^(?:serif|sans-serif|monospace|system-ui|ui-(?:serif|sans-serif
  * stack that is in the file already is taken when the company's own faces in it are those of the page, in the same order; if none
  * is, the page's own stack stands. A face the file has as declared only, never seen drawn, may be missing there. Null when the reading was cut short and nothing in the file fits it:
  * the first sweeps kept four faces, and only one that says it kept them all is believed about a stack of four.
- * stacks: those the file has from elsewhere; known: fonts.faces of the file.
+ * stacks: those the file has from elsewhere; known: fonts.faces of the file; weight: of the step. A substitute measured for some
+ * weights stands only at those: of several stacks the one with the right substitutes is taken, and if none has them, they are put
+ * after the company's faces.
  */
-export function stackFor(family, from, stacks, known) {
+export function stackFor(family, from, stacks, known, weight) {
   const read = listOf(family), low = (list) => list.map((f) => f.toLowerCase()), same = (a, b) => low(a).join() === low(b).join(); if (from?.kind === "published") return stacks.find((s) => same(listOf(s), read)) ?? read.join(", ");
   const chosen = new Set(low(Object.values(known).flatMap((f) => [...Object.values(f?.substitutes ?? {}), ...Object.values(f?.alternatives ?? {}).flat()].map((x) => x?.family)).filter(Boolean))), theirs = new Set(low(Object.keys(known).filter((f) => (known[f]?.evidence ?? []).join() !== "declared-only"))), cut = !from?.whole && read.length === 4 && !GENERIC.test(read[3]);
-  const fits = stacks.find((s) => { const own = low(listOf(s)).filter((f, i) => i === 0 || (!GENERIC.test(f) && !chosen.has(f))), there = low(read), seen = own.filter((f) => there.includes(f)); return own[0] === there[0] && (cut || seen.length === own.length) && seen.every((f, i) => i === 0 || there.indexOf(f) > there.indexOf(seen[i - 1])) && there.every((f) => !theirs.has(f) || GENERIC.test(f) || own.includes(f)); });
-  return fits ?? (cut ? null : read.join(", "));
+  const fitting = stacks.filter((s) => { const own = low(listOf(s)).filter((f, i) => i === 0 || (!GENERIC.test(f) && !chosen.has(f))), there = low(read), seen = own.filter((f) => there.includes(f)); return own[0] === there[0] && (cut || seen.length === own.length) && seen.every((f, i) => i === 0 || there.indexOf(f) > there.indexOf(seen[i - 1])) && there.every((f) => !theirs.has(f) || GENERIC.test(f) || own.includes(f)); });
+  const at = (s) => { const [least, most] = s.forWeights?.split("–").map(Number) ?? [0, 1000]; return weight >= least && weight <= most && (s.setAt?.[weight] ?? weight) === weight; }, generic = (list) => list.filter((f) => GENERIC.test(f));
+  /** The company's faces and, for each script, the substitute that was measured for this weight. */
+  const right = (own) => { const per = new Map(); for (const f of own) for (const [script, choice] of Object.entries(known[f]?.substitutes ?? {})) if (!per.has(script)) per.set(script, [choice, ...(known[f].alternatives?.[script] ?? []).filter((s) => s.forWeights)].find(at)?.family); return [...new Set([...own, ...[...per].sort(([a], [b]) => (a === "latin" ? -1 : b === "latin" ? 1 : a.localeCompare(b))).map(([, face]) => face).filter(Boolean)])]; };
+  if (!fitting.length) { if (cut) return null; const own = read.slice(0, Math.max(0, read.findIndex((f) => !known[f]))), want = weight === undefined ? own : right(own); return want.length > own.length ? [...want, ...generic(read)].join(", ") : read.join(", "); }
+  const first = listOf(fitting[0]), own = first.filter((f, i) => i === 0 || (!GENERIC.test(f) && !chosen.has(f.toLowerCase()))), choices = own.flatMap((f) => [...Object.values(known[f]?.substitutes ?? {}), ...Object.values(known[f]?.alternatives ?? {}).flat()]); if (weight === undefined || !choices.some((s) => s.forWeights || s.setAt)) return fitting[0];
+  const want = right(own); return fitting.find((s) => same(listOf(s).filter((f) => !GENERIC.test(f)), want)) ?? [...want, ...generic(first)].join(", ");
 }
 
 /**
@@ -71,7 +78,7 @@ function cutOut(body, heading, within) { const level = /^#+/.exec(heading)[0].le
 const under = (body, heading, text) => { const lines = body.split("\n"), at = lines.indexOf(heading); if (at < 0) return `${body.trimEnd()}\n\n${heading}\n\n${text}\n`; // What stands right under the section's own heading stays there; ours comes after it, before the next heading.
   let to = at + 1; while (to < lines.length && !/^#{2,3} /.test(lines[to])) to++; lines.splice(to, 0, text, ""); return lines.join("\n"); };
 const address = (url) => url.replace(/^https?:\/\//, "").replace(/\/?(?:\?.*)?$/, "");
-const standing = ({ beside, across, down } = {}) => [beside > 1 && `${beside} stand beside each other${across ? `, ${across}px apart` : ""}`, down && `${down}px to the one below`].filter(Boolean).join("; ").replace(/^./, (x) => x.toUpperCase());
+const standing = ({ beside, across, down } = {}) => [beside > 1 ? `${beside} stand beside each other${across ? `, ${across}px apart` : ""}` : across && `${across}px apart`, down && `${down}px to the one below`].filter(Boolean).join("; ").replace(/^./, (x) => x.toUpperCase());
 
 /** How a section is written down in the record as ours: "Components › Feed card". Only what stands there is replaced or taken out by a later run. */
 const signed = (section, heading) => `${section.replace(/^#+ /, "")} › ${heading.replace(/^#+ /, "")}`, SIGNED = "- Sections written here: ", signedIn = (record) => new Set(record.split("\n").filter((l) => l.startsWith(SIGNED)).flatMap((l) => [...l.matchAll(/`([^`]+)`/g)].map((m) => m[1])));
@@ -83,10 +90,10 @@ function sections(c) {
     ...c.scales.map((s) => [s.under, `### ${s.title.en}`, [s.use.en, "", ...s.rows.map((r) => `- ${r.name}: ${r.values.map((v) => `${v.what} \`${v.value}\``).join(", ")}`)]]),
     ["## Colors", "### By role", ROLES.flatMap((r) => { const list = c.colors.filter((v) => v.role === r); return list.length ? [`**${HEAD[r]}**`, ...list.map((v) => (v.token ? `- \`${v.name}\` (\`${v.value}\`): ${v.use.en}` : `- \`${v.value}\`: ${v.use.en}`)), ""] : []; })],
     ["## Layout", "### Pictures", c.pictures.map((p) => `- ${p.kind[0].toUpperCase()}${p.kind.slice(1)}, in ${p.where.split(", ").map((n) => c.parts.find((x) => x.name === n)?.title.en ?? n).join("; ")}: ${p.note.en}`)],
-    ["## Layout", "### Columns and margins", c.layout.map((l) => `- ${address(l.url)}, ${l.width} wide: ${[l.column && `content ${l.column}px`, l.side && `${l.side}px from the edge`, l.between.length && `${l.between.join(", ")}px between blocks`, l.pictures !== undefined && `pictures covered ${Math.round(l.pictures * 100)}% of ${l.tall > l.height ? `the first ${l.height}px, all that was read of a page ${l.tall}px tall` : "the page when it was read"}`].filter(Boolean).join("; ")}`)],
+    ["## Layout", "### Columns and margins", c.layout.flatMap((l) => { const said = [l.column && `content ${l.column}px`, l.side && `${l.side}px from the edge`, l.between.length && `${l.between.join(", ")}px between blocks`, l.pictures !== undefined && `pictures covered ${l.pictures > 0 && l.pictures < 0.005 ? "less than 1" : Math.round(l.pictures * 100)}% of ${l.tall > l.height ? `the first ${l.height}px, all that was read of a page ${l.tall}px tall` : "the page when it was read"}`].filter(Boolean); return said.length ? [`- ${address(l.url)}, ${l.width} wide: ${said.join("; ")}`] : []; })],
     ["## Components", "### Main button and field", c.states.map((s) => `- ${s.kind === "button" ? "Button" : "Field"} "${s.words}", ${s.w} × ${s.h}px, ${s.viewport}: ${["hover", "pressed", "focus"].filter((k) => s[k]).map((k) => `${k}: ${s[k]}`).join("; ")}.`)],
     ...[...c.parts].reverse().map((p) => ["## Components", `### ${p.title.en}`, [[p.use.en, standing(p.stands) && `${standing(p.stands)}.`].filter(Boolean).join(" "), "", ...p.lines]]),
-    ["## Components", "### How the parts below are written", ["Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there."]],
+    ["## Components", "### How the parts below are written", ["Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. \"3 ×\" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by \" | \" are said in turn, one each time."]],
   ].filter(([, , lines]) => lines.length).map(([section, heading, lines]) => [section, heading, `${heading}\n\n${lines.join("\n").trim()}`]);
 }
 
@@ -135,7 +142,7 @@ export function prepare(id, c, { record } = {}) {
   const stacks = stacksOf(before.fm), known = parseV3(readFileSync(join(dir, "DESIGN.md"), "utf8")).frontmatter.fonts?.faces ?? {}, untouched = [];
   for (const x of c.colors) if (x.token && tokens.colors?.[x.name] === undefined) { (tokens.colors ??= {})[x.name] = x.value; claim(`colors.${x.name}`, x.from); named.add(`colors.${x.name}`); }
   for (const { t, old, ours, given } of steps) {
-    const stack = t.family && stackFor(t.family, t.fromOf?.family ?? t.from, stacks, known), found = { ...(t.track ? { tracking: `${t.track}px` } : {}), ...(t.family ? { family: stack } : {}) };
+    const stack = t.family && stackFor(t.family, t.fromOf?.family ?? t.from, stacks, known, Number(t.weight) || undefined), found = { ...(t.track ? { tracking: `${t.track}px` } : {}), ...(t.family ? { family: stack } : {}) };
     if (!ours) { if (!old.use) { old.use = t.use.en; editorial(`typography.${t.name}.use`, t.from); named.add(`typography.${t.name}.use`); } if (!t.fromOf) for (const k of FOUND) if (old[k] === undefined && found[k]) { old[k] = found[k]; claim(`typography.${t.name}.${k}`, t.from); named.add(`typography.${t.name}.${IN_FILE[k]}`); } continue; } if (t.line === "normal") { problems.push(`${t.name}: a line height of "normal" is no value; leave the step out or take one that has a line height`); continue; }
     const value = { size: t.size, weight: t.weight, lineHeight: `${t.line}px`, ...found, use: t.use.en }; if (value.family === null) { problems.push(`${t.name}: its stack of faces was cut short when the page was read (${t.family}); sweep the page again`); continue; }
     const stays = Object.keys(old ?? {}).filter((k) => !given.includes(k)); untouched.push(...stays.map((k) => `${t.name}, ${k}`));

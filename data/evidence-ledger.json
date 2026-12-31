@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 455,
-  "sources": 4189,
+  "sources": 4211,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
-    "official-doc": 2004,
-    "product-surface": 1760
+    "official-doc": 2005,
+    "product-surface": 1781
   },
   "references": {
     "1111": {
@@ -138,7 +138,7 @@
       ]
     },
     "29cm": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
         {
@@ -172,6 +172,12 @@
           "host": "www.29cm.co.kr"
         },
         {
+          "id": "best-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.29cm.co.kr"
+        },
+        {
           "id": "editorial-face-page",
           "kind": "official-doc",
           "captured": "2026-12-29",
@@ -190,6 +196,12 @@
           "host": "www.29cm.co.kr"
         },
         {
+          "id": "home-live-2026-12-2",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.29cm.co.kr"
+        },
+        {
           "id": "magazine-live",
           "kind": "product-surface",
           "captured": "2026-07-11",
@@ -202,6 +214,12 @@
           "host": "www.29cm.co.kr"
         },
         {
+          "id": "magazine-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.29cm.co.kr"
+        },
+        {
           "id": "product-live",
           "kind": "product-surface",
           "captured": "2026-07-11",
@@ -211,6 +229,12 @@
           "id": "product-live-2026-12",
           "kind": "product-surface",
           "captured": "2026-12-29",
+          "host": "www.29cm.co.kr"
+        },
+        {
+          "id": "product-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.29cm.co.kr"
         },
         {
@@ -1344,7 +1368,7 @@
       ]
     },
     "apple": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
         {
@@ -1408,6 +1432,12 @@
           "host": "www.apple.com"
         },
         {
+          "id": "buy-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.apple.com"
+        },
+        {
           "id": "hig-buttons-live",
           "kind": "official-doc",
           "captured": "2026-07-11",
@@ -1424,6 +1454,24 @@
           "kind": "official-doc",
           "captured": "2026-12-29",
           "host": "developer.apple.com"
+        },
+        {
+          "id": "home-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.apple.com"
+        },
+        {
+          "id": "iphone-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.apple.com"
+        },
+        {
+          "id": "store-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.apple.com"
         }
       ]
     },
@@ -12786,7 +12834,7 @@
       ]
     },
     "krds": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
         {
@@ -12814,9 +12862,27 @@
           "host": "www.krds.go.kr"
         },
         {
+          "id": "ds-alert-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.krds.go.kr"
+        },
+        {
+          "id": "ds-list-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.krds.go.kr"
+        },
+        {
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-11",
+          "host": "www.krds.go.kr"
+        },
+        {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.krds.go.kr"
         },
         {
@@ -12836,6 +12902,12 @@
           "kind": "official-doc",
           "captured": "2026-12-29",
           "host": "www.krds.go.kr"
+        },
+        {
+          "id": "krds-uiux-krds-uiux-d6bb184c823e-resources-css-token-krds-tokens-css",
+          "kind": "official-doc",
+          "captured": "2026-12-31",
+          "host": "github.com"
         },
         {
           "id": "layout-doc",
@@ -13680,7 +13752,7 @@
       ]
     },
     "linear.app": {
-      "checked": "2026-10-16",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
         {
@@ -13690,15 +13762,33 @@
           "host": "linear.app"
         },
         {
+          "id": "changelog-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "linear.app"
+        },
+        {
           "id": "customers-live",
           "kind": "product-surface",
           "captured": "2026-07-12",
           "host": "linear.app"
         },
         {
+          "id": "customers-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "linear.app"
+        },
+        {
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-12",
+          "host": "linear.app"
+        },
+        {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "linear.app"
         },
         {
@@ -13723,6 +13813,12 @@
           "id": "pricing-live",
           "kind": "product-surface",
           "captured": "2026-07-12",
+          "host": "linear.app"
+        },
+        {
+          "id": "pricing-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "linear.app"
         }
       ]
@@ -17106,7 +17202,7 @@
       ]
     },
     "nike": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
         {
@@ -17128,9 +17224,27 @@
           "host": "www.nike.com"
         },
         {
+          "id": "home-live-2026-12",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.nike.com"
+        },
+        {
+          "id": "list-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.nike.com"
+        },
+        {
           "id": "membership-live",
           "kind": "product-surface",
           "captured": "2026-12-29",
+          "host": "www.nike.com"
+        },
+        {
+          "id": "membership-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.nike.com"
         },
         {
@@ -17658,7 +17772,7 @@
       ]
     },
     "notion": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "claims": 0,
       "sources": [
         {
@@ -17677,6 +17791,12 @@
           "id": "careers",
           "kind": "official-doc",
           "captured": "2026-12-29",
+          "host": "www.notion.com"
+        },
+        {
+          "id": "help-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.notion.com"
         },
         {
@@ -17713,6 +17833,18 @@
           "id": "notion-pricing",
           "kind": "product-surface",
           "captured": "2026-12-29",
+          "host": "www.notion.com"
+        },
+        {
+          "id": "pricing-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
+          "host": "www.notion.com"
+        },
+        {
+          "id": "templates-phone-live",
+          "kind": "product-surface",
+          "captured": "2026-12-31",
           "host": "www.notion.com"
         }
       ]
