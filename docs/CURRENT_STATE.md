@@ -2,19 +2,19 @@
 
 세션을 시작할 때 `scripts/context_restore.sh`가 이 파일을 낸다. 5,500바이트까지다(`scripts/check-session-docs.mjs`). 끝난 것은 `docs/archive/state/`로 글자 그대로 옮긴다. 방향은 `docs/ROADMAP.md`, 오너 몫은 `docs/AUTONOMY_LOOP.md` §1–2.
 
-## 지금 (2027-01-01 01:20)
+## 지금 (2027-01-01 02:20)
 
-보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-01`, 버전 `1798733474-4c47`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v25/` `v26/`).
+보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-02`, 버전 `1798737365-963e`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v25/` `v26/` `v27/`).
 
-**오너 답을 기다리는 것(보고 페이지 일곱 장):** 견본, 제목과 표지, 다른 계약, 이름으로 나가는 문장, 무료로 보일 부분, `/ko/try` 새 화면(고민 중), 새해 포스터 코드 정리.
+**오너 답을 기다리는 것(보고 페이지 열한 장):** 전자책 일곱(흐름, 글, 조판, 게시물 싣기, 결과 공개, 자동 발행 이야기, 제목과 표지)과 급하지 않은 넷(#201 합치기, 무료 부분, `/ko/try`, 새해 포스터 코드).
 
 **새해 포스터 행사는 열지 않는다.** `/2027`은 404다. `NEWYEAR_OPEN`을 절대 넣지 않는다.
 
 **주된 일: 전자책.** 원고, 조사, 판매 이야기는 공개 저장소에 두지 않는다. 비공개 폴더 `~/projects/claude-101-book/README.md`를 먼저 읽는다. 오너의 최종 승인 없이 올리거나 팔지 않는다.
 
 **도는 일**
-- fill-builder: #200(초안, `feat/fill-web-2`, Apple · KRDS · 29CM · Notion · Linear · 나이키). Astra 검수 FAIL(High 8)을 고치는 중(1/1 01:06에 마무리 요청). 고친 뒤 재검수 → 그림을 보고 페이지에 → 오너 확인 → 합치기.
-- `feat/brief-first-screen`(b42408bc4): 회사 요약에 「첫 화면」 한 줄. Astra 검수 중 → PR.
+- #200(초안, `feat/fill-web-2`, 여섯 브랜드): 검수에서 나온 것을 고친 커밋 둘(15a18dd59, 269117543)이 아직 푸시 전이다. fill-builder 보고 → 푸시 → 재검수 → 그림을 보고 페이지에 → 오너 확인.
+- #201(`feat/brief-first-screen`): 검수와 CI 통과, 오너의 합치기 답을 기다린다.
 
 **붙여 넣는 문장 시험**(`~/.omd-workers/anyone/2026-12-31/`): 회사 이름만 말하면 색이 틀리고, 값만 넣으면 밋밋하고, 무엇을 크게 보여 줄지까지 말하면 Claude와 GPT 모두 됐다. 참고 그림은 쓰지 않았다.
 
