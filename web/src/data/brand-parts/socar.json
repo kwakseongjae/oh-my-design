@@ -112,8 +112,8 @@
   "article title": "글 제목",
   "first line of the article": "글의 첫 줄",
   "advantage": "장점 한 줄",
-  "score in one store": "앱 4.5점",
-  "score in the other": "웹 4.4점",
+  "score in one store": "스토어 A 4.5",
+  "score in the other": "B 4.4",
   "kind of car": "차 종류",
   "model": "차 이름",
   "maker and mileage fee": "제조사와 주행요금",
@@ -136,6 +136,20 @@
     {
      "ko": "처음 가는 길도 여유롭게, 바다를 따라 달리는 하루 여행",
      "en": "A day trip along the coast, on a road you have never driven"
+    }
+   ]
+  },
+  "Advantage, phone": {
+   "score in one store": [
+    {
+     "en": "Store A 4.5",
+     "ko": "스토어 A 4.5"
+    }
+   ],
+   "score in the other": [
+    {
+     "en": "B 4.4",
+     "ko": "B 4.4"
     }
    ]
   },

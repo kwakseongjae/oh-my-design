@@ -205,7 +205,7 @@ describe("the files that have parts", () => {
   it("are some", () => expect(withParts.length).toBeGreaterThanOrEqual(3));
   it.each(withParts)("%s: every part reads back to the letter, under a heading of its own", (id) => {
     const md = readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8"), { parts } = readFile_(md), components = md.slice(md.indexOf("\n## Components\n"), md.indexOf("\n## ", md.indexOf("\n## Components\n") + 5)), headings = [...components.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
-    expect(new Set(headings).size).toBe(headings.length);
+    expect(new Set(headings).size).toBe(headings.length); expect(components).toContain('"3 ×" in front of a line'); // how a list is read stands beside the lists
     for (const p of parts) { expect(headings).toContain(p.title); expect(p.strange).toEqual([]); expect(p.lines[0].startsWith("- part: ")).toBe(true); expect(linesOf(p.root as never)).toEqual(p.lines); }
   });
   it.each(withParts.flatMap((id) => [[id, "ko"], [id, "en"]] as const))("%s, %s: a drawing holds every size, space, fill, corner and text style of the list, with the words and signs that stand beside the file, and nothing from elsewhere", async (id, lang) => {
