@@ -243,11 +243,11 @@ describe("gate open (a local folder in development)", () => {
     expect(section).toContain("서비스 3곳, 9장.");
     // the fixture has one of the five; a screen that is not there leaves no gap and no broken picture
     expect(section.match(/<li>/g)).toHaveLength(1);
-    expect(section).toContain('<a href="/ko/screens/karrot#home"><img src="/screens-local/karrot/390-home.jpg" alt="당근 홈 화면"');
+    expect(section).toContain('<a href="/ko/screens/29cm#home"><img src="/screens-local/29cm/390-home.jpg" alt="29CM 홈 화면"');
     expect(section).toContain('href="/ko/screens"');
     expect(ko.match(/hm-cell/g)).toHaveLength(6);
     const en = home("en");
-    expect(en).toContain('<a href="/screens/karrot#home"><img src="/screens-local/karrot/390-home.jpg" alt="Karrot, Home"');
+    expect(en).toContain('<a href="/screens/29cm#home"><img src="/screens-local/29cm/390-home.jpg" alt="29CM, Home"');
     expect(en.slice(en.indexOf('id="screens-heading"'), en.indexOf('id="agents-heading"'))).not.toMatch(/[가-힣]/);
   });
 });
