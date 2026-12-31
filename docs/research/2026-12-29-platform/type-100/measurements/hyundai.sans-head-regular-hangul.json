@@ -1,0 +1,54 @@
+{
+ "schema": 2,
+ "target": "hyundai.sans-head-regular-hangul",
+ "reference": "hyundai",
+ "family": "HyundaiSansHeadKRR",
+ "page": "https://www.hyundai.com/kr/ko/e",
+ "status": 200,
+ "measured": "2026-12-31T03:49:27.808Z",
+ "sizePx": 16,
+ "weights": [
+  400
+ ],
+ "drawAt": {
+  "400": 500
+ },
+ "genres": [
+  "sans"
+ ],
+ "class": null,
+ "platformFace": null,
+ "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+ "samples": {
+  "hangul": "다람쥐 헌 쳇바퀴에 타고파"
+ },
+ "brand": {
+  "weightRange": "400 (1 static weights; intermediate weights snap to them, no wght axis)",
+  "weights": {
+   "400": {
+    "hangul": {
+     "inkDensity": 0.2692,
+     "xHeightRatio": 0.8444,
+     "avgAdvance": 0.7261,
+     "inkTop": 0.7418,
+     "inkBottom": 0.1025,
+     "inkWidth": 0.7532,
+     "syllableAdvance": 0.86,
+     "drawnBy": [
+      "HyundaiSansHeadKRRegular"
+     ]
+    }
+   }
+  }
+ },
+ "candidates": {
+  "hangul": {
+   "offered": 1,
+   "chosen": "Pretendard Variable",
+   "rule": "no eligible Google Fonts candidate",
+   "ranked": [
+    { "family": "Pretendard Variable", "provider": "other", "eligible": true, "score": 0.008, "advance": 0.0073, "xHeight": 0.0111, "weightMiss": 0, "class": null, "texture": 0.0185, "xHeightRatio": 0.8538, "avgAdvance": 0.7314, "inkDensity": 0.2716, "drawnAt": [ 500 ] }
+   ]
+  }
+ }
+}
