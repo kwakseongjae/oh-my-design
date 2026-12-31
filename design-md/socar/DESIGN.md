@@ -9,31 +9,40 @@ colors:
   on-primary: '#ffffff'
   surface: '#f2f3f8'
   hairline: '#e5e8ef'
+  surface-soft: '#f9f9fb'
+  offer-tint: '#d6ebff'
+  chosen-tint: '#ebf5ff'
+  heading-strong: '#141a24'
+  screen-title: '#000000'
+  placeholder: '#99a1b1'
+  hairline-strong: '#cbd1dc'
+  tag-blue: '#0069ff'
+  popular: '#4b68ff'
 typography:
   h1:
     fontSize: 26px
     fontWeight: 700
     lineHeight: 1.38
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Large product heading (read 2026-07-12)
+    use: line over the booking fields on the desktop home page
   h2:
     fontSize: 22px
     fontWeight: 700
     lineHeight: 1.36
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Section heading (read 2026-07-12)
+    use: heading of a section of the home page
   body:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Product body and list text (read 2026-07-12)
+    use: text in a field, chips, questions, running text
   caption:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.57
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Supporting product copy (read 2026-07-12)
+    use: line under a heading on the desktop home page, links of the footer
   card-name:
     fontSize: 16px
     fontWeight: 600
@@ -71,11 +80,42 @@ typography:
     lineHeight: 34px
     fontFamily: Pretendard, Asta Sans, sans-serif
     use: first line of the guide
+  main-offer-title:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 28px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: title of the main offer
+  label:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 22px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: sign-in, search button, the two ways to get a car
+  shortcut-name:
+    fontSize: 13px
+    fontWeight: 600
+    lineHeight: 20px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: name under a shortcut on a phone, button for foreign visitors
+  small-action:
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 18px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: small button in an offer, tag on the booking page
+  notice-note:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 18px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: second line of the notice on the booking page
 rounded:
   sm: 4px
   action: 14px
   card: 12px
   full: 48px
+  large: 16px
 spacing:
   xs: 4
   sm: 10
@@ -93,7 +133,6 @@ components:
     hover: no visible change (measured 2026-09-29)
     pressed: 'transform scale(0.92); overlay ::after rgba(242,243,248,0.66) over the full box; bg stays #0078ff'
     focus: outline browser default ring (outline-style auto), not brand — measured 2026-09-29
-    states: default captured 2026-07-12; hover, pressed and keyboard focus measured 2026-09-29 on the /guide 웹에서 예약하기 link (real :hover, :active and Tab to :focus-visible, three reads); transition all 0.1s ease-in-out
     use: Prominent guide/product action
     height: 56px
   search-action:
@@ -104,7 +143,6 @@ components:
     padding: 12px 18px
     typography: 14px / 600
     disabled: '#f2f3f8'
-    states: disabled appearance captured 2026-07-12; re-read 2026-09-29 as a genuinely disabled control (disabled=true, cursor not-allowed), so its hover and pressed reads are its disabled rendering, not states, and it takes no keyboard focus; the enabled look needs a completed booking form
     use: Home search action before required values are complete
   region-list:
     type: listItem
@@ -123,7 +161,6 @@ components:
     hover: no visible change (measured 2026-09-29 on /guide)
     pressed: overlay ::after rgba(20,26,36,0.06); transform scale(0.95)
     focus: outline browser default ring (outline-style auto), not brand — measured 2026-09-29 on /guide
-    states: default captured 2026-07-12 on home, service, guide and fare; the pressed overlay was first read 2026-09-16; hover, pressed and keyboard focus measured 2026-09-29 on /guide, because on home the button's fixed wrapper stays at opacity 0, and the button reads inert with pointer-events none, until the page scrolls; transition all 0.1s ease-in-out
     use: Floating circular navigation/control button
   nav-link:
     type: tab
@@ -134,7 +171,6 @@ components:
     hover: 'fg #0078ff'
     pressed: 'fg #0078ff'
     focus: outline browser default ring (outline-style auto), not brand — measured 2026-09-29
-    states: 'hover and pressed state samples captured 2026-07-12 on the header links of home, service, guide and fare (22 frames, all #0078ff); re-measured 2026-09-29 on 예약하기 with real :hover and :active; keyboard focus measured 2026-09-29 (Tab 2)'
     use: Header navigation link (예약하기, 쏘카 서비스, 블로그)
   search-input:
     type: input
@@ -147,7 +183,6 @@ components:
     hover: no visible change (measured 2026-09-29)
     pressed: 'border 1px #99ceff on the wrapper div two levels up (the press focuses the field)'
     focus: 'border 1px #e5e8ef → 1px #99ceff on the wrapper div two levels up; no outline on the input — measured 2026-09-29'
-    states: default captured 2026-07-12; hover, pressed and keyboard focus measured 2026-09-29 (Tab 9); focusing the field opens a place layer (제주예약, 닫기)
     use: 'Home booking-strip place field 대여 장소 검색; the visible box is its wrapper (bg #ffffff, 1px solid #e5e8ef)'
   time-range-chip:
     type: button
@@ -156,7 +191,7 @@ components:
     rounded: 14px
     padding: 0px 12px
     height: 48px
-    states: default captured 2026-07-12 (343px wide on home); no state sample; its label element was not captured, so no text colour or type is declared
+    states: read at rest only
     use: Home booking-strip date-time chip (오늘 09:50 ~ 13:50)
   location-tile:
     type: card
@@ -167,7 +202,7 @@ components:
     padding: 20px
     size: 300px x 90px
     typography: 16px / 600 / Pretendard (city-name h3)
-    states: default captured 2026-07-12 (14 tiles at 300px x 90px, 24 at 300px x 66px); the July hover and pressed frames drift the border by 1-5 channel units with no sibling agreement (transition frames), so no hover or pressed value is declared
+    states: read at rest only
     use: Home city and airport entry tile (the Location / Region Card in the prose)
   jeju-entry-tile:
     type: card
@@ -180,7 +215,6 @@ components:
     typography: 16px / 600 / Pretendard (label span)
     hover: no visible change (measured 2026-09-29)
     pressed: no visible change (measured 2026-09-29)
-    states: 'rest, hover and pressed measured 2026-09-29 (probe tool plus a cross-check over all seven descendants); keyboard focus UNMEASURED: 300 Tab presses never reached it because the place layer traps the walk'
     use: Home 제주에서 빌리기 entry tile (link to /jeju); the July capture has no 618px-wide tile
   row-button:
     type: button
@@ -189,7 +223,6 @@ components:
     padding: 14px 16px
     height: 52px
     pressed: bg rgba(20,26,36,0.06); radius 0px → 14px
-    states: default captured 2026-07-12 (18 rows on home, guide and fare); pressed frames on guide and fare agree 12 of 12; hover and focus not sampled; the label span was not captured, so no text colour or type is declared
     use: Full-width list row button (1248px x 52px) on home, guide and fare
   footer-link:
     type: tab
@@ -198,7 +231,6 @@ components:
     typography: 14px / 400 / Pretendard
     hover: 'fg #354153'
     pressed: 'fg #354153'
-    states: 'default captured 2026-07-12 (56 links on home, service, guide and fare); hover and pressed frames on four links on service and fare all read #354153; focus not sampled'
     use: Footer link in secondary text
 fonts:
   roles:
@@ -252,24 +284,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-SOCAR (쏘카) is Korea's dominant car-sharing platform, and its web surface reads exactly like the product it sells: clean, calm, gently confident — a service that wants to disappear out of the user's way the moment a car has to be reserved. The site opens on pure white, runs body text in **Pretendard** (the de-facto Korean web sans), and keeps the entire chrome in a soft cool-grey palette anchored by `#354153` for body text and `#e5e8ef` for borders. Nothing about the home page asks for attention except the action you came for: pick a time, pick a location, see a car.
+White pages, slate-grey type and thin grey lines, with blue on what one does next.
 
-The current SOCAR brand center frames the company around flexible, clear-and-bold, and expanding mobility, with “Lifetime Mobility” extending the brand beyond a single car-sharing task. Product web surfaces translate that posture into a restrained cool-grey interface and a directly observed action blue `#0078ff`. The brand center is a separate evidence surface: it loaded IBM Plex Sans KR, while the main product web used Pretendard.
+The home page opens on the booking itself: one field for the time and one for the place. Rows of cards follow, told apart by a thin grey line or a very pale grey fill, with softly rounded corners. Blue is on the symbol, the icons of the booking fields, the main offer and its button. Small pictures with depth stand beside services and offers, and a blue pixel character introduces the AI helper in a bar that stays at the foot of the home page. The list of cars is calm: a car on white, its name, and three details with line icons.
 
-What distinguishes SOCAR from other Korean transportation apps (Kakao Mobility's yellow, Tada's coral) is the **uniform 12–16px radius scale**. Search inputs round at 12px, search-row chips at 14px, content cards at 14–16px — a consistent, mid-rounded geometry that reads as friendly without tipping into consumer-app cuteness. Cards float on a single light shadow (`rgba(0,0,0,0.1) 0 4px 8px`), never the multi-layer chromatic stacks of fintech-grade UIs. The entire system feels like a thoughtful product page that has been quietly tuned for months.
+- Time and place come first: beside each other on a desktop, under each other on a phone.
+- Cards are told apart by a thin line or a very pale fill. A soft shadow was seen under the articles and under the bar of the AI helper.
+- The main offer is pale blue, with its title and its button in full blue. The offers beside it are pale grey with a white button.
+- In the list of cars a chosen chip has a pale blue fill, a blue line and blue letters. The others are white with a grey line.
+- A card in the list of cars gives the kind, the model, the maker and three details. No price stood on it.
 
-**Key characteristics:**
+This is our reading of the screens, not the company's own words.
 
-- Pretendard / PretendardVariable on the product pages read — no custom typeface seen on them ([live inspect, socar.kr, 2026-05-13](https://www.socar.kr/))
-- Body text in `#354153` instead of black — softens the page, signals "we are not a bank"
-- Borders in `#e5e8ef` — a near-imperceptible cool grey
-- Filled inputs use `#f2f3f8` background with `#b4bbcb` placeholder text
-- 12px / 14px / 16px radius scale — consistent mid-roundness, no pill buttons in primary chrome
-- Single-layer black shadows (`rgba(0,0,0,0.1) 0 4px 8px`) — restrained, never chromatic
-- H1 26px / 700, H2 22px / 700, H3 16px / 600 — a tight, almost mobile-first heading scale even on desktop
-- Footer in `#f5f5f5` — the only off-white surface; everything else is pure white
-- The rebrand color is "SOCAR Blue" reserved for the brand symbol and primary CTAs ([abocado.kr](https://abocado.kr/brand_news/news_detail?no=52)); web chrome itself is intentionally achromatic
-- App download badges and the SOCAR Space Frame symbol are the only places the brand blue appears prominently on the public home
+The look, the colours by role and the parts in this file were read on 31 December 2026 on socar.kr, signed out: the home page on a desktop and on a phone, and on a phone the list of all cars and the booking page of one place. On the booking page the cars and prices lay further down than what was read, and the map itself is NAVER's, so only SOCAR's pins on it are described. The app was not read.
 
 ### Primary tasks
 
@@ -281,16 +308,16 @@ What distinguishes SOCAR from other Korean transportation apps (Kakao Mobility's
 
 ### Iconography & Illustration
 
-- **Symbol-first brand mark.** The SOCAR Space Frame — a trapezoidal symbol sitting beneath the wordmark — is the primary brand asset. Described in official brand materials as *"a vessel that carries new experiences, freedom of movement, and life expansion"* ([abocado.kr](https://abocado.kr/brand_news/news_detail?no=52)).
-- **No editorial illustration on the public home.** The site uses photography for travel-content cards and a small set of UI glyphs (search, location pin, calendar) — no illustrated empty states, no character mascots.
-- **Icon weight reads light-medium.** UI icons appear as monoline glyphs sized roughly to the body text (~16–18px), in the same `#354153` color as body copy — never used as decoration.
+- **Symbol-first brand mark.** The SOCAR Space Frame, a slanted symbol, is the primary brand asset. The case study of the rebrand has it beneath the wordmark; in the header of the site it stands to the left of it. Described in official brand materials as *"a vessel that carries new experiences, freedom of movement, and life expansion"* ([abocado.kr](https://abocado.kr/brand_news/news_detail?no=52)).
+- **Small pictures and a character on the home page.** Services and offers carry small pictures with depth, such as a stone figure, a ribbon or coupons, and a blue pixel character stands for the AI booking helper.
+- **Icons are thin lines in one colour.** Those in the booking fields are `#0078ff`; chevrons and the details of a car are `#697383`. The four advantages on the home page have filled icons in `#0078ff`.
 - **Brand symbol stays blue.** When the Space Frame appears, it appears in SOCAR Blue. App-store badges follow the platform-specified treatment.
 
 ### Imagery & Photography
 
-- **Editorial / lifestyle photography** for the travel-content cards ("5월 드라이브 코스 추천", "부산·경남·울산 봄 축제"): wide-aspect, naturally-lit, location-forward — roads, beaches, cherry blossoms, urban districts. No people in the foreground; no model-driven imagery.
-- **Vehicle photography** (in the booking flow, not on the home itself) follows standard automotive product treatment: 3/4 front angle, clean studio background, color-accurate.
-- **Card crop:** rounded to 16px to match the card radius; never bleed-cropped.
+- **Editorial / lifestyle photography** for the travel and tip cards: cars on the road and by the sea, the inside of a car, a family, a skier. People do stand in the foreground.
+- **Vehicle photography** in the list of cars: the car alone on white, seen from the front at an angle.
+- **Card crop:** the photo fills the top of the card from edge to edge and takes its 16px corners.
 - **No stock-photo register.** Imagery reads like commissioned location work, not the generic stock vocabulary common in Korean SaaS pages.
 
 ### Brand Narrative
@@ -305,11 +332,13 @@ What SOCAR refuses: the playful consumer-app vocabulary of its earlier identity 
 
 ### Principles
 
+These are our reading of the rebrand and the pages, not rules that SOCAR published.
+
 1. **Service over spectacle.** The home page opens with a booking form, not a marketing video. If the user came to reserve a car, the reservation form is the hero. Anything else is below it.
-2. **Achromatic chrome, branded action.** Only the brand symbol, app badges, and primary booking CTA carry SOCAR Blue. Everything else is `#354153` text on white. The brand color is reserved for the moment it matters.
+2. **Grey chrome, blue for what acts.** SOCAR Blue is on the symbol, the icons of the booking fields, the main offer and its button, a chosen chip and the kind of a car. Most text stays `#354153` or `#697383`.
 3. **Mobile-first sizing on every surface.** Hero headings cap at 26px even on desktop. SOCAR is an app-first company; the web is a slightly-relaxed mobile surface, not an inflated desktop poster.
 4. **Pretendard, not a custom face.** The web does not run a bespoke variable font. Brand documents specify Sandoll Gothic Neo2 + Avenir for the printed identity; web operationalizes that as Pretendard. The decision is honest, not aspirational.
-5. **One shadow, one radius scale.** Cards use a single soft black shadow. Radii live on the 12 / 14 / 16 ladder. No multi-layer chromatic stacks, no pill experiments — visual restraint is the trust signal.
+5. **One soft shadow, few radii.** Article cards have a single soft shadow; most other cards have a line. Corners of cards and fields are 12, 14 or 16px. Chips, round buttons and the bar of the AI helper are full rounds.
 6. **Body text is `#354153`, not black.** A cool grey-blue softens the chrome and signals "we are not a bank, we are not a government form".
 7. **Brand vocabulary is a service contract.** *"소유를 줄여 삶의 여유를 더한다"* is not a tagline pasted over a hero — it is the company's contract with the user. Every surface should make ownership feel smaller and ease feel larger.
 8. **FRAME is the substrate.** Designers do not improvise components for the public surface. If a button is needed, FRAME is the source of truth — naming and behavior pulled from the documented library, not freestyled.
@@ -328,18 +357,45 @@ What SOCAR refuses: the playful consumer-app vocabulary of its earlier identity 
 
 ## Colors
 
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the pages, header and footer, fields, tiles of cities, cards of cars
+- `surface-soft` (`#f9f9fb`): cards of services, the lesser offers, the box with time and place on the booking page
+- `surface` (`#f2f3f8`): round buttons, small tags, the search button while it cannot be used
+- `offer-tint` (`#d6ebff`): ground of the main offer on the home page
+- `chosen-tint` (`#ebf5ff`): chosen chip in the list of cars, tag and notice on the booking page
+
+**Text**
+- `foreground` (`#354153`): headings, names, menu, text of the fields; line under the chosen tab
+- `heading-strong` (`#141a24`): titles of the lesser offers
+- `screen-title` (`#000000`): title in the top bar of the phone pages below the home page
+- `secondary` (`#697383`): line under a name or a heading, details of a car, chevrons
+- `placeholder` (`#99a1b1`): prompt in an empty field and in the bar of the AI helper
+- `muted` (`#b4bbcb`): label of a button that cannot be used yet
+- `on-primary` (`#ffffff`): letters on blue
+
+**Lines**
+- `hairline` (`#e5e8ef`): edge of cards, fields and chips, line under the desktop header, between questions
+- `hairline-strong` (`#cbd1dc`): edge of the button for foreign visitors
+
+**Accents**
+- `primary` (`#0078ff`): icons of the booking fields, main offer and its button, chosen chip, kind of a car
+- `tag-blue` (`#0069ff`): letters of the small tag before the place on the booking page
+- `popular` (`#4b68ff`): heart and letters of the tag for popular places
+
 ### Primary (Brand)
 - **SOCAR Blue / current action** (`#0078ff`): repeated live text/border color and filled guide action across current product surfaces.
 - **Pure White** (`#ffffff`): Page background, card surface, header background.
 
 ### Neutral Scale (verified live)
-- **Text Default** (`#354153` / `rgb(53, 65, 83)`): All body text, all heading text, all nav links. Not black. A cool blue-grey that does the work black would do in another system.
+- **Text Default** (`#354153` / `rgb(53, 65, 83)`): body text, most headings and the links of the header. Not black. A cool blue-grey that does the work black would do in another system.
 - **Text Secondary** (`#697383` / `rgb(105, 115, 131)`): repeated supporting copy across home, service, guide, and fare.
-- **Footer Grey** (`#f5f5f5`): Footer background — the only sustained off-white on the page.
+- **Footer Grey** (`#f5f5f5`): ground of the footer in an earlier reading. The footer of the home page is `#ffffff` now.
 - **Border Default** (`#e5e8ef` / `rgb(229, 232, 239)`): Card and tile borders.
 - **Input Fill** (`#f2f3f8` / `rgb(242, 243, 248)`): Search button / filled input background.
 - **Region Surface** (`#f9f9fb`): observed background for home destination/region collection items.
-- **Placeholder / Disabled Text** (`#b4bbcb` / `rgb(180, 187, 203)`): Search-button label, placeholder states.
+- **Disabled Text** (`#b4bbcb`): label of the search button while it cannot be used. The prompt in an empty field is a darker grey, `placeholder` under By role.
 
 ### Supporting (post-rebrand brand system)
 - Achromatic / neutral palette acts as the entire supporting system, by design — *"the brand uses an achromatic palette to make SOCAR Blue stand out more clearly"* ([abocado.kr](https://abocado.kr/brand_news/news_detail?no=52)). The grey scale above is the operational expression of that decision.
@@ -395,29 +451,42 @@ The two sites have two faces, and neither borrows the other's. The case study of
 
 ## Layout
 
+### Columns and margins
+
+- www.socar.kr, 1440 wide: content 1248px; 96px from the edge; pictures covered 14% of the page when it was read
+- www.socar.kr, 390 wide: content 358px; 16px from the edge; pictures covered 12% of the page when it was read
+- www.socar.kr/rentacar/places/seoul-station, 390 wide: pictures covered 42% of the page when it was read
+- www.socar.kr/cars, 390 wide: content 358px; 16px from the edge; 32px between blocks; pictures covered 32% of the first 12000px, all that was read of a page 26518px tall
+
+### Pictures
+
+- Drawing, in Service card, desktop; Main offer, phone; Lesser offer, desktop: Small objects with depth and soft light, without a frame, right on the ground of the card.
+- Photo, in Car, phone: The car alone on white, seen from the front at an angle, all from about the same height.
+- Photo, in Article, phone: Cars on the road and by the sea, and people on their way; the photo fills the top of the card.
+- Icon, in map of the booking page: Places stand on the map as drop-shaped pins with a white S, blue or grey. What the grey ones mean was not read.
+
 ### Spacing System
 - No published numeric scale on the public home. Inspected paddings cluster at **12px / 18px / 20px / 30px**, which reads as an 8–4 hybrid grid (8 / 12 / 16 / 20 / 24 / 30) rather than a strict 8-multiple.
 - Card padding: **20px**.
 - Input padding: **12px 18px**.
-- Footer padding: **30px**.
 
 ### Grid & Container
 - Single-column hero with the booking strip centered.
-- City / airport tiles in a responsive grid (likely 6-up at desktop, collapsing to 3-up tablet, 2-up mobile based on visible breakpoints).
+- City and airport tiles stand four in a row on a desktop and two on a phone.
 - Article cards in a responsive horizontal-scroll row.
 - Generous side gutters at desktop — content rarely runs to viewport edges.
 
 ### Whitespace Philosophy
 - **Calm chrome, busy form.** The booking strip is the densest UI on the page; everything around it intentionally backs off so the form is the obvious next action.
-- **Soft separation.** Sections are delineated by spacing and small heading shifts, not by colored bands or rules. The page has one background (`#ffffff`) until the footer.
-- **The shadow is the border.** Article cards use a 4px-blur drop shadow in place of a border — visual containment without visual weight.
+- **Soft separation.** Sections are delineated by spacing and small heading shifts, not by colored bands. The home page keeps one background (`#ffffff`), footer included.
+- **The shadow is the border.** Article cards have one soft shadow in place of a border.
 
 ### Border Radius Scale
-- **12px** — inputs, search button, smallest interactive surfaces
-- **14px** — booking chips, city/airport tiles
-- **16px** — content / article cards
+- **12px** — search button, offers, the box with time and place on the booking page
+- **14px** — the two booking fields, city and airport tiles, the shortcuts on a phone
+- **16px** — cards of services, articles and cars
 - **20px+** — reserved for full-bleed promotional units (not verified on home, but consistent with rebrand asset templates)
-- No pill (`9999px`) and no sharp-corner (`0`) primary components observed.
+- **Full round** — chips, round buttons, the bar of the AI helper, the small beta tag
 
 ## Elevation & Depth
 
@@ -430,72 +499,179 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 
 ## Motion & Easing
 
-The public home page is mostly static — SOCAR earns its trust through restraint rather than kinetic flourish. The motion vocabulary below is the principled extension of FRAME's documented practice into SOCAR Blue brand-tier surfaces; specific token values are not published on the public site and are reasoned from observed behavior.
+SOCAR publishes no motion values on the pages that were read.
 
-Measured on 2026-09-29 (computed `transition`, not tokens): the primary action, the floating button and the search button run `all 0.1s ease-in-out`; the nav link, the 제주 tile and the place field have no transition (`all 0s`). The list rows' class list names a 200ms transform transition (class evidence only). The tables below remain reasoned values, not measurements.
-
-**Durations**:
-
-| Token | Value | Use |
-|---|---|---|
-| `motion-instant` | 0ms | Toggle states, selection commits |
-| `motion-fast` | 150ms | Hover, focus, button press overlay |
-| `motion-standard` | 240ms | Bottom-sheet rise, card expand, tab switch — the default |
-| `motion-slow` | 360ms | Reservation-success transition, the only screen that earns extra weight |
-
-**Easings**:
-
-| Token | Curve | Use |
-|---|---|---|
-| `ease-enter` | `cubic-bezier(0.2, 0.0, 0.0, 1)` | Things arriving — bottom sheets, drop-downs |
-| `ease-exit` | `cubic-bezier(0.4, 0.0, 1, 1)` | Things leaving |
-| `ease-standard` | `cubic-bezier(0.4, 0.0, 0.2, 1)` | Two-way transitions — collapsibles, tab content |
-
-**Signature motions.**
-
-1. **Booking-confirmed.** When a reservation is confirmed, the confirmation screen does *not* cross-fade from the form. It pushes in from the right at `motion-standard / ease-enter`, the form fades behind it. The completion is a destination, not a state change.
-2. **Time-window selection.** Picking a date or time slides the chip's content up/in (`motion-fast`) rather than cross-fading — the user must see the value change to trust it.
-3. **Card hover.** Article cards on desktop lift their shadow from `4px 8px` to roughly `8px 16px` at `motion-fast`. No translate, no scale — only shadow depth. The motion reads as "available", not "playful".
-4. **Reduce motion.** Under `prefers-reduced-motion: reduce`, all `motion-*` tokens collapse to `motion-instant` and pushes become instant swaps. Booking remains fully usable.
-
-<!--
-OmD v0.1 Sources — Philosophy Layer (sections 10–15)
-
-§10 Voice & Tone — derived from the rebrand tagline ("소유를 줄여 삶의 여유를 더한다"),
-the SOCAR home headline ("차가 필요할 땐, 쏘카"), and convention shared with peer
-Korean mobility/fintech surfaces (Toss, Kakao Mobility). Direct quote sourced
-from https://abocado.kr/brand_news/news_detail?no=52.
-
-§11 Brand Narrative — sourced primarily from the abocado.kr rebrand case
-study (SOCAR Blue, SOCAR Space Frame, "vessel that carries new experiences",
-Sandoll Gothic Neo2 + Avenir, "소유를 줄여 삶의 여유를 더한다"), with the
-SOCAR Tech Blog FRAME series providing the engineering-substrate context.
-Founding year (2011, Jeju) is widely-documented public history; exact founding
-month not asserted here.
-
-§12 Principles — interpretive editorial readings connecting the rebrand's
-stated intent (gravity / seriousness / achromatic supporting palette) to the
-verified web tokens (achromatic chrome, SOCAR Blue reserved for brand-tier
-action, Pretendard substitution, single-shadow / mid-radius geometry).
-
-§13 Personas — fictional archetypes informed by publicly observable Korean
-car-sharing user segments (urban app-first users, family weekend renters,
-small-business renters, student first-time renters). Names are illustrative;
-they do not refer to real people.
-
-§14 States — the inline form-validation, skeleton, and money-event patterns
-follow Korean mobility/fintech-app convention. The "money-moving events are
-never reduced to a toast" rule mirrors the same principle documented in the
-Toss reference and is asserted as a reasoned design-system claim, not a
-directly-quoted SOCAR policy.
-
-§15 Motion & Easing — token values are reasoned from observed page behavior
-plus standard FRAME-tier conventions, not published SOCAR tokens. Treat as
-inference until cross-checked against the internal SOCAR Frame 2.0 motion
-documentation.
--->
+Measured on 2026-09-29 (computed `transition`, not tokens): the primary action, the floating button and the search button run `all 0.1s ease-in-out`; the nav link, the 제주 tile and the place field have no transition (`all 0s`). The list rows' class list names a 200ms transform transition (class evidence only).
 
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+
+### Top bar, desktop
+
+The logo and four links on the left, the second with the character of the AI helper and a small tag. On the right a button for foreign visitors and the sign-in.
+
+- part: 1440px × 60px · pad 0px 100px 0px 96px · gap 23px · pushed apart after 7 · row · fill canvas · line 0 | 0 | 1px solid hairline | 0
+  - logo (combined): 101px × 21.5px
+  - text "예약하기": card-name · foreground · 32px after the one before
+  - picture (drawing: pixel mascot with glasses, square, by the company): 24px × 24px
+  - text "AI 예약": card-name · foreground · 4px after the one before
+  - box: 41.3px × 22px · content in the middle · row · fill primary · line 1px solid canvas · corner round · 4px after the one before
+    - text "beta": 11px/700 line 16px · canvas
+  - text "쏘카 서비스": card-name · foreground
+  - text "블로그": card-name · foreground
+  - box: 116.4px × 24px · content in the middle · gap 5px · row · line 1px solid hairline-strong · corner 6px
+    - icon (globe, bold): 11px × 11px · primary
+    - text "For Foreigners": shortcut-name · foreground
+  - rule: 1px × 22px · hairline · 14px after the one before
+  - text "로그인": label · foreground · 18px after the one before
+
+### Rental time, desktop
+
+The first field of the booking: a blue calendar and the day with its hours.
+
+- part: 343px × 48px · pad left 15.5px · gap 13px · row · fill canvas · line 1px solid hairline · corner 14px
+  - icon (calendar-check, light): 19px × 21.5px · primary
+  - text (day and hours): body · foreground
+
+### Search for a place, desktop
+
+The second field of the booking, beside the time. Its line turns pale blue while the field has the focus.
+
+- part: 808.8px × 48px · pad left 14px · gap 11px · row · fill canvas · line 1px solid hairline · corner 14px
+  - icon (search, light): 22px × 22px · primary
+  - text "대여 장소 검색": body · placeholder
+
+### AI helper bar, desktop
+
+Floats at the foot of the home page with a blue glow around it. The pixel character stands at the left with a small tag over its corner, the round button to send at the right.
+
+- part: 760px × 54px · content in the middle · row
+  - box: 712px × 54px · pad 0px 10px 0px 12px · pushed apart · row · fill canvas · corner round · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 120, 255, 0.36) 0px 6px 28px 0px
+    - row: gap 8px
+      - picture (drawing: pixel mascot in blue, round, by the company): 32px × 32px · corner round
+      - text "어디로 가시나요? 두두가 예약을 도와드릴게요!": body · placeholder
+    - box: 32px × 32px · content in the middle · row · fill surface · corner round
+      - icon (arrow-up, light): 16px × 17.5px · muted
+    - box: 31px × 16px · content in the middle · row · fill primary · line 1px solid canvas · corner round · laid over at top 4px left 23px
+      - text "beta": 9px/700 line 14px · canvas
+
+### Service card, desktop
+
+One way to get a car: a small picture, the name with one line below, and a chevron. 4 stand beside each other, 12px apart.
+
+- part: 303px × 90px · pad 0px 24.5px 0px 21px · gap 16px · row · fill surface-soft · line 1px solid hairline · corner 16px
+  - picture (drawing: stone figure with a tangerine, square, by the company): 52px × 52px · corner 16px · ground surface-soft
+  - column: gap 2px
+    - text (service name): card-name · foreground
+    - text (one line about it): card-note · secondary
+  - icon (chevron-right, regular): 8px × 13.5px · secondary · 29.1px after the one before
+
+### Main offer, phone
+
+The pale blue card that opens the row of offers: a bold blue title, what it asks, a small filled button and a picture on the right.
+
+- part: 343px × 182px · pad 0px 0px 0px 20px · gap 20px · row · fill offer-tint · corner 12px
+  - column: gap 4px
+    - text (offer title): main-offer-title · primary · 2 lines
+    - text (condition): body · secondary
+    - box: 99.1px × 30px · pad 0px 12.5px 0px 10px · gap 6px · row · fill primary · corner 8px · 20.5px after the one before
+      - text "혜택 확인하기": small-action · canvas
+      - icon (chevron-right, regular): 6px × 10px · canvas
+  - picture (drawing: coupons in a fan, square, by the company): 160px × 152.1px · corner 12px · ground offer-tint
+
+### Lesser offer, desktop
+
+The other offers: pale grey with a thin line, a dark title and a white button with blue letters. 2 stand beside each other.
+
+- part: 353px × 154px · pad 0px 1px 0px 21px · pushed apart · row · fill surface-soft · line 1px solid hairline · corner 12px
+  - column: gap 5px
+    - text (offer title): offer-title · heading-strong
+    - text (condition): caption · secondary
+    - box: 101.1px × 32px · pad 0px 13.5px 0px 11px · gap 6px · row · fill canvas · line 1px solid hairline · corner 8px · 22px after the one before
+      - text "미리 예약하기": small-action · primary
+      - icon (chevron-right, regular): 6px × 10px · primary
+  - picture (drawing: calendar on a stand, tall, by the company): 125px × 151.8px · corner 12px · ground surface-soft
+
+### City tile, phone
+
+One place to start from. A popular one has a tag with a heart; the others have the name and the line below. 2 stand beside each other, 16px apart.
+
+- part: 171px × 90px · pad 20.5px 21px 21.5px · gap 4px · fill canvas · line 1px solid hairline · corner 14px
+  - row: gap 8px
+    - text (city): card-name · foreground
+    - box: 49.3px × 24px · content in the middle · gap 4px · row · fill surface · corner 6px
+      - icon (heart, fill): 11px × 10px · popular
+      - text "인기": tag · popular
+  - text (places in it): card-note · secondary
+
+### Article, phone
+
+A travel story or a tip. The photo fills the top from edge to edge, and a soft shadow takes the place of a line.
+
+- part: 318px × 384px · pad 0px 0px 24.5px · gap 24px · corner 16px · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 8px 0px
+  - picture (photo: car on a trip, wide, by the company): full × 260px · corner 16px
+  - text (article title): offer-title · foreground · 2 lines · set in 24px 24px
+  - text (first line of the article): card-note · secondary · set in 24px 24px · 4px after the one before
+
+### Advantage, phone
+
+One of four short claims between the lists of places: a filled blue icon, a bold line, and grey words with a thin upright line between them. 16px to the one below.
+
+- part: 358px × 98px · pad 0px 139px 0px 18px · gap 16px · row · fill surface-soft · corner 12px
+  - icon (thumbs-up, fill): 32px × 30px · primary
+  - column: plain
+    - text (advantage): offer-title · foreground
+    - row: gap 8px
+      - text (score in one store): body · secondary
+      - rule: 1px × 16px · placeholder
+      - text (score in the other): body · secondary
+
+### Car, phone
+
+One model in the list of all cars: a tag with the kind, the car on white, the name, the maker, and three details, each behind a line icon.
+
+- part: 358px × 300px · pad 17px 17px 17.5px · fill canvas · line 1px solid hairline · corner 16px
+  - box: 49.7px × 28px · content in the middle · row · fill surface · corner 6px
+    - text (kind of car): card-note · primary
+  - picture (photo: car at an angle, wide, product shot on #ffffff): full × 128px · ground canvas
+  - text (model): offer-title · foreground · 31.5px after the one before
+  - text (maker and mileage fee): card-note · secondary · 4px after the one before
+  - row: gap 5px · 8px after the one before
+    - icon (fuel, regular): 14.5px × 14.5px · secondary
+    - text (fuel): card-note · secondary
+    - icon (users, regular): 15.5px × 11.5px · secondary · 8px after the one before
+    - text (seats): card-note · secondary
+    - icon (car-front, regular): 15.5px × 13px · secondary · 8.4px after the one before
+    - text (gearbox): card-note · secondary
+
+### Chosen chip, phone
+
+First of a row of car kinds over the list of cars. Pressed, it shrinks a little under a faint dark veil; with the keyboard on it a blue ring lies around it. The ones not chosen are white with a grey line and slate letters. 6 stand beside each other, 8px apart.
+
+- part: 53.7px × 42px · content in the middle · row · fill chosen-tint · line 1px solid primary · corner round
+  - text "전체": body · primary
+
+### Time and place, phone
+
+What was chosen so far on the booking page, in two rows with a line between them. The tag says that the car goes back to the same place.
+
+- part: 358px × 97px · pad 13px · gap 12px · fill surface-soft · line 1px solid hairline · corner 12px
+  - row: pushed apart · set in 0px 2px
+    - text (day and hours): label · foreground
+    - icon (calendar-check, light): 16px × 18.5px · #262f3c
+  - rule: full × 1px · hairline
+  - row: full · gap 6px · pushed apart after 2
+    - box: 58.8px × 24px · content in the middle · row · fill chosen-tint · line 1px solid offer-tint · corner 6px
+      - text "대여·반납": small-action · tag-blue
+    - text (place): card-name · foreground
+    - icon (search, light): 18px × 18px · #262f3c
+
+### Main button and field
+
+- Field "대여 장소 검색", 711 × 24px, desktop: hover: no change; focus: line of its box #99ceff.
 
 ### Buttons
 
@@ -508,7 +684,7 @@ documentation.
 - Padding: 16px 22px
 - Hover: no visible change. Pressed: the button shrinks to `scale(0.92)` (148.6px × 56px renders 136.7px × 51.5px) under a full-size `::after` veil `rgba(242,243,248,0.66)`; the fill stays `#0078ff`, so the pressed look is paler, not darker. Focus: the browser's default ring (`#005fcc`, outline-style auto), not a brand ring (all measured 2026-09-29)
 - Use: "예약하기" final confirm in the reservation flow; app download badge background
-- Note: On the public home page, this CTA appears as the header nav `예약하기` link styled as text — the strongly-colored variant is reserved for the booking funnel.
+- Note: On the home page `예약하기` is a plain text link in the header. A smaller filled blue button stands in the main offer.
 
 **Search Button (filled, neutral)**
 
@@ -537,7 +713,7 @@ documentation.
 - Border: none (visual edge comes from the shadow)
 - Radius: 16px
 - Shadow: `rgba(0, 0, 0, 0.1) 0px 4px 8px 0px`
-- Padding: not directly inspected; visual ratio matches ~16–20px
+- Padding: 24px at the sides of the text, none around the photo
 - Use: "쏰쏰 여행 정보" article tiles on the home
 
 **Location / Region Card (booking entry tile)**
@@ -565,27 +741,27 @@ documentation.
 - Border: `1px solid #e5e8ef` on white-bg variant; borderless on filled variant
 - Radius: 12–14px
 - Text: 16px Pretendard / 400 / `#354153`
-- Placeholder: `#b4bbcb`
+- Placeholder: `placeholder` under By role, darker than the `#b4bbcb` of a button that cannot be used
 - Padding: 12px 18px (filled) / 0 13px (search bar)
 - Focus (measured 2026-09-29 on the home place field '대여 장소 검색', Tab 9): the input draws nothing itself (outline width 0); its wrapper two levels up changes its border from `1px solid #e5e8ef` to `1px solid #99ceff`, a pale blue rather than SOCAR Blue. A mouse press shows the same change because it focuses the field. Hover: no visible change (measured 2026-09-29)
 
 ### Navigation (Header)
 
 - Background: `#ffffff`
-- Layout: horizontal, left-aligned wordmark + Space Frame symbol, right-aligned link group
+- Layout on a desktop: symbol and wordmark at the left with four links beside them, the button for foreign visitors and the sign-in at the right
 - Link font: Pretendard 16px / weight 600 / `#354153`
-- No bottom border on header — the page padding does the separation
+- A 1px line in `#e5e8ef` runs under the header on a desktop. The phone header has none.
 - Sticky behavior: visible on initial scroll; not transparent
 
 ### Footer
 
-- Background: `#f5f5f5`
-- Text: 16px Pretendard / 400 / `#000000` (slightly darker than body — footer drops to true black)
-- Padding: 30px
-- Use: Company info, terms, customer service links
+- Background: `#ffffff`
+- Text: links in `#697383`, heads of the columns in `#354153`, both Pretendard
+- On a desktop four columns of links stand at the right and the company details at the left; on a phone they stand under each other with thin lines in `#e5e8ef` between the groups
 
-### Badges (inferred from page label patterns)
-- City tiles use inline labels like "인기" — these read as small bold tags rendered inside the card label rather than as standalone badge components. No distinct badge token observed on the public home.
+### Badges
+
+- The tag `인기` beside a city is a small box in `#f2f3f8` with a heart and blue letters. City tile, phone, shows it.
 
 ### Measured components (captured 2026-07-12; states measured 2026-09-29)
 
@@ -597,7 +773,7 @@ Rest values below come from the July capture unless marked 2026-09-29; hover, pr
 - Focus: the browser's default ring (`#005fcc`, outline-style auto, offset 1px), not brand (Tab 2, measured 2026-09-29)
 
 **Place Search Field** (`search-input`)
-- The input is transparent with `#354153` text, 16px / 400 / Pretendard, a 24px line box, no padding and no radius. The visible box is its wrapper: `#ffffff` with a `1px solid #e5e8ef` border (the wrapper's radius was not read)
+- The input is transparent with `#354153` text, 16px / 400 / Pretendard, a 24px line box, no padding and no radius. The visible box is its wrapper: `#ffffff` with a `1px solid #e5e8ef` border and a 14px corner
 - Hover: no visible change (measured 2026-09-29)
 - Pressed and focus: the wrapper border turns `1px #99ceff`; nothing is drawn on the input (Tab 9, measured 2026-09-29). Focus also opens a place layer (제주예약, 닫기)
 
@@ -636,26 +812,6 @@ Rest values below come from the July capture unless marked 2026-09-29; hover, pr
 
 Four controls have hover, pressed and keyboard focus all measured: the primary action, the floating control, the nav link and the place field. None of them draws an authored focus outline.
 
----
-
-**Verified:** 2026-07-12 (omd:migrate) · states re-measured 2026-09-29 (live probe of the home and /guide pages)
-**Tier 1 sources:** https://www.socar.kr/ ; https://www.socar.kr/service ; https://www.socar.kr/guide ; https://design.socar.kr/ ; https://www.socar.kr/fare
-- `https://www.socar.kr/` — live computed-style inspect (Pretendard family, `#354153` body, `#e5e8ef` borders, `#f2f3f8` input fill, `#b4bbcb` placeholder, 12/14/16px radii, `rgba(0,0,0,0.1) 0 4px 8px` card shadow, footer `#f5f5f5`, H1 26/700, H2 22/700, H3 16/600, nav 16/600)
-- `https://design.socar.kr/` — SOCAR Brand Center, navigated (SPA shell only via static fetch; live inspect of the booking flow's primary CTA could not be completed in this session because a shared browser session bounced between unrelated tabs after the first inspection)
-
-**Tier 2 sources:**
-- `https://getdesign.md/socar` — *"No designs found for 'socar'"* (no tokens published as of 2026-05-13)
-- `https://styles.refero.design/?q=socar` — page reachable; no isolated SOCAR token set surfaced in this session
-- `https://design-system-group.gitbook.io/reference/undefined/socar` — naming-convention reference only; no hex codes
-- `https://abocado.kr/brand_news/news_detail?no=52` — SOCAR rebrand case study (SOCAR Blue as primary, achromatic supporting palette, Sandoll Gothic Neo2 + Avenir as brand typefaces, "소유를 줄여 삶의 여유를 더한다" tagline, SOCAR Space Frame symbol)
-- `https://tech.socarcorp.kr/design/2020/06/23/socar-design-system-01.html` — SOCAR FRAME series #1 (process narrative; no hex specifics)
-- `https://tech.socarcorp.kr/fe/2026/02/23/socar-frame2-web.html` — SOCAR FRAME 2.0 web rollout (system architecture; no token table)
-
-**Conflicts unresolved:** none
-- Brand-document typefaces (Sandoll Gothic Neo2 / Avenir) vs. actual web fonts (Pretendard / PretendardVariable). Treated as intentional: brand print system uses the licensed faces; the public web substitutes Pretendard. Documented in §3.
-- Exact SOCAR Blue hex not publicly published. §1–§2 reference the color by its brand name; §9 lists it as "SOCAR Blue (brand-published hex pending — use Brand Center reference)" rather than guess.
-- SOCAR FRAME 2.0 component-level tokens (button height variants, dark-mode palette) live behind the internal SOCAR Frame docs and were not extracted in this run.
-
 ### `design.socar.kr` is a brand centre, not a component system
 
 This reference's `ds:` block is typed `system` and points at `https://design.socar.kr/`. Opened in
@@ -676,40 +832,30 @@ type says otherwise.
 
 ### States
 
-| State | Treatment |
+| State | What was measured |
 |---|---|
-| **Empty (no recent reservations)** | Single Korean sentence in `#354153` body text: *"아직 이용 내역이 없어요"*. One secondary action linking to the booking flow. No illustration. |
-| **Empty (no available cars in this location)** | One line in `#354153`: *"이 시간대에 이용할 수 있는 차가 없어요"* plus a suggested-action link to widen the time window. Never *"검색 결과가 없습니다"*. |
-| **Loading (first paint)** | Skeleton blocks in the card grid at `#e5e8ef` (border-default color) over white. Card geometry preserved at exact radii (14–16px). |
-| **Loading (booking submit)** | Inline spinner inside the primary CTA. Button width does not change. SOCAR Blue retained on the button surface; user cannot double-tap. |
-| **Error (input validation)** | Inline below the field, single Korean sentence describing what was invalid and what would be valid (e.g. *"이용 종료 시간이 시작 시간보다 빨라요"*). Field border shifts to the FRAME alert color. |
-| **Error (server / no availability)** | Modal or banner with one-sentence cause, one retry CTA, link to customer service. Never a generic *"문제가 발생했습니다"*. |
-| **Success (reservation confirmed)** | Dedicated confirmation screen — not a toast. The reservation timeline, location, vehicle, and total fare laid out in a single readable column. Single primary CTA: *"확인"*. Money-moving events are never reduced to a toast. |
-| **Success (small action, e.g. saved location)** | Brief 3s toast at the bottom of the viewport, dark background, white text, no emoji. |
-| **Skeleton** | `#e5e8ef` blocks at exact card dimensions. Subtle shimmer. Fare amounts never render as skeletons — they show *"--"* until resolved. |
 | **Hover (measured 2026-09-29)** | Header links recolour `#354153` → `#0078ff`; footer links `#697383` → `#354153` (July frames). The primary action, floating button, place field and 제주 tile show no visible change. |
 | **Pressed (measured)** | Buttons shrink under a pale overlay: the primary action to `scale(0.92)` with `rgba(242,243,248,0.66)`, the floating button to `scale(0.95)` with `rgba(20,26,36,0.06)`; list rows take a `rgba(20,26,36,0.06)` fill with 14px corners (July frames). |
 | **Focus (measured 2026-09-29)** | The place field's wrapper border turns `#99ceff`; the other reached controls show only the browser's default ring. No authored focus outline. |
-| **Disabled (CTA, form incomplete)** | Search button drops to `#f2f3f8` background with `#b4bbcb` label — the verified default disabled state on the home. The geometry stays stable; only the color contrast changes. |
-| **No connectivity** | Top-bar banner: *"인터넷 연결을 확인해 주세요"*. Last-known content stays visible. Critical actions (confirm reservation) are blocked until connectivity returns. |
+| **Disabled (measured 2026-09-29)** | The search button of the home page while the booking form is not complete: `#f2f3f8` fill, `#b4bbcb` label. How it looks once it can be used was not read. |
+
+Empty, loading, error, success and offline states were not seen on the pages that were read.
 
 ## Do's and Don'ts
 
 ### Do
-- Set all body and heading text in cool blue-grey #354153 on pure white #ffffff, never true black, to signal a calm service rather than a bank or government form
-- Reserve SOCAR Blue exclusively for the Space Frame symbol, app-store badges, and the primary booking CTA, keeping the rest of the chrome achromatic
-- Keep radii on the 12 / 14 / 16px ladder — 12px for inputs and the search button, 14px for booking chips and city tiles, 16px for content cards
+- Set body text and most headings in cool blue-grey #354153 on white #ffffff. The title in the top bar of a phone page is black
+- Keep SOCAR Blue for the symbol, the icons of the booking fields, the main offer, buttons and what is chosen, and leave the rest of the chrome grey
+- Keep cards and fields on the 12 / 14 / 16px ladder: 12px for offers and the search button, 14px for the booking fields and city tiles, 16px for cards of services, articles and cars
 - Contain article cards with the single soft shadow rgba(0,0,0,0.1) 0 4px 8px and let it act as the border, rather than adding outlines
 - Cap headings at the mobile-first scale (H1 26px/700, H2 22px/700, H3 16px/600) even on desktop, and separate hierarchy by size and weight, not by a darker color
-- Render booking and payment confirmations as a dedicated single-column screen with one '확인' CTA, never reducing money-moving events to a toast
 
 ### Don't
 - Spread SOCAR Blue across large background areas or general chrome — it must stay achromatic so the blue does the brand-flagging where it matters
-- Reuse the #b4bbcb placeholder/disabled grey for active text, since it only measures ~2.5:1 on white and fails WCAG AA
-- Introduce pill (9999px) or sharp-corner (0px) primary components, or multi-layer chromatic shadow stacks — both break the single-shadow, mid-radius geometry
+- Reuse the #b4bbcb grey of a disabled label for active text, since it only measures ~2.5:1 on white and fails WCAG AA
+- Introduce sharp-corner (0px) cards or fields, or chromatic shadow stacks on cards
 - Swap Pretendard for a bespoke web display face or add letter-spacing to Korean text; the type voice comes from disciplined sizing with tracking left at normal
-- Revive the pre-2024 playful consumer-app vocabulary — bright accents, illustrated empty states, or character mascots — that the rebrand deliberately retired
-- Write generic error copy like '검색 결과가 없습니다' or '문제가 발생했습니다', or put exclamation marks and emoji on booking, payment, or return surfaces
+- Spread the small pictures and the pixel character everywhere: they were seen on services, offers and the AI helper, not in the lists of places and cars
 
 ## Voice & Tone
 
@@ -720,18 +866,14 @@ SOCAR speaks like a service that has done this hundreds of millions of times and
 | Headlines | Declarative Korean. Short. Service-confirmation register, not marketing register. *"차가 필요할 땐, 쏘카"*, *"어디로 떠날까요?"* |
 | Booking CTAs | Imperative verb form — `예약하기`, `검색`, `찾기`. Never `Get started`, never `Start your journey`. |
 | Travel-content cards | One-line topical headlines ("5월 드라이브 코스 추천 2026 | 봄 당일치기 명소") — useful, dated, specific. No clickbait stacking. |
-| Empty / error states | Should follow Korean fintech-app convention: explain the cause in one line, offer one action, never `오류가 발생했습니다`. |
-| Legal / terms | Formal Korean `합니다` endings, regulator-readable. Same pattern as other Korean mobility platforms. |
 | Customer-service surfaces | Direct, warm but procedural. Phone number visible in the footer. |
-
-**Forbidden phrases.** *"Revolutionary"*, *"Game-changer"*, *"새로운 경험을 시작하세요"* as marketing decoration without an action attached, exclamation marks on routine CTAs, emoji on transactional surfaces (booking, payment, return). Travel-content cards may carry editorial color; the booking funnel may not.
 
 ## Governance
 
 ### Accessibility
 
 - **Text contrast.** Body `#354153` on `#ffffff` measures ~9.4:1 — well above WCAG AAA for body text.
-- **Placeholder contrast.** `#b4bbcb` on `#ffffff` measures ~2.5:1 — below WCAG AA for normal text. Acceptable for placeholder/disabled treatment only; care needed if the same color is reused for active text.
+- **Contrast of a disabled label.** `#b4bbcb` on `#ffffff` measures ~2.5:1, below WCAG AA for normal text. Acceptable for a label that cannot be used; care needed if the same color is reused for active text. The prompt of an empty field is `placeholder`, a darker grey.
 - **Focus states** (measured 2026-09-29 after real Tab presses): the home place field turns its wrapper border `#99ceff`; the header nav link, the guide primary action and the floating button show the browser's default ring (`#005fcc`, outline-style auto). No authored focus outline was found, and a pale `#99ceff` border on a white field is a weak cue. Region tiles and everything after the place field were not reached, because focusing the field opens a place layer that traps the Tab walk.
 - **Korean as primary script.** All copy is set in Pretendard, which carries an explicit Korean glyph set — no fallback flicker, no width mismatch.
 - **Touch targets.** Search button at 12px 18px padding plus 14px-font line height clears the 44×44px iOS recommendation. City tiles at 20px padding clear it comfortably.

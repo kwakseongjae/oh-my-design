@@ -1,0 +1,236 @@
+{
+ "read": "2026-12-31",
+ "colors": {
+  "canvas": "화면과 상단 바, 푸터의 바탕",
+  "surface": "첫 화면에서 글이 놓이는 크림색 면",
+  "band": "첫 화면의 짙은 초록 면과 띠, 그린 등급 카드. 크림색 위의 글자",
+  "deep-green": "휴대폰 메뉴 맨 아래 매장을 고르는 띠, 리워드 첫 제목 아래의 글",
+  "bar": "메뉴 위의 띠, 리워드 화면 끝의 약관",
+  "rewards-canvas": "리워드 화면의 바탕",
+  "rewards-surface": "리워드 첫머리, 별로 받는 것의 탭, 가입을 권하는 칸",
+  "rewards-card": "리워드 화면의 제휴사 카드",
+  "rewards-sage": "리워드 화면에서 앱을 소개하는 칸",
+  "rgba(0, 0, 0, 0.87)": "제목, 메뉴 이름, 흰 바탕 위의 링크",
+  "rgba(0, 0, 0, 0.58)": "데스크톱 푸터의 링크, 저작권 줄",
+  "on-primary": "초록과 검정 위의 글자",
+  "rewards-ink": "리워드 화면의 제목",
+  "rewards-text": "리워드 화면의 본문",
+  "on-reserve": "초록 등급 카드 위의 글자",
+  "rewards-brown": "리워드 제목 위에 대문자로 쓴 한 줄",
+  "link": "리워드 본문 속의 링크",
+  "rgba(0, 0, 0, 0.1)": "메뉴 제목 아래의 줄, 푸터를 나누는 줄",
+  "bar-edge": "메뉴 위 띠의 가장자리",
+  "primary": "가는 테두리 버튼의 테두리와 글자, 리워드 가입 버튼, 고른 탭 아래의 줄",
+  "ink": "흰 상단 바의 가입 버튼",
+  "gold": "골드 등급 카드"
+ },
+ "type": {
+  "phone-rewards-title": "휴대폰 리워드 화면의 첫 제목",
+  "title": "데스크톱 첫 화면 칸의 제목",
+  "phone-page-title": "휴대폰 메뉴 화면의 이름, 리워드 화면의 큰 제목",
+  "phone-title": "휴대폰 첫 화면 칸의 제목",
+  "band-title": "데스크톱 상단 바 아래 초록 띠의 문장",
+  "lead": "데스크톱 첫 화면에서 제목 아래의 글",
+  "footer-head": "데스크톱 푸터의 칸 제목",
+  "phone-group": "휴대폰 메뉴의 묶음 제목, 등급 카드의 제목",
+  "action": "데스크톱 첫 화면 칸의 버튼",
+  "phone-lead": "휴대폰 첫 화면에서 제목 아래의 글",
+  "body": "데스크톱 푸터의 링크",
+  "phone-item": "휴대폰 메뉴의 이름, 리워드 첫 제목 아래의 글",
+  "header-menu": "데스크톱 상단 바의 메뉴, 대문자",
+  "header-action": "데스크톱 상단 바의 버튼",
+  "phone-action": "휴대폰 화면의 버튼",
+  "phone-status-text": "휴대폰 등급 카드의 문장",
+  "note": "데스크톱 푸터의 저작권 줄",
+  "phone-note": "휴대폰 리워드 화면의 카드와 단계 설명",
+  "phone-tab": "휴대폰 메뉴 위의 탭, 리워드 약관"
+ },
+ "parts": {
+  "Top bar, desktop": {
+   "title": "상단 바, 데스크톱",
+   "use": "왼쪽에 심벌과 대문자로 넓게 띄운 메뉴 네 개, 오른쪽에 매장 찾기 링크와 둥근 버튼 두 개가 놓입니다. 버튼은 하나는 테두리만, 하나는 검정입니다.",
+   "on": "canvas"
+  },
+  "Part of the home page, desktop": {
+   "title": "첫 화면 칸, 데스크톱",
+   "use": "절반은 사진, 절반은 단색 면이고 화면 폭을 채웁니다. 다음 칸은 좌우가 바뀌고, 더 내려가면 단색 면이 짙은 초록에 흰 글자입니다.",
+   "on": "canvas"
+  },
+  "Part of the home page, phone": {
+   "title": "첫 화면 칸, 휴대폰",
+   "use": "같은 칸을 휴대폰에서 본 모습입니다. 사진이 위에, 가운데로 맞춘 글이 아래에 옵니다.",
+   "on": "canvas"
+  },
+  "Tabs above the menu, phone": {
+   "title": "메뉴 위 탭, 휴대폰",
+   "use": "옅은 회색 띠 위에 작은 글자를 한 줄로 놓습니다. 열려 있는 것은 아래에 가는 줄이 있습니다.",
+   "on": "bar"
+  },
+  "Group of the menu, phone": {
+   "title": "메뉴 묶음, 휴대폰",
+   "use": "굵은 제목과 가는 줄 아래에 종류마다 한 줄씩 놓입니다. 한 줄은 흰 바탕의 작은 사진과 이름입니다.",
+   "on": "canvas"
+  },
+  "Bar to choose a café, phone": {
+   "title": "매장 고르기 띠, 휴대폰",
+   "use": "휴대폰 메뉴 화면 맨 아래에 붙어 있습니다. 왼쪽은 매장을 고르는 글줄과 꺾쇠, 오른쪽은 손잡이가 둥근 장바구니입니다.",
+   "on": "canvas"
+  },
+  "Opening of Rewards, phone": {
+   "title": "리워드 첫머리, 휴대폰",
+   "use": "갈색 대문자 한 줄, 제목, 짧은 글, 초록으로 채운 버튼이 가운데로 놓입니다. 아래 사진은 세로로 긴 타원으로 자릅니다.",
+   "on": "rewards-surface"
+  },
+  "Tabs of Stars, phone": {
+   "title": "별 개수 탭, 휴대폰",
+   "use": "별 몇 개로 무엇을 받는지 개수마다 탭으로 나눕니다. 고른 탭은 아래에 굵은 초록 줄이 있습니다.",
+   "on": "rewards-surface"
+  },
+  "Status card, phone": {
+   "title": "등급 카드, 휴대폰",
+   "use": "리워드 등급 하나와 그 혜택입니다. 혜택마다 앞에 선 아이콘이 붙고, 카드 아래쪽에는 잎과 열매 그림이 흐리게 깔립니다. 옆에 이어지는 골드 등급 카드는 금색입니다.",
+   "on": "rewards-canvas"
+  },
+  "Partner card, phone": {
+   "title": "제휴사 카드, 휴대폰",
+   "use": "제휴사 로고, 두 계정을 이으면 얻는 것, 다른 사이트로 나가는 가는 테두리 버튼이 놓입니다.",
+   "on": "rewards-canvas"
+  },
+  "Step of Rewards, phone": {
+   "title": "리워드 단계, 휴대폰",
+   "use": "위아래로 이어지는 세 단계 가운데 하나입니다. 금빛 선 그림, 짧고 굵은 이름, 설명이 가운데로 놓입니다.",
+   "on": "rewards-canvas"
+  },
+  "How to join, phone": {
+   "title": "가입 방법, 휴대폰",
+   "use": "가입을 권하는 칸에 나란히 놓인 세 개 가운데 하나입니다. 금빛 그림 아래에 짧고 굵은 글이 붙습니다.",
+   "on": "rewards-surface"
+  }
+ },
+ "slots": {
+  "part title": "칸 제목",
+  "part text": "칸 설명",
+  "group name": "묶음 이름",
+  "kind of drink or food": "종류 이름",
+  "opening title": "첫 제목",
+  "opening text": "첫 설명",
+  "level": "등급 이름",
+  "Stars it takes": "필요한 별 개수",
+  "benefit": "혜택",
+  "what linking brings": "계정을 이으면 얻는 것",
+  "note mark": "1",
+  "partner logo": "제휴사 로고",
+  "step name": "단계 이름",
+  "step text": "단계 설명",
+  "way to join": "가입 방법"
+ },
+ "samples": {
+  "Part of the home page, desktop": {
+   "part text": [
+    {
+     "ko": "볕이 드는 창가 자리에서 따뜻한 커피로 하루를 시작해 보세요. 고소한 빵을 곁들이면 아침이 한결 느긋해지고, 잠깐의 여유가 오후까지 이어집니다. 책 한 권을 챙겨 오면 더 좋습니다.",
+     "en": "Start the day with a warm coffee in a seat by the window. Add a fresh pastry and the morning slows down a little, and the calm lasts into the afternoon."
+    }
+   ]
+  },
+  "Part of the home page, phone": {
+   "part text": [
+    {
+     "ko": "볕이 드는 창가 자리에서 따뜻한 커피로 하루를 시작해 보세요. 고소한 빵을 곁들이면 아침이 한결 느긋해지고, 잠깐의 여유가 오후까지 이어집니다.",
+     "en": "Start the day with a warm coffee in a seat by the window. Add a fresh pastry and the morning slows down a little, and the calm lasts into the afternoon."
+    }
+   ]
+  },
+  "Opening of Rewards, phone": {
+   "opening title": [
+    {
+     "ko": "자주 찾는 카페에서 만나는 작은 즐거움",
+     "en": "Small pleasures at the café you know"
+    }
+   ],
+   "opening text": [
+    {
+     "ko": "좋아하는 자리에 앉아 늘 마시던 커피를 골라 보세요. 오늘은 조금 다른 메뉴가 궁금하다면 매장 직원에게 편하게 물어보세요.",
+     "en": "Take your favourite seat and order the coffee you know. Curious about something new today? Just ask at the counter."
+    }
+   ]
+  },
+  "Status card, phone": {
+   "benefit": [
+    {
+     "en": "A place for one benefit",
+     "ko": "혜택을 적는 자리입니다"
+    },
+    {
+     "en": "A place for one benefit",
+     "ko": "혜택을 적는 자리입니다"
+    },
+    {
+     "en": "A place that tells of one benefit in a sentence or two",
+     "ko": "혜택을 한두 줄로 설명하는 자리라서 조금 길게 적어도 괜찮습니다"
+    },
+    {
+     "en": "A place that tells of one benefit in a sentence or two",
+     "ko": "혜택을 한두 줄로 설명하는 자리라서 조금 길게 적어도 괜찮습니다"
+    },
+    {
+     "en": "A place that tells of one benefit in a sentence or two",
+     "ko": "혜택을 한두 줄로 설명하는 자리라서 조금 길게 적어도 괜찮습니다"
+    },
+    {
+     "en": "A place that tells of one benefit in a sentence or two",
+     "ko": "혜택을 한두 줄로 설명하는 자리라서 조금 길게 적어도 괜찮습니다"
+    },
+    {
+     "en": "A place for one benefit",
+     "ko": "혜택을 적는 자리입니다"
+    }
+   ]
+  },
+  "Partner card, phone": {
+   "what linking brings": [
+    {
+     "en": "A place that tells in a line or two what linking brings",
+     "ko": "두 계정을 이으면 얻는 것을 한두 줄로 설명하는 자리입니다"
+    }
+   ]
+  },
+  "Step of Rewards, phone": {
+   "step text": [
+    {
+     "en": "A place that tells in two or three lines what this step is about. The words are centred.",
+     "ko": "이 단계를 두세 줄로 설명하는 자리입니다. 글은 가운데로 맞추고, 길어지면 다음 줄로 이어서 한 줄 더 적습니다."
+    }
+   ]
+  },
+  "How to join, phone": {
+   "way to join": [
+    {
+     "en": "A place for one way to join",
+     "ko": "가입 방법 하나를 적는 자리"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Bar to choose a café, phone": {
+   "2": {
+    "icon": "shopping-bag"
+   }
+  },
+  "Status card, phone": {
+   "1": {
+    "icon": "cake-slice"
+   },
+   "4": {
+    "icon": "wand-sparkles"
+   },
+   "6": {
+    "icon": "coins"
+   },
+   "7": {
+    "icon": "cup-soda"
+   }
+  }
+ }
+}

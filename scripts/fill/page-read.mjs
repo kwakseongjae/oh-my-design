@@ -71,15 +71,18 @@ function seenLines(el) {
 const holderAfter = (holder, line, y) => (function any(e) { return e.texts.some((t) => t.lines.some((l) => Math.abs(l.b[1] + l.b[3] / 2 - y) <= 6 && l.b[0] > line.b[0] + 2)) || e.kids.some(any); })(holder);
 /** Words of the interface itself (a control, a tab, the navigation, the label of a field), against what the page is about today. */
 const own = (el) => { const inNav = within(el, ["nav", "navigation", "tablist", "header", "banner", "footer", "contentinfo"]), press = within(el, ["button", "tab", "label", "input", "textarea", "select", "menuitem", "option", "radio", "checkbox"]); if (inNav || press) return true; for (let e = el, n = 0; e && n < 3; e = e.parent, n++) if (e.name === "a") return e.vis[3] < 64 && Boolean(fillOf(e) || lineOf(e)) && wordsIn(e).length < 16; return false; };
+/** A sign without a file: a letter that only an icon font draws, or a triangle made of one painted border between clear ones. */
+const glyphOf = (el) => el.texts.length > 0 && el.texts.every((t) => t.lines.every((l) => /^[\ue000-\uf8ff\u{f0000}-\u{10fffd}\s]+$/u.test(l.words)));
+const triangleOf = (el) => { const wide = SIDES.map((side) => (el.s(`border-${side}-style`) === "none" ? 0 : px(el.s(`border-${side}-width`)))), painted = SIDES.filter((side, i) => wide[i] > 0 && say(el.s(`border-${side}-color`))), clear = SIDES.filter((side, i) => wide[i] > 0 && !say(el.s(`border-${side}-color`))); return painted.length === 1 && clear.length > 0 && el.b[2] <= wide[1] + wide[3] + 0.5 && el.b[3] <= wide[0] + wide[2] + 0.5 ? say(el.s(`border-${painted[0]}-color`)) : null; };
 /** What is a picture: an image, a film, a drawing, or a background with a file. Small ones and drawings are signs. */
 export function pictureOf(el) {
   const small = Math.max(el.b[2], el.b[3]) <= ICON, vector = /\.svg(?:$|\?)|image\/svg/;
   if (el.name === "video") return "film"; if (el.name === "iframe") return "frame"; if (el.name === "canvas") return small ? "icon" : "drawing";
   if (el.name === "svg") return small ? "icon" : "drawing"; if (el.name === "img") return small && vector.test(el.src ?? "") ? "icon" : vector.test(el.src ?? "") ? "drawing" : small ? "small picture" : "photo";
-  if (masked(el)) return "icon"; const bg = el.s("background-image"); return /url\(/.test(bg) && el.b[2] > 5 && el.b[3] > 3 ? (small ? "icon" : vector.test(bg) || el.b[3] <= 40 ? "drawing" : "photo") : null;
+  if (masked(el) || triangleOf(el)) return "icon"; if (glyphOf(el)) return small ? "icon" : "drawing"; const bg = el.s("background-image"); return /url\(/.test(bg) && el.b[2] > 5 && el.b[3] > 3 ? (small ? "icon" : vector.test(bg) || el.b[3] <= 40 ? "drawing" : "photo") : null;
 }
 const inkOf = (el) => (el.fieldInk ? say(el.fieldInk) : null) ?? say(el.s("-webkit-text-fill-color")) ?? say(el.s("color"));
-const signInk = (el) => { if (masked(el)) return say(el.s("background-color")); for (const styles of el.svg ?? []) for (const key of ["fill", "stroke"]) { const c = say(styles[AT[key]]); if (c) return c; } return null; };
+const signInk = (el) => { if (masked(el)) return say(el.s("background-color")); if (triangleOf(el)) return triangleOf(el); if (glyphOf(el)) return inkOf(el); for (const styles of el.svg ?? []) for (const key of ["fill", "stroke"]) { const c = say(styles[AT[key]]); if (c) return c; } return null; };
 const paints = (el) => Boolean(fillOf(el) || lineOf(el) || shadowOf(el) || gradientOf(el) || pictureOf(el));
 const typeOf = (el) => { const line = el.s("line-height"); return { family: el.s("font-family").split(",").map((f) => f.trim().replace(/["']/g, "")).join(", "), size: r2(px(el.s("font-size"))), weight: +el.s("font-weight"), line: line === "normal" ? "normal" : r2(px(line)), track: Math.round(px(el.s("letter-spacing")) * 100) / 100 }; };
 /** Words and pictures inside; a wrapper without a height of its own still holds what stands in it. */
@@ -127,7 +130,7 @@ export function readSurfaces(els) {
 }
 export function readTexts(els) {
   const map = new Map();
-  for (const el of els) for (const t of el.shown ? el.texts : []) {
+  for (const el of els) for (const t of el.shown && !glyphOf(el) ? el.texts : []) {
     const type = typeOf(el), chars = t.lines.reduce((n, l) => n + l.words.length, 0), v = fold(map, JSON.stringify(type), () => ({ ...type, chars: 0, n: 0, tags: {}, inks: {}, sample: t.lines[0].words.slice(0, 40) }));
     v.chars += chars; v.n++; count(v.tags, within(el, ["h1", "h2", "h3", "h4", "button", "tab", "a", "label", "li", "p", "th", "td", "input"]) ?? el.name, chars); count(v.inks, `${inkOf(el)} on ${t.on}`, chars);
   }
@@ -159,14 +162,14 @@ export function treeOf(root, frame = root.vis, els = null) {
     const n = { box: rel(el.b), z: el.z ?? 0 };
     if (here) {
       const picture = pictureOf(el), fill = fillOf(el);
-      if (fill) n.fill = fill; if (gradientOf(el)) n.gradient = gradientOf(el); if (radiusOf(el)) n.radius = radiusOf(el); if (lineOf(el)) n.line = lineOf(el); if (shadowOf(el)) n.shadow = shadowOf(el);
+      if (fill) n.fill = fill; if (gradientOf(el)) n.gradient = gradientOf(el); if (radiusOf(el)) n.radius = radiusOf(el); if (lineOf(el) && !triangleOf(el)) n.line = lineOf(el); if (shadowOf(el)) n.shadow = shadowOf(el);
       if (picture) { n.picture = picture; const ink = signInk(el); if (ink) n.ink = ink; n.at = el.vis; }
       const m = /^matrix\(([-\d.e]+), ([-\d.e]+), ([-\d.e]+), ([-\d.e]+)/.exec(el.s("transform")); if (m && (Math.abs(m[2]) > 0.02 || Math.abs(m[3]) > 0.02) && px(el.s("width"))) { const w = px(el.s("width")), h = px(el.s("height")); n.turn = m.slice(1, 5).map((v) => Math.round(v * 1000) / 1000).join(" "); n.box = rel([el.b[0] + (el.b[2] - w) / 2, el.b[1] + (el.b[3] - h) / 2, w, h]); }
       if (n.gradient && !n.line && px(el.s("border-top-width")) && /,\s*(?:repeating-)?(?:linear|radial|conic)-gradient/.test(n.gradient)) { n.edge = px(el.s("border-top-width")); n.layers = [el.s("background-clip"), el.s("background-origin")]; }
       if (el.opacity < 0.98) n.opacity = Math.round(el.opacity * 100) / 100;
       const cut = el !== root && el.cut && (fill || picture || gradientOf(el) || el.texts.length) ? el.cut : null, sticks = cut && (cut.b[0] > el.b[0] + 1 || cut.b[1] > el.b[1] + 1 || cut.b[0] + cut.b[2] < el.b[0] + el.b[2] - 1 || cut.b[1] + cut.b[3] < el.b[1] + el.b[3] - 1);
       if (cut && (sticks || cut.round)) n.cut = { box: rel(cut.round && !sticks ? cut.of : cut.b), ...(cut.round ? { radius: cut.round } : {}) };
-      const letters = el.texts.length ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: inkOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), ...(own(el) && letters.reduce((n, l) => n + l.words.length, 0) < 28 ? { own: true } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
+      const letters = el.texts.length && !glyphOf(el) ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: inkOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), ...(own(el) && letters.reduce((n, l) => n + l.words.length, 0) < 28 ? { own: true } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
     }
     const pad = SIDES.map((side) => r1(px(el.s(`padding-${side}`)))); if (pad.some(Boolean)) n.pad = pad.join(" ");
     const flow = /grid/.test(el.s("display")) ? "grid" : /flex/.test(el.s("display")) ? (el.s("flex-direction").startsWith("column") ? "column" : "row") : null; if (flow && deep.length > 1) { n.flow = flow; const gap = [px(el.s("row-gap")), px(el.s("column-gap"))]; if (gap.some(Boolean)) n.gap = gap.map(r1).join(" "); }

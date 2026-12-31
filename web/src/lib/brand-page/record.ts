@@ -11,7 +11,7 @@ export type RoleKey = "grounds" | "text" | "lines" | "accents" | "status";
 export interface RoleColor { value: string; use: string }
 export interface RoleGroup { key: RoleKey; colors: RoleColor[] }
 /** data/brand-parts/<id>.json, written by scripts/fill: that a file is there says that the reference was filled this way. `on`: the ground a part stands on, as its file names it. `slots`: the words in round brackets, which say what stands there. */
-export interface PartWords { read: string; colors: Record<string, string>; type: Record<string, string>; parts: Record<string, { title: string; use: string; on?: string }>; slots: Record<string, string> }
+export interface PartWords { read: string; colors: Record<string, string>; type: Record<string, string>; parts: Record<string, { title: string; use: string; on?: string }>; slots: Record<string, string>; /** By the part's name: samples for texts of several lines, and what we draw where the page has a sign of its own. */ samples?: Record<string, NonNullable<PartLook["samples"]>>; ours?: Record<string, NonNullable<PartLook["ours"]>> }
 export interface DrawnPart { title: string; use: string; html: string; width: number; height: number; ground: string | null; copy: string; noLogo: boolean }
 
 const COLOR = /^(?:#[0-9a-f]{3,8}|(?:rgb|hsl|oklch|oklab)a?\([\d.,%/ a-z-]+\))$/i;
@@ -60,7 +60,7 @@ export const hasOwnSizes = (inside: string) => /^\s*- (?:\d+ × )?text .*?: [\d.
 export function drawnOf({ id, brand, components, colors, typography, words, ko, logo, faces, standIns }: { id: string; brand: string; components: string; colors: Map_; typography: Map_; words: PartWords; ko: boolean; logo: PartLook["logo"]; /** The faces that a step, and a text without one, are set in here. */ faces: { of: (step: string) => string; other: string }; standIns: ReadonlyMap<string, string> }): DrawnPart[] {
   const set = Object.fromEntries(Object.entries(typography).map(([name, t]) => [name, t && typeof t === "object" ? { ...t, fontFamily: faces.of(name) } : t]));
   return partsOf(components).flatMap((part) => {
-    const said = words.parts[part.name], drawn = drawPart(part, { brand: id, colors, typography: set, face: faces.other, logo, ko, slots: words.slots });
+    const said = words.parts[part.name], drawn = drawPart(part, { brand: id, colors, typography: set, face: faces.other, logo, ko, slots: words.slots, samples: words.samples?.[part.name], ours: words.ours?.[part.name] });
     if (!said || !drawn) return [];
     return [{ title: ko ? said.title : part.name, use: ko ? said.use : part.about, ...drawn, ground: said.on ? String(colors[said.on] ?? said.on) : null, copy: partText(brand, id, part, colors, typography, standIns) }];
   });

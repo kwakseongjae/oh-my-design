@@ -14,6 +14,7 @@
 import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { dayOf } from "./day.mjs";
 import { ask } from "./fetch.mjs";
 
 const need = createRequire(new URL("../../web/package.json", import.meta.url)), postcss = need("postcss"), ts = need("typescript");
@@ -98,6 +99,6 @@ export async function read(ref) {
 if (process.argv[1]?.endsWith("official.mjs")) {
   const refs = [...args]; if (from) for (const f of JSON.parse(readFileSync(from, "utf8")).finds) if (f.kind === "machine-readable") { const o = new URL(f.url).origin; if ((await json(o + "/rootage/index.json"))?.resources) refs.push("rootage:" + o + "/rootage"); }
   if (from) for (const f of JSON.parse(readFileSync(from, "utf8")).finds) { if (f.archived || !/^(design-system|tokens)$/.test(f.kind) || (f.pushed && Date.now() - Date.parse(f.pushed) > 2.5 * 365 * 864e5) /* untouched for years: an older product */) continue; const g = /^https:\/\/github\.com\/([^/]+\/[^/#?]+)$/.exec(f.url), n = /npmjs\.com\/package\/(.+)$/.exec(f.url); if (n && /css|token|theme|style|foundation|color|core|system|ui(-kit)?$|react$/i.test(n[1])) refs.push("npm:" + n[1]); if (g) refs.push("gh:" + g[1]); }
-  const got = []; for (const r of [...new Set(refs)].slice(0, 14)) { const x = { ...(await read(r)), read: new Date().toLocaleDateString("en-CA") }; Object.assign(x, resolve(x.rows, x.parts)); got.push(x); console.log(x.ref.padEnd(64), "files", x.files, "values", x.rows.length, "still pointing", x.rows.filter((v) => /var\(|^\{|^\$/.test(v.end ?? v.value)).length, "component values", x.parts.length, "components", new Set(x.parts.map((p) => p.component)).size, x.note ?? ""); }
+  const got = []; for (const r of [...new Set(refs)].slice(0, 14)) { const x = { ...(await read(r)), read: dayOf(Date.now()) }; Object.assign(x, resolve(x.rows, x.parts)); got.push(x); console.log(x.ref.padEnd(64), "files", x.files, "values", x.rows.length, "still pointing", x.rows.filter((v) => /var\(|^\{|^\$/.test(v.end ?? v.value)).length, "component values", x.parts.length, "components", new Set(x.parts.map((p) => p.component)).size, x.note ?? ""); }
   if (out) writeFileSync(out, JSON.stringify(got, null, 1));
 }

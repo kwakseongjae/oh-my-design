@@ -23,7 +23,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2026-12-31",
     "surfaces": [
       {
         "id": "home",
@@ -48,6 +48,30 @@
         "kind": "product",
         "url": "https://www.hyundai.com/kr/ko/e",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "home-2026-12",
+        "kind": "product",
+        "url": "https://www.hyundai.com/kr/ko/e",
+        "inspected": "2026-12-31"
+      },
+      {
+        "id": "detail-phone",
+        "kind": "product",
+        "url": "https://www.hyundai.com/kr/ko/e/vehicles/ioniq5/intro",
+        "inspected": "2026-12-31"
+      },
+      {
+        "id": "build-phone",
+        "kind": "product",
+        "url": "https://www.hyundai.com/kr/ko/e/vehicles/estimation/model?model=NE09",
+        "inspected": "2026-12-31"
+      },
+      {
+        "id": "models-phone",
+        "kind": "product",
+        "url": "https://www.hyundai.com/kr/ko/e/all-vehicles",
+        "inspected": "2026-12-31"
       }
     ],
     "sources": [
@@ -98,6 +122,30 @@
         "kind": "product-surface",
         "url": "https://www.hyundai.com/kr/ko/e",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "home-live-2026-12",
+        "kind": "product-surface",
+        "url": "https://www.hyundai.com/kr/ko/e",
+        "captured": "2026-12-31"
+      },
+      {
+        "id": "detail-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.hyundai.com/kr/ko/e/vehicles/ioniq5/intro",
+        "captured": "2026-12-31"
+      },
+      {
+        "id": "build-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.hyundai.com/kr/ko/e/vehicles/estimation/model?model=NE09",
+        "captured": "2026-12-31"
+      },
+      {
+        "id": "models-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.hyundai.com/kr/ko/e/all-vehicles",
+        "captured": "2026-12-31"
       }
     ],
     "conflicts": [],
@@ -908,6 +956,576 @@
         "selector": "a.btn.nuxt-link-active \"홈으로\" (180 x 50) via probe-component-states.mjs --match #002c5f matched on radius, padding, font-size, height, fg; locale ko-KR: focus border #007fa8, outline #000000 solid 2px on :focus-visible",
         "captured": "2026-10-16"
       },
+      "colors.warm-ground": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.sand": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.trim-fill": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.tag-off": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.tag-change": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.tag-rest": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.footer-fill": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.grey": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.shortcut-ink": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.footer-text": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.line-soft": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.line": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.tag-off-ink": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "colors.tag-change-ink": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model.fontSize": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model.fontWeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model.lineHeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model.fontFamily": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-model.use": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.fontSize": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.fontWeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.lineHeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.fontFamily": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-section.use": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-subsection.fontSize": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-subsection.fontWeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-subsection.lineHeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-subsection.fontFamily": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-subsection.use": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.trim-name.fontSize": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.trim-name.fontWeight": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.trim-name.lineHeight": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.trim-name.letterSpacing": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.trim-name.fontFamily": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.trim-name.use": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.lineup-title.fontSize": {
+        "surface_id": "models-phone",
+        "source_id": "models-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.lineup-title.fontWeight": {
+        "surface_id": "models-phone",
+        "source_id": "models-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.lineup-title.lineHeight": {
+        "surface_id": "models-phone",
+        "source_id": "models-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.lineup-title.fontFamily": {
+        "surface_id": "models-phone",
+        "source_id": "models-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.lineup-title.use": {
+        "surface_id": "models-phone",
+        "source_id": "models-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-price.fontSize": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-price.fontWeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-price.lineHeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-price.fontFamily": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-price.use": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.feature-title.fontSize": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.feature-title.fontWeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.feature-title.lineHeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.feature-title.fontFamily": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.feature-title.use": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-lead.fontSize": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-lead.fontWeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-lead.lineHeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-lead.fontFamily": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-lead.use": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.pill.fontSize": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.pill.fontWeight": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.pill.lineHeight": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.pill.letterSpacing": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.pill.fontFamily": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.pill.use": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-text.fontSize": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-text.fontWeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-text.lineHeight": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-text.fontFamily": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.phone-text.use": {
+        "surface_id": "detail-phone",
+        "source_id": "detail-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.option-name.fontSize": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.option-name.fontWeight": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.option-name.lineHeight": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.option-name.fontFamily": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.option-name.use": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.letterSpacing": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.small-action.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.footer-note.fontSize": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.footer-note.fontWeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.footer-note.lineHeight": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.footer-note.letterSpacing": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.footer-note.fontFamily": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.footer-note.use": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.status-tag.fontSize": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.status-tag.fontWeight": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.status-tag.lineHeight": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.status-tag.fontFamily": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.status-tag.use": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "typography.note.fontSize": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.note.fontWeight": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.note.lineHeight": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.note.letterSpacing": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.note.fontFamily": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
+      "typography.note.use": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "editorial",
+        "captured": "2026-12-31"
+      },
+      "rounded.trim-card": {
+        "surface_id": "build-phone",
+        "source_id": "build-phone-live",
+        "method": "computed-style",
+        "captured": "2026-12-31"
+      },
       "fonts.roles.display": {
         "surface_id": "hyundai-home-2026-12",
         "source_id": "hyundai-home-type",
@@ -1268,14 +1886,14 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 67,
+      "warnings": 96,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 11,
+      "unknown-typography-property": 26,
       "extension-component-property": 44,
       "contrast-ratio": 6,
-      "orphaned-tokens": 6
+      "orphaned-tokens": 20
     },
     "findings": [
       {
@@ -1342,6 +1960,96 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.long-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-model.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-section.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-subsection.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.trim-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.lineup-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-price.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.feature-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-lead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.pill.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.option-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.small-action.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.footer-note.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.status-tag.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.note.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1679,6 +2387,90 @@
         "rule": "orphaned-tokens",
         "path": "colors.footer",
         "message": "'footer' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.warm-ground",
+        "message": "'warm-ground' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.sand",
+        "message": "'sand' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.trim-fill",
+        "message": "'trim-fill' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.tag-off",
+        "message": "'tag-off' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.tag-change",
+        "message": "'tag-change' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.tag-rest",
+        "message": "'tag-rest' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.footer-fill",
+        "message": "'footer-fill' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.grey",
+        "message": "'grey' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.shortcut-ink",
+        "message": "'shortcut-ink' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.footer-text",
+        "message": "'footer-text' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.line-soft",
+        "message": "'line-soft' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.line",
+        "message": "'line' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.tag-off-ink",
+        "message": "'tag-off-ink' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.tag-change-ink",
+        "message": "'tag-change-ink' is defined but never referenced by any component."
       }
     ]
   },
@@ -1841,6 +2633,166 @@
           "reason": {
             "ko": "600 굵기로 쓰면 크기와 너비, 진하기가 모두 거의 같습니다.",
             "en": "At 600 its size, width and darkness are all almost the same."
+          }
+        }
+      },
+      "HyundaiSansHeadKRR": {
+        "latin": {
+          "family": "Geist",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Geist",
+          "metrics": {
+            "xHeightRatio": 0.7465,
+            "avgAdvance": 0.4731,
+            "weightRange": "100–900, variable wght axis",
+            "classification": "neo-grotesk",
+            "delta": {
+              "xHeightRatio": 0.0097,
+              "avgAdvance": -0.0004,
+              "score": 0.0055,
+              "texture": 0.0099,
+              "inkDensity": 0.2052,
+              "brandInkDensity": 0.2073,
+              "brandXHeightRatio": 0.7368,
+              "brandAvgAdvance": 0.4735,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400",
+              "drawnAt": "400",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.hyundai.com/kr/ko/e",
+              "measured": "2026-12-31",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-head-regular.json"
+            }
+          },
+          "reason": {
+            "ko": "400 굵기 그대로 진하기와 너비가 거의 같습니다.",
+            "en": "At its own 400 it is as dark and as wide."
+          }
+        },
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8538,
+            "avgAdvance": 0.7314,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": 0.0094,
+              "avgAdvance": 0.0053,
+              "score": 0.008,
+              "texture": 0.0185,
+              "inkDensity": 0.2716,
+              "brandInkDensity": 0.2692,
+              "brandXHeightRatio": 0.8444,
+              "brandAvgAdvance": 0.7261,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400",
+              "drawnAt": "500",
+              "sizePx": 16,
+              "rule": "no eligible Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.hyundai.com/kr/ko/e",
+              "measured": "2026-12-31",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-head-regular-hangul.json"
+            }
+          },
+          "reason": {
+            "ko": "500 굵기로 쓰면 진하기가 거의 같고 너비도 비슷합니다.",
+            "en": "At 500 it is as dark as the Regular of Head, and a hair wider."
+          }
+        }
+      },
+      "HyundaiSansTextKRR": {
+        "latin": {
+          "family": "Red Hat Display",
+          "provider": "google",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300..900&display=swap",
+          "licence": "OFL-1.1",
+          "source": "https://fonts.google.com/specimen/Red+Hat+Display",
+          "metrics": {
+            "xHeightRatio": 0.7157,
+            "avgAdvance": 0.4531,
+            "weightRange": "300–900, variable wght axis",
+            "classification": "geometric",
+            "delta": {
+              "xHeightRatio": -0.0137,
+              "avgAdvance": -0.0047,
+              "score": 0.0124,
+              "texture": 0.0254,
+              "inkDensity": 0.1803,
+              "brandInkDensity": 0.185,
+              "brandXHeightRatio": 0.7294,
+              "brandAvgAdvance": 0.4578,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = x-height / cap height, both as drawn; avgAdvance, inkDensity: per em",
+              "sample": "The quick brown fox jumps over the lazy dog",
+              "weights": "400",
+              "drawnAt": "400",
+              "sizePx": 16,
+              "rule": "best Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.hyundai.com/kr/ko/e",
+              "measured": "2026-12-31",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-text-regular.json"
+            }
+          },
+          "reason": {
+            "ko": "400 굵기 그대로 진하기와 너비가 비슷합니다. 소문자가 조금 작습니다.",
+            "en": "At its own 400 it is nearly as dark and as wide. The small letters are a little smaller."
+          }
+        },
+        "hangul": {
+          "family": "Pretendard Variable",
+          "provider": "other",
+          "label": "substitute — not the brand face",
+          "cssUrl": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "licence": "OFL-1.1",
+          "source": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+          "metrics": {
+            "xHeightRatio": 0.8459,
+            "avgAdvance": 0.7328,
+            "weightRange": "45–920, variable wght axis",
+            "classification": "not stated by a first-party source",
+            "delta": {
+              "xHeightRatio": -0.0183,
+              "avgAdvance": 0.0067,
+              "score": 0.0129,
+              "texture": 0.0339,
+              "inkDensity": 0.2288,
+              "brandInkDensity": 0.2428,
+              "brandXHeightRatio": 0.8642,
+              "brandAvgAdvance": 0.7261,
+              "brandClassification": "not stated by a first-party source",
+              "definition": "xHeightRatio = drawn height of the sample characters / 1em; avgAdvance, inkDensity: per em",
+              "sample": "다람쥐 헌 쳇바퀴에 타고파",
+              "weights": "400",
+              "drawnAt": "400",
+              "sizePx": 16,
+              "rule": "no eligible Google Fonts candidate",
+              "tool": "scripts/fonts/compare.mjs, playwright-core 1.61.1, Chromium 149.0.7827.55, darwin",
+              "page": "https://www.hyundai.com/kr/ko/e",
+              "measured": "2026-12-31",
+              "record": "docs/research/2026-12-29-platform/type-100/measurements/hyundai.sans-text-regular.json"
+            }
+          },
+          "reason": {
+            "ko": "400 굵기 그대로 쓰면 조금 옅고 너비는 비슷합니다.",
+            "en": "At its own 400 it is a little lighter and nearly as wide."
           }
         }
       }
@@ -2032,8 +2984,24 @@
       "typography.body.fontSize",
       "typography.action.fontSize",
       "typography.action.letterSpacing",
+      "typography.phone-model.fontSize",
+      "typography.phone-section.fontSize",
+      "typography.phone-subsection.fontSize",
+      "typography.trim-name.fontSize",
+      "typography.lineup-title.fontSize",
+      "typography.phone-price.fontSize",
+      "typography.feature-title.fontSize",
+      "typography.phone-lead.fontSize",
+      "typography.pill.fontSize",
+      "typography.phone-text.fontSize",
+      "typography.option-name.fontSize",
+      "typography.small-action.fontSize",
+      "typography.footer-note.fontSize",
+      "typography.status-tag.fontSize",
+      "typography.note.fontSize",
       "rounded.none",
-      "rounded.pager"
+      "rounded.pager",
+      "rounded.trim-card"
     ],
     "emptyMaps": [
       "spacing"

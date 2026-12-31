@@ -1,0 +1,182 @@
+{
+ "read": "2026-12-31",
+ "colors": {
+  "canvas": "첫 화면, 라이브, KBO 화면의 바탕. 흰 칩 위의 글자",
+  "login-canvas": "로그인 화면의 바탕",
+  "panel": "채팅과 채널 목록의 판, 다음 방송 카드",
+  "table-fill": "KBO 화면의 순위표, 첫 화면의 공지 줄",
+  "chip-fill": "고르지 않은 칩, 구단 칸, 포스터 그림 뒤의 바탕",
+  "rgba(255, 255, 255, 0.1)": "로그인 화면의 보조 버튼, 채팅 입력란, 검색창, 보고 있는 채널",
+  "rgba(255, 255, 255, 0.2)": "고른 채널 탭",
+  "foreground": "제목, 프로그램 이름, 빨강 위의 글자. 고른 칩의 바탕",
+  "foreground-soft": "채널 아래의 프로그램 이름, 영상 제목, 고르지 않은 칩, 채팅 안내 글",
+  "foreground-secondary": "푸터의 링크",
+  "time-grey": "채널 목록의 방송 시간",
+  "foreground-muted": "푸터의 회사 정보",
+  "rgba(255, 255, 255, 0.6)": "KBO 화면 사진 위의 검색 안내 글과 열려 있지 않은 메뉴",
+  "rgba(255, 255, 255, 0.15)": "첫 화면 큰 그림의 테두리",
+  "footer-line": "푸터 위의 줄",
+  "brand-red": "로고, 빨간 버튼의 한쪽 끝, 방송이 지난 만큼의 줄, 바로가기의 작은 표시",
+  "live-blue": "첫 화면 라이브 카드의 시청 비율, KBO 순위의 1위 기록",
+  "purchase": "구매하는 영화의 꼬리표",
+  "purchase-ink": "구매 꼬리표의 글자"
+ },
+ "type": {
+  "programme-title": "재생 화면 아래, 지금 방송의 제목",
+  "heading": "첫 화면의 포스터 줄과 라이브 화면의 목록 위에 놓는 제목",
+  "opening-text": "첫 화면 큰 그림에서 제목 아래의 글",
+  "panel-title": "채팅 판의 제목",
+  "channel-name": "인기 채널 목록의 채널 이름",
+  "programme-name": "채널 아래의 프로그램 이름, 라이브 화면 그림 아래의 이름",
+  "body": "푸터의 링크, 본문과 보조 글",
+  "kbo-heading": "KBO 화면의 구역 제목",
+  "search-text": "검색창의 안내 글",
+  "live-card-title": "라이브 카드의 프로그램 이름",
+  "live-card-channel": "라이브 카드의 채널 이름",
+  "list-title": "채널 목록의 프로그램 이름",
+  "chat-text": "채팅 입력란의 안내 글",
+  "join": "로그인 화면의 회원가입 버튼",
+  "sign-in": "다른 로그인 방법의 버튼",
+  "sign-in-note": "두 버튼 묶음 사이의 말, 방법을 더 보는 링크",
+  "video-title": "KBO 화면의 영상 제목",
+  "chip-chosen": "고른 칩",
+  "chip": "고르지 않은 칩",
+  "tab-chosen": "고른 채널 탭",
+  "tab": "고르지 않은 채널 탭",
+  "live-tab": "푸터의 회사 정보. 2026년 7월에는 고르지 않은 라이브 탭도 이 크기였습니다",
+  "live-share": "라이브 카드의 시청 비율",
+  "shortcut-name": "둥근 바로가기 아래의 이름",
+  "list-time": "채널 목록의 방송 시간",
+  "video-length": "영상 그림 위의 길이"
+ },
+ "parts": {
+  "Top bar, desktop": {
+   "title": "상단 바, 데스크톱",
+   "use": "화면을 내려도 위에 남습니다. 왼쪽에 빨간 워드마크와 메뉴 여덟 개, 오른쪽에 빨강에서 분홍으로 번지는 로그인 버튼, 돋보기, 청록과 빨강이 섞인 둥근 표시가 놓입니다.",
+   "on": "canvas"
+  },
+  "Opening picture, desktop": {
+   "title": "첫 화면 큰 그림, 데스크톱",
+   "use": "한 번에 작품 하나를 보여 주고 오른쪽 끝에 다음 작품이 살짝 보입니다. 왼쪽 아래에 오리지널 표시, 그림으로 만든 제목, 짧은 글 두 줄이 있습니다. 오른쪽 아래에는 점이 한 줄로 있고 지금 보이는 작품의 점만 또렷한 흰색입니다.",
+   "on": "chip-fill"
+  },
+  "Round shortcut, desktop": {
+   "title": "둥근 바로가기, 데스크톱",
+   "use": "큰 그림 바로 아래에 한 줄로 늘어선 것 가운데 하나입니다. 둥근 그림마다 색이 다르고, 아래 이름은 한 줄이나 두 줄입니다.",
+   "on": "canvas"
+  },
+  "Poster, phone": {
+   "title": "포스터, 휴대폰",
+   "use": "포스터 줄에 놓인 작품 하나입니다. 제목은 그림 안에 있고, 일부 작품에는 아래쪽에 ORIGINAL이나 ONLY라고 쓴 작은 표시가 붙습니다.",
+   "on": "#00193c"
+  },
+  "Live card, desktop": {
+   "title": "라이브 카드, 데스크톱",
+   "use": "실시간으로 인기 있는 채널 하나입니다. 노란 꼬리표는 무료라는 뜻이고, 크고 굵은 흰 숫자는 순위입니다. 가는 빨간 줄은 방송이 지난 만큼을 보여 줍니다.",
+   "on": "#070001"
+  },
+  "Chat panel, desktop": {
+   "title": "채팅 판, 데스크톱",
+   "use": "재생 화면 옆의 두 판 가운데 위쪽입니다. 이름과 오른쪽 꺾쇠, 그 아래에 채널 채팅을 쓰는 입력란이 있습니다.",
+   "on": "canvas"
+  },
+  "Channel tabs, desktop": {
+   "title": "채널 탭, 데스크톱",
+   "use": "채널 목록 위의 갈래입니다. 고른 것은 흰색을 옅게 비춘 알약 위에 굵게 쓰고, 나머지는 글자만 있습니다. 줄이 더 이어지는 오른쪽 끝에는 흰 꺾쇠가 있습니다.",
+   "on": "panel"
+  },
+  "Channel in the list, desktop": {
+   "title": "채널 한 줄, 데스크톱",
+   "use": "아래쪽 판에 놓인 채널 하나입니다. 작고 넓은 그림, 지금 방송, 시작과 끝 시간이 나옵니다. 보고 있는 채널은 흰색을 옅게 비춘 바탕에 놓입니다.",
+   "on": "panel"
+  },
+  "Filter chips, phone": {
+   "title": "분류 칩, 휴대폰",
+   "use": "KBO 화면에서 영상을 종류별로 고르는 줄입니다. 고른 칩은 흰 바탕에 굵은 검은 글자이고, 나머지는 어두운 바탕에 옅은 테두리입니다.",
+   "on": "canvas"
+  },
+  "Video, phone": {
+   "title": "영상, 휴대폰",
+   "use": "짧은 영상이나 다시 보는 경기입니다. 길이는 그림 오른쪽 아래에, 제목은 그림 아래에 두 줄까지 들어갑니다.",
+   "on": "canvas"
+  },
+  "Button to join, phone": {
+   "title": "회원가입 버튼, 휴대폰",
+   "use": "로그인 화면의 첫 버튼이고 색이 있는 것은 이것뿐입니다. 왼쪽 분홍에서 오른쪽 빨강으로 번지고 굵은 흰 글자를 씁니다.",
+   "on": "login-canvas"
+  },
+  "Quiet button, phone": {
+   "title": "보조 버튼, 휴대폰",
+   "use": "회원가입 버튼 아래에 놓인 다른 로그인 방법이고 모양은 같습니다. 다른 회사 계정으로 시작하는 버튼에는 글자 앞에 그 회사의 표시가 붙습니다.",
+   "on": "login-canvas"
+  }
+ },
+ "slots": {
+  "first line": "작품을 소개하는 첫 줄",
+  "second line": "작품을 소개하는 둘째 줄",
+  "original series sign": "오리지널 표시",
+  "drawn show title": "그림으로 만든 제목",
+  "shortcut name": "바로가기 이름",
+  "exclusive show sign": "단독 공개 표시",
+  "programme": "프로그램 이름",
+  "channel": "채널 이름",
+  "share of viewers": "18.4% 보는중",
+  "start and end": "21:00 ~ 22:30",
+  "programme title card": "프로그램 제목",
+  "video title": "영상 제목",
+  "length": "12:34"
+ },
+ "samples": {
+  "Video, phone": {
+   "video title": [
+    {
+     "ko": "올해의 선수에게 듣는 수상 소감",
+     "en": "Winner of the year on the big night"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Opening picture, desktop": {
+   "2": {
+    "skip": true
+   },
+   "3": {
+    "word": {
+     "ko": "작품 제목",
+     "en": "Show title"
+    },
+    "ink": "foreground"
+   }
+  },
+  "Poster, phone": {
+   "2": {
+    "word": {
+     "ko": "단독",
+     "en": "Only here"
+    },
+    "ink": "foreground"
+   }
+  },
+  "Live card, desktop": {
+   "2": {
+    "word": {
+     "ko": "무료",
+     "en": "Free"
+    },
+    "tag": true
+   },
+   "3": {
+    "word": {
+     "ko": "1",
+     "en": "1"
+    }
+   }
+  },
+  "Channel in the list, desktop": {
+   "1": {
+    "picture": "studio"
+   }
+  }
+ }
+}

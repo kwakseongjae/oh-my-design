@@ -14,6 +14,7 @@
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { dayOf } from "./day.mjs";
 
 export const OFFICIAL = /^(?:dark )?(npm|gh|rootage):(.+)$/;
 /** { kind, name, version, file, key } and an address a person can open. */
@@ -24,7 +25,7 @@ export function partsOf(pointer) {
 }
 /** The published rows of a brand: official.json beside its plan, or among the sources found for it. */
 export function publishedOf(home, id) {
-  const file = [join(home, "official.json"), join(home, "..", "sources", `${id}.official.json`)].find(existsSync), day = file && statSync(file).mtime.toLocaleDateString("en-CA") /* a file from before it said so itself */, by = new Map(), scoped = new Map();
+  const file = [join(home, "official.json"), join(home, "..", "sources", `${id}.official.json`)].find(existsSync), day = file && dayOf(statSync(file).mtime) /* a file from before it said so itself */, by = new Map(), scoped = new Map();
   for (const ref of file ? JSON.parse(readFileSync(file, "utf8")) : []) for (const row of [...(ref.rows ?? []), ...(ref.parts ?? [])]) { const theme = row.theme ?? ""; if (theme && theme !== "dark") { scoped.set(row.at, theme); continue; } const key = `${theme && "dark "}${row.at}`; const had = by.get(key), value = String(row.end ?? row.value).trim(); if (had) had.values.add(value); else by.set(key, { row, read: ref.read ?? day, values: new Set([value]) }); }
   return { file, size: by.size, at(pointer) {
     const { row, read, values } = by.get(pointer) ?? {}, where = partsOf(pointer); if (!where) return { problem: `${pointer} is not a pointer into a published file` }; if (!row) return { problem: scoped.has(pointer) ? `${pointer} holds only under ${scoped.get(pointer)}` : `${pointer} is not in ${file ? "the published files that were read" : "any published file: official.mjs has not been run for it"}` };

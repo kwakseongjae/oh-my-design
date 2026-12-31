@@ -65,11 +65,50 @@
    "source": "https://www.hyundai.com/kr/ko/e",
    "distribution": "none-asserted",
    "note": "As with Head: HyundaiSansTextKR is the Medium, HyundaiSansTextKRR the Regular, used for longer text."
+  },
+  "HyundaiSansHeadKRR": {
+   "name": "Hyundai Sans Head KR Regular",
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "main menu and footer notes of hyundai.com/kr",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.hyundai.com/kr/ko/e",
+   "distribution": "none-asserted",
+   "note": "The Regular of Head, declared as weight 400 under a name of its own. The Medium is HyundaiSansHeadKR."
+  },
+  "HyundaiSansTextKRR": {
+   "name": "Hyundai Sans Text KR Regular",
+   "scripts": [
+    "hangul",
+    "latin"
+   ],
+   "evidence": [
+    "live-surface-use"
+   ],
+   "surface": "longer text, names of equipment and notes of hyundai.com/kr",
+   "platforms": [
+    "web"
+   ],
+   "source": "https://www.hyundai.com/kr/ko/e",
+   "distribution": "none-asserted",
+   "note": "The Regular of Text, declared as weight 400 under a name of its own. The Medium is HyundaiSansTextKR."
   }
  },
  "substitutes": {
   "HyundaiSansHeadKR": "hyundai.sans-head",
-  "HyundaiSansTextKR": "hyundai.sans-text"
+  "HyundaiSansTextKR": "hyundai.sans-text",
+  "HyundaiSansHeadKRR": [
+   "hyundai.sans-head-regular",
+   "hyundai.sans-head-regular-hangul"
+  ],
+  "HyundaiSansTextKRR": "hyundai.sans-text-regular"
  },
  "steps": [
   {
@@ -240,6 +279,46 @@
     "ko": "구글 폰트에 있습니다. 600 굵기에서도 조금 옅고 글자가 살짝 작습니다.",
     "en": "It is on Google Fonts. Even at 600 it is a little lighter and slightly smaller."
    }
+  },
+  {
+   "for": "HyundaiSansHeadKRR",
+   "script": "latin",
+   "family": "Geist",
+   "target": "hyundai.sans-head-regular",
+   "reason": {
+    "ko": "400 굵기 그대로 진하기와 너비가 거의 같습니다.",
+    "en": "At its own 400 it is as dark and as wide."
+   }
+  },
+  {
+   "for": "HyundaiSansHeadKRR",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "hyundai.sans-head-regular-hangul",
+   "reason": {
+    "ko": "500 굵기로 쓰면 진하기가 거의 같고 너비도 비슷합니다.",
+    "en": "At 500 it is as dark as the Regular of Head, and a hair wider."
+   }
+  },
+  {
+   "for": "HyundaiSansTextKRR",
+   "script": "latin",
+   "family": "Red Hat Display",
+   "target": "hyundai.sans-text-regular",
+   "reason": {
+    "ko": "400 굵기 그대로 진하기와 너비가 비슷합니다. 소문자가 조금 작습니다.",
+    "en": "At its own 400 it is nearly as dark and as wide. The small letters are a little smaller."
+   }
+  },
+  {
+   "for": "HyundaiSansTextKRR",
+   "script": "hangul",
+   "family": "Pretendard Variable",
+   "target": "hyundai.sans-text-regular",
+   "reason": {
+    "ko": "400 굵기 그대로 쓰면 조금 옅고 너비는 비슷합니다.",
+    "en": "At its own 400 it is a little lighter and nearly as wide."
+   }
   }
  ],
  "families": [
@@ -271,5 +350,6 @@
     "500": 500
    }
   }
- }
+ },
+ "checked": "2026-12-31"
 }

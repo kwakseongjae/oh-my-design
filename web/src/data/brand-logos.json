@@ -298,18 +298,6 @@
           "source_tier": "official"
         }
       },
-      "elsewhere": {
-        "combined": {
-          "ref": "brand-svg/karrot/combined-latin.svg",
-          "width": 300,
-          "height": 114,
-          "source": "Official site (karrotmarket.com)",
-          "source_url": "https://www.karrotmarket.com",
-          "license": "brand-asset-official",
-          "license_url": "https://www.karrotmarket.com",
-          "usage_note": "한국 밖 사이트의 로고(심볼+karrot 워드마크) · 식별용 · 상표 당근마켓"
-        }
-      },
       "default_variant": "symbol"
     },
     {

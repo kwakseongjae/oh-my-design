@@ -7,6 +7,29 @@ colors:
   muted: '#888888'
   soft: '#f5f5f5'
   border: '#ebebeb'
+  home-ground: '#f2f2f2'
+  tile-fill: '#f9fafb'
+  plan-panel: '#fbfbfb'
+  bill-frame: '#f1f2f5'
+  bill-strip: '#f8f8f8'
+  switch-fill: '#1a1a1a'
+  charcoal: '#181a1b'
+  bill-detail: '#666666'
+  cool-grey: '#66707a'
+  switch-rest: '#696969'
+  chip-ink: '#3b4044'
+  footer-link: '#878787'
+  footer-head: '#eeeeee'
+  bill-violet: '#4f16a6'
+  card-line: '#e7ebee'
+  control-line: '#dce0e5'
+  event-magenta: '#e10975'
+  tag-magenta: '#e30084'
+  discount-pink: '#ff2e98'
+  filter-pink: '#f03fa0'
+  tag-blue: '#1b3aa5'
+  popular-fill: '#d14200'
+  new-fill: '#7c37d5'
 typography:
   body:
     fontSize: 16px
@@ -18,10 +41,189 @@ typography:
     fontWeight: 700
     lineHeight: 1.5
     use: Observed public subscription purchase action
+  home-price:
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 33.6px
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: monthly price on a wide tile of the phone home
+  home-section:
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 29px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: section titles of the phone home
+  event-section:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 28px
+    fontFamily: Pretendard
+    use: section titles of the event list
+  phone-name:
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 25.2px
+    letterSpacing: '-0.8px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: name of a phone on the phone list
+  phone-storage:
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 21.6px
+    letterSpacing: '-0.8px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: storage of a phone on the phone list
+  pass-price:
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 27px
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: price of a roaming pass
+  tile-price:
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 25px
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: monthly price on a phone tile, name of a bundle on the phone home
+  event-title:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 22.4px
+    fontFamily: Pretendard
+    use: title of an event
+  tile-name:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 22px
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: name of a phone on a tile of the phone home
+  bill-total:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 24px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: monthly total of a phone card
+  plan-tab:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 19.2px
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: second line of a roaming tab
+  tile-text:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 24px
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: one line about a bundle on the phone home
+  switch:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 18px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: switches of the phone home
+  bill-total-label:
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 22.5px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: words beside the monthly total
+  bill-price:
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 16.8px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: price of phone and plan in the bill
+  card-button:
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 21px
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: buttons of a phone card
+  shortcut:
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 17px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: names of the shortcuts on the phone home
+  tile-meta:
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 20px
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: storage and old price on a tile of the phone home
+  bill-name:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 16.8px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: phone and plan as entries of the bill
+  filter:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 18px
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: filters of the phone list
+  plan-fact:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 21px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: facts of a roaming plan
+  bill-line:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 15.6px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: discounts in the bill
+  old-price:
+    fontSize: 13px
+    fontWeight: 300
+    lineHeight: 15.6px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: old price in the bill, struck through
+  tile-share:
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 14px
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: what phone and plan cost each, on a tile of the phone home
+  event-date:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 18px
+    fontFamily: Pretendard
+    use: dates of an event
+  footer-text:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 18px
+    letterSpacing: '-0.48px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: links of the footer
+  bill-plan:
+    fontSize: 10px
+    fontWeight: 400
+    lineHeight: 12px
+    letterSpacing: '-0.32px'
+    fontFamily: Pretendard, -apple-system, droid sans fallback, Apple SD Gothic Neo, AppleGothic, Malgun Gothic, 맑은 고딕, Dotum, 돋움, sans-serif
+    use: name of the plan in the bill
 rounded:
   none: 0px
   row: 8px
   primary-cta: 20px
+  card: 16px
+  small-action: 6px
+  bill: 10px
 spacing:
   xs: 4
   sm: 8
@@ -37,7 +239,6 @@ components:
     padding: 0px 30px
     height: 40px
     typography: 16px / 400 / Pretendard
-    states: default captured; the capture holds no pointer-state frame for any Home element (interactionCount 0 counts dialog, menu, and tab expansions only), so no hover, focus, pressed, disabled, or error value was observed
     use: Public Home solid CTA at home::[data-omd-capture="19"]
     pressed: 'bg #730024 (:hover + :active)'
     focus: 'bg #730024, outline #ffffff dotted 1px on :focus-visible'
@@ -125,7 +326,7 @@ components:
     padding: 15.5px
     height: 55px
     typography: 16px / 700 / nskr
-    states: default captured; the pressed frame moved one channel unit (rgb(230, 0, 126) to rgb(229, 0, 126)), consistent with a transition frame, so no pressed value is declared
+    states: read at rest; no settled change while it was pressed
     use: Public subscription purchase CTA at surface-2::[data-omd-capture="15"]
   subscription-more-button:
     type: button
@@ -181,16 +382,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-LG유플러스 is a Korean telecommunications and consumer-technology company, established in 1996, with public services for mobile, home internet and IPTV, smart home, and people-centred AI as well as enterprise offerings. Its recognizable public expression combines a white, near-black service foundation with a high-visibility magenta action signal, while its current Simply. U+ direction frames the brand around reducing the complexity customers encounter in everyday telecom tasks. The supplied capture shows this in a deliberately bounded way: the public service home uses Pretendard with magenta calls to action; the public subscription-product page uses its own loaded `nskr` stack and more compact information rows; the corporate About page is context rather than a shared product-token source. The result is not a single universal LG U+ design system, nor evidence for authenticated, native-app, checkout, or support flows.
+White cards full of prices; magenta marks what to press, what is chosen and what one pays.
 
-**Observed characteristics:**
+On the four phone pages that were read, content lies in white cards on white or a very pale grey. Cards for phones, plans and events have a hairline and round corners; those of the home page have smaller corners and no line. Prices set the rank: what one pays is bold and dark, the old price is struck through beside it or above it. On the phone list the monthly total is magenta. Phones are photos without a background, gifts and coupons are glossy drawings in three dimensions.
 
-- `#e6007e` is a selector-backed filled action color on both captured public service and subscription surfaces.
-- `#000000` on `#ffffff` is the repeated public working base; `#f5f5f5`, `#888888`, and `#ebebeb` are scoped subscription-detail siblings.
-- Loaded typography is surface-specific: Home uses Pretendard and the public subscription detail uses computed family `nskr`.
-- The captured Home CTA is a 40px-high 20px-radius control; the subscription detail also has a static 65px information row with an 8px outline geometry.
-- The one measured product-surface pointer state is on-brand: the public subscription page's header links turn from `#000000` to magenta `#e6007e` on hover and press, and the selected Home recommendation tab carries the same magenta at 700 weight.
-- The 2025 Simply. U+ narrative is brand context only. It does not create colors, components, states, or motion tokens.
+- A card in the phone list holds the monthly bill line by line: the phone, the plan, the discounts, and the total last, in magenta.
+- The magenta is not quite the same from page to page: one for the roaming buttons and the totals, one for the badges and the chosen chip of the event list, one for the outlined tags of the home page.
+- How a choice is told changes from page to page: a magenta outline on roaming tabs and event chips, pink letters on the filter of the phone list, a near-black pill in the switches of the home page.
+- Tags on the product tiles of the home page and under the pictures of events are outlined, not filled: blue for a gift or a kind of benefit, magenta for a new phone or a bundle of subscriptions, grey for the subject of an event.
+- The top bar and most shortcuts use black outline icons; the facts of a roaming plan have small filled icons in colour.
+
+This is our reading of the screens, not the company's own words.
+
+Only phone pages were read for the look, the colours by role, the parts and the columns: the home page, the phone list, the roaming plans and the event list of m.lguplus.com, signed out, at the end of December 2026. The phone list was read for its first 12,000 pixels. A notice lay over the home page; it is not described. What this file says about the desktop home and the subscription page comes from earlier readings. The apps were not read, and blog.uplus.co.kr, about.uplus.co.kr and ds.lguplus.co.kr were left alone because their robots.txt could not be read.
 
 ### Primary tasks
 
@@ -220,6 +424,42 @@ These are service-domain archetypes inferred from LG U+’s own public service c
 - **Enterprise service evaluator:** reviews AI, infrastructure, or security service information. No enterprise console pattern is inferred.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): cards, bars and buttons; letters on magenta
+- `home-ground` (`#f2f2f2`): ground of the phone home, track of its switches
+- `tile-fill` (`#f9fafb`): product tiles of the phone home, ground of the phone list
+- `plan-panel` (`#fbfbfb`): panel with the roaming plans
+- `bill-frame` (`#f1f2f5`): frame around the bill in a phone card
+- `bill-strip` (`#f8f8f8`): strip in the bill with the price of the phone
+- `switch-fill` (`#1a1a1a`): chosen half of a switch on the phone home
+
+**Text**
+- `ink` (`#000000`): names and prices of the bill, section titles, chosen and other roaming tabs
+- `charcoal` (`#181a1b`): names of phones, plans and events; ground of the footer
+- `bill-detail` (`#666666`): discounts in the bill, dates of events
+- `cool-grey` (`#66707a`): what phone and plan cost each, data of a roaming pass
+- `switch-rest` (`#696969`): choices of a switch that are not chosen
+- `chip-ink` (`#3b4044`): chips of the event list that are not chosen
+- `footer-link` (`#878787`): links and copyright line of the footer
+- `footer-head` (`#eeeeee`): company line at the top of the footer; also the line under the top bar of an inner page
+- `bill-violet` (`#4f16a6`): title of the chosen half of the bill
+
+**Lines**
+- `card-line` (`#e7ebee`): outline of phone cards and event cards
+- `control-line` (`#dce0e5`): outline of the compare button, of roaming panels and of chips at rest
+
+**Accents**
+- `primary` (`#e6007e`): roaming buttons, chosen roaming tab, monthly total and button of a phone card
+- `event-magenta` (`#e10975`): badges on event pictures, chosen chip of the event list
+- `tag-magenta` (`#e30084`): outlined tags of the phone home
+- `discount-pink` (`#ff2e98`): price after all discounts on a tile of the phone home
+- `filter-pink` (`#f03fa0`): chosen filter of the phone list
+- `tag-blue` (`#1b3aa5`): outlined tags for gifts and kinds of benefits
+- `popular-fill` (`#d14200`): badge for popular phones
+- `new-fill` (`#7c37d5`): badge for new phones and larger subsidies
 
 ### Observed public-surface foundation
 
@@ -263,15 +503,279 @@ Do not substitute an unavailable system font and call it Pretendard or `nskr`; d
 - Preserve the named component geometry rather than averaging it: the Home CTA is 40px high with 20px corners, whereas the subscription row is 65px high with 8px corners.
 - The capture establishes no canonical column count, maximum container width, or authenticated checkout layout.
 
+### Columns and margins
+
+- m.lguplus.com/main, 390 wide: content 350px; 20px from the edge
+- m.lguplus.com/mobile/device/phone, 390 wide: content 308px; 41px from the edge; 20, 14px between blocks; pictures covered 6% of the first 12000px, all that was read of a page 16180px tall
+- m.lguplus.com/plan/roaming/all-plans, 390 wide: content 350px; 20px from the edge; pictures covered 6% of the page when it was read
+- m.lguplus.com/benefit-event/ongoing, 390 wide: content 348px; 21px from the edge; 16px between blocks; pictures covered 48% of the page when it was read
+
+### Pictures
+
+- Photo, in Phone tile, phone home; the cards of the phone list: A phone seen from the front and the back, cut out, on the colour of the tile.
+- Drawing, in Event card: Gifts, coupons and devices in three dimensions on soft colours, up to the edges of the card.
+- Icon, in Top bar, inner page; Shortcut, phone home: Outline drawings in near black.
+
 ### Responsive Behavior
 
-The supplied evidence was captured at 1440×900. It supports only the listed desktop geometry. No mobile breakpoint, touch-target rule, safe-area behavior, or responsive reflow is promoted.
+The spacing above was read on the desktop at 1440 wide. Columns and margins gives what was read on a phone at 390 wide. No breakpoint was read.
 
 ## Motion & Easing
 
 No duration scale, easing curve, transition, carousel behavior, or motion-reduction rule is verified by the supplied static capture. Do not introduce a named LG U+ motion token from this reference. If motion is added to a new implementation, treat it as a local extension and document it separately from these verified tokens.
 
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there.
+
+### Top bar, phone home
+
+The logo on the left; the chat helper, search and the menu on the right, as outlines in near black.
+
+- part: 390px × 56px · pad 0px 22px 0px 20px · gap 18px · pushed apart after 1 · row
+  - logo (combined): 87px × 24px
+  - icon (bot-message-square, regular): 24px × 20px · switch-fill
+  - icon (search, regular): 19.5px × 19.5px · switch-fill
+  - icon (menu, regular): 18px × 14px · switch-fill · 22.5px after the one before
+
+### Top bar, inner page
+
+A way back and the name of the page take the place of the logo. The three icons on the right stay.
+
+- part: 390px × 56px · pad 0px 23px 0px 27px · gap 14px · pushed apart after 2 · row · fill canvas
+  - icon (chevron-left, regular): 9px × 16px · #1e1a34
+  - text (name of the page): 18px/600 line 25.2px · #1e1a34
+  - icon (bot-message-square, regular): 24px × 20px · #1e1a34
+  - icon (search, regular): 19.5px × 19.5px · #1e1a34 · 18px after the one before
+  - icon (menu, regular): 18px × 14px · switch-fill · 21.5px after the one before
+
+### Shortcut, phone home
+
+A black outline icon over a short bold name. They stand in a pale panel under the banner. 4 stand beside each other, 2px apart.
+
+- part: 63.6px × 96px · pad 10px 0px 10.5px · gap 10px
+  - icon (router, bold): 32px × 32px · charcoal · centre
+  - text (service): shortcut · #1b1a1b · 2 lines · centre
+
+### Switch, phone home
+
+Chooses which kind of plan the tile below shows. The chosen one is a near-black pill on a grey track.
+
+- part: 302px × 38px · pad 0px 23.4px 0px 0px · gap 8px · pushed apart after 2 · row
+  - box: 100.7px × 38px · pad 9.5px 8px 10.5px · fill switch-fill · corner round
+    - text "온라인전용": switch · canvas · centre
+  - text "데이터 무제한": switch · switch-rest
+  - text "실속요금": switch · switch-rest
+
+### Phone tile, phone home
+
+One phone of the weekly list: photo, tag, name, storage, the two shares, the old price struck through and the monthly price. 2 stand beside each other.
+
+- part: 160px × 318px · pad 32px 20px 16px · gap 8px · fill tile-fill · corner 8px
+  - picture (photo: phone from both sides, square, product shot on #f9fafb): 84px × 84px · corner 8px · ground tile-fill · centre
+  - box: 32.8px × 20px · content in the middle · row · fill canvas · line 1px solid tag-magenta · corner 4px · 21px after the one before
+    - text "최신": tile-share line 12px · tag-magenta
+  - text (phone name): tile-name · charcoal
+  - text (storage): tile-meta · #6a7581 · 2.5px after the one before
+  - text (share of the phone): tile-share · cool-grey
+  - text (share of the plan): tile-share · cool-grey · 4px after the one before
+  - text (old price a month): tile-meta · #6a7581 · line-through
+  - row: gap 2px · -0.5px after the one before
+    - text (price a month): tile-price · charcoal
+    - text "원/월": filter line 25px · charcoal
+
+### Bundle tile, phone home
+
+Internet and TV as one offer: a blue tag for the gift, the name, one line about it, the monthly price, and in pink the price after discounts.
+
+- part: 310px × 221px · pad 24px 20px · gap 8px · fill tile-fill · corner 8px
+  - box: 82.1px × 20px · content in the middle · row · line 1px solid tag-blue · corner 4px
+    - text (gift): tile-share line 8px · tag-blue
+  - text (bundle name): tile-price · charcoal · 2 lines
+  - text (one line about it): tile-text · charcoal · 3.5px after the one before
+  - row: gap 2px · 12.9px after the one before
+    - text (price of the bundle): home-price · charcoal
+    - text "원/월": event-section · charcoal
+  - text (price after discounts): 14px/600 · discount-pink · 5px after the one before
+
+### Filter, phone list
+
+Four white pills under the banner. The one that is set has pink letters, the others grey. 4 stand beside each other, 6px apart.
+
+- part: 88.4px × 35px · content in the middle · gap 3px · row · fill canvas · line 1px solid #e8e8e8 · corner round · shadow rgba(0, 0, 0, 0.04) 0px 4px 16px 0px
+  - text "번호이동": filter · filter-pink
+  - icon (chevron-down, regular): 9.5px × 6px · #7f8a94
+
+### Phone card with its monthly bill, phone list
+
+One phone of the list. Tag, name, storage, colours and photo stand over a grey frame with two tabs; the chosen tab is white and runs into the bill. There the phone and the plan have the old price struck through, their discounts in grey below, and the total in magenta. Under the frame one compares or applies; a black bubble over the button says when a phone is sold out. 20px to the one below.
+
+- part: 350px × 621.3px · pad 29px 21px · gap 20px · fill canvas · line 1px solid card-line · corner 16px
+  - box: 35.5px × 23.5px · content in the middle · row · fill popular-fill · corner 5px
+    - text "인기": 12px/500 line 18px track -0.6px · canvas
+  - row: pushed apart · set in 4px 0px
+    - column: gap 12px
+      - text (phone name): phone-name · charcoal
+      - text (storage): phone-storage · ink
+      - row: gap 4px · 10px after the one before
+        - box: 12px × 12px · pad 5.5px 0px · fill #f3f4f5 · line 1px solid rgba(0, 0, 0, 0.3) · corner round
+          - rule: full × 1px · #999999 · turned 45°
+        - box: 12px × 12px · pad 5.5px 0px · fill #bcbde2 · line 1px solid rgba(0, 0, 0, 0.3) · corner round
+          - rule: full × 1px · #999999 · turned 45°
+        - box: 12px × 12px · pad 5.5px 0px · fill #525257 · line 1px solid rgba(0, 0, 0, 0.3) · corner round
+          - rule: full × 1px · #999999 · turned 45°
+    - picture (photo: phone from both sides, square, product shot on #ffffff): 88px × 88px · ground canvas
+  - column: full · gap 14px · 14.2px after the one before
+    - box: full × 361.6px · pad 6px · fill bill-frame · corner 10px
+      - row: pushed apart after 2 · set in 0px 41.3px
+        - box: 148px × 50px · pad 14.2px 0px 15.8px · content in the middle · gap 3px · row · fill canvas · corner 6px 6px 0px 0px
+          - picture (logo: sign of the AI helper, wide, by the company): 44px × 20px
+          - text "납부금액": bill-total-label line 18px · bill-violet
+        - icon (own shape): 8px × 8px · bill-frame · bottom
+        - text "매월 제공 받는 할인/혜택": 12px/500 line 14.4px track -0.32px · bill-detail · 2 lines
+      - box: full × 299.6px · pad 19.6px 14px 20.4px · gap 10px · fill canvas · corner 6px
+        - row: full · gap 3px · pushed apart after 1
+          - text "휴대폰": bill-name · ink
+          - text (old price of the phone): old-price · ink · line-through
+          - text (phone a month): bill-price · ink
+        - row: full · pushed apart
+          - text "할인합계": bill-line · bill-detail
+          - text (discounts on the phone): bill-line · bill-detail
+        - row: full · gap 2px · pushed apart after 2
+          - text "ㄴ이통사지원금": bill-line · bill-detail
+          - icon (info, light): 13px × 13.5px · #686666
+          - text (subsidy of the carrier): bill-line · bill-detail
+        - row: full · pushed apart
+          - text "ㄴ유통망지원금": bill-line · bill-detail
+          - text (subsidy of the shop): bill-line · bill-detail
+        - box: full × 24px · content in the middle · gap 8px · row · fill bill-strip · corner 4px
+          - text "휴대폰 총 할인가": 12px/400 line 14.4px track -0.32px · bill-detail
+          - text (old price of the whole phone): 12px/400 line 14.4px track -0.32px · bill-detail · line-through
+          - text (price of the whole phone): 12px/400 line 14.4px track -0.32px · bill-detail · 6px after the one before
+        - row: full · gap 3px · pushed apart after 1 · 11.6px after the one before
+          - text "요금제": bill-name · ink
+          - text (old price of the plan): old-price · ink · line-through
+          - text (plan a month): bill-price · ink
+        - text (plan name): bill-plan · ink · 4.4px after the one before
+        - row: full · pushed apart
+          - text "할인합계": bill-line · bill-detail
+          - text (discounts on the plan): bill-line · bill-detail
+        - row: full · pushed apart
+          - text (discount of a card): bill-line · bill-detail
+          - text (amount of that discount): bill-line · bill-detail
+        - row: full · gap 2px · pushed apart after 2 · 11.7px after the one before
+          - text "총 납부금액": bill-total-label · ink
+          - icon (info, regular): 13px × 13.5px · #686666
+          - text (old total): old-price line 19.5px · ink · line-through
+          - text (total a month): bill-total · primary · 4px after the one before
+          - text "원/월": bill-total-label · primary · 0.1px after the one before
+      - box: 148px × 16px · fill canvas · laid over at top 48px left 6px
+    - row: full · gap 4px
+      - box: 98.9px × 42px · content in the middle · row · line 1px solid control-line · corner 10px
+        - text "비교": card-button · ink
+      - box: 205.1px × 42px · pad 4px 18px 11px 54.5px · line 1px solid primary · corner 10px
+        - icon (own shape): 11px × 6px · ink · right
+        - text "입고 알림 받기": card-button · primary · centre
+  - box: 98.8px × 30px · content in the middle · row · fill ink · corner round · laid over at bottom 66px right 22px
+    - text "일시품절이에요": 13px/500 line 19.5px track -0.26px · canvas
+
+### Chosen tab, roaming plans
+
+Two lines in a tall card with a magenta outline. The tabs beside it have a thin grey line and the same letters.
+
+- part: 128.7px × 71px · pad 15.5px 21px 15.8px · gap 6px · fill canvas · line 2px solid primary · corner 16px · shadow rgba(0, 0, 0, 0.06) 0px 4px 16px 0px
+  - text "로밍패스": event-date line 14.4px · #636363
+  - text "필요한 만큼만": plan-tab · ink
+
+### Roaming plans
+
+Three facts with icons in colour, then one row for each pass: a ticket with its data, the price, a filled button to apply.
+
+- part: 350px × 755px · pad 34px 25px 33px · gap 24px · fill plan-panel · line 1px solid control-line · corner 16px
+  - row: gap 12px · set in 4px
+    - icon (phone, fill): 16px × 15px · #00b3b0
+    - text (first fact): plan-fact · charcoal
+  - row: gap 13px · set in 4.5px · 17px after the one before
+    - icon (smartphone, fill): 15px × 19px · #29b6f6
+    - text (second fact): plan-fact · charcoal
+  - row: gap 10px · set in 2px 32.2px · 15.5px after the one before
+    - icon (tickets-plane, fill): 20px × 18px · #6976f3
+    - text (third fact): plan-fact · charcoal · 2 lines
+  - text (group of passes): bill-price line 21px · cool-grey · 36px after the one before
+  - 4 × row: full · gap 12px · pushed apart after 3 · 12.5px after the one before
+    - picture (drawing: ticket with a number, square, by the company): 72px × 72px · ground #f4f6f7
+    - column: gap 4px
+      - text (data): 12px/500 line 18px track -0.32px · cool-grey
+      - text (price of a pass): pass-price · charcoal
+    - icon (chevron-right, regular): 8px × 13px · #999999 · 9px after the one before
+    - box: 56px × 34px · pad 8px 0px · fill primary · corner 6px
+      - text "신청": event-date · canvas · centre
+  - box: full × 130px · pad 24.5px 0px 0px · gap 13px · line 1px solid card-line | 0 | 0 | 0 · 12px after the one before
+    - text (group of passes): bill-price line 21px · cool-grey
+    - row: full · gap 12px · pushed apart after 3
+      - picture (drawing: ticket with a number, square, by the company): 72px × 72px · ground #f4f6f7
+      - column: gap 4px
+        - text (data): 12px/500 line 18px track -0.32px · cool-grey
+        - text (price of a pass): pass-price · charcoal
+      - icon (chevron-right, regular): 8px × 13px · #999999 · 8.5px after the one before
+      - box: 56px × 34px · pad 8px 0px · fill primary · corner 6px
+        - text "신청": event-date · canvas · centre
+
+### Chosen chip, event list
+
+The kinds of events stand as chips in rows. The chosen one has a magenta outline and magenta letters, the others a thin grey outline and dark letters. 3 stand beside each other, 4px apart.
+
+- part: 48.2px × 32px · content in the middle · row · corner round · shadow rgb(225, 9, 117) 0px 0px 0px 2px inset
+  - text "전체": 14px/500 · event-magenta
+
+### Event card
+
+A wide picture up to the edges with a filled badge on it, two outlined tags, the title and the dates. 16px to the one below.
+
+- part: 350px × 334.9px · pad 1px 1px 17px · gap 16px · line 1px solid card-line · corner 16px
+  - picture (drawing: gift box with coupons, wide, by the company): full × 217.5px · corner 16px 16px 0px 0px · pad 12px 289.4px 185.5px 12px · row
+    - box: 46.6px × 20px · content in the middle · row · fill event-magenta · corner 4px
+      - text (time left): 10px/600 · canvas
+  - row: gap 6px · set in 20px
+    - box: 66.2px × 20px · content in the middle · row · fill canvas · corner 4px · shadow rgb(191, 198, 224) 0px 0px 0px 1px inset
+      - text (kind of benefit): 10px/600 · tag-blue
+    - box: 29.3px × 20px · content in the middle · row · fill canvas · corner 4px · shadow rgb(231, 235, 238) 0px 0px 0px 1px inset
+      - text (subject): 10px/600 · #525960
+  - text (event name): event-title · charcoal · set in 20px 20px · 14.3px after the one before
+  - text (first and last day): event-date · bill-detail · set in 20px 20px · 8.7px after the one before
+
+### Footer, phone
+
+Company line that opens, links between thin upright lines, the copyright line, all on charcoal.
+
+- part: 390px × 255px · pad 40px 20px 50px · gap 2px
+  - box: full × 49px · pad 2.8px 6px 26.8px 0px · pushed apart · row · line 0 | 0 | 1px solid #363636 | 0
+    - text "(주)엘지유플러스 사업자정보": bill-line line 19.5px · footer-head
+    - icon (chevron-down, bold): 12px × 7px · canvas
+  - row: gap 8px · 24px after the one before
+    - 2 × row: gap 8px
+      - text "회사소개 | 이용약관": footer-text · footer-link
+      - rule: 1px × 8px · bill-detail
+    - text "위치정보이용약관": 12px/700 line 18px track -0.48px · footer-link
+    - rule: 1px × 8px · bill-detail
+    - text "개인정보처리방침": 12px/700 line 18px track -0.48px · footer-link
+  - row: gap 8px
+    - 3 × row: gap 8px
+      - text "프라이버시센터 | 통신자료 제공사실 열람 | 미환급금조회": footer-text · footer-link
+      - rule: 1px × 8px · bill-detail
+    - text "Global Store": footer-text · footer-link
+  - row: gap 8px
+    - text "커버리지맵": footer-text · footer-link
+    - rule: 1px × 8px · bill-detail
+    - text "임직원 Happy Program": 12px/700 line 18px track -0.48px · footer-link
+  - text (copyright line): footer-text · footer-link · 16px after the one before
+
+### Main button and field
+
+- Button "온라인전용", 101 × 38px, phone: pressed: no change; focus: the browser's own ring.
+- Button "신청", 56 × 34px, phone: pressed: no change; focus: the browser's own ring.
 
 ### Button
 
@@ -421,12 +925,6 @@ No duration scale, easing curve, transition, carousel behavior, or motion-reduct
 - Observed-state summary: Default captured; no pointer-state frame on Home.
 - Use: the frame (border, radius, size) is the list item the bundle records as `home::li` at 312 × 405 (top 2144); the padding and text come from the full-bleed link inside it, `home::[data-omd-capture="44"]` (310 × 403). Four cards (`"44"` through `"47"`) share these values.
 
----
-**Verified:** 2026-07-13
-**Tier 1 sources:** https://www.lguplus.com/ ; https://www.lguplus.com/pogg/product/%EC%9C%A0%ED%8A%9C%EB%B8%8C-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EC%9C%A0%EB%8F%85pick-2?utm_campaign=o25o25udok04pfm&utm_source=uplusapp&utm_medium=main_eventbanner_empty_empty&utm_content=notsetpick2_6&utm_term=notsetnone ; https://www.lguplus.com/about/ko
-**Tier 2 sources:** https://getdesign.md/lguplus (attempted) ; https://styles.refero.design/?q=lguplus (attempted)
-**Conflicts unresolved:** none
-
 ### States
 
 The supplied evidence reports `interactionCount: 0`: no dialog, menu, or tab was expanded. Pointer-state frames were still sampled for some controls, and the only product-surface control with a settled change is the subscription header link. Focus frames followed a mouse press in the collector, so none is a keyboard `:focus-visible` measurement. No message or animation specification is available. The categories below preserve those boundaries rather than inventing brand facts.
@@ -443,7 +941,7 @@ The supplied evidence reports `interactionCount: 0`: no dialog, menu, or tab was
 | Hover | Subscription header links: text `#000000` → `#e6007e`. No Home element has a hover frame. |
 | Pressed | Subscription header links: text `#000000` → `#e6007e`. The purchase CTA's pressed frame moved one channel unit (`rgb(230, 0, 126)` → `rgb(229, 0, 126)`), a transition frame, so no pressed value is declared. |
 | Selected | Home recommendation tab: `#000000` at 28px / 400 → `#e6007e` at 28px / 700 (`aria-selected="true"`). Review pagination current page: `#f3f3f3` fill with `#000000` text at 14px / 700. |
-| Focus | Not keyboard-measured; no focus value is declared. |
+| Focus | On the phone pages the switch of the home page and the button for a roaming pass show the browser's own ring. |
 
 Live state probe, 2026-10-16 (`https://www.lguplus.com/`), `home-primary-cta`: pressed — bg #730024; focus — bg #730024, outline #ffffff dotted 1px.
 
@@ -476,14 +974,6 @@ The official Simply. U+ material describes a customer-centred effort to remove c
 Illustrative, not LG U+ copy: “요금제 확인하기”; “내게 맞는 혜택 보기”; “필요한 정보부터 확인하세요.”
 
 ## Governance
-
-### Reference Implementation Notes
-
-Use only the frontmatter tokens that have a matching `verification_v2.claims` path. The promoted components preserve measured default geometry, each with a truthful state summary: only the subscription header link carries pointer-state values, the Home recommendation tab and the review pagination carry a measured selected variant, and the static subscription link/row preserves its measured default fields without fabricated interactive states. Corporate About controls were sampled with hover and pressed frames but stay outside these product tokens (see §9).
-
-### Verification Scope
-
-Raw UI proof comes only from `artifacts/reference-evidence/lguplus.json`: Home, one public subscription product detail, and corporate About. Product, corporate, newsroom, font-license, and Tier 2 evidence are retained in separate domains in `.verification.md` and `_research.md`. The official company and current-brand narrative provides context; it does not create UI tokens. The bundle also holds pointer-state frames (`<selector>::state-hover|pressed|focus`) for subscription-page and corporate About controls, none for Home. The 2026-09-29 deepening transcribed the product-surface ones and recorded the corporate ones in `.verification.md` as out-of-domain evidence.
 
 ### Known Gaps
 

@@ -6,6 +6,7 @@
  * company's own recorded colours stand in: never our logo, never an initial, never a favicon from another host.
  */
 import files from "@/data/logo-shapes.json";
+import forParts from "@/data/part-logos.json";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
 import { asksFirst, ICON_BY_ID, LOGO_BY_ID, refusedBy, type LogoVariant } from "@/lib/brand-logos";
 import type { PartLook } from "@/lib/parts/draw";
@@ -75,7 +76,7 @@ function pictureOf(id: string): LogoPicture | null {
 /** Each cut of a company's logo by its kind, for the places in its parts where that kind stands; none where the company forbids it. */
 export function partLogos(id: string): PartLook["logo"] {
   if (refusedBy(id)) return {};
-  return logoFiles(LOGO_BY_ID.get(id)) as PartLook["logo"];
+  return logoFiles(LOGO_BY_ID.get(id)?.variants, (forParts.files as Record<string, object>)[id]) as PartLook["logo"];
 }
 
 /** The recorded colours that show on a light tile, at most four. */

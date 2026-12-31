@@ -128,5 +128,23 @@
   "story title": "이야기 제목",
   "story text": "이야기 글",
   "link to the story": "이야기 더 보기"
+ },
+ "samples": {
+  "Notice, SEED": {
+   "notice": [
+    {
+     "ko": "사진은 밝은 곳에서 찍으면 물건이 잘 보여요. 작은 흠집이 있다면 가까이 찍은 사진을 넣고 설명에도 적어 주세요.",
+     "en": "Photos taken in good light show an item best. If it has a small scratch, add a close-up and mention it in the text."
+    }
+   ]
+  },
+  "Neighbour's story, company site": {
+   "story text": [
+    {
+     "ko": "이사 온 첫날, 책장을 둘 자리가 없다는 걸 알았어요. 어떻게 할지 몰라 동네에 글을 올렸더니 아래층에 사는 이웃이 저녁에 들러 함께 옮겨 주셨습니다. 그날 이후로 계단에서 만나면 서로 안부를 묻고, 가끔은 반찬도 나누는 사이가 됐어요.",
+     "en": "On the day I moved in, I found there was no room for my bookshelf. I wrote about it, and that evening a neighbour from downstairs came by and helped me carry it. Now we say hello whenever we meet on the stairs."
+    }
+   ]
+  }
  }
 }
