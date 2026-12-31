@@ -27,7 +27,7 @@ export const HOME_COPY: Record<PageLocale, HomeCopy> = {
     fields: { h2: "Browse by field", more: "All fields", lead: (n) => `${n} fields, the largest first.`, rest: "Open one to see every company in it.", count: (n) => `${n} companies` },
     example: {
       h2: "All of it from one place", lead: (name) => `Open ${name} and this is what you get.`, rest: "What we could not confirm is left out.",
-      logo: ["Logo", "SVG files, and where they came from"], color: ["Color", "Values with their roles"], type: "Typography", parts: ["Buttons and parts", "And how they change when pressed"],
+      logo: ["Logo", "SVG files, and where they came from"], color: ["Color", "Values with their roles"], type: "Typography", parts: ["Components", "And how they change when pressed"],
       screens: ["Real screens", "From the home to an empty result"], file: ["DESIGN.md", "All of the above in one file"], states: { rest: "At rest", hover: "Hovered", pressed: "Pressed" },
     },
     screens: { h2: "Real screens", more: "See the screens", lead: (n, s, korean) => `${s} screens of ${n} ${korean ? "Korean " : ""}services.`, rest: "Home, search, detail and empty pages, side by side.", alt: (name, type) => `${name}, ${type}` },
@@ -49,7 +49,7 @@ export const HOME_COPY: Record<PageLocale, HomeCopy> = {
     fields: { h2: "분야로 찾기", more: "전체 분야", lead: (n) => `${n}개 분야, 많은 순서입니다.`, rest: "하나를 열면 그 분야의 회사가 모두 나옵니다.", count: (n) => `${n}곳` },
     example: {
       h2: "한 곳에서 모두 꺼냅니다", lead: (name) => `${name}을 열면 이런 것이 나옵니다.`, rest: "확인하지 못한 값은 비워 둡니다.",
-      logo: ["로고", "SVG 파일과 받은 곳"], color: ["색", "역할과 함께 적힌 값"], type: "타이포그래피", parts: ["버튼과 부품", "상태마다 달라지는 값까지"],
+      logo: ["로고", "SVG 파일과 받은 곳"], color: ["색", "역할과 함께 적힌 값"], type: "타이포그래피", parts: ["컴포넌트", "상태마다 달라지는 값까지"],
       screens: ["실제 화면", "홈부터 빈 화면까지"], file: ["DESIGN.md", "위의 모두를 글 하나로"], states: { rest: "평소", hover: "올렸을 때", pressed: "눌렀을 때" },
     },
     screens: { h2: "실제 화면", more: "화면 보기", lead: (n, s, korean) => `${korean ? "한국 " : ""}서비스 ${n}곳, ${s}장.`, rest: "홈, 검색, 상세, 빈 화면을 나란히 봅니다.", alt: (name, type) => `${name} ${type} 화면` },

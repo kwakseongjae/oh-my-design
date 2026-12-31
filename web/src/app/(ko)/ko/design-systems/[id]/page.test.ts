@@ -133,7 +133,7 @@ describe("Korean item page body", () => {
 
   it("speaks Korean around the reference's own values", async () => {
     const html = await render("pixiv");
-    for (const heading of ["타이포그래피", "버튼과 부품", "이렇게 부탁해 보세요", "쓰던 에이전트에 연결하세요", "비슷한 기업"]) expect(html, heading).toContain(`>${heading}</h2>`);
+    for (const heading of ["타이포그래피", "컴포넌트", "이렇게 부탁해 보세요", "쓰던 에이전트에 연결하세요", "비슷한 기업"]) expect(html, heading).toContain(`>${heading}</h2>`);
     expect(html).toContain("#0096fa");
   });
 
