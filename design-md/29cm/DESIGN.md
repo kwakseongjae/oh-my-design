@@ -495,7 +495,7 @@ The captured radius vocabulary is 2px, 4px, 10px, and 9999px, plus square 0px su
 
 ### Columns and margins
 
-- www.29cm.co.kr, 1440 wide: pictures covered 46% of the page when it was read
+- www.29cm.co.kr, 1440 wide: pictures covered 46% of the first 12000px, all that was read of a page 12659px tall
 - www.29cm.co.kr/best-products, 390 wide: pictures covered 0% of the page when it was read
 - www.29cm.co.kr/products/3970725, 390 wide: content 350px; 20px from the edge; 16px between blocks
 - www.29cm.co.kr/29magazine, 390 wide: content 350px; 20px from the edge; 20px between blocks; pictures covered 23% of the page when it was read

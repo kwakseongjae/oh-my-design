@@ -564,7 +564,7 @@ The paddings read are 4, 8, 12, 16, 24 and 32px. The 6px 23px of the large butto
 
 - www.notion.com, 1440 wide: content 1252px; 94px from the edge; 160px between blocks; pictures covered 26% of the page when it was read
 - www.notion.com/pricing, 390 wide: content 358px; 16px from the edge; pictures covered 1% of the page when it was read
-- www.notion.com/templates, 390 wide: content 342px; 24px from the edge; 16, 72px between blocks; pictures covered 22% of the page when it was read
+- www.notion.com/templates, 390 wide: content 342px; 24px from the edge; 16, 72px between blocks; pictures covered 22% of the first 12000px, all that was read of a page 12875px tall
 - www.notion.com/help, 390 wide: content 342px; 24px from the edge; pictures covered 6% of the page when it was read
 
 ### Pictures

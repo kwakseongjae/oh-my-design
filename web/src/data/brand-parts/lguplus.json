@@ -75,7 +75,7 @@
   },
   "Switch, phone home": {
    "title": "전환 단추, 휴대폰 첫 화면",
-   "use": "아래 카드에 보일 요금제 종류를 고릅니다. 고른 것은 회색 바탕 위의 거의 검은 알약입니다.",
+   "use": "아래 카드에 보일 요금제 종류를 고릅니다. 회색 바탕 위에 놓이고, 선택한 항목은 검정에 가까운 짙은 회색입니다.",
    "on": "home-ground"
   },
   "Phone tile, phone home": {
@@ -90,7 +90,7 @@
   },
   "Filter, phone list": {
    "title": "조건 버튼, 휴대폰 목록",
-   "use": "배너 아래에 흰 알약 넷이 섭니다. 정해진 조건은 분홍 글자, 나머지는 회색 글자입니다.",
+   "use": "배너 아래에 흰색 알약 모양 버튼 네 개가 나란히 있습니다. 선택한 조건은 분홍 글자, 나머지는 회색 글자입니다.",
    "on": "tile-fill"
   },
   "Phone card with its monthly bill, phone list": {
@@ -100,7 +100,7 @@
   },
   "Chosen tab, roaming plans": {
    "title": "고른 탭, 로밍 요금제",
-   "use": "두 줄 글자를 담은 높은 카드에 진분홍 테두리를 두릅니다. 옆의 탭은 글자가 같고 테두리만 가는 회색입니다.",
+   "use": "두 줄 글자를 담은 높은 카드에 진분홍 테두리를 두릅니다. 옆 탭도 글자 스타일은 같고, 테두리만 가는 회색입니다.",
    "on": "canvas"
   },
   "Roaming plans": {
@@ -127,11 +127,13 @@
  "slots": {
   "name of the page": "화면 이름",
   "service": "서비스 이름",
+  "old price a month": "76,000",
+  "price a month": "61,000",
   "phone name": "휴대폰 이름",
   "storage": "256GB",
   "share of the phone": "휴대폰 36,000원",
   "share of the plan": "요금제 40,000원",
-  "number": "76,000",
+  "price of the bundle": "55,000",
   "gift": "사은품 10만원",
   "bundle name": "묶음 상품 이름",
   "one line about it": "상품을 설명하는 한 줄",
@@ -139,16 +141,17 @@
   "discounts on the phone": "-20,000원/월",
   "subsidy of the carrier": "-15,000원/월",
   "subsidy of the shop": "-5,000원/월",
-  "price of the phone": "휴대폰 총 할인가 1,200,000원",
   "plan name": "(요금제 이름)",
   "discounts on the plan": "-20,000원/월",
   "discount of a card": "ㄴ 제휴카드 할인",
   "amount of that discount": "-20,000원/월",
   "old price of the phone": "47,000",
   "phone a month": "27,000원/월",
+  "old price of the whole phone": "1,128,000",
+  "price of the whole phone": "648,000원",
   "old price of the plan": "69,000",
-  "plan a month": "49,000원/월",
   "old total": "116,000",
+  "plan a month": "49,000원/월",
   "total a month": "76,000",
   "sign of the AI helper": "AI 추천 표시",
   "first fact": "요금제의 특징",
@@ -156,6 +159,7 @@
   "third fact": "쓸 수 있는 나라",
   "group of passes": "상품 묶음 이름",
   "data": "10GB",
+  "price of a pass": "36,000원",
   "time left": "D-5",
   "kind of benefit": "혜택 종류",
   "subject": "분류",
@@ -175,8 +179,8 @@
   "Bundle tile, phone home": {
    "bundle name": [
     {
-     "ko": "온 가족이 함께 쓰는 휴대폰과 인터넷 묶음",
-     "en": "Phones and internet for the whole family together"
+     "en": "Internet and TV for the whole family at home",
+     "ko": "온 가족이 거실과 방에서 함께 쓰는 인터넷과 TV"
     }
    ]
   },
@@ -186,6 +190,50 @@
      "ko": "가방을 싸기 전에 가는 나라와 머무는 날을 먼저 확인해 보세요",
      "en": "Before you pack, check the country you are going to and how long you will stay"
     }
+   ],
+   "data": [
+    {
+     "en": "2GB",
+     "ko": "2GB"
+    },
+    {
+     "en": "10GB",
+     "ko": "10GB"
+    },
+    {
+     "en": "20GB",
+     "ko": "20GB"
+    },
+    {
+     "en": "40GB",
+     "ko": "40GB"
+    },
+    {
+     "en": "6GB",
+     "ko": "6GB"
+    }
+   ],
+   "price of a pass": [
+    {
+     "en": "19,000원",
+     "ko": "19,000원"
+    },
+    {
+     "en": "36,000원",
+     "ko": "36,000원"
+    },
+    {
+     "en": "52,000원",
+     "ko": "52,000원"
+    },
+    {
+     "en": "73,000원",
+     "ko": "73,000원"
+    },
+    {
+     "en": "28,000원",
+     "ko": "28,000원"
+    }
    ]
   },
   "Event card": {
@@ -193,6 +241,12 @@
     {
      "ko": "분류",
      "en": "Topic"
+    }
+   ],
+   "kind of benefit": [
+    {
+     "en": "Benefit",
+     "ko": "혜택 종류"
     }
    ]
   }

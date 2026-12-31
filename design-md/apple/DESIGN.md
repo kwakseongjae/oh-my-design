@@ -723,9 +723,9 @@ What changes with the script: Korean and Japanese get more line height at the sa
 ### Columns and margins
 
 - www.apple.com, 1440 wide: content 980px; 230px from the edge; 12px between blocks; pictures covered 62% of the page when it was read
-- www.apple.com/iphone, 390 wide: content 341px; 25px from the edge; pictures covered 15% of the page when it was read
-- www.apple.com/store, 390 wide: content 358px; 16px from the edge; pictures covered 21% of the page when it was read
-- www.apple.com/shop/buy-iphone, 390 wide: content 358px; 16px from the edge; pictures covered 20% of the page when it was read
+- www.apple.com/iphone, 390 wide: content 341px; 25px from the edge; pictures covered 15% of the first 12000px, all that was read of a page 32943px tall
+- www.apple.com/store, 390 wide: content 358px; 16px from the edge; pictures covered 21% of the first 12000px, all that was read of a page 29468px tall
+- www.apple.com/shop/buy-iphone, 390 wide: content 358px; 16px from the edge; pictures covered 20% of the first 12000px, all that was read of a page 29606px tall
 
 ### Pictures
 

@@ -506,7 +506,7 @@ Do not substitute an unavailable system font and call it Pretendard or `nskr`; d
 ### Columns and margins
 
 - m.lguplus.com/main, 390 wide: content 350px; 20px from the edge
-- m.lguplus.com/mobile/device/phone, 390 wide: content 308px; 41px from the edge; 20, 14px between blocks; pictures covered 6% of the page when it was read
+- m.lguplus.com/mobile/device/phone, 390 wide: content 308px; 41px from the edge; 20, 14px between blocks; pictures covered 6% of the first 12000px, all that was read of a page 16180px tall
 - m.lguplus.com/plan/roaming/all-plans, 390 wide: content 350px; 20px from the edge; pictures covered 6% of the page when it was read
 - m.lguplus.com/benefit-event/ongoing, 390 wide: content 348px; 21px from the edge; 16px between blocks; pictures covered 48% of the page when it was read
 
@@ -581,9 +581,9 @@ One phone of the weekly list: photo, tag, name, storage, the two shares, the old
   - text (storage): tile-meta · #6a7581 · 2.5px after the one before
   - text (share of the phone): tile-share · cool-grey
   - text (share of the plan): tile-share · cool-grey · 4px after the one before
-  - text (number): tile-meta · #6a7581 · line-through
+  - text (old price a month): tile-meta · #6a7581 · line-through
   - row: gap 2px · -0.5px after the one before
-    - text (number): tile-price · charcoal
+    - text (price a month): tile-price · charcoal
     - text "원/월": filter line 25px · charcoal
 
 ### Bundle tile, phone home
@@ -596,7 +596,7 @@ Internet and TV as one offer: a blue tag for the gift, the name, one line about 
   - text (bundle name): tile-price · charcoal · 2 lines
   - text (one line about it): tile-text · charcoal · 3.5px after the one before
   - row: gap 2px · 12.9px after the one before
-    - text (number): home-price · charcoal
+    - text (price of the bundle): home-price · charcoal
     - text "원/월": event-section · charcoal
   - text (price after discounts): 14px/600 · discount-pink · 5px after the one before
 
@@ -650,8 +650,10 @@ One phone of the list. Tag, name, storage, colours and photo stand over a grey f
         - row: full · pushed apart
           - text "ㄴ유통망지원금": bill-line · bill-detail
           - text (subsidy of the shop): bill-line · bill-detail
-        - box: full × 24px · pad 4.6px 0px 5px · fill bill-strip · corner 4px
-          - text (price of the phone): 12px/400 line 14.4px track -0.32px · bill-detail · centre
+        - box: full × 24px · content in the middle · gap 8px · row · fill bill-strip · corner 4px
+          - text "휴대폰 총 할인가": 12px/400 line 14.4px track -0.32px · bill-detail
+          - text (old price of the whole phone): 12px/400 line 14.4px track -0.32px · bill-detail · line-through
+          - text (price of the whole phone): 12px/400 line 14.4px track -0.32px · bill-detail · 6px after the one before
         - row: full · gap 3px · pushed apart after 1 · 11.6px after the one before
           - text "요금제": bill-name · ink
           - text (old price of the plan): old-price · ink · line-through
@@ -706,7 +708,7 @@ Three facts with icons in colour, then one row for each pass: a ticket with its 
     - picture (drawing: ticket with a number, square, by the company): 72px × 72px · ground #f4f6f7
     - column: gap 4px
       - text (data): 12px/500 line 18px track -0.32px · cool-grey
-      - text (price): pass-price · charcoal
+      - text (price of a pass): pass-price · charcoal
     - icon (chevron-right, regular): 8px × 13px · #999999 · 9px after the one before
     - box: 56px × 34px · pad 8px 0px · fill primary · corner 6px
       - text "신청": event-date · canvas · centre
@@ -716,7 +718,7 @@ Three facts with icons in colour, then one row for each pass: a ticket with its 
       - picture (drawing: ticket with a number, square, by the company): 72px × 72px · ground #f4f6f7
       - column: gap 4px
         - text (data): 12px/500 line 18px track -0.32px · cool-grey
-        - text (price): pass-price · charcoal
+        - text (price of a pass): pass-price · charcoal
       - icon (chevron-right, regular): 8px × 13px · #999999 · 8.5px after the one before
       - box: 56px × 34px · pad 8px 0px · fill primary · corner 6px
         - text "신청": event-date · canvas · centre

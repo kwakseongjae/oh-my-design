@@ -364,6 +364,7 @@ describe("what the front page of a dark site showed", () => {
     const draw = (lines: string[]) => drawing(["- part: 200px × 40px · gap 16px · row", ...lines].join("\n"), look, kept)!.html, own = draw(['  - text "Featured": 14px/400 · #111111', '  - 3 × text "SaaS | AI | Fintech": 14px/400 · #111111', "  - text (name): 14px/400 · #111111"]);
     for (const w of ["Featured", "SaaS", "AI", "Fintech"]) expect(new RegExp(`<span style="([^"]*)">${w}<`).exec(own)![1]).toContain("flex:none"); expect(/<span style="([^"]*)">Name</.exec(own)![1]).not.toContain("flex:none");
   });
+  it("does not end a centred name in dots for a hair", () => { const html = drawing(["- part: 100px × 100px · pad 25px", "  - text (name): 15px/500 line 15px · #111111 · centre"].join("\n"), look, kept)!.html; expect(html).toContain("max-width:calc(100% + 4px);text-align:center"); });
   it("shows a plain tile where none of our pictures fits, never another subject", () => {
     const at = (more: string) => drawing(["- part: 300px × 200px", `  - picture (photo: shoe being made, wide, by the company): 300px × 100px${more}`].join("\n"), look, kept)!; for (const more of ["", " · ground #ececec"]) { expect(at(more).html).not.toContain("<img"); expect(at(more).without.join()).toContain("shoe being made"); } expect(at(" · ground #ececec").html).toContain("background:#ececec");
   });

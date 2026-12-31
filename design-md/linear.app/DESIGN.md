@@ -398,7 +398,7 @@ Neon lime is retained only as a captured customer-card editorial sibling, not a 
 
 - linear.app, 1440 wide: content 1344px; 48px from the edge; 96px between blocks; pictures covered 28% of the page when it was read
 - linear.app/pricing, 390 wide: content 342px; 24px from the edge; 64px between blocks; pictures covered 0% of the page when it was read
-- linear.app/changelog, 390 wide: content 342px; 24px from the edge; 20, 32px between blocks; pictures covered 10% of the page when it was read
+- linear.app/changelog, 390 wide: content 342px; 24px from the edge; 20, 32px between blocks; pictures covered 10% of the first 12000px, all that was read of a page 23227px tall
 - linear.app/customers, 390 wide: content 342px; 24px from the edge; pictures covered 13% of the page when it was read
 
 ### Pictures

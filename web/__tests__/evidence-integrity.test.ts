@@ -212,7 +212,8 @@ describe("evidence integrity — the cheap paths back to green stay closed", () 
     // 144 -> 143 (2026-12-29): karrot, SEED V3's published durations and curves in place of invented ones.
     // 143 -> 142 (2026-12-29): netflix, read for the first time; its timings for hover previews had no source.
     // 142 -> 140 (2026-12-29): nike and starbucks, read for the first time.
-    expect(flagged.length).toBe(140);
+    // 140 -> 139 (2026-12-31): socar, its reasoned durations and curves went to the record; the transitions that were measured stay.
+    expect(flagged.length).toBe(139);
 
     // The two references that handle this correctly must stay off the worklist,
     // otherwise the advisory punishes the behaviour it is meant to produce.

@@ -457,7 +457,7 @@ The pages speak to guests who order for now and to members of Rewards at three l
 | `reserve` | `#171717` | card of Reserve status |
 | `on-reserve` | `#f7f0e4` | text on the green and the near-black card |
 
-Text on white is black with alpha: `rgba(0, 0, 0, 0.87)` for heads and text, `rgba(0, 0, 0, 0.58)` for links of the footer and the kinds in the menu.
+Text on white is black with alpha: `rgba(0, 0, 0, 0.87)` for heads, text and, on a phone 390px wide on 2026-12-31, the kinds in the menu; `rgba(0, 0, 0, 0.58)` for links of the footer on a desktop 1440px wide.
 
 ## Typography
 

@@ -622,7 +622,7 @@ The desktop values above were read on three product pages at 1440 wide. What was
 
 - www.hyundai.com/kr/ko/e, 1440 wide: content 1120px; 160px from the edge
 - www.hyundai.com/kr/ko/e/all-vehicles, 390 wide: content 360px; 15px from the edge; 50px between blocks; pictures covered 25% of the page when it was read
-- www.hyundai.com/kr/ko/e/vehicles/ioniq5/intro, 390 wide: content 360px; 15px from the edge; pictures covered 56% of the page when it was read
+- www.hyundai.com/kr/ko/e/vehicles/ioniq5/intro, 390 wide: content 360px; 15px from the edge; pictures covered 56% of the first 12000px, all that was read of a page 25448px tall
 - www.hyundai.com/kr/ko/e/vehicles/estimation/model, 390 wide: content 360px; 15px from the edge; 13px between blocks; pictures covered 7% of the page when it was read
 
 ### Pictures
@@ -720,11 +720,11 @@ Sand instead of white: the logo, the chosen model with a small arrow, and the tw
     - text (model name): 16px/500 line 16px track -0.4px · ink
     - icon (chevron-down, fill): 7px × 4.5px · ink
   - row: gap 50px
-    - box: 141.8px × 20px · pad left 3px · gap 20px · row · line 0 | 1px solid rgba(0, 0, 0, 0.3) | 0 | 0
+    - box: 141.8px × 20px · pad left 3px · gap 24px · row · line 0 | 1px solid rgba(0, 0, 0, 0.3) | 0 | 0
       - text (first step): 14px/400 line 14px track -0.4px · ink
       - text "모델 선택": 14px/400 line 14px track -0.4px · ink
     - text (second step): 14px/400 line 14px track -0.4px · rgba(0, 0, 0, 0.5)
-    - text "내 차 만들기": 14px/400 line 14px track -0.4px · rgba(0, 0, 0, 0.5) · 20px after the one before
+    - text "내 차 만들기": 14px/400 line 14px track -0.4px · rgba(0, 0, 0, 0.5) · 23.5px after the one before
 
 ### Trim card, configurator
 
@@ -749,11 +749,21 @@ One trim, wide as the phone: name and round check, the two prices, the car, the 
         - text (wheels): 16px/400 line 26px · ink
         - text "기본 적용": phone-text line 14px · #676767
     - box: full × 173px · pad 22px 0px 28px · row · fill on-primary · corner 5px
-      - 3 × box: 84.5px × 123px · pad 0px 0px 18px · gap 8px
+      - box: 84.5px × 123px · pad 0px 0px 18px · gap 8px
         - box: 43px × 22px · content in the middle · row · fill tag-off · corner 3px · centre
           - text "미적용": status-tag · tag-off-ink
         - picture (drawing: car in grey lines, square, by the company): 42px × 42px · ground on-primary · centre
         - text (equipment): option-name · ink · centre · 15px after the one before
+      - box: 84.5px × 123px · gap 8px
+        - box: 43px × 22px · content in the middle · row · fill tag-off · corner 3px · centre
+          - text "미적용": status-tag · tag-off-ink
+        - picture (drawing: car under sound waves, square, by the company): 42px × 42px · ground on-primary · centre
+        - text (equipment): option-name · ink · 2 lines · centre · 15px after the one before
+      - box: 84.5px × 123px · gap 8px
+        - box: 43px × 22px · content in the middle · row · fill tag-off · corner 3px · centre
+          - text "미적용": status-tag · tag-off-ink
+        - picture (drawing: framed car from above, square, by the company): 42px × 42px · ground on-primary · centre
+        - text (equipment): option-name · ink · 2 lines · centre · 15px after the one before
       - box: 84.5px × 123px · gap 8px
         - box: 56px × 22px · content in the middle · row · fill tag-change · corner 3px · centre
           - text "변경 가능": status-tag · tag-change-ink
@@ -797,7 +807,7 @@ Quote, advice, test drive and more in one row at the foot of the first screen: a
 
 - part: 100px × 100px · pad 25px 25px 2.3px · gap 8px
   - picture (drawing: car with a coin, square, by the company): full × 50px
-  - text (task): quick-action · shortcut-ink
+  - text (task): quick-action · shortcut-ink · centre
 
 ### Choice by age, desktop home
 

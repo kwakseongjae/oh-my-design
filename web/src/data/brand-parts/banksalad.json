@@ -120,9 +120,9 @@
   "monthly benefit": "월 최대 혜택 45,000원",
   "yearly fee": "연회비 15,000원",
   "spending asked for": "전월실적 30만원 이상",
-  "first benefit": "편의점 5%",
-  "second benefit": "대중교통 10%",
-  "offer": "캐시백 행사",
+  "first benefit": "혜택 이름 5%",
+  "second benefit": "혜택 이름 10%",
+  "offer": "행사 이름",
   "lender": "금융사 이름",
   "loan name": "대출 상품 이름",
   "rank": "1",
@@ -134,6 +134,20 @@
   "notice": "안내 문장"
  },
  "samples": {
+  "Card row, card list": {
+   "first benefit": [
+    {
+     "en": "Benefit 5%",
+     "ko": "혜택 이름 5%"
+    }
+   ],
+   "second benefit": [
+    {
+     "en": "Benefit 10%",
+     "ko": "혜택 이름 10%"
+    }
+   ]
+  },
   "Loan row, loan list": {
    "way to apply": [
     {
