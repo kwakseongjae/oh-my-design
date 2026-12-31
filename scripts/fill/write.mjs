@@ -11,6 +11,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseV3, splitFrontmatter } from "../../web/scripts/lib/design-md-v3.mjs";
+import { INDEXED_STATE_KEYS } from "../../web/scripts/lib/reference-quality.mjs";
 import { readReferenceSource } from "../../web/scripts/lib/reference-source.mjs";
 import { contrastGaps, runLint } from "../design-md-v3/convert-legacy.mjs";
 import { renderReference, writeReference } from "../design-md-v3/writer.mjs";
@@ -152,7 +153,8 @@ export function prepare(id, c, { record } = {}) {
   const SENTENCES = { components: ["use", "states"], typography: ["use"] }, sentence = (m) => /^(components|typography)\.(.+)\.(\w+)$/.exec(m.at ?? "");
   for (const m of c.moves) { const [path, group, name, k] = sentence(m) ?? []; if (!path) continue; const old = tokens[group]?.[name]?.[k]; if (!SENTENCES[group].includes(k)) problems.push(`${path} is a value, not a sentence: only ${SENTENCES[group].join(" and ")} can be written anew`); else if (typeof old !== "string") problems.push(`there is no ${path} to move`); else if (!m.put?.trim() || !m.from) problems.push(`${path} needs new words ("put") and the page that bears them out ("on")`); else if (old !== m.put) { over(`\`${name}\`, ${k}`, old); tokens[group][name][k] = m.put; editorial(path, m.from); named.add(path); } }
   // The account of a control's states: the states themselves are fields beside it. Where there are none, a few words of ours stay.
-  const STATES = ["hover", "pressed", "active", "focus", "disabled", "selected", "checked"]; for (const [name, x] of Object.entries(tokens.components ?? {})) { if (String(x.states ?? "").length <= LONG_STATES || !AUDIT.test(x.states)) continue; const has = STATES.some((k) => x[k]); if (!has && !c.short[name]) { problems.push(`${name}: its states stand only in a long account; give a few words for it under "short"`); continue; } over(`\`${name}\`, states`, x.states); named.add(`components.${name}.states`); if (has) { delete x.states; delete v2.claims[`tokens.components.${name}.states`]; } else x.states = c.short[name]; }
+  // A chosen look is no state in use: the catalogue's own rule asks for one of these, or for words.
+  for (const [name, x] of Object.entries(tokens.components ?? {})) { if (String(x.states ?? "").length <= LONG_STATES || !AUDIT.test(x.states)) continue; const has = [...INDEXED_STATE_KEYS].some((k) => x[k]); if (!has && !c.short[name]) { problems.push(`${name}: its states stand only in a long account; give a few words for it under "short"`); continue; } over(`\`${name}\`, states`, x.states); named.add(`components.${name}.states`); if (has) { delete x.states; delete v2.claims[`tokens.components.${name}.states`]; } else x.states = c.short[name]; }
   // A second run finds things moved already: what stands in the evidence, or has its new words in the file, is done.
   const kept = record ?? (existsSync(join(dir, ".verification.md")) ? readFileSync(join(dir, ".verification.md"), "utf8") : ""), mine = signedIn(kept), done = (at, put) => (put ? body.includes(put) : kept.includes(/^#/.test(at) ? `### From: ${at.replace(/^#+ /, "")}\n` : at));
   // New words for an old line can hold only the colours that are in the file.

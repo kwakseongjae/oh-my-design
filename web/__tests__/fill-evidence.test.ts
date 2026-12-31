@@ -233,7 +233,7 @@ describe("what lies where, in a part", () => {
     const bubble = said(tree(350, 621, [box([21, 175, 308, 362], 2, "#f1f2f5", [say([40, 190, 100, 20], 3, "Bill")]), box([230, 525, 99, 30], 9, "#000000", [say([240, 530, 79, 20], 10, "Sold out")]), box([21, 551, 308, 42], 4, "#ffffff", [say([140, 561, 70, 21], 5, "Tell me")])])); expect(bubble.find((l) => l.includes("#000000"))).toMatch(/^ {2}- box: 99px × 30px .*laid over at bottom 66px right 21px$/);
   });
   it("in the middle of it, and under it", () => { const seal = said(tree(300, 200, [box([20, 20, 260, 80], 2, "#ffffff"), box([20, 100, 260, 80], 3, "#eeeeee"), box([130, 80, 40, 40], 8, "#ff0000")])); expect(seal.at(-1)).toBe("  - box: 40px × 40px · fill #ff0000 · laid over in the middle"); const low = said(tree(300, 200, [box([100, 60, 180, 90], 2, "#ff0000"), say([20, 80, 200, 20], 5, "One line"), say([20, 110, 200, 20], 6, "Another")])); expect(low.at(-1)).toBe("  - box: 180px × 90px · fill #ff0000 · laid under at bottom 50px right 20px"); });
-  it("and is drawn there, out of the row", () => { const html = draw(said(tree(360, 594, [...PAIR, ...ARROWS]))).html; for (const side of ["left", "right"]) expect(html.match(new RegExp(`position:absolute;top:0;bottom:0;margin-top:auto;margin-bottom:auto;height:fit-content;${side}:0px`, "g"))).toHaveLength(1); expect(html).toMatch(/^<div style="[^"]*position:relative/); });
+  it("and is drawn there, out of the row", () => { const html = draw(said(tree(360, 594, [...PAIR, ...ARROWS]))).html; for (const side of ["left", "right"]) expect(html.match(new RegExp(`position:absolute;height:44px;top:0;bottom:0;margin-top:auto;margin-bottom:auto;${side}:0px`, "g"))).toHaveLength(1); expect(html).toMatch(/^<div style="[^"]*position:relative/); });
   it("gives a sign the distances of its ink, not of the room for a finger", () => { const bar = said(tree(390, 56, [say([20, 18, 60, 20], 2, "Home"), icon([262, 8, 40, 40], [270, 18, 24, 20], 3), icon([302, 8, 40, 40], [312, 18, 20, 20], 4), icon([342, 8, 40, 40], [353, 21, 18, 14], 5)])); expect(bar[0]).toContain("gap 18px"); expect(bar.join()).toContain("21px after the one before"); });
   it("writes no padding when there is none to name", () => { const lines = said({ ...tree(360, 60, []), tree: { box: [0, 0, 360, 60], z: 1, fill: "#f4f5f6", children: [say([0, 0, 120, 20], 2, "Name"), say([0, 40, 80, 20], 3, "Place")] } }); expect(lines[0]).not.toMatch(/pad\s*(?:·|$)/); });
   it("gives a line its length where the column around it has none", () => { const menu = said(tree(390, 55, [say([20, 18, 60, 20], 2, "Model"), { box: [350, 19, 20, 18], z: 3, children: [0, 8, 16].map((y) => ({ box: [350, 19 + y, 20, 2], z: 4, fill: "#000000" })) }])); expect(menu.at(-1)).toMatch(/3 × rule: 20px × 2px/); });
@@ -283,6 +283,13 @@ describe("a sign without a file", () => {
     const glyph = sign([13, 12, 18, 18], {}, "\ue600"); expect(glyph.kind).toBe("icon"); expect(glyph.ink).toMatchObject({ picture: "icon", ink: "#111111" }); expect(glyph.ink.text).toBeUndefined(); expect(glyph.texts).toEqual([]); expect(sign([13, 12, 18, 18], {}, "A").kind).toBeNull();
     const side = (name: string, w: string, c: string) => ({ [`border-${name}-width`]: w, [`border-${name}-style`]: "solid", [`border-${name}-color`]: c }), none = "rgba(0, 0, 0, 0)", black = "rgb(0, 0, 0)", arrow = sign([20, 20, 8, 5], { ...side("top", "5px", black), ...side("left", "4px", none), ...side("right", "4px", none) }); expect(arrow.kind).toBe("icon"); expect(arrow.ink).toMatchObject({ picture: "icon", ink: "#000000" }); expect(arrow.ink.line).toBeUndefined();
     expect(sign([20, 20, 80, 5], { ...side("top", "5px", black) }).kind).toBeNull();
+  });
+});
+
+describe("the account of a control's states", () => {
+  it("does not go away for a chosen look alone: whoever asks what was seen in use finds a few words", () => {
+    const c = { ...compile(), short: {} }, of = (short: object) => prepare("3o3", { ...c, short }) as Any; expect(of({}).problems.join()).toContain("topic-filter: its states stand only in a long account");
+    const made = of({ "topic-filter": "read at rest and chosen" }); expect(made.problems.filter((p: string) => p.includes("topic-filter"))).toEqual([]); if (made.made) expect(parseV3(made.made.designMd)!.frontmatter.components["topic-filter"]).toMatchObject({ states: "read at rest and chosen" });
   });
 });
 

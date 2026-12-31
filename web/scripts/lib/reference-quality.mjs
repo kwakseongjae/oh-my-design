@@ -36,7 +36,7 @@ const OBSERVED_STATE_KEYS = new Set(["hover", "pressed", "focus", "active", "dis
  * gate with a prose `states` string alone. Enforcement waits for the recovery
  * work; detection ships now so that work has a worklist.
  */
-const INDEXED_STATE_KEYS = new Set(["hover", "pressed", "focus", "active", "disabled", "checked", "error"]);
+export const INDEXED_STATE_KEYS = new Set(["hover", "pressed", "focus", "active", "disabled", "checked", "error"]);
 /**
  * How long an observation stays citable, by the kind of thing observed.
  *

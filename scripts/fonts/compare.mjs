@@ -53,7 +53,7 @@ export async function compare(key, { cacheDir = defaultCacheDir(), sheetDir = nu
   // A face is offered for the scripts it is listed under; one listed for the target's other script is offered for Latin
   // too, because a page that already loads it needs no second face.
   const offered = (c) => target.scripts.filter((s) => c.scripts.includes(s) || (s === "latin" && target.scripts.some((t) => t !== "latin" && c.scripts.includes(t))));
-  const pool = WIDE.filter((c) => offered(c).length && c.genres.some((g) => target.genres.includes(g)) && c.family !== target.sameAs && (!target.only || c.provider === target.only));
+  const pool = WIDE.filter((c) => offered(c).length && c.genres.some((g) => target.genres.includes(g)) && c.family !== target.sameAs && (!target.only || c.provider === target.only) && (!target.among || target.among.includes(c.family)));
   const drawAt = (w) => target.drawAt?.[w] ?? w;
   const needed = pool.map((c) => ({ ...c, files: c.weights.variable ? c.files : c.files.filter((f) => target.weights.some((w) => nearest(c, drawAt(w)) === f.weight)) }));
   const files = await ensureCandidateFiles(cacheDir, needed);
