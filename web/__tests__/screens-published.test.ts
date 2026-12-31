@@ -264,8 +264,7 @@ describe("published: the pages", () => {
   it("/ko/screens: small renditions (else stills) from our own /screens-img path (never the store's host), the rights and takedown lines, no e-mail while none is set", () => {
     publish();
     const html = renderToStaticMarkup(createElement(KoScreensPage));
-    // 29cm's small rendition is older than its still, so the still itself stands there
-    expect(html).toContain('src="/screens-img/29cm/390-home.jpg"');
+    expect(html).toContain('src="/screens-img/karrot/390-home.thumb.jpg"');
     expect(html).toContain('src="/screens-img/29cm/390-home.jpg"');
     expect(html).not.toContain("store.example");
     expect(html).not.toContain("/screens-local/");
@@ -320,7 +319,8 @@ describe("published: the pages", () => {
   it("the home prints /screens-img, never the store's host", () => {
     publish();
     const html = home();
-    expect(html).toContain('src="/screens-img/karrot/390-home.thumb.jpg"');
+    // 29cm's small rendition is older than its still, so the still itself stands there
+    expect(html).toContain('src="/screens-img/29cm/390-home.jpg"');
     expect(html).not.toContain("store.example");
     expect(html).not.toContain("/screens-local/");
   });
