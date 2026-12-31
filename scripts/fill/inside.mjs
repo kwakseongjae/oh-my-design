@@ -159,12 +159,14 @@ export const textsOf = (n) => [...(n.kind === "text" ? [n] : []), ...[...(n.chil
 const sketchesOf = (n) => [...(n.kind === "icon" ? [n.sketch] : []), ...(n.children ?? []).flatMap(sketchesOf)];
 /** Two icons are one drawing when their sketches hardly differ; one without a sketch is taken for the same. */
 const drawnAlike = (a, b) => { const p = sketchesOf(a), q = sketchesOf(b); return p.every((s, i) => !s || !q[i] || [...s].reduce((n, c, k) => n + Math.abs(parseInt(c, 16) - parseInt(q[i][k], 16)), 0) / (64 * 15) < 0.12); };
+/** One size is written for all of them, so all have it: boxes, pictures and lines as large as each other, and those in them. */
+const sizedAlike = (a, b) => (!["box", "picture", "rule"].includes(a.kind) || [0, 1].every((i) => near(sizeOf(a)[i], sizeOf(b)[i], 1))) && (a.children ?? []).every((k, i) => !b.children?.[i] || sizedAlike(k, b.children[i]));
 /** What repeats is said once, with how many. */
 function repeat(node) {
   for (const k of [...(node.children ?? []), ...(node.over ?? [])]) repeat(k);
   const list = node.children ?? [], out = [], signs = list.map(signature);
   for (let i = 0; i < list.length;) {
-    let best = null; for (const p of [1, 2, 3]) { let n = 1; if (list.slice(i + 1, i + p).some((k) => k.pushed)) break; while (i + (n + 1) * p <= list.length && signs.slice(i, i + p).every((s, k) => s === signs[i + n * p + k] && !list[i + n * p + k].pushed && drawnAlike(list[i + k], list[i + n * p + k]))) n++; if (n >= (p === 1 ? 3 : 2) && (!best || n * p > best.n * best.p)) best = { n, p }; }
+    let best = null; for (const p of [1, 2, 3]) { let n = 1; if (list.slice(i + 1, i + p).some((k) => k.pushed)) break; while (i + (n + 1) * p <= list.length && signs.slice(i, i + p).every((s, k) => s === signs[i + n * p + k] && !list[i + n * p + k].pushed && drawnAlike(list[i + k], list[i + n * p + k]) && sizedAlike(list[i + k], list[i + n * p + k]))) n++; if (n >= (p === 1 ? 3 : 2) && (!best || n * p > best.n * best.p)) best = { n, p }; }
     // A row that ends without its last divider still repeats.
     if (!best) { out.push(list[i++]); continue; }
     const unit = list.slice(i, i + best.p), all = list.slice(i, i + best.n * best.p), flow = node.flow ?? node.kind;
