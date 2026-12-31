@@ -1,0 +1,44 @@
+/* /ko/try/print: one A4. Paper is white in both schemes, so its colours are steps of the ramp, which stay light; the bar above it is the site's. */
+.sheet-page{padding:0 14px 60px;background:var(--sq-panel)}
+.sheet-tools{display:flex;justify-content:space-between;width:100%;max-width:794px;margin:0 auto;padding:22px 0}
+.sheet-tools .kit-pill:not(.kit-pill-primary){--pill:var(--sq-card)}
+.sheet{--ink:var(--sq-n900);--ink-2:var(--sq-n600);display:flex;flex-direction:column;width:100%;max-width:794px;margin:0 auto;padding:54px 56px 44px;background:var(--sq-plate);color:var(--ink);letter-spacing:-.01em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet header{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.kit .sheet h1{font-size:40px;font-weight:700;line-height:1.14}
+.sheet header p{font-size:13px;line-height:1.6;color:var(--ink-2);text-align:right}
+.sheet ol{flex:1;display:flex;flex-direction:column}
+.sheet li{flex:1;display:grid;grid-template-columns:34px minmax(0,1fr) 196px;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--sq-n200);break-inside:avoid}
+.sheet em{font-size:18px;font-style:normal;font-weight:700}
+.kit .sheet h2{margin-bottom:6px;font-size:18px;font-weight:680;letter-spacing:-.02em;line-height:1.35;text-align:left}
+.sheet h2::before{content:"";display:inline-block;width:15px;height:15px;margin-right:7px;border:1.6px solid var(--sq-n400);border-radius:4px;vertical-align:-2px}
+.sheet li p{font-size:14.5px;line-height:1.6}
+.sheet-pic{display:flex;justify-content:center;align-items:center;gap:7px;height:138px;border-radius:14px;overflow:hidden;background:var(--sq-n100)}
+.sheet-pic img{display:block;height:112px;border-radius:7px}
+.sheet-pic[data-kind="screens"]{align-items:flex-start;padding-top:14px}
+.sheet-pic[data-kind="screens"] img{width:52px;height:auto}
+.sheet-pic[data-kind="slide"] img{width:172px;height:auto}
+.sheet-pic[data-kind="address"]{background:var(--sq-p100);font-size:15px;font-weight:700}
+.sheet-blank{display:inline-block;width:60px;border-bottom:1px solid var(--ink)}
+.sheet-blank[data-wide]{width:210px}
+.sheet footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:16px;border-top:1px solid var(--ink);font-size:13px;line-height:1.5;color:var(--ink-2)}
+.sheet footer b{font-size:15px;color:var(--ink)}
+
+@media screen and (min-width:823px){
+  .sheet{min-height:1123px}
+}
+@media screen and (max-width:760px){
+  .sheet{padding:30px 20px 26px}
+  .kit .sheet h1{font-size:30px}
+  .sheet li{grid-template-columns:20px minmax(0,1fr);gap:14px;padding:22px 0}
+  .sheet-pic{grid-column:2}
+  .sheet-blank[data-wide]{width:150px}
+  .sheet footer{flex-direction:column;align-items:flex-start;gap:4px}
+}
+
+@page{size:A4;margin:14mm 15mm 12mm}
+@media print{
+  html,body{height:auto!important;min-height:0!important;background:#fff}
+  body>:not(.sheet-page),.sheet-tools{display:none!important}
+  .sheet-page{padding:0;background:#fff}
+  .sheet{max-width:none;height:268mm;padding:0}
+}

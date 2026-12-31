@@ -42,6 +42,8 @@ const DRAW = {
   connect: (lines) => beside(lines, grid([...AGENTS.map(([file, share]) => `<span class="tile" style="--s:108px;--c:#bdbdca"><img src="${asset(file)}" style="width:${share}%;height:${share}%;border-radius:${share === 100 ? 28 : 0}px"></span>`), '<span class="tile ours" style="--s:108px;--c:#6749e2"></span>'])),
   // No company's screen: only the shape of one.
   screens: (lines) => beside(lines, `<div class="phones">${"<b><s></s><s></s><s></s><s></s><s></s></b>".repeat(3)}</div>`),
+  // Three of the results on the page itself (public/try).
+  try: (lines) => beside(lines, `<div class="phones">${["karrot", "baemin", "netflix"].map((k) => `<b><img src="${asset(`try/${k}.webp`)}"></b>`).join("")}</div>`),
 };
 
 const NOTO = '@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&family=Noto+Sans+TC:wght@700&display=block");';
@@ -71,7 +73,8 @@ h1{font-size:92px;font-weight:700;letter-spacing:-.045em;line-height:1.14;word-b
 .phones b{position:absolute;display:grid;align-content:start;gap:14px;width:236px;height:480px;padding:26px 20px;border-radius:38px;background:#fff;box-shadow:0 0 0 1px rgba(19,19,26,.08),0 40px 70px -30px rgba(19,19,26,.28)}
 .phones b:nth-child(1){left:0;top:66px;rotate:-5deg}.phones b:nth-child(3){right:0;top:66px;rotate:5deg}.phones b:nth-child(2){left:152px;top:14px;z-index:1;background:#6749e2}
 .phones s{height:44px;border-radius:14px;background:#f3f2f8}.phones b:nth-child(2) s{background:rgba(255,255,255,.2)}
-.phones s:nth-child(1){width:58%;height:26px}.phones s:nth-child(2){height:128px}.phones s:nth-child(5){height:54px;margin-top:10px;background:#6749e2}.phones b:nth-child(2) s:nth-child(5){background:#fff}`;
+.phones s:nth-child(1){width:58%;height:26px}.phones s:nth-child(2){height:128px}.phones s:nth-child(5){height:54px;margin-top:10px;background:#6749e2}.phones b:nth-child(2) s:nth-child(5){background:#fff}
+.phones b:has(img){padding:0;overflow:hidden}.phones img{display:block;width:100%}`;
 
 const out = path.join(WEB, "public/og"), work = path.join(WEB, "node_modules/.cache/share-cards");
 fs.mkdirSync(out, { recursive: true });

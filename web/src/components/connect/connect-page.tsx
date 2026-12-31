@@ -44,6 +44,7 @@ export function ConnectPage({ locale }: { locale: PageLocale }) {
             </div>
           </section>
           <AgentChooser choices={choices} start={AGENTS.findIndex((a) => a.id === FIRST_AGENT.connect)} label={t.agents} said={COPY_SAID[locale]} />
+          {t.next ? <p className="kit-note">{t.next.before}<Link href={t.next.href} prefetch={false}>{t.next.label}</Link>{t.next.after}</p> : null}
           <p className="kit-note">{t.privacy} <Link href={t.privacyLink.href} prefetch={false}>{t.privacyLink.label}</Link></p>
         </div>
       </main>
