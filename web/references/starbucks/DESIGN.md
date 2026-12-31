@@ -365,7 +365,7 @@ The home page is a stack of wide parts, each half photo and half flat colour: cr
 
 This is our reading of the screens, not the company's own words.
 
-The look, the colours by role and the parts in this file were read on 30 December 2026 on starbucks.com, the edition for the United States: the home page on a desktop and on a phone, the menu and the Rewards page on a phone. The cookie notice was left as it was and is not described. The page of a single drink, the bag and the app were not read. about.starbucks.com refused, and the Korean site is not part of this file.
+The look, the colours by role and the parts in this file were read on 31 December 2026 on starbucks.com, the edition for the United States: the home page on a desktop and on a phone, the menu and the Rewards page on a phone. The cookie notice was left as it was and is not described. The page of a single drink, the bag and the app were not read. about.starbucks.com refused, and the Korean site is not part of this file.
 
 ### Primary tasks
 

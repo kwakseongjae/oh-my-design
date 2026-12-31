@@ -319,7 +319,7 @@ The home page is black; behind the row of popular live channels lies a dark red 
 
 This is our reading of the screens, not the company's own words.
 
-The look, the colours by role and the parts in this file were read on 30 December 2026 on tving.com, signed out: the home page and a live channel on a desktop, the sign-in page and the KBO page on a phone. Nothing was pressed, and the advertisements on the pages are not described. The page of a show, the search and the app were not read. brand.tving.com leads to Figma, which is closed to automatic reading, so what TVING publishes about its brand was not read.
+The look, the colours by role and the parts in this file were read on 31 December 2026 on tving.com, signed out: the home page and a live channel on a desktop, the sign-in page and the KBO page on a phone. Nothing was pressed, and the advertisements on the pages are not described. The page of a show, the search and the app were not read. brand.tving.com leads to Figma, which is closed to automatic reading, so what TVING publishes about its brand was not read.
 
 ### Primary tasks
 
@@ -638,7 +638,7 @@ The other ways to sign in, under the button to join and in its shape. Those that
 - Padding: 17.5956px 200.204px 19.8px
 - Height: 57px
 - Font: 19.8px / 700 / 19.8px Pretendard
-- Use: `home::[data-omd-capture="11"]`, 529px × 57px at top 459px on home and movie in July 2026. It was not on the home page on 30 December 2026.
+- Use: `home::[data-omd-capture="11"]`, 529px × 57px at top 459px on home and movie in July 2026. It was not on the home page on 31 December 2026.
 
 **Live white pill — observed default**
 - Background: #ffffff
@@ -647,7 +647,7 @@ The other ways to sign in, under the button to join and in its shape. Those that
 - Padding: 13.2px 26.4px
 - Height: 46px
 - Font: 16.5px / 700 / 18.975px Pretendard
-- Use: `surface-3::[data-omd-capture="11"]` on the live route in July 2026. It was not on the live page read on 30 December 2026.
+- Use: `surface-3::[data-omd-capture="11"]` on the live route in July 2026. It was not on the live page read on 31 December 2026.
 
 **Live round icon button — observed default**
 - Background: #27272e

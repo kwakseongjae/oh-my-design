@@ -317,6 +317,10 @@ describe("a step the file has", () => {
 
 describe("the day of a reading", () => {
   it("is the one in Seoul, in every claim and in the words of the page", () => { folder({ page: { read: "2026-12-30T19:20:37.777Z" } }); const c = compile({ colors: [{ at: "c1", name: "made-up-green", role: "accent", use: ko("the button") }] }); folder(); expect([c.read, c.colors[0].from.date, c.sweeps[0].date, c.layout[0].date]).toEqual(Array(4).fill("2026-12-31")); });
+  it("and a sentence with another one is told, to be held against it", () => {
+    folder({ page: { read: "2026-12-30T19:20:37.777Z" } }); const of = (en: string, ko_ = "2026년 12월 31일에 읽었습니다.") => compile({ look: { ...reading.look, scope: { en, ko: ko_ } } }).wide; expect(of("Read on 31 December 2026.")).toEqual([]); expect(of("Read in July 2026.")).toEqual([]); expect(of("Read on 30 December 2026.")).toEqual(["Read on 30 December 2026."]); expect(of("Read on 31 December 2026.", "2026년 12월 30일에 읽었습니다.")).toEqual(["2026년 12월 30일에 읽었습니다."]);
+    const moved = compile({ moves: [{ at: "- Old", put: "It was not there on December 30, 2026." }] }).wide; folder(); expect(moved).toEqual(["It was not there on December 30, 2026."]);
+  });
 });
 
 describe("the Korean of what a picture shows", () => {

@@ -296,7 +296,7 @@ The home page opens on the booking itself: one field for the time and one for th
 
 This is our reading of the screens, not the company's own words.
 
-The look, the colours by role and the parts in this file were read on 30 December 2026 on socar.kr, signed out: the home page on a desktop and on a phone, and on a phone the list of all cars and the booking page of one place. On the booking page the cars and prices lay further down than what was read, and the map itself is NAVER's, so only SOCAR's pins on it are described. The app was not read.
+The look, the colours by role and the parts in this file were read on 31 December 2026 on socar.kr, signed out: the home page on a desktop and on a phone, and on a phone the list of all cars and the booking page of one place. On the booking page the cars and prices lay further down than what was read, and the map itself is NAVER's, so only SOCAR's pins on it are described. The app was not read.
 
 ### Primary tasks
 

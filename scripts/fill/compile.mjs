@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fromLines, linesOf, marksOf } from "../../web/src/lib/parts/list.mjs";
 import { insideOf, textsOf, toLines } from "./inside.mjs";
-import { dayOf } from "./day.mjs";
+import { datesIn, dayOf } from "./day.mjs";
 import { lived, pagesOf, screensOf, slotsOf } from "./look.mjs";
 import { markFor } from "./marks.mjs";
 import { PERSON } from "./veil.mjs";
@@ -100,7 +100,9 @@ export function compile(home, published = {}, weighed = null) {
   const { look: { line, paragraph, points, scope } } = reading, said = [line, paragraph, ...points, scope, ...[...reading.colors, ...reading.type, ...(reading.rounded ?? []), ...reading.parts, ...(reading.controls ?? []), ...(reading.scales ?? [])].flatMap((x) => [x.name, x.title, x.use]), ...(reading.pictures ?? []).flatMap((p) => [p.where, p.note]), ...Object.values(reading.short ?? {})].filter(Boolean).map(both);
   for (const s of said) for (const words of [s.en, s.ko]) if (/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch|oklab)a?\(/i.test(words ?? "")) wrong.push(`"${words.slice(0, 70)}" has a colour in it that somebody typed; say its name`);
   // A claim about everything is usually wrong, and a size in a sentence was typed: both are held against the page once more.
-  const opening = [line, paragraph, ...points].flatMap((s) => both(s).en.split(/(?<=[.:;])\s+/)).filter((s) => /\b(?:never|only|every|always|nothing|all)\b/i.test(s)), wide = [...new Set([...opening, ...said.map((s) => s.en).filter((s) => /\d(?:\.\d+)?px\b/.test(s ?? ""))])];
+  // A date in our own words is a day of these readings, or it is held against them.
+  const days = new Set(screens.map((s) => dayOf(s.d.read))), otherDay = [...Object.values(reading.look).flat(), ...said, ...moves.map((m) => m.put)].flatMap((s) => (typeof s === "string" ? [s] : [s?.en, s?.ko])).filter((s) => typeof s === "string" && datesIn(s).some((d) => !days.has(d)));
+  const opening = [line, paragraph, ...points].flatMap((s) => both(s).en.split(/(?<=[.:;])\s+/)).filter((s) => /\b(?:never|only|every|always|nothing|all)\b/i.test(s)), wide = [...new Set([...opening, ...said.map((s) => s.en).filter((s) => /\d(?:\.\d+)?px\b/.test(s ?? "")), ...otherDay])];
   return { wrong, wide, toWeigh, plan, id: plan.id, sweeps: screens.map((s) => ({ screen: s.id, url: s.final, date: dayOf(s.d.read), hash: s.hash, width: s.d.page.width, kind: s.kind, system: s.kind === "design-system" ? null : agreement(home, plan.id, s.d.vars) })), moves, short: reading.short ?? {}, scales, rounded, controls, read: dayOf(screens[0].d.read), look: { line: both(reading.look.line), paragraph: both(reading.look.paragraph), points: reading.look.points.map(both), scope: reading.look.scope && both(reading.look.scope) }, colors, type, layout, states: statesOf(screens, reading.states, (v) => names.color(v) ?? v, unsaid), unsaid, parts, pictures: (reading.pictures ?? []).map((p) => ({ ...p, note: both(p.note) })) };
 }
 
