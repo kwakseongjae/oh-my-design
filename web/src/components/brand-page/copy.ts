@@ -186,8 +186,8 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       edition: (name, from) => `Drawn here as ${name}, the edition on ${from}.`, usedIn: (places) => `Where it is used: ${places}.`, seen: (d) => `${d.on === "apple" ? "Apple devices show it here" : "Devices that have it show it here"}, others ${d.instead}.`, unseen: "It cannot be drawn here.",
       set: (type, parts) => {
         const { set, lead, rows } = type;
-        const lines = parts ? "The words in the parts" : "The lines below";
-        if (parts && set.left === rows.length) return "The words in the parts are set in this site's own typeface: the company's cannot be drawn here.";
+        const lines = parts ? "The words in the components" : "The lines below";
+        if (parts && set.left === rows.length) return "The words in the components are set in this site's own typeface: the company's cannot be drawn here.";
         if (set.left === rows.length) return lead?.live ? "The file does not say which face each size is set in, so only the sizes are shown." : lead ? "This face cannot be drawn here, so only the sizes are shown." : "The typeface is not confirmed, so only the sizes are shown.";
         const web = list(set.web.map((n) => n || "the system font of your device"), " and "), names = list([...new Set(set.standins.flatMap((s) => s.names))], " and "), one = set.standins.length === 1 ? set.standins[0].face : null;
         const where = (on: "apple" | "some") => (on === "apple" ? "Apple devices" : "devices that have it");
@@ -215,7 +215,7 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
     shape: { spacing: "Spacing", corners: "Corners", shadows: "Shadows", pill: "pill", kinds: (n) => (n === 1 ? "One" : n === 2 ? "Two" : n === 3 ? "Three" : String(n)) },
     record: { colours: "Colours", role: { grounds: "Grounds", text: "Text", lines: "Lines", accents: "Accents", status: "Status" }, letter: "A", parts: "What its screens are made of", note: "Drawn from the values in the file. The words, pictures and icons in them are ours, not the company's.", waiting: "Words whose typeface has not arrived are set in this site's own.", noLogo: "Where a logo stands and we have no file of it, the place is empty." },
     parts: {
-      title: "Buttons and parts",
+      title: "Components",
       kind: { main: "Main button", secondary: "Second button", danger: "Delete button", button: "Button", input: "Field", badge: "Badge", tab: "Tab" },
       sample: { main: "Continue", secondary: "Cancel", danger: "Delete", button: "Continue", input: "Search", badge: "New", tab: "Home" },
       spec: (s) => [s.height, s.border ? `${s.border.split(/\s/)[0]} line` : !s.radius ? null : isRound(s.radius, s.height) ? "pill" : `corners ${s.radius}`].filter(Boolean).join(", "),
@@ -256,8 +256,8 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       edition: (name, from) => `여기서는 ${from}에 있는 ${name} 판으로 그렸습니다.`, usedIn: (places) => `${places}에 씁니다.`, seen: (d) => `${d.on === "apple" ? "Apple 기기" : "이 서체가 있는 기기"}에서는 이 서체로, 다른 기기에서는 ${d.instead} 서체로 보입니다.`, unseen: "여기서는 이 서체를 그릴 수 없습니다.",
       set: (type, parts) => {
         const { set, lead, rows } = type;
-        const lines = parts ? "부품 안의 글" : "아래 글";
-        if (parts && set.left === rows.length) return "회사의 서체를 여기서 그릴 수 없어서, 부품 안의 글은 이 사이트의 서체로 그렸습니다.";
+        const lines = parts ? "컴포넌트 안의 글" : "아래 글";
+        if (parts && set.left === rows.length) return "회사의 서체를 여기서 그릴 수 없어서, 컴포넌트 안의 글은 이 사이트의 서체로 그렸습니다.";
         if (set.left === rows.length) return lead?.live ? "크기마다 어느 서체를 쓰는지 확인되지 않아서 크기만 보여 줍니다." : lead ? "이 서체는 여기서 그릴 수 없어서 크기만 보여 줍니다." : "어떤 서체인지 확인되지 않아서 크기만 보여 줍니다.";
         const web = set.web.map((n) => n || "보는 기기의 시스템").join(", "), names = [...new Set(set.standins.flatMap((s) => s.names))].join(", "), one = set.standins.length === 1 ? set.standins[0].face : null;
         return [
@@ -282,9 +282,9 @@ export const BRAND_PAGE_COPY: Record<PageLocale, BrandPageCopy> = {
       scripts: { latin: "영문과 숫자", hangul: "한글", kana: "가나", "han-hans": "중국어 간체", "han-hant": "중국어 번체" }, free: "무료", code: { copy: "설치 코드 복사", ...COPY_SAID.ko },
     },
     shape: { spacing: "간격", corners: "모서리", shadows: "그림자", pill: "알약 모양", kinds: (n) => (n === 1 ? "한 가지" : n === 2 ? "두 가지" : n === 3 ? "세 가지" : `${n}가지`) },
-    record: { colours: "색", role: { grounds: "바탕", text: "글자", lines: "선", accents: "강조", status: "상태" }, letter: "가", parts: "화면을 이루는 부품", note: "파일에 적힌 값으로 그렸습니다. 안에 든 글과 사진, 아이콘은 회사의 것이 아니라 저희가 넣은 것입니다.", waiting: "서체가 아직 오지 않은 글은 이 사이트의 서체로 보입니다.", noLogo: "로고 파일이 없는 자리는 비워 두었습니다." },
+    record: { colours: "색", role: { grounds: "바탕", text: "글자", lines: "선", accents: "강조", status: "상태" }, letter: "가", parts: "화면을 이루는 컴포넌트", note: "파일에 적힌 값으로 그렸습니다. 안에 든 글과 사진, 아이콘은 회사의 것이 아니라 저희가 넣은 것입니다.", waiting: "서체가 아직 오지 않은 글은 이 사이트의 서체로 보입니다.", noLogo: "로고 파일이 없는 자리는 비워 두었습니다." },
     parts: {
-      title: "버튼과 부품",
+      title: "컴포넌트",
       kind: { main: "기본 버튼", secondary: "보조 버튼", danger: "삭제 버튼", button: "버튼", input: "입력칸", badge: "배지", tab: "탭" },
       sample: { main: "계속하기", secondary: "취소", danger: "삭제", button: "계속하기", input: "검색", badge: "새 글", tab: "홈" },
       spec: (s) => [s.height, s.border ? `선 ${s.border.split(/\s/)[0]}` : !s.radius ? null : isRound(s.radius, s.height) ? "알약 모양" : `모서리 ${s.radius}`].filter(Boolean).join(", "),
