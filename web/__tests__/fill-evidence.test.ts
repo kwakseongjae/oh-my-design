@@ -101,6 +101,10 @@ describe("a second reading of published values", () => {
   it("touches the fields it gives, and leaves a face from another file where it stands", () => {
     const made = again("2026-12-30", STEP, { type: [{ at: { size: STEP[0][0], weight: STEP[1][0], line: STEP[2][0] }, name: "t5Bold", use: { en: step.use, ko: "말" } }] }); expect(made.problems).toEqual([]); expect(made.front.typography.t5Bold).toEqual(step); expect(made.side.claims).toEqual(old.claims);
   });
+  it("reads a weight that is published by its name as the number CSS gives that name", () => {
+    const as = (weight: string) => { publish("2026-12-30", STEP.map(([p, v], i) => [p, i === 1 ? weight : v] as [string, string])); const c = compile({ type: [{ at: { size: STEP[0][0], weight: STEP[1][0], line: STEP[2][0] }, name: "t5Bold", use: { en: step.use, ko: "말" } }] }); folder(); return c.wrong.length ? c.wrong : c.type[0].weight; };
+    expect(["Regular", "Bold", "Semi Bold", "ExtraLight", "medium", "700"].map(as)).toEqual([400, 700, 600, 200, 500, 700]); expect(as("Poster")).toHaveLength(1);
+  });
   it("takes a tracking away that was measured to be none", () => {
     const name = "brand-phone-title", claim = old.claims[`typography.${name}.fontSize`], from = { kind: "screen", screen: "company-phone", surface: "corporate", url: old.sources.find((s: Any) => s.id === claim.source_id).url, date: claim.captured, viewport: "phone" }, t = had.typography[name]; expect(t.letterSpacing).toBeTruthy();
     const made = prepare("karrot", { ...compile(), type: [{ name, size: parseFloat(t.fontSize), weight: t.fontWeight, line: parseFloat(t.lineHeight), track: 0, family: t.fontFamily, use: { en: t.use, ko: "말" }, from }] }) as Any; expect(made.problems).toEqual([]); expect(front(made.made.designMd).typography[name]).toEqual({ ...t, letterSpacing: undefined }); expect(Object.keys(JSON.parse(made.made.sidecarJson).verification_v2.claims)).not.toContain(`typography.${name}.letterSpacing`);
@@ -291,6 +295,44 @@ describe("the account of a control's states", () => {
     const c = { ...compile(), short: {} }, of = (short: object) => prepare("3o3", { ...c, short }) as Any; expect(of({}).problems.join()).toContain("topic-filter: its states stand only in a long account");
     const made = of({ "topic-filter": "read at rest and chosen" }); expect(made.problems.filter((p: string) => p.includes("topic-filter"))).toEqual([]); if (made.made) expect(parseV3(made.made.designMd)!.frontmatter.components["topic-filter"]).toMatchObject({ states: "read at rest and chosen" });
   });
+});
+
+describe("what is said once stands for each of them", () => {
+  type Box = [number, number, number, number]; const FACE = { family: "Pretendard, sans-serif", size: 14, weight: 400, line: 20, track: 0, color: "#111111", on: "#ffffff" };
+  const link = (x: number, y: number, words: string, more: object = {}, w = words.length * 8) => ({ box: [x, y, w, 20] as Box, z: 5, text: { ...FACE, own: true, ...more, runs: [[x, y, w, 20, words, 5]] } }), row = (y: number, words: string[]) => ({ box: [10, y, 380, 20] as Box, z: 3, flow: "row", children: words.map((v, i) => link(10 + i * 90, y, v)) });
+  const part = (w: number, h: number, children: object[], more: object = {}) => ({ id: 1, kind: "panel", n: 1, x: 0, y: 0, w, h, on: "#ffffff", tree: { box: [0, 0, w, h], z: 1, fill: "#f4f5f6", children, ...more } }), said = (p: object) => toLines(insideOf(p as Any));
+  const drawn = (p: object) => [...drawing(said(p).join("\n"), { brand: "x", part: "Foot", colors: {}, typography: {}, face: "sans-serif", ko: true, logo: {}, slots: {} }, { icons: {}, stock: [] })!.html.matchAll(/>([^<>]+)<\/span>/g)].map((m) => m[1]);
+  const LINKS = Array.from({ length: 13 }, (_, i) => `Link ${"ABCDEFGHIJKLM"[i]}`);
+  it("in full, however many there are, and in their order", () => {
+    const of = (words: string[]) => part(400, words.length * 30 + 10, words.map((v, i) => link(10, 10 + i * 30, v))); expect(said(of(LINKS)).join()).toContain(`13 × text "${LINKS.join(" | ")}"`); expect(drawn(of(LINKS))).toEqual(LINKS);
+    const twice = ["Buy", "More", "Buy", "Buy"]; expect(drawn(of(twice))).toEqual(twice); expect(said(of(["Buy", "More", "Buy", "More"])).join()).toContain('4 × text "Buy | More"'); expect(said(of(["Buy", "Buy", "Buy"])).join()).toContain('3 × text "Buy"');
+  });
+  it("in rows of rows as well, and only when as many stand in each", () => {
+    const even = [["One", "Two", "Three"], ["Four", "Five", "Six"], ["Seven", "Eight", "Nine"]], of = (rows: string[][]) => part(400, 160, rows.map((r, i) => row(10 + i * 50, r))); expect(drawn(of(even))).toEqual(even.flat()); expect(said(of(even)).join("\n")).toMatch(/3 × row.*\n.*3 × text "One \| Two \| Three \| Four/);
+    const ragged = [["One", "Two", "Three"], ["Four", "Five", "Six", "Ten"], ["Seven", "Eight", "Nine"]]; expect(drawn(of(ragged))).toEqual(ragged.flat());
+  });
+  it("and what only one of them has keeps them apart: a sign, its colour, a thing laid over it, an underline", () => {
+    const CHECK = { picture: "icon", ink: "#8a949e", shape: [0, 0, 10, 9], sketch: "000000170000008c000004f441001d90c9108d202db5e50002dfa00000271000" }, item = (y: number, words: string, sign: object, more: object = {}) => ({ box: [10, y, 200, 20], z: 3, flow: "row", children: [{ box: [10, y, 20, 20], z: 4, fill: "#cdd1d5", radius: 4, children: [{ box: [14, y + 4, 12, 12], z: 6, picture: "icon", ...sign, ...("shape" in sign ? { shape: [15, y + 5, 10, 9] } : {}) }] }, link(40, y, words, more)] });
+    const of = (sign: object, more: object = {}) => said(part(220, 110, [item(10, "First", { ...CHECK }), item(45, "Second", { ...CHECK }), item(80, "Third", sign, more)])).join("\n"); expect(of({ ...CHECK })).toContain("3 × row"); for (const other of [of({}), of({ ...CHECK, ink: "#256ef4" }), of({ ...CHECK }, { deco: "underline" })]) expect(other).not.toContain("3 × row");
+    const tile = (x: number, badge: boolean) => ({ box: [x, 10, 80, 80], z: 3, fill: "#ffffff", radius: 8, children: [link(x + 10, 20, "Name"), link(x + 10, 50, "Text"), ...(badge ? [{ box: [x + 20, 30, 40, 30], z: 9, fill: "#ff0000" }] : [])] }); expect(said(part(300, 100, [tile(10, false), tile(100, false), tile(190, true)])).join("\n")).not.toContain("3 × box"); expect(said(part(300, 100, [tile(10, true), tile(100, true), tile(190, true)])).join("\n")).toContain("3 × box");
+  });
+  it("two links beside each other are two, and a small gap between words is a space", () => {
+    const two = (gap: number) => { const big = { size: 40, line: 48 }; return part(600, 80, [link(10, 20, "Showcase", big, 180), link(190 + gap, 20, "PT", { ...big, weight: 700 }, 50)]); }; expect(drawn(two(19))).toEqual(["Showcase", "PT"]); expect(said(two(11)).join()).toContain('text "Showcase PT"'); expect(said(two(1)).join()).toContain('text "ShowcasePT"');
+  });
+  it("centred words that fill their box are centred, and words that fill a padded one keep its padding", () => {
+    const text = (box: Box, runs: [Box, string][], more: object = {}) => ({ box, z: 5, text: { ...FACE, ...more, runs: runs.map(([b, w]) => [...b, w, 5]) } });
+    const middle = said(part(300, 90, [text([50, 10, 200, 20], [[[50, 10, 200, 20], "A line as wide as its box"]], { align: "center" }), text([50, 50, 200, 20], [[[110, 50, 80, 20], "Short one"]], { align: "center" })])); expect(middle.filter((l) => / centre\b/.test(l))).toHaveLength(2);
+    // As wide as its column by chance: what stands beside it at the left says that nothing is centred there.
+    const leans = said(part(300, 90, [text([50, 10, 60, 20], [[[50, 10, 60, 20], "10 GB"]]), text([50, 50, 200, 20], [[[50, 50, 200, 20], "A price that is the widest"]], { align: "center" })])); expect(leans.join("\n")).not.toContain("centre");
+    // A dot that hangs out of the room of its words is where the text begins.
+    const note = said(part(300, 90, [text([20, 10, 200, 40], [[[12, 10, 205, 20], "· A note over two lines that hangs"], [[20, 30, 90, 20], "a dot out"]]), { box: [12, 60, 208, 20], z: 4, fill: "#111111" }])); expect(note.join("\n")).not.toContain("set in"); expect(note.join("\n")).toContain("box: full × 20px");
+    const answer = said(part(370, 70, [text([0, 0, 370, 70], [[[16, 14, 337, 20], "An answer over two lines that fills"], [[16, 34, 117, 20], "its own box"]])], {})), padded = { ...part(370, 70, []), tree: { box: [0, 0, 370, 70], z: 1, fill: "#eef2f7", pad: "14 16 16 16", text: { ...FACE, runs: [[16, 14, 337, 20, "An answer over two lines that fills", 5], [16, 34, 117, 20, "its own box", 5]] } } }; expect(answer[0]).not.toContain("content in the middle"); expect(said(padded)[0]).toMatch(/pad 14px 16px 16px/); expect(said(padded)[0]).not.toContain("content in the middle");
+  });
+  it("a sign on a picture that is not at its top, middle or foot says how far from it it is", () => {
+    const shot = { box: [0, 0, 124, 124] as Box, z: 2, picture: "photo", radius: 4 }, rank = { box: [0, 0, 24, 24] as Box, z: 4, fill: "#000000", children: [{ ...link(8, 2, "4", { size: 12, color: "#ffffff" }), z: 5 }] }, tag = { box: [8, 100, 42, 16] as Box, z: 4, fill: "#1f1f1f", children: [link(12, 100, "New", { size: 10, line: 16, color: "#ffffff" })] }, heart = { box: [95, 7, 22, 22] as Box, z: 6, picture: "icon", ink: "#3b3a35", shape: [97, 10, 19, 19] };
+    const list = said({ ...part(124, 124, []), tree: { box: [0, 0, 124, 160], z: 1, children: [{ box: [0, 0, 124, 124], z: 2, children: [{ box: [0, 0, 124, 124], z: 2, children: [shot, rank, tag] }, heart] }, link(8, 136, "Name")] }, h: 160 }).join("\n"); expect(list).toContain("icon: 19px × 19px · laid over at top 10px right 8px"); expect(list).toContain("fill #1f1f1f");
+  });
+  it("a product shot has the ground it was read on, also a black one", () => { const shot = (by: string) => drawing(`- part: 90px × 90px\n  - picture (photo: phone on black, square, product shot on ${by}): 60px × 60px`, { brand: "x", part: "Card", colors: {}, typography: {}, face: "sans-serif", ko: true, logo: {}, slots: {} }, { icons: {}, stock: [{ name: "phone", words: ["phone"], plain: true }] })!.html; expect(shot("#000000")).toContain("background:#000000"); expect(shot("#000000")).not.toContain("#6d7480"); });
 });
 
 describe("what we put where the page had something of its own", () => {

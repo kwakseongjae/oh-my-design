@@ -475,6 +475,37 @@
       "plain": true,
       "width": 320,
       "height": 320
+    },
+    {
+      "name": "card-angle",
+      "words": ["credit", "card", "payment", "grey"],
+      "plain": true,
+      "width": 720,
+      "height": 480
+    },
+    {
+      "name": "shapes",
+      "words": ["shapes", "triangle", "circle", "square", "blue", "grey"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 960,
+      "height": 480
+    },
+    {
+      "name": "model-coat",
+      "words": ["coat", "clothes", "model", "fashion"],
+      "plain": false,
+      "people": true,
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "model-knit",
+      "words": ["clothes", "knit", "model", "fashion"],
+      "plain": false,
+      "people": true,
+      "width": 1200,
+      "height": 800
     }
   ]
 }

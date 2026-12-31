@@ -122,6 +122,7 @@ export function drawing(inside, given, kept) {
   const around = Math.max(0, ...(root.shadow ?? "").split(/,(?![^(]*\))/).filter((s) => !/\binset\b/.test(s)).map((s) => s.replace(/rgba?\([^)]*\)|#[0-9a-f]+/i, "").trim().split(/\s+/).map(parseFloat)).filter(([, , blur, spread]) => blur === 0 && spread > 0).map((v) => v[3]));
 
   const html = (function walk(n, parent, again, turn = 0) {
+    if (n.n && !again) turn *= n.n; // a row of rows: the second goes on where the first ended
     const row = n.kind === "row" || n.flow === "row", inRow = parent && (parent.kind === "row" || parent.flow === "row"), css = ["box-sizing:border-box", "min-width:0"], styled = (...more) => [...css, ...more].filter(Boolean).join(";").replace(/"/g, "'");
     const { laid } = n, lying = n.children.filter((k) => k.laid), kidsOf = n.children.filter((k) => !k.laid); if (lying.length) css.push(laid ? "" : "position:relative", "isolation:isolate");
     // Out of the row: at its place in the box around it, over the rest or under it.
@@ -156,7 +157,7 @@ export function drawing(inside, given, kept) {
       if (n.kind === "picture") {
         const m = n.mark, said = look.ours?.[n.at], ours = m ? oursAt(n, turn) : null, chosen = said?.picture && kept.stock.find((s) => s.name === said.picture), own = chosen ? { width: 800, height: 800, ...chosen } : m && ours === null ? pictureFor(n) : null, pale = lettersOn(n).some(light), another = m?.kind === "logo" && m.shape !== "wide";
         // Around the shape of a cut-out one sees what it lies on; no ground is put there that was not read.
-        const ground = plate ? "transparent" : n.ground ? color(n.ground) : (own && (own.plain || m?.kind === "drawing") && !pale) || (ours !== null && !(another && ours)) ? "transparent" : another ? "#eef1f5" : undefined; if ((!own || own.other) && ours === null) lack(m ? `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}` : `picture (${n.of})`, n);
+        const shot = /^product shot on (#[0-9a-f]{6})$/.exec(m?.by ?? "")?.[1], ground = plate ? "transparent" : n.ground ? color(n.ground) : shot && ours === null ? shot : (own && (own.plain || m?.kind === "drawing") && !pale) || (ours !== null && !(another && ours)) ? "transparent" : another ? "#eef1f5" : undefined; if ((!own || own.other) && ours === null) lack(m ? `${m.kind}: ${m.shows}, ${m.shape}, ${m.by}` : `picture (${n.of})`, n);
         // The picture lies under what stands on it, and is darker where the letters on it are light.
         css.push(laid ? "" : "position:relative", "isolation:isolate", "overflow:hidden", `background:${ground ?? (pale ? "#6d7480" : m?.kind === "logo" ? "transparent" : "#c9ced8")}`);
         // A cut-out, clear around its shape, keeps clear of the letters at the top or the foot of its place.
@@ -171,7 +172,7 @@ export function drawing(inside, given, kept) {
       kids.push(...lying.map((k) => walk(k, n, false, turn)));
       return `<div style="${styled()}">${under}${kids.join("")}</div>`;
     })();
-    return !n.n || again ? once : once + Array.from({ length: n.n - 1 }, (_, k) => walk(n, parent, true, k + 1)).join("");
+    return !n.n || again ? once : once + Array.from({ length: n.n - 1 }, (_, k) => walk(n, parent, true, turn + k + 1)).join("");
   })(root, null, false);
   return { html, width: root.w + 2 * around, height: root.h + 2 * around, without };
 }

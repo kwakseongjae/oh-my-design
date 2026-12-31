@@ -33,6 +33,9 @@ export function publishedOf(home, id) {
     const value = String(row.end ?? row.value).trim(); return /var\(--|^\{|^\$/.test(value) ? { problem: `${pointer} leads to ${value}, which is not a value` } : { value, ...where, read, pointer };
   } };
 }
+const WEIGHT_NAMES = { thin: 100, hairline: 100, extralight: 200, ultralight: 200, light: 300, normal: 400, regular: 400, medium: 500, semibold: 600, demibold: 600, bold: 700, extrabold: 800, ultrabold: 800, black: 900, heavy: 900 };
+/** A weight as a number, also when it is published by its name (CSS Fonts, "Common weight name mapping"); NaN for a name that has none. */
+export const weightOf = (value) => WEIGHT_NAMES[String(value).toLowerCase().replace(/[\s_-]+/g, "")] ?? Number(value);
 /** One spelling for a value written in two ways: ".5" and "0.50", "#FFF" and "#ffffff", with or without spaces. */
 const spelt = (v) => String(v).trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*([(),/*])\s*/g, "$1").replace(/(\d*\.\d+)/g, (n) => String(Math.round(+n * 1e4) / 1e4)).replace(/(^|[^\w.])([\d.]+)s(?!\w)/g, (_, a, n) => `${a}${Math.round(+n * 1000)}ms`).replace(/#([0-9a-f]{3,4})(?![0-9a-f])/g, (_, h) => "#" + [...h].map((c) => c + c).join("")).replace(/(#[0-9a-f]{6})ff(?![0-9a-f])/g, "$1");
 /** Does a page run on the published system? Its custom properties beside the published ones of the same name: { shared, differ: [{ name, page, published }] }. */
