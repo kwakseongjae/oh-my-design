@@ -562,18 +562,18 @@ Floats at the foot of the home page with a blue glow around it. The pixel charac
 
 One way to get a car: a small picture, the name with one line below, and a chevron. 4 stand beside each other, 12px apart.
 
-- part: 303px × 90px · pad 0px 24.5px 0px 21px · gap 16px · row · fill surface-soft · line 1px solid hairline · corner 16px
+- part: 303px × 90px · pad 0px 24.5px 0px 21px · gap 16px · pushed apart after 2 · row · fill surface-soft · line 1px solid hairline · corner 16px
   - picture (drawing: stone figure with a tangerine, square, by the company): 52px × 52px · corner 16px · ground surface-soft
   - column: gap 2px
     - text (service name): card-name · foreground
     - text (one line about it): card-note · secondary
-  - icon (chevron-right, regular): 8px × 13.5px · secondary · 29.1px after the one before
+  - icon (chevron-right, regular): 8px × 13.5px · secondary
 
 ### Main offer, phone
 
 The pale blue card that opens the row of offers: a bold blue title, what it asks, a small filled button and a picture on the right.
 
-- part: 343px × 182px · pad 0px 0px 0px 20px · gap 20px · row · fill offer-tint · corner 12px
+- part: 343px × 182px · pad 0px 0px 0px 20px · pushed apart · row · fill offer-tint · corner 12px
   - column: gap 4px
     - text (offer title): main-offer-title · primary · 2 lines
     - text (condition): body · secondary

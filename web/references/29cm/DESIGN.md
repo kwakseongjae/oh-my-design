@@ -566,7 +566,7 @@ One wide photo, a bold title and a line, then three goods as rows with a thin li
   - picture (photo: coat on a model, wide, by the company): full × 236.7px · corner 2px
   - text (story title): section-title · black
   - text (line about the story): section-lead · black
-  - box: full × 81.5px · pad 11.2px 12.9px 0.3px 0px · gap 10px · row · line 1px solid border | 0 | 0 | 0 · 12.8px after the one before
+  - box: full × 81.5px · pad 11.2px 12.9px 0.3px 0px · gap 10px · pushed apart after 2 · row · line 1px solid border | 0 | 0 | 0 · 12.8px after the one before
     - picture (photo: clothes on a model, square, by the company): 70px × 70px · corner 4px · pad 54px 27.4px 0px 0px · row
       - box: 42.6px × 16px · content in the middle · row · fill foreground · corner 2px
         - text (event): caption · canvas
@@ -581,10 +581,10 @@ One wide photo, a bold title and a line, then three goods as rows with a thin li
           - text "조건부 무료배송": caption · foreground
         - box: 25.3px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px
           - text "단독": caption · foreground
-    - column: gap 2px · 12.9px after the one before
+    - column: gap 2px
       - icon (heart, light): 20px × 18px · ink-tertiary · centre
       - text (likes): count · ink-tertiary · centre
-  - box: full × 81.5px · pad 11.3px 12.6px 0.2px 0px · gap 10px · row · line 1px solid border | 0 | 0 | 0
+  - box: full × 81.5px · pad 11.3px 12.6px 0.2px 0px · gap 10px · pushed apart after 2 · row · line 1px solid border | 0 | 0 | 0
     - picture (photo: coat on a model, square, by the company): 70px × 70px · corner 4px · pad 54px 27.4px 0px 0px · row
       - box: 42.6px × 16px · content in the middle · row · fill foreground · corner 2px
         - text (event): caption · canvas
@@ -594,10 +594,10 @@ One wide photo, a bold title and a line, then three goods as rows with a thin li
       - text (price alone): product-price · foreground
       - box: 70.6px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px · 3.1px after the one before
         - text "조건부 무료배송": caption · foreground
-    - column: gap 2px · 25.3px after the one before
+    - column: gap 2px
       - icon (heart, light): 20px × 18px · ink-tertiary · centre
       - text (likes): count · ink-tertiary · centre
-  - box: full × 81.5px · pad 11.3px 12.9px 0.2px 0px · gap 10px · row · line 1px solid border | 0 | 0 | 0
+  - box: full × 81.5px · pad 11.3px 12.9px 0.2px 0px · gap 10px · pushed apart after 2 · row · line 1px solid border | 0 | 0 | 0
     - picture (photo: clothes on a model, square, by the company): 70px × 70px · corner 4px
     - column: plain
       - text (brand): product-brand · foreground
@@ -605,7 +605,7 @@ One wide photo, a bold title and a line, then three goods as rows with a thin li
       - text (discount and price): product-price · foreground · first words accent
       - box: 70.6px × 16px · content in the middle · row · fill rgba(0, 0, 0, 0.06) · corner 2px · 3.1px after the one before
         - text "조건부 무료배송": caption · foreground
-    - column: gap 2px · 12.9px after the one before
+    - column: gap 2px
       - icon (heart, light): 20px × 18px · ink-tertiary · centre
       - text (likes): count · ink-tertiary · centre
 

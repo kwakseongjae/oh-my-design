@@ -141,14 +141,21 @@ function inside(items, frame, host) {
   return laid.kind === "row" || laid.kind === "column" ? { flow: laid.kind, children: laid.children, box: laid.box, over: above } : { flow: "column", children: [laid], box: laid.box, over: above };
 }
 
+/** Where words in a row end before their room does, what comes next stands after the room, and no letters move it. After how many things that is; 0 when nowhere, or in more places than one. */
+function roomIn(node) {
+  const kids = (node.flow ?? node.kind) === "row" ? (node.children ?? []) : [], ends = kids.slice(1).flatMap((next, i) => { const right = kids[i].box[0] + kids[i].box[2], room = Math.max(...textsOf(kids[i]).filter((t) => t.wide && !/center|right|end/.test(t.align ?? "")).map((t) => t.wide[0] + t.wide[2])); return room > right + 3 && room <= next.box[0] + 1 ? [i + 1] : []; }); return ends.length === 1 ? ends[0] : 0;
+}
+/** Rows under each other whose things begin at the same places are one kind: where one of them shows its room, the others have it too. */
+function shareRooms(kids) { const rows = kids.filter((k) => (k.flow ?? k.kind) === "row" && k.children?.length > 1), alike = (a, b) => a.children.length === b.children.length && a.children.every((k, i) => near(k.box[0], b.children[i].box[0])); for (const r of rows) r.room = roomIn(r); for (const r of rows) if (!r.room) r.room = rows.find((q) => q.room && alike(q, r))?.room ?? 0; }
+
 /** Padding, gaps and where things stand, from the places; then the places go. */
 function space(node, frame) {
-  for (const k of node.over ?? []) space(k, k.box); const kids = node.children; if (!kids?.length) return node; for (const k of kids) space(k, k.box); if (node.flow === "grid") return node;
+  for (const k of node.over ?? []) space(k, k.box); const kids = node.children; if (!kids?.length) return node; if ((node.flow ?? node.kind) === "column") shareRooms(kids); for (const k of kids) space(k, k.box); if (node.flow === "grid") return node;
   if (kids.length === 1 && !kids[0].full && node.flow === "column" && kids[0].kind !== "row" && kids[0].kind !== "column" && kids[0].box[2] < frame[2] - 3) node.flow = "row";
   const i = node.flow === "row" || node.kind === "row" ? 0 : 1, o = 1 - i, b = bounds(kids.map((k) => (k.full && i === 1 ? [k.full[0], k.box[1], k.full[1], k.box[3]] : k.box))), root = node.kind !== "row" && node.kind !== "column";
   const pad = [b[1] - frame[1], frame[0] + frame[2] - b[0] - b[2], frame[1] + frame[3] - b[1] - b[3], b[0] - frame[0]].map((v) => Math.max(0, r1(v))), content = root ? [frame[0] + pad[3], frame[1] + pad[0], frame[2] - pad[1] - pad[3], frame[3] - pad[0] - pad[2]] : frame;
   const gaps = kids.slice(1).map((k, n) => r1(k.box[i] - kids[n].box[i] - kids[n].box[i + 2])), size = content[i + 2];
-  if (gaps.length) { const wide = Math.max(...gaps); const next = Math.max(0, ...gaps.filter((v) => v !== wide)); if (wide > 28 && (wide > next * 3 || (wide > size * 0.22 && next < 24)) && (i === 0 || root) && gaps.filter((v) => v === wide).length === 1 && !(i === 1 && wide < size * 0.3)) { node.apart = gaps.indexOf(wide) + 1; kids[node.apart].pushed = true; } const rest = gaps.filter((_, n) => n + 1 !== node.apart), n = new Map(); for (const v of rest) { const k = Math.round(v); n.set(k, (n.get(k) ?? 0) + 1); } const most = [...n].sort((a, b) => b[1] - a[1])[0]?.[0]; if (most > 0) node.gap = most; rest.length && kids.slice(1).forEach((k, at) => { if (at + 1 !== node.apart && !near(gaps[at], most ?? 0, 1)) k.before = r1(gaps[at]); }); }
+  if (gaps.length) { const wide = Math.max(...gaps); const next = Math.max(0, ...gaps.filter((v) => v !== wide)); if (wide > 28 && (wide > next * 3 || (wide > size * 0.22 && next < 24)) && (i === 0 || root) && gaps.filter((v) => v === wide).length === 1 && !(i === 1 && wide < size * 0.3)) node.apart = gaps.indexOf(wide) + 1; else if (i === 0) node.apart = node.room || roomIn(node) || undefined; if (node.apart) kids[node.apart].pushed = true; const rest = gaps.filter((_, n) => n + 1 !== node.apart), n = new Map(); for (const v of rest) { const k = Math.round(v); n.set(k, (n.get(k) ?? 0) + 1); } const most = [...n].sort((a, b) => b[1] - a[1])[0]?.[0]; if (most > 0) node.gap = most; rest.length && kids.slice(1).forEach((k, at) => { if (at + 1 !== node.apart && !near(gaps[at], most ?? 0, 1)) k.before = r1(gaps[at]); }); }
   if (root) {
     // The same room on both sides of something that does not fill the box is not a padding: it stands in the middle.
     const filled = i === 1 && kids.some((k) => k.full || k.apart || k.kind === "box" || k.kind === "picture" || k.kind === "rule"), ragged = !node.apart && !filled && !(i === 0 && kids.at(-1).kind !== "text") && !near(pad[1], pad[3], 2);
