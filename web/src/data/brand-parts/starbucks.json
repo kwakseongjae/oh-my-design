@@ -158,56 +158,56 @@
   "Status card, phone": {
    "benefit": [
     {
-     "ko": "생일에 어울리는 케이크",
-     "en": "A cake for a birthday"
+     "en": "A place for one benefit",
+     "ko": "혜택을 적는 자리입니다"
     },
     {
-     "ko": "이번 달의 추천 음료",
-     "en": "Drink of the month"
+     "en": "A place for one benefit",
+     "ko": "혜택을 적는 자리입니다"
     },
     {
-     "ko": "지난번에 마신 음료가 떠오르지 않을 때는 주문 기록을 살펴보세요",
-     "en": "Can’t recall last week’s drink? Look through your past orders"
+     "en": "A place that tells of one benefit in a sentence or two",
+     "ko": "혜택을 한두 줄로 설명하는 자리라서 조금 길게 적어도 괜찮습니다"
     },
     {
-     "ko": "가끔은 좋아하는 재료를 더해 나만의 음료로 만들어 보세요",
-     "en": "Now and then, add something you like and make the drink your own"
+     "en": "A place that tells of one benefit in a sentence or two",
+     "ko": "혜택을 한두 줄로 설명하는 자리라서 조금 길게 적어도 괜찮습니다"
     },
     {
-     "ko": "친구와 함께 즐기는 작은 놀이에 가볍게 참여해 보세요",
-     "en": "Join in a little game with a friend, just for the fun of it"
+     "en": "A place that tells of one benefit in a sentence or two",
+     "ko": "혜택을 한두 줄로 설명하는 자리라서 조금 길게 적어도 괜찮습니다"
     },
     {
-     "ko": "카드에 남은 금액이 궁금할 때는 앱의 첫 화면을 열어 보세요",
-     "en": "Wondering what is left on your card? Open the app’s first screen"
+     "en": "A place that tells of one benefit in a sentence or two",
+     "ko": "혜택을 한두 줄로 설명하는 자리라서 조금 길게 적어도 괜찮습니다"
     },
     {
-     "ko": "좋아하는 컵을 챙겨 오세요",
-     "en": "Bring a cup you like"
+     "en": "A place for one benefit",
+     "ko": "혜택을 적는 자리입니다"
     }
    ]
   },
   "Partner card, phone": {
    "what linking brings": [
     {
-     "ko": "두 계정을 이을지는 화면의 설명을 읽어 보고 천천히 정하세요",
-     "en": "Read what linking the two accounts means, and take your time to decide"
+     "en": "A place that tells in a line or two what linking brings",
+     "ko": "두 계정을 이으면 얻는 것을 한두 줄로 설명하는 자리입니다"
     }
    ]
   },
   "Step of Rewards, phone": {
    "step text": [
     {
-     "ko": "앱을 열고 이름과 메일 주소를 적으면 됩니다. 이미 계정이 있다면 이 단계를 건너뛰고 바로 다음으로 넘어가세요.",
-     "en": "Open the app and enter your name and mail address. If you already have an account, go straight to the next step."
+     "en": "A place that tells in two or three lines what this step is about. The words are centred.",
+     "ko": "이 단계를 두세 줄로 설명하는 자리입니다. 글은 가운데로 맞추고, 길어지면 다음 줄로 이어서 한 줄 더 적습니다."
     }
    ]
   },
   "How to join, phone": {
    "way to join": [
     {
-     "ko": "앱을 내려받아 가입하기",
-     "en": "Join in the app on your phone"
+     "en": "A place for one way to join",
+     "ko": "가입 방법 하나를 적는 자리"
     }
    ]
   }

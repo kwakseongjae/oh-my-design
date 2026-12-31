@@ -515,10 +515,12 @@ Upper of the two panels beside the player: its name with a chevron at the right,
 
 Choices over the list of channels. The chosen one is bold on a see-through white pill; the others are plain words. A white chevron stands over the right end, where the row goes on.
 
-- part: 382.8px × 34.8px · pad left 11px · gap 33px · row
+- part: 382.8px × 34.8px · pad left 10.9px · gap 33px · row
   - box: 51.1px × 34.8px · content in the middle · row · fill rgba(255, 255, 255, 0.2) · corner round
     - text "전체": tab-chosen · foreground
-  - 4 × text "즐겨찾기 | 시청률순 | 뉴스 | 스포츠": tab · foreground · 19.7px after the one before
+  - 4 × text "즐겨찾기 | 시청률순 | 뉴스 | 스포츠": tab · foreground · 19.8px after the one before
+  - box: 46.2px × 34.8px · pad 0px 4.8px 0px 32.9px · row · fill linear-gradient(to left, rgb(28, 28, 34) 35%, rgba(0, 0, 0, 0) 100%) · laid over at middle right 0px
+    - icon (chevron-right, regular): 8.5px × 14.5px · foreground
 
 ### Channel in the list, desktop
 
@@ -537,8 +539,12 @@ A row over the videos of the KBO page. The chosen chip is white with bold black 
 - part: 358px × 45px · pad 9px 0px 0px · content in the middle · gap 7px · row
   - box: 59.9px × 36px · content in the middle · row · fill foreground · line 1px solid rgba(255, 255, 255, 0.1) · corner round
     - text "전체": chip-chosen · canvas
-  - 3 × box: 85.8px × 36px · content in the middle · row · fill chip-fill · line 1px solid rgba(255, 255, 255, 0.1) · corner round
-    - text "다시보기 | 하이라이트 | 주요 장면": chip · foreground-soft
+  - box: 85.8px × 36px · content in the middle · row · fill chip-fill · line 1px solid rgba(255, 255, 255, 0.1) · corner round
+    - text "다시보기": chip · foreground-soft
+  - box: 98.8px × 36px · content in the middle · row · fill chip-fill · line 1px solid rgba(255, 255, 255, 0.1) · corner round
+    - text "하이라이트": chip · foreground-soft
+  - box: 89.6px × 36px · content in the middle · row · fill chip-fill · line 1px solid rgba(255, 255, 255, 0.1) · corner round
+    - text "주요 장면": chip · foreground-soft
 
 ### Video, phone
 

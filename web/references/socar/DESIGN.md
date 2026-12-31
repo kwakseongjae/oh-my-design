@@ -332,6 +332,8 @@ What SOCAR refuses: the playful consumer-app vocabulary of its earlier identity 
 
 ### Principles
 
+These are our reading of the rebrand and the pages, not rules that SOCAR published.
+
 1. **Service over spectacle.** The home page opens with a booking form, not a marketing video. If the user came to reserve a car, the reservation form is the hero. Anything else is below it.
 2. **Grey chrome, blue for what acts.** SOCAR Blue is on the symbol, the icons of the booking fields, the main offer and its button, a chosen chip and the kind of a car. Most text stays `#354153` or `#697383`.
 3. **Mobile-first sizing on every surface.** Hero headings cap at 26px even on desktop. SOCAR is an app-first company; the web is a slightly-relaxed mobile surface, not an inflated desktop poster.
@@ -454,7 +456,7 @@ The two sites have two faces, and neither borrows the other's. The case study of
 - www.socar.kr, 1440 wide: content 1248px; 96px from the edge; pictures covered 14% of the page when it was read
 - www.socar.kr, 390 wide: content 358px; 16px from the edge; pictures covered 12% of the page when it was read
 - www.socar.kr/rentacar/places/seoul-station, 390 wide: pictures covered 42% of the page when it was read
-- www.socar.kr/cars, 390 wide: content 358px; 16px from the edge; 32px between blocks; pictures covered 32% of the page when it was read
+- www.socar.kr/cars, 390 wide: content 358px; 16px from the edge; 32px between blocks; pictures covered 32% of the first 12000px, all that was read of a page 26518px tall
 
 ### Pictures
 
@@ -497,33 +499,9 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 
 ## Motion & Easing
 
-The public home page is mostly static — SOCAR earns its trust through restraint rather than kinetic flourish. The motion vocabulary below is the principled extension of FRAME's documented practice into SOCAR Blue brand-tier surfaces; specific token values are not published on the public site and are reasoned from observed behavior.
+SOCAR publishes no motion values on the pages that were read.
 
-Measured on 2026-09-29 (computed `transition`, not tokens): the primary action, the floating button and the search button run `all 0.1s ease-in-out`; the nav link, the 제주 tile and the place field have no transition (`all 0s`). The list rows' class list names a 200ms transform transition (class evidence only). The tables below remain reasoned values, not measurements.
-
-**Durations**:
-
-| Token | Value | Use |
-|---|---|---|
-| `motion-instant` | 0ms | Toggle states, selection commits |
-| `motion-fast` | 150ms | Hover, focus, button press overlay |
-| `motion-standard` | 240ms | Bottom-sheet rise, card expand, tab switch — the default |
-| `motion-slow` | 360ms | Reservation-success transition, the only screen that earns extra weight |
-
-**Easings**:
-
-| Token | Curve | Use |
-|---|---|---|
-| `ease-enter` | `cubic-bezier(0.2, 0.0, 0.0, 1)` | Things arriving — bottom sheets, drop-downs |
-| `ease-exit` | `cubic-bezier(0.4, 0.0, 1, 1)` | Things leaving |
-| `ease-standard` | `cubic-bezier(0.4, 0.0, 0.2, 1)` | Two-way transitions — collapsibles, tab content |
-
-**Signature motions.**
-
-1. **Booking-confirmed.** When a reservation is confirmed, the confirmation screen does *not* cross-fade from the form. It pushes in from the right at `motion-standard / ease-enter`, the form fades behind it. The completion is a destination, not a state change.
-2. **Time-window selection.** Picking a date or time slides the chip's content up/in (`motion-fast`) rather than cross-fading — the user must see the value change to trust it.
-3. **Card hover.** Article cards on desktop lift their shadow from `4px 8px` to roughly `8px 16px` at `motion-fast`. No translate, no scale — only shadow depth. The motion reads as "available", not "playful".
-4. **Reduce motion.** Under `prefers-reduced-motion: reduce`, all `motion-*` tokens collapse to `motion-instant` and pushes become instant swaps. Booking remains fully usable.
+Measured on 2026-09-29 (computed `transition`, not tokens): the primary action, the floating button and the search button run `all 0.1s ease-in-out`; the nav link, the 제주 tile and the place field have no transition (`all 0s`). The list rows' class list names a 200ms transform transition (class evidence only).
 
 ## Components
 
@@ -854,22 +832,14 @@ type says otherwise.
 
 ### States
 
-| State | Treatment |
+| State | What was measured |
 |---|---|
-| **Empty (no recent reservations)** | Single Korean sentence in `#354153` body text: *"아직 이용 내역이 없어요"*. One secondary action linking to the booking flow. No illustration. |
-| **Empty (no available cars in this location)** | One line in `#354153`: *"이 시간대에 이용할 수 있는 차가 없어요"* plus a suggested-action link to widen the time window. Never *"검색 결과가 없습니다"*. |
-| **Loading (first paint)** | Skeleton blocks in the card grid at `#e5e8ef` (border-default color) over white. Card geometry preserved at exact radii (14–16px). |
-| **Loading (booking submit)** | Inline spinner inside the primary CTA. Button width does not change. SOCAR Blue retained on the button surface; user cannot double-tap. |
-| **Error (input validation)** | Inline below the field, single Korean sentence describing what was invalid and what would be valid (e.g. *"이용 종료 시간이 시작 시간보다 빨라요"*). Field border shifts to the FRAME alert color. |
-| **Error (server / no availability)** | Modal or banner with one-sentence cause, one retry CTA, link to customer service. Never a generic *"문제가 발생했습니다"*. |
-| **Success (reservation confirmed)** | Dedicated confirmation screen — not a toast. The reservation timeline, location, vehicle, and total fare laid out in a single readable column. Single primary CTA: *"확인"*. Money-moving events are never reduced to a toast. |
-| **Success (small action, e.g. saved location)** | Brief 3s toast at the bottom of the viewport, dark background, white text, no emoji. |
-| **Skeleton** | `#e5e8ef` blocks at exact card dimensions. Subtle shimmer. Fare amounts never render as skeletons — they show *"--"* until resolved. |
 | **Hover (measured 2026-09-29)** | Header links recolour `#354153` → `#0078ff`; footer links `#697383` → `#354153` (July frames). The primary action, floating button, place field and 제주 tile show no visible change. |
 | **Pressed (measured)** | Buttons shrink under a pale overlay: the primary action to `scale(0.92)` with `rgba(242,243,248,0.66)`, the floating button to `scale(0.95)` with `rgba(20,26,36,0.06)`; list rows take a `rgba(20,26,36,0.06)` fill with 14px corners (July frames). |
 | **Focus (measured 2026-09-29)** | The place field's wrapper border turns `#99ceff`; the other reached controls show only the browser's default ring. No authored focus outline. |
-| **Disabled (CTA, form incomplete)** | Search button drops to `#f2f3f8` background with `#b4bbcb` label — the verified default disabled state on the home. The geometry stays stable; only the color contrast changes. |
-| **No connectivity** | Top-bar banner: *"인터넷 연결을 확인해 주세요"*. Last-known content stays visible. Critical actions (confirm reservation) are blocked until connectivity returns. |
+| **Disabled (measured 2026-09-29)** | The search button of the home page while the booking form is not complete: `#f2f3f8` fill, `#b4bbcb` label. How it looks once it can be used was not read. |
+
+Empty, loading, error, success and offline states were not seen on the pages that were read.
 
 ## Do's and Don'ts
 
@@ -879,7 +849,6 @@ type says otherwise.
 - Keep cards and fields on the 12 / 14 / 16px ladder: 12px for offers and the search button, 14px for the booking fields and city tiles, 16px for cards of services, articles and cars
 - Contain article cards with the single soft shadow rgba(0,0,0,0.1) 0 4px 8px and let it act as the border, rather than adding outlines
 - Cap headings at the mobile-first scale (H1 26px/700, H2 22px/700, H3 16px/600) even on desktop, and separate hierarchy by size and weight, not by a darker color
-- Render booking and payment confirmations as a dedicated single-column screen with one '확인' CTA, never reducing money-moving events to a toast
 
 ### Don't
 - Spread SOCAR Blue across large background areas or general chrome — it must stay achromatic so the blue does the brand-flagging where it matters
@@ -887,7 +856,6 @@ type says otherwise.
 - Introduce sharp-corner (0px) cards or fields, or chromatic shadow stacks on cards
 - Swap Pretendard for a bespoke web display face or add letter-spacing to Korean text; the type voice comes from disciplined sizing with tracking left at normal
 - Spread the small pictures and the pixel character everywhere: they were seen on services, offers and the AI helper, not in the lists of places and cars
-- Write generic error copy like '검색 결과가 없습니다' or '문제가 발생했습니다', or put exclamation marks and emoji on booking, payment, or return surfaces
 
 ## Voice & Tone
 
@@ -898,11 +866,7 @@ SOCAR speaks like a service that has done this hundreds of millions of times and
 | Headlines | Declarative Korean. Short. Service-confirmation register, not marketing register. *"차가 필요할 땐, 쏘카"*, *"어디로 떠날까요?"* |
 | Booking CTAs | Imperative verb form — `예약하기`, `검색`, `찾기`. Never `Get started`, never `Start your journey`. |
 | Travel-content cards | One-line topical headlines ("5월 드라이브 코스 추천 2026 | 봄 당일치기 명소") — useful, dated, specific. No clickbait stacking. |
-| Empty / error states | Should follow Korean fintech-app convention: explain the cause in one line, offer one action, never `오류가 발생했습니다`. |
-| Legal / terms | Formal Korean `합니다` endings, regulator-readable. Same pattern as other Korean mobility platforms. |
 | Customer-service surfaces | Direct, warm but procedural. Phone number visible in the footer. |
-
-**Forbidden phrases.** *"Revolutionary"*, *"Game-changer"*, *"새로운 경험을 시작하세요"* as marketing decoration without an action attached, exclamation marks on routine CTAs, emoji on transactional surfaces (booking, payment, return). Travel-content cards may carry editorial color; the booking funnel may not.
 
 ## Governance
 

@@ -622,7 +622,7 @@ The desktop values above were read on three product pages at 1440 wide. What was
 
 - www.hyundai.com/kr/ko/e, 1440 wide: content 1120px; 160px from the edge
 - www.hyundai.com/kr/ko/e/all-vehicles, 390 wide: content 360px; 15px from the edge; 50px between blocks; pictures covered 25% of the page when it was read
-- www.hyundai.com/kr/ko/e/vehicles/ioniq5/intro, 390 wide: content 360px; 15px from the edge; pictures covered 56% of the page when it was read
+- www.hyundai.com/kr/ko/e/vehicles/ioniq5/intro, 390 wide: content 360px; 15px from the edge; pictures covered 56% of the first 12000px, all that was read of a page 25448px tall
 - www.hyundai.com/kr/ko/e/vehicles/estimation/model, 390 wide: content 360px; 15px from the edge; 13px between blocks; pictures covered 7% of the page when it was read
 
 ### Pictures
@@ -749,11 +749,21 @@ One trim, wide as the phone: name and round check, the two prices, the car, the 
         - text (wheels): 16px/400 line 26px · ink
         - text "기본 적용": phone-text line 14px · #676767
     - box: full × 173px · pad 22px 0px 28px · row · fill on-primary · corner 5px
-      - 3 × box: 84.5px × 123px · pad 0px 0px 18px · gap 8px
+      - box: 84.5px × 123px · pad 0px 0px 18px · gap 8px
         - box: 43px × 22px · content in the middle · row · fill tag-off · corner 3px · centre
           - text "미적용": status-tag · tag-off-ink
         - picture (drawing: car in grey lines, square, by the company): 42px × 42px · ground on-primary · centre
         - text (equipment): option-name · ink · centre · 15px after the one before
+      - box: 84.5px × 123px · gap 8px
+        - box: 43px × 22px · content in the middle · row · fill tag-off · corner 3px · centre
+          - text "미적용": status-tag · tag-off-ink
+        - picture (drawing: car under sound waves, square, by the company): 42px × 42px · ground on-primary · centre
+        - text (equipment): option-name · ink · 2 lines · centre · 15px after the one before
+      - box: 84.5px × 123px · gap 8px
+        - box: 43px × 22px · content in the middle · row · fill tag-off · corner 3px · centre
+          - text "미적용": status-tag · tag-off-ink
+        - picture (drawing: framed car from above, square, by the company): 42px × 42px · ground on-primary · centre
+        - text (equipment): option-name · ink · 2 lines · centre · 15px after the one before
       - box: 84.5px × 123px · gap 8px
         - box: 56px × 22px · content in the middle · row · fill tag-change · corner 3px · centre
           - text "변경 가능": status-tag · tag-change-ink

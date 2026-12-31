@@ -517,8 +517,8 @@ The page asks for `Pretendard, -apple-system, system-ui, Roboto, "Helvetica Neue
 
 - www.banksalad.com, 1440 wide: content 958px; 241px from the edge; 12px between blocks; pictures covered 26% of the page when it was read
 - www.banksalad.com, 390 wide: content 370px; 10px from the edge; 12px between blocks; pictures covered 32% of the page when it was read
-- www.banksalad.com/chart/cards, 390 wide: pictures covered 6% of the page when it was read
-- www.banksalad.com/chart/loans, 390 wide: content 350px; 20px from the edge; pictures covered 3% of the page when it was read
+- www.banksalad.com/chart/cards, 390 wide: pictures covered 6% of the first 12000px, all that was read of a page 16545px tall
+- www.banksalad.com/chart/loans, 390 wide: content 350px; 20px from the edge; pictures covered 3% of the first 12000px, all that was read of a page 14678px tall
 
 ### Pictures
 

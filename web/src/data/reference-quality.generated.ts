@@ -11584,9 +11584,7 @@ export const REFERENCE_QUALITY = [
     "interactiveComponentCount": 8,
     "statedComponentCount": 7,
     "reasonCodes": [],
-    "advisoryCodes": [
-      "motion_value_unsourced"
-    ],
+    "advisoryCodes": [],
     "paletteGrounding": null
   },
   {

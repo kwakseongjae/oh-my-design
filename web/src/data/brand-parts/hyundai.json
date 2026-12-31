@@ -138,16 +138,16 @@
   "Trim card, configurator": {
    "equipment": [
     {
-     "ko": "유리 지붕",
-     "en": "Glass roof"
+     "en": "Glass roof",
+     "ko": "유리 지붕"
     },
     {
-     "ko": "실내 음향",
-     "en": "Cabin sound"
+     "en": "Cabin sound design",
+     "ko": "실내 음향 조절 장치"
     },
     {
-     "ko": "주변 카메라",
-     "en": "Cameras"
+     "en": "Cameras all around",
+     "ko": "주변을 보는 카메라"
     }
    ],
    "equipment to change": [
@@ -161,13 +161,15 @@
  "ours": {
   "Trim card, configurator": {
    "3": {
-    "icon": [
-     "car-front",
-     "audio-lines",
-     "scan-eye"
-    ]
+    "icon": "car-front"
    },
    "4": {
+    "icon": "audio-lines"
+   },
+   "5": {
+    "icon": "scan-eye"
+   },
+   "6": {
     "icon": "road"
    }
   }
