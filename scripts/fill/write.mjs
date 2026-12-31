@@ -44,13 +44,20 @@ const GENERIC = /^(?:serif|sans-serif|monospace|system-ui|ui-(?:serif|sans-serif
  * stack that is in the file already is taken when the company's own faces in it are those of the page, in the same order; if none
  * is, the page's own stack stands. A face the file has as declared only, never seen drawn, may be missing there. Null when the reading was cut short and nothing in the file fits it:
  * the first sweeps kept four faces, and only one that says it kept them all is believed about a stack of four.
- * stacks: those the file has from elsewhere; known: fonts.faces of the file.
+ * stacks: those the file has from elsewhere; known: fonts.faces of the file; weight: of the step. A substitute measured for some
+ * weights stands only at those: of several stacks the one with the right substitutes is taken, and if none has them, they are put
+ * after the company's faces.
  */
-export function stackFor(family, from, stacks, known) {
+export function stackFor(family, from, stacks, known, weight) {
   const read = listOf(family), low = (list) => list.map((f) => f.toLowerCase()), same = (a, b) => low(a).join() === low(b).join(); if (from?.kind === "published") return stacks.find((s) => same(listOf(s), read)) ?? read.join(", ");
   const chosen = new Set(low(Object.values(known).flatMap((f) => [...Object.values(f?.substitutes ?? {}), ...Object.values(f?.alternatives ?? {}).flat()].map((x) => x?.family)).filter(Boolean))), theirs = new Set(low(Object.keys(known).filter((f) => (known[f]?.evidence ?? []).join() !== "declared-only"))), cut = !from?.whole && read.length === 4 && !GENERIC.test(read[3]);
-  const fits = stacks.find((s) => { const own = low(listOf(s)).filter((f, i) => i === 0 || (!GENERIC.test(f) && !chosen.has(f))), there = low(read), seen = own.filter((f) => there.includes(f)); return own[0] === there[0] && (cut || seen.length === own.length) && seen.every((f, i) => i === 0 || there.indexOf(f) > there.indexOf(seen[i - 1])) && there.every((f) => !theirs.has(f) || GENERIC.test(f) || own.includes(f)); });
-  return fits ?? (cut ? null : read.join(", "));
+  const fitting = stacks.filter((s) => { const own = low(listOf(s)).filter((f, i) => i === 0 || (!GENERIC.test(f) && !chosen.has(f))), there = low(read), seen = own.filter((f) => there.includes(f)); return own[0] === there[0] && (cut || seen.length === own.length) && seen.every((f, i) => i === 0 || there.indexOf(f) > there.indexOf(seen[i - 1])) && there.every((f) => !theirs.has(f) || GENERIC.test(f) || own.includes(f)); });
+  const at = (s) => { const [least, most] = s.forWeights?.split("–").map(Number) ?? [0, 1000]; return weight >= least && weight <= most && (s.setAt?.[weight] ?? weight) === weight; }, generic = (list) => list.filter((f) => GENERIC.test(f));
+  /** The company's faces and, for each script, the substitute that was measured for this weight. */
+  const right = (own) => { const per = new Map(); for (const f of own) for (const [script, choice] of Object.entries(known[f]?.substitutes ?? {})) if (!per.has(script)) per.set(script, [choice, ...(known[f].alternatives?.[script] ?? []).filter((s) => s.forWeights)].find(at)?.family); return [...new Set([...own, ...[...per].sort(([a], [b]) => (a === "latin" ? -1 : b === "latin" ? 1 : a.localeCompare(b))).map(([, face]) => face).filter(Boolean)])]; };
+  if (!fitting.length) { if (cut) return null; const own = read.slice(0, Math.max(0, read.findIndex((f) => !known[f]))), want = weight === undefined ? own : right(own); return want.length > own.length ? [...want, ...generic(read)].join(", ") : read.join(", "); }
+  const first = listOf(fitting[0]), own = first.filter((f, i) => i === 0 || (!GENERIC.test(f) && !chosen.has(f.toLowerCase()))), choices = own.flatMap((f) => [...Object.values(known[f]?.substitutes ?? {}), ...Object.values(known[f]?.alternatives ?? {}).flat()]); if (weight === undefined || !choices.some((s) => s.forWeights || s.setAt)) return fitting[0];
+  const want = right(own); return fitting.find((s) => same(listOf(s).filter((f) => !GENERIC.test(f)), want)) ?? [...want, ...generic(first)].join(", ");
 }
 
 /**
@@ -135,7 +142,7 @@ export function prepare(id, c, { record } = {}) {
   const stacks = stacksOf(before.fm), known = parseV3(readFileSync(join(dir, "DESIGN.md"), "utf8")).frontmatter.fonts?.faces ?? {}, untouched = [];
   for (const x of c.colors) if (x.token && tokens.colors?.[x.name] === undefined) { (tokens.colors ??= {})[x.name] = x.value; claim(`colors.${x.name}`, x.from); named.add(`colors.${x.name}`); }
   for (const { t, old, ours, given } of steps) {
-    const stack = t.family && stackFor(t.family, t.fromOf?.family ?? t.from, stacks, known), found = { ...(t.track ? { tracking: `${t.track}px` } : {}), ...(t.family ? { family: stack } : {}) };
+    const stack = t.family && stackFor(t.family, t.fromOf?.family ?? t.from, stacks, known, Number(t.weight) || undefined), found = { ...(t.track ? { tracking: `${t.track}px` } : {}), ...(t.family ? { family: stack } : {}) };
     if (!ours) { if (!old.use) { old.use = t.use.en; editorial(`typography.${t.name}.use`, t.from); named.add(`typography.${t.name}.use`); } if (!t.fromOf) for (const k of FOUND) if (old[k] === undefined && found[k]) { old[k] = found[k]; claim(`typography.${t.name}.${k}`, t.from); named.add(`typography.${t.name}.${IN_FILE[k]}`); } continue; } if (t.line === "normal") { problems.push(`${t.name}: a line height of "normal" is no value; leave the step out or take one that has a line height`); continue; }
     const value = { size: t.size, weight: t.weight, lineHeight: `${t.line}px`, ...found, use: t.use.en }; if (value.family === null) { problems.push(`${t.name}: its stack of faces was cut short when the page was read (${t.family}); sweep the page again`); continue; }
     const stays = Object.keys(old ?? {}).filter((k) => !given.includes(k)); untouched.push(...stays.map((k) => `${t.name}, ${k}`));
