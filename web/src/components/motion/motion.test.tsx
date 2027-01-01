@@ -51,8 +51,8 @@ describe("the sentence to copy", () => {
       "바텀시트가 스르륵 올라오게 해 주세요.",
       "원래 쓰임: 당근 SEED Design에서 바텀시트가 올라올 때 쓰는 값입니다.",
       "값: 300ms, cubic-bezier(0.03, 0.4, 0.1, 1)",
-      "이 예시의 동작: 시트가 아래에서 130px 올라오고, 뒤 화면이 같은 빠르기로 34%까지 어두워집니다(그림에 맞춘 거리와 어둡기는 oh-my-design이 고른 값).",
-      "출처: https://unpkg.com/@seed-design/rootage-artifacts@3.6.3/__generated__/components/bottom-sheet.json (2027. 1. 1. 확인)",
+      "이 예시의 동작: 시트가 아래에서 130px 올라오고, 뒤 화면이 시트와 같은 시간과 곡선으로 34%까지 어두워집니다(그림에 맞춘 거리, 어둡기, 뒤 화면의 시간과 곡선은 oh-my-design이 고른 값).",
+      `출처: ${["components/bottom-sheet", "duration", "timing-function"].map((f) => `https://unpkg.com/@seed-design/rootage-artifacts@3.6.3/__generated__/${f}.json`).join(" , ")} (2027. 1. 1. 확인)`,
       "움직임 줄이기(권고): 이 설정을 켠 사람에게는 위치와 크기는 그대로 두고 불투명도만 0에서 1로 올려 주세요.",
     ]);
     for (const { id } of WORDS) for (const { id: value, say } of ROWS[id]) {
@@ -69,14 +69,22 @@ describe("the sentence to copy", () => {
       "값: 150ms, cubic-bezier(0, 0, 0.15, 1). 누르면 (기준 - 2px) ÷ 기준 배로 작아집니다. 기준은 높이, 폭 ÷ 4, 24px 가운데 가장 큰 값입니다.",
       "이 예시의 동작: 120 × 48px 버튼이 0.958배까지 작아지고, 손을 떼면 같은 시간과 곡선으로 돌아옵니다(버튼 크기와 돌아오는 방식은 oh-my-design이 고른 값).",
     ]);
-    expect(own("tap", "pressAdobe")[2]).toContain("2px 뒤로 물러납니다. 원근 거리(perspective)는 높이, 폭 ÷ 3, 24px 가운데 가장 큰 값입니다.");
+    expect(own("tap", "pressAdobe").slice(2, 4)).toEqual([
+      "값: 150ms, cubic-bezier(0.45, 0, 0.4, 1). 누르면 2px 뒤로 물러납니다. 원근 거리(perspective)는 높이, 폭 ÷ 3, 24px 가운데 가장 큰 값입니다. 손을 떼면 같은 시간과 곡선으로 돌아옵니다.",
+      "이 예시의 동작: 120 × 48px 버튼이 0.96배까지 작아졌다가 돌아옵니다(버튼 크기는 oh-my-design이 고른 값).",
+    ]);
+    expect(own("glide", "drawerUber")[3]).toMatch(/거리와 어둡기는 .*불투명도도 0 → 1로 함께 바뀌지만 이 예시에서는 뺐습니다\.$/);
     expect(own("tap", "pressTossDown")[2]).toBe("값: 누르면 0.96배, 스프링 stiffness 1000, damping 55, mass 1. 손을 떼면 1배, 스프링 stiffness 800, damping 55, mass 1");
     expect(own("pop", "tipToss")[2]).toBe("값: 크기 0 → 1.25배와 불투명도 0 → 1은 스프링 stiffness 800, damping 55, mass 1. 이어서 크기 1.25 → 1배는 스프링 stiffness 300, damping 15, mass 1");
     expect(own("pop", "snackGoogleSpring")[2]).toBe("값: 크기 0.8 → 1배는 스프링 stiffness 1400, damping ratio 0.9. 불투명도 0 → 1은 스프링 stiffness 3800, damping ratio 1");
     expect(own("dash", "flagAtlassianOut")[2]).toBe("값: 왼쪽으로 제 너비의 15%, 불투명도 1 → 0, 200ms, cubic-bezier(0.6, 0, 0.8, 0.6)");
     expect(own("spin", "spinKrds")[2]).toBe("값: 0도 → 359도, 900ms, linear, 쉬지 않고 되풀이");
     expect(own("roll", "staggerFluent")[2]).toBe("값: Stagger의 기본 간격 100ms, 항목마다 Slide의 기본값 200ms, cubic-bezier(0, 0, 0, 1)");
-    expect(own("roll", "staggerFluent")[4]).toMatch(/constants\.js , https:.*Slide\.js \(/);
+    // every file that holds a part of it
+    for (const { id, values } of WORDS) for (const value of values) for (const v of [valueOf(value), ...(valueOf(value).then ? [valueOf(valueOf(value).then!)] : [])])
+      for (const { url } of [v.source, ...(v.defined ?? [])]) expect(own(id, value)[4], value).toContain(url);
+    expect(own("melt", "fadeSmarthr")[4]).toMatch(/DialogOverlapCenter\.js , https:.*smarthr-ui\.css \(/);
+    expect(own("tap", "pressAdobe")[4]).toMatch(/pressScale\.ts , https:.*spectrum-theme\.ts , https:.*Button\.tsx \(/);
   });
 });
 

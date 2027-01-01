@@ -21,6 +21,8 @@ export interface Value {
   startScale?: number; peakScale?: number; swap?: number; turnDeg?: number;
   /** How far it goes sideways, as a share of its own width; less than 0 is to the left. */
   shift?: number;
+  /** The screen behind it, and a button let go, where the company moves them by this same value. */
+  behind?: "same"; release?: "same";
   /** The value that follows this one: letting go, landing, or what each item of a row does. */
   then?: string;
   token?: string; source: { kind: string; url: string }; defined?: { what: string; url: string }[]; read: string;
