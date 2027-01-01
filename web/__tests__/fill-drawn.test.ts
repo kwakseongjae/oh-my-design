@@ -61,6 +61,11 @@ describe("a page of a phone", () => {
       const { button, more } = await statesOf(session, on, controls, true) as Any; for (const read of [button, ...more]) { expect(read.face).toBe("before"); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "itself", what: "transform", to: "matrix(1, 0, 0, 1, 0, 4)" })); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "before", what: "box-shadow", to: "none" })); } expect(more[0].words).toBe("I have an account");
     });
   }, 60_000);
+  it("stands on the colour one sees: that of the body where it hides the root's, and words lie over what is set behind them, not over what is set before", async (ctx) => {
+    if (!browser) return ctx.skip(); const ground = async (html: string) => { let it_: Any; await phone(html, async (on) => { it_ = await painted(on); }); return it_; };
+    expect((await ground('<style>html{background:#f6f7f9}body{background:#fff;min-height:100vh}</style><p style="margin:40px">Words</p>')).ground).toBe("#ffffff"); const narrow = await ground('<style>html{background:#f6f7f9}body{background:#fff;width:200px;height:200px}</style><p style="margin:40px">Words</p>'); expect(narrow.ground).toBe("#f6f7f9"); expect(narrow.els.find((e: Any) => e.name === "p").on).toBe("#ffffff"); expect((await ground('<style>html{background:#f6f7f9}</style><p>Words</p>')).ground).toBe("#f6f7f9");
+    const { els } = await ground('<div id="a" style="position:relative;z-index:0;margin:40px;width:200px;height:40px;background:#eee">Words<i style="position:absolute;inset:0;z-index:-1;background:#123456"></i><u style="position:absolute;right:0;top:0;width:20px;height:40px;z-index:1;background:#fff"></u></div>'), a = els.find((e: Any) => e.attrs.id === "a"), z = (name: string) => els.find((e: Any) => e.name === name).z; expect(a.z).toBeLessThan(z("i")); expect(z("i")).toBeLessThan(a.texts[0].z); expect(a.texts[0].z).toBeLessThan(z("u"));
+  }, 60_000);
   it("and is not read when nothing opens", async (ctx) => { if (!browser) return ctx.skip(); await phone("<button>Open the sheet</button>", async (on) => { await expect(pressFirst(on, "Open the sheet", ["sheet"], 600)).rejects.toThrow("nothing of sheet"); await expect(pressFirst(on, "Another word", ["sheet"])).rejects.toThrow(); }); }, 30_000);
 });
 

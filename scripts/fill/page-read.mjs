@@ -117,7 +117,8 @@ const fold = (map, key, make) => map.get(key) ?? map.set(key, make()).get(key);
  */
 export function paintPage(els, page) {
   const w = Math.ceil(page.width / CELL), h = Math.ceil(page.height / CELL), color = new Int32Array(w * h), owner = new Int32Array(w * h).fill(-1), root = els.find((e) => e.name === "html"), body = els.find((e) => e.name === "body");
-  const canvas = rgba(root && say(root.s("background-color")) ? root.s("background-color") : body?.s("background-color")), ground = canvas && canvas[3] === 1 ? (canvas[0] << 16) | (canvas[1] << 8) | canvas[2] : 0xffffff; color.fill(ground);
+  /* the colour of the body is the page's own where the root has none, or where the body hides the root's */ const two = Boolean(root && say(root.s("background-color")) && body && say(body.s("background-color"))), hidden = two && rgba(body.s("background-color"))[3] === 1 && area(body.vis) > page.width * page.height * 0.95;
+  const canvas = rgba(root && say(root.s("background-color")) && !hidden ? root.s("background-color") : body?.s("background-color")), ground = canvas && canvas[3] === 1 ? (canvas[0] << 16) | (canvas[1] << 8) | canvas[2] : 0xffffff; color.fill(ground);
   const at = (x, y) => color[Math.min(h - 1, Math.max(0, Math.floor(y / CELL))) * w + Math.min(w - 1, Math.max(0, Math.floor(x / CELL)))];
   const most = (points) => { const n = new Map(); for (const [x, y] of points) { const c = at(x, y); n.set(c, (n.get(c) ?? 0) + 1); } const [c] = [...n].sort((a, b) => b[1] - a[1])[0]; return c === IMAGE ? "picture" : hex(c); };
   const lay = (b, c, id) => { const x0 = Math.round(b[0] / CELL), x1 = Math.round((b[0] + b[2]) / CELL), y0 = Math.round(b[1] / CELL), y1 = Math.min(h, Math.round((b[1] + b[3]) / CELL)); for (let y = Math.max(0, y0); y < y1; y++) for (let x = Math.max(0, x0); x < Math.min(w, x1); x++) { const k = y * w + x; if (c === IMAGE) color[k] = IMAGE; else if (c[3] > 0.98) color[k] = (Math.round(c[0]) << 16) | (Math.round(c[1]) << 8) | Math.round(c[2]); else if (color[k] !== IMAGE) { const u = color[k], m = (top, under) => Math.round(top * c[3] + under * (1 - c[3])); color[k] = (m(c[0], u >> 16) << 16) | (m(c[1], (u >> 8) & 255) << 8) | m(c[2], u & 255); } if (c === IMAGE || c[3] >= 0.5 || (c[3] > 0.02 && color[k] !== IMAGE)) owner[k] = id; } };
@@ -125,7 +126,7 @@ export function paintPage(els, page) {
   items.forEach((item, z) => {
     if (item.text) { item.text.z = z; item.text.on = most(item.text.lines.flatMap(({ b }) => [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => [b[0] + b[2] * k, b[1] + b[3] / 2]))); return; }
     const { el } = item, [x, y, bw, bh] = el.vis; el.z = z; el.on = most([[x + 3, y + 3], [x + bw - 3, y + 3], [x + bw / 2, y + bh / 2], [x + 3, y + bh - 3], [x + bw - 3, y + bh - 3]]);
-    const picture = pictureOf(el), fill = rgba(el.s("background-color")); /* a colour mixed into what is under it hides nothing */ const mixed = !/^(?:normal|)$/.test(el.s("mix-blend-mode") ?? ""); if (fillOf(el) && !mixed && el !== body && el !== root) lay(el.vis, [fill[0], fill[1], fill[2], fill[3] * el.opacity], el.i);
+    const picture = pictureOf(el), fill = rgba(el.s("background-color")); /* a colour mixed into what is under it hides nothing */ const mixed = !/^(?:normal|)$/.test(el.s("mix-blend-mode") ?? ""); if (fillOf(el) && !mixed && (el !== body || (two && !hidden)) && el !== root) lay(el.vis, [fill[0], fill[1], fill[2], fill[3] * el.opacity], el.i);
     if ((picture && picture !== "icon") || gradientOf(el)) lay(el.vis, IMAGE, el.i);
   });
   const share = new Map(); let bare = 0; for (const id of owner) if (id < 0) bare++; else share.set(id, (share.get(id) ?? 0) + 1);
