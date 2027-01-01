@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as route from "@/app/(ko)/ko/motion/page";
 import sitemap from "@/app/sitemap";
+import { SiteFooterA } from "@/components/brand-a/site-footer";
 import data from "@/data/motion-words.json";
 import { MOTION_COPY, MOTION_PATH, RULE_COPY, WORD_COPY } from "./copy";
 import { motionOf, track } from "./easing";
@@ -268,6 +269,12 @@ describe("the page", () => {
     expect(route.default.length).toBe(0);
     expect(Object.keys(route).sort()).toEqual(["default", "metadata"]);
     expect(plain(page.split("<main")[1].split("</main>")[0])).not.toMatch(/시험|테스트|부품|검증/);
+  });
+
+  it("is one line in the Korean footer, and in no other language's", () => {
+    const footer = (locale: "en" | "ko" | "ja") => renderToStaticMarkup(<SiteFooterA locale={locale} current={locale} />);
+    expect(footer("ko").split(`href="${MOTION_PATH}"`)).toHaveLength(2);
+    for (const locale of ["en", "ja"] as const) expect(footer(locale)).not.toContain(MOTION_PATH);
   });
 
   it("is in the sitemap in Korean only, with its own picture", () => {
