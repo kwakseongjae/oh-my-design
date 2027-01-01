@@ -42,7 +42,7 @@
  "parts": {
   "Top bar of the trading site": {
    "title": "거래 사이트의 상단 바",
-   "use": "데스크톱 tossinvest.com의 상단 바입니다. 왼쪽에 검은 로고와 메뉴 네 개가 있고 고른 메뉴가 더 진합니다. 오른쪽에는 누를 키를 알려 주는 검색 버튼과 작은 파란 로그인 버튼이 있습니다.",
+   "use": "데스크톱 tossinvest.com의 상단 바입니다. 왼쪽에 검은 로고와 메뉴 네 개가 있고 고른 메뉴가 더 진합니다. 오른쪽에는 누를 키를 작은 회색 칸에 적은 검색 버튼과 작은 파란 로그인 버튼이 있습니다.",
    "on": "canvas"
   },
   "Tabs of the trading site": {
@@ -52,7 +52,7 @@
   },
   "Row of the watch list": {
    "title": "관심 목록의 줄",
-   "use": "거래 사이트 오른쪽 목록의 한 줄입니다. 모서리가 둥근 작은 타일에 회사 로고가 있고 그 모퉁이에 아주 작은 국기가 겹칩니다. 이어서 종목 이름, 오른쪽으로 맞춘 가격과 그 아래의 오르내린 폭, 회색 하트가 놓입니다. 오르내린 폭은 여기처럼 내리면 파랑, 오르면 빨강입니다.",
+   "use": "거래 사이트 오른쪽 목록의 한 줄입니다. 모서리가 둥근 작은 타일에 회사 로고가 있고 그 모퉁이에 아주 작은 국기가 겹칩니다. 이어서 종목 이름, 오른쪽으로 맞춘 가격과 그 아래의 등락액과 등락률, 회색 하트가 놓입니다. 등락은 여기처럼 내리면 파랑, 오르면 빨강입니다.",
    "on": "canvas"
   },
   "Tip over the page": {
@@ -67,7 +67,7 @@
   },
   "Filter that is set": {
    "title": "조건을 넣은 필터",
-   "use": "조건을 고르면 같은 크기의 버튼이 옅은 파란 바탕에 파란 글자와 파란 화살표로 바뀝니다. 이 필터에는 국기도 붙어 있습니다.",
+   "use": "필터를 더하는 버튼의 오른쪽에 있고 높이가 같습니다. 옅은 파란 바탕에 파란 글자와 파란 화살표가 있고, 이 필터에는 국기도 붙어 있습니다.",
    "on": "panel"
   },
   "Chosen list in the stock picker": {
@@ -92,14 +92,14 @@
   },
   "Question on the page on products": {
    "title": "상품 소개 화면의 질문",
-   "use": "휴대폰 home.tossinvest.com의 닫힌 질문입니다. 모서리가 크게 둥근 아주 옅은 바탕에 굵은 글자가 있고 오른쪽에 화살표가 있습니다.",
+   "use": "휴대폰 home.tossinvest.com의 접혀 있는 질문입니다. 모서리가 크게 둥근 아주 옅은 바탕에 굵은 글자가 있고 오른쪽에 화살표가 있습니다.",
    "on": "#ffffff"
   }
  },
  "slots": {
   "tab": "탭",
   "name of the stock": "종목 이름",
-  "change of the day": "오르내린 폭",
+  "change of the day": "등락액과 등락률",
   "price now": "현재 가격",
   "tip text": "안내 글",
   "tip title": "안내 제목",
@@ -138,8 +138,8 @@
   "Card of the phone page": {
    "card title": [
     {
-     "en": "A wider view on your desk",
-     "ko": "책상 위에서 더 넓게 보기"
+     "en": "A wider view on a computer",
+     "ko": "PC의 큰 화면에서 더 넓게 보기"
     }
    ],
    "card text": [
@@ -152,8 +152,8 @@
   "Opening of the page on products": {
    "lines under the title": [
     {
-     "en": "Two quiet lines on what this page is about, and no more",
-     "ko": "이 화면이 무엇에 관한 것인지 조용히 알려 주는 두 줄"
+     "en": "Two short lines that say what one finds on this page",
+     "ko": "이 화면에서 무엇을 소개하는지 짧게 적는 두 줄짜리 글"
     }
    ]
   },

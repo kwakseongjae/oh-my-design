@@ -5,7 +5,7 @@
   "canvas": "claude.com과 anthropic.com 화면의 바탕, 검은 버튼의 글자",
   "surface": "claude.com의 요금제 카드, 전환 버튼에서 고른 쪽, 고객 사례의 검색칸",
   "parchment": "anthropic.com의 소식 카드. 2026년 7월 13일에는 claude.com의 제품 소개와 요금제 화면의 바탕",
-  "warm-sand": "anthropic.com 소식 카드의 차분한 버튼",
+  "warm-sand": "anthropic.com 소식 카드의 모래색 버튼",
   "field-dark": "claude.com 푸터의 입력칸",
   "foreground": "두 사이트의 제목. 푸터와 주 버튼의 바탕이기도 함",
   "surface-dark": "claude.com의 메뉴와 목록, anthropic.com 카드의 글",
@@ -33,8 +33,8 @@
   "switch": "claude.com 요금제 전환 버튼의 글자",
   "small-note": "claude.com에서 요금 아래 안내와 푸터 링크",
   "placeholder": "claude.com 푸터의 빈 입력칸에 적힌 글",
-  "statement-strong": "anthropic.com 첫 문장의 굵은 앞부분",
-  "statement": "그 문장의 나머지, 세리프",
+  "statement-strong": "anthropic.com 첫머리의 첫 문장",
+  "statement": "그 뒤의 문장, 세리프",
   "card-title": "anthropic.com 소식 카드의 제목",
   "quiet-button": "anthropic.com 모래색 버튼의 글자",
   "card-text": "anthropic.com 소식 카드의 본문과 줄",
@@ -63,7 +63,7 @@
   },
   "Main button of claude.com": {
    "title": "claude.com의 주 버튼",
-   "use": "소개 사이트의 요금제 카드에 있는 검정에 가까운 버튼입니다. 카드 안쪽 너비를 채우고 글자는 바탕색입니다. 손가락으로 눌러도 달라지는 것이 없었고, 키보드로 고르면 점토색 고리가 둘러집니다.",
+   "use": "소개 사이트의 요금제 카드에 있는 검정에 가까운 버튼입니다. 카드 안쪽 너비를 채우고 글자는 바탕색입니다. 눌린 상태의 모습은 평소와 같고, 키보드로 고른 상태에서는 점토색 고리가 둘러집니다.",
    "on": "surface"
   },
   "Black button of the sign-up card": {
@@ -83,17 +83,17 @@
   },
   "Announcement card of anthropic.com": {
    "title": "anthropic.com의 소식 카드",
-   "use": "휴대폰에서 본 회사 사이트입니다. 테두리 없는 크림색 카드에 점 세 개가 든 작은 알약, 주제와 날짜, 굵은 제목, 본문이 차례로 놓이고, 얇은 선으로 나눈 줄과 본문 너비의 모래색 버튼이 이어집니다.",
+   "use": "휴대폰에서 본 회사 사이트입니다. 테두리 없는 크림색 카드에 점 세 개가 있는 작은 타원 표시, 주제와 날짜, 굵은 제목, 본문이 차례로 놓이고, 얇은 선으로 나눈 줄과 본문 너비의 모래색 버튼이 이어집니다.",
    "on": "canvas"
   },
   "Quiet button of anthropic.com": {
-   "title": "anthropic.com의 차분한 버튼",
-   "use": "회사 사이트의 카드 맨 아래에 있는 모래색 버튼이고 글자 뒤에 화살표가 있습니다. 키보드로 고르면 짙은 파란 고리가 둘러집니다.",
+   "title": "anthropic.com의 모래색 버튼",
+   "use": "회사 사이트의 카드 맨 아래에 있는 모래색 버튼이고 글자 뒤에 화살표가 있습니다. 키보드로 고른 상태에서는 짙은 파란 고리가 둘러집니다.",
    "on": "parchment"
   },
   "Row in the footer of anthropic.com": {
    "title": "anthropic.com 푸터의 줄",
-   "use": "휴대폰에서 회사 사이트의 푸터는 접힌 묶음의 목록입니다. 줄마다 위에 얇은 선이 있고, 회색 글자와 오른쪽 화살표가 놓입니다.",
+   "use": "휴대폰에서 본 회사 사이트의 푸터에는 펼쳐 볼 수 있는 메뉴가 한 줄에 하나씩 있습니다. 줄마다 위에 얇은 선이 있고, 왼쪽에 회색 글자, 오른쪽 끝에 아래를 향한 화살표가 있습니다.",
    "on": "foreground"
   }
  },
@@ -169,7 +169,7 @@
    "summary": [
     {
      "en": "A few plain sentences on what is new, who wrote it and why it was written now. They tell enough for a reader to decide whether to open the whole post, and they stop before the details begin, which stand in the rows below and on the page behind the button.",
-     "ko": "무엇이 새로운지, 누가 썼는지, 왜 지금 썼는지를 쉬운 문장 몇 개로 적습니다. 읽는 사람이 전체 글을 열어 볼지 정할 만큼만 알려 주고, 자세한 내용이 시작되기 전에 멈춥니다. 나머지는 아래 줄과 버튼 너머의 화면에 이어집니다. 이 자리에 들어가는 글의 길이는 대체로 일곱 줄쯤이고, 넘치면 말줄임표로 끝납니다."
+     "ko": "무엇이 새로운지, 누가 썼는지, 왜 지금 썼는지를 쉬운 문장 몇 개로 적습니다. 읽는 사람이 전체 글을 열어 볼지 정할 만큼만 알려 주고, 자세한 내용이 시작되기 전에 멈춥니다. 나머지는 아래 줄과 버튼으로 여는 화면에 이어집니다. 이 부분만 읽어도 무엇에 관한 글인지 알 수 있게 짧게 씁니다."
     }
    ]
   }

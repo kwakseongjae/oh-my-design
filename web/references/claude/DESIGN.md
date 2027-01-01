@@ -130,14 +130,14 @@ typography:
     lineHeight: 32.5px
     letterSpacing: '-0.25px'
     fontFamily: anthropicSans, anthropicSans Fallback, sans-serif
-    use: the bold beginning of the opening sentence on anthropic.com
+    use: the first sentence at the top of anthropic.com
   statement:
     fontSize: 25px
     fontWeight: 400
     lineHeight: 32.5px
     letterSpacing: '-0.25px'
     fontFamily: anthropicSerif, anthropicSerif Fallback, serif
-    use: the rest of that sentence, in the serif
+    use: the sentences after it, in the serif
   card-title:
     fontSize: 20px
     fontWeight: 700
@@ -210,7 +210,7 @@ components:
     size: 306px x 40px
     typography: 17px / 500 / Noto Sans KR
     focus: 'outline 2px solid #c46849, offset 4px'
-    use: The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Under a finger nothing changed; reached with the keyboard it has a clay ring.
+    use: The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Its pressed state looks the same as at rest; in keyboard focus it has a clay ring.
   button-sign-up:
     type: button
     backgroundColor: '#141413'
@@ -232,7 +232,7 @@ components:
     size: 262px x 36px
     typography: 16px / 400 / anthropicSans
     focus: 'fg #141413, outline 2px solid #154c92, offset 4px'
-    use: The sand-coloured button at the foot of a card on the company's site, with an arrow after the words. Reached with the keyboard, it has a dark blue ring.
+    use: The sand-coloured button at the foot of a card on the company's site, with an arrow after the words. In keyboard focus it has a dark blue ring.
 fonts:
   roles:
     ui: Anthropic Sans
@@ -247,13 +247,13 @@ fonts:
 
 claude.com, the public site: near-black type and buttons on a warm off-white page, with clay seen in the logo and on one small button.
 
-Claude is the AI product of Anthropic. What stands here is read from two public sites: claude.com, which introduces the product, and anthropic.com, the company's own. The product itself, claude.ai, refuses automated visits and was not read. Both sites stand on the same warm off-white with near-black type. The home page of claude.com asks one to sign up beside a tall film of someone at work, and below it sets out the plans as white cards. On anthropic.com announcements are cards in a slightly darker cream with quiet sand-coloured buttons. Both pages end in a near-black footer.
+Claude is the AI product of Anthropic. What stands here is read from two public sites: claude.com, which introduces the product, and anthropic.com, the company's own. The product itself, claude.ai, refuses automated visits and was not read. Both sites stand on the same warm off-white with near-black type. On a desktop the home page of claude.com has a sign-up card beside a tall film of someone at work; on a desktop and on a phone the plans follow below as white cards. On anthropic.com announcements are cards in a slightly darker cream with quiet sand-coloured buttons. Both pages end in a near-black footer.
 
 - The main button of claude.com is near-black, not clay. On the plan cards and in the top bar it has the same colour and corners; the one in the bar is a little smaller.
 - Among the plans on claude.com white marks what one compares: the plan cards and the chosen half of the switch above them.
 - Each of the four plan cards for individuals on claude.com opens with a small line drawing of a stem with dots, another one for each plan.
 - The card of the largest plan on claude.com has a pale blue edge and a soft blue shadow; the edge of the others is cream.
-- The opening sentence of anthropic.com begins in the bold sans and goes on in the serif; on the Korean pages of claude.com titles stand in Noto Sans KR.
+- On anthropic.com the first sentence stands in the bold sans, and from the second on the text is in the serif; on the Korean pages of claude.com titles stand in Noto Sans KR.
 
 This is our reading of the screens, not the company's own words.
 
@@ -340,7 +340,7 @@ The capture contains no evidence that these values govern Claude’s signed-in c
 | Official product-use | No first-party typography guide or font license assigning a general product role was found in the reviewed official context sources. The live-font evidence below is the basis for UI-family tokens. |
 | Live computed surface-use | **Anthropic Sans** is loaded/high with 1,493 computed uses across the supplied routes; **Anthropic Serif** is loaded/high with 65. Both have computed-family usage plus FontFaceSet/source-URL corroboration in the supplied artifact. |
 | Official distributed brand asset | No separate official font-distribution or license page was located in this pass. The browser-served WOFF2 URLs establish delivery on the captured public routes, not a license grant for reuse. |
-| Declared-only | JetBrains Mono has a captured `@font-face` source URL and no visible computed usage. `anthropicMono` had none either in July 2026; on 2 January 2027 it was loaded on anthropic.com and sets the numbers under a row of pictures. Neither is in `tokens.typography.family`. |
+| Declared-only | JetBrains Mono has a captured `@font-face` source URL and no visible computed usage. `anthropicMono` had none either in July 2026; on 2 January 2027 it was loaded on anthropic.com and sets the count “01 / 04” between two arrows under a row of cards. Neither is in `tokens.typography.family`. |
 | System / unresolved | Arial and Georgia appear only as CSS fallbacks in observed stacks. They are not substitutes for, or tokens representing, Anthropic Sans or Anthropic Serif. |
 
 ### Captured hierarchy
@@ -368,7 +368,7 @@ Do not render a system fallback as a named Anthropic typeface. Anthropic Mono wa
 
 ### Pictures
 
-- Film, in First screen of claude.com: One tall film with round corners on the home page of claude.com: a person from the side at a desk full of paper, in daylight colours.
+- Film, in First screen of claude.com: One tall film with round corners on the home page of claude.com on a desktop: a person from the side at a desk full of paper, in daylight colours. The same page on a phone had no film.
 
 ### Captured spacing and shape observations
 
@@ -456,7 +456,7 @@ One plan on the public site. A small line drawing, the name, one line on whom it
   - box: full × 372.3px · pad 18.3px 0px 18.8px · gap 9px · line 1px solid hairline | 0 | 0 | 0 · 28.8px after the one before
     - text (list heading): list-strong · foreground
     - row: gap 16px · set in 4px 29.6px · 11.9px after the one before
-      - icon (check, light): 12px × 10px · foreground
+      - icon (check, light): 12px × 10px · foreground · at the first line
       - text (item with a detail): list-strong · surface-dark · last words 400 · 2 lines
     - row: gap 16px · set in 4px
       - icon (check, light): 12px × 10px · foreground
@@ -467,12 +467,12 @@ One plan on the public site. A small line drawing, the name, one line on whom it
       - icon (check, light): 12px × 10px · foreground
       - text (item): menu · surface-dark
     - row: gap 16px · set in 4px
-      - icon (check, light): 12px × 10px · foreground
+      - icon (check, light): 12px × 10px · foreground · at the first line
       - text (long item): menu · surface-dark · 2 lines
 
 ### Main button of claude.com
 
-The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Under a finger nothing changed; reached with the keyboard it has a clay ring.
+The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Its pressed state looks the same as at rest; in keyboard focus it has a clay ring.
 
 - part: 306px × 40px · pad 11.5px 24px · fill foreground · corner 8px · shadow rgb(20, 20, 19) 0px 0px 0px 0px
   - text "Claude 사용해 보기": button · canvas · centre
@@ -529,7 +529,7 @@ The company's own site on a phone. A cream card without an edge: a small pill wi
 
 ### Quiet button of anthropic.com
 
-The sand-coloured button at the foot of a card on the company's site, with an arrow after the words. Reached with the keyboard, it has a dark blue ring.
+The sand-coloured button at the foot of a card on the company's site, with an arrow after the words. In keyboard focus it has a dark blue ring.
 
 - part: 262px × 36px · content in the middle · gap 7px · row · fill warm-sand · line 1px solid edge-soft · corner 10px
   - text "Read announcement": quiet-button · surface-dark
@@ -537,7 +537,7 @@ The sand-coloured button at the foot of a card on the company's site, with an ar
 
 ### Row in the footer of anthropic.com
 
-On a phone the footer of the company's site is a list of closed groups: grey words, an arrow at the right and a thin line above each.
+On a phone the footer of the company's site is a list of groups that open: grey words, an arrow that points down at the right and a thin line above each.
 
 - part: 326px × 52px · pad 0px 5px 0px 0px · pushed apart · row · line 1px solid edge-dark | 0 | 0 | 0
   - text "Research": pill · faint

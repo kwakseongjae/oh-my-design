@@ -51,7 +51,7 @@ typography:
     fontWeight: 700
     lineHeight: 44px
     fontFamily: feather, sans-serif
-    use: green titles of the page on results on a phone, in the display face
+    use: the second and the third of the green titles of the page on results on a phone, in the display face; the two lines of the first one stand wider apart
   page-title:
     fontSize: 40px
     fontWeight: 700
@@ -197,13 +197,13 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-White pages, round thick letters and buttons that stand on a solid strip, with a colour of its own for each subject and plan.
+White pages with round thick letters, and buttons that stand on a solid strip. The page on chess turns to teal, the one on Super to dark blue.
 
-Duolingo teaches languages, chess, maths and music. The home page is white with much room around few things, and green marks the logo, the titles of the sections and the main button. Buttons and tiles have no blurred shadow there: a strip of a darker tone, or of grey, lies under them, so that they look like keys to press. A drawing of cartoon characters takes one half of its sections, a title and a few lines the other. Super, the paid plan, has pages in dark blue, and the page on chess a pale teal ground with teal buttons.
+Duolingo teaches languages, chess, maths and music. The home page is white with much room around few things, and green marks the logo, most titles of the sections and the main button. Buttons and tiles have no blurred shadow there: a strip of a darker tone, or of grey, lies under them, so that they look like keys to press. A drawing of cartoon characters takes one half of most of its sections, a title and a few lines the other. Super, the paid plan, has pages in dark blue, and the page on chess a pale teal ground with teal buttons.
 
 - The depth of a button is a hard edge: a darker green strip under the green one, a grey strip under the white one.
 - The ground says where one is: white on the home page, a sky-blue bar over the list of courses, dark blue on Super, pale teal on chess.
-- Section titles on the home page stand in the round display face in green, those of Super in white; questions and names of courses are in the text face, bold and dark grey.
+- Most section titles on the home page stand in the round display face in green, those of Super in white; questions and names of courses are in the text face, bold and dark grey.
 - The footer of the home page is a whole green field, and its links are paler greens instead of white.
 - Pressed, a button goes down as far as its strip is high, and the strip is gone.
 
@@ -470,7 +470,7 @@ The bar that stays at the top of the list of courses on a phone: the white wordm
 
 ### Course tile
 
-On the list of courses on a phone: a white tile with a grey edge that is thicker at the foot, so that it stands like a key. The flag is above, the name of the course and a grey line of the number of learners below it, all in the middle. 2 stand beside each other, 12px apart.
+On the list of courses on a phone: a white tile with a grey edge that is thicker at the foot, so that it looks like a key of a keyboard. That of a language has the flag above, the name of the course and a grey line of the number of learners below it, all in the middle. 2 stand beside each other, 12px apart.
 
 - part: 159px × 217px · pad 46px 14px 34.6px · gap 22px · fill canvas · line 2px solid swan | 2px solid swan | 4px solid swan | 2px solid swan · corner 16px
   - picture (drawing: flag of a country, wide, by the company): 88px × 67.9px · corner 16px · centre

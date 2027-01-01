@@ -176,7 +176,7 @@ components:
     padding: 6px 12px
     height: 32px
     typography: 14px / 600 / 16px
-    states: default, hover, pressed and keyboard focus seen
+    states: default, hover, pressed and keyboard focus read
     use: Public WTS compact primary link-action
     pressed: 'bg #2272eb, shadow none (:hover + :active)'
     focus: outline rgba(0, 12, 30, 0.8) solid 2px on :focus-visible
@@ -311,7 +311,7 @@ fonts:
       evidence:
         - official-product-use
         - live-surface-use
-      surface: every text of tossinvest.com
+      surface: every text read on tossinvest.com
       platforms:
         - web
       source: https://toss.im/tossfeed/article/beginning-of-tps
@@ -353,7 +353,7 @@ fonts:
 
 A light and dense trading page: nearly white panels on pale grey, small bold type, and red and blue given to rise and fall.
 
-Toss Securities is the brokerage of Toss. Its trading site for a computer, tossinvest.com, shows market figures, lists and charts before one signs in. There, thin lines part the rows, and the fills of controls are washes of dark blue so light that they are hardly seen. Menus, tabs and labels step down by growing more transparent, not by another hue. On a phone the same address is a page that sends one to a computer, with large titles on soft grey cards. The page on products, a separate introduction, opens on near-black with a drawing in glass and metal.
+Toss Securities is the brokerage of Toss. Its trading site for a computer, tossinvest.com, shows market figures, lists and charts before one signs in. There, thin lines part the rows, and the fills of controls are washes of dark blue so light that they are hardly seen. Menus, tabs and labels step down mostly by growing more transparent. On a phone the same address is a page that sends one to a computer, with large titles on soft grey cards. The page on products, a separate introduction, opens on near-black with a drawing in glass and metal.
 
 - On the trading site a rise is red and a fall is blue; the main button has another, lighter blue.
 - Menus and tabs of the trading site that are not chosen have nearly the same dark ink as the chosen one, only more transparent.
@@ -366,9 +366,9 @@ Read signed out on 2 January 2027, a day on which the markets were closed: the h
 
 ### Primary tasks
 
-- Choose among domestic and overseas stocks, ETFs, options, and bonds
-- Trade through the public web trading surface in a browser
-- Read investment information and take part in the community
+- The products that the company presents are domestic and overseas stocks, ETFs, options and bonds.
+- The trading site runs in a browser.
+- The company's platform also has investment information and a community.
 
 ### Iconography & Imagery
 
@@ -470,14 +470,14 @@ Toss presented the face as one made for the numbers and signs of finance, on pho
 | `row-note` | Toss Product Sans | 12px | 16px | 500 | normal | opening hours, who buys and sells | 2026-12-29 |
 | `marketing-legal` | Toss Product Sans | 12px | 19.2px | 400 | normal | notices to investors | 2026-12-29 |
 
-- The trading page is set at 11 to 15px, mostly 13px / 600 and 12px / 500: the numbers are bold, the notes medium, and 400 is rare.
+- The home page of the trading site is set mostly at 12 to 14px, above all 13px / 600 and 12px / 500: numbers in the lists are bold, notes medium. In the stock picker the figures of the table are 13px / 500, and the name of the open list is 18px / 700.
 - The page on investing goes from 46px headlines to 12px notices, with a line height of 1.6 for reading.
 - `body` is the July reading.
 
 | Evidence class | Toss Securities status |
 |---|---|
 | **Official product-use** | Toss describes Toss Product Sans as its face for figures and products |
-| **Live surface-use** | Toss Product Sans for every text on both sites; Tossface, the emoji face, comes second in the stack and is loaded by the trading page |
+| **Live surface-use** | Toss Product Sans leads the stack of every text on the four pages read on 2 January 2027, two of tossinvest.com on a desktop, its phone page and the page on products of home.tossinvest.com; Tossface, the emoji face, comes second in the stack and was loaded on the home page of the trading site |
 | **Official distributed asset** | Toss Product Sans is not given out: [Apps in Toss](https://developers-apps-in-toss.toss.im/faq.html) tells partners to use it through the TDS components |
 | **Declared-only** | none |
 | **Unresolved** | the app |
@@ -504,7 +504,7 @@ Toss presented the face as one made for the numbers and signs of finance, on pho
 
 ### Layout & Spacing
 
-The observed public WTS uses compact 4px, 8px, 12px, and 16px spacing clusters; the investment-marketing CTA contributes a 14px horizontal inset. Treat this as a small observed set, not as a complete spacing scale. WTS has square-edged tabs, 7–8px compact controls, a 12px menu, and a 16px dialog; the marketing pill’s 100px radius belongs only to that action.
+The observed public WTS uses compact 4px, 8px, 12px, and 16px spacing clusters; the investment-marketing CTA contributes a 14px horizontal inset. Treat this as a small observed set, not as a complete spacing scale. WTS has square-edged tabs, 7–8px compact controls, a 12px menu, and a 16px dialog; the 100px radius was read on the blue and the pale button of the marketing page in July 2026.
 
 ## Elevation & Depth
 
@@ -527,16 +527,17 @@ Each list is one part from the outside in: a row or a column with its padding an
 
 ### Top bar of the trading site
 
-On tossinvest.com on a desktop: the logo in black and four menus at the left, the chosen one darker; at the right a search button that names the key to press, and the small blue sign-in button.
+On tossinvest.com on a desktop: the logo in black and four menus at the left, the chosen one darker; at the right a search button with the key to press in a small grey box, and the small blue sign-in button.
 
 - part: 1040px × 52px · gap 24px · pushed apart after 3 · row
   - logo (combined): 70.1px × 18px
   - text "홈": tab-item · rgba(26, 31, 41, 0.89) · 29.9px after the one before
   - 3 × text "피드 | 주식 골라보기 | 내 계좌": tab-item · rgba(22, 31, 46, 0.61)
-  - box: 200px × 32px · pad left 12px · gap 18px · row · fill rgba(2, 32, 71, 0.05) · line 1px solid rgba(2, 32, 71, 0.05) · corner 8px
+  - box: 200px × 32px · pad left 12px · gap 10px · row · fill rgba(2, 32, 71, 0.05) · line 1px solid rgba(2, 32, 71, 0.05) · corner 8px
     - icon (search, bold): 13px × 13px · #8f959e
-    - text "/": 12px/700 line 17.4px · #8b95a1
-    - text "를 눌러 검색하세요": search-hint · #6b7684 · 12px after the one before
+    - box: 20px × 20px · content in the middle · row · fill rgba(2, 32, 71, 0.05) · corner 5px
+      - text "/": 12px/700 line 17.4px · #8b95a1
+    - text "를 눌러 검색하세요": search-hint · #6b7684 · 4px after the one before
   - box: 60.3px × 32px · content in the middle · row · fill primary · corner 8px · shadow rgba(0, 0, 0, 0) 0px 0px 0px 1px inset · 8px after the one before
     - text "로그인": control · #ffffff
 
@@ -588,7 +589,7 @@ In the stock picker of the trading site: a small button on a hardly visible wash
 
 ### Filter that is set
 
-The same small button once a condition is chosen: a pale blue wash, blue words and a blue arrow. This one also shows a flag.
+It stands to the right of the button that adds a filter and is as high as that one: a pale blue wash, blue words and a blue arrow. This one also shows a flag.
 
 - part: 78.5px × 28px · content in the middle · gap 5px · row · fill rgba(26, 122, 249, 0.09) · corner 7px · shadow rgba(0, 23, 51, 0.02) 0px 0px 0px 0.5px inset
   - icon (own shape): 15px × 11px · #f44336
@@ -652,8 +653,8 @@ A closed question on home.tossinvest.com on a phone: bold words on a very light 
 - Padding: `6px 12px`
 - Height: `32px`
 - Font: `14px / 600 / 16px Toss Product Sans`
-- Focus: the frame of July 2026 followed a mouse press and showed no change. Reached with the keyboard on 2 January 2027 the button has a dark ring, 2px wide and 2px away.
-- Pressed: the capture of July 2026 showed no change. On 16 October 2026 and again on 2 January 2027 the button turned `#2272eb` under the pointer and when pressed.
+- Focus: the frame of July 2026 followed a mouse press and showed no change. In its state of keyboard focus, read on 2 January 2027, the button has a dark ring, 2px wide and 2px away.
+- Pressed: the capture of July 2026 showed no change. On 16 October 2026 its pressed state had `#2272eb`; on 2 January 2027 it had that colour both pressed and under the pointer.
 - Use: public WTS compact link-action at `home::[data-omd-capture="6"]`
 
 ### Investment-products marketing primary
@@ -797,7 +798,7 @@ The entries from “Public WTS compact primary entry” down to here describe th
 
 | State | Evidence boundary |
 |---|---|
-| Focus | On 2 January 2027 the blue button in the top bar of the trading site was reached with the keyboard and had a dark ring, 2px wide and 2px away. The focus frames of July 2026 followed a mouse press, so no focus value is taken from them, and none is claimed for the other controls. |
+| Focus | The state of keyboard focus of the blue button in the top bar of the trading site, read on 2 January 2027, has a dark ring, 2px wide and 2px away. The focus frames of July 2026 followed a mouse press, so no focus value is taken from them, and none is claimed for the other controls. |
 | Hover | Measured: WTS tab text `rgba(18, 31, 51, 0.47)` → `rgba(22, 31, 46, 0.61)`; segmented radio and content card fill transparent → `rgba(13, 25, 74, 0.02)`; investment header links `rgba(253, 253, 255, 0.75)` → `#3182f6`. WTS top-navigation links and the investment secondary pill were sampled mid-transition, so no hover value is declared for them. The marketing primary has no hover frame (corrected 2026-09-29). |
 | Pressed | Measured in July 2026: WTS tab text → `rgba(22, 31, 46, 0.61)`; segmented radio and content card fill → `rgba(7, 25, 76, 0.04)`, the wash the compact menu trigger carries at rest; investment header links → `#3182f6`. Measured on 2 January 2027: the blue button in the top bar → `#2272eb`, as under the pointer. The marketing primary has no pressed frame. |
 | Expanded / menu-open | One public WTS menu interaction was expanded and recorded. |
