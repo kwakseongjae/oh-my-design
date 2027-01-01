@@ -113,6 +113,32 @@ describe("a reading is refused", () => {
   });
 });
 
+describe("a control among the tokens", () => {
+  const sweep = () => join(home, "sweep/form/sweep.json"), look = () => join(home, "read/look.json"), on = (what: string, to: string, from = "none") => ({ on: "itself", what, from, to });
+  /** The made-up page once more, its button pressed and reached with the keyboard. */
+  const pressed = (states: object, more: object = {}) => {
+    const was = [sweep(), look()].map((f) => readFileSync(f, "utf8")); writeFileSync(sweep(), JSON.stringify({ ...JSON.parse(was[0]), states: { button: { words: "Sign in", w: 350, h: 48, hover: [], pressed: [], focus: [], ...states } } })); writeFileSync(look(), JSON.stringify({ ...JSON.parse(was[1]), sweeps: { form: hashOf(sweep()) } }));
+    try { return read({ parts: [{ ...reading.parts[0], type: "button", ...more }] }); } finally { writeFileSync(sweep(), was[0]); writeFileSync(look(), was[1]); }
+  };
+  const shrinks = { pressed: [on("transform", "matrix(0.97, 0, 0, 0.97, 0, 0)")] }, ring = (style: string, colour = "rgba(0, 73, 162, 0.28)") => ({ focus: [on("outline-style", style), on("outline-color", colour, "rgb(255, 255, 255)"), on("outline-offset", "3px", "0px")] });
+  it("says how far it shrinks and which ring the company drew, beside the colours that change", () => {
+    const one = pressed({ ...shrinks, ...ring("solid") }); expect(one.wrong).toEqual([]); expect(one.parts[0].recipe).toMatchObject({ bg: "#0a7f3f", pressed: "scale 0.97", focus: "outline solid rgba(0, 73, 162, 0.28), offset 3px" });
+    expect(pressed({ pressed: [on("background-color", "rgb(0, 0, 0)"), ...shrinks.pressed] }).parts[0].recipe.pressed).toBe("bg #000000, scale 0.97");
+  });
+  it("does not take the browser's own ring, one without a colour, or a move that is no shrinking for a state of theirs", () => {
+    for (const states of [ring("auto"), ring("solid", "rgba(0, 0, 0, 0)"), { pressed: [on("transform", "matrix(1, 0, 0, 1, 0, -2)")] }]) expect(pressed(states).wrong.join()).toContain("needs a state that was read");
+  });
+  it("takes the place of one from another reading only when the reading says so, and then whole", () => {
+    const before = sourceOf("karrot").fm, name = Object.keys(before.tokens.components).find((k) => before.verification_v2.claims[`tokens.components.${k}.type`]?.method === "computed-style" && before.tokens.components[k].type === "button")!, old = before.tokens.components[name], of = (replaces?: boolean) => prepare("karrot", { ...pressed(shrinks, { name, replaces }), wrong: [] });
+    expect(of().problems.join()).toContain(`${name} is in the file already, from another reading`);
+    const { problems, made, moved } = of(true), side = JSON.parse(made!.sidecarJson).verification_v2, claims = Object.entries(side.claims as Record<string, { surface_id: string }>).filter(([k]) => k.startsWith(`components.${name}.`)); expect(problems.filter((p: string) => !/states stand only/.test(p))).toEqual([]);
+    const now = /^---\n([\s\S]*?)\n---\n/.exec(made!.designMd)![1].split(new RegExp(`^  ${name}:\\n`, "m"))[1].split(/^ {0,2}\S/m)[0]; expect(now).toContain("backgroundColor: '#0a7f3f'"); expect(now).toContain("pressed: scale 0.97"); expect(now.match(/^ {4}\w+/gm)!.map((k) => k.trim()).sort()).toEqual(["backgroundColor", "height", "pressed", "rounded", "size", "textColor", "type", "typography", "use"]);
+    expect(claims.length).toBeGreaterThan(5); for (const [, claim] of claims) expect(side.surfaces.find((s: { id: string }) => s.id === claim.surface_id).url).toBe("https://made-up.example/form");
+    const kept = moved!.find((m: { what: string }) => m.what === `\`${name}\`, as it was read before`)!; for (const [k, v] of Object.entries(old)) expect(kept.text).toContain(`- ${k}: ${v}`);
+  });
+  it("is the only kind of part that can", () => expect(read({ parts: [{ ...reading.parts[0], replaces: true }] }).wrong.join()).toContain("only a control"));
+});
+
 describe("a value the company publishes", () => {
   it("keeps the file, the version and the day it was read", () => {
     const { wrong, colors, controls } = read({ colors: [{ at: POINTER, name: "made-up-orange", role: "accent", use: "the accent" }], controls: [{ name: "made-up-button", type: "button", use: "The button.", at: { height: published[0].parts[0].at } }] });
