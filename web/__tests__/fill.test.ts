@@ -77,6 +77,14 @@ describe("a part in words", () => {
     const said = (box: number[], runs: unknown[], more = {}) => ({ box, z: 2, text: { ...type, color: "#686868", runs, ...more } }), row = { ...said([0, 0, 300, 24], [[60, 2, 90, 20, "Phone in all ", 3], [205, 2, 30, 20, "0원", 3]]), children: [said([155, 2, 44, 20], [[155, 2, 44, 20, "598,400", 4]], { deco: "line-through" })] };
     expect(toLines(insideOf({ ...button, w: 300, h: 24, tree: row })).slice(1).map((l) => l.replace(/ after the one before.*/, "").replace(/ · [\d.]+px$/, "").trim())).toEqual(["- text (title): 16px/600 line 21px · #686868", "- text (number): 16px/600 line 21px · #686868 · line-through", "- text (price): 16px/600 line 21px · #686868"]);
   });
+  it("rounds what a round box cuts off only where it reaches into a corner of that box", () => {
+    const cut = (box: number[], radius: number | string = 16) => toLines(insideOf({ ...button, w: 400, h: 500, tree: { box: [0, 0, 400, 500], z: 1, fill: "#111111", radius: 16, children: [{ box, z: 2, picture: "photo", cut: { box: [0, 0, 400, 500], radius } }] } })).find((l) => l.includes("picture"))!;
+    expect(cut([0, 272, 400, 228])).toContain("corner 0px 0px 16px 16px"); expect(cut([0, 0, 400, 200])).toContain("corner 16px 16px 0px 0px"); expect(cut([200, 0, 200, 500])).toContain("corner 0px 16px 16px 0px"); expect(cut([360, 0, 40, 40])).toContain("corner 0px 16px 0px 0px");
+    // All over the box, a line's width inside it or past its edges: round all around, as before. In the middle of it: not at all.
+    for (const box of [[0, 0, 400, 500], [1, 1, 398, 498], [-20, -20, 440, 540]]) expect(cut(box)).toContain("corner 16px"); expect(cut([0, 0, 400, 500])).not.toContain("0px 0px"); expect(cut([0, 100, 400, 200])).not.toContain("corner");
+    // A box that is round above only leaves what stands at its foot square.
+    expect(cut([0, 272, 400, 228], "16 16 0 0")).not.toContain("corner"); expect(cut([0, 0, 400, 200], "16 16 0 0")).toContain("corner 16px 16px 0px 0px");
+  });
   it("names a published colour, and gives another one by its value", () => expect(toLines(insideOf(button), { color: (v: string) => (v === "#0a7f3f" ? "green" : undefined) })[0]).toContain("fill green"));
 });
 
