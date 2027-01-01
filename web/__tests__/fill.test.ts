@@ -146,6 +146,15 @@ describe("a reading is refused", () => {
     const before = sourceOf("karrot"), v2 = before.fm.verification_v2; before.fm.tokens.colors["sign-in-with"] = "#0a7f3f"; v2.claims["tokens.colors.sign-in-with"] = { surface_id: v2.surfaces[0].id, source_id: v2.sources[0].id, method: "computed-style", captured: v2.sources[0].captured };
     const first = prepare("karrot", c, { before }), second = prepare("karrot", c, { before: fromText(first.text!) }); expect(first.text).toMatch(/sign-in-with: '#0a7f3f'[^]*made-up-green: '#0a7f3f'/); expect(JSON.parse(first.made!.sidecarJson).verification_v2.claims["colors.made-up-green"]).toMatchObject({ captured: "2026-12-30" }); expect(second.made!.sidecarJson).toBe(first.made!.sidecarJson);
   });
+  it("gives a name of the file to the value that is the page's own now, and keeps the old value under a name of its own, with the day and the place it was read", () => {
+    const green = { ...reading.colors[0], name: "canvas" }, had = { colors: { canvas: "#123456", other: "#654321" } }, of = (renames?: object[]) => { read({ colors: [green], ...(renames ? { renames } : {}) }); return compile(home, had); };
+    expect(of().wrong.join()).toContain("canvas is already #123456"); expect(of([{ from: "canvas", to: "older-canvas" }]).wrong.join()).toContain("needs the reason"); expect(of([{ from: "nothing", to: "older", why: "x" }]).wrong.join()).toContain("there is no colour nothing");
+    const why = "The page stands on another colour now.", c = of([{ from: "canvas", to: "older-canvas", why }]); expect(c.wrong).toEqual([]); expect(c.parts[0].lines[0]).toContain("fill canvas");
+    const before = sourceOf("karrot"), v2 = before.fm.verification_v2, old = { surface_id: v2.surfaces[0].id, source_id: v2.sources[0].id, method: "live-inspect", captured: v2.sources[0].captured }; before.fm.tokens.colors.canvas = "#123456"; v2.claims["tokens.colors.canvas"] = old;
+    const first = prepare("karrot", c, { before }), claims = JSON.parse(first.made!.sidecarJson).verification_v2.claims; expect(first.problems.filter((p: string) => !/states stand only|nobody named it/.test(p))).toEqual([]); expect(first.text).toMatch(/older-canvas: '#123456'/); expect(first.text).toMatch(/\n {4}canvas: '#0a7f3f'/); expect(claims["colors.older-canvas"]).toEqual(old); expect(claims["colors.canvas"]).toMatchObject({ captured: "2026-12-30" });
+    expect(recordOf(c, first as never).moved).toContain(`- canvas: #123456 (${old.captured}, ${v2.sources[0].url})\n\n${why}`);
+    const second = prepare("karrot", c, { before: fromText(first.text!) }); expect(second.made!.sidecarJson).toBe(first.made!.sidecarJson); expect(second.moved).toEqual([]);
+  });
   it("for a number in a sample, but not where the place holds a value", () => {
     const of = (ko: string, sample: string) => read({ parts: [{ ...reading.parts[1], words: { 1: { en: "headline", ko } }, samples: { headline: [{ en: sample, ko: sample }] } }] }).wrong.join(); expect(of("제목", "3 stories")).toContain("has a number in its sample"); expect(of("10GB", "3GB")).toBe(""); expect(of("10GB", "Today's news")).toContain("the page's own words");
   });

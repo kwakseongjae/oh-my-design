@@ -133,6 +133,9 @@ export function prepare(id, c, { record, before: given } = {}) {
   const dir = join(WEB, "references", id), before = given ?? sourceOf(id), fm = structuredClone(before.fm), { tokens, verification_v2: v2 } = fm, named = new Set(), added = [], korean = koreanOf(c), problems = [...c.wrong, ...korean.problems], moved = [], came = [], went = [], kept = record ?? (existsSync(join(dir, ".verification.md")) ? readFileSync(join(dir, ".verification.md"), "utf8") : ""); let { body } = before;
   if (problems.length) return { problems };
 
+  /* a name that belongs to another value now: the old one goes on under its own, with the evidence it had */
+  for (const { from, to, why } of c.renames ?? []) { const was = tokens.colors?.[from]; if (was === undefined || tokens.colors[to] !== undefined) continue; tokens.colors = Object.fromEntries(Object.entries(tokens.colors).map(([k, v]) => [k === from ? to : k, v])); const had = v2.claims[`tokens.colors.${from}`]; if (had) { v2.claims[`tokens.colors.${to}`] = had; delete v2.claims[`tokens.colors.${from}`]; } moved.push({ what: `\`${from}\`, called \`${to}\` now`, text: `- ${from}: ${was}${had ? ` (${had.captured}, ${v2.sources.find((s) => s.id === had.source_id)?.url})` : ""}\n\n${why.trim()}` }); named.add(`colors.${from}`).add(`colors.${to}`); }
+
   /* where: a surface and a source for each screen, and for each published file */
   const have = (list, item, same) => { const known = list.find(same); if (known) return known; let id = item.id; for (let n = 1; list.some((x) => x.id === id); n++) id = `${item.id}-${(item.inspected ?? item.captured).slice(0, 7)}${n > 1 ? `-${n}` : ""}`; const fresh = { ...item, id }; list.push(fresh); added.push(id); return fresh; };
   const placeOf = (from) => {
