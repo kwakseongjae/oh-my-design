@@ -110,6 +110,15 @@ describe("a reading is refused", () => {
     ["for a colour of an icon that is not in the reading", { parts: [{ ...reading.parts[1], marks: { 1: { icon: "bell", ink: "gold" } } }] }, "gold is not a colour of this reading"],
     ["for a control without a state that was read", { parts: [{ ...reading.parts[0], type: "button" }] }, "needs a state that was read"],
   ])("%s", (_, change, said) => expect(read(change).wrong.join("\n")).toContain(said));
+  it("gives a colour that has a name in the file already another one only when the reading says why", () => {
+    const green = reading.colors[0], had = { colors: { "sign-in-with": "#0a7f3f" } }, of = (more: object) => { read({ colors: [{ ...green, ...more }] }); return compile(home, had); };
+    expect(of({}).wrong.join()).toContain("#0a7f3f is already called sign-in-with, not made-up-green"); const c = of({ beside: "the older name is that of another's sign" }); expect(c.wrong).toEqual([]); expect(c.parts[0].lines[0]).toContain("fill made-up-green");
+    // A name that has another value there is still refused.
+    read({ colors: [{ ...green, beside: "why" }] }); expect(compile(home, { colors: { "made-up-green": "#123456" } }).wrong.join()).toContain("made-up-green is already #123456, not #0a7f3f");
+    // In the file both stand, each with its own claim, and a second run finds them so.
+    const before = sourceOf("karrot"), v2 = before.fm.verification_v2; before.fm.tokens.colors["sign-in-with"] = "#0a7f3f"; v2.claims["tokens.colors.sign-in-with"] = { surface_id: v2.surfaces[0].id, source_id: v2.sources[0].id, method: "computed-style", captured: v2.sources[0].captured };
+    const first = prepare("karrot", c, { before }), second = prepare("karrot", c, { before: fromText(first.text!) }); expect(first.text).toMatch(/sign-in-with: '#0a7f3f'[^]*made-up-green: '#0a7f3f'/); expect(JSON.parse(first.made!.sidecarJson).verification_v2.claims["colors.made-up-green"]).toMatchObject({ captured: "2026-12-30" }); expect(second.made!.sidecarJson).toBe(first.made!.sidecarJson);
+  });
   it("for a number in a sample, but not where the place holds a value", () => {
     const of = (ko: string, sample: string) => read({ parts: [{ ...reading.parts[1], words: { 1: { en: "headline", ko } }, samples: { headline: [{ en: sample, ko: sample }] } }] }).wrong.join(); expect(of("제목", "3 stories")).toContain("has a number in its sample"); expect(of("10GB", "3GB")).toBe(""); expect(of("10GB", "Today's news")).toContain("the page's own words");
   });
