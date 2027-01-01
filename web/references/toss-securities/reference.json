@@ -151,10 +151,10 @@
         "captured": "2026-07-13"
       },
       "colors.canvas": {
-        "surface_id": "public-wts",
-        "source_id": "wts-live",
+        "surface_id": "home",
+        "source_id": "home-live",
         "method": "computed-style",
-        "captured": "2026-07-13"
+        "captured": "2027-01-02"
       },
       "colors.foreground": {
         "surface_id": "public-wts",
@@ -1432,19 +1432,13 @@
         "method": "computed-style",
         "captured": "2026-07-13"
       },
-      "colors.screen-ground": {
-        "surface_id": "home",
-        "source_id": "home-live",
+      "colors.page-white": {
+        "surface_id": "public-wts",
+        "source_id": "wts-live",
         "method": "computed-style",
-        "captured": "2027-01-02"
+        "captured": "2026-07-13"
       },
       "colors.panel": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "colors.side-ground": {
         "surface_id": "home",
         "source_id": "home-live",
         "method": "computed-style",
@@ -1839,14 +1833,14 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 96,
+      "warnings": 95,
       "infos": 2
     },
     "byRule": {
       "unknown-typography-property": 23,
       "extension-component-property": 50,
       "contrast-ratio": 9,
-      "orphaned-tokens": 14
+      "orphaned-tokens": 13
     },
     "findings": [
       {
@@ -2344,8 +2338,8 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.canvas",
-        "message": "'canvas' is defined but never referenced by any component."
+        "path": "colors.page-white",
+        "message": "'page-white' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
@@ -2368,20 +2362,14 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.screen-ground",
-        "message": "'screen-ground' is defined but never referenced by any component."
+        "path": "colors.canvas",
+        "message": "'canvas' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
         "path": "colors.panel",
         "message": "'panel' is defined but never referenced by any component."
-      },
-      {
-        "severity": "warning",
-        "rule": "orphaned-tokens",
-        "path": "colors.side-ground",
-        "message": "'side-ground' is defined but never referenced by any component."
       },
       {
         "severity": "warning",

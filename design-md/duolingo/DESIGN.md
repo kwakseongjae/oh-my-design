@@ -142,24 +142,29 @@ spacing:
 components:
   button-primary:
     type: button
+    backgroundColor: '#58cc02'
     textColor: '#ffffff'
     rounded: 12px
-    padding: 0px 16px
-    height: 50px
-    typography: 15px / 700
-    hover: 'filter brightness(1.1); computed ::before fill remains #58cc02 and lip #58a700'
-    pressed: 'transform: matrix(1, 0, 0, 1, 0, 4); ::before box-shadow: none; hover filter brightness(1.1) retained'
-    use: 'Get started is a link to /register in the hero, 330px wide. The anchor is transparent over the white homepage; ::before paints #58cc02 with a 4px #58a700 lip.'
+    height: 46px
+    size: 330px x 46px
+    typography: 15px / 700 / duolingo-sans
+    hover: filter brightness(1.1)
+    shadow: '#58a700 0px 4px 0px 0px'
+    pressed: shadow none, translateY(4px), filter brightness(1.1)
+    use: The green button under the headline. It stands on a strip of a darker green. Under the pointer it grows a little lighter; pressed, it goes down onto the strip and the strip is gone.
   button-outline:
     type: button
+    backgroundColor: '#ffffff'
     textColor: '#1cb0f6'
+    border: '2px solid #e5e5e5'
     rounded: 12px
-    padding: 0px 16px
-    height: 50px
-    typography: 15px / 700
-    hover: 'filter brightness(0.9); computed ::before fill remains #ffffff and label #1cb0f6'
-    pressed: 'transform: matrix(1, 0, 0, 1, 0, 2); ::before box-shadow: none; hover filter brightness(0.9) retained'
-    use: 'I ALREADY HAVE AN ACCOUNT is a 330px-wide button. Its transparent element sits on white; ::before paints white with a 2px #e5e5e5 border and 2px lip.'
+    height: 48px
+    size: 330px x 48px
+    typography: 15px / 700 / duolingo-sans
+    hover: filter brightness(0.9)
+    shadow: '#e5e5e5 0px 2px 0px 0px'
+    pressed: shadow none, translateY(2px), filter brightness(0.9)
+    use: 'The white button under the green one, for those who have an account: a grey edge, a thin grey strip under it and blue words. Under the pointer it grows a little darker; pressed, it goes down onto the strip.'
   button-super-trial:
     type: button
     textColor: '#000437'
@@ -200,6 +205,7 @@ Duolingo teaches languages, chess, maths and music. The home page is white with 
 - The ground says where one is: white on the home page, a sky-blue bar over the list of courses, dark blue on Super, pale teal on chess.
 - Section titles on the home page stand in the round display face in green, those of Super in white; questions and names of courses are in the text face, bold and dark grey.
 - The footer of the home page is a whole green field, and its links are paler greens instead of white.
+- Pressed, a button goes down as far as its strip is high, and the strip is gone.
 
 This is our reading of the screens, not the company's own words.
 
@@ -337,7 +343,7 @@ Use the measured 16px horizontal action padding and 12px hero action gap for thi
 
 - www.duolingo.com, 1440 wide: content 988px; 226px from the edge; pictures covered 40% of the page when it was read
 - www.duolingo.com/courses, 390 wide: pictures covered 10% of the page when it was read
-- www.duolingo.com/super, 390 wide: content 358px; 16px from the edge; 16, 56px between blocks; pictures covered 29% of the page when it was read
+- www.duolingo.com/super, 390 wide: content 358px; 16px from the edge; 16, 56px between blocks; pictures covered 23% of the page when it was read
 - www.duolingo.com/chess, 390 wide: content 358px; 16px from the edge; 86px between blocks; pictures covered 26% of the page when it was read
 - www.duolingo.com/efficacy, 390 wide: content 343px; 24px from the edge; 130px between blocks; pictures covered 38% of the page when it was read
 - about.duolingo.com, 390 wide: content 330px; 30px from the edge; 28px between blocks; pictures covered 21% of the page when it was read
@@ -419,6 +425,22 @@ On white, a large drawing of floating characters stands at the left, the headlin
     - text (course): course-name · foreground
     - icon (chevron-right, regular): 7px × 13px · hare · laid under at middle right 177.5px
 
+### Main button of the home page
+
+The green button under the headline. It stands on a strip of a darker green. Under the pointer it grows a little lighter; pressed, it goes down onto the strip and the strip is gone.
+
+- part: 330px × 50px · pad 0px 0px 4px · corner 12px
+  - box: full × 46px · content in the middle · row · fill primary · corner 12px · shadow rgb(88, 167, 0) 0px 4px 0px 0px
+    - text "시작하기": 15px/700 track 0.8px · canvas
+
+### Second button of the home page
+
+The white button under the green one, for those who have an account: a grey edge, a thin grey strip under it and blue words. Under the pointer it grows a little darker; pressed, it goes down onto the strip.
+
+- part: 330px × 50px · pad 0px 0px 2px · corner 12px
+  - box: full × 48px · content in the middle · row · fill canvas · line 2px solid swan · corner 12px · shadow rgb(229, 229, 229) 0px 2px 0px 0px
+    - text "계정이 이미 있습니다": 15px/700 track 0.8px · accent
+
 ### Top bar of the home page
 
 White, with the logo at the left and the choice of the site language at the right, in small grey letters with an arrow.
@@ -455,6 +477,17 @@ On the list of courses on a phone: a white tile with a grey edge that is thicker
   - text (course title): tile-title · eel · centre
   - text (number of learners): tile-note · foreground · centre · 6.2px after the one before
 
+### First screen of Super on a phone
+
+The paid plan opens on dark blue. A drawing of a cartoon bird in a beam of light fills the upper part, the title in large white letters lies over its foot, and below it stand two lines and a white button whose words run from green through blue to pink.
+
+- part: 390px × 596.8px · pad 0px 0px 28px · gap 34px
+  - picture (drawing: cartoon bird in light, square, by the company): full × 400px · ground eclipse
+  - text (super text): 24px/400 line 31.92px · canvas · 2 lines · centre
+  - box: 358px × 46px · content in the middle · row · fill canvas · corner 16px · shadow rgba(255, 255, 255, 0.4) 0px 4px 0px 0px · centre · 24.9px after the one before
+    - text "1주 무료 체험 시작하기": label · linear-gradient(175deg, rgb(38, 246, 99) -20%, rgb(38, 138, 255) 50%, rgb(252, 85, 255) 115%)
+  - text (super title): 44px/700 line 47.52px · canvas · 2 lines · laid over at bottom 178px middle
+
 ### Top bar of Super
 
 On the page of Super on a phone: dark blue, with the plan's own lettering over the wordmark at the left. The sign-in button has no fill: a half clear white edge, thicker at the foot, and white words.
@@ -471,6 +504,18 @@ One card of a row that is turned sideways on a phone: a bold line and two lines 
 - part: 300px × 180px · pad 45.6px 32px 46.9px · gap 8px · fill rgba(255, 255, 255, 0.1) · corner 16px
   - text (card title): benefit-title · canvas · centre
   - text (card text): benefit-text · canvas · 2 lines · centre
+
+### Feature on the chess page
+
+On the page on chess on a phone, one of several that follow each other: a tall drawing of a phone with a lesson on it, a small grey label, a bold title, two lines of text and a white button with teal words, all in the middle. 86px to the one below.
+
+- part: 358px × 691.8px · pad 0px 0px 4px · gap 36px
+  - picture (drawing: phone with a chess lesson, tall, by the company): 220px × 455.8px · centre
+  - text (feature label): 16px/700 line 16px track 0.64px · hare · centre
+  - text (feature name): feature-title · eel · centre · 8px after the one before
+  - text (feature text): lead · foreground · 2 lines · centre · 12.5px after the one before
+  - box: full × 44px · content in the middle · row · fill canvas · line 1px solid swan · corner 16px · shadow rgb(229, 229, 229) 0px 3px 0px 1px · 28px after the one before
+    - text "플레이하기": 16px/700 line 42px track 0.64px · chess
 
 ### Question that opens
 
@@ -492,9 +537,17 @@ On the company's own page on a phone: a pale tile with a small coloured sign at 
     - text (subject name): question · eel
     - text "LEARN MORE": row-link · accent
 
+### Main button and field
+
+- Button "시작하기", the green button of the first screen, 330 × 50px, desktop: hover: filter brightness(1.1); pressed: moves 4px down, filter brightness(1.1), shadow none; focus: no change.
+- Button "계정이 이미 있습니다", the white button under it, 330 × 50px, desktop: hover: filter brightness(0.9); pressed: moves 2px down, filter brightness(0.9), shadow none; focus: no change.
+- Button "1주 무료 체험 시작하기", the white button of the first screen of Super, 358 × 50px, phone: pressed: moves 4px down, shadow none; focus: no change.
+- Button "플레이하기", the teal button at the top of the chess page, 358 × 48px, phone: pressed: moves 4px down, shadow none; focus: no change.
+- Button "계정이 이미 있습니다", the pale button under it, 358 × 48px, phone: pressed: moves 4px down, shadow none; focus: no change.
+
 ### Shared action construction
 
-The four measured CTAs are 50px high with 12px corner radii, `0px 16px` element padding and 15px/700 labels with 0.8px tracking. Their own backgrounds are `rgba(0, 0, 0, 0)` and their own box shadows are `none`. The visible faces and lips are on `::before`. Keep that distinction when implementing the layered construction; the component entries omit the transparent element's `bg`.
+The four CTAs measured on 2 November 2026 are 50px high with 12px corner radii, `0px 16px` element padding and 15px/700 labels with 0.8px tracking. Their own backgrounds are `rgba(0, 0, 0, 0)` and their own box shadows are `none`. The visible faces and lips are on `::before`. Keep that distinction when implementing the layered construction. The entries `button-primary` and `button-outline`, read again on 2 January 2027, give the face as one sees it, without the lip, which is their shadow; the other two omit the transparent element's `bg`.
 
 | Control | Width | Label | Visible `::before` face and depth | Hover change | Measured pressed change |
 |---|---|---|---|---|---|
@@ -558,3 +611,10 @@ Hero primary: `#58cc02` face, `#58a700` lip, `#ffffff` label. Outline: white fac
 - “Build the measured hero Get started link: a transparent 330×50px anchor on white, 12px radius, `0px 16px` padding, and a `::before` face in `#58cc02` with a solid `#58a700` 4px bottom shadow. Use loaded `duolingo-sans` 15px/700 uppercase text, 0.8px tracking. Hover changes the element filter to `brightness(1.1)`.”
 - “Pair it with the measured account button: the same outer geometry, a white `::before` face with 2px `#e5e5e5` border and a 2px lip, and `#1cb0f6` label. Hover applies `brightness(0.9)` to the complete control.”
 - “For the Super section, use the measured 154×50px white-faced action over `#100f3e`, label `#000437`, and a 4px bottom lip in `rgba(255, 255, 255, 0.5)`.”
+
+## Governance
+
+### Known Gaps
+
+- **Contrast, `button-primary`.** Text `#ffffff` on `#58cc02` measures 2.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast, `button-outline`.** Text `#1cb0f6` on `#ffffff` measures 2.44:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

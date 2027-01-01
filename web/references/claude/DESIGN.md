@@ -2,14 +2,14 @@
 name: Claude (Anthropic)
 colors:
   primary: '#c96442'
-  canvas: '#f5f4ed'
+  parchment: '#f5f4ed'
   surface: '#ffffff'
   foreground: '#141413'
   muted: '#5e5d59'
   surface-dark: '#30302e'
   hairline: '#f0eee6'
   warm-sand: '#e8e6dc'
-  ground: '#faf9f5'
+  canvas: '#faf9f5'
   field-dark: '#262624'
   faint: '#87867f'
   footer-note: '#b0aea5'
@@ -294,9 +294,9 @@ The following are evidence-bounded stakeholder archetypes, not fictional people 
 ### By role
 
 **Grounds**
-- `ground` (`#faf9f5`): ground of the pages of claude.com and anthropic.com, words on the black buttons
+- `canvas` (`#faf9f5`): ground of the pages of claude.com and anthropic.com, words on the black buttons
 - `surface` (`#ffffff`): plan cards, the chosen half of the plan switch and the search field of the customer stories on claude.com
-- `canvas` (`#f5f4ed`): announcement cards on anthropic.com; in July 2026 the ground of the overview and pricing pages
+- `parchment` (`#f5f4ed`): announcement cards on anthropic.com; on 13 July 2026 the ground of the overview and pricing pages of claude.com
 - `warm-sand` (`#e8e6dc`): the quiet button of an announcement card on anthropic.com
 - `field-dark` (`#262624`): the field in the footer of claude.com
 
@@ -319,7 +319,7 @@ The following are evidence-bounded stakeholder archetypes, not fictional people 
 ### Selector-backed public colors
 
 - **Near Black** (`#141413`): repeated text, border, and dark-surface value across all three supplied public routes.
-- **Parchment Canvas** (`#f5f4ed`): the background of the overview and pricing pages in July 2026. On 2 January 2027 the pages that were read stand on the lighter `ground`, and this value was seen under the announcement cards of anthropic.com. It is not claimed as an authenticated-chat canvas.
+- **Parchment** (`#f5f4ed`): the background of the overview and pricing pages of claude.com on 13 July 2026, called `canvas` here until January 2027. On 2 January 2027 it was seen under the announcement cards of anthropic.com. The five pages that were read that day, of both sites, stand on the lighter `canvas`. Neither is claimed as the canvas of the signed-in chat.
 - **White Surface** (`#ffffff`): selected public tabs and recorded model/pricing cards.
 - **Muted Warm Gray** (`#5e5d59`): repeated public overview/pricing text and border value.
 - **Dark Surface** (`#30302e`): observed on the public product/pricing surfaces.
@@ -402,15 +402,15 @@ The public site on a desktop. At the left a large title, a sign-up card with rou
   - column: gap 16px
     - text (opening title): opening-title · foreground · 2 lines · centre
     - text (line under the title): opening-line · foreground · centre
-    - box: 448px × 245px · pad 29px 29px 29.5px · gap 12px · fill ground · line 1px solid edge · corner 32px · shadow rgba(0, 0, 0, 0.016) 0px 4px 24px 0px, rgba(0, 0, 0, 0.016) 0px 4px 32px 0px, rgba(0, 0, 0, 0.01) 0px 2px 64px 0px, rgba(0, 0, 0, 0.01) 0px 16px 32px 0px · 32.4px after the one before
-      - box: full × 44px · content in the middle · gap 9px · row · fill ground · line 1px solid edge · corner 9.6px
+    - box: 448px × 245px · pad 29px 29px 29.5px · gap 12px · fill canvas · line 1px solid edge · corner 32px · shadow rgba(0, 0, 0, 0.016) 0px 4px 24px 0px, rgba(0, 0, 0, 0.016) 0px 4px 32px 0px, rgba(0, 0, 0, 0.01) 0px 2px 64px 0px, rgba(0, 0, 0, 0.01) 0px 16px 32px 0px · 32.4px after the one before
+      - box: full × 44px · content in the middle · gap 9px · row · fill canvas · line 1px solid edge · corner 9.6px
         - icon (own shape): 15px × 15px · #ea4335
         - text "Google로 계속하기": sign-up-button-quiet · foreground
       - text "또는": 12px/400 line 18px · muted · centre
       - box: full × 44px · pad 8.9px 20px 9.5px · fill foreground · corner 9.6px · 13.5px after the one before
-        - text "이메일로 계속하기": sign-up-button · ground · centre
+        - text "이메일로 계속하기": sign-up-button · canvas · centre
       - text (note on terms): 12px/400 line 18px · muted · 2 lines · centre · 19.5px after the one before
-    - box: 217.5px × 44px · content in the middle · gap 18px · row · fill ground · line 1px solid edge · corner 9.6px · centre · 24px after the one before
+    - box: 217.5px × 44px · content in the middle · gap 18px · row · fill canvas · line 1px solid edge · corner 9.6px · centre · 24px after the one before
       - icon (own shape): 17px × 19.5px · #424240
       - text "데스크톱 앱 다운로드": sign-up-button-quiet · foreground
   - picture (film: crowded desk with a person, tall, by the company): 632px × 790px · corner 16px
@@ -419,17 +419,17 @@ The public site on a desktop. At the left a large title, a sign-up card with rou
 
 The bar that stays at the top of the public site on a desktop: the logo at the left, five menus with small arrows and the sign-in link, then a pale button with a thin edge and the near-black one.
 
-- part: 1440px × 84px · pad 0px 64px · gap 8px · pushed apart after 1 · row · fill ground
+- part: 1440px × 84px · pad 0px 64px · gap 8px · pushed apart after 1 · row · fill canvas
   - logo (combined): 120px × 26px
   - row: gap 25px
     - 5 × row: gap 8px
       - text "제품 | 개발자 | Enterprise | 리소스 | 요금제": menu · surface-dark
       - icon (chevron-down, light): 8px × 5px · muted
   - text "로그인": menu · surface-dark · 24px after the one before
-  - box: 91.4px × 36px · content in the middle · row · fill ground · corner 8px · shadow rgb(250, 249, 245) 0px 0px 0px 0px, rgb(209, 207, 197) 0px 0px 0px 1px · 24px after the one before
+  - box: 91.4px × 36px · content in the middle · row · fill canvas · corner 8px · shadow rgb(250, 249, 245) 0px 0px 0px 0px, rgb(209, 207, 197) 0px 0px 0px 1px · 24px after the one before
     - text "도입 문의": 15px/500 line 15px · muted
   - box: 159.4px × 36px · content in the middle · row · fill foreground · corner 8px · shadow rgb(20, 20, 19) 0px 0px 0px 0px · 12px after the one before
-    - text "Claude 사용해 보기": 15px/500 line 15px · ground
+    - text "Claude 사용해 보기": 15px/500 line 15px · canvas
 
 ### Plan switch on claude.com
 
@@ -451,7 +451,7 @@ One plan on the public site. A small line drawing, the name, one line on whom it
   - text (monthly price): plan-price · foreground · 11.4px after the one before
   - text (note on paying): small-note · muted · 2 lines · 2.4px after the one before
   - box: full × 40px · pad 11.5px 24px · fill foreground · corner 8px · shadow rgb(20, 20, 19) 0px 0px 0px 0px
-    - text "Claude 사용해 보기": button · ground · centre
+    - text "Claude 사용해 보기": button · canvas · centre
   - text (note under the button): placeholder line 16px · muted · centre · 7.5px after the one before
   - box: full × 372.3px · pad 18.3px 0px 18.8px · gap 9px · line 1px solid hairline | 0 | 0 | 0 · 28.8px after the one before
     - text (list heading): list-strong · foreground
@@ -461,7 +461,7 @@ One plan on the public site. A small line drawing, the name, one line on whom it
     - row: gap 16px · set in 4px
       - icon (check, light): 12px × 10px · foreground
       - text (marked item): menu · surface-dark
-      - box: 36.1px × 22px · content in the middle · row · fill ground · line 1px solid edge-soft · corner 4px · 4.2px after the one before
+      - box: 36.1px × 22px · content in the middle · row · fill canvas · line 1px solid edge-soft · corner 4px · 4.2px after the one before
         - text "신규": 12px/500 line 12px · foreground
     - 5 × row: gap 16px · set in 4px
       - icon (check, light): 12px × 10px · foreground
@@ -475,14 +475,14 @@ One plan on the public site. A small line drawing, the name, one line on whom it
 The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Under a finger nothing changed; reached with the keyboard it has a clay ring.
 
 - part: 306px × 40px · pad 11.5px 24px · fill foreground · corner 8px · shadow rgb(20, 20, 19) 0px 0px 0px 0px
-  - text "Claude 사용해 보기": button · ground · centre
+  - text "Claude 사용해 보기": button · canvas · centre
 
 ### Black button of the sign-up card
 
 The lower button of the sign-up card on the public site, with rounder corners than the main button. Pressed, it shrinks a little and its words are underlined.
 
 - part: 390px × 44px · pad 9px 20px 9.5px · fill foreground · corner 9.6px
-  - text "이메일로 계속하기": sign-up-button · ground · centre
+  - text "이메일로 계속하기": sign-up-button · canvas · centre
 
 ### Field in the footer of claude.com
 
@@ -505,7 +505,7 @@ On the page of customer stories of claude.com, on a phone: white with a thin cre
 
 The company's own site on a phone. A cream card without an edge: a small pill with three dots, the topic and the day, a bold title, the text, then rows between thin lines and a sand-coloured button as wide as the text. 16px to the one below.
 
-- part: 326px × 500px · pad 32px · gap 16px · fill canvas · corner 16px
+- part: 326px × 500px · pad 32px · gap 16px · fill parchment · corner 16px
   - row: gap 16px
     - box: 36px × 18px · content in the middle · row · fill warm-sand · line 1px solid edge-soft · corner round
       - icon (ellipsis, thin): 12px × 2px · #5e5e5a
@@ -648,4 +648,4 @@ Official Anthropic sources frame the company as an AI safety and research compan
 
 ## Agent Prompt Guide
 
-Start from the public sites as they were read on 2 January 2027: the `ground` colour, near-black text, white plan cards with a thin edge, and near-black buttons. The 24px and 32px cards and the `#f5f4ed` canvas are from the English overview and pricing pages of July 2026. Use loaded Anthropic Sans and Serif; on the Korean pages Hangul stands in Noto Sans KR. Treat the values as public-web observations, not as a complete implementation kit for the authenticated chat product.
+Start from the public sites as they were read on 2 January 2027: the `canvas` colour, near-black text, white plan cards with a thin edge, and near-black buttons. The 24px and 32px cards and the `parchment` ground are from the English overview and pricing pages of July 2026. Use loaded Anthropic Sans and Serif; on the Korean pages Hangul stands in Noto Sans KR. Treat the values as public-web observations, not as a complete implementation kit for the authenticated chat product.

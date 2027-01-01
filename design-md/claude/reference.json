@@ -120,10 +120,10 @@
         "captured": "2026-07-13"
       },
       "colors.canvas": {
-        "surface_id": "claude-overview",
-        "source_id": "claude-overview-live",
-        "method": "live-inspect",
-        "captured": "2026-07-13"
+        "surface_id": "home",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
       },
       "colors.surface": {
         "surface_id": "claude-overview",
@@ -461,11 +461,11 @@
         "method": "live-inspect",
         "captured": "2026-07-13"
       },
-      "colors.ground": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
+      "colors.parchment": {
+        "surface_id": "claude-overview",
+        "source_id": "claude-overview-live",
+        "method": "live-inspect",
+        "captured": "2026-07-13"
       },
       "colors.field-dark": {
         "surface_id": "home",
@@ -1624,8 +1624,8 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.canvas",
-        "message": "'canvas' is defined but never referenced by any component."
+        "path": "colors.parchment",
+        "message": "'parchment' is defined but never referenced by any component."
       },
       {
         "severity": "warning",
@@ -1660,8 +1660,8 @@
       {
         "severity": "warning",
         "rule": "orphaned-tokens",
-        "path": "colors.ground",
-        "message": "'ground' is defined but never referenced by any component."
+        "path": "colors.canvas",
+        "message": "'canvas' is defined but never referenced by any component."
       },
       {
         "severity": "warning",

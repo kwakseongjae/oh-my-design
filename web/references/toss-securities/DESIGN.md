@@ -2,14 +2,13 @@
 name: Toss Securities
 colors:
   primary: '#3182f6'
-  canvas: '#ffffff'
+  page-white: '#ffffff'
   foreground: '#1a1f29'
   body: '#4e5968'
   on-primary: '#ffffff'
   dialog-canvas: '#fbfcfd'
-  screen-ground: '#f6f7f9'
+  canvas: '#f4f5f8'
   panel: '#fbfcfd'
-  side-ground: '#f4f5f8'
   card-soft: '#f9fafb'
   notice-ground: '#f2f4f6'
   night: '#121317'
@@ -403,7 +402,8 @@ The company page also records current international expansion milestones, includ
 ## Colors
 
 - **Primary action** (`#3182f6`): observed on the public WTS compact primary action and the investment-products marketing CTA.
-- **Canvas** (`#ffffff`): ground of the marketing pages. On 2 January 2027 the trading site stood on the pale grey `screen-ground`, with its main panel in `panel`.
+- **Canvas** (`canvas`): what the trading site stood on, on a desktop, on 2 January 2027: around the main panel, in the bars and under the watch list. The main panel itself is `panel`.
+- **Page white** (`#ffffff`): the canvas of the trading site and of the marketing pages in the capture of 13 July 2026, called `canvas` here until January 2027. On 2 January 2027 it was the ground of the page on products of home.tossinvest.com and of the page that www.tossinvest.com shows on a phone.
 - **Foreground** (`#1a1f29`): observed compact WTS foreground.
 - **Supporting text** (`#4e5968`): observed WTS menu, dialog, and cross-surface supporting text.
 - **On primary** (`#ffffff`): observed text on `#3182f6` actions.
@@ -414,12 +414,12 @@ The capture of July 2026 did not establish colours for a rise and a fall. They w
 ### By role
 
 **Grounds**
-- `screen-ground` (`#f6f7f9`): ground of the trading site
+- `canvas` (`#f4f5f8`): ground of the trading site: around the main panel, in the bars at the top and the foot, under the watch list and the bar at the right
 - `panel` (`#fbfcfd`): the main panel of the trading site
-- `side-ground` (`#f4f5f8`): the watch list and the bar at the right of the trading site
 - `card-soft` (`#f9fafb`): cards of the phone page, the foot of the page on products
 - `notice-ground` (`#f2f4f6`): ground of the notices to investors on the page on products
 - `night` (`#121317`): the near-black opening of the page on products
+- `rgba(13, 25, 74, 0.02)`: quiet boxes inside the main panel, such as the one with the dates of the week
 - `rgba(7, 25, 76, 0.04)`: filters and the chosen list on the trading site
 - `rgba(26, 122, 249, 0.09)`: a filter that is set, small labels beside a name
 

@@ -42,6 +42,16 @@
    "use": "흰 바탕의 왼쪽에는 떠 있는 캐릭터들을 그린 큰 그림이, 오른쪽에는 큰 제목과 너비가 같은 버튼 둘이 있습니다. 위는 짙은 초록 띠가 깔린 초록 버튼, 아래는 회색 테두리에 파란 글자를 쓴 흰 버튼입니다. 맨 아래에는 작은 국기를 단 과정 이름이 회색 선 두 줄 사이로 이어집니다.",
    "on": "canvas"
   },
+  "Main button of the home page": {
+   "title": "첫 화면의 주 버튼",
+   "use": "큰 제목 아래의 초록 버튼입니다. 더 짙은 초록 띠 위에 올라서 있습니다. 마우스를 올리면 조금 밝아지고, 누르면 띠의 자리까지 내려앉으며 띠가 사라집니다.",
+   "on": "canvas"
+  },
+  "Second button of the home page": {
+   "title": "첫 화면의 둘째 버튼",
+   "use": "초록 버튼 아래에 놓인 흰 버튼이고, 이미 계정이 있는 사람이 누릅니다. 회색 테두리와 얇은 회색 띠, 파란 글자가 있습니다. 마우스를 올리면 조금 어두워지고, 누르면 띠의 자리까지 내려앉습니다.",
+   "on": "canvas"
+  },
   "Top bar of the home page": {
    "title": "첫 화면의 상단 바",
    "use": "흰 바에 로고는 왼쪽, 사이트 언어 고르기는 오른쪽에 작은 회색 글자와 화살표로 있습니다.",
@@ -62,6 +72,11 @@
    "use": "휴대폰의 학습 과정 목록에 있는 흰 타일입니다. 회색 테두리는 아래쪽만 더 두꺼워 키처럼 서 있습니다. 위에 국기, 그 아래에 과정 이름과 학습자 수를 적은 회색 줄이 모두 가운데로 놓입니다.",
    "on": "canvas"
   },
+  "First screen of Super on a phone": {
+   "title": "휴대폰 슈퍼의 첫 화면",
+   "use": "유료 요금제의 화면은 짙은 남색으로 시작합니다. 위쪽은 빛줄기 속의 만화 새 그림이 채우고, 큰 흰 제목이 그림 아래쪽에 겹칩니다. 그 밑에 두 줄 글과 흰 버튼이 있고, 버튼의 글자는 초록에서 파랑을 지나 분홍으로 물듭니다.",
+   "on": "eclipse"
+  },
   "Top bar of Super": {
    "title": "슈퍼의 상단 바",
    "use": "휴대폰의 슈퍼 화면에 있습니다. 짙은 남색 바의 왼쪽에는 요금제의 글자 로고가 워드마크 위에 얹혀 있습니다. 로그인 버튼은 채움 없이 반투명한 흰 테두리와 흰 글자로 되어 있고, 테두리는 아래쪽이 더 두껍습니다.",
@@ -71,6 +86,11 @@
    "title": "슈퍼의 카드",
    "use": "휴대폰에서 옆으로 넘기는 카드 한 장입니다. 테두리 없이 조금 밝은 남색 위에 굵은 한 줄과 글 두 줄이 가운데로 놓입니다. 화면에서는 카드 아래에 장수를 알리는 점이 있습니다.",
    "on": "eclipse"
+  },
+  "Feature on the chess page": {
+   "title": "체스 화면의 소개 카드",
+   "use": "휴대폰의 체스 화면에서 차례로 이어지는 소개 가운데 하나입니다. 레슨이 열린 휴대폰을 그린 세로 그림, 작은 회색 라벨, 굵은 제목, 두 줄 글, 청록 글자의 흰 버튼이 모두 가운데로 놓입니다.",
+   "on": "canvas"
   },
   "Question that opens": {
    "title": "펼치는 질문",
@@ -91,8 +111,13 @@
   "section text": "구역 설명",
   "course title": "과정 이름",
   "number of learners": "학습자 수",
+  "super text": "슈퍼 설명",
+  "super title": "슈퍼 제목",
   "card title": "카드 제목",
   "card text": "카드 글",
+  "feature label": "소개 라벨",
+  "feature name": "소개 제목",
+  "feature text": "소개 글",
   "question in one line": "한 줄 질문",
   "subject name": "과목 이름"
  },
@@ -151,11 +176,33 @@
     }
    ]
   },
+  "First screen of Super on a phone": {
+   "super title": [
+    {
+     "en": "Small words",
+     "ko": "단어와 친해요"
+    }
+   ],
+   "super text": [
+    {
+     "en": "Two lines under the title that say what this page is about",
+     "ko": "제목 아래에서 이 화면이 무엇에 관한 것인지 적는 두 줄"
+    }
+   ]
+  },
   "Card on Super": {
    "card text": [
     {
      "en": "Two lines that say what this card is about, in plain words",
      "ko": "이 카드가 무엇에 관한 것인지 쉬운 말로 적는 두 줄짜리 글"
+    }
+   ]
+  },
+  "Feature on the chess page": {
+   "feature text": [
+    {
+     "en": "A short text on two lines that tells of one part of the game",
+     "ko": "놀이의 한 부분을 쉬운 말로 짧게 소개하는 두 줄짜리 글"
     }
    ]
   },
