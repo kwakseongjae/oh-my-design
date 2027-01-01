@@ -15,11 +15,11 @@ import { INDEXED_STATE_KEYS } from "../../web/scripts/lib/reference-quality.mjs"
 import { readReferenceSource } from "../../web/scripts/lib/reference-source.mjs";
 import { contrastGaps, runLint } from "../design-md-v3/convert-legacy.mjs";
 import { renderReference, writeReference } from "../design-md-v3/writer.mjs";
-import { ROLES } from "./compile.mjs";
 import { ROOT, WEB } from "./page-model.mjs";
 
 const yaml = createRequire(join(WEB, "package.json"))("js-yaml"), SCHEMA = { schema: yaml.JSON_SCHEMA };
 const HEAD = { surface: "Grounds", text: "Text", line: "Lines", accent: "Accents", status: "Status" }, LONG_STATES = 100, LONG_LINE = 140;
+export const ROLES = Object.keys(HEAD);
 /** Words that tell how something was measured. A long line without them is about the design, and stays. */
 const AUDIT = /\d{4}-\d\d-\d\d|\b(?:measured|matched|captured?|captures|sampled?|probed?|computed|re-?read|the capture)\b/i;
 
