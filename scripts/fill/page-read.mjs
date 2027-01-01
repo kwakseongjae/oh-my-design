@@ -185,6 +185,19 @@ export function treeOf(root, frame = root.vis, els = null) {
   return tree ? { ...slim({ ...tree }), cutShort: left <= 0 || undefined } : null;
 }
 
+/**
+ * What a sign of a part lies on when that ends close around it, as a round button does: its frame, its corner and how wide its line is.
+ * Undefined where the ground goes on around the sign, or a picture lies under it: the ground is then what one sees beside it.
+ */
+export function plateOf(sign, tree) {
+  const [x, y, w, h] = sign.box, under = []; (function all(n) { const b = n.cut ? cross(n.box, n.cut.box) : n.box; if ((n.fill || n.gradient || (n.picture && n !== sign)) && n.z <= sign.z && b[0] <= x + 1 && b[1] <= y + 1 && b[0] + b[2] >= x + w - 1 && b[1] + b[3] >= y + h - 1) under.push({ n, box: b }); n.children?.forEach(all); })(tree);
+  const top = under.sort((a, b) => a.n.z - b.n.z).at(-1); if (!top || (top.n.picture && top.n !== sign)) return undefined;
+  const radius = top.n.radius ?? top.n.cut?.radius, plate = { box: top.box, radius: typeof radius === "number" ? radius : 0, line: px(top.n.line) };
+  return [[x - 2, y - 2], [x + w + 2, y - 2], [x - 2, y + h + 2], [x + w + 2, y + h + 2]].every((p) => onPlate(plate, p)) ? undefined : plate;
+}
+/** Whether a point lies on a plate, at least so far from its edge. */
+export function onPlate({ box: [x, y, w, h], radius }, [px_, py], from = 0) { const r = Math.max(0, Math.min(radius, w / 2, h / 2) - from), far = (p, a, size) => Math.max(a + from + r - p, p - (a + size - from - r), 0), dx = far(px_, x, w), dy = far(py, y, h); return r ? Math.hypot(dx, dy) <= r : !dx && !dy; }
+
 const shape = (el, d = 3) => `${el.name}${paints(el) ? "*" : ""}${d ? `(${el.kids.filter((k) => k.shown).slice(0, 8).map((k) => shape(k, d - 1)).join("")})` : ""}`;
 /** How the items of a list stand: how many beside each other, and how far apart. One of `shown` that is as large, in the same dress and in the same row counts as well, however it is built. */
 function standing(items, shown) {

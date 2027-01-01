@@ -5,6 +5,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import * as carry from "../../scripts/fill/carry.mjs";
 import * as compiler from "../../scripts/fill/compile.mjs";
@@ -13,13 +14,13 @@ import { readFile_ } from "../../scripts/fill/file.mjs";
 import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
 import { hashOf, lookOf, pagesOf, screensOf } from "../../scripts/fill/look.mjs";
 import * as official from "../../scripts/fill/official.mjs";
-import { elementsOf, findParts, paintPage, pictureOf, readPictures, readTexts, STYLES, treeOf } from "../../scripts/fill/page-read.mjs";
+import { elementsOf, findParts, paintPage, pictureOf, plateOf, readPictures, readTexts, STYLES, treeOf } from "../../scripts/fill/page-read.mjs";
 import { publishedOf } from "../../scripts/fill/published.mjs";
 import * as sweeping from "../../scripts/fill/sweep.mjs";
 import { prepare, sameFile, sourceOf, stackFor, stacksOf } from "../../scripts/fill/write.mjs";
 import { parseV3 } from "../scripts/lib/design-md-v3.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
-import { fromLines, linesOf } from "../src/lib/parts/list.mjs";
+import { fromLines, linesOf, marksOf } from "../src/lib/parts/list.mjs";
 import { partsOf } from "../src/lib/parts";
 import { drawPart } from "../src/lib/parts/draw";
 
@@ -282,6 +283,31 @@ describe("what lies where, in a part", () => {
     expect(row("gap 11px · pushed apart · ")).not.toMatch(/flex:none;margin-(?:left|right):-/); expect(row("gap 11px · ", "  - box: 20px × 20px · fill #111111\n  - box: 20px × 20px · fill #222222")).not.toMatch(/margin-(?:left|right):-/);
   });
   it("draws no room for a line that lies inside", () => { const of = (shadow: string) => draw([`- part: 100px × 40px · fill #ffffff · shadow ${shadow}`]); expect(of("rgb(50, 131, 253) 0px 0px 0px 1px inset").width).toBe(100); expect(of("rgb(50, 131, 253) 0px 0px 0px 1px").width).toBe(102); });
+});
+
+describe("a sign and the room it stands in", () => {
+  const INK = "#111111", part = (w: number, h: number, children: object[]) => ({ id: 1, kind: "panel", n: 1, x: 0, y: 0, w, h, on: "#ffffff", tree: { box: [0, 0, w, h], z: 1, fill: "#f5f5f5", children } }), say = (b: number[], z: number, words: string, more = {}) => ({ box: b, z, text: { family: "Pretendard, sans-serif", size: 14, weight: 500, line: b[3], track: 0, color: INK, on: "#f5f5f5", runs: [[...b, words, z]], ...more } }), sign = (b: number[], shape: number[], z: number, more = {}) => ({ box: b, z, picture: "icon", ink: INK, shape, sketch: (z % 4 ? "0f" : "f0").repeat(32), ...more });
+  /** The list of a part whose signs are all called the company's own, and its drawing with a star for each. */
+  const own = (p: object) => { const inside = insideOf(p as Any), marks = marksOf(inside) as Any[]; for (const m of marks) m.mark = { own: true, ink: INK }; const lines = toLines(inside), { root, strange } = fromLines(lines); expect(strange).toEqual([]); expect(linesOf(root)).toEqual(lines); return { lines, html: drawing(lines.join("\n"), { brand: "x", part: "Card", colors: {}, typography: {}, face: "sans-serif", ko: true, logo: {}, slots: {}, ours: Object.fromEntries(marks.map((_, i) => [i + 1, { icon: "plus" }])) }, { icons: { plus: { box: [5, 5, 14, 14], shapes: [{ as: "line", svg: "<path/>" }] } }, stock: [] })!.html }; };
+  /** A picture of a page, 60 by 60 at twice the size. */
+  const shot = (svg: string) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 60 60"><rect width="60" height="60" fill="#f5f5f5"/>${svg}</svg>`)).png().toBuffer(), PLUS = `<path d="M30 24v12M24 30h12" stroke="#000" stroke-width="2"/>`, max = { w: 60, h: 60 };
+  it("is as large as its ink on a round button, not as the button", async () => {
+    const plus = { box: [16.5, 16.5, 27, 27], z: 3, picture: "icon" }, disc = { box: [16, 16, 28, 28], z: 2, fill: "#cccccc", radius: 14, children: [plus] }, page = { box: [0, 0, 60, 60], z: 1, fill: "#f5f5f5", children: [disc] }, image = await shot(`<circle cx="30" cy="30" r="14" fill="#ccc"/>${PLUS}`), { ink, shape } = (await sweeping.sign(image, plus.box, max, [], plateOf(plus, page)))!; expect(ink).toBe("#000000"); for (const side of shape.slice(2)) expect(Math.abs(side - 12)).toBeLessThanOrEqual(1);
+    // One that stands free on the page, and one on a picture, is read against what is beside it, as before.
+    expect(plateOf({ ...plus, box: [20, 20, 20, 20] }, { ...page, children: [] })).toBeUndefined(); expect(plateOf(plus, { ...page, children: [{ ...disc, picture: "photo" }] })).toBeUndefined(); expect((await sweeping.sign(await shot(PLUS), plus.box, max))!.shape).toEqual(shape);
+  });
+  it("and where the button is a ground of its own element, it keeps that ground", () => expect(own(part(100, 60, [sign([20, 20, 20, 20], [26, 26, 8, 8], 2, { fill: "#007fa8", radius: 10 })])).lines.slice(1)).toEqual(["  - box: 20px × 20px · content in the middle · row · fill #007fa8 · corner round", "    - icon (own shape): 8px × 8px · #111111"]));
+  const cell = (x: number, y: number, z: number, shape: number[], words: string) => ({ box: [x, y, 163, 48], z, children: [sign([x, y, 48, 48], [x + shape[0], y + shape[1], shape[2], shape[3]], z), { ...say([x + 60, y + 14, words.length * 6, 20], z + 1, words), box: [x + 60, y + 14, 103, 20] }] }), DISC = { box: [328, 120, 28, 28], z: 30, fill: "#cccccc", radius: 14, children: [sign([328.5, 120.5, 27, 27], [335, 127, 14, 14], 31)] };
+  const rows = part(374, 166, [cell(24, 20, 4, [14, 9.5, 20, 29], "Coffee and cakes"), cell(187, 20, 8, [15, 9.5, 18, 29], "Food"), cell(24, 86, 13, [9, 15, 30, 18], "Films"), cell(187, 86, 17, [9.5, 16, 29, 16], "Cars and more")]);
+  it("keeps the room of its tile in the list and in the drawing, so that rows do not close up", () => {
+    const { lines, html } = own(rows); expect(lines.filter((l) => l.includes("box: 48px × 48px"))).toHaveLength(4); expect(lines.filter((l) => l.includes("icon (own shape)")).map((l) => /: (\S+ × \S+)/.exec(l)![1])).toEqual(["20px × 29px", "18px × 29px", "30px × 18px", "29px × 16px"]); expect(html.match(/width:48px;flex:none;min-height:48px/g)).toHaveLength(4);
+  });
+  it("stands in a cell as wide as the next one, whatever its words are", () => expect(own(rows).lines.filter((l) => l.includes("- box: 163px × 48px · gap 12px · row"))).toHaveLength(4));
+  it("but not in a room of its own where that moves nothing: words drawn as signs in a bar that has its height", () => expect(own(part(200, 44, [sign([20, 0, 30, 44], [21, 17, 28, 9], 2), sign([80, 0, 40, 44], [80, 17, 39, 9], 3)])).lines.join("\n")).not.toContain("box:"));
+  it("lies over the corner it covers, and does not push what stands beside it", () => { const { lines } = own(part(374, 166, [{ box: [24, 0, 326, 134], z: 2, children: [say([24, 0, 240, 16], 3, "A line above the rows"), ...rows.tree.children] }, DISC])); expect(lines.find((l) => l.includes("28px × 28px"))).toBe("  - box: 28px × 28px · content in the middle · row · fill #cccccc · corner round · laid over at bottom 18px right 18px"); expect(lines.at(-1)).toBe("    - icon (own shape): 14px × 14px · #111111"); });
+  const named = { ...say([78, 24, 138, 22], 3, "Name of a service", { align: "center" }), box: [78, 24, 154, 22], pad: "0 16 0 0", picture: "drawing", ink: INK };
+  it("stands beside the letters of its own element, and both are in the middle", () => expect(own(part(310, 96, [{ ...named, shape: [222, 30, 5, 9] }, { ...say([109, 50, 92, 20], 5, "When it helps", { align: "center" }), box: [24, 50, 262, 20] }])).lines.slice(1, 4)).toEqual(["  - row: gap 6px · centre", "    - text (title): 14px/500 line 22px · #111111", "    - icon (own shape): 5px × 9px · #111111"]));
+  it("is refused where it would take letters with it", () => { folder({ parts: [{ ...part(310, 96, [{ ...named, shape: [78, 27, 149, 16] }]), x: 10, y: 100 }] }); expect(compile({ parts: [{ ...reading.parts[0], marks: { 1: { own: true } } }] }).wrong.join()).toContain("letters stand in what this calls a sign"); folder(); });
 });
 
 describe("a part that does not fill its frame", () => {

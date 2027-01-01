@@ -32,7 +32,7 @@ function itemsOf(tree, frame, whole) {
     const at = [...path, ids++], from = out.length;
     const o = n.opacity ?? opacity, clip = n.cut ? cross(n.box, n.cut.box) : n.box, seen = cross(clip, frame), look = Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => n[k]).map((k) => [k, n[k]])), corner = n.radius ?? (n.cut?.radius && (n.picture || n.fill) ? n.cut.radius : undefined);
     if (!top && seen[2] > 0.4 && seen[3] > 0.4 && area(seen) > area(n.box) * 0.3) {
-      const sign = n.picture === "icon" && !n.ground && Math.max(...n.box.slice(2)) <= 40;
+      const sign = !n.ground && (n.picture === "icon" && Math.max(...n.box.slice(2)) <= 40 || /* beside letters of its own element */ Boolean(n.text && n.shape) && Math.max(n.shape[2], n.shape[3]) <= 40);
       // A sign is written with the size of its ink, so its distances are those of the ink as well; the room around it, for a finger, is not seen.
       if (n.picture) out.push({ kind: sign ? "icon" : "picture", of: n.picture, box: sign && n.shape && !Object.keys(look).length ? cross(n.shape, frame) : seen, room: seen[3], off: n.box[0] + n.box[2] > frame[2] + 4 ? n.box.slice(2) : undefined, z: n.z, corner, ...look, ground: n.ground, tone: n.tone, ink: n.ink, shape: n.shape, sketch: n.sketch, opacity: o });
       else if (Object.keys(look).length) out.push(Math.min(seen[2], seen[3]) <= 2.5 && n.fill && !n.line ? { kind: "rule", box: seen, z: n.z, ink: n.fill, turned: turnOf(n.turn) } : { kind: "box", box: seen, off: n.box[0] + n.box[2] > frame[2] + 4 ? n.box.slice(2) : undefined, z: n.z, corner, ...look, pad: n.pad, opacity: o, turned: turnOf(n.turn) });
@@ -111,12 +111,24 @@ function cellsOf(groups) {
   const cells = groups.map((g, k) => { const room = texts[k].map((x) => x.wide ?? x.box).sort((a, b) => b[2] - a[2])[0], b = bounds(g.map((x) => x.box)); return room && room[0] <= b[0] + 1 && room[0] + room[2] >= b[0] + b[2] - 1 ? [room[0], top, room[2], foot - top] : null; });
   return cells.every((c, k) => c && (!k || c[0] >= cells[k - 1][0] + cells[k - 1][2] - 1)) ? cells : null;
 }
+/** Things beside each other in cells of one width: where the words of each end before their room does, also the last ones, that room is the end of the cell, however long other words are. Otherwise null. */
+function roomsOf(groups) {
+  const ends = groups.map((g) => (g.length === 1 && g[0].kind === "text" && g[0].wide && !/center|right|end/.test(g[0].align ?? "") ? g[0].wide[0] + g[0].wide[2] : 0)), cells = [[]]; if (ends.filter(Boolean).length < 2 || !ends.at(-1)) return null;
+  for (const [k, g] of groups.entries()) { cells.at(-1).push(...g); if (ends[k] && k < groups.length - 1) { if (ends[k] > Math.min(...groups[k + 1].map((x) => x.box[0])) + 1) return null; cells.push([]); } }
+  const made = cells.map((items, k) => { const b = bounds(items.map((x) => x.box)); return { items, box: [b[0], b[1], ends.filter(Boolean)[k] - b[0], b[3]] }; }); return made.every(({ items, box }) => items.length > 1 && near(box[2], made[0].box[2], 1)) ? made : null;
+}
 /** Rows and columns out of boxes, by the empty bands between them; `lifted` takes what lies over them. */
 function lay(items, frame, lifted) {
   if (items.length === 1) return finish(items[0]);
   // Rows or columns first: the one that leaves together what the page itself keeps together.
   const shared = items.reduce((n, it) => { let k = 0; while (k < n && it.path?.[k] === items[0].path[k]) k++; return k; }, items[0].path?.length ?? 0), whole = (groups) => { const of = new Map(); return groups.every((g, at) => g.every((it) => { const key = it.path?.[shared]; if (key === undefined) return true; const was = of.get(key) ?? at; of.set(key, was); return was === at; })); };
-  for (const slack of [0.5, 3, 7]) for (const i of split(items, 1, slack).length > 1 && split(items, 0, slack).length > 1 && !whole(split(items, 1, slack)) && whole(split(items, 0, slack)) ? [0, 1] : [1, 0]) { const groups = split(items, i, slack); if (groups.length > 1) { const cells = i === 0 && cellsOf(groups), children = cells ? groups.map((g, k) => finish({ kind: "box", box: cells[k], z: g[0].z, path: g[0].path, items: g })) : groups.map((g) => lay(g, i === 1 ? [frame[0], bounds(g.map((x) => x.box))[1], frame[2], bounds(g.map((x) => x.box))[3]] : bounds(g.map((x) => x.box)), lifted)); return { kind: i === 1 ? "column" : "row", box: bounds(children.map((c) => c.box)), children }; } }
+  for (const slack of [0.5, 3, 7]) for (const i of split(items, 1, slack).length > 1 && split(items, 0, slack).length > 1 && !whole(split(items, 1, slack)) && whole(split(items, 0, slack)) ? [0, 1] : [1, 0]) {
+    const groups = split(items, i, slack); if (groups.length < 2) continue;
+    const over_ = [], rooms = i === 0 && roomsOf(groups), cells = i === 0 && cellsOf(groups), all = (g) => bounds(g.map((x) => x.box)), children = rooms ? rooms.map(({ items, box }) => finish({ kind: "box", box, z: items[0].z, path: items[0].path, items })) : cells ? groups.map((g, k) => finish({ kind: "box", box: cells[k], z: g[0].z, path: g[0].path, items: g })) : groups.map((g) => lay(g, i === 1 ? [frame[0], all(g)[1], frame[2], all(g)[3]] : all(g), over_));
+    // One box that covers a corner of what stands beside it is no neighbour: it lies over it.
+    const corner = i === 0 ? groups.find((g, k) => k && g.length === 1 && g[0].kind === "box" && [2, 3].every((side) => cross(children[k - 1].box, g[0].box)[side] > 3)) : null; if (corner) { lifted.push({ ...corner[0], under: false }); for (const it of items) delete it.liesOn; return lay(items.filter((o) => o !== corner[0]), frame, lifted); }
+    lifted.push(...over_); return { kind: i === 1 ? "column" : "row", box: bounds(children.map((c) => c.box)), children };
+  }
   const { it, under } = lift(items), on = under && it.kind === "box" && !it.items?.length ? items.find((p) => p.kind === "picture" && over(p.box, it.box) > area(it.box) * 0.95) : null;
   // An empty box under a picture, no larger than it, is what the picture lies on: it goes with the picture, unless its colour is the picture's own ground.
   if (on) { if (it.fill !== on.ground || it.line || it.shadow || it.gradient) on.liesOn = [...(on.liesOn ?? []), it]; } else lifted.push({ ...it, under }); return lay(items.filter((o) => o !== it), frame, lifted);
@@ -159,13 +171,13 @@ function space(node, frame) {
   if (root) {
     // The same room on both sides of something that does not fill the box is not a padding: it stands in the middle.
     const filled = i === 1 && kids.some((k) => k.full || k.apart || k.kind === "box" || k.kind === "picture" || k.kind === "rule"), ragged = !node.apart && !filled && !(i === 0 && kids.at(-1).kind !== "text") && !near(pad[1], pad[3], 2);
-    if (near(pad[1], pad[3], 2) && pad[1] > 1 && !node.apart && (i === 0 || !filled)) { node.centred = true; pad[1] = pad[3] = 0; } if (i === 0 && near(pad[0], pad[2], 1.6)) pad[0] = pad[2] = 0;
+    if (near(pad[1], pad[3], 2) && pad[1] > 1 && !node.apart && (i === 0 || (!filled && /* a full row under a title that stands left does not put the title in the middle */ kids.every((k) => near(k.box[0] + k.box[2] / 2, frame[0] + frame[2] / 2, 2))))) { node.centred = true; pad[1] = pad[3] = 0; } if (i === 0 && near(pad[0], pad[2], 1.6)) pad[0] = pad[2] = 0;
     node.space = pad; if (ragged && pad[1] > 1) node.ragged = true;
   }
   /* rows that begin at one place stand there, whichever of them ends as far from the other side */ const begins = (k) => kids.some((q) => q !== k && q.kind === "row" && near(q.box[0], k.box[0], 5) && !near(q.box[0] + q.box[2], k.box[0] + k.box[2], 8));
   /* begins where the column begins and ends before it does */ const leans = (q) => (q.full ? q.kind === "text" && !q.centre : near(q.box[0], content[0], 2) && !near(q.box[0] + q.box[2], content[0] + content[2], 2));
   for (const k of kids) {
-    const kb = k.box, start = near(kb[o], content[o], 2), end = near(kb[o] + kb[o + 2], content[o] + content[o + 2], 2), mid = near(kb[o] + kb[o + 2] / 2, content[o] + content[o + 2] / 2, 2);
+    const kb = k.box, start = near(kb[o], content[o], 2), end = near(kb[o] + kb[o + 2], content[o] + content[o + 2], 2), mid = near(kb[o] + kb[o + 2] / 2, content[o] + content[o + 2] / 2, /* a sign after centred words ends before its room does */ k.kind === "row" && k.children.length === 2 && k.children[1].kind === "icon" && /center/.test(k.children[0].align ?? "") ? 4 : 2);
     if (i === 1) { if (k.apart) { const left = r1(kb[0] - content[0]), right = r1(content[0] + content[2] - kb[0] - kb[2]); if (left > 1.5 || right > 1.5) k.inset = [left, right]; else k.fills = true; continue; } if (k.full ? k.centre : mid && !start && !(k.kind === "text" && k.rows > 1 && !/center/.test(k.align ?? "")) && !(k.kind === "row" && begins(k))) k.stands = "centre"; else if (end && !start && !k.full) k.stands = "right"; else if (k.kind === "text" && start && end && !k.full && !node.centred && /center/.test(k.align ?? "") && !kids.some((q) => q !== k && leans(q))) k.stands = "centre"; /* it fills the column with these words; shorter ones stand in the middle */ if ((start && end) || (k.full && near(k.full[1], content[2], 2))) k.fills = true;
       // Set in from the column's edge.
       const from = k.full ? [k.full[0], k.full[0] + k.full[1]] : [kb[0], kb[0] + kb[2]], left = r1(from[0] - content[0]), right = r1(content[0] + content[2] - from[1]); if (!node.centred && !k.stands && left > 1.5) k.inset = k.full || k.apart || k.kind === "box" || (k.kind === "row" && k.children.length > 1 && right < content[2] * 0.12) ? [left, right] : [left]; }
@@ -180,7 +192,7 @@ const marked = (n) => (n.first || n.last || n.also ? JSON.stringify([n.first, n.
 /** What must agree for two things to be said once: how often each repeats what is in it and what lies over it count too, and a sign that is not seen is no sign. */
 const signature = (n) => `${n.n ?? ""}${n.kind === "text" ? `t${Object.values(n.type).join("/")}/${n.ink}/${n.deco ?? ""}${marked(n)}` : n.kind === "icon" ? `i${Math.round((n.room ?? n.box[3]) / 6)}/${n.ink ?? ""}` : n.kind === "rule" ? `r${n.turned ?? ""}` : n.kind === "picture" ? `p${Math.round(sizeOf(n)[0] / 8)}x${Math.round(sizeOf(n)[1] / 8)}` : n.kind === "box" ? `box${n.fill}|${n.line}|${n.corner}|${n.turned ?? ""}` : n.kind}(${(n.children ?? []).map(signature)})${n.over?.length ? `+(${n.over.map(signature)})` : ""}`;
 export const textsOf = (n) => [...(n.kind === "text" ? [n] : []), ...[...(n.children ?? []), ...(n.over ?? [])].flatMap(textsOf)];
-const sketchesOf = (n) => [...(n.kind === "icon" ? [n.sketch] : []), ...(n.children ?? []).flatMap(sketchesOf)];
+const sketchesOf = (n) => [...(n.kind === "icon" || n.of === "icon" ? [n.sketch] : []), ...(n.children ?? []).flatMap(sketchesOf)];
 /** Two icons are one drawing when their sketches hardly differ; one without a sketch is taken for the same. */
 const drawnAlike = (a, b) => { const p = sketchesOf(a), q = sketchesOf(b); return p.every((s, i) => !s || !q[i] || [...s].reduce((n, c, k) => n + Math.abs(parseInt(c, 16) - parseInt(q[i][k], 16)), 0) / (64 * 15) < 0.12); };
 /** The words of what repeats, as the list has them: each in its order, or as many as come again and again in the same one. */
@@ -256,6 +268,17 @@ export function leaveOut(n, empty) {
 
 /* ─────────── in the file ─────────── */
 
+/**
+ * A sign of their own, an icon or a logo that stands in a tile, or on a ground of its own, as the box it is: as large as the
+ * tile, with the sign in it as large as its ink. Null where the tile gives the things around it no more room than the sign does.
+ */
+function inRoom(n, parent) {
+  const { mark, shape, tone, sketch, ground, ...tile } = n, painted = ["fill", "line", "gradient", "shadow"].some((k) => n[k]); if (!shape || shape[0] < n.box[0] - 1 || shape[1] < n.box[1] - 1) return null;
+  /* a row in a box has its width to share, and no height of its own: the tallest thing in it gives that */ const along = (parent?.flow ?? parent?.kind) === "row" ? 0 : 1, given = parent && !["row", "column"].includes(parent.kind), less = (i) => shape[i + 2] < n.box[i + 2] * 0.8;
+  if (!(painted ? [2, 3].some((i) => shape[i] < n.box[i] - 2) : less(along) || (!given && less(1 - along)))) return null;
+  return space({ ...tile, kind: "box", flow: "row", fill: n.fill ?? ground, children: [{ kind: "icon", mark, box: shape, shape }], over: undefined }, n.box);
+}
+
 const four = (p) => { const [t, r, b, l] = p; return (t === b && r === l ? (t === r ? [t] : [t, r]) : r === l ? [t, r, b] : p).map(px).join(" "); };
 /** names: { color(value) → name or null, type(type) → name or null } */
 export function toLines(node, names = {}) {
@@ -266,7 +289,8 @@ export function toLines(node, names = {}) {
   /* what is turned around others is drawn straight: only a leaf is said to be turned */ const turned = (n) => n.turned && !n.children?.length && !n.over?.length && `turned ${n.turned}°`;
   const line = (depth, head, props) => out.push(`${"  ".repeat(depth)}- ${head}: ${props.flat().filter(Boolean).join(" · ") || "plain"}`);
   // "full" is said only where the room around has a width: a box has one, a row or a column when it fills its own, or stands in a column that has one.
-  (function walk(n, depth, wideRoom, inRow) {
+  (function walk(n, depth, wideRoom, parent) {
+    const room = n.mark && !n.mark.app && !n.mark.shows && inRoom(n, parent); if (room) return walk(room, depth, wideRoom, parent); const inRow = (parent?.flow ?? parent?.kind) === "row";
     const many = n.n ? `${n.n} × ` : "", [, , w, h] = n.box, full = n.fills && wideRoom, wide = full ? "full" : px(w), flat = ["row", "column"].includes(n.kind), hasWidth = !flat || full || Boolean(n.apart && !n.inset) || (wideRoom && !inRow && !n.stands && (!n.inset || n.inset.length === 2));
     if (n.kind === "text") line(depth, `${many}text ${n.say ? `"${n.say.replace(/"/g, "'")}"` : `(${n.slot})`}`, [type(n.type), color(n.ink), ...[["first", n.first], ["last", n.last], ...(n.also ?? []).map((l) => ["some", l])].filter(([, l]) => l).map(([which, l]) => `${which} words ${[l.weight !== n.type.weight && l.weight, l.ink !== n.ink && color(l.ink)].filter(Boolean).join(" ")}`), n.rows > 1 && `${n.rows} lines`, n.deco && n.deco, n.opacity < 0.98 && `opacity ${n.opacity}`, place(n)]);
     else if (n.kind === "rule") line(depth, `${many}rule`, [full ? `full × ${px(h)}` : `${px(w)} × ${px(h)}`, color(n.ink), turned(n), place(n)]);
@@ -276,7 +300,7 @@ export function toLines(node, names = {}) {
     else if (n.kind === "picture") line(depth, `${many}picture (${n.mark ? sayMark(n.mark)[1] : n.of === "icon" ? "icon tile" : n.of})`, [`${wide} × ${px(h)}`, n.corner !== undefined && paint({ corner: n.corner, box: n.box }), n.ground && `ground ${color(n.ground)}`, flow({ ...n, space: n.space }), place(n)]);
     else if (n.kind === "box") line(depth, `${many}${depth ? "box" : "part"}`, [`${depth && full ? "full" : px(w)} × ${px(h)}`, flow(n), paint(n), n.opacity < 0.98 && `opacity ${n.opacity}`, turned(n), place(n)]);
     else line(depth, `${many}${n.kind}`, [full || (n.apart && !n.inset) ? "full" : null, flow(n), place(n)]);
-    const row = (n.flow ?? n.kind) === "row"; for (const k of n.children ?? []) walk(k, depth + 1, hasWidth, row); for (const k of n.over ?? []) walk({ ...k, fills: false }, depth + 1, true, false);
-  })(node, 0, true, false);
+    for (const k of n.children ?? []) walk(k, depth + 1, hasWidth, n); for (const k of n.over ?? []) walk({ ...k, fills: false }, depth + 1, true);
+  })(node, 0, true);
   return out;
 }
