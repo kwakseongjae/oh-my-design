@@ -2,15 +2,15 @@
 
 세션을 시작할 때 `scripts/context_restore.sh`가 이 파일을 낸다. 5,500바이트까지다(`scripts/check-session-docs.mjs`). 끝난 것은 `docs/archive/state/`로 글자 그대로 옮긴다. 방향은 `docs/ROADMAP.md`, 오너 몫은 `docs/AUTONOMY_LOOP.md` §1–2.
 
-## 지금 (2027-01-01 13:55)
+## 지금 (2027-01-01 14:16)
 
-보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-09`, 버전 `1798778826-b19d`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v32/`).
+보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-10`, 버전 `1798780491-28df`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v33/`).
 
 **오늘의 일은 전자책 「클로드 디자이너」 하나다. 42장, 418쪽이 다 됐다.** 비공개 폴더 `~/projects/claude-101-book`(가지 draft, 원격 없음). 공개 저장소에 두지 않는다.
 
-**오너의 답을 기다린다(보고 페이지 다섯 가지):** 완성본을 팔지, 「클로드」라는 이름과 화면(Anthropic에 메일), 성재 님 이름으로 나가는 말, 래피드 상품 글, 스레드 글.
+**오너의 말:** 14:05 「2는 신경쓰지말고 진행시키자」(이름 문제는 접음), 이어서 「글은 가 방향, 댓글엔 래피드 주소, 래피드 태그, 인용으로」, 「글 쓰라는거 아니다. 스레드에 저대로 올리기만 해봐」. **스레드 게시는 이 한 건만 허락받았다.**
 
-**「올려」가 오면:** 래피드에 `build/클로드-디자이너.pdf`와 `private/sale/latpeed.md`의 글, 그림 셋(표지, 상품그림-결과, 1장 열 쪽)을 4,900원으로 올린다. 약관 동의와 본인 확인은 오너 몫. 주소가 나오면 스레드 댓글 4에 넣어 드린다. 스레드는 오너가 직접 올린다.
+**「올려」를 기다린다(보고 페이지 카드 하나):** 래피드에 다 채워 임시저장했다(draft_id `6b373596945ebd78f637efbd`, 4,900원, 파일, 글, 그림 열한 장). 마지막 단추 「저장하기」는 누르지 않았다. 「올려」가 오면 래피드 공개 → 로그인하지 않은 창에서 확인 → 스레드에 「가」 글(끝에 @latpeed)과 `~/Downloads/클로드-디자이너/스레드-1장/` 그림 열한 장, 댓글 넷(넷째에 래피드 주소). 인용할 글은 오너가 주소를 주면 그때만. 래피드 홈 화면은 계좌번호가 보이니 찍지 않는다.
 
 **고칠 때:** `manuscript/`를 고치고 `node tools/book.mjs final-N all` → `tools/widow.py`, `tools/blank.py`, `tools/check.py` → 파일 정보(제목, 글쓴이)를 넣어 `~/Downloads/클로드-디자이너/`에 둔다.
 
