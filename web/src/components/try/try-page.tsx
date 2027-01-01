@@ -1,4 +1,4 @@
-/** /ko/try: sentences to paste into Claude or ChatGPT (owner-approved mock-up "가", 2026-12-31). Korean only. */
+/** /ko/try: sentences to paste into Claude or ChatGPT (owner-approved mock-ups "가", 2026-12-31 and 2027-01-02). Korean only. */
 import Link from "next/link";
 import { CopyButton } from "@/components/brand-a/copy-button";
 import { SiteFooterA } from "@/components/brand-a/site-footer";
@@ -8,7 +8,7 @@ import { CONNECT_PATH } from "@/components/kit/paths";
 import { TopBar } from "@/components/kit/top-bar";
 import { REFERENCE_COUNT } from "@/lib/catalog-count";
 import { PDF_PATH, TRY_COPY, TRY_PATH } from "./copy";
-import { pictureOf, previewOf, runOf, SHOPS, shopLines } from "./runs";
+import { linesOf, pictureOf, previewOf, runOf, SHOPS } from "./runs";
 import { ShopChooser } from "./shop-chooser";
 import "@/components/brand-a/chrome.css";
 import "@/components/kit/kit.css";
@@ -33,20 +33,16 @@ export function TryPage() {
             </div>
           </section>
           <ShopChooser
-            shops={SHOPS.map((shop) => ({
-              id: shop.id,
-              name: shop.name,
-              kind: shop.kind,
-              sentence: shop.sentence,
-              ground: shop.ground,
-              picture: pictureOf(shop.id),
-              small: pictureOf(shop.id, true),
-              alt: t.shops.alt[shop.id],
-              ...shopLines(shop),
+            shops={SHOPS.map(({ id, name, kind, ground, tile, photo, page }) => ({
+              id, name, kind, ground, tile,
+              small: pictureOf(id, "-small"),
+              photo: { sentence: photo.sentence, ...linesOf(photo), size: photo.size, picture: pictureOf(id, "-photo"), alt: t.shops.alt[id].photo },
+              page: { sentence: page.sentence, ...linesOf(page), picture: pictureOf(id), alt: t.shops.alt[id].page },
             }))}
+            steps={t.shops.steps}
             hint={t.shops.hint}
             names={t.shops.names}
-            copy={LABELS}
+            said={COPY_SAID.ko}
           />
           <section className="kit-sec">
             <h2>{t.others.title}</h2>

@@ -4,16 +4,23 @@
 .kit .try-hero p{margin-top:18px;font-size:20px;line-height:1.65;color:var(--sq-ink-2);text-wrap:balance}
 .try-btns{display:flex;justify-content:center;gap:10px;margin-top:24px}
 
-/* the sentence, what came of it, and the four shops to pick: reserved height so switching never jumps */
+/* two steps, each a sentence beside what came of it, and the four shops to pick: reserved height so switching never jumps */
 .try-swap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.try-say{display:flex;flex-direction:column;align-items:flex-start;min-height:600px;padding:34px 38px}
+.try-say{display:flex;flex-direction:column;align-items:flex-start;padding:34px 38px}
+.try-say[data-step="1"]{min-height:max(527px,calc(947px - 41vw))}
+.try-say[data-step="2"]{min-height:max(708px,calc(1403px - 63vw))}
+.kit .try-step{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:20px;font-weight:640;letter-spacing:-.024em;line-height:1.5;text-align:left}
+.try-step i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:10px;background:var(--sq-panel);font-size:14px;font-style:normal;font-weight:600;letter-spacing:0}
 .try-say mark{background:var(--sq-pick);color:inherit;border-radius:5px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .try-s{margin:14px 0 22px;font-size:15.5px;line-height:1.7;color:var(--sq-ink)}
 .kit .try-s p{margin:0 0 10px;font-size:inherit;line-height:inherit}
 .kit .try-s p:last-child{margin-bottom:0}
 .kit .try-s .try-same{color:var(--sq-ink-2);font-size:14px}
 .try-say .kit-pill{margin-top:auto}
-.try-show{display:grid;place-items:center;min-height:600px;padding:30px 0;transition:background-color .3s}
+.try-after{margin-top:12px}
+.try-got{display:grid;place-items:center;padding:30px 0;transition:background-color .3s}
+.try-got img{display:block;width:auto;height:400px;border-radius:22px;box-shadow:0 24px 60px -18px rgba(19,19,26,.28),0 0 0 1px rgba(19,19,26,.05)}
+.try-show{display:grid;place-items:center;padding:30px 0;transition:background-color .3s}
 .try-show img{display:block;width:auto;height:540px;border-radius:28px;background-size:100% auto;box-shadow:0 24px 60px -18px rgba(19,19,26,.28),0 0 0 1px rgba(19,19,26,.05)}
 .try-names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .try-names button{padding:9px 9px 12px;border-radius:20px;text-align:center}
@@ -47,13 +54,18 @@
   .kit .try-hero p{margin-top:10px;font-size:16px;line-height:1.55}
   .try-btns{margin-top:18px}
   .try-swap{grid-template-columns:minmax(0,1fr)}
-  .try-show{order:-2;min-height:0;padding:22px 0}
+  .try-show{order:-2;padding:22px 0}
+  .try-got{padding:22px 0}
+  .try-got img{width:224px;height:auto}
   .try-show img{width:224px;height:auto;border-radius:22px}
   .try-names{order:-1;grid-template-columns:repeat(4,96px);margin:0 -6px;padding:0 6px;overflow-x:auto;scrollbar-width:none}
   .try-names button{padding:7px 7px 9px}
   .try-names span{height:84px}
   .kit .try-names b{margin-top:6px;font-size:13px}
-  .try-say{min-height:700px;padding:22px 24px 24px}
+  .try-say{padding:22px 24px 24px}
+  .try-say[data-step="1"]{min-height:577px}
+  .try-say[data-step="2"]{min-height:838px}
+  .kit .try-step{font-size:19px}
   .try-more,.try-six{--cols-s:1}
   .try-one .kit-pill-small{min-height:44px}
 }

@@ -1,6 +1,6 @@
 /**
  * Words of /ko/try and of its sheet to print (합니다체; the sentences to send are in the plain speech people use with an
- * AI). The page is in Korean only. Owner-approved mock-up ("가"), 2026-12-31. The sentences behind a copy button are not
+ * AI). The page is in Korean only. Owner-approved mock-ups ("가"), 2026-12-31 and 2027-01-02. The sentences behind a copy button are not
  * here: they are records of what was sent (data/try-runs.json).
  */
 export const TRY_PATH = "/ko/try";
@@ -18,12 +18,28 @@ export const TRY_COPY = {
   shops: {
     hint: ["색이 칠해진 곳", "만 내 것으로 바꾸세요"],
     names: "예시 고르기",
+    steps: {
+      photo: { title: "ChatGPT에서 사진 받기", copy: "사진 문장 복사", after: "받은 사진을 저장하세요. 찍어 둔 사진이 있으면 2번부터 하세요." },
+      page: { title: "Claude에 사진 붙이고 부탁하기", copy: "페이지 문장 복사", after: "결과에 사진이 안 보이면, 사진 이름을 photo.png로 바꿔 받은 파일과 같은 폴더에 두세요." },
+    },
     alt: {
-      "baemin-laundry": "민트 바탕에 ‘그 셔츠로 나가게요?’ 문구와 하얀 셔츠 그림이 크게 들어간 반짝 세탁소 소개 페이지",
-      "toss-piano": "흰 바탕에 ‘피아노, 배워 볼까요?’ 질문과 피아노 건반, 파란색 120,000원 수강료가 보이는 하루 피아노 소개 페이지",
-      "karrot-hair": "햇살 드는 작은 미용실 그림 아래 ‘해 잘 드는 자리에서 머리 다듬고 가세요’ 글과 주황색 버튼이 있는 오후 미용실 소개 페이지",
-      "apple-cafe": "옅은 회색 바탕에 ‘한 모금. 깊은 여운.’ 문구와 흰 잔에 담긴 드립 커피, 파란색 버튼이 놓인 모퉁이 커피 소개 페이지",
-    } as Record<string, string>,
+      "baemin-laundry": {
+        photo: "민트색 바탕 앞에 사람 키만큼 쌓인 하얀 빨래와, 그 속에서 나와 하얀 양말을 흔드는 손",
+        page: "그 사진 위쪽에 ‘빨래한테 졌습니다’가 크게 적힌 반짝 세탁소 소개 페이지",
+      },
+      "toss-piano": {
+        photo: "하얀 피아노 건반 가운데 하나뿐인 파란 건반을 누르는 손가락",
+        page: "‘피아노, 시작해 볼까요?’ 질문 아래 그 사진과 파란색 버튼, 한 달 수업료 120,000원이 보이는 하루 피아노 소개 페이지",
+      },
+      "karrot-hair": {
+        photo: "햇살 드는 미용실에서 단발머리 손님의 목덜미를 솔로 털어 주는 뒷모습",
+        page: "그 사진 아래에 ‘머리 다듬고 싶은 날, 여기 한번 들러 보세요’와 주황색 버튼이 있는 오후 미용실 소개 페이지",
+      },
+      "apple-cafe": {
+        photo: "검은 바탕에 놓인 유리잔의 커피에 한 방울이 떨어져 튀어 오르는 순간",
+        page: "그 사진 위쪽에 ‘진하게. 또렷하게.’와 파란색 버튼이 놓인 모퉁이 커피 소개 페이지",
+      },
+    } as Record<string, Record<"photo" | "page", string>>,
   },
   copy: "문장 복사",
   others: {
@@ -42,7 +58,7 @@ export const TRY_COPY = {
     guide: {
       file: "guide",
       name: "PDF 한 권",
-      text: "여기 있는 문장과 결과를 열여섯 쪽에 담았습니다. 보관하거나 나눠 주셔도 됩니다.",
+      text: "여기 있는 문장과 결과를 스물한 쪽에 담았습니다. 보관하거나 나눠 주셔도 됩니다.",
       alt: "‘누구나 감도 있는 디자인을 만들 수 있다’ 제목과 세 가지 예시 화면이 실린 PDF 첫 쪽",
     },
   },
@@ -62,7 +78,7 @@ export const TRY_COPY = {
     connect: "에이전트 연결",
     after: (count: number) => `을 해 두세요. 이름만 말해도 ${Math.floor(count / 100) * 100}여 곳의 색과 버튼 값을 찾아 씁니다.`,
   },
-  made: "Claude와 GPT에 같은 문장을 한 번씩 부탁해서 나온 결과입니다(2026년 12월 31일). 가게는 모두 지어낸 곳이고, 이름이 나온 회사들은 이 페이지와 관계가 없습니다.",
+  made: "사진과 포스터는 GPT가, 소개 페이지와 카드뉴스는 Claude가 2026년 12월 31일부터 2027년 1월 2일 사이에 만들었습니다. 가게는 모두 지어낸 곳이고, 이름이 나온 회사들은 이 페이지와 관계가 없습니다.",
 } as const;
 
 export const SHEET_COPY = {
