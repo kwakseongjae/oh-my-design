@@ -29,7 +29,10 @@ export interface LogoRecord {
   /** On the record itself only when no file is kept (`variants` is empty): the rule that is the reason. */
   license_url?: string;
   license_note?: string;
+  /** The drawing that stands for the company. Its symbol where one is held, unless the company's guide asks for another (leadOf). */
   default_variant?: string;
+  /** The company's guide keeps its logo as it is: no effect on it, and this much room on every side, in heights of the logo. */
+  as_is?: { room: number };
   variants: Record<string, LogoVariant>;
 }
 
@@ -40,6 +43,9 @@ export const LOGO_REMOVAL_URL = "https://github.com/kwakseongjae/oh-my-design/is
 export function guidelineOf(record: LogoRecord): string | undefined {
   return [record, ...Object.values(record.variants)].map((v) => v.license_url).find((url) => !!url && !/\.svg$|wikimedia\.org|creativecommons\.org/i.test(url) && /logo|brand|guideline|press-kit|mediakit|\/legal\//i.test(new URL(url).pathname));
 }
+
+/** Which drawing a page shows alone where a symbol is held: the symbol, or what the company's guide asks for instead. Undefined where no symbol is held. */
+export const leadOf = (record?: LogoRecord): string | undefined => (record?.variants.symbol ? record.default_variant ?? "symbol" : undefined);
 
 export const LOGO_RECORDS = (logoCollection as unknown as { records: LogoRecord[] }).records;
 export const LOGO_BY_ID = new Map(LOGO_RECORDS.map((r) => [r.id, r]));
