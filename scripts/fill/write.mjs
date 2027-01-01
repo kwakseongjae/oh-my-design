@@ -27,7 +27,8 @@ const AUDIT = /\d{4}-\d\d-\d\d|\b(?:measured|matched|captured?|captures|sampled?
 export const wordless = (components) => Object.entries(components ?? {}).filter(([, x]) => String(x?.states ?? "").length > LONG_STATES && AUDIT.test(x.states) && ![...INDEXED_STATE_KEYS].some((k) => x[k])).map(([name]) => name);
 
 /** The older shape every tool edits: { fm, body }. */
-export function sourceOf(id) { const { fmText, body } = splitFrontmatter(readReferenceSource(join(WEB, "references", id)).markdown); return { fm: yaml.load(fmText, SCHEMA), body }; }
+export const fromText = (markdown) => { const { fmText, body } = splitFrontmatter(markdown); return { fm: yaml.load(fmText, SCHEMA), body }; };
+export const sourceOf = (id) => fromText(readReferenceSource(join(WEB, "references", id)).markdown);
 export const textOf = ({ fm, body }) => `---\n${yaml.dump(fm, { ...SCHEMA, lineWidth: -1, noRefs: true })}---\n${body}`;
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -117,9 +118,9 @@ export function stacksOf({ tokens, verification_v2: { claims } }) {
 /** One published file, in whatever version, or one page. */
 export const sameFile = (a, b) => { const [x, y] = [a, b].map((url) => url.replace(/@\d[^/]*(?=\/)|(?<=\/blob\/)[^/]+/, "")); return x === y; };
 
-/** record: .verification.md in place of the one on disk, for the tests. */
-export function prepare(id, c, { record } = {}) {
-  const dir = join(WEB, "references", id), before = sourceOf(id), fm = structuredClone(before.fm), { tokens, verification_v2: v2 } = fm, named = new Set(), added = [], korean = koreanOf(c), problems = [...c.wrong, ...korean.problems], moved = [], came = [], went = [], kept = record ?? (existsSync(join(dir, ".verification.md")) ? readFileSync(join(dir, ".verification.md"), "utf8") : ""); let { body } = before;
+/** record, before: .verification.md, and what sourceOf gives, in place of the ones on disk, for the tests. */
+export function prepare(id, c, { record, before: given } = {}) {
+  const dir = join(WEB, "references", id), before = given ?? sourceOf(id), fm = structuredClone(before.fm), { tokens, verification_v2: v2 } = fm, named = new Set(), added = [], korean = koreanOf(c), problems = [...c.wrong, ...korean.problems], moved = [], came = [], went = [], kept = record ?? (existsSync(join(dir, ".verification.md")) ? readFileSync(join(dir, ".verification.md"), "utf8") : ""); let { body } = before;
   if (problems.length) return { problems };
 
   /* where: a surface and a source for each screen, and for each published file */
@@ -142,9 +143,9 @@ export function prepare(id, c, { record } = {}) {
   for (const { t, old, ours, given } of steps) if (old && ours) for (const k of given) letGo(`typography.${t.name}.${k}`); else if (old) for (const k of ["use", ...FOUND]) if (earlier(`typography.${t.name}.${k}`)) { delete old[k]; letGo(`typography.${t.name}.${k}`); named.add(`typography.${t.name}.${IN_FILE[k]}`); }
   // A control is ours when its kind was written here (nothing else says "editorial") and out of the same file, whatever the day and the version.
   const fresh = [...c.parts.filter((p) => p.recipe).map((p) => ({ name: p.name, whole: true, replaces: p.replaces, values: { ...p.recipe, use: p.use.en }, from: () => p.from, at: `${p.cut.replace(/^sweep\/|\.png$/g, "").replace("/parts/", " part ")}` })), ...c.controls.map((x) => ({ name: x.name, values: x.values, from: (k) => x.from[k] ?? Object.values(x.from)[0] })).filter((x) => x.from())].map((x) => {
-    const old = tokens.components?.[x.name], was = old && sourceAt(`components.${x.name}.type`), from = Object.keys(x.values).map((k) => x.from(k).url), here = (url) => from.some((u) => sameFile(u, url)), ours = !old || (was?.method === "editorial" && here(was.url)), /* the same control, read again and found to be another: whoever read it says so, and nothing of the earlier reading stays beside the new one */ instead = !ours && x.replaces; return { ...x, old, ours: ours || instead, instead, /* a part of a page was read whole: what it no longer has is gone */ gone: x.whole && old ? Object.keys(old).filter((k) => !(k in x.values) && (instead || here(sourceAt(`components.${x.name}.${k}`)?.url ?? ""))) : [] };
+    const old = tokens.components?.[x.name], was = old && sourceAt(`components.${x.name}.type`), from = Object.keys(x.values).map((k) => x.from(k).url), here = (url) => from.some((u) => sameFile(u, url)), ours = !old || (was?.method === "editorial" && here(was.url)), /* the same control, read again and found to be another: whoever read it says so, and nothing of an earlier reading stays beside the new one, wherever its kind was read. */ whole = Boolean(old && x.replaces), /* a part of a page was read whole: what it no longer has is gone */ gone = x.whole && old ? Object.keys(old).filter((k) => !(k in x.values) && (whole || here(sourceAt(`components.${x.name}.${k}`)?.url ?? ""))) : [], /* for the record: what goes, and what this very reading did not write itself */ instead = whole ? Object.keys(old).filter((k) => gone.includes(k) || was?.method !== "editorial" || !earlier(`components.${x.name}.${k}`)) : []; return { ...x, old, ours: ours || whole, instead, gone };
   });
-  for (const x of fresh) if (x.instead) moved.push({ what: `\`${x.name}\`, as it was read before`, text: Object.entries(x.old).map(([k, v]) => `- ${k}: ${v}${whence(`components.${x.name}.${k}`)}`).join("\n") });
+  for (const x of fresh) if (x.instead.length) { const text = x.instead.map((k) => `- ${k}: ${x.old[k]}${whence(`components.${x.name}.${k}`)}`).join("\n"); if (!kept.includes(text)) moved.push({ what: `\`${x.name}\`, as it was read before`, text }); }
   // A field that turned out to be measured on something else goes to the record with the reason; the rest of the control stays.
   for (const { at, why } of c.drops ?? []) {
     const [, name, k] = /^components\.(.+)\.(\w+)$/.exec(at ?? "") ?? [], x = tokens.components?.[name], what = `\`${name}\`, ${k}, taken out`; if (!x || ["type", "use"].includes(k)) { problems.push(`${at} is no value of a control`); continue; } if (!why?.trim()) { problems.push(`${at} needs the reason why it goes ("why")`); continue; }

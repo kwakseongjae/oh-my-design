@@ -7,8 +7,8 @@ import { resolve } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
-import { elementsOf, findNamed, staysInPlace, STYLES } from "../../scripts/fill/page-read.mjs";
-import { picture, pressFirst, reach } from "../../scripts/fill/sweep.mjs";
+import { elementsOf, findNamed, findParts, mainControls, paintPage, staysInPlace, STYLES } from "../../scripts/fill/page-read.mjs";
+import { picture, pressFirst, reach, statesOf } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 
@@ -40,6 +40,16 @@ describe("a page of a phone", () => {
       expect(findNamed(els.filter(staysInPlace), ["sheet"]).map((p: Any) => p.f)).toEqual([[0, 644, 390, 200]]);
     });
   }, 30_000);
+  it("has the states of its main button on the part that is this button, not on one of its words and size", async (ctx) => {
+    if (!browser) return ctx.skip(); const SIZE = "display:block;box-sizing:border-box;width:308px;height:44px;border:1px solid #242428;border-radius:22px;font:600 15px/20px sans-serif;", one = (fill: string, ink: string) => `<button style="${SIZE}background:${fill};color:${ink}">Start free</button>`, black = one("#000", "#fff"), white = one("#fff", "#242428"), RULE = "<style>button:active{transform:scale(.97)}section{padding:40px}li{display:block;margin:0 0 8px}</style>";
+    // By themselves, and as like items of one list, where a part stands for all of them.
+    for (const html of [`<section>${white}</section><section>${black}</section>`, `<ul style="margin:40px;padding:0;width:308px">${[white, black, white, white].map((b) => `<li>${b}</li>`).join("")}</ul>`]) await phone(`${RULE}${html}`, async (on) => {
+      const size = { width: 390, height: 844, fold: 844 }, session = await on.context().newCDPSession(on), els = elementsOf(await session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true }), size) as Any[]; paintPage(els, size);
+      const { button: read } = await statesOf(session, on, mainControls(els), true) as Any, buttons = els.filter((e) => e.name === "button"), fillOf = (node: number) => buttons.find((e) => e.node === node)?.s("background-color"); expect(read).toMatchObject({ words: "Start free", w: 308, h: 44 }); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "itself", what: "transform", to: "matrix(0.97, 0, 0, 0.97, 0, 0)" })); expect(fillOf(read.nodes[0])).toBe("rgb(0, 0, 0)");
+      const parts = findParts(els, size).filter((p: Any) => p.f[2] === 308 && p.f[3] === 44) as Any[], its = parts.filter((p) => p.all.some((e: Any) => read.nodes.includes(e.node))), others = parts.filter((p) => !its.includes(p)); expect(its.length, html).toBeGreaterThan(0); expect(others.length, html).toBeGreaterThan(0);
+      const fillsIn = (p: Any): string[] => p.all.map((e: Any) => (e.name === "button" ? e : e.kids.find((k: Any) => k.name === "button")).s("background-color")); for (const p of its) expect(new Set(fillsIn(p))).toEqual(new Set(["rgb(0, 0, 0)"])); for (const p of others) expect(new Set(fillsIn(p))).toEqual(new Set(["rgb(255, 255, 255)"]));
+    });
+  }, 60_000);
   it("and is not read when nothing opens", async (ctx) => { if (!browser) return ctx.skip(); await phone("<button>Open the sheet</button>", async (on) => { await expect(pressFirst(on, "Open the sheet", ["sheet"], 600)).rejects.toThrow("nothing of sheet"); await expect(pressFirst(on, "Another word", ["sheet"])).rejects.toThrow(); }); }, 30_000);
 });
 

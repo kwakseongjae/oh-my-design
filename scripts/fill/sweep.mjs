@@ -23,7 +23,7 @@ import { dirname, join, resolve } from "node:path";
 import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
 import { mostSeen, sketchAll } from "./icons.mjs";
-import { elementsOf, findFixed, findNamed, findParts, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, treeOf } from "./page-read.mjs";
+import { elementsOf, findFixed, findNamed, findParts, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
 const LONGEST = 12000, SCALE = 2;
@@ -60,7 +60,7 @@ const tone = async (image, box, max) => { const { data } = await cut(image, box,
  * browser is told to treat it so, and a field is given the focus. What differs is read on the control, on its label, on its
  * ::before and ::after and on the four boxes around it. No hover from a phone page: it is made for touch.
  */
-async function statesOf(session, page, { button, field }, phone) {
+export async function statesOf(session, page, { button, field }, phone) {
   await session.send("DOM.enable"); await session.send("CSS.enable"); await session.send("DOM.getDocument", { depth: 0 });
   const out = {}, KEYS = ["background-color", "background-image", "color", "border-top-color", "border-bottom-color", "border-top-width", "border-bottom-width", "box-shadow", "opacity", "transform", "outline-style", "outline-color", "outline-width", "outline-offset", "text-decoration-line", "filter"];
   for (const [what, el] of [["button", button], ["field", field]]) {
@@ -76,7 +76,7 @@ async function statesOf(session, page, { button, field }, phone) {
       await page.waitForTimeout(450); states[name] = seen(rest, await look());
       if (name === "focus" && what === "field") await session.send("Runtime.callFunctionOn", { objectId: object.objectId, functionDeclaration: "function () { this.blur(); }" }); else await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] }); await page.waitForTimeout(300);
     }
-    out[what] = { words: (saying(el) || el.attrs.placeholder || el.attrs["aria-label"] || "").slice(0, 30), w: el.b[2], h: el.b[3], ...states };
+    out[what] = { words: (saying(el) || el.attrs.placeholder || el.attrs["aria-label"] || "").slice(0, 30), w: el.b[2], h: el.b[3], nodes: lineage(el), ...states };
   }
   return out;
 }
@@ -142,14 +142,14 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
 
     const parts = [];
-    for (const [image, list, max] of [[view, named ? findNamed(met.filter(staysInPlace), named) : findFixed(met), { w: width, h: fold }], [whole, named ? findNamed(els, named) : findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands, varies } of list) {
+    for (const [image, list, max] of [[view, named ? findNamed(met.filter(staysInPlace), named) : findFixed(met), { w: width, h: fold }], [whole, named ? findNamed(els, named) : findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands, varies, all } of list) {
       const tree = treeOf(el, f, ["panel", "card", "tile", "hero"].includes(kind) ? els : null); if (!tree) continue;
       // The colour a photo gives at a glance; a sign keeps its own ink.
       const over = []; (function letters(n) { for (const r of n.text?.runs ?? []) over.push([r[0] + f[0], r[1] + f[1], r[2], r[3]]); n.children?.forEach(letters); })(tree);
       const onPage = (plate) => plate && { ...plate, box: [plate.box[0] + f[0], plate.box[1] + f[1], plate.box[2], plate.box[3]] }, toned = async (node) => { if (node.at) { const b = node.at; delete node.at; if (node.picture === "icon" || (node.picture === "drawing" && b[2] * b[3] < 16000)) { /* its own letters are no ink of it */ const s = await sign(image, b, max, (node.text?.runs ?? []).map((r) => [r[0] + f[0], r[1] + f[1], r[2], r[3]]), onPage(plateOf(node, tree))); if (s) { node.ink = s.ink; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); } } else if (node.picture) { const flat = b[2] > 40 && b[3] > 40 ? await tones(image, b, max, 0.6) : null, s = flat && (await sign(image, b, max, over)); if (s && s.shape[2] * s.shape[3] < b[2] * b[3] * 0.95) { node.ground = flat; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); node.tone = await tone(image, [b[0] + s.shape[0], b[1] + s.shape[1], s.shape[2], s.shape[3]], max); } else node.tone = await tone(image, b, max); } } for (const c of node.children ?? []) await toned(c); }; await toned(tree);
       // On a picture, the ground is what the picture shows around the part.
       const ground = el.on === "picture" ? await tones(image, [f[0] - 4, f[1] - 4, f[2] + 8, f[3] + 8], max, 0, /* what a part is filled with is not what it lies on */ tree.fill && { box: f }) ?? await tones(image, f, max) : el.on, id = parts.length + 1; const file = join(out, "parts", `${id}.png`); await cut(image, f, max).png().toFile(file); await sketchAll(tree, file, SCALE);
-      parts.push({ id, kind, n, ...(stands ? { stands } : {}), ...(varies?.length ? { varies } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
+      parts.push({ id, kind, n, /* this one, and those that wear the same */ nodes: (all ?? [el]).map((e) => e.node), ...(stands ? { stands } : {}), ...(varies?.length ? { varies } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
     }
     const states = named ? {} : await statesOf(session, page, mainControls(els), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));
     const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);

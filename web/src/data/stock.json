@@ -567,8 +567,9 @@
     },
     {
       "name": "phone-outdoors",
-      "words": ["woman outdoors", "sky", "riverside"],
+      "words": ["man outdoors", "stone wall", "blue sky"],
       "plain": false,
+      "dark": true,
       "width": 1200,
       "height": 800
     },
