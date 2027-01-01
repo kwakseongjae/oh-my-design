@@ -44,7 +44,7 @@ Basis: `use` = the button's own description calls it the primary or main action;
 | china-airlines | action-primary-blue | #23569d |  | use | Primary blue public-web action; `home::[data-omd-capture="99"]` |
 | chunghwa | button-primary | #209cff |  | use | Primary CTA, accept/consent, back-to-home actions |
 | classum | medium-primary-action | #ff4438 |  | use | Home hero primary action (a.primary-button.medium), home::[data-omd-capture="11"]; line height 24px |
-| claude | button-primary | #141413 |  | name | The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Its pressed state looks the same as at rest; in keyboa… |
+| claude | button-primary | #141413 |  | name | The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Its states were read on a phone: pressed it looks the… |
 | cloudflare | button-primary | #f6821f |  | use | Primary action — Get started, Add site, Save, Deploy |
 | coinbase | button-primary | #0052ff |  | use | High-emphasis primary CTA, one per screen |
 | coinone | home-primary-cta | #0b59d5 |  | use | Exchange-home primary call to action at home::[data-omd-capture="15"], 90 x 49; capture 104 records the same fill, radius, padding and type with a 0px border at 186 x 47 |

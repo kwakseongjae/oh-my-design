@@ -210,7 +210,7 @@ components:
     size: 306px x 40px
     typography: 17px / 500 / Noto Sans KR
     focus: 'outline 2px solid #c46849, offset 4px'
-    use: The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Its pressed state looks the same as at rest; in keyboard focus it has a clay ring.
+    use: 'The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Its states were read on a phone: pressed it looks the same as at rest, and in keyboard focus it has a clay ring.'
   button-sign-up:
     type: button
     backgroundColor: '#141413'
@@ -232,7 +232,7 @@ components:
     size: 262px x 36px
     typography: 16px / 400 / anthropicSans
     focus: 'fg #141413, outline 2px solid #154c92, offset 4px'
-    use: The sand-coloured button at the foot of a card on the company's site, with an arrow after the words. In keyboard focus it has a dark blue ring.
+    use: The sand-coloured button at the foot of a card on the company's site, with an arrow after the words. Read on a phone, in keyboard focus it has a dark blue ring.
 fonts:
   roles:
     ui: Anthropic Sans
@@ -472,7 +472,7 @@ One plan on the public site. A small line drawing, the name, one line on whom it
 
 ### Main button of claude.com
 
-The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Its pressed state looks the same as at rest; in keyboard focus it has a clay ring.
+The near-black button of a plan card on the public site, as wide as the card allows, with words in the page colour. Its states were read on a phone: pressed it looks the same as at rest, and in keyboard focus it has a clay ring.
 
 - part: 306px × 40px · pad 11.5px 24px · fill foreground · corner 8px · shadow rgb(20, 20, 19) 0px 0px 0px 0px
   - text "Claude 사용해 보기": button · canvas · centre
@@ -529,7 +529,7 @@ The company's own site on a phone. A cream card without an edge: a small pill wi
 
 ### Quiet button of anthropic.com
 
-The sand-coloured button at the foot of a card on the company's site, with an arrow after the words. In keyboard focus it has a dark blue ring.
+The sand-coloured button at the foot of a card on the company's site, with an arrow after the words. Read on a phone, in keyboard focus it has a dark blue ring.
 
 - part: 262px × 36px · content in the middle · gap 7px · row · fill warm-sand · line 1px solid edge-soft · corner 10px
   - text "Read announcement": quiet-button · surface-dark
