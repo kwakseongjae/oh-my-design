@@ -26,7 +26,7 @@
  */
 
 import { REGISTRY, REGISTRY_BY_ID, type RefEntry } from "@/data/registry.generated";
-import { asksFirst, ICON_BY_ID, ICON_RECORDS, leadOf, LOGO_BY_ID, LOGO_RECORDS, type LogoRecord } from "@/lib/brand-logos";
+import { asksFirst, ICON_BY_ID, ICON_RECORDS, LOGO_BY_ID, LOGO_RECORDS, type LogoRecord } from "@/lib/brand-logos";
 import { CJK_RE } from "@/lib/landing-a/resolve";
 import { leadColor } from "@/lib/lead-color";
 import { loadDetail } from "@/lib/references/detail-loader.server";
@@ -57,8 +57,8 @@ const FAVICON_UNUSABLE = new Set([
 ]);
 
 function svgLogo(rec: LogoRecord): ArchiveLogo | null {
-  // A symbol reads at card size and does not repeat the name printed beside it; a company's guide may ask for another.
-  const order = [leadOf(rec), rec.default_variant, ...Object.keys(rec.variants)]
+  // A symbol reads at card size and does not repeat the name printed beside it.
+  const order = ["symbol", rec.default_variant, ...Object.keys(rec.variants)]
     .filter((v, i, all): v is string => !!v && !!rec.variants[v] && all.indexOf(v) === i)
     .filter((v) => !!rec.variants[v].source && !!rec.variants[v].license);
   const pick = order.find((v) => !rec.variants[v].dark_bg) ?? order[0];

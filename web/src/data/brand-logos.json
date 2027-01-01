@@ -37,13 +37,13 @@
       "variants": {
         "combined": {
           "ref": "brand-svg/channeltalk/combined.svg",
-          "width": 162.95,
-          "height": 32,
-          "source": "Official site (channel.io)",
-          "source_url": "https://channel.io",
+          "width": 660,
+          "height": 176.4,
+          "source": "Brand page (channel.io/brand), signature logo, primary",
+          "source_url": "https://channel.io/brand/",
           "license": "brand-asset-official",
-          "license_url": "https://channel.io",
-          "usage_note": "공식 사이트 헤더 SVG 추출 · 식별용"
+          "license_url": "https://channel.io/brand/",
+          "usage_note": "회사 로고 가이드에서 2027-01-02에 받음 · 식별용 · 모양과 색을 바꾸지 않고 둘레에 심볼 하나 크기의 여백"
         },
         "symbol": {
           "ref": "brand-svg/channeltalk/symbol.svg",
@@ -58,7 +58,8 @@
           "source_tier": "official"
         }
       },
-      "default_variant": "symbol"
+      "default_variant": "combined",
+      "as_is": { "room": 1 }
     },
     {
       "id": "class101",

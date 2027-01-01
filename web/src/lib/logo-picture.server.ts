@@ -58,15 +58,16 @@ export function variantPicture(name: string, variant: LogoVariant, asIs?: LogoRe
 /**
  * A company's picture, on a card and on its page's first screen: the symbol, or what its guide asks for instead, else the icon its own site declares, else its
  * wordmark or lockup (the one for light grounds first), else null. Null too where the company forbids it.
+ * In a tile the symbol stands as an app's icon does, whatever the guide asks for elsewhere: a name cannot be read there.
  */
-export function logoPicture(id: string): LogoPicture | null {
+export function logoPicture(id: string, { tile = false } = {}): LogoPicture | null {
   if (refusedBy(id)) return null;
-  const picture = pictureOf(id);
+  const picture = pictureOf(id, tile);
   return picture && (asksFirst(id) || LOGO_BY_ID.get(id)?.as_is) ? { ...picture, flat: true } : picture;
 }
 
-function pictureOf(id: string): LogoPicture | null {
-  const record = LOGO_BY_ID.get(id), variants = record?.variants ?? {}, lead = leadOf(record);
+function pictureOf(id: string, tile: boolean): LogoPicture | null {
+  const record = LOGO_BY_ID.get(id), variants = record?.variants ?? {}, lead = tile && variants.symbol ? "symbol" : leadOf(record);
   if (lead) return variantPicture(lead, variants[lead], record!.as_is);
   const icon = ICON_BY_ID.get(id);
   if (icon) return { src: "/" + icon.file, shape: shapeOf(icon.file) };
@@ -89,7 +90,7 @@ function tileColors(id: string): string[] {
 
 /** What a card's tile shows: the company's picture, else its colours, or null when the reference has neither. */
 export function tileFor(id: string): TilePicture | null {
-  const logo = logoPicture(id);
+  const logo = logoPicture(id, { tile: true });
   if (logo) return { logo };
   const colors = tileColors(id);
   return colors.length ? { colors } : null;

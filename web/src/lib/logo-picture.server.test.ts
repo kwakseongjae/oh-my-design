@@ -42,7 +42,7 @@ describe("logo pictures", () => {
   it("a company with any file that may be shown has it on its card, never its colours", () => {
     for (const record of LOGO_RECORDS) {
       if (record.risk_tier === "high" && !record.shown) continue;
-      expect(tileFor(record.id), record.id).toEqual({ logo: logoPicture(record.id) });
+      expect(tileFor(record.id), record.id).toEqual({ logo: logoPicture(record.id, { tile: true }) });
       expect(logoPicture(record.id), record.id).not.toBeNull();
     }
     for (const id of ["kakao", "naver", "samsung", "coupang", "kurly", "hyundaicard"]) expect(logoPicture(id)?.wide, id).toBeDefined();
@@ -52,6 +52,12 @@ describe("logo pictures", () => {
   it("the symbol stands for its company, unless the company's guide asks for another drawing", () => {
     const of = (variants: string[], default_variant?: string) => leadOf({ id: "x", name: "X", country: "KR", default_variant, variants: Object.fromEntries(variants.map((v) => [v, { ref: `${v}.svg`, width: 1, height: 1 }])) } as LogoRecord);
     expect([of(["combined", "symbol"]), of(["combined", "symbol"], "symbol"), of(["combined", "symbol"], "combined"), of(["wordmark"], "wordmark"), leadOf(undefined)]).toEqual(["symbol", "symbol", "combined", undefined, undefined]);
+  });
+
+  it("a tile keeps the symbol where the guide asks for the whole logo elsewhere: a name cannot be read in it", () => {
+    const first = logoPicture("channeltalk")!, tile = tileFor("channeltalk") as { logo: { src: string; flat?: boolean } };
+    expect([first.src, first.flat, tile.logo.src, tile.logo.flat]).toEqual(["/brand-svg/channeltalk/combined.svg", true, "/brand-svg/channeltalk/symbol.svg", true]);
+    for (const { id } of REGISTRY) if (id !== "channeltalk") expect((tileFor(id) as { logo?: object } | null)?.logo ?? null, id).toEqual(logoPicture(id));
   });
 
   it("a logo that is kept as it is has the room on every side that the company asks for", () => {
