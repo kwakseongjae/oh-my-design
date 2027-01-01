@@ -241,9 +241,9 @@ describe("the page", () => {
       expect(page).toContain(`id="${id}"`);
       for (const value of values) expect(page).toContain(`href="${valueOf(value).source.url}"`);
     }
-    // and the button that stops them all
-    expect(page.match(/aria-pressed="false"/g)).toHaveLength(WORDS.flatMap((w) => w.values).length + 1);
-    expect(page).toMatch(new RegExp(`aria-pressed="false">${MOTION_COPY.stop}</button>`));
+    expect(page.match(/aria-pressed="false"/g)).toHaveLength(WORDS.flatMap((w) => w.values).length);
+    // The button that stops them all says what it does next, and has no pressed state to contradict that.
+    expect(page).toContain(`<button type="button" class="kit-pill mo-stop"><span aria-live="polite">${MOTION_COPY.stop}</span></button>`);
   });
 
   it("is static, and says nothing of whether we tried it", () => {
