@@ -169,6 +169,13 @@ describe("a control among the tokens", () => {
     // The same reading once more has nothing left to take out.
     const second = prepare("karrot", c, { before: fromText(first.text!), record: [readFileSync(join(process.cwd(), "references/karrot/.verification.md"), "utf8"), recordOf(c, first as never).proof, moved].join("\n") }); expect(fine(second.problems)).toEqual([]); expect(second.moved!.filter((m: { what: string }) => m.what.includes(name))).toEqual([]); expect(fields(second.text!)).toBe(fields(first.text!));
   });
+  it("leaves the record as it is, to the letter, when nothing is new: a sentence with new words keeps its place as well", () => {
+    // A step from an earlier reading of another page, whose sentence this one writes anew. It stands in front of everything else.
+    const before = sourceOf("karrot"), { tokens, verification_v2: v2 } = before.fm, [surface] = v2.surfaces, [source] = v2.sources, fields = { size: 16, weight: 600, lineHeight: "21px", use: "Old words." }, name = "made-up-button"; tokens.typography[name] = { ...fields };
+    v2.claims = { ...Object.fromEntries(Object.keys(fields).map((k) => [`tokens.typography.${name}.${k}`, { captured: source.captured, surface_id: surface.id, source_id: source.id, method: "computed-style" }])), ...v2.claims };
+    const c = { ...read({ moves: [{ at: `typography.${name}.use`, on: "form", put: "New words." }] }), wrong: [] }, first = prepare("karrot", c, { before }), second = prepare("karrot", c, { before: fromText(first.text!) }), claimsOf = (r: typeof first) => JSON.parse(r.made!.sidecarJson).verification_v2.claims;
+    expect(Object.keys(claimsOf(first)).slice(0, 4)).toEqual(["fontSize", "fontWeight", "lineHeight", "use"].map((k) => `typography.${name}.${k}`)); expect(claimsOf(first)[`typography.${name}.use`].method).toBe("editorial"); expect(second.made!.sidecarJson).toBe(first.made!.sidecarJson); expect(second.made!.designMd).toBe(first.made!.designMd);
+  });
   it("is the only kind of part that can", () => expect(read({ parts: [{ ...reading.parts[0], replaces: true }] }).wrong.join()).toContain("only a control"));
 });
 
