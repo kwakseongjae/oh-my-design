@@ -4,7 +4,7 @@ import { seconds, WORD_COPY } from "./copy";
 import { moveOf, OURS, pressedScale, valueOf, type Value, type WordId, WORDS } from "./values";
 
 /** One company's way to move a word. The distances and rests are ours and travel apart from it (values.ts OURS). */
-export interface Play { move: Move; then?: Move; gapMs?: number; startScale?: number; peakScale?: number; pressScale?: number }
+export interface Play { move: Move; then?: Move; fade?: Move; gapMs?: number; startScale?: number; peakScale?: number; pressScale?: number; shift?: number; turnDeg?: number }
 export interface Link { what: string; url: string }
 export interface Row {
   id: string; company: string; time: string; use: string; code: string;
@@ -17,16 +17,25 @@ export interface Row {
   play: Play;
 }
 
+const { button, px } = OURS, size = `${button.width} × ${button.height}px 버튼`;
 const OURS_BESIDE: Readonly<Record<string, string>> = {
+  pressKarrot: `${size}(크게 그림)`,
+  pressAdobe: `${size}(크게 그림)`,
   cycleIn: `글자 사이 간격 ${seconds(OURS.ms.rollGap)}`,
-  staggerFluent: "간격과 항목의 움직임을 이은 것",
+  staggerFluent: "두 기본값을 이은 것, 페이드를 뺀 것",
 };
 
-function exact(move: Move, whole = false): string {
+function exact(move: Move): string {
   if ("ms" in move) return `${move.ms}ms, ${move.ease}`;
   const s = move.spring;
   if ("bounce" in s) return `duration ${s.duration}, bounce ${s.bounce}`;
-  return "dampingRatio" in s ? `stiffness ${s.stiffness}, damping ratio ${s.dampingRatio}` : `stiffness ${s.stiffness}, damping ${s.damping}${whole ? `, mass ${s.mass}` : ""}`;
+  return "dampingRatio" in s ? `stiffness ${s.stiffness}, damping ratio ${s.dampingRatio}` : `stiffness ${s.stiffness}, damping ${s.damping}`;
+}
+
+/** As an agent needs it: a spring says that it is one, and its mass. */
+function whole(move: Move): string {
+  if ("ms" in move) return exact(move);
+  return `스프링 ${exact(move)}${"mass" in move.spring ? `, mass ${move.spring.mass}` : ""}`;
 }
 
 /** The line of code a row shows. Its time is in the name already, so a curve stands alone. */
@@ -35,33 +44,58 @@ function code(value: Value): string {
   return "ease" in move ? move.ease : exact(move);
 }
 
-/** A press that depends on the size of what is pressed: the company's rule, and what it comes to for one button. */
-function pressRule(value: Value): string[] {
-  if (!value.basis) return [];
-  const { width, height } = OURS.button;
-  const longest = `높이, 폭 ÷ ${value.basis.widthDivisor}, ${value.basis.min}px 가운데 가장 큰 값`;
-  const how = value.shrinkPx
-    ? `크기는 (기준 - ${value.shrinkPx}px) ÷ 기준 배로 줄여 주세요. 기준은 ${longest}입니다.`
-    : `원근 거리를 ${longest}으로 두고 ${value.pushPx}px 뒤로 밀어 주세요.`;
-  return [`${how} ${width} × ${height}px 버튼이면 ${+pressedScale(value)!.toFixed(3)}배입니다.`];
+/** All that the company publishes of this move, and nothing of ours. */
+function published(value: Value): string {
+  const move = whole(moveOf(value)), next = value.then ? valueOf(value.then) : undefined;
+  if (value.gapMs && next) return `${value.name}의 기본 간격 ${value.gapMs}ms, 항목마다 ${next.name}의 기본값 ${move}`;
+  if (value.basis) {
+    const longest = `높이, 폭 ÷ ${value.basis.widthDivisor}, ${value.basis.min}px 가운데 가장 큰 값입니다.`;
+    return value.shrinkPx
+      ? `${move}. 누르면 (기준 - ${value.shrinkPx}px) ÷ 기준 배로 작아집니다. 기준은 ${longest}`
+      : `${move}. 누르면 ${value.pushPx}px 뒤로 물러납니다. 원근 거리(perspective)는 ${longest}`;
+  }
+  if (value.pressScale && next) return `누르면 ${value.pressScale}배, ${move}. 손을 떼면 1배, ${whole(moveOf(next))}`;
+  if (value.peakScale && next) return `크기 ${value.startScale} → ${value.peakScale}배와 불투명도 0 → 1은 ${move}. 이어서 크기 ${value.peakScale} → 1배는 ${whole(moveOf(next))}`;
+  if (value.fade) return `크기 ${value.startScale} → 1배는 ${move}. 불투명도 0 → 1은 ${whole(value.fade)}`;
+  if (value.startScale) return `크기 ${value.startScale} → 1배와 불투명도 0 → 1, ${move}`;
+  if (value.shift) return `${value.shift < 0 ? "왼쪽" : "오른쪽"}으로 제 너비의 ${Math.abs(value.shift) * 100}%, 불투명도 1 → 0, ${move}`;
+  if (value.swap) return `제 높이만큼 아래에서 위로, ${move}`;
+  if (value.turnDeg) return `0도 → ${value.turnDeg}도, ${move}, 쉬지 않고 되풀이`;
+  if (value.changes.join() === "opacity") return `불투명도 0 → 1, ${move}`;
+  return move;
 }
 
-/** What the value asks for besides its time and curve. */
-function besides(value: Value): string {
-  if (value.swap) return `글자 사이 간격 ${OURS.ms.rollGap}ms(저희가 고른 값)`;
-  if (value.pressScale) return `${value.pressScale}배로 작아지게, 손을 떼면 ${exact(moveOf(valueOf(value.then!)), true)}`;
-  if (value.peakScale) return `${value.startScale}에서 ${value.peakScale}배까지 커진 다음 제 크기로 (${exact(moveOf(valueOf(value.then!)), true)})`;
-  if (value.startScale) return `${value.startScale}배 크기에서 시작`;
-  if (value.shift) return `제 너비의 ${value.shift * 100}%만큼 밀려나며`;
-  return "";
+/** What the picture on the page does with it, and which of that is our choice. */
+function shown(id: WordId, value: Value): string {
+  const chosen = (what: string) => `(${what} oh-my-design이 고른 값)`;
+  switch (id) {
+    case "glide": return `시트가 아래에서 ${px.sheet}px 올라오고, 뒤 화면이 같은 빠르기로 ${OURS.dim * 100}%까지 어두워집니다${chosen("그림에 맞춘 거리와 어둡기는")}.`;
+    case "springy": return `채운 하트가 가운데에서 0 → 1배로 커집니다${chosen("크기는")}.`;
+    case "tap": return value.basis
+      ? `${size}이 ${+pressedScale(value)!.toFixed(3)}배까지 작아지고, 손을 떼면 같은 시간과 곡선으로 돌아옵니다${chosen("버튼 크기와 돌아오는 방식은")}.`
+      : "버튼이 가운데를 기준으로 작아졌다가 돌아옵니다.";
+    case "pop": return `말풍선이 꼬리 쪽(transform-origin ${OURS.popFrom})을 기준으로 커집니다${chosen("기준점은")}.`;
+    case "melt": return "사진의 위치와 크기는 그대로 둡니다.";
+    case "dash": return value.shift ? "알림 카드가 조금 밀리며 사라집니다." : `알림 카드가 오른쪽으로 ${px.card}px 움직여 그림 밖으로 나갑니다${chosen("방향과 그림에 맞춘 거리는")}.`;
+    case "roll": return `왼쪽 숫자부터 차례로, 지금 숫자와 새 숫자가 함께 ${px.digit}px 위로 굴러갑니다${chosen(value.gapMs ? "두 기본값을 이은 것, Slide의 페이드를 뺀 것, 그림에 맞춘 거리는" : `숫자 사이 간격 ${OURS.ms.rollGap}ms와 그림에 맞춘 거리는`)}.`;
+    case "spin": return "고리가 제자리에서 돕니다.";
+  }
 }
 
 const day = (read: string) => read.split("-").map(Number).join(". ") + ".";
 
+/** What it is for at the company, its value, what the picture does with it, where it is from, and less motion: a line each. */
 function say(id: WordId, value: Value): string {
-  const move = exact(moveOf(value), true), more = besides(value);
-  const what = value.gapMs ? `간격 ${value.gapMs}ms, 하나는 ${move}` : value.turnDeg ? `한 바퀴 ${move}` : move;
-  return [WORD_COPY[id].ask, more ? `${what}, ${more}` : what, ...pressRule(value), `공개한 곳: ${value.company} ${value.system}, ${value.source.url} (${day(value.read)} 확인)`, WORD_COPY[id].calm].join("\n");
+  const t = WORD_COPY[id], own = `${value.company} ${value.system}`, next = value.then ? valueOf(value.then) : undefined;
+  const sources = new Set([value.source.url, ...(next ? [next.source.url] : [])]);
+  return [
+    t.ask,
+    `원래 쓰임: ${value.use.endsWith("때") ? `${own}에서 ${value.use} 쓰는 값입니다.` : `${own}의 ${value.use}입니다.`}`,
+    `값: ${published(value)}`,
+    `이 예시의 동작: ${shown(id, value)}`,
+    `출처: ${[...sources].join(" , ")} (${day(value.read)} 확인)`,
+    `움직임 줄이기(권고): 이 설정을 켠 사람에게는 ${t.calm}`,
+  ].join("\n");
 }
 
 function row(id: WordId, value: Value): Row {
@@ -71,8 +105,11 @@ function row(id: WordId, value: Value): Row {
     time: value.gapMs ? `간격 ${seconds(value.gapMs)}` : value.ms ? seconds(value.ms) : "스프링",
     source: { what: value.source.kind, url: value.source.url },
     defined: [...(value.defined ?? []), ...(next && next.source.url !== value.source.url ? [{ what: "항목", url: next.source.url }] : [])],
-    // A gap's own move is the one that follows it already.
-    play: { move: moveOf(value), then: next && !value.gapMs ? moveOf(next) : undefined, gapMs: value.gapMs, startScale: value.startScale, peakScale: value.peakScale, pressScale: pressedScale(value) },
+    play: {
+      move: moveOf(value), fade: value.fade, gapMs: value.gapMs, startScale: value.startScale, peakScale: value.peakScale, pressScale: pressedScale(value), shift: value.shift, turnDeg: value.turnDeg,
+      // A gap's own move is the one that follows it already.
+      then: next && !value.gapMs ? moveOf(next) : undefined,
+    },
   };
 }
 

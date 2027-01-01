@@ -43,10 +43,10 @@ export function Word({ id, rows, rule, ours }: { id: WordId; rows: readonly Row[
           <p>{t.means}</p>
         </div>
         <div className="kit-card mo-thing">
-          <div className="mo-picture" aria-hidden="true"><div>{PICTURES[id]}</div></div>
+          <div className="mo-picture" style={{ "--w": ours.button.width, "--h": ours.button.height, "--from": ours.popFrom } as React.CSSProperties} aria-hidden="true"><div>{PICTURES[id]}</div></div>
           <div className="mo-say">
             <p>{t.ask}</p>
-            <CopyButton text={rows[turn].say} labels={LABELS} icon className="kit-pill kit-pill-small kit-pill-primary" aria-label={`${t.word} ${T.copy}`} />
+            <CopyButton text={rows[turn].say} labels={LABELS} icon className="kit-pill kit-pill-small kit-pill-primary" aria-label={`${t.word} ${rows[turn].company} ${rows[turn].time} ${T.copy}`} />
             {/* Shown to people who asked for less motion (motion.css): nothing moves for them until they say so. */}
             <button type="button" className="kit-pill kit-pill-small mo-once" onClick={() => player.current?.once()}>{T.once}</button>
             <code>{rows[turn].code}</code>
@@ -56,7 +56,7 @@ export function Word({ id, rows, rule, ours }: { id: WordId; rows: readonly Row[
           <ol>
             {rows.map((row, i) => (
               <li key={row.id} data-on={moving && turn === i ? true : undefined}>
-                <button type="button" aria-pressed={held === i} onClick={() => player.current?.press(i)}>
+                <button type="button" aria-pressed={held === i} aria-current={turn === i || undefined} onClick={() => player.current?.press(i)}>
                   <b>{row.company} <span>{row.time}</span>{held === i ? <em>{T.held}</em> : null}</b>
                   <span>{row.use}</span>
                   <code>{row.code}</code>
@@ -66,6 +66,8 @@ export function Word({ id, rows, rule, ours }: { id: WordId; rows: readonly Row[
                   <span>{row.defined.map((link) => <Source key={link.url} company={row.company} {...link} />)}</span>
                 </span>
                 {row.ours ? <small>{T.ours(row.ours)}</small> : null}
+                {/* Without scripts nothing copies, so the sentence is there to select. */}
+                <noscript><p className="mo-plain">{row.say}</p></noscript>
               </li>
             ))}
           </ol>

@@ -1,14 +1,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as route from "@/app/(ko)/ko/motion/page";
 import sitemap from "@/app/sitemap";
 import data from "@/data/motion-words.json";
 import { MOTION_COPY, MOTION_PATH, RULE_COPY, WORD_COPY } from "./copy";
 import { motionOf, track } from "./easing";
-import { startPlayer, switchOff, type Said } from "./player";
+import { startPlayer, switchOff, type Player, type Said } from "./player";
 import { ROWS } from "./rows";
-import { STOP_COPY } from "./stop-all";
-import { breaks, OURS, pressedScale, valueOf, WORDS } from "./values";
+import { breaks, OURS, pressedScale, valueOf, WORDS, type WordId } from "./values";
 
 const page = renderToStaticMarkup(<route.default />);
 const plain = (html: string) => html.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
@@ -45,22 +44,39 @@ describe("the values", () => {
 });
 
 describe("the sentence to copy", () => {
-  it("asks in the page's words and carries the value, where it is from and the day", () => {
-    const own = (id: keyof typeof ROWS, row: string) => ROWS[id].find((r) => r.id === row)!.say.split("\n");
+  const own = (id: WordId, row: string) => ROWS[id].find((r) => r.id === row)!.say.split("\n");
+
+  it("says in this order what is asked, what it is for at the company, its value, what we do with it, where it is from, and less motion", () => {
     expect(own("glide", "sheetKarrot")).toEqual([
       "바텀시트가 스르륵 올라오게 해 주세요.",
-      "300ms, cubic-bezier(0.03, 0.4, 0.1, 1)",
-      "공개한 곳: 당근 SEED Design, https://unpkg.com/@seed-design/rootage-artifacts@3.6.3/__generated__/components/bottom-sheet.json (2027. 1. 1. 확인)",
-      "움직임 줄이기를 켠 사람에게는 움직이지 않고 흐리게만 나타나게 해 주세요.",
+      "원래 쓰임: 당근 SEED Design에서 바텀시트가 올라올 때 쓰는 값입니다.",
+      "값: 300ms, cubic-bezier(0.03, 0.4, 0.1, 1)",
+      "이 예시의 동작: 시트가 아래에서 130px 올라오고, 뒤 화면이 같은 빠르기로 34%까지 어두워집니다(그림에 맞춘 거리와 어둡기는 oh-my-design이 고른 값).",
+      "출처: https://unpkg.com/@seed-design/rootage-artifacts@3.6.3/__generated__/components/bottom-sheet.json (2027. 1. 1. 확인)",
+      "움직임 줄이기(권고): 이 설정을 켠 사람에게는 위치와 크기는 그대로 두고 불투명도만 0에서 1로 올려 주세요.",
     ]);
-    // A press that depends on the size says how, and not only what one size comes to.
-    expect(own("tap", "pressKarrot").slice(1, 3)).toEqual(["150ms, cubic-bezier(0, 0, 0.15, 1)", "크기는 (기준 - 2px) ÷ 기준 배로 줄여 주세요. 기준은 높이, 폭 ÷ 4, 24px 가운데 가장 큰 값입니다. 120 × 48px 버튼이면 0.958배입니다."]);
-    expect(own("tap", "pressAdobe")[2]).toBe("원근 거리를 높이, 폭 ÷ 3, 24px 가운데 가장 큰 값으로 두고 2px 뒤로 밀어 주세요. 120 × 48px 버튼이면 0.96배입니다.");
-    expect(own("tap", "pressTossDown")[1]).toBe("stiffness 1000, damping 55, mass 1, 0.96배로 작아지게, 손을 떼면 stiffness 800, damping 55, mass 1");
-    expect(own("pop", "tipToss")[1]).toBe("stiffness 800, damping 55, mass 1, 0에서 1.25배까지 커진 다음 제 크기로 (stiffness 300, damping 15, mass 1)");
-    expect(own("roll", "cycleIn")[1]).toBe("400ms, cubic-bezier(0.65, 0, 0.35, 1), 글자 사이 간격 110ms(저희가 고른 값)");
-    expect(own("roll", "staggerFluent")[1]).toBe("간격 100ms, 하나는 200ms, cubic-bezier(0, 0, 0, 1)");
-    for (const { id } of WORDS) for (const { say } of ROWS[id]) expect(say).not.toMatch(/undefined|NaN|null/);
+    for (const { id } of WORDS) for (const { id: value, say } of ROWS[id]) {
+      const lines = say.split("\n");
+      expect(lines.map((line) => line.split(":")[0]).slice(1), value).toEqual(["원래 쓰임", "값", "이 예시의 동작", "출처", "움직임 줄이기(권고)"]);
+      expect(say, value).not.toMatch(/undefined|NaN|null|흐리/);
+      // ours is never in the company's line
+      expect(lines[2], value).not.toContain("oh-my-design");
+    }
+  });
+
+  it("carries the whole of a value that is more than a time and a curve", () => {
+    expect(own("tap", "pressKarrot").slice(2, 4)).toEqual([
+      "값: 150ms, cubic-bezier(0, 0, 0.15, 1). 누르면 (기준 - 2px) ÷ 기준 배로 작아집니다. 기준은 높이, 폭 ÷ 4, 24px 가운데 가장 큰 값입니다.",
+      "이 예시의 동작: 120 × 48px 버튼이 0.958배까지 작아지고, 손을 떼면 같은 시간과 곡선으로 돌아옵니다(버튼 크기와 돌아오는 방식은 oh-my-design이 고른 값).",
+    ]);
+    expect(own("tap", "pressAdobe")[2]).toContain("2px 뒤로 물러납니다. 원근 거리(perspective)는 높이, 폭 ÷ 3, 24px 가운데 가장 큰 값입니다.");
+    expect(own("tap", "pressTossDown")[2]).toBe("값: 누르면 0.96배, 스프링 stiffness 1000, damping 55, mass 1. 손을 떼면 1배, 스프링 stiffness 800, damping 55, mass 1");
+    expect(own("pop", "tipToss")[2]).toBe("값: 크기 0 → 1.25배와 불투명도 0 → 1은 스프링 stiffness 800, damping 55, mass 1. 이어서 크기 1.25 → 1배는 스프링 stiffness 300, damping 15, mass 1");
+    expect(own("pop", "snackGoogleSpring")[2]).toBe("값: 크기 0.8 → 1배는 스프링 stiffness 1400, damping ratio 0.9. 불투명도 0 → 1은 스프링 stiffness 3800, damping ratio 1");
+    expect(own("dash", "flagAtlassianOut")[2]).toBe("값: 왼쪽으로 제 너비의 15%, 불투명도 1 → 0, 200ms, cubic-bezier(0.6, 0, 0.8, 0.6)");
+    expect(own("spin", "spinKrds")[2]).toBe("값: 0도 → 359도, 900ms, linear, 쉬지 않고 되풀이");
+    expect(own("roll", "staggerFluent")[2]).toBe("값: Stagger의 기본 간격 100ms, 항목마다 Slide의 기본값 200ms, cubic-bezier(0, 0, 0, 1)");
+    expect(own("roll", "staggerFluent")[4]).toMatch(/constants\.js , https:.*Slide\.js \(/);
   });
 });
 
@@ -86,41 +102,125 @@ describe("the move itself", () => {
   });
 });
 
-describe("the button that stops them all", () => {
-  afterEach(() => vi.unstubAllGlobals());
+describe("what moves", () => {
+  let waiting: ((now: number) => void)[] = [], now = 0, see: (entries: object[]) => void = () => {};
+  const heard: Record<string, (event: object) => void> = {}, said: Partial<Said> = {};
+  let player: Player | undefined;
 
-  it("stops a word where it rests; a company pressed meanwhile moves once; pressed again, they go on", () => {
-    let waiting: ((now: number) => void)[] = [], now = 0, see: (entries: object[]) => void = () => {};
+  beforeEach(() => {
     vi.stubGlobal("requestAnimationFrame", (f: (now: number) => void) => waiting.push(f));
     vi.stubGlobal("window", { matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) });
     vi.stubGlobal("IntersectionObserver", class { constructor(f: typeof see) { see = f; } observe() {} disconnect() {} });
-    const pass = (ms: number) => { for (const until = now + ms; now < until; ) { now += 16; const due = waiting; waiting = []; for (const f of due) f(now); } };
-    const pieces = ["word", "thing"].map((name) => ({ name, style: { transform: "", opacity: "" } }));
-    const root = { querySelectorAll: (q: string) => pieces.filter(({ name }) => q === "[data-part]" || q.includes(`"${name}"`)) } as unknown as HTMLElement;
-    const resting = () => pieces.every(({ style }) => !style.transform && !style.opacity);
-    const said: Partial<Said> = {};
+  });
+  afterEach(() => { player?.stop(); frame(0); vi.unstubAllGlobals(); });
 
-    const player = startPlayer(root, "melt", ROWS.melt.map(({ play }) => play), OURS, (news) => Object.assign(said, news));
+  const frame = (ms: number) => { now += ms; const due = waiting; waiting = []; for (const f of due) f(now); };
+  const pass = (ms: number) => { for (let left = ms; left > 0; left -= 10) frame(Math.min(left, 10)); };
+  /** A word's panel with its pieces, on the screen and at the first moment of its first company. */
+  function start(id: WordId) {
+    const names = ["word", "thing", "dim", "letter", ...Array(2).fill("finger"), ...Array(3).fill("old"), ...Array(3).fill("next")] as string[];
+    const pieces = names.map((name) => ({ name, style: { transform: "", opacity: "" } }));
+    const root = {
+      querySelectorAll: (q: string) => pieces.filter(({ name }) => q === "[data-part]" || q.includes(`"${name}"`)),
+      addEventListener: (name: string, f: (event: object) => void) => { heard[name] = f; }, removeEventListener() {}, contains: () => false,
+    } as unknown as HTMLElement;
+    Object.assign(said, { turn: 0, moving: false, held: -1 });
+    player = startPlayer(root, id, ROWS[id].map(({ play }) => play), OURS, (news) => Object.assign(said, news));
     see([{ isIntersecting: true, intersectionRatio: 0.5 }]);
-    pass(300);
-    expect([said.moving, resting()]).toEqual([true, false]);
+    frame(0);
+    const { style } = pieces[1];
+    return {
+      resting: () => pieces.every((piece) => !piece.style.transform && !piece.style.opacity),
+      thing: () => {
+        const [, x, unit, y] = style.transform.match(/translate3d\((-?[\d.]+)(px|em|%), (-?[\d.]+)/)!, scale = style.transform.match(/scale\(([\d.]+)/)![1], angle = style.transform.match(/rotate\((-?[\d.]+)/)![1];
+        return { x: +x, unit, y: +y, scale: +scale, angle: +angle, seen: +style.opacity };
+      },
+    };
+  }
+  const rowOf = (id: WordId, value: string) => ROWS[id].findIndex((row) => row.id === value);
 
+  it("the picture does with a company's value what the sentence says", () => {
+    const { ms, dash, tap, button } = OURS;
+    let seen = start("dash");
+    player!.press(rowOf("dash", "flagAtlassianOut"));
+    frame(0);
+    pass(dash.start + 100);
+    const half = motionOf(ROWS.dash[1].play.move).at(100);
+    expect(seen.thing()).toMatchObject({ unit: "%", x: expect.closeTo(-15 * half, 2), seen: expect.closeTo(1 - half, 2) });
+    pass(200);
+    expect(seen.thing()).toMatchObject({ x: -15, seen: 0 });
+    player!.stop();
+
+    seen = start("pop");
+    for (const [value, scale, fade] of [["snackGoogleSpring", [0.8, 1], { stiffness: 3800, dampingRatio: 1 }], ["tipToss", [0, 1.25], { stiffness: 800, damping: 55, mass: 1 }]] as const) {
+      player!.press(rowOf("pop", value));
+      frame(0);
+      pass(ms.start + 50);
+      const { play } = ROWS.pop[rowOf("pop", value)];
+      expect(seen.thing().scale, value).toBeCloseTo(scale[0] + (scale[1] - scale[0]) * motionOf(play.move).at(50), 2);
+      expect(seen.thing().seen, value).toBeCloseTo(motionOf({ spring: fade }).at(50), 2);
+    }
+    player!.stop();
+
+    seen = start("spin");
+    player!.press(rowOf("spin", "spinKrds"));
+    frame(0);
+    pass(890);
+    expect(seen.thing().angle).toBeCloseTo((359 * 890) / 900, 1);
+    player!.stop();
+
+    seen = start("tap");
+    for (const [value, scale] of [["pressKarrot", 46 / 48], ["pressAdobe", 48 / 50], ["pressTossDown", 0.96]] as const) {
+      player!.press(rowOf("tap", value));
+      frame(0);
+      pass(tap.release - 10);
+      expect(seen.thing().scale, value).toBeCloseTo(scale, 3);
+    }
+    // and the button that is drawn is the one the scale is worked out for
+    expect(page).toContain(`--w:${button.width};--h:${button.height}`);
+  });
+
+  it("one button stops a word where it rests; a company pressed meanwhile moves once; pressed again, they go on", () => {
+    const seen = start("melt");
+    pass(300);
+    expect([said.moving, seen.resting()]).toEqual([true, false]);
     switchOff.flip();
     pass(300);
-    expect([said.moving, resting(), waiting.length]).toEqual([false, true, 0]);
-
-    player.press(1);
+    expect([said.moving, seen.resting(), waiting.length]).toEqual([false, true, 0]);
+    player!.press(1);
     pass(300);
-    expect([said, resting()]).toEqual([{ moving: true, held: 1, turn: 1 }, false]);
+    expect([said, seen.resting()]).toEqual([{ moving: true, held: 1, turn: 1 }, false]);
     pass(4000);
-    expect([said.moving, resting(), waiting.length]).toEqual([false, true, 0]);
-
+    expect([said.moving, seen.resting(), waiting.length]).toEqual([false, true, 0]);
     switchOff.flip();
     pass(300);
-    expect([said.moving, resting()]).toEqual([true, false]);
-    player.stop();
-    pass(32);
-    expect(waiting).toHaveLength(0);
+    expect([said.moving, seen.resting()]).toEqual([true, false]);
+  });
+
+  it("what is copied stays while the keyboard is in the panel, and the companies take turns again after it", () => {
+    start("glide");
+    pass(1000);
+    heard.focusin({ target: { matches: () => true } });
+    pass(6000);
+    expect(said.turn).toBe(0);
+    heard.focusout({ relatedTarget: null });
+    pass(1800);
+    expect(said.turn).toBe(1);
+    // a press of the mouse is no such thing
+    heard.focusin({ target: { matches: () => false } });
+    pass(1800);
+    expect(said.turn).toBe(2);
+  });
+
+  it("a hidden tab gets no frames, and its time is not counted", () => {
+    start("glide");
+    pass(300);
+    frame(60_000);
+    expect(said.turn).toBe(0);
+    pass(1300);
+    expect(said.turn).toBe(0);
+    pass(200);
+    expect(said.turn).toBe(1);
   });
 });
 
@@ -128,13 +228,14 @@ describe("the page", () => {
   it("is there to read without scripts: one heading, eight words with their companies, and a link to every source", () => {
     expect(page.match(/<h1[ >]/g)).toHaveLength(1);
     for (const { id, values } of WORDS) {
+      for (const { say } of ROWS[id]) expect(page).toContain(`<noscript><p class="mo-plain">${say.replaceAll("&", "&amp;")}</p></noscript>`);
       expect(page).toContain(`href="#${id}"`);
       expect(page).toContain(`id="${id}"`);
       for (const value of values) expect(page).toContain(`href="${valueOf(value).source.url}"`);
     }
     // and the button that stops them all
     expect(page.match(/aria-pressed="false"/g)).toHaveLength(WORDS.flatMap((w) => w.values).length + 1);
-    expect(page).toMatch(new RegExp(`aria-pressed="false">${STOP_COPY.stop}</button>`));
+    expect(page).toMatch(new RegExp(`aria-pressed="false">${MOTION_COPY.stop}</button>`));
   });
 
   it("is static, and says nothing of whether we tried it", () => {

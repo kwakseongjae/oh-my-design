@@ -7,7 +7,7 @@ import { motionOf, reach, track, type Motion } from "./easing";
 import type { Play } from "./rows";
 import type { Ours, WordId } from "./values";
 
-interface Turn { move: Motion; then?: Motion; over: number; gapMs?: number; startScale: number; peakScale?: number; pressScale: number; length: number }
+interface Turn { move: Motion; then?: Motion; fade: Motion; over: number; gapMs?: number; startScale: number; peakScale?: number; pressScale: number; shift?: number; turnDeg: number; length: number }
 type Draw = (ms: number, turn: Turn) => void;
 
 /* ---------- one clock ---------- */
@@ -17,10 +17,12 @@ function tick(now: number) {
   for (const frame of frames) frame(now);
   waiting = frames.size ? requestAnimationFrame(tick) : 0;
 }
-/** Calls back before every paint, with the ms since the first one, until it is told to stop. */
+/** No frame counts for more than this. A hidden tab gets none, and goes on from where it was when it is seen again. */
+const LONGEST = 100;
+/** Calls back before every paint, with the ms it has been running, until it is told to stop. */
 function everyFrame(draw: (ms: number) => void): () => void {
-  let first: number | undefined;
-  const frame = (now: number) => draw(now - (first ??= now));
+  let ms = 0, last: number | undefined;
+  const frame = (now: number) => { ms += Math.min(now - (last ?? now), LONGEST); last = now; draw(ms); };
   frames.add(frame);
   waiting ||= requestAnimationFrame(tick);
   return () => void frames.delete(frame);
@@ -41,7 +43,7 @@ const soft = motionOf({ ms: 160, ease: "ease-out" }), quick = motionOf({ ms: 180
 const part = (root: HTMLElement, name: string) => [...root.querySelectorAll<HTMLElement>(`[data-part="${name}"]`)];
 const round = (n: number) => Math.round(n * 1e4) / 1e4;
 
-function put(el: HTMLElement, { x = 0, y = 0, scale = 1, wide = 1, tall = 1, turn = 0, seen, unit = "px" }: { x?: number; y?: number; scale?: number; wide?: number; tall?: number; turn?: number; seen?: number; unit?: "px" | "em" }) {
+function put(el: HTMLElement, { x = 0, y = 0, scale = 1, wide = 1, tall = 1, turn = 0, seen, unit = "px" }: { x?: number; y?: number; scale?: number; wide?: number; tall?: number; turn?: number; seen?: number; unit?: "px" | "em" | "%" }) {
   el.style.transform = `translate3d(${round(x)}${unit}, ${round(y)}${unit}, 0) rotate(${round(turn)}deg) scale(${round(scale * wide)}, ${round(scale * tall)})`;
   if (seen !== undefined) el.style.opacity = String(round(Math.min(1, Math.max(0, seen))));
 }
@@ -69,7 +71,7 @@ function drawing(id: WordId, root: HTMLElement, ours: Ours): Draw {
       const way = arrived(ms, turn), seen = left(ms, turn), open = way * seen;
       put(word, { y: em.glide * (1 - way), unit: "em", seen: Math.min(seen, track(ms, 0, [[time.start, soft, 1]])) });
       put(thing, { y: px.sheet * (1 - open) });
-      dim.style.opacity = String(round(0.34 * open));
+      dim.style.opacity = String(round(ours.dim * open));
     };
     case "springy": {
       const press = finger(one("finger"), 30, "px");
@@ -97,7 +99,7 @@ function drawing(id: WordId, root: HTMLElement, ours: Ours): Draw {
       const scale = turn.then && turn.peakScale
         ? track(ms, turn.startScale, [[time.start, turn.move, turn.peakScale], [time.start + turn.over, turn.then, 1]])
         : track(ms, turn.startScale, [[time.start, turn.move, 1]]);
-      const seen = Math.min(left(ms, turn), track(ms, 0, [[time.start, turn.then ? soft : turn.move, 1]]));
+      const seen = Math.min(left(ms, turn), track(ms, 0, [[time.start, turn.fade, 1]]));
       put(word, { scale, seen });
       put(thing, { scale, seen });
     };
@@ -108,8 +110,10 @@ function drawing(id: WordId, root: HTMLElement, ours: Ours): Draw {
     };
     case "dash": return (ms, turn) => {
       const way = track(ms, 0, [[dash.start, turn.move, 1]]), come = track(ms, 0, [[60, soft, 1]]);
-      put(word, { x: em.dash * way, unit: "em", seen: Math.min(come, 1 - way ** 3) });
-      put(thing, { x: px.card * way, seen: Math.min(come, 1 - 0.6 * way ** 3) });
+      // A company that says how far goes as far, and fades out on the way; for the others it is out of the picture.
+      const seen = turn.shift ? Math.min(come, 1 - way) : come;
+      put(word, { x: (turn.shift ? turn.shift * letters.length : em.dash) * way, unit: "em", seen });
+      put(thing, turn.shift ? { x: 100 * turn.shift * way, unit: "%", seen } : { x: px.card * way, seen });
     };
     case "roll": {
       const old = part(root, "old"), next = part(root, "next"), away = motionOf({ ms: 240, ease: "ease-in" });
@@ -121,7 +125,7 @@ function drawing(id: WordId, root: HTMLElement, ours: Ours): Draw {
       };
     }
     case "spin": return (ms, turn) => {
-      const angle = 360 * turn.move.at(ms % turn.move.end);
+      const angle = turn.turnDeg * turn.move.at(ms % turn.move.end);
       letters.forEach((letter) => put(letter, { turn: angle }));
       put(thing, { turn: angle });
     };
@@ -130,11 +134,11 @@ function drawing(id: WordId, root: HTMLElement, ours: Ours): Draw {
 
 /** How long each company has the word: its own move, and a rest to see it in. */
 function turnsOf(id: WordId, plays: readonly Play[], { ms, tap, dash }: Ours): Turn[] {
-  return plays.map(({ move, then, startScale = 1, pressScale = 1, ...rest }) => {
+  return plays.map(({ move, then, fade, startScale = 1, pressScale = 1, turnDeg = 360, ...rest }) => {
     const motion = motionOf(move), next = then && motionOf(then), over = reach(motion, 0.996);
     const length = id === "spin" ? Math.ceil(ms.spinLeast / motion.end) * motion.end : id === "tap" ? tap.length : id === "dash" ? dash.length
       : ms.start + Math.max(ms.least, rest.peakScale && next ? over + next.end : motion.end) + ms.rest;
-    return { ...rest, move: motion, then: next, over, startScale, pressScale, length };
+    return { ...rest, move: motion, then: next, fade: fade ? motionOf(fade) : motion, over, startScale, pressScale, turnDeg, length };
   });
 }
 
@@ -149,7 +153,8 @@ export function startPlayer(root: HTMLElement, id: WordId, plays: readonly Play[
   const turns = turnsOf(id, plays, ours), draw = drawing(id, root, ours);
   const less = window.matchMedia("(prefers-reduced-motion: reduce)");
   const still = () => less.matches || switchOff.get();
-  let halt = () => {}, on = false, held = -1, turn = 0;
+  // `held`: pressed by someone. `kept`: the keyboard is in the panel, so what its copy button copies stays what it was.
+  let halt = () => {}, on = false, held = -1, kept = root.querySelectorAll(":focus-visible").length ? 0 : -1, turn = 0;
 
   const say = (next: number) => { if (next !== turn) tell({ turn: (turn = next) }); };
   const stop = () => { halt(); halt = () => {}; tell({ moving: false }); };
@@ -160,13 +165,13 @@ export function startPlayer(root: HTMLElement, id: WordId, plays: readonly Play[
   const loop = () => {
     stop();
     tell({ moving: true });
-    const all = turns.reduce((sum, { length }) => sum + length, 0);
+    let from = 0;
     halt = everyFrame((ms) => {
-      if (held >= 0) { say(held); draw(ms % turns[held].length, turns[held]); return; }
-      let left = ms % all, i = 0;
-      while (left >= turns[i].length) left -= turns[i++].length;
-      say(i);
-      draw(left, turns[i]);
+      if (ms - from >= turns[turn].length) {
+        from += turns[turn].length;
+        say(held >= 0 ? held : kept >= 0 ? kept : (turn + 1) % turns.length);
+      }
+      draw(ms - from, turns[turn]);
     });
   };
   const once = () => {
@@ -178,7 +183,7 @@ export function startPlayer(root: HTMLElement, id: WordId, plays: readonly Play[
   const settle = () => {
     if (still()) rest();
     else if (on) loop();
-    else { stop(); say(Math.max(held, 0)); draw(0, turns[turn]); }
+    else { stop(); say(Math.max(held, kept, 0)); draw(0, turns[turn]); }
   };
 
   const watch = new IntersectionObserver((entries) => {
@@ -194,16 +199,29 @@ export function startPlayer(root: HTMLElement, id: WordId, plays: readonly Play[
   watch.observe(root);
   less.addEventListener("change", settle);
   const unwatch = switchOff.watch(settle);
+  const enter = (event: FocusEvent) => { if (kept < 0 && (event.target as Element).matches(":focus-visible")) kept = turn; };
+  const leave = (event: FocusEvent) => { if (!root.contains(event.relatedTarget as Node | null)) kept = -1; };
+  root.addEventListener("focusin", enter);
+  root.addEventListener("focusout", leave);
 
   return {
     press(row) {
       held = held === row && !still() ? -1 : row;
+      if (kept >= 0) kept = row;
       tell({ held });
-      if (!still()) { on = true; loop(); return; }
       say(row);
-      once();
+      if (still()) { once(); return; }
+      on = true;
+      loop();
     },
     once,
-    stop() { halt(); watch.disconnect(); less.removeEventListener("change", settle); unwatch(); },
+    stop() {
+      halt();
+      watch.disconnect();
+      less.removeEventListener("change", settle);
+      unwatch();
+      root.removeEventListener("focusin", enter);
+      root.removeEventListener("focusout", leave);
+    },
   };
 }

@@ -8,7 +8,8 @@ export type Move = { ms: number; ease: string } | { spring: Spring };
 /** `at`: how much of the way is done after so many ms. 1 is the place it stops at; a spring may pass it. */
 export interface Motion { at: (ms: number) => number; end: number }
 
-const KEYWORDS: Readonly<Record<string, string>> = { linear: "0 0 1 1", ease: ".25 .1 .25 1", "ease-in": ".42 0 1 1", "ease-out": "0 0 .58 1", "ease-in-out": ".42 0 .58 1" };
+/** CSS keywords. A utility class of the same name may be another curve (Tailwind's ease-in-out is), so a company's is written out. */
+const KEYWORDS: Readonly<Record<string, string>> = { linear: "0 0 1 1", "ease-in": ".42 0 1 1", "ease-out": "0 0 .58 1" };
 
 function curve(ease: string): (share: number) => number {
   const [x1, y1, x2, y2] = ((KEYWORDS[ease] ?? ease).match(/-?[\d.]+/g) ?? []).map(Number);

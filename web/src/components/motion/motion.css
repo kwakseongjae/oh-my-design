@@ -47,9 +47,10 @@
 .mo-heart i+i{color:var(--sq-primary)}
 .mo-picture svg{display:block;width:100%;height:100%}
 .mo-heart~.mo-finger{left:150px;top:116px}
-.mo-button{position:absolute;left:35px;top:58px;display:grid;place-items:center;width:220px;height:88px;border-radius:30px;background:var(--sq-btn);color:var(--sq-on-btn);font-size:25px;font-weight:640}
+/* the button the press values are worked out for (data/motion-words.json, ours), drawn 220px wide */
+.mo-button{position:absolute;left:calc(145px - var(--w)*.5px);top:calc(102px - var(--h)*.5px);display:grid;place-items:center;width:calc(var(--w)*1px);height:calc(var(--h)*1px);scale:calc(220/var(--w));border-radius:16px;background:var(--sq-btn);color:var(--sq-on-btn);font-size:14px;font-weight:640}
 .mo-button~.mo-finger{left:166px;top:96px}
-.mo-bubble{position:absolute;left:35px;top:30px;display:grid;place-items:center;width:220px;height:62px;border-radius:22px;background:var(--sq-primary);color:var(--sq-on-primary);font-size:20px;font-weight:640;white-space:nowrap;transform-origin:50% 118%;isolation:isolate}
+.mo-bubble{position:absolute;left:35px;top:30px;display:grid;place-items:center;width:220px;height:62px;border-radius:22px;background:var(--sq-primary);color:var(--sq-on-primary);font-size:20px;font-weight:640;white-space:nowrap;transform-origin:var(--from);isolation:isolate}
 .mo-bubble::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-7px;width:20px;height:20px;margin-left:-10px;border-radius:5px;background:inherit;rotate:45deg}
 .mo-bell{position:absolute;left:111px;top:116px;width:68px;height:68px;padding:20px 18px 16px;border-radius:50%;background:var(--sq-card);box-shadow:0 0 0 1px var(--sq-ring),var(--sq-lift)}
 .mo-photo{position:absolute;left:35px;top:22px;width:220px;height:162px;border-radius:26px;background:var(--sq-card);box-shadow:0 0 0 1px var(--sq-ring),var(--sq-lift)}
@@ -74,6 +75,7 @@
 .kit .mo-say .kit-pill{flex:none;gap:6px;padding:0 15px 0 12px}
 .kit .mo-say .mo-once{padding:0 15px}
 @media (prefers-reduced-motion:no-preference){.kit .mo-say .mo-once{display:none}}
+@media (scripting:none){.kit :is(.mo-stop,.mo-say .kit-pill){display:none}}
 
 /* the companies */
 .mo-rows{display:flex;flex-direction:column;padding:12px}
@@ -84,7 +86,7 @@
 .mo-rows button b{font-weight:640;line-height:1.5;white-space:nowrap}
 .mo-rows button b span{margin-left:3px;color:var(--sq-focus);font-variant-numeric:tabular-nums}
 .mo-rows button b em{margin-left:8px;padding:2px 8px;border-radius:var(--sq-r-pill);background:var(--sq-primary);color:var(--sq-on-primary);font-size:13px;font-style:normal;font-weight:600}
-.mo-rows button>span{align-self:center;font-size:15px;line-height:1.5;color:var(--sq-ink-2)}
+.mo-rows button>span{align-self:center;font-size:15px;line-height:1.5;color:var(--sq-ink-2);text-wrap:balance}
 .kit .mo-rows code{grid-column:1/-1;line-height:1.5;color:var(--sq-ink-2)}
 /* where it is used, and under it where the number itself is */
 .mo-from{position:absolute;right:12px;top:10px;display:grid;justify-items:end}
@@ -92,12 +94,14 @@
 .mo-from a{padding:1px 0;font-size:14px;line-height:1.6;color:var(--sq-ink-2);text-decoration:underline;text-decoration-color:var(--sq-guide);text-underline-offset:3px;white-space:nowrap}
 .mo-from a:hover{color:var(--sq-ink);text-decoration-color:currentColor}
 .kit .mo-rows li small{display:block;margin-top:-6px;padding:0 12px 10px;color:var(--sq-ink)}
+.kit .mo-plain{padding:0 12px 14px;font-size:14px;line-height:1.6;color:var(--sq-ink-2);white-space:pre-line}
 .kit .mo-rule{margin-top:auto;padding:16px 12px 6px;font-size:15px;line-height:1.6;color:var(--sq-ink-2)}
 .mo-rule b{display:block;font-weight:620;color:var(--sq-ink)}
 .mo-notes{margin-top:60px}
 .kit .mo-notes p{text-wrap:pretty}
 .kit .mo-notes p+p{margin-top:6px}
 
+@media (max-width:1000px){.kit .mo-rows button{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
   .mo-head{padding:44px 0 20px}
   .kit .mo-head h1{font-size:40px}
@@ -113,7 +117,7 @@
   .mo-picture{flex:none;height:210px;min-height:0;border-radius:14px}
   .mo-say{padding:12px 6px 4px}
   .kit .mo-say p{font-size:16px}
-  .kit .mo-rows button{grid-template-columns:minmax(0,1fr);padding:8px 108px 8px 10px}
+  .kit .mo-rows button{padding:8px 108px 8px 10px}
   .kit .mo-rows li small{padding:0 10px 8px}
   .mo-rows button>span{font-size:14px}
   .kit .mo-rows code{display:none}

@@ -9,12 +9,18 @@ export interface Limits {
 }
 export interface Value {
   id: string; company: string; system: string; use: string;
+  /** What the company calls the motion, where two are put together. */
+  name?: string;
   /** When the company uses it, and what it moves with it. */
   phase: string; changes: string[];
   ms?: number; ease?: string; spring?: Spring; gapMs?: number;
+  /** How its opacity moves, where that is not the move above. */
+  fade?: Move;
   /** A fixed part of the size under the finger; or 2px, whatever the size (basis: the length the 2px are taken from). */
   pressScale?: number; shrinkPx?: number; pushPx?: number; basis?: { widthDivisor: number; min: number };
-  startScale?: number; peakScale?: number; shift?: number; swap?: number; turnDeg?: number;
+  startScale?: number; peakScale?: number; swap?: number; turnDeg?: number;
+  /** How far it goes sideways, as a share of its own width; less than 0 is to the left. */
+  shift?: number;
   /** The value that follows this one: letting go, landing, or what each item of a row does. */
   then?: string;
   token?: string; source: { kind: string; url: string }; defined?: { what: string; url: string }[]; read: string;
