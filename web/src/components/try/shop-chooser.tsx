@@ -1,21 +1,47 @@
 "use client";
 
+import { Fragment } from "react";
 import { CopyButton, type CopyLabels } from "@/components/brand-a/copy-button";
 import { usePick } from "@/components/kit/use-pick";
+import type { ShopLines } from "./runs";
 
-export interface ShopChoice { id: string; name: string; sentence: string; ground: string; picture: string; small: string; alt: string }
+export interface ShopChoice extends ShopLines {
+  id: string;
+  name: string;
+  kind: string;
+  sentence: string;
+  ground: string;
+  picture: string;
+  small: string;
+  alt: string;
+}
 
-/** One request and what came of it; choosing another company changes both. The first is in the page before any script runs. */
-export function ShopChooser({ shops, label, names, copy }: { shops: readonly ShopChoice[]; label: string; names: string; copy: CopyLabels }) {
+/** One prompt and what came of it; choosing another shop changes both. The first is in the page before any script runs. */
+export function ShopChooser({ shops, hint, names, copy }: {
+  shops: readonly ShopChoice[];
+  hint: readonly [string, string];
+  names: string;
+  copy: CopyLabels;
+}) {
   const { at, group, option } = usePick(shops.length, 0);
-  const { id, name, sentence, ground, picture, small, alt } = shops[at];
-  const [ask, ...rest] = sentence.split("\n\n");
+  const { id, sentence, ground, picture, small, alt, paragraphs, common } = shops[at];
   return (
     <div className="kit-panel try-swap">
       <div className="kit-card try-say">
-        <small>{label}</small>
-        <p className="try-ask" aria-live="polite"><em>{name}</em>{ask.slice(name.length)}</p>
-        {rest.map((part) => <p key={part} className="try-rest">{part}</p>)}
+        <small><mark>{hint[0]}</mark>{hint[1]}</small>
+        <div className="try-s" aria-live="polite">
+          {paragraphs.map((lines, pi) => (
+            <p key={pi}>
+              {lines.map((parts, li) => (
+                <Fragment key={li}>
+                  {li > 0 ? <br /> : null}
+                  {parts.map((part, i) => (part.mark ? <mark key={i}>{part.text}</mark> : <Fragment key={i}>{part.text}</Fragment>))}
+                </Fragment>
+              ))}
+            </p>
+          ))}
+          <p className="try-same">{common}</p>
+        </div>
         <CopyButton key={id} text={sentence} labels={copy} icon className="kit-pill kit-pill-primary" />
       </div>
       <div className="kit-card try-show" style={{ background: ground }}>
@@ -27,6 +53,7 @@ export function ShopChooser({ shops, label, names, copy }: { shops: readonly Sho
           <button key={shop.id} className="kit-card kit-pick" {...option(i)}>
             <span style={{ backgroundImage: `url(${shop.small})` }} />
             <b>{shop.name}</b>
+            <small>{shop.kind}</small>
           </button>
         ))}
       </div>
