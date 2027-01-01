@@ -39,8 +39,10 @@ function itemsOf(tree, frame, whole) {
     // What the edge of the window cuts off keeps its own width, and what stands in it: the row is what is cut, not the last thing in it.
     const shown = cross(clip, room), off = !top && n.box[0] > frame[0] + 1 && n.box[0] + n.box[2] > frame[0] + frame[2] + 4 && (!n.cut || n.cut.box[0] + n.cut.box[2] >= frame[0] + frame[2] - 1) && (n.picture || Object.keys(look).length) && area(shown) > area(n.box) * 0.3, seen = off ? [n.box[0], shown[1], n.box[2], shown[3]] : shown; if (off) room = [frame[0], frame[1], n.box[0] + n.box[2] - frame[0], frame[3]];
     if (!top && seen[2] > 0.4 && seen[3] > 0.4 && area(seen) > area(n.box) * 0.3) {
-      const sign = !n.ground && (n.picture === "icon" && Math.max(...n.box.slice(2)) <= 40 || /* beside letters of its own element */ Boolean(n.text && n.shape) && Math.max(n.shape[2], n.shape[3]) <= 40);
+      const sign = Boolean(n.disc) || !n.ground && (n.picture === "icon" && Math.max(...n.box.slice(2)) <= 40 || /* beside letters of its own element */ Boolean(n.text && n.shape) && Math.max(n.shape[2], n.shape[3]) <= 40);
       // A sign is written with the size of its ink, so its distances are those of the ink as well; the room around it, for a finger, is not seen.
+      // A disc that is drawn into the picture of a sign is the box it stands in, in the colour that is seen.
+      if (n.disc) out.push({ kind: "box", box: cross(n.disc.box, room), z: n.z, corner: n.disc.radius || undefined, fill: n.disc.fill });
       if (n.picture) out.push({ kind: sign ? "icon" : "picture", of: n.picture, box: sign && n.shape && !Object.keys(look).length ? cross(n.shape, room) : seen, room: seen[3], off: off ? n.box.slice(2) : undefined, z: n.z, corner, ...look, ground: n.ground, tone: n.tone, ink: n.ink, shape: n.shape, sketch: n.sketch, opacity: o });
       else if (Object.keys(look).length) out.push(Math.min(seen[2], seen[3]) <= 2.5 && n.fill && !n.line ? { kind: "rule", box: seen, z: n.z, ink: n.fill, turned: turnOf(n.turn) } : { kind: "box", box: seen, off: off ? n.box.slice(2) : undefined, z: n.z, corner, ...look, pad: n.pad, opacity: o, turned: turnOf(n.turn) });
     }
