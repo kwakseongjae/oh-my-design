@@ -131,15 +131,15 @@ describe("every brand page", () => {
   });
 
   it("keeps the sizes it cannot draw, as numbers", () => {
-    // Ten sizes are recorded and one names a face and a weight: six are shown, not one.
-    for (const [id, n] of [["laftel", 6], ["kakao", 6]] as const) expect(pages.find(({ page }) => page.id === id)!.page.type!.rows, id).toHaveLength(n);
+    // Ten sizes are recorded and one names a face and a weight: six are shown, not one. Kakao was read from whole pages, which shows twelve.
+    for (const [id, n] of [["laftel", 6], ["kakao", 12]] as const) expect(pages.find(({ page }) => page.id === id)!.page.type!.rows, id).toHaveLength(n);
   });
 
   it("offers a stand-in only for a face a visitor cannot use, with the code that says it is one", () => {
     const toss = pages.find(({ page }) => page.id === "toss" && page.locale === "ko")!.page.type!;
     expect(toss.lead).toMatchObject({ name: "Toss Product Sans", terms: "own" });
     // The lines take the first choice for each script; the further ones are offered after them, the page's own script first.
-    expect(toss.set).toEqual({ web: [], device: [], standins: [{ face: "Toss Product Sans", names: ["Pretendard", "IBM Plex Sans"] }], left: 3 });
+    expect(toss.set).toEqual({ web: [], device: [], standins: [{ face: "Toss Product Sans", names: ["Pretendard", "IBM Plex Sans"] }], left: 0 });
     expect(toss.alternatives.map((a) => [a.family, a.scripts, a.free])).toEqual([["Pretendard", ["hangul"], true], ["IBM Plex Sans", ["latin"], true], ["Asta Sans", ["hangul"], true], ["Manrope", ["latin"], true]]);
     for (const a of toss.alternatives) { expect(a.reason, a.family).toMatch(/[가-힣]/); expect(a.off!.width, a.family).toBeLessThan(8); }
     for (const { page } of pages) for (const a of page.type?.alternatives ?? []) {

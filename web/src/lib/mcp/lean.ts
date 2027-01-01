@@ -31,6 +31,9 @@ export const TOKENS_SHORT = "Short form. A value whose source is recorded carrie
 /** A stand-in by family, script and label: its measurements are in the token answer. */
 export const shortStandIns = <V extends { substitutes?: { family: string; script: string; label: string }[] }>(value: V) =>
   value.substitutes ? { ...value, substitutes: value.substitutes.map(({ family, script, label }) => ({ family, script, label })) } : value;
+/** The same with the brand's face it stands for, which finds its measurements in fonts.substitutes. */
+export const linkedStandIns = <V extends { substitutes?: { brand_family: string; family: string; script: string; label: string }[] }>(value: V) =>
+  value.substitutes ? { ...value, substitutes: value.substitutes.map(({ brand_family, family, script, label }) => ({ brand_family, family, script, label })) } : value;
 
 type Evidence = { status?: string; source?: unknown };
 type TokenValue = { evidence?: Evidence; substitutes?: { family: string; script: string; label: string }[] };

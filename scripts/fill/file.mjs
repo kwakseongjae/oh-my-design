@@ -16,6 +16,7 @@ import { fromLines, marksOf, WEIGHTS } from "../../web/src/lib/parts/list.mjs";
 import { compile } from "./compile.mjs";
 import { inkOf, weigh } from "./icons.mjs";
 import { WEB } from "./page-model.mjs";
+import { unseen } from "./unseen.mjs";
 import { veil } from "./veil.mjs";
 import { lineChanges, prepare, put } from "./write.mjs";
 
@@ -81,5 +82,7 @@ if (process.argv[1]?.endsWith("fill/file.mjs")) {
   for (const w of result.untouched) console.log(`${id}: stays as it was, this reading does not give it: ${w}`);
   for (const w of c.unsaid) console.log(`${id}: measured, and there are no words for it, so the state is left out: ${w}`);
   for (const w of c.wide) console.log(`${id}: hold this against the pictures again: ${w}`);
+  const seen = [...c.sweeps.map((s) => `${s.screen} ${s.url}`), ...c.parts.map((p) => `${p.name} ${p.title.en}`), ...(JSON.parse(result.made.sidecarJson).verification_v2?.surfaces ?? []).map((s) => `${s.id} ${s.url}`)].join("\n").replace(/_/g, "-");
+  for (const { under, kinds, sentence } of unseen(text, seen)) console.log(`${id}: nobody saw such a screen (${kinds.join(", ")}) and no page is cited; move it to the evidence, or cite one: ${under}: ${sentence}`);
   console.log(`${id}: ${JSON.stringify(count(before))} → ${JSON.stringify(count(after))}; higher or lower than the site by px: ${over.filter(([, v]) => Math.abs(v) > 1).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}`); process.exit(0);
 }

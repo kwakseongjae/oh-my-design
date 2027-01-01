@@ -23,7 +23,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2027-01-01",
     "surfaces": [
       {
         "id": "home",
@@ -48,6 +48,30 @@
         "kind": "product",
         "url": "https://www.kurly.com/main",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "search-phone",
+        "kind": "product",
+        "url": "https://www.kurly.com/search",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "best-phone",
+        "kind": "product",
+        "url": "https://www.kurly.com/collection-groups/market-best-category?collectionGroupsCode=market-best-category&filters=&collection=market-best-logic",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "home-2027-01",
+        "kind": "product",
+        "url": "https://www.kurly.com/main",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "goods-phone",
+        "kind": "product",
+        "url": "https://www.kurly.com/goods/5026468",
+        "inspected": "2027-01-01"
       }
     ],
     "sources": [
@@ -88,16 +112,34 @@
         "captured": "2026-07-13"
       },
       {
-        "id": "new-products-probe-2026-10-16",
-        "kind": "product-surface",
-        "url": "https://www.kurly.com/collections/market-newproduct",
-        "captured": "2026-10-16"
-      },
-      {
         "id": "kurly-home-type",
         "kind": "product-surface",
         "url": "https://www.kurly.com/main",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "search-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.kurly.com/search",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "best-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.kurly.com/collection-groups/market-best-category?collectionGroupsCode=market-best-category&filters=&collection=market-best-logic",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "home-live-2027-01",
+        "kind": "product-surface",
+        "url": "https://www.kurly.com/main",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "goods-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.kurly.com/goods/5026468",
+        "captured": "2027-01-01"
       }
     ],
     "claims": {
@@ -295,17 +337,11 @@
         "method": "computed-style",
         "captured": "2026-07-13"
       },
-      "components.category-tab.states": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
-      },
       "components.category-tab.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "captured": "2027-01-01"
       },
       "components.form-input.type": {
         "surface_id": "home",
@@ -443,19 +479,11 @@
         "selector": "home::[data-omd-capture=\"14\"]::state-pressed",
         "captured": "2026-07-13"
       },
-      "components.header-nav-link.states": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"14\"]",
-        "captured": "2026-07-13"
-      },
       "components.header-nav-link.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"14\"]",
-        "captured": "2026-07-13"
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "captured": "2027-01-01"
       },
       "components.product-list-control.type": {
         "surface_id": "new-products",
@@ -521,11 +549,10 @@
         "captured": "2026-07-13"
       },
       "components.product-list-control.use": {
-        "surface_id": "new-products",
-        "source_id": "collection-live",
-        "method": "computed-style",
-        "selector": "surface-3::[data-omd-capture=\"148\"]",
-        "captured": "2026-07-13"
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "captured": "2027-01-01"
       },
       "components.compact-list-control.type": {
         "surface_id": "new-products",
@@ -660,13 +687,6 @@
         "selector": "home::[data-omd-capture=\"92\"]",
         "captured": "2026-07-13"
       },
-      "components.product-list-control.height": {
-        "surface_id": "new-products",
-        "source_id": "new-products-probe-2026-10-16",
-        "method": "computed-style",
-        "selector": "div.kpds_126comag.kpds_126coma9.kpds_ldmw17oq \"\" (20 x 20) via probe-component-states.mjs --match #ffffff matched on radius, padding, font-size, fg; locale ko-KR",
-        "captured": "2026-10-16"
-      },
       "fonts.roles.sans": {
         "surface_id": "kurly-home-2026-12",
         "source_id": "kurly-home-type",
@@ -758,10 +778,10 @@
         "captured": "2026-12-29"
       },
       "typography.product-name.use": {
-        "surface_id": "kurly-home-2026-12",
-        "source_id": "kurly-home-type",
-        "method": "computed-style",
-        "captured": "2026-12-29"
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "captured": "2027-01-01"
       },
       "typography.cart-action.fontSize": {
         "surface_id": "kurly-home-2026-12",
@@ -818,10 +838,10 @@
         "captured": "2026-12-29"
       },
       "typography.product-note.use": {
-        "surface_id": "kurly-home-2026-12",
-        "source_id": "kurly-home-type",
-        "method": "computed-style",
-        "captured": "2026-12-29"
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
       },
       "typography.review-count.fontSize": {
         "surface_id": "kurly-home-2026-12",
@@ -878,10 +898,10 @@
         "captured": "2026-12-29"
       },
       "typography.product-tag.use": {
-        "surface_id": "kurly-home-2026-12",
-        "source_id": "kurly-home-type",
-        "method": "computed-style",
-        "captured": "2026-12-29"
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "captured": "2027-01-01"
       },
       "typography.utility.fontFamily": {
         "surface_id": "home",
@@ -900,6 +920,344 @@
         "source_id": "home-live",
         "method": "computed-style",
         "captured": "2026-07-13"
+      },
+      "colors.surface-field": {
+        "surface_id": "search-phone",
+        "source_id": "search-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.surface-tag": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.foreground-strong": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.foreground-secondary": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.foreground-quiet": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.faint": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.hairline": {
+        "surface_id": "search-phone",
+        "source_id": "search-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.action": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.rank": {
+        "surface_id": "search-phone",
+        "source_id": "search-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.coupon": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.discount": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.member-deal": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.rank-number.fontSize": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.rank-number.fontWeight": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.rank-number.lineHeight": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.rank-number.fontFamily": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "read there: Pretendard, -apple-system, system-ui, AppleSDGothicNeo, Apple SD Gothic Neo, Helvetica, malgun gothic, 맑은 고딕, AppleGothic, dotum, sans-serif; ours beside it, as substitutes: Asta Sans",
+        "captured": "2027-01-01"
+      },
+      "typography.rank-number.use": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.product-heading.fontSize": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-heading.fontWeight": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-heading.lineHeight": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-heading.fontFamily": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Pretendard, -apple-system, system-ui, AppleSDGothicNeo, Apple SD Gothic Neo, Helvetica, malgun gothic, 맑은 고딕, AppleGothic, dotum, sans-serif; ours beside it, as substitutes: Asta Sans",
+        "captured": "2027-01-01"
+      },
+      "typography.product-heading.use": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.shop-name.fontSize": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.shop-name.fontWeight": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.shop-name.lineHeight": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.shop-name.fontFamily": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "read there: Pretendard, -apple-system, system-ui, AppleSDGothicNeo, Apple SD Gothic Neo, Helvetica, malgun gothic, 맑은 고딕, AppleGothic, dotum, sans-serif; ours beside it, as substitutes: Asta Sans",
+        "captured": "2027-01-01"
+      },
+      "typography.shop-name.use": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.field.fontSize": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.field.fontWeight": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.field.lineHeight": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.field.fontFamily": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "read there: Pretendard, -apple-system, system-ui, AppleSDGothicNeo, Apple SD Gothic Neo, Helvetica, malgun gothic, 맑은 고딕, AppleGothic, dotum, sans-serif; ours beside it, as substitutes: Asta Sans",
+        "captured": "2027-01-01"
+      },
+      "typography.field.use": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.word-rank.fontSize": {
+        "surface_id": "search-phone",
+        "source_id": "search-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.word-rank.fontWeight": {
+        "surface_id": "search-phone",
+        "source_id": "search-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.word-rank.lineHeight": {
+        "surface_id": "search-phone",
+        "source_id": "search-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.word-rank.fontFamily": {
+        "surface_id": "search-phone",
+        "source_id": "search-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Pretendard, -apple-system, system-ui, AppleSDGothicNeo, Apple SD Gothic Neo, Helvetica, malgun gothic, 맑은 고딕, AppleGothic, dotum, sans-serif; ours beside it, as substitutes: Asta Sans",
+        "captured": "2027-01-01"
+      },
+      "typography.word-rank.use": {
+        "surface_id": "search-phone",
+        "source_id": "search-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.product-text.fontSize": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-text.fontWeight": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-text.lineHeight": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-text.fontFamily": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Pretendard, -apple-system, system-ui, AppleSDGothicNeo, Apple SD Gothic Neo, Helvetica, malgun gothic, 맑은 고딕, AppleGothic, dotum, sans-serif; ours beside it, as substitutes: Asta Sans",
+        "captured": "2027-01-01"
+      },
+      "typography.product-text.use": {
+        "surface_id": "goods-phone",
+        "source_id": "goods-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.delivery-kind.fontSize": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.delivery-kind.fontWeight": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.delivery-kind.lineHeight": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.delivery-kind.fontFamily": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Pretendard, -apple-system, system-ui, AppleSDGothicNeo, Apple SD Gothic Neo, Helvetica, malgun gothic, 맑은 고딕, AppleGothic, dotum, sans-serif; ours beside it, as substitutes: Asta Sans",
+        "captured": "2027-01-01"
+      },
+      "typography.delivery-kind.use": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.fontSize": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.fontWeight": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.lineHeight": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.fontFamily": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Pretendard, -apple-system, system-ui, AppleSDGothicNeo, Apple SD Gothic Neo, Helvetica, malgun gothic, 맑은 고딕, AppleGothic, dotum, sans-serif; ours beside it, as substitutes: Asta Sans",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.use": {
+        "surface_id": "best-phone",
+        "source_id": "best-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "rounded.md": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "rounded.lg": {
+        "surface_id": "search-phone",
+        "source_id": "search-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "rounded.xl": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
       }
     },
     "conflicts": []
@@ -908,14 +1266,14 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 47,
+      "warnings": 65,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 10,
-      "extension-component-property": 27,
+      "unknown-typography-property": 18,
+      "extension-component-property": 25,
       "contrast-ratio": 3,
-      "orphaned-tokens": 7
+      "orphaned-tokens": 19
     },
     "findings": [
       {
@@ -980,15 +1338,57 @@
       },
       {
         "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.category-tab.type",
-        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+        "rule": null,
+        "path": "typography.rank-number.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.shop-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.field.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.word-rank.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.delivery-kind.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-tag.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.category-tab.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+        "path": "components.category-tab.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1061,12 +1461,6 @@
         "rule": "broken-ref",
         "path": "components.header-nav-link.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.header-nav-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1199,6 +1593,78 @@
         "rule": "orphaned-tokens",
         "path": "colors.control-muted",
         "message": "'control-muted' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.surface-field",
+        "message": "'surface-field' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.surface-tag",
+        "message": "'surface-tag' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.foreground-strong",
+        "message": "'foreground-strong' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.foreground-secondary",
+        "message": "'foreground-secondary' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.foreground-quiet",
+        "message": "'foreground-quiet' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.faint",
+        "message": "'faint' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.hairline",
+        "message": "'hairline' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.action",
+        "message": "'action' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.rank",
+        "message": "'rank' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.coupon",
+        "message": "'coupon' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.discount",
+        "message": "'discount' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.member-deal",
+        "message": "'member-deal' is defined but never referenced by any component."
       }
     ]
   },
@@ -1306,8 +1772,19 @@
       "typography.utility.fontSize",
       "typography.category-tab.fontSize",
       "typography.input.fontSize",
+      "typography.rank-number.fontSize",
+      "typography.product-heading.fontSize",
+      "typography.shop-name.fontSize",
+      "typography.field.fontSize",
+      "typography.word-rank.fontSize",
+      "typography.product-text.fontSize",
+      "typography.delivery-kind.fontSize",
+      "typography.phone-tag.fontSize",
       "rounded.xs",
-      "rounded.sm"
+      "rounded.sm",
+      "rounded.md",
+      "rounded.lg",
+      "rounded.xl"
     ],
     "order": {
       "tokens": [

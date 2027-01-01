@@ -185,6 +185,19 @@ export function treeOf(root, frame = root.vis, els = null) {
   return tree ? { ...slim({ ...tree }), cutShort: left <= 0 || undefined } : null;
 }
 
+/**
+ * What a sign of a part lies on when that ends close around it, as a round button does: its frame, its corner and how wide its line is.
+ * Undefined where the ground goes on around the sign, or a picture lies under it: the ground is then what one sees beside it.
+ */
+export function plateOf(sign, tree) {
+  const [x, y, w, h] = sign.box, under = []; (function all(n) { const b = n.cut ? cross(n.box, n.cut.box) : n.box; if ((n.fill || n.gradient || (n.picture && n !== sign)) && n.z <= sign.z && b[0] <= x + 1 && b[1] <= y + 1 && b[0] + b[2] >= x + w - 1 && b[1] + b[3] >= y + h - 1) under.push({ n, box: b }); n.children?.forEach(all); })(tree);
+  const top = under.sort((a, b) => a.n.z - b.n.z).at(-1); if (!top || (top.n.picture && top.n !== sign)) return undefined;
+  const radius = top.n.radius ?? top.n.cut?.radius, plate = { box: top.box, radius: typeof radius === "number" ? radius : 0, line: px(top.n.line) };
+  return [[x - 2, y - 2], [x + w + 2, y - 2], [x - 2, y + h + 2], [x + w + 2, y + h + 2]].every((p) => onPlate(plate, p)) ? undefined : plate;
+}
+/** Whether a point lies on a plate, at least so far from its edge. */
+export function onPlate({ box: [x, y, w, h], radius = 0 }, [px_, py], from = 0) { const r = Math.max(0, Math.min(radius, w / 2, h / 2) - from), far = (p, a, size) => Math.max(a + from + r - p, p - (a + size - from - r), 0), dx = far(px_, x, w), dy = far(py, y, h); return r ? Math.hypot(dx, dy) <= r : !dx && !dy; }
+
 const shape = (el, d = 3) => `${el.name}${paints(el) ? "*" : ""}${d ? `(${el.kids.filter((k) => k.shown).slice(0, 8).map((k) => shape(k, d - 1)).join("")})` : ""}`;
 /** How the items of a list stand: how many beside each other, and how far apart. One of `shown` that is as large, in the same dress and in the same row counts as well, however it is built. */
 function standing(items, shown) {
@@ -211,7 +224,9 @@ export function findParts(els, page) {
   const offer = (kind, found_, n = 1, more = {}) => {
     const el = ["field", "search"].includes(kind) ? around(found_) : found_, f = el.vis, same = (p) => Math.abs(p.f[0] - f[0]) < 3 && Math.abs(p.f[1] - f[1]) < 3 && Math.abs(p.f[2] - f[2]) < 3 && Math.abs(p.f[3] - f[3]) < 3;
     if (f[2] < 14 || f[3] < 12 || f[3] > 1500 || f[1] > page.height - 10 || found.some(same) || (/바로가기|skip to/i.test(words(el)) && f[3] < 60 && f[1] < 40)) return;
-    found.push({ kind, el, n, f, ...more });
+    // Whom it stands for: of those counted with it, the ones that wear the same. A black button and a white one built alike are two.
+    const dress = (e) => JSON.stringify([fillOf(e), gradientOf(e), lineOf(e), radiusOf(e), shadowOf(e), e.texts.length ? [inkOf(e), typeOf(e)] : 0, e.kids.filter((k) => k.shown).map(dress)]), its = more.all?.length > 1 ? dress(el) : "", all = [el, ...(more.all ?? []).filter((e) => e !== el && dress(e) === its)];
+    found.push({ kind, el, n, f, ...more, all });
   };
   const named = (names, roles) => shown.filter((e) => names.includes(e.name) || roles.includes(e.attrs.role));
   for (const [kind, names, roles] of [["header", ["header"], ["banner"]], ["navigation", ["nav"], ["navigation"]], ["search", ["search"], ["search"]], ["tabs", [], ["tablist"]], ["footer", ["footer"], ["contentinfo"]], ["dialog", ["dialog"], ["dialog"]]]) for (const el of named(names, roles).filter((e) => area(e.vis) > 800).slice(0, 4)) offer(kind, el);
@@ -223,22 +238,24 @@ export function findParts(els, page) {
   for (const el of panels) { const dress = [Math.round(el.vis[2] / 8), Boolean(fillOf(el)), Boolean(lineOf(el)), radiusOf(el)].join("|"), styles = stylesIn(el), same = kinds.find((k) => k.dress === dress && [...styles].filter((s) => k.styles.has(s)).length / new Set([...styles, ...k.styles]).size > 0.6); if (same) same.items.push(el); else kinds.push({ dress, styles, items: [el] }); }
   /** The example of a kind is the one with the most in it, among those one sees whole: a line that only some have is part of the kind. */
   const fullest = (items) => { const whole = items.filter((e) => area(e.vis) > area(e.b) * 0.97).slice(0, 16), photos = (e) => (e.shown && ["photo", "film"].includes(pictureOf(e)) ? 1 : 0) + e.kids.reduce((n, k) => n + photos(k), 0), count = (e) => stylesIn(e).size * 10 + Math.min(3, photos(e)) * 15 + Math.min(9, words(e).split(" ").length / 6); return (whole.length ? whole : items.slice(0, 1)).reduce((best, e) => (count(e) > count(best) + 5 ? e : best)); };
-  for (const k of kinds.slice(0, 10)) offer("panel", fullest(k.items), k.items.length, k.items.length > 1 ? { stands: standing(k.items, shown), varies: new Set(k.items.map(fillOf)).size > 1 ? ["fill"] : [] } : {});
+  for (const k of kinds.slice(0, 10)) offer("panel", fullest(k.items), k.items.length, { all: k.items, ...(k.items.length > 1 ? { stands: standing(k.items, shown), varies: new Set(k.items.map(fillOf)).size > 1 ? ["fill"] : [] } : {}) });
   const groups = new Map();
   for (const parent of shown) { const by = new Map(); for (const k of parent.kids) if (k.shown && !k.pseudo) fold(by, shape(k), () => []).push(k); for (const [key, g] of by) { if (g.length < 3 || (/^inline$/.test(g[0].s("display")) && !["a", "button"].includes(g[0].name) && !paints(g[0]))) continue; const b = g[1].b; if (area(b) < 700 || (!words(g[1]) && !JSON.stringify(shape(g[1])).match(/img|svg|video|\*/))) continue; const v = fold(groups, `${key}|${Math.round(b[2] / 24)}|${Math.round(b[3] / 24)}`, () => ({ items: [], n: 0, b })); v.items.push(...g); v.n += g.length; } }
   const kindOf = (el) => { const [, , w, h] = el.vis, pic = (e) => ["photo", "film"].includes(pictureOf(e)) && e.vis[2] > 40 ? true : e.kids.some((k) => k.shown && pic(k)), has = pic(el), letters = words(el).length; return h < 60 && w < 260 && !has ? "chip or tab" : w > vw * 0.7 && h < 170 ? "row" : has ? (letters > 3 ? "card" : "tile") : Math.max(w, h) < 130 ? "shortcut" : h > 60 ? "card" : "item"; };
-  for (const g of [...groups.values()].sort((a, b) => b.n * area(b.b) - a.n * area(a.b)).slice(0, 14)) { const el = fullest(g.items); offer(kindOf(el), el, g.n, { stands: standing(g.items, shown), varies: new Set(g.items.map(fillOf)).size > 1 && kindOf(el) === "card" ? ["fill"] : [] }); }
+  for (const g of [...groups.values()].sort((a, b) => b.n * area(b.b) - a.n * area(a.b)).slice(0, 14)) { const el = fullest(g.items); offer(kindOf(el), el, g.n, { all: g.items, stands: standing(g.items, shown), varies: new Set(g.items.map(fillOf)).size > 1 && kindOf(el) === "card" ? ["fill"] : [] }); }
   // A list whose single item is there as well says nothing more.
   for (const list of found.filter((p) => p.n > 1)) if (found.some((p) => p !== list && p.n > 1 && p.kind === list.kind && p.f[2] > list.f[2] * 0.9 && p.f[3] < list.f[3] * 0.6 && ["card", "row"].includes(p.kind))) found.splice(found.indexOf(list), 1);
   const looks = new Map();
   for (const el of shown) {
     const field = ["input", "textarea", "select"].includes(el.name) && !/^(?:submit|button|checkbox|radio|hidden|image)$/.test(el.attrs.type ?? ""), press = ["button", "a"].includes(el.name) || el.attrs.role === "button" || /^(?:submit|button)$/.test(el.attrs.type ?? ""); if (!field && !press) continue;
     const [, , w, h] = el.vis, fill = fillOf(el), line = lineOf(el), said = words(el), edge = fill && fill !== el.on || line || gradientOf(el) || shadowOf(el); if (h < 20 || (!field && (!edge || h > 80 || (w > 520 && vw > 700) || said.length > 26))) continue;
-    const v = fold(looks, [field, fill, line, radiusOf(el), Math.round(h / 4), !said].join("|"), () => ({ el, n: 0, field, solid: Boolean(fill && !/rgba/.test(fill)), said, w })); v.n++;
+    const v = fold(looks, [field, fill, line, radiusOf(el), Math.round(h / 4), !said].join("|"), () => ({ el, n: 0, all: [], field, solid: Boolean(fill && !/rgba/.test(fill)), said, w })); v.n++; v.all.push(el);
   }
-  for (const v of [...looks.values()].sort((a, b) => Number(b.field) - Number(a.field) || Number(Boolean(b.said)) - Number(Boolean(a.said)) || Number(b.solid) - Number(a.solid) || b.n * b.w - a.n * a.w).slice(0, 12)) offer(v.field ? "field" : v.said ? "button" : "icon button", v.el, v.n);
+  for (const v of [...looks.values()].sort((a, b) => Number(b.field) - Number(a.field) || Number(Boolean(b.said)) - Number(Boolean(a.said)) || Number(b.solid) - Number(a.solid) || b.n * b.w - a.n * a.w).slice(0, 12)) offer(v.field ? "field" : v.said ? "button" : "icon button", v.el, v.n, { all: v.all });
   return found;
 }
+/** A control and the boxes around it, by the browser's own numbers for them: what its states were read on, to find the part it is. */
+export const lineage = (el, up = 5) => { const out = []; for (let e = el; e && out.length <= up; e = e.parent) out.push(e.node); return out; };
 /** The control a screen is for: its largest filled button, and the first field one can write in. */
 export function mainControls(els) {
   const press = els.filter((e) => e.shown && !e.pseudo && (["button", "a"].includes(e.name) || e.attrs.role === "button" || /^(?:submit|button)$/.test(e.attrs.type ?? "")) && e.vis[3] >= 28 && e.vis[3] <= 80 && !("disabled" in e.attrs) && e.attrs["aria-disabled"] !== "true").filter((e) => { const fill = fillOf(e), w = wordsIn(e); return fill && !/rgba/.test(fill) && fill !== e.on && fill !== "#ffffff" && w && w.length < 27; });
@@ -246,5 +263,7 @@ export function mainControls(els) {
   return { button: press.sort((a, b) => area(b.vis) - area(a.vis))[0], field };
 }
 export const saying = wordsIn;
+/** Whether it, or something it stands in, keeps its place on the window. */
+export const staysInPlace = (e) => Boolean(e) && (e.s("position") === "fixed" || staysInPlace(e.parent));
 /** Bars and bubbles that stay in place while the page moves; read at the top of the page, where they lie over it. */
-export const findFixed = (els) => els.filter((e) => e.shown && (wordsIn(e) || holds(e, pictureOf)) && !e.pseudo && e.s("position") === "fixed" && area(e.vis) > 900 && !(function up(p) { return p ? p.s("position") === "fixed" || up(p.parent) : false; })(e.parent)).map((el) => ({ kind: "stays in place", el, n: 1, f: el.vis }));
+export const findFixed = (els) => els.filter((e) => e.shown && (wordsIn(e) || holds(e, pictureOf)) && !e.pseudo && e.s("position") === "fixed" && area(e.vis) > 900 && !staysInPlace(e.parent)).map((el) => ({ kind: "stays in place", el, n: 1, f: el.vis }));

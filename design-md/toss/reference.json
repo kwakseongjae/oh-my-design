@@ -3,7 +3,6 @@
   "catalog": {
     "id": "toss",
     "name": "Toss",
-    "display_name_kr": "토스",
     "country": "KR",
     "category": "fintech",
     "homepage": "https://toss.im",
@@ -18,7 +17,8 @@
       "url": "https://tossmini-docs.toss.im/tds-mobile/",
       "type": "system",
       "description": "Toss's public mobile design-system documentation."
-    }
+    },
+    "display_name_kr": "토스"
   },
   "tokens": {
     "source": "reconciled",
@@ -29,7 +29,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2027-01-01",
     "surfaces": [
       {
         "id": "marketing-home",
@@ -108,6 +108,66 @@
         "kind": "design-system",
         "url": "https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "home-phone",
+        "kind": "marketing",
+        "url": "https://toss.im/",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "tds-keypad",
+        "kind": "design-system",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/Keypad/number-keypad/",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "tds-top",
+        "kind": "design-system",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/top/",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "tds-text-field",
+        "kind": "design-system",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/TextField/text-field/",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "tds-list-header",
+        "kind": "design-system",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/list-header/",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "tds-list-row",
+        "kind": "design-system",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/ListRow/list-row-overview/",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "tds-tab",
+        "kind": "design-system",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/tab/",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "tds-button-2027-01",
+        "kind": "design-system",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/button/",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "tds-result",
+        "kind": "design-system",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/result/",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "tds-table-row",
+        "kind": "design-system",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/table-row/",
+        "inspected": "2027-01-01"
       }
     ],
     "sources": [
@@ -212,6 +272,66 @@
         "kind": "license",
         "url": "https://github.com/toss/tossface/blob/main/LICENSE",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "home-phone-live",
+        "kind": "product-surface",
+        "url": "https://toss.im/",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "tds-keypad-live",
+        "kind": "product-surface",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/Keypad/number-keypad/",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "tds-top-live",
+        "kind": "product-surface",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/top/",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "tds-text-field-live",
+        "kind": "product-surface",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/TextField/text-field/",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "tds-list-header-live",
+        "kind": "product-surface",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/list-header/",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "tds-list-row-live",
+        "kind": "product-surface",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/ListRow/list-row-overview/",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "tds-tab-live",
+        "kind": "product-surface",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/tab/",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "tds-button-live-2027-01",
+        "kind": "product-surface",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/button/",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "tds-result-live",
+        "kind": "product-surface",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/result/",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "tds-table-row-live",
+        "kind": "product-surface",
+        "url": "https://tossmini-docs.toss.im/tds-mobile/components/table-row/",
+        "captured": "2027-01-01"
       }
     ],
     "claims": {
@@ -282,6 +402,12 @@
         "captured": "2026-07-11"
       },
       "colors.danger": {
+        "surface_id": "tds-button",
+        "source_id": "tds-button-live",
+        "method": "computed-style-and-official-doc",
+        "captured": "2026-07-11"
+      },
+      "fonts.roles.sans": {
         "surface_id": "tds-button",
         "source_id": "tds-button-live",
         "method": "computed-style-and-official-doc",
@@ -512,8 +638,8 @@
       "components.tds-button.padding": {
         "surface_id": "tds-button",
         "source_id": "tds-button-live",
-        "method": "computed-style-and-official-doc",
-        "captured": "2026-07-11"
+        "method": "computed-style",
+        "captured": "2027-01-01"
       },
       "components.tds-button.typography": {
         "surface_id": "tds-button",
@@ -1211,12 +1337,6 @@
         "method": "official-doc",
         "captured": "2026-10-13"
       },
-      "fonts.roles.sans": {
-        "surface_id": "tds-button",
-        "source_id": "tds-button-live",
-        "method": "computed-style-and-official-doc",
-        "captured": "2026-07-11"
-      },
       "typography.t1.fontSize": {
         "surface_id": "tds-typography-2026-12",
         "source_id": "tds-typography-2026-12-doc",
@@ -1792,6 +1912,495 @@
         "source_id": "toss-live-2026-12",
         "method": "computed-style",
         "captured": "2026-12-29"
+      },
+      "colors.web-panel": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.web-strong": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.web-heading": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.web-body": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.keypad.fontSize": {
+        "surface_id": "tds-keypad",
+        "source_id": "tds-keypad-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.keypad.fontWeight": {
+        "surface_id": "tds-keypad",
+        "source_id": "tds-keypad-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.keypad.lineHeight": {
+        "surface_id": "tds-keypad",
+        "source_id": "tds-keypad-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.keypad.fontFamily": {
+        "surface_id": "tds-keypad",
+        "source_id": "tds-keypad-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.keypad.use": {
+        "surface_id": "tds-keypad",
+        "source_id": "tds-keypad-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.screen-title.fontSize": {
+        "surface_id": "tds-top",
+        "source_id": "tds-top-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.screen-title.fontWeight": {
+        "surface_id": "tds-top",
+        "source_id": "tds-top-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.screen-title.lineHeight": {
+        "surface_id": "tds-top",
+        "source_id": "tds-top-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.screen-title.fontFamily": {
+        "surface_id": "tds-top",
+        "source_id": "tds-top-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.screen-title.use": {
+        "surface_id": "tds-top",
+        "source_id": "tds-top-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.field-large.fontSize": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.field-large.fontWeight": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.field-large.lineHeight": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.field-large.fontFamily": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.field-large.use": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.list-title.fontSize": {
+        "surface_id": "tds-list-header",
+        "source_id": "tds-list-header-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-title.fontWeight": {
+        "surface_id": "tds-list-header",
+        "source_id": "tds-list-header-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-title.lineHeight": {
+        "surface_id": "tds-list-header",
+        "source_id": "tds-list-header-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-title.fontFamily": {
+        "surface_id": "tds-list-header",
+        "source_id": "tds-list-header-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.list-title.use": {
+        "surface_id": "tds-list-header",
+        "source_id": "tds-list-header-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.fontSize": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.fontWeight": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.lineHeight": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.fontFamily": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.use": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.tab-open.fontSize": {
+        "surface_id": "tds-tab",
+        "source_id": "tds-tab-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.tab-open.fontWeight": {
+        "surface_id": "tds-tab",
+        "source_id": "tds-tab-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.tab-open.lineHeight": {
+        "surface_id": "tds-tab",
+        "source_id": "tds-tab-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.tab-open.fontFamily": {
+        "surface_id": "tds-tab",
+        "source_id": "tds-tab-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.tab-open.use": {
+        "surface_id": "tds-tab",
+        "source_id": "tds-tab-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.button.fontSize": {
+        "surface_id": "tds-button-2027-01",
+        "source_id": "tds-button-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button.fontWeight": {
+        "surface_id": "tds-button-2027-01",
+        "source_id": "tds-button-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button.lineHeight": {
+        "surface_id": "tds-button-2027-01",
+        "source_id": "tds-button-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button.fontFamily": {
+        "surface_id": "tds-button-2027-01",
+        "source_id": "tds-button-live-2027-01",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.button.use": {
+        "surface_id": "tds-button-2027-01",
+        "source_id": "tds-button-live-2027-01",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.result-title.fontSize": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.result-title.fontWeight": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.result-title.lineHeight": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.result-title.fontFamily": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.result-title.use": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.field.fontSize": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.field.fontWeight": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.field.lineHeight": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.field.fontFamily": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.field.use": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.table-row.fontSize": {
+        "surface_id": "tds-table-row",
+        "source_id": "tds-table-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.table-row.fontWeight": {
+        "surface_id": "tds-table-row",
+        "source_id": "tds-table-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.table-row.lineHeight": {
+        "surface_id": "tds-table-row",
+        "source_id": "tds-table-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.table-row.fontFamily": {
+        "surface_id": "tds-table-row",
+        "source_id": "tds-table-row-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.table-row.use": {
+        "surface_id": "tds-table-row",
+        "source_id": "tds-table-row-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.button-medium.fontSize": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button-medium.fontWeight": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button-medium.lineHeight": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button-medium.fontFamily": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.button-medium.use": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.text.fontSize": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.text.fontWeight": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.text.lineHeight": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.text.fontFamily": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.text.use": {
+        "surface_id": "tds-result",
+        "source_id": "tds-result-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.row-text.fontSize": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.row-text.fontWeight": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.row-text.lineHeight": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.row-text.fontFamily": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.row-text.use": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.button-small.fontSize": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button-small.fontWeight": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button-small.lineHeight": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button-small.fontFamily": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.button-small.use": {
+        "surface_id": "tds-list-row",
+        "source_id": "tds-list-row-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.help.fontSize": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.help.fontWeight": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.help.lineHeight": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.help.fontFamily": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.help.use": {
+        "surface_id": "tds-text-field",
+        "source_id": "tds-text-field-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
       }
     },
     "conflicts": []
@@ -1800,14 +2409,14 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 128,
+      "warnings": 147,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 18,
+      "unknown-typography-property": 33,
       "extension-component-property": 20,
       "contrast-ratio": 1,
-      "orphaned-tokens": 89
+      "orphaned-tokens": 93
     },
     "findings": [
       {
@@ -1916,6 +2525,96 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.web-nav.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.keypad.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.screen-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.field-large.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.list-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.row-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.tab-open.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.button.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.result-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.field.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.table-row.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.button-medium.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.row-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.button-small.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.help.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -2577,6 +3276,30 @@
         "rule": "orphaned-tokens",
         "path": "colors.purple900",
         "message": "'purple900' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.web-panel",
+        "message": "'web-panel' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.web-strong",
+        "message": "'web-strong' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.web-heading",
+        "message": "'web-heading' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.web-body",
+        "message": "'web-body' is defined but never referenced by any component."
       }
     ]
   },
@@ -2764,6 +3487,21 @@
       "typography.h4.fontSize",
       "typography.body.fontSize",
       "typography.body-small.fontSize",
+      "typography.keypad.fontSize",
+      "typography.screen-title.fontSize",
+      "typography.field-large.fontSize",
+      "typography.list-title.fontSize",
+      "typography.row-title.fontSize",
+      "typography.tab-open.fontSize",
+      "typography.button.fontSize",
+      "typography.result-title.fontSize",
+      "typography.field.fontSize",
+      "typography.table-row.fontSize",
+      "typography.button-medium.fontSize",
+      "typography.text.fontSize",
+      "typography.row-text.fontSize",
+      "typography.button-small.fontSize",
+      "typography.help.fontSize",
       "rounded.sm",
       "rounded.md",
       "rounded.button-small",

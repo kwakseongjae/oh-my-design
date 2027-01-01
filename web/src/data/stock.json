@@ -1,5 +1,5 @@
 {
-  "note": "Pictures made for this site, for the places where a brand's part holds a photograph. Nobody in them exists and nothing in them is a company's product. Made with OpenAI's image model, 2026-12-30 and 31. A picture that is \"plain\" is cut out: clear around its shape.",
+  "note": "Pictures made for this site, for the places where a brand's part holds a photograph. Nobody in them exists and nothing in them is a company's product. Made with OpenAI's image model, 2026-12-30 and 31 and 2027-01-01. A picture that is \"plain\" is cut out: clear around its shape.",
   "pictures": [
     {
       "name": "sneakers",
@@ -556,6 +556,43 @@
       "plain": false,
       "width": 1200,
       "height": 800
+    },
+    {
+      "name": "passbook-coins",
+      "words": ["passbook", "coins", "savings"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "phone-outdoors",
+      "words": ["man outdoors", "stone wall", "blue sky"],
+      "plain": false,
+      "dark": true,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "chat-list-phone",
+      "words": ["conversations", "chat list"],
+      "plain": true,
+      "width": 480,
+      "height": 950
+    },
+    {
+      "name": "pear",
+      "words": ["pear", "fruit"],
+      "plain": true,
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "noodle-bowl",
+      "words": ["noodles", "bowl", "soup"],
+      "plain": true,
+      "width": 480,
+      "height": 480
     }
   ]
 }
