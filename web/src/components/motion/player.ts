@@ -17,15 +17,21 @@ function tick(now: number) {
   for (const frame of frames) frame(now);
   waiting = frames.size ? requestAnimationFrame(tick) : 0;
 }
-/** No frame counts for more than this. A hidden tab gets none, and goes on from where it was when it is seen again. */
+/** No frame counts for more than this, however long the last one took. */
 const LONGEST = 100;
 /** Calls back before every paint, with the ms it has been running, until it is told to stop. */
 function everyFrame(draw: (ms: number) => void): () => void {
   let ms = 0, last: number | undefined;
   const frame = (now: number) => { ms += Math.min(now - (last ?? now), LONGEST); last = now; draw(ms); };
+  // A tab that hides or comes back forgets the frame before, so that the first one after it adds nothing.
+  const forget = () => { last = undefined; };
   frames.add(frame);
+  document.addEventListener("visibilitychange", forget);
   waiting ||= requestAnimationFrame(tick);
-  return () => void frames.delete(frame);
+  return () => {
+    frames.delete(frame);
+    document.removeEventListener("visibilitychange", forget);
+  };
 }
 
 /* ---------- one switch ---------- */
@@ -206,7 +212,7 @@ export function startPlayer(root: HTMLElement, id: WordId, plays: readonly Play[
 
   return {
     press(row) {
-      held = held === row && !still() ? -1 : row;
+      held = held === row ? -1 : row;
       if (kept >= 0) kept = row;
       tell({ held });
       say(row);

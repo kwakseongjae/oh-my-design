@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as route from "@/app/(ko)/ko/motion/page";
@@ -51,13 +52,13 @@ describe("the sentence to copy", () => {
       "바텀시트가 스르륵 올라오게 해 주세요.",
       "원래 쓰임: 당근 SEED Design에서 바텀시트가 올라올 때 쓰는 값입니다.",
       "값: 300ms, cubic-bezier(0.03, 0.4, 0.1, 1)",
-      "이 예시의 동작: 시트가 아래에서 130px 올라오고, 뒤 화면이 시트와 같은 시간과 곡선으로 34%까지 어두워집니다(그림에 맞춘 거리, 어둡기, 뒤 화면의 시간과 곡선은 oh-my-design이 고른 값).",
+      "이 예시의 동작(oh-my-design이 고름): 시트가 아래에서 130px 올라오고, 뒤 화면이 시트와 같은 시간과 곡선으로 34%까지 어두워집니다.",
       `출처: ${["components/bottom-sheet", "duration", "timing-function"].map((f) => `https://unpkg.com/@seed-design/rootage-artifacts@3.6.3/__generated__/${f}.json`).join(" , ")} (2027. 1. 1. 확인)`,
       "움직임 줄이기(권고): 이 설정을 켠 사람에게는 위치와 크기는 그대로 두고 불투명도만 0에서 1로 올려 주세요.",
     ]);
     for (const { id } of WORDS) for (const { id: value, say } of ROWS[id]) {
       const lines = say.split("\n");
-      expect(lines.map((line) => line.split(":")[0]).slice(1), value).toEqual(["원래 쓰임", "값", "이 예시의 동작", "출처", "움직임 줄이기(권고)"]);
+      expect(lines.map((line) => line.split(":")[0]).slice(1), value).toEqual(["원래 쓰임", "값", ...(valueOf(value).shift ? [] : [id === "glide" ? "이 예시의 동작(oh-my-design이 고름)" : "이 예시의 동작"]), "출처", "움직임 줄이기(권고)"]);
       expect(say, value).not.toMatch(/undefined|NaN|null|흐리/);
       // ours is never in the company's line
       expect(lines[2], value).not.toContain("oh-my-design");
@@ -73,7 +74,7 @@ describe("the sentence to copy", () => {
       "값: 150ms, cubic-bezier(0.45, 0, 0.4, 1). 누르면 2px 뒤로 물러납니다. 원근 거리(perspective)는 높이, 폭 ÷ 3, 24px 가운데 가장 큰 값입니다. 손을 떼면 같은 시간과 곡선으로 돌아옵니다.",
       "이 예시의 동작: 120 × 48px 버튼이 0.96배까지 작아졌다가 돌아옵니다(버튼 크기는 oh-my-design이 고른 값).",
     ]);
-    expect(own("glide", "drawerUber")[3]).toMatch(/거리와 어둡기는 .*불투명도도 0 → 1로 함께 바뀌지만 이 예시에서는 뺐습니다\.$/);
+    expect(own("glide", "drawerUber")[3]).toMatch(/어두워집니다\. 뒤 화면의 시간과 곡선은 원래 쓰임에서도 시트와 같습니다\. 원래 함께 바뀌는 불투명도\(0 → 1\)는 뺐습니다\.$/);
     expect(own("tap", "pressTossDown")[2]).toBe("값: 누르면 0.96배, 스프링 stiffness 1000, damping 55, mass 1. 손을 떼면 1배, 스프링 stiffness 800, damping 55, mass 1");
     expect(own("pop", "tipToss")[2]).toBe("값: 크기 0 → 1.25배와 불투명도 0 → 1은 스프링 stiffness 800, damping 55, mass 1. 이어서 크기 1.25 → 1배는 스프링 stiffness 300, damping 15, mass 1");
     expect(own("pop", "snackGoogleSpring")[2]).toBe("값: 크기 0.8 → 1배는 스프링 stiffness 1400, damping ratio 0.9. 불투명도 0 → 1은 스프링 stiffness 3800, damping ratio 1");
@@ -82,7 +83,7 @@ describe("the sentence to copy", () => {
     expect(own("roll", "staggerFluent")[2]).toBe("값: Stagger의 기본 간격 100ms, 항목마다 Slide의 기본값 200ms, cubic-bezier(0, 0, 0, 1)");
     // every file that holds a part of it
     for (const { id, values } of WORDS) for (const value of values) for (const v of [valueOf(value), ...(valueOf(value).then ? [valueOf(valueOf(value).then!)] : [])])
-      for (const { url } of [v.source, ...(v.defined ?? [])]) expect(own(id, value)[4], value).toContain(url);
+      for (const { url } of [v.source, ...(v.defined ?? [])]) expect(own(id, value).find((line) => line.startsWith("출처: ")), value).toContain(url);
     expect(own("melt", "fadeSmarthr")[4]).toMatch(/DialogOverlapCenter\.js , https:.*smarthr-ui\.css \(/);
     expect(own("tap", "pressAdobe")[4]).toMatch(/pressScale\.ts , https:.*spectrum-theme\.ts , https:.*Button\.tsx \(/);
   });
@@ -112,11 +113,12 @@ describe("the move itself", () => {
 
 describe("what moves", () => {
   let waiting: ((now: number) => void)[] = [], now = 0, see: (entries: object[]) => void = () => {};
-  const heard: Record<string, (event: object) => void> = {}, said: Partial<Said> = {};
+  const heard: Record<string, (event: object) => void> = {}, said: Partial<Said> = {}, tab = new Set<() => void>();
   let player: Player | undefined;
 
   beforeEach(() => {
     vi.stubGlobal("requestAnimationFrame", (f: (now: number) => void) => waiting.push(f));
+    vi.stubGlobal("document", { addEventListener: (_: string, f: () => void) => tab.add(f), removeEventListener: (_: string, f: () => void) => tab.delete(f) });
     vi.stubGlobal("window", { matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) });
     vi.stubGlobal("IntersectionObserver", class { constructor(f: typeof see) { see = f; } observe() {} disconnect() {} });
   });
@@ -200,9 +202,17 @@ describe("what moves", () => {
     expect([said, seen.resting()]).toEqual([{ moving: true, held: 1, turn: 1 }, false]);
     pass(4000);
     expect([said.moving, seen.resting(), waiting.length]).toEqual([false, true, 0]);
+    // the same company again lets it go, and still moves once
+    player!.press(1);
+    pass(300);
+    expect([said, seen.resting()]).toEqual([{ moving: true, held: -1, turn: 1 }, false]);
+    pass(4000);
+    expect([said.moving, seen.resting(), waiting.length, tab.size]).toEqual([false, true, 0, 0]);
     switchOff.flip();
     pass(300);
-    expect([said.moving, seen.resting()]).toEqual([true, false]);
+    expect([said.moving, seen.resting(), said.turn]).toEqual([true, false, 1]);
+    pass(4000);
+    expect(said.turn).not.toBe(1);
   });
 
   it("what is copied stays while the keyboard is in the panel, and the companies take turns again after it", () => {
@@ -220,15 +230,19 @@ describe("what moves", () => {
     expect(said.turn).toBe(2);
   });
 
-  it("a hidden tab gets no frames, and its time is not counted", () => {
+  it("a hidden tab's time is not counted, not even a part of it", () => {
     start("glide");
-    pass(300);
-    frame(60_000);
+    const length = 1750; // the first company's turn
+    pass(length - 50);
+    for (const hides of [true, false]) { for (const f of tab) f(); if (hides) now += 60_000; }
+    frame(10);
     expect(said.turn).toBe(0);
-    pass(1300);
+    pass(40);
     expect(said.turn).toBe(0);
-    pass(200);
+    pass(10);
     expect(said.turn).toBe(1);
+    player!.stop();
+    expect(tab.size).toBe(0);
   });
 });
 
@@ -241,7 +255,11 @@ describe("the page", () => {
       expect(page).toContain(`id="${id}"`);
       for (const value of values) expect(page).toContain(`href="${valueOf(value).source.url}"`);
     }
-    expect(page.match(/aria-pressed="false"/g)).toHaveLength(WORDS.flatMap((w) => w.values).length);
+    const companies = WORDS.flatMap((w) => w.values).length;
+    expect(page.match(/aria-pressed="false"/g)).toHaveLength(companies);
+    // where a press would do nothing the name is text: the button goes, and with it its place among the tab stops
+    expect(page.match(/<noscript><div class="mo-row"><b>/g)).toHaveLength(companies);
+    expect(readFileSync(new URL("./motion.css", import.meta.url), "utf8")).toMatch(/@media \(scripting:none\)\{[^}]*button\.mo-row[^}]*\{display:none\}\}/);
     // The button that stops them all says what it does next, and has no pressed state to contradict that.
     expect(page).toContain(`<button type="button" class="kit-pill mo-stop"><span aria-live="polite">${MOTION_COPY.stop}</span></button>`);
   });

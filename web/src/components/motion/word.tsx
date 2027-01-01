@@ -54,22 +54,28 @@ export function Word({ id, rows, rule, ours }: { id: WordId; rows: readonly Row[
         </div>
         <div className="kit-card mo-rows">
           <ol>
-            {rows.map((row, i) => (
-              <li key={row.id} data-on={moving && turn === i ? true : undefined}>
-                <button type="button" aria-pressed={held === i} aria-current={turn === i || undefined} onClick={() => player.current?.press(i)}>
+            {rows.map((row, i) => {
+              const name = (
+                <>
                   <b>{row.company} <span>{row.time}</span>{held === i ? <em>{T.held}</em> : null}</b>
                   <span>{row.use}</span>
                   <code>{row.code}</code>
-                </button>
-                <span className="mo-from">
-                  <Source company={row.company} {...row.source} />
-                  <span>{row.defined.map((link) => <Source key={link.url} company={row.company} {...link} />)}</span>
-                </span>
-                {row.ours ? <small>{T.ours(row.ours)}</small> : null}
-                {/* Without scripts nothing copies, so the sentence is there to select. */}
-                <noscript><p className="mo-plain">{row.say}</p></noscript>
-              </li>
-            ))}
+                </>
+              );
+              return (
+                <li key={row.id} data-on={moving && turn === i ? true : undefined}>
+                  <button type="button" className="mo-row" aria-pressed={held === i} aria-current={turn === i || undefined} onClick={() => player.current?.press(i)}>{name}</button>
+                  {/* Without scripts a press does nothing and nothing copies: the name is text, and the sentence is there to select. */}
+                  <noscript><div className="mo-row">{name}</div></noscript>
+                  <span className="mo-from">
+                    <Source company={row.company} {...row.source} />
+                    <span>{row.defined.map((link) => <Source key={link.url} company={row.company} {...link} />)}</span>
+                  </span>
+                  {row.ours ? <small>{T.ours(row.ours)}</small> : null}
+                  <noscript><p className="mo-plain">{row.say}</p></noscript>
+                </li>
+              );
+            })}
           </ol>
           <p className="mo-rule"><b>{T.rule}</b>{rule}</p>
         </div>

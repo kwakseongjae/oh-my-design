@@ -75,18 +75,18 @@
 .kit .mo-say .kit-pill{flex:none;gap:6px;padding:0 15px 0 12px}
 .kit .mo-say .mo-once{padding:0 15px}
 @media (prefers-reduced-motion:no-preference){.kit .mo-say .mo-once{display:none}}
-@media (scripting:none){.kit :is(.mo-stop,.mo-say .kit-pill){display:none}}
+@media (scripting:none){.kit :is(.mo-stop,.mo-say .kit-pill,button.mo-row){display:none}}
 
 /* the companies */
 .mo-rows{display:flex;flex-direction:column;padding:12px}
 .mo-rows li{position:relative;border-radius:14px;transition:background-color .2s}
 .mo-rows li[data-on]{background:var(--sq-pick)}
-.kit .mo-rows button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;width:100%;padding:10px 108px 10px 12px;border-radius:14px}
-.mo-rows li:not([data-on]) button:hover{background:var(--sq-panel)}
-.mo-rows button b{font-weight:640;line-height:1.5;white-space:nowrap}
-.mo-rows button b span{margin-left:3px;color:var(--sq-focus);font-variant-numeric:tabular-nums}
-.mo-rows button b em{margin-left:8px;padding:2px 8px;border-radius:var(--sq-r-pill);background:var(--sq-primary);color:var(--sq-on-primary);font-size:13px;font-style:normal;font-weight:600}
-.mo-rows button>span{align-self:center;font-size:15px;line-height:1.5;color:var(--sq-ink-2);text-wrap:balance}
+.kit .mo-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;width:100%;padding:10px 108px 10px 12px;border-radius:14px}
+.mo-rows li:not([data-on]) button.mo-row:hover{background:var(--sq-panel)}
+.mo-row b{font-weight:640;line-height:1.5;white-space:nowrap}
+.mo-row b span{margin-left:3px;color:var(--sq-focus);font-variant-numeric:tabular-nums}
+.mo-row b em{margin-left:8px;padding:2px 8px;border-radius:var(--sq-r-pill);background:var(--sq-primary);color:var(--sq-on-primary);font-size:13px;font-style:normal;font-weight:600}
+.mo-row>span{align-self:center;font-size:15px;line-height:1.5;color:var(--sq-ink-2);text-wrap:balance}
 .kit .mo-rows code{grid-column:1/-1;line-height:1.5;color:var(--sq-ink-2)}
 /* where it is used, and under it where the number itself is */
 .mo-from{position:absolute;right:12px;top:10px;display:grid;justify-items:end}
@@ -101,7 +101,7 @@
 .kit .mo-notes p{text-wrap:pretty}
 .kit .mo-notes p+p{margin-top:6px}
 
-@media (max-width:1000px){.kit .mo-rows button{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.kit .mo-row{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
   .mo-head{padding:44px 0 20px}
   .kit .mo-head h1{font-size:40px}
@@ -117,9 +117,9 @@
   .mo-picture{flex:none;height:210px;min-height:0;border-radius:14px}
   .mo-say{padding:12px 6px 4px}
   .kit .mo-say p{font-size:16px}
-  .kit .mo-rows button{padding:8px 108px 8px 10px}
+  .kit .mo-row{padding:8px 108px 8px 10px}
   .kit .mo-rows li small{padding:0 10px 8px}
-  .mo-rows button>span{font-size:14px}
+  .mo-row>span{font-size:14px}
   .kit .mo-rows code{display:none}
   .mo-from{right:10px;top:8px}
   .kit .mo-rule{padding:12px 10px 4px;font-size:14px}

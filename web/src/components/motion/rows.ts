@@ -65,13 +65,13 @@ function published(value: Value): string {
   return move;
 }
 
-/** What the picture on the page does with it, and which of that is our choice. */
-function shown(id: WordId, value: Value): string {
+/** What the picture on the page does with it, and which of that is our choice (in a glide, all of it: see `say`); nothing where the value has said it already. */
+function shown(id: WordId, value: Value): string | undefined {
   const chosen = (what: string) => `(${what} oh-my-design이 고른 값)`;
   switch (id) {
     case "glide": {
-      const fades = value.changes.includes("opacity") ? " 원래는 불투명도도 0 → 1로 함께 바뀌지만 이 예시에서는 뺐습니다." : "";
-      return `시트가 아래에서 ${px.sheet}px 올라오고, 뒤 화면이 시트와 같은 시간과 곡선으로 ${OURS.dim * 100}%까지 어두워집니다${chosen(value.behind ? "그림에 맞춘 거리와 어둡기는" : "그림에 맞춘 거리, 어둡기, 뒤 화면의 시간과 곡선은")}.${fades}`;
+      const behind = value.behind ? " 뒤 화면의 시간과 곡선은 원래 쓰임에서도 시트와 같습니다." : "", fades = value.changes.includes("opacity") ? " 원래 함께 바뀌는 불투명도(0 → 1)는 뺐습니다." : "";
+      return `시트가 아래에서 ${px.sheet}px 올라오고, 뒤 화면이 시트와 같은 시간과 곡선으로 ${OURS.dim * 100}%까지 어두워집니다.${behind}${fades}`;
     }
     case "springy": return `채운 하트가 가운데에서 0 → 1배로 커집니다${chosen("크기는")}.`;
     case "tap": {
@@ -81,7 +81,7 @@ function shown(id: WordId, value: Value): string {
     }
     case "pop": return `말풍선이 꼬리 쪽(transform-origin ${OURS.popFrom})을 기준으로 커집니다${chosen("기준점은")}.`;
     case "melt": return "사진의 위치와 크기는 그대로 둡니다.";
-    case "dash": return value.shift ? "알림 카드가 조금 밀리며 사라집니다." : `알림 카드가 오른쪽으로 ${px.card}px 움직여 그림 밖으로 나갑니다${chosen("방향과 그림에 맞춘 거리는")}.`;
+    case "dash": return value.shift ? undefined : `알림 카드가 오른쪽으로 ${px.card}px 움직여 그림 밖으로 나갑니다${chosen("방향과 그림에 맞춘 거리는")}.`;
     case "roll": return `왼쪽 숫자부터 차례로, 지금 숫자와 새 숫자가 함께 ${px.digit}px 위로 굴러갑니다${chosen(value.gapMs ? "두 기본값을 이은 것, Slide의 페이드를 뺀 것, 그림에 맞춘 거리는" : `숫자 사이 간격 ${OURS.ms.rollGap}ms와 그림에 맞춘 거리는`)}.`;
     case "spin": return "고리가 제자리에서 돕니다.";
   }
@@ -91,17 +91,17 @@ const day = (read: string) => read.split("-").map(Number).join(". ") + ".";
 
 /** What it is for at the company, its value, what the picture does with it, where it is from, and less motion: a line each. */
 function say(id: WordId, value: Value): string {
-  const t = WORD_COPY[id], own = `${value.company} ${value.system}`, next = value.then ? valueOf(value.then) : undefined;
+  const t = WORD_COPY[id], own = `${value.company} ${value.system}`, next = value.then ? valueOf(value.then) : undefined, does = shown(id, value);
   // Where it is used and where its numbers are: a file with only a token's name does not bear them out.
   const sources = new Set([value, next].flatMap((v) => (v ? [v.source.url, ...(v.defined ?? []).map(({ url }) => url)] : [])));
   return [
     t.ask,
     `원래 쓰임: ${value.use.endsWith("때") ? `${own}에서 ${value.use} 쓰는 값입니다.` : `${own}의 ${value.use}입니다.`}`,
     `값: ${published(value)}`,
-    `이 예시의 동작: ${shown(id, value)}`,
+    does && `이 예시의 동작${id === "glide" ? "(oh-my-design이 고름)" : ""}: ${does}`,
     `출처: ${[...sources].join(" , ")} (${day(value.read)} 확인)`,
     `움직임 줄이기(권고): 이 설정을 켠 사람에게는 ${t.calm}`,
-  ].join("\n");
+  ].filter(Boolean).join("\n");
 }
 
 function row(id: WordId, value: Value): Row {
