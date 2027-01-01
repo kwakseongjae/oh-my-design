@@ -313,7 +313,7 @@ const said = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt
 
 describe("the files that have parts", () => {
   /* by name, so that one that loses its whole list is missed */
-  it("are these, and each still has its list", () => expect([...withParts].sort()).toEqual(["29cm", "apple", "banksalad", "channeltalk", "hyundai", "hyundaicard", "kakao", "karrot", "krds", "kurly", "lguplus", "linear.app", "naver", "nike", "notion", "samsung", "socar", "starbucks", "toss", "tossbank", "tving"]));
+  it("are these, and each still has its list", () => expect([...withParts].sort()).toEqual(["29cm", "apple", "banksalad", "channeltalk", "claude", "duolingo", "hyundai", "hyundaicard", "kakao", "karrot", "krds", "kurly", "lguplus", "linear.app", "naver", "nike", "notion", "samsung", "socar", "starbucks", "toss", "toss-securities", "tossbank", "tving"]));
   it.each(withParts)("%s: every part reads back to the letter, under a heading of its own", (id) => {
     const md = readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8"), { parts } = readFile_(md), components = md.slice(md.indexOf("\n## Components\n"), md.indexOf("\n## ", md.indexOf("\n## Components\n") + 5)), headings = [...components.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
     expect(new Set(headings).size).toBe(headings.length); expect(components).toContain('"3 ×" in front of a line'); // how a list is read stands beside the lists

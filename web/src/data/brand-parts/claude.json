@@ -1,0 +1,192 @@
+{
+ "read": "2027-01-02",
+ "opening": "First screen of claude.com",
+ "colors": {
+  "ground": "claude.com과 anthropic.com 화면의 바탕, 검은 버튼의 글자",
+  "surface": "claude.com의 요금제 카드와 전환 버튼에서 고른 쪽",
+  "canvas": "anthropic.com의 소식 카드. 2026년 7월에는 제품 소개와 요금제 화면의 바탕",
+  "warm-sand": "anthropic.com 소식 카드의 차분한 버튼",
+  "field-dark": "claude.com 푸터의 입력칸",
+  "foreground": "두 사이트의 제목. 푸터와 주 버튼의 바탕이기도 함",
+  "surface-dark": "claude.com의 메뉴와 목록, anthropic.com 카드의 글",
+  "muted": "작은 안내 글, 전환 버튼에서 고르지 않은 쪽",
+  "faint": "푸터의 묶음 제목, 빈 입력칸의 안내 글",
+  "footer-note": "claude.com 푸터의 언어 고르기",
+  "hairline": "claude.com 요금제 카드의 테두리와 안쪽 선. 요금제 전환 버튼의 바탕이기도 함",
+  "edge": "claude.com 가입 카드와 그 둘레의 옅은 버튼의 테두리",
+  "edge-soft": "anthropic.com 소식 카드 안에서 줄 사이의 선",
+  "edge-dark": "검정에 가까운 푸터의 선",
+  "clay": "claude.com 푸터 입력칸의 보내기 버튼"
+ },
+ "type": {
+  "opening-title": "데스크톱 claude.com의 첫 제목, 한국어 화면",
+  "plan-name": "휴대폰 claude.com의 요금제 이름",
+  "plan-price": "휴대폰 claude.com의 요금",
+  "plan-line": "claude.com에서 요금제 이름 아래 한 줄",
+  "opening-line": "claude.com 첫 제목 아래 한 줄",
+  "button": "claude.com 주 버튼의 글자",
+  "sign-up-button": "claude.com 가입 카드의 검은 버튼 글자",
+  "sign-up-button-quiet": "claude.com 가입 카드 둘레의 옅은 버튼 글자",
+  "field-text": "claude.com 고객 사례 검색칸의 글자",
+  "menu": "claude.com의 상단 메뉴와 요금제 카드의 목록, 한국어 화면",
+  "list-strong": "claude.com 요금제 카드 목록의 굵은 글자",
+  "switch": "claude.com 요금제 전환 버튼의 글자",
+  "small-note": "claude.com에서 요금 아래 안내와 푸터 링크",
+  "placeholder": "claude.com 푸터의 빈 입력칸에 적힌 글",
+  "statement-strong": "anthropic.com 첫 문장의 굵은 앞부분",
+  "statement": "그 문장의 나머지, 세리프",
+  "card-title": "anthropic.com 소식 카드의 제목",
+  "quiet-button": "anthropic.com 모래색 버튼의 글자",
+  "card-text": "anthropic.com 소식 카드의 본문과 줄",
+  "pill": "anthropic.com 카드의 주제와 날짜, 푸터의 줄"
+ },
+ "parts": {
+  "First screen of claude.com": {
+   "title": "claude.com 첫 화면",
+   "use": "소개 사이트의 데스크톱 첫 화면입니다. 왼쪽 절반의 가운데에 굵지 않은 글자로 쓴 두 줄짜리 큰 제목, 한 줄 글, 가입 카드, 데스크톱 앱 버튼이 차례로 놓입니다. 가입 카드는 모서리가 크게 둥글고 그림자는 거의 보이지 않으며, 얇은 테두리의 옅은 버튼 아래에 검정에 가까운 버튼이 있습니다. 오른쪽 절반은 일하는 사람을 찍은, 모서리가 둥근 세로 영상입니다.",
+   "on": "ground"
+  },
+  "Top bar of claude.com": {
+   "title": "claude.com의 상단 바",
+   "use": "소개 사이트의 데스크톱 화면 위에 머무는 바입니다. 왼쪽에 로고, 오른쪽에 작은 화살표가 달린 메뉴 다섯 개와 로그인 링크가 있고, 얇은 테두리의 옅은 버튼과 검정에 가까운 버튼이 이어집니다.",
+   "on": "ground"
+  },
+  "Plan switch on claude.com": {
+   "title": "claude.com의 요금제 전환 버튼",
+   "use": "소개 사이트의 요금제 카드 위에서 두 종류를 바꿔 봅니다. 고른 쪽은 크림색 바탕 위의 모서리가 둥근 흰 상자이고, 다른 쪽은 상자 없이 회색 글자입니다.",
+   "on": "ground"
+  },
+  "Plan card of claude.com on a phone": {
+   "title": "휴대폰 claude.com의 요금제 카드",
+   "use": "소개 사이트의 요금제 하나입니다. 작은 선 그림, 이름, 누구에게 맞는지 적은 한 줄, 요금과 안내가 검정에 가까운 버튼 위에 놓입니다. 얇은 선 아래로는 가는 체크 표시가 달린 목록이 이어지고, 새로 더해진 것에는 테두리가 있는 작은 라벨이 붙습니다.",
+   "on": "ground"
+  },
+  "Main button of claude.com": {
+   "title": "claude.com의 주 버튼",
+   "use": "소개 사이트의 요금제 카드에 있는 검정에 가까운 버튼입니다. 카드 안쪽 너비를 채우고 글자는 바탕색입니다. 손가락으로 눌러도 달라지는 것이 없었고, 키보드로 고르면 점토색 고리가 둘러집니다.",
+   "on": "surface"
+  },
+  "Black button of the sign-up card": {
+   "title": "가입 카드의 검은 버튼",
+   "use": "소개 사이트 가입 카드의 아래쪽 버튼이고, 모서리가 주 버튼보다 조금 더 둥급니다. 누르면 살짝 작아지고 글자에 밑줄이 생깁니다.",
+   "on": "ground"
+  },
+  "Field in the footer of claude.com": {
+   "title": "claude.com 푸터의 입력칸",
+   "use": "소개 사이트의 검정에 가까운 푸터 위에 놓인 어두운 입력칸입니다. 안에는 무엇을 도울지 묻는 글이 있고, 끝의 보내기 버튼은 흰 화살표를 담은 작은 점토색 네모입니다.",
+   "on": "foreground"
+  },
+  "Search field of the customer stories": {
+   "title": "고객 사례의 검색칸",
+   "use": "휴대폰 claude.com의 고객 사례 화면에 있습니다. 흰 칸에 얇은 크림색 테두리, 가는 돋보기와 회색 글자가 있습니다.",
+   "on": "ground"
+  },
+  "Announcement card of anthropic.com": {
+   "title": "anthropic.com의 소식 카드",
+   "use": "휴대폰에서 본 회사 사이트입니다. 테두리 없는 크림색 카드에 점 세 개가 든 작은 알약, 주제와 날짜, 굵은 제목, 본문이 차례로 놓이고, 얇은 선으로 나눈 줄과 본문 너비의 모래색 버튼이 이어집니다.",
+   "on": "ground"
+  },
+  "Quiet button of anthropic.com": {
+   "title": "anthropic.com의 차분한 버튼",
+   "use": "회사 사이트의 카드 맨 아래에 있는 모래색 버튼이고 글자 뒤에 화살표가 있습니다. 키보드로 고르면 짙은 파란 고리가 둘러집니다.",
+   "on": "canvas"
+  },
+  "Row in the footer of anthropic.com": {
+   "title": "anthropic.com 푸터의 줄",
+   "use": "휴대폰에서 회사 사이트의 푸터는 접힌 묶음의 목록입니다. 줄마다 위에 얇은 선이 있고, 회색 글자와 오른쪽 화살표가 놓입니다.",
+   "on": "foreground"
+  }
+ },
+ "slots": {
+  "opening title": "첫 제목",
+  "line under the title": "제목 아래 한 줄",
+  "note on terms": "약관 안내",
+  "plan name": "요금제 이름",
+  "whom it is for": "누구에게 맞는지",
+  "monthly price": "월 요금",
+  "note on paying": "결제 안내",
+  "note under the button": "버튼 아래 안내",
+  "list heading": "목록 제목",
+  "item with a detail": "설명이 붙은 항목",
+  "marked item": "라벨이 붙은 항목",
+  "item": "항목",
+  "long item": "긴 항목",
+  "title of the post": "글 제목",
+  "summary": "요약",
+  "paper name": "자료의 이름",
+  "a link": "링크 이름",
+  "topic": "주제",
+  "day of the post": "올린 날"
+ },
+ "samples": {
+  "First screen of claude.com": {
+   "opening title": [
+    {
+     "en": "Write down what is on your desk today",
+     "ko": "오늘 책상 위에 놓인 일을 적어 보세요"
+    }
+   ],
+   "line under the title": [
+    {
+     "en": "A quiet place to begin",
+     "ko": "차분하게 시작하는 자리"
+    }
+   ],
+   "note on terms": [
+    {
+     "en": "A note in small letters stands here, on two lines, with a link to the page that has the full text of it",
+     "ko": "이 자리에는 전체 글이 있는 화면으로 이어지는 링크를 품은 작은 안내 글이 두 줄로 들어갑니다"
+    }
+   ]
+  },
+  "Plan card of claude.com on a phone": {
+   "note on paying": [
+    {
+     "en": "Small letters on what changes when one pays in another way",
+     "ko": "결제 방식에 따라 달라지는 것을 적는 작은 글이 두 줄로 들어가는 자리"
+    }
+   ],
+   "item with a detail": [
+    {
+     "en": "The first item, and a few more words that say what is meant by it",
+     "ko": "첫 항목의 이름과 그것이 무엇인지 풀어 쓰는 설명"
+    }
+   ],
+   "long item": [
+    {
+     "en": "An item that turns over begins its second line under the first",
+     "ko": "두 줄로 넘어가는 항목은 첫 줄의 글머리에 맞춰 이어집니다"
+    }
+   ]
+  },
+  "Announcement card of anthropic.com": {
+   "title of the post": [
+    {
+     "en": "A new paper on how people read long answers",
+     "ko": "긴 답을 사람들이 어떻게 읽는지 살펴본 글"
+    }
+   ],
+   "summary": [
+    {
+     "en": "A few plain sentences on what is new, who wrote it and why it was written now. They tell enough for a reader to decide whether to open the whole post, and they stop before the details begin, which stand in the rows below and on the page behind the button.",
+     "ko": "무엇이 새로운지, 누가 썼는지, 왜 지금 썼는지를 쉬운 문장 몇 개로 적습니다. 읽는 사람이 전체 글을 열어 볼지 정할 만큼만 알려 주고, 자세한 내용이 시작되기 전에 멈춥니다. 나머지는 아래 줄과 버튼 너머의 화면에 이어집니다. 이 자리에 들어가는 글의 길이는 대체로 일곱 줄쯤이고, 넘치면 말줄임표로 끝납니다."
+    }
+   ]
+  }
+ },
+ "ours": {
+  "First screen of claude.com": {
+   "1": {
+    "icon": "log-in"
+   },
+   "2": {
+    "icon": "download"
+   }
+  },
+  "Plan card of claude.com on a phone": {
+   "1": {
+    "icon": "sprout"
+   }
+  }
+ }
+}

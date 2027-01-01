@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 455,
-  "sources": 4240,
+  "sources": 4252,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
     "official-doc": 2005,
-    "product-surface": 1810
+    "product-surface": 1822
   },
   "references": {
     "1111": {
@@ -3372,7 +3372,7 @@
       ]
     },
     "claude": {
-      "checked": "2026-07-13",
+      "checked": "2027-01-02",
       "claims": 0,
       "sources": [
         {
@@ -3385,6 +3385,12 @@
           "id": "anthropic-home-live",
           "kind": "product-surface",
           "captured": "2026-07-13",
+          "host": "www.anthropic.com"
+        },
+        {
+          "id": "anthropic-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
           "host": "www.anthropic.com"
         },
         {
@@ -3403,6 +3409,18 @@
           "id": "claude-pricing-live",
           "kind": "product-surface",
           "captured": "2026-07-13",
+          "host": "claude.com"
+        },
+        {
+          "id": "customers-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "claude.com"
+        },
+        {
+          "id": "home-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
           "host": "claude.com"
         }
       ]
@@ -5730,9 +5748,15 @@
       ]
     },
     "duolingo": {
-      "checked": "2026-11-02",
+      "checked": "2027-01-02",
       "claims": 0,
       "sources": [
+        {
+          "id": "about-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "about.duolingo.com"
+        },
         {
           "id": "brand-colour-path",
           "kind": "official-doc",
@@ -5750,6 +5774,12 @@
           "kind": "official-doc",
           "captured": "2026-11-02",
           "host": "design.duolingo.com"
+        },
+        {
+          "id": "chess-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "www.duolingo.com"
         },
         {
           "id": "company",
@@ -5782,6 +5812,12 @@
           "host": "design.duolingo.com"
         },
         {
+          "id": "courses-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "www.duolingo.com"
+        },
+        {
           "id": "design-hub",
           "kind": "official-doc",
           "captured": "2026-11-02",
@@ -5792,6 +5828,12 @@
           "kind": "official-doc",
           "captured": "2026-11-02",
           "host": "blog.duolingo.com"
+        },
+        {
+          "id": "efficacy-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "www.duolingo.com"
         },
         {
           "id": "font-css-1",
@@ -5896,6 +5938,12 @@
           "host": "www.duolingo.com"
         },
         {
+          "id": "home-live-2027-01",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "www.duolingo.com"
+        },
+        {
           "id": "imprint",
           "kind": "official-doc",
           "captured": "2026-11-02",
@@ -5905,6 +5953,12 @@
           "id": "privacy-shell",
           "kind": "product-surface",
           "captured": "2026-11-02",
+          "host": "www.duolingo.com"
+        },
+        {
+          "id": "super-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
           "host": "www.duolingo.com"
         },
         {
@@ -25104,7 +25158,7 @@
       ]
     },
     "toss-securities": {
-      "checked": "2026-12-29",
+      "checked": "2027-01-02",
       "claims": 0,
       "sources": [
         {
@@ -25114,15 +25168,33 @@
           "host": "home.tossinvest.com"
         },
         {
+          "id": "home-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "www.tossinvest.com"
+        },
+        {
           "id": "investment-live",
           "kind": "official-doc",
           "captured": "2026-07-13",
           "host": "home.tossinvest.com"
         },
         {
+          "id": "products-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "home.tossinvest.com"
+        },
+        {
           "id": "public-wts-probe-2026-10-16",
           "kind": "product-surface",
           "captured": "2026-10-16",
+          "host": "www.tossinvest.com"
+        },
+        {
+          "id": "screener-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
           "host": "www.tossinvest.com"
         },
         {
