@@ -564,6 +564,34 @@
       "kind": "drawing",
       "width": 480,
       "height": 480
+    },
+    {
+      "name": "phone-outdoors",
+      "words": ["woman outdoors", "sky", "riverside"],
+      "plain": false,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "chat-list-phone",
+      "words": ["conversations", "chat list"],
+      "plain": true,
+      "width": 480,
+      "height": 950
+    },
+    {
+      "name": "pear",
+      "words": ["pear", "fruit"],
+      "plain": true,
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "noodle-bowl",
+      "words": ["noodles", "bowl", "soup"],
+      "plain": true,
+      "width": 480,
+      "height": 480
     }
   ]
 }
