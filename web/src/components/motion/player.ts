@@ -170,7 +170,9 @@ export function startPlayer(root: HTMLElement, id: WordId, plays: readonly Play[
     else { stop(); say(Math.max(held, 0)); draw(0, turns[turn]); }
   };
 
-  const watch = new IntersectionObserver(([entry]) => {
+  const watch = new IntersectionObserver((entries) => {
+    // A quick jump can bring several at once; the last is where the panel is.
+    const entry = entries[entries.length - 1];
     const now = on ? entry.isIntersecting : entry.intersectionRatio >= ENOUGH;
     if (now === on) return;
     on = now;

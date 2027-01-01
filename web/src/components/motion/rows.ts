@@ -35,14 +35,22 @@ function code(value: Value): string {
   return "ease" in move ? move.ease : exact(move);
 }
 
+/** A press that depends on the size of what is pressed: the company's rule, and what it comes to for one button. */
+function pressRule(value: Value): string[] {
+  if (!value.basis) return [];
+  const { width, height } = OURS.button;
+  const longest = `높이, 폭 ÷ ${value.basis.widthDivisor}, ${value.basis.min}px 가운데 가장 큰 값`;
+  const how = value.shrinkPx
+    ? `크기는 (기준 - ${value.shrinkPx}px) ÷ 기준 배로 줄여 주세요. 기준은 ${longest}입니다.`
+    : `원근 거리를 ${longest}으로 두고 ${value.pushPx}px 뒤로 밀어 주세요.`;
+  return [`${how} ${width} × ${height}px 버튼이면 ${+pressedScale(value)!.toFixed(3)}배입니다.`];
+}
+
 /** What the value asks for besides its time and curve. */
 function besides(value: Value): string {
-  const { width, height } = OURS.button, pressed = pressedScale(value);
-  const at = pressed && value.basis ? ` (${width} × ${height}px 버튼이면 ${+pressed.toFixed(3)}배)` : "";
-  if (value.shrinkPx) return `높이가 ${value.shrinkPx}px 줄게${at}`;
-  if (value.pushPx) return `${value.pushPx}px 뒤로 밀리듯 작아지게${at}`;
+  if (value.swap) return `글자 사이 간격 ${OURS.ms.rollGap}ms(저희가 고른 값)`;
   if (value.pressScale) return `${value.pressScale}배로 작아지게, 손을 떼면 ${exact(moveOf(valueOf(value.then!)), true)}`;
-  if (value.peakScale) return `${value.peakScale}배까지 커진 다음 제 크기로 (${exact(moveOf(valueOf(value.then!)), true)})`;
+  if (value.peakScale) return `${value.startScale}에서 ${value.peakScale}배까지 커진 다음 제 크기로 (${exact(moveOf(valueOf(value.then!)), true)})`;
   if (value.startScale) return `${value.startScale}배 크기에서 시작`;
   if (value.shift) return `제 너비의 ${value.shift * 100}%만큼 밀려나며`;
   return "";
@@ -53,7 +61,7 @@ const day = (read: string) => read.split("-").map(Number).join(". ") + ".";
 function say(id: WordId, value: Value): string {
   const move = exact(moveOf(value), true), more = besides(value);
   const what = value.gapMs ? `간격 ${value.gapMs}ms, 하나는 ${move}` : value.turnDeg ? `한 바퀴 ${move}` : move;
-  return [WORD_COPY[id].ask, more ? `${what}, ${more}` : what, `공개한 곳: ${value.company} ${value.system}, ${value.source.url} (${day(value.read)} 확인)`, WORD_COPY[id].calm].join("\n");
+  return [WORD_COPY[id].ask, more ? `${what}, ${more}` : what, ...pressRule(value), `공개한 곳: ${value.company} ${value.system}, ${value.source.url} (${day(value.read)} 확인)`, WORD_COPY[id].calm].join("\n");
 }
 
 function row(id: WordId, value: Value): Row {

@@ -51,9 +51,12 @@ describe("the sentence to copy", () => {
       "공개한 곳: 당근 SEED Design, https://unpkg.com/@seed-design/rootage-artifacts@3.6.3/__generated__/components/bottom-sheet.json (2027. 1. 1. 확인)",
       "움직임 줄이기를 켠 사람에게는 움직이지 않고 흐리게만 나타나게 해 주세요.",
     ]);
-    expect(own("tap", "pressKarrot")[1]).toBe("150ms, cubic-bezier(0, 0, 0.15, 1), 높이가 2px 줄게 (120 × 48px 버튼이면 0.958배)");
+    // A press that depends on the size says how, and not only what one size comes to.
+    expect(own("tap", "pressKarrot").slice(1, 3)).toEqual(["150ms, cubic-bezier(0, 0, 0.15, 1)", "크기는 (기준 - 2px) ÷ 기준 배로 줄여 주세요. 기준은 높이, 폭 ÷ 4, 24px 가운데 가장 큰 값입니다. 120 × 48px 버튼이면 0.958배입니다."]);
+    expect(own("tap", "pressAdobe")[2]).toBe("원근 거리를 높이, 폭 ÷ 3, 24px 가운데 가장 큰 값으로 두고 2px 뒤로 밀어 주세요. 120 × 48px 버튼이면 0.96배입니다.");
     expect(own("tap", "pressTossDown")[1]).toBe("stiffness 1000, damping 55, mass 1, 0.96배로 작아지게, 손을 떼면 stiffness 800, damping 55, mass 1");
-    expect(own("pop", "tipToss")[1]).toBe("stiffness 800, damping 55, mass 1, 1.25배까지 커진 다음 제 크기로 (stiffness 300, damping 15, mass 1)");
+    expect(own("pop", "tipToss")[1]).toBe("stiffness 800, damping 55, mass 1, 0에서 1.25배까지 커진 다음 제 크기로 (stiffness 300, damping 15, mass 1)");
+    expect(own("roll", "cycleIn")[1]).toBe("400ms, cubic-bezier(0.65, 0, 0.35, 1), 글자 사이 간격 110ms(저희가 고른 값)");
     expect(own("roll", "staggerFluent")[1]).toBe("간격 100ms, 하나는 200ms, cubic-bezier(0, 0, 0, 1)");
     for (const { id } of WORDS) for (const { say } of ROWS[id]) expect(say).not.toMatch(/undefined|NaN|null/);
   });
