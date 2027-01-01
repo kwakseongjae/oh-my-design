@@ -10,8 +10,8 @@
   "faint": "할인 전 가격, 후기 수",
   "border": "테두리 버튼의 선",
   "hairline": "검색어 아래의 선",
-  "primary": "휴대폰 베스트 화면의 상단 바, 고른 상점, 데스크톱 검색창의 테두리",
-  "action": "상품 화면의 버튼, 고른 탭과 그 아래 선",
+  "primary": "휴대폰 베스트 화면의 상단 바, 데스크톱에서 고른 상점과 검색창의 테두리",
+  "action": "상품 화면의 버튼, 휴대폰에서 고른 상점, 고른 탭과 그 아래 선",
   "rank": "검색어의 순위",
   "coupon": "사진 위의 쿠폰 라벨",
   "discount": "할인율",
@@ -72,7 +72,7 @@
   },
   "Add to cart, desktop": {
    "title": "담기 버튼, 데스크톱",
-   "use": "줄에 놓인 상품마다 사진 바로 아래에 있습니다.",
+   "use": "세로형 상품 카드에서 사진 바로 아래에 놓입니다. 글이 사진 옆에 오는 순위 상품에서는 가격 아래에 놓입니다.",
    "on": "canvas"
   },
   "See all, desktop": {
@@ -104,7 +104,7 @@
   "price before the discount": "24,000원",
   "coupon": "쿠폰",
   "place in the ranking": "3",
-  "a word about delivery": "주문 전에 한 번 더 확인할 배송지",
+  "a word about delivery": "주문 전에 확인해 주세요, 배송지와 연락처",
   "a word about the app": "이번 주에 장 볼 것을 미리 적어 두면 편해요",
   "name of the group": "국수",
   "word to search for": "제철 과일",
@@ -143,8 +143,8 @@
   "Bar at the foot of a product page, phone": {
    "a word about delivery": [
     {
-     "en": "Before you order, check the address",
-     "ko": "주문 전에 한 번 더 확인할 배송지"
+     "en": "Check before you order: address and phone",
+     "ko": "주문 전에 확인해 주세요, 배송지와 연락처"
     }
    ]
   },

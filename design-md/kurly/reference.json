@@ -112,12 +112,6 @@
         "captured": "2026-07-13"
       },
       {
-        "id": "new-products-probe-2026-10-16",
-        "kind": "product-surface",
-        "url": "https://www.kurly.com/collections/market-newproduct",
-        "captured": "2026-10-16"
-      },
-      {
         "id": "kurly-home-type",
         "kind": "product-surface",
         "url": "https://www.kurly.com/main",
@@ -692,13 +686,6 @@
         "method": "computed-style",
         "selector": "home::[data-omd-capture=\"92\"]",
         "captured": "2026-07-13"
-      },
-      "components.product-list-control.height": {
-        "surface_id": "new-products",
-        "source_id": "new-products-probe-2026-10-16",
-        "method": "computed-style",
-        "selector": "div.kpds_126comag.kpds_126coma9.kpds_ldmw17oq \"\" (20 x 20) via probe-component-states.mjs --match #ffffff matched on radius, padding, font-size, fg; locale ko-KR",
-        "captured": "2026-10-16"
       },
       "fonts.roles.sans": {
         "surface_id": "kurly-home-2026-12",

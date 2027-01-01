@@ -91,7 +91,7 @@
   },
   "Dialog before deleting, Bezier": {
    "title": "지우기 전에 묻는 창, 베지어",
-   "use": "무언가를 지우기 전에 한 번 더 묻습니다. 예시에서는 문장 길이만큼 넓고, 지우는 버튼은 빨갛고 맨 끝에 있습니다.",
+   "use": "무언가를 지우기 전에 한 번 더 묻습니다. 예시에서는 문장 길이만큼 넓고, 취소 버튼 둘레에 옅은 보라색 선이 보입니다. 지우는 버튼은 빨갛고 맨 끝에 있습니다.",
    "on": "#999999"
   }
  },
@@ -104,11 +104,11 @@
   "question": "물어보는 말",
   "name of the one who answers": "답하는 쪽",
   "answer": "답하는 말",
-  "name of the plan": "기본",
+  "name of the plan": "메모 연습장",
   "name of a group": "묶음 이름",
   "first thing in the group": "묶음의 첫째 항목",
   "thing in the plan": "들어 있는 항목",
-  "price of the plan": "12,000원",
+  "price of the plan": "예시 3천 원",
   "title of the article": "글 제목",
   "summary": "요약",
   "date and writer": "2027년 1월 1일 · 편집팀",
@@ -185,8 +185,8 @@
   "Plan, phone": {
    "name of the plan": [
     {
-     "en": "Basic",
-     "ko": "기본"
+     "en": "Notebook",
+     "ko": "메모 연습장"
     }
    ],
    "name of a group": [
@@ -229,6 +229,12 @@
     {
      "en": "Leave a comment",
      "ko": "댓글 남기기"
+    }
+   ],
+   "price of the plan": [
+    {
+     "en": "Example ₩3,000",
+     "ko": "예시 3천 원"
     }
    ]
   },
@@ -391,9 +397,6 @@
     "skip": true
    },
    "10": {
-    "skip": true
-   },
-   "11": {
     "skip": true
    }
   },

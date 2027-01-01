@@ -185,7 +185,6 @@ components:
     typography: 14px / 400 / 14px
     states: default captured; no pointer-state sample
     use: 'Button under a product on the new-products page, as read in July 2026. On the home page read in January 2027 its corners are rounder and its word heavier: see Add to cart, desktop.'
-    height: 20px
   compact-list-control:
     type: button
     backgroundColor: '#f7f7f7'
@@ -302,8 +301,8 @@ Kurly’s first-party material identifies stakeholder groups rather than providi
 - `hairline` (`#f4f4f4`): line under a searched word
 
 **Accents**
-- `primary` (`#5f0080`): bar at the top of the best sellers on a phone, chosen shop, edge of the search field on a desktop
-- `action` (`#672091`): button of a product page, chosen tab and the line under it
+- `primary` (`#5f0080`): bar at the top of the best sellers on a phone; on a desktop the chosen shop and the edge of the search field
+- `action` (`#672091`): button of a product page; on a phone the chosen shop, the chosen tab and the line under it
 - `rank` (`#8d4cc4`): place of a word among the searches
 - `coupon` (`#bd76ff`): coupon label on a photograph
 
@@ -384,7 +383,7 @@ The page asks for Pretendard, then the device's faces, and serves its own cut of
 
 ### Responsive Behavior
 
-On a desktop the home page sets four products in a row; on a phone the best sellers stand two by two. The menu of the desktop top bar becomes a row of tabs under the purple bar, and four signs without words stand at the foot of the phone page. The widths at which this changes were not read.
+Two different pages were read, so how one page changes with the width is not known. On a desktop the ordinary products of the home page stand four in a row. On a phone the page of the best sellers sets its products two by two; a row of tabs stands under its purple bar, and four signs without words stand at its foot.
 
 ## Elevation & Depth
 
@@ -398,7 +397,7 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 
 ## Motion & Easing
 
-No motion duration, easing curve, or transition was captured. The hover and pressed samples establish resulting computed styles for the category tab and the header navigation links only; they do not establish motion behavior.
+No motion duration, easing curve, or transition was captured. The hover and pressed samples, of the category tab and the header navigation links in July 2026 and of the chosen chip of a ranking in January 2027, establish resulting computed styles only; they do not establish motion behavior. The states of the chip stand under Main button and field.
 
 ## Components
 
@@ -521,7 +520,7 @@ A round picture and a word; a row of them leads to the groups of the best seller
 
 ### Add to cart, desktop
 
-Under the photograph of every product in a row.
+Straight under the photograph on the upright cards, where the words stand below. In a ranking, where the words stand beside the photograph, it comes under the price.
 
 - part: 249px × 36px · content in the middle · gap 5px · row · fill canvas · line 1px solid border · corner 6px
   - icon (shopping-cart, bold): 15px × 14px · foreground-strong
@@ -561,7 +560,7 @@ One of ten words in two columns: a purple number, the word and a thin line below
 
 ### Main button and field
 
-- Button "간편식 TOP50", 109 × 40px, desktop: hover: fill linear-gradient(0deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.06)); pressed: fill linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)); focus: ring 2px solid primary 2px away.
+- Button "간편식 TOP50", the chosen chip of a ranking, 109 × 40px, desktop: hover: fill linear-gradient(0deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.06)); pressed: fill linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)); focus: ring 2px solid primary 2px away.
 
 ### Category navigation
 
@@ -627,13 +626,13 @@ One of ten words in two columns: a purple number, the word and a thin line below
 
 ### States
 
-The collector recorded hover and pressed samples for one inactive category tab and for six header navigation links on each of two surfaces, and a form-input error sample. Corrected 2026-09-29: the July text said category-tab only; the header-link frames were in the same bundle. All other product states need direct surface evidence before specification.
+In July 2026 the collector recorded hover and pressed samples for one inactive category tab and for six header navigation links on each of two surfaces, and a form-input error sample. Corrected 2026-09-29: the July text said category-tab only; the header-link frames were in the same bundle. In January 2027 the chosen chip of a ranking on the home page was read as well. All other product states need direct surface evidence before specification.
 
 | Category | Evidence status |
 |----------|-----------------|
 | Default category tab | Inactive and selected values captured |
-| Hover | Inactive category tab: `#b5b5b5` 18px/400 → `#5f0080` 18px/500. Header navigation links: `#464c52` → `#5f0080`, with the 1px bottom border turning from transparent to `#5f0080` |
-| Pressed | The same values as hover, for both controls |
+| Hover | July 2026: inactive category tab `#b5b5b5` 18px/400 → `#5f0080` 18px/500; header navigation links `#464c52` → `#5f0080`, with the 1px bottom border turning from transparent to `#5f0080`. January 2027: the chosen chip of a ranking on the home page gets a layer of 6% black, given under Main button and field |
+| Pressed | July 2026: the same values as hover, for both controls. January 2027: the chip gets a layer of 10% black |
 | Error | Captured for a form input; retained computed values matched the default sample |
 | Empty | Not observed in the captured routes |
 | Loading | Not observed in the captured routes |
@@ -646,7 +645,7 @@ The collector recorded hover and pressed samples for one inactive category tab a
 
 ### Do
 
-- Use `#5f0080` for the bar at the top of the phone page, the chosen shop and the edge of the search field. The button of a product page is another purple, `action`.
+- Use `#5f0080` for the bar at the top of the phone page and, on a desktop, for the chosen shop and the edge of the search field. On a phone the chosen shop, the chosen tab and the button of a product page are another purple, `action`.
 - Use Pretendard where this reference needs the captured product-surface UI family.
 - Keep the observed new-products article wrapper flat unless another surface supplies a measured treatment.
 - Preserve the selector and state boundaries for category-tab and header-navigation hover/pressed and form-input error evidence.

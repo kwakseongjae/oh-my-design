@@ -269,14 +269,14 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Channel Talk's site opens with a photograph and speech bubbles of clouded glass, then goes on in white and warm grey with black, fully rounded buttons; its product system Bezier is another look, small and violet.
+Channel Talk's site opens with a photograph and speech bubbles of clouded glass, then goes on in white and warm grey with a black, fully rounded main button; its product system Bezier is another look, small and violet.
 
 On the home page a person looks at a phone under a blue sky; white words stand at the left and two bubbles of clouded glass lie over the picture. Below it the page turns white. On a desktop headings are heavy, close and mostly centred; panels are a warm grey without an edge and with large corners, and one black band compares Channel's answer with others, its own column in pale violet. The main button is a black pill; over the photograph the one in the top bar is white. Plans stand in white cards with a fine warm edge. Bezier, the company's published system for its product, works with low controls, slightly rounded corners and one violet for what one can do; what is switched on is green.
 
 - The opening is a photograph over the whole window, and the product appears in it as two speech bubbles instead of a picture of a screen.
-- On the pages read the main button is black and fully rounded. Violet stays with the logo, the strip above the top bar and the column of Channel in the table.
+- The main button in the body of the home page is black and fully rounded, and so are the filled buttons of the plans. Others are not: the first plan has an outlined button, and over the photograph the one in the top bar is white. Violet stays with the logo, the strip above the top bar and the column of Channel in the table.
 - Panels are kept apart by a warm grey ground and large corners; the ones read have no shadow.
-- Site and product system do not share their buttons: pills in black on the site, low violet buttons with slightly rounded corners in Bezier.
+- Site and product system do not share their buttons: fully rounded ones on the pages read, low violet ones with slightly rounded corners in Bezier.
 
 This is our reading of the screens, not the company's own words.
 
@@ -373,9 +373,9 @@ Published in the tokens of the library, without a line height to go with each.
 | Evidence class | Resolution |
 |---|---|
 | Official product-use | Bezier is an official product design-system implementation, but the inspected repository context is not treated as proof for every current private app surface. |
-| Live surface-use | Pretendard loaded/high with 484 visible uses on marketing; Inter aliases loaded/high with 581 combined visible uses on product docs. In January 2027 the home page asks for Pretendard, while the plans and the blog on the same site ask for Inter and, for Hangul, Noto Sans KR. |
+| Live surface-use | Pretendard loaded/high with 484 visible uses on marketing; Inter aliases loaded/high with 581 combined visible uses on product docs, both as read in July 2026. In January 2027 the home page asks for Pretendard; the plans and the blog on the same site ask for Inter and, for Hangul, Noto Sans KR, and NotoSansKR 400 and 700 were loaded on both (400 on the home page too). Which face drew each Hangul letter was not checked. |
 | Official distributed asset | No Channel-exclusive redistributable brand font is promoted. |
-| Declared-only | NotoSansKR, Poppins, fallback faces, and unused locale declarations remain metadata only. |
+| Declared-only | As read in July 2026: NotoSansKR, Poppins, fallback faces, and unused locale declarations, kept as metadata only. In January 2027 NotoSansKR was loaded, as said above. |
 | Unresolved | Authenticated app overrides and unobserved locale behavior remain unresolved. |
 
 `NotoSansJP` was loaded for one visible body use and remains a surface-local observation, not the universal family. No BildV5 declaration or visible use appeared in the fresh capture, so it is omitted.
@@ -486,7 +486,6 @@ A photograph fills the window: a person with a phone under a blue sky. At the le
             - text (name of the one who answers): 11.36px/400 line 23.95px track -0.11px · #f9f9f7 · opacity 0.7
           - text (answer): 15.31px/400 line 23.95px track -0.11px · #f9f9f7 · 2 lines
     - picture (drawing: edge of a pill, wide, by the company): 249.6px × 32px · corner round · laid over at top 147px middle
-    - picture (drawing: thin frame over the picture, tall, by the company): 470px × 558px · corner 35px · laid over at bottom 0px middle
     - picture (drawing: thin frame over the picture, tall, by the company): 470px × 558px · corner 35px · laid over at bottom 0px middle
 
 ### Main button, home page
@@ -624,7 +623,7 @@ The chosen one is a green ring with a white middle, the others a grey ring.
 
 ### Dialog before deleting, Bezier
 
-Asks once more before something is deleted. In the example it is as wide as its sentence; the button that deletes is red and stands last.
+Asks once more before something is deleted. In the example it is as wide as its sentence, and a pale violet line is seen around the button that goes back. The button that deletes is red and stands last.
 
 - part: 835.6px × 156px · pad 24px · gap 12px · fill canvas · corner 20px · shadow rgba(0, 0, 0, 0.08) 0px 4px 24px 0px, rgba(0, 0, 0, 0.05) 0px 0px 2px 1px, rgba(255, 255, 255, 0.12) 0px 0px 2px 0px inset
   - text (what is asked): 16px/700 line 24px track -0.1px · rgba(0, 0, 0, 0.85)
@@ -638,7 +637,7 @@ Asks once more before something is deleted. In the example it is as wide as its 
 ### Main button and field
 
 - Button "무료로 시작하기", 156 × 52px, desktop: hover: no change; pressed: transform matrix(0.97, 0, 0, 0.97, 0, 0); focus: no change.
-- Button "무료로 시작하기", 308 × 44px, phone: pressed: no change; focus: ring solid rgba(0, 73, 162, 0.28) 3px away.
+- Button "무료로 시작하기", the black filled button of a plan, not the outlined one of the first plan, 308 × 44px, phone: pressed: no change; focus: ring solid rgba(0, 73, 162, 0.28) 3px away.
 
 ### Components read in July and September 2026
 
@@ -715,7 +714,8 @@ render utilities rather than components — `AppProvider`, `ThemeProvider`, `Fea
 
 Button, FormControl, ListItem, Tabs, RadioGroup and ConfirmModal were read on 1 January 2027 in the public
 examples of the package and stand above, each with Bezier in its title. They are examples of the library, not screens of
-the signed-in product. For every other name below no value, state or geometry is asserted. The components of the
+the signed-in product. Of Switch only one colour was taken, that of a switch that is on (`bezier-on`). For every other name
+below no value, state or geometry is asserted. The components of the
 marketing and documentation pages were read on `channel.io` and `docs.channel.io`, a different evidence domain from the
 package.
 
@@ -742,8 +742,9 @@ The July capture safely observed the marketing tab's selected state; its documen
 
 ### Do
 - Use current surface-local evidence and label marketing versus documentation roles.
-- Make the main button of the marketing pages `#000000`, with fully round ends.
-- Keep the warm grey ground, black fully rounded buttons and large corners together on marketing surfaces.
+- Make the main button in the body of the home page `#000000`, with fully round ends.
+- The first plan has an outlined button, the plans after it a black filled one: do not make every button of the marketing surfaces black.
+- On the surface of the home page keep the warm grey ground, the large corners and the black, fully rounded main button together.
 - Preserve Bezier as official system history and implementation context.
 
 ### Don't
@@ -758,7 +759,7 @@ Official Channel Talk writing centers customers, conversations, and practical op
 
 ## Agent Prompt Guide
 
-> Build a page in the look of channel.io: a photograph over the whole first window with a white sentence at the left and two speech bubbles of clouded glass over it, then white ground, heavy headings in the middle, warm grey panels without an edge and with large corners, and black, fully rounded buttons. The home page is set in Pretendard, the plans and the blog in Inter with Noto Sans KR. For a tool in the look of the product use Bezier instead: low controls, slightly rounded corners, one violet for actions and green for what is on, set in Inter. Use the documentation scale for documentation-like pages. Do not draw inbox screens as if they were Channel Talk's: none was read.
+> Build a page in the look of channel.io: a photograph over the whole first window with a white sentence at the left and two speech bubbles of clouded glass over it, then white ground, heavy headings in the middle, warm grey panels without an edge and with large corners, and a black, fully rounded main button. The home page asks for Pretendard; the plans and the blog ask for Inter and, for Hangul, Noto Sans KR. For a tool in the look of the product use Bezier instead: low controls, slightly rounded corners, one violet for actions and green for what is on, set in Inter. Use the documentation scale for documentation-like pages. Do not draw inbox screens as if they were Channel Talk's: none was read.
 
 ## Governance
 

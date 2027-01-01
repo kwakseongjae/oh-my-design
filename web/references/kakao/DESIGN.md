@@ -421,8 +421,8 @@ The pages are white and wide apart. In a list a story is a pale grey card withou
 
 - In the lists of stories a card has its words above and its picture below, and the picture touches the edges of the card. The featured story stands side by side on a desktop and has its picture on top on a phone.
 - What is chosen is black with white words, in the menu, in the row of topics and on the story page of both widths.
-- A small sign with depth and several colours stands beside the title of a page and beside the label of a card: a cone for the stories, a map for the history, a megaphone for a press release.
-- The history is one thin line with a black dot for each year; under three lines a grey pill opens the rest of the year.
+- Small signs with depth and several colours stand beside the title of two pages: a cone for the stories, which also marks the label of each story card, and a map for the history.
+- The history is one thin line with a black dot for each year. Under the year 2026 three items were seen, each in two lines, and below them a grey pill with the word for more.
 
 This is our reading of the screens, not the company's own words.
 
@@ -576,7 +576,7 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 ### Pictures
 
 - Photo, in Story card, desktop; Featured story, desktop: Photos and stills of Kakao's own stories, often with large letters set into the picture; they end at the rounded corners of the card.
-- Drawing, in titles and story cards: Small signs with depth in several colours: a cone, a map, a megaphone.
+- Drawing, in titles and story cards: Small signs with depth in several colours: a cone for the stories and a map for the history.
 
 ### Responsive Behavior
 
@@ -620,7 +620,7 @@ Chooses the topic of the stories below. The chosen one is black, the others are 
 
 ### Story card, desktop
 
-One story. Three stand side by side on a white ground. The sign and the label say what it is about, the title takes up to three lines, and the picture closes the card. 3 stand beside each other.
+One story. Three stand side by side on a white ground. The sign and the label say what it is about, and the title takes up to three lines. The tags stay in one line, and the last one ends in dots when there is no room. At the foot a picture fills the card from edge to edge. 3 stand beside each other.
 
 - part: 408px × 502px · pad 32px 0px 0px · gap 16px · fill surface-card · corner 16px
   - row: gap 8px · pushed apart after 2 · set in 32px 42px
@@ -635,7 +635,7 @@ One story. Three stand side by side on a white ground. The sign and the label sa
 
 ### Featured story, desktop
 
-A white card as wide as the page, on a pale grey band: words at the left, a picture over the right half and more.
+A white card as wide as the content of the page, on a pale grey band: words at the left, a picture over the right half and more.
 
 - part: 1296px × 416px · pad 0px 0px 0px 40px · pushed apart · row · fill canvas · corner 24px
   - column: gap 19px
@@ -682,9 +682,9 @@ On the page where the company presents KakaoTalk: a title and three grey lines i
   - text (what it does): service-body · foreground-secondary · 3 lines · centre
   - picture (drawing: framed list of conversations, tall, by the company): 186px × 393.8px · corner 17px · centre · 48px after the one before
 
-### Button that opens the rest, phone
+### See more button, phone
 
-A grey pill under the lines of a year.
+A grey pill with a small chevron, under the first items of a year in the history.
 
 - part: 99.6px × 42px · content in the middle · gap 7px · row · fill surface · corner round
   - text "더보기": button · #000000
@@ -714,7 +714,7 @@ A grey pill with one word; several stand in a row. 4 stand beside each other, 6p
 
 ### Main button and field
 
-- Field "1", 76 × 42px, desktop: hover: no change; focus: line #000000.
+- Field "1", the box for a page number under the list of stories, of whose edge only the top and the foot were measured, 76 × 42px, desktop: hover: no change; focus: line #000000.
 
 ### Kakao Login Button
 - Background: `#fee500`
