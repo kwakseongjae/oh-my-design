@@ -310,6 +310,21 @@ describe("a sign and the room it stands in", () => {
   it("is refused where it would take letters with it", () => { folder({ parts: [{ ...part(310, 96, [{ ...named, shape: [78, 27, 149, 16] }]), x: 10, y: 100 }] }); expect(compile({ parts: [{ ...reading.parts[0], marks: { 1: { own: true } } }] }).wrong.join()).toContain("letters stand in what this calls a sign"); folder(); });
 });
 
+describe("a title above a full row", () => {
+  it("that stands left is not in the middle, though the row leaves as much room on both sides", () => {
+    const title = { box: [24, 25, 157, 28], z: 2, text: { family: "Pretendard", size: 22, weight: 700, line: 31, track: 0, color: "#333d4b", on: "#ffffff", runs: [[24, 25, 157, 28, "A title", 3]] } }, button = (x: number, z: number) => ({ box: [x, 71, 126, 48], z, fill: "#3182f6", radius: 14 }), lines = (words: object) => toLines(insideOf({ id: 1, kind: "x", n: 1, x: 0, y: 0, w: 300, h: 143, on: "#ffffff", tree: { box: [0, 0, 300, 143], z: 1, children: [words, button(20, 4), button(154, 5)] } } as Any));
+    const left = lines(title); expect(left[0]).not.toContain("content in the middle"); expect(left[0]).toContain("20px"); expect(left[1]).toMatch(/text \(title\).*set in 4px$/); expect(lines({ ...title, box: [72, 25, 156, 28], text: { ...title.text, runs: [[72, 25, 156, 28, "A title", 3]] } })[0]).toContain("content in the middle");
+  });
+});
+
+describe("a part that the plan names on a page of documentation", () => {
+  it("is looked at first, however full the other pages are, and leaves them some places", () => {
+    const filled = (id: number, kind: string, w = 300) => ({ ...card(id, w, 90 + id * 9, id, `Word ${id}`, 100 + id * 900, kind) }), many = Array.from({ length: 9 }, (_, i) => filled(i + 1, "panel")).concat(Array.from({ length: 6 }, (_, i) => filled(i + 10, "card")), ["header", "navigation", "tabs", "hero", "search", "footer", "stays in place", "row"].flatMap((kind, k) => [filled(20 + 2 * k, kind), filled(21 + 2 * k, kind)])), names = Array.from({ length: 16 }, (_, i) => `kit-${i}`), d = { page: { ground: "#ffffff" }, surfaces: [], texts: [], vars: {} };
+    const of = (parts: string[]) => { const { parts: seen } = lookOf([{ id: "home", kind: "product", d: { ...d, parts: many } }, { id: "kit", kind: "design-system", parts, d: { ...d, parts: parts.flatMap((kind, i) => [filled(2 * i + 1, kind, 60), filled(2 * i + 2, kind, 50)]) } }] as Any) as Any; return seen.map((p: Any) => p.screen); };
+    expect(of(names)).toEqual([...Array(32).fill("kit"), ...Array(12).fill("home")]); expect(of(names.slice(0, 2)).slice(0, 5)).toEqual(["kit", "kit", "kit", "kit", "home"]); expect(of([])).toHaveLength(31);
+  });
+});
+
 describe("a part that does not fill its frame", () => {
   const words = (x: number, y: number) => ({ box: [x, y, 60, 18], z: 3, text: { family: "Pretendard, sans-serif", size: 14, weight: 700, line: 18, track: 0, color: "#111111", on: "#ffffff", own: true, runs: [[x, y, 60, 18, "Book now", 3]] } }), SHADE = "rgba(0, 120, 255, 0.2) 0px 4px 12px 0px";
   const said = (w: number, h: number, tree: object) => toLines(insideOf({ id: 1, kind: "stays in place", n: 1, x: 0, y: 0, w, h, on: "#ffffff", tree: { z: 1, ...tree } }));

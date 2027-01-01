@@ -18,7 +18,7 @@ import { insideOf } from "./inside.mjs";
 import { drawMarks } from "./marks.mjs";
 import { WEB } from "./page-model.mjs";
 
-const MOST = 8192, round = (n) => Math.round(n * 10) / 10, pct = (n) => (n >= 0.0995 ? `${Math.round(n * 100)}%` : `${round(n * 100)}%`), fold = (map, key, make) => map.get(key) ?? map.set(key, make()).get(key);
+const MOST = 8192, OWN = 12, round = (n) => Math.round(n * 10) / 10, pct = (n) => (n >= 0.0995 ? `${Math.round(n * 100)}%` : `${round(n * 100)}%`), fold = (map, key, make) => map.get(key) ?? map.set(key, make()).get(key);
 export const hashOf = (file) => createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 16);
 
 export function screensOf(home) {
@@ -58,9 +58,9 @@ function stepsOf(screens) {
 }
 
 const HOLDS = ["panel", "header", "search", "footer", "navigation", "tabs", "hero", "dialog", "stays in place"], RANK = ["header", "search", "navigation", "tabs", "hero", "panel", "card", "field", "button", "row", "tile", "shortcut", "stays in place", "chip or tab", "icon button", "footer", "item", "dialog"];
-/** The parts a reader is asked about: none that only stands inside another, none that is plain words, one of each dress. */
+/** The parts a reader is asked about: none that only stands inside another, none that is plain words, one of each dress. Those the plan names on a page of documentation come first, and `named` says how many they are. */
 function partsOf(screens) {
-  const kept = [];
+  const kept = [], asked = new Set(screens.flatMap((s) => s.parts ?? []));
   for (const { id, d } of screens) {
     const holds = (q, p) => q !== p && !q.fixed === !p.fixed && q.w * q.h > p.w * p.h * 1.02 && p.x >= q.x - 2 && p.y >= q.y - 2 && p.x + p.w <= q.x + q.w + 2 && p.y + p.h <= q.y + q.h + 2;
     for (const p of d.parts) {
@@ -72,8 +72,8 @@ function partsOf(screens) {
     }
   }
   const room = { header: 3, search: 2, navigation: 2, tabs: 2, hero: 2, panel: 9, card: 6, field: 2, button: 5, row: 2, tile: 1, shortcut: 1, "stays in place": 3, "chip or tab": 3, "icon button": 2, footer: 2 }, had = {};
-  const rank = (p) => (RANK.includes(p.kind) ? RANK.indexOf(p.kind) : RANK.length); // what a system documents comes after the product's own
-  return kept.sort((a, b) => rank(a) - rank(b) || b.n * b.w * b.h - a.n * a.w * a.h).filter((p) => (had[p.kind] = (had[p.kind] ?? 0) + 1) <= (room[p.kind] ?? 2));
+  const rank = (p) => (asked.has(p.kind) ? -1 : RANK.includes(p.kind) ? RANK.indexOf(p.kind) : RANK.length);
+  const list = kept.sort((a, b) => rank(a) - rank(b) || b.n * b.w * b.h - a.n * a.w * a.h).filter((p) => (had[p.kind] = (had[p.kind] ?? 0) + 1) <= (room[p.kind] ?? 2)); return { list, named: list.filter((p) => asked.has(p.kind)).length };
 }
 /** What tells a part from its neighbours when the page is read again. The words and marks of a reading are numbered: another count of them is another part. */
 export const partWas = (p) => { const inside = insideOf(p); return { kind: p.kind, w: p.w, h: p.h, y: p.y, fill: p.tree.fill, line: p.tree.line, open: slotsOf(inside).length, marks: marksOf(inside).length }; };
@@ -81,9 +81,9 @@ const texts = (n) => [...(n.kind === "text" ? [n] : []), ...(n.children ?? []).f
 export const slotsOf = (inside) => texts(inside).filter((t) => t.slot && !["price", "rate", "number", "date", "length", "address"].includes(t.slot));
 
 export function lookOf(screens) {
-  const seen = lived(screens), colours = coloursOf(seen).slice(0, 26).map((c, i) => ({ ...c, at: `c${i + 1}` })), steps = stepsOf(seen).filter((s) => s.share > 0.002).slice(0, 24).map((s, i) => ({ ...s, at: `t${i + 1}` })), parts = partsOf(screens).slice(0, 34).map((p, i) => ({ p: `p${i + 1}`, ...p }));
+  const seen = lived(screens), colours = coloursOf(seen).slice(0, 26).map((c, i) => ({ ...c, at: `c${i + 1}` })), steps = stepsOf(seen).filter((s) => s.share > 0.002).slice(0, 24).map((s, i) => ({ ...s, at: `t${i + 1}` })), { list, named } = partsOf(screens), /* however many are named, the product's own have some places */ least = named && named + OWN, parts = list.slice(0, Math.max(34, least)).map((p, i) => ({ p: `p${i + 1}`, ...p }));
   const names = new Map(); for (const { d } of screens) for (const [k, v] of Object.entries(d.vars)) { const m = /^#([0-9a-f]{3,8})$/i.exec(v.trim()); const hex = m && (m[1].length === 3 ? "#" + [...m[1]].map((x) => x + x).join("") : v.trim()).toLowerCase(); if (hex) { const had = names.get(hex); if (!had || k.length < had.length) names.set(hex, k); } }
-  return { colours: colours.map((c) => ({ ...c, name: names.get(c.value) })), steps, parts };
+  return { colours: colours.map((c) => ({ ...c, name: names.get(c.value) })), steps, parts, least };
 }
 
 function write8(screens, look) {
@@ -95,7 +95,7 @@ function write8(screens, look) {
     "", `## Type: size/weight, line, tracking, share of letters. Faces: ${families.map((f, i) => `${i + 1} ${f.slice(0, 40)}`).join("; ")}`, ...look.steps.slice(0, cut.t).map((s) => `${s.at} ${s.size}/${s.weight} ${s.line}${s.track ? ` ${s.track}` : ""} face ${families.indexOf(s.family) + 1} ${at(s.on)} ${pct(s.share)} ${s.tags.join(",")} ${s.ink} "${s.sample.slice(0, 14)}"`),
     "", "## Parts, numbered as in the pictures. After \"words\": what stands in each open place, 1, 2, 3 …", ...look.parts.slice(0, cut.p).map((p) => { const slots = slotsOf(p.inside); return `${p.p} ${short[p.screen]} ${p.kind}${p.n > 1 ? ` ×${p.n}` : ""} ${Math.round(p.w)}×${Math.round(p.h)}${p.stands?.beside > 1 ? `, ${p.stands.beside} side by side` : ""}${slots.length ? `; words ${slots.slice(0, cut.s).map((t, i) => `${i + 1} "${t.words.trim().slice(0, 9)}"`).join(" ")}` : ""}`; }),
   ].join("\n") + "\n";
-  let cut = { c: 26, w: 2, t: 24, p: 34, s: 7 }, out = text(cut); for (const next of [{ s: 5 }, { w: 1 }, { t: 20 }, { c: 22 }, { s: 4 }, { p: 26 }, { t: 17 }, { c: 19 }, { p: 22 }]) { if (Buffer.byteLength(out) <= MOST) break; cut = { ...cut, ...next }; out = text(cut); }
+  let cut = { c: 26, w: 2, t: 24, p: Math.max(34, look.least), s: 7 }, out = text(cut); for (const next of [{ s: 5 }, { w: 1 }, { t: 20 }, { c: 22 }, { s: 4 }, { p: 26 }, { t: 17 }, { c: 19 }, { p: 22 }]) { if (Buffer.byteLength(out) <= MOST) break; cut = { ...cut, ...next, ...(next.p && { p: Math.max(next.p, look.least) }) }; out = text(cut); }
   return { out, cut };
 }
 
