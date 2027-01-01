@@ -106,6 +106,18 @@ describe("a part in words", () => {
     // One line is as wide as its words; of two texts that turn over neither has the room alone; words that stand in the middle have none.
     expect(note(["One line"]).join("\n")).not.toContain("full"); const two = of(600, 60, [said([20, 9, 200, 42], ["Over two", "lines"]), said([240, 9, 200, 42], ["Over two", "as well"]), { box: [460, 0, 120, 60], z: 2, fill: "#dddddd" }]); expect(two.join("\n")).not.toContain("full");
   });
+  it("keeps a label beside all the lines that belong to it, each at the edge it has on the page, however long the words of the day are", () => {
+    const said = (box: number[], words: string[], ends = 30) => ({ box, z: 3, text: { ...type, color: "#333333", runs: words.map((w, i) => [box[0], box[1] + i * 22, box[2] - ends, 22, w, 3]) } }), group = (box: number[], children: object[]) => ({ box, z: 1, children });
+    const of = (children: object[], h = 260) => toLines(insideOf({ ...button, w: 360, h, on: "#ffffff", tree: group([0, 0, 360, h], children) })), year = said([0, 0, 360, 40], ["2026"], 280), more = { box: [120, 220, 100, 40], z: 2, fill: "#eeeeee", radius: 20, children: [text([140, 230, 60, 20], "More", { own: true, color: "#333333" })] };
+    // One month, three pieces of news on two lines each: one row, and the button under it stands for itself.
+    const month = of([year, group([0, 60, 360, 200], [said([0, 60, 40, 22], ["May"], 8), group([50, 60, 310, 150], [0, 1, 2].map((i) => said([50, 60 + i * 53, 310, 44], ["News of the day that", "goes on"], 6))), more])]);
+    expect(month.slice(1, 7)).toEqual([expect.stringContaining("text (number)"), "  - row: gap 10px", "    - box: 40px × 21px · top", expect.stringContaining("text (title)"), "    - column: gap 10px", expect.stringMatching(/^ {6}- 3 × text \(.+ · 2 lines$/)]); expect(month[7]).toContain("box: 100px × 40px");
+    // Three months, one line each: every line begins behind the room of its month, also in the longest row.
+    const row = (i: number, name: string, ends: number, news: number) => group([0, 60 + i * 40, 360, 22], [said([0, 60 + i * 40, 40, 22], [name], ends), said([50, 60 + i * 40, news, 22], ["News"], 0)]), year3 = of([year, row(0, "Dec", 8, 140), row(1, "November", 0, 210), row(2, "Oct", 9, 110)], 162);
+    expect(year3.slice(2, 5)).toEqual([expect.stringMatching(/^ {2}- 3 × row: gap 10px/), "    - box: 40px × 21px", expect.stringContaining("text (title)")]); expect(year3.join("\n")).not.toContain("pushed apart");
+    // A name at the left and its value at the edge are pushed apart, as before.
+    const fact = (i: number, name: string, w: number) => group([0, i * 40, 360, 22], [said([0, i * 40, 100, 22], [name], 50), said([360 - w, i * 40, w, 22], ["Value"], 0)]); expect(of([fact(0, "Size", 90), fact(1, "Weight", 60), fact(2, "Colour", 120)], 102).join("\n")).toContain("3 × row: full · pushed apart");
+  });
   it("names a published colour, and gives another one by its value", () => expect(toLines(insideOf(button), { color: (v: string) => (v === "#0a7f3f" ? "green" : undefined) })[0]).toContain("fill green"));
 });
 

@@ -124,13 +124,26 @@ function roomsOf(groups) {
   for (const [k, g] of groups.entries()) { cells.at(-1).push(...g); if (ends[k] && k < groups.length - 1) { if (ends[k] > Math.min(...groups[k + 1].map((x) => x.box[0])) + 1) return null; cells.push([]); } }
   const made = cells.map((items, k) => { const b = bounds(items.map((x) => x.box)); return { items, box: [b[0], b[1], ends.filter(Boolean)[k] - b[0], b[3]] }; }); return made.every(({ items, box }) => items.length > 1 && near(box[2], made[0].box[2], 1)) ? made : null;
 }
+/**
+ * A short label beside several things under each other, a month and its news: the page keeps them in one wrapper, and they stay
+ * one row, though the label ends before the first of them does and the bands between the others go through. `kept`: what the page
+ * keeps together, by the place in the path at which the whole of this splits up.
+ */
+function labelled(rows, slack, kept) {
+  const one = (all) => { const sides = split(all, 0, slack), [label, beside] = sides; if (sides.length !== 2 || label.length !== 1 || label[0].kind !== "text" || label[0].rows !== 1) return false; const /* a sign that lies in the words of one is no thing of its own */ things = beside.filter((it) => !(it.kind === "icon" && beside.some((o) => o !== it && over(o.box, it.box) > 0))); return things.length > 1 && things.every((it) => near(it.box[0], things[0].box[0])) && split(things, 1, slack).length === things.length; };
+  const out = []; for (let k = 0; k < rows.length; k++) {
+    const key = rows[k][0].path?.[kept], holds = (g) => key !== undefined && g.every((it) => it.path?.[kept] === key); let to = k; if (holds(rows[k])) while (to + 1 < rows.length && holds(rows[to + 1])) to++;
+    while (to > k && !one(rows.slice(k, to + 1).flat())) to--; out.push(rows.slice(k, to + 1).flat()); k = to;
+  }
+  return out;
+}
 /** Rows and columns out of boxes, by the empty bands between them; `lifted` takes what lies over them. */
 function lay(items, frame, lifted) {
   if (items.length === 1) return finish(items[0]);
   // Rows or columns first: the one that leaves together what the page itself keeps together.
   const shared = items.reduce((n, it) => { let k = 0; while (k < n && it.path?.[k] === items[0].path[k]) k++; return k; }, items[0].path?.length ?? 0), whole = (groups) => { const of = new Map(); return groups.every((g, at) => g.every((it) => { const key = it.path?.[shared]; if (key === undefined) return true; const was = of.get(key) ?? at; of.set(key, was); return was === at; })); };
   for (const slack of [0.5, 3, 7]) for (const i of split(items, 1, slack).length > 1 && split(items, 0, slack).length > 1 && !whole(split(items, 1, slack)) && whole(split(items, 0, slack)) ? [0, 1] : [1, 0]) {
-    const groups = split(items, i, slack); if (groups.length < 2) continue;
+    const bands_ = split(items, i, slack), groups = i === 1 && bands_.length > 2 ? labelled(bands_, slack, shared) : bands_; if (groups.length < 2) continue;
     const over_ = [], rooms = i === 0 && roomsOf(groups), cells = i === 0 && cellsOf(groups), all = (g) => bounds(g.map((x) => x.box)), children = rooms ? rooms.map(({ items, box }) => finish({ kind: "box", box, z: items[0].z, path: items[0].path, items })) : cells ? groups.map((g, k) => finish({ kind: "box", box: cells[k], z: g[0].z, path: g[0].path, items: g })) : groups.map((g) => lay(g, i === 1 ? [frame[0], all(g)[1], frame[2], all(g)[3]] : all(g), over_));
     // One box that covers a corner of what stands beside it is no neighbour: it lies over it.
     const corner = i === 0 ? groups.find((g, k) => k && g.length === 1 && g[0].kind === "box" && [2, 3].every((side) => cross(children[k - 1].box, g[0].box)[side] > 3)) : null; if (corner) { lifted.push({ ...corner[0], under: false }); for (const it of items) delete it.liesOn; return lay(items.filter((o) => o !== corner[0]), frame, lifted); }
@@ -164,8 +177,19 @@ function inside(items, frame, host) {
 function roomIn(node) {
   const kids = (node.flow ?? node.kind) === "row" ? (node.children ?? []) : [], ends = kids.slice(1).flatMap((next, i) => { const right = kids[i].box[0] + kids[i].box[2], room = Math.max(...textsOf(kids[i]).filter((t) => t.wide && !/center|right|end/.test(t.align ?? "")).map((t) => t.wide[0] + t.wide[2])); return room > right + 3 && room <= next.box[0] + 1 ? [i + 1] : []; }); return ends.length === 1 ? ends[0] : 0;
 }
-/** Rows under each other whose things begin at the same places are one kind: where one of them shows its room, the others have it too. */
-function shareRooms(kids) { const rows = kids.filter((k) => (k.flow ?? k.kind) === "row" && k.children?.length > 1), alike = (a, b) => a.children.length === b.children.length && a.children.every((k, i) => near(k.box[0], b.children[i].box[0])); for (const r of rows) r.room = roomIn(r); for (const r of rows) if (!r.room) r.room = rows.find((q) => q.room && alike(q, r))?.room ?? 0; }
+/** Whether a row ends where today's words do, and not at an edge: with words that begin at the left, or a sign right behind them, or a column of such words that turn over. */
+function endsInWords(row, edge) {
+  const [last, prev] = [row.children.at(-1), row.children.at(-2)], left = (t) => t?.kind === "text" && !/center|right|end/.test(t.align ?? ""), short = row.box[0] + row.box[2] < edge - 3;
+  return last.kind === "column" ? last.children.every(left) && last.children.some((t) => t.rows > 1) : short && (left(last) || (last.kind === "icon" && row.children.length > 2 && left(prev) && last.box[0] - prev.box[0] - prev.box[2] < prev.type.size * 1.2));
+}
+/**
+ * Rows under each other whose things begin at the same places are one kind: where one of them shows its room, the others have it
+ * too. A label in front of words that end somewhere has its room as a box: pushed apart, the words would end at the edge.
+ */
+function shareRooms(kids) {
+  const rows = kids.filter((k) => (k.flow ?? k.kind) === "row" && k.children?.length > 1), alike = (a, b) => a.children.length === b.children.length && a.children.every((k, i) => near(k.box[0], b.children[i].box[0])), edge = Math.max(...kids.map((k) => k.box[0] + k.box[2])); for (const r of rows) r.room = roomIn(r); for (const r of rows) if (!r.room) r.room = rows.find((q) => q.room && alike(q, r))?.room ?? 0;
+  const loose = rows.filter((r) => endsInWords(r, edge)), /* the longest of them ends at the edge, by its words as well */ labels = rows.filter((r) => r.room === 1 && r.children[0].kind === "text" && r.children[0].rows === 1 && (loose.includes(r) || loose.some((q) => alike(q, r)))); for (const r of labels) { const [label, next] = r.children, wide = label.wide ?? rows.map((q) => q.children[0]).find((q) => q.wide && near(q.box[0], label.box[0]))?.wide; if (!wide || wide[0] + wide[2] > next.box[0] + 1) continue; r.room = 0; r.children[0] = { kind: "box", flow: "column", z: label.z, path: label.path, box: [label.box[0], label.box[1], r1(wide[0] + wide[2] - label.box[0]), label.box[3]], children: [Object.assign(label, { full: [wide[0], wide[2]] })] }; }
+}
 
 /**
  * The one thing in a row that has the room the others leave, so that longer or shorter words in it move nothing beside it: a
