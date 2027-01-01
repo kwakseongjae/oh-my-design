@@ -2,15 +2,19 @@
 
 세션을 시작할 때 `scripts/context_restore.sh`가 이 파일을 낸다. 5,500바이트까지다(`scripts/check-session-docs.mjs`). 끝난 것은 `docs/archive/state/`로 글자 그대로 옮긴다. 방향은 `docs/ROADMAP.md`, 오너 몫은 `docs/AUTONOMY_LOOP.md` §1–2.
 
-## 지금 (2027-01-01 11:55)
+## 지금 (2027-01-01 13:55)
 
-보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-08`, 버전 `1798769726-d7fc`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v31/`).
+보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-09`, 버전 `1798778826-b19d`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v32/`).
 
-**오늘의 일은 전자책 「클로드 디자이너」 하나다.** 오너 10:38, 10:46: 사진과 영상을 지피티와 제미나이로 먼저 만들고 클로드가 얹는 책, 「과감」 수준, 뮤즈 부 추가. 11:43: 「좋네. 보고는 추천대로.」 → 표지 다(디자이너의 책상), 박스 가(입력칸 모양), 네 장 모두 한다. 비공개 폴더 `~/projects/claude-101-book`에서 `plan/feedback-0101.md`, `plan/packets/`, `manuscript/chapters.json`(42장)을 먼저 읽는다. 공개 저장소에 두지 않는다.
+**오늘의 일은 전자책 「클로드 디자이너」 하나다. 42장, 418쪽이 다 됐다.** 비공개 폴더 `~/projects/claude-101-book`(가지 draft, 원격 없음). 공개 저장소에 두지 않는다.
 
-**순서:** 본문(Astra가 묶음마다) → 그림 자르기(Neon) → 전체 조판 `node tools/book.mjs <이름> all` → 교열과 사실 확인 → 완성본을 보여 드림 → 오너의 「올려」 → 래피드 공개 → 스레드는 오너가 직접.
+**오너의 답을 기다린다(보고 페이지 다섯 가지):** 완성본을 팔지, 「클로드」라는 이름과 화면(Anthropic에 메일), 성재 님 이름으로 나가는 말, 래피드 상품 글, 스레드 글.
 
-**오너의 손을 기다리는 것:** Aside의 버셀 탭에 인증 숫자(붕어빵 게임 배포, 저장소 github.com/kwakseongjae/bungeoppang은 올림), 클로드에 구글 캘린더와 피그마 연결. 연결이 오면 `connect`, `morning`, `figma`를 시험하고 쓴다.
+**「올려」가 오면:** 래피드에 `build/클로드-디자이너.pdf`와 `private/sale/latpeed.md`의 글, 그림 셋(표지, 상품그림-결과, 1장 열 쪽)을 4,900원으로 올린다. 약관 동의와 본인 확인은 오너 몫. 주소가 나오면 스레드 댓글 4에 넣어 드린다. 스레드는 오너가 직접 올린다.
+
+**고칠 때:** `manuscript/`를 고치고 `node tools/book.mjs final-N all` → `tools/widow.py`, `tools/blank.py`, `tools/check.py` → 파일 정보(제목, 글쓴이)를 넣어 `~/Downloads/클로드-디자이너/`에 둔다.
+
+**공개한 것(오너가 11:43에 허락):** github.com/kwakseongjae/bungeoppang, https://bungeoppang-theta.vercel.app. 책 30장이 이 주소를 가리키니 지우지 않는다.
 
 **뮤즈의 주간 영상 한도는 이 일로 찼다**(1월 5일에 풀린다).
 
