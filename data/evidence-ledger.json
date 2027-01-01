@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 455,
-  "sources": 4211,
+  "sources": 4228,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
     "official-doc": 2005,
-    "product-surface": 1781
+    "product-surface": 1798
   },
   "references": {
     "1111": {
@@ -10224,9 +10224,21 @@
       ]
     },
     "hyundaicard": {
-      "checked": "2026-12-29",
+      "checked": "2027-01-01",
       "claims": 0,
       "sources": [
+        {
+          "id": "card-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.hyundaicard.com"
+        },
+        {
+          "id": "cards-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.hyundaicard.com"
+        },
         {
           "id": "collector-ceh",
           "kind": "product-surface",
@@ -10243,6 +10255,18 @@
           "id": "collector-home",
           "kind": "product-surface",
           "captured": "2026-07-13",
+          "host": "www.hyundaicard.com"
+        },
+        {
+          "id": "finance-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.hyundaicard.com"
+        },
+        {
+          "id": "home-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
           "host": "www.hyundaicard.com"
         },
         {
@@ -24840,7 +24864,7 @@
       ]
     },
     "toss": {
-      "checked": "2026-12-29",
+      "checked": "2027-01-01",
       "claims": 0,
       "sources": [
         {
@@ -24848,6 +24872,12 @@
           "kind": "official-doc",
           "captured": "2026-12-29",
           "host": "developers-apps-in-toss.toss.im"
+        },
+        {
+          "id": "home-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "toss.im"
         },
         {
           "id": "tds-agreement",
@@ -24865,6 +24895,12 @@
           "id": "tds-button-live",
           "kind": "official-doc",
           "captured": "2026-07-11",
+          "host": "tossmini-docs.toss.im"
+        },
+        {
+          "id": "tds-button-live-2027-01",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
           "host": "tossmini-docs.toss.im"
         },
         {
@@ -24886,15 +24922,63 @@
           "host": "developers-apps-in-toss.toss.im"
         },
         {
+          "id": "tds-keypad-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "tossmini-docs.toss.im"
+        },
+        {
+          "id": "tds-list-header-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "tossmini-docs.toss.im"
+        },
+        {
+          "id": "tds-list-row-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "tossmini-docs.toss.im"
+        },
+        {
           "id": "tds-overview-md",
           "kind": "official-doc",
           "captured": "2026-09-17",
           "host": "developers-apps-in-toss.toss.im"
         },
         {
+          "id": "tds-result-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "tossmini-docs.toss.im"
+        },
+        {
+          "id": "tds-tab-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "tossmini-docs.toss.im"
+        },
+        {
+          "id": "tds-table-row-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "tossmini-docs.toss.im"
+        },
+        {
           "id": "tds-text-field",
           "kind": "official-doc",
           "captured": "2026-07-11",
+          "host": "tossmini-docs.toss.im"
+        },
+        {
+          "id": "tds-text-field-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "tossmini-docs.toss.im"
+        },
+        {
+          "id": "tds-top-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
           "host": "tossmini-docs.toss.im"
         },
         {
@@ -25002,9 +25086,15 @@
       ]
     },
     "tossbank": {
-      "checked": "2026-12-29",
+      "checked": "2027-01-01",
       "claims": 0,
       "sources": [
+        {
+          "id": "account-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.tossbank.com"
+        },
         {
           "id": "bank-story",
           "kind": "official-doc",
@@ -25027,6 +25117,18 @@
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-12",
+          "host": "www.tossbank.com"
+        },
+        {
+          "id": "home-live-2027-01",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.tossbank.com"
+        },
+        {
+          "id": "loan-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
           "host": "www.tossbank.com"
         },
         {

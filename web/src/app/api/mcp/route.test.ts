@@ -401,7 +401,8 @@ it("answers the default toss token request whole, in a short form, and a named g
   expect(result.isError).not.toBe(true);
   const data = outputs.get_tokens.parse(result.structuredContent);
   expect(data.groups.colors.length).toBeGreaterThan(0);
-  expect(data.groups.typography.length).toBeGreaterThan(100);
+  // Every step is there; in a file this large the values of one step stand together.
+  expect(new Set(data.groups.typography.map((value) => value.path.split(".").slice(0, 2).join("."))).size).toBeGreaterThanOrEqual(49);
   expect(data).not.toHaveProperty("omitted_for_size");
   // Each value names its source, which the answer lists once; a stand-in's measurements are once too, beside the faces.
   const primary = data.groups.colors.find((value) => value.path === "colors.primary")!;

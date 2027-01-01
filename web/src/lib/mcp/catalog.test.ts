@@ -191,7 +191,7 @@ it("names the parts of a screen, and gives one with its inside and every colour 
   // Every name the list uses for a colour or a step comes with its value, so nothing is left to guess.
   expect(uses.map((u) => u.path)).toEqual(expect.arrayContaining(["colors.canvas", "colors.portal-ink", "typography.feed-title.fontSize"]));
   expect(uses.find((u) => u.path === "colors.canvas")!.value).toBe("#ffffff");
-  expect(getComponentStates({ id: "toss" })).not.toHaveProperty("parts");
+  expect(getComponentStates({ id: "kakaobank" })).not.toHaveProperty("parts"); // its site refuses robots, so none was read
   expect(getReference({ id: "naver" }).counts.parts).toBe(all.parts!.length);
   // An app icon has its two colours in round brackets, and nothing else there is a name.
   const names = (list: string) => ["mail", "envelope", "fill", "on", "brand", "canvas", "white", "author", "food"].filter((n) => namesIn(list).has(n));

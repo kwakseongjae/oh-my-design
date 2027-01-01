@@ -139,7 +139,7 @@ describe("every brand page", () => {
     const toss = pages.find(({ page }) => page.id === "toss" && page.locale === "ko")!.page.type!;
     expect(toss.lead).toMatchObject({ name: "Toss Product Sans", terms: "own" });
     // The lines take the first choice for each script; the further ones are offered after them, the page's own script first.
-    expect(toss.set).toEqual({ web: [], device: [], standins: [{ face: "Toss Product Sans", names: ["Pretendard", "IBM Plex Sans"] }], left: 3 });
+    expect(toss.set).toEqual({ web: [], device: [], standins: [{ face: "Toss Product Sans", names: ["Pretendard", "IBM Plex Sans"] }], left: 0 });
     expect(toss.alternatives.map((a) => [a.family, a.scripts, a.free])).toEqual([["Pretendard", ["hangul"], true], ["IBM Plex Sans", ["latin"], true], ["Asta Sans", ["hangul"], true], ["Manrope", ["latin"], true]]);
     for (const a of toss.alternatives) { expect(a.reason, a.family).toMatch(/[가-힣]/); expect(a.off!.width, a.family).toBeLessThan(8); }
     for (const { page } of pages) for (const a of page.type?.alternatives ?? []) {

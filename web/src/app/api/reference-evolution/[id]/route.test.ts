@@ -12,7 +12,7 @@ describe("reference evolution artifact", () => {
     expect(body).toContain("# Toss Reference Evolution");
     expect(body).toContain("Previous snapshot");
     expect(body).toContain("Verified v2");
-    expect(body).toContain("263/263 claims"); // 207 until 2026-12-29, when the type was read again
+    expect(body).toContain("342/342 claims"); // 263 until 2027-01-01, when its published components were read
   });
 
   it("does not synthesize an artifact for an uncurated reference", async () => {
