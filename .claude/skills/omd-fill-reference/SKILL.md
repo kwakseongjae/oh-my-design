@@ -49,7 +49,8 @@ A second reading touches the fields it gives and their evidence. A field it does
 ```
 - One desktop page that carries the look, and two or three phone pages where something is done.
 - `kind`: `product` when left out. What is read on one kind of page is not told of another; the title of a part says which it is from.
-- A company that documents its system draws its components live: name them in `parts` by the class it gives them. The page around them is not read as design.
+- A company that documents its system draws its components live: name them in `parts` by the class it gives them. The page around them is not read as design. They come first in `look.md`.
+- One that opens on a press, a dialog, a sheet, a toast: `"press": "BottomSheet 열기"`, the words on its button. Only on a page of kind `design-system`, and the record says what was pressed.
 
 ## The reading
 `c3`, `t2`, `p7` are numbers in `look.md`; `home/4` is any part, `home:#2196f3` any colour and `home:16.8/800/23` any step read there; `rootage:…#…`, `npm:…@version/file#--name` and `gh:…@commit/file#path` point into what the company publishes (`dark ` in front for the dark theme).
@@ -74,8 +75,9 @@ In the evidence every published value cites its own file and all its pointers. W
 - Where the page has a sign or a picture of its own, a mark may also say what we draw there: `"ours": { "icon": "cake-slice" }` (the nearest of Lucide, a list for repeats), `{ "picture": "studio" }` (one of our pictures), `{ "word": { "ko": "무료", "en": "Free" }, "tag": true }` (a word as text, with `ink` a colour of the reading) or `{ "skip": true }`. The DESIGN.md does not change by it, and it is never called the company's.
 - A text with words of another weight or colour says where they stand: `first words …`, `last words …`, or `some words …` when they are in the middle, and then the drawing leaves them out. One word of the sample stands for them, so its Korean needs two words or more (`1,250,000원 7%`). A place that has its name from its form (`price`, `number`) is renamed in `words` by that name: `"price": { "en": "price and discount", "ko": "…" }`; when the part has more of them, by `"price 1"`, `"price 2"` in reading order. `file.mjs` lists what is not shown.
 - Look at `parts.png` before `--write`. A part that draws badly is a wrong sweep or a wrong choice, not a detail: take another example, or leave it out.
-- Say what was seen, and on which page. "Never", "only" and "every" are usually wrong; `file.mjs` lists such sentences, and those with a size in them, to be held against the pictures and the states once more. A control seen at rest may look otherwise in use: read its states before you say what colour it is.
+- Say what was seen, and on which page. `file.mjs` also names every sentence of the file that says how an empty screen, an error, a success or a toast speaks when nobody saw one and no page is cited: move it by `moves`, or cite the page. "Never", "only" and "every" are usually wrong; `file.mjs` lists such sentences, and those with a size in them, to be held against the pictures and the states once more. A control seen at rest may look otherwise in use: read its states before you say what colour it is.
 - "3 × box" holds for all three: one size within 1px, as many lines, the same icon. What differs is written apart. Small pictures have no sketch in a sweep, so another drawing in each is seen by you, not by the script.
+- A sign in a tile, or on a button of its own, stands in the list as a box of that size with the sign in it as large as its ink. A sweep from before 1 January 2027, 19:00 may have the whole round button as the sign: where `parts.png` shows one too large, sweep that page again and `carry.mjs`.
 - What lies over the rest of a part keeps its place in the box around it: `laid over at top 8px right 12px`, `laid under at middle left 0px`, `laid over in the middle`. A line or a box that is turned says so: `turned -45°`.
 - The day of a reading is the one in Seoul; `file.mjs` lists a sentence that names another.
 - Two sources that differ both stand, each with its kind of page and its day.
