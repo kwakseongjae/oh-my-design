@@ -319,7 +319,7 @@ The following are evidence-bounded stakeholder archetypes, not fictional people 
 ### Selector-backed public colors
 
 - **Near Black** (`#141413`): repeated text, border, and dark-surface value across all three supplied public routes.
-- **Parchment** (`#f5f4ed`): the background of the overview and pricing pages of claude.com on 13 July 2026, called `canvas` here until January 2027. On 2 January 2027 it was seen under the announcement cards of anthropic.com. The five pages that were read that day, of both sites, stand on the lighter `canvas`. Neither is claimed as the canvas of the signed-in chat.
+- **Parchment** (`#f5f4ed`): the background of the overview and pricing pages of claude.com on 13 July 2026, called `canvas` here until January 2027. On 2 January 2027 it was seen under the announcement cards of anthropic.com. Every page that was read that day, of both sites, stands on the lighter `canvas`. Neither is claimed as the canvas of the signed-in chat.
 - **White Surface** (`#ffffff`): selected public tabs and recorded model/pricing cards.
 - **Muted Warm Gray** (`#5e5d59`): repeated public overview/pricing text and border value.
 - **Dark Surface** (`#30302e`): observed on the public product/pricing surfaces.
