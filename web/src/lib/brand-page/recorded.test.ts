@@ -284,6 +284,9 @@ describe("components", () => {
     // Transforms of the control itself.
     expect(paintOf("hover", "translateY(-8px)", rest)).toEqual({ transform: "translateY(-8px)" });
     expect(paintOf("pressed", "scale(0.96)", rest)).toEqual({ transform: "scale(0.96)" });
+    expect(paintOf("pressed", "scale 0.97", rest)).toEqual({ transform: "scale(0.97)" });
+    expect(paintOf("pressed", "shadow none, translateY(4px), filter brightness(1.1)", { ...rest, shadow: "0 4px 0 #58a700" })).toEqual({ shadow: "none", transform: "translateY(4px)", filter: "brightness(1.1)" });
+    for (const no of ["scale 1.5", "filter brightness(3)", "filter blur(2px)", "the image scales to 1.05"]) expect(paintOf("pressed", no, rest), no).toBeNull();
     expect(paintOf("pressed", "bg #b2001b, transform matrix(0.944444, 0, 0, 0.944444, 0, 0) (:hover + :active)", rest)).toEqual({
       fill: "#b2001b",
       transform: "matrix(0.944444, 0, 0, 0.944444, 0, 0)",

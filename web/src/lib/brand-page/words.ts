@@ -8,7 +8,7 @@ import { colorFamilyForHex, type ColorFamily } from "@/lib/color-family";
 
 /* ─────────── colours in words ─────────── */
 
-type Tone = "white" | "lightGrey" | "grey" | "darkGrey" | "black";
+type Tone = "white" | "cream" | "lightGrey" | "grey" | "darkGrey" | "black";
 type Hue = Exclude<ColorFamily, "neutral"> | "indigo";
 interface Shade { tone?: Tone; family?: Hue; depth?: "light" | "dark" }
 
@@ -18,6 +18,8 @@ export function shadeOf(hex: string): Shade {
   const max = Math.max(r, g, b), min = Math.min(r, g, b), light = (max + min) / 2;
   const family = colorFamilyForHex(hex);
   if (max - min < 0.1 || !family || family === "neutral") {
+    // Paper with a little warmth in it is neither white nor grey to the eye (#faf9f5, #f5f4ed).
+    if (light >= 0.92 && r >= g && g > b && r - b >= 0.018) return { tone: "cream" };
     return { tone: light >= 0.97 ? "white" : light >= 0.85 ? "lightGrey" : light >= 0.42 ? "grey" : light >= 0.2 ? "darkGrey" : "black" };
   }
   // The catalog's colour filter has no word between blue and purple; a sentence next to the swatch needs one (#533afd).
@@ -25,9 +27,9 @@ export function shadeOf(hex: string): Shade {
   return { family: hue >= 243 && hue <= 262 ? "indigo" : family, ...(light >= 0.85 ? { depth: "light" as const } : light <= 0.3 ? { depth: "dark" as const } : {}) };
 }
 
-const KO_NOUN = { red: "빨강", orange: "주황", yellow: "노랑", green: "초록", teal: "청록", blue: "파랑", indigo: "남보라", purple: "보라", pink: "분홍", white: "흰색", lightGrey: "옅은 회색", grey: "회색", darkGrey: "짙은 회색", black: "검정" } as const;
-const KO_BEFORE = { red: "빨간", orange: "주황", yellow: "노란", green: "초록", teal: "청록", blue: "파란", indigo: "남보라", purple: "보라", pink: "분홍", white: "흰", lightGrey: "옅은 회색", grey: "회색", darkGrey: "짙은 회색", black: "검은" } as const;
-const EN_NAME = { red: "red", orange: "orange", yellow: "yellow", green: "green", teal: "teal", blue: "blue", indigo: "indigo", purple: "purple", pink: "pink", white: "white", lightGrey: "light gray", grey: "gray", darkGrey: "dark gray", black: "black" } as const;
+const KO_NOUN = { red: "빨강", orange: "주황", yellow: "노랑", green: "초록", teal: "청록", blue: "파랑", indigo: "남보라", purple: "보라", pink: "분홍", white: "흰색", cream: "미색", lightGrey: "옅은 회색", grey: "회색", darkGrey: "짙은 회색", black: "검정" } as const;
+const KO_BEFORE = { red: "빨간", orange: "주황", yellow: "노란", green: "초록", teal: "청록", blue: "파란", indigo: "남보라", purple: "보라", pink: "분홍", white: "흰", cream: "미색", lightGrey: "옅은 회색", grey: "회색", darkGrey: "짙은 회색", black: "검은" } as const;
+const EN_NAME = { red: "red", orange: "orange", yellow: "yellow", green: "green", teal: "teal", blue: "blue", indigo: "indigo", purple: "purple", pink: "pink", white: "white", cream: "off-white", lightGrey: "light gray", grey: "gray", darkGrey: "dark gray", black: "black" } as const;
 
 function named(hex: string, words: Record<keyof typeof EN_NAME, string>, depth: { light: string; dark: string }): string {
   const s = shadeOf(hex);

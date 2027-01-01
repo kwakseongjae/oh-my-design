@@ -109,6 +109,7 @@ export interface Paint {
   readonly outlineOffset?: string;
   readonly opacity?: number;
   readonly transform?: string;
+  readonly filter?: string;
   readonly underline?: string;
 }
 
@@ -821,6 +822,9 @@ const CLAUSES: readonly [RegExp, (m: RegExpMatchArray, rest: Paint, baseFill: st
     if (m[3] && !okColor(m[3])) return null;
     return { paint: { underline: ["underline", m[2], m[3]].filter(Boolean).join(" ") } };
   }],
+  // The whole control lighter or darker; "scale 0.97" is scale(0.97) as scripts/fill writes it.
+  [new RegExp(`^filter:? brightness\\((${NUM})\\)$`, "i"), (m) => (Number(m[1]) >= 0.5 && Number(m[1]) <= 1.5 ? { paint: { filter: `brightness(${m[1]})` } } : null)],
+  [new RegExp(`^scale (${NUM})$`, "i"), (m) => { const tf = parseTransform(`scale(${m[1]})`, false); return tf ? { paint: { transform: tf } } : null; }],
   [/^(transform:? )?(.+)$/i, (m) => { const tf = parseTransform(m[2], Boolean(m[1])); return tf ? { paint: { transform: tf } } : null; }],
 ];
 
@@ -1032,6 +1036,7 @@ function showsChange(paint: Paint, rest: Paint, ground: readonly [number, number
     if (a === b) return true;
     if ((k === "shadow" || k === "outline" || k === "transform" || k === "underline") && a === "none" && !b) return true;
     if (k === "opacity" && a === 1 && b === undefined) return true;
+    if (k === "filter" && a === "brightness(1)" && !b) return true;
     if (k === "transform" && typeof a === "string" && IDENTITY_MATRIX.test(a) && !b) return true;
     return false;
   };
