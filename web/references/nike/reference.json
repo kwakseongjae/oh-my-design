@@ -945,7 +945,8 @@
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: Helvetica Now Text Medium, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Host Grotesk"
       },
       "typography.phone-list-title.use": {
         "surface_id": "list-phone",
@@ -975,7 +976,8 @@
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: Helvetica Now Text Medium, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Host Grotesk"
       },
       "typography.header-menu.use": {
         "surface_id": "home-2026-12",
@@ -1005,7 +1007,8 @@
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: Helvetica Now Text Medium, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Host Grotesk"
       },
       "typography.phone-price.use": {
         "surface_id": "list-phone",
@@ -1035,7 +1038,8 @@
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: Helvetica Now Text, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Host Grotesk"
       },
       "typography.phone-old-price.use": {
         "surface_id": "list-phone",
@@ -1065,7 +1069,8 @@
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: Helvetica Now Text Medium, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Host Grotesk"
       },
       "typography.phone-item-name.use": {
         "surface_id": "list-phone",
@@ -1095,7 +1100,8 @@
         "surface_id": "list-phone",
         "source_id": "list-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: Helvetica Now Text, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Host Grotesk"
       },
       "typography.phone-item-kind.use": {
         "surface_id": "list-phone",
@@ -1125,7 +1131,8 @@
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: Helvetica Now Text, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Host Grotesk"
       },
       "typography.icon-name.use": {
         "surface_id": "home-2026-12",

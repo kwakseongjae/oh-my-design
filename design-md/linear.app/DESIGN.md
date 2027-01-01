@@ -245,7 +245,8 @@ components:
     size: 113.8px x 40px
     typography: 15px / 510 / Inter Variable
     hover: 'bg #ffffff'
-    pressed: 'bg #ffffff'
+    pressed: 'bg #ffffff, scale 0.97'
+    focus: 'outline 1px solid #5e69d1, offset 2px'
     use: 'The first button of the home page: pale grey, fully round, black words.'
 fonts:
   roles:
@@ -461,13 +462,13 @@ Beside the main one: almost as dark as the page, with a faint light on its upper
 The heart of the home page: one hairline frame holds a wide cell and a narrow one. The product lies dark on dark and fades towards the edges. At the foot the first words of a sentence are bright and the rest is grey, with a round button at the right; a tiny label marks what is new.
 
 - part: 1344px × 642px · pad 0px 1px · gap 1px · row · fill rgba(255, 255, 255, 0.08) · line 1px solid rgba(255, 255, 255, 0.08) · corner 8px
-  - picture (photo: app window on black, wide, by the company): 894px × 638.6px · corner 8px · ground canvas · pad 34.5px 32px 30.6px · pushed apart
+  - picture (photo: app window on black, wide, by the company): 894px × 638.6px · corner 8px 0px 0px 0px · ground canvas · pad 34.5px 32px 30.6px · pushed apart
     - text "Beta": 10px/510 · #828fff · set in 4px
     - row: full · pushed apart
       - text (name and sentence): claim · muted · first words 510 secondary · 2 lines
       - box: 40px × 40px · content in the middle · row · line 1px solid edge-strong · corner round · bottom
         - icon (arrow-right, regular): 11px × 9px · muted
-  - picture (photo: app window on black, tall, by the company): 447px × 638.6px · corner 8px · ground canvas · pad 551.5px 32px 30.6px · pushed apart · row
+  - picture (photo: app window on black, tall, by the company): 447px × 638.6px · corner 0px 8px 0px 0px · ground canvas · pad 551.5px 32px 30.6px · pushed apart · row
     - text (name and sentence): claim · muted · first words 510 secondary · 2 lines
     - box: 40px × 40px · content in the middle · row · line 1px solid edge-strong · corner round · bottom
       - icon (arrow-right, regular): 11px × 9px · muted
@@ -489,7 +490,7 @@ A bright card on the dark page. The quote fills the top in thin large black lett
     - text "“": quote · canvas · opacity 0.9 · top
     - text (quote): quote · canvas · 4 lines · opacity 0.9
   - row: gap 21px
-    - picture (logo: sign of the company, square, by users): 64px × 64px · corner 8px
+    - picture (logo: sign of the company, square, by users): 64px × 64px
     - column: plain
       - text (person): phone-row · canvas
       - text (job and company): phone-tab · canvas · opacity 0.6
@@ -529,7 +530,7 @@ A panel in the colour of the customer with its logo in the middle, a title on tw
 
 - part: 342px × 314.6px · gap 24px
   - box: full × 192.4px · content in the middle · row · fill #3299cd · corner 4px
-    - picture (logo: customer logo, wide, by users): 273.6px × 67.3px · corner 4px
+    - picture (logo: customer logo, wide, by users): 273.6px × 67.3px
   - text (story title): phone-story-title · foreground · 2 lines
   - text (link to the story): phone-tab · muted · last words quiet
 

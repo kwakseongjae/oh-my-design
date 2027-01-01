@@ -447,7 +447,8 @@ Each list is one part from the outside in: a row or a column with its padding an
 Stays at the top while the page moves. The red wordmark and eight links on the left, then the sign-in pill that fades from red to pink, a magnifier and a round mark that fades between teal and red.
 
 - part: 1440px × 70px · pad 0px 48px 0px 36px · gap 30px · pushed apart after 2 · row · fill rgba(0, 0, 0, 0.9)
-  - logo (wordmark): 92.5px × 23px
+  - box: 127px × 52px · content in the middle · row
+    - logo (wordmark): 92.5px × 23px
   - 8 × text "드라마 | 예능 | 영화 | 스포츠 | 애니 | 뉴스 | 라이브 | 쇼츠": search-text line 16px · rgba(255, 255, 255, 0.9) · 24px after the one before
   - box: 61px × 33px · content in the middle · row · fill linear-gradient(to right, rgb(255, 21, 60), rgb(255, 32, 110)) · corner round
     - text "로그인": 14px/700 · foreground
@@ -461,8 +462,8 @@ One show at a time, with the next one showing at the right edge. At the lower le
 
 - part: 1334px × 460.4px · pad 1px 1px 0px · fill linear-gradient(0deg, rgb(38, 38, 38), rgb(38, 38, 38) 60%) · line 1px solid rgba(255, 255, 255, 0.15) · corner 26.4px
   - picture (photo: scene from a show, wide, by the company): full × 459.4px · corner 4px · pad 210.8px 42.6px 35.2px 35.2px · gap 16px
-    - picture (logo: original series sign, wide, by the company): 100px × 17.2px · corner round
-    - picture (logo: drawn show title, wide, by the company): 418px × 100px · corner 26.4px
+    - picture (logo: original series sign, wide, by the company): 100px × 17.2px
+    - picture (logo: drawn show title, wide, by the company): 418px × 100px
     - text (first line): opening-text · foreground · 19.8px after the one before
     - row: full · gap 9px · pushed apart after 1 · 0px after the one before
       - text (second line): opening-text · foreground
@@ -483,7 +484,7 @@ One show in a row of posters. The title is part of the picture. On some shows a 
 
 - part: 114px × 164.2px · fill chip-fill · corner 4px
   - picture (photo: poster of a show, tall, by the company): full × 164.2px · corner 4px · pad 141.1px 0px 12.1px · content in the middle · row
-    - picture (logo: exclusive show sign, wide, by the company): 42.7px × 11px · corner 4px
+    - picture (logo: exclusive show sign, wide, by the company): 42.7px × 11px
 
 ### Live card, desktop
 
@@ -494,8 +495,8 @@ One of the popular live channels. A yellow tag says that it is free, a large upr
     - icon (own shape): 36px × 23px · #eae248 · set in 3.8px
     - column: full
       - icon (own shape): 61.5px × 72px · foreground · set in 8.8px
-      - box: full × 4.4px · pad 0px 134.6px 0px 0px · row · fill rgba(0, 0, 0, 0.1) · corner round
-        - box: 124.2px × 4.4px · fill rgba(255, 21, 60, 0.9) · corner round
+      - box: full × 4.4px · pad 0px 134.6px 0px 0px · row · fill rgba(0, 0, 0, 0.1) · corner 0px 0px 8.8px 8.8px
+        - box: 124.2px × 4.4px · fill rgba(255, 21, 60, 0.9) · corner 0px 0px 0px 8.8px
   - text (programme): live-card-title · foreground · 10.7px after the one before
   - text (channel): live-card-channel · foreground-soft
   - text (share of viewers): live-share · live-blue

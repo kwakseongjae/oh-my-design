@@ -797,7 +797,7 @@ A pale box without an edge, with a sign at the left and the hint beside it.
     - icon (search, regular): 16px × 16px · grey600
     - text "검색어를 입력하세요": table-row line 20.03px · muted
     - box: 16px × 44px · fill linear-gradient(90deg, rgba(242, 244, 246, 0) 0%, rgb(242, 244, 246) 100%)
-    - box: 16px × 44px · fill surface · corner round · 0px after the one before
+    - box: 16px × 44px · fill surface · corner 0px 12px 12px 0px · 0px after the one before
   - box: full × 16px · fill linear-gradient(rgb(255, 255, 255), rgba(255, 255, 255, 0))
 
 ### Tabs, TDS
@@ -861,7 +861,7 @@ The same where it should not stand out: a pale ground and a darker word.
 What one sees when something has ended or gone wrong: a picture, a bold line, grey text and one button, all in the middle.
 
 - part: 300px × 272.5px · pad 32px 40px 40px · gap 12px
-  - picture (drawing: sheet of paper, square, by the company): 60px × 60px · corner 12px · ground canvas · centre
+  - picture (drawing: sheet of paper, square, by the company): 60px × 60px · ground canvas · centre
   - text (what happened): result-title · foreground · centre
   - text (what to do): text · body · 2 lines · centre · 3.5px after the one before
   - box: 113px × 38px · pad 8.7px 0px 10.5px · content in the middle · row · fill primary · corner 10px · centre · 16.8px after the one before

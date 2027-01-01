@@ -865,7 +865,7 @@ White, with a soft shadow. Name, picture, the colours it comes in as small discs
 
 - part: 309px × 450px · pad 50.5px 16px 16px 28px · gap 20px · fill surface · corner 28px · shadow rgba(0, 0, 0, 0.08) 2px 4px 12px 0px
   - text (model): phone-shelf-title · foreground
-  - picture (photo: phones on white, square, product shot on #ffffff): 215.3px × 200px · corner 28px · ground surface · set in 18.9px
+  - picture (photo: phones on white, square, product shot on #ffffff): 215.3px × 200px · ground surface · set in 18.9px
   - row: gap 6px · set in 108.5px
     - icon (own shape): 12px × 12px · #d9d8d8
     - icon (own shape): 12px × 12px · #394452

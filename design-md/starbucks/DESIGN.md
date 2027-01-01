@@ -689,7 +689,7 @@ One level of Rewards with its list of benefits, each behind a line icon. Leaves 
   - row: gap 18px · set in 20px
     - icon (own shape): 14.5px × 20px · on-reserve
     - text (benefit): phone-status-text · on-reserve
-  - picture (drawing: leaves with berries, wide, by the company): full × 76.1px · corner 32px · 114.4px after the one before
+  - picture (drawing: leaves with berries, wide, by the company): full × 76.1px · corner 0px 0px 32px 32px · 114.4px after the one before
 
 ### Partner card, phone
 

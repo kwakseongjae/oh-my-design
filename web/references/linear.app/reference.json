@@ -1372,7 +1372,8 @@
         "surface_id": "home-2026-12",
         "source_id": "home-live-2026-12",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: Berkeley Mono, ui-monospace, SF Mono, Menlo, monospace; ours beside it, as substitutes: Fira Code"
       },
       "typography.mono-label.use": {
         "surface_id": "home-2026-12",
@@ -1456,6 +1457,13 @@
         "method": "editorial",
         "selector": "home part 25",
         "captured": "2026-12-31"
+      },
+      "components.start-button.focus": {
+        "surface_id": "home-2026-12",
+        "source_id": "home-live-2026-12",
+        "method": "computed-style",
+        "selector": "home part 25",
+        "captured": "2026-12-31"
       }
     }
   },
@@ -1463,12 +1471,12 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 58,
+      "warnings": 59,
       "infos": 2
     },
     "byRule": {
       "unknown-typography-property": 24,
-      "extension-component-property": 22,
+      "extension-component-property": 23,
       "contrast-ratio": 1,
       "orphaned-tokens": 11
     },
@@ -1742,6 +1750,12 @@
         "rule": "broken-ref",
         "path": "components.start-button.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.start-button.focus",
+        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",

@@ -613,7 +613,7 @@ One of three beside each other. The rank stands on a black square in the corner 
 
 - part: 124.7px × 273.5px · pad 0px 0px 15px · gap 9px
   - picture (photo: clothes in a row, square, by the company): full × 124.7px · corner 4px · pad 0px 74.1px 8px 0px · pushed apart
-    - box: 24px × 24px · content in the middle · row · fill black · corner 4px
+    - box: 24px × 24px · content in the middle · row · fill black · corner 4px 0px 0px 0px
       - text (rank): count · canvas
     - box: 42.6px × 16px · content in the middle · row · fill foreground · corner 2px · right
       - text (event): caption · canvas

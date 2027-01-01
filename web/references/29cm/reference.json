@@ -1557,7 +1557,8 @@
         "surface_id": "magazine-phone",
         "source_id": "magazine-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: 29CM Editorial, -apple-system, system-ui, system-ui, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif, -apple-system, system-ui, Apple SD Gothic Neo, NanumBarunGothic, 나눔바른고딕, Malgun Gothic, 맑은 고딕, dotum, sans-serif"
       },
       "typography.phone-month.use": {
         "surface_id": "magazine-phone",
@@ -1587,7 +1588,8 @@
         "surface_id": "magazine-phone",
         "source_id": "magazine-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: 29CM Editorial, -apple-system, system-ui, system-ui, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif, -apple-system, system-ui, Apple SD Gothic Neo, NanumBarunGothic, 나눔바른고딕, Malgun Gothic, 맑은 고딕, dotum, sans-serif"
       },
       "typography.phone-list-title.use": {
         "surface_id": "magazine-phone",
@@ -1617,7 +1619,8 @@
         "surface_id": "home-2026-12-2",
         "source_id": "home-live-2026-12-2",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: 29CM Editorial, -apple-system, system-ui, system-ui, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
       },
       "typography.nav-light.use": {
         "surface_id": "home-2026-12-2",
@@ -1647,7 +1650,8 @@
         "surface_id": "product-phone",
         "source_id": "product-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: 29CM Editorial, -apple-system, system-ui, system-ui, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: Hahmlet"
       },
       "typography.action.use": {
         "surface_id": "product-phone",
@@ -1677,7 +1681,8 @@
         "surface_id": "best-phone",
         "source_id": "best-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: 29CM Editorial, -apple-system, system-ui, system-ui, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: Reddit Sans, Asta Sans"
       },
       "typography.phone-category.use": {
         "surface_id": "best-phone",
@@ -1707,7 +1712,8 @@
         "surface_id": "product-phone",
         "source_id": "product-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: 29CM Editorial, -apple-system, system-ui, system-ui, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
       },
       "typography.phone-price-heavy.use": {
         "surface_id": "product-phone",
@@ -1737,7 +1743,8 @@
         "surface_id": "home-2026-12-2",
         "source_id": "home-live-2026-12-2",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: 29CM Editorial, -apple-system, system-ui, system-ui, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: Reddit Sans, Asta Sans"
       },
       "typography.count.use": {
         "surface_id": "home-2026-12-2",
@@ -1767,7 +1774,8 @@
         "surface_id": "best-phone",
         "source_id": "best-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: 29CM Editorial, -apple-system, system-ui, system-ui, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: Reddit Sans, Asta Sans"
       },
       "typography.meta.use": {
         "surface_id": "best-phone",

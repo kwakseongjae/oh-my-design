@@ -613,7 +613,7 @@ The second button, under the filled one: white, with a green line and green lett
 Four beside each other on the desktop home: a picture, the kind of product, the service. A faint shadow draws the edge. 4 stand beside each other, 16px apart.
 
 - part: 208.5px × 210px · pad 0px 0px 16.5px · gap 16px · fill canvas · corner 2px · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.26) 0px 0px 2px 0px
-  - picture (drawing: credit cards with coins, wide, by the company): full × 130px · corner 2px
+  - picture (drawing: credit cards with coins, wide, by the company): full × 130px · corner 2px 2px 0px 0px
   - text (kind of product): body · home-ink · set in 12px 12px
   - text (service name): tile-title · home-ink · set in 12px 12px · 0px after the one before
 

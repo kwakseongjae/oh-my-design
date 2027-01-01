@@ -521,7 +521,7 @@ The main button on the dark home page. Its ends are fully round.
 A bright drawing above, then the topic, a title in pale letters and the date, straight on the dark page. 3 stand beside each other, 32px apart.
 
 - part: 319.4px × 348.4px · pad 0px 0px 32.1px · gap 20px · fill linear-gradient(rgba(255, 244, 210, 0.4) 50%, rgba(209, 209, 253, 0.05) 100%) · corner 20px
-  - picture (drawing: person with phone and money, wide, by the company): full × 179.7px · corner 20px
+  - picture (drawing: person with phone and money, wide, by the company): full × 179.7px · corner 20px 20px 0px 0px
   - row: gap 8px · set in 16px
     - text (topic): article-tag · on-dark-muted
     - rule: 1px × 10px · on-dark-muted
