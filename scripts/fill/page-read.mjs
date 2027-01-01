@@ -7,10 +7,12 @@
 export const STYLES = ["display", "position", "visibility", "opacity", "mix-blend-mode", "overflow-x", "overflow-y", "clip", "clip-path", "transform", "color", "-webkit-text-fill-color", "background-color", "background-image", "background-size", "mask-image", "background-clip",
   "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color",
   "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "padding-top", "padding-right", "padding-bottom", "padding-left", "flex-direction", "row-gap", "column-gap", "justify-content", "align-items",
-  "font-family", "font-size", "font-weight", "line-height", "letter-spacing", "text-align", "text-decoration-line", "object-fit", "-webkit-line-clamp", "text-overflow", "background-origin", "width", "height", "fill", "stroke"];
+  "font-family", "font-size", "font-weight", "line-height", "letter-spacing", "text-align", "text-decoration-line", "object-fit", "-webkit-line-clamp", "text-overflow", "background-origin", "width", "height", "fill", "stroke", "z-index"];
 const AT = Object.fromEntries(STYLES.map((name, i) => [name, i])), SIDES = ["top", "right", "bottom", "left"];
 const r1 = (n) => Math.round(n * 10) / 10, r2 = (n) => Math.round(n * 100) / 100, px = (v) => parseFloat(v) || 0;
-const rgba = (c) => { const m = /rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[,/ ]+([\d.]+))?\)/.exec(c ?? ""); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
+/** A colour a page mixes out of two is given in parts of one: color(srgb 0.75 0.95 0.9). */
+const inBytes = (v) => v.replace(/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.]+))?\)/g, (_, r, g, b, a) => { const c = [r, g, b].map((n) => Math.round(Math.min(1, Math.max(0, +n)) * 255)).join(", "); return a === undefined ? `rgb(${c})` : `rgba(${c}, ${a})`; });
+const rgba = (given) => { const c = inBytes(given ?? ""), m = /rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[,/ ]+([\d.]+))?\)/.exec(c); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
 const say = (c) => { const v = rgba(c); return !v || v[3] === 0 ? null : v[3] === 1 ? hex((Math.round(v[0]) << 16) | (Math.round(v[1]) << 8) | Math.round(v[2])) : `rgba(${v.map((n) => Math.round(n * 1000) / 1000).join(", ")})`; };
 const cross = (a, b) => { if (!a) return b; if (!b) return a; const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]); return [x, y, Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - x), Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - y)]; };
@@ -46,11 +48,24 @@ export function elementsOf(snapshot, page) {
     if (attrs["data-omd-field"]) { const f = JSON.parse(attrs["data-omd-field"]), [x, y, w, h] = el.b, left = px(s("padding-left")) + px(s("border-left-width")), right = px(s("padding-right")) + px(s("border-right-width")), room = w - left - right, wide = Math.min(f.w, room), high = f.size * 1.2; el.fieldInk = f.color; el.texts.push({ lines: [{ b: [f.align === "center" ? x + left + (room - wide) / 2 : /right|end/.test(f.align) ? x + w - right - wide : x + left, y + (h - high) / 2, wide, high], words: f.words }], paint: el.paint, order: i + 0.5 }); }
     byNode.set(n, el); els.push(el); parent?.kids.push(el);
   });
+  return overWhatLiesBehind(els);
+}
+/**
+ * The browser numbers its layers in the order it comes to them: first the one that holds a thing set behind (z-index below zero),
+ * then that thing. Painted it is the ground of the holder, then the thing behind, then what else stands in the holder: its words
+ * lie over the face that a ::before draws for them.
+ */
+function overWhatLiesBehind(els) {
+  const last = new Map(); for (const el of els) {
+    if (!(parseInt(el.s("z-index")) < 0) || (el.s("position") === "static" && !/flex|grid/.test(el.parent?.s("display") ?? ""))) continue; let holder = null; for (let e = el.parent; e; e = e.parent) if (e.paint < el.paint && (!holder || e.paint > holder.paint)) holder = e; if (!holder) continue;
+    const most = (function deepest(e) { return e.kids.reduce((n, k) => Math.max(n, deepest(k)), e.paint); })(el); last.set(holder, Math.max(last.get(holder) ?? 0, most));
+  }
+  for (const [holder, most] of last) { const { paint } = holder; (function raise(e) { for (const t of e.texts) if (t.paint === paint) t.paint = most + 0.5; for (const k of e.kids) { raise(k); if (k.paint === paint) k.paint = most + 0.5; } })(holder); }
   return els;
 }
 const radiusOf = (el) => { const [, , w, h] = el.b, v = ["top-left", "top-right", "bottom-right", "bottom-left"].map((c) => { const t = el.s(`border-${c}-radius`).split(" ")[0]; return t.endsWith("%") ? (Math.min(w, h) * px(t)) / 100 : px(t); }); return v.every((x) => !x) ? undefined : v.every((x) => x === v[0]) ? r1(v[0]) : v.map(r1).join(" "); };
 const lineOf = (el) => { const l = SIDES.map((side) => { const w = px(el.s(`border-${side}-width`)), st = el.s(`border-${side}-style`), c = say(el.s(`border-${side}-color`)); return w > 0 && st !== "none" && c ? `${r1(w)}px ${st} ${c}` : ""; }); return l.every((v) => v === l[0]) ? l[0] || undefined : l.some(Boolean) ? l.map((v) => v || "0").join(" | ") : undefined; };
-const shadowOf = (el) => (el.s("box-shadow") === "none" ? undefined : el.s("box-shadow"));
+const shadowOf = (el) => (el.s("box-shadow") === "none" ? undefined : inBytes(el.s("box-shadow")));
 const gradientOf = (el) => (/gradient/.test(el.s("background-image")) && el.s("background-clip") !== "text" ? el.s("background-image").slice(0, 600) : undefined);
 const masked = (el) => /url\(/.test(el.s("mask-image"));
 const fillOf = (el) => (el.leaf && el.name !== "img" || masked(el) || el.s("background-clip") === "text" ? null : say(el.s("background-color")));
@@ -74,6 +89,12 @@ const own = (el) => { const inNav = within(el, ["nav", "navigation", "tablist", 
 /** A sign without a file: a letter that only an icon font draws, or a triangle made of one painted border between clear ones. */
 const glyphOf = (el) => el.texts.length > 0 && el.texts.every((t) => t.lines.every((l) => /^[\ue000-\uf8ff\u{f0000}-\u{10fffd}\s]+$/u.test(l.words)));
 const triangleOf = (el) => { const wide = SIDES.map((side) => (el.s(`border-${side}-style`) === "none" ? 0 : px(el.s(`border-${side}-width`)))), painted = SIDES.filter((side, i) => wide[i] > 0 && say(el.s(`border-${side}-color`))), clear = SIDES.filter((side, i) => wide[i] > 0 && !say(el.s(`border-${side}-color`))); return painted.length === 1 && clear.length > 0 && el.b[2] <= wide[1] + wide[3] + 0.5 && el.b[3] <= wide[0] + wide[2] + 0.5 ? say(el.s(`border-${painted[0]}-color`)) : null; };
+const dressed = (el) => Boolean(fillOf(el) || lineOf(el) || shadowOf(el) || gradientOf(el));
+/**
+ * What one sees as the face of a control: the element itself, or, where that paints nothing, the ::before or ::after that lies
+ * over its frame. One with a strip under it ends before the element does: the strip is its shadow.
+ */
+export const faceOf = (el) => (dressed(el) ? el : el.kids.find((k) => k.pseudo && k.shown && dressed(k) && !pictureOf(k) && Math.abs(k.b[0] - el.b[0]) < 3 && Math.abs(k.b[2] - el.b[2]) < 3 && Math.abs(k.b[1] - el.b[1]) < 3 && k.b[3] > el.b[3] * 0.8 && k.b[3] < el.b[3] + 3) ?? el);
 /** What is a picture: an image, a film, a drawing, or a background with a file. Small ones and drawings are signs. */
 export function pictureOf(el) {
   const small = Math.max(el.b[2], el.b[3]) <= ICON, vector = /\.svg(?:$|\?)|image\/svg/;
@@ -249,19 +270,20 @@ export function findParts(els, page) {
   const looks = new Map();
   for (const el of shown) {
     const field = ["input", "textarea", "select"].includes(el.name) && !/^(?:submit|button|checkbox|radio|hidden|image)$/.test(el.attrs.type ?? ""), press = ["button", "a"].includes(el.name) || el.attrs.role === "button" || /^(?:submit|button)$/.test(el.attrs.type ?? ""); if (!field && !press) continue;
-    const [, , w, h] = el.vis, fill = fillOf(el), line = lineOf(el), said = words(el), edge = fill && fill !== el.on || line || gradientOf(el) || shadowOf(el); if (h < 20 || (!field && (!edge || h > 80 || (w > 520 && vw > 700) || said.length > 26))) continue;
-    const v = fold(looks, [field, fill, line, radiusOf(el), Math.round(h / 4), !said].join("|"), () => ({ el, n: 0, all: [], field, solid: Boolean(fill && !/rgba/.test(fill)), said, w })); v.n++; v.all.push(el);
+    const [, , w, h] = el.vis, face = faceOf(el), fill = fillOf(face), line = lineOf(face), said = words(el), edge = fill && fill !== face.on || line || gradientOf(face) || shadowOf(face); if (h < 20 || (!field && (!edge || h > 80 || (w > 520 && vw > 700) || said.length > 26))) continue;
+    const v = fold(looks, [field, fill, line, radiusOf(face), Math.round(h / 4), !said].join("|"), () => ({ el, n: 0, all: [], field, solid: Boolean(fill && !/rgba/.test(fill)), said, w })); v.n++; v.all.push(el);
   }
   for (const v of [...looks.values()].sort((a, b) => Number(b.field) - Number(a.field) || Number(Boolean(b.said)) - Number(Boolean(a.said)) || Number(b.solid) - Number(a.solid) || b.n * b.w - a.n * a.w).slice(0, 12)) offer(v.field ? "field" : v.said ? "button" : "icon button", v.el, v.n, { all: v.all });
   return found;
 }
 /** A control and the boxes around it, by the browser's own numbers for them: what its states were read on, to find the part it is. */
 export const lineage = (el, up = 5) => { const out = []; for (let e = el; e && out.length <= up; e = e.parent) out.push(e.node); return out; };
-/** The control a screen is for: its largest filled button, and the first field one can write in. */
-export function mainControls(els) {
-  const press = els.filter((e) => e.shown && !e.pseudo && (["button", "a"].includes(e.name) || e.attrs.role === "button" || /^(?:submit|button)$/.test(e.attrs.type ?? "")) && e.vis[3] >= 28 && e.vis[3] <= 80 && !("disabled" in e.attrs) && e.attrs["aria-disabled"] !== "true").filter((e) => { const fill = fillOf(e), w = wordsIn(e); return fill && !/rgba/.test(fill) && fill !== e.on && fill !== "#ffffff" && w && w.length < 27; });
+/** The control a screen is for: its largest filled button, and the first field one can write in. `also`: the words of other buttons that were asked for. */
+export function mainControls(els, also = []) {
+  const able = els.filter((e) => e.shown && !e.pseudo && (["button", "a"].includes(e.name) || e.attrs.role === "button" || /^(?:submit|button)$/.test(e.attrs.type ?? "")) && !("disabled" in e.attrs) && e.attrs["aria-disabled"] !== "true"), press = able.filter((e) => e.vis[3] >= 28 && e.vis[3] <= 80).filter((e) => { const face = faceOf(e), fill = fillOf(face), w = wordsIn(e); return fill && !/rgba/.test(fill) && fill !== face.on && fill !== "#ffffff" && w && w.length < 27; });
+  const plainly = (words) => words.replace(/\u2060/g, "").replace(/\s+/g, " ").trim(), more = also.map((words) => { const el = able.find((e) => plainly(wordsIn(e)) === plainly(words)); if (!el) throw new Error(`no button of the page says "${words}"`); return el; });
   const field = els.find((e) => e.shown && (e.name === "textarea" || (e.name === "input" && /^(?:text|search|email|tel|url|password|number|)$/.test(e.attrs.type ?? ""))) && e.b[3] > 14);
-  return { button: press.sort((a, b) => area(b.vis) - area(a.vis))[0], field };
+  return { button: press.sort((a, b) => area(b.vis) - area(a.vis))[0], field, ...(more.length ? { more } : {}) };
 }
 export const saying = wordsIn;
 /** Whether it, or something it stands in, keeps its place on the window. */

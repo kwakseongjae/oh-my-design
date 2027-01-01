@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
-import { elementsOf, findNamed, findParts, mainControls, paintPage, staysInPlace, STYLES } from "../../scripts/fill/page-read.mjs";
+import { elementsOf, findNamed, findParts, mainControls, paintPage, staysInPlace, STYLES, treeOf } from "../../scripts/fill/page-read.mjs";
 import { picture, pressFirst, reach, statesOf } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
@@ -48,6 +48,17 @@ describe("a page of a phone", () => {
       const { button: read } = await statesOf(session, on, mainControls(els), true) as Any, buttons = els.filter((e) => e.name === "button"), fillOf = (node: number) => buttons.find((e) => e.node === node)?.s("background-color"); expect(read).toMatchObject({ words: "Start free", w: 308, h: 44 }); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "itself", what: "transform", to: "matrix(0.97, 0, 0, 0.97, 0, 0)" })); expect(fillOf(read.nodes[0])).toBe("rgb(0, 0, 0)");
       const parts = findParts(els, size).filter((p: Any) => p.f[2] === 308 && p.f[3] === 44) as Any[], its = parts.filter((p) => p.all.some((e: Any) => read.nodes.includes(e.node))), others = parts.filter((p) => !its.includes(p)); expect(its.length, html).toBeGreaterThan(0); expect(others.length, html).toBeGreaterThan(0);
       const fillsIn = (p: Any): string[] => p.all.map((e: Any) => (e.name === "button" ? e : e.kids.find((k: Any) => k.name === "button")).s("background-color")); for (const p of its) expect(new Set(fillsIn(p))).toEqual(new Set(["rgb(0, 0, 0)"])); for (const p of others) expect(new Set(fillsIn(p))).toEqual(new Set(["rgb(255, 255, 255)"]));
+    });
+  }, 60_000);
+  /** The elements of a page of our own, painted. */
+  const painted = async (on: Any) => { const size = { width: 390, height: 844, fold: 844 }, session = await on.context().newCDPSession(on), els = elementsOf(await session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true }), size) as Any[]; return { els, size, session, ...paintPage(els, size) }; };
+  it("finds a button whose face a ::before draws behind its words, with the words on the face, and reads how it goes down when pressed", async (ctx) => {
+    if (!browser) return ctx.skip(); const RULE = "<style>.b{display:block;position:relative;isolation:isolate;box-sizing:border-box;margin:20px;width:350px;height:50px;border:0;padding:0 16px 4px;background:none;color:#fff;font:700 15px/20px sans-serif}.b::before{content:'';position:absolute;inset:0 0 4px;z-index:-1;border-radius:12px;background:#58cc02;box-shadow:0 4px 0 #58a700}.b:active{transform:translateY(4px)}.b:active::before{box-shadow:none}.w{color:#1cb0f6}.w::before{background:#fff;box-shadow:0 4px 0 color(srgb 0.5 0.5 0.5)}</style>";
+    await phone(`${RULE}<button class="b">Start now</button><button class="b w">I have an account</button>`, async (on) => {
+      const { els, size, session } = await painted(on), [main, second] = els.filter((e) => e.name === "button"), face = main.kids.find((k: Any) => k.pseudo === "before"); expect(main.texts[0].z).toBeGreaterThan(face.z); expect(main.texts[0].on).toBe("#58cc02");
+      const parts = findParts(els, size).filter((p: Any) => p.kind === "button") as Any[]; expect(parts.map((p) => p.el)).toEqual([main, second]); expect(treeOf(second, second.vis)!.children![0]).toMatchObject({ fill: "#ffffff", shadow: "rgb(128, 128, 128) 0px 4px 0px 0px" });
+      const controls = mainControls(els, ["I have an account"]) as Any; expect(controls.button).toBe(main); expect(controls.more).toEqual([second]); expect(() => mainControls(els, ["Nobody says this"])).toThrow('no button of the page says "Nobody says this"');
+      const { button, more } = await statesOf(session, on, controls, true) as Any; for (const read of [button, ...more]) { expect(read.face).toBe("before"); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "itself", what: "transform", to: "matrix(1, 0, 0, 1, 0, 4)" })); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "before", what: "box-shadow", to: "none" })); } expect(more[0].words).toBe("I have an account");
     });
   }, 60_000);
   it("and is not read when nothing opens", async (ctx) => { if (!browser) return ctx.skip(); await phone("<button>Open the sheet</button>", async (on) => { await expect(pressFirst(on, "Open the sheet", ["sheet"], 600)).rejects.toThrow("nothing of sheet"); await expect(pressFirst(on, "Another word", ["sheet"])).rejects.toThrow(); }); }, 30_000);

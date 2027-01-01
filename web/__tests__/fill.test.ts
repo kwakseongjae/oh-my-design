@@ -158,8 +158,8 @@ describe("a reading is refused", () => {
 describe("a control among the tokens", () => {
   const sweep = () => join(home, "sweep/form/sweep.json"), look = () => join(home, "read/look.json"), on = (what: string, to: string, from = "none") => ({ on: "itself", what, from, to });
   /** The made-up page once more, its button pressed and reached with the keyboard. */
-  const pressed = (states: object, more: object = {}, parts: object[] = [button, card]) => {
-    const was = [sweep(), look()].map((f) => readFileSync(f, "utf8")); writeFileSync(sweep(), JSON.stringify({ ...JSON.parse(was[0]), parts, states: { button: { words: "Sign in", w: 350, h: 48, hover: [], pressed: [], focus: [], ...states } } })); writeFileSync(look(), JSON.stringify({ ...JSON.parse(was[1]), sweeps: { form: hashOf(sweep()) } }));
+  const pressed = ({ others, ...states }: { others?: object[]; [state: string]: unknown }, more: object = {}, parts: object[] = [button, card]) => {
+    const was = [sweep(), look()].map((f) => readFileSync(f, "utf8")); writeFileSync(sweep(), JSON.stringify({ ...JSON.parse(was[0]), parts, states: { button: { words: "Sign in", w: 350, h: 48, hover: [], pressed: [], focus: [], ...states }, ...(others ? { more: others } : {}) } })); writeFileSync(look(), JSON.stringify({ ...JSON.parse(was[1]), sweeps: { form: hashOf(sweep()) } }));
     try { return read({ colors: [...reading.colors, { at: POINTER, name: "made-up-orange", role: "accent", use: { en: "the accent", ko: "강조" } }], parts: [{ ...reading.parts[0], type: "button", ...more }] }); } finally { writeFileSync(sweep(), was[0]); writeFileSync(look(), was[1]); }
   };
   const shrinks = { pressed: [on("transform", "matrix(0.97, 0, 0, 0.97, 0, 0)")] }, ring = (style: string, colour = "rgba(0, 73, 162, 0.28)") => ({ focus: [on("outline-style", style), on("outline-color", colour, "rgb(255, 255, 255)"), on("outline-offset", "3px", "0px")] });
@@ -167,8 +167,20 @@ describe("a control among the tokens", () => {
     const one = pressed({ ...shrinks, ...ring("solid") }); expect(one.wrong).toEqual([]); expect(one.parts[0].recipe).toMatchObject({ bg: "#0a7f3f", pressed: "scale 0.97", focus: "outline solid rgba(0, 73, 162, 0.28), offset 3px" });
     expect(pressed({ pressed: [on("background-color", "rgb(0, 0, 0)"), ...shrinks.pressed] }).parts[0].recipe.pressed).toBe("bg #000000, scale 0.97");
   });
-  it("does not take the browser's own ring, one without a colour, or a move that is no shrinking for a state of theirs", () => {
-    for (const states of [ring("auto"), ring("solid", "rgba(0, 0, 0, 0)"), { pressed: [on("transform", "matrix(1, 0, 0, 1, 0, -2)")] }]) expect(pressed(states).wrong.join()).toContain("needs a state that was read");
+  it("says how far it goes down when pressed, with the strip it stands on at rest, and what a filter does", () => {
+    const strip = "rgb(88, 167, 0) 0px 4px 0px 0px", down = on("transform", "matrix(1, 0, 0, 1, 0, 4)"), face = { ...button, h: 50, tree: { box: [0, 0, 350, 50], z: 1, children: [{ ...button.tree, box: [0, 0, 350, 46], z: 1, shadow: strip }] }, nodes: [7] };
+    const c = pressed({ h: 50, nodes: [7], face: "before", hover: [on("filter", "brightness(1.1)")], pressed: [down, { on: "before", what: "box-shadow", from: strip, to: "none" }] }, {}, [face, card]); expect(c.wrong).toEqual([]);
+    expect(c.parts[0].recipe).toMatchObject({ bg: "#0a7f3f", height: "46px", shadow: "#58a700 0px 4px 0px 0px", pressed: "shadow none, translateY(4px)" }); expect(c.parts[0].recipe.hover).toBeUndefined(); // a page of a phone has none
+    // One that stands in its place by a move of its own goes only as far as the two differ.
+    expect(pressed({ pressed: [on("transform", "matrix(1, 0, 0, 1, -60, 2)", "matrix(1, 0, 0, 1, -60, 0)")] }).parts[0].recipe.pressed).toBe("translateY(2px)");
+    expect(stateWords([down, { on: "before", what: "box-shadow", from: strip, to: "none" }, { on: "before", what: "background-color", from: "rgb(0, 0, 0)", to: "rgb(255, 255, 255)" }], undefined, "before")).toBe("moves 4px down, shadow none, fill #ffffff");
+  });
+  it("has the states of another button the plan asked for, where it is that one", () => {
+    const other = { words: "Sign in", w: 350, h: 48, nodes: [33], hover: [], focus: [], pressed: [on("background-color", "rgb(1, 2, 3)")] }, of = (nodes: number[]) => pressed({ ...shrinks, nodes: [11], others: [other] }, {}, [{ ...button, nodes }, card]).parts[0].recipe.pressed; expect(of([11])).toBe("scale 0.97"); expect(of([33])).toBe("bg #010203");
+    const said = pressed({ ...shrinks, nodes: [11], others: [{ ...other, words: "Join" }] }, {}, [{ ...button, nodes: [11] }, card]); expect(said.wrong).toEqual([]);
+  });
+  it("does not take the browser's own ring, one without a colour, or a turn for a state of theirs", () => {
+    for (const states of [ring("auto"), ring("solid", "rgba(0, 0, 0, 0)"), { pressed: [on("transform", "matrix(0, 1, -1, 0, 0, 0)")] }, { pressed: [on("transform", "matrix(1, 0, 0, 1, 0, 0)")] }]) expect(pressed(states).wrong.join()).toContain("needs a state that was read");
   });
   it("takes the place of one from another reading only when the reading says so, and then whole", () => {
     const before = sourceOf("karrot").fm, name = Object.keys(before.tokens.components).find((k) => before.verification_v2.claims[`tokens.components.${k}.type`]?.method === "computed-style" && before.tokens.components[k].type === "button")!, old = before.tokens.components[name], of = (replaces?: boolean) => prepare("karrot", { ...pressed(shrinks, { name, replaces }), wrong: [] });

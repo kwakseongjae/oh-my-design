@@ -44,7 +44,11 @@ export function standingIn(part, holder) {
   return whole.children?.some(mine) ? { ...whole, children: whole.children.map((n) => (mine(n) ? n : { ...n, lies: true })) } : whole;
 }
 /** What a state does that is no colour: how far the control shrinks or grows, and a ring around it. The ring that the browser draws by itself ("auto") says nothing of the company, and one without a colour is not seen. */
-const scaleOf = (at) => { const k = /^matrix\(([\d.]+), 0, 0, \1, 0, 0\)$/.exec(at.transform ?? "")?.[1]; return k ? [`scale ${k}`] : []; };
+const scaleOf = (at) => { const k = /^matrix\(([\d.]+), 0, 0, \1, 0, 0\)$/.exec(at.transform ?? "")?.[1]; return k && +k !== 1 ? [`scale ${k}`] : []; };
+/** How far it moves, against where it stands at rest: one that is put in its place by a move of its own has that in both. */
+const moveOf = (at, from) => { const to = (v) => (v === undefined || v === "none" ? [0, 0] : /^matrix\(1, 0, 0, 1, (-?[\d.]+), (-?[\d.]+)\)$/.exec(v)?.slice(1).map(Number)), [a, b] = [to(from), to(at)]; if (!a || !b) return null; const [x, y] = [0, 1].map((i) => Math.round((b[i] - a[i]) * 10) / 10); return x || y ? { x, y } : null; };
+const moveIn = (own, was) => { const by = own.transform === undefined ? null : moveOf(own.transform, was.transform); return !by ? [] : [by.x ? `translate(${by.x}px, ${by.y}px)` : `translateY(${by.y}px)`]; };
+const filterOf = (at) => (at.filter && at.filter !== "none" ? [`filter ${at.filter}`] : []);
 const ringOf = (at) => { const style = at["outline-style"], colour = at["outline-color"]; if (!(style || colour) || ["auto", "none"].includes(style) || /^rgba\(.*, 0\)$/.test(colour ?? "")) return []; return [`outline ${[at["outline-width"], style, colour && hexOf(colour)].filter(Boolean).join(" ")}`, ...(at["outline-offset"] ? [`offset ${at["outline-offset"]}`] : [])]; };
 /** How a control looks, in one line: two that look alike are one control, as they are for the sweep. */
 const looksOf = (n) => { const t = textsIn(n)[0]; return [n.fill, n.gradient, n.line, n.radius ?? n.cut?.radius, n.shadow, t?.color, t?.size, t?.weight, signsIn(n)].join("|"); }, signsIn = (n) => (n.picture ? 1 : 0) + (n.children ?? []).reduce((sum, k) => sum + signsIn(k), 0);
@@ -65,8 +69,14 @@ function readOn(hit, read, parts, w, h, words) {
 function recipeOf(type, hit, { viewport, d }) {
   // One that stands in a larger frame is the one box in it. A gradient is no one colour, so the ground is not said.
   const only = hit.inside.children?.length === 1 && hit.inside.children[0].kind === "box" && !["fill", "gradient", "line", "shadow"].some((k) => hit.inside[k]) ? hit.inside.children[0] : null, inside = only ?? hit.inside, [w, h] = only ? only.box.slice(2) : [hit.w, hit.h];
-  const text = textsOf(inside)[0], values = { type, ...(inside.gradient ? {} : { bg: inside.fill ?? "transparent" }), ...(text ? { fg: text.ink } : {}), ...(inside.line && !inside.line.includes("|") ? { border: inside.line } : {}), radius: `${typeof inside.corner === "number" ? inside.corner : 0}px`, height: `${h}px`, size: `${w}px x ${h}px`, ...(text ? { font: `${text.type.size}px / ${text.type.weight} / ${text.type.family.split(",")[0]}` } : {}) }, read = d.states?.button;
-  const { its, unlike } = readOn(hit, read, d.parts, w, h, plainly(text?.words ?? "")); if (its) for (const state of viewport === "phone" ? ["pressed", "focus"] : ["hover", "pressed", "focus"]) { const said = new Map(), own = Object.fromEntries((read[state] ?? []).filter((x) => x.on === "itself").map((x) => [x.what, x.to])); for (const x of read[state] ?? []) if (["itself", "label"].includes(x.on) && FIELD_OF[x.what]) said.set(FIELD_OF[x.what], hexOf(x.to)); const all = [...[...said].map(([k, v]) => `${k} ${v}`), ...scaleOf(own), ...ringOf(own)]; if (all.length) values[state] = all.join(", "); }
+  const text = textsOf(inside)[0], values = { type, ...(inside.gradient ? {} : { bg: inside.fill ?? "transparent" }), ...(text ? { fg: text.ink } : {}), ...(inside.line && !inside.line.includes("|") ? { border: inside.line } : {}), radius: `${typeof inside.corner === "number" ? inside.corner : 0}px`, height: `${h}px`, size: `${w}px x ${h}px`, ...(text ? { font: `${text.type.size}px / ${text.type.weight} / ${text.type.family.split(",")[0]}` } : {}) };
+  const reads = [d.states?.button, ...(d.states?.more ?? [])].filter(Boolean), found = reads.map((read) => ({ read, ...readOn(hit, read, d.parts, ...(/* the strip under a face belongs to the button */ read.face ? [hit.w, hit.h] : [w, h]), plainly(text?.words ?? "")) })), { read, its } = found.find((f) => f.its) ?? {}, unlike = found.find((f) => f.unlike)?.unlike;
+  if (its) for (const state of viewport === "phone" ? ["pressed", "focus"] : ["hover", "pressed", "focus"]) {
+    const list = read[state] ?? [], said = new Map(), of = (k) => Object.fromEntries(list.filter((x) => x.on === "itself").map((x) => [x.what, x[k]])), own = of("to"); for (const x of list) if (["itself", "label", read.face].includes(x.on) && FIELD_OF[x.what]) said.set(FIELD_OF[x.what], hexOf(x.to));
+    // A shadow that a state takes away or changes has to be known as it is at rest: the strip under a button that is pressed down on it.
+    if (said.has("shadow") && inside.shadow && !/^(?:rgba\([^)]*, 0\)|transparent)[^,]*$/.test(inside.shadow)) values.shadow = hexOf(inside.shadow);
+    const all = [...[...said].map(([k, v]) => `${k} ${v}`), ...scaleOf(own), ...moveIn(own, of("from")), ...filterOf(own), ...ringOf(own)]; if (all.length) values[state] = all.join(", ");
+  }
   return { values, unlike };
 }
 const both = (v) => (typeof v === "string" ? { en: v } : v);
@@ -167,17 +177,18 @@ const PLACE = { "background-color": "fill", "background-image": "fill", color: "
  * A state in words: everything that was measured, each once. "no change" is a measurement, and is said only of an empty list; null
  * when something changed that there are no words for. The browser's own focus ring is said to be the browser's.
  */
-export function stateWords(list, name = (v) => v) {
+export function stateWords(list, name = (v) => v, face) {
   if (!list.length) return "no change"; const say = new Set(), edges = new Map();
   for (const d of list) {
-    const around = d.on.startsWith("around"), its = around ? " of its box" : "", value = name(hexOf(d.to)), edge = EDGE.exec(d.what);
+    const around = d.on.startsWith("around"), its = around ? " of its box" : "", value = name(hexOf(d.to)), edge = EDGE.exec(d.what), by = d.what === "transform" ? moveOf(d.to, d.from) : null;
     if (/^outline/.test(d.what)) { const of = Object.fromEntries(list.filter((x) => x.on === d.on && /^outline/.test(x.what)).map((x) => [x.what.slice(8), x.to])); say.add(of.style === "auto" ? "the browser's own ring" : of.style === "none" ? "no ring" : `ring ${[of.width, of.style, of.color && name(hexOf(of.color)), of.offset && of.offset !== "0px" && `${of.offset} away`].filter(Boolean).join(" ")}`); }
     else if (edge) { const key = `line${its}|${edge[2]}`; edges.set(key, { ...edges.get(key), [edge[1]]: edge[2] === "width" ? `${d.to} wide` : value }); say.add(key); }
-    else if (PLACE[d.what]) say.add(`${["before", "after"].includes(d.on) && PLACE[d.what] === "fill" ? "a layer over it" : PLACE[d.what] + its} ${value}`);
+    else if (PLACE[d.what]) say.add(`${["before", "after"].includes(d.on) && d.on !== face && PLACE[d.what] === "fill" ? "a layer over it" : PLACE[d.what] + its} ${value}`);
+    else if (by) say.add(`moves ${[by.x && `${Math.abs(by.x)}px ${by.x < 0 ? "left" : "right"}`, by.y && `${Math.abs(by.y)}px ${by.y < 0 ? "up" : "down"}`].filter(Boolean).join(" and ")}`);
     else return null;
   }
   // Only the top and the foot are measured. They are said together when both changed alike, and with their place when not.
   return [...say].map((s) => { const e = edges.get(s), what = s.split("|")[0]; return !e ? s : e.top === e.bottom ? `${what} ${e.top}` : [["top", "at the top"], ["bottom", "at the foot"]].filter(([side]) => e[side]).map(([side, where]) => `${what} ${e[side]} ${where}`).join(", "); }).join(", ");
 }
-/** chosen: { button: [screen, …], field: [screen, …] }, or { at: screen, is: "the black button of a plan" } where another one has the same words and size: a row of today's content may be the largest filled thing of a page. A field that is pressed has the focus, so only that is said. */
-const statesOf = (screens, chosen, name, unsaid) => screens.flatMap(({ id, viewport, d }) => ["button", "field"].map((k) => [k, chosen?.[k]?.find((x) => (typeof x === "string" ? x : x.at) === id)]).filter(([k, said]) => d.states?.[k] && said).map(([k, { is }]) => { const s = d.states[k]; return { screen: id, viewport, kind: k, words: s.words, is, w: Math.round(s.w), h: Math.round(s.h), ...Object.fromEntries(["hover", "pressed", "focus"].filter((x) => s[x] && !(k === "field" && x === "pressed")).map((x) => [x, stateWords(s[x], name)]).filter(([x, words]) => words !== null || void unsaid.push(`${id}, ${k}, ${x}: ${[...new Set(s[x].map((d) => d.what))].join(", ")}`))) }; }));
+/** chosen: { button: [screen, …], field: [screen, …] }, or { at: screen, is: "the black button of a plan" } where another one has the same words and size: a row of today's content may be the largest filled thing of a page. With `words` it is one of the other buttons the plan asked for. A field that is pressed has the focus, so only that is said. */
+const statesOf = (screens, chosen, name, unsaid) => screens.flatMap(({ id, viewport, d }) => ["button", "field"].flatMap((k) => (chosen?.[k] ?? []).filter((x) => (typeof x === "string" ? x : x.at) === id).map((x) => [k, x, x.words ? d.states?.more?.find((s) => s.words === x.words) : d.states?.[k]])).filter(([, , s]) => s).map(([k, { is }, s]) => { return { screen: id, viewport, kind: k, words: s.words, is, w: Math.round(s.w), h: Math.round(s.h), ...Object.fromEntries(["hover", "pressed", "focus"].filter((x) => s[x] && !(k === "field" && x === "pressed")).map((x) => [x, stateWords(s[x], name, s.face)]).filter(([x, words]) => words !== null || void unsaid.push(`${id}, ${k}, ${x}: ${[...new Set(s[x].map((d) => d.what))].join(", ")}`))) }; }));

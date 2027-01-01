@@ -6,7 +6,8 @@
  *
  * plan.json: { "id", "locale", "surfaces": [{ "id", "url", "viewport": "phone" | "desktop", "why" }] }. On a page where a company
  * documents its system also "kind": "design-system", "parts": the classes to cut out, and "press": the words on the button that
- * opens them, a dialog or a sheet; nothing is pressed anywhere else. For each screen it writes
+ * opens them, a dialog or a sheet; nothing is pressed anywhere else. "controls": the words of other buttons whose states are to be
+ * read beside those of the main one. For each screen it writes
  * <plan folder>/sweep/<screen>/: sweep.json (page-read.mjs), view.png (the window), page.png (the whole page, without what
  * stays in place) and parts/<n>.png, each cut from the same picture the data was read beside: the page stands still for both.
  * The same visit gives the screen archive its first screen: <plan folder>/screens/<width>/<screen>.png at twice the size, its
@@ -23,7 +24,7 @@ import { dirname, join, resolve } from "node:path";
 import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
 import { mostSeen, sketchAll } from "./icons.mjs";
-import { elementsOf, findFixed, findNamed, findParts, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, treeOf } from "./page-read.mjs";
+import { elementsOf, faceOf, findFixed, findNamed, findParts, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
 const LONGEST = 12000, SCALE = 2;
@@ -72,10 +73,10 @@ const tone = async (image, box, max) => { const { data } = await cut(image, box,
  * browser is told to treat it so, and a field is given the focus. What differs is read on the control, on its label, on its
  * ::before and ::after and on the four boxes around it. No hover from a phone page: it is made for touch.
  */
-export async function statesOf(session, page, { button, field }, phone) {
+export async function statesOf(session, page, { button, field, more = /** @type {any[]} */ ([]) }, phone) {
   await session.send("DOM.enable"); await session.send("CSS.enable"); await session.send("DOM.getDocument", { depth: 0 });
   const out = {}, KEYS = ["background-color", "background-image", "color", "border-top-color", "border-bottom-color", "border-top-width", "border-bottom-width", "box-shadow", "opacity", "transform", "outline-style", "outline-color", "outline-width", "outline-offset", "text-decoration-line", "filter"];
-  for (const [what, el] of [["button", button], ["field", field]]) {
+  for (const [what, el] of [["button", button], ["field", field], ...more.map((el) => ["more", el])]) {
     if (!el) continue;
     const { nodeIds: [nodeId] } = await session.send("DOM.pushNodesByBackendIdsToFrontend", { backendNodeIds: [el.node] }), { object } = await session.send("DOM.resolveNode", { backendNodeId: el.node });
     const look = async () => (await session.send("Runtime.callFunctionOn", { objectId: object.objectId, returnByValue: true, arguments: [{ value: KEYS }], functionDeclaration: `function (keys) {
@@ -88,7 +89,7 @@ export async function statesOf(session, page, { button, field }, phone) {
       await page.waitForTimeout(450); states[name] = seen(rest, await look());
       if (name === "focus" && what === "field") await session.send("Runtime.callFunctionOn", { objectId: object.objectId, functionDeclaration: "function () { this.blur(); }" }); else await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] }); await page.waitForTimeout(300);
     }
-    out[what] = { words: (saying(el) || el.attrs.placeholder || el.attrs["aria-label"] || "").slice(0, 30), w: el.b[2], h: el.b[3], nodes: lineage(el), ...states };
+    const face = faceOf(el), read = { words: (saying(el) || el.attrs.placeholder || el.attrs["aria-label"] || "").slice(0, 30), w: el.b[2], h: el.b[3], nodes: lineage(el), /* its fill is that of its ::before */ ...(face === el ? {} : { face: face.pseudo }), ...states }; if (what === "more") (out.more ??= []).push(read); else out[what] = read;
   }
   return out;
 }
@@ -124,7 +125,7 @@ export async function pressFirst(page, words, names, most = 8000) {
 export const reach = (page, fold) => page.evaluate((fold) => document.documentElement.scrollHeight - Math.max(0, innerHeight - fold), fold);
 
 /** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. `press`: the button that opens them. */
-export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press }, out) {
+export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press, controls = [] }, out) {
   if (press && (kind !== "design-system" || !named?.length)) throw new Error("only on a page of kind design-system is a button pressed, and for the parts it names");
   const shut = await beforeOpening(url); if (shut) return { refused: shut.message };
   const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
@@ -163,7 +164,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
       const ground = el.on === "picture" ? await tones(image, [f[0] - 4, f[1] - 4, f[2] + 8, f[3] + 8], max, 0, /* what a part is filled with is not what it lies on */ tree.fill && { box: f }) ?? await tones(image, f, max) : el.on, id = parts.length + 1; const file = join(out, "parts", `${id}.png`); await cut(image, f, max).png().toFile(file); await sketchAll(tree, file, SCALE);
       parts.push({ id, kind, n, /* this one, and those that wear the same */ nodes: (all ?? [el]).map((e) => e.node), ...(stands ? { stands } : {}), ...(varies?.length ? { varies } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
     }
-    const states = named ? {} : await statesOf(session, page, mainControls(els), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));
+    const states = named ? {} : await statesOf(session, page, mainControls(els, controls), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));
     const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
     writeFileSync(join(out, "elements.json"), JSON.stringify(elements, null, 1) + "\n");
     const data = {
