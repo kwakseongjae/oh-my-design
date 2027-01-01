@@ -167,25 +167,38 @@ function roomIn(node) {
 /** Rows under each other whose things begin at the same places are one kind: where one of them shows its room, the others have it too. */
 function shareRooms(kids) { const rows = kids.filter((k) => (k.flow ?? k.kind) === "row" && k.children?.length > 1), alike = (a, b) => a.children.length === b.children.length && a.children.every((k, i) => near(k.box[0], b.children[i].box[0])); for (const r of rows) r.room = roomIn(r); for (const r of rows) if (!r.room) r.room = rows.find((q) => q.room && alike(q, r))?.room ?? 0; }
 
+/**
+ * The one thing in a row that has the room the others leave, so that longer or shorter words in it move nothing beside it: a
+ * column in which a row stands apart to both of its edges, as far as its words may run, or words on several lines that reach the
+ * end of their room, where something follows them or the row would be taken for one that stands in the middle.
+ */
+function takerOf(node, frame) {
+  const kids = (node.flow ?? node.kind) === "row" ? (node.children ?? []) : []; if (kids.length < 2 || kids.some((k) => k.off || k.n)) return undefined;
+  const end = (b) => b[0] + b[2], left = (t) => t.wide && !/center|right|end/.test(t.align ?? ""), b = bounds(kids.map((k) => k.box)), middle = near(b[0] - frame[0], end(frame) - end(b), 2) && b[0] - frame[0] > 1;
+  const reaches = (k) => (k.kind === "column" ? k.children.some((c) => c.apart && !c.inset && near(end(c.box), end(k.box))) && textsOf(k).some((t) => left(t) && near(end(t.wide), end(k.box))) : k.kind === "text" && k.rows > 1 && left(k) && end(k.wide) <= end(k.box) + 3);
+  const list = kids.filter(reaches), [it] = list, next = kids[kids.indexOf(it) + 1]; return list.length === 1 && (it.kind === "column" || (kids.every((k) => k === it || k.kind !== "text" || k.rows < 2) && (next ? end(it.wide) <= next.box[0] + 1 : middle))) ? it : undefined;
+}
+
 /** Padding, gaps and where things stand, from the places; then the places go. */
 function space(node, frame) {
   for (const k of node.over ?? []) space(k, k.box); const kids = node.children; if (!kids?.length) return node; if ((node.flow ?? node.kind) === "column") shareRooms(kids); for (const k of kids) space(k, k.box); if (node.flow === "grid") return node;
   if (kids.length === 1 && !kids[0].full && node.flow === "column" && kids[0].kind !== "row" && kids[0].kind !== "column" && kids[0].box[2] < frame[2] - 3) node.flow = "row";
+  const taker = takerOf(node, frame); if (taker) { taker.fills = node.taken = true; if (taker.kind === "text") taker.box = [taker.wide[0], taker.box[1], taker.wide[2], taker.box[3]]; }
   const i = node.flow === "row" || node.kind === "row" ? 0 : 1, o = 1 - i, b = bounds(kids.map((k) => (k.full && i === 1 ? [k.full[0], k.box[1], k.full[1], k.box[3]] : k.box))), root = node.kind !== "row" && node.kind !== "column";
   const pad = [b[1] - frame[1], frame[0] + frame[2] - b[0] - b[2], frame[1] + frame[3] - b[1] - b[3], b[0] - frame[0]].map((v) => Math.max(0, r1(v))), content = root ? [frame[0] + pad[3], frame[1] + pad[0], frame[2] - pad[1] - pad[3], frame[3] - pad[0] - pad[2]] : frame;
   if (i === 0 && kids.some((k) => k.off)) node.past = true; const gaps = kids.slice(1).map((k, n) => r1(k.box[i] - kids[n].box[i] - kids[n].box[i + 2])), size = content[i + 2];
-  if (gaps.length) { const wide = Math.max(...gaps); const next = Math.max(0, ...gaps.filter((v) => v !== wide)); if (wide > 28 && (wide > next * 3 || (wide > size * 0.22 && next < 24)) && (i === 0 || root) && gaps.filter((v) => v === wide).length === 1 && !(i === 1 && wide < size * 0.3)) node.apart = gaps.indexOf(wide) + 1; else if (i === 0) node.apart = node.room || roomIn(node) || undefined; if (node.apart) kids[node.apart].pushed = true; const rest = gaps.filter((_, n) => n + 1 !== node.apart), n = new Map(); for (const v of rest) { const k = Math.round(v); n.set(k, (n.get(k) ?? 0) + 1); } const most = [...n].sort((a, b) => b[1] - a[1])[0]?.[0]; if (most > 0) node.gap = most; rest.length && kids.slice(1).forEach((k, at) => { if (at + 1 !== node.apart && !near(gaps[at], most ?? 0, 1)) k.before = r1(gaps[at]); }); }
+  if (gaps.length) { const wide = taker ? 0 : Math.max(...gaps); const next = Math.max(0, ...gaps.filter((v) => v !== wide)); if (wide > 28 && (wide > next * 3 || (wide > size * 0.22 && next < 24)) && (i === 0 || root) && gaps.filter((v) => v === wide).length === 1 && !(i === 1 && wide < size * 0.3)) node.apart = gaps.indexOf(wide) + 1; else if (i === 0 && !taker) node.apart = node.room || roomIn(node) || undefined; if (node.apart) kids[node.apart].pushed = true; const rest = gaps.filter((_, n) => n + 1 !== node.apart), n = new Map(); for (const v of rest) { const k = Math.round(v); n.set(k, (n.get(k) ?? 0) + 1); } const most = [...n].sort((a, b) => b[1] - a[1])[0]?.[0]; if (most > 0) node.gap = most; rest.length && kids.slice(1).forEach((k, at) => { if (at + 1 !== node.apart && !near(gaps[at], most ?? 0, 1)) k.before = r1(gaps[at]); }); }
   if (root) {
     // The same room on both sides of something that does not fill the box is not a padding: it stands in the middle.
-    const filled = i === 1 && kids.some((k) => k.full || k.apart || k.kind === "box" || k.kind === "picture" || k.kind === "rule"), ragged = !node.apart && !filled && !(i === 0 && kids.at(-1).kind !== "text") && !near(pad[1], pad[3], 2);
-    if (near(pad[1], pad[3], 2) && pad[1] > 1 && !node.apart && (i === 0 || (!filled && /* a full row under a title that stands left does not put the title in the middle */ kids.every((k) => near(k.box[0] + k.box[2] / 2, frame[0] + frame[2] / 2, 2))))) { node.centred = true; pad[1] = pad[3] = 0; } if (i === 0 && near(pad[0], pad[2], 1.6)) pad[0] = pad[2] = 0;
+    const filled = i === 1 && kids.some((k) => k.full || k.apart || k.taken || k.kind === "box" || k.kind === "picture" || k.kind === "rule"), ragged = !node.apart && !taker && !filled && !(i === 0 && kids.at(-1).kind !== "text") && !near(pad[1], pad[3], 2);
+    if (near(pad[1], pad[3], 2) && pad[1] > 1 && !node.apart && !taker && (i === 0 || (!filled && /* a full row under a title that stands left does not put the title in the middle */ kids.every((k) => near(k.box[0] + k.box[2] / 2, frame[0] + frame[2] / 2, 2))))) { node.centred = true; pad[1] = pad[3] = 0; } if (i === 0 && near(pad[0], pad[2], 1.6)) pad[0] = pad[2] = 0;
     node.space = pad; if (ragged && pad[1] > 1) node.ragged = true;
   }
   /* rows that begin at one place stand there, whichever of them ends as far from the other side */ const begins = (k) => kids.some((q) => q !== k && q.kind === "row" && near(q.box[0], k.box[0], 5) && !near(q.box[0] + q.box[2], k.box[0] + k.box[2], 8));
   /* begins where the column begins and ends before it does */ const leans = (q) => (q.full ? q.kind === "text" && !q.centre : near(q.box[0], content[0], 2) && !near(q.box[0] + q.box[2], content[0] + content[2], 2));
   for (const k of kids) {
     const kb = k.box, start = near(kb[o], content[o], 2), end = near(kb[o] + kb[o + 2], content[o] + content[o + 2], 2), mid = near(kb[o] + kb[o + 2] / 2, content[o] + content[o + 2] / 2, /* a sign after centred words ends before its room does */ k.kind === "row" && k.children.length === 2 && k.children[1].kind === "icon" && /center/.test(k.children[0].align ?? "") ? 4 : 2);
-    if (i === 1) { if (k.apart) { const left = r1(kb[0] - content[0]), right = r1(content[0] + content[2] - kb[0] - kb[2]); if (left > 1.5 || right > 1.5) k.inset = [left, right]; else k.fills = true; continue; } if (k.full ? k.centre : mid && !start && !(k.kind === "text" && k.rows > 1 && !/center/.test(k.align ?? "")) && !(k.kind === "row" && begins(k))) k.stands = "centre"; else if (end && !start && !k.full) k.stands = "right"; else if (k.kind === "text" && start && end && !k.full && !node.centred && /center/.test(k.align ?? "") && !kids.some((q) => q !== k && leans(q))) k.stands = "centre"; /* it fills the column with these words; shorter ones stand in the middle */ if ((start && end) || (k.full && near(k.full[1], content[2], 2))) k.fills = true;
+    if (i === 1) { if (k.apart || k.taken) { const left = r1(kb[0] - content[0]), right = r1(content[0] + content[2] - kb[0] - kb[2]); if (left > 1.5 || right > 1.5) k.inset = [left, right]; else k.fills = true; continue; } if (k.full ? k.centre : mid && !start && !(k.kind === "text" && k.rows > 1 && !/center/.test(k.align ?? "")) && !(k.kind === "row" && begins(k))) k.stands = "centre"; else if (end && !start && !k.full) k.stands = "right"; else if (k.kind === "text" && start && end && !k.full && !node.centred && /center/.test(k.align ?? "") && !kids.some((q) => q !== k && leans(q))) k.stands = "centre"; /* it fills the column with these words; shorter ones stand in the middle */ if ((start && end) || (k.full && near(k.full[1], content[2], 2))) k.fills = true;
       // Set in from the column's edge.
       const from = k.full ? [k.full[0], k.full[0] + k.full[1]] : [kb[0], kb[0] + kb[2]], left = r1(from[0] - content[0]), right = r1(content[0] + content[2] - from[1]); if (!node.centred && !k.stands && left > 1.5) k.inset = k.full || k.apart || k.kind === "box" || (k.kind === "row" && k.children.length > 1 && right < content[2] * 0.12) ? [left, right] : [left]; }
     else if (!mid) k.stands = start ? "top" : end ? "bottom" : undefined;
@@ -227,7 +240,7 @@ function repeat(node) {
 
 /** A wrapper with one child, or a column in a column, says nothing of its own. */
 function plain(node) {
-  if (node.over) node.over = node.over.map(plain); if (!node.children) return node; node.children = node.children.map(plain).flatMap((k) => (k.kind === node.flow || (node.kind === k.kind && ["row", "column"].includes(k.kind))) && !k.n && !k.apart && !node.apart && k.gap === node.gap && !k.stands ? k.children.map((c, i) => (i || !k.before ? c : { ...c, before: k.before })) : [k]);
+  if (node.over) node.over = node.over.map(plain); if (!node.children) return node; node.children = node.children.map(plain).flatMap((k) => (k.kind === node.flow || (node.kind === k.kind && ["row", "column"].includes(k.kind))) && !k.n && !k.apart && !k.taken && !node.apart && !node.taken && k.gap === node.gap && !k.stands ? k.children.map((c, i) => (i || !k.before ? c : { ...c, before: k.before })) : [k]);
   return node;
 }
 
@@ -298,15 +311,15 @@ export function toLines(node, names = {}) {
   // "full" is said only where the room around has a width: a box has one, a row or a column when it fills its own, or stands in a column that has one.
   (function walk(n, depth, wideRoom, parent) {
     const room = n.mark && !n.mark.app && !n.mark.shows && inRoom(n, parent); if (room) return walk(room, depth, wideRoom, parent); const inRow = (parent?.flow ?? parent?.kind) === "row";
-    const many = n.n ? `${n.n} × ` : "", [, , w, h] = n.box, full = n.fills && wideRoom, wide = full ? "full" : px(w), flat = ["row", "column"].includes(n.kind), hasWidth = !flat || full || Boolean(n.apart && !n.inset) || (wideRoom && !inRow && !n.stands && (!n.inset || n.inset.length === 2));
-    if (n.kind === "text") line(depth, `${many}text ${n.say ? `"${n.say.replace(/"/g, "'")}"` : `(${n.slot})`}`, [type(n.type), color(n.ink), ...[["first", n.first], ["last", n.last], ...(n.also ?? []).map((l) => ["some", l])].filter(([, l]) => l).map(([which, l]) => `${which} words ${[l.weight !== n.type.weight && l.weight, l.ink !== n.ink && color(l.ink)].filter(Boolean).join(" ")}`), n.rows > 1 && `${n.rows} lines`, n.deco && n.deco, n.opacity < 0.98 && `opacity ${n.opacity}`, place(n)]);
+    const many = n.n ? `${n.n} × ` : "", [, , w, h] = n.box, full = n.fills && wideRoom, wide = full ? "full" : px(w), flat = ["row", "column"].includes(n.kind), hasWidth = !flat || full || Boolean((n.apart || n.taken) && !n.inset) || (wideRoom && !inRow && !n.stands && (!n.inset || n.inset.length === 2));
+    if (n.kind === "text") line(depth, `${many}text ${n.say ? `"${n.say.replace(/"/g, "'")}"` : `(${n.slot})`}`, [type(n.type), color(n.ink), ...[["first", n.first], ["last", n.last], ...(n.also ?? []).map((l) => ["some", l])].filter(([, l]) => l).map(([which, l]) => `${which} words ${[l.weight !== n.type.weight && l.weight, l.ink !== n.ink && color(l.ink)].filter(Boolean).join(" ")}`), n.rows > 1 && `${n.rows} lines`, full && inRow && "full", n.deco && n.deco, n.opacity < 0.98 && `opacity ${n.opacity}`, place(n)]);
     else if (n.kind === "rule") line(depth, `${many}rule`, [full ? `full × ${px(h)}` : `${px(w)} × ${px(h)}`, color(n.ink), turned(n), place(n)]);
     else if (n.mark?.app) return line(depth, `${many}app icon (${sayMark(n.mark, color)[1]})`, [`${wide} × ${px(h)}`, n.corner !== undefined && paint({ corner: n.corner, box: n.box }), place(n)]);
     else if (n.mark && !n.mark.shows) { const [head, what] = sayMark(n.mark), at = n.shape ?? n.box; return line(depth, `${many}${head} (${what})`, [`${px(at[2])} × ${px(at[3])}`, n.mark.ink && color(n.mark.ink), place(n)]); }
     else if (n.kind === "icon") line(depth, `${many}icon`, [`${px(n.shape?.[2] ?? w)} × ${px(n.shape?.[3] ?? h)}`, place(n)]);
     else if (n.kind === "picture") line(depth, `${many}picture (${n.mark ? sayMark(n.mark)[1] : n.of === "icon" ? "icon tile" : n.of})`, [`${wide} × ${px(h)}`, n.corner !== undefined && paint({ corner: n.corner, box: n.box }), n.ground && `ground ${color(n.ground)}`, flow({ ...n, space: n.space }), place(n)]);
     else if (n.kind === "box") line(depth, `${many}${depth ? "box" : "part"}`, [`${depth && full ? "full" : px(w)} × ${px(h)}`, flow(n), paint(n), n.opacity < 0.98 && `opacity ${n.opacity}`, turned(n), place(n)]);
-    else line(depth, `${many}${n.kind}`, [full || (n.apart && !n.inset) ? "full" : null, flow(n), place(n)]);
+    else line(depth, `${many}${n.kind}`, [full || ((n.apart || n.taken) && !n.inset) ? "full" : null, flow(n), place(n)]);
     for (const k of n.children ?? []) walk(k, depth + 1, hasWidth, n); for (const k of n.over ?? []) walk({ ...k, fills: false }, depth + 1, true);
   })(node, 0, true);
   return out;

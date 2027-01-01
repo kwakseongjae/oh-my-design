@@ -91,6 +91,21 @@ describe("a part in words", () => {
     // A box that is round above only leaves what stands at its foot square.
     expect(cut([0, 272, 400, 228], "16 16 0 0")).not.toContain("corner"); expect(cut([0, 0, 400, 200], "16 16 0 0")).toContain("corner 16px 16px 0px 0px");
   });
+  it("gives the room of a row to the one thing whose words run as far as it goes, so that other words move nothing beside it", () => {
+    const sign = (x: number, y: number, size = 24) => ({ box: [x, y, size, size], z: 4, picture: "icon", ink: "#333333", shape: [x + 10, y + 2, 4, 20] }), said = (box: number[], words: string[], more = {}) => ({ box, z: 3, text: { ...type, color: "#111111", runs: words.map((w, i) => [box[0], box[1] + i * 21, box[2] - 2, 21, w, 3]), ...more } });
+    const of = (w: number, h: number, children: object[]) => toLines(insideOf({ ...button, w, h, on: "#ffffff", tree: { box: [0, 0, w, h], z: 1, fill: "#f3f3f3", children } }));
+    // A card with a picture at the right: the dots stand at the end of the words' room, above the picture's edge less the padding.
+    const card = of(900, 300, [said([40, 20, 60, 21], ["Service"]), sign(501, 20), said([40, 80, 475, 63], ["A title of the day", "on a second line", "and on a third one"]), { box: [555, 0, 345, 300], z: 2, picture: "photo" }]);
+    expect(card[0]).toContain("gap 40px · row"); expect(card[0]).not.toContain("pushed apart"); expect(card[1]).toMatch(/^ {2}- column: full · gap/); expect(card[2]).toMatch(/^ {4}- row: full · pushed apart/);
+    // A message between a sign and a button: the padding stays, and the text has the room.
+    const note = (lines: string[], x = 42, w = 232) => of(320, 128, [sign(6, 18), said([x, 19, w, 21 * lines.length], lines), { box: [280, 16, 24, 24], z: 2, fill: "#dddddd", radius: 12 }]), toast = note(["A message that goes on", "over two lines"]);
+    expect(toast[0]).toMatch(/ · pad 16px 16px 67px · gap \d+px · row/); expect(toast[0]).not.toContain("content in the middle"); expect(toast.find((l) => l.includes("text ("))).toMatch(/ · 2 lines · full$/); expect(toast.at(-1)).toContain("6px after the one before");
+    const { root, strange } = fromLines(toast) as unknown as { root: never; strange: string[] }; expect(strange).toEqual([]); expect(linesOf(root)).toEqual(toast);
+    // Drawn, it takes what the others leave, and its words turn over inside that.
+    const html = (words: string) => drawing(toast.join("\n"), { brand: "x", part: "x", colors: {}, typography: {}, face: "sans-serif", ko: false, logo: {}, slots: {}, samples: { title: [{ ko: words, en: words }] } }, { icons: {}, stock: [] } as never)!.html; expect(html("Two words")).toMatch(/flex:1 1 0[^"]*padding-right:\d/); expect(html("Two words")).not.toContain("max-width"); expect(html("A message of ours that is long enough to fill both lines of it")).not.toContain("padding-right");
+    // One line is as wide as its words; of two texts that turn over neither has the room alone; words that stand in the middle have none.
+    expect(note(["One line"]).join("\n")).not.toContain("full"); const two = of(600, 60, [said([20, 9, 200, 42], ["Over two", "lines"]), said([240, 9, 200, 42], ["Over two", "as well"]), { box: [460, 0, 120, 60], z: 2, fill: "#dddddd" }]); expect(two.join("\n")).not.toContain("full");
+  });
   it("names a published colour, and gives another one by its value", () => expect(toLines(insideOf(button), { color: (v: string) => (v === "#0a7f3f" ? "green" : undefined) })[0]).toContain("fill green"));
 });
 
