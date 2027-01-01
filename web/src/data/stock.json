@@ -639,7 +639,7 @@
       "plain": false,
       "kind": "drawing",
       "width": 1200,
-      "height": 800
+      "height": 997
     },
     {
       "name": "glass-chart",
@@ -648,6 +648,22 @@
       "kind": "drawing",
       "width": 800,
       "height": 800
+    },
+    {
+      "name": "light-bird",
+      "words": ["cartoon", "bird", "light"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "chess-phone",
+      "words": ["phone", "chess", "lesson"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 800,
+      "height": 1200
     }
   ]
 }
