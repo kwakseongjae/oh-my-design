@@ -43,7 +43,7 @@ const DRAW = {
   // No company's screen: only the shape of one.
   screens: (lines) => beside(lines, `<div class="phones">${"<b><s></s><s></s><s></s><s></s><s></s></b>".repeat(3)}</div>`),
   // Three of the results on the page itself (public/try).
-  try: (lines) => beside(lines, `<div class="phones">${["karrot", "baemin", "netflix"].map((k) => `<b><img src="${asset(`try/${k}.webp`)}"></b>`).join("")}</div>`),
+  try: (lines) => beside(lines, `<div class="phones">${["karrot-hair", "baemin-laundry", "apple-cafe"].map((k) => `<b><img src="${asset(`try/${k}.webp`)}"></b>`).join("")}</div>`),
 };
 
 const NOTO = '@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&family=Noto+Sans+TC:wght@700&display=block");';
