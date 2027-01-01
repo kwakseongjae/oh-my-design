@@ -104,7 +104,7 @@
   "price before the discount": "24,000원",
   "coupon": "쿠폰",
   "place in the ranking": "3",
-  "a word about delivery": "받는 곳을 한 번 더 확인해 주세요",
+  "a word about delivery": "주문 전에 한 번 더 확인할 배송지",
   "a word about the app": "이번 주에 장 볼 것을 미리 적어 두면 편해요",
   "name of the group": "국수",
   "word to search for": "제철 과일",
@@ -143,8 +143,8 @@
   "Bar at the foot of a product page, phone": {
    "a word about delivery": [
     {
-     "en": "Please check the address once more",
-     "ko": "받는 곳을 한 번 더 확인해 주세요"
+     "en": "Before you order, check the address",
+     "ko": "주문 전에 한 번 더 확인할 배송지"
     }
    ]
   },

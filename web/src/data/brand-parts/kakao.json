@@ -79,7 +79,7 @@
   }
  },
  "slots": {
-  "topic": "기술",
+  "topic": "일상",
   "title of the story": "이야기 제목",
   "tag": "#동네",
   "name of the feature": "기능 이름",
@@ -118,8 +118,8 @@
    ],
    "topic": [
     {
-     "en": "Tech",
-     "ko": "기술"
+     "en": "Life",
+     "ko": "일상"
     }
    ]
   },
@@ -154,8 +154,8 @@
    ],
    "topic": [
     {
-     "en": "Tech",
-     "ko": "기술"
+     "en": "Life",
+     "ko": "일상"
     }
    ]
   },
