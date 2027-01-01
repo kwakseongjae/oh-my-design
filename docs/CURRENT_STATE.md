@@ -2,13 +2,13 @@
 
 세션을 시작할 때 `scripts/context_restore.sh`가 이 파일을 낸다. 5,500바이트까지다(`scripts/check-session-docs.mjs`). 끝난 것은 `docs/archive/state/`로 글자 그대로 옮긴다. 방향은 `docs/ROADMAP.md`, 오너 몫은 `docs/AUTONOMY_LOOP.md` §1–2.
 
-## 지금 (2027-01-01 09:20)
+## 지금 (2027-01-01 10:17)
 
-보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-06`, 버전 `1798762626-3d0a`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v29/`).
+보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-07`, 버전 `1798766169-3047`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v29/`, `v30/`).
 
 **오너 08:51: 「전부 추천 방향으로」. 09:11: 전자책을 오늘 끝낸다.** 1장 완성본 → 오너 피드백 → 나머지 글과 조판 → 오너의 「올려」 → 래피드 공개 → 스레드는 오너가 직접. 원고와 계획은 비공개 폴더 `~/projects/claude-101-book/README.md`를 먼저 읽는다. 공개 저장소에 두지 않는다.
 
-**답을 기다리는 것(보고 페이지 다섯 장):** 1장, 표지, 표지의 로고, 오너 손이 필요한 화면, PR #202(새해 포스터 지우기).
+**답을 기다리는 것(보고 페이지 여섯 장):** 1장, 표지, 표지의 로고, 아직 못 돌린 네 장(10, 12, 22, 27), 디스크, PR #202. 1장 답 전에는 2장부터의 본문을 쓰지 않는다. 시험 기록은 책 폴더의 `plan/trials-0101.md`.
 
 **합친 것:** #201, #200(1/1 08:58, 운영에서 여섯 곳과 아홉 곳, `get_design_brief(tving)`의 첫 화면 줄 확인).
 
@@ -16,7 +16,7 @@
 
 **안내 페이지 `/ko/try`:** 가안을 `worktrees/brief-first`(가지 `feat/try-paste`)에 만들었다. 시안과 견줘 거의 같다. 남은 것: `web/public/try/anyone-can-design.pdf`(가벼운 판), PR, 프리뷰, 오너의 최종 확인.
 
-**인터랙션 백서**(오너 08:51, 메모 `interaction-whitepaper`): 조사 중(`~/.omd-workers/jobs/2027-01-01/motion-research/`). 전자책 다음에 시안을 보여 드린다. 회사의 값은 회사가 공개했거나 잰 것만.
+**인터랙션 백서**(오너 08:51, 메모 `interaction-whitepaper`): 조사 끝(`~/.omd-workers/jobs/2027-01-01/motion-research/`). 전자책 다음에 시안을 보여 드린다. 회사의 값은 회사가 공개했거나 잰 것만.
 
 **Astra:** 1/1 09:00에 한도 오류(풀리는 시각은 1월 6일 10:48로 나왔다). 오너는 11시쯤 풀린다고 했다. 11시에 다시 불러 본다.
 
