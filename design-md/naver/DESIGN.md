@@ -778,7 +778,7 @@ Tabs, a bar with one headline, a grid of newspaper logos and a pager in one whit
     - rule: 1px × 12px · rgba(0, 0, 0, 0.15)
     - text "뉴스홈": 14.7px/700 line 26px track -0.4px · portal-ink
   - box: 790px × 224px · grid 6 × 4 · ruled rgba(0, 0, 0, 0.08) · line 1px solid rgba(0, 0, 0, 0.08) · corner 4px · centre
-    - 24 × picture (logo: newspaper name, wide, by the press): 59.5px × 20px · corner 4px
+    - 24 × picture (logo: newspaper name, wide, by the press): 59.5px × 20px
   - box: full × 58px · pad 0px 22.5px 0px 301px · gap 31px · pushed apart after 3 · row · line 1px solid rgba(0, 0, 0, 0.08) | 0 | 0 | 0
     - box: 36px × 36px · content in the middle · row · fill canvas · line 1px solid rgba(0, 0, 0, 0.15) · corner round · shadow rgba(0, 0, 0, 0.06) 0px 1px 2px 0px
       - icon (chevron-left, bold): 7px × 10.5px · muted

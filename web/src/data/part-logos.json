@@ -3,6 +3,7 @@
   "files": {
     "banksalad": { "combined": { "ref": "brand-svg/banksalad/combined.png", "width": 897, "height": 144, "source_url": "https://www.banksalad.com/", "seen": "2026-12-31" } },
     "karrot": { "combined": { "ref": "brand-svg/karrot/combined-latin.svg", "width": 300, "height": 114, "source_url": "https://www.karrotmarket.com/", "seen": "2026-12-31" } },
+    "kurly": { "symbol": { "ref": "brand-svg/kurly/app-icon.png", "width": 168, "height": 168, "source_url": "https://www.kurly.com/collection-groups/market-best-category", "seen": "2027-01-02" } },
     "starbucks": { "symbol": { "ref": "brand-svg/starbucks/symbol.svg", "width": 62, "height": 62, "source_url": "https://www.starbucks.com/", "seen": "2026-12-31" } }
   }
 }

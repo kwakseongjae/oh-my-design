@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { proportions, shapes } from "@/data/logo-shapes.json";
 import { REGISTRY } from "@/data/registry.generated";
-import { ICON_RECORDS, LOGO_RECORDS } from "@/lib/brand-logos";
+import { ICON_RECORDS, leadOf, LOGO_RECORDS, type LogoRecord } from "@/lib/brand-logos";
 import { logoPicture, tileFor, variantPicture } from "./logo-picture.server";
 
 const files = [...new Set([...LOGO_RECORDS.flatMap((r) => Object.values(r.variants).map((v) => v.ref)), ...ICON_RECORDS.map((r) => r.file)])];
@@ -42,11 +42,31 @@ describe("logo pictures", () => {
   it("a company with any file that may be shown has it on its card, never its colours", () => {
     for (const record of LOGO_RECORDS) {
       if (record.risk_tier === "high" && !record.shown) continue;
-      expect(tileFor(record.id), record.id).toEqual({ logo: logoPicture(record.id) });
+      expect(tileFor(record.id), record.id).toEqual({ logo: logoPicture(record.id, { tile: true }) });
       expect(logoPicture(record.id), record.id).not.toBeNull();
     }
     for (const id of ["kakao", "naver", "samsung", "coupang", "kurly", "hyundaicard"]) expect(logoPicture(id)?.wide, id).toBeDefined();
     expect(logoPicture("karrot")?.wide).toBeUndefined();
+  });
+
+  it("the symbol stands for its company, unless the company's guide asks for another drawing", () => {
+    const of = (variants: string[], default_variant?: string) => leadOf({ id: "x", name: "X", country: "KR", default_variant, variants: Object.fromEntries(variants.map((v) => [v, { ref: `${v}.svg`, width: 1, height: 1 }])) } as LogoRecord);
+    expect([of(["combined", "symbol"]), of(["combined", "symbol"], "symbol"), of(["combined", "symbol"], "combined"), of(["wordmark"], "wordmark"), leadOf(undefined)]).toEqual(["symbol", "symbol", "combined", undefined, undefined]);
+  });
+
+  it("a tile keeps the symbol where the guide asks for the whole logo elsewhere: a name cannot be read in it", () => {
+    const first = logoPicture("channeltalk")!, tile = tileFor("channeltalk") as { logo: { src: string; flat?: boolean } };
+    expect([first.src, first.flat, tile.logo.src, tile.logo.flat]).toEqual(["/brand-svg/channeltalk/combined.svg", true, "/brand-svg/channeltalk/symbol.svg", true]);
+    for (const { id } of REGISTRY) if (id !== "channeltalk") expect((tileFor(id) as { logo?: object } | null)?.logo ?? null, id).toEqual(logoPicture(id));
+  });
+
+  it("a logo that is kept as it is has the room on every side that the company asks for", () => {
+    for (const { variants } of LOGO_RECORDS) for (const [name, v] of Object.entries(variants)) {
+      if (name === "symbol") continue;
+      const { ratio, span } = variantPicture(name, v, { room: 1 }).wide!, height = span / ratio, free = (1 - height) / 2; // at the ends a tile leaves 0.3 (.kit-mark[data-wide])
+      const down = (proportions as Record<string, number[]>)[v.ref][2]; expect(height * down, v.ref).toBeLessThanOrEqual(0.301); expect(free + (height * (1 - down)) / 2, v.ref).toBeGreaterThanOrEqual(height * down);
+      expect(span, v.ref).toBeLessThanOrEqual(variantPicture(name, v).wide!.span);
+    }
   });
 
   it("every wordmark has its proportions, and covers the same area as the others unless it is too tall", () => {

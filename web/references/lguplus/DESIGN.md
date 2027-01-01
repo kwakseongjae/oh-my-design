@@ -574,7 +574,7 @@ Chooses which kind of plan the tile below shows. The chosen one is a near-black 
 One phone of the weekly list: photo, tag, name, storage, the two shares, the old price struck through and the monthly price. 2 stand beside each other.
 
 - part: 160px × 318px · pad 32px 20px 16px · gap 8px · fill tile-fill · corner 8px
-  - picture (photo: phone from both sides, square, product shot on #f9fafb): 84px × 84px · corner 8px · ground tile-fill · centre
+  - picture (photo: phone from both sides, square, product shot on #f9fafb): 84px × 84px · ground tile-fill · centre
   - box: 32.8px × 20px · content in the middle · row · fill canvas · line 1px solid tag-magenta · corner 4px · 21px after the one before
     - text "최신": tile-share line 12px · tag-magenta
   - text (phone name): tile-name · charcoal

@@ -530,7 +530,8 @@ A wide photo, a title and two lines of plain text. It stands close to the next o
 The Swoosh at the left and four thin black icons at the right: search with a small star, account, bag, menu. No line below.
 
 - part: 390px × 60px · pad 0px 33px 0px 14.3px · gap 22px · pushed apart after 1 · row · fill canvas
-  - logo (symbol): 58.5px × 21px · ink
+  - box: 78.5px × 60px · content in the middle · row
+    - logo (symbol): 58.5px × 21px · ink
   - box: 36px × 36px · content in the middle · row · fill canvas · corner round
     - icon (own shape): 20px × 22.5px · ink
   - icon (user, regular): 18px × 18px · ink · 13px after the one before

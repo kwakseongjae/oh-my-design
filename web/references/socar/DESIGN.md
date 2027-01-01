@@ -563,7 +563,7 @@ Floats at the foot of the home page with a blue glow around it. The pixel charac
 One way to get a car: a small picture, the name with one line below, and a chevron. 4 stand beside each other, 12px apart.
 
 - part: 303px × 90px · pad 0px 24.5px 0px 21px · gap 16px · pushed apart after 2 · row · fill surface-soft · line 1px solid hairline · corner 16px
-  - picture (drawing: stone figure with a tangerine, square, by the company): 52px × 52px · corner 16px · ground surface-soft
+  - picture (drawing: stone figure with a tangerine, square, by the company): 52px × 52px · ground surface-soft
   - column: gap 2px
     - text (service name): card-name · foreground
     - text (one line about it): card-note · secondary
@@ -580,7 +580,7 @@ The pale blue card that opens the row of offers: a bold blue title, what it asks
     - box: 99.1px × 30px · pad 0px 12.5px 0px 10px · gap 6px · row · fill primary · corner 8px · 20.5px after the one before
       - text "혜택 확인하기": small-action · canvas
       - icon (chevron-right, regular): 6px × 10px · canvas
-  - picture (drawing: coupons in a fan, square, by the company): 160px × 152.1px · corner 12px · ground offer-tint
+  - picture (drawing: coupons in a fan, square, by the company): 160px × 152.1px · ground offer-tint
 
 ### Lesser offer, desktop
 
@@ -593,7 +593,7 @@ The other offers: pale grey with a thin line, a dark title and a white button wi
     - box: 101.1px × 32px · pad 0px 13.5px 0px 11px · gap 6px · row · fill canvas · line 1px solid hairline · corner 8px · 22px after the one before
       - text "미리 예약하기": small-action · primary
       - icon (chevron-right, regular): 6px × 10px · primary
-  - picture (drawing: calendar on a stand, tall, by the company): 125px × 151.8px · corner 12px · ground surface-soft
+  - picture (drawing: calendar on a stand, tall, by the company): 125px × 151.8px · corner 0px 12px 12px 0px · ground surface-soft
 
 ### City tile, phone
 
@@ -612,7 +612,7 @@ One place to start from. A popular one has a tag with a heart; the others have t
 A travel story or a tip. The photo fills the top from edge to edge, and a soft shadow takes the place of a line.
 
 - part: 318px × 384px · pad 0px 0px 24.5px · gap 24px · corner 16px · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 8px 0px
-  - picture (photo: car on a trip, wide, by the company): full × 260px · corner 16px
+  - picture (photo: car on a trip, wide, by the company): full × 260px · corner 16px 16px 0px 0px
   - text (article title): offer-title · foreground · 2 lines · set in 24px 24px
   - text (first line of the article): card-note · secondary · set in 24px 24px · 4px after the one before
 

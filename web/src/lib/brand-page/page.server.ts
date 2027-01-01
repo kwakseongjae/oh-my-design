@@ -10,7 +10,7 @@ import { BRAND_PAGE_COPY, valueLine } from "@/components/brand-page/copy";
 import type { PageLocale } from "@/components/kit/paths";
 import { mainButtonsOf, SURFACE_WORDS } from "@/lib/brief/brief";
 import type { MainButton } from "@/lib/brief/main-button";
-import { LOGO_BY_ID, refusedBy } from "@/lib/brand-logos";
+import { leadOf, LOGO_BY_ID, refusedBy } from "@/lib/brand-logos";
 import { brandCard, shortName } from "@/lib/brand-card.server";
 import { bestTextOn, contrastRatio } from "@/lib/contrast";
 import { getDesignSystem, getRelatedReferences } from "@/lib/design-systems";
@@ -449,9 +449,9 @@ const hostOf = (url: string) => {
 /** The logo files a person can take: those whose source and licence are on record. A site's own icon is not one of them. */
 function logosOf(id: string): LogoCard[] {
   if (refusedBy(id)) return [];
-  const order = ["symbol", "combined", "wordmark"];
-  const cards: LogoCard[] = Object.entries(LOGO_BY_ID.get(id)?.variants ?? {}).filter(([, v]) => v.source && v.license)
-    .sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).map(([key, v]) => ({ key, picture: variantPicture(key, v), onDark: Boolean(v.dark_bg) }));
+  const record = LOGO_BY_ID.get(id), order = [...new Set([leadOf(record) ?? "symbol", "symbol", "combined", "wordmark"])];
+  const cards: LogoCard[] = Object.entries(record?.variants ?? {}).filter(([, v]) => v.source && v.license)
+    .sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).map(([key, v]) => ({ key, picture: variantPicture(key, v, record!.as_is), onDark: Boolean(v.dark_bg) }));
   // On a dark ground too, but only a mark that shows there as it is, and not where the company asks to be asked.
   const plain = logoPicture(id)?.flat ? undefined : cards.find((c) => c.picture.shape === "plain");
   if (plain && cards.length < 3 && !cards.some((c) => c.onDark)) cards.push({ ...plain, onDark: true });

@@ -2177,7 +2177,8 @@
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-30"
+        "captured": "2026-12-30",
+        "selector": "read there, the first four: -apple-system, system-ui, Helvetica Neue, Apple SD Gothic Neo; ours beside it, as substitutes: Pretendard Variable"
       },
       "typography.feed-title.use": {
         "surface_id": "portal-phone",
@@ -2213,7 +2214,8 @@
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-30"
+        "captured": "2026-12-30",
+        "selector": "read there, the first four: -apple-system, system-ui, Helvetica Neue, Apple SD Gothic Neo; ours beside it, as substitutes: Pretendard Variable"
       },
       "typography.feed-text.use": {
         "surface_id": "portal-phone",
@@ -2249,7 +2251,8 @@
         "surface_id": "home",
         "source_id": "home-live",
         "method": "computed-style",
-        "captured": "2026-12-30"
+        "captured": "2026-12-30",
+        "selector": "read there, the first four: -apple-system, system-ui, Malgun Gothic, 맑은 고딕; ours beside it, as substitutes: Pretendard Variable"
       },
       "typography.portal-row.use": {
         "surface_id": "home",
@@ -2285,7 +2288,8 @@
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-30"
+        "captured": "2026-12-30",
+        "selector": "read there, the first four: -apple-system, system-ui, Helvetica Neue, Apple SD Gothic Neo; ours beside it, as substitutes: Pretendard Variable"
       },
       "typography.post-author.use": {
         "surface_id": "portal-phone",
@@ -2321,7 +2325,8 @@
         "surface_id": "portal-phone",
         "source_id": "portal-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-30"
+        "captured": "2026-12-30",
+        "selector": "read there, the first four: -apple-system, system-ui, Helvetica Neue, Apple SD Gothic Neo; ours beside it, as substitutes: Pretendard Variable"
       },
       "typography.post-meta.use": {
         "surface_id": "portal-phone",

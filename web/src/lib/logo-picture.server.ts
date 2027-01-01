@@ -8,7 +8,7 @@
 import files from "@/data/logo-shapes.json";
 import forParts from "@/data/part-logos.json";
 import { REGISTRY_BY_ID } from "@/data/registry.generated";
-import { asksFirst, ICON_BY_ID, LOGO_BY_ID, refusedBy, type LogoVariant } from "@/lib/brand-logos";
+import { asksFirst, ICON_BY_ID, leadOf, LOGO_BY_ID, refusedBy, type LogoRecord, type LogoVariant } from "@/lib/brand-logos";
 import type { PartLook } from "@/lib/parts/draw";
 import { logoFiles } from "@/lib/parts/drawing.mjs";
 import { luminance } from "@/lib/contrast";
@@ -37,40 +37,43 @@ export const shapeOf = (file: string): LogoShape => (files.shapes as Record<stri
 
 /** A wordmark's drawing: its area as a share of the square of its tile's height, and the most of that height it takes. */
 const AREA = 0.47, TALLEST = 0.62;
-function wideOf(file: string): LogoPicture["wide"] {
+/** The room a tile leaves at each end of a wordmark, in tile heights (.kit-mark[data-wide] in kit.css). */
+const END = 0.3;
+function wideOf(file: string, asIs?: LogoRecord["as_is"]): LogoPicture["wide"] {
   const measured = (files.proportions as Record<string, number[]>)[file];
   if (!measured) return undefined;
   const [ratio, across, down] = measured;
-  const height = Math.min(Math.sqrt((AREA * down) / (ratio * across)), TALLEST);
+  const height = Math.min(Math.sqrt((AREA * down) / (ratio * across)), TALLEST, ...(asIs?.room ? [1 / (1 + 2 * asIs.room), END / asIs.room] : []));
   return { ratio, span: Number(((height * ratio) / down).toFixed(3)) };
 }
 
 export const shiftOf = (file: string): number | undefined => (files.proportions as Record<string, number[]>)[file]?.[3];
 
-export function variantPicture(name: string, variant: LogoVariant): LogoPicture {
-  const wide = name === "symbol" ? undefined : wideOf(variant.ref);
+export function variantPicture(name: string, variant: LogoVariant, asIs?: LogoRecord["as_is"]): LogoPicture {
+  const wide = name === "symbol" ? undefined : wideOf(variant.ref, asIs);
   const shift = shiftOf(variant.ref);
   return { src: "/" + variant.ref, shape: shapeOf(variant.ref), ...(variant.dark_bg ? { onInk: true } : {}), ...(wide ? { wide } : {}), ...(shift ? { shift } : {}) };
 }
 
 /**
- * A company's picture, on a card and on its page's first screen: the symbol, else the icon its own site declares, else its
+ * A company's picture, on a card and on its page's first screen: the symbol, or what its guide asks for instead, else the icon its own site declares, else its
  * wordmark or lockup (the one for light grounds first), else null. Null too where the company forbids it.
+ * In a tile the symbol stands as an app's icon does, whatever the guide asks for elsewhere: a name cannot be read there.
  */
-export function logoPicture(id: string): LogoPicture | null {
+export function logoPicture(id: string, { tile = false } = {}): LogoPicture | null {
   if (refusedBy(id)) return null;
-  const picture = pictureOf(id);
-  return picture && asksFirst(id) ? { ...picture, flat: true } : picture;
+  const picture = pictureOf(id, tile);
+  return picture && (asksFirst(id) || LOGO_BY_ID.get(id)?.as_is) ? { ...picture, flat: true } : picture;
 }
 
-function pictureOf(id: string): LogoPicture | null {
-  const variants = LOGO_BY_ID.get(id)?.variants ?? {};
-  if (variants.symbol) return variantPicture("symbol", variants.symbol);
+function pictureOf(id: string, tile: boolean): LogoPicture | null {
+  const record = LOGO_BY_ID.get(id), variants = record?.variants ?? {}, lead = tile && variants.symbol ? "symbol" : leadOf(record);
+  if (lead) return variantPicture(lead, variants[lead], record!.as_is);
   const icon = ICON_BY_ID.get(id);
   if (icon) return { src: "/" + icon.file, shape: shapeOf(icon.file) };
   const names = Object.keys(variants);
   const name = names.find((n) => !variants[n].dark_bg) ?? names[0];
-  return name ? variantPicture(name, variants[name]) : null;
+  return name ? variantPicture(name, variants[name], record!.as_is) : null;
 }
 
 /** Each cut of a company's logo by its kind, for the places in its parts where that kind stands; none where the company forbids it. */
@@ -87,7 +90,7 @@ function tileColors(id: string): string[] {
 
 /** What a card's tile shows: the company's picture, else its colours, or null when the reference has neither. */
 export function tileFor(id: string): TilePicture | null {
-  const logo = logoPicture(id);
+  const logo = logoPicture(id, { tile: true });
   if (logo) return { logo };
   const colors = tileColors(id);
   return colors.length ? { colors } : null;

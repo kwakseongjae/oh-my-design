@@ -1359,7 +1359,8 @@
         "surface_id": "rewards-phone",
         "source_id": "rewards-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.phone-rewards-title.use": {
         "surface_id": "rewards-phone",
@@ -1395,7 +1396,8 @@
         "surface_id": "menu-phone",
         "source_id": "menu-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.phone-page-title.use": {
         "surface_id": "menu-phone",
@@ -1431,7 +1433,8 @@
         "surface_id": "home-phone",
         "source_id": "home-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.phone-title.use": {
         "surface_id": "home-phone",
@@ -1467,7 +1470,8 @@
         "surface_id": "home-phone",
         "source_id": "home-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.band-title.use": {
         "surface_id": "home-phone",
@@ -1503,7 +1507,8 @@
         "surface_id": "home-phone",
         "source_id": "home-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.footer-head.use": {
         "surface_id": "home-phone",
@@ -1539,7 +1544,8 @@
         "surface_id": "menu-phone",
         "source_id": "menu-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.phone-group.use": {
         "surface_id": "menu-phone",
@@ -1575,7 +1581,8 @@
         "surface_id": "home-phone",
         "source_id": "home-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.phone-lead.use": {
         "surface_id": "home-phone",
@@ -1611,7 +1618,8 @@
         "surface_id": "menu-phone",
         "source_id": "menu-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.phone-item.use": {
         "surface_id": "menu-phone",
@@ -1647,7 +1655,8 @@
         "surface_id": "home-phone",
         "source_id": "home-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.phone-action.use": {
         "surface_id": "home-phone",
@@ -1683,7 +1692,8 @@
         "surface_id": "rewards-phone",
         "source_id": "rewards-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.phone-status-text.use": {
         "surface_id": "rewards-phone",
@@ -1719,7 +1729,8 @@
         "surface_id": "home-phone",
         "source_id": "home-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.phone-note.use": {
         "surface_id": "home-phone",
@@ -1755,7 +1766,8 @@
         "surface_id": "menu-phone",
         "source_id": "menu-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SoDoSans, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Plus Jakarta Sans"
       },
       "typography.phone-tab.use": {
         "surface_id": "menu-phone",

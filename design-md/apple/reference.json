@@ -1839,7 +1839,8 @@
         "surface_id": "store-phone",
         "source_id": "store-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SF Pro Display, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: DM Sans"
       },
       "typography.phone-page-title.use": {
         "surface_id": "store-phone",
@@ -1881,7 +1882,8 @@
         "surface_id": "iphone-phone",
         "source_id": "iphone-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SF Pro Display, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: DM Sans"
       },
       "typography.phone-model-title.use": {
         "surface_id": "iphone-phone",
@@ -1923,7 +1925,8 @@
         "surface_id": "store-phone",
         "source_id": "store-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SF Pro Display, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: DM Sans"
       },
       "typography.phone-shelf-title.use": {
         "surface_id": "store-phone",
@@ -1965,7 +1968,8 @@
         "surface_id": "store-phone",
         "source_id": "store-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SF Pro Display, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: DM Sans"
       },
       "typography.phone-card-title.use": {
         "surface_id": "store-phone",
@@ -2001,7 +2005,8 @@
         "surface_id": "iphone-phone",
         "source_id": "iphone-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SF Pro Display, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: DM Sans"
       },
       "typography.phone-model-line.use": {
         "surface_id": "iphone-phone",
@@ -2037,7 +2042,8 @@
         "surface_id": "buy-phone",
         "source_id": "buy-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SF Pro Text, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Inter"
       },
       "typography.phone-tab-on.use": {
         "surface_id": "buy-phone",
@@ -2073,7 +2079,8 @@
         "surface_id": "store-phone",
         "source_id": "store-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SF Pro Text, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Inter"
       },
       "typography.phone-item-name.use": {
         "surface_id": "store-phone",
@@ -2115,7 +2122,8 @@
         "surface_id": "store-phone",
         "source_id": "store-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SF Pro Text, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Inter"
       },
       "typography.label.use": {
         "surface_id": "store-phone",
@@ -2151,7 +2159,8 @@
         "surface_id": "store-phone",
         "source_id": "store-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SF Pro Text, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Inter"
       },
       "typography.ribbon.use": {
         "surface_id": "store-phone",
@@ -2193,7 +2202,8 @@
         "surface_id": "store-phone",
         "source_id": "store-phone-live",
         "method": "computed-style",
-        "captured": "2026-12-31"
+        "captured": "2026-12-31",
+        "selector": "read there: SF Pro Text, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif; ours beside it, as substitutes: Inter"
       },
       "typography.eyebrow.use": {
         "surface_id": "store-phone",
