@@ -227,7 +227,7 @@ function space(node, frame) {
     if (i === 1) { if (k.apart || k.taken) { const left = r1(kb[0] - content[0]), right = r1(content[0] + content[2] - kb[0] - kb[2]); if (left > 1.5 || right > 1.5) k.inset = [left, right]; else k.fills = true; continue; } if (k.full ? k.centre : mid && !start && !(k.kind === "text" && k.rows > 1 && !/center/.test(k.align ?? "")) && !(k.kind === "row" && begins(k))) k.stands = "centre"; else if (end && !start && !k.full) k.stands = "right"; else if (k.kind === "text" && start && end && !k.full && !node.centred && /center/.test(k.align ?? "") && !kids.some((q) => q !== k && leans(q))) k.stands = "centre"; /* it fills the column with these words; shorter ones stand in the middle */ if ((start && end) || (k.full && near(k.full[1], content[2], 2))) k.fills = true;
       // Set in from the column's edge.
       const from = k.full ? [k.full[0], k.full[0] + k.full[1]] : [kb[0], kb[0] + kb[2]], left = r1(from[0] - content[0]), right = r1(content[0] + content[2] - from[1]); if (!node.centred && !k.stands && left > 1.5) k.inset = k.full || k.apart || k.kind === "box" || (k.kind === "row" && k.children.length > 1 && right < content[2] * 0.12) ? [left, right] : [left]; }
-    else if (!mid) k.stands = start ? "top" : end ? "bottom" : undefined;
+    else if (!mid) k.stands = start ? "top" : end ? "bottom" : /* a tick beside words that turn over */ k.kind === "icon" && kids.some((q) => q.kind === "text" && q.rows > 1 && near(kb[1] + kb[3] / 2, q.box[1] + (q.type.line === "normal" ? q.type.size * 1.2 : q.type.line) / 2, 2)) ? "at the first line" : undefined;
   }
   return node;
 }
@@ -287,9 +287,9 @@ export function insideOf(part) {
   // The tree is the part when it fills its frame. A bar that is narrower than the room it stands in, or a sheet at its foot, is a box in it.
   const frame = [0, 0, part.w, part.h], t = part.tree, whole = frame.every((v, i) => near(t.box[i], v, 3)), root = { kind: "box", box: frame, ...(whole ? { ...Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => t[k]).map((k) => [k, t[k]])), corner: t.radius ?? cutCorner(t) } : {}), on: part.on };
   let items = joinText(itemsOf(t, frame, whole).filter((i) => (i.opacity ?? 1) > 0.05));
-  // A fill like the one it lies on is not seen; on a picture every fill is.
+  // A fill like the one it lies on is not seen; on a picture every fill is, and so is one that lets the ground through: twice laid, it is darker.
   const under = (i) => { const h = items.filter((h) => h !== i && (h.kind === "box" && h.fill || h.kind === "picture") && h.z < i.z && over(h.box, i.box) > area(i.box) * 0.95).sort((a, b) => b.z - a.z)[0]; return h ? (h.kind === "picture" ? null : h.fill) : root.fill ?? part.on; };
-  items = items.filter((i) => !(i.kind === "box" && !i.line && !i.shadow && !i.gradient && i.fill === under(i)));
+  items = items.filter((i) => !(i.kind === "box" && !i.line && !i.shadow && !i.gradient && !/rgba/.test(i.fill) && i.fill === under(i)));
   if (t.picture && whole) items.unshift({ kind: "picture", of: t.picture, box: frame, z: t.z, corner: t.radius, ground: t.ground, tone: t.tone, shape: t.shape, ink: t.ink });
   // A box as large as the part itself is the part.
   const /* a face with a strip under it ends before the button does */ onStrip = (i) => i.shadow && part.h - i.box[1] - i.box[3] > 1 && near(i.box[1], 0), same = items.find((i) => i.kind === "box" && near(i.box[2], part.w, 2) && near(i.box[3], part.h, 2) && !onStrip(i)); if (same && !root.fill) { if (same.fill && !/rgba/.test(same.fill)) delete root.gradient; Object.assign(root, Object.fromEntries(["fill", "line", "shadow", "gradient", "corner"].filter((k) => same[k]).map((k) => [k, same[k]]))); items = items.filter((i) => i !== same); }
