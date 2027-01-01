@@ -680,6 +680,14 @@ describe("what a second reader found in six brands", () => {
   it("a colour that is mixed into the photo under it does not hide it", () => {
     const share = (mode: string) => { const size = { width: 400, height: 400, fold: 400 }, els = pageOf([["div", 1, [0, 0, 200, 200]], ["img", 2, [0, 0, 200, 200]], ["div", 2, [0, 0, 200, 200], { "background-color": "rgb(247, 247, 247)", "mix-blend-mode": mode }]], size); paintPage(els, size); return readPictures(els).reduce((n: number, p: Any) => n + p.share, 0); }; expect(share("multiply")).toBeCloseTo(0.25, 1); expect(share("normal")).toBe(0);
   });
+  it("keeps the rows of a list though lower ones stand somewhere else on the page, and not where those are in it", () => {
+    const size = { width: 390, height: 900, fold: 844 }, rowsOf = (inList: boolean) => {
+      const nodes: Parameters<typeof pageOf>[0] = [["ul", 1, [20, 100, 350, 480]]], list = nodes.length + 1, rows: number[] = []; for (let i = 0; i < 4; i++) { nodes.push(["li", list, [20, 100 + i * 120, 350, 120]]); const li = nodes.length + 1; rows.push(li); nodes.push(["b", li, [20, 110 + i * 120, 240, 48], {}, "The news of a day"], ["img", li, [274, 130 + i * 120, 96, 54]]); }
+      // Short links as wide as the rows: three in each row, or three in a footer.
+      const holders = inList ? rows.map((li, i) => [li, 160 + i * 120, 18] as const) : [[1, 700, 30] as const]; for (const [holder, top, step] of holders) for (let i = 0; i < 3; i++) { nodes.push(["a", holder, [20, top + i * step, 350, 18]]); nodes.push(["span", nodes.length + 1, [20, top + i * step, 120, 18], {}, "A link"]); }
+      const els = pageOf(nodes, size); paintPage(els, size); return (findParts(els, size) as Any[]).filter((p) => p.kind === "row").map((p) => [p.n, Math.round(p.f[3])]).sort((a, b) => a[0] - b[0]);
+    }; expect(rowsOf(false)).toEqual([[3, 18], [4, 120]]); expect(rowsOf(true)).toEqual([[12, 18]]);
+  });
   it("counts in a row also the one that is built otherwise and looks the same", () => {
     const LINE = { "border-top-width": "1px", "border-right-width": "1px", "border-bottom-width": "1px", "border-left-width": "1px", ...Object.fromEntries(["top", "right", "bottom", "left"].flatMap((s) => [[`border-${s}-style`, "solid"], [`border-${s}-color`, "rgb(40, 40, 40)"]])) }, WORDS = ["Intake", "Plan", "Build", "Review"];
     const nodes: Parameters<typeof pageOf>[0] = [["section", 1, [0, 300, 1440, 64]]]; WORDS.forEach((w, i) => { nodes.push(["div", 2, [48 + i * 352, 300, 288, 64], LINE]); const at = nodes.length + 1; nodes.push(["span", at, [80 + i * 352, 320, 100, 24], {}, w]); if (!i) nodes.push(["img", at, [60 + i * 352, 320, 20, 20]]); });
