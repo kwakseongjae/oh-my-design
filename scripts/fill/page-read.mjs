@@ -11,7 +11,7 @@ export const STYLES = ["display", "position", "visibility", "opacity", "mix-blen
 const AT = Object.fromEntries(STYLES.map((name, i) => [name, i])), SIDES = ["top", "right", "bottom", "left"];
 const r1 = (n) => Math.round(n * 10) / 10, r2 = (n) => Math.round(n * 100) / 100, px = (v) => parseFloat(v) || 0;
 /** A colour a page mixes out of two is given in parts of one: color(srgb 0.75 0.95 0.9). */
-const inBytes = (v) => v.replace(/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.]+))?\)/g, (_, r, g, b, a) => { const c = [r, g, b].map((n) => Math.round(Math.min(1, Math.max(0, +n)) * 255)).join(", "); return a === undefined ? `rgb(${c})` : `rgba(${c}, ${a})`; });
+export const inBytes = (v) => v.replace(/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.]+))?\)/g, (_, r, g, b, a) => { const c = [r, g, b].map((n) => Math.round(Math.min(1, Math.max(0, +n)) * 255)).join(", "); return a === undefined ? `rgb(${c})` : `rgba(${c}, ${a})`; });
 const rgba = (given) => { const c = inBytes(given ?? ""), m = /rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[,/ ]+([\d.]+))?\)/.exec(c); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
 const say = (c) => { const v = rgba(c); return !v || v[3] === 0 ? null : v[3] === 1 ? hex((Math.round(v[0]) << 16) | (Math.round(v[1]) << 8) | Math.round(v[2])) : `rgba(${v.map((n) => Math.round(n * 1000) / 1000).join(", ")})`; };
@@ -103,6 +103,8 @@ export function pictureOf(el) {
   if (masked(el) || triangleOf(el)) return "icon"; if (glyphOf(el)) return small ? "icon" : "drawing"; const bg = el.s("background-image"); return /url\(/.test(bg) && el.b[2] > 5 && el.b[3] > 3 ? (small ? "icon" : vector.test(bg) || el.b[3] <= 40 ? "drawing" : "photo") : null;
 }
 const inkOf = (el) => (el.fieldInk ? say(el.fieldInk) : null) ?? say(el.s("-webkit-text-fill-color")) ?? say(el.s("color"));
+/** The letters of a text: their colour, or the gradient that is seen through them where they are clear and the ground is cut to their shape. */
+const lettersOf = (el) => { const clear = rgba(el.s("-webkit-text-fill-color"))?.[3] === 0 || rgba(el.s("color"))?.[3] === 0; if (clear) for (let e = el, up = 0; e && up < 4; e = e.parent, up++) if (e.s("background-clip") === "text" && /gradient/.test(e.s("background-image"))) return inBytes(e.s("background-image")).replace(/, none\b/g, "").slice(0, 600); return inkOf(el); };
 const signInk = (el) => { if (masked(el)) return say(el.s("background-color")); if (triangleOf(el)) return triangleOf(el); if (glyphOf(el)) return inkOf(el); for (const styles of el.svg ?? []) for (const key of ["fill", "stroke"]) { const c = say(styles[AT[key]]); if (c) return c; } return null; };
 const paints = (el) => Boolean(fillOf(el) || lineOf(el) || shadowOf(el) || gradientOf(el) || pictureOf(el));
 const typeOf = (el) => { const line = el.s("line-height"); return { family: el.s("font-family").split(",").map((f) => f.trim().replace(/["']/g, "")).join(", "), size: r2(px(el.s("font-size"))), weight: +el.s("font-weight"), line: line === "normal" ? "normal" : r2(px(line)), track: Math.round(px(el.s("letter-spacing")) * 100) / 100 }; };
@@ -154,7 +156,7 @@ export function readTexts(els) {
   const map = new Map();
   for (const el of els) for (const t of el.shown && !glyphOf(el) ? el.texts : []) {
     const type = typeOf(el), chars = t.lines.reduce((n, l) => n + l.words.length, 0), v = fold(map, JSON.stringify(type), () => ({ ...type, chars: 0, n: 0, tags: {}, inks: {}, sample: t.lines[0].words.slice(0, 40) }));
-    v.chars += chars; v.n++; count(v.tags, within(el, ["h1", "h2", "h3", "h4", "button", "tab", "a", "label", "li", "p", "th", "td", "input"]) ?? el.name, chars); count(v.inks, `${inkOf(el)} on ${t.on}`, chars);
+    v.chars += chars; v.n++; count(v.tags, within(el, ["h1", "h2", "h3", "h4", "button", "tab", "a", "label", "li", "p", "th", "td", "input"]) ?? el.name, chars); count(v.inks, `${lettersOf(el)} on ${t.on}`, chars);
   }
   return [...map.values()].sort((a, b) => b.chars - a.chars);
 }
@@ -191,7 +193,7 @@ export function treeOf(root, frame = root.vis, els = null) {
       if (el.opacity < 0.98) n.opacity = Math.round(el.opacity * 100) / 100;
       const cut = el !== root && el.cut && (fill || picture || gradientOf(el) || el.texts.length) ? el.cut : null, sticks = cut && (cut.b[0] > el.b[0] + 1 || cut.b[1] > el.b[1] + 1 || cut.b[0] + cut.b[2] < el.b[0] + el.b[2] - 1 || cut.b[1] + cut.b[3] < el.b[1] + el.b[3] - 1);
       if (cut && (sticks || cut.round)) n.cut = { box: rel(cut.round && !sticks ? cut.of : cut.b), ...(cut.round ? { radius: cut.round } : {}) };
-      const letters = el.texts.length && !glyphOf(el) ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: inkOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), ...(own(el) && letters.reduce((n, l) => n + l.words.length, 0) < 28 ? { own: true } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
+      const letters = el.texts.length && !glyphOf(el) ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: lettersOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), ...(own(el) && letters.reduce((n, l) => n + l.words.length, 0) < 28 ? { own: true } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
     }
     const pad = SIDES.map((side) => r1(px(el.s(`padding-${side}`)))); if (pad.some(Boolean)) n.pad = pad.join(" ");
     const flow = /grid/.test(el.s("display")) ? "grid" : /flex/.test(el.s("display")) ? (el.s("flex-direction").startsWith("column") ? "column" : "row") : null; if (flow && deep.length > 1) { n.flow = flow; const gap = [px(el.s("row-gap")), px(el.s("column-gap"))]; if (gap.some(Boolean)) n.gap = gap.map(r1).join(" "); }

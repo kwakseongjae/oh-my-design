@@ -292,7 +292,7 @@ export function insideOf(part) {
   items = items.filter((i) => !(i.kind === "box" && !i.line && !i.shadow && !i.gradient && i.fill === under(i)));
   if (t.picture && whole) items.unshift({ kind: "picture", of: t.picture, box: frame, z: t.z, corner: t.radius, ground: t.ground, tone: t.tone, shape: t.shape, ink: t.ink });
   // A box as large as the part itself is the part.
-  const same = items.find((i) => i.kind === "box" && near(i.box[2], part.w, 2) && near(i.box[3], part.h, 2)); if (same && !root.fill) { if (same.fill && !/rgba/.test(same.fill)) delete root.gradient; Object.assign(root, Object.fromEntries(["fill", "line", "shadow", "gradient", "corner"].filter((k) => same[k]).map((k) => [k, same[k]]))); items = items.filter((i) => i !== same); }
+  const /* a face with a strip under it ends before the button does */ onStrip = (i) => i.shadow && part.h - i.box[1] - i.box[3] > 1 && near(i.box[1], 0), same = items.find((i) => i.kind === "box" && near(i.box[2], part.w, 2) && near(i.box[3], part.h, 2) && !onStrip(i)); if (same && !root.fill) { if (same.fill && !/rgba/.test(same.fill)) delete root.gradient; Object.assign(root, Object.fromEntries(["fill", "line", "shadow", "gradient", "corner"].filter((k) => same[k]).map((k) => [k, same[k]]))); items = items.filter((i) => i !== same); }
   if (!items.length) return root;
   const roots = nest(dress(items)), inner = inside(roots, frame); Object.assign(root, { flow: inner.flow, children: inner.children, over: inner.over }); space(root, frame); repeat(root); plain(root);
   (function seen(n) { const g = n.fill && n.gradient && laidOver(n.gradient, n.fill); if (g) { n.gradient = g; delete n.fill; } n.children?.forEach(seen); n.over?.forEach(seen); })(root);

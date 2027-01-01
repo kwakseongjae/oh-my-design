@@ -9,6 +9,7 @@ import { fromLines, linesOf, marksOf } from "../../web/src/lib/parts/list.mjs";
 import { insideOf, leaveOut, sayMany, textsOf, toLines } from "./inside.mjs";
 import { datesIn, dayOf } from "./day.mjs";
 import { WEB } from "./page-model.mjs";
+import { inBytes } from "./page-read.mjs";
 import { lucideNames } from "../../web/scripts/lib/lucide.mjs";
 import { lived, pagesOf, screensOf, slotsOf } from "./look.mjs";
 import { markFor } from "./marks.mjs";
@@ -69,7 +70,7 @@ function readOn(hit, read, parts, w, h, words) {
 function recipeOf(type, hit, { viewport, d }) {
   // One that stands in a larger frame is the one box in it. A gradient is no one colour, so the ground is not said.
   const only = hit.inside.children?.length === 1 && hit.inside.children[0].kind === "box" && !["fill", "gradient", "line", "shadow"].some((k) => hit.inside[k]) ? hit.inside.children[0] : null, inside = only ?? hit.inside, [w, h] = only ? only.box.slice(2) : [hit.w, hit.h];
-  const text = textsOf(inside)[0], values = { type, ...(inside.gradient ? {} : { bg: inside.fill ?? "transparent" }), ...(text ? { fg: text.ink } : {}), ...(inside.line && !inside.line.includes("|") ? { border: inside.line } : {}), radius: `${typeof inside.corner === "number" ? inside.corner : 0}px`, height: `${h}px`, size: `${w}px x ${h}px`, ...(text ? { font: `${text.type.size}px / ${text.type.weight} / ${text.type.family.split(",")[0]}` } : {}) };
+  const text = textsOf(inside)[0], values = { type, ...(inside.gradient ? {} : { bg: inside.fill ?? "transparent" }), ...(text && !/gradient/.test(text.ink) ? { fg: text.ink } : {}), ...(inside.line && !inside.line.includes("|") ? { border: inside.line } : {}), radius: `${typeof inside.corner === "number" ? inside.corner : 0}px`, height: `${h}px`, size: `${w}px x ${h}px`, ...(text ? { font: `${text.type.size}px / ${text.type.weight} / ${text.type.family.split(",")[0]}` } : {}) };
   const reads = [d.states?.button, ...(d.states?.more ?? [])].filter(Boolean), found = reads.map((read) => ({ read, ...readOn(hit, read, d.parts, ...(/* the strip under a face belongs to the button */ read.face ? [hit.w, hit.h] : [w, h]), plainly(text?.words ?? "")) })), { read, its } = found.find((f) => f.its) ?? {}, unlike = found.find((f) => f.unlike)?.unlike;
   if (its) for (const state of viewport === "phone" ? ["pressed", "focus"] : ["hover", "pressed", "focus"]) {
     const list = read[state] ?? [], said = new Map(), of = (k) => Object.fromEntries(list.filter((x) => x.on === "itself").map((x) => [x.what, x[k]])), own = of("to"); for (const x of list) if (["itself", "label", read.face].includes(x.on) && FIELD_OF[x.what]) said.set(FIELD_OF[x.what], hexOf(x.to));
@@ -173,7 +174,7 @@ export function compile(home, published = {}, weighed = null) {
   return { wrong, wide, bare, toWeigh, plan, id: plan.id, sweeps: screens.map((s) => ({ screen: s.id, url: s.final, date: dayOf(s.d.read), hash: s.hash, width: s.d.page.width, kind: s.kind, ...(s.press ? { press: s.press } : {}), height: s.d.page.height, tall: s.d.page.tall ?? s.d.page.height, system: s.kind === "design-system" ? null : agreement(home, plan.id, s.d.vars) })), moves, renames, drops: reading.drops ?? [], short: reading.short ?? {}, scales, rounded, controls, read: dayOf(screens[0].d.read), look: { line: both(reading.look.line), paragraph: both(reading.look.paragraph), points: reading.look.points.map(both), scope: reading.look.scope && both(reading.look.scope) }, colors, type, layout, states: statesOf(screens, reading.states, (v) => names.color(v) ?? v, unsaid), unsaid, parts, opening: opens?.title.en, pictures: (reading.pictures ?? []).map((p) => ({ ...p, note: both(p.note) })) };
 }
 
-const hexOf = (v) => v.replace(/rgb\((\d+), (\d+), (\d+)\)/g, (_, r, g, b) => "#" + [r, g, b].map((n) => (+n).toString(16).padStart(2, "0")).join(""));
+const hexOf = (v) => inBytes(v).replace(/rgb\((\d+), (\d+), (\d+)\)/g, (_, r, g, b) => "#" + [r, g, b].map((n) => (+n).toString(16).padStart(2, "0")).join(""));
 const PLACE = { "background-color": "fill", "background-image": "fill", color: "letters", "box-shadow": "shadow", opacity: "opacity", transform: "transform", "text-decoration-line": "underline", filter: "filter" }, EDGE = /^border-(top|bottom)-(color|width)$/;
 /**
  * A state in words: everything that was measured, each once. "no change" is a measurement, and is said only of an empty list; null
@@ -184,9 +185,9 @@ export function stateWords(list, name = (v) => v, face) {
   for (const d of list) {
     const around = d.on.startsWith("around"), its = around ? " of its box" : "", value = name(hexOf(d.to)), edge = EDGE.exec(d.what), by = d.what === "transform" ? moveOf(d.to, d.from) : null;
     if (/^outline/.test(d.what)) { const of = Object.fromEntries(list.filter((x) => x.on === d.on && /^outline/.test(x.what)).map((x) => [x.what.slice(8), x.to])); say.add(of.style === "auto" ? "the browser's own ring" : of.style === "none" ? "no ring" : `ring ${[of.width, of.style, of.color && name(hexOf(of.color)), of.offset && of.offset !== "0px" && `${of.offset} away`].filter(Boolean).join(" ")}`); }
+    else if (by) say.add(`moves ${[by.x && `${Math.abs(by.x)}px ${by.x < 0 ? "left" : "right"}`, by.y && `${Math.abs(by.y)}px ${by.y < 0 ? "up" : "down"}`].filter(Boolean).join(" and ")}`);
     else if (edge) { const key = `line${its}|${edge[2]}`; edges.set(key, { ...edges.get(key), [edge[1]]: edge[2] === "width" ? `${d.to} wide` : value }); say.add(key); }
     else if (PLACE[d.what]) say.add(`${["before", "after"].includes(d.on) && d.on !== face && PLACE[d.what] === "fill" ? "a layer over it" : PLACE[d.what] + its} ${value}`);
-    else if (by) say.add(`moves ${[by.x && `${Math.abs(by.x)}px ${by.x < 0 ? "left" : "right"}`, by.y && `${Math.abs(by.y)}px ${by.y < 0 ? "up" : "down"}`].filter(Boolean).join(" and ")}`);
     else return null;
   }
   // Only the top and the foot are measured. They are said together when both changed alike, and with their place when not.

@@ -218,7 +218,7 @@ export function prepare(id, c, { record, before: given } = {}) {
   fm.verification_v2 = inOldOrder(v2, before.fm.verification_v2);
 
   /* a contrast below 4.5:1 is stated, as the format asks */
-  const low = contrastGaps(runLint(renderReference(dir, textOf({ fm, body })).designMd)).filter((note) => fresh.some(({ name }) => note.includes(`\`${name}\``)) && !body.includes(note)); if (low.length) { body = under(body, "### Known Gaps", low.join("\n")); came.push("## Governance", "### Known Gaps", ...low); }
+  const low = contrastGaps(runLint(renderReference(dir, textOf({ fm, body })).designMd)).filter((note) => fresh.some(({ name }) => note.includes(`\`${name}\``)) && !body.includes(note)); if (low.length) { /* the last thing in the last section; a file that had nothing to say there gets both */ const [head, gaps] = ["## Governance", "### Known Gaps"].map((h) => `\n${body}\n`.includes(`\n${h}\n`)); body = gaps ? under(body, "### Known Gaps", low.join("\n")) : `${body.trimEnd()}\n\n${head ? "" : "## Governance\n\n"}### Known Gaps\n\n${low.join("\n")}\n`; came.push("## Governance", "### Known Gaps", ...low); }
   const text = textOf({ fm, body }), made = renderReference(dir, text); problems.push(...made.problems);
 
   /* nothing else may have changed */

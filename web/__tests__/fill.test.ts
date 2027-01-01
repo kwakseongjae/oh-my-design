@@ -9,7 +9,7 @@ import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { compile, standingIn, stateWords } from "../../scripts/fill/compile.mjs";
 import { datesIn } from "../../scripts/fill/day.mjs";
-import { drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
+import { drawnWith, inPart, readFile_, sheetStack } from "../../scripts/fill/file.mjs";
 import { inkOf, weigh } from "../../scripts/fill/icons.mjs";
 import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
 import { hashOf } from "../../scripts/fill/look.mjs";
@@ -83,6 +83,10 @@ describe("a part in words", () => {
     const frames = (c: { parts: { lines: string[] }[] }) => c.parts[0].lines.filter((l) => l.includes("thin frame")).length, once = of({ same: 2 }); expect(frames(of(named))).toBe(2); expect(once.wrong).toEqual([]); expect(frames(once)).toBe(1); expect(recordOf(once, { moved: [], ours: () => false, titles: [] } as never).proof).toContain("painted there in two layers of one frame and written once: 100 × 120px");
     for (const [mark, x] of [[{ same: 2 }, 54], [{ same: 1 }], [{ same: 3 }], [{ same: 2, icon: "bell" }]] as [object, number?][]) expect(of(mark, x).wrong.join()).toContain("does not stand there with the same frame");
   });
+  it("keeps a face apart from the strip it stands on, however thin the strip is", () => {
+    const of = (shadow?: string) => toLines(insideOf({ ...button, h: 50, tree: { box: [0, 0, 350, 50], z: 1, children: [{ ...button.tree, box: [0, 0, 350, 48], ...(shadow ? { shadow } : {}) }] } } as never)); expect(of("rgb(229, 229, 229) 0px 2px 0px 0px").slice(0, 2)).toEqual(["- part: 350px × 50px · pad 0px 0px 2px", "  - box: full × 48px · content in the middle · row · fill #0a7f3f · corner 8px · shadow rgb(229, 229, 229) 0px 2px 0px 0px"]); expect(of()[0]).toContain("fill #0a7f3f");
+  });
+  it("sets a face without serifs that is not on this machine in another without serifs, and a serif in a serif", () => { expect(sheetStack("Noto Sans KR, Georgia, serif")).toBe("'Noto Sans KR',Pretendard,sans-serif"); expect(sheetStack("anthropicSerif, serif")).toBe("'anthropicSerif',serif,Pretendard,sans-serif"); expect(sheetStack("-apple-system, Apple SD Gothic Neo, sans-serif")).toBe("-apple-system,'Apple SD Gothic Neo',sans-serif,Pretendard,sans-serif"); });
   it("rounds what a round box cuts off only where it reaches into a corner of that box", () => {
     const cut = (box: number[], radius: number | string = 16) => toLines(insideOf({ ...button, w: 400, h: 500, tree: { box: [0, 0, 400, 500], z: 1, fill: "#111111", radius: 16, children: [{ box, z: 2, picture: "photo", cut: { box: [0, 0, 400, 500], radius } }] } })).find((l) => l.includes("picture"))!;
     expect(cut([0, 272, 400, 228])).toContain("corner 0px 0px 16px 16px"); expect(cut([0, 0, 400, 200])).toContain("corner 16px 16px 0px 0px"); expect(cut([200, 0, 200, 500])).toContain("corner 0px 16px 16px 0px"); expect(cut([360, 0, 40, 40])).toContain("corner 0px 16px 0px 0px");
@@ -232,6 +236,10 @@ describe("a control among the tokens", () => {
     v2.claims = { ...Object.fromEntries(Object.keys(fields).map((k) => [`tokens.typography.${name}.${k}`, { captured: source.captured, surface_id: surface.id, source_id: source.id, method: "computed-style" }])), ...v2.claims };
     const c = { ...read({ moves: [{ at: `typography.${name}.use`, on: "form", put: "New words." }] }), wrong: [] }, first = prepare("karrot", c, { before }), second = prepare("karrot", c, { before: fromText(first.text!) }), claimsOf = (r: typeof first) => JSON.parse(r.made!.sidecarJson).verification_v2.claims;
     expect(Object.keys(claimsOf(first)).slice(0, 4)).toEqual(["fontSize", "fontWeight", "lineHeight", "use"].map((k) => `typography.${name}.${k}`)); expect(claimsOf(first)[`typography.${name}.use`].method).toBe("editorial"); expect(second.made!.sidecarJson).toBe(first.made!.sidecarJson); expect(second.made!.designMd).toBe(first.made!.designMd);
+  });
+  it("states a contrast that is too low as the last thing of the file, also in one that has no such section yet", () => {
+    const pale = { ...button, tree: { ...button.tree, fill: "#58cc02" } }, c = { ...pressed(shrinks, { name: "made-up-pale" }, [pale, card]), wrong: [] }, whole = sourceOf("karrot"), cut = whole.body.indexOf("\n## Governance\n"); expect(cut).toBeGreaterThan(0);
+    for (const body of [whole.body.slice(0, cut), `${whole.body.slice(0, cut)}\n## Governance\n\nWords of its own.\n`, whole.body]) { const { text, problems } = prepare("karrot", c, { before: { ...whole, body } }); expect(problems.filter((p: string) => /made-up-pale|no ### Known Gaps/.test(p))).toEqual([]); const last = text!.slice(text!.lastIndexOf("\n## ")); expect(last).toMatch(/^\n## Governance\n/); expect(last.slice(last.lastIndexOf("\n### "))).toMatch(/^\n### Known Gaps\n[^]*`made-up-pale`/); expect(text!.match(/^### Known Gaps$/gm)).toHaveLength(1); }
   });
   it("is the only kind of part that can", () => expect(read({ parts: [{ ...reading.parts[0], replaces: true }] }).wrong.join()).toContain("only a control"));
 });

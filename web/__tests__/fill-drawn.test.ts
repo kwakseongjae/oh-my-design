@@ -61,6 +61,11 @@ describe("a page of a phone", () => {
       const { button, more } = await statesOf(session, on, controls, true) as Any; for (const read of [button, ...more]) { expect(read.face).toBe("before"); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "itself", what: "transform", to: "matrix(1, 0, 0, 1, 0, 4)" })); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "before", what: "box-shadow", to: "none" })); } expect(more[0].words).toBe("I have an account");
     });
   }, 60_000);
+  it("reads letters that a gradient is seen through", async (ctx) => {
+    if (!browser) return ctx.skip(); await phone('<button style="display:block;margin:20px;width:300px;height:46px;border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #000;color:#fff"><span style="background:linear-gradient(90deg, rgb(20, 212, 244), rgb(167, 15, 255));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Try it</span></button>', async (on) => {
+      const { els } = await painted(on), button = els.find((e) => e.name === "button"), [words] = treeOf(button, button.vis)!.children as Any[]; expect(words.text.color).toBe("linear-gradient(90deg, rgb(20, 212, 244), rgb(167, 15, 255))");
+    });
+  }, 60_000);
   it("stands on the colour one sees: that of the body where it hides the root's, and words lie over what is set behind them, not over what is set before", async (ctx) => {
     if (!browser) return ctx.skip(); const ground = async (html: string) => { let it_: Any; await phone(html, async (on) => { it_ = await painted(on); }); return it_; };
     expect((await ground('<style>html{background:#f6f7f9}body{background:#fff;min-height:100vh}</style><p style="margin:40px">Words</p>')).ground).toBe("#ffffff"); const narrow = await ground('<style>html{background:#f6f7f9}body{background:#fff;width:200px;height:200px}</style><p style="margin:40px">Words</p>'); expect(narrow.ground).toBe("#f6f7f9"); expect(narrow.els.find((e: Any) => e.name === "p").on).toBe("#ffffff"); expect((await ground('<style>html{background:#f6f7f9}</style><p>Words</p>')).ground).toBe("#f6f7f9");
