@@ -17,6 +17,7 @@ import * as official from "../../scripts/fill/official.mjs";
 import { elementsOf, findParts, paintPage, pictureOf, plateOf, readPictures, readTexts, STYLES, treeOf } from "../../scripts/fill/page-read.mjs";
 import { publishedOf } from "../../scripts/fill/published.mjs";
 import * as sweeping from "../../scripts/fill/sweep.mjs";
+import { unseen } from "../../scripts/fill/unseen.mjs";
 import { prepare, recordOf, sameFile, sourceOf, stackFor, stacksOf, wordless } from "../../scripts/fill/write.mjs";
 import { parseV3 } from "../scripts/lib/design-md-v3.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
@@ -315,6 +316,17 @@ describe("a title above a full row", () => {
   it("that stands left is not in the middle, though the row leaves as much room on both sides", () => {
     const title = { box: [24, 25, 157, 28], z: 2, text: { family: "Pretendard", size: 22, weight: 700, line: 31, track: 0, color: "#333d4b", on: "#ffffff", runs: [[24, 25, 157, 28, "A title", 3]] } }, button = (x: number, z: number) => ({ box: [x, 71, 126, 48], z, fill: "#3182f6", radius: 14 }), lines = (words: object) => toLines(insideOf({ id: 1, kind: "x", n: 1, x: 0, y: 0, w: 300, h: 143, on: "#ffffff", tree: { box: [0, 0, 300, 143], z: 1, children: [words, button(20, 4), button(154, 5)] } } as Any));
     const left = lines(title); expect(left[0]).not.toContain("content in the middle"); expect(left[0]).toContain("20px"); expect(left[1]).toMatch(/text \(title\).*set in 4px$/); expect(lines({ ...title, box: [72, 25, 156, 28], text: { ...title.text, runs: [[72, 25, 156, 28, "A title", 3]] } })[0]).toContain("content in the middle");
+  });
+});
+
+describe("a sentence about a screen that nobody saw", () => {
+  const told = (lines: string[], seen = "home https://made-up.example/") => unseen(["---", "name: x", "---", "## Voice", "", ...lines].join("\n"), seen).map(({ kinds, sentence }: Any) => `${kinds.join()} ${sentence.slice(0, 24)}`);
+  it("is told when it is a rule or quotes the words of such a screen", () => expect(told([
+    "| Empty states | One warm line on why it is empty. Never `데이터가 없습니다`. |", "| Success toasts | One sentence (`거래가 완료되었어요`), quiet. |", '| 성공 메시지 | "신청이 완료되었습니다." 과거형, 한 문장. |', "", "Words are short. Error messages never blame the reader. Buttons say what they do.",
+  ])).toEqual(["empty | Empty states | One war", "success,toast | Success toasts | One s", "success | 성공 메시지 | \"신청이 완료되었습니다.", "error Error messages never bla"]));
+  it("is not when it cites its page, when a page that was read is one, when it says so itself, or when it gives a value that has its claim", () => {
+    expect(told(["| Empty states | Say what to do next, never why ([SEED, Result](https://seed-design.io/result), read 2027-01-01). |", "", "Empty, loading, error and success states were not seen on the pages that were read, and are never told.", "", "- Error: the line becomes 2px `#fa342c`, and must stay so.", "- `error` (`#fa342c`): what cannot be undone", "- States: never an error", "  - text \"다시 시도해주세요\": body · ink"])).toEqual([]);
+    const sign = ["The sign-in page never asks for two things at once."]; expect(told(sign)).toEqual(["sign-in The sign-in page never a"]); expect(told(sign, "login-phone https://made-up.example/login")).toEqual([]);
   });
 });
 
