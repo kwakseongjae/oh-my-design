@@ -2,15 +2,17 @@
 
 세션을 시작할 때 `scripts/context_restore.sh`가 이 파일을 낸다. 5,500바이트까지다(`scripts/check-session-docs.mjs`). 끝난 것은 `docs/archive/state/`로 글자 그대로 옮긴다. 방향은 `docs/ROADMAP.md`, 오너 몫은 `docs/AUTONOMY_LOOP.md` §1–2.
 
-## 지금 (2027-01-01 17:40)
+## 지금 (2027-01-01 17:55)
 
-보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-17`, 버전 `1798792707-2d53`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v38/`).
+보고 페이지(지금 계정): https://claude.ai/artifact/4bZMMv26DYnu6sqyzoZcUM (slug `1d1ea425-a7fa-4b66-9f7b-dddb3f39d29e`, 판 `1/1-18`, 버전 `1798793558-0c6f`, 자료 `~/.omd-workers/reports/2026-12-28-platform/report.json`, 그림 `v39/`).
 
 **전자책 「클로드 디자이너」를 17:02에 래피드에 공개했다(오너 「레피드 ㄱㄱㄱㄱㄱ」): https://www.latpeed.com/products/G-eOU** 42장, 434쪽, 따라 쓰기 75개. 비공개 폴더 `~/projects/claude-101-book`(가지 draft, 원격 없음). 공개 저장소에 두지 않는다.
 
 **2월 1일에 할인을 끈다.** 39,900원에서 35,000원 할인, 페이지에 「1월 31일까지 4,900원, 2월 1일부터 39,900원」이라고 적었다. 결제 뒤 파일이 잘 가는지는 첫 구매 때 확인한다.
 
-**스레드: 오너가 직접 올린다.** 작성 창도 열지 않는다. 글과 그림은 `~/Downloads/클로드-디자이너/스레드-최종`(글.txt). 오너 17:14~17:18: 따로 사진을 뽑지 말고 실제 내용을 보여 준다, 래피드 샤라웃을 주소 댓글에. 본문은 책 쪽 열 장 그대로, 첫 줄은 「새해 첫 목표가 전자책 한 권 쓰기였습니다」(오너: 이전 내용도 포함), 그다음이 부사수 인수인계서.
+**스레드에 오너가 17:41쯤 올렸다:** https://www.threads.com/@daon_k/post/DhpZSmwgBtt (링크 열림 확인). 앞으로도 글은 오너가 직접 올리고, 작성 창도 열지 않는다. 글과 그림은 `~/Downloads/클로드-디자이너/스레드-최종`.
+
+**책 링크 더하기(오너 17:49):** 프로필 리드미에 넣고 합쳤다(kwakseongjae/kwakseongjae #5). oh-my-design 한국어 리드미는 PR #204(가지 `docs/readme-ebook`, `worktrees/readme-ebook`), 오너 확인 대기. 링크트리(linktr.ee/daon_k)는 Pro 체험이 끝나 「Downgrade to free」나 월 15달러를 골라야 편집된다. 요금제라 누르지 않고 물었다.
 
 **오너 「추천대로」(17:34)로 정해진 것:** 가격을 제목 밑에도 보임(켰음), 후기 요청 알림톡은 구매 1주일 뒤 자동(켰음), 스레드 글은 지금 판 그대로(오너가 올린다). 후기 설문지는 질문 다섯. 상품 수정은 상품 관리 목록의 점 세 개 메뉴. 래피드 홈 화면은 계좌번호가 보이니 열지 않는다.
 
