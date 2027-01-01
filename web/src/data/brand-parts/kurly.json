@@ -97,16 +97,16 @@
   }
  },
  "slots": {
-  "kind of delivery": "배송 방법",
+  "kind of delivery": "택배 배송",
   "name of the product": "상품 이름",
   "discount and price": "25% 18,000원",
   "label": "단독 상품",
   "price before the discount": "24,000원",
   "coupon": "쿠폰",
   "place in the ranking": "3",
-  "a word about delivery": "배송 방법 안내",
-  "a word about the app": "앱을 알리는 짧은 한 문장",
-  "name of the group": "과일",
+  "a word about delivery": "받는 곳을 한 번 더 확인해 주세요",
+  "a word about the app": "이번 주에 장 볼 것을 미리 적어 두면 편해요",
+  "name of the group": "국수",
   "word to search for": "제철 과일",
   "place in the list": "1",
   "searched word": "고구마"
@@ -118,6 +118,18 @@
      "en": "Soft noodles in clear broth, for two people",
      "ko": "맑은 국물에 말아 먹는 부드러운 칼국수, 두 사람이 먹기 좋은 양"
     }
+   ],
+   "kind of delivery": [
+    {
+     "en": "By parcel",
+     "ko": "택배 배송"
+    }
+   ],
+   "label": [
+    {
+     "en": "Exclusive",
+     "ko": "단독 상품"
+    }
    ]
   },
   "Ranked product, desktop": {
@@ -125,6 +137,46 @@
     {
      "en": "Soft noodles in clear broth, for two people",
      "ko": "맑은 국물에 말아 먹는 부드러운 칼국수"
+    }
+   ]
+  },
+  "Bar at the foot of a product page, phone": {
+   "a word about delivery": [
+    {
+     "en": "Please check the address once more",
+     "ko": "받는 곳을 한 번 더 확인해 주세요"
+    }
+   ]
+  },
+  "Top of the best sellers, phone": {
+   "a word about the app": [
+    {
+     "en": "Write down this week's groceries",
+     "ko": "이번 주에 장 볼 것을 미리 적어 두면 편해요"
+    }
+   ]
+  },
+  "Group of products, phone": {
+   "name of the group": [
+    {
+     "en": "Noodles",
+     "ko": "국수"
+    }
+   ]
+  },
+  "Suggested search, phone": {
+   "word to search for": [
+    {
+     "en": "Fruit in season",
+     "ko": "제철 과일"
+    }
+   ]
+  },
+  "Rising search, phone": {
+   "searched word": [
+    {
+     "en": "Sweet potato",
+     "ko": "고구마"
     }
    ]
   }
@@ -150,12 +202,12 @@
   },
   "Group of products, phone": {
    "1": {
-    "picture": "fruit"
+    "picture": "noodle-bowl"
    }
   },
   "Suggested search, phone": {
    "1": {
-    "picture": "fruit"
+    "picture": "pear"
    }
   }
  }

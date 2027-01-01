@@ -575,7 +575,7 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 
 ### Pictures
 
-- Photo, in story cards: Photos and stills of Kakao's own stories, often with large letters set into the picture; they end at the rounded corners of the card.
+- Photo, in Story card, desktop; Featured story, desktop: Photos and stills of Kakao's own stories, often with large letters set into the picture; they end at the rounded corners of the card.
 - Drawing, in titles and story cards: Small signs with depth in several colours: a cone, a map, a megaphone.
 
 ### Responsive Behavior
@@ -617,6 +617,37 @@ Chooses the topic of the stories below. The chosen one is black, the others are 
     - text "크루": 17px/400 line 27px track -0.5px · foreground-secondary
   - box: 139.2px × 51px · content in the middle · row · fill surface-card · corner round
     - text "브랜드 리소스": 17px/400 line 27px track -0.5px · foreground-secondary
+
+### Story card, desktop
+
+One story. Three stand side by side on a white ground. The sign and the label say what it is about, the title takes up to three lines, and the picture closes the card. 3 stand beside each other.
+
+- part: 408px × 502px · pad 32px 0px 0px · gap 16px · fill surface-card · corner 16px
+  - row: gap 8px · pushed apart after 2 · set in 32px 42px
+    - picture (drawing: cone in many colours, square, by the company): 36px × 36px
+    - box: 52.9px × 36px · content in the middle · row · fill canvas · corner 8px
+      - text (topic): press-text line 36px · #000000
+    - icon (ellipsis-vertical, light): 4px × 20px · foreground
+  - text (title of the story): service-heading · #000000 · 3 lines · set in 32px 32px
+  - row: gap 8px · set in 32px 32px · 32px after the one before
+    - 5 × text (tag): tag · foreground-secondary
+  - picture (photo: people at work, wide, by the company): full × 229px · corner 0px 0px 16px 16px · 23px after the one before
+
+### Featured story, desktop
+
+A white card as wide as the page, on a pale grey band: words at the left, a picture over the right half and more.
+
+- part: 1296px × 416px · pad 0px 0px 0px 40px · pushed apart · row · fill canvas · corner 24px
+  - column: gap 19px
+    - row: full · gap 12px · pushed apart after 2
+      - picture (drawing: cone in many colours, square, by the company): 46px × 46px · ground canvas
+      - box: 70px × 42px · content in the middle · row · fill surface-card · corner 8px
+        - text (topic): press-text line 42px · #000000
+      - icon (ellipsis-vertical, light): 4px × 20px · foreground
+    - text (title of the story): service-title · #000000 · 3 lines
+    - row: gap 8px · 89.4px after the one before
+      - 5 × text (tag): tag · foreground-secondary
+  - picture (photo: people talking, wide, by the company): 741px × 416px · corner 0px 24px 24px 0px
 
 ### Top bar, desktop
 

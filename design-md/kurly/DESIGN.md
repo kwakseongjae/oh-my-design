@@ -412,7 +412,7 @@ One product; two stand side by side. The photograph first, then the button, and 
 
 - part: 175px × 429.1px · gap 8px
   - picture (photo: stew in a pan, tall, by the company): full × 227.1px · corner 6px · pad 0px 0px 139.6px 87.5px · row
-    - picture (drawing: round sticker with words, square, by the company): 87.5px × 87.5px · corner 6px
+    - picture (drawing: round sticker with words, square, by the company): 87.5px × 87.5px · corner 0px 6px 0px 0px
   - box: full × 32px · content in the middle · gap 5px · row · fill canvas · line 1px solid border · corner 6px
     - icon (shopping-cart, bold): 15px × 14px · foreground-strong
     - text "담기": product-note · foreground-strong

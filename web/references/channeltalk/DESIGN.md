@@ -138,16 +138,14 @@ spacing:
 components:
   marketing-primary:
     type: button
-    backgroundColor: '#242428'
+    backgroundColor: '#000000'
     textColor: '#ffffff'
-    rounded: 9999px
-    padding: 10px 22px
-    typography: 18px / 400
-    hover: opacity 1 → 0.85 (bg unchanged)
-    pressed: opacity 1 → 0.85 (bg unchanged)
-    focus: no focus indication in the compared scope (self, its ::before/::after, 1 descendant, 3 ancestor levels) — measured 2026-09-29
-    use: 'Main signup button of the marketing pages, as read in July and September 2026. In January 2027 it is black, heavier and a little higher: see Main button, home page.'
-    height: 48px
+    rounded: 999px
+    height: 52px
+    size: 155.6px x 52px
+    typography: 18px / 700 / Pretendard
+    pressed: scale 0.97
+    use: 'Main button of the home page: black, fully round at its ends; it shrinks a little when pressed.'
   marketing-outline:
     type: button
     backgroundColor: transparent
@@ -341,7 +339,7 @@ Project-specific names, ages, company sizes, locations, and quantitative goals a
 - `bezier-danger` (`#e1535d`): Bezier: button that deletes
 
 ### Current marketing roles
-- **Primary / conversion** (`#242428`): filled signup buttons as read in July and September 2026. In January 2027 the main button is `foreground`, and this charcoal is the colour of the plans and the comparison.
+- **Charcoal** (`primary`, `#242428`): name and price of a plan, edge of the outlined button and cells of the comparison in January 2027. The filled signup buttons had it in July and September 2026; the main button is `foreground` now.
 - **Canvas** (`#ffffff`): page and neutral content canvas.
 - **Warm surface** (`#f7f6f3`): repeated card and section background.
 - **Foreground** (`#000000`): dominant marketing and documentation text.
@@ -460,7 +458,7 @@ Each list is one part from the outside in: a row or a column with its padding an
 A photograph fills the window: a person with a phone under a blue sky. At the left stand a white sentence in three lines, a black pill button, small signs of the services it connects to and one short line. Two speech bubbles of clouded glass lie over the picture, a question and an answer.
 
 - part: 1440px × 1000px
-  - picture (photo: someone reading a message, wide, by the company): full × 1000px · pad 153px 527.8px 261.9px 60px · gap 15px
+  - picture (photo: person with a phone outdoors, wide, by the company): full × 1000px · pad 153px 527.8px 261.9px 60px · gap 15px
     - row: gap 8px · set in 546.2px 78.9px
       - box: 6px × 6px · fill #908aff · corner round
       - text (what is new): 14px/400 line 20px · canvas
@@ -648,15 +646,9 @@ These were read on channel.io and docs.channel.io before. On the home page read 
 
 Rest values are the July 2026-07-12 capture unless marked. Hover, pressed and keyboard focus were measured on 2026-09-29 with the fixed live state probe (logged out, keyboard walk first, nothing activated); "no change" means no computed change across the control, its ::before/::after, every descendant and 3 ancestor levels, and nothing wider.
 
-#### Marketing primary action
-- `#242428` background, white label, full-pill radius
-- 10px × 22px padding; Pretendard 18px/400/28px
-- Hover and pressed (2026-09-29): opacity 1 → 0.85; the background stays `#242428`. The `#3a3a3f` darkening belongs to the header link below
-- Keyboard focus: no change within scope (1 descendant, 3 ancestor levels)
-
 #### Marketing outline action
 - Transparent background, black label, 1px `#242428` border
-- Same full-pill geometry and type as the primary action
+- Full-pill radius, 10px × 22px padding; Pretendard 18px/400/28px
 - Hover and pressed (2026-09-29): background `rgba(0, 0, 0, 0.04)`; keyboard focus: no change within scope
 
 #### Marketing information card
@@ -750,7 +742,7 @@ The July capture safely observed the marketing tab's selected state; its documen
 
 ### Do
 - Use current surface-local evidence and label marketing versus documentation roles.
-- Make the main button of the marketing pages `#000000`, with fully round ends: that is how it was read in January 2027.
+- Make the main button of the marketing pages `#000000`, with fully round ends.
 - Keep the warm grey ground, black fully rounded buttons and large corners together on marketing surfaces.
 - Preserve Bezier as official system history and implementation context.
 

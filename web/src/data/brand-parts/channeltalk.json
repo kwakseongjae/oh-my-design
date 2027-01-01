@@ -112,7 +112,7 @@
   "title of the article": "글 제목",
   "summary": "요약",
   "date and writer": "2027년 1월 1일 · 편집팀",
-  "action": "초대",
+  "action": "추가",
   "help": "회사에서 쓰는 이름을 적어 주세요",
   "label": "이름",
   "hint": "이름 입력",
@@ -135,8 +135,8 @@
   "Opening of the home page, desktop": {
    "sentence of the opening": [
     {
-     "en": "A quiet answer for every question of the day",
-     "ko": "하루에 쌓인 물음에 차분하게 답하는 가장 가까운 방법"
+     "en": "Answer today's questions one by one, calmly",
+     "ko": "오늘 온 질문에 하나씩 차분하게 답해 보세요"
     }
    ],
    "answer": [
@@ -150,12 +150,92 @@
      "en": "Are you open on Sunday too?",
      "ko": "일요일에도 문을 여나요?"
     }
+   ],
+   "name of a person": [
+    {
+     "en": "Guest",
+     "ko": "손님"
+    }
+   ],
+   "name of the one who answers": [
+    {
+     "en": "Front desk",
+     "ko": "안내 창구"
+    }
+   ],
+   "what is new": [
+    {
+     "en": "See what is new",
+     "ko": "새로 나온 것 보기"
+    }
+   ],
+   "a word about the services": [
+    {
+     "en": "Connected to other services",
+     "ko": "여러 서비스와 연결"
+    }
+   ],
+   "a word about the customers": [
+    {
+     "en": "People who use it together",
+     "ko": "함께 쓰는 사람들"
+    }
+   ]
+  },
+  "Plan, phone": {
+   "name of the plan": [
+    {
+     "en": "Basic",
+     "ko": "기본"
+    }
+   ],
+   "name of a group": [
+    {
+     "en": "Notes",
+     "ko": "메모"
+    },
+    {
+     "en": "Sending",
+     "ko": "보내기"
+    },
+    {
+     "en": "Together",
+     "ko": "함께 쓰기"
+    }
+   ],
+   "first thing in the group": [
+    {
+     "en": "One blank notebook",
+     "ko": "빈 공책 한 권"
+    },
+    {
+     "en": "Share with your family",
+     "ko": "가족과 나눠 쓰기"
+    }
+   ],
+   "thing in the plan": [
+    {
+     "en": "Put in a photo",
+     "ko": "사진 붙이기"
+    },
+    {
+     "en": "Underline a line",
+     "ko": "중요한 줄에 밑줄 긋기"
+    },
+    {
+     "en": "Send it to a friend",
+     "ko": "친구에게 보내기"
+    },
+    {
+     "en": "Leave a comment",
+     "ko": "댓글 남기기"
+    }
    ]
   },
   "Article in the list, phone": {
    "title of the article": [
     {
-     "en": "What we learned from a year of answering by hand",
+     "en": "A year of answering by hand, in short notes",
      "ko": "일 년 동안 손으로 답하며 배운 것들을 모았습니다"
     }
    ],
@@ -166,17 +246,132 @@
     }
    ]
   },
+  "Button, Bezier": {
+   "action": [
+    {
+     "en": "Add",
+     "ko": "추가"
+    }
+   ]
+  },
+  "Field with a label, Bezier": {
+   "label": [
+    {
+     "en": "Name",
+     "ko": "이름"
+    }
+   ],
+   "hint": [
+    {
+     "en": "Your name",
+     "ko": "이름 입력"
+    }
+   ],
+   "help": [
+    {
+     "en": "Please write the name you use at work",
+     "ko": "회사에서 쓰는 이름을 적어 주세요"
+    }
+   ]
+  },
   "List item, Bezier": {
+   "name of the item": [
+    {
+     "en": "When a note comes in",
+     "ko": "새 메모가 왔을 때"
+    }
+   ],
    "what it does": [
     {
-     "en": "Two small lines stand here and say when one would choose this item and what happens then, in plain words that anyone can follow",
-     "ko": "이 항목을 언제 고르면 좋은지, 고르면 무엇이 달라지는지를 쉬운 말로 적어 두는 자리입니다. 글은 두 줄을 넘기지 않습니다"
+     "en": "A friend sent a note, a family member wrote on an old one, or a note put aside has come back to the top of the list",
+     "ko": "친구가 메모를 보냈거나, 가족이 지난 메모에 글을 덧붙였거나, 미뤄 둔 메모가 다시 맨 위로 올라온 때입니다"
+    }
+   ]
+  },
+  "Tabs, Bezier": {
+   "chosen tab": [
+    {
+     "en": "All",
+     "ko": "전체"
+    }
+   ],
+   "tab": [
+    {
+     "en": "Active",
+     "ko": "진행"
+    }
+   ],
+   "last tab": [
+    {
+     "en": "Done",
+     "ko": "완료"
+    }
+   ],
+   "link": [
+    {
+     "en": "Help",
+     "ko": "도움말"
+    }
+   ],
+   "second link": [
+    {
+     "en": "Setup",
+     "ko": "설정"
+    }
+   ]
+  },
+  "Radio buttons, Bezier": {
+   "first choice": [
+    {
+     "en": "Auto",
+     "ko": "자동"
+    }
+   ],
+   "second choice": [
+    {
+     "en": "Bright",
+     "ko": "밝게"
+    }
+   ],
+   "third choice": [
+    {
+     "en": "Dim",
+     "ko": "어둡게"
+    }
+   ]
+  },
+  "Dialog before deleting, Bezier": {
+   "what is asked": [
+    {
+     "en": "Delete this note?",
+     "ko": "메모를 지울까요?"
+    }
+   ],
+   "what will happen": [
+    {
+     "en": "A deleted note cannot be brought back. Would you like to go on?",
+     "ko": "지운 메모는 다시 불러올 수 없습니다. 계속하시겠어요?"
+    }
+   ],
+   "way back": [
+    {
+     "en": "Back",
+     "ko": "취소"
+    }
+   ],
+   "the action itself": [
+    {
+     "en": "Yes, delete it",
+     "ko": "네, 메모를 지울게요"
     }
    ]
   }
  },
  "ours": {
   "Opening of the home page, desktop": {
+   "1": {
+    "picture": "phone-outdoors"
+   },
    "3": {
     "icon": "image"
    },

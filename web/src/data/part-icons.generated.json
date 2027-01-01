@@ -715,6 +715,24 @@
     }
    ]
   },
+  "cone": {
+   "box": [
+    3,
+    2,
+    18,
+    20
+   ],
+   "shapes": [
+    {
+     "svg": "<path d=\"m20.9 18.55-8-15.98a1 1 0 0 0-1.8 0l-8 15.98\"/>",
+     "as": "line"
+    },
+    {
+     "svg": "<ellipse cx=\"12\" cy=\"19\" rx=\"9\" ry=\"3\"/>",
+     "as": "solid"
+    }
+   ]
+  },
   "cup-soda": {
    "box": [
     5,
@@ -759,6 +777,28 @@
     },
     {
      "svg": "<circle cx=\"5\" cy=\"12\" r=\"1\"/>",
+     "as": "solid"
+    }
+   ]
+  },
+  "ellipsis-vertical": {
+   "box": [
+    11,
+    4,
+    2,
+    16
+   ],
+   "shapes": [
+    {
+     "svg": "<circle cx=\"12\" cy=\"12\" r=\"1\"/>",
+     "as": "solid"
+    },
+    {
+     "svg": "<circle cx=\"12\" cy=\"5\" r=\"1\"/>",
+     "as": "solid"
+    },
+    {
+     "svg": "<circle cx=\"12\" cy=\"19\" r=\"1\"/>",
      "as": "solid"
     }
    ]

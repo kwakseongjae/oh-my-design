@@ -163,12 +163,6 @@
         "captured": "2026-09-29"
       },
       {
-        "id": "home-probe-2026-10-16",
-        "kind": "product-surface",
-        "url": "https://channel.io/kr",
-        "captured": "2026-10-16"
-      },
-      {
         "id": "home-live-2027-01",
         "kind": "product-surface",
         "url": "https://channel.io/kr",
@@ -452,69 +446,6 @@
         "source_id": "home-live",
         "method": "live-inspect",
         "captured": "2026-07-12"
-      },
-      "components.marketing-primary.type": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "components.marketing-primary.hover": {
-        "surface_id": "home",
-        "source_id": "channeltalk-probe",
-        "method": "live-state-probe",
-        "selector": "button.Hero-styled__CtaButton-sc-f575346f-9 무료로 시작하기 at :hover",
-        "captured": "2026-09-29"
-      },
-      "components.marketing-primary.pressed": {
-        "surface_id": "home",
-        "source_id": "channeltalk-probe",
-        "method": "live-state-probe",
-        "selector": "button.Hero-styled__CtaButton-sc-f575346f-9 무료로 시작하기 at :active",
-        "captured": "2026-09-29"
-      },
-      "components.marketing-primary.focus": {
-        "surface_id": "home",
-        "source_id": "channeltalk-probe",
-        "method": "live-state-probe",
-        "selector": "button.Hero-styled__CtaButton-sc-f575346f-9 at :focus-visible, Tab stop 6",
-        "captured": "2026-09-29"
-      },
-      "components.marketing-primary.backgroundColor": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "components.marketing-primary.textColor": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "components.marketing-primary.rounded": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "components.marketing-primary.padding": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "components.marketing-primary.typography": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "live-inspect",
-        "captured": "2026-07-12"
-      },
-      "components.marketing-primary.use": {
-        "surface_id": "home-2027-01",
-        "source_id": "home-live-2027-01",
-        "method": "editorial",
-        "captured": "2027-01-01"
       },
       "components.marketing-outline.type": {
         "surface_id": "home",
@@ -1181,13 +1112,6 @@
         "selector": "surface-3::[data-omd-capture=\"1\"]",
         "captured": "2026-07-12"
       },
-      "components.marketing-primary.height": {
-        "surface_id": "home",
-        "source_id": "home-probe-2026-10-16",
-        "method": "computed-style",
-        "selector": "button.Hero-styled__CtaButton-sc-f575346f-9.cOVyNs \"무료로 시작하기\" (156 x 48) via probe-component-states.mjs --match #242428 matched on radius, padding, font-size, fg; locale ko-KR",
-        "captured": "2026-10-16"
-      },
       "colors.chosen-tab": {
         "surface_id": "home-2027-01",
         "source_id": "home-live-2027-01",
@@ -1655,6 +1579,69 @@
         "source_id": "bezier-modal-live",
         "method": "computed-style",
         "captured": "2027-01-01"
+      },
+      "components.marketing-primary.type": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "selector": "home part 21",
+        "captured": "2027-01-01"
+      },
+      "components.marketing-primary.backgroundColor": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "home part 21",
+        "captured": "2027-01-01"
+      },
+      "components.marketing-primary.textColor": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "home part 21",
+        "captured": "2027-01-01"
+      },
+      "components.marketing-primary.rounded": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "home part 21",
+        "captured": "2027-01-01"
+      },
+      "components.marketing-primary.height": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "home part 21",
+        "captured": "2027-01-01"
+      },
+      "components.marketing-primary.size": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "home part 21",
+        "captured": "2027-01-01"
+      },
+      "components.marketing-primary.typography": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "home part 21",
+        "captured": "2027-01-01"
+      },
+      "components.marketing-primary.pressed": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "home part 21",
+        "captured": "2027-01-01"
+      },
+      "components.marketing-primary.use": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "selector": "home part 21",
+        "captured": "2027-01-01"
       }
     }
   },
@@ -1662,12 +1649,12 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 84,
+      "warnings": 82,
       "infos": 2
     },
     "byRule": {
       "unknown-typography-property": 16,
-      "extension-component-property": 49,
+      "extension-component-property": 47,
       "contrast-ratio": 8,
       "orphaned-tokens": 11
     },
@@ -1777,20 +1764,8 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.marketing-primary.hover",
-        "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.marketing-primary.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.marketing-primary.focus",
-        "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",

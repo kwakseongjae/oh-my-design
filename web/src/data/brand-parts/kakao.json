@@ -32,6 +32,16 @@
    "use": "아래에 놓일 이야기의 주제를 고릅니다. 고른 것은 검고, 나머지는 옅은 회색입니다.",
    "on": "canvas"
   },
+  "Story card, desktop": {
+   "title": "이야기 카드, 데스크톱",
+   "use": "이야기 하나입니다. 흰 바탕에 셋이 나란히 놓입니다. 기호와 라벨이 주제를 말하고, 제목은 세 줄까지 쓰며, 사진이 카드를 닫습니다.",
+   "on": "canvas"
+  },
+  "Featured story, desktop": {
+   "title": "추천 이야기, 데스크톱",
+   "use": "옅은 회색 띠 위에 놓인, 화면 너비만 한 흰 카드입니다. 글은 왼쪽에, 사진은 오른쪽 절반 넘게 차지합니다.",
+   "on": "surface-card"
+  },
   "Top bar, desktop": {
    "title": "상단 바, 데스크톱",
    "use": "왼쪽에 이름, 가운데에 메뉴 여섯, 오른쪽에 기호 셋이 놓입니다. 지금 있는 메뉴는 검은 알약 위에 놓입니다.",
@@ -69,25 +79,138 @@
   }
  },
  "slots": {
+  "topic": "기술",
+  "title of the story": "이야기 제목",
+  "tag": "#동네",
   "name of the feature": "기능 이름",
   "what it does": "기능 설명",
-  "name of the service": "서비스 이름",
-  "tag": "#대화"
+  "name of the service": "동네 소식"
  },
  "samples": {
+  "Story card, desktop": {
+   "title of the story": [
+    {
+     "en": "We met the friends who walk the old road by the river on Sunday mornings",
+     "ko": "일요일 아침마다 강가의 오래된 길을 함께 걷는 친구들을 만나 이야기를 들어 보았습니다"
+    }
+   ],
+   "tag": [
+    {
+     "en": "#walk",
+     "ko": "#산책"
+    },
+    {
+     "en": "#friends",
+     "ko": "#친구"
+    },
+    {
+     "en": "#river",
+     "ko": "#강가"
+    },
+    {
+     "en": "#sunday",
+     "ko": "#일요일"
+    },
+    {
+     "en": "#road",
+     "ko": "#길"
+    }
+   ],
+   "topic": [
+    {
+     "en": "Tech",
+     "ko": "기술"
+    }
+   ]
+  },
+  "Featured story, desktop": {
+   "title of the story": [
+    {
+     "en": "Two old friends talk about the small shop they once dreamed of",
+     "ko": "오랜 친구 두 사람이 마주 앉아 함께 꿈꾸던 작은 가게 이야기를 하나씩 들려줍니다"
+    }
+   ],
+   "tag": [
+    {
+     "en": "#friends",
+     "ko": "#친구"
+    },
+    {
+     "en": "#shop",
+     "ko": "#가게"
+    },
+    {
+     "en": "#talk",
+     "ko": "#이야기"
+    },
+    {
+     "en": "#dream",
+     "ko": "#꿈"
+    },
+    {
+     "en": "#town",
+     "ko": "#동네"
+    }
+   ],
+   "topic": [
+    {
+     "en": "Tech",
+     "ko": "기술"
+    }
+   ]
+  },
   "Feature of a service, phone": {
    "name of the feature": [
     {
-     "en": "The name of the feature stands here in two short lines",
-     "ko": "기능의 이름은 이 자리에 두 줄로 나누어 굵게 씁니다"
+     "en": "Say hello to a friend you have not seen for a while",
+     "ko": "오랜만에 만날 친구에게 먼저 인사를 건네 보세요"
     }
    ],
    "what it does": [
     {
-     "en": "Three grey lines stand here and say in plain words what one can do with the feature, one thing in each line, without a heading.",
-     "ko": "이 자리에는 회색 글이 세 줄 놓입니다. 기능으로 무엇을 할 수 있는지를 한 줄에 하나씩 적고, 어려운 말은 쉬운 말로 고쳐 씁니다."
+     "en": "It is fine if it has been a long time. Ask how they are, add a photo you took this week, and you may find a lot to talk about.",
+     "ko": "오래 못 본 사이여도 괜찮습니다. 잘 지내는지 먼저 묻고, 요즘 찍은 사진 한 장을 함께 보내 보세요. 하고 싶던 이야기가 하나둘 떠오릅니다."
     }
    ]
+  },
+  "Name of the service, phone": {
+   "name of the service": [
+    {
+     "en": "Town News",
+     "ko": "동네 소식"
+    }
+   ]
+  },
+  "Tag of a service, phone": {
+   "tag": [
+    {
+     "en": "#talk",
+     "ko": "#대화"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Story card, desktop": {
+   "1": {
+    "icon": "cone"
+   },
+   "3": {
+    "picture": "friends"
+   }
+  },
+  "Featured story, desktop": {
+   "1": {
+    "icon": "cone"
+   },
+   "3": {
+    "picture": "pair"
+   }
+  },
+  "Feature of a service, phone": {
+   "1": {
+    "picture": "chat-list-phone"
+   }
   }
  }
 }
