@@ -1,0 +1,93 @@
+{
+ "read": "2027-01-01",
+ "colors": {
+  "canvas": "화면의 바탕, 카드 위 라벨",
+  "surface-card": "이야기 카드, 고르지 않은 주제",
+  "surface": "연혁과 푸터의 회색 버튼, 연혁의 선",
+  "foreground": "연혁의 줄, 보도자료의 본문",
+  "foreground-secondary": "태그, 서비스 설명, 고르지 않은 주제",
+  "muted": "푸터의 링크, 푸터 위의 선",
+  "hairline": "휴대폰 푸터의 줄 아래 선"
+ },
+ "type": {
+  "page-title": "이야기 화면의 제목, 데스크톱",
+  "service-title": "데스크톱 추천 이야기의 제목, 카카오톡 소개 화면의 구역 제목",
+  "service-heading": "데스크톱 이야기 카드의 제목, 카카오톡 소개 화면의 이야기 제목",
+  "year": "연혁의 연도",
+  "press-title": "맨 위 보도자료의 제목",
+  "phone-card-title": "이야기 카드의 제목, 휴대폰",
+  "tag": "이야기 카드의 태그, 데스크톱",
+  "service-body": "카카오톡 소개 화면의 본문",
+  "row-title": "보도자료 목록의 제목",
+  "month": "연혁의 달",
+  "history-line": "연혁의 한 줄",
+  "press-text": "보도자료의 첫 줄들",
+  "button": "회색 버튼의 글자",
+  "phone-tag": "이야기 카드의 태그, 휴대폰",
+  "press-date": "보도자료의 날짜"
+ },
+ "parts": {
+  "Row of topics, desktop": {
+   "title": "주제 줄, 데스크톱",
+   "use": "아래에 놓일 이야기의 주제를 고릅니다. 고른 것은 검고, 나머지는 옅은 회색입니다.",
+   "on": "canvas"
+  },
+  "Top bar, desktop": {
+   "title": "상단 바, 데스크톱",
+   "use": "왼쪽에 이름, 가운데에 메뉴 여섯, 오른쪽에 기호 셋이 놓입니다. 지금 있는 메뉴는 검은 알약 위에 놓입니다.",
+   "on": "canvas"
+  },
+  "Top bar, phone": {
+   "title": "상단 바, 휴대폰",
+   "use": "흰 바탕에 이름, 돋보기, 메뉴가 놓입니다.",
+   "on": "canvas"
+  },
+  "Feature of a service, phone": {
+   "title": "서비스의 기능 소개, 휴대폰",
+   "use": "회사가 카카오톡을 소개하는 화면입니다. 가운데에 제목과 회색 글 세 줄을 놓고, 그 아래에 검은 테두리의 화면 하나를 둡니다.",
+   "on": "canvas"
+  },
+  "Button that opens the rest, phone": {
+   "title": "나머지를 펼치는 버튼, 휴대폰",
+   "use": "한 해의 줄들 아래에 놓이는 회색 알약 버튼입니다.",
+   "on": "canvas"
+  },
+  "Footer row that opens, phone": {
+   "title": "푸터의 펼치는 줄, 휴대폰",
+   "use": "접혀 있는 링크 묶음입니다. 이름과 작은 꺾쇠, 아래의 가는 선으로 이루어집니다.",
+   "on": "canvas"
+  },
+  "Name of the service, phone": {
+   "title": "서비스 이름 바, 휴대폰",
+   "use": "한 서비스를 소개하는 화면에서 상단 바 아래, 가는 선 두 줄 사이에 놓입니다.",
+   "on": "canvas"
+  },
+  "Tag of a service, phone": {
+   "title": "서비스의 태그, 휴대폰",
+   "use": "말 하나가 적힌 회색 알약이고, 여럿이 한 줄로 놓입니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "name of the feature": "기능 이름",
+  "what it does": "기능 설명",
+  "name of the service": "서비스 이름",
+  "tag": "#대화"
+ },
+ "samples": {
+  "Feature of a service, phone": {
+   "name of the feature": [
+    {
+     "en": "The name of the feature stands here in two short lines",
+     "ko": "기능의 이름은 이 자리에 두 줄로 나누어 굵게 씁니다"
+    }
+   ],
+   "what it does": [
+    {
+     "en": "Three grey lines stand here and say in plain words what one can do with the feature, one thing in each line, without a heading.",
+     "ko": "이 자리에는 회색 글이 세 줄 놓입니다. 기능으로 무엇을 할 수 있는지를 한 줄에 하나씩 적고, 어려운 말은 쉬운 말로 고쳐 씁니다."
+    }
+   ]
+  }
+ }
+}

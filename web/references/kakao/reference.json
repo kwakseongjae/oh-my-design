@@ -3,7 +3,6 @@
   "catalog": {
     "id": "kakao",
     "name": "Kakao",
-    "display_name_kr": "카카오",
     "country": "KR",
     "category": "consumer-tech",
     "homepage": "https://www.kakaocorp.com/page/",
@@ -18,7 +17,8 @@
       "url": "https://developers.kakao.com/docs/latest/ko/kakaologin/design-guide",
       "type": "system",
       "description": "Official Kakao Login button compliance guidance; corporate-site design is tracked as a separate surface."
-    }
+    },
+    "display_name_kr": "카카오"
   },
   "tokens": {
     "source": "reconciled",
@@ -29,7 +29,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2027-01-01",
     "surfaces": [
       {
         "id": "corp-home",
@@ -72,6 +72,30 @@
         "kind": "documentation",
         "url": "https://developers.kakao.com/",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "story",
+        "kind": "corporate",
+        "url": "https://www.kakaocorp.com/page/story/kakao-story",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "talk-phone",
+        "kind": "corporate",
+        "url": "https://www.kakaocorp.com/page/service/service/KakaoTalk",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "milestones-phone",
+        "kind": "corporate",
+        "url": "https://www.kakaocorp.com/page/about/milestones",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "press-phone",
+        "kind": "corporate",
+        "url": "https://www.kakaocorp.com/page/presskit/press-release",
+        "inspected": "2027-01-01"
       }
     ],
     "sources": [
@@ -134,6 +158,30 @@
         "kind": "official-doc",
         "url": "https://developers.kakao.com/docs/latest/ko/kakaologin/design-guide",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "story-live",
+        "kind": "product-surface",
+        "url": "https://www.kakaocorp.com/page/story/kakao-story",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "talk-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.kakaocorp.com/page/service/service/KakaoTalk",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "milestones-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.kakaocorp.com/page/about/milestones",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "press-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.kakaocorp.com/page/presskit/press-release",
+        "captured": "2027-01-01"
       }
     ],
     "claims": {
@@ -410,13 +458,6 @@
         "selector": "button.item_menu 소개 at :active",
         "captured": "2026-09-29"
       },
-      "components.corporate-nav.states": {
-        "surface_id": "corp-home",
-        "source_id": "kakao-probe",
-        "method": "live-state-probe",
-        "selector": "button.item_menu 소개",
-        "captured": "2026-09-29"
-      },
       "components.corporate-nav.use": {
         "surface_id": "corp-home",
         "source_id": "corp-home-live",
@@ -471,13 +512,6 @@
         "source_id": "kakao-probe",
         "method": "live-state-probe",
         "selector": "button.btn_search 검색창 열기 at :active",
-        "captured": "2026-09-29"
-      },
-      "components.search-control.states": {
-        "surface_id": "corp-home",
-        "source_id": "kakao-probe",
-        "method": "live-state-probe",
-        "selector": "button.btn_search 검색창 열기",
         "captured": "2026-09-29"
       },
       "components.search-control.use": {
@@ -548,13 +582,6 @@
         "method": "computed-style",
         "captured": "2026-07-11"
       },
-      "components.dark-marketing-tag.states": {
-        "surface_id": "corp-home",
-        "source_id": "kakao-probe",
-        "method": "live-state-probe",
-        "selector": "a.btn_top.btn_tag",
-        "captured": "2026-09-29"
-      },
       "components.dark-marketing-tag.use": {
         "surface_id": "corp-home",
         "source_id": "corp-home-live",
@@ -604,12 +631,6 @@
         "captured": "2026-07-11"
       },
       "components.milestone-filter.typography": {
-        "surface_id": "corp-milestones",
-        "source_id": "corp-milestones-live",
-        "method": "computed-style",
-        "captured": "2026-07-11"
-      },
-      "components.milestone-filter.states": {
         "surface_id": "corp-milestones",
         "source_id": "corp-milestones-live",
         "method": "computed-style",
@@ -732,13 +753,6 @@
         "selector": "home::[data-omd-capture=\"10\"]",
         "captured": "2026-07-11"
       },
-      "components.marketing-download-cta.states": {
-        "surface_id": "corp-home",
-        "source_id": "kakao-probe",
-        "method": "live-state-probe",
-        "selector": "a.btn_top.btn_down at :hover, :active and :focus-visible (Tab stop 25)",
-        "captured": "2026-09-29"
-      },
       "components.marketing-download-cta.use": {
         "surface_id": "corp-home",
         "source_id": "corp-home-live",
@@ -802,13 +816,6 @@
         "selector": "a.item_service at :active",
         "captured": "2026-09-29"
       },
-      "components.service-card.states": {
-        "surface_id": "corp-home",
-        "source_id": "kakao-probe",
-        "method": "live-state-probe",
-        "selector": "a.item_service, first of 8 candidates, rest",
-        "captured": "2026-09-29"
-      },
       "components.service-card.use": {
         "surface_id": "corp-home",
         "source_id": "kakao-probe",
@@ -863,13 +870,6 @@
         "source_id": "corp-milestones-live",
         "method": "computed-style-state-sample",
         "selector": "surface-3::[data-omd-capture=\"21\"]::state-pressed",
-        "captured": "2026-07-11"
-      },
-      "components.milestone-service-link.states": {
-        "surface_id": "corp-milestones",
-        "source_id": "corp-milestones-live",
-        "method": "computed-style",
-        "selector": "surface-3::[data-omd-capture=\"21\"]",
         "captured": "2026-07-11"
       },
       "components.milestone-service-link.use": {
@@ -1250,10 +1250,10 @@
         "captured": "2026-12-29"
       },
       "typography.service-title.use": {
-        "surface_id": "corp-talk",
-        "source_id": "corp-talk-live",
-        "method": "computed-style",
-        "captured": "2026-12-29"
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
       },
       "typography.service-heading.fontSize": {
         "surface_id": "corp-talk",
@@ -1286,10 +1286,10 @@
         "captured": "2026-12-29"
       },
       "typography.service-heading.use": {
-        "surface_id": "corp-talk",
-        "source_id": "corp-talk-live",
-        "method": "computed-style",
-        "captured": "2026-12-29"
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
       },
       "typography.service-body.fontSize": {
         "surface_id": "corp-talk",
@@ -1458,6 +1458,462 @@
         "source_id": "corp-home-live",
         "method": "computed-style",
         "captured": "2026-07-11"
+      },
+      "colors.surface-card": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.foreground-secondary": {
+        "surface_id": "talk-phone",
+        "source_id": "talk-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.hairline": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.fontSize": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.fontWeight": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.lineHeight": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.letterSpacing": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.fontFamily": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoBig, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, sans-serif; ours beside it, as substitutes: Be Vietnam Pro, IBM Plex Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.use": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.year.fontSize": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.year.fontWeight": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.year.lineHeight": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.year.fontFamily": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoBig, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, sans-serif; ours beside it, as substitutes: Be Vietnam Pro, IBM Plex Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.year.use": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.press-title.fontSize": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-title.fontWeight": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-title.lineHeight": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-title.letterSpacing": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-title.fontFamily": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoBig; ours beside it, as substitutes: Be Vietnam Pro, IBM Plex Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.press-title.use": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-card-title.fontSize": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-card-title.fontWeight": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-card-title.lineHeight": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-card-title.letterSpacing": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-card-title.fontFamily": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoBig, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, sans-serif; ours beside it, as substitutes: Be Vietnam Pro, IBM Plex Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-card-title.use": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.tag.fontSize": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.tag.fontWeight": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.tag.lineHeight": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.tag.letterSpacing": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.tag.fontFamily": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoSmall, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, sans-serif; ours beside it, as substitutes: Lexend, Noto Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.tag.use": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.fontSize": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.fontWeight": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.lineHeight": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.letterSpacing": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.fontFamily": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoBig; ours beside it, as substitutes: Be Vietnam Pro, IBM Plex Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.row-title.use": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.month.fontSize": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.month.fontWeight": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.month.lineHeight": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.month.letterSpacing": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.month.fontFamily": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoBig, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, sans-serif; ours beside it, as substitutes: Be Vietnam Pro, IBM Plex Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.month.use": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.history-line.fontSize": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.history-line.fontWeight": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.history-line.lineHeight": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.history-line.letterSpacing": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.history-line.fontFamily": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoBig, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, sans-serif; ours beside it, as substitutes: Be Vietnam Pro, IBM Plex Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.history-line.use": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.press-text.fontSize": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-text.fontWeight": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-text.lineHeight": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-text.letterSpacing": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-text.fontFamily": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoSmall, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, sans-serif; ours beside it, as substitutes: Lexend, Noto Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.press-text.use": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.button.fontSize": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button.fontWeight": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button.lineHeight": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button.letterSpacing": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button.fontFamily": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoBig, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, sans-serif; ours beside it, as substitutes: Be Vietnam Pro, IBM Plex Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.button.use": {
+        "surface_id": "milestones-phone",
+        "source_id": "milestones-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.fontSize": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.fontWeight": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.lineHeight": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.letterSpacing": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.fontFamily": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoSmall, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, sans-serif; ours beside it, as substitutes: Lexend, Noto Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-tag.use": {
+        "surface_id": "story",
+        "source_id": "story-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.press-date.fontSize": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-date.fontWeight": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-date.lineHeight": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-date.letterSpacing": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.press-date.fontFamily": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "computed-style",
+        "selector": "read there: KakaoBig, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, sans-serif; ours beside it, as substitutes: Be Vietnam Pro, IBM Plex Sans KR",
+        "captured": "2027-01-01"
+      },
+      "typography.press-date.use": {
+        "surface_id": "press-phone",
+        "source_id": "press-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
       }
     },
     "conflicts": []
@@ -1466,15 +1922,15 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 73,
+      "warnings": 81,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 14,
-      "extension-component-property": 46,
+      "unknown-typography-property": 26,
+      "extension-component-property": 39,
       "missing-primary": 1,
       "contrast-ratio": 3,
-      "orphaned-tokens": 9
+      "orphaned-tokens": 12
     },
     "findings": [
       {
@@ -1563,6 +2019,78 @@
       },
       {
         "severity": "warning",
+        "rule": null,
+        "path": "typography.page-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.year.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.press-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-card-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.tag.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.row-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.month.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.history-line.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.press-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.button.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-tag.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.press-date.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
         "rule": "broken-ref",
         "path": "components.kakao-login.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
@@ -1606,12 +2134,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.corporate-nav.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.corporate-nav.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1632,12 +2154,6 @@
         "rule": "broken-ref",
         "path": "components.search-control.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.search-control.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1672,12 +2188,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.dark-marketing-tag.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.dark-marketing-tag.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1692,12 +2202,6 @@
         "rule": "broken-ref",
         "path": "components.milestone-filter.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.milestone-filter.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1738,12 +2242,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.marketing-download-cta.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.marketing-download-cta.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1774,12 +2272,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.service-card.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.service-card.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1800,12 +2292,6 @@
         "rule": "broken-ref",
         "path": "components.milestone-service-link.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.milestone-service-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1914,6 +2400,24 @@
         "rule": "orphaned-tokens",
         "path": "colors.border",
         "message": "'border' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.surface-card",
+        "message": "'surface-card' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.foreground-secondary",
+        "message": "'foreground-secondary' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.hairline",
+        "message": "'hairline' is defined but never referenced by any component."
       }
     ]
   },
@@ -2099,6 +2603,18 @@
       "typography.body.fontSize",
       "typography.body-readable.fontSize",
       "typography.caption.fontSize",
+      "typography.page-title.fontSize",
+      "typography.year.fontSize",
+      "typography.press-title.fontSize",
+      "typography.phone-card-title.fontSize",
+      "typography.tag.fontSize",
+      "typography.row-title.fontSize",
+      "typography.month.fontSize",
+      "typography.history-line.fontSize",
+      "typography.press-text.fontSize",
+      "typography.button.fontSize",
+      "typography.phone-tag.fontSize",
+      "typography.press-date.fontSize",
       "rounded.login",
       "rounded.marketing",
       "rounded.search",

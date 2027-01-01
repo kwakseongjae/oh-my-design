@@ -9,6 +9,18 @@ colors:
   border: '#dfe4eb'
   control-background: '#f7f7f7'
   control-muted: '#b5b5b5'
+  surface-field: '#f2f5f8'
+  surface-tag: '#eceff3'
+  foreground-strong: '#222222'
+  foreground-secondary: '#565e67'
+  foreground-quiet: '#848f9a'
+  faint: '#a7b2bc'
+  hairline: '#f4f4f4'
+  action: '#672091'
+  rank: '#8d4cc4'
+  coupon: '#bd76ff'
+  discount: '#fa622f'
+  member-deal: '#4dbed7'
 typography:
   utility:
     fontSize: 14px
@@ -45,7 +57,7 @@ typography:
     fontWeight: 400
     lineHeight: 22px
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: name of a product
+    use: name of a product on a desktop, line under the title of a row
   cart-action:
     fontSize: 14px
     fontWeight: 600
@@ -57,7 +69,7 @@ typography:
     fontWeight: 400
     lineHeight: 20px
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: short description, price before the discount
+    use: name of a product on a phone, price before the discount
   review-count:
     fontSize: 13px
     fontWeight: 400
@@ -69,10 +81,61 @@ typography:
     fontWeight: 600
     lineHeight: 16px
     fontFamily: Pretendard, Asta Sans, sans-serif
-    use: Kurly Only, advertisement
+    use: label under a product on a desktop, word under a searched picture
+  rank-number:
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 32px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: place of a product in the ranking
+  product-heading:
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 34px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: heading in the description of a product
+  shop-name:
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 26px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: names of the two shops in the top bar on a desktop, heading of the search page
+  field:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 22px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: words in the search field, menu of the home page
+  word-rank:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 20px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: place of a word among the searches
+  product-text:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 22px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: longer text about a product
+  delivery-kind:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: kind of delivery above the name, number of reviews on a phone
+  phone-tag:
+    fontSize: 10px
+    fontWeight: 600
+    lineHeight: 14px
+    fontFamily: Pretendard, Asta Sans, sans-serif
+    use: label under a product on a phone
 rounded:
   xs: 2px
   sm: 4px
+  md: 6px
+  lg: 8px
+  xl: 12px
 spacing:
   xxs: 2
   xs: 4
@@ -83,8 +146,7 @@ components:
     type: button
     textColor: '#b5b5b5'
     typography: 18px / 400 / Pretendard
-    states: 'Selected tab is #5f0080 at 18px / 500; the captured inactive tab changed to #5f0080 at both hover and pressed.'
-    use: Category control at home::[data-omd-capture="7"] and surface-3::[data-omd-capture="7"].
+    use: 'Switch between the two shops beside the logo, as read in July 2026. On the home page read in January 2027 both words are heavier and the one not chosen is a blue grey: see Logo and search, desktop.'
     hover: '#5f0080'
     pressed: '#5f0080'
   form-input:
@@ -111,8 +173,7 @@ components:
     typography: 16px / 500 / 20px
     hover: 'fg #5f0080, bottom border #5f0080'
     pressed: 'fg #5f0080, bottom border #5f0080'
-    states: rest, hover, and pressed sampled on six links on home (capture 14-19) and the same six on new-products, all recording the same values; no focus frame
-    use: Header navigation link (a.css-1m0tfai) at home::[data-omd-capture="14"]
+    use: 'Menu link of the top bar on a desktop, as read in July 2026. On the home page read in January 2027 the same words are heavier and nearly black: see `field` and `foreground-strong`.'
   product-list-control:
     type: button
     backgroundColor: '#ffffff'
@@ -123,7 +184,7 @@ components:
     size: 249px x 36px
     typography: 14px / 400 / 14px
     states: default captured; no pointer-state sample
-    use: Repeated product-list button on new-products at surface-3::[data-omd-capture="148"] (58 occurrences of this variant)
+    use: 'Button under a product on the new-products page, as read in July 2026. On the home page read in January 2027 its corners are rounder and its word heavier: see Add to cart, desktop.'
     height: 20px
   compact-list-control:
     type: button
@@ -185,15 +246,18 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Kurly is a Korean commerce company whose retail service began in 2015 around curated food and controlled-temperature delivery; its official introduction says that selection, delivery quality, fair pricing, customer care, and sustainable distribution are central to the service. The current public shopping surfaces in this reference show a compact commerce language rather than a published universal product design system: white backgrounds, charcoal text, fine light borders, a restrained deep-purple active accent, and a loaded Pretendard webfont. The recognizable purple is present in category selection and active text/border treatments, while the product-list article wrappers themselves remain visually flat. That separation matters: Kurly’s corporate story and its current shopping UI are related, but neither the corporate brand material nor marketing language is used here to fill unobserved commerce tokens. [Kurly introduction](https://www.kurly.com/introduce) and [company profile](https://newsroom.kurlycorp.com/%ED%9A%8C%EC%82%AC%EC%86%8C%EA%B0%9C/) provide the business context; the three supplied live surfaces provide the UI values.
+A white shop in which large food photographs do the showing and Kurly's purple marks the bar at the top of the phone, the chosen tab and the button that fills the cart.
 
-**Key Characteristics:**
+In rows and grids products stand straight on white, without a frame or a shadow: a tall photograph with small corners, under it a thin outlined button with a cart, then the words. Name and price share one left edge; the discount is orange red, the price heavy and nearly black, the price before it grey and struck through. One ranking of the home page sets its products on very pale grey cards. Purple is kept for the shop itself. On a phone the best-seller page opens with a full purple bar, while a product page and the search page open in white. One wide purple button stays at the foot of the product page. Coupons are a lighter violet label on the photograph.
 
-- Current captured commerce surfaces use `#ffffff`, `#333333`, and a deep `#5f0080` active accent.
-- Pretendard is computed on 761 visible samples and corroborated by loaded Kurly-hosted FontFace sources.
-- The retained component evidence is deliberately surface-specific: category tabs, header navigation links, product-list controls, a small outline button, a form-input error sample, and flat product-list articles.
-- Measured pointer states use the accent: the inactive category tab and the header navigation links turn `#5f0080` on hover and press, and the links also show a 1px `#5f0080` bottom border.
-- The supplied artifact contains desktop captures only; responsive rules, mobile navigation, checkout, and product-detail UI are not specified.
+- In the rows of the home page and the grid of the best sellers, the button that puts a product in the cart stands between the photograph and the name, as wide as the photograph, and is only outlined. In a ranking it comes last, under the price.
+- On the card prices do not use purple: the discount is orange red and the price nearly black.
+- One switch in the top bar changes between two shops, Market Kurly and Beauty Kurly.
+- Food is photographed on a plate or a board, on stone, wood or plain cloth; on a card the picture is taller than it is wide.
+
+This is our reading of the screens, not the company's own words.
+
+Read on 1 January 2027 on www.kurly.com, without signing in: the home page on a desktop, and the best sellers, one product and the search page on a phone. A coupon lay over the first screen of the home page, on a desktop at the left and on a phone over the whole, so the home page was not read on a phone and its opening is not described. The cart, the checkout and the Kurly app were not opened.
 
 ### Primary tasks
 
@@ -220,19 +284,42 @@ Kurly’s first-party material identifies stakeholder groups rather than providi
 
 ## Colors
 
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the pages, outlined buttons
+- `surface-field` (`#f2f5f8`): search field and picture tiles of the search page, strip above the purchase button, cards of one ranking on the home page
+- `surface-tag` (`#eceff3`): ground of the label under a product
+
+**Text**
+- `foreground-strong` (`#222222`): names, prices, headings
+- `foreground-secondary` (`#565e67`): notes about a product, words of a filter
+- `foreground-quiet` (`#848f9a`): line under a heading, tab that is not chosen, words in the empty search field
+- `faint` (`#a7b2bc`): price before the discount, number of reviews
+
+**Lines**
+- `border` (`#dfe4eb`): edge of the outlined buttons
+- `hairline` (`#f4f4f4`): line under a searched word
+
+**Accents**
+- `primary` (`#5f0080`): bar at the top of the best sellers on a phone, chosen shop, edge of the search field on a desktop
+- `action` (`#672091`): button of a product page, chosen tab and the line under it
+- `rank` (`#8d4cc4`): place of a word among the searches
+- `coupon` (`#bd76ff`): coupon label on a photograph
+
+**Status**
+- `discount` (`#fa622f`): discount in per cent
+- `member-deal` (`#4dbed7`): label of a price for members
+
 ### Observed live product surfaces
 
 - **Active accent** (`#5f0080`): repeated computed text and border value across the home, category-list, and new-products surfaces; the selected category tab, the category-tab hover/pressed samples, and the header navigation link hover/pressed samples use it.
 - **Canvas** (`#ffffff`): repeated page/control background in the supplied product surfaces.
-- **Foreground** (`#333333`): dominant computed text value in all three captured product surfaces.
+- **Foreground** (`#333333`): dominant computed text value on the three pages read in July 2026; the pages read in January 2027 are written in `foreground-strong`.
 - **Body emphasis** (`#464c52`): observed text value in home and new-products samples; it is the header navigation link colour at rest.
 - **Muted control text** (`#b5b5b5`) and **muted text** (`#999999`): observed inactive/secondary text values; no wider semantic role is inferred.
 - **Control border** (`#dfe4eb`): observed 1px border on repeated 36px new-products list controls.
 - **Control fill** (`#f7f7f7`): observed on compact product-list controls in the new-products surface.
-
-### Boundary
-
-The supplied current capture does not establish the former purple ramps, cream bands, promotional colors, sale/error colors, or a filled purple commerce CTA. Those values are omitted from canonical tokens rather than inferred from legacy prose, logos, corporate material, or adjacent surfaces.
 
 ## Typography
 
@@ -260,7 +347,7 @@ The page asks for Pretendard, then the device's faces, and serves its own cut of
 | `review-count` | Pretendard | 13px | 18px | 400 | normal | number of reviews | 2026-12-29 |
 | `product-tag` | Pretendard | 12px | 16px | 600 | normal | Kurly Only, advertisement | 2026-12-29 |
 
-- Price and product name share one size, 16px / 22px; only the weight tells them apart, 700 against 400.
+- On a desktop, price and product name share one size, 16px / 22px; only the weight tells them apart, 700 against 400. On a phone the name is smaller than the price, 14px / 20px.
 - A row of products is titled at 28px / 600, the largest text of the home page.
 - `utility`, `category-tab` and `input` are the July readings and were not seen again on the home page in December.
 
@@ -280,17 +367,28 @@ The page asks for Pretendard, then the device's faces, and serves its own cut of
 
 ## Layout
 
-- The supplied evidence is a 1440px desktop capture, not a responsive specification.
 - Repeated new-products article wrappers measure 249px wide; that observation does not establish a site-wide grid, column count, gutter, or breakpoint.
 - Keep product-list wrappers flat until a specific elevated/card treatment is observed on the relevant surface.
 
+### Columns and margins
+
+- www.kurly.com/main, 1440 wide: content 1050px; 195px from the edge; pictures covered 31% of the first 12000px, all that was read of a page 14706px tall
+- www.kurly.com/collection-groups/market-best-category, 390 wide: pictures covered 22% of the page when it was read
+- www.kurly.com/goods/5026468, 390 wide: content 358px; 16px from the edge; 32px between blocks; pictures covered 21% of the page when it was read
+- www.kurly.com/search, 390 wide: pictures covered 5% of the page when it was read
+
+### Pictures
+
+- Photo, in Product card, phone; Ranked product, desktop: Food as it would be served, lit softly, on stone, wood or cloth. Taller than wide on the cards and square at the top of a product page.
+- Photo, in Group of products, phone; Suggested search, phone: One thing cut out, small, in the middle of a pale circle or tile.
+
 ### Responsive Behavior
 
-No mobile viewport or responsive-state capture was supplied. Breakpoints, column changes, touch-target requirements, and mobile navigation are intentionally unspecified.
+On a desktop the home page sets four products in a row; on a phone the best sellers stand two by two. The menu of the desktop top bar becomes a row of tabs under the purple bar, and four signs without words stand at the foot of the phone page. The widths at which this changes were not read.
 
 ## Elevation & Depth
 
-The retained representative category tabs, repeated product-list controls, and product-list article wrappers all compute to `box-shadow: none`. No elevation scale, modal shadow, sticky-header shadow, or hover shadow is specified from this artifact.
+The retained representative category tabs, repeated product-list controls, and product-list article wrappers all compute to `box-shadow: none`. On a phone the banner for the app at the very top has a soft shadow, given in its list. No elevation scale, modal shadow, sticky-header shadow, or hover shadow is specified from this artifact.
 
 ### Values kept in prose
 
@@ -303,6 +401,167 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 No motion duration, easing curve, or transition was captured. The hover and pressed samples establish resulting computed styles for the category tab and the header navigation links only; they do not establish motion behavior.
 
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Product card, phone
+
+One product; two stand side by side. The photograph first, then the button, and the words below it. 2 stand beside each other, 8px apart.
+
+- part: 175px × 429.1px · gap 8px
+  - picture (photo: stew in a pan, tall, by the company): full × 227.1px · corner 6px · pad 0px 0px 139.6px 87.5px · row
+    - picture (drawing: round sticker with words, square, by the company): 87.5px × 87.5px · corner 6px
+  - box: full × 32px · content in the middle · gap 5px · row · fill canvas · line 1px solid border · corner 6px
+    - icon (shopping-cart, bold): 15px × 14px · foreground-strong
+    - text "담기": product-note · foreground-strong
+  - text (kind of delivery): delivery-kind · foreground-quiet
+  - text (name of the product): product-note · foreground-strong · 2 lines · 2px after the one before
+  - text (price before the discount): product-note · faint · line-through · 2px after the one before
+  - text (discount and price): product-price · foreground-strong · first words discount · -0.5px after the one before
+  - row: gap 3px
+    - icon (message-square-more, regular): 12px × 12px · faint
+    - text (number): delivery-kind · faint
+  - box: 59.3px × 20px · content in the middle · row · fill surface-tag · corner 4px
+    - text (label): phone-tag · primary
+
+### Ranked product, desktop
+
+One product of a ranking; three stand side by side. The place is a large number above the name. 3 stand beside each other; 32px to the one below.
+
+- part: 292px × 169px · gap 12px · row
+  - picture (photo: noodle bowls from above, tall, by the company): 127px × 169px · corner 6px · pad 8px 38.1px 129px 8px · row
+    - box: 80.9px × 32px · content in the middle · row · fill coupon · corner 6px
+      - text (coupon): cart-action · canvas
+  - column: plain
+    - text (place in the ranking): rank-number · foreground-strong
+    - text (name of the product): product-name · foreground-strong · 2 lines
+    - text (price before the discount): product-note · faint · line-through · 4.5px after the one before
+    - text (discount and price): product-price · foreground-strong · first words discount
+    - box: 153px × 36px · content in the middle · gap 5px · row · fill canvas · line 1px solid border · corner 6px · 11.5px after the one before
+      - icon (shopping-cart, bold): 15px × 14px · foreground-strong
+      - text "담기": cart-action · foreground-strong
+
+### Bar at the foot of a product page, phone
+
+Stays in sight while the page is scrolled: a pale strip with one sentence, a heart in an outlined box and the purple button.
+
+- part: 390px × 108px
+  - box: full × 36px · content in the middle · gap 7px · row · fill surface-field · corner 16px 16px 0px 0px
+    - icon (own shape): 18px × 14px · #7696e8
+    - text (a word about delivery): cart-action line 14px · foreground-strong · last words coupon
+  - box: full × 72px · content in the middle · gap 8px · row · fill canvas · shadow rgb(252, 252, 252) 0px 1px 0px 0px inset
+    - box: 56px × 56px · content in the middle · row · fill canvas · line 1px solid border · corner 10px
+      - icon (heart, regular): 22px × 18px · foreground-strong
+    - box: 302px × 56px · content in the middle · row · fill action · corner 12px
+      - text "장바구니 담기": shop-name line 18px · canvas
+
+### Logo and search, desktop
+
+The upper row of the home page: logo, the two shops, a search field with a purple edge, and three signs for address, liked products and cart.
+
+- part: 1050px × 64px · pad 0px 8.5px 0px 0px · gap 8px · row
+  - logo (wordmark): 82px × 41px · primary
+  - text "마켓컬리": shop-name · primary · 24px after the one before
+  - rule: 1px × 12px · rgba(43, 76, 122, 0.09)
+  - text "뷰티컬리": shop-name · faint
+  - box: 400px × 48px · pad 0px 13px 0px 12px · pushed apart · row · fill canvas · line 1px solid primary · corner 8px · 72.3px after the one before
+    - text "검색어를 입력해주세요": field · foreground-quiet
+    - icon (search, regular): 17px × 17px · faint
+  - icon (map-pin, regular): 20px × 23.5px · foreground-strong · 204.3px after the one before
+  - icon (heart, regular): 22px × 18px · foreground-strong · 27px after the one before
+  - icon (shopping-cart, regular): 23px × 21px · foreground-strong · 25.5px after the one before
+
+### Top of the best sellers, phone
+
+A purple bar with a banner for the app, the logo, the switch between the two shops, a bell and the cart. Below it, on white, the tabs.
+
+- part: 390px × 150px · fill canvas
+  - box: full × 60px · content in the middle · row · fill primary
+    - box: 366px × 44px · pad 0px 8px 0px 16.5px · gap 15px · row · fill linear-gradient(to right, rgb(177, 94, 255), rgb(141, 76, 196)) · corner 8px · shadow rgba(0, 0, 0, 0.1) 2px 2px 10px 0px
+      - icon (x, regular): 11px × 11px · canvas
+      - box: 28px × 28px · pad 1px · line 1px solid primary · corner 6px
+        - logo (symbol): 26px × 26px
+      - text (a word about the app): product-tag · canvas · 6px after the one before
+      - box: 55.6px × 32px · content in the middle · row · fill canvas · corner 6px · 28.2px after the one before
+        - text "앱 열기": cart-action · primary
+  - box: full × 44px · pad 0px 24.5px 0px 16px · gap 39px · row · fill primary
+    - logo (wordmark): 62px × 31px · canvas
+    - box: 137.9px × 28px · gap 10px · row · fill #9a60ca · corner round
+      - box: 71px × 28px · content in the middle · row · fill canvas · corner round
+        - text "마켓컬리": 13px/600 line 18px · action
+      - text "뷰티컬리": 13px/600 line 18px · canvas
+    - icon (bell, bold): 20px × 21px · canvas · 49.1px after the one before
+    - icon (shopping-cart, bold): 23px × 21px · canvas · 18.5px after the one before
+  - row: gap 25px · centre · 13px after the one before
+    - text "추천": product-note · foreground-quiet
+    - text "베스트": cart-action · action
+    - 5 × text "세일 | 패션 | 리빙 | 신상 | 특가/혜택": product-note · foreground-quiet
+  - rule: 36px × 2px · action · set in 65px · 11px after the one before
+  - rule: full × 1px · rgba(43, 76, 122, 0.09)
+
+### Bottom bar, phone
+
+Four signs without words: home, categories, search and my page. On the best sellers the house is filled with purple.
+
+- part: 390px × 45px · content in the middle · gap 75px · row · fill #fcfcfc · line 1px solid #dddddd | 0 | 0 | 0
+  - icon (house, fill): 22px × 22px · primary
+  - icon (menu, light): 22px × 18px · #333333
+  - icon (search, light): 20px × 20px · #333333 · 76.5px after the one before
+  - icon (user, light): 21px × 21.5px · #333333 · 77.5px after the one before
+
+### Group of products, phone
+
+A round picture and a word; a row of them leads to the groups of the best sellers. 4 stand beside each other, 4px apart.
+
+- part: 72px × 98px · pad 4px 4px 0.5px · gap 12px
+  - picture (photo: noodles in a bowl, round, by the company): full × 64px · corner round · ground canvas
+  - text (name of the group): review-count · foreground-secondary · centre
+
+### Add to cart, desktop
+
+Under the photograph of every product in a row.
+
+- part: 249px × 36px · content in the middle · gap 5px · row · fill canvas · line 1px solid border · corner 6px
+  - icon (shopping-cart, bold): 15px × 14px · foreground-strong
+  - text "담기": cart-action · foreground-strong
+
+### See all, desktop
+
+Under a ranking, in the middle of the page.
+
+- part: 516px × 56px · pad 0px 217.9px 0px 212.9px · gap 15px · row · fill canvas · line 1px solid border · corner 12px
+  - text "전체보기": 18px/400 line 26px · foreground-strong
+  - icon (chevron-right, light): 8.5px × 15px · foreground-strong
+
+### Search field, phone
+
+At the top of the search page. A pale field without an edge.
+
+- part: 318px × 40px · pad left 13.5px · gap 12px · row · fill surface-field · corner 8px
+  - icon (search, regular): 17px × 16.5px · faint
+  - text "검색어를 입력해 주세요": field · foreground-quiet
+
+### Suggested search, phone
+
+A small picture on a pale tile and the word one would search for. 5 stand beside each other, 4px apart.
+
+- part: 80px × 80px · gap 8px
+  - picture (photo: box in purple cloth, square, by the company): 56px × 56px · corner 16px · centre
+  - text (word to search for): product-tag · foreground-strong · centre
+
+### Rising search, phone
+
+One of ten words in two columns: a purple number, the word and a thin line below. 2 stand beside each other, 24.8px apart.
+
+- part: 162.2px × 49px · pad top 12.5px bottom 14.5px left 10.4px · gap 16px · row · line 0 | 0 | 1px solid hairline | 0
+  - text (place in the list): word-rank · rank
+  - text (searched word): product-name · foreground-strong
+
+### Main button and field
+
+- Button "간편식 TOP50", 109 × 40px, desktop: hover: fill linear-gradient(0deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.06)); pressed: fill linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)); focus: ring 2px solid primary 2px away.
 
 ### Category navigation
 
@@ -339,15 +598,6 @@ No motion duration, easing curve, or transition was captured. The hover and pres
 
 ### Product-list controls
 
-**Repeated list control — observed default**
-- Background: `#ffffff`
-- Text: `#333333`
-- Border: 1px solid `#dfe4eb`
-- Radius: 4px
-- Font: 14px / 400 / Pretendard
-- Use: Repeated 249px by 36px button at `surface-3::[data-omd-capture="148"]`; default state only.
-- Home variant: `home::[data-omd-capture="51"]` (`button.product-function`) keeps the 249px × 36px size and 4px radius but computes a transparent fill, `#222222` text, a 1px `#dddddd` border, and 16px / 400 / 29px type. It is recorded as a style variant, not a separate component.
-
 **Compact product-list control — observed default**
 - Background: `#f7f7f7`
 - Text: `#b5b5b5`
@@ -375,14 +625,6 @@ No motion duration, easing curve, or transition was captured. The hover and pres
 - Font: 14px / 400 / Pretendard
 - Use: `surface-3::article` wrapper; representative sample is 249px wide. It has a transparent computed background, no border, no shadow, and no observed hover variant.
 
-No filled purple purchase CTA, badge, modal, checkout control, product-card image treatment, or responsive variant is specified, and no interaction state beyond the category-tab and header-navigation hover/pressed frames and the form-input error sample: the supplied capture does not give that selector/state provenance. The bundle holds no focus frame for any Kurly element; this collector presses the mouse before it calls `.focus()`, so a focus frame from it would not be a keyboard focus-visible measurement in any case.
-
----
-**Verified:** 2026-07-13
-**Tier 1 sources:** https://www.kurly.com/main; https://www.kurly.com/shopping/categories/list; https://www.kurly.com/collections/market-newproduct; https://www.kurly.com/introduce; https://newsroom.kurlycorp.com/%ED%9A%8C%EC%82%AC%EC%86%8C%EA%B0%9C/
-**Tier 2 sources:** https://getdesign.md/kurly (attempted; no Kurly record returned in public search); https://styles.refero.design/?q=kurly (attempted; no Kurly style record returned in public search)
-**Conflicts unresolved:** none
-
 ### States
 
 The collector recorded hover and pressed samples for one inactive category tab and for six header navigation links on each of two surfaces, and a form-input error sample. Corrected 2026-09-29: the July text said category-tab only; the header-link frames were in the same bundle. All other product states need direct surface evidence before specification.
@@ -398,23 +640,23 @@ The collector recorded hover and pressed samples for one inactive category tab a
 | Success | Not observed in the captured routes |
 | Skeleton | Not observed in the captured routes |
 | Disabled | Not observed in the captured routes |
-| Focus | No focus frame exists in the bundle; not specified |
+| Focus | July 2026: no focus frame. January 2027: the chosen chip of a ranking on the home page draws a purple ring, given under Main button and field |
 
 ## Do's and Don'ts
 
 ### Do
 
-- Use `#5f0080` for the observed active category treatment, not as a presumed universal fill.
+- Use `#5f0080` for the bar at the top of the phone page, the chosen shop and the edge of the search field. The button of a product page is another purple, `action`.
 - Use Pretendard where this reference needs the captured product-surface UI family.
 - Keep the observed new-products article wrapper flat unless another surface supplies a measured treatment.
 - Preserve the selector and state boundaries for category-tab and header-navigation hover/pressed and form-input error evidence.
 
 ### Don't
 
-- Don't restore legacy purple ramps, cream fills, sale colors, filled purchase CTAs, or badges without current product-surface provenance.
+- Don't restore legacy purple ramps or cream fills. The purple button, the sale colour and the labels described here are the ones read on the shop's own pages.
 - Don't turn declared-only Noto Sans KR or system fallbacks into Kurly’s UI-family token.
 - Don't use corporate/newsroom brand narrative as an authority for commerce component geometry or color values.
-- Don't invent responsive, checkout, modal, or additional form states from the three desktop captures.
+- Don't invent a cart, a checkout, a dialog or further form states: none was read.
 
 ## Voice & Tone
 
@@ -435,9 +677,9 @@ Kurly’s first-party introduction frames the service around careful selection, 
 
 ## Agent Prompt Guide
 
-- "Create a captured Kurly category tab: inactive text `#b5b5b5`, selected text `#5f0080`; 18px Pretendard, 0px radius. The observed inactive tab becomes `#5f0080` at 18px/500 on hover and pressed."
-- "Create the observed new-products list control: white background, `#333333` text, 1px `#dfe4eb` border, 4px radius, 14px/400 Pretendard. Do not add a hover state."
-- "Create the captured Kurly header navigation link: `#464c52` 16px/500 Pretendard with a transparent 1px bottom border; on hover and press the text and that border turn `#5f0080`."
+- "Create the Kurly switch between two shops beside the logo: two words in `shop-name`, the chosen one `primary`, the other `faint`, with a thin line between them, as listed under Logo and search, desktop."
+- "Create the Kurly button that adds a product to the cart: white, as wide as the photograph above it, 1px `#dfe4eb` edge, a small outlined cart and one word, as listed under Add to cart, desktop."
+- "Create the menu of the Kurly top bar on a desktop: words in `field` and `foreground-strong`. In July 2026 a link turned `#5f0080` when pointed at or pressed, with a 1px line of that purple below."
 - "Use a flat, transparent product-list article wrapper with `#333333` 14px/400 Pretendard; do not infer a card background, shadow, or product-image treatment."
 
 ## Governance
