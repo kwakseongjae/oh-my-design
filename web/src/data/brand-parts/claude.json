@@ -3,7 +3,7 @@
  "opening": "First screen of claude.com",
  "colors": {
   "ground": "claude.com과 anthropic.com 화면의 바탕, 검은 버튼의 글자",
-  "surface": "claude.com의 요금제 카드와 전환 버튼에서 고른 쪽",
+  "surface": "claude.com의 요금제 카드, 전환 버튼에서 고른 쪽, 고객 사례의 검색칸",
   "canvas": "anthropic.com의 소식 카드. 2026년 7월에는 제품 소개와 요금제 화면의 바탕",
   "warm-sand": "anthropic.com 소식 카드의 차분한 버튼",
   "field-dark": "claude.com 푸터의 입력칸",

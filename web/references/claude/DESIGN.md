@@ -250,8 +250,8 @@ claude.com, the public site: near-black type and buttons on a warm off-white pag
 Claude is the AI product of Anthropic. What stands here is read from two public sites: claude.com, which introduces the product, and anthropic.com, the company's own. The product itself, claude.ai, refuses automated visits and was not read. Both sites stand on the same warm off-white with near-black type. The home page of claude.com asks one to sign up beside a tall film of someone at work, and below it sets out the plans as white cards. On anthropic.com announcements are cards in a slightly darker cream with quiet sand-coloured buttons. Both pages end in a near-black footer.
 
 - The main button of claude.com is near-black, not clay. On the plan cards and in the top bar it has the same colour and corners; the one in the bar is a little smaller.
-- White marks what one compares on claude.com: the plan cards and the chosen half of a switch.
-- Each plan card of claude.com opens with a small line drawing of branches and dots, which grows from one plan to the next.
+- Among the plans on claude.com white marks what one compares: the plan cards and the chosen half of the switch above them.
+- Each of the four plan cards for individuals on claude.com opens with a small line drawing of a stem with dots, another one for each plan.
 - The card of the largest plan on claude.com has a pale blue edge and a soft blue shadow; the edge of the others is cream.
 - The opening sentence of anthropic.com begins in the bold sans and goes on in the serif; on the Korean pages of claude.com titles stand in Noto Sans KR.
 
@@ -295,7 +295,7 @@ The following are evidence-bounded stakeholder archetypes, not fictional people 
 
 **Grounds**
 - `ground` (`#faf9f5`): ground of the pages of claude.com and anthropic.com, words on the black buttons
-- `surface` (`#ffffff`): plan cards and the chosen half of the plan switch on claude.com
+- `surface` (`#ffffff`): plan cards, the chosen half of the plan switch and the search field of the customer stories on claude.com
 - `canvas` (`#f5f4ed`): announcement cards on anthropic.com; in July 2026 the ground of the overview and pricing pages
 - `warm-sand` (`#e8e6dc`): the quiet button of an announcement card on anthropic.com
 - `field-dark` (`#262624`): the field in the footer of claude.com

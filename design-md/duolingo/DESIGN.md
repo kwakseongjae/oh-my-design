@@ -448,7 +448,7 @@ The bar that stays at the top of the list of courses on a phone: the white wordm
 
 ### Course tile
 
-A white tile with a grey edge that is thicker at the foot, so that it stands like a key. The flag is above, the name of the course and a grey line of the number of learners below it, all in the middle. 2 stand beside each other, 12px apart.
+On the list of courses on a phone: a white tile with a grey edge that is thicker at the foot, so that it stands like a key. The flag is above, the name of the course and a grey line of the number of learners below it, all in the middle. 2 stand beside each other, 12px apart.
 
 - part: 159px × 217px · pad 46px 14px 34.6px · gap 22px · fill canvas · line 2px solid swan | 2px solid swan | 4px solid swan | 2px solid swan · corner 16px
   - picture (drawing: flag of a country, wide, by the company): 88px × 67.9px · corner 16px · centre
@@ -457,7 +457,7 @@ A white tile with a grey edge that is thicker at the foot, so that it stands lik
 
 ### Top bar of Super
 
-Dark blue, with the plan's own lettering over the wordmark at the left. The sign-in button has no fill: a half clear white edge, thicker at the foot, and white words.
+On the page of Super on a phone: dark blue, with the plan's own lettering over the wordmark at the left. The sign-in button has no fill: a half clear white edge, thicker at the foot, and white words.
 
 - part: 390px × 66px · pad 11px 8px 3px · pushed apart · row · fill eclipse
   - logo (combined): 122.5px × 51.5px · canvas
@@ -474,7 +474,7 @@ One card of a row that is turned sideways on a phone: a bold line and two lines 
 
 ### Question that opens
 
-A bold question with a grey arrow at the right and a thick grey line under it. Closed, as it was read. 32px to the one below.
+On the page on chess on a phone: a bold question with a grey arrow at the right and a thick grey line under it. Closed, as it was read. 32px to the one below.
 
 - part: 358px × 58px · pushed apart
   - row: pushed apart · set in 0px 4px
@@ -484,7 +484,7 @@ A bold question with a grey arrow at the right and a thick grey line under it. C
 
 ### Subject on the company's page
 
-A pale tile with a small coloured sign at the left, the name of a subject and a blue link in capitals beside it.
+On the company's own page on a phone: a pale tile with a small coloured sign at the left, the name of a subject and a blue link in capitals beside it.
 
 - part: 330px × 80px · pad 0px 64.8px 0px 0px · gap 20px · row
   - picture (drawing: subject sign on a tile, wide, by the company): 120px × 80px · corner 10px

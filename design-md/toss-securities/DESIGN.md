@@ -357,7 +357,7 @@ A light and dense trading page: nearly white panels on pale grey, small bold typ
 Toss Securities is the brokerage of Toss. Its trading site for a computer, tossinvest.com, shows market figures, lists and charts before one signs in. There, thin lines part the rows, and the fills of controls are washes of dark blue so light that they are hardly seen. Menus, tabs and labels step down by growing more transparent, not by another hue. On a phone the same address is a page that sends one to a computer, with large titles on soft grey cards. The page on products, a separate introduction, opens on near-black with a drawing in glass and metal.
 
 - On the trading site a rise is red and a fall is blue; the main button has another, lighter blue.
-- Menus and tabs of the trading site that are not chosen keep the ink of the chosen one and grow more transparent.
+- Menus and tabs of the trading site that are not chosen have nearly the same dark ink as the chosen one, only more transparent.
 - The chosen tab on the trading site has a short dark line under its words, not a blue one.
 - Controls on the trading site are small with small round corners; on the phone pages that were read, cards and buttons are large and much rounder.
 
@@ -791,7 +791,7 @@ A closed question on home.tossinvest.com on a phone: bold words on a very light 
 - Font: `15px / 600 / 18px Toss Product Sans`
 - Use: secondary pill at `surface-3::[data-omd-capture="13"]`, sharing the `css-f411df` class and 40px geometry with the blue primary
 
-The entries from “Public WTS compact primary entry” down to here describe the capture of July 2026 and nothing beyond it. That capture did not establish native-order, toast, error, disabled, or checkout variants. Focus frames exist for some of its controls, but the collector pressed the mouse before calling `.focus()`, so no focus value in them is a keyboard `:focus-visible` measurement.
+The entries from “Public WTS compact primary entry” down to here describe the capture of July 2026, except the two lines on focus and on the press of that first entry, which carry their own dates. The capture did not establish native-order, toast, error, disabled, or checkout variants. Focus frames exist for some of its controls, but the collector pressed the mouse before calling `.focus()`, so none of those frames is a keyboard `:focus-visible` measurement.
 
 ### States
 
@@ -836,7 +836,7 @@ The examples in §9 are illustrative paraphrases only; no tagline or customer pr
 - Use `#3182f6` with `#ffffff` for the observed primary action pairing.
 - Preserve the recorded WTS container progression: 12px menu, 16px dialog.
 - Use Toss Product Sans where the verified public web family is available; label unavailable specimens rather than substituting a system face as if it were Toss Product Sans.
-- Limit interaction claims to the sampled states: WTS tab and segmented-radio hover and pressed, content-card hover and pressed, investment header-link hover and pressed, the compact primary's pressed frame, expanded/menu-open, and dialog-open. Focus frames were not keyboard-measured.
+- Limit interaction claims to the sampled states: WTS tab and segmented-radio hover and pressed, content-card hover and pressed, investment header-link hover and pressed, hover, press and keyboard focus of the blue button in the top bar, expanded/menu-open, and dialog-open. Keyboard focus was measured on that button alone.
 
 #### Don't
 
