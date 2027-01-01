@@ -163,7 +163,7 @@ describe("English brand page body", () => {
 
   it("says under the values where and when they were read", async () => {
     const foot = (await render("toss")).split("bp-source")[1];
-    expect(foot).toMatch(/Read on [\s\S]*toss\.im[\s\S]*, from July 11 to December 29, 2026\./);
+    expect(foot).toMatch(/Read on [\s\S]*toss\.im[\s\S]*, from July 11, 2026 to January 1, 2027\./);
   });
 });
 

@@ -303,11 +303,15 @@ export function getDesignMd({ id, sections }: ToolInput<"get_design_md">) {
  * A get_tokens call that names no group answers in the short form (lean.ts). Should a file outgrow this much JSON even so,
  * each type step becomes one value, and only then are the largest groups left out, by name.
  */
-const DEFAULT_TOKENS_BYTES = 48 * 1024;
+const DEFAULT_TOKENS_BYTES = 40 * 1024;
 const LARGEST_GROUPS = ["typography", "colors"] as const;
 
 export function getTokens(args: ToolInput<"get_tokens">) {
-  if (args.groups) return tokensOf(args.id, args.groups);
+  if (args.groups) {
+    // Each face names its stand-ins by family, script and label; their measurements are once in this answer, in fonts.substitutes.
+    const full = tokensOf(args.id, args.groups);
+    return full.groups.typography ? { ...full, groups: { ...full.groups, typography: full.groups.typography.map(shortStandIns) } } : full;
+  }
   const omitted: (typeof TOKEN_GROUPS[number])[] = [];
   const tooLarge = () => Buffer.byteLength(JSON.stringify(data), "utf8") > DEFAULT_TOKENS_BYTES;
   let data = shortTokens(tokensOf(args.id, TOKEN_GROUPS));
