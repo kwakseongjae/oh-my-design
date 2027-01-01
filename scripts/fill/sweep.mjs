@@ -4,7 +4,9 @@
  *
  *   node scripts/fill/sweep.mjs <plan.json> [--only <screen,…>]
  *
- * plan.json: { "id", "locale", "surfaces": [{ "id", "url", "viewport": "phone" | "desktop", "why" }] }. For each screen it writes
+ * plan.json: { "id", "locale", "surfaces": [{ "id", "url", "viewport": "phone" | "desktop", "why" }] }. On a page where a company
+ * documents its system also "kind": "design-system", "parts": the classes to cut out, and "press": the words on the button that
+ * opens them, a dialog or a sheet; nothing is pressed anywhere else. For each screen it writes
  * <plan folder>/sweep/<screen>/: sweep.json (page-read.mjs), view.png (the window), page.png (the whole page, without what
  * stays in place) and parts/<n>.png, each cut from the same picture the data was read beside: the page stands still for both.
  * The same visit gives the screen archive its first screen: <plan folder>/screens/<width>/<screen>.png at twice the size, its
@@ -21,7 +23,7 @@ import { dirname, join, resolve } from "node:path";
 import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
 import { mostSeen, sketchAll } from "./icons.mjs";
-import { elementsOf, findFixed, findNamed, findParts, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, STYLES, treeOf } from "./page-read.mjs";
+import { elementsOf, findFixed, findNamed, findParts, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
 const LONGEST = 12000, SCALE = 2;
@@ -99,8 +101,19 @@ export function keep(home, plan, surface, data) {
   walk.shot = data.shotAt.slice(0, 10); walk.records = [...walk.records.filter((r) => r.key !== surface.id || r.width !== width), record]; writeFileSync(file, JSON.stringify(walk, null, 1) + "\n");
 }
 
-/** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. */
-export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named }, out) {
+/** Presses the first button with these words, the system's plain example, and waits until the parts that were asked for have come and stand still. */
+export async function pressFirst(page, words, names, most = 8000) {
+  const url = page.url(), where = () => page.evaluate((names) => JSON.stringify(names.flatMap((name) => [...document.getElementsByClassName(name)].map((e) => { const { x, y, width, height } = e.getBoundingClientRect(); return [x, y, width, height, getComputedStyle(e).opacity]; }))), names), before = await where();
+  await page.locator("button:visible, [role=button]:visible").filter({ hasText: new RegExp(`^\\s*${words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`) }).first().click({ timeout: 5000 });
+  for (let last = before, still = 0, passed = 0; still < 3; passed += 200) { if (passed > most) throw new Error(`"${words}" was pressed, and nothing of ${names.join(", ")} came to stand still`); await page.waitForTimeout(200); const now = await where(); still = now !== before && now === last ? still + 1 : 0; last = now; }
+  if (page.url() !== url) throw new Error(`"${words}" leads to another page`);
+}
+/** How far down one gets: where something on a phone page is wider than the window, the browser counts a taller window than it shows, and the last rows are never on a picture. */
+export const reach = (page, fold) => page.evaluate((fold) => document.documentElement.scrollHeight - Math.max(0, innerHeight - fold), fold);
+
+/** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. `press`: the button that opens them. */
+export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press }, out) {
+  if (press && (kind !== "design-system" || !named?.length)) throw new Error("only on a page of kind design-system is a button pressed, and for the parts it names");
   const shut = await beforeOpening(url); if (shut) return { refused: shut.message };
   const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
   const context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
@@ -108,7 +121,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     const page = await context.newPage(), answer = await openUrl(page, url, { waitUntil: "load", timeout: 45000, wait: 2500 });
     // Down once and back, for what loads when it comes into sight.
     await page.evaluate(async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 110)); } scrollTo({ top: 0, behavior: "instant" }); }, LONGEST);
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(900); if (press) { await pressFirst(page, press, named); await moveTo(page, 0); }
     const session = await context.newCDPSession(page);
     mkdirSync(join(out, "parts"), { recursive: true });
     // A layout snapshot does not reach into a field: its words and their colour are written on it.
@@ -123,13 +136,13 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     const window_ = { width, height: fold, fold }, met = elementsOf(await snapshot(session), window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
     writeFileSync(join(out, "view.png"), view); const elements = await page.evaluate(elementsIn), shotAt = new Date().toISOString();
     /* the page itself: what stays in place would lie over it */
-    const tall = await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo({ top: 0, behavior: "instant" }); return document.documentElement.scrollHeight; }), height = Math.min(tall, LONGEST);
-    await page.waitForTimeout(150);
+    await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo({ top: 0, behavior: "instant" }); });
+    const tall = await reach(page, fold), height = Math.min(tall, LONGEST); await page.waitForTimeout(150);
     const size = { width, height, fold }, els = elementsOf(await snapshot(session), size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
     writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
 
     const parts = [];
-    for (const [image, list, max] of [[view, named ? [] : findFixed(met), { w: width, h: fold }], [whole, named ? findNamed(els, named) : findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands, varies } of list) {
+    for (const [image, list, max] of [[view, named ? findNamed(met.filter(staysInPlace), named) : findFixed(met), { w: width, h: fold }], [whole, named ? findNamed(els, named) : findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands, varies } of list) {
       const tree = treeOf(el, f, ["panel", "card", "tile", "hero"].includes(kind) ? els : null); if (!tree) continue;
       // The colour a photo gives at a glance; a sign keeps its own ink.
       const over = []; (function letters(n) { for (const r of n.text?.runs ?? []) over.push([r[0] + f[0], r[1] + f[1], r[2], r[3]]); n.children?.forEach(letters); })(tree);
@@ -142,7 +155,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
     writeFileSync(join(out, "elements.json"), JSON.stringify(elements, null, 1) + "\n");
     const data = {
-      url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, viewport, kind, /* of faces: none is left out (page-read.mjs) */ stacks: "whole", read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
+      url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, ...(press ? { press } : {}), viewport, kind, /* of faces: none is left out (page-read.mjs) */ stacks: "whole", read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
       surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
       pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
       layout: readLayout(els, size), states, vars, parts,

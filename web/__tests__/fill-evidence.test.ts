@@ -162,7 +162,7 @@ describe("a colour is from a page that was read", () => {
     const at = (value: string) => compile({ colors: [{ at: `form:${value}`, name: "bar-green", role: "surface", use: ko("the bar") }] }); expect(at("#1e3932")).toMatchObject({ wrong: [], colors: [{ value: "#1e3932", from: { url } }] }); expect(at("rgba(255, 255, 255, 0.7)").wrong).toEqual([]); expect(at("#1e3933").wrong.join()).toContain("was not read there"); folder();
   });
   it.each([
-    ["another address", { plan: { url: "https://new.example/" } }], ["another width", { plan: { viewport: "desktop" } }], ["another kind of page", { plan: { kind: "corporate" }, page: { kind: "product" } }], ["an address that was not read then", { page: { asked: "https://old.example/" } }],
+    ["another address", { plan: { url: "https://new.example/" } }], ["another width", { plan: { viewport: "desktop" } }], ["another kind of page", { plan: { kind: "corporate" }, page: { kind: "product" } }], ["what another button opens", { plan: { press: "Open" } }], ["an address that was not read then", { page: { asked: "https://old.example/" } }],
   ])("refuses a sweep of %s under the same name", (_, how) => { folder(how); expect(compile(colour).wrong.join("\n")).toMatch(/^form/m); folder(); });
   it("refuses a sweep that does not say what kind of page it is, also when the look is made again", () => {
     folder({ page: { kind: undefined, surfaces: [{ fill: "#0a7f3f", on: "#ffffff", tags: { div: 1 }, near: [], share: 0.1, n: 1 }], texts: [{ family: "Pretendard", size: 16, weight: 400, line: 24, track: 0, chars: 9, n: 1, sample: "Some text", tags: { p: 1 }, inks: { "#0a7f3f on #ffffff": 9 } }] }, plan: { kind: "corporate" } }); const { screens } = screensOf(home) as Any, look = lookOf(screens) as Any; expect(screens[0].problem).toMatch(/^form.*kind.*sweep it again/);
@@ -211,6 +211,7 @@ describe("a site is asked before every request", () => {
   });
   it("also for the files of a design system", async () => { const asked = net({}, ["shut-b.example"]); expect(await (official as Any).read("rootage:https://shut-b.example/rootage")).toMatchObject({ files: 0 }); expect(asked).toEqual(["shut-b.example/robots.txt"]); });
   it("before a page is opened", async () => { net({}, ["shut-c.example"]); const browser = { newContext: () => { throw new Error("opened"); } }; expect(await sweeping.sweep(browser as Any, { url: "https://shut-c.example/", viewport: "phone" } as Any, home)).toMatchObject({ refused: expect.stringContaining("robots.txt") }); });
+  it("and a button is pressed on a company's documentation only", async () => { for (const kind of ["product", "corporate", undefined]) await expect(sweeping.sweep(null as Any, { url: "https://open-a.example/", kind, parts: ["sheet"], press: "Open" } as Any, home)).rejects.toThrow("only on a page of kind design-system"); await expect(sweeping.sweep(null as Any, { url: "https://open-a.example/", kind: "design-system", press: "Open" } as Any, home)).rejects.toThrow("for the parts it names"); });
   it("by one set of rules", () => { const dir = resolve(__dirname, "../../scripts/fill"); expect(existsSync(join(dir, "robots.mjs"))).toBe(false); for (const f of readdirSync(dir).filter((f) => /\.mjs$/.test(f))) expect([f, /(?<![\w.])fetch\(/.test(readFileSync(join(dir, f), "utf8"))]).toEqual([f, false]); });
 });
 

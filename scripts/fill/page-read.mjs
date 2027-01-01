@@ -259,5 +259,7 @@ export function mainControls(els) {
   return { button: press.sort((a, b) => area(b.vis) - area(a.vis))[0], field };
 }
 export const saying = wordsIn;
+/** Whether it, or something it stands in, keeps its place on the window. */
+export const staysInPlace = (e) => Boolean(e) && (e.s("position") === "fixed" || staysInPlace(e.parent));
 /** Bars and bubbles that stay in place while the page moves; read at the top of the page, where they lie over it. */
-export const findFixed = (els) => els.filter((e) => e.shown && (wordsIn(e) || holds(e, pictureOf)) && !e.pseudo && e.s("position") === "fixed" && area(e.vis) > 900 && !(function up(p) { return p ? p.s("position") === "fixed" || up(p.parent) : false; })(e.parent)).map((el) => ({ kind: "stays in place", el, n: 1, f: el.vis }));
+export const findFixed = (els) => els.filter((e) => e.shown && (wordsIn(e) || holds(e, pictureOf)) && !e.pseudo && e.s("position") === "fixed" && area(e.vis) > 900 && !staysInPlace(e.parent)).map((el) => ({ kind: "stays in place", el, n: 1, f: el.vis }));

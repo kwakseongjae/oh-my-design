@@ -26,13 +26,13 @@ export function screensOf(home) {
   const screens = plan.surfaces.map((s) => {
     const file = join(home, "sweep", s.id, "sweep.json"), d = JSON.parse(readFileSync(file, "utf8")); if (d.refused || d.failed) throw new Error(`${s.id} was not read, take it out of the plan or read it again: ${d.refused ?? d.failed}`);
     // A sweep stands for the page its plan asked for, and for no other that had its name before. One that does not say what it was asked for is not believed: the plan of today is no evidence of it.
-    const { viewport } = d, differs = [!d.kind && "its sweep does not say what kind of page it is", d.asked !== s.url && `its sweep asked for ${d.asked}`, d.kind && viewport !== (s.viewport ?? "phone") && `its sweep is of a ${viewport} page`, d.kind && d.kind !== (s.kind ?? "product") && `its sweep is of a ${d.kind} page`].filter(Boolean);
+    const { viewport } = d, differs = [!d.kind && "its sweep does not say what kind of page it is", d.asked !== s.url && `its sweep asked for ${d.asked}`, d.press !== s.press && `its sweep pressed ${d.press ? `"${d.press}"` : "nothing"}`, d.kind && viewport !== (s.viewport ?? "phone") && `its sweep is of a ${viewport} page`, d.kind && d.kind !== (s.kind ?? "product") && `its sweep is of a ${d.kind} page`].filter(Boolean);
     return { ...s, viewport, kind: s.kind ?? "product", final: d.url, d, hash: hashOf(file), problem: differs.length ? `${s.id}: ${differs.join(", ")}; sweep it again` : null };
   });
   return { plan, screens };
 }
 /** What a page was when it was looked at: a reading holds for these addresses, as the browser showed them in the end, and no others. */
-export const pagesOf = (screens) => Object.fromEntries(screens.map((s) => [s.id, { asked: s.url, url: s.final, viewport: s.viewport, kind: s.kind }]));
+export const pagesOf = (screens) => Object.fromEntries(screens.map((s) => [s.id, { asked: s.url, url: s.final, viewport: s.viewport, kind: s.kind, ...(s.press ? { press: s.press } : {}) }]));
 
 /** Pages of the product itself. One that documents its system gives parts, and nothing else. */
 export const lived = (screens) => screens.filter((s) => s.kind !== "design-system");
