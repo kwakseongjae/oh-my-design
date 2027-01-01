@@ -18,7 +18,7 @@ import { elementsOf, findParts, paintPage, pictureOf, plateOf, readPictures, rea
 import { publishedOf } from "../../scripts/fill/published.mjs";
 import * as sweeping from "../../scripts/fill/sweep.mjs";
 import { unseen } from "../../scripts/fill/unseen.mjs";
-import { prepare, recordOf, sameFile, sourceOf, stackFor, stacksOf, wordless } from "../../scripts/fill/write.mjs";
+import { prepare, recordOf, sameFile, sourceOf, stackFor, stackRead, stacksOf, wordless } from "../../scripts/fill/write.mjs";
 import { parseV3 } from "../scripts/lib/design-md-v3.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 import { fromLines, linesOf, marksOf } from "../src/lib/parts/list.mjs";
@@ -142,6 +142,12 @@ describe("a stack of faces", () => {
     expect(stackFor("Brand Text, sans-serif", { kind: "screen" }, ["Brand Text, Poppins, sans-serif"], { "Brand Text": { substitutes: { latin: { family: "Poppins" } } } }, 900)).toBe("Brand Text, Poppins, sans-serif");
     // no stack of the file begins as the page's does: its faces that the file knows, their substitutes, and what is no face
     const mono = { "Brand Mono": { substitutes: { latin: { family: "Fira Code" } } }, "Brand Poster": {} }; expect(stackFor("Brand Mono, ui-monospace, Menlo, monospace, serif", { kind: "screen", whole: true }, [], mono, 400)).toBe("Brand Mono, Fira Code, ui-monospace, monospace, serif"); expect(stackFor("Brand Poster, Brand Mono, Arial, sans-serif", { kind: "screen", whole: true }, ["Brand Poster, sans-serif"], mono, 500)).toBe("Brand Poster, Brand Mono, Fira Code, sans-serif"); expect(stackFor("Brand Poster, Arial, sans-serif", { kind: "screen", whole: true }, [], mono, 500)).toBe("Brand Poster, Arial, sans-serif");
+  });
+  it("has a claim that says what the page had, and which faces beside it are ours", () => {
+    const known = { "Brand Sans": { substitutes: { latin: { family: "Poppins" } }, alternatives: { hangul: [{ family: "Asta Sans" }] } } }, say = (page: string, file: string, whole = true) => stackRead(page, { whole }, file, known);
+    expect(say("'Brand Sans', Dotum, sans-serif", "Brand Sans, Poppins, sans-serif")).toBe("read there: Brand Sans, Dotum, sans-serif; ours beside it, as substitutes: Poppins"); expect(say("Brand Sans, Poppins, sans-serif", "Brand Sans, Poppins, sans-serif")).toBeUndefined(); expect(say("Brand Sans, Dotum, Gulim, Batang", "Brand Sans, sans-serif", false)).toBe("read there, the first four: Brand Sans, Dotum, Gulim, Batang");
+    const step = { family: "Karrot Sans, Dotum, sans-serif", size: 18, weight: 700, line: 31, track: 0 }; folder({ page: { texts: [{ ...step, inks: { "#111111 on #ffffff": 5 } }] } }); const made = prepare("karrot", compile({ type: [{ at: "form:18/700/31", name: "madeUp9", use: ko("a title") }] })) as Any; folder(); expect(made.problems).toEqual([]);
+    const claim = JSON.parse(made.made.sidecarJson).verification_v2.claims["typography.madeUp9.fontFamily"]; expect(claim).toMatchObject({ method: "computed-style", selector: "read there: Karrot Sans, Dotum, sans-serif; ours beside it, as substitutes: Noto Sans KR" }); expect(Object.keys(claim).sort()).toEqual(["captured", "method", "selector", "source_id", "surface_id"]);
   });
   it("that an earlier run wrote for one page is not given to another", () => {
     const LIVE = "new sans, new sans Fallback, system-ui, sans-serif", SIGN_IN = "New Sans, New Sans Fallback", OLD = "Old Sans, sans-serif", claim = (method: string, source_id = "live-live") => ({ method, source_id, surface_id: "live", captured: "2026-12-31" }), claims = { "tokens.typography.tab.size": claim("computed-style"), "tokens.typography.tab.use": claim("editorial"), "tokens.typography.body.size": claim("computed-style", "home-july"), "tokens.typography.body.use": claim("editorial") };

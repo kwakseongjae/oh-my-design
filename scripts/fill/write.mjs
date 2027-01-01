@@ -63,6 +63,12 @@ export function stackFor(family, from, stacks, known, weight) {
   const want = right(own); return fitting.find((s) => same(listOf(s).filter((f) => !GENERIC.test(f)), want)) ?? [...want, ...generic(first)].join(", ");
 }
 
+/** What the claim of a stack says when the file has another than the page: the one that was read there, and which faces beside it are our substitutes. */
+export function stackRead(family, from, stack, known) {
+  const read = listOf(family), low = (f) => f.toLowerCase(), there = new Set(read.map(low)), chosen = new Set(Object.values(known).flatMap((f) => [...Object.values(f?.substitutes ?? {}), ...Object.values(f?.alternatives ?? {}).flat()]).map((x) => low(String(x?.family)))), ours = listOf(stack).filter((f) => !there.has(low(f)) && chosen.has(low(f)));
+  return listOf(stack).map(low).join() === read.map(low).join() ? undefined : `read there${from?.whole || read.length !== 4 ? "" : ", the first four"}: ${read.join(", ")}${ours.length ? `; ours beside it, as substitutes: ${ours.join(", ")}` : ""}`;
+}
+
 /**
  * The Korean of what the file says in English, for its page: web/src/data/brand-parts/<id>.json. Every colour, step, part and word
  * in round brackets has one, and only one; a page is no place for backticks.
@@ -145,12 +151,12 @@ export function prepare(id, c, { record } = {}) {
   const stacks = stacksOf(before.fm), known = parseV3(readFileSync(join(dir, "DESIGN.md"), "utf8")).frontmatter.fonts?.faces ?? {}, untouched = [];
   for (const x of c.colors) if (x.token && tokens.colors?.[x.name] === undefined) { (tokens.colors ??= {})[x.name] = x.value; claim(`colors.${x.name}`, x.from); named.add(`colors.${x.name}`); }
   for (const { t, old, ours, given } of steps) {
-    const stack = t.family && stackFor(t.family, t.fromOf?.family ?? t.from, stacks, known, Number(t.weight) || undefined), found = { ...(t.track ? { tracking: `${t.track}px` } : {}), ...(t.family ? { family: stack } : {}) };
-    if (!ours) { if (!old.use) { old.use = t.use.en; editorial(`typography.${t.name}.use`, t.from); named.add(`typography.${t.name}.use`); } if (!t.fromOf) for (const k of FOUND) if (old[k] === undefined && found[k]) { old[k] = found[k]; claim(`typography.${t.name}.${k}`, t.from); named.add(`typography.${t.name}.${IN_FILE[k]}`); } continue; } if (t.line === "normal") { problems.push(`${t.name}: a line height of "normal" is no value; leave the step out or take one that has a line height`); continue; }
+    const stack = t.family && stackFor(t.family, t.fromOf?.family ?? t.from, stacks, known, Number(t.weight) || undefined), found = { ...(t.track ? { tracking: `${t.track}px` } : {}), ...(t.family ? { family: stack } : {}) }, /* the page's own stack, where the file has another */ told = (k) => (k === "family" && stack && !t.fromOf?.family ? stackRead(t.family, t.from, stack, known) : undefined);
+    if (!ours) { if (!old.use) { old.use = t.use.en; editorial(`typography.${t.name}.use`, t.from); named.add(`typography.${t.name}.use`); } if (!t.fromOf) for (const k of FOUND) if (old[k] === undefined && found[k]) { old[k] = found[k]; claim(`typography.${t.name}.${k}`, t.from, told(k)); named.add(`typography.${t.name}.${IN_FILE[k]}`); } continue; } if (t.line === "normal") { problems.push(`${t.name}: a line height of "normal" is no value; leave the step out or take one that has a line height`); continue; }
     const value = { size: t.size, weight: t.weight, lineHeight: `${t.line}px`, ...found, use: t.use.en }; if (value.family === null) { problems.push(`${t.name}: its stack of faces was cut short when the page was read (${t.family}); sweep the page again`); continue; }
     const stays = Object.keys(old ?? {}).filter((k) => !given.includes(k)); untouched.push(...stays.map((k) => `${t.name}, ${k}`));
     (tokens.typography ??= {})[t.name] = Object.fromEntries([...new Set([...METRICS, "use", ...stays])].flatMap((k) => (stays.includes(k) ? [[k, old[k]]] : k in value ? [[k, value[k]]] : [])));
-    for (const k of given) if (k in value) (k === "use" ? editorial : claim)(`typography.${t.name}.${k}`, t.fromOf?.[k] ?? t.from); named.add(`typography.${t.name}`);
+    for (const k of given) if (k in value) (k === "use" ? editorial : claim)(`typography.${t.name}.${k}`, t.fromOf?.[k] ?? t.from, told(k)); named.add(`typography.${t.name}`);
   }
   for (const r of c.rounded) if (tokens.rounded?.[r.name] === undefined) { (tokens.rounded ??= {})[r.name] = r.value; claim(`rounded.${r.name}`, r.from); named.add(`rounded.${r.name}`); }
   for (const x of fresh) {
