@@ -26,6 +26,16 @@ function everyFrame(draw: (ms: number) => void): () => void {
   return () => void frames.delete(frame);
 }
 
+/* ---------- one switch ---------- */
+const told = new Set<() => void>();
+let stopped = false;
+/** Whether someone stopped the whole page (stop-all.tsx). Every word then rests as it does for people who want less motion. */
+export const switchOff = {
+  get: () => stopped,
+  flip() { stopped = !stopped; for (const tell of told) tell(); },
+  watch(tell: () => void) { told.add(tell); return () => void told.delete(tell); },
+};
+
 /* ---------- drawing ---------- */
 const soft = motionOf({ ms: 160, ease: "ease-out" }), quick = motionOf({ ms: 180, ease: "ease-in" }), hand = motionOf({ ms: 260, ease: "cubic-bezier(.3, 0, .2, 1)" });
 const part = (root: HTMLElement, name: string) => [...root.querySelectorAll<HTMLElement>(`[data-part="${name}"]`)];
@@ -138,6 +148,7 @@ const ENOUGH = 0.14;
 export function startPlayer(root: HTMLElement, id: WordId, plays: readonly Play[], ours: Ours, tell: (said: Partial<Said>) => void): Player {
   const turns = turnsOf(id, plays, ours), draw = drawing(id, root, ours);
   const less = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const still = () => less.matches || switchOff.get();
   let halt = () => {}, on = false, held = -1, turn = 0;
 
   const say = (next: number) => { if (next !== turn) tell({ turn: (turn = next) }); };
@@ -165,7 +176,7 @@ export function startPlayer(root: HTMLElement, id: WordId, plays: readonly Play[
   };
   /** Off the screen it waits at the start of a turn, so that whoever scrolls to it sees it arrive. */
   const settle = () => {
-    if (less.matches) rest();
+    if (still()) rest();
     else if (on) loop();
     else { stop(); say(Math.max(held, 0)); draw(0, turns[turn]); }
   };
@@ -176,22 +187,23 @@ export function startPlayer(root: HTMLElement, id: WordId, plays: readonly Play[
     const now = on ? entry.isIntersecting : entry.intersectionRatio >= ENOUGH;
     if (now === on) return;
     on = now;
-    // With less motion nothing starts by being seen, so a move someone asked for is not cut short either.
-    if (!less.matches || !on) settle();
+    // While still nothing starts by being seen, so a move someone asked for is not cut short either.
+    if (!still() || !on) settle();
   }, { threshold: [0, ENOUGH] });
   settle();
   watch.observe(root);
   less.addEventListener("change", settle);
+  const unwatch = switchOff.watch(settle);
 
   return {
     press(row) {
-      held = held === row && !less.matches ? -1 : row;
+      held = held === row && !still() ? -1 : row;
       tell({ held });
-      if (!less.matches) { on = true; loop(); return; }
+      if (!still()) { on = true; loop(); return; }
       say(row);
       once();
     },
     once,
-    stop() { halt(); watch.disconnect(); less.removeEventListener("change", settle); },
+    stop() { halt(); watch.disconnect(); less.removeEventListener("change", settle); unwatch(); },
   };
 }

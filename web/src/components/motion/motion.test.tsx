@@ -1,12 +1,14 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import * as route from "@/app/(ko)/ko/motion/page";
 import sitemap from "@/app/sitemap";
 import data from "@/data/motion-words.json";
 import { MOTION_COPY, MOTION_PATH, RULE_COPY, WORD_COPY } from "./copy";
 import { motionOf, track } from "./easing";
+import { startPlayer, switchOff, type Said } from "./player";
 import { ROWS } from "./rows";
-import { breaks, pressedScale, valueOf, WORDS } from "./values";
+import { STOP_COPY } from "./stop-all";
+import { breaks, OURS, pressedScale, valueOf, WORDS } from "./values";
 
 const page = renderToStaticMarkup(<route.default />);
 const plain = (html: string) => html.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
@@ -84,6 +86,44 @@ describe("the move itself", () => {
   });
 });
 
+describe("the button that stops them all", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("stops a word where it rests; a company pressed meanwhile moves once; pressed again, they go on", () => {
+    let waiting: ((now: number) => void)[] = [], now = 0, see: (entries: object[]) => void = () => {};
+    vi.stubGlobal("requestAnimationFrame", (f: (now: number) => void) => waiting.push(f));
+    vi.stubGlobal("window", { matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) });
+    vi.stubGlobal("IntersectionObserver", class { constructor(f: typeof see) { see = f; } observe() {} disconnect() {} });
+    const pass = (ms: number) => { for (const until = now + ms; now < until; ) { now += 16; const due = waiting; waiting = []; for (const f of due) f(now); } };
+    const pieces = ["word", "thing"].map((name) => ({ name, style: { transform: "", opacity: "" } }));
+    const root = { querySelectorAll: (q: string) => pieces.filter(({ name }) => q === "[data-part]" || q.includes(`"${name}"`)) } as unknown as HTMLElement;
+    const resting = () => pieces.every(({ style }) => !style.transform && !style.opacity);
+    const said: Partial<Said> = {};
+
+    const player = startPlayer(root, "melt", ROWS.melt.map(({ play }) => play), OURS, (news) => Object.assign(said, news));
+    see([{ isIntersecting: true, intersectionRatio: 0.5 }]);
+    pass(300);
+    expect([said.moving, resting()]).toEqual([true, false]);
+
+    switchOff.flip();
+    pass(300);
+    expect([said.moving, resting(), waiting.length]).toEqual([false, true, 0]);
+
+    player.press(1);
+    pass(300);
+    expect([said, resting()]).toEqual([{ moving: true, held: 1, turn: 1 }, false]);
+    pass(4000);
+    expect([said.moving, resting(), waiting.length]).toEqual([false, true, 0]);
+
+    switchOff.flip();
+    pass(300);
+    expect([said.moving, resting()]).toEqual([true, false]);
+    player.stop();
+    pass(32);
+    expect(waiting).toHaveLength(0);
+  });
+});
+
 describe("the page", () => {
   it("is there to read without scripts: one heading, eight words with their companies, and a link to every source", () => {
     expect(page.match(/<h1[ >]/g)).toHaveLength(1);
@@ -92,7 +132,9 @@ describe("the page", () => {
       expect(page).toContain(`id="${id}"`);
       for (const value of values) expect(page).toContain(`href="${valueOf(value).source.url}"`);
     }
-    expect(page.match(/aria-pressed="false"/g)).toHaveLength(WORDS.flatMap((w) => w.values).length);
+    // and the button that stops them all
+    expect(page.match(/aria-pressed="false"/g)).toHaveLength(WORDS.flatMap((w) => w.values).length + 1);
+    expect(page).toMatch(new RegExp(`aria-pressed="false">${STOP_COPY.stop}</button>`));
   });
 
   it("is static, and says nothing of whether we tried it", () => {

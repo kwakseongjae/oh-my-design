@@ -4,7 +4,10 @@
 .kit .mo-head h1{font-size:64px;line-height:1.2}
 .kit .mo-head p{margin-top:16px;font-size:19px;color:var(--sq-ink-2)}
 .mo-head p span{display:block;text-wrap:balance}
-.mo-words{justify-content:center;margin-bottom:26px}
+.mo-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:26px}
+/* as wide as the longer of its two labels, so that the words beside it stay where they are */
+.kit .mo-stop{flex:none;min-width:136px}
+@media (prefers-reduced-motion:reduce){.kit .mo-stop{display:none}}
 .mo-sec+.mo-sec{padding-top:56px}
 .mo-sec .kit-panel{--cols:2;scroll-margin-top:calc(var(--sq-header-h) + 12px)}
 
@@ -99,8 +102,9 @@
   .mo-head{padding:44px 0 20px}
   .kit .mo-head h1{font-size:40px}
   .kit .mo-head p{font-size:16px}
-  .mo-words{justify-content:flex-start;margin-bottom:20px}
-  .mo-words a{flex:none}
+  .mo-bar{display:block;margin-bottom:20px}
+  .mo-bar a{flex:none}
+  .mo-stop{margin-top:10px}
   .mo-sec+.mo-sec{padding-top:40px}
   .mo-word{padding:8px 14px 20px}
   .kit .mo-word p{font-size:17px}
