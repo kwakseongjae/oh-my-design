@@ -247,7 +247,7 @@ fonts:
 
 A white shop in which large food photographs do the showing and Kurly's purple marks the bar at the top of the phone, the chosen tab and the button that fills the cart.
 
-In rows and grids products stand straight on white, without a frame or a shadow: a tall photograph with small corners, under it a thin outlined button with a cart, then the words. Name and price share one left edge; the discount is orange red, the price heavy and nearly black, the price before it grey and struck through. One ranking of the home page sets its products on very pale grey cards. Purple is kept for the shop itself. On a phone the best-seller page opens with a full purple bar, while a product page and the search page open in white. One wide purple button stays at the foot of the product page. Coupons are a lighter violet label on the photograph.
+In rows and grids products stand straight on white, without a frame or a shadow: a tall photograph with small corners, under it a thin outlined button with a cart, then the words. Name and price share one left edge; the discount is orange red, the price heavy and nearly black, the price before it grey and struck through. Two rankings of the home page set their products on very pale grey cards. Purple is kept for the shop itself. On a phone the best-seller page opens with a full purple bar, while a product page and the search page open in white. One wide purple button stays at the foot of the product page. Coupons are a lighter violet label on the photograph.
 
 - In the rows of the home page and the grid of the best sellers, the button that puts a product in the cart stands between the photograph and the name, as wide as the photograph, and is only outlined. In a ranking it comes last, under the price.
 - On the card prices do not use purple: the discount is orange red and the price nearly black.
@@ -287,7 +287,7 @@ Kurly’s first-party material identifies stakeholder groups rather than providi
 
 **Grounds**
 - `canvas` (`#ffffff`): ground of the pages, outlined buttons
-- `surface-field` (`#f2f5f8`): search field and picture tiles of the search page, strip above the purchase button, cards of one ranking on the home page
+- `surface-field` (`#f2f5f8`): search field and picture tiles of the search page, strip above the purchase button, cards of two rankings on the home page
 - `surface-tag` (`#eceff3`): ground of the label under a product
 
 **Text**
@@ -520,7 +520,7 @@ A round picture and a word; a row of them leads to the groups of the best seller
 
 ### Add to cart, desktop
 
-Straight under the photograph on the upright cards, where the words stand below. In a ranking, where the words stand beside the photograph, it comes under the price.
+Straight under the photograph on the ordinary product cards. In the rankings it comes last, under the price.
 
 - part: 249px × 36px · content in the middle · gap 5px · row · fill canvas · line 1px solid border · corner 6px
   - icon (shopping-cart, bold): 15px × 14px · foreground-strong

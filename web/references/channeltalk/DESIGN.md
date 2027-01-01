@@ -744,12 +744,12 @@ The July capture safely observed the marketing tab's selected state; its documen
 - Use current surface-local evidence and label marketing versus documentation roles.
 - Make the main button in the body of the home page `#000000`, with fully round ends.
 - The first plan has an outlined button, the plans after it a black filled one: do not make every button of the marketing surfaces black.
-- On the surface of the home page keep the warm grey ground, the large corners and the black, fully rounded main button together.
+- On the marketing surface of the home page keep the warm grey ground, the large corners and the black, fully rounded main button together.
 - Preserve Bezier as official system history and implementation context.
 
 ### Don't
 - Do not call Cobalt the universal current primary without current product evidence.
-- Do not substitute a system font, BildV5, or Noto declaration for the loaded surface family.
+- Do not substitute a system font, BildV5, or a Noto declaration for the surface family that was loaded: Pretendard on the home page, Inter for Latin on the plans and the blog. Noto Sans KR is the Hangul face that the plans and the blog ask for, beside Inter.
 - Do not generate Inbox components or semantic states from generic SaaS conventions.
 - Do not give the hero CTA the header link's `#3a3a3f` hover; it faded to opacity 0.85 in September 2026, and in January 2027 it stayed as it is when pointed at and shrank a little when pressed.
 
