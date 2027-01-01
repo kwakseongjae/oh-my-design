@@ -4,11 +4,11 @@
   "canvas": "상품 화면의 바탕",
   "home-ground": "첫 화면의 바탕",
   "footer-ground": "상품 화면의 푸터",
-  "hero-blue": "통장 화면 위쪽의 판",
-  "surface-muted": "대출 화면 위쪽의 판, 줄 사이의 선",
+  "hero-blue": "통장 화면 위쪽의 바탕",
+  "surface-muted": "대출 화면 위쪽의 바탕, 줄 사이의 선",
   "foreground-strong": "대출 화면의 제목, 흰 버튼의 글자",
-  "heading": "상품 화면의 약속과 제목",
-  "foreground-secondary": "상품 화면의 본문, 펼치는 줄의 이름",
+  "heading": "통장 화면의 소개 문구, 상품 화면의 제목",
+  "foreground-secondary": "대출 화면의 소개 문구, 상품 화면의 본문, 펼치는 줄의 이름",
   "muted": "작은 글, 푸터의 줄",
   "quiet": "글의 날짜",
   "on-dark-muted": "글의 주제, 푸터의 묶음 이름",
@@ -16,21 +16,21 @@
   "primary": "상품 화면 아래쪽의 넓은 버튼"
  },
  "type": {
-  "product-promise": "상품 화면 맨 위의 약속",
+  "product-promise": "상품 화면 맨 위의 소개 문구",
   "product-heading": "통장 화면의 제목",
   "loan-heading": "대출 화면의 제목",
   "phone-hero": "휴대폰 첫 그림 위의 제목",
   "article-title": "글 제목, 흰 버튼의 글자",
   "button": "넓은 버튼, 펼치는 줄의 이름",
   "product-text": "통장 화면의 본문",
-  "product-name": "약속 위의 상품 이름",
+  "product-name": "통장 화면의 소개 문구 위에 놓인 상품 이름",
   "article-tag": "글의 주제와 날짜",
   "legal": "푸터의 줄"
  },
  "parts": {
-  "Head of a product page, phone": {
-   "title": "상품 화면 머리, 휴대폰",
-   "use": "옅은 판 가운데에 상품 이름, 두 줄 약속, 그림 하나를 차례로 놓습니다.",
+  "Head of the account page, phone": {
+   "title": "통장 소개 영역, 휴대폰",
+   "use": "옅은 바탕 가운데에 상품 이름, 두 줄 소개 문구, 그림 하나를 차례로 놓습니다.",
    "on": "canvas"
   },
   "Button at the foot of a product page": {
@@ -53,30 +53,30 @@
    "use": "어두운 첫 화면의 주 버튼입니다. 양끝이 완전히 둥급니다.",
    "on": "#63666c"
   },
-  "Article card of the home page": {
-   "title": "첫 화면의 글 카드",
+  "Article card of the home page, desktop": {
+   "title": "첫 화면의 글 카드, 데스크톱",
    "use": "위에 밝은 그림을 두고, 그 아래 어두운 바탕에 주제, 옅은 색 제목, 날짜를 놓습니다.",
    "on": "home-ground"
   }
  },
  "slots": {
-  "name of the product": "모으기 통장",
-  "promise": "상품의 약속",
-  "writer": "토스뱅크",
+  "name of the product": "여행 통장",
+  "promise": "소개 문구",
+  "writer": "편집팀",
   "title of the article": "글 제목",
   "day of the article": "2027.01.01",
   "topic": "저축"
  },
  "samples": {
-  "Head of a product page, phone": {
+  "Head of the account page, phone": {
    "promise": [
     {
-     "en": "Put it in today and watch it grow day by day",
-     "ko": "오늘 넣으면 날마다 조금씩 늘어나요"
+     "en": "Keep the money for your trip in one place",
+     "ko": "여행 경비를 한곳에 모아 보세요"
     }
    ]
   },
-  "Article card of the home page": {
+  "Article card of the home page, desktop": {
    "title of the article": [
     {
      "en": "What to do first when the year begins with a little money left over",
@@ -86,12 +86,12 @@
   }
  },
  "ours": {
-  "Head of a product page, phone": {
+  "Head of the account page, phone": {
    "1": {
     "picture": "passbook-coins"
    }
   },
-  "Article card of the home page": {
+  "Article card of the home page, desktop": {
    "1": {
     "picture": "gift"
    }

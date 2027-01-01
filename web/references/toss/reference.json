@@ -638,8 +638,8 @@
       "components.tds-button.padding": {
         "surface_id": "tds-button",
         "source_id": "tds-button-live",
-        "method": "computed-style-and-official-doc",
-        "captured": "2026-07-11"
+        "method": "computed-style",
+        "captured": "2027-01-01"
       },
       "components.tds-button.typography": {
         "surface_id": "tds-button",

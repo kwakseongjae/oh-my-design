@@ -364,7 +364,7 @@ components:
     textColor: '#ffffff'
     rounded: 16px
     height: 56px
-    padding: 0 20px
+    padding: 0 28px
     typography: 17px / 600
     pressed: scale(0.96); 56px renders 54px, fill unchanged
     focus: '0 0 0 1px #8ac0ff, 0 0 0 3px #b8d9ff ring on :focus-visible'
@@ -473,12 +473,12 @@ fonts:
 
 White screens, slate letters set bold, one bright blue for the thing to press, and a touch of grey tint where others draw a line.
 
-In the published TDS examples a screen opens with a bold title at the left and closes with one wide blue button at the foot. A row has no box and no line around it: a small sign, a bold name, grey words below it and a small pale button at the right. The search box, the second button and the segmented control lie on a tint so pale that it reads as shade, with round corners and no edge. Grey comes in steps, from slate for titles to a light grey for what is still empty. The company site is louder. A photo with very round corners fills the window, and a short sentence in huge white letters lies over its foot.
+The published TDS examples show one component at a time. The head of a screen is a bold title at the left, and its foot is one wide blue button. The row read here has no box and no line around it: a small sign, a bold name, grey words below it and a small pale button at the right. The search box, the second button and the segmented control lie on a tint so pale that it reads as shade, with round corners and no edge. Grey comes in steps, from slate for titles to a light grey for what is still empty. The company site is louder. A photo with very round corners fills the window, and a short sentence in huge white letters lies over its foot.
 
 - The larger a button, the rounder its corners. The smallest has a gentle curve, the widest a clearly round one.
 - The second button is a tint without an outline: a pale grey beside the blue one, a pale blue in a list row.
 - The open tab is not blue. It is slate, bolder than its neighbours, with a thin slate line below it.
-- A field comes in two kinds: a pale box, or large letters on a single line. Both keep a small name above and a small help below.
+- The two fields read here are a pale box, and large letters on a single line. Both keep a small name above and a small help below.
 - The number keypad has no keys to see: large grey figures stand straight on white.
 
 This is our reading of the screens, not the company's own words.
@@ -706,7 +706,7 @@ It holds all 11,172 Hangul syllables. Toss does not hand it out: it tells partne
 ### Responsive Behavior
 
 - TDS Mobile component sizes should remain touch-oriented; xlarge is the documented default button size.
-- On web, preserve the observed 40px or 46px marketing button height rather than substituting the 56px mobile control.
+- On web, keep the heights observed there rather than substituting the 56px mobile control: 40px and 46px for the two marketing buttons below, 36px for the pale button of the top bar and 48px for the round-ended button of a feature block.
 - The public sources in this verification do not establish universal breakpoints, desktop maximum widths, or native safe-area values.
 
 ## Elevation & Depth
@@ -736,7 +736,7 @@ The first thing on a screen: a bold title at the left and, where one is needed, 
 
 ### List row, TDS
 
-The row most lists are made of: a small sign, a bold name with grey words below it, and a small pale button at the right. Nothing is drawn around it.
+A row with a small sign, a bold name with grey words below it, and a small pale button at the right. Nothing is drawn around it.
 
 - part: 300px × 87.4px · pad 0px 24px 0px 29px · gap 17px · pushed apart after 2 · row
   - logo (symbol): 20px × 19px
@@ -762,7 +762,7 @@ The same button where there is little room. Its corners are less round.
 
 ### Button at the foot of a screen, TDS
 
-One wide button that stays at the foot of the screen and carries it to the next step.
+One wide button for the foot of a screen.
 
 - part: 300px × 76px · pad 0px 0px 20px · content in the middle · row · fill canvas
   - box: 260px × 56px · content in the middle · row · fill primary · corner 16px
@@ -780,7 +780,7 @@ A small name above, a pale box with a hair of an edge, help below. The example i
 
 ### Field on a line, TDS
 
-For one answer that matters: the words are as large as a title and stand on a pale line.
+The words are as large as a title and stand on a pale line.
 
 - part: 300px × 120px · pad 15.3px 24px 16.8px · gap 7px
   - text (what is asked): help · grey800
@@ -915,7 +915,7 @@ A piece of the app in a pale frame with very round corners, a short title, two l
 - Text: `#ffffff`
 - Radius: 16px at xlarge
 - Height: 56px at xlarge
-- Padding: 0 20px
+- Padding: 0 28px at xlarge (read 2027-01-01; 0 20px was read on 2026-07-11)
 - Font: 17px / 600 / Toss Product Sans
 - Size scale: small 32px / 8px radius; medium 38px / 10px; large 48px / 14px; xlarge 56px / 16px
 - States: fill or weak; primary, danger, light, or dark; loading, disabled, pressed, and keyboard focus
@@ -955,11 +955,13 @@ A piece of the app in a pale frame with very round corners, a short title, two l
 - States: default observed; hover not captured in the retained evidence bundle
 - Use: app-store style marketing CTA
 
-### Published component roster (43 published, 4 measured)
+### Published component roster (43 published)
 
 TDS Mobile publishes **43 components**, read from the rendered navigation at
-`https://tossmini-docs.toss.im/tds-mobile/` on 2026-09-19. This reference measures four of them —
-Button, Badge, TextField and Agreement — and asserts no value, state or geometry for the other 39.
+`https://tossmini-docs.toss.im/tds-mobile/` on 2026-09-19. Four of them — Button, Badge,
+TextField and Agreement — were measured with their states in 2026. On 1 January 2027 one example each of
+Top, ListRow, BottomCTA, Search Field, Tab, Segmented Control, List Header, Table Row, Result and the
+number keypad was read at rest, at phone width: the lists above. No value is asserted for the others.
 
 Agreement, Alphabet Keypad, Asset, Badge, Bar Chart, Board Row, Border, Bottom Info, Bottom Sheet, BottomCTA, Bubble, Button, Checkbox, Dialog, Grid List, Highlight, Icon Button, List Footer, List Header, ListRow, Loader, Menu, Modal, Numeric Spinner, Paragraph, Post, Progress Bar, Progress Stepper, Rating, Result, Search Field, Segmented Control, Skeleton, Slider, Stepper, Switch, Tab, Table Row, Text Button, TextField, Toast, Tooltip, Top
 
@@ -1030,4 +1032,4 @@ Toss Product Sans was designed with Korean text, numbers, and symbols as one pro
 - **Font licence.** Toss does not provide Toss Product Sans to outside projects (Apps in Toss FAQ, read 2026-12-29). Tossface, the emoji face, is free to use under Toss's own licence. Whoever bundles or redistributes it must include the copyright notice and the whole licence text; selling the font by itself is forbidden, and so are changes the licence does not permit.
 - **Spacing and radius scale.** The official TDS documentation publishes no spacing scale and no radius tokens (foundation pages checked 2026-10-13). The `spacing` xs–xxl and `rounded` sm/md values are clusters measured on the TDS documentation pages, kept because they are sourced to that capture; they are not TDS tokens. The button radii are the rendered official Button component, whose page states no radius or height.
 - **Button pressed and focus.** The TDS Button page names `--button-pressed-opacity` and `--button-pressed-background-color` without values and states no focus ring. The `pressed` and `focus` values come from the 2026-09-17 computed-style capture of that page, not from the documentation text.
-- **Coverage.** Four of 43 published TDS components are measured; marketing CTA hover states were not captured.
+- **Coverage.** Four of 43 published TDS components are measured with their states, nine more, and the number keypad, only at rest and in one example each; marketing CTA hover states were not captured.

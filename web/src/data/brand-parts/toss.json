@@ -40,13 +40,13 @@
  },
  "parts": {
   "Head of a screen, TDS": {
-   "title": "화면 머리, TDS",
+   "title": "화면 상단, TDS",
    "use": "화면에 처음 놓이는 부분입니다. 왼쪽에 굵은 제목을 두고, 필요하면 오른쪽에 옅은 버튼을 둡니다.",
    "on": "canvas"
   },
   "List row, TDS": {
    "title": "목록 한 줄, TDS",
-   "use": "목록을 이루는 한 줄입니다. 작은 그림, 굵은 이름과 그 아래 회색 글, 오른쪽의 작고 옅은 버튼 순서입니다. 둘레에는 아무것도 그리지 않습니다.",
+   "use": "작은 그림, 굵은 이름과 그 아래 회색 글, 오른쪽의 작고 옅은 버튼을 둔 한 줄입니다. 둘레에는 아무것도 그리지 않습니다.",
    "on": "canvas"
   },
   "Main button, largest size, TDS": {
@@ -61,7 +61,7 @@
   },
   "Button at the foot of a screen, TDS": {
    "title": "화면 아래 버튼, TDS",
-   "use": "화면 아래에 머물면서 다음 단계로 넘어가게 하는 넓은 버튼입니다.",
+   "use": "화면 아래에 두는 넓은 버튼입니다.",
    "on": "canvas"
   },
   "Field in a box, TDS": {
@@ -70,8 +70,8 @@
    "on": "canvas"
   },
   "Field on a line, TDS": {
-   "title": "선 입력란, TDS",
-   "use": "중요한 답 하나를 받을 때 씁니다. 글자가 제목만큼 크고 옅은 선 위에 놓입니다.",
+   "title": "밑줄형 입력란, TDS",
+   "use": "글자가 제목만큼 크고, 옅은 선 위에 놓입니다.",
    "on": "canvas"
   },
   "Search field, TDS": {
@@ -86,7 +86,7 @@
   },
   "Segmented control, TDS": {
    "title": "세그먼트 컨트롤, TDS",
-   "use": "고른 것은 옅은 그림자가 있는 흰 판 위에 놓이고, 나머지는 옅은 바탕에 그대로 놓입니다.",
+   "use": "고른 것은 옅은 그림자가 있는 흰 배경 위에 놓이고, 나머지는 옅은 바탕에 그대로 놓입니다.",
    "on": "canvas"
   },
   "Title above a list, TDS": {
@@ -174,8 +174,8 @@
   "Feature block of toss.im, phone": {
    "text of the feature": [
     {
-     "en": "See every account in one place, and know what is left before you spend anything this month",
-     "ko": "여러 계좌의 돈을 한곳에서 보고, 이번 달에 쓸 수 있는 돈이 얼마인지 바로 확인해 보세요"
+     "en": "See the day a payment goes out and what is left in the account, side by side",
+     "ko": "다가오는 출금일과 계좌에 남은 돈을 나란히 놓고, 이번 주에 챙길 것을 함께 확인해 보세요"
     }
    ]
   }

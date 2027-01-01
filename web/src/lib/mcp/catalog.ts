@@ -10,7 +10,7 @@ import { descriptorIndex, hasHangul, searchFields, sectionsOf } from "./search-d
 import { partWords } from "@/lib/brand-page/notes.server";
 import { buildBrief, type Brief, type BriefLang, type BriefPurpose } from "@/lib/brief/brief";
 import { namesIn, partsOf } from "@/lib/parts";
-import { mergedSteps, shortStandIns, shortTokens, withoutEvidence } from "./lean";
+import { linkedStandIns, mergedSteps, shortStandIns, shortTokens, withoutEvidence } from "./lean";
 import { isMeasuredSubstitute, SUBSTITUTE_LABEL } from "./substitutes";
 import descriptorData from "@/data/search-descriptors.generated.json";
 import {
@@ -308,9 +308,9 @@ const LARGEST_GROUPS = ["typography", "colors"] as const;
 
 export function getTokens(args: ToolInput<"get_tokens">) {
   if (args.groups) {
-    // Each face names its stand-ins by family, script and label; their measurements are once in this answer, in fonts.substitutes.
+    // A face names its stand-ins; their measurements are once in this answer, in fonts.substitutes, under the same brand_family, script and family.
     const full = tokensOf(args.id, args.groups);
-    return full.groups.typography ? { ...full, groups: { ...full.groups, typography: full.groups.typography.map(shortStandIns) } } : full;
+    return full.groups.typography ? { ...full, groups: { ...full.groups, typography: full.groups.typography.map(linkedStandIns) } } : full;
   }
   const omitted: (typeof TOKEN_GROUPS[number])[] = [];
   const tooLarge = () => Buffer.byteLength(JSON.stringify(data), "utf8") > DEFAULT_TOKENS_BYTES;

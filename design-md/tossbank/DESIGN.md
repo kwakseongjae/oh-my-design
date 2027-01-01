@@ -132,7 +132,7 @@ typography:
     fontWeight: 400
     lineHeight: 20.4px
     fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
-    use: name of the product above the promise
+    use: name of the product above the promise, on the account page
 rounded:
   none: 0px
   compact: 20px
@@ -313,12 +313,12 @@ fonts:
 
 A home page in near black with light picture cards, and product pages in white that open on one pale block, one drawing and one blue button.
 
-The site has two moods. On the home page the ground is almost black, the menu is a dark band that lets the page through, and articles stand as round cards, a bright drawing above and a pale title below. A product page turns white. It begins with a tall pale block, blue for the account and grey for the loan, with the name of the product, a promise in two lines and a drawing in the middle. One wide blue button stays at the foot. Below, lists are divided by hairlines and open with a small chevron.
+The site has two moods. On the home page the ground is almost black, the menu is a dark band that lets the page through, and articles stand as round cards, a bright drawing above and a pale title below. A product page turns white. It begins with a tall pale block, blue for the account and grey for the loan, with the name of the product, a short promise and a drawing in the middle. One wide blue button stays at the foot. Below, lists are divided by hairlines and open with a small chevron.
 
-- The home page stays dark and keeps blue out: its button is off-white and fully round.
-- A product page shows one drawing with depth, such as a passbook or a pouch with coins, where others put a table of rates.
+- At rest the home page is dark and its button off-white and fully round. Blue comes when a menu word or the title of an article is pointed at.
+- A product page shows one drawing with depth, such as a passbook or a pouch with coins.
 - The blue button is as wide as the text and stays at the foot of the product pages while one scrolls.
-- The pale block at the top changes its colour with the product; the letters on it stay the same slate.
+- The pale block at the top changes with the product. On blue the promise of the account is a dark slate in two lines; on grey that of the loan is a lighter slate in one.
 
 This is our reading of the screens, not the company's own words.
 
@@ -362,8 +362,8 @@ The public campaign names customers with roles including self-employed people, o
 
 **Text**
 - `foreground-strong` (`#191f28`): headings of the loan page, word of the off-white button
-- `heading` (`#333d4b`): promise and headings of the product pages
-- `foreground-secondary` (`#4e5968`): text of the product pages, names of the rows that open
+- `heading` (`#333d4b`): promise of the account page, headings of the product pages
+- `foreground-secondary` (`#4e5968`): promise of the loan page, text of the product pages, names of the rows that open
 - `muted` (`#6b7684`): small print, lines of the footer
 - `quiet` (`#8b95a1`): date of an article
 - `on-dark-muted` (`#b0b8c1`): topic of an article, heads in the footer
@@ -449,11 +449,11 @@ The supplied desktop capture exposes public marketing and documentation layouts,
 ### Pictures
 
 - Drawing, in product hero: Things drawn with depth and a soft shine, a passbook, a pouch, coins, without an outline and without people.
-- Drawing, in Article card of the home page: Bright scenes on a pastel ground with round people and large things.
+- Drawing, in Article card of the home page, desktop: Bright scenes on a pastel ground with round people and large things.
 
 ### Responsive Behavior
 
-Only a 1440×900 collector viewport was supplied. No mobile viewport, breakpoint, responsive layout change, touch-target policy, or safe-area behavior was observed. Re-verification needs public mobile captures before this reference can describe responsive rules.
+The captures up to December 2026 are desktop only, at 1440×900. On 1 January 2027 the home page and two product pages were also read at 390px; what was seen there is in the Layout list above and in the components marked phone. No width between the two was read, so no breakpoint, touch-target policy or safe-area behavior is stated.
 
 ## Elevation & Depth
 
@@ -475,7 +475,7 @@ Computed transitions read on 2026-09-29 (observations, not tokens): the pill act
 
 Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
 
-### Head of a product page, phone
+### Head of the account page, phone
 
 The name of the product, a promise in two lines and one drawing, all in the middle of a pale block.
 
@@ -516,12 +516,12 @@ The main button on the dark home page. Its ends are fully round.
 - part: 141.1px × 63.2px · content in the middle · row · fill rgba(253, 253, 254, 0.89) · corner round
   - text "자세히 보기": article-title · foreground-strong
 
-### Article card of the home page
+### Article card of the home page, desktop
 
 A bright drawing above, then the topic, a title in pale letters and the date, straight on the dark page. 3 stand beside each other, 32px apart.
 
 - part: 319.4px × 348.4px · pad 0px 0px 32.1px · gap 20px · fill linear-gradient(rgba(255, 244, 210, 0.4) 50%, rgba(209, 209, 253, 0.05) 100%) · corner 20px
-  - picture (drawing: gift box, wide, by the company): full × 179.7px · corner 20px
+  - picture (drawing: person with phone and money, wide, by the company): full × 179.7px · corner 20px
   - row: gap 8px · set in 16px
     - text (topic): article-tag · on-dark-muted
     - rule: 1px × 10px · on-dark-muted
@@ -642,7 +642,7 @@ Voice samples are quoted/paraphrased from the cited public pages, not a specific
 
 ## Agent Prompt Guide
 
-For a public Toss Bank marketing or customer-information concept, use the verified source boundary: official group blue `#0064ff` for brand context; observed public control blue `#3182f6` only as a text/border observation; neutral text and hairlines; and Toss Product Sans only when it can actually load. Do not generate an account dashboard, money transfer flow, banking status state, or universal TDS component from this reference—the current evidence does not establish them.
+For a public Toss Bank marketing or customer-information concept, use the verified source boundary: official group blue `#0064ff` for brand context; observed public control blue `#3182f6` as the fill of the wide button at the foot of the two product pages read, and otherwise as a text and border colour; neutral text and hairlines; and Toss Product Sans only when it can actually load. Do not generate an account dashboard, money transfer flow, banking status state, or universal TDS component from this reference—the current evidence does not establish them.
 
 ## Governance
 

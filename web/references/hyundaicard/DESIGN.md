@@ -431,7 +431,7 @@ The captured product home establishes hierarchy through a 40px YouandiNewKr head
 
 ### Responsive Behavior
 
-The supplied evidence is desktop-only at 1440×900. It establishes typography and default component values on the listed routes, not a responsive contract. Preserve the surface split and remeasure at target breakpoints before assigning mobile dimensions, stacking behavior, or touch states.
+The captures up to December 2026 are desktop only, at 1440×900. On 1 January 2027 three product pages were also read at 390px; what was seen there is in the Layout list above and in the components marked phone. No width between the two was read: preserve the surface split and remeasure before assigning breakpoints, stacking behavior or touch states.
 
 ## Elevation & Depth
 
@@ -451,7 +451,7 @@ No transition duration, easing curve, or motion state was observed in the 2026-0
 
 ## Components
 
-Rest values come from the 2026-07-13 capture unless marked. Hover, pressed and keyboard focus come from a live probe on 2026-09-29 (real `:hover`, `:active`, and Tab to `:focus-visible`) on the product home and on the English corporate route `ceh`, which is the `corporate-ceh` surface declared here; the Korean twin `ckh` was not probed.
+The lists of parts were read on 1 January 2027. In the sections after them, rest values come from the 2026-07-13 capture unless marked. Hover, pressed and keyboard focus come from a live probe on 2026-09-29 (real `:hover`, `:active`, and Tab to `:focus-visible`) on the product home and on the English corporate route `ceh`, which is the `corporate-ceh` surface declared here; the Korean twin `ckh` was not probed.
 
 **Two focus rings (measured 2026-09-29).** On the product home a site `:focus` rule draws `outline: auto 2px #005fcc` with a -3px offset on every probed control, and the same ring appears while a control is pressed with the mouse. Chrome draws its own ring on `:focus-visible` only, so this is an authored rule that borrows the `auto` shape; that is inferred from the press behaviour and the offset, since the stylesheet was not read. On the English corporate route the ring is `auto 1px #005fcc` with a 1px offset, on `:focus-visible` only, consistent with the browser default. Neither is a brand colour or a token.
 
@@ -539,7 +539,7 @@ The chosen one has a thick black edge, the other a thin grey one.
 
 ### Main button, desktop
 
-Black and as wide as the panel it stands in.
+Black and as wide as the sign-in panel it stands in.
 
 - part: 280px × 56px · content in the middle · row · fill ink · corner 8px
   - text "간편번호 등록": text-strong · canvas
