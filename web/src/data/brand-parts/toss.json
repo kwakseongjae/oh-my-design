@@ -174,8 +174,8 @@
   "Feature block of toss.im, phone": {
    "text of the feature": [
     {
-     "en": "See the day a payment goes out and what is left in the account, side by side",
-     "ko": "다가오는 출금일과 계좌에 남은 돈을 나란히 놓고, 이번 주에 챙길 것을 함께 확인해 보세요"
+     "en": "It tells you when a card payment is near and the account is short of it",
+     "ko": "카드값이 나가기 전에 계좌 잔액이 모자라면 알려 드려요. 이번 주에 챙길 것도 함께 확인해 보세요"
     }
    ]
   }

@@ -483,7 +483,7 @@ Two rows. The families of cards are filled, the chosen one in black; the uses ha
       - text "Summit CE": list-strong line 20px · #707070
     - box: 36.5px × 40px · pad 8.5px 0px 11.5px · content in the middle · row · fill panel · corner round
       - text "M": list-strong line 20px · #707070
-  - row: full · gap 4px
+  - row: gap 4px · runs past the edge
     - box: 66.8px × 32px · content in the middle · gap 5px · row · line 1px solid rgba(0, 0, 0, 0.08) · corner round
       - icon (own shape): 14px × 14px · #ffb74d
       - text "추천": 12px/700 line 16px · rgba(0, 0, 0, 0.64)
@@ -496,10 +496,11 @@ Two rows. The families of cards are filled, the chosen one in black; the uses ha
     - box: 66.8px × 32px · content in the middle · gap 5px · row · line 1px solid rgba(0, 0, 0, 0.08) · corner round
       - icon (own shape): 15.5px × 13.5px · #ffb74d
       - text "쇼핑": 12px/700 line 16px · rgba(0, 0, 0, 0.64)
-    - box: 49.4px × 32px · pad 0px 21.9px 0px 15.5px · row · line 1px solid rgba(0, 0, 0, 0.08) · corner round
+    - box: 97.9px × 32px · pad left 15.5px · gap 6px · row · line 1px solid rgba(0, 0, 0, 0.08) · corner round
       - icon (own shape): 12px × 15px · #4dd0e1
-  - icon (own shape): 35.5px × 11.5px · ink · laid over at top 0px right 0px
-  - text "생활고정비": 12px/700 line 16px · rgba(0, 0, 0, 0.64) · laid over at bottom 16.5px right -35.5px
+      - text "생활고정비": 12px/700 line 16px · rgba(0, 0, 0, 0.64)
+  - box: 56px × 56px · pad 24.5px 0px 22.5px · content in the middle · row · fill linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255) 30%) · laid over at top 0px right 0px
+    - icon (chevron-down, bold): 15px × 9px · ink
 
 ### Button at the foot of a card's page
 
@@ -551,6 +552,70 @@ A thin sign above a small word. Lines stand between the neighbours.
 - part: 92.7px × 76px · pad 15.5px 0px 11px · content in the middle · gap 11px · line 0 | 0 | 0 | 1px solid hairline
   - icon (own shape): 25px × 23px · ink · centre
   - text (what it opens): 12px/500 line 16px · ink
+
+### Benefit of a card, phone
+
+What it is about, the gain with its figure in large letters, the limits, the condition, and a grey round button to open it. 8px to the one below.
+
+- part: 374px × 282px · pad 24px 24px 32px · gap 16px · fill panel · corner 24px
+  - text (what it is about): text-strong line 26px · ink · opacity 0.64
+  - row: gap 2px
+    - text (rate): 28px/700 line 36px · ink
+    - text (gain): panel-title · ink · bottom
+  - text (limits): panel-text · ink · 2 lines
+  - row: pushed apart · set in 0px 16px · 0px after the one before
+    - text (condition): list-text · ink · bottom
+    - box: 80px × 80px · pad 22.5px 0px 0px 18.5px · row
+      - icon (own shape): 61.5px × 57.5px · #008c15
+  - box: 28px × 28px · content in the middle · row · fill control-line · corner round · laid over at bottom 18px right 18px
+    - icon (plus, bold): 15px × 15px · ink
+
+### Places where points are used, phone
+
+A pale panel: a short line, a title, then thin green signs with the names of the places, two to a row in three rows. 8px to the one below.
+
+- part: 374px × 358px · pad 24px 24px 32px · gap 18px · fill panel · corner 24px
+  - text (kind of place): text-strong line 26px · ink · opacity 0.64
+  - text (what it is good for): panel-title · ink · 2 lines · 15.5px after the one before
+  - row: full · 28.5px after the one before
+    - box: 163px × 48px · gap 12px · row
+      - box: 48px × 48px · pad 0px 11px 0px 16.5px · row
+        - icon (own shape): 20.5px × 29px · #008c15
+      - text (first place): list-strong line 20px · ink
+    - box: 163px × 48px · gap 12px · row
+      - box: 48px × 48px · content in the middle · row
+        - icon (own shape): 18.5px × 29px · #008c15
+      - text (second place): list-strong line 20px · ink
+  - row: full
+    - box: 163px × 48px · gap 12px · row
+      - box: 48px × 48px · content in the middle · row
+        - icon (own shape): 18.5px × 29px · #008c15
+      - text (third place): list-strong line 20px · ink
+    - box: 163px × 48px · gap 12px · row
+      - box: 48px × 48px · pad 10.5px 0px 15px · content in the middle · row
+        - icon (own shape): 27px × 22.5px · #008c15
+      - text (fourth place): list-strong line 20px · ink
+  - row: full
+    - box: 163px × 48px · gap 12px · row
+      - box: 48px × 48px · content in the middle · row
+        - icon (own shape): 29px × 18.5px · #008c15
+      - text (fifth place): list-strong line 20px · ink
+    - box: 163px × 48px · gap 12px · row
+      - box: 48px × 48px · pad 17px 0px 15px · content in the middle · row
+        - icon (own shape): 29px × 16px · #008c15
+      - text (sixth place): list-strong line 20px · ink
+  - box: 28px × 28px · content in the middle · row · fill control-line · corner round · laid over at bottom 18px right 18px
+    - icon (plus, bold): 15px × 15px · ink
+
+### Way to another service, phone
+
+A pale panel with a bold name, a chevron and one line on when it helps. 8px to the one below.
+
+- part: 310px × 96px · pad 24px 24px 26.5px · gap 4px · fill panel · corner 16px
+  - row: gap 6px · centre
+    - text (name of the service): text-strong · ink
+    - icon (own shape): 5px × 8px · ink
+  - text (when it helps): list-text line 20px · ink · centre
 
 ### Product-home navigation link
 

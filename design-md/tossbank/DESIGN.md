@@ -318,7 +318,7 @@ The site has two moods. On the home page the ground is almost black, the menu is
 - At rest the home page is dark and its button off-white and fully round. Blue comes when a menu word or the title of an article is pointed at.
 - A product page shows one drawing with depth, such as a passbook or a pouch with coins.
 - The blue button is as wide as the text and stays at the foot of the product pages while one scrolls.
-- The pale block at the top changes with the product. On blue the promise of the account is a dark slate in two lines; on grey that of the loan is a lighter slate in one.
+- The pale block at the top changes with the product. On blue the promise of the account is a dark slate in two lines; on grey that of the loan is a lighter slate in one. The name of the product above it has one size on both, with a line of 20.4px on the account page and 22.1px on that of the loan.
 
 This is our reading of the screens, not the company's own words.
 
@@ -362,7 +362,7 @@ The public campaign names customers with roles including self-employed people, o
 
 **Text**
 - `foreground-strong` (`#191f28`): headings of the loan page, word of the off-white button
-- `heading` (`#333d4b`): promise of the account page, headings of the product pages
+- `heading` (`#333d4b`): promise and headings of the account page, names of both products above their promise
 - `foreground-secondary` (`#4e5968`): promise of the loan page, text of the product pages, names of the rows that open
 - `muted` (`#6b7684`): small print, lines of the footer
 - `quiet` (`#8b95a1`): date of an article
@@ -441,7 +441,7 @@ The supplied desktop capture exposes public marketing and documentation layouts,
 
 ### Columns and margins
 
-- www.tossbank.com, 1440 wide: pictures covered 22% of the first 12000px, all that was read of a page 13246px tall
+- www.tossbank.com, 1440 wide: pictures covered 29% of the first 12000px, all that was read of a page 13246px tall
 - www.tossbank.com, 390 wide: content 350px; 20px from the edge; 24px between blocks; pictures covered 44% of the first 12000px, all that was read of a page 19789px tall
 - www.tossbank.com/product-service/savings/account, 390 wide: content 342px; 24px from the edge; 134px between blocks; pictures covered 20% of the page when it was read
 - www.tossbank.com/product-service/loans/loan, 390 wide: content 342px; 24px from the edge; pictures covered 14% of the page when it was read

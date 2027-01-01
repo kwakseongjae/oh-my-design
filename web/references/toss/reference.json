@@ -1959,6 +1959,7 @@
         "surface_id": "tds-keypad",
         "source_id": "tds-keypad-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.keypad.use": {
@@ -1989,6 +1990,7 @@
         "surface_id": "tds-top",
         "source_id": "tds-top-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.screen-title.use": {
@@ -2019,6 +2021,7 @@
         "surface_id": "tds-text-field",
         "source_id": "tds-text-field-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.field-large.use": {
@@ -2049,6 +2052,7 @@
         "surface_id": "tds-list-header",
         "source_id": "tds-list-header-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.list-title.use": {
@@ -2079,6 +2083,7 @@
         "surface_id": "tds-list-row",
         "source_id": "tds-list-row-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.row-title.use": {
@@ -2109,6 +2114,7 @@
         "surface_id": "tds-tab",
         "source_id": "tds-tab-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.tab-open.use": {
@@ -2139,6 +2145,7 @@
         "surface_id": "tds-button-2027-01",
         "source_id": "tds-button-live-2027-01",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.button.use": {
@@ -2169,6 +2176,7 @@
         "surface_id": "tds-result",
         "source_id": "tds-result-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.result-title.use": {
@@ -2199,6 +2207,7 @@
         "surface_id": "tds-text-field",
         "source_id": "tds-text-field-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.field.use": {
@@ -2229,6 +2238,7 @@
         "surface_id": "tds-table-row",
         "source_id": "tds-table-row-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.table-row.use": {
@@ -2259,6 +2269,7 @@
         "surface_id": "tds-result",
         "source_id": "tds-result-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.button-medium.use": {
@@ -2289,6 +2300,7 @@
         "surface_id": "tds-result",
         "source_id": "tds-result-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.text.use": {
@@ -2319,6 +2331,7 @@
         "surface_id": "tds-list-row",
         "source_id": "tds-list-row-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.row-text.use": {
@@ -2349,6 +2362,7 @@
         "surface_id": "tds-list-row",
         "source_id": "tds-list-row-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.button-small.use": {
@@ -2379,6 +2393,7 @@
         "surface_id": "tds-text-field",
         "source_id": "tds-text-field-live",
         "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
         "captured": "2027-01-01"
       },
       "typography.help.use": {

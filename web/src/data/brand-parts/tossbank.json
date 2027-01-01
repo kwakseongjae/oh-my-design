@@ -7,7 +7,7 @@
   "hero-blue": "통장 화면 위쪽의 바탕",
   "surface-muted": "대출 화면 위쪽의 바탕, 줄 사이의 선",
   "foreground-strong": "대출 화면의 제목, 흰 버튼의 글자",
-  "heading": "통장 화면의 소개 문구, 상품 화면의 제목",
+  "heading": "통장 화면의 소개 문구와 제목, 두 상품 화면의 상품 이름",
   "foreground-secondary": "대출 화면의 소개 문구, 상품 화면의 본문, 펼치는 줄의 이름",
   "muted": "작은 글, 푸터의 줄",
   "quiet": "글의 날짜",
@@ -46,7 +46,7 @@
   "Top bar of the home page, desktop": {
    "title": "첫 화면 상단 바, 데스크톱",
    "use": "뒤가 비치는 어두운 띠입니다. 가운데에 메뉴 열 개, 오른쪽에 양끝이 둥근 작은 버튼이 놓입니다.",
-   "on": "#45484f"
+   "on": "#bcc6d6"
   },
   "Off-white button of the home page": {
    "title": "첫 화면의 흰 버튼",

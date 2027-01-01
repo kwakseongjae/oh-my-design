@@ -143,7 +143,7 @@ export const componentSchema = z.object({
   states: z.object({ hover: z.array(valueSchema).optional(), pressed: z.array(valueSchema).optional(), focus: z.array(valueSchema).optional() }),
   not_measured: z.array(z.enum(STATES)), absent: z.array(z.string()), ...trust,
 });
-/** A stand-in beside a value: family, script and label. Its measurements are once in the same answer, in fonts.substitutes. */
+/** A stand-in beside a value: family, script and label, and in a named group the brand_family too. Its measurements are once in the same answer, in fonts.substitutes, under the same brand_family, script and family. */
 const namedStandIns = z.array(substituteSchema.partial({ brand_family: true, metrics: true })).optional();
 /** A value of a token answer: with its evidence when its group was named, else short (lean.ts), with the id of its source. */
 const tokenValue = valueSchema.extend({ evidence: evidenceSchema.optional(), source: z.string().optional(), substitutes: namedStandIns });
