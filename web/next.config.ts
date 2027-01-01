@@ -18,7 +18,6 @@ const nextConfig: NextConfig = {
     "/api/mcp": ["./references/*/DESIGN.md", "./references/*/reference.json", "./src/data/brand-parts/*.json"],
     // Searches the same files at request time.
     "/find.md": ["./references/*/DESIGN.md", "./references/*/reference.json", "./src/data/brand-parts/*.json"],
-    "/api/newyear": ["./src/data/newyear/*.jpg"],
     // Draws a brand's share card at request time: its file, its logo and the card's typeface.
     "/og/brand": ["./references/*/DESIGN.md", "./references/*/reference.json", "./public/brand-svg/**/*", "./public/logos/icons/*", "./assets/og/*.ttf"],
   },
