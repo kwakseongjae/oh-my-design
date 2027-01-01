@@ -1,0 +1,195 @@
+{
+ "read": "2027-01-01",
+ "colors": {
+  "canvas": "화면의 바탕, 고른 세그먼트",
+  "rgba(2, 32, 71, 0.05)": "검색창, 둘째 버튼, 세그먼트 컨트롤의 바탕",
+  "surface": "toss.im 그림 뒤의 바탕, 입력란 아래 선",
+  "web-panel": "휴대폰에서 본 toss.im의 넓은 묶음",
+  "foreground": "결과 화면의 제목, 표 한 줄의 양쪽 글자",
+  "grey800": "제목, 목록의 이름, 열린 탭, 고른 세그먼트",
+  "body": "결과 화면의 설명, 둘째 버튼의 글자, 키패드 숫자",
+  "grey600": "이름 아래 설명, 열리지 않은 탭, 도움말",
+  "muted": "빈 입력란의 예시",
+  "primary": "주 버튼, 채운 배지",
+  "rgba(100, 168, 255, 0.15)": "목록 안의 옅은 버튼",
+  "blue600": "옅은 버튼의 글자",
+  "rgba(49, 130, 246, 0.16)": "옅은 배지의 바탕",
+  "weak-foreground": "옅은 배지의 글자",
+  "web-strong": "toss.im의 큰 문장, 둥근 화살표 버튼",
+  "web-heading": "toss.im의 메뉴와 제목",
+  "web-body": "toss.im의 본문",
+  "rgba(7, 25, 76, 0.05)": "toss.im의 작은 버튼"
+ },
+ "type": {
+  "web-hero": "toss.im 첫 사진 위의 문장",
+  "keypad": "숫자 키패드의 숫자",
+  "screen-title": "화면 맨 위의 제목",
+  "field-large": "선 위에 놓인 입력란의 글자",
+  "list-title": "목록 위의 제목",
+  "row-title": "목록 한 줄의 이름",
+  "tab-open": "열린 탭",
+  "button": "큰 버튼, 열리지 않은 탭",
+  "result-title": "결과 화면의 제목, 고른 세그먼트",
+  "field": "상자 입력란의 글자",
+  "table-row": "표 한 줄의 양쪽 글자",
+  "button-medium": "중간 크기 버튼",
+  "text": "결과 화면의 설명",
+  "row-text": "이름 아래 설명",
+  "button-small": "작은 버튼",
+  "help": "입력란의 이름과 도움말"
+ },
+ "parts": {
+  "Head of a screen, TDS": {
+   "title": "화면 머리, TDS",
+   "use": "화면에 처음 놓이는 부분입니다. 왼쪽에 굵은 제목을 두고, 필요하면 오른쪽에 옅은 버튼을 둡니다.",
+   "on": "canvas"
+  },
+  "List row, TDS": {
+   "title": "목록 한 줄, TDS",
+   "use": "목록을 이루는 한 줄입니다. 작은 그림, 굵은 이름과 그 아래 회색 글, 오른쪽의 작고 옅은 버튼 순서입니다. 둘레에는 아무것도 그리지 않습니다.",
+   "on": "canvas"
+  },
+  "Main button, largest size, TDS": {
+   "title": "주 버튼, 가장 큰 크기, TDS",
+   "use": "화면에서 가장 중요한 일에 쓰는 파란 버튼입니다.",
+   "on": "canvas"
+  },
+  "Main button, small size, TDS": {
+   "title": "주 버튼, 작은 크기, TDS",
+   "use": "자리가 좁을 때 쓰는 같은 버튼입니다. 모서리가 덜 둥급니다.",
+   "on": "canvas"
+  },
+  "Button at the foot of a screen, TDS": {
+   "title": "화면 아래 버튼, TDS",
+   "use": "화면 아래에 머물면서 다음 단계로 넘어가게 하는 넓은 버튼입니다.",
+   "on": "canvas"
+  },
+  "Field in a box, TDS": {
+   "title": "상자 입력란, TDS",
+   "use": "위에 작은 이름, 테두리가 거의 보이지 않는 옅은 상자, 아래에 도움말을 둡니다. 안의 예시는 옅은 회색입니다.",
+   "on": "canvas"
+  },
+  "Field on a line, TDS": {
+   "title": "선 입력란, TDS",
+   "use": "중요한 답 하나를 받을 때 씁니다. 글자가 제목만큼 크고 옅은 선 위에 놓입니다.",
+   "on": "canvas"
+  },
+  "Search field, TDS": {
+   "title": "검색창, TDS",
+   "use": "테두리 없는 옅은 상자입니다. 왼쪽에 돋보기, 그 옆에 안내 문구가 놓입니다.",
+   "on": "canvas"
+  },
+  "Tabs, TDS": {
+   "title": "탭, TDS",
+   "use": "열린 탭은 더 굵고 짙으며, 아래에 글자와 같은 색의 가는 선이 놓입니다.",
+   "on": "canvas"
+  },
+  "Segmented control, TDS": {
+   "title": "세그먼트 컨트롤, TDS",
+   "use": "고른 것은 옅은 그림자가 있는 흰 판 위에 놓이고, 나머지는 옅은 바탕에 그대로 놓입니다.",
+   "on": "canvas"
+  },
+  "Title above a list, TDS": {
+   "title": "목록 제목, TDS",
+   "use": "작은 회색 글, 꺾쇠가 붙은 굵은 제목, 오른쪽의 조용한 글자로 이루어집니다.",
+   "on": "canvas"
+  },
+  "Table row, TDS": {
+   "title": "표 한 줄, TDS",
+   "use": "왼쪽에 이름, 오른쪽에 값을 둡니다. 둘의 글자 모양은 같습니다.",
+   "on": "canvas"
+  },
+  "Filled badge, TDS": {
+   "title": "채운 배지, TDS",
+   "use": "한 단어로 상태를 알립니다. 바탕을 가득 채웁니다.",
+   "on": "canvas"
+  },
+  "Pale badge, TDS": {
+   "title": "옅은 배지, TDS",
+   "use": "눈에 덜 띄어야 할 때 씁니다. 옅은 바탕에 짙은 글자입니다.",
+   "on": "canvas"
+  },
+  "Result, TDS": {
+   "title": "결과 화면, TDS",
+   "use": "일이 끝났거나 잘못됐을 때 보이는 화면입니다. 그림, 굵은 한 줄, 회색 설명, 버튼 하나가 가운데에 모입니다.",
+   "on": "canvas"
+  },
+  "Number keypad, TDS": {
+   "title": "숫자 키패드, TDS",
+   "use": "큰 회색 숫자가 흰 바탕에 그대로 놓이고, 한 글자를 지우는 화살표가 있습니다.",
+   "on": "canvas"
+  },
+  "Top bar of toss.im, desktop": {
+   "title": "toss.im 상단 바, 데스크톱",
+   "use": "로고, 가운데의 메뉴 다섯 개, 오른쪽의 언어와 옅은 버튼으로 이루어집니다.",
+   "on": "canvas"
+  },
+  "Feature block of toss.im, phone": {
+   "title": "toss.im 기능 소개, 휴대폰",
+   "use": "모서리를 크게 굴린 옅은 틀 안에 앱의 한 조각을 넣고, 짧은 제목과 두 줄 설명, 짙은 화살표가 붙은 양끝이 둥근 버튼을 둡니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "title of the screen": "이번 달 모은 돈",
+  "name": "생활비 통장",
+  "short text": "짧은 설명",
+  "next step": "다음",
+  "name of the field": "이름",
+  "help": "주민등록증에 있는 이름을 적어 주세요",
+  "example": "예: 김하늘",
+  "what is asked": "받는 사람",
+  "hint below": "이름이나 계좌를 적어 주세요",
+  "large example": "누구에게 보낼까요?",
+  "short note": "이번 달",
+  "word at the right": "전체",
+  "title of the list": "이달에 쓴 돈",
+  "left side": "보내는 날",
+  "right side": "오늘",
+  "state": "새로",
+  "quiet state": "확인 중",
+  "what happened": "화면을 못 불러왔어요",
+  "what to do": "할 일",
+  "name of the feature": "돈 관리",
+  "text of the feature": "기능 설명",
+  "word of the button": "더 보기"
+ },
+ "samples": {
+  "List row, TDS": {
+   "short text": [
+    {
+     "en": "Money for the month goes out from here",
+     "ko": "이번 달 생활비가 나가는 곳이에요"
+    }
+   ]
+  },
+  "Result, TDS": {
+   "what to do": [
+    {
+     "en": "Wait a moment and open the page once more",
+     "ko": "잠시 기다렸다가 화면을 한 번 더 열어 주세요"
+    }
+   ]
+  },
+  "Feature block of toss.im, phone": {
+   "text of the feature": [
+    {
+     "en": "See every account in one place, and know what is left before you spend anything this month",
+     "ko": "여러 계좌의 돈을 한곳에서 보고, 이번 달에 쓸 수 있는 돈이 얼마인지 바로 확인해 보세요"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Result, TDS": {
+   "1": {
+    "icon": "file-text"
+   }
+  },
+  "Feature block of toss.im, phone": {
+   "1": {
+    "picture": "cards-coins"
+   }
+  }
+ }
+}

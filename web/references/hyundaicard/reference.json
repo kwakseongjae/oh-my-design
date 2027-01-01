@@ -3,9 +3,6 @@
   "catalog": {
     "id": "hyundaicard",
     "name": "Hyundai Card",
-    "display_name_kr": "현대카드",
-    "display_name_kr_source": "https://newsroom.hyundaicard.com/front/board/link/2294",
-    "display_name_kr_checked": "2026-12-29",
     "country": "KR",
     "category": "fintech",
     "homepage": "https://www.hyundaicard.com",
@@ -20,7 +17,10 @@
       "url": "https://newsroom.hyundaicard.com/front/board/Hyundai-Card-Design-Library?country=en",
       "type": "brand",
       "description": "A Hyundai Card cultural space, not a public component design-system specification."
-    }
+    },
+    "display_name_kr": "현대카드",
+    "display_name_kr_source": "https://newsroom.hyundaicard.com/front/board/link/2294",
+    "display_name_kr_checked": "2026-12-29"
   },
   "tokens": {
     "source": "reconciled",
@@ -31,7 +31,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2027-01-01",
     "surfaces": [
       {
         "id": "home",
@@ -56,6 +56,30 @@
         "kind": "product",
         "url": "https://www.hyundaicard.com/index.jsp",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "card-phone",
+        "kind": "product",
+        "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4#cardDetailHash",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "home-2027-01",
+        "kind": "product",
+        "url": "https://www.hyundaicard.com/index.jsp",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "finance-phone",
+        "kind": "product",
+        "url": "https://www.hyundaicard.com/cpf/ma/CPFMA0101_01.hc",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "cards-phone",
+        "kind": "product",
+        "url": "https://www.hyundaicard.com/cpc/ma/CPCMA0101_01.hc",
+        "inspected": "2027-01-01"
       }
     ],
     "sources": [
@@ -106,6 +130,30 @@
         "kind": "product-surface",
         "url": "https://www.hyundaicard.com/index.jsp",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "card-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4#cardDetailHash",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "home-live",
+        "kind": "product-surface",
+        "url": "https://www.hyundaicard.com/index.jsp",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "finance-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.hyundaicard.com/cpf/ma/CPFMA0101_01.hc",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "cards-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.hyundaicard.com/cpc/ma/CPCMA0101_01.hc",
+        "captured": "2027-01-01"
       }
     ],
     "claims": {
@@ -280,13 +328,6 @@
         "selector": "a.card_link at :focus-visible, Tab stop 227",
         "captured": "2026-09-29"
       },
-      "components.product-card-link.states": {
-        "surface_id": "home",
-        "source_id": "hyundaicard-probe-home",
-        "method": "live-state-probe",
-        "selector": "a.card_link the Red",
-        "captured": "2026-09-29"
-      },
       "components.second-level-nav-link.type": {
         "surface_id": "home",
         "source_id": "collector-home",
@@ -355,13 +396,6 @@
         "source_id": "hyundaicard-probe-home",
         "method": "live-state-probe",
         "selector": "a#pcMenu02.btn_dep2 at :focus-visible, Tab stop 26",
-        "captured": "2026-09-29"
-      },
-      "components.second-level-nav-link.states": {
-        "surface_id": "home",
-        "source_id": "hyundaicard-probe-home",
-        "method": "live-state-probe",
-        "selector": "a#pcMenu02.btn_dep2 카드",
         "captured": "2026-09-29"
       },
       "components.second-level-nav-link.use": {
@@ -441,13 +475,6 @@
         "selector": "a.p1_b_1.fc_m_link at :focus-visible, Tab stop 226",
         "captured": "2026-09-29"
       },
-      "components.product-detail-link.states": {
-        "surface_id": "home",
-        "source_id": "hyundaicard-probe-home",
-        "method": "live-state-probe",
-        "selector": "a.p1_b_1.fc_m_link 전체보기",
-        "captured": "2026-09-29"
-      },
       "components.product-detail-link.use": {
         "surface_id": "home",
         "source_id": "collector-home",
@@ -509,13 +536,6 @@
         "source_id": "hyundaicard-probe-home",
         "method": "live-state-probe",
         "selector": "a#btnSearchOpen at :focus-visible, Tab stop 160",
-        "captured": "2026-09-29"
-      },
-      "components.search-open.states": {
-        "surface_id": "home",
-        "source_id": "hyundaicard-probe-home",
-        "method": "live-state-probe",
-        "selector": "a#btnSearchOpen 검색 영역 열기",
         "captured": "2026-09-29"
       },
       "components.search-open.use": {
@@ -602,13 +622,6 @@
         "selector": "a.btn_type03 at :focus-visible, Tab stop 12",
         "captured": "2026-09-29"
       },
-      "components.corporate-outline-action.states": {
-        "surface_id": "corporate-ceh",
-        "source_id": "hyundaicard-probe-ceh",
-        "method": "live-state-probe",
-        "selector": "a.btn_type03 Go to Company Overview",
-        "captured": "2026-09-29"
-      },
       "components.corporate-outline-action.use": {
         "surface_id": "corporate-ceh",
         "source_id": "collector-ceh",
@@ -684,13 +697,6 @@
         "source_id": "hyundaicard-probe-ceh",
         "method": "live-state-probe",
         "selector": "a.btn_type04 at :focus-visible, Tab stop 20",
-        "captured": "2026-09-29"
-      },
-      "components.corporate-text-link.states": {
-        "surface_id": "corporate-ceh",
-        "source_id": "hyundaicard-probe-ceh",
-        "method": "live-state-probe",
-        "selector": "a.btn_type04 Go to Recruitment Homepage",
         "captured": "2026-09-29"
       },
       "components.corporate-text-link.use": {
@@ -1183,6 +1189,198 @@
         "source_id": "collector-home",
         "method": "computed-style-fontfaceset-source",
         "captured": "2026-07-13"
+      },
+      "colors.panel": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.text-secondary": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.text-weak": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.hairline": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.box-line": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.control-line": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.figure.fontSize": {
+        "surface_id": "finance-phone",
+        "source_id": "finance-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.figure.fontWeight": {
+        "surface_id": "finance-phone",
+        "source_id": "finance-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.figure.lineHeight": {
+        "surface_id": "finance-phone",
+        "source_id": "finance-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.figure.letterSpacing": {
+        "surface_id": "finance-phone",
+        "source_id": "finance-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.figure.fontFamily": {
+        "surface_id": "finance-phone",
+        "source_id": "finance-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.figure.use": {
+        "surface_id": "finance-phone",
+        "source_id": "finance-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.fontSize": {
+        "surface_id": "cards-phone",
+        "source_id": "cards-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.fontWeight": {
+        "surface_id": "cards-phone",
+        "source_id": "cards-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.lineHeight": {
+        "surface_id": "cards-phone",
+        "source_id": "cards-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.fontFamily": {
+        "surface_id": "cards-phone",
+        "source_id": "cards-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.page-title.use": {
+        "surface_id": "cards-phone",
+        "source_id": "cards-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.panel-text.fontSize": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.panel-text.fontWeight": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.panel-text.lineHeight": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.panel-text.fontFamily": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.panel-text.use": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.list-text.fontSize": {
+        "surface_id": "cards-phone",
+        "source_id": "cards-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-text.fontWeight": {
+        "surface_id": "cards-phone",
+        "source_id": "cards-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-text.lineHeight": {
+        "surface_id": "cards-phone",
+        "source_id": "cards-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-text.fontFamily": {
+        "surface_id": "cards-phone",
+        "source_id": "cards-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-text.use": {
+        "surface_id": "cards-phone",
+        "source_id": "cards-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.list-strong.fontSize": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-strong.fontWeight": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-strong.lineHeight": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-strong.fontFamily": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.list-strong.use": {
+        "surface_id": "card-phone",
+        "source_id": "card-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
       }
     },
     "conflicts": []
@@ -1191,15 +1389,15 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 71,
+      "warnings": 76,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 8,
-      "extension-component-property": 53,
+      "unknown-typography-property": 13,
+      "extension-component-property": 47,
       "missing-primary": 1,
       "contrast-ratio": 4,
-      "orphaned-tokens": 5
+      "orphaned-tokens": 11
     },
     "findings": [
       {
@@ -1252,6 +1450,36 @@
       },
       {
         "severity": "warning",
+        "rule": null,
+        "path": "typography.figure.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.page-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.panel-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.list-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.list-strong.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
         "rule": "broken-ref",
         "path": "components.product-card-link.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
@@ -1273,12 +1501,6 @@
         "rule": "broken-ref",
         "path": "components.product-card-link.focus",
         "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.product-card-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1313,12 +1535,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.second-level-nav-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.second-level-nav-link.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1349,12 +1565,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.product-detail-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.product-detail-link.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1381,12 +1591,6 @@
         "rule": "broken-ref",
         "path": "components.search-open.focus",
         "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.search-open.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1427,12 +1631,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.corporate-outline-action.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.corporate-outline-action.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1459,12 +1657,6 @@
         "rule": "broken-ref",
         "path": "components.corporate-text-link.focus",
         "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.corporate-text-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1627,6 +1819,42 @@
         "rule": "orphaned-tokens",
         "path": "colors.link-corporate",
         "message": "'link-corporate' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.panel",
+        "message": "'panel' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.text-secondary",
+        "message": "'text-secondary' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.text-weak",
+        "message": "'text-weak' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.hairline",
+        "message": "'hairline' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.box-line",
+        "message": "'box-line' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.control-line",
+        "message": "'control-line' is defined but never referenced by any component."
       }
     ]
   },
@@ -1856,6 +2084,11 @@
       "typography.corporate-hero.fontSize",
       "typography.nav.fontSize",
       "typography.card-title.fontSize",
+      "typography.figure.fontSize",
+      "typography.page-title.fontSize",
+      "typography.panel-text.fontSize",
+      "typography.list-text.fontSize",
+      "typography.list-strong.fontSize",
       "rounded.corporate-outline-action",
       "rounded.carousel-control"
     ],

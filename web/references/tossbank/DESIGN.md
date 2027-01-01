@@ -12,6 +12,12 @@ colors:
   hairline: '#e5e8eb'
   border: '#d1d6db'
   surface-muted: '#f2f4f6'
+  home-ground: '#101013'
+  footer-ground: '#0b0b0d'
+  hero-blue: '#e8f3ff'
+  heading: '#333d4b'
+  quiet: '#8b95a1'
+  on-dark-muted: '#b0b8c1'
 typography:
   marketing-title:
     fontSize: 48px
@@ -85,6 +91,48 @@ typography:
     lineHeight: 24px
     fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
     use: text of the disclosures
+  product-promise:
+    fontSize: 30px
+    fontWeight: 700
+    lineHeight: 39px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: the promise at the top of a product page
+  product-heading:
+    fontSize: 26px
+    fontWeight: 700
+    lineHeight: 33.8px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: headings of the account page
+  loan-heading:
+    fontSize: 24px
+    fontWeight: 800
+    lineHeight: 31.2px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: headings of the loan page
+  phone-hero:
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 30px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: title over the first picture on a phone
+  button:
+    fontSize: 17px
+    fontWeight: 600
+    lineHeight: 25.5px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: the wide button, names of the rows that open
+  product-text:
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 25.5px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: text of the account page
+  product-name:
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 20.4px
+    fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
+    use: name of the product above the promise
 rounded:
   none: 0px
   compact: 20px
@@ -106,7 +154,6 @@ components:
     hover: bg rgba(217,217,255,0.11)
     pressed: bg rgba(217,217,255,0.11)
     focus: bg rgba(217,217,255,0.11); no outline, so the faint tint is the only focus signal — measured 2026-09-29
-    states: default captured 2026-07-12 on product-disclosure and protected-products, with July state frames reading the same tint; hover, pressed and keyboard focus measured 2026-09-29 on product-disclosure in two separate loads (Tab 12), identical values; transition all 0s
     use: Observed default documentation-chrome button on the two customer-information routes only.
   docs-tab:
     type: tab
@@ -117,7 +164,6 @@ components:
     hover: no visible change (measured 2026-09-29)
     pressed: no visible change (measured 2026-09-29)
     focus: 'no visible indication: no change on the tab, its ::before/::after, 4 descendants or 3 ancestor levels, border included (fixed probe tool after Tab 13) — measured 2026-09-29'
-    states: Selected tab (aria-selected=true) captured 2026-07-12; hover and pressed measured 2026-09-29 (tool and cross-check); keyboard focus reached by Tab 13 although tabIndex reads -1, read first by a cross-check script and then by the fixed probe tool with border compared; the other tab was not measured
     use: Observed selected documentation tab at product-disclosure only.
   pill-action:
     type: button
@@ -130,7 +176,6 @@ components:
     hover: 'bg #ffffff'
     pressed: 'bg #ffffff'
     focus: 'no visible indication: outline none and no other compared property changes (measured 2026-09-29)'
-    states: default captured 2026-07-12; hover, pressed and keyboard focus measured 2026-09-29 (Tab 13); only the fill alpha changes; transition background 0.15s ease-in
     use: Home hero pill action 자세히 보기 on the dark hero; marketing evidence only
   article-card:
     type: card
@@ -142,7 +187,6 @@ components:
     hover: 'transform translateY(-8px); overlay gradient rgba(255,255,255,0.4) / rgba(209,209,253,0.05) → rgba(255,255,255,0.3) / rgba(217,217,255,0.11); title fg #e5e8eb → #3182f6'
     pressed: 'same as hover: transform translateY(-8px), overlay gradient to rgba(217,217,255,0.11), title fg #3182f6'
     focus: 'no visible indication: outline none and no other compared property changes (measured 2026-09-29)'
-    states: default captured 2026-07-12 (24 cards); hover, pressed and keyboard focus measured 2026-09-29 on the first card (Tab 14); box-shadow stays none; transition transform 0.15s ease-in, background 0.3s ease-out
     use: Home article card (link to /articles/…); fg is the title text
   nav-menu:
     type: tab
@@ -153,7 +197,6 @@ components:
     hover: 'fg #3182f6'
     pressed: 'fg #3182f6'
     focus: 'no visible indication: outline none and no other compared property changes (measured 2026-09-29)'
-    states: 'default, hover and pressed captured 2026-07-12 on home (9 buttons, all #3182f6) and on the documentation routes, where the buttons rest at #4e5968; re-measured 2026-09-29 on 은행소개; keyboard focus measured 2026-09-29 (Tab 3); the July focus frames were read with the pointer still over the control'
     use: Global header menu button (은행소개, 통장, 예금・적금 …) over the dark home hero
   docs-link:
     type: tab
@@ -164,7 +207,6 @@ components:
     hover: 'fg #0056b3'
     pressed: 'fg #0056b3'
     focus: outline browser default ring (outline-style auto), not brand — measured 2026-09-29
-    states: default captured 2026-07-12 (nine links); hover, pressed and keyboard focus measured 2026-09-29 in two loads (Tab 14)
     use: Product-disclosure regulator link (금융감독원 금융소비자정보포털시스템 …)
   home-outline-button:
     type: button
@@ -177,7 +219,6 @@ components:
     typography: 11px / 600 / Toss Product Sans
     hover: bg rgba(217,217,255,0.11)
     pressed: bg rgba(217,217,255,0.11)
-    states: default, hover and pressed captured 2026-07-12 (one button; both frames equal the tint measured on docs-outline-button); not state-read on 2026-09-29; keyboard focus not measured
     use: 'Home header 시작하기 over the dark hero: the same control as docs-outline-button in the home colour context'
   carousel-arrow:
     type: button
@@ -185,14 +226,14 @@ components:
     rounded: 50%
     padding: 10px
     size: 64px x 64px
-    states: default captured 2026-07-12 (two arrows); the 2026-09-29 probe survey lists the same arrows with tabIndex -1; no state was read
+    states: read at rest only
     use: Home hero carousel previous and next arrow (div role=button, outside the Tab order)
   category-tag:
     type: badge
     backgroundColor: transparent
     textColor: '#b0b8c1'
     typography: 12px / 500 / Toss Product Sans
-    states: default captured 2026-07-12 (24, one per article card) and read again 2026-09-29 as the article card label span; no state sample
+    states: read at rest only
     use: Article-card category tag (span role=button, e.g. 일상)
   submenu-link:
     type: tab
@@ -201,14 +242,14 @@ components:
     padding: 12px 0px
     height: 48px
     typography: 16px / 700 / Toss Product Sans
-    states: 'default captured 2026-07-12 (24 on the documentation routes; on home the same links read #d1d6db); no state sample'
+    states: read at rest only
     use: Header mega-menu product link (nav-pc-submenu), in the DOM before the menu opens
   footer-link:
     type: tab
     backgroundColor: transparent
     textColor: '#6b7684'
     typography: 13px / 400 / Toss Product Sans
-    states: default captured 2026-07-12 (18 on the documentation routes; the home footer sets the same colour at 11px / 400); no state sample
+    states: read at rest only
     use: Footer link
   data-table:
     type: listItem
@@ -270,17 +311,18 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Toss Bank is a Korean bank whose public site presents banking products, customer information, and a campaign asking people to describe banking experiences worth changing. The public home uses short, benefit-led Korean headlines for accounts, savings, loans, foreign exchange, cards, and always-available support; the campaign’s central line is “은행을 바꾸는 은행.” That combination gives the public-facing work a direct, conversational register rather than the ceremonial tone associated with conventional bank marketing. The live capture nevertheless contains three different source domains: the home is a marketing surface, while product disclosure and protected-products are documentation chrome. They share a loaded typeface and familiar blue/gray values, but neither route is evidence for the authenticated Toss Bank app or for financial-flow components. [Toss Bank home](https://www.tossbank.com/) · [campaign](https://www.tossbank.com/ten-million)
+A home page in near black with light picture cards, and product pages in white that open on one pale block, one drawing and one blue button.
 
-The group’s official resource center identifies Toss Blue `#0064FF` and Toss Gray `#202632`, and includes a Toss Bank affiliate logo. Those are brand-asset facts. The supplied live capture separately shows `#3182f6` in public-site text and borders; it is retained as an observed public-surface value, not silently equated with the official logo color. The resulting reference is intentionally narrow: clear typography, sparse borders, and public information controls are verified; account, transfer, card, status, and authenticated-app patterns are not.
+The site has two moods. On the home page the ground is almost black, the menu is a dark band that lets the page through, and articles stand as round cards, a bright drawing above and a pale title below. A product page turns white. It begins with a tall pale block, blue for the account and grey for the loan, with the name of the product, a promise in two lines and a drawing in the middle. One wide blue button stays at the foot. Below, lists are divided by hairlines and open with a small chevron.
 
-**Key Characteristics:**
+- The home page stays dark and keeps blue out: its button is off-white and fully round.
+- A product page shows one drawing with depth, such as a passbook or a pouch with coins, where others put a table of rates.
+- The blue button is as wide as the text and stays at the foot of the product pages while one scrolls.
+- The pale block at the top changes its colour with the product; the letters on it stay the same slate.
 
-- Official Toss brand blue `#0064FF` and gray `#202632` for group identity assets
-- Loaded Toss Product Sans across the captured public home and customer-information routes
-- `#3182f6` observed in public-site control text/borders, alongside neutral documentation colors
-- Marketing, documentation chrome, and unobserved authenticated banking flows kept separate
-- Only selector-backed public controls are described; app-style cards, forms, and transaction states are omitted
+This is our reading of the screens, not the company's own words.
+
+Read on 1 January 2027 on tossbank.com: the home page on a desktop and on a phone, and the pages of the account and of the loan on a phone. The bank lives inside the Toss app, which was not opened; its components are described in the Toss reference from the published TDS documentation.
 
 ### Primary tasks
 
@@ -308,6 +350,27 @@ The public campaign names customers with roles including self-employed people, o
 **Public-source audience cues:** people managing everyday accounts, people considering loans or foreign exchange, card users, and people who want to report a frustrating banking experience. No invented personal profiles are included because the current evidence does not support them.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the product pages
+- `home-ground` (`#101013`): ground of the home page
+- `footer-ground` (`#0b0b0d`): footer of the product pages
+- `hero-blue` (`#e8f3ff`): block at the top of the account page
+- `surface-muted` (`#f2f4f6`): block at the top of the loan page, line between rows
+
+**Text**
+- `foreground-strong` (`#191f28`): headings of the loan page, word of the off-white button
+- `heading` (`#333d4b`): promise and headings of the product pages
+- `foreground-secondary` (`#4e5968`): text of the product pages, names of the rows that open
+- `muted` (`#6b7684`): small print, lines of the footer
+- `quiet` (`#8b95a1`): date of an article
+- `on-dark-muted` (`#b0b8c1`): topic of an article, heads in the footer
+- `hairline` (`#e5e8eb`): titles of articles on the dark home page, edge of its small button
+
+**Accents**
+- `primary` (`#3182f6`): the wide button at the foot of a product page
 
 ### Official brand assets
 
@@ -376,6 +439,18 @@ Sizes and line heights here are the website's. They are not the steps of TDS, th
 
 The supplied desktop capture exposes public marketing and documentation layouts, not an authenticated banking-screen grid. Observed spacing values cluster at 4, 8, 12, 16, and 32px; documentation controls use compact padding while the home pill action uses 18px 32px. A 375px baseline, transaction alignment rules, safe-area behavior, and an app layout grid were not captured and are omitted.
 
+### Columns and margins
+
+- www.tossbank.com, 1440 wide: pictures covered 22% of the first 12000px, all that was read of a page 13246px tall
+- www.tossbank.com, 390 wide: content 350px; 20px from the edge; 24px between blocks; pictures covered 44% of the first 12000px, all that was read of a page 19789px tall
+- www.tossbank.com/product-service/savings/account, 390 wide: content 342px; 24px from the edge; 134px between blocks; pictures covered 20% of the page when it was read
+- www.tossbank.com/product-service/loans/loan, 390 wide: content 342px; 24px from the edge; pictures covered 14% of the page when it was read
+
+### Pictures
+
+- Drawing, in product hero: Things drawn with depth and a soft shine, a passbook, a pouch, coins, without an outline and without people.
+- Drawing, in Article card of the home page: Bright scenes on a pastel ground with round people and large things.
+
 ### Responsive Behavior
 
 Only a 1440×900 collector viewport was supplied. No mobile viewport, breakpoint, responsive layout change, touch-target policy, or safe-area behavior was observed. Re-verification needs public mobile captures before this reference can describe responsive rules.
@@ -395,6 +470,64 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 Computed transitions read on 2026-09-29 (observations, not tokens): the pill action `background 0.15s ease-in`; the article card `transform 0.15s ease-in, background 0.3s ease-out` with its 8px lift; the documentation button, tab, link and header menu `all 0s`. Reduced-motion behavior was not checked, and motion tokens remain intentionally absent.
 
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Head of a product page, phone
+
+The name of the product, a promise in two lines and one drawing, all in the middle of a pale block.
+
+- part: 390px × 560.4px · pad 111.3px 50px 0px · gap 16px · fill hero-blue
+  - text (name of the product): product-name · heading · centre
+  - text (promise): product-promise · heading · 2 lines · centre
+  - picture (drawing: passbook and coins, square, by the company): full × 290px · ground hero-blue · 44.5px after the one before
+
+### Button at the foot of a product page
+
+As wide as the text, and in sight while the page is scrolled.
+
+- part: 342px × 56px · content in the middle · row · fill primary · corner 16px
+  - text "시작하기": button · canvas
+
+### Row that opens, phone
+
+One line of the terms. A hairline above, a name at the left and a chevron at the right.
+
+- part: 342px × 68.2px · pad 0px 31px 0px 24px · pushed apart · row · line 1px solid surface-muted | 0 | 0 | 0
+  - text "상품안내": button · foreground-secondary
+  - icon (chevron-down, regular): 10px × 6px · on-dark-muted
+
+### Top bar of the home page, desktop
+
+A dark band that lets the page through, ten menu words in the middle and a small round-ended button at the right.
+
+- part: 1440px × 56px · content in the middle · gap 29px · row · fill rgba(16, 16, 19, 0.7)
+  - logo (combined): 118px × 20px · canvas
+  - 10 × text "은행소개 | 통장 | 예금・적금 | 대출 | 투자 | 외환 | 카드 | 고객센터 | 채용 | 비즈니스": 15px/500 line 22.5px · rgba(253, 253, 254, 0.89) · 225.5px after the one before
+  - box: 71px × 34.8px · content in the middle · row · line 1px solid hairline · corner round · 272.5px after the one before
+    - text "시작하기": 13px/700 line 20.8px · #d1d6db
+
+### Off-white button of the home page
+
+The main button on the dark home page. Its ends are fully round.
+
+- part: 141.1px × 63.2px · content in the middle · row · fill rgba(253, 253, 254, 0.89) · corner round
+  - text "자세히 보기": article-title · foreground-strong
+
+### Article card of the home page
+
+A bright drawing above, then the topic, a title in pale letters and the date, straight on the dark page. 3 stand beside each other, 32px apart.
+
+- part: 319.4px × 348.4px · pad 0px 0px 32.1px · gap 20px · fill linear-gradient(rgba(255, 244, 210, 0.4) 50%, rgba(209, 209, 253, 0.05) 100%) · corner 20px
+  - picture (drawing: gift box, wide, by the company): full × 179.7px · corner 20px
+  - row: gap 8px · set in 16px
+    - text (topic): article-tag · on-dark-muted
+    - rule: 1px × 10px · on-dark-muted
+    - text (writer): article-tag · on-dark-muted
+  - text (title of the article): article-title · hairline · 2 lines · set in 16px 16px · 8px after the one before
+  - text (day of the article): article-tag · quiet · set in 16px 16px · 16px after the one before
 
 ### Public marketing home
 
@@ -469,14 +602,6 @@ Every value below is from tossbank.com: the July capture of the home, product-di
 
 Five controls have hover, pressed and keyboard focus all measured by the probe tool, cross-checked where noted: the pill action, the article card, the header menu button, the documentation outline button and the regulator link. The documentation tab is a sixth, its focus read by the fixed probe tool with border compared. The pill action, the article card, the header menu button and the documentation tab show no visible keyboard focus at all.
 
----
-**Verified:** 2026-07-13 · states re-measured 2026-09-29 (live probe of the tossbank.com home and product-disclosure pages; no toss.im page)
-**Tier 1 sources:** https://www.tossbank.com/; https://www.tossbank.com/customer/product-disclosure; https://www.tossbank.com/customer/protected-products; https://brand.toss.im/; https://toss.im/tossfeed/article/beginning-of-tps; https://developers-apps-in-toss.toss.im/design/prepare/design.html; https://www.tossbank.com/ten-million
-**Tier 2 sources:** https://getdesign.md/tossbank (attempted; no usable record returned); https://styles.refero.design/?q=tossbank (attempted; no usable record returned)
-**Conflicts unresolved:** none
-
-The previous reference inferred a mobile-bank application system from shared TDS patterns. This update retains only source-backed public values and components, while preserving separately confirmed Toss brand and typeface context.
-
 ### States
 
 Measured 2026-09-29 on tossbank.com (real `:hover`, `:active`, and Tab to `:focus-visible`):
@@ -522,4 +647,3 @@ For a public Toss Bank marketing or customer-information concept, use the verifi
 ## Governance
 
 ### Known Gaps
-
