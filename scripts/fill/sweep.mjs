@@ -121,6 +121,19 @@ export async function pressFirst(page, words, names, most = 8000) {
   for (let last = before, still = 0, passed = 0; still < 3; passed += 200) { if (passed > most) throw new Error(`"${words}" was pressed, and nothing of ${names.join(", ")} came to stand still`); await page.waitForTimeout(200); const now = await where(); still = now !== before && now === last ? still + 1 : 0; last = now; }
   if (page.url() !== url) throw new Error(`"${words}" leads to another page`);
 }
+const ADDRESS = /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?!\.?\d)|(?<![\w:])(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}(?![\w:])/gi;
+/** Words with every network address in them written over: a page for developers shows its visitor the one they come from. As long as it was, so that nothing moves. A time of day is none. */
+export const withoutAddress = (words) => words.replace(ADDRESS, (at) => (at.includes(":") && !(at.split(":").length === 8 || (at.includes("::") && /[0-9a-f]{2}/i.test(at))) ? at : at.replace(/[0-9a-f]/gi, "0")));
+/** Writes over the addresses a page shows, in its words, also those put together from several pieces, in its fields and in what it says to a reader of screens. */
+export const coverAddresses = (page) => page.evaluate(`(() => { const ADDRESS = ${ADDRESS}, withoutAddress = ${withoutAddress};
+  (function all(root) {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = []; for (let n = walk.nextNode(); n; n = walk.nextNode()) if (!/^(?:SCRIPT|STYLE)$/.test(n.parentElement?.tagName)) nodes.push(n);
+    const over = (list) => { const was = list.map((n) => n.data).join(""), now = withoutAddress(was); if (now === was) return; let at = 0; for (const n of list) { const { length } = n.data, own = now.slice(at, at + length); at += length; if (own !== n.data) n.data = own; } };
+    for (const n of nodes) over([n]); for (const n of nodes) for (let e = n.parentElement, up = 0; e && up < 3 && e.textContent.length < 80; e = e.parentElement, up++) over(nodes.filter((o) => e.contains(o)));
+    for (const e of root.querySelectorAll("*")) { for (const k of ["aria-label", "alt", "title", "placeholder", "value", "data-omd-field"]) { const v = e.getAttribute(k); if (v && withoutAddress(v) !== v) e.setAttribute(k, withoutAddress(v)); } if (typeof e.value === "string" && /^(?:INPUT|TEXTAREA)$/.test(e.tagName) && withoutAddress(e.value) !== e.value) e.value = withoutAddress(e.value); if (e.shadowRoot) all(e.shadowRoot); }
+  })(document); if (withoutAddress(document.title) !== document.title) document.title = withoutAddress(document.title); })()`);
+/** What a snapshot of the page says, when an address still stands in it: then nothing of the page is kept. */
+const addressIn = ({ strings, documents: [{ layout, textBoxes: { layoutIndex } }] }) => [...new Set(layoutIndex)].some((at) => { const words = strings[layout.text[at]] ?? ""; return withoutAddress(words) !== words; });
 /** How far down one gets: where something on a phone page is wider than the window, the browser counts a taller window than it shows, and the last rows are never on a picture. */
 export const reach = (page, fold) => page.evaluate((fold) => document.documentElement.scrollHeight - Math.max(0, innerHeight - fold), fold);
 
@@ -137,6 +150,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     await page.waitForTimeout(900); if (press) { await pressFirst(page, press, named); await moveTo(page, 0); }
     const session = await context.newCDPSession(page);
     mkdirSync(join(out, "parts"), { recursive: true });
+    await coverAddresses(page);
     // A layout snapshot does not reach into a field: its words and their colour are written on it.
     await page.evaluate(() => { const pen = document.createElement("canvas").getContext("2d"); for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const s = getComputedStyle(e), p = e.value ? s : getComputedStyle(e, "::placeholder"); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: p.color, align: s.textAlign, size: parseFloat(s.fontSize), w: pen.measureText(words).width })); } });
     // Where the visitor is said to be comes from this machine's line, not from the design: it is written over before anything is kept.
@@ -145,13 +159,13 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replace(/["']/g, "")} ${f.weight}`));
 
     /* as a visitor meets it: with what stays in place */
-    await stand(page);
-    const window_ = { width, height: fold, fold }, met = elementsOf(await snapshot(session), window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
+    await stand(page); await coverAddresses(page);
+    const window_ = { width, height: fold, fold }, first = await snapshot(session); if (addressIn(first)) throw new Error("the page shows a network address, maybe the visitor's, that could not be written over"); const met = elementsOf(first, window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
     writeFileSync(join(out, "view.png"), view); const elements = await page.evaluate(elementsIn), shotAt = new Date().toISOString();
     /* the page itself: what stays in place would lie over it */
     await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo({ top: 0, behavior: "instant" }); });
     const tall = await reach(page, fold), height = Math.min(tall, LONGEST); await page.waitForTimeout(150);
-    const size = { width, height, fold }, els = elementsOf(await snapshot(session), size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
+    const size = { width, height, fold }, second = await snapshot(session); if (addressIn(second)) throw new Error("the page shows a network address, maybe the visitor's, that could not be written over"); const els = elementsOf(second, size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
     writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
 
     const parts = [];

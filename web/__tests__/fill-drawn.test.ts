@@ -8,7 +8,7 @@ import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
 import { elementsOf, findNamed, findParts, mainControls, paintPage, staysInPlace, STYLES, treeOf } from "../../scripts/fill/page-read.mjs";
-import { picture, pressFirst, reach, statesOf } from "../../scripts/fill/sweep.mjs";
+import { coverAddresses, picture, pressFirst, reach, statesOf, withoutAddress } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 
@@ -66,6 +66,12 @@ describe("a page of a phone", () => {
     expect((await ground('<style>html{background:#f6f7f9}body{background:#fff;min-height:100vh}</style><p style="margin:40px">Words</p>')).ground).toBe("#ffffff"); const narrow = await ground('<style>html{background:#f6f7f9}body{background:#fff;width:200px;height:200px}</style><p style="margin:40px">Words</p>'); expect(narrow.ground).toBe("#f6f7f9"); expect(narrow.els.find((e: Any) => e.name === "p").on).toBe("#ffffff"); expect((await ground('<style>html{background:#f6f7f9}</style><p>Words</p>')).ground).toBe("#f6f7f9");
     const { els } = await ground('<div id="a" style="position:relative;z-index:0;margin:40px;width:200px;height:40px;background:#eee">Words<i style="position:absolute;inset:0;z-index:-1;background:#123456"></i><u style="position:absolute;right:0;top:0;width:20px;height:40px;z-index:1;background:#fff"></u></div>'), a = els.find((e: Any) => e.attrs.id === "a"), z = (name: string) => els.find((e: Any) => e.name === name).z; expect(a.z).toBeLessThan(z("i")); expect(z("i")).toBeLessThan(a.texts[0].z); expect(a.texts[0].z).toBeLessThan(z("u"));
   }, 60_000);
+  it("keeps no address of whoever looks at it, whole, in pieces, in a field or in a name", async (ctx) => {
+    for (const [said, kept] of [["203.0.113.7", "000.0.000.0"], ["from 203.0.113.7, 198.51.100.24.", "from 000.0.000.0, 000.00.000.00."], ["2001:db8::1", "0000:000::0"], ["v1.2.3", "v1.2.3"], ["2026.01.02 12:30:45", "2026.01.02 12:30:45"], ["a::before", "a::before"], ["1.2.3.4.5", "1.2.3.4.5"]]) expect(withoutAddress(said)).toBe(kept);
+    if (!browser) return ctx.skip(); await phone('<title>You are 203.0.113.7</title><p>Your address is 203.0.113.7</p><p><b>198.51.</b><span>100.24</span></p><input value="203.0.113.9" aria-label="from 203.0.113.9"><div id="h"></div><script>h.attachShadow({mode:"open"}).innerHTML="<p>203.0.113.5</p>"</script>', async (on) => {
+      await coverAddresses(on); const all: string = await on.evaluate(() => [document.title, document.body.innerText, document.querySelector("input")!.value, document.querySelector("input")!.getAttribute("aria-label"), document.querySelector("#h")!.shadowRoot!.textContent].join("|")); expect(all).not.toMatch(/203\.0|198\.51|113\.|100\.24/); expect(all).toContain("Your address is 000.0.000.0"); expect(all).toContain("000.00.000.00");
+    });
+  }, 30_000);
   it("and is not read when nothing opens", async (ctx) => { if (!browser) return ctx.skip(); await phone("<button>Open the sheet</button>", async (on) => { await expect(pressFirst(on, "Open the sheet", ["sheet"], 600)).rejects.toThrow("nothing of sheet"); await expect(pressFirst(on, "Another word", ["sheet"])).rejects.toThrow(); }); }, 30_000);
 });
 
