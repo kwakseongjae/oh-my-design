@@ -2,43 +2,46 @@
 .try-hero{text-align:center;padding:56px 0 36px}
 .kit .try-hero h1{font-size:72px}
 .kit .try-hero p{margin-top:18px;font-size:20px;line-height:1.65;color:var(--sq-ink-2);text-wrap:balance}
+.try-btns{display:flex;justify-content:center;gap:10px;margin-top:24px}
 
-/* the sentence, what came of it, and the names to put in it: all of the first two in the first screen */
+/* two steps, each a sentence beside what came of it, and the four shops to pick: reserved height so switching never jumps */
 .try-swap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .try-say{display:flex;flex-direction:column;align-items:flex-start;padding:34px 38px}
-.kit .try-ask{margin-top:18px;font-size:30px;font-weight:620;letter-spacing:-.03em;line-height:1.52}
-.try-ask em{margin-right:2px;padding:2px 10px 3px;border-radius:10px;background:var(--sq-pick);color:var(--sq-pick-ink);font-style:normal}
-.kit .try-rest{margin:16px 0 24px;font-size:16px;line-height:1.72;color:var(--sq-ink-2)}
+.try-say[data-step="1"]{min-height:max(527px,calc(947px - 41vw))}
+.try-say[data-step="2"]{min-height:max(708px,calc(1403px - 63vw))}
+.kit .try-step{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:20px;font-weight:640;letter-spacing:-.024em;line-height:1.5;text-align:left}
+.try-step i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:10px;background:var(--sq-panel);font-size:14px;font-style:normal;font-weight:600;letter-spacing:0}
+.try-say mark{background:var(--sq-pick);color:inherit;border-radius:5px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.try-s{margin:14px 0 22px;font-size:15.5px;line-height:1.7;color:var(--sq-ink)}
+.kit .try-s p{margin:0 0 10px;font-size:inherit;line-height:inherit}
+.kit .try-s p:last-child{margin-bottom:0}
+.kit .try-s .try-same{color:var(--sq-ink-2);font-size:14px}
 .try-say .kit-pill{margin-top:auto}
-.try-show{display:grid;place-items:center;height:560px;transition:background-color .3s}
-.try-show img{display:block;width:auto;height:490px;border-radius:28px;background-size:100% auto;box-shadow:0 24px 60px -18px rgba(19,19,26,.28),0 0 0 1px rgba(19,19,26,.05)}
-.try-names{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.try-after{margin-top:12px}
+.try-got{display:grid;place-items:center;padding:30px 0;transition:background-color .3s}
+.try-got img{display:block;width:auto;height:400px;border-radius:22px;box-shadow:0 24px 60px -18px rgba(19,19,26,.28),0 0 0 1px rgba(19,19,26,.05)}
+.try-show{display:grid;place-items:center;padding:30px 0;transition:background-color .3s}
+.try-show img{display:block;width:auto;height:540px;border-radius:28px;background-size:100% auto;box-shadow:0 24px 60px -18px rgba(19,19,26,.28),0 0 0 1px rgba(19,19,26,.05)}
+.try-names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .try-names button{padding:9px 9px 12px;border-radius:20px;text-align:center}
-.try-names span{display:block;height:116px;border-radius:13px;background-size:100% auto;background-position:top;box-shadow:inset 0 0 0 1px rgba(19,19,26,.07)}
+.try-names span{display:block;height:150px;border-radius:13px;background-size:100% auto;background-position:top;box-shadow:inset 0 0 0 1px rgba(19,19,26,.07)}
 .try-names b{display:block;margin-top:9px;font-size:14px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.kit .try-names small{display:block;margin-top:2px;font-size:13px;line-height:1.3;color:var(--sq-ink-2)}
 
-/* three other things to ask for, each on the ground of its picture */
-.try-more,.try-three{--cols:3}
+/* poster, card news, and the PDF book */
+.try-more,.try-six{--cols:3}
 .try-one{display:flex;flex-direction:column;align-items:flex-start;padding:0 26px 26px}
 .try-pic{position:relative;display:grid;place-items:center;align-self:stretch;height:330px;margin:0 -26px 24px;overflow:hidden;background:#fff1e8}
 .try-pic img{display:block;box-shadow:0 16px 40px -14px rgba(19,19,26,.3)}
-[data-kind="poster"] .try-pic img{height:286px;border-radius:6px}
-[data-kind="phone"] .try-pic{place-items:start center;padding-top:34px;background:var(--sq-n100)}
-[data-kind="phone"] .try-pic img{width:206px;border-radius:22px}
-[data-kind="deck"] .try-pic{background:#e9effa}
-[data-kind="deck"] .try-pic img{position:absolute;width:250px;border-radius:9px;transform:translate(26px,-56px) scale(.86)}
-[data-kind="deck"] .try-pic img:nth-child(2){transform:translate(12px,-22px) scale(.94)}
-[data-kind="deck"] .try-pic img:nth-child(3){transform:translate(-4px,20px)}
+[data-kind="poster"] .try-pic img,[data-kind="guide"] .try-pic img{height:286px;width:auto;border-radius:6px}
+[data-kind="guide"] .try-pic{background:#ecebf6}
+[data-kind="card"] .try-pic{grid-template-columns:auto auto;gap:8px;place-content:center;padding:22px}
+[data-kind="card"] .try-pic img{height:138px;width:auto;border-radius:6px;box-shadow:0 0 0 1px rgba(19,19,26,.08)}
 .kit :is(.try-one,.try-rule) h3{font-size:20px;font-weight:640;letter-spacing:-.024em;line-height:1.5}
 .kit .try-one p{margin:6px 0 20px;font-size:16px;line-height:1.66;color:var(--sq-ink-2)}
-.kit .try-one small{margin:-12px 0 20px}
 .try-one .kit-pill{margin-top:auto}
 
-/* the three places to change */
-.try-line{padding:52px 30px 58px;text-align:center}
-.kit .try-line{font-size:29px;font-weight:620;letter-spacing:-.032em;line-height:1.9}
-.try-line span[data-n]{position:relative;display:inline-block;margin-right:.24em;padding-bottom:4px;border-bottom:3px solid var(--sq-focus);line-height:1.4}
-.try-line span[data-n]::after{content:attr(data-n);position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);font-size:14px;font-weight:640;line-height:1;letter-spacing:0;color:var(--sq-focus)}
+/* six rules that change the result */
 .try-rule{padding:24px 26px 28px}
 .try-rule em{font-size:14px;font-style:normal;font-weight:640;color:var(--sq-focus)}
 .kit .try-rule p{margin-top:4px;font-size:16px;line-height:1.66;color:var(--sq-ink-2)}
@@ -47,21 +50,22 @@
 
 @media (max-width:760px){
   .try-hero{padding:26px 6px 20px}
-  .kit .try-hero h1{font-size:38px}
+  .kit .try-hero h1{font-size:36px}
   .kit .try-hero p{margin-top:10px;font-size:16px;line-height:1.55}
+  .try-btns{margin-top:18px}
   .try-swap{grid-template-columns:minmax(0,1fr)}
-  /* the picture, the names, the sentence: the top of the picture is enough to tell one company from another */
-  .try-show{order:-2;place-items:start center;height:286px;padding-top:22px}
+  .try-show{order:-2;padding:22px 0}
+  .try-got{padding:22px 0}
+  .try-got img{width:224px;height:auto}
   .try-show img{width:224px;height:auto;border-radius:22px}
-  .try-names{order:-1;grid-template-columns:repeat(8,82px);margin:0 -6px;padding:0 6px;overflow-x:auto;scrollbar-width:none}
+  .try-names{order:-1;grid-template-columns:repeat(4,96px);margin:0 -6px;padding:0 6px;overflow-x:auto;scrollbar-width:none}
   .try-names button{padding:7px 7px 9px}
-  .try-names span{height:64px}
+  .try-names span{height:84px}
   .kit .try-names b{margin-top:6px;font-size:13px}
   .try-say{padding:22px 24px 24px}
-  .kit .try-ask{margin-top:10px;font-size:21px}
-  .kit .try-rest{margin:14px 0 22px;font-size:15px}
-  .try-more,.try-three{--cols-s:1}
-  .try-line{padding:28px 20px 40px}
-  .kit .try-line{font-size:21px;line-height:2.9}
-  .try-line span[data-n]::after{top:calc(100% + 8px)}
+  .try-say[data-step="1"]{min-height:577px}
+  .try-say[data-step="2"]{min-height:838px}
+  .kit .try-step{font-size:19px}
+  .try-more,.try-six{--cols-s:1}
+  .try-one .kit-pill-small{min-height:44px}
 }
