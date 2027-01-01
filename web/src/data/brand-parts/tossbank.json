@@ -1,0 +1,100 @@
+{
+ "read": "2027-01-01",
+ "colors": {
+  "canvas": "상품 화면의 바탕",
+  "home-ground": "첫 화면의 바탕",
+  "footer-ground": "상품 화면의 푸터",
+  "hero-blue": "통장 화면 위쪽의 바탕",
+  "surface-muted": "대출 화면 위쪽의 바탕, 줄 사이의 선",
+  "foreground-strong": "대출 화면의 제목, 흰 버튼의 글자",
+  "heading": "통장 화면의 소개 문구와 제목, 두 상품 화면의 상품 이름",
+  "foreground-secondary": "대출 화면의 소개 문구, 상품 화면의 본문, 펼치는 줄의 이름",
+  "muted": "작은 글, 푸터의 줄",
+  "quiet": "글의 날짜",
+  "on-dark-muted": "글의 주제, 푸터의 묶음 이름",
+  "hairline": "어두운 첫 화면의 글 제목, 작은 버튼의 테두리",
+  "primary": "상품 화면 아래쪽의 넓은 버튼"
+ },
+ "type": {
+  "product-promise": "상품 화면 맨 위의 소개 문구",
+  "product-heading": "통장 화면의 제목",
+  "loan-heading": "대출 화면의 제목",
+  "phone-hero": "휴대폰 첫 그림 위의 제목",
+  "article-title": "글 제목, 흰 버튼의 글자",
+  "button": "넓은 버튼, 펼치는 줄의 이름",
+  "product-text": "통장 화면의 본문",
+  "product-name": "통장 화면의 소개 문구 위에 놓인 상품 이름",
+  "article-tag": "글의 주제와 날짜",
+  "legal": "푸터의 줄"
+ },
+ "parts": {
+  "Head of the account page, phone": {
+   "title": "통장 소개 영역, 휴대폰",
+   "use": "옅은 바탕 가운데에 상품 이름, 두 줄 소개 문구, 그림 하나를 차례로 놓습니다.",
+   "on": "canvas"
+  },
+  "Button at the foot of a product page": {
+   "title": "상품 화면 아래 버튼",
+   "use": "본문만큼 넓고, 화면을 내려도 계속 보입니다.",
+   "on": "canvas"
+  },
+  "Row that opens, phone": {
+   "title": "펼치는 줄, 휴대폰",
+   "use": "약관과 안내를 담은 한 줄입니다. 위에 가는 선, 왼쪽에 이름, 오른쪽에 꺾쇠를 둡니다.",
+   "on": "canvas"
+  },
+  "Top bar of the home page, desktop": {
+   "title": "첫 화면 상단 바, 데스크톱",
+   "use": "뒤가 비치는 어두운 띠입니다. 가운데에 메뉴 열 개, 오른쪽에 양끝이 둥근 작은 버튼이 놓입니다.",
+   "on": "#bcc6d6"
+  },
+  "Off-white button of the home page": {
+   "title": "첫 화면의 흰 버튼",
+   "use": "어두운 첫 화면의 주 버튼입니다. 양끝이 완전히 둥급니다.",
+   "on": "#63666c"
+  },
+  "Article card of the home page, desktop": {
+   "title": "첫 화면의 글 카드, 데스크톱",
+   "use": "위에 밝은 그림을 두고, 그 아래 어두운 바탕에 주제, 옅은 색 제목, 날짜를 놓습니다.",
+   "on": "home-ground"
+  }
+ },
+ "slots": {
+  "name of the product": "여행 통장",
+  "promise": "소개 문구",
+  "writer": "편집팀",
+  "title of the article": "글 제목",
+  "day of the article": "2027.01.01",
+  "topic": "저축"
+ },
+ "samples": {
+  "Head of the account page, phone": {
+   "promise": [
+    {
+     "en": "Keep the money for your trip in one place",
+     "ko": "다가오는 여행에 쓸 돈을 한곳에 모아 보세요"
+    }
+   ]
+  },
+  "Article card of the home page, desktop": {
+   "title of the article": [
+    {
+     "en": "What to do first when the year begins with a little money left over",
+     "ko": "새해에 조금 남은 돈이 있다면 무엇부터 하면 좋을지 알아봐요"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Head of the account page, phone": {
+   "1": {
+    "picture": "passbook-coins"
+   }
+  },
+  "Article card of the home page, desktop": {
+   "1": {
+    "picture": "gift"
+   }
+  }
+ }
+}

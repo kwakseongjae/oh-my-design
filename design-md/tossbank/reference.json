@@ -28,7 +28,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2027-01-01",
     "surfaces": [
       {
         "id": "home",
@@ -65,6 +65,24 @@
         "kind": "documentation",
         "url": "https://www.tossbank.com/customer/product-disclosure",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "home-2027-01",
+        "kind": "product",
+        "url": "https://www.tossbank.com/",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "loan-phone",
+        "kind": "product",
+        "url": "https://www.tossbank.com/product-service/loans/loan",
+        "inspected": "2027-01-01"
+      },
+      {
+        "id": "account-phone",
+        "kind": "product",
+        "url": "https://www.tossbank.com/product-service/savings/account",
+        "inspected": "2027-01-01"
       }
     ],
     "sources": [
@@ -133,6 +151,24 @@
         "kind": "product-surface",
         "url": "https://www.tossbank.com/customer/product-disclosure",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "home-live-2027-01",
+        "kind": "product-surface",
+        "url": "https://www.tossbank.com/",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "loan-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.tossbank.com/product-service/loans/loan",
+        "captured": "2027-01-01"
+      },
+      {
+        "id": "account-phone-live",
+        "kind": "product-surface",
+        "url": "https://www.tossbank.com/product-service/savings/account",
+        "captured": "2027-01-01"
       }
     ],
     "conflicts": [],
@@ -363,13 +399,6 @@
         "selector": "button.css-6erbde at :focus-visible, Tab stop 12 (two loads)",
         "captured": "2026-09-29"
       },
-      "components.docs-outline-button.states": {
-        "surface_id": "product-disclosure",
-        "source_id": "tossbank-probe-disclosure",
-        "method": "live-state-probe",
-        "selector": "button.css-6erbde 시작하기",
-        "captured": "2026-09-29"
-      },
       "components.docs-outline-button.use": {
         "surface_id": "protected-products",
         "source_id": "protected-live",
@@ -430,13 +459,6 @@
         "source_id": "tossbank-probe-disclosure",
         "method": "live-state-probe",
         "selector": "button#radix-trigger-U at :focus-visible, Tab stop 13 (fixed probe tool, raw/tool-fix-tossbank-disclosure.json)",
-        "captured": "2026-09-29"
-      },
-      "components.docs-tab.states": {
-        "surface_id": "product-disclosure",
-        "source_id": "tossbank-probe-disclosure",
-        "method": "live-state-probe",
-        "selector": "button#radix-trigger-U role=tab",
         "captured": "2026-09-29"
       },
       "components.docs-tab.use": {
@@ -516,13 +538,6 @@
         "selector": "button.css-k1k999 at :focus-visible, Tab stop 13",
         "captured": "2026-09-29"
       },
-      "components.pill-action.states": {
-        "surface_id": "home",
-        "source_id": "tossbank-probe-home",
-        "method": "live-state-probe",
-        "selector": "button.css-k1k999 자세히 보기",
-        "captured": "2026-09-29"
-      },
       "components.pill-action.use": {
         "surface_id": "home",
         "source_id": "home-live",
@@ -593,13 +608,6 @@
         "selector": "a.e1853ft10 at :focus-visible, Tab stop 14",
         "captured": "2026-09-29"
       },
-      "components.article-card.states": {
-        "surface_id": "home",
-        "source_id": "tossbank-probe-home",
-        "method": "live-state-probe",
-        "selector": "a.e1853ft10 (first of 24)",
-        "captured": "2026-09-29"
-      },
       "components.article-card.use": {
         "surface_id": "home",
         "source_id": "home-live",
@@ -663,13 +671,6 @@
         "selector": "button.e159wptm1 은행소개 at :focus-visible, Tab stop 3",
         "captured": "2026-09-29"
       },
-      "components.nav-menu.states": {
-        "surface_id": "home",
-        "source_id": "tossbank-probe-home",
-        "method": "live-state-probe",
-        "selector": "button.e159wptm1 은행소개",
-        "captured": "2026-09-29"
-      },
       "components.nav-menu.use": {
         "surface_id": "home",
         "source_id": "home-live",
@@ -731,13 +732,6 @@
         "source_id": "tossbank-probe-disclosure",
         "method": "live-state-probe",
         "selector": "a.css-1irxrvp at :focus-visible, Tab stop 14",
-        "captured": "2026-09-29"
-      },
-      "components.docs-link.states": {
-        "surface_id": "product-disclosure",
-        "source_id": "tossbank-probe-disclosure",
-        "method": "live-state-probe",
-        "selector": "a.css-1irxrvp 금융감독원 금융소비자정보포털시스템",
         "captured": "2026-09-29"
       },
       "components.docs-link.use": {
@@ -815,13 +809,6 @@
         "source_id": "home-live",
         "method": "computed-style-state-sample",
         "selector": "home::[data-omd-capture=\"10\"]::state-pressed",
-        "captured": "2026-07-12"
-      },
-      "components.home-outline-button.states": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"10\"]",
         "captured": "2026-07-12"
       },
       "components.home-outline-button.use": {
@@ -1393,6 +1380,259 @@
         "source_id": "protected-live",
         "method": "live-inspect",
         "captured": "2026-07-12"
+      },
+      "colors.home-ground": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.footer-ground": {
+        "surface_id": "loan-phone",
+        "source_id": "loan-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.hero-blue": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.heading": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.quiet": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "colors.on-dark-muted": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-promise.fontSize": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-promise.fontWeight": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-promise.lineHeight": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-promise.fontFamily": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.product-promise.use": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.product-heading.fontSize": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-heading.fontWeight": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-heading.lineHeight": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-heading.fontFamily": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.product-heading.use": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.loan-heading.fontSize": {
+        "surface_id": "loan-phone",
+        "source_id": "loan-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.loan-heading.fontWeight": {
+        "surface_id": "loan-phone",
+        "source_id": "loan-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.loan-heading.lineHeight": {
+        "surface_id": "loan-phone",
+        "source_id": "loan-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.loan-heading.fontFamily": {
+        "surface_id": "loan-phone",
+        "source_id": "loan-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.loan-heading.use": {
+        "surface_id": "loan-phone",
+        "source_id": "loan-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-hero.fontSize": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-hero.fontWeight": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-hero.lineHeight": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-hero.fontFamily": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.phone-hero.use": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.button.fontSize": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button.fontWeight": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button.lineHeight": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.button.fontFamily": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.button.use": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.product-text.fontSize": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-text.fontWeight": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-text.lineHeight": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-text.fontFamily": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.product-text.use": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
+      },
+      "typography.product-name.fontSize": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-name.fontWeight": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-name.lineHeight": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-01"
+      },
+      "typography.product-name.fontFamily": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "computed-style",
+        "selector": "read there: Toss Product Sans, Tossface, SF Pro KR, SF Pro Display, SF Pro Icons, -apple-system, system-ui, Basier Square, Apple SD Gothic Neo, Roboto, Noto Sans KR, Noto Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; ours beside it, as substitutes: IBM Plex Sans, Pretendard Variable",
+        "captured": "2027-01-01"
+      },
+      "typography.product-name.use": {
+        "surface_id": "account-phone",
+        "source_id": "account-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-01"
       }
     }
   },
@@ -1400,14 +1640,14 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 83,
+      "warnings": 89,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 12,
-      "extension-component-property": 60,
+      "unknown-typography-property": 19,
+      "extension-component-property": 53,
       "contrast-ratio": 1,
-      "orphaned-tokens": 10
+      "orphaned-tokens": 16
     },
     "findings": [
       {
@@ -1484,6 +1724,48 @@
       },
       {
         "severity": "warning",
+        "rule": null,
+        "path": "typography.product-promise.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.loan-heading.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.phone-hero.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.button.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.product-name.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
         "rule": "broken-ref",
         "path": "components.docs-outline-button.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
@@ -1511,12 +1793,6 @@
         "rule": "broken-ref",
         "path": "components.docs-outline-button.focus",
         "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.docs-outline-button.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1557,12 +1833,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.docs-tab.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.docs-tab.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1589,12 +1859,6 @@
         "rule": "broken-ref",
         "path": "components.pill-action.focus",
         "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.pill-action.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1629,12 +1893,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.article-card.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.article-card.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1661,12 +1919,6 @@
         "rule": "broken-ref",
         "path": "components.nav-menu.focus",
         "message": "'focus' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.nav-menu.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1701,12 +1953,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.docs-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.docs-link.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1733,12 +1979,6 @@
         "rule": "broken-ref",
         "path": "components.home-outline-button.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.home-outline-button.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1907,6 +2147,42 @@
         "rule": "orphaned-tokens",
         "path": "colors.surface-muted",
         "message": "'surface-muted' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.home-ground",
+        "message": "'home-ground' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.footer-ground",
+        "message": "'footer-ground' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.hero-blue",
+        "message": "'hero-blue' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.heading",
+        "message": "'heading' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.quiet",
+        "message": "'quiet' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.on-dark-muted",
+        "message": "'on-dark-muted' is defined but never referenced by any component."
       }
     ]
   },
@@ -2095,6 +2371,13 @@
       "typography.navigation.fontSize",
       "typography.docs-body.fontSize",
       "typography.docs-utility.fontSize",
+      "typography.product-promise.fontSize",
+      "typography.product-heading.fontSize",
+      "typography.loan-heading.fontSize",
+      "typography.phone-hero.fontSize",
+      "typography.button.fontSize",
+      "typography.product-text.fontSize",
+      "typography.product-name.fontSize",
       "rounded.none",
       "rounded.compact",
       "rounded.pill",

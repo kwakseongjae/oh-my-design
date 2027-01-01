@@ -39,7 +39,7 @@ Basis: `use` = the button's own description calls it the primary or main action;
 | cashapp | button-green | #00e013 |  | use | Primary CTA (Sign up) — Cash Green hero action |
 | cathay | button-primary | #00512a |  | use | Primary CTA (把握好機匯, 我有興趣) |
 | celonis | button-primary | #5cfe50 |  | name | Try for free — neon green with black text; hover and focus darken it with a 20% black inset shadow. |
-| channeltalk | marketing-primary | #242428 | marketing | use | Primary signup and conversion action on current KR/US marketing |
+| channeltalk | marketing-primary | #000000 | marketing | use | Main button of the home page: black, fully round at its ends; it shrinks a little when pressed. |
 | chatwork | button-cta | #f03748 |  | use | The primary call to action (無料登録して使う) — a 50px pill repeated at 35, 60, 80 and 85px tall. Measured across hover and pressed with :hover live; neither changes anything. |
 | china-airlines | action-primary-blue | #23569d |  | use | Primary blue public-web action; `home::[data-omd-capture="99"]` |
 | chunghwa | button-primary | #209cff |  | use | Primary CTA, accept/consent, back-to-home actions |

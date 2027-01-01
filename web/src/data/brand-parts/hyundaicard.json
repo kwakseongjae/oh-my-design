@@ -1,0 +1,182 @@
+{
+ "read": "2027-01-01",
+ "colors": {
+  "canvas": "화면의 바탕",
+  "panel": "혜택 판, 고르지 않은 필터",
+  "rgba(0, 0, 0, 0.04)": "대출 화면의 예약 안내",
+  "ink": "글자, 주 버튼, 고른 필터, 안내 띠",
+  "text-secondary": "위쪽의 작은 링크, 고르지 않은 로그인 방법",
+  "rgba(0, 0, 0, 0.64)": "제목 위의 작은 글, 둘째 줄 필터",
+  "text-weak": "첫 화면 목록의 작은 글",
+  "hairline": "첫 화면의 구분선",
+  "box-line": "연회비 상자의 테두리",
+  "control-line": "고르지 않은 로그인 방법의 테두리",
+  "link-product": "전체보기 링크"
+ },
+ "type": {
+  "hero": "첫 화면의 큰 제목, 전용 서체",
+  "figure": "대출 화면의 한도와 금리",
+  "page-title": "휴대폰에서 카드 묶음의 제목, 전용 서체",
+  "panel-title": "판 안의 제목",
+  "text-strong": "넓은 버튼의 글자",
+  "panel-text": "판 안의 설명",
+  "list-text": "휴대폰의 본문",
+  "list-strong": "본문의 굵은 줄"
+ },
+ "parts": {
+  "Card in the list, phone": {
+   "title": "목록의 카드, 휴대폰",
+   "use": "세워 놓은 플레이트 아래 가운데에 이름을 적습니다. 틀 없이 셋씩 나란히 놓입니다.",
+   "on": "canvas"
+  },
+  "Filters above the list, phone": {
+   "title": "목록 위의 필터, 휴대폰",
+   "use": "두 줄입니다. 카드 종류는 채운 모양이고 고른 것이 검정입니다. 쓰임새는 가는 테두리에 작은 그림이 붙습니다.",
+   "on": "canvas"
+  },
+  "Button at the foot of a card's page": {
+   "title": "카드 화면 아래 버튼",
+   "use": "아래쪽에 머무는 넓은 검은 버튼입니다. 뒤의 화면은 흰색으로 흐려집니다.",
+   "on": "canvas"
+  },
+  "Button beside a loan, phone": {
+   "title": "대출 옆 버튼, 휴대폰",
+   "use": "숫자 오른쪽에 놓이는 작은 검은 버튼입니다.",
+   "on": "canvas"
+  },
+  "Offer of a booking, phone": {
+   "title": "예약 안내, 휴대폰",
+   "use": "옅은 띠에 작은 글, 굵은 글, 테두리만 있는 버튼을 놓습니다.",
+   "on": "canvas"
+  },
+  "Two ways to sign in, desktop": {
+   "title": "로그인 방법 고르기, 데스크톱",
+   "use": "고른 쪽은 굵은 검은 테두리, 다른 쪽은 가는 회색 테두리입니다.",
+   "on": "canvas"
+  },
+  "Main button, desktop": {
+   "title": "주 버튼, 데스크톱",
+   "use": "검은색이고, 로그인 영역만큼 넓습니다.",
+   "on": "canvas"
+  },
+  "Quick link, desktop": {
+   "title": "바로 가기, 데스크톱",
+   "use": "가는 선으로 그린 그림 아래에 작은 글자를 둡니다. 옆 항목과는 선으로 나뉩니다.",
+   "on": "canvas"
+  },
+  "Benefit of a card, phone": {
+   "title": "카드 혜택, 휴대폰",
+   "use": "무엇에 관한 혜택인지, 큰 숫자로 적은 혜택, 한도, 조건, 펼치는 회색 둥근 버튼으로 이루어집니다.",
+   "on": "canvas"
+  },
+  "Places where points are used, phone": {
+   "title": "포인트 쓰는 곳, 휴대폰",
+   "use": "옅은 판에 짧은 글과 제목을 두고, 그 아래에 가는 초록 그림과 가게 종류를 한 줄에 두 개씩 세 줄로 놓습니다.",
+   "on": "canvas"
+  },
+  "Way to another service, phone": {
+   "title": "다른 서비스로 가는 판, 휴대폰",
+   "use": "옅은 판에 굵은 이름과 꺾쇠, 언제 쓰는지 한 줄을 둡니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "name of the card": "카드 이름",
+  "small line": "입금 희망일을",
+  "bold line": "미리 선택하세요",
+  "word of the button": "날짜 선택",
+  "what it opens": "상담",
+  "what it is about": "장보기",
+  "gain": "% 적립",
+  "limits": "한도 설명",
+  "condition": "지난달에 쓴 금액이 기준을 넘었을 때",
+  "rate": "3",
+  "kind of place": "날마다 가는 곳",
+  "what it is good for": "가게에서 포인트 쓰기",
+  "first place": "카페",
+  "second place": "식당",
+  "third place": "시장",
+  "fourth place": "공항",
+  "fifth place": "극장",
+  "sixth place": "주유소",
+  "name of the service": "나눠 내기",
+  "when it helps": "큰돈을 썼을 때"
+ },
+ "samples": {
+  "Benefit of a card, phone": {
+   "limits": [
+    {
+     "en": "Up to a set amount each month, with a limit of its own for each kind of shop you pay in",
+     "ko": "달마다 정해진 금액까지 쌓입니다. 한도는 가게 종류마다 따로 정해져 있습니다"
+    }
+   ]
+  },
+  "Places where points are used, phone": {
+   "what it is good for": [
+    {
+     "en": "Use your points when you shop or eat at the places you know",
+     "ko": "단골 가게에서 장을 보고 밥을 먹을 때 모은 포인트를 쓰세요"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Card in the list, phone": {
+   "1": {
+    "picture": "credit-card"
+   }
+  },
+  "Filters above the list, phone": {
+   "1": {
+    "icon": "star"
+   },
+   "2": {
+    "icon": "luggage"
+   },
+   "3": {
+    "icon": "plane"
+   },
+   "4": {
+    "icon": "shopping-cart"
+   },
+   "5": {
+    "icon": "wallet"
+   }
+  },
+  "Quick link, desktop": {
+   "1": {
+    "icon": "list-checks"
+   }
+  },
+  "Benefit of a card, phone": {
+   "1": {
+    "icon": "badge-plus"
+   }
+  },
+  "Places where points are used, phone": {
+   "1": {
+    "icon": "coffee"
+   },
+   "2": {
+    "icon": "utensils"
+   },
+   "3": {
+    "icon": "shopping-bag"
+   },
+   "4": {
+    "icon": "luggage"
+   },
+   "5": {
+    "icon": "clapperboard"
+   },
+   "6": {
+    "icon": "car"
+   }
+  },
+  "Way to another service, phone": {
+   "1": {
+    "icon": "chevron-right"
+   }
+  }
+ }
+}

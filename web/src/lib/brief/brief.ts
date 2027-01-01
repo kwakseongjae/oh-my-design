@@ -323,8 +323,9 @@ function assemble(source: BriefSource, options: BriefOptions, buttons: readonly 
     if (Object.values(components).some(isButton)) lines.button = t.otherButtons;
   }
   if (lead && !buttons.some((b) => b.fill.toLowerCase() === lead.value.toLowerCase())) {
-    // Another button may carry it: then say which.
-    const carrier = Object.entries(components).find(([id, c]) => !buttons.some((b) => b.id === id) && map(c).type === "button" && /button|cta|action/.test(id) && !/secondary|outline|ghost|link|disabled/.test(id) && String(map(c).backgroundColor).toLowerCase() === lead.value.toLowerCase())?.[0];
+    // Another button may carry it: then say which. One whose colour was read before the main button's may have gone with the button that was there then, and is not named.
+    const day = (id: string) => source.readOn?.(`components.${id}.backgroundColor`), since = buttons.flatMap((b) => day(b.id) ?? []).sort().at(-1);
+    const carrier = Object.entries(components).find(([id, c]) => !buttons.some((b) => b.id === id) && !(since && (day(id) ?? since) < since) && map(c).type === "button" && /button|cta|action/.test(id) && !/secondary|outline|ghost|link|disabled/.test(id) && String(map(c).backgroundColor).toLowerCase() === lead.value.toLowerCase())?.[0];
     lines.brand = `${t.brand}: ${add("brand", `colors.${lead.name}`, lead.value)} (${lead.name})${buttons.length ? `; ${carrier ? t.fills(carrier) : t.notButton}` : ""}`;
   }
 

@@ -252,6 +252,14 @@ describe("the main button", () => {
     expect(buildBrief(source({ components: { quiet: button({ backgroundColor: "transparent" }) } })).text).toContain("- Buttons: see components in the full file");
   });
 
+  it("names another button that carries the brand colour only when that was read no earlier than the main one", () => {
+    const of = (days: Record<string, string>, lang: "en" | "ko" = "en") => buildBrief(source({ colors: { primary: "#242428", canvas: "#ffffff", foreground: "#111111" }, components: { "button-primary": button({ backgroundColor: "#000000" }), "header-cta": button({ backgroundColor: "#242428" }) } }, { readOn: (path) => days[path.replace(/^components\.|\.backgroundColor$/g, "")] }), { lang }).text, line = (text: string) => /^- (?:Brand colour|브랜드 색): (.*)$/m.exec(text)![1];
+    const day = "2027-01-01", before = "2026-07-12"; expect(line(of({ "button-primary": day, "header-cta": before }))).toBe("#242428 (primary); not the main button's colour"); expect(line(of({ "button-primary": day, "header-cta": before }, "ko"))).toBe("#242428 (primary); 대표 버튼 색이 아님");
+    for (const days of [{ "button-primary": day, "header-cta": day }, { "button-primary": before, "header-cta": day }, { "button-primary": day }, { "header-cta": before }, {}]) { expect(line(of(days as Record<string, string>))).toBe("#242428 (primary); the fill of header-cta"); expect(line(of(days as Record<string, string>, "ko"))).toBe("#242428 (primary); header-cta의 배경"); }
+    // Channel Talk's header button was read in July 2026, its main button in January 2027.
+    expect(briefOf("channeltalk").text).toContain("Brand colour: #242428 (primary); not the main button's colour\n"); expect(briefOf("channeltalk", { lang: "ko" }).text).toContain("브랜드 색: #242428 (primary); 대표 버튼 색이 아님\n");
+  });
+
   it("takes every value of a button from that one component, and says when the brand colour is not its colour", () => {
     expect(value("toss", "button_height")).toBe("56px");
     expect(briefOf("linear.app").text).toContain("Brand colour: #5e6ad2 (primary); not the main button's colour");

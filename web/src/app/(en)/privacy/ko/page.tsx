@@ -6,10 +6,8 @@ import { SiteFooterA } from "@/components/brand-a/site-footer";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ManageConsentButton } from "@/components/manage-consent-button";
-import { isOpen } from "@/lib/newyear/open.server";
 
-/** The New Year event is a part of this page only while it is open; its day is the day it opens. */
-const updated = (event: boolean) => (event ? "2026년 12월 31일" : "2026년 12월 28일");
+const UPDATED = "2026년 12월 28일";
 
 export const metadata: Metadata = pageMetadata({
   title: "개인정보 처리방침 — oh-my-design",
@@ -31,7 +29,6 @@ function Section({ n, title, children }: { n: number; title: string; children: R
 }
 
 export default function PrivacyKoPage() {
-  const event = isOpen(), UPDATED = updated(event);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeaderA locale="ko" />
@@ -55,7 +52,7 @@ export default function PrivacyKoPage() {
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
           oh-my-design은 회원가입·로그인이 없는 오픈소스 서비스입니다. 이름·이메일
           등 개인을 식별하는 정보를 요청하지 않으며, 데이터를 판매하거나 광고에
-          이용하지 않습니다.{event ? " 다만 새해 포스터 행사에서는 사진 한 장을 고르고 포스터에 이름을 적으실 수 있습니다. 저희는 그 이름을 받지 않으며, 사진은 제13조에 적은 대로만 다룹니다." : null}{" "}
+          이용하지 않습니다.{" "}
           서비스 개선을 위해 수집하는 익명 이용 통계의 범위를 아래와 같이 안내합니다.
         </p>
 
@@ -71,10 +68,6 @@ export default function PrivacyKoPage() {
             않습니다. IP 주소는 자체 카운터에 저장하지 않습니다.
             Vercel Web Analytics는 페이지 조회 시 페이지 경로, 유입 경로(리퍼러),
             국가, 기기 유형만 집계하며 쿠키나 브라우저 저장소를 쓰지 않습니다.</p>
-          {event ? (
-            <p>새해 포스터 행사에서는 고르신 사진 한 장, 쿠키에 담긴 임의의 번호, 장수를 세려고
-              원래 값이 드러나지 않게 바꾼 값, 봇 확인에 쓰는 요청 정보를 처리합니다(제13조).</p>
-          ) : null}
         </Section>
 
         <Section n={3} title="개인정보의 처리 및 보유 기간">
@@ -89,9 +82,8 @@ export default function PrivacyKoPage() {
             있습니다.</p>
           <ul className="ml-4 list-disc space-y-1">
             <li>Google LLC (Google Analytics, Search Console) — 이용 통계 및 검색 성과 분석</li>
-            <li>Vercel, Inc. — 웹사이트 호스팅 및 쿠키 없는 페이지 조회 통계(Web Analytics){event ? ", 새해 포스터 행사의 봇 확인(BotID)" : null}</li>
-            <li>Upstash, Inc. — 인기 레퍼런스 집계(개인정보 미포함){event ? ", 새해 포스터 행사의 하루 장수 세기(제13조)" : null}</li>
-            {event ? <li>OpenAI — 새해 포스터 그리기(동의하고 보내신 사진 한 장)</li> : null}
+            <li>Vercel, Inc. — 웹사이트 호스팅 및 쿠키 없는 페이지 조회 통계(Web Analytics)</li>
+            <li>Upstash, Inc. — 인기 레퍼런스 집계(개인정보 미포함)</li>
           </ul>
         </Section>
 
@@ -108,21 +100,7 @@ export default function PrivacyKoPage() {
             <li><strong className="font-medium text-foreground">거부 방법 및 효과:</strong> EU·영국·스위스 외 지역은 배너의 &lsquo;Decline&rsquo; 또는 브라우저 설정·옵트아웃으로 거부 가능하며, 거부 시 분석 데이터가 수집되지 않습니다.</li>
           </ul>
           <p className="mt-2">Upstash, Inc.(인기 집계 호스팅)는 이벤트명과 레퍼런스
-            ID만 저장하므로 개인정보를 국외로 이전하지 않습니다.{event ? " 다만 새해 포스터 행사에서는 하루 장수를 세는 값도 저장합니다(제13조)." : null}</p>
-          {event ? (
-            <>
-              <p className="mt-2">새해 포스터 행사에서는 동의하고 보내신 사진이 국외로 이전됩니다.</p>
-              <ul className="ml-4 list-disc space-y-1">
-                <li><strong className="font-medium text-foreground">이전받는 자(수탁자):</strong> OpenAI</li>
-                <li><strong className="font-medium text-foreground">이전 항목:</strong> 고르신 사진 한 장</li>
-                <li><strong className="font-medium text-foreground">이전 국가:</strong> 미국(United States)</li>
-                <li><strong className="font-medium text-foreground">이전 일시 및 방법:</strong> 두 가지에 동의하고 &lsquo;포스터 만들기&rsquo;를 누를 때 암호화된 연결로 전송. 그림을 받지 못해 &lsquo;다시 해 보기&rsquo;를 누르면 한 번 더 전송</li>
-                <li><strong className="font-medium text-foreground">이용 목적 및 보유 기간:</strong> 포스터 그리기 / 최대 30일, 법에 따라 더 오래 보관할 수 있음</li>
-                <li><strong className="font-medium text-foreground">거부 방법 및 효과:</strong> 동의하지 않으면 사진을 보내지 않으며, 배민 느낌만 만들 수 있습니다.</li>
-              </ul>
-              <p className="mt-2">봇 확인에 쓰는 요청 정보는 Vercel Inc.로 전송됩니다(제13조).</p>
-            </>
-          ) : null}
+            ID만 저장하므로 개인정보를 국외로 이전하지 않습니다.</p>
         </Section>
 
         <Section n={6} title="정보주체의 권리·의무 및 행사 방법">
@@ -133,7 +111,7 @@ export default function PrivacyKoPage() {
 
         <Section n={7} title="개인정보의 파기">
           <p>보유 기간이 경과한 개인정보는 지체 없이 파기합니다. 자체 카운터는
-            개인정보를 보유하지 않습니다.{event ? " 새해 포스터 행사에서 하루 장수를 세는 값은 다음에 오는 오전 9시에 지워집니다(제13조)." : null}</p>
+            개인정보를 보유하지 않습니다.</p>
         </Section>
 
         <Section n={8} title="쿠키 등 자동 수집 장치의 설치·운영 및 거부">
@@ -144,12 +122,6 @@ export default function PrivacyKoPage() {
           <p>Vercel Web Analytics는 쿠키를 설치하지 않으며, 방문 구분에 쓰는 요청
             해시는 Vercel이 24시간 후 폐기합니다. 배너에서 거부하면 이 집계도
             중단됩니다.</p>
-          {event ? (
-            <p>새해 포스터 행사 페이지는 쿠키 <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">ny</code>를 저장합니다.
-              하루 장수를 세는 데만 쓰고, 다음에 오는 오전 9시에 지워집니다(제13조).
-              AI로 그리는 포스터를 요청하시면 봇 확인에 쓰는 쿠키(이름이 KP_로 시작)가 저장될 수
-              있습니다(제13조).</p>
-          ) : null}
           <p>이미 동의하셨더라도 언제든{" "}
             <ManageConsentButton label="분석 동의 설정 다시 열기" />
             를 통해 철회(처리정지)할 수 있습니다.</p>
@@ -157,7 +129,7 @@ export default function PrivacyKoPage() {
 
         <Section n={9} title="개인정보의 안전성 확보 조치">
           <p>최소 수집 원칙, 접근 통제, IP 미수집을 통해 개인정보를 안전하게
-            관리합니다.{event ? " 새해 포스터 행사에서는 IP 주소를 원래 값이 드러나지 않게 바꾼 값만 저장합니다(제13조)." : null}</p>
+            관리합니다.</p>
         </Section>
 
         <Section n={10} title="개인정보 보호책임자">
@@ -185,27 +157,7 @@ export default function PrivacyKoPage() {
             호스팅 업체(Vercel)의 접속 기록에 남을 수 있습니다. 저희는 이 문구를 따로 저장하거나 집계하지 않습니다.</p>
         </Section>
 
-        {event ? (
-          <Section n={13} title="새해 포스터 행사">
-            <p>새해 포스터 행사는 1월 8일 오전 9시까지 열립니다. AI로 그리는 느낌을 고르고
-              두 가지에 동의하시면, 고르신 사진 한 장을 포스터를 그리려고 미국의 OpenAI에
-              보냅니다. 저희는 사진과 포스터를 저장하지 않습니다. OpenAI는 나쁜 쓰임을
-              막으려고 최대 30일 보관할 수 있고, 법에 따라 더 오래 보관할 수도 있습니다.
-              배민 느낌은 사진을 보내지 않습니다.</p>
-            <p>AI로 그리는 포스터는 한 브라우저에서 하루 세 장까지 만들 수 있어 장수를 셉니다.
-              행사 페이지를 열면 임의의 번호를 담은 쿠키 <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">ny</code>를
-              브라우저에 저장합니다. AI로 그리는 포스터를 요청하시면 이 번호와 IP 주소를 각각
-              원래 값이 드러나지 않는 값(키 기반 해시)으로 바꾸고, Upstash에서 그 값별로 장수와
-              요청 횟수를 셉니다. 쿠키가 없으면 번호 대신 IP 주소와 브라우저 정보(User-Agent)를
-              합쳐 바꾼 값을 씁니다. IP 주소 자체와 사진은 저장하지 않습니다. 쿠키와 이 기록은
-              한국 시간으로 다음에 오는 오전 9시에 지워집니다.</p>
-            <p>AI로 그리는 포스터를 요청하시면 Vercel BotID가 브라우저에서 확인용 코드를 실행하고,
-              Vercel이 그 결과와 요청 정보(헤더)를 검사해 자동화된 프로그램이 보낸 요청인지
-              판단합니다.</p>
-          </Section>
-        ) : null}
-
-        <Section n={event ? 14 : 13} title="처리방침의 변경">
+        <Section n={13} title="처리방침의 변경">
           <p>본 방침의 내용이 변경되는 경우 본 페이지와 상단의 시행일자를 통해
             안내합니다. (시행일자: {UPDATED})</p>
         </Section>

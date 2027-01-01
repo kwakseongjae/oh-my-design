@@ -94,6 +94,10 @@ colors:
   purple700: '#8222a2'
   purple800: '#73228e'
   purple900: '#65237b'
+  web-panel: '#f5f5f5'
+  web-strong: '#1c1f25'
+  web-heading: '#333840'
+  web-body: '#727780'
 typography:
   h1:
     fontSize: 36px
@@ -249,6 +253,96 @@ typography:
     letterSpacing: '-0.32px'
     fontFamily: Toss Product Sans, IBM Plex Sans, Pretendard Variable, sans-serif
     use: toss.im menu
+  keypad:
+    fontSize: 30px
+    fontWeight: 400
+    lineHeight: 64px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: figures of the number keypad
+  screen-title:
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 31px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: title at the head of a screen
+  field-large:
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 31px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: words in a field on a line
+  list-title:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 29px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: title above a list
+  row-title:
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 22.95px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: name in a list row
+  tab-open:
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 21.28px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: the open tab
+  button:
+    fontSize: 17px
+    fontWeight: 600
+    lineHeight: 21.28px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: large buttons, tabs that are not open
+  result-title:
+    fontSize: 17px
+    fontWeight: 600
+    lineHeight: 25.5px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: title of a result, chosen segment
+  field:
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 25.5px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: words in a boxed field
+  table-row:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 21.6px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: both sides of a table row
+  button-medium:
+    fontSize: 15px
+    fontWeight: 600
+    lineHeight: 18.78px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: middle-sized button
+  text:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 22.5px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: text of a result
+  row-text:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 20.25px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: words below a name
+  button-small:
+    fontSize: 13px
+    fontWeight: 600
+    lineHeight: 16.28px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: small button
+  help:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 19.5px
+    fontFamily: Toss Product Sans, Tossface, IBM Plex Sans, Pretendard Variable, system-ui, sans-serif
+    use: name and help of a field
 rounded:
   sm: 4px
   md: 6px
@@ -270,7 +364,7 @@ components:
     textColor: '#ffffff'
     rounded: 16px
     height: 56px
-    padding: 0 20px
+    padding: 0 28px
     typography: 17px / 600
     pressed: scale(0.96); 56px renders 54px, fill unchanged
     focus: '0 0 0 1px #8ac0ff, 0 0 0 3px #b8d9ff ring on :focus-visible'
@@ -377,15 +471,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Toss is a unified financial platform that tries to make consequential money decisions feel answerable, immediate, and visually calm. Its public design spans two related but distinct systems: TDS Mobile documents product UI with large, touch-oriented controls and explicit state contracts, while `toss.im` uses a tighter marketing-web button system. Across both, a strong blue action color, plain language, generous hierarchy, and purpose-built typography reduce the institutional distance people often feel around finance. This reference keeps product and marketing surfaces separate instead of forcing their geometry into one false universal component.
+White screens, slate letters set bold, one bright blue for the thing to press, and a touch of grey tint where others draw a line.
 
-The verified common language is Toss Product Sans, a bright blue interaction accent, warm blue-grey neutrals, and direct hierarchy. Exact values below are limited to current computed styles or current official TDS documentation.
+The published TDS examples show one component at a time. The head of a screen is a bold title at the left, and its foot is one wide blue button. The row read here has no box and no line around it: a small sign, a bold name, grey words below it and a small pale button at the right. The search box, the second button and the segmented control lie on a tint so pale that it reads as shade, with round corners and no edge. Grey comes in steps, from slate for titles to a light grey for what is still empty. The company site is louder. A photo with very round corners fills the window, and a short sentence in huge white letters lies over its foot.
 
-**Key Characteristics:**
-- Product primary `#3182f6`; marketing weak CTA `#e8f3ff` / `#1b64da`
-- Toss Product Sans loaded and used across all 810 visible TDS observations
-- Four documented TDS button sizes with explicit loading and disabled behavior
-- Surface-specific component geometry rather than one blended “Toss style”
+- The larger a button, the rounder its corners. The smallest has a gentle curve, the widest a clearly round one.
+- The second button is a tint without an outline: a pale grey beside the blue one, a pale blue in a list row.
+- The open tab is not blue. It is slate, bolder than its neighbours, with a thin slate line below it.
+- The two fields read here are a pale box, and large letters on a single line. Both keep a small name above and a small help below.
+- The number keypad has no keys to see: large grey figures stand straight on white.
+
+This is our reading of the screens, not the company's own words.
+
+The components were read on 1 January 2027 from the examples in the published TDS Mobile documentation, at phone width, with the sample words that stand there. The bars, photos and blocks of toss.im were read the same day. The Toss app was not opened, so how these components are put together on its own screens is not said here.
 
 ### Primary tasks
 
@@ -423,6 +521,32 @@ These are first-party product contexts, not invented demographic personas.
 - **A person recovering from an interrupted flow:** needs the current state, consequence, and next safe action stated explicitly, especially in insurance, payment, or account contexts.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the screens, the chosen segment
+- `rgba(2, 32, 71, 0.05)`: search box, second button, ground of the segmented control
+- `surface` (`#f2f4f6`): ground behind the pictures on toss.im, line under a field
+- `web-panel` (`#f5f5f5`): wide blocks of toss.im on a phone
+- `rgba(7, 25, 76, 0.05)`: small buttons of toss.im
+
+**Text**
+- `foreground` (`#191f28`): title of a result, both sides of a table row
+- `grey800` (`#333d4b`): titles, names in a list, the open tab, the chosen segment
+- `body` (`#4e5968`): text of a result, second button, figures of the keypad
+- `grey600` (`#6b7684`): words below a name, tabs that are not open, help
+- `muted` (`#8b95a1`): example in an empty field
+- `web-strong` (`#1c1f25`): large sentences of toss.im, round arrow button
+- `web-heading` (`#333840`): menu and headings of toss.im
+- `web-body` (`#727780`): running text of toss.im
+
+**Accents**
+- `primary` (`#3182f6`): main button, filled badge
+- `rgba(100, 168, 255, 0.15)`: pale button in a list row
+- `blue600` (`#2272eb`): word of the pale button
+- `rgba(49, 130, 246, 0.16)`: ground of a pale badge
+- `weak-foreground` (`#1b64da`): word of a pale badge
 
 ### Product and shared roles
 - **Primary** (`#3182f6`): TDS interaction blue and primary action reference.
@@ -557,6 +681,16 @@ It holds all 11,172 Hangul syllables. Toss does not hand it out: it tells partne
 
 ## Layout
 
+### Columns and margins
+
+- toss.im, 1440 wide: content 1344px; 48px from the edge; pictures covered 12% of the first 12000px, all that was read of a page 54216px tall
+- toss.im, 390 wide: content 350px; 20px from the edge; pictures covered 27% of the first 12000px, all that was read of a page 21433px tall
+
+### Pictures
+
+- Film, in site hero: One person in daylight, looking at a phone; the corners are cut very round and the picture gets darker where the sentence lies.
+- Drawing, in Result, TDS: A small flat picture of one thing in grey, without an outline.
+
 ### Spacing System
 - Captured TDS documentation clusters: 4px, 6px, 8px, 16px, 24px, and 32px.
 - Treat those values as a compact working scale, not proof of every native product layout token.
@@ -572,7 +706,7 @@ It holds all 11,172 Hangul syllables. Toss does not hand it out: it tells partne
 ### Responsive Behavior
 
 - TDS Mobile component sizes should remain touch-oriented; xlarge is the documented default button size.
-- On web, preserve the observed 40px or 46px marketing button height rather than substituting the 56px mobile control.
+- On web, keep the heights observed there rather than substituting the 56px mobile control: 40px and 46px for the two marketing buttons below, 36px for the pale button of the top bar and 48px for the round-ended button of a feature block.
 - The public sources in this verification do not establish universal breakpoints, desktop maximum widths, or native safe-area values.
 
 ## Elevation & Depth
@@ -581,20 +715,207 @@ No canonical shadow token is promoted in this revision. The inspected evidence c
 
 ## Motion & Easing
 
-No canonical motion duration or easing token is promoted, and the absence is now sourced rather than assumed. TDS publishes no numeric `duration`, `easing`, or `cubic-bezier` value in its documentation; Toss states that component motion is carried inside the Figma UI Kit library, so timing must be read off the kit rather than cited from a page. The two motion rules TDS does publish are qualitative: 3D graphics and animation may use only resources from the Toss-provided module, and a loading animation must not appear where there is nothing to wait for.
+No canonical motion duration or easing token is promoted, and the absence is now sourced rather than assumed. TDS publishes no numeric `duration`, `easing`, or `cubic-bezier` value in its documentation; Toss states that component motion is carried inside the Figma UI Kit library, so timing must be read off the kit rather than cited from a page. The two motion rules TDS does publish are qualitative: 3D graphics and animation may use only resources from the Toss-provided module, and a loading animation must not appear where there is nothing to wait for (read 2027-01-01 at https://developers-apps-in-toss.toss.im/design/consumer-ux-guide).
 
 Preserve state clarity and reduced-motion compatibility. Label any exact animation curve or duration as a local extension — for Toss there is no official numeric value to promote it to.
 
-**Verified:** 2026-09-17 · `https://developers-apps-in-toss.toss.im/design/components.md` (first-party documentation query), `https://developers-apps-in-toss.toss.im/design/consumer-ux-guide.md`
-
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Head of a screen, TDS
+
+The first thing on a screen: a bold title at the left and, where one is needed, a pale button at the right.
+
+- part: 300px × 86px · pad 0px 24px · pushed apart · row
+  - text (title of the screen): screen-title · grey800
+  - box: 64px × 38px · pad 8.7px 16px 10.5px · fill rgba(2, 32, 71, 0.05) · corner 10px
+    - text "송금": button-medium · body · centre
+
+### List row, TDS
+
+A row with a small sign, a bold name with grey words below it, and a small pale button at the right. Nothing is drawn around it.
+
+- part: 300px × 87.4px · pad 0px 24px 0px 29px · gap 17px · pushed apart after 2 · row
+  - logo (symbol): 20px × 19px
+  - column: plain
+    - text (name): row-title · grey800
+    - text (short text): row-text · grey600 · 2 lines
+  - box: 60.9px × 32px · content in the middle · row · fill rgba(100, 168, 255, 0.15) · corner 8px
+    - text "Button": button-small · blue600
+
+### Main button, largest size, TDS
+
+The filled blue button for the main thing on a screen.
+
+- part: 96px × 56px · pad 17.3px 28px 17.5px · fill primary · corner 16px
+  - text "버튼": button · canvas · centre
+
+### Main button, small size, TDS
+
+The same button where there is little room. Its corners are less round.
+
+- part: 43.9px × 32px · content in the middle · row · fill primary · corner 8px
+  - text "Small": button-small · canvas
+
+### Button at the foot of a screen, TDS
+
+One wide button for the foot of a screen.
+
+- part: 300px × 76px · pad 0px 0px 20px · content in the middle · row · fill canvas
+  - box: 260px × 56px · content in the middle · row · fill primary · corner 16px
+    - text (next step): button · canvas
+
+### Field in a box, TDS
+
+A small name above, a pale box with a hair of an edge, help below. The example inside is light grey.
+
+- part: 300px × 138.5px · pad 15.3px 20px 16.8px · gap 7px
+  - text (name of the field): help · grey800 · set in 4px 4px
+  - box: full × 55.5px · pad 15px 17px · fill rgba(0, 23, 51, 0.02) · line 1px solid rgba(2, 32, 71, 0.05) · corner 14px
+    - text (example): field · muted
+  - text (help): help · grey600 · set in 4px 4px · 5.3px after the one before
+
+### Field on a line, TDS
+
+The words are as large as a title and stand on a pale line.
+
+- part: 300px × 120px · pad 15.3px 24px 16.8px · gap 7px
+  - text (what is asked): help · grey800
+  - box: full × 37px · pad 0px 0px 6px · line 0 | 0 | 2px solid surface | 0
+    - text (large example): field-large · muted
+  - text (hint below): help · grey600 · 5.3px after the one before
+
+### Search field, TDS
+
+A pale box without an edge, with a sign at the left and the hint beside it.
+
+- part: 300px × 88px · pad 14px 0px 0px · gap 14px
+  - box: 268px × 44px · pad 0px 0px 0px 14px · gap 12px · pushed apart after 2 · row · fill rgba(2, 32, 71, 0.05) · corner 12px · set in 16px 16px
+    - icon (search, regular): 16px × 16px · grey600
+    - text "검색어를 입력하세요": table-row line 20.03px · muted
+    - box: 16px × 44px · fill linear-gradient(90deg, rgba(242, 244, 246, 0) 0%, rgb(242, 244, 246) 100%)
+    - box: 16px × 44px · fill surface · corner round · 0px after the one before
+  - box: full × 16px · fill linear-gradient(rgb(255, 255, 255), rgba(255, 255, 255, 0))
+
+### Tabs, TDS
+
+The open one is bolder and darker and has a thin line of its own colour below it.
+
+- part: 300px × 49.3px · pad 11.9px 50.7px 0px 30px · gap 14px · fill canvas
+  - row: gap 62px · right
+    - text "탭1": tab-open · grey800
+    - text "탭2": button · grey600
+    - text "탭3": button · grey600
+  - rule: 67px × 2px · grey800
+
+### Segmented control, TDS
+
+The chosen one lies on a white plate with a soft shadow; the others stand straight on the tint.
+
+- part: 300px × 47.5px · content in the middle · row
+  - box: 252px × 47.5px · pad left 5px · gap 13px · row · fill rgba(2, 32, 71, 0.05) · corner 14px
+    - box: 81px × 39.5px · content in the middle · row · fill canvas · corner 10px · shadow rgba(0, 0, 0, 0.09) 0px 1px 2px 0px
+      - text "아이템1": result-title · grey800
+    - text "아이템2": 17px/500 line 25.5px · grey600
+    - text "아이템3": 17px/500 line 25.5px · grey600 · 26.1px after the one before
+
+### Title above a list, TDS
+
+Small grey words, a bold title with a chevron, and a quiet word at the right.
+
+- part: 300px × 84.5px · pad 23.3px 24px 8px 19px · gap 5px
+  - text (short note): help · grey600 · set in 5px
+  - row: full · pushed apart
+    - box: 119.7px × 29px · content in the middle · gap 7px · row · corner 4px · shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px
+      - text (title of the list): list-title · grey800
+      - icon (chevron-down, bold): 11px × 7px · grey800
+    - text (word at the right): text · body
+
+### Table row, TDS
+
+A name at the left and its value at the right, in one and the same type.
+
+- part: 300px × 41.6px · pad 9.2px 24px 10.8px · pushed apart · row
+  - text (left side): table-row · foreground
+  - text (right side): table-row · foreground
+
+### Filled badge, TDS
+
+A state in one word on the full colour.
+
+- part: 43.7px × 24px · content in the middle · row · fill primary · corner 11px
+  - text (state): 12px/700 line 18px · canvas
+
+### Pale badge, TDS
+
+The same where it should not stand out: a pale ground and a darker word.
+
+- part: 43.8px × 21px · content in the middle · row · fill rgba(49, 130, 246, 0.16) · corner 9px
+  - text (quiet state): 10px/600 line 15px · weak-foreground
+
+### Result, TDS
+
+What one sees when something has ended or gone wrong: a picture, a bold line, grey text and one button, all in the middle.
+
+- part: 300px × 272.5px · pad 32px 40px 40px · gap 12px
+  - picture (drawing: sheet of paper, square, by the company): 60px × 60px · corner 12px · ground canvas · centre
+  - text (what happened): result-title · foreground · centre
+  - text (what to do): text · body · 2 lines · centre · 3.5px after the one before
+  - box: 113px × 38px · pad 8.7px 0px 10.5px · content in the middle · row · fill primary · corner 10px · centre · 16.8px after the one before
+    - text "다시 시도하기": button-medium · canvas
+
+### Number keypad, TDS
+
+Large grey figures straight on white, with an arrow to take one back.
+
+- part: 300px × 264px · pad 1px 47.2px 1px 47.6px · gap 2px
+  - row: full · gap 77px · set in 1.7px 0.4px
+    - text "1": keypad · body
+    - text "2": keypad · body
+    - text "3": keypad · body · 75.1px after the one before
+  - row: full · gap 75px
+    - 3 × text "4 | 5 | 6": keypad · body
+  - row: full · gap 76px
+    - 3 × text "7 | 8 | 9": keypad · body
+  - row: pushed apart · set in 93.3px 0px
+    - text "0": keypad · body
+    - icon (arrow-left, regular): 19.5px × 18px · body
+
+### Top bar of toss.im, desktop
+
+The logo, five menu words in the middle, and the language and a pale button at the right.
+
+- part: 1440px × 64px · content in the middle · gap 32px · row
+  - logo (wordmark): 72px × 21.9px
+  - 5 × text "서비스 | 비즈니스 | 회사소개 | 뉴스룸 | 채용": 16px/500 line 25.6px track -0.32px · web-heading · 359.8px after the one before
+  - text "KOR": 16px/500 line 16px track -0.32px · web-heading · 288.1px after the one before
+  - icon (chevron-down, fill): 8px × 5px · web-heading · 6.5px after the one before
+  - box: 94.6px × 36px · content in the middle · row · fill rgba(7, 25, 76, 0.05) · corner 12px · 19.5px after the one before
+    - text "앱 다운로드": 16px/500 line 16px track -0.32px · web-heading
+
+### Feature block of toss.im, phone
+
+A piece of the app in a pale frame with very round corners, a short title, two lines of text and a round-ended button with a dark arrow. 60px to the one below.
+
+- part: 350px × 451px · gap 23px
+  - box: full × 271.6px · content in the middle · row · fill surface · corner 32px
+    - picture (photo: piece of an app, wide, by the company): 297.5px × 131.4px · corner 19px · ground #f9fafb
+  - text (name of the feature): 18px/700 line 26.64px track -0.36px · grey800
+  - text (text of the feature): 14px/400 line 22.4px track -0.28px · grey600 · 2 lines · 8.7px after the one before
+  - box: 108.1px × 48px · pad 0px 11px 0px 19px · gap 12px · row · fill rgba(7, 25, 76, 0.05) · line 1px solid rgba(13, 25, 74, 0.04) · corner round · 28.1px after the one before
+    - text (word of the button): 14px/600 line 22.4px track -0.28px · web-strong
+    - box: 28px × 28px · content in the middle · row · fill web-strong · corner round
+      - icon (arrow-right, regular): 12px × 11px · canvas
 
 ### TDS Mobile Button
 - Background: `#3182f6` for the canonical primary reference
 - Text: `#ffffff`
 - Radius: 16px at xlarge
 - Height: 56px at xlarge
-- Padding: 0 20px
+- Padding: 0 28px at xlarge (read 2027-01-01; 0 20px was read on 2026-07-11)
 - Font: 17px / 600 / Toss Product Sans
 - Size scale: small 32px / 8px radius; medium 38px / 10px; large 48px / 14px; xlarge 56px / 16px
 - States: fill or weak; primary, danger, light, or dark; loading, disabled, pressed, and keyboard focus
@@ -634,11 +955,13 @@ Preserve state clarity and reduced-motion compatibility. Label any exact animati
 - States: default observed; hover not captured in the retained evidence bundle
 - Use: app-store style marketing CTA
 
-### Published component roster (43 published, 4 measured)
+### Published component roster (43 published)
 
 TDS Mobile publishes **43 components**, read from the rendered navigation at
-`https://tossmini-docs.toss.im/tds-mobile/` on 2026-09-19. This reference measures four of them —
-Button, Badge, TextField and Agreement — and asserts no value, state or geometry for the other 39.
+`https://tossmini-docs.toss.im/tds-mobile/` on 2026-09-19. Four of them — Button, Badge,
+TextField and Agreement — were measured with their states in 2026. On 1 January 2027 one example each of
+Top, ListRow, BottomCTA, Search Field, Tab, Segmented Control, List Header, Table Row, Result and the
+number keypad was read at rest, at phone width: the lists above. No value is asserted for the others.
 
 Agreement, Alphabet Keypad, Asset, Badge, Bar Chart, Board Row, Border, Bottom Info, Bottom Sheet, BottomCTA, Bubble, Button, Checkbox, Dialog, Grid List, Highlight, Icon Button, List Footer, List Header, ListRow, Loader, Menu, Modal, Numeric Spinner, Paragraph, Post, Progress Bar, Progress Stepper, Rating, Result, Search Field, Segmented Control, Skeleton, Slider, Stepper, Switch, Tab, Table Row, Text Button, TextField, Toast, Tooltip, Top
 
@@ -657,14 +980,6 @@ names above follow the routes.
 The Figma/TDS Mobile UI Kit is distributed under a named licence from Viva Republica, which
 terminates automatically on breach and requires deleting all copies — relevant to any adopter
 redistributing kit-derived assets.
-
----
-
-**Verified:** 2026-07-11 (verification v2, live computed-style capture + current official TDS docs); roster and licence added 2026-09-17
-**Tier 1 sources:** https://toss.im/ https://toss.im/docs/10290 https://tossmini-docs.toss.im/tds-mobile/components/button/ https://tossmini-docs.toss.im/tds-mobile/components/TextField/text-field/ https://tossmini-docs.toss.im/tds-mobile/components/badge/ https://developers-apps-in-toss.toss.im/design/components.md https://developers-apps-in-toss.toss.im/design/consumer-ux-guide.md https://developers-apps-in-toss.toss.im/design/prepare/figma-ui-license.md
-**Tier 2 sources:** https://getdesign.md/toss produced no importable Toss record; https://styles.refero.design/?q=Toss produced no importable result through the available fetch path.
-**Surface split:** TDS Mobile xlarge uses 56px height and 16px radius; `toss.im` marketing actions observed here use 40–46px height and 7px radius.
-**Conflicts unresolved:** none
 
 ### States
 
@@ -717,4 +1032,4 @@ Toss Product Sans was designed with Korean text, numbers, and symbols as one pro
 - **Font licence.** Toss does not provide Toss Product Sans to outside projects (Apps in Toss FAQ, read 2026-12-29). Tossface, the emoji face, is free to use under Toss's own licence. Whoever bundles or redistributes it must include the copyright notice and the whole licence text; selling the font by itself is forbidden, and so are changes the licence does not permit.
 - **Spacing and radius scale.** The official TDS documentation publishes no spacing scale and no radius tokens (foundation pages checked 2026-10-13). The `spacing` xs–xxl and `rounded` sm/md values are clusters measured on the TDS documentation pages, kept because they are sourced to that capture; they are not TDS tokens. The button radii are the rendered official Button component, whose page states no radius or height.
 - **Button pressed and focus.** The TDS Button page names `--button-pressed-opacity` and `--button-pressed-background-color` without values and states no focus ring. The `pressed` and `focus` values come from the 2026-09-17 computed-style capture of that page, not from the documentation text.
-- **Coverage.** Four of 43 published TDS components are measured; marketing CTA hover states were not captured.
+- **Coverage.** Four of 43 published TDS components are measured with their states, nine more, and the number keypad, only at rest and in one example each; marketing CTA hover states were not captured.
