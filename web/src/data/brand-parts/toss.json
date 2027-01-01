@@ -166,8 +166,8 @@
   "Result, TDS": {
    "what to do": [
     {
-     "en": "Wait a moment and open the page once more",
-     "ko": "잠시 기다렸다가 화면을 한 번 더 열어 주세요"
+     "en": "The connection was lost for a moment. Wait a little, then open the screen again",
+     "ko": "연결이 잠시 끊겼어요. 조금 기다렸다가 화면을 다시 열어 주세요"
     }
    ]
   },
