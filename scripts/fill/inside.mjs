@@ -25,12 +25,17 @@ const struck = (t) => /line-through/.test(t?.deco ?? "");
 /** An old price struck through in the middle of a line stands for itself: what its element writes before and after it are two texts. */
 function besideOld(runs, children) { const olds = children.filter((c) => struck(c.text)).flatMap((c) => c.text.runs ?? []).filter((o) => runs.every((r) => near(r[1] + r[3] / 2, o[1] + o[3] / 2, 4))); return olds.length ? runs.reduce((sets, r) => { const last = sets.at(-1)?.at(-1); if (last && !olds.some((o) => o[0] >= last[0] + 1 && o[0] < r[0])) sets.at(-1).push(r); else sets.push([r]); return sets; }, []) : [runs]; }
 
+/** What rounds a thing that a box with round corners cuts off: that box's corner, and only where the thing reaches into one. A picture at the foot of a card is square above. */
+function cutCorner({ box, cut }) {
+  if (!cut?.radius) return undefined; const [x, y, w, h] = cross(box, cut.box), [X, Y, W, H] = cut.box, left = near(x, X), right = near(x + w, X + W), top = near(y, Y), foot = near(y + h, Y + H), there = [top && left, top && right, foot && right, foot && left]; if (there.every(Boolean)) return cut.radius;
+  const given = String(cut.radius).split(" ").map(Number), each = there.map((is, i) => (is ? given[i] ?? given[0] : 0)); return each.some(Boolean) ? each.join(" ") : undefined;
+}
 /** Everything of a tree that paints, flat, in the part's own frame. `whole`: the tree fills the frame, and its own paint is the part's. */
 function itemsOf(tree, frame, whole) {
   const out = []; let ids = 0;
   (function walk(n, opacity, top, path, lies = n.lies, room = frame) {
     const at = [...path, ids++], from = out.length;
-    const o = n.opacity ?? opacity, clip = n.cut ? cross(n.box, n.cut.box) : n.box, look = Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => n[k]).map((k) => [k, n[k]])), corner = n.radius ?? (n.cut?.radius && (n.picture || n.fill) ? n.cut.radius : undefined);
+    const o = n.opacity ?? opacity, clip = n.cut ? cross(n.box, n.cut.box) : n.box, look = Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => n[k]).map((k) => [k, n[k]])), corner = n.radius ?? (n.picture || n.fill ? cutCorner(n) : undefined);
     // What the edge of the window cuts off keeps its own width, and what stands in it: the row is what is cut, not the last thing in it.
     const shown = cross(clip, room), off = !top && n.box[0] > frame[0] + 1 && n.box[0] + n.box[2] > frame[0] + frame[2] + 4 && (!n.cut || n.cut.box[0] + n.cut.box[2] >= frame[0] + frame[2] - 1) && (n.picture || Object.keys(look).length) && area(shown) > area(n.box) * 0.3, seen = off ? [n.box[0], shown[1], n.box[2], shown[3]] : shown; if (off) room = [frame[0], frame[1], n.box[0] + n.box[2] - frame[0], frame[3]];
     if (!top && seen[2] > 0.4 && seen[3] > 0.4 && area(seen) > area(n.box) * 0.3) {
@@ -241,7 +246,7 @@ function laidOver(gradient, fill) {
 
 export function insideOf(part) {
   // The tree is the part when it fills its frame. A bar that is narrower than the room it stands in, or a sheet at its foot, is a box in it.
-  const frame = [0, 0, part.w, part.h], t = part.tree, whole = frame.every((v, i) => near(t.box[i], v, 3)), root = { kind: "box", box: frame, ...(whole ? { ...Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => t[k]).map((k) => [k, t[k]])), corner: t.radius ?? t.cut?.radius } : {}), on: part.on };
+  const frame = [0, 0, part.w, part.h], t = part.tree, whole = frame.every((v, i) => near(t.box[i], v, 3)), root = { kind: "box", box: frame, ...(whole ? { ...Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => t[k]).map((k) => [k, t[k]])), corner: t.radius ?? cutCorner(t) } : {}), on: part.on };
   let items = joinText(itemsOf(t, frame, whole).filter((i) => (i.opacity ?? 1) > 0.05));
   // A fill like the one it lies on is not seen; on a picture every fill is.
   const under = (i) => { const h = items.filter((h) => h !== i && (h.kind === "box" && h.fill || h.kind === "picture") && h.z < i.z && over(h.box, i.box) > area(i.box) * 0.95).sort((a, b) => b.z - a.z)[0]; return h ? (h.kind === "picture" ? null : h.fill) : root.fill ?? part.on; };

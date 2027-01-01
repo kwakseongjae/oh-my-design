@@ -1,0 +1,214 @@
+{
+ "read": "2027-01-01",
+ "colors": {
+  "canvas": "화면의 바탕, 테두리 버튼",
+  "surface-field": "검색 화면의 검색창과 그림 칸, 구매 버튼 위의 띠, 첫 화면 순위 둘의 카드",
+  "surface-tag": "상품 아래 라벨의 바탕",
+  "foreground-strong": "이름, 가격, 제목",
+  "foreground-secondary": "상품 안내문, 필터의 글자",
+  "foreground-quiet": "제목 아래 한 줄, 고르지 않은 탭, 빈 검색창의 글자",
+  "faint": "할인 전 가격, 후기 수",
+  "border": "테두리 버튼의 선",
+  "hairline": "검색어 아래의 선",
+  "primary": "휴대폰 베스트 화면의 상단 바, 데스크톱에서 고른 상점과 검색창의 테두리",
+  "action": "상품 화면의 버튼, 휴대폰에서 고른 상점, 고른 탭과 그 아래 선",
+  "rank": "검색어의 순위",
+  "coupon": "사진 위의 쿠폰 라벨",
+  "discount": "할인율",
+  "member-deal": "회원가 라벨"
+ },
+ "type": {
+  "collection-name": "상품 줄의 제목",
+  "rank-number": "상품의 순위",
+  "product-heading": "상품 설명 안의 제목",
+  "shop-name": "데스크톱 상단 바의 두 상점 이름, 검색 화면의 제목",
+  "product-price": "가격과 할인율",
+  "product-name": "데스크톱의 상품 이름, 줄 제목 아래의 한 줄",
+  "field": "검색창의 글자, 첫 화면의 메뉴",
+  "word-rank": "검색어의 순위",
+  "product-text": "상품을 설명하는 긴 글",
+  "cart-action": "담기, 쿠폰",
+  "product-note": "휴대폰의 상품 이름, 할인 전 가격",
+  "review-count": "후기 수",
+  "product-tag": "데스크톱 상품 아래의 라벨, 검색 그림 아래의 말",
+  "delivery-kind": "이름 위의 배송 방법, 휴대폰의 후기 수",
+  "phone-tag": "휴대폰 상품 아래의 라벨"
+ },
+ "parts": {
+  "Product card, phone": {
+   "title": "상품 카드, 휴대폰",
+   "use": "상품 하나이고, 둘이 나란히 놓입니다. 사진 다음에 버튼, 그 아래에 글이 옵니다.",
+   "on": "canvas"
+  },
+  "Ranked product, desktop": {
+   "title": "순위 상품, 데스크톱",
+   "use": "순위에 든 상품 하나이고, 셋이 나란히 놓입니다. 순위는 이름 위에 큰 숫자로 적습니다.",
+   "on": "canvas"
+  },
+  "Bar at the foot of a product page, phone": {
+   "title": "상품 화면 아래 바, 휴대폰",
+   "use": "화면을 내려도 계속 보입니다. 한 문장이 적힌 옅은 띠, 테두리 안의 하트, 보라색 버튼으로 이루어집니다.",
+   "on": "canvas"
+  },
+  "Logo and search, desktop": {
+   "title": "로고와 검색, 데스크톱",
+   "use": "첫 화면의 윗줄입니다. 로고, 두 상점 이름, 보라색 테두리의 검색창, 그리고 배송지, 찜한 상품, 장바구니 기호 셋이 놓입니다.",
+   "on": "canvas"
+  },
+  "Top of the best sellers, phone": {
+   "title": "베스트 화면의 상단, 휴대폰",
+   "use": "앱을 알리는 띠, 로고, 두 상점을 오가는 스위치, 종, 장바구니가 보라색 바에 놓입니다. 그 아래 흰 바탕에 탭이 이어집니다.",
+   "on": "canvas"
+  },
+  "Bottom bar, phone": {
+   "title": "하단 바, 휴대폰",
+   "use": "글자 없이 기호 넷만 놓입니다. 홈, 카테고리, 검색, 마이페이지입니다. 베스트 화면에서는 집 모양이 보라색으로 차 있습니다.",
+   "on": "canvas"
+  },
+  "Group of products, phone": {
+   "title": "상품 묶음 바로가기, 휴대폰",
+   "use": "둥근 그림과 말 하나입니다. 이것이 한 줄로 놓여 베스트의 묶음으로 데려갑니다.",
+   "on": "canvas"
+  },
+  "Add to cart, desktop": {
+   "title": "담기 버튼, 데스크톱",
+   "use": "보통 상품 카드에서는 사진 바로 아래에 있습니다. 순위에 든 상품에서는 맨 끝, 가격 아래에 놓입니다.",
+   "on": "canvas"
+  },
+  "See all, desktop": {
+   "title": "전체보기 버튼, 데스크톱",
+   "use": "순위 아래, 화면 가운데에 놓입니다.",
+   "on": "canvas"
+  },
+  "Search field, phone": {
+   "title": "검색창, 휴대폰",
+   "use": "검색 화면 맨 위에 있습니다. 테두리 없이 옅은 바탕으로 채운 칸입니다.",
+   "on": "canvas"
+  },
+  "Suggested search, phone": {
+   "title": "추천 검색어, 휴대폰",
+   "use": "옅은 칸 위의 작은 그림과 검색할 말입니다.",
+   "on": "canvas"
+  },
+  "Rising search, phone": {
+   "title": "급상승 검색어, 휴대폰",
+   "use": "세로 두 줄에 나누어 놓인 열 개 가운데 하나입니다. 보라색 번호, 검색어, 아래의 가는 선으로 이루어집니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "kind of delivery": "택배 배송",
+  "name of the product": "상품 이름",
+  "discount and price": "25% 18,000원",
+  "label": "단독 상품",
+  "price before the discount": "24,000원",
+  "coupon": "쿠폰",
+  "place in the ranking": "3",
+  "a word about delivery": "주문 전에 확인해 주세요, 배송지와 연락처",
+  "a word about the app": "이번 주에 장 볼 것을 미리 적어 두면 편해요",
+  "name of the group": "국수",
+  "word to search for": "제철 과일",
+  "place in the list": "1",
+  "searched word": "고구마"
+ },
+ "samples": {
+  "Product card, phone": {
+   "name of the product": [
+    {
+     "en": "Soft noodles in clear broth, for two people",
+     "ko": "맑은 국물에 말아 먹는 부드러운 칼국수, 두 사람이 먹기 좋은 양"
+    }
+   ],
+   "kind of delivery": [
+    {
+     "en": "By parcel",
+     "ko": "택배 배송"
+    }
+   ],
+   "label": [
+    {
+     "en": "Exclusive",
+     "ko": "단독 상품"
+    }
+   ]
+  },
+  "Ranked product, desktop": {
+   "name of the product": [
+    {
+     "en": "Soft noodles in clear broth, for two people",
+     "ko": "맑은 국물에 말아 먹는 부드러운 칼국수"
+    }
+   ]
+  },
+  "Bar at the foot of a product page, phone": {
+   "a word about delivery": [
+    {
+     "en": "Check before you order: address and phone",
+     "ko": "주문 전에 확인해 주세요, 배송지와 연락처"
+    }
+   ]
+  },
+  "Top of the best sellers, phone": {
+   "a word about the app": [
+    {
+     "en": "Write down this week's groceries",
+     "ko": "이번 주에 장 볼 것을 미리 적어 두면 편해요"
+    }
+   ]
+  },
+  "Group of products, phone": {
+   "name of the group": [
+    {
+     "en": "Noodles",
+     "ko": "국수"
+    }
+   ]
+  },
+  "Suggested search, phone": {
+   "word to search for": [
+    {
+     "en": "Fruit in season",
+     "ko": "제철 과일"
+    }
+   ]
+  },
+  "Rising search, phone": {
+   "searched word": [
+    {
+     "en": "Sweet potato",
+     "ko": "고구마"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Product card, phone": {
+   "1": {
+    "picture": "noodles"
+   },
+   "2": {
+    "skip": true
+   }
+  },
+  "Ranked product, desktop": {
+   "1": {
+    "picture": "noodles"
+   }
+  },
+  "Bar at the foot of a product page, phone": {
+   "1": {
+    "icon": "truck"
+   }
+  },
+  "Group of products, phone": {
+   "1": {
+    "picture": "noodle-bowl"
+   }
+  },
+  "Suggested search, phone": {
+   "1": {
+    "picture": "pear"
+   }
+  }
+ }
+}

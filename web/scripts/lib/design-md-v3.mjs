@@ -17,7 +17,8 @@ export const CLAIM_GRAMMAR = "design-md-v3";
 
 const TYPO_FORWARD = { size: "fontSize", weight: "fontWeight", lineHeight: "lineHeight", tracking: "letterSpacing", letterSpacing: "letterSpacing", family: "fontFamily", use: "use" };
 const TYPO_INVERSE = { fontSize: "size", fontWeight: "weight", lineHeight: "lineHeight", letterSpacing: "tracking", fontFamily: "family", use: "use" };
-const COMPONENT_FORWARD = { bg: "backgroundColor", fg: "textColor", radius: "rounded", font: "typography" };
+/** The names a control's fields have in the front matter. */
+export const COMPONENT_FORWARD = { bg: "backgroundColor", fg: "textColor", radius: "rounded", font: "typography" };
 const COMPONENT_INVERSE = Object.fromEntries(Object.entries(COMPONENT_FORWARD).map(([a, b]) => [b, a]));
 /** Google component properties (spec §3.3). Any other component key is an OmD extension property. */
 export const GOOGLE_COMPONENT_PROPS = new Set(["backgroundColor", "textColor", "typography", "rounded", "padding", "size", "height", "width"]);

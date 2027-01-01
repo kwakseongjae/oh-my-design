@@ -19,7 +19,7 @@ import { elementsOf, findParts, STYLES } from "../../scripts/fill/page-read.mjs"
 import { refusalIn } from "../scripts/lib/robots.mjs";
 import { picture } from "../../scripts/fill/sweep.mjs";
 import { toCover } from "../../scripts/fill/veil.mjs";
-import { koreanOf, prepare, recordOf, sourceOf, textOf } from "../../scripts/fill/write.mjs";
+import { fromText, koreanOf, prepare, recordOf, sourceOf, textOf } from "../../scripts/fill/write.mjs";
 import { renderReference } from "../../scripts/design-md-v3/writer.mjs";
 import { comesBack, lucide } from "../scripts/lib/lucide.mjs";
 import { drawPart, type PartLook } from "@/lib/parts/draw";
@@ -77,6 +77,20 @@ describe("a part in words", () => {
     const said = (box: number[], runs: unknown[], more = {}) => ({ box, z: 2, text: { ...type, color: "#686868", runs, ...more } }), row = { ...said([0, 0, 300, 24], [[60, 2, 90, 20, "Phone in all ", 3], [205, 2, 30, 20, "0원", 3]]), children: [said([155, 2, 44, 20], [[155, 2, 44, 20, "598,400", 4]], { deco: "line-through" })] };
     expect(toLines(insideOf({ ...button, w: 300, h: 24, tree: row })).slice(1).map((l) => l.replace(/ after the one before.*/, "").replace(/ · [\d.]+px$/, "").trim())).toEqual(["- text (title): 16px/600 line 21px · #686868", "- text (number): 16px/600 line 21px · #686868 · line-through", "- text (price): 16px/600 line 21px · #686868"]);
   });
+  it("writes one frame that is painted in two layers once, when the reading says so, and tells the record", () => {
+    const frame = (z: number, x = 50) => ({ box: [x, 60, 100, 120], z, picture: "drawing", radius: 20 }), two = (x?: number) => ({ ...card, tree: { ...card.tree, children: [...card.tree.children, frame(8), frame(9, x)] } }), named = { shows: "thin frame", by: "the company" }, sweep = join(home, "sweep/form/sweep.json"), look = join(home, "read/look.json");
+    const of = (mark: object, x?: number) => { const was = [sweep, look].map((f) => readFileSync(f, "utf8")); writeFileSync(sweep, JSON.stringify({ ...JSON.parse(was[0]), parts: [button, two(x)] })); writeFileSync(look, JSON.stringify({ ...JSON.parse(was[1]), sweeps: { form: hashOf(sweep) } })); try { return read({ parts: [{ ...reading.parts[1], at: "form/2", marks: { 1: { shows: "food from above", by: "users" }, 2: named, 3: mark } }] }); } finally { writeFileSync(sweep, was[0]); writeFileSync(look, was[1]); } };
+    const frames = (c: { parts: { lines: string[] }[] }) => c.parts[0].lines.filter((l) => l.includes("thin frame")).length, once = of({ same: 2 }); expect(frames(of(named))).toBe(2); expect(once.wrong).toEqual([]); expect(frames(once)).toBe(1); expect(recordOf(once, { moved: [], ours: () => false, titles: [] } as never).proof).toContain("painted there in two layers of one frame and written once: 100 × 120px");
+    for (const [mark, x] of [[{ same: 2 }, 54], [{ same: 1 }], [{ same: 3 }], [{ same: 2, icon: "bell" }]] as [object, number?][]) expect(of(mark, x).wrong.join()).toContain("does not stand there with the same frame");
+  });
+  it("rounds what a round box cuts off only where it reaches into a corner of that box", () => {
+    const cut = (box: number[], radius: number | string = 16) => toLines(insideOf({ ...button, w: 400, h: 500, tree: { box: [0, 0, 400, 500], z: 1, fill: "#111111", radius: 16, children: [{ box, z: 2, picture: "photo", cut: { box: [0, 0, 400, 500], radius } }] } })).find((l) => l.includes("picture"))!;
+    expect(cut([0, 272, 400, 228])).toContain("corner 0px 0px 16px 16px"); expect(cut([0, 0, 400, 200])).toContain("corner 16px 16px 0px 0px"); expect(cut([200, 0, 200, 500])).toContain("corner 0px 16px 16px 0px"); expect(cut([360, 0, 40, 40])).toContain("corner 0px 16px 0px 0px");
+    // All over the box, a line's width inside it or past its edges: round all around, as before. In the middle of it: not at all.
+    for (const box of [[0, 0, 400, 500], [1, 1, 398, 498], [-20, -20, 440, 540]]) expect(cut(box)).toContain("corner 16px"); expect(cut([0, 0, 400, 500])).not.toContain("0px 0px"); expect(cut([0, 100, 400, 200])).not.toContain("corner");
+    // A box that is round above only leaves what stands at its foot square.
+    expect(cut([0, 272, 400, 228], "16 16 0 0")).not.toContain("corner"); expect(cut([0, 0, 400, 200], "16 16 0 0")).toContain("corner 16px 16px 0px 0px");
+  });
   it("names a published colour, and gives another one by its value", () => expect(toLines(insideOf(button), { color: (v: string) => (v === "#0a7f3f" ? "green" : undefined) })[0]).toContain("fill green"));
 });
 
@@ -103,6 +117,59 @@ describe("a reading is refused", () => {
     const look = join(home, "read/look.json"), old = readFileSync(look, "utf8"); expect(read().wrong).toEqual([]);
     writeFileSync(look, old.replace(/"form":"[0-9a-f]+"/, '"form":"0000"')); expect(compile(home).wrong.join()).toContain("swept again"); writeFileSync(look, old);
   });
+});
+
+describe("a control among the tokens", () => {
+  const sweep = () => join(home, "sweep/form/sweep.json"), look = () => join(home, "read/look.json"), on = (what: string, to: string, from = "none") => ({ on: "itself", what, from, to });
+  /** The made-up page once more, its button pressed and reached with the keyboard. */
+  const pressed = (states: object, more: object = {}, parts: object[] = [button, card]) => {
+    const was = [sweep(), look()].map((f) => readFileSync(f, "utf8")); writeFileSync(sweep(), JSON.stringify({ ...JSON.parse(was[0]), parts, states: { button: { words: "Sign in", w: 350, h: 48, hover: [], pressed: [], focus: [], ...states } } })); writeFileSync(look(), JSON.stringify({ ...JSON.parse(was[1]), sweeps: { form: hashOf(sweep()) } }));
+    try { return read({ colors: [...reading.colors, { at: POINTER, name: "made-up-orange", role: "accent", use: { en: "the accent", ko: "강조" } }], parts: [{ ...reading.parts[0], type: "button", ...more }] }); } finally { writeFileSync(sweep(), was[0]); writeFileSync(look(), was[1]); }
+  };
+  const shrinks = { pressed: [on("transform", "matrix(0.97, 0, 0, 0.97, 0, 0)")] }, ring = (style: string, colour = "rgba(0, 73, 162, 0.28)") => ({ focus: [on("outline-style", style), on("outline-color", colour, "rgb(255, 255, 255)"), on("outline-offset", "3px", "0px")] });
+  it("says how far it shrinks and which ring the company drew, beside the colours that change", () => {
+    const one = pressed({ ...shrinks, ...ring("solid") }); expect(one.wrong).toEqual([]); expect(one.parts[0].recipe).toMatchObject({ bg: "#0a7f3f", pressed: "scale 0.97", focus: "outline solid rgba(0, 73, 162, 0.28), offset 3px" });
+    expect(pressed({ pressed: [on("background-color", "rgb(0, 0, 0)"), ...shrinks.pressed] }).parts[0].recipe.pressed).toBe("bg #000000, scale 0.97");
+  });
+  it("does not take the browser's own ring, one without a colour, or a move that is no shrinking for a state of theirs", () => {
+    for (const states of [ring("auto"), ring("solid", "rgba(0, 0, 0, 0)"), { pressed: [on("transform", "matrix(1, 0, 0, 1, 0, -2)")] }]) expect(pressed(states).wrong.join()).toContain("needs a state that was read");
+  });
+  it("takes the place of one from another reading only when the reading says so, and then whole", () => {
+    const before = sourceOf("karrot").fm, name = Object.keys(before.tokens.components).find((k) => before.verification_v2.claims[`tokens.components.${k}.type`]?.method === "computed-style" && before.tokens.components[k].type === "button")!, old = before.tokens.components[name], of = (replaces?: boolean) => prepare("karrot", { ...pressed(shrinks, { name, replaces }), wrong: [] });
+    expect(of().problems.join()).toContain(`${name} is in the file already, from another reading`);
+    const { problems, made, moved } = of(true), side = JSON.parse(made!.sidecarJson).verification_v2, claims = Object.entries(side.claims as Record<string, { surface_id: string }>).filter(([k]) => k.startsWith(`components.${name}.`)); expect(problems.filter((p: string) => !/states stand only/.test(p))).toEqual([]);
+    const now = /^---\n([\s\S]*?)\n---\n/.exec(made!.designMd)![1].split(new RegExp(`^  ${name}:\\n`, "m"))[1].split(/^ {0,2}\S/m)[0]; expect(now).toContain("backgroundColor: '#0a7f3f'"); expect(now).toContain("pressed: scale 0.97"); expect(now.match(/^ {4}\w+/gm)!.map((k) => k.trim()).sort()).toEqual(["backgroundColor", "height", "pressed", "rounded", "size", "textColor", "type", "typography", "use"]);
+    expect(claims.length).toBeGreaterThan(5); for (const [, claim] of claims) expect(side.surfaces.find((s: { id: string }) => s.id === claim.surface_id).url).toBe("https://made-up.example/form");
+    const kept = moved!.find((m: { what: string }) => m.what === `\`${name}\`, as it was read before`)!; for (const [k, v] of Object.entries(old)) expect(kept.text).toContain(`- ${k}: ${v}`);
+  });
+  /** A white button with the words and the size of the green one, further down. */
+  const white = { ...button, id: 3, y: 380, tree: { ...button.tree, fill: "#ffffff", line: "1px solid #242428", children: [text([155, 13.5, 40, 21], "Sign in", { own: true, color: "#242428" })] } }, states = { ...shrinks, ...ring("solid") };
+  const recipeAt = (at: string, parts: object[], nodes?: number[]) => { const c = pressed({ ...states, ...(nodes ? { nodes } : {}) }, { at }, parts); return { wrong: c.wrong.join(), pressed: c.parts[0].recipe.pressed, focus: c.parts[0].recipe.focus }; }, its = { wrong: "", pressed: "scale 0.97", focus: "outline solid rgba(0, 73, 162, 0.28), offset 3px" };
+  it("has its states from the very one they were read on, not from another with its words and its size", () => {
+    const parts = [{ ...button, nodes: [11, 15] }, card, { ...white, nodes: [33] }]; expect(recipeAt("form/1", parts, [11, 10, 9])).toEqual(its); // The states may have been read on a like one, or on the button in the box that was cut out.
+    expect(recipeAt("form/1", parts, [15, 10])).toEqual(its); const other = recipeAt("form/3", parts, [11, 10, 9]); expect(other).toMatchObject({ pressed: undefined, focus: undefined }); expect(other.wrong).toContain("needs a state that was read");
+  });
+  it("has none from an earlier sweep that does not say which of two unlike ones was read", () => {
+    for (const at of ["form/1", "form/3"]) { const c = recipeAt(at, [button, card, white]); expect(c).toMatchObject({ pressed: undefined, focus: undefined }); expect(c.wrong).toContain("2 controls that look unlike"); }
+    // Inside another part the white one is as much in question; the same control seen twice is not, nor one on two lines.
+    const holding = (one: typeof button | typeof white) => ({ ...card, tree: { ...card.tree, children: [{ ...one.tree, box: [0, 200, 350, 48] }] } }); expect(recipeAt("form/1", [button, holding(white)]).wrong).toContain("2 controls that look unlike"); expect(recipeAt("form/1", [button, holding(button), { ...button, id: 4, y: 900 }])).toEqual(its);
+    const label = button.tree.children[0], lines = { ...button, tree: { ...button.tree, children: [{ ...label, box: [155, 3, 40, 42], text: { ...label.text, runs: [[155, 3, 40, 21, "Sign", 3], [155, 24, 40, 21, "in", 3]] } }] } }; expect(recipeAt("form/1", [lines, card])).toEqual(its); expect(recipeAt("form/1", [lines, card, white]).wrong).toContain("2 controls that look unlike");
+  });
+  it("leaves nothing of an earlier reading beside it when it takes its place, and the record says what went and where it was read", () => {
+    const name = "made-up-main", c = { ...pressed(shrinks, { name, replaces: true }), wrong: [] }, here = { url: "https://made-up.example/form", day: c.parts[0].from.date }, there = { url: "https://made-up.example/us", day: "2026-09-29" }, /* another place of this same reading */ file = { url: c.colors.at(-1)!.from.url, day: c.colors.at(-1)!.from.date };
+    const before = sourceOf("karrot"), v2 = before.fm.verification_v2, put = (k: string, value: string, { url, day }: typeof here, method: string, selector?: string) => {
+      const id = `was-${url.length}-${day}`; if (!v2.sources.some((s: { id: string }) => s.id === id)) { v2.surfaces.push({ id, kind: "product-surface", url, inspected: day }); v2.sources.push({ id, kind: "product-surface", url, captured: day }); } (before.fm.tokens.components[name] ??= {})[k] = value; v2.claims[`tokens.components.${name}.${k}`] = { surface_id: id, source_id: id, method, captured: day, ...(selector ? { selector } : {}) };
+    };
+    // Its kind was written from this very page, so the control is ours already; two of its states were not read here.
+    put("type", "button", here, "editorial"); put("bg", "#0a7f3f", here, "computed-style"); put("hover", "opacity 0.85", there, "computed-style", "a.start at :hover"); put("focus", "outline 3px #ffffff", file, "computed-style");
+    const first = prepare("karrot", c, { before }), fine = (problems: string[]) => problems.filter((p) => !/states stand only/.test(p)); expect(fine(first.problems)).toEqual([]);
+    const fields = (text: string) => text.split(new RegExp(`^ +${name}:\\n`, "m"))[1].split(/^ {0,4}\S/m)[0]; expect(fields(first.text!)).toContain("pressed: scale 0.97"); expect(fields(first.text!)).not.toMatch(/hover|focus/);
+    const side = JSON.parse(first.made!.sidecarJson).verification_v2; for (const k of ["hover", "focus"]) expect(side.claims[`components.${name}.${k}`]).toBeUndefined(); for (const list of ["surfaces", "sources"]) expect(side[list].map((x: { url: string }) => x.url)).not.toContain(there.url);
+    const { moved } = recordOf(c, first as never); expect(moved).toContain(`### From: \`${name}\`, as it was read before`); expect(moved).toContain("- hover: opacity 0.85 (2026-09-29, https://made-up.example/us, `a.start at :hover`)"); expect(moved).toContain(`- focus: outline 3px #ffffff (${file.day}, ${file.url})`); expect(moved).not.toContain("- bg:");
+    // The same reading once more has nothing left to take out.
+    const second = prepare("karrot", c, { before: fromText(first.text!), record: [readFileSync(join(process.cwd(), "references/karrot/.verification.md"), "utf8"), recordOf(c, first as never).proof, moved].join("\n") }); expect(fine(second.problems)).toEqual([]); expect(second.moved!.filter((m: { what: string }) => m.what.includes(name))).toEqual([]); expect(fields(second.text!)).toBe(fields(first.text!));
+  });
+  it("is the only kind of part that can", () => expect(read({ parts: [{ ...reading.parts[0], replaces: true }] }).wrong.join()).toContain("only a control"));
 });
 
 describe("a value the company publishes", () => {
@@ -203,7 +270,7 @@ const said = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt
 
 describe("the files that have parts", () => {
   /* by name, so that one that loses its whole list is missed */
-  it("are these, and each still has its list", () => expect([...withParts].sort()).toEqual(["29cm", "apple", "banksalad", "hyundai", "hyundaicard", "karrot", "krds", "lguplus", "linear.app", "naver", "nike", "notion", "samsung", "socar", "starbucks", "toss", "tossbank", "tving"]));
+  it("are these, and each still has its list", () => expect([...withParts].sort()).toEqual(["29cm", "apple", "banksalad", "channeltalk", "hyundai", "hyundaicard", "kakao", "karrot", "krds", "kurly", "lguplus", "linear.app", "naver", "nike", "notion", "samsung", "socar", "starbucks", "toss", "tossbank", "tving"]));
   it.each(withParts)("%s: every part reads back to the letter, under a heading of its own", (id) => {
     const md = readFileSync(join(REFERENCES, id, "DESIGN.md"), "utf8"), { parts } = readFile_(md), components = md.slice(md.indexOf("\n## Components\n"), md.indexOf("\n## ", md.indexOf("\n## Components\n") + 5)), headings = [...components.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
     expect(new Set(headings).size).toBe(headings.length); expect(components).toContain('"3 ×" in front of a line'); // how a list is read stands beside the lists
@@ -283,6 +350,11 @@ describe("icons and pictures", () => {
   it("draws a line where it was measured, inside the box, and says where a sign has no picture", () => {
     const { html } = draw(["- box: 60px × 34px · pad 8px 16px 9px · line 1px solid brand · corner round · shadow 0px 2px 4px 0px brand", "- box: 60px × 34px · line 0 | 0 | 2px solid rgba(0, 0, 0, 0.1) | 0"]);
     expect(html).toContain("outline:1px solid #0a7f3f;outline-offset:-1px;box-shadow:0px 2px 4px 0px brand"); expect(html).toContain("box-shadow:inset 0 -2px 0 0 rgba(0, 0, 0, 0.1)"); expect(draw(["- icon (own shape): 8px × 5px · brand"])).toMatchObject({ html: expect.not.stringContaining("#0a7f3f"), without: ["a sign of its own shape, 8px × 5px"] });
+  });
+  it("darkens a picture under light letters, unless it is dark enough as it is", () => {
+    const show = (more: object, ink = "#ffffff", own = false) => drawing(`- part: 300px × 200px\n  - picture (photo: ${own ? "person" : "man"} outdoors, wide, by the company): 300px × 200px\n    - text "Go": 14px/400 · ${ink}`, { ...look, ...(own ? { ours: { 1: { picture: "sky" } } } : {}) }, { icons: {}, stock: [{ name: "sky", words: ["man outdoors"], plain: false, ...more }] })!.html;
+    for (const own of [false, true]) { expect(show({}, "#ffffff", own)).toContain("brightness(.62)"); expect(show({ dark: true }, "#ffffff", own)).toContain('src="/stock/sky.webp"'); expect(show({ dark: true }, "#ffffff", own)).not.toContain("brightness"); expect(show({}, "#111111", own)).not.toContain("brightness"); }
+    expect(stock.pictures.filter((p: { dark?: boolean }) => p.dark).map((p) => p.name)).toEqual(["phone-outdoors"]);
   });
   it("gives a picture the size it has, and 800 when none is said", () => {
     const show = (more: object) => drawing("- part: 90px × 60px\n  - picture (photo: car on a road, wide, by the press): 90px × 60px", look, { icons: {}, stock: [{ name: "car", words: ["car"], plain: false, ...more }] })!.html; expect(show({ width: 1200, height: 800 })).toContain('width="1200" height="800"'); expect(show({})).toContain('width="800" height="800"');

@@ -1,0 +1,409 @@
+{
+ "read": "2027-01-01",
+ "opening": "Opening of the home page, desktop",
+ "colors": {
+  "canvas": "화면의 바탕",
+  "surface": "첫 화면의 정보 칸, 업종 탭의 바탕",
+  "foreground": "제목, 주 버튼, 비교표의 바탕",
+  "primary": "요금제의 이름과 가격, 테두리 버튼의 선, 비교표의 칸",
+  "rgba(0, 0, 0, 0.6)": "제목 아래 글, 글의 요약",
+  "rgba(0, 0, 0, 0.4)": "글의 날짜와 글쓴이",
+  "secondary": "고르지 않은 업종",
+  "chosen-tab": "고른 업종의 바탕",
+  "hairline": "첫 화면 탭 아래의 선",
+  "plan-edge": "요금제 카드의 테두리",
+  "own-column": "비교표에서 채널 세로줄의 글자",
+  "plan-highlight": "요금제의 일부 항목, 대부분 AI에 관한 줄",
+  "bezier-action": "베지어: 주 버튼, 고른 탭",
+  "bezier-on": "베지어: 고른 라디오 버튼, 켜진 스위치",
+  "bezier-danger": "베지어: 지우는 버튼"
+ },
+ "type": {
+  "opening-title": "여는 화면의 문장, 데스크톱",
+  "section-title": "구역 제목, 데스크톱",
+  "phone-section-title": "구역 제목, 휴대폰",
+  "plan-name": "요금제 이름",
+  "article-title": "글 제목, 휴대폰",
+  "marketing-body": "제목 아래 글, 데스크톱",
+  "button": "주 버튼의 글자",
+  "panel-text": "정보 칸의 글, 데스크톱",
+  "plan-button": "요금제 버튼의 글자",
+  "table-text": "비교표의 칸",
+  "article-text": "글의 요약, 날짜와 글쓴이",
+  "plan-line": "요금제에 든 것 하나",
+  "plan-group": "요금제 안 묶음의 이름"
+ },
+ "parts": {
+  "Opening of the home page, desktop": {
+   "title": "여는 화면, 데스크톱",
+   "use": "사진이 창을 가득 채웁니다. 파란 하늘 아래 휴대폰을 든 사람입니다. 왼쪽에 흰 문장 세 줄, 검은 알약 버튼, 연결되는 서비스의 작은 기호들, 짧은 한 줄이 놓입니다. 사진 위에는 뿌연 유리 같은 말풍선 둘이 묻고 답합니다.",
+   "on": "canvas"
+  },
+  "Main button, home page": {
+   "title": "주 버튼, 첫 화면",
+   "use": "첫 화면의 주 버튼입니다. 검은색에 양끝이 완전히 둥글고, 누르면 조금 작아집니다.",
+   "on": "#619ab8"
+  },
+  "Top bar, phone": {
+   "title": "상단 바, 휴대폰",
+   "use": "로고, 가입을 시작하는 작은 검은 버튼, 돋보기, 메뉴가 놓입니다.",
+   "on": "canvas"
+  },
+  "Industry tabs, desktop": {
+   "title": "업종 탭, 데스크톱",
+   "use": "아래에 어느 업종의 이야기를 둘지 고릅니다. 고른 것은 따뜻한 회색 바탕 위의 짙은 알약입니다.",
+   "on": "canvas"
+  },
+  "Plan, phone": {
+   "title": "요금제 카드, 휴대폰",
+   "use": "첫째 요금제입니다. 이름, 가격, 테두리 버튼 다음에 들어 있는 것을 묶음별로 적고, 줄마다 작은 기호를 둡니다. 그다음 요금제들은 버튼이 검은색입니다.",
+   "on": "canvas"
+  },
+  "Article in the list, phone": {
+   "title": "목록의 글, 휴대폰",
+   "use": "왼쪽에 글, 오른쪽에 작고 넓은 그림이 놓입니다. 제목과 요약은 두 줄씩이고, 길면 말줄임표로 끝납니다.",
+   "on": "canvas"
+  },
+  "Button, Bezier": {
+   "title": "버튼, 베지어",
+   "use": "시스템의 주 버튼이고, 글자 앞뒤에 기호를 둘 수 있습니다. 둘째 순위는 옅은 보라 바탕, 셋째는 바탕이 없습니다.",
+   "on": "canvas"
+  },
+  "Field with a label, Bezier": {
+   "title": "라벨이 있는 입력 칸, 베지어",
+   "use": "굵은 라벨과 설명을 여는 물음표, 입력 칸, 그 아래 회색 도움말 한 줄입니다.",
+   "on": "canvas"
+  },
+  "List item, Bezier": {
+   "title": "목록 항목, 베지어",
+   "use": "회색 기호, 이름, 그것을 설명하는 작은 글 두 줄입니다.",
+   "on": "canvas"
+  },
+  "Tabs, Bezier": {
+   "title": "탭, 베지어",
+   "use": "고른 탭은 보라이고 아래에 둥근 선이 있습니다. 오른쪽에는 같은 크기의 링크가 놓입니다.",
+   "on": "canvas"
+  },
+  "Radio buttons, Bezier": {
+   "title": "라디오 버튼, 베지어",
+   "use": "고른 것은 가운데가 흰 초록 고리이고, 나머지는 회색 고리입니다.",
+   "on": "canvas"
+  },
+  "Dialog before deleting, Bezier": {
+   "title": "지우기 전에 묻는 창, 베지어",
+   "use": "무언가를 지우기 전에 한 번 더 묻습니다. 예시에서는 문장 길이만큼 넓고, 취소 버튼 둘레에 옅은 보라색 선이 보입니다. 지우는 버튼은 빨갛고 맨 끝에 있습니다.",
+   "on": "#999999"
+  }
+ },
+ "slots": {
+  "what is new": "새로 나온 것 보기",
+  "sentence of the opening": "여는 문장",
+  "a word about the services": "여러 서비스와 연결",
+  "a word about the customers": "함께 쓰는 사람들",
+  "name of a person": "이름",
+  "question": "물어보는 말",
+  "name of the one who answers": "답하는 쪽",
+  "answer": "답하는 말",
+  "name of the plan": "메모 연습장",
+  "name of a group": "묶음 이름",
+  "first thing in the group": "묶음의 첫째 항목",
+  "thing in the plan": "들어 있는 항목",
+  "price of the plan": "예시 3천 원",
+  "title of the article": "글 제목",
+  "summary": "요약",
+  "date and writer": "2027년 1월 1일 · 편집팀",
+  "action": "추가",
+  "help": "회사에서 쓰는 이름을 적어 주세요",
+  "label": "이름",
+  "hint": "이름 입력",
+  "name of the item": "항목 이름",
+  "what it does": "항목 설명",
+  "link": "도움말",
+  "chosen tab": "전체",
+  "tab": "진행",
+  "last tab": "완료",
+  "second link": "설정",
+  "first choice": "자동",
+  "second choice": "밝게",
+  "third choice": "어둡게",
+  "what will happen": "지운 메모는 다시 불러올 수 없습니다. 계속하시겠어요?",
+  "what is asked": "메모를 지울까요?",
+  "way back": "취소",
+  "the action itself": "네, 메모를 지울게요"
+ },
+ "samples": {
+  "Opening of the home page, desktop": {
+   "sentence of the opening": [
+    {
+     "en": "Answer today's questions one by one, calmly",
+     "ko": "오늘 온 질문에 하나씩 차분하게 답해 보세요"
+    }
+   ],
+   "answer": [
+    {
+     "en": "Yes, we do. Shall I show you the way from the station?",
+     "ko": "네, 열려 있어요. 역에서 오는 길도 함께 알려 드릴까요?"
+    }
+   ],
+   "question": [
+    {
+     "en": "Are you open on Sunday too?",
+     "ko": "일요일에도 문을 여나요?"
+    }
+   ],
+   "name of a person": [
+    {
+     "en": "Guest",
+     "ko": "손님"
+    }
+   ],
+   "name of the one who answers": [
+    {
+     "en": "Front desk",
+     "ko": "안내 창구"
+    }
+   ],
+   "what is new": [
+    {
+     "en": "See what is new",
+     "ko": "새로 나온 것 보기"
+    }
+   ],
+   "a word about the services": [
+    {
+     "en": "Connected to other services",
+     "ko": "여러 서비스와 연결"
+    }
+   ],
+   "a word about the customers": [
+    {
+     "en": "People who use it together",
+     "ko": "함께 쓰는 사람들"
+    }
+   ]
+  },
+  "Plan, phone": {
+   "name of the plan": [
+    {
+     "en": "Notebook",
+     "ko": "메모 연습장"
+    }
+   ],
+   "name of a group": [
+    {
+     "en": "Notes",
+     "ko": "메모"
+    },
+    {
+     "en": "Sending",
+     "ko": "보내기"
+    },
+    {
+     "en": "Together",
+     "ko": "함께 쓰기"
+    }
+   ],
+   "first thing in the group": [
+    {
+     "en": "One blank notebook",
+     "ko": "빈 공책 한 권"
+    },
+    {
+     "en": "Share with your family",
+     "ko": "가족과 나눠 쓰기"
+    }
+   ],
+   "thing in the plan": [
+    {
+     "en": "Put in a photo",
+     "ko": "사진 붙이기"
+    },
+    {
+     "en": "Underline a line",
+     "ko": "중요한 줄에 밑줄 긋기"
+    },
+    {
+     "en": "Send it to a friend",
+     "ko": "친구에게 보내기"
+    },
+    {
+     "en": "Leave a comment",
+     "ko": "댓글 남기기"
+    }
+   ],
+   "price of the plan": [
+    {
+     "en": "Example ₩3,000",
+     "ko": "예시 3천 원"
+    }
+   ]
+  },
+  "Article in the list, phone": {
+   "title of the article": [
+    {
+     "en": "A year of answering by hand, in short notes",
+     "ko": "일 년 동안 손으로 답하며 배운 것들을 모았습니다"
+    }
+   ],
+   "summary": [
+    {
+     "en": "Short notes from the people who read and answer every day",
+     "ko": "날마다 읽고 답하는 사람들이 그때그때 적어 둔 짧은 메모를 골라 실었습니다"
+    }
+   ]
+  },
+  "Button, Bezier": {
+   "action": [
+    {
+     "en": "Add",
+     "ko": "추가"
+    }
+   ]
+  },
+  "Field with a label, Bezier": {
+   "label": [
+    {
+     "en": "Name",
+     "ko": "이름"
+    }
+   ],
+   "hint": [
+    {
+     "en": "Your name",
+     "ko": "이름 입력"
+    }
+   ],
+   "help": [
+    {
+     "en": "Please write the name you use at work",
+     "ko": "회사에서 쓰는 이름을 적어 주세요"
+    }
+   ]
+  },
+  "List item, Bezier": {
+   "name of the item": [
+    {
+     "en": "When a note comes in",
+     "ko": "새 메모가 왔을 때"
+    }
+   ],
+   "what it does": [
+    {
+     "en": "A friend sent a note, a family member wrote on an old one, or a note put aside has come back to the top of the list",
+     "ko": "친구가 메모를 보냈거나, 가족이 지난 메모에 글을 덧붙였거나, 미뤄 둔 메모가 다시 맨 위로 올라온 때입니다"
+    }
+   ]
+  },
+  "Tabs, Bezier": {
+   "chosen tab": [
+    {
+     "en": "All",
+     "ko": "전체"
+    }
+   ],
+   "tab": [
+    {
+     "en": "Active",
+     "ko": "진행"
+    }
+   ],
+   "last tab": [
+    {
+     "en": "Done",
+     "ko": "완료"
+    }
+   ],
+   "link": [
+    {
+     "en": "Help",
+     "ko": "도움말"
+    }
+   ],
+   "second link": [
+    {
+     "en": "Setup",
+     "ko": "설정"
+    }
+   ]
+  },
+  "Radio buttons, Bezier": {
+   "first choice": [
+    {
+     "en": "Auto",
+     "ko": "자동"
+    }
+   ],
+   "second choice": [
+    {
+     "en": "Bright",
+     "ko": "밝게"
+    }
+   ],
+   "third choice": [
+    {
+     "en": "Dim",
+     "ko": "어둡게"
+    }
+   ]
+  },
+  "Dialog before deleting, Bezier": {
+   "what is asked": [
+    {
+     "en": "Delete this note?",
+     "ko": "메모를 지울까요?"
+    }
+   ],
+   "what will happen": [
+    {
+     "en": "A deleted note cannot be brought back. Would you like to go on?",
+     "ko": "지운 메모는 다시 불러올 수 없습니다. 계속하시겠어요?"
+    }
+   ],
+   "way back": [
+    {
+     "en": "Back",
+     "ko": "취소"
+    }
+   ],
+   "the action itself": [
+    {
+     "en": "Yes, delete it",
+     "ko": "네, 메모를 지울게요"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Opening of the home page, desktop": {
+   "1": {
+    "picture": "phone-outdoors"
+   },
+   "3": {
+    "icon": "image"
+   },
+   "5": {
+    "icon": "message-circle"
+   },
+   "6": {
+    "icon": "message-square"
+   },
+   "7": {
+    "icon": "music-2"
+   },
+   "8": {
+    "icon": "sparkles"
+   },
+   "9": {
+    "skip": true
+   },
+   "10": {
+    "skip": true
+   }
+  },
+  "Article in the list, phone": {
+   "1": {
+    "picture": "shapes"
+   }
+  }
+ }
+}

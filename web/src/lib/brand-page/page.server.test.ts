@@ -131,8 +131,8 @@ describe("every brand page", () => {
   });
 
   it("keeps the sizes it cannot draw, as numbers", () => {
-    // Ten sizes are recorded and one names a face and a weight: six are shown, not one.
-    for (const [id, n] of [["laftel", 6], ["kakao", 6]] as const) expect(pages.find(({ page }) => page.id === id)!.page.type!.rows, id).toHaveLength(n);
+    // Ten sizes are recorded and one names a face and a weight: six are shown, not one. Kakao was read from whole pages, which shows twelve.
+    for (const [id, n] of [["laftel", 6], ["kakao", 12]] as const) expect(pages.find(({ page }) => page.id === id)!.page.type!.rows, id).toHaveLength(n);
   });
 
   it("offers a stand-in only for a face a visitor cannot use, with the code that says it is one", () => {

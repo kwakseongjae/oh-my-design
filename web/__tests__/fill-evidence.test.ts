@@ -226,10 +226,28 @@ describe("a site is asked before every request", () => {
   it("by one set of rules", () => { const dir = resolve(__dirname, "../../scripts/fill"); expect(existsSync(join(dir, "robots.mjs"))).toBe(false); for (const f of readdirSync(dir).filter((f) => /\.mjs$/.test(f))) expect([f, /(?<![\w.])fetch\(/.test(readFileSync(join(dir, f), "utf8"))]).toEqual([f, false]); });
 });
 
+describe("a field that was measured on something else", () => {
+  const before = sourceOf("karrot").fm, claims = before.verification_v2.claims as Record<string, Any>, [name, k] = Object.entries(before.tokens.components as Record<string, Any>).flatMap(([n, x]) => Object.keys(x).filter((f) => !["type", "use", "states"].includes(f) && claims[`tokens.components.${n}.${f}`]?.selector).map((f) => [n, f]))[0], at = `components.${name}.${k}`, old = claims[`tokens.${at}`];
+  const drop = (drops: object[], record?: string) => prepare("karrot", compile({ drops }), { record }) as Any;
+  it("goes to the record with its place and the reason, and the rest of the control stays", () => {
+    const made = drop([{ at, why: "It was read on an empty box." }]); expect(made.problems).toEqual([]); const now = sourceOf("karrot").fm.tokens.components[name], left = (parseV3(made.made.designMd) as Any).frontmatter.components[name], was = (parseV3(readFileSync(resolve(__dirname, "../references/karrot/DESIGN.md"), "utf8")) as Any).frontmatter.components[name];
+    expect(Object.keys(was).length - Object.keys(left).length).toBe(1); for (const [f, v] of Object.entries(left)) expect(was[f]).toEqual(v); expect(Object.keys(JSON.parse(made.made.sidecarJson).verification_v2.claims).filter((p) => p.startsWith(`components.${name}.`))).toHaveLength(Object.keys(claims).filter((p) => p.startsWith(`tokens.components.${name}.`)).length - 1);
+    const { what, text } = made.moved.find((m: Any) => m.what.endsWith(", taken out")); expect(what).toBe(`\`${name}\`, ${k}, taken out`); expect(text).toContain(`- ${k}: ${now[k]} (${old.captured}, `); expect(text).toContain(`\`${old.selector}\``); expect(text).toContain("It was read on an empty box.");
+  });
+  it("needs a reason, is a value of a control, and has to be there or in the record", () => {
+    expect(drop([{ at }]).problems.join()).toContain("needs the reason"); for (const other of [`components.${name}.use`, "components.nobody.height", "colors.primary"]) expect(drop([{ at: other, why: "x" }]).problems.join()).toContain("is no value of a control");
+    const gone = `components.${name}.nothing`; expect(drop([{ at: gone, why: "x" }]).problems.join()).toContain("to take out"); const record = readFileSync(resolve(__dirname, "../references/karrot/.verification.md"), "utf8"); expect(drop([{ at: gone, why: "x" }], `${record}\n### From: \`${name}\`, nothing, taken out\n`).problems).toEqual([]);
+  });
+});
+
 describe("a state in words", () => {
   const say = (...list: [string, string, string?][]) => compiler.stateWords(list.map(([what, to, on = "itself"]) => ({ on, what, from: "0px", to })));
   it("is no change only when nothing was measured", () => { expect(say()).toBe("no change"); expect(say(["border-top-width", "2px"])).toBe("line 2px wide at the top"); expect(say(["something-new", "1"])).toBeNull(); });
   it("that there are no words for is left out of the file and told", () => { folder({ page: { states: { button: { words: "Go", w: 10, h: 10, pressed: [{ on: "itself", what: "something-new", from: "0", to: "1" }], focus: [] } } } }); const c = compile({ states: { button: ["form"] } }); expect(c.unsaid.join()).toContain("something-new"); expect(JSON.stringify(c.states)).not.toContain("something-new"); expect(JSON.stringify(c.states)).toContain("no change"); folder(); });
+  it("names the one it was read on, where another has the same words", () => {
+    folder({ page: { states: { button: { words: "Go", w: 10, h: 10, pressed: [], focus: [] } } } }); const line = (button: Any) => { const c = compile({ states: { button: [button] } }); expect(c.wrong).toEqual([]); return (prepare("karrot", c) as Any).text.split("\n").find((l: string) => l.startsWith('- Button "Go"')); }, [plain, named] = [line("form"), line({ at: "form", is: "the black button of a plan" })];
+    expect(plain).toContain('- Button "Go", 10 × 10px'); expect(named).toContain('- Button "Go", the black button of a plan, 10 × 10px'); expect(compile({ states: { button: [{ at: "form", is: "the #123456 button" }] } }).wrong.join()).toContain("somebody typed"); folder();
+  });
   it("says all of it", () => {
     expect(say(["border-top-width", "2px"], ["border-bottom-width", "2px"], ["border-top-color", "rgb(0, 0, 0)"], ["border-bottom-color", "rgb(0, 0, 0)"])).toBe("line 2px wide, line #000000"); expect(say(["border-top-color", "rgb(0, 0, 0)"], ["border-bottom-color", "rgb(255, 255, 255)"])).toBe("line #000000 at the top, line #ffffff at the foot");
     expect(say(["outline-color", "rgb(0, 0, 0)"])).toBe("ring #000000"); expect(say(["background-color", "rgb(0, 0, 0)", "around 1"])).toBe("fill of its box #000000"); expect(say(["border-bottom-color", "rgb(0, 0, 0)", "around 2"])).toBe("line of its box #000000 at the foot");

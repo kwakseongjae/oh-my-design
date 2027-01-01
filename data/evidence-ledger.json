@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 455,
-  "sources": 4228,
+  "sources": 4240,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
     "official-doc": 2005,
-    "product-surface": 1798
+    "product-surface": 1810
   },
   "references": {
     "1111": {
@@ -2862,14 +2862,38 @@
       ]
     },
     "channeltalk": {
-      "checked": "2026-10-16",
+      "checked": "2027-01-01",
       "claims": 0,
       "sources": [
+        {
+          "id": "bezier-button-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "main--62bead1508281287d3c94d25.chromatic.com"
+        },
+        {
+          "id": "bezier-modal-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "main--62bead1508281287d3c94d25.chromatic.com"
+        },
         {
           "id": "bezier-official",
           "kind": "official-doc",
           "captured": "2026-07-12",
           "host": "github.com"
+        },
+        {
+          "id": "bezier-radio-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "main--62bead1508281287d3c94d25.chromatic.com"
+        },
+        {
+          "id": "blog-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "channel.io"
         },
         {
           "id": "channeltalk-component-index",
@@ -2896,15 +2920,21 @@
           "host": "channel.io"
         },
         {
-          "id": "home-probe-2026-10-16",
+          "id": "home-live-2027-01",
           "kind": "product-surface",
-          "captured": "2026-10-16",
+          "captured": "2027-01-01",
           "host": "channel.io"
         },
         {
           "id": "home-states",
           "kind": "product-surface",
           "captured": "2026-09-17",
+          "host": "channel.io"
+        },
+        {
+          "id": "pricing-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
           "host": "channel.io"
         },
         {
@@ -11064,7 +11094,7 @@
       ]
     },
     "kakao": {
-      "checked": "2026-12-29",
+      "checked": "2027-01-01",
       "claims": 0,
       "sources": [
         {
@@ -11126,6 +11156,30 @@
           "kind": "official-doc",
           "captured": "2026-07-11",
           "host": "developers.kakao.com"
+        },
+        {
+          "id": "milestones-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.kakaocorp.com"
+        },
+        {
+          "id": "press-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.kakaocorp.com"
+        },
+        {
+          "id": "story-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.kakaocorp.com"
+        },
+        {
+          "id": "talk-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.kakaocorp.com"
         }
       ]
     },
@@ -13020,9 +13074,15 @@
       ]
     },
     "kurly": {
-      "checked": "2026-12-29",
+      "checked": "2027-01-01",
       "claims": 0,
       "sources": [
+        {
+          "id": "best-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.kurly.com"
+        },
         {
           "id": "category-live",
           "kind": "product-surface",
@@ -13036,9 +13096,21 @@
           "host": "www.kurly.com"
         },
         {
+          "id": "goods-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.kurly.com"
+        },
+        {
           "id": "home-live",
           "kind": "product-surface",
           "captured": "2026-07-13",
+          "host": "www.kurly.com"
+        },
+        {
+          "id": "home-live-2027-01",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
           "host": "www.kurly.com"
         },
         {
@@ -13060,16 +13132,16 @@
           "host": "www.kurly.com"
         },
         {
-          "id": "new-products-probe-2026-10-16",
-          "kind": "product-surface",
-          "captured": "2026-10-16",
-          "host": "www.kurly.com"
-        },
-        {
           "id": "pretendard-license",
           "kind": "license",
           "captured": "2026-07-13",
           "host": "github.com"
+        },
+        {
+          "id": "search-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-01",
+          "host": "www.kurly.com"
         }
       ]
     },

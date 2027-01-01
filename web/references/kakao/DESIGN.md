@@ -11,6 +11,9 @@ colors:
   muted: '#888888'
   surface: '#eeeeee'
   border: '#dbdbdb'
+  surface-card: '#f3f3f3'
+  foreground-secondary: '#666666'
+  hairline: '#e6e6e6'
 typography:
   display:
     fontSize: 63px
@@ -76,14 +79,14 @@ typography:
     lineHeight: 51.84px
     letterSpacing: '-0.8px'
     fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
-    use: KakaoTalk page section title
+    use: title of the featured story on a desktop, section title of the KakaoTalk page
   service-heading:
     fontSize: 26px
     fontWeight: 700
     lineHeight: 36px
     letterSpacing: '-0.6px'
     fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
-    use: KakaoTalk page story title
+    use: title of a story card on a desktop, story title of the KakaoTalk page
   service-body:
     fontSize: 16px
     fontWeight: 400
@@ -115,6 +118,89 @@ typography:
     lineHeight: 20px
     fontFamily: Pretendard, sans-serif
     use: developers.kakao.com lists
+  page-title:
+    fontSize: 53.82px
+    fontWeight: 700
+    lineHeight: 66px
+    letterSpacing: '-1px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: title of the story page, desktop
+  year:
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 40px
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: year of the history
+  press-title:
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 32px
+    letterSpacing: '-0.6px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: title of the press release at the top
+  phone-card-title:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 26px
+    letterSpacing: '-0.5px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: title of a story card, phone
+  tag:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 26px
+    letterSpacing: '-0.5px'
+    fontFamily: KakaoSmall, Lexend, Noto Sans KR, sans-serif
+    use: tags of a story card, desktop
+  row-title:
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 24px
+    letterSpacing: '-0.5px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: title in the list of press releases
+  month:
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 32px
+    letterSpacing: '-0.5px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: month of the history
+  history-line:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 22px
+    letterSpacing: '-0.2px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: one thing that happened
+  press-text:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: '-0.2px'
+    fontFamily: KakaoSmall, Lexend, Noto Sans KR, sans-serif
+    use: first lines of a press release
+  button:
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 21px
+    letterSpacing: '-0.2px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: word of the grey button
+  phone-tag:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: '-0.2px'
+    fontFamily: KakaoSmall, Lexend, Noto Sans KR, sans-serif
+    use: tags of a story card, phone
+  press-date:
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 18px
+    letterSpacing: '-0.2px'
+    fontFamily: KakaoBig, Be Vietnam Pro, IBM Plex Sans KR, sans-serif
+    use: date of a press release
 rounded:
   login: 12px
   marketing: 16px
@@ -148,7 +234,6 @@ components:
     hover: 'bg #f3f3f3'
     pressed: 'bg #f3f3f3'
     focus: 'bg #f3f3f3'
-    states: 'light and dark theme variants; hover and pressed bg #f3f3f3 in the 2026-07-11 capture on three corporate pages and again on 2026-09-29 with :hover and :active matched; keyboard focus (Tab stop 4, :focus-visible matched) fills bg #f3f3f3 beside the browser default ring (outline auto); the fill stayed after focus moved on, which suggests a script-applied current-item state (a lead, not a finding)'
     use: top-level corporate menu trigger
   search-control:
     type: button
@@ -159,7 +244,6 @@ components:
     typography: 14px / 400 / KakaoSmall
     hover: 'bg #eeeeee'
     pressed: 'bg #eeeeee'
-    states: 'hover and pressed bg #eeeeee, measured 2026-09-29 on the corporate home with :hover and :active matched and sampled 2026-07-11 on the search, language and theme buttons of the corporate pages; keyboard focus draws only the browser default ring (outline auto), so no focus value is declared; the search input opens in a layer behind a click and was not measured'
     use: corporate-site circular search control; the language and theme toggles share the same 36px circle
   dark-marketing-tag:
     type: badge
@@ -172,7 +256,6 @@ components:
     typography: 13px / 700 / KakaoSmall
     hover: bg rgba(17, 17, 17, 0.75)
     pressed: bg rgba(17, 17, 17, 0.75)
-    states: hover and pressed bg rgba(17, 17, 17, 0.75), sampled 2026-07-11 and confirmed 2026-09-29 with :hover and :active matched; border and label stay as at rest; keyboard focus draws only the browser default ring (outline auto), so no focus value is declared
     use: dark corporate marketing tag/CTA label
   milestone-filter:
     type: button
@@ -183,7 +266,6 @@ components:
     height: 44px
     typography: 16px / 700 / KakaoBig
     pressed: 'bg #dfdfdf'
-    states: 'selected filter captured; pressed bg #dfdfdf from one 2026-07-11 frame on the category combobox (surface-3::[data-omd-capture="15"]); hover and focus not sampled'
     use: milestone category filter
   footer-pill:
     type: button
@@ -193,7 +275,7 @@ components:
     padding: 10px 20px 12px
     height: 40px
     typography: 12px / 400 / KakaoSmall
-    states: 'default captured 2026-07-11 on the milestones page; on 2026-09-29 the same pill on the corporate home matched :hover and :active and kept bg #eeeeee and fg #000000, so there is no hover or pressed value to declare; keyboard focus draws only the browser default ring (outline auto)'
+    states: no change when pointed at or pressed
     use: corporate footer related-site pill
   marketing-download-cta:
     type: button
@@ -204,7 +286,6 @@ components:
     padding: 7px 13px 8px 30px
     height: 32px
     typography: 13px / 700 / KakaoSmall
-    states: default captured 2026-07-11 (home::[data-omd-capture="10"], 142 x 32, tracking -0.5px); on 2026-09-29 hover and pressed matched :hover and :active and left fill, border and label at rest, so no hover or pressed value is declared; keyboard focus draws only the browser default ring (outline auto), so no focus value is declared
     use: 'Corporate-home marketing download pill (a.btn_top.btn_down, 카카오톡 다운로드) beside the dark marketing tag; the only #fae100 element in the capture'
     pressed: no visible change (measured 2026-10-16) (:hover + :active)
   service-card:
@@ -216,7 +297,6 @@ components:
     typography: 30px / 700
     hover: icon opacity 1 via title ::after (24 x 24 SVG)
     pressed: icon opacity 1 via title ::after (24 x 24 SVG)
-    states: 'rest, hover and pressed measured 2026-09-29 with :hover and :active matched: the title ::after icon goes from opacity 0 to 1 and nothing recolours, moves or casts a shadow; keyboard focus draws only the browser default ring (outline auto), so no focus value is declared; fg and font are the title label (strong.title_service), not the anchor (#333333, 14px / 400 / KakaoBig); not in the 2026-07-11 capture'
     use: Corporate-home service card link (a.item_service) with a 120px service image, title and description
   milestone-service-link:
     type: button
@@ -226,7 +306,6 @@ components:
     typography: 14px / 400 / KakaoSmall
     hover: 'fg #111111'
     pressed: 'fg #111111'
-    states: 'default, hover and pressed sampled 2026-07-11 on three sibling links (surface-3 captures 21, 22 and 23), each fg #333333 to #111111, the dark-marketing colour; focus not sampled (the 2026-09-29 probe covered the corporate home only)'
     use: Milestones-page service-name text link (a.link_service in li.item_service, 35 in the list); line height 24.92px, tracking -0.2px
   culture-carousel-control:
     type: button
@@ -336,16 +415,18 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Kakao is a mobile-life platform whose identity is built around making communication and everyday services feel immediately approachable. Yellow, speech-bubble symbolism, friendly proprietary type, and compact Korean language create recognition before a person reads a product name. That familiarity spans many services, but it is not one transferable UI kit: the corporate site uses KakaoBig and KakaoSmall with black, white, and marketing yellow; Kakao Login is a regulated integration component; and Kakao Developers uses Pretendard only for documentation chrome. Correct reuse begins by naming the surface and relationship being designed.
+Kakao's company site sets heavy black titles on white, puts stories on pale grey cards and marks the chosen thing with a black pill; colour comes from pictures and small signs.
 
-The clean-slate rule is therefore surface identity first: name whether a value belongs to corporate marketing, the official login integration, or documentation chrome before reusing it.
+The pages are white and wide apart. In a list a story is a pale grey card without a line or a shadow: a small coloured sign and a white label at the top, a heavy title, a row of tags, and a picture that fills the foot from edge to edge. The word chosen in the menu and the topic chosen in a row stand white on a black pill; the other topics are pale grey pills. Titles are Kakao Big Sans, set heavy and a little tight; longer text is Kakao Small Sans in dark grey. On these pages Kakao's yellow was seen in pictures, such as the speech bubbles at the head of the page about KakaoTalk.
 
-**Key Characteristics:**
-- Corporate fonts: KakaoSmall 133 visible uses; KakaoBig 49
-- Developers docs font: Pretendard 1,339 visible uses, documentation chrome only
-- Login compliance: `#fee500`, black symbol, black 85% label, 12px radius, each OS's own system face at 30Pt
-- Both corporate faces are free to install under OFL-1.1 since 2025
-- Corporate marketing yellow `#fae100` remains distinct from login yellow
+- In the lists of stories a card has its words above and its picture below, and the picture touches the edges of the card. The featured story stands side by side on a desktop and has its picture on top on a phone.
+- What is chosen is black with white words, in the menu, in the row of topics and on the story page of both widths.
+- Small signs with depth and several colours stand beside the title of two pages: a cone for the stories, which also marks the label of each story card, and a map for the history.
+- The history is one thin line with a black dot for each year. Under the year 2026 three items were seen, each in two lines, and below them a grey pill with the word for more.
+
+This is our reading of the screens, not the company's own words.
+
+Read on 1 January 2027 on www.kakaocorp.com, the site of the company: the story page on a desktop and on a phone, and the press releases, the history and the page about KakaoTalk on a phone. Its home page plays an opening film and could not be read. These pages tell about the company and are not screens of its services. The KakaoTalk app was not opened. kakao.com and daum.net, and the gift, shopping, map and emoticon sites, do not let robots read them.
 
 ### Primary tasks
 
@@ -382,6 +463,21 @@ These are official service and stakeholder contexts, not invented demographic pe
 - **A developer integrating Kakao Login:** needs exact compliance rules for symbol, color, type, label, and relative emphasis so the integration remains trustworthy.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the pages, label on a card
+- `surface-card` (`#f3f3f3`): story card, topic that is not chosen
+- `surface` (`#eeeeee`): grey buttons of the history and the footer, line of the history
+
+**Text**
+- `foreground` (`#333333`): lines of the history, text of a press release
+- `foreground-secondary` (`#666666`): tags, text about a service, topic that is not chosen
+- `muted` (`#888888`): links of the footer, line above it
+
+**Lines**
+- `hairline` (`#e6e6e6`): line under a row of the phone footer
 
 ### Kakao Login compliance
 - **Container** (`#fee500`): mandatory login-button background.
@@ -469,6 +565,19 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 - The Login guide requires the symbol and label zones to remain intact when widening the container; expand left and right equally.
 - When scaling the whole Login button, preserve symbol/label proportions and keep the label height at no more than one third of the container height.
 
+### Columns and margins
+
+- www.kakaocorp.com/page/story/kakao-story, 1440 wide: content 1296px; 72px from the edge; 80px between blocks; pictures covered 27% of the page when it was read
+- www.kakaocorp.com/page/presskit/press-release, 390 wide: content 350px; 20px from the edge; pictures covered 9% of the page when it was read
+- www.kakaocorp.com/page/about/milestones, 390 wide: content 362px; 14px from the edge; 36px between blocks; pictures covered 2% of the page when it was read
+- www.kakaocorp.com/page/service/service/KakaoTalk, 390 wide: content 342px; 24px from the edge; 144px between blocks; pictures covered 20% of the page when it was read
+- www.kakaocorp.com/page/story/kakao-story, 390 wide: content 362px; 14px from the edge; 20, 72px between blocks; pictures covered 33% of the page when it was read
+
+### Pictures
+
+- Photo, in Story card, desktop; Featured story, desktop: Photos and stills of Kakao's own stories, often with large letters set into the picture; they end at the rounded corners of the card.
+- Drawing, in titles and story cards: Small signs with depth in several colours: a cone for the stories and a map for the history.
+
 ### Responsive Behavior
 
 The corporate pages are responsive, but this run does not promote universal breakpoints. For the Login button, follow the official proportional resizing rule: extend both sides equally when widening, preserve symbol/label zones, and use the shortened label if a smaller format is required.
@@ -484,6 +593,128 @@ No exact motion duration or easing token is promoted. Preserve focus and hover c
 On 2026-09-29 all six probed corporate-home controls computed `transition: all 0s`: their hover, pressed and focus changes are instant, not animated.
 
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Row of topics, desktop
+
+Chooses the topic of the stories below. The chosen one is black, the others are pale grey.
+
+- part: 1296px × 61px · pad 10px 626.7px 0px 0px · gap 8px · row
+  - box: 77.4px × 51px · content in the middle · row · fill #000000 · corner round
+    - text "전체": 17px/400 line 27px track -0.5px · canvas
+  - box: 77.4px × 51px · content in the middle · row · fill surface-card · corner round
+    - text "비전": 17px/400 line 27px track -0.5px · foreground-secondary
+  - box: 77.4px × 51px · content in the middle · row · fill surface-card · corner round
+    - text "기술": 17px/400 line 27px track -0.5px · foreground-secondary
+  - box: 92.1px × 51px · content in the middle · row · fill surface-card · corner round
+    - text "서비스": 17px/400 line 27px track -0.5px · foreground-secondary
+  - box: 80.4px × 51px · content in the middle · row · fill surface-card · corner round
+    - text "ESG": 17px/400 line 27px track -0.5px · foreground-secondary
+  - box: 77.4px × 51px · content in the middle · row · fill surface-card · corner round
+    - text "크루": 17px/400 line 27px track -0.5px · foreground-secondary
+  - box: 139.2px × 51px · content in the middle · row · fill surface-card · corner round
+    - text "브랜드 리소스": 17px/400 line 27px track -0.5px · foreground-secondary
+
+### Story card, desktop
+
+One story. Three stand side by side on a white ground. The sign and the label say what it is about, and the title takes up to three lines. The tags stay in one line, and the last one ends in dots when there is no room. At the foot a picture fills the card from edge to edge. 3 stand beside each other.
+
+- part: 408px × 502px · pad 32px 0px 0px · gap 16px · fill surface-card · corner 16px
+  - row: gap 8px · pushed apart after 2 · set in 32px 42px
+    - picture (drawing: cone in many colours, square, by the company): 36px × 36px
+    - box: 52.9px × 36px · content in the middle · row · fill canvas · corner 8px
+      - text (topic): press-text line 36px · #000000
+    - icon (ellipsis-vertical, light): 4px × 20px · foreground
+  - text (title of the story): service-heading · #000000 · 3 lines · set in 32px 32px
+  - row: gap 8px · set in 32px 32px · 32px after the one before
+    - 5 × text (tag): tag · foreground-secondary
+  - picture (photo: people at work, wide, by the company): full × 229px · corner 0px 0px 16px 16px · 23px after the one before
+
+### Featured story, desktop
+
+A white card as wide as the content of the page, on a pale grey band: words at the left, a picture over the right half and more.
+
+- part: 1296px × 416px · pad 0px 0px 0px 40px · pushed apart · row · fill canvas · corner 24px
+  - column: gap 19px
+    - row: full · gap 12px · pushed apart after 2
+      - picture (drawing: cone in many colours, square, by the company): 46px × 46px · ground canvas
+      - box: 70px × 42px · content in the middle · row · fill surface-card · corner 8px
+        - text (topic): press-text line 42px · #000000
+      - icon (ellipsis-vertical, light): 4px × 20px · foreground
+    - text (title of the story): service-title · #000000 · 3 lines
+    - row: gap 8px · 89.4px after the one before
+      - 5 × text (tag): tag · foreground-secondary
+  - picture (photo: people talking, wide, by the company): 741px × 416px · corner 0px 24px 24px 0px
+
+### Top bar, desktop
+
+The name at the left, six words in the middle and three signs at the right. The section one is in stands on a black pill.
+
+- part: 1440px × 72px · pad 0px 79.5px 0px 72px · gap 54px · row · fill canvas
+  - logo (wordmark): 72px × 22.5px · #1e1e1e
+  - 4 × text "소개 | AI | 기술과 서비스 | 지속가능성": 17px/400 line 27px · #000000 · 247.1px after the one before
+  - box: 62.4px × 37px · pad 4px 0px 6px · content in the middle · row · fill #000000 · corner round · 38px after the one before
+    - text "소식": 17px/400 line 27px · canvas
+  - text "투자정보": 17px/400 line 27px track -0.5px · #000000 · 38px after the one before
+  - icon (arrow-up-right, regular): 8.5px × 8px · #000000 · 1.5px after the one before
+  - icon (search, light): 21px × 21px · #000000 · 254.6px after the one before
+  - icon (globe, light): 22px × 22px · #000000 · 30.4px after the one before
+  - icon (moon, light): 20px × 21px · #000000 · 30.3px after the one before
+
+### Top bar, phone
+
+The name, a magnifying glass and the menu, on white.
+
+- part: 390px × 58px · pad 0px 23px 0px 20px · gap 25px · pushed apart after 1 · row · fill canvas
+  - logo (wordmark): 60.5px × 19px · #1e1e1e
+  - icon (search, light): 19.5px × 19.5px · #000000
+  - icon (menu, light): 18px × 17px · #000000
+
+### Feature of a service, phone
+
+On the page where the company presents KakaoTalk: a title and three grey lines in the middle, and under them one screen in a black frame.
+
+- part: 342px × 621.6px · gap 25px
+  - text (name of the feature): service-heading line 35.88px · #000000 · 2 lines · centre
+  - text (what it does): service-body · foreground-secondary · 3 lines · centre
+  - picture (drawing: framed list of conversations, tall, by the company): 186px × 393.8px · corner 17px · centre · 48px after the one before
+
+### See more button, phone
+
+A grey pill with a small chevron, under the first items of a year in the history.
+
+- part: 99.6px × 42px · content in the middle · gap 7px · row · fill surface · corner round
+  - text "더보기": button · #000000
+  - icon (chevron-down, light): 13px × 6.5px · foreground
+
+### Footer row that opens, phone
+
+A group of links, closed: its name, a small chevron and a thin line below.
+
+- part: 350px × 52.9px · pad 15.6px 13px 17.5px 0px · pushed apart · row · line 0 | 0 | 1px solid hairline | 0
+  - text "카카오 그룹의 서비스": 13px/700 line 19.89px track -0.2px · #000000
+  - icon (chevron-down, light): 12px × 6.5px · muted
+
+### Name of the service, phone
+
+Under the top bar of the page about one service, between two fine lines.
+
+- part: 390px × 62px · pad top 15px bottom 18px left 20px · row · fill canvas · line 1px solid surface | 0 | 1px solid surface | 0
+  - text (name of the service): 18px/700 line 29px track -0.28px · #000000
+
+### Tag of a service, phone
+
+A grey pill with one word; several stand in a row. 4 stand beside each other, 6px apart.
+
+- part: 72.7px × 34px · content in the middle · row · fill surface · corner round
+  - text (tag): 13px/400 line 34px track -0.5px · #000000
+
+### Main button and field
+
+- Field "1", the box for a page number under the list of stories, of whose edge only the top and the foot were measured, 76 × 42px, desktop: hover: no change; focus: line #000000.
 
 ### Kakao Login Button
 - Background: `#fee500`
@@ -535,7 +766,6 @@ On 2026-09-29 all six probed corporate-home controls computed `transition: all 0
 - Padding: 7px 13px 8px 30px
 - Height: 32px
 - Font: 13px / 700 / KakaoSmall, tracking -0.5px
-- States: on 2026-09-29 hover and pressed (`:hover` and `:active` matched) left the fill, border and label as at rest, so the pill does not respond to the pointer. Keyboard focus shows only the browser's default ring.
 - Use: `카카오톡 다운로드` on the corporate home, paired with the dark marketing tag
 
 ### Milestone Filter
@@ -555,7 +785,6 @@ On 2026-09-29 all six probed corporate-home controls computed `transition: all 0
 - Padding: 10px 20px 12px
 - Height: 40px
 - Font: 12px / 400 / KakaoSmall
-- States: default captured on 2026-07-11. On 2026-09-29 the pill matched `:hover` and `:active` and kept bg `#eeeeee` and fg `#000000`: it has no pointer response. Keyboard focus shows only the browser's default ring. (Corrected 2026-09-29: earlier text said hover was "not retained", which read as a capture gap.)
 
 ### Service Card
 - Background: transparent
@@ -583,14 +812,6 @@ On 2026-09-29 all six probed corporate-home controls computed `transition: all 0
 
 ### Keyboard focus (2026-09-29)
 All six controls probed on the corporate home (navigation pill, search button, download pill, dark tag, service card, footer pill) draw the browser's default focus ring (`outline: auto`, rendered `#005fcc`). That ring is Chrome's, not Kakao's, so no component carries it as a focus value. The navigation pill is the only control that adds an authored change, its `#f3f3f3` fill.
-
----
-
-**Verified:** 2026-07-11 (verification v2, current corporate surfaces + rendered official Login guide); states re-measured 2026-09-29 by a live probe of the corporate home
-**Tier 1 sources:** https://www.kakaocorp.com/page/ https://www.kakaocorp.com/page/about/culture https://www.kakaocorp.com/page/about/milestones https://developers.kakao.com/docs/ko/kakaologin/design-guide
-**Tier 2 sources:** https://getdesign.md/kakao and https://styles.refero.design/?q=Kakao did not provide importable current Kakao records in this run.
-**Surface split:** corporate marketing uses KakaoBig/KakaoSmall; the Login component requires OS system type; Developers docs chrome uses Pretendard.
-**Conflicts unresolved:** none
 
 ### States
 
@@ -640,5 +861,3 @@ The tone changes by surface. Corporate and culture pages can be optimistic and c
 - “Use KakaoSmall for corporate body/control text; do not substitute Pretendard unless reproducing Developers documentation chrome.”
 - “Create the corporate download pill: `#fae100` fill, 2px black border, 16px radius, 32px height, KakaoSmall 13px/700. It does not change on hover or press.”
 - “Treat any KakaoTalk in-app component as an unverified extension unless native product evidence is supplied.”
-
-## Governance
