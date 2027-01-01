@@ -196,7 +196,7 @@ export function plateOf(sign, tree) {
   return [[x - 2, y - 2], [x + w + 2, y - 2], [x - 2, y + h + 2], [x + w + 2, y + h + 2]].every((p) => onPlate(plate, p)) ? undefined : plate;
 }
 /** Whether a point lies on a plate, at least so far from its edge. */
-export function onPlate({ box: [x, y, w, h], radius }, [px_, py], from = 0) { const r = Math.max(0, Math.min(radius, w / 2, h / 2) - from), far = (p, a, size) => Math.max(a + from + r - p, p - (a + size - from - r), 0), dx = far(px_, x, w), dy = far(py, y, h); return r ? Math.hypot(dx, dy) <= r : !dx && !dy; }
+export function onPlate({ box: [x, y, w, h], radius = 0 }, [px_, py], from = 0) { const r = Math.max(0, Math.min(radius, w / 2, h / 2) - from), far = (p, a, size) => Math.max(a + from + r - p, p - (a + size - from - r), 0), dx = far(px_, x, w), dy = far(py, y, h); return r ? Math.hypot(dx, dy) <= r : !dx && !dy; }
 
 const shape = (el, d = 3) => `${el.name}${paints(el) ? "*" : ""}${d ? `(${el.kids.filter((k) => k.shown).slice(0, 8).map((k) => shape(k, d - 1)).join("")})` : ""}`;
 /** How the items of a list stand: how many beside each other, and how far apart. One of `shown` that is as large, in the same dress and in the same row counts as well, however it is built. */
