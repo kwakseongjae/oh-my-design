@@ -12,12 +12,12 @@ import * as compiler from "../../scripts/fill/compile.mjs";
 import * as fetching from "../../scripts/fill/fetch.mjs";
 import { readFile_ } from "../../scripts/fill/file.mjs";
 import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
-import { hashOf, lookOf, pagesOf, screensOf } from "../../scripts/fill/look.mjs";
+import { hashOf, lookOf, pagesOf, screensOf, write8 } from "../../scripts/fill/look.mjs";
 import * as official from "../../scripts/fill/official.mjs";
 import { elementsOf, findParts, paintPage, pictureOf, plateOf, readPictures, readTexts, STYLES, treeOf } from "../../scripts/fill/page-read.mjs";
 import { publishedOf } from "../../scripts/fill/published.mjs";
 import * as sweeping from "../../scripts/fill/sweep.mjs";
-import { prepare, sameFile, sourceOf, stackFor, stacksOf } from "../../scripts/fill/write.mjs";
+import { prepare, recordOf, sameFile, sourceOf, stackFor, stacksOf, wordless } from "../../scripts/fill/write.mjs";
 import { parseV3 } from "../scripts/lib/design-md-v3.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 import { fromLines, linesOf, marksOf } from "../src/lib/parts/list.mjs";
@@ -316,6 +316,17 @@ describe("a title above a full row", () => {
     const title = { box: [24, 25, 157, 28], z: 2, text: { family: "Pretendard", size: 22, weight: 700, line: 31, track: 0, color: "#333d4b", on: "#ffffff", runs: [[24, 25, 157, 28, "A title", 3]] } }, button = (x: number, z: number) => ({ box: [x, 71, 126, 48], z, fill: "#3182f6", radius: 14 }), lines = (words: object) => toLines(insideOf({ id: 1, kind: "x", n: 1, x: 0, y: 0, w: 300, h: 143, on: "#ffffff", tree: { box: [0, 0, 300, 143], z: 1, children: [words, button(20, 4), button(154, 5)] } } as Any));
     const left = lines(title); expect(left[0]).not.toContain("content in the middle"); expect(left[0]).toContain("20px"); expect(left[1]).toMatch(/text \(title\).*set in 4px$/); expect(lines({ ...title, box: [72, 25, 156, 28], text: { ...title.text, runs: [[72, 25, 156, 28, "A title", 3]] } })[0]).toContain("content in the middle");
   });
+});
+
+describe("the components of a file that need a few words", () => {
+  const LONG = "Read at rest only; captured 2026-07-01 on the home page, where no hover, no focus and no pressed look could be probed by the tool.", components = { link: { states: LONG }, button: { states: LONG, hover: "bg #111111" }, chip: { states: "read at rest only" } };
+  it("stand in the look, all at once", () => {
+    expect(wordless(components)).toEqual(["link"]); const screens = [{ id: "home", viewport: "phone", kind: "product", d: { page: { height: 844, ground: "#ffffff" }, surfaces: [], texts: [], vars: {}, parts: [], layout: { centred: [], left: [], between: [] }, pictures: { share: 0, kinds: {} } } }] as Any, look = lookOf(screens); expect(write8(screens, look as Any, ["link", "bar"] as Any).out).toMatch(/under "short"\nlink, bar\n/); expect(write8(screens, look as Any).out).not.toContain("short");
+  });
+});
+
+describe("the record of a page on which a button was pressed", () => {
+  it("says so, and which", () => { folder({ plan: { kind: "design-system", press: "Open" }, page: { kind: "design-system", press: "Open" } }); const look = join(home, "read/look.json"), was = JSON.parse(readFileSync(look, "utf8")); writeFileSync(look, JSON.stringify({ ...was, pages: pagesOf(screensOf(home).screens) })); const c = compile(); expect(c.wrong).toEqual([]); const proof = (sweeps: Any[]) => recordOf({ ...c, sweeps } as Any, { moved: [], ours: () => false, titles: [] } as Any).proof; expect(proof(c.sweeps)).toContain('after a press on "Open"'); expect(proof(c.sweeps)).not.toContain("nothing pressed or sent"); expect(proof(c.sweeps.map(({ press, ...s }: Any) => s))).toContain("nothing pressed or sent"); folder(); });
 });
 
 describe("a part that the plan names on a page of documentation", () => {

@@ -10,7 +10,7 @@
  */
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { marksOf } from "../../web/src/lib/parts/list.mjs";
@@ -86,10 +86,12 @@ export function lookOf(screens) {
   return { colours: colours.map((c) => ({ ...c, name: names.get(c.value) })), steps, parts, least };
 }
 
-function write8(screens, look) {
+/** `silent`: components of the brand's file, when it has one, that need a few words in the reading. */
+export function write8(screens, look, silent = []) {
   const short = Object.fromEntries(screens.map((s, i) => [s.id, String.fromCharCode(65 + i)])), at = (list) => (list.length === lived(screens).length ? "all" : list.map((s) => short[s]).join(""));
   const families = [...new Set(look.steps.map((s) => s.family))];
   const text = (cut) => [
+    ...(silent.length ? [`## In the file already, with states only in a long account: give each a few words under "short"`, silent.join(", "), ""] : []),
     "## Screens", ...screens.map((s) => s.kind === "design-system" ? `${short[s.id]} ${s.id}: the company's own documentation, only the parts it names` : `${short[s.id]} ${s.id}: ${s.viewport === "desktop" ? 1440 : 390} wide, ${s.d.page.tall ?? s.d.page.height} tall; middle column ${s.d.layout.centred.slice(0, 2).map((v) => `${v.px}×${v.n}`).join(" ") || "none"}; side ${s.d.layout.left.slice(0, 2).map((v) => v.px).join("/")}; between blocks ${s.d.layout.between.slice(0, 3).map((v) => v.px).join("/") || "-"}; pictures ${pct(s.d.pictures.share)} (${Object.entries(s.d.pictures.kinds).map(([k, n]) => `${k} ${n}`).join(", ")})`),
     "", "## Colours: area seen, letters written, borders; where; a name in the site's own CSS with this value", ...look.colours.slice(0, cut.c).map((c) => `${c.at} ${c.value} ${at(c.on)} ${[c.area > 0.0005 && `area ${pct(c.area)}`, c.letters > 0.0005 && `text ${pct(c.letters)}`, c.lines && `lines ${c.lines}`].filter(Boolean).join(", ")}; ${c.where.slice(0, cut.w).join("; ")}${c.name ? ` [${c.name.slice(0, 34)}]` : ""}`),
     "", `## Type: size/weight, line, tracking, share of letters. Faces: ${families.map((f, i) => `${i + 1} ${f.slice(0, 40)}`).join("; ")}`, ...look.steps.slice(0, cut.t).map((s) => `${s.at} ${s.size}/${s.weight} ${s.line}${s.track ? ` ${s.track}` : ""} face ${families.indexOf(s.family) + 1} ${at(s.on)} ${pct(s.share)} ${s.tags.join(",")} ${s.ink} "${s.sample.slice(0, 14)}"`),
@@ -102,7 +104,7 @@ function write8(screens, look) {
 if (process.argv[1]?.endsWith("fill/look.mjs")) {
   const home = resolve(process.argv[2]), { plan, screens } = screensOf(home); const wrong = screens.map((s) => s.problem).filter(Boolean); if (wrong.length) { console.error(wrong.join("\n")); process.exit(1); }
   const to = join(home, "read"), look = lookOf(screens); mkdirSync(to, { recursive: true });
-  const { out, cut } = write8(screens, look); writeFileSync(join(to, "look.md"), out);
+  const { sourceOf, wordless } = await import("./write.mjs"), { out, cut } = write8(screens, look, existsSync(join(WEB, "references", plan.id, "DESIGN.md")) ? wordless(sourceOf(plan.id).fm.tokens.components) : []); writeFileSync(join(to, "look.md"), out);
   const parts = look.parts.slice(0, cut.p);
   writeFileSync(join(to, "look.json"), JSON.stringify({ id: plan.id, sweeps: Object.fromEntries(screens.map((s) => [s.id, s.hash])), pages: pagesOf(screens), colours: look.colours.slice(0, cut.c), steps: look.steps.slice(0, cut.t), parts }, null, 1) + "\n");
   writeFileSync(join(to, "parts-were.json"), JSON.stringify(Object.fromEntries(screens.map((s) => [s.id, Object.fromEntries(s.d.parts.map((p) => [p.id, partWas(p)]))])))) ;
