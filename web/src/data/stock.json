@@ -1,5 +1,5 @@
 {
-  "note": "Pictures made for this site, for the places where a brand's part holds a photograph. Nobody in them exists and nothing in them is a company's product. Made with OpenAI's image model, 2026-12-30 and 31 and 2027-01-01. A picture that is \"plain\" is cut out: clear around its shape.",
+  "note": "Pictures made for this site, for the places where a brand's part holds a photograph. Nobody in them exists and nothing in them is a company's product. Made with OpenAI's image model, 2026-12-30 and 31, 2027-01-01 and 02. A picture that is \"plain\" is cut out: clear around its shape.",
   "pictures": [
     {
       "name": "sneakers",
@@ -593,6 +593,61 @@
       "plain": true,
       "width": 480,
       "height": 480
+    },
+    {
+      "name": "learners",
+      "words": ["cartoon", "characters", "floating", "together", "learning"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "lab-friends",
+      "words": ["cartoon", "characters", "microscope", "science"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 800,
+      "height": 1200
+    },
+    {
+      "name": "flag-tile",
+      "words": ["flag", "country"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 900,
+      "height": 600
+    },
+    {
+      "name": "subject-tile",
+      "words": ["subject", "sign", "tile", "math"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 900,
+      "height": 600
+    },
+    {
+      "name": "paper-desk",
+      "words": ["desk", "crowded", "paper", "papers", "writing"],
+      "plain": false,
+      "width": 800,
+      "height": 1200
+    },
+    {
+      "name": "chart-window",
+      "words": ["chart", "window", "stock", "trading"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "glass-chart",
+      "words": ["glass", "window", "chart", "dark"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 800,
+      "height": 800
     }
   ]
 }
