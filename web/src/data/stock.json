@@ -664,6 +664,84 @@
       "kind": "drawing",
       "width": 800,
       "height": 1200
+    },
+    {
+      "name": "blanket-phone",
+      "words": ["blanket", "sunlight", "picnic"],
+      "plain": false,
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "name": "green-chart",
+      "words": ["bar chart", "arrow", "growth"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 816,
+      "height": 600
+    },
+    {
+      "name": "coin-tile",
+      "words": ["coin", "tile", "points"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "piggy-round",
+      "words": ["piggy", "bank", "savings"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "budget-desk",
+      "words": ["notebook", "calculator", "lamp light"],
+      "plain": false,
+      "width": 1200,
+      "height": 391
+    },
+    {
+      "name": "series-round",
+      "words": ["open book", "series"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "name": "linked-apps",
+      "words": ["app signs", "linked"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 960,
+      "height": 634
+    },
+    {
+      "name": "flat-book",
+      "words": ["closed book"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 424,
+      "height": 600
+    },
+    {
+      "name": "cool-popcorn",
+      "words": ["popcorn", "sunglasses", "cinema"],
+      "plain": true,
+      "kind": "drawing",
+      "width": 744,
+      "height": 800
+    },
+    {
+      "name": "tiny-tent",
+      "words": ["tent", "camping"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 480,
+      "height": 480
     }
   ]
 }

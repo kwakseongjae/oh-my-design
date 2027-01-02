@@ -135,7 +135,7 @@
    ],
    "about the service": [
     {
-     "en": "Keep the pictures you share with the family together",
+     "en": "Pictures shared at home, in one place",
      "ko": "가족과 나눈 사진을 한곳에 모아 둡니다"
     }
    ]
@@ -143,7 +143,7 @@
   "Panel of Creators Market": {
    "about the function": [
     {
-     "en": "Two lines that say what the maker can look up here and how often it is brought up to date",
+     "en": "What the maker can look up here, and how often it changes",
      "ko": "만든 사람이 여기에서 무엇을 볼 수 있고 얼마나 자주 새로 고쳐지는지 적는 두 줄짜리 글"
     }
    ]
@@ -197,7 +197,7 @@
      "ko": "분류"
     },
     {
-     "en": "Season",
+     "en": "New",
      "ko": "연말"
     },
     {
@@ -208,6 +208,11 @@
   }
  },
  "ours": {
+  "First screen of line.me": {
+   "1": {
+    "picture": "blanket-phone"
+   }
+  },
   "Top bar of line.me": {
    "3": {
     "icon": "chevron-down"
@@ -220,7 +225,7 @@
   },
   "Panel of Creators Market": {
    "1": {
-    "icon": "chart-no-axes-column-increasing"
+    "picture": "green-chart"
    }
   },
   "Row of the guide": {

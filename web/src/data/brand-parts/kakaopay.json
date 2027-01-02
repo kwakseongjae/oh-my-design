@@ -111,7 +111,7 @@
   "Step card": {
    "step title": [
     {
-     "en": "Open the shop page",
+     "en": "Open a shop",
      "ko": "가게 화면 열기"
     }
    ],
@@ -168,22 +168,22 @@
  "ours": {
   "Step card": {
    "1": {
-    "icon": "store"
+    "picture": "linked-apps"
    }
   },
   "Tile of the card lab": {
    "1": {
-    "icon": "book-open"
+    "picture": "flat-book"
    }
   },
   "Coloured card of the card lab": {
    "1": {
-    "icon": "popcorn"
+    "picture": "cool-popcorn"
    }
   },
   "Article in the list of the card lab": {
    "1": {
-    "icon": "tent-tree"
+    "picture": "tiny-tent"
    }
   }
  }

@@ -140,14 +140,14 @@
    ],
    "headline": [
     {
-     "en": "Keeping a household book for the first time, one line a day",
-     "ko": "하루 한 줄씩, 처음 써 보는 가계부를 오래 이어 가는 법"
+     "ko": "하루 한 줄씩, 처음 써 보는 가계부 이야기",
+     "en": "A household book, line by line"
     }
    ],
    "first lines": [
     {
-     "en": "Where to begin when the notebook is still empty, and how to go on after a week without a line.",
-     "ko": "빈 공책을 앞에 두고 무엇부터 적으면 좋을지, 한 주를 걸러도 다시 이어 쓰는 방법을 적었습니다."
+     "ko": "빈 공책에 무엇부터 적으면 좋을지 차근차근 적었습니다.",
+     "en": "What to write first in an empty notebook"
     }
    ],
    "name of the series": [
@@ -186,20 +186,20 @@
   },
   "Shortcut of the home page": {
    "1": {
-    "icon": "coins"
+    "picture": "coin-tile"
    }
   },
   "Card within a panel": {
    "1": {
-    "icon": "piggy-bank"
+    "picture": "piggy-round"
    }
   },
   "Article of Money Story": {
    "1": {
-    "picture": "paper-desk"
+    "picture": "budget-desk"
    },
    "3": {
-    "icon": "notebook-pen"
+    "picture": "series-round"
    }
   }
  }
