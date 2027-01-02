@@ -149,12 +149,12 @@ function crossed(items) {
   return items.filter((i) => !gone.has(i)).map((i) => made.get(i) ?? i);
 }
 /** A box as large as a picture or another box under or over it is that thing's dress, or a veil over it. */
-function dress(items) {
+function dress(items, told) {
   const gone = new Set(), alike = (a, b, by = 1.2) => [0, 1, 2, 3].every((i) => near(a.box[i], b.box[i], by)), clear = (c) => /rgba/.test(c ?? ""), shown = items.filter((i) => i.kind === "picture");
   // A drawing laid on a photo of the same frame is a veil of it: one picture is seen.
   for (const p of shown) for (const q of shown) if (q.of === "drawing" && p.of !== "drawing" && q.z > p.z && !gone.has(p) && alike(p, q, 2.5)) gone.add(q);
-  for (const p of shown) for (const b of items) if (b.kind === "box" && !gone.has(b) && alike(p, b)) { gone.add(b); if (b.z < p.z) { p.fill ??= clear(b.fill) ? undefined : b.fill; p.gradient ??= b.gradient; } p.line ??= b.line; p.shadow ??= b.shadow; p.corner ??= b.corner; }
-  const boxes = items.filter((i) => i.kind === "box" && !gone.has(i)); for (const a of boxes) for (const b of boxes) if (a !== b && a.z < b.z && !gone.has(a) && !gone.has(b) && alike(a, b) && (a.opacity === b.opacity)) { const [stay, go] = clear(b.fill) || !b.fill ? [a, b] : [b, a]; gone.add(go); for (const k of /* under a fill that hides it nothing of the ground is seen */ stay === b ? ["line", "shadow", "corner"] : ["fill", "line", "shadow", "gradient", "corner"]) stay[k] ??= go[k]; }
+  for (const p of shown) for (const b of items) if (b.kind === "box" && !gone.has(b) && alike(p, b)) { gone.add(b); if (b.z > p.z && (b.fill || b.gradient)) told.untold.push(`a veil over a picture, ${b.gradient ?? b.fill}${b.opacity < 1 ? ` at opacity ${b.opacity}` : ""}, is taken as part of that picture`); if (b.z < p.z) { p.fill ??= clear(b.fill) ? undefined : b.fill; p.gradient ??= b.gradient; } p.line ??= b.line; p.shadow ??= b.shadow; p.corner ??= b.corner; }
+  const boxes = items.filter((i) => i.kind === "box" && !gone.has(i)); for (const a of boxes) for (const b of boxes) if (a !== b && a.z < b.z && !gone.has(a) && !gone.has(b) && alike(a, b) && (a.opacity === b.opacity)) { const [stay, go] = clear(b.fill) || !b.fill ? [a, b] : [b, a]; gone.add(go); if (stay === a && b.fill && (a.fill || a.gradient)) told.lost.push(`a fill that lets the one under it through, ${b.fill} over ${a.gradient ?? a.fill}, over the same place, which the list cannot say`); for (const k of /* under a fill that hides it nothing of the ground is seen */ stay === b ? ["line", "shadow", "corner"] : ["fill", "line", "shadow", "gradient", "corner"]) stay[k] ??= go[k]; }
   return items.filter((i) => !gone.has(i));
 }
 /** Whether the page itself keeps one thing in the element of another, its own words among them. */
@@ -385,7 +385,7 @@ export function insideOf(part) {
     if (same.fill && !/rgba/.test(same.fill)) delete root.gradient; Object.assign(root, Object.fromEntries(["fill", "line", "shadow", "gradient", "corner"].filter((k) => same[k]).map((k) => [k, same[k]]))); items = items.filter((i) => i !== same); }
   const tell = () => { for (const k of ["lost", "untold"]) if (told[k].length) root[k] = [...new Set(told[k])]; return root; };
   if (!items.length) return tell();
-  const roots = nest(dress(items)), inner = inside(roots, frame); Object.assign(root, { flow: inner.flow, children: inner.children, over: inner.over }); (function every(n) { told.all.push(n); n.children?.forEach(every); n.over?.forEach(every); })(root); clearness(root, 1, told); space(root, frame, told); repeat(root); plain(root);
+  const roots = nest(dress(items, told)), inner = inside(roots, frame); Object.assign(root, { flow: inner.flow, children: inner.children, over: inner.over }); (function every(n) { told.all.push(n); n.children?.forEach(every); n.over?.forEach(every); })(root); clearness(root, 1, told); space(root, frame, told); repeat(root); plain(root);
   (function seen(n) { const g = n.fill && n.gradient && laidOver(n.gradient, n.fill); if (g) { n.gradient = g; delete n.fill; } n.children?.forEach(seen); n.over?.forEach(seen); })(root);
   // The largest letters are the title; short ones a name; long ones text.
   const texts = []; (function all(n) { if (n.kind === "text") texts.push(n); n.children?.forEach(all); n.over?.forEach(all); })(root); const weight = (x) => x.type.size * 100 + x.type.weight, top = Math.max(0, ...texts.filter((x) => !x.own && !slotOf(x.words)).map(weight));
