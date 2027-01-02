@@ -7,6 +7,8 @@ import { BrandPage } from "@/components/brand-page/brand-page";
 import { loadDetail } from "@/lib/references/detail-loader.server";
 import { ComponentsPage } from "./components-page";
 import { COMPONENTS_COPY } from "./copy";
+import { Drawing } from "./drawing";
+import { keptDrawing } from "./kept-drawings";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }), usePathname: () => "/components" }));
 
@@ -42,6 +44,14 @@ describe.each(["en", "ko"] as const)("the page of components, %s", (locale) => {
     expect(html.match(/class="bp-fit" aria-hidden="true"/g)!.length + PRESSES.length).toBe(links.length);
     const toss = loadDetail("toss")!;
     expect(renderToStaticMarkup(<BrandPage page={brandPage(toss, "Toss", locale)} designMd={toss.designMd} />)).toContain('<section id="components"');
+  });
+
+  it("has each drawing in the HTML under a name of its own, and only the name in React's data", () => {
+    const names = [...html.matchAll(/data-drawing="([^"]+)"/g)].map((m) => m[1]), parts = page.sections.flatMap((s) => s.parts);
+    expect(new Set(names).size).toBe(parts.length); expect(names).toHaveLength(parts.length);
+    for (const { part } of parts) expect(html).toContain(part.html);
+    expect(Drawing({ id: `${locale}/one`, html: "<b>drawn</b>" }).props).toEqual({ id: `${locale}/one` });
+    expect(keptDrawing(`${locale}/one`)).toBe("<b>drawn</b>"); expect(() => keptDrawing("nobody")).toThrow();
   });
 
   it("lets a button be pressed only where its press was read, outside its link", () => {

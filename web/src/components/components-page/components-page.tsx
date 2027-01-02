@@ -8,13 +8,15 @@ import { SiteFooterA } from "@/components/brand-a/site-footer";
 import { PartArt } from "@/components/brand-page/part-art";
 import { centred } from "@/components/kit/centred";
 import { JsonLd } from "@/components/kit/json-ld";
-import { COMPONENTS_PATH } from "@/components/kit/paths";
+import { COMPONENTS_PATH, type PageLocale } from "@/components/kit/paths";
 import { TopBar } from "@/components/kit/top-bar";
 import { collectionLd } from "@/lib/collection-ld";
 import type { Company, ComponentsPageModel, KindSection, ShownPart } from "@/lib/components-page.server";
 import type { PartKindKey, View } from "@/lib/parts/kinds";
-import { COMPONENTS_COPY, type ComponentsCopy } from "./copy";
+import { COMPONENTS_COPY } from "./copy";
+import { Drawing } from "./drawing";
 import { FacesNear, KindNav } from "./islands";
+import { DrawingsBack } from "./kept";
 import { LivePart } from "./live-part";
 import "@/components/brand-a/chrome.css";
 import "@/components/kit/kit.css";
@@ -28,12 +30,13 @@ export function ComponentsPage({ page }: { page: ComponentsPageModel }) {
       <main id="main" className="kit cp" lang={locale}>
         <JsonLd data={collectionLd({ name: t.h1, description: t.meta.description, path: COMPONENTS_PATH[locale], locale, items: companies.map((c) => ({ name: c.name, path: c.href })) })} />
         <FacesNear sheets={sheets} />
+        <DrawingsBack page={COMPONENTS_PATH[locale]} />
         <header className="cp-in cp-head">
           <h1>{t.h1}</h1>
           <p>{seen.wide === seen.phone ? t.sub(seen.wide) : <><span data-on="wide">{t.sub(seen.wide)}</span><span data-on="phone">{t.sub(seen.phone)}</span></>}</p>
         </header>
         <KindNav label={t.nav} kinds={sections.map((s) => ({ id: placeOf(s.kind), children: <>{t.kinds[s.kind]} <Count of={s.count} /></> }))} />
-        {sections.map((section) => <Kind key={section.kind} section={section} t={t} />)}
+        {sections.map((section) => <Kind key={section.kind} section={section} locale={locale} />)}
         <p className="cp-in cp-note">{t.note}<br />{t.faces}</p>
       </main>
       <SiteFooterA locale={locale} current={locale} />
@@ -47,8 +50,8 @@ const placeOf = (kind: PartKindKey) => `kind-${kind}`;
 /** How many one sees: another number on a phone, where a desktop's are left out. */
 const Count = ({ of: { wide, phone } }: { of: Record<View, number> }) => (wide === phone ? <small>{wide}</small> : <><small data-on="wide">{wide}</small><small data-on="phone">{phone}</small></>);
 
-function Kind({ section: { kind, parts, count }, t }: { section: KindSection; t: ComponentsCopy }) {
-  const at = placeOf(kind), cells = (list: readonly ShownPart[]) => list.map((p) => <Cell key={`${p.company.id}/${p.part.name}`} shown={p} kind={kind} t={t} />);
+function Kind({ section: { kind, parts, count }, locale }: { section: KindSection; locale: PageLocale }) {
+  const t = COMPONENTS_COPY[locale], at = placeOf(kind), cells = (list: readonly ShownPart[]) => list.map((p) => <Cell key={`${p.company.id}/${p.part.name}`} shown={p} kind={kind} locale={locale} />);
   return (
     <section id={at} className="cp-sec" data-kind={kind} aria-labelledby={`${at}-heading`}>
       <h2 id={`${at}-heading`} className="cp-in">{t.kinds[kind]} <Count of={count} /></h2>
@@ -68,10 +71,11 @@ function twoColumns(parts: readonly ShownPart[]): { parts: ShownPart[]; tall: nu
 /** How much of a row a part takes in a wall: small ones many to a row, a wide one half of it or all. */
 const roomFor = (width: number) => (width <= 200 ? "s" : width <= 420 ? "m" : width <= 900 ? "l" : "xl");
 
-function Cell({ shown: { company, part, ground, over, bare, dark, lightName, view, live }, kind, t }: { shown: ShownPart; kind: PartKindKey; t: ComponentsCopy }) {
+function Cell({ shown: { company, part, ground, over, bare, dark, lightName, view, live }, kind, locale }: { shown: ShownPart; kind: PartKindKey; locale: PageLocale }) {
+  const t = COMPONENTS_COPY[locale], drawing = <Drawing id={`${locale}/${company.id}/${part.name}`} html={part.html} />;
   return (
     <li className="cp-cell" data-brand={company.id} data-on={view} data-dark={dark || undefined} data-light-name={lightName || undefined} data-room={roomFor(part.width)} data-bare={bare} data-live={live ? true : undefined} style={{ "--ground": ground, ...(over ? { "--over": `linear-gradient(${over},${over})`, "--wide": part.width } : {}), ...(kind === "open" ? { "--shape": Number((part.width / part.height).toFixed(3)) } : {}) } as CSSProperties}>
-      <div className="cp-art">{live ? <LivePart part={part} live={live} label={t.press(company.name, part.title)} /> : <PartArt part={part} />}</div>
+      <div className="cp-art">{live ? <LivePart part={part} live={live} label={t.press(company.name, part.title)}>{drawing}</LivePart> : <PartArt part={part}>{drawing}</PartArt>}</div>
       <a className="cp-go" href={company.href}>
         <span className="cp-tag">
           <CompanyIcon icon={company.icon} />
