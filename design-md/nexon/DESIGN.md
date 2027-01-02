@@ -231,7 +231,7 @@ components:
     rounded: 100px
     height: 63px
     size: 354px x 63px
-    typography: 16px / 500 / Noto Sans KR
+    typography: 16px / 500
     hover: 'bg rgba(33, 38, 58, 0.5), border #21263a'
     pressed: 'bg rgba(33, 38, 58, 0.5), border #21263a, translateY(1px)'
     focus: 'outline 2px solid #1c7ed6, offset 2px'
