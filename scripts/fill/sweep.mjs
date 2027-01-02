@@ -25,7 +25,7 @@ import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXI
 import { WEB } from "./page-model.mjs";
 import { mostSeen, sketchAll } from "./icons.mjs";
 import { moveTo, picture } from "./shots.mjs";
-import { elementsOf, faceOf, findFixed, findNamed, findParts, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, TAKES_IN, treeOf } from "./page-read.mjs";
+import { elementsOf, faceOf, findFixed, findNamed, findParts, leftOut, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, TAKES_IN, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
 const LONGEST = 12000, SCALE = 2;
@@ -176,7 +176,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
       url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, ...(press ? { press } : {}), viewport, kind, /* of faces: none is left out (page-read.mjs) */ stacks: "whole", read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
       surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
       pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
-      layout: readLayout(els, size), states, vars, parts,
+      layout: readLayout(els, size), states, vars, parts, unclear: [...new Set([...leftOut(met), ...leftOut(els)])],
     };
     data.seconds = Math.round((Date.now() - started) / 1000);
     writeFileSync(join(out, "sweep.json"), JSON.stringify(data, null, 1) + "\n");
@@ -195,7 +195,7 @@ export async function visit(browser, home, plan, surface, read = sweep) {
   forget(home, surface.id); const out = join(home, "sweep", surface.id), d = await read(browser, { locale: plan.locale, ...surface }, out).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
   if (why) { forget(home, surface.id); mkdirSync(out, { recursive: true }); writeFileSync(join(out, "sweep.json"), JSON.stringify({ asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) }, null, 1) + "\n"); return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}` }; }
   if (surface.kind !== "design-system") keep(home, plan, surface, d);
-  return { code: 0, line: `${surface.id} ${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}` };
+  return { code: 0, line: `${surface.id} ${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}${d.unclear?.length ? `; left out, nobody can say how much of it is seen: ${d.unclear.join("; ")}` : ""}` };
 }
 
 if (process.argv[1]?.endsWith("fill/sweep.mjs")) {

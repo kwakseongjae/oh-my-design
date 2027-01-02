@@ -39,13 +39,13 @@ export function elementsOf(snapshot, page) {
     /* a picture that CSS puts into a ::before or before an item of a list: its second entry is the picture itself */ const own = pseudoFile(el) ? (written.get(n) ?? []).find((k) => !(lines.get(k) ?? []).length) : undefined; if (own !== undefined) el.b = L.bounds[own];
     // What cuts it: the nearest box that hides what sticks out, and for a positioned one only from its containing block up.
     // A clip-path cuts all that is in it, wherever that is placed, also what is fixed to the window.
-    const inset = insetOf(el), clip = inset ? { ...inset, b: cross(parent?.clip?.b, inset.b) } : parent?.clip ?? null, around = s("position") === "fixed" ? null : s("position") === "absolute" ? parent?.cutPlaced : parent?.flow, placed = s("position") !== "static" || s("transform") !== "none";
+    el.bent = Boolean(parent?.bent) || !/^(?:none|matrix\(1, 0, 0, 1, [^)]*\))?$/.test(s("transform")); const inset = insetOf(el), clip = inset?.b ? { ...inset, b: cross(parent?.clip?.b, inset.b) } : parent?.clip ?? null, around = s("position") === "fixed" ? null : s("position") === "absolute" ? parent?.cutPlaced : parent?.flow, placed = s("position") !== "static" || s("transform") !== "none";
     const hides = (s("overflow-x") !== "visible" || s("overflow-y") !== "visible") && !["html", "body"].includes(name);
     const round = hides && radiusOf(el);
     const both = (a, c) => (!a || !c ? a ?? c ?? null : { ...a, ...(c.round ? { round: c.round, of: c.of } : {}), b: cross(a.b, c.b) });
     el.clip = clip; el.cut = both(around, clip); el.flow = hides ? { b: cross(around?.b, el.b), ...(round ? { round, of: el.b } : around?.round ? { round: around.round, of: around.of } : {}) } : around ?? null; el.cutFlow = both(el.flow, clip); el.cutPlaced = placed ? el.flow : parent?.cutPlaced ?? null;
     el.opacity = (parent?.opacity ?? 1) * +(s("opacity") || 1);
-    el.gone = parent?.gone || /rect\(0px,? 0px,? 0px,? 0px\)|rect\(1px/.test(s("clip"));
+    el.unclear = inset?.unclear; el.gone = parent?.gone || inset?.gone || inset?.unclear || /rect\(0px,? 0px,? 0px,? 0px\)|rect\(1px/.test(s("clip"));
     el.vis = cross(cross(el.b, el.cut?.b), [0, 0, page.width, page.height]);
     el.shown = !el.gone && s("visibility") === "visible" && el.opacity > 0.05 && el.vis[2] > 0.5 && el.vis[3] > 0.5;
     for (const k of written.get(n) ?? []) { const own = (lines.get(k) ?? []).filter((l) => l.words.trim() && l.b[2] > 0.5); if (own.length) el.texts.push({ lines: own, paint: L.paintOrders[k], order: k }); }
@@ -68,22 +68,29 @@ function overWhatLiesBehind(els) {
   return els;
 }
 /**
- * What a clip-path of the kind inset() leaves of an element and of all that is in it, with the corner it gives it. A field that is
- * folded away by one keeps its box and is not seen. Null for one that cannot be reckoned from the box: with a calc() in it, or on a
- * thing that is turned or stretched. A corner of two sizes is left out.
+ * What a clip-path of the kind inset() leaves of an element and of all that is in it, with the corner it gives it: null where it
+ * takes nothing away, { gone } where it folds the element up, whatever else is done to it, and { unclear } where what is left cannot
+ * be reckoned from the box: a side written in another way, or a thing that is turned or stretched, or stands in one that is.
  */
 const insetOf = (el) => {
-  const m = /^inset\(([^()]*)\)$/.exec(el.s("clip-path") ?? ""); if (!m || !/^(?:none|matrix\(1, 0, 0, 1, [^)]*\))$/.test(el.s("transform") || "none")) return null; const [sides, round = ""] = m[1].split(/\s*round\s*/), v = sides.trim().split(/\s+/); if (!v.every((side) => /^-?[\d.]+(?:px|%)?$/.test(side))) return null; const [x, y, w, h] = el.b, [t, r = t, b = t, l = r] = v, by = (at, size) => (at.endsWith("%") ? (size * px(at)) / 100 : px(at));
-  const box = [x + by(l, w), y + by(t, h), Math.max(0, w - by(l, w) - by(r, w)), Math.max(0, h - by(t, h) - by(b, h))], corner = (round.includes("/") ? "" : round).trim().split(/\s+/).filter(Boolean).map((c) => r1(by(c, Math.min(w, h)))); return { b: box, ...(corner.some(Boolean) ? { round: corner.length === 1 ? corner[0] : [0, 1, 2, 3].map((i) => corner[i] ?? corner[i - 2] ?? corner[0]).join(" "), of: box } : {}) };
+  const said = /^inset\((.*)\)$/.exec(el.s("clip-path") ?? "")?.[1]; if (said === undefined) return null; const [sides, round = ""] = said.split(/\s*\bround\s+/);
+  const v = (sides.match(/calc\([^()]*\)|\S+/g) ?? []).map((side) => { const m = /^(?:(-?[\d.]+)%|(-?[\d.]+)(?:px)?|calc\((-?[\d.]+)% ([+-]) ([\d.]+)px\))$/.exec(side); return m && (m[1] ? [+m[1], 0] : m[2] ? [0, +m[2]] : [+m[3], m[4] === "-" ? -m[5] : +m[5]]); }); if (!v.length || v.includes(null)) return { unclear: true };
+  const [t, r = t, b = t, l = r] = v, free = v.every((side) => side.every((n) => n <= 0)); if (free && (!round || el.bent)) return null; if ([[t, b], [l, r]].some(([one, other]) => one[0] + other[0] >= 100 && one[1] + other[1] >= 0)) return { gone: true }; if (el.bent) return { unclear: true };
+  const [x, y, w, h] = el.b, by = ([share, more], size) => (size * share) / 100 + more, box = [x + by(l, w), y + by(t, h), Math.max(0, w - by(l, w) - by(r, w)), Math.max(0, h - by(t, h) - by(b, h))], corner = (round.includes("/") ? "" : round).trim().split(/\s+/).filter(Boolean).map((c) => r1(c.endsWith("%") ? (Math.min(w, h) * px(c)) / 100 : px(c)));
+  return { b: box, ...(corner.some(Boolean) ? { round: corner.length === 1 ? corner[0] : [0, 1, 2, 3].map((i) => corner[i] ?? corner[i - 2] ?? corner[0]).join(" "), of: box } : {}) };
 };
+/** What was left out because nobody can say how much of it is seen: what it is, the first words in it, and its size. */
+export const leftOut = (els) => els.filter((el) => el.unclear && !el.parent?.gone && el.s("visibility") === "visible" && el.opacity > 0.05 && area(el.b) > 1).map((el) => `${el.name} "${(function words(e) { return [...e.texts.flatMap((t) => t.lines.map((l) => l.words)), ...e.kids.map(words)].join(" "); })(el).replace(/\s+/g, " ").trim().slice(0, 30)}", ${Math.round(el.b[2])} × ${Math.round(el.b[3])}px, ${el.s("clip-path")}`);
 /**
  * The layers of a background that the style itself draws, its gradients. One with a file is a picture: it is told as one, and its
  * address, which may hold who was looking, has no place in a value.
  */
 export function drawnLayers(v) {
   const layers = [""]; let deep = 0, quote = "", skip = false; for (const c of v ?? "") { if (skip) skip = false; else if (c === "\\") skip = true; else if (quote) quote = c === quote ? "" : quote; else if (/["']/.test(c)) quote = c; else if (c === "(") deep++; else if (c === ")") deep--; if (c === "," && !deep && !quote) layers.push(""); else layers[layers.length - 1] += c; }
-  return layers.map((l) => l.trim()).filter((l) => l && l !== "none" && !/\b(?:url|image-set|image|element|cross-fade)\(/.test(l)).join(", ");
+  return layers.map((l) => l.trim()).filter((l) => l && l !== "none" && !FILE.test(l)).join(", ");
 }
+/** A value with a file in it. Whose picture it is, and who was looking, may be in the address: it is written nowhere. */
+export const FILE = /\b(?:url|image-set|image|element|cross-fade)\(/;
 /** The address in a style that names a file. */
 const fileIn = (v) => /url\("?([^")]+)/.exec(v ?? "")?.[1];
 /** The file that CSS writes into a ::before or ::after, or sets before an item of a list. */

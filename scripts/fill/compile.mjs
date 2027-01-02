@@ -9,7 +9,7 @@ import { fromLines, linesOf, marksOf } from "../../web/src/lib/parts/list.mjs";
 import { insideOf, leaveOut, sayMany, textsOf, toLines } from "./inside.mjs";
 import { datesIn, dayOf } from "./day.mjs";
 import { WEB } from "./page-model.mjs";
-import { inBytes } from "./page-read.mjs";
+import { FILE, inBytes } from "./page-read.mjs";
 import { lucideNames } from "../../web/scripts/lib/lucide.mjs";
 import { lived, pagesOf, screensOf, slotsOf } from "./look.mjs";
 import { markFor } from "./marks.mjs";
@@ -46,8 +46,6 @@ export function standingIn(part, holder) {
   // The element itself may be the one with the frame, or stand in a wrapper of it: then what is beside it there lies over it.
   return whole.children?.some(mine) ? { ...whole, children: whole.children.map((n) => (mine(n) ? n : { ...n, lies: true })) } : whole;
 }
-/** A value with the address of a file in it. Whose picture it is, and who was looking, may be in the address: it is never written. */
-const FILE = /\b(?:url|image-set|image)\(/;
 /** What a state does that is no colour: how far the control shrinks or grows, and a ring around it. The ring that the browser draws by itself ("auto") says nothing of the company, and one without a colour is not seen. */
 const scaleOf = (at) => { const k = /^matrix\(([\d.]+), 0, 0, \1, 0, 0\)$/.exec(at.transform ?? "")?.[1]; return k && +k !== 1 ? [`scale ${k}`] : []; };
 /** How far it moves, against where it stands at rest: one that is put in its place by a move of its own has that in both. */
@@ -206,7 +204,7 @@ function heavyIn(screens, type, parts) {
 export function stateWords(list, name = (v) => v, face) {
   if (!list.length) return "no change"; const say = new Set(), edges = new Map();
   for (const d of list) {
-    const around = d.on.startsWith("around"), layer = ["before", "after"].includes(d.on) && d.on !== face, who = around ? "its box" : d.on === "label" ? "its words" : layer ? "a layer over it" : d.on === face ? "its face" : "", its = ofTheControl(d, face) || !who ? "" : ` of ${who}`, does = (verb) => (who ? `${who} ${verb}${d.on === "label" ? "" : "s"}` : `${verb}s`), inherits = layer && d.what === "color" && list.some((x) => x.what === d.what && x.to === d.to && ["itself", "label"].includes(x.on)), size = d.what === "transform" ? /^matrix\(([\d.]+), 0, 0, \1, 0, 0\)$/.exec(d.to)?.[1] : undefined, value = name(hexOf(d.to)), edge = EDGE.exec(d.what), by = d.what === "transform" ? moveOf(d.to, d.from) : null;
+    const around = d.on.startsWith("around"), layer = ["before", "after"].includes(d.on) && d.on !== face, who = around ? "its box" : d.on === "label" ? "its words" : layer ? "a layer over it" : d.on === face ? "its face" : "", its = ofTheControl(d, face) || !who ? "" : ` of ${who}`, does = (verb) => (who ? `${who} ${verb}${d.on === "label" ? "" : "s"}` : `${verb}s`), inherits = ["before", "after"].includes(d.on) && d.what === "color" && list.some((x) => x.what === d.what && x.to === d.to && ["itself", "label"].includes(x.on)), size = d.what === "transform" ? /^matrix\(([\d.]+), 0, 0, \1, 0, 0\)$/.exec(d.to)?.[1] : undefined, value = name(hexOf(d.to)), edge = EDGE.exec(d.what), by = d.what === "transform" ? moveOf(d.to, d.from) : null;
     if (inherits) continue;
     if (d.what === "background-image" && [d.from, d.to].some((v) => FILE.test(v ?? ""))) { say.add(its ? `the picture${its} changes` : "its picture changes"); continue; }
     if (FILE.test(d.to)) return null;
