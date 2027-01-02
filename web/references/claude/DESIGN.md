@@ -218,7 +218,7 @@ components:
     rounded: 9.6px
     height: 44px
     size: 390px x 44px
-    typography: 17px / 500 / anthropicSans
+    typography: 17px / 500
     pressed: scale 0.985
     focus: 'outline 2px solid #c46849, offset 2px'
     use: The lower button of the sign-up card on the public site, with rounder corners than the main button. Pressed, it shrinks a little and its words are underlined.
