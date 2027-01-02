@@ -11,7 +11,7 @@
 .cp [data-on="phone"]{display:none}
 
 /* the kinds: they stay under the header */
-.cp-kinds{position:sticky;top:64px;z-index:15;display:flex;gap:8px;margin-top:20px;padding:14px var(--side);background:color-mix(in srgb,var(--sq-paper) 92%,transparent);backdrop-filter:blur(16px)}
+.cp-kinds{position:sticky;top:64px;z-index:15;display:flex;gap:8px;margin-top:20px;padding:14px var(--side);overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--sq-paper) 92%,transparent);backdrop-filter:blur(16px)}
 .kit .cp-kinds a{flex:none;display:flex;align-items:center;gap:7px;height:44px;padding:0 19px;border-radius:var(--sq-r-pill);background:var(--sq-panel);font-size:16px;font-weight:600;letter-spacing:-.012em;transition:background-color .2s,color .2s}
 .kit .cp-kinds a:hover{background:var(--sq-panel-hover)}
 .kit .cp-kinds a[aria-current]{background:var(--sq-btn);color:var(--sq-on-btn)}
@@ -26,12 +26,15 @@
 
 /* ─── a cell: the part in the middle of its ground, the name over its lower edge while somebody is near ─── */
 .cp-cell{position:relative;min-width:0;display:flex;flex-direction:column;background:var(--ground);border:0 solid var(--line);--name:#13131a;--dim:rgba(19,19,26,.66)}
-.cp-cell[data-dark]{--line:rgba(255,255,255,.1);--name:#fff;--dim:rgba(255,255,255,.74)}
+.cp-cell[data-dark]{--line:rgba(255,255,255,.1)}
+.cp-cell[data-light-name]{--name:#fff;--dim:rgba(255,255,255,.74)}
 .cp-art{flex:1;display:grid;place-items:center;container-type:inline-size}
 .cp-art .bp-fit{--s:min(var(--most,1),tan(atan2(100cqw,calc(var(--w)*1px))));content-visibility:auto}
 /* a control may have a shadow outside its box */
 :is([data-kind="button"],[data-kind="field"],[data-kind="tab"]) .bp-fit{overflow:clip;overflow-clip-margin:24px}
 .cp-go{position:absolute;inset:0;z-index:1;border-radius:inherit}
+/* the keyboard brings neither behind the header and the kinds */
+.cp-go,.cp-live{scroll-margin:152px 0 48px}
 .kit .cp-go:focus-visible{outline-offset:-3px}
 .cp-cell[data-dark] .cp-go:focus-visible{outline-color:var(--sq-p400)}
 .cp-tag{position:absolute;left:50%;bottom:-18px;display:flex;align-items:center;gap:8px;height:38px;padding:0 15px 0 8px;border-radius:var(--sq-r-pill);background:#13131a;color:#fff;font-size:14px;line-height:1;white-space:nowrap;opacity:0;transform:translate(-50%,5px);transition:opacity .15s,transform .2s var(--ease)}
@@ -55,8 +58,8 @@
 .cp-wall .cp-art{margin:38px 24px}
 
 /* bars: full width, one under the other, nothing between them but a hairline. One that lets its ground through goes on at the sides */
-[data-kind="bar"] .cp-wall .cp-cell{--beside:max(0px,calc((100% - var(--wide,1)*1px)/2)) 100% no-repeat;flex-basis:100%;border-right:0;background:var(--over,none) left/var(--beside),var(--over,none) right/var(--beside),var(--ground)}
-[data-kind="bar"] .cp-wall .cp-art{margin:0}
+[data-kind="bar"] .cp-wall .cp-cell{flex-basis:100%;border-right:0}
+[data-kind="bar"] .cp-wall .cp-art{--beside:max(0px,calc((100% - var(--wide,1)*1px)/2)) 100% no-repeat;margin:0;background:var(--over,none) left/var(--beside),var(--over,none) right/var(--beside)}
 [data-kind="bar"] .bp-fit{height:calc(var(--h)*1px*var(--s))}
 /* all made smaller alike with a window under 1440px, so that one which was measured without its margins keeps them */
 [data-kind="bar"] [data-on="wide"] .bp-fit{--s:min(1,tan(atan2(100cqw,1440px)))}
@@ -80,8 +83,9 @@
 [data-kind="open"] .cp-wall .cp-cell{flex:var(--shape) 1 0;border:0}
 [data-kind="open"] .cp-wall .cp-art{margin:0;--most:2}
 /* a name that is wider than its cell would leave the window here */
-[data-kind="open"] .cp-wall .cp-cell:last-child .cp-tag{left:auto;right:8px;transform:translateY(5px)}
-[data-kind="open"] .cp-wall .cp-cell:last-child:is(:hover,:focus-within) .cp-tag{transform:none}
+[data-kind="open"] .cp-wall .cp-cell:is(:first-child,:last-child) .cp-tag{left:8px;transform:translateY(5px)}
+[data-kind="open"] .cp-wall .cp-cell:last-child .cp-tag{left:auto;right:8px}
+[data-kind="open"] .cp-wall .cp-cell:is(:first-child,:last-child):is(:hover,:focus-within) .cp-tag{transform:none}
 .cp:lang(en) :is([data-kind="field"],[data-kind="tab"],[data-kind="row"]) .cp-cell[data-room="s"] .cp-tag i{display:none}
 
 /* cards: on the tray, in columns, each with its name under it */
@@ -107,13 +111,15 @@
 @media (max-width:1279px),(hover:none){
   .cp-cell:not(.cp-cards *) .cp-go{position:static;transform:none;display:block}
   .cp-cell:not(.cp-cards *) .cp-go::after{content:"";position:absolute;inset:0}
-  .cp-cell:not(.cp-cards *) .cp-tag{position:static;transform:none!important;justify-content:center;opacity:1;height:auto;gap:6px;padding:0 12px 14px;background:none;box-shadow:none;color:var(--name);font-size:13px}
+  .cp-cell:not(.cp-cards *) .cp-tag{position:static;transform:none!important;justify-content:center;flex-wrap:wrap;opacity:1;height:auto;gap:3px 6px;padding:0 12px 14px;background:none;box-shadow:none;color:var(--name);font-size:13px}
   .cp-cell:not(.cp-cards *) .cp-tag>b:first-child{margin-left:0}
   .kit .cp-cell:not(.cp-cards *) .cp-tag small{opacity:1;color:var(--dim);font-size:13px}
   .cp-cell:not(.cp-cards *) .cp-tag i{width:16px;height:16px;border-radius:4px}
   .cp:lang(en) .cp-wall .cp-cell .cp-tag i{display:grid!important}
   .cp-wall .cp-art{margin:28px 12px 18px}
-  [data-kind="bar"] .cp-cell .cp-tag{justify-content:flex-start;padding:5px 20px 9px}
+  /* under the left end of a phone's bar, wherever that stands in the window */
+  [data-kind="bar"] .cp-cell .cp-tag{justify-content:flex-start;padding:5px 20px 9px max(20px,calc(50% - 175px))}
+  [data-kind="bar"] .cp-cell[data-on="wide"] .cp-tag{padding-left:20px}
   [data-kind="button"] .cp-wall .cp-cell{min-height:170px}
   [data-kind="button"] .cp-cell .cp-go::after{content:none}
   [data-kind="button"] .cp-cell .cp-tag{min-height:44px;padding-bottom:4px}
@@ -121,13 +127,14 @@
 }
 @media (max-width:1279px){
   .cp [data-on="wide"]{display:none}
-  .cp small[data-on="phone"]{display:inline}
+  .cp :is(small,span)[data-on="phone"]{display:inline}
   .cp .cp-cell[data-on="phone"]{display:flex}
   .cp-wall .cp-art{margin-inline:16px}
   .cp-wall .cp-cell{flex-basis:300px}
   .cp-wall .cp-cell[data-room="s"]{flex-basis:150px}
   .cp-wall .cp-cell[data-room="s"] .cp-art{margin-inline:8px}
-  [data-kind="bar"] .cp-wall .cp-cell{flex-basis:300px;border-right-width:1px}
+  [data-kind="bar"] .cp-wall .cp-cell{flex-basis:100%}
+  [data-kind="bar"] .cp-wall .cp-art{margin:0}
   [data-kind="button"] .cp-wall .cp-cell{flex-basis:300px}
   [data-kind="button"] .cp-wall .cp-cell[data-room="s"]{flex-basis:150px}
   [data-kind="button"] .cp-art{--most:1}
@@ -141,7 +148,7 @@
   .cp-head{padding-top:36px}
   .kit .cp-head h1{font-size:52px;margin-left:-2px}
   .cp-head p{margin-top:12px;font-size:17px}
-  .cp-kinds{margin-top:12px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+  .cp-kinds{margin-top:12px;padding-block:10px}
   .kit .cp-kinds a{padding:0 16px;font-size:15px}
   .cp-sec{padding-top:64px;scroll-margin-top:84px}
   .cp-kinds+.cp-sec{padding-top:40px;scroll-margin-top:96px}

@@ -17,7 +17,7 @@ const sorted = Object.values(PART_KINDS).flat().map(([brand, part]) => `${brand}
 describe("the kinds of components", () => {
   it("has each drawn part of each filled reference under one kind (data/part-kinds.json; \"rest\" for one of no kind)", () => {
     expect(Object.keys(PART_KINDS)).toEqual([...KINDS, "rest"]);
-    expect(inFiles.filter((name) => !sorted.includes(name)), "without a kind").toEqual([]);
+    expect(inFiles.filter((name) => !sorted.includes(name)), 'without a kind: add each to a list in src/data/part-kinds.json ("how" says which)').toEqual([]);
     expect(sorted.filter((name) => !inFiles.includes(name)), "no longer in a file").toEqual([]);
     expect(sorted.filter((name, i) => sorted.indexOf(name) !== i), "under two kinds").toEqual([]);
   });

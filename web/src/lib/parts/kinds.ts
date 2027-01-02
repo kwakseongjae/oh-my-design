@@ -1,6 +1,6 @@
 /**
  * What kind of component each drawn part is, in the order the page of components shows them (data/part-kinds.json). A part
- * without a kind fails kinds.test.ts; one under "rest" stands on its brand's page only. `press` names the control of the
+ * without a kind fails kinds.test.ts (the file says how to add one); one under "rest" stands on its brand's page only. `press` names the control of the
  * same file whose states a drawn button has: only where both are the same button, which the test checks by its values.
  */
 import data from "@/data/part-kinds.json";

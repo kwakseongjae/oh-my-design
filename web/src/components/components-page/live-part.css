@@ -20,4 +20,4 @@
 .cp-live[data-says~="fg"] :is(span,i){color:var(--n-fg)!important}
 /* a line of its own is drawn as an outline already, so a ring around it takes that place only while there is one */
 .cp-live[data-says~="ol"]:focus-visible:not([data-inner])>div>div,.cp-live[data-says~="ol"]:focus-visible[data-inner]>div>div>div:first-child{outline:var(--n-ol)!important;outline-offset:var(--n-oo)!important}
-@media (prefers-reduced-motion:reduce){.cp-live>div>div,.cp-live>div>div>div{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.kit .cp-live{--n-tf:none!important}}

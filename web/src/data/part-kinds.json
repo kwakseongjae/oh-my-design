@@ -1,4 +1,5 @@
 {
+  "how": "A new brand or part: put [brand id, its ### heading in DESIGN.md] into the list of its kind, in the place where it shall stand on /components (bars, fields, tabs and rows are sorted by the page), or into \"rest\" when it is of no kind there. kinds.test.ts lists what is missing.",
   "kinds": {
     "bar": [
       ["karrot", "Top bar, US web"],

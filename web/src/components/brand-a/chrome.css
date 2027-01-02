@@ -26,7 +26,8 @@
 /* header: sticky, no rule; brand · links · tools, every control 36px tall */
 .sq-top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sq-paper) 92%,transparent);backdrop-filter:blur(8px)}
 .sq-bar{display:flex;align-items:center;gap:16px;height:var(--sq-header-h)}
-.sq-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;min-height:36px}
+/* the wordmark yields where the tools leave it no room, whatever the language: it goes to a second line, which is cut */
+.sq-brand{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:32px;height:36px;padding-block:2px;overflow:hidden}
 .sq-logo-icon{width:32px;height:32px;flex-shrink:0;display:block}
 .sq-logo-text{font-family:var(--sq-f-latin),sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.01em;line-height:1}
 .sq-menu{display:flex;align-items:center;gap:28px;margin-left:auto;font-size:15px;font-weight:550}
@@ -34,7 +35,7 @@
 .sq-menu a:hover,.sq-menu-m a:hover{color:var(--sq-ink)}
 /* the section this page belongs to (the blog's own header marks Blog) */
 .sq-menu a[aria-current="page"],.sq-menu-m a[aria-current="page"]{color:var(--sq-ink)}
-.sq-tools{display:flex;align-items:center;gap:12px;margin-left:20px}
+.sq-tools{display:flex;flex-shrink:0;align-items:center;gap:12px;margin-left:20px}
 .sq-menu-m{display:none}
 /* GitHub star button: Taste Skill's dark nav pill. Round 11 (#4/#15): white mark, a small grey
    star, the count in the regular weight, tight gaps; no yellow. Room for the count is kept only
@@ -51,19 +52,21 @@
 .sq-xlink:hover{color:var(--sq-ink);background:var(--sq-cell)}
 .sq-xlink-on{background:var(--sq-ink);color:var(--sq-paper)}
 .sq-xlink-on:hover{background:var(--sq-ink);color:var(--sq-paper)}
-@media (max-width:1080px){.sq-menu{gap:20px}.sq-tools{margin-left:12px}}
-@media (max-width:900px){
+@media (max-width:1180px){.sq-menu{gap:20px}.sq-tools{margin-left:12px}}
+/* The menu in English, the longest, needs 1000px beside the logo and the tools: below the line (the same as in
+   kit/top-bar.css) the links stand under the bar, on as many rows as their words take. Only the bar stays when the page
+   moves, so what stays is as high as --sq-header-h in every language, and no heading an anchor leads to lies behind it. */
+@media (max-width:1060px){
+  .sq-top{display:contents}
+  .sq-bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sq-paper) 92%,transparent);backdrop-filter:blur(8px)}
   .sq-menu{display:none}
-  .sq-tools{margin-left:auto;gap:8px}
-  .sq-menu-m{display:flex;flex-wrap:wrap;gap:4px 20px;padding-bottom:8px;font-size:15px;font-weight:550}
+  .sq-tools{margin-left:auto}
+  .sq-menu-m{display:flex;flex-wrap:wrap;gap:4px clamp(13px,3.4vw,20px);padding-bottom:8px;font-size:15px;font-weight:550}
   .sq-menu-m a{min-height:32px}
-  .sq-star{padding:0 12px 0 10px;gap:7px}
 }
-/* the seven words of the Korean menu keep one line on a phone */
-@media (max-width:420px){.sq-menu-m:lang(ko){column-gap:13px}}
-@media (max-width:640px){.sq-brand{gap:8px}.sq-logo-icon{width:28px;height:28px}.sq-logo-text{font-size:16px}}
-/* 320–379px: the wordmark yields to the tools; the mark stays */
-@media (max-width:379px){.sq-logo-text{display:none}.sq-tools{gap:6px}.sq-star-n[data-wait]{min-width:0}}
+@media (max-width:900px){.sq-tools{gap:8px}.sq-star{padding:0 12px 0 10px;gap:7px}}
+@media (max-width:640px){.sq-brand{gap:8px;min-width:28px;padding-block:4px}.sq-logo-icon{width:28px;height:28px}.sq-logo-text{font-size:16px}}
+@media (max-width:379px){.sq-tools{gap:6px}.sq-star-n[data-wait]{min-width:0}}
 
 /* footer. Round 11 (#15, after Taste Skill's): brand column (logo, one line, two icon links) and
    three link columns; one bottom line. Set apart by the band tone, not a rule. Type: the logo's

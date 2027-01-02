@@ -22,9 +22,9 @@ describe.each(["en", "ko"] as const)("the page of components, %s", (locale) => {
         expect(section.split("</h2>")[0]).toContain(`>${count[view]}</small>`);
       }
       const companies = new Set(page.sections.flatMap((s) => s.parts.filter((p) => !p.view || p.view === view).map((p) => p.company.id)));
-      expect(companies.size, view).toBe(page.companies.length);
+      expect(page.seen[view], view).toBe(companies.size);
+      expect(html).toContain(t.sub(companies.size));
     }
-    expect(html).toContain(t.sub(page.companies.length));
   });
 
   it("stacks the bars from light to dark and has one heading for each kind", () => {
@@ -38,6 +38,7 @@ describe.each(["en", "ko"] as const)("the page of components, %s", (locale) => {
     const links = [...html.matchAll(/<a class="cp-go" href="([^"]+)">(.*?)<\/a>/g)];
     expect(links).toHaveLength(page.sections.reduce((sum, s) => sum + s.parts.length, 0));
     for (const [, href, inside] of links) { expect(href).toMatch(/^(?:\/ko)?\/design-systems\/[a-z0-9.-]+#components$/); expect(inside).toContain("sr-only"); }
+    for (const { part, company } of page.sections.flatMap((s) => s.parts)) expect(html, `${company.id} ${part.name}`).toContain(`<small>${t.height(part.tall)}</small>`);
     expect(html.match(/class="bp-fit" aria-hidden="true"/g)!.length + PRESSES.length).toBe(links.length);
     const toss = loadDetail("toss")!;
     expect(renderToStaticMarkup(<BrandPage page={brandPage(toss, "Toss", locale)} designMd={toss.designMd} />)).toContain('<section id="components"');
@@ -45,7 +46,12 @@ describe.each(["en", "ko"] as const)("the page of components, %s", (locale) => {
 
   it("lets a button be pressed only where its press was read, outside its link", () => {
     expect(html.match(/<button type="button" class="bp-fit cp-live"/g)).toHaveLength(PRESSES.length);
-    for (const cell of html.split('<li class="cp-cell"').filter((c) => c.includes("cp-live"))) expect(cell.indexOf("</button>")).toBeLessThan(cell.indexOf("<a "));
+    for (const cell of html.split('<li class="cp-cell"').filter((c) => c.includes("cp-live"))) {
+      expect(cell.indexOf("</button>")).toBeLessThan(cell.indexOf("<a "));
+      // who speaks to the page says the words one sees
+      const seen = cell.split("<button")[1].split("</button>")[0].replace(/^[^>]*>/, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      expect(seen).not.toBe(""); expect(cell.match(/aria-label="([^"]+)"/)![1].startsWith(seen)).toBe(true);
+    }
   });
 
   it("says that the drawings are ours, and that a stand-in is not the company's typeface", () => {

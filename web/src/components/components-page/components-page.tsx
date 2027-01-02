@@ -21,7 +21,7 @@ import "@/components/kit/kit.css";
 import "./components-page.css";
 
 export function ComponentsPage({ page }: { page: ComponentsPageModel }) {
-  const { locale, companies, sections, sheets } = page, t = COMPONENTS_COPY[locale];
+  const { locale, companies, seen, sections, sheets } = page, t = COMPONENTS_COPY[locale];
   return (
     <>
       <TopBar locale={locale} section="components" hrefs={COMPONENTS_PATH} />
@@ -30,7 +30,7 @@ export function ComponentsPage({ page }: { page: ComponentsPageModel }) {
         <FacesNear sheets={sheets} />
         <header className="cp-in cp-head">
           <h1>{t.h1}</h1>
-          <p>{t.sub(companies.length)}</p>
+          <p>{seen.wide === seen.phone ? t.sub(seen.wide) : <><span data-on="wide">{t.sub(seen.wide)}</span><span data-on="phone">{t.sub(seen.phone)}</span></>}</p>
         </header>
         <KindNav label={t.nav} kinds={sections.map((s) => ({ id: placeOf(s.kind), children: <>{t.kinds[s.kind]} <Count of={s.count} /></> }))} />
         {sections.map((section) => <Kind key={section.kind} section={section} t={t} />)}
@@ -58,29 +58,26 @@ function Kind({ section: { kind, parts, count }, t }: { section: KindSection; t:
   );
 }
 
-/** Two columns as nearly of one height as these parts allow, in their order; `tall`: against a width of 1. Every share of them is tried: they are few. */
+/** Two columns of nearly one height: the tallest first, each under the shorter column; in a column they keep their order. `tall`: against a width of 1. */
 function twoColumns(parts: readonly ShownPart[]): { parts: ShownPart[]; tall: number }[] {
-  const tallOf = (list: readonly ShownPart[]) => list.reduce((sum, { part }) => sum + part.height / part.width, 0), share = (n: number, side: number) => parts.filter((_, i) => ((n >> i) & 1) === side);
-  const apart = (n: number) => Math.abs(tallOf(share(n, 0)) - tallOf(share(n, 1)));
-  let best = 0;
-  // The first stays in the first column, so each share is tried once.
-  for (let n = 2; n < 2 ** parts.length; n += 2) if (apart(n) < apart(best)) best = n;
-  return [0, 1].map((side) => { const own = share(best, side); return { parts: own, tall: tallOf(own) }; });
+  const tallOf = ({ part }: ShownPart) => part.height / part.width, columns = [0, 1].map(() => ({ parts: [] as ShownPart[], tall: 0 }));
+  for (const p of [...parts].sort((a, b) => tallOf(b) - tallOf(a))) { const column = columns[0].tall <= columns[1].tall ? columns[0] : columns[1]; column.parts.push(p); column.tall += tallOf(p); }
+  return columns.filter((c) => c.parts.length).map((c) => ({ ...c, parts: parts.filter((p) => c.parts.includes(p)) }));
 }
 
 /** How much of a row a part takes in a wall: small ones many to a row, a wide one half of it or all. */
 const roomFor = (width: number) => (width <= 200 ? "s" : width <= 420 ? "m" : width <= 900 ? "l" : "xl");
 
-function Cell({ shown: { company, part, ground, over, bare, dark, view, live }, kind, t }: { shown: ShownPart; kind: PartKindKey; t: ComponentsCopy }) {
+function Cell({ shown: { company, part, ground, over, bare, dark, lightName, view, live }, kind, t }: { shown: ShownPart; kind: PartKindKey; t: ComponentsCopy }) {
   return (
-    <li className="cp-cell" data-brand={company.id} data-on={view} data-dark={dark || undefined} data-room={roomFor(part.width)} data-bare={bare} data-live={live ? true : undefined} style={{ "--ground": ground, ...(over ? { "--over": `linear-gradient(${over},${over})`, "--wide": part.width } : {}), ...(kind === "open" ? { "--shape": Number((part.width / part.height).toFixed(3)) } : {}) } as CSSProperties}>
+    <li className="cp-cell" data-brand={company.id} data-on={view} data-dark={dark || undefined} data-light-name={lightName || undefined} data-room={roomFor(part.width)} data-bare={bare} data-live={live ? true : undefined} style={{ "--ground": ground, ...(over ? { "--over": `linear-gradient(${over},${over})`, "--wide": part.width } : {}), ...(kind === "open" ? { "--shape": Number((part.width / part.height).toFixed(3)) } : {}) } as CSSProperties}>
       <div className="cp-art">{live ? <LivePart part={part} live={live} label={t.press(company.name, part.title)} /> : <PartArt part={part} />}</div>
       <a className="cp-go" href={company.href}>
         <span className="cp-tag">
           <CompanyIcon icon={company.icon} />
           <b lang={company.nameLang}>{company.name}</b>
-          <span className="sr-only"> {part.title} </span>
-          <small>{t.height(Math.round(part.height))}</small>
+          {" "}<small>{t.height(part.tall)}</small>
+          <span className="sr-only">, {part.title}</span>
         </span>
       </a>
     </li>
