@@ -567,4 +567,4 @@ Richart's voice is warm, encouraging, and peer-to-peer -- a slightly-older frien
 - **Contrast, `button-primary`.** Text `#fdfdfd` on `#17b6c9` measures 2.41:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `badge-teal`.** Text `#17b6c9` on `#ecf9fa` measures 2.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `badge-neutral`.** Text `#727d8c` on `#f3f5f6` measures 3.82:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `badge-disabled`.** Text `#fdfdfd80` on `#727d8c` measures 4.11:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast, `badge-disabled`.** Text `#fdfdfd80` on `#727d8c` measures 2.22:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
