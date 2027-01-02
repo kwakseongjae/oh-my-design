@@ -85,10 +85,11 @@ export const leftOut = (els) => els.filter((el) => el.unclear && !el.parent?.gon
  * The layers of a background that the style itself draws, its gradients. One with a file is a picture: it is told as one, and its
  * address, which may hold who was looking, has no place in a value.
  */
-export function drawnLayers(v) {
+const layersOf = (v) => {
   const layers = [""]; let deep = 0, quote = "", skip = false; for (const c of v ?? "") { if (skip) skip = false; else if (c === "\\") skip = true; else if (quote) quote = c === quote ? "" : quote; else if (/["']/.test(c)) quote = c; else if (c === "(") deep++; else if (c === ")") deep--; if (c === "," && !deep && !quote) layers.push(""); else layers[layers.length - 1] += c; }
-  return layers.map((l) => l.trim()).filter((l) => l && l !== "none" && !FILE.test(l)).join(", ");
-}
+  return layers.map((l) => l.trim()).filter((l) => l && l !== "none");
+};
+export const drawnLayers = (v) => layersOf(v).filter((l) => !FILE.test(l)).join(", "), /** The others, by which one picture is told from another; for comparing, and never to be written. */ fileLayers = (v) => layersOf(v).filter((l) => FILE.test(l)).join(", ");
 /** A value with a file in it. Whose picture it is, and who was looking, may be in the address: it is written nowhere. */
 export const FILE = /\b(?:url|image-set|image|element|cross-fade)\(/;
 /** The address in a style that names a file. */

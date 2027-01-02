@@ -9,7 +9,7 @@ import { fromLines, linesOf, marksOf } from "../../web/src/lib/parts/list.mjs";
 import { insideOf, leaveOut, sayMany, textsOf, toLines } from "./inside.mjs";
 import { datesIn, dayOf } from "./day.mjs";
 import { WEB } from "./page-model.mjs";
-import { FILE, inBytes } from "./page-read.mjs";
+import { drawnLayers, FILE, fileLayers, inBytes } from "./page-read.mjs";
 import { lucideNames } from "../../web/scripts/lib/lucide.mjs";
 import { lived, pagesOf, screensOf, slotsOf } from "./look.mjs";
 import { markFor } from "./marks.mjs";
@@ -204,10 +204,13 @@ function heavyIn(screens, type, parts) {
 export function stateWords(list, name = (v) => v, face) {
   if (!list.length) return "no change"; const say = new Set(), edges = new Map();
   for (const d of list) {
-    const around = d.on.startsWith("around"), layer = ["before", "after"].includes(d.on) && d.on !== face, who = around ? "its box" : d.on === "label" ? "its words" : layer ? "a layer over it" : d.on === face ? "its face" : "", its = ofTheControl(d, face) || !who ? "" : ` of ${who}`, does = (verb) => (who ? `${who} ${verb}${d.on === "label" ? "" : "s"}` : `${verb}s`), inherits = ["before", "after"].includes(d.on) && d.what === "color" && list.some((x) => x.what === d.what && x.to === d.to && ["itself", "label"].includes(x.on)), size = d.what === "transform" ? /^matrix\(([\d.]+), 0, 0, \1, 0, 0\)$/.exec(d.to)?.[1] : undefined, value = name(hexOf(d.to)), edge = EDGE.exec(d.what), by = d.what === "transform" ? moveOf(d.to, d.from) : null;
+    const around = d.on.startsWith("around"), layer = ["before", "after"].includes(d.on) && d.on !== face, who = around ? "its box" : d.on === "label" ? "its words" : layer ? "a layer over it" : d.on === face ? "its face" : "", its = ofTheControl(d, face) || !who ? "" : ` of ${who}`, does = (verb) => (who ? `${who} ${verb}${d.on === "label" ? "" : "s"}` : `${verb}s`), inherits = ["before", "after"].includes(d.on) && d.what === "color" && list.some((x) => x.what === d.what && x.from === d.from && x.to === d.to && ["itself", "label"].includes(x.on)), size = d.what === "transform" ? /^matrix\(([\d.]+), 0, 0, \1, 0, 0\)$/.exec(d.to)?.[1] : undefined, value = name(hexOf(d.to)), edge = EDGE.exec(d.what), by = d.what === "transform" ? moveOf(d.to, d.from) : null;
     if (inherits) continue;
-    if (d.what === "background-image" && [d.from, d.to].some((v) => FILE.test(v ?? ""))) { say.add(its ? `the picture${its} changes` : "its picture changes"); continue; }
-    if (FILE.test(d.to)) return null;
+    if (d.what === "background-image" && [d.from, d.to].some((v) => FILE.test(v ?? ""))) {
+      // The picture, and what the style draws over it, each when it is another one.
+      const [was, is] = [d.from, d.to].map((v) => [fileLayers(v), drawnLayers(v)]); if (was[0] !== is[0]) say.add(its ? `the picture${its} changes` : "its picture changes"); if (was[1] !== is[1]) say.add(is[1] ? `${layer ? "a layer over it" : `fill${its}`} ${name(hexOf(is[1]))}` : `the gradient${its} goes`); continue;
+    }
+    if (FILE.test(d.to) || FILE.test(d.from ?? "")) { if (!PLACE[d.what]) return null; say.add(`${PLACE[d.what]}${its} changes`); continue; }
     if (/^outline/.test(d.what)) { const of = Object.fromEntries(list.filter((x) => x.on === d.on && /^outline/.test(x.what)).map((x) => [x.what.slice(8), x.to])); say.add(of.style === "auto" ? `the browser's own ring${its.replace(" of", " around")}` : of.style === "none" ? `no ring${its.replace(" of", " around")}` : `ring${its} ${[of.width, of.style, of.color && name(hexOf(of.color)), of.offset && of.offset !== "0px" && `${of.offset} away`].filter(Boolean).join(" ")}`); }
     else if (by) say.add(`${does("move")} ${[by.x && `${Math.abs(by.x)}px ${by.x < 0 ? "left" : "right"}`, by.y && `${Math.abs(by.y)}px ${by.y < 0 ? "up" : "down"}`].filter(Boolean).join(" and ")}`);
     else if (size && size !== "1" && /^(?:none|matrix\(1, 0, 0, 1, 0, 0\))?$/.test(d.from ?? "")) say.add(`${does(+size < 1 ? "shrink" : "grow")} to ${size}`);
