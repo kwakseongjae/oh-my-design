@@ -2,14 +2,15 @@
  * What a drawing looks like once a browser has laid it out: where things stand, what is cut off, what can be seen. The other
  * tests of the lists read styles; a style is no place. Passed over on a machine without Chrome, and failed in CI without one.
  */
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { covered, drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
-import { elementsOf, findNamed, findParts, mainControls, paintPage, staysInPlace, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
-import { HIGHEST, OURS, picture, settle, sheet } from "../../scripts/fill/shots.mjs";
+import { drawnLayers, elementsOf, findNamed, findParts, mainControls, paintPage, staysInPlace, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
+import { HIGHEST, OURS, picture, settle, sheet, shoot } from "../../scripts/fill/shots.mjs";
 import { coverAddresses, pressFirst, reach, statesOf, withoutAddress } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
@@ -74,6 +75,20 @@ describe("a page of a phone", () => {
       const parts = findParts(els, size) as Any[], tabs = parts.find((p) => p.kind === "tabs"), card = parts.find((p) => p.kind === "card" && p.n === 3); expect(JSON.stringify(tree(tabs.el, TAKES_IN.includes(tabs.kind) ? els : null))).toContain("Fold"); expect(card.f[3]).toBeGreaterThan(78); expect(card.f[3]).toBeLessThan(90);
     });
   }, 60_000);
+  it("cuts by a clip what is seen of it and of all that is in it, and keeps a file out of a gradient", async (ctx) => {
+    if (!browser) return ctx.skip(); const box = (id: string, css: string, inner = "") => `<div id="${id}" style="width:200px;height:40px;background:#123456;${css}">${inner}</div>`, FILE = "url(https://made-up.example/gradient.png?session=DEMO)";
+    await phone(`${box("half", "clip-path:inset(50% 0 0)")}${box("none", "clip-path:inset(50%)")}${box("reckoned", "clip-path:inset(calc(100% - 30px) 0 0)")}${box("folded", "clip-path:inset(0 0 100% 0)", `<div id="fixed" style="position:fixed;top:10px;left:10px;width:100px;height:30px;background:#654321">Search</div>`)}${box("open", "overflow:hidden", `<div id="free" style="position:fixed;top:300px;left:10px;width:100px;height:30px;background:#654321">Help</div>`)}${box("both", `background-image:linear-gradient(rgb(1, 2, 3), rgb(4, 5, 6)), ${FILE}`)}${box("file", `background-image:${FILE}`)}`, async (on) => {
+      const { els } = await painted(on), of = (id: string) => els.find((e: Any) => e.attrs.id === id), seen = (id: string) => [of(id).shown, ...of(id).vis.slice(2)];
+      expect(seen("half")).toEqual([true, 200, 20]); expect(of("none").shown).toBe(false); expect(seen("reckoned")).toEqual([true, 200, 40]); expect(of("fixed").shown).toBe(false); expect(seen("free")).toEqual([true, 100, 30]);
+      const both = treeOf(of("both"), of("both").vis) as Any, file = treeOf(of("file"), of("file").vis) as Any; expect(both.gradient).toBe("linear-gradient(rgb(1, 2, 3), rgb(4, 5, 6))"); expect(file.gradient).toBeUndefined(); expect(file.src).toContain("gradient.png"); expect(drawnLayers('url("a,(b.png"), none, radial-gradient(rgb(1, 2, 3), rgba(0, 0, 0, 0) 40%)')).toBe("radial-gradient(rgb(1, 2, 3), rgba(0, 0, 0, 0) 40%)");
+    });
+  }, 60_000);
+  it("ends a card where the last line in it was laid, and counts the gap to the next one from there", async (ctx) => {
+    if (!browser) return ctx.skip(); await phone(`<style>.c{display:grid;gap:60px;width:250px}.c div{position:relative;height:100px;font:36px/40px sans-serif}.c i{position:absolute;top:96px;left:0;font:normal 12px/14px sans-serif}</style><div class="c">${["One", "Two", "Three"].map((w) => `<div><b>${w}</b><br>second<i>the small print</i></div>`).join("")}</div>`, async (on) => {
+      const { els, size } = await painted(on), card = (findParts(els, size) as Any[]).find((p) => p.kind === "card" && p.n === 3), laid: number = await on.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector(".c i")!); return r.getBoundingClientRect().bottom - document.querySelector(".c div")!.getBoundingClientRect().top; });
+      expect(laid).toBeGreaterThan(105); expect(laid).toBeLessThan(114); expect(Math.abs(card.f[3] - laid)).toBeLessThan(0.6); expect(Math.abs(card.stands.down - (160 - laid))).toBeLessThan(0.6);
+    });
+  }, 60_000);
   it("tells the whole of a ring that comes up, and the colour of a layer that comes in", async (ctx) => {
     if (!browser) return ctx.skip(); await phone('<style>button{position:relative;margin:20px;width:300px;height:50px;border:0;background:#ffeb00;color:#060b11}button::after{content:"";position:absolute;inset:0;background:rgba(6,11,17,.06);opacity:0}button:active::after{opacity:1}button:focus-visible{outline:2px solid;outline-offset:1px}</style><button>Start now</button>', async (on) => {
       const { els, session } = await painted(on), { button } = await statesOf(session, on, mainControls(els) as Any, true) as Any; expect(button.pressed).toEqual([{ on: "after", what: "opacity", from: "0", to: "1", of: "rgba(6, 11, 17, 0.06)" }]); expect(button.focus).toEqual(expect.arrayContaining([["outline-style", "solid"], ["outline-color", "rgb(6, 11, 17)"], ["outline-width", "2px"]].map(([what, to]) => expect.objectContaining({ on: "itself", what, to }))));
@@ -83,8 +98,20 @@ describe("a page of a phone", () => {
     for (const site of ["https://oh-my-design.kr", "http://localhost:4186"]) expect(OURS.test(site)).toBe(true); for (const site of ["https://line.me", "https://oh-my-design.kr.example.com", "http://localhost:4186@line.me"]) expect(OURS.test(site), site).toBe(false);
     if (!browser) return ctx.skip(); const dir = mkdtempSync(join(tmpdir(), "omd-fill-shots-")); try { await phone(`<header style="position:sticky;top:0;height:40px;background:#123456"></header>${Array.from({ length: 100 }, (_, k) => `<div style="height:100px;background:rgb(${k * 2},0,0)"></div>`).join("")}<b style="position:fixed;bottom:0;height:50px;width:100%;background:#00ff00"></b>`, async (on) => {
       const { height } = await settle(on); expect(height).toBe(10040); const file = join(dir, "long.png"); await sheet(on, file); const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true }); expect([info.width, info.height]).toEqual([780, height * 2]); expect(info.height).toBeGreaterThan(HIGHEST);
-      const at = (y: number) => [...data.subarray(y * 2 * info.width * 3 + 300, y * 2 * info.width * 3 + 303)]; expect(at(20)).toEqual([0x12, 0x34, 0x56]); for (const k of [0, 8, 41, 82, 83, 99]) expect(at(40 + k * 100 + 50), `band ${k}`).toEqual([k * 2, 0, 0]);
-    }); } finally { rmSync(dir, { recursive: true, force: true }); }
+      const at = (y: number) => [...data.subarray(y * 2 * info.width * 3 + 300, y * 2 * info.width * 3 + 303)]; expect(at(20)).toEqual([0x12, 0x34, 0x56]); /* all the way down: a bar that came along would lie on the first lines of every window */ const wrong = []; for (let y = 41; y < height; y += 3) { const band = Math.floor((y - 40) / 100); if (at(y).join() !== [band * 2, 0, 0].join()) wrong.push(y); } expect(wrong).toEqual([]);
+      // One that stops a little further down than it was sent leaves no line of nothing, and a picture that is still on its way is told.
+      await on.evaluate(() => { const go = window.scrollTo.bind(window); window.scrollTo = ((to: ScrollToOptions) => go({ ...to, top: to.top ? to.top + 2 : 0 })) as typeof window.scrollTo; }); const again = await sharp(await picture(on, 390, 2400, 844)).removeAlpha().raw().toBuffer({ resolveWithObject: true }), bare = []; for (let y = 41; y < 2400; y++) if (again.data[y * 2 * 780 * 3 + 301] > 200) bare.push(y); expect(bare).toEqual([]);
+    }); await phone("<p>Words</p>", async (on) => { await on.route("**/late.png", () => {}); await on.evaluate(() => { const late = new Image(60, 20); late.src = "https://made-up.example/late.png"; document.body.append(late); }); expect((await settle(on)).missing).toEqual([expect.stringContaining("late.png")]); }); } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, 60_000);
+  it("is photographed on our own site and nowhere else, whatever leads away from it, and nothing is downloaded", async (ctx) => {
+    if (!browser) return ctx.skip(); const asked: string[] = [], saved: unknown[] = [], dir = mkdtempSync(join(tmpdir(), "omd-fill-away-")), server = createServer((request, response) => {
+      const { port } = server.address() as { port: number }, there = `http://127.0.0.1:${port}/there`, page = (html: string) => { response.setHeader("content-type", "text/html"); response.end(`<body style="margin:0"><p>Our own page, with enough on it.</p>${html}`); }; asked.push(`${request.headers.host?.split(":")[0]}${request.url}`);
+      if (request.url === "/redirect") { response.writeHead(302, { location: there }); response.end(); } else if (request.url === "/script") page(`<script>location.href = "${there}"</script>`); else if (request.url === "/file") { response.writeHead(200, { "content-type": "application/octet-stream", "content-disposition": "attachment; filename=a.bin" }); response.end("x"); } else if (request.url === "/page") page(`<iframe src="/file"></iframe><iframe src="${there}"></iframe>`); else { response.statusCode = 404; response.end(); }
+    }), open = browser.newContext; await new Promise<void>((done) => server.listen(0, done)); const site = `http://localhost:${(server.address() as { port: number }).port}`;
+    browser.newContext = async (options: Any) => { const context = await open(options); context.on("page", (p: Any) => p.on("download", async (d: Any) => saved.push(await d.failure()))); return context; }; try {
+      for (const way of ["/redirect", "/script"]) await expect(shoot(browser, site + way, 390, join(dir, "away")), way).rejects.toThrow("leads away, to http://127.0.0.1"); expect(existsSync(join(dir, "away.png"))).toBe(false); await expect(shoot(browser, "https://made-up.example/", 390, join(dir, "away"))).rejects.toThrow("no page of ours");
+      await shoot(browser, `${site}/page`, 390, join(dir, "ours")); expect(existsSync(join(dir, "ours.png"))).toBe(true); expect(asked).toContain("localhost/file"); expect(saved.every(Boolean)).toBe(true); expect(asked.filter((a) => a.endsWith("/there"))).toEqual([]);
+    } finally { browser.newContext = open; server.close(); rmSync(dir, { recursive: true, force: true }); }
   }, 60_000);
   it("reads letters that a gradient is seen through, and draws them so", async (ctx) => {
     if (!browser) return ctx.skip(); await phone('<button style="display:block;margin:20px;width:300px;height:46px;border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #000;color:#fff"><span style="background:linear-gradient(90deg, rgb(20, 212, 244), rgb(167, 15, 255));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Try it</span></button>', async (on) => {

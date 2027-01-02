@@ -74,9 +74,9 @@ export const covered = () => {
   }
   return out;
 };
-/** What the cards of the front page would take from the file now, and take from it today: they choose a step, a corner and a colour by its name. */
-export async function landingChanges(id, before, after) {
-  const slots = await landing(), [was, now] = [before, after].map((fm) => slots(id, fm.tokens, fm.verification_v2)), said = (s) => (s ? `${s.k} ${JSON.stringify(Object.fromEntries(Object.entries(s).filter(([k, v]) => !["k", "p", "sp"].includes(k) && v !== null))).slice(0, 120)}` : "nothing");
+/** What the cards of the front page would take from the file now, and take from it today: they choose a step, a corner and a colour by its name. before, after: as sourceOf and fromText give them. */
+export async function landingChanges(id, { fm: before }, { fm: after }) {
+  if (![before, after].every((fm) => fm?.tokens && fm.verification_v2)) throw new Error("no tokens to choose from"); const slots = await landing(), [was, now] = [before, after].map((fm) => slots(id, fm.tokens, fm.verification_v2)), said = (s) => (s ? `${s.k} ${JSON.stringify(Object.fromEntries(Object.entries(s).filter(([k, v]) => !["k", "p", "sp"].includes(k) && v !== null))).slice(0, 120)}` : "nothing");
   if (!now) return []; return Object.keys(now).filter((k) => said(was[k]) !== said(now[k])).map((k) => `${k}: ${said(now[k])}, until now ${said(was[k])}`);
 }
 
@@ -104,9 +104,12 @@ if (process.argv[1]?.endsWith("fill/file.mjs")) {
   for (const w of c.bare) console.log(`${id}: several lines and no sample, so only the name of the place stands there: ${w}`);
   for (const [k, said, rows, has] of filled) if (has !== rows) console.log(`${id}: ${k}: a sample ${has > rows ? "is cut short" : "leaves lines empty"} (${has} of ${rows}): ${said}`);
   for (const w of without) console.log(`${id}: nothing to show for ${w}`);
-  for (const { part, kind, size, page, src } of c.logos) if (without.some((w) => w.startsWith(`${part}: logo (${kind})`))) console.log(`${id}: that logo, ${kind}, ${size.join(" × ")}px, stands on ${page.url} (${page.viewport}); its file: ${src ?? "this sweep did not keep the address"}`);
+  for (const { part, kind, size, page, src } of c.logos) if (without.some((w) => w.startsWith(`${part}: logo (${kind})`))) console.log(`${id}: that logo, ${kind}, ${size.join(" × ")}px, stands on ${page.url} (${page.viewport}); its file: ${src?.replace(/\?.*$/, " (more of the address in sweep.json)") ?? "this sweep did not keep the address"}`);
   for (const [k, said] of hidden) console.log(`${id}: ${k}: a picture lies on these words of the drawing; a shorter sample beside it may do: ${said}`);
   for (const w of c.heavy) console.log(`${id}: ${w}`);
+  // The same sweep, and another list: the tools read it another way since.
+  const had = readFile_(source).parts; for (const { title, said } of c.reread) if (!had.some((x) => x.title === title)) console.log(`${id}: the same screen is read another way than when the look was made; hold it against the picture: ${title}, ${said}`);
+  for (const p of after.parts) { const old = had.find((x) => x.title === p.title), k = old ? Math.max(old.lines.findIndex((l, i) => l !== p.lines[i]), old.lines.length < p.lines.length && old.lines.every((l, i) => l === p.lines[i]) ? old.lines.length : -1) : -1; if (k >= 0) console.log(`${id}: the list of this part is another one than in the file; hold it against the picture: ${p.title}: "${(p.lines[k] ?? "nothing").trim()}", until now "${(old.lines[k] ?? "nothing").trim()}"`); }
   for (const w of landed) console.log(`${id}: the front page would take another value from this file, ${w}; give what belongs to another page a name that says so`);
   for (const w of result.untouched) console.log(`${id}: stays as it was, this reading does not give it: ${w}`);
   for (const w of c.unsaid) console.log(`${id}: measured, and there are no words for it, so the state is left out: ${w}`);

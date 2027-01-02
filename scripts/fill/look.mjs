@@ -62,13 +62,14 @@ function stepsOf(screens) {
 const HOLDS = ["panel", "header", "search", "footer", "navigation", "tabs", "hero", "dialog", "stays in place"], RANK = ["header", "search", "navigation", "tabs", "hero", "panel", "card", "field", "button", "row", "tile", "shortcut", "stays in place", "chip or tab", "icon button", "footer", "item", "dialog"];
 /** The parts a reader is asked about: none that only stands inside another, none that is plain words, one of each dress. Those the plan names on a page of documentation come first, and `named` says how many they are. */
 function partsOf(screens) {
-  const unread = [], kept = [], asked = new Set(screens.flatMap((s) => s.parts ?? []));
+  const unread = [], insides = new Map(), kept = [], asked = new Set(screens.flatMap((s) => s.parts ?? []));
   for (const { id, d } of screens) {
     const holds = (q, p) => q !== p && !q.fixed === !p.fixed && q.w * q.h > p.w * p.h * 1.02 && p.x >= q.x - 2 && p.y >= q.y - 2 && p.x + p.w <= q.x + q.w + 2 && p.y + p.h <= q.y + q.h + 2;
+    for (const p of d.parts) insides.set(p, readable(p, (why) => unread.push(`${id}/${p.id}, ${p.kind}, ${Math.round(p.w)} × ${Math.round(p.h)}px: ${why}`)));
     for (const p of d.parts) {
-      const inside = readable(p, (why) => unread.push(`${id}/${p.id}, ${p.kind}, ${Math.round(p.w)} × ${Math.round(p.h)}px: ${why}`)); if (!inside) continue; const painted = inside.fill || inside.line || inside.shadow || inside.gradient, small = ["chip or tab", "item", "shortcut", "icon button"].includes(p.kind);
+      const inside = insides.get(p); if (!inside) continue; const painted = inside.fill || inside.line || inside.shadow || inside.gradient, small = ["chip or tab", "item", "shortcut", "icon button"].includes(p.kind);
       if ((!inside.children?.length && p.kind !== "tile") || !JSON.stringify(inside).match(/"kind":"(?:text|icon|picture)"/) || (small && !painted && p.kind !== "shortcut")) continue;
-      if (["icon button", "chip or tab", "tile", "panel", "navigation", "search", "tabs", "field"].includes(p.kind) && d.parts.some((q) => HOLDS.includes(q.kind) && q.h < 800 && holds(q, p))) continue;
+      if (["icon button", "chip or tab", "tile", "panel", "navigation", "search", "tabs", "field"].includes(p.kind) && d.parts.some((q) => /* one nobody could read shows nothing of what it holds */ insides.get(q) && HOLDS.includes(q.kind) && q.h < 800 && holds(q, p))) continue;
       const dress = ["button", "field", "chip or tab", "row", "icon button"].includes(p.kind) ? [p.kind === "field", inside.fill, inside.line, inside.corner, Math.round(p.h / 3)].join("|") : null, twin = dress && kept.find((k) => k.dress === dress); if (twin) { twin.also.push(`${id}/${p.id}`); twin.n += p.n; continue; }
       kept.push({ at: `${id}/${p.id}`, screen: id, id: p.id, kind: p.kind, n: p.n, w: p.w, h: p.h, dress, also: [], inside, stands: p.stands });
     }

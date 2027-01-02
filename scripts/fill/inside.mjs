@@ -18,6 +18,8 @@ const bounds = (list) => { const x = Math.min(...list.map((b) => b[0])), y = Mat
 const SLOTS = [["length", /^\d{1,2}:\d\d$/], ["date", /^.{0,8}(?:초|분|시간|일|주|개월|년) 전$|^\d{4}\.\s?\d|^\d{1,2}\.\d{1,2}\.?(?:\s|$)/], ["price", /^[월\s]*[\d,.]+\s?(?:원|만원)/], ["rate", /^[+\-▲▼]?\s?[\d.,]+\s?%$/], ["address", /^[a-z0-9.\-]+\.[a-z]{2,}(?:\s|\/|$)/i], ["number", /^[\d.,+\-°/:() ]+$/]];
 const slotOf = (words) => SLOTS.find(([, test]) => test.test(words.trim()))?.[0];
 
+/** The room that a turned box takes up, by its own matrix. */
+const spanOf = (turn, [, , w, h]) => { const [a, b, c, d] = turn.split(" ").map((v) => Math.abs(Number(v))); return [a * w + c * h, b * w + d * h]; };
 /** How far a matrix turns, in degrees; one that also stretches or leans has no such number. */
 const turnOf = (turn) => { const [a, b, c, d] = (turn ?? "").split(" ").map(Number), by = Math.round((Math.atan2(b, a) * 180) / Math.PI); return turn && near(a, d, 0.02) && near(b, -c, 0.02) && near(Math.hypot(a, b), 1, 0.02) && by ? by : undefined; };
 
@@ -44,7 +46,7 @@ function itemsOf(tree, frame, whole) {
       // A disc that is drawn into the picture of a sign is the box it stands in, in the colour that is seen.
       if (n.disc) out.push({ kind: "box", box: cross(n.disc.box, room), z: n.z, corner: n.disc.radius || undefined, fill: n.disc.fill });
       if (n.picture) out.push({ kind: sign ? "icon" : "picture", of: n.picture, box: sign && n.shape && !Object.keys(look).length ? cross(n.shape, room) : seen, room: seen[3], off: off ? n.box.slice(2) : undefined, z: n.z, corner, ...look, ground: n.ground, tone: n.tone, ink: n.ink, shape: n.shape, sketch: n.sketch, src: n.src, opacity: o });
-      else if (Object.keys(look).length) out.push(Math.min(seen[2], seen[3]) <= 2.5 && n.fill && !n.line ? { kind: "rule", box: seen, z: n.z, ink: n.fill, turned: turnOf(n.turn) } : { kind: "box", box: seen, off: off ? n.box.slice(2) : undefined, z: n.z, corner, ...look, pad: n.pad, opacity: o, turned: turnOf(n.turn) });
+      else if (Object.keys(look).length) out.push(Math.min(seen[2], seen[3]) <= 2.5 && n.fill && !n.line ? { kind: "rule", box: seen, z: n.z, ink: n.fill, turned: turnOf(n.turn), ...(n.turn ? { span: spanOf(n.turn, n.box) } : {}) } : { kind: "box", box: seen, off: off ? n.box.slice(2) : undefined, z: n.z, corner, ...look, pad: n.pad, opacity: o, turned: turnOf(n.turn) });
     }
     const t = n.text?.color ? n.text : null, /* set down the side: which way it is turned was not read, so it is left out */ down = (r) => r[4].trim().length > 2 && r[3] > t.size * 2 && r[2] < t.size * 1.8, runs = (t?.runs ?? []).filter((r) => r[4].trim() && !down(r) && over([r[0], r[1], r[2], r[3]], room) > r[2] * r[3] * 0.3);
     for (const own of n.children?.length ? besideOld(runs, n.children) : [runs]) if (own.length) {
@@ -84,10 +86,10 @@ function joinText(items) {
 
 /** Two bars of one ink that cross in the middle are one sign, a plus or a cross that the page draws out of boxes: one under the other they would be neither. */
 function crossed(items) {
-  const bars = items.filter((i) => i.kind === "rule" && Math.max(i.box[2], i.box[3]) <= 40), gone = new Set(), made = new Map(), at = (i) => [0, 1].map((k) => i.box[k] + i.box[k + 2] / 2), lies = (i) => (i.turned ?? 0) + (i.box[3] > i.box[2] ? 90 : 0), long = (i) => Math.max(i.box[2], i.box[3]);
+  const bars = items.filter((i) => i.kind === "rule" && Math.max(i.box[2], i.box[3]) <= 40), gone = new Set(), made = new Map(), at = (i) => [0, 1].map((k) => i.box[k] + i.box[k + 2] / 2), lies = (i) => (i.turned ?? 0) + (i.box[3] > i.box[2] ? 90 : 0), long = (i) => Math.max(i.box[2], i.box[3]), /* as it is seen, however it is turned */ seen = (i) => { const [w, h] = i.span ?? i.box.slice(2); return [at(i)[0] - w / 2, at(i)[1] - h / 2, w, h]; };
   for (const a of bars) for (const b of bars) {
-    if (a === b || gone.has(a) || gone.has(b) || a.ink !== b.ink || Math.abs(Math.abs(lies(a) - lies(b)) - 90) > 2 || !near(long(a), long(b), 1.5) || long(a) < 3 * Math.min(a.box[2], a.box[3]) || !at(a).every((v, k) => near(v, at(b)[k], 1))) continue;
-    const size = lies(a) % 90 ? (a.box[2] + a.box[3]) * Math.SQRT1_2 : Math.max(long(a), long(b)), box = [at(a)[0] - size / 2, at(a)[1] - size / 2, size, size].map(r1); gone.add(b); made.set(a, { kind: "icon", of: "icon", box, shape: box, room: box[3], z: Math.max(a.z, b.z), ink: a.ink, path: a.path, ...(a.lies ? { lies: true } : {}) });
+    if (a === b || gone.has(a) || gone.has(b) || a.ink !== b.ink || /* stretched or leaning: how it lies is not known */ [a, b].some((i) => i.span && i.turned === undefined) || Math.abs(Math.abs(lies(a) - lies(b)) - 90) > 2 || !near(long(a), long(b), 1.5) || long(a) < 3 * Math.min(a.box[2], a.box[3]) || !at(a).every((v, k) => near(v, at(b)[k], 1))) continue;
+    const box = bounds([seen(a), seen(b)]).map(r1); gone.add(b); made.set(a, { kind: "icon", of: "icon", box, shape: box, room: box[3], z: Math.max(a.z, b.z), ink: a.ink, path: a.path, ...(a.lies ? { lies: true } : {}) });
   }
   return items.filter((i) => !gone.has(i)).map((i) => made.get(i) ?? i);
 }

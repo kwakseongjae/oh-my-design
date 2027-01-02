@@ -38,13 +38,15 @@ export function elementsOf(snapshot, page) {
     if (name === "svg") el.svg = [];
     /* a picture that CSS puts into a ::before or before an item of a list: its second entry is the picture itself */ const own = pseudoFile(el) ? (written.get(n) ?? []).find((k) => !(lines.get(k) ?? []).length) : undefined; if (own !== undefined) el.b = L.bounds[own];
     // What cuts it: the nearest box that hides what sticks out, and for a positioned one only from its containing block up.
-    const inset = insetOf(el), around = s("position") === "fixed" ? null : s("position") === "absolute" ? parent?.cutPlaced : parent?.cutFlow, cut = inset ? { ...inset, b: cross(around?.b, inset.b) } : around, placed = s("position") !== "static" || s("transform") !== "none";
+    // A clip-path cuts all that is in it, wherever that is placed, also what is fixed to the window.
+    const inset = insetOf(el), clip = inset ? { ...inset, b: cross(parent?.clip?.b, inset.b) } : parent?.clip ?? null, around = s("position") === "fixed" ? null : s("position") === "absolute" ? parent?.cutPlaced : parent?.flow, placed = s("position") !== "static" || s("transform") !== "none";
     const hides = (s("overflow-x") !== "visible" || s("overflow-y") !== "visible") && !["html", "body"].includes(name);
     const round = hides && radiusOf(el);
-    el.cut = cut ?? null; el.cutFlow = hides ? { b: cross(cut?.b, el.b), ...(round ? { round, of: el.b } : cut?.round ? { round: cut.round, of: cut.of } : {}) } : cut ?? null; el.cutPlaced = placed || inset ? el.cutFlow : parent?.cutPlaced ?? null;
+    const both = (a, c) => (!a || !c ? a ?? c ?? null : { ...a, ...(c.round ? { round: c.round, of: c.of } : {}), b: cross(a.b, c.b) });
+    el.clip = clip; el.cut = both(around, clip); el.flow = hides ? { b: cross(around?.b, el.b), ...(round ? { round, of: el.b } : around?.round ? { round: around.round, of: around.of } : {}) } : around ?? null; el.cutFlow = both(el.flow, clip); el.cutPlaced = placed ? el.flow : parent?.cutPlaced ?? null;
     el.opacity = (parent?.opacity ?? 1) * +(s("opacity") || 1);
-    el.gone = parent?.gone || /rect\(0px,? 0px,? 0px,? 0px\)|rect\(1px/.test(s("clip")) || /^inset\((?:50|100)%/.test(s("clip-path"));
-    el.vis = cross(cross(el.b, cut?.b), [0, 0, page.width, page.height]);
+    el.gone = parent?.gone || /rect\(0px,? 0px,? 0px,? 0px\)|rect\(1px/.test(s("clip"));
+    el.vis = cross(cross(el.b, el.cut?.b), [0, 0, page.width, page.height]);
     el.shown = !el.gone && s("visibility") === "visible" && el.opacity > 0.05 && el.vis[2] > 0.5 && el.vis[3] > 0.5;
     for (const k of written.get(n) ?? []) { const own = (lines.get(k) ?? []).filter((l) => l.words.trim() && l.b[2] > 0.5); if (own.length) el.texts.push({ lines: own, paint: L.paintOrders[k], order: k }); }
     if (attrs["data-omd-field"]) { const f = JSON.parse(attrs["data-omd-field"]), [x, y, w, h] = el.b, left = px(s("padding-left")) + px(s("border-left-width")), right = px(s("padding-right")) + px(s("border-right-width")), room = w - left - right, wide = Math.min(f.w, room), high = f.size * 1.2; el.fieldInk = f.color; el.texts.push({ lines: [{ b: [f.align === "center" ? x + left + (room - wide) / 2 : /right|end/.test(f.align) ? x + w - right - wide : x + left, y + (h - high) / 2, wide, high], words: f.words }], paint: el.paint, order: i + 0.5 }); }
@@ -65,11 +67,23 @@ function overWhatLiesBehind(els) {
   for (const [holder, most] of last) { const { paint } = holder; (function raise(e) { for (const t of e.texts) if (t.paint === paint) t.paint = most + 0.5; for (const k of e.kids) { raise(k); if (k.paint === paint) k.paint = most + 0.5; } })(holder); }
   return els;
 }
-/** What a clip-path of the kind inset() leaves of an element and of all that is in it, with the corner it gives it. A field that is folded away by one keeps its box and is not seen. */
+/**
+ * What a clip-path of the kind inset() leaves of an element and of all that is in it, with the corner it gives it. A field that is
+ * folded away by one keeps its box and is not seen. Null for one that cannot be reckoned from the box: with a calc() in it, or on a
+ * thing that is turned or stretched. A corner of two sizes is left out.
+ */
 const insetOf = (el) => {
-  const m = /^inset\(([^)]*)\)$/.exec(el.s("clip-path") ?? ""); if (!m) return null; const [sides, round] = m[1].split(/\s*round\s*/), v = sides.trim().split(/\s+/), [x, y, w, h] = el.b, [t, r = t, b = t, l = r] = v, by = (at, size) => (at.endsWith("%") ? (size * px(at)) / 100 : px(at));
-  const box = [x + by(l, w), y + by(t, h), Math.max(0, w - by(l, w) - by(r, w)), Math.max(0, h - by(t, h) - by(b, h))], corner = (round ?? "").split("/")[0].trim().split(/\s+/).filter(Boolean).map((c) => r1(by(c, Math.min(w, h)))); return { b: box, ...(corner.some(Boolean) ? { round: corner.length === 1 ? corner[0] : [0, 1, 2, 3].map((i) => corner[i] ?? corner[i - 2] ?? corner[0]).join(" "), of: box } : {}) };
+  const m = /^inset\(([^()]*)\)$/.exec(el.s("clip-path") ?? ""); if (!m || !/^(?:none|matrix\(1, 0, 0, 1, [^)]*\))$/.test(el.s("transform") || "none")) return null; const [sides, round = ""] = m[1].split(/\s*round\s*/), v = sides.trim().split(/\s+/); if (!v.every((side) => /^-?[\d.]+(?:px|%)?$/.test(side))) return null; const [x, y, w, h] = el.b, [t, r = t, b = t, l = r] = v, by = (at, size) => (at.endsWith("%") ? (size * px(at)) / 100 : px(at));
+  const box = [x + by(l, w), y + by(t, h), Math.max(0, w - by(l, w) - by(r, w)), Math.max(0, h - by(t, h) - by(b, h))], corner = (round.includes("/") ? "" : round).trim().split(/\s+/).filter(Boolean).map((c) => r1(by(c, Math.min(w, h)))); return { b: box, ...(corner.some(Boolean) ? { round: corner.length === 1 ? corner[0] : [0, 1, 2, 3].map((i) => corner[i] ?? corner[i - 2] ?? corner[0]).join(" "), of: box } : {}) };
 };
+/**
+ * The layers of a background that the style itself draws, its gradients. One with a file is a picture: it is told as one, and its
+ * address, which may hold who was looking, has no place in a value.
+ */
+export function drawnLayers(v) {
+  const layers = [""]; let deep = 0, quote = "", skip = false; for (const c of v ?? "") { if (skip) skip = false; else if (c === "\\") skip = true; else if (quote) quote = c === quote ? "" : quote; else if (/["']/.test(c)) quote = c; else if (c === "(") deep++; else if (c === ")") deep--; if (c === "," && !deep && !quote) layers.push(""); else layers[layers.length - 1] += c; }
+  return layers.map((l) => l.trim()).filter((l) => l && l !== "none" && !/\b(?:url|image-set|image|element|cross-fade)\(/.test(l)).join(", ");
+}
 /** The address in a style that names a file. */
 const fileIn = (v) => /url\("?([^")]+)/.exec(v ?? "")?.[1];
 /** The file that CSS writes into a ::before or ::after, or sets before an item of a list. */
@@ -82,7 +96,7 @@ export function addressOf(el) {
 const radiusOf = (el) => { const [, , w, h] = el.b, v = ["top-left", "top-right", "bottom-right", "bottom-left"].map((c) => { const t = el.s(`border-${c}-radius`).split(" ")[0]; return t.endsWith("%") ? (Math.min(w, h) * px(t)) / 100 : px(t); }); return v.every((x) => !x) ? undefined : v.every((x) => x === v[0]) ? r1(v[0]) : v.map(r1).join(" "); };
 const lineOf = (el) => { const l = SIDES.map((side) => { const w = px(el.s(`border-${side}-width`)), st = el.s(`border-${side}-style`), c = say(el.s(`border-${side}-color`)); return w > 0 && st !== "none" && c ? `${r1(w)}px ${st} ${c}` : ""; }); return l.every((v) => v === l[0]) ? l[0] || undefined : l.some(Boolean) ? l.map((v) => v || "0").join(" | ") : undefined; };
 const shadowOf = (el) => (el.s("box-shadow") === "none" ? undefined : inBytes(el.s("box-shadow")));
-const gradientOf = (el) => (/gradient/.test(el.s("background-image")) && el.s("background-clip") !== "text" ? el.s("background-image").slice(0, 600) : undefined);
+const gradientOf = (el) => (el.s("background-clip") === "text" ? undefined : drawnLayers(el.s("background-image")).slice(0, 600) || undefined);
 const masked = (el) => /url\(/.test(el.s("mask-image"));
 const fillOf = (el) => (el.leaf && el.name !== "img" || masked(el) || el.s("background-clip") === "text" ? null : say(el.s("background-color")));
 /** The letters one sees: rows under a clamp or outside the box are gone, and the last one ends in three dots where the page ends it so. */
@@ -120,7 +134,7 @@ export function pictureOf(el) {
 }
 const inkOf = (el) => (el.fieldInk ? say(el.fieldInk) : null) ?? say(el.s("-webkit-text-fill-color")) ?? say(el.s("color"));
 /** The letters of a text: their colour, or the gradient that is seen through them where they are clear and the ground is cut to their shape. */
-const lettersOf = (el) => { const clear = rgba(el.s("-webkit-text-fill-color"))?.[3] === 0 || rgba(el.s("color"))?.[3] === 0; if (clear) for (let e = el, up = 0; e && up < 4; e = e.parent, up++) if (e.s("background-clip") === "text" && /gradient/.test(e.s("background-image"))) return inBytes(e.s("background-image")).replace(/, none\b/g, "").slice(0, 600); return inkOf(el); };
+const lettersOf = (el) => { const clear = rgba(el.s("-webkit-text-fill-color"))?.[3] === 0 || rgba(el.s("color"))?.[3] === 0; if (clear) for (let e = el, up = 0; e && up < 4; e = e.parent, up++) if (e.s("background-clip") === "text" && drawnLayers(e.s("background-image"))) return inBytes(drawnLayers(e.s("background-image"))).slice(0, 600); return inkOf(el); };
 const signInk = (el) => { if (masked(el)) return say(el.s("background-color")); if (triangleOf(el)) return triangleOf(el); if (glyphOf(el)) return inkOf(el); for (const styles of el.svg ?? []) for (const key of ["fill", "stroke"]) { const c = say(styles[AT[key]]); if (c) return c; } return null; };
 const paints = (el) => Boolean(fillOf(el) || lineOf(el) || shadowOf(el) || gradientOf(el) || pictureOf(el));
 const typeOf = (el) => { const line = el.s("line-height"); return { family: el.s("font-family").split(",").map((f) => f.trim().replace(/["']/g, "")).join(", "), size: r2(px(el.s("font-size"))), weight: +el.s("font-weight"), line: line === "normal" ? "normal" : r2(px(line)), track: Math.round(px(el.s("letter-spacing")) * 100) / 100 }; };
@@ -242,9 +256,9 @@ export function onPlate({ box: [x, y, w, h], radius = 0 }, [px_, py], from = 0) 
 
 const shape = (el, d = 3) => `${el.name}${paints(el) ? "*" : ""}${d ? `(${el.kids.filter((k) => k.shown).slice(0, 8).map((k) => shape(k, d - 1)).join("")})` : ""}`;
 /** How the items of a list stand: how many beside each other, and how far apart. One of `shown` that is as large, in the same dress and in the same row counts as well, however it is built. */
-function standing(items, shown) {
+function standing(items, shown, frame = (e) => e.b) {
   // Only what stands next to each other: a distance to the next one of its kind across something else says nothing.
-  const beside_ = (list, i, size) => { for (let k = 1; k < list.length; k++) { const gap = list[k].b[i] - list[k - 1].b[i] - list[k - 1].b[i + 2]; if (gap >= -1 && gap < size && list[k].parent === list[k - 1].parent && Math.abs(list[k].parent.kids.filter((e) => e.shown).indexOf(list[k]) - list[k].parent.kids.filter((e) => e.shown).indexOf(list[k - 1])) === 1) return r1(gap); } return null; };
+  const beside_ = (list, i, size) => { for (let k = 1; k < list.length; k++) { const was = frame(list[k - 1]), gap = list[k].b[i] - was[i] - was[i + 2]; if (gap >= -1 && gap < size && list[k].parent === list[k - 1].parent && Math.abs(list[k].parent.kids.filter((e) => e.shown).indexOf(list[k]) - list[k].parent.kids.filter((e) => e.shown).indexOf(list[k - 1])) === 1) return r1(gap); } return null; };
   const [a] = items, rowOf = items.filter((k) => Math.abs(k.b[1] - a.b[1]) < 4).sort((x, y) => x.b[0] - y.b[0]), below = items.filter((k) => Math.abs(k.b[0] - a.b[0]) < 4).sort((x, y) => x.b[1] - y.b[1]);
   const across = beside_(rowOf, 0, 120), down = beside_(below, 1, 120);
   const dress = (e) => [...e.b.slice(2).map(Math.round), fillOf(e), lineOf(e), shadowOf(e), radiusOf(e)].join("|"), beside = (e, k) => e.b[0] + e.b[2] <= k.b[0] + 1 || k.b[0] + k.b[2] <= e.b[0] + 1, more = paints(a) && !pictureOf(a) ? shown.filter((e) => Math.abs(e.b[1] - a.b[1]) < 4 && !items.includes(e) && dress(e) === dress(a) && rowOf.every((k) => beside(e, k))) : [];
@@ -259,10 +273,13 @@ export function findNamed(els, classes) {
     for (const items of [...by.values()].slice(0, 10)) found.push({ kind: name, el: items[0], n: items.length, f: items[0].vis }); }
   return found;
 }
-/** The frame of a card that paints nothing and is lower than the words in it, as far as they stand out below: it ends where they do, not in the middle of their last line. */
+/**
+ * The frame of a card that paints nothing and is lower than the words in it: it ends where the last of them ends, as the browser
+ * laid the line, not in its middle. Where they reach far below it they are no last line of a card, and its own frame stays.
+ */
 function withWords(el) {
-  const [x, y, w, h] = el.vis, foot = y + h, open = ["overflow-x", "overflow-y"].every((k) => el.s(k) === "visible"); if (!open || paints(el) || el.vis[3] < el.b[3] - 1) return el.vis;
-  const ends = (function all(e) { const size = px(el.s("font-size")); return e.shown ? [...seenLines(e).map((l) => l.b[1] + Math.max(l.b[3], size)), ...e.kids.flatMap(all)] : []; })(el).filter((to) => to > foot + 1 && to < foot + h * 0.25); return ends.length ? [x, y, w, Math.max(...ends) - y] : el.vis;
+  const [x, y, w, h] = el.vis, foot = y + h, open = ["overflow-x", "overflow-y"].every((k) => el.s(k) === "visible"); if (!open || paints(el) || h < el.b[3] - 1) return el.vis;
+  const end = (function last(e) { return Math.max(foot, ...(e.shown ? seenLines(e).map((l) => l.b[1] + l.b[3]) : []), ...e.kids.map(last)); })(el); return end > foot + 1 && end < foot + h * 0.25 ? [x, y, w, end - y] : el.vis;
 }
 export function findParts(els, page) {
   const vw = page.width, shown = els.filter((e) => e.shown && !e.pseudo), found = [], text = new Map(), words = (el) => text.get(el) ?? text.set(el, wordsIn(el)).get(el);
@@ -289,7 +306,7 @@ export function findParts(els, page) {
   const groups = new Map();
   for (const parent of shown) { const by = new Map(); for (const k of parent.kids) if (k.shown && !k.pseudo) fold(by, shape(k), () => []).push(k); for (const [key, g] of by) { if (g.length < 3 || (/^inline$/.test(g[0].s("display")) && !["a", "button"].includes(g[0].name) && !paints(g[0]))) continue; const b = g[1].b; if (area(b) < 700 || (!words(g[1]) && !JSON.stringify(shape(g[1])).match(/img|svg|video|\*/))) continue; const v = fold(groups, `${key}|${Math.round(b[2] / 24)}|${Math.round(b[3] / 24)}`, () => ({ items: [], n: 0, b })); v.items.push(...g); v.n += g.length; } }
   const kindOf = (el) => { const [, , w, h] = el.vis, pic = (e) => ["photo", "film"].includes(pictureOf(e)) && e.vis[2] > 40 ? true : e.kids.some((k) => k.shown && pic(k)), has = pic(el), letters = words(el).length; return h < 60 && w < 260 && !has ? "chip or tab" : w > vw * 0.7 && h < 170 ? "row" : has ? (letters > 3 ? "card" : "tile") : Math.max(w, h) < 130 ? "shortcut" : h > 60 ? "card" : "item"; };
-  for (const g of [...groups.values()].sort((a, b) => b.n * area(b.b) - a.n * area(a.b)).slice(0, 14)) { const el = fullest(g.items); offer(kindOf(el), el, g.n, { all: g.items, stands: standing(g.items, shown), varies: new Set(g.items.map(fillOf)).size > 1 && kindOf(el) === "card" ? ["fill"] : [] }); }
+  for (const g of [...groups.values()].sort((a, b) => b.n * area(b.b) - a.n * area(a.b)).slice(0, 14)) { const el = fullest(g.items); offer(kindOf(el), el, g.n, { all: g.items, stands: standing(g.items, shown, kindOf(el) === "card" ? (e) => { const seen = withWords(e); return seen === e.vis ? e.b : seen; } : undefined), varies: new Set(g.items.map(fillOf)).size > 1 && kindOf(el) === "card" ? ["fill"] : [] }); }
   // A list whose single item is there as well says nothing more. Lower rows somewhere else on the page, the links of a footer, are no items of it.
   const standsIn = (e, list) => { for (let p = e.parent; p; p = p.parent) if (list.all.includes(p)) return true; return false; };
   for (const list of found.filter((p) => p.n > 1)) if (found.some((p) => p !== list && p.n > 1 && p.kind === list.kind && p.f[2] > list.f[2] * 0.9 && p.f[3] < list.f[3] * 0.6 && ["card", "row"].includes(p.kind) && p.all.some((e) => standsIn(e, list)))) found.splice(found.indexOf(list), 1);

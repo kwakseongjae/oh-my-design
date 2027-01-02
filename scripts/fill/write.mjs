@@ -227,7 +227,9 @@ export function prepare(id, c, { record, before: given } = {}) {
   const text = textOf({ fm, body }), made = renderReference(dir, text); problems.push(...made.problems);
 
   /* nothing else may have changed */
-  const disk = { md: readFileSync(join(dir, "DESIGN.md"), "utf8"), side: JSON.parse(readFileSync(join(dir, "reference.json"), "utf8")) }, side = JSON.parse(made.sidecarJson), plain = renderReference(dir, textOf(before)), covered = (path) => [...named].some((n) => path === n || path.startsWith(`${n}.`)), strays = [];
+  const disk = { md: readFileSync(join(dir, "DESIGN.md"), "utf8"), side: JSON.parse(readFileSync(join(dir, "reference.json"), "utf8")) }, side = JSON.parse(made.sidecarJson), plain = renderReference(dir, textOf(before)), covered = (path) => [...named].some((n) => path === n || path.startsWith(`${n}.`)), strays = [], were = new Set(plain.designMd.split("\n"));
+  // The address of a file is no value: it may hold who was looking.
+  for (const line of made.designMd.split("\n")) if (!were.has(line) && /\b(?:url|image-set)\(\s*["']?(?!["']?#)/i.test(line)) problems.push(`the address of a file got into the text: ${line.trim().replace(/\(.*$/, "(…)").slice(0, 90)}`);
   for (const path of differences(parseV3(plain.designMd).frontmatter, parseV3(made.designMd).frontmatter)) if (!covered(path)) strays.push(`field ${path}`);
   const prose = lineChanges(parseV3(plain.designMd).body, parseV3(made.designMd).body), may = (line, list) => !line.trim() || list.some((l) => l.trim() === line.trim()); for (const line of prose.gone) if (!may(line, went) && !may(line, came)) strays.push(`line gone: ${line.slice(0, 90)}`); for (const line of prose.come) if (!may(line, came)) strays.push(`line come: ${line.slice(0, 90)}`);
   for (const path of differences(disk.side.verification_v2.claims, side.verification_v2.claims)) if (!covered(path)) strays.push(`claim ${path}`);
