@@ -24,7 +24,7 @@ import { dirname, join, resolve } from "node:path";
 import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
 import { mostSeen, sketchAll } from "./icons.mjs";
-import { moveTo, picture } from "./shots.mjs";
+import { beside, moveTo, picture } from "./shots.mjs";
 import { elementsOf, faceOf, findFixed, findNamed, findParts, leftOut, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, TAKES_IN, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
@@ -133,7 +133,9 @@ export const reach = (page, fold) => page.evaluate((fold) => document.documentEl
  * the browser has laid them out, never a height reckoned from the size of the letters. A field whose lines cannot be measured says nothing.
  */
 export async function wordsInFields(page, session) {
-  await page.evaluate(() => { for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const p = getComputedStyle(e, e.value ? undefined : "::placeholder"); if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: p.color })); } });
+  await page.evaluate(() => {
+    /* a hint is often made pale by its opacity and not by its colour; the browser reckons the two into one, and a colour of another space into bytes */ const probe = document.createElement("i"), inkOf = ({ color, opacity }, by = +opacity) => { if (by === 1 && /^rgba?\(/.test(color)) return color; probe.style.cssText = `display:none!important;color:color(from ${color} srgb r g b / calc(alpha * ${by}))!important`; document.documentElement.append(probe); const ink = getComputedStyle(probe).color; probe.remove(); return ink; };
+    for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const p = getComputedStyle(e, e.value ? undefined : "::placeholder"); if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: e.value ? inkOf(p, 1) : inkOf(p) })); } });
   const { root } = await session.send("DOM.getDocument", { depth: -1, pierce: true }), fields = [], under = (n) => [...(n.children ?? []), ...(n.shadowRoots ?? []), ...(n.contentDocument ? [n.contentDocument] : [])], lettersOf = (n) => (n.nodeType === 3 ? [n] : under(n).flatMap(lettersOf));
   (function find(n) { const at = (n.attributes ?? []).findIndex((v, i) => !(i % 2) && v === "data-omd-field"); if (at >= 0) fields.push({ n, said: JSON.parse(n.attributes[at + 1]) }); else under(n).forEach(find); })(root);
   const boxesOf = (n) => session.send("DOM.getContentQuads", { backendNodeId: n.backendNodeId }).then(({ quads }) => quads.map((q) => { const x = q.filter((_, i) => !(i % 2)), y = q.filter((_, i) => i % 2); return [Math.min(...x), Math.min(...y), Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)]; }), () => /* not laid out */ []);
@@ -146,6 +148,9 @@ export async function wordsInFields(page, session) {
   }
 }
 
+/** What a page lays out larger or smaller than it is written. Inside it the browser gives the boxes as they are seen, and the letters, lines and corners as they were written: two measures in one part. */
+export const zoomedIn = (page) => page.evaluate(() => [...document.querySelectorAll("*")].filter((e) => e.currentCSSZoom !== (e.parentElement?.currentCSSZoom ?? 1) && e.getClientRects().length).slice(0, 9).map((e) => `${e.localName}${e.id ? `#${e.id}` : ""} by ${Math.round(e.currentCSSZoom * 1000) / 1000}`));
+
 /** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. `press`: the button that opens them. */
 export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press, controls = [] }, out) {
   if (press && (kind !== "design-system" || !named?.length)) throw new Error("only on a page of kind design-system is a button pressed, and for the parts it names");
@@ -155,7 +160,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
   try {
     const page = await context.newPage(), answer = await openUrl(page, url, { waitUntil: "load", timeout: 45000, wait: 2500 });
     // Down once and back, for what loads when it comes into sight.
-    await page.evaluate(async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 110)); } scrollTo({ top: 0, behavior: "instant" }); }, LONGEST);
+    await beside(page, async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 110)); } scrollTo({ top: 0, behavior: "instant" }); }, LONGEST);
     await page.waitForTimeout(900); if (press) { await pressFirst(page, press, named); await moveTo(page, 0); }
     const session = await context.newCDPSession(page);
     mkdirSync(join(out, "parts"), { recursive: true });
@@ -163,6 +168,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     await wordsInFields(page, session);
     // Where the visitor is said to be comes from this machine's line, not from the design: it is written over before anything is kept.
     await page.evaluate(() => { const place = /[가-힣]{1,6}(?:특별자치시|특별시|광역시|시|군|구)\s+[가-힣0-9]{1,8}(?:동|읍|면|리|구|가)(?![가-힣])/g, walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.length < 60 && place.test(n.data)) n.data = n.data.replace(place, "○○시 ○○동"); else if (/^\s*[가-힣]{2,5}\s*$/.test(n.data) && /^[^가-힣]*-?\d+(?:\.\d+)?\s*°/.test((n.parentElement?.parentElement?.textContent ?? "").trim().replace(/^[가-힣\s]*(?:온도|기온)\s*/, "")) && (n.parentElement.parentElement.textContent.trim().length < 24)) n.data = "○○"; });
+    const zoomed = await zoomedIn(page);
     const vars = await page.evaluate(() => { const o = {}; for (const [k, v] of document.documentElement.computedStyleMap()) if (k.startsWith("--")) o[k] = String(v[0]).trim(); return o; });
     const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replace(/["']/g, "")} ${f.weight}`));
 
@@ -171,7 +177,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     const window_ = { width, height: fold, fold }, first = await snapshot(session); if (addressIn(first)) throw new Error("the page shows a network address, maybe the visitor's, that could not be written over"); const met = elementsOf(first, window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
     writeFileSync(join(out, "view.png"), view); const elements = await page.evaluate(elementsIn), shotAt = new Date().toISOString();
     /* the page itself: what stays in place would lie over it */
-    await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo({ top: 0, behavior: "instant" }); });
+    await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); }); await moveTo(page, 0);
     const tall = await reach(page, fold), height = Math.min(tall, LONGEST); await page.waitForTimeout(150);
     const size = { width, height, fold }, second = await snapshot(session); if (addressIn(second)) throw new Error("the page shows a network address, maybe the visitor's, that could not be written over"); const els = elementsOf(second, size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
     writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
@@ -193,7 +199,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
       url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, ...(press ? { press } : {}), viewport, kind, /* of faces: none is left out (page-read.mjs) */ stacks: "whole", read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
       surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
       pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
-      layout: readLayout(els, size), states, vars, parts, unclear: [...new Set([...leftOut(met), ...leftOut(els)])],
+      layout: readLayout(els, size), states, vars, parts, unclear: [...new Set([...leftOut(met), ...leftOut(els)])], ...(zoomed.length ? { zoomed } : {}),
     };
     data.seconds = Math.round((Date.now() - started) / 1000);
     writeFileSync(join(out, "sweep.json"), JSON.stringify(data, null, 1) + "\n");
@@ -212,11 +218,12 @@ export async function visit(browser, home, plan, surface, read = sweep) {
   forget(home, surface.id); const out = join(home, "sweep", surface.id), d = await read(browser, { locale: plan.locale, ...surface }, out).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
   if (why) { forget(home, surface.id); mkdirSync(out, { recursive: true }); writeFileSync(join(out, "sweep.json"), JSON.stringify({ asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) }, null, 1) + "\n"); return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}` }; }
   if (surface.kind !== "design-system") keep(home, plan, surface, d);
-  return { code: 0, line: `${surface.id} ${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}${d.unclear?.length ? `; left out, nobody can say how much of it is seen: ${d.unclear.join("; ")}` : ""}` };
+  return { code: 0, line: `${surface.id} ${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}${d.unclear?.length ? `; left out, nobody can say how much of it is seen: ${d.unclear.join("; ")}` : ""}${d.zoomed ? `; ZOOMED, ${d.zoomed.join(", ")}: in it letters, lines and corners are written smaller or larger than they are seen, so take no part, step or corner from there` : ""}` };
 }
 
 if (process.argv[1]?.endsWith("fill/sweep.mjs")) {
-  const args = process.argv.slice(2), planFile = resolve(args[0]), plan = JSON.parse(readFileSync(planFile, "utf8")), at = args.indexOf("--only"), only = at < 0 ? null : args[at + 1].split(","), codes = [];
+  const args = process.argv.slice(2), planFile = resolve(args[0] ?? "plan.json"), plan = JSON.parse(readFileSync(planFile, "utf8")), only = args[1] === "--only" ? (args[2] ?? "").split(",") : null, codes = [], ids = plan.surfaces.map((s) => s.id), strange = only ? [...args.slice(3), ...only.filter((id) => !ids.includes(id))] : args.slice(1);
+  if (strange.length) { console.error(`${strange.join(", ")}: not understood, and nothing was opened. Some screens alone: node scripts/fill/sweep.mjs <plan.json> --only ${ids.slice(0, 2).join(",")}`); process.exit(1); }
   const browser = await launchBrowser();
   for (const surface of plan.surfaces) { if (only && !only.includes(surface.id)) continue; const { code, line } = await visit(browser, dirname(planFile), plan, surface); codes.push(code); console.log(line); }
   await Promise.race([browser.close(), new Promise((done) => setTimeout(done, 5000))]); process.exit(codes.includes(1) ? 1 : Math.max(0, ...codes));

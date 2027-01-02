@@ -19,8 +19,14 @@ const sharp = createRequire(join(WEB, "package.json"))("sharp");
 /** The highest picture the browser makes in one piece, in pixels of the picture. */
 export const HIGHEST = 16384;
 
+const sessions = new WeakMap();
+/** Runs beside the page's own scripts: the same document, with the browser's functions as they are. A page may have put another `scrollTo` in the place of the browser's, one that moves nothing or fails. */
+export async function beside(page, run, given) {
+  if (!sessions.has(page)) sessions.set(page, await page.context().newCDPSession(page)); const session = sessions.get(page), { frameTree } = await session.send("Page.getFrameTree"), { executionContextId: contextId } = await session.send("Page.createIsolatedWorld", { frameId: frameTree.frame.id, worldName: "omd" });
+  const { result, exceptionDetails } = await session.send("Runtime.evaluate", { contextId, expression: `(${run})(${JSON.stringify(given) ?? ""})`, awaitPromise: true, returnByValue: true }); if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text); return result.value;
+}
 /** To a place on the page at once: a page may ask for smooth scrolling, and would still be on its way when it is photographed. Says where it stands, and where it should. */
-export const moveTo = async (page, y) => { await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y); await page.waitForTimeout(120); return page.evaluate((y) => ({ at: scrollY, due: Math.min(y, Math.max(0, document.documentElement.scrollHeight - innerHeight)) }), y); };
+export const moveTo = async (page, y) => { await beside(page, (y) => scrollTo({ top: y, behavior: "instant" }), y); await page.waitForTimeout(120); return page.evaluate((y) => ({ at: scrollY, due: Math.min(y, Math.max(0, document.documentElement.scrollHeight - innerHeight)) }), y); };
 /** The window's picture, or the whole page put together from windows: a window made taller lays some pages out anew. One that does not show the whole page is no picture of it: every cut would show another place. */
 export async function picture(page, width, height, fold, scale = 2) {
   const shot = () => page.screenshot({ animations: "allow", scale: "device" }); if (height <= fold) return shot();
@@ -36,7 +42,7 @@ export async function sheet(page, file, { type = "png", quality = 86 } = {}) {
   return sharp(await picture(page, width, tall, height, scale)).toFormat(type, type === "jpeg" ? { quality } : {}).toFile(file);
 }
 /** What comes into sight late is there, pictures too, and nothing stands on every piece: what scrolls along is set back to its place, and what stays on the window is on none. */
-export const settle = (page) => page.evaluate(async () => {
+export const settle = (page) => beside(page, async () => {
   const wait = (ms) => new Promise((done) => setTimeout(done, ms)); for (const i of document.images) i.loading = "eager"; for (let y = 0; y < document.documentElement.scrollHeight; y += 600) { scrollTo({ top: y, behavior: "instant" }); await wait(120); } for (let n = 0; n < 40 && [...document.images].some((i) => !i.complete); n++) await wait(200); scrollTo({ top: 0, behavior: "instant" });
   for (const e of document.querySelectorAll("nextjs-portal")) e.remove(); for (const e of document.querySelectorAll("body *")) { const at = getComputedStyle(e).position; if (at === "fixed") e.style.setProperty("visibility", "hidden", "important"); else if (at === "sticky") { e.style.setProperty("position", "relative", "important"); for (const side of ["top", "bottom"]) e.style.setProperty(side, "auto", "important"); } } await wait(300);
   return { height: document.documentElement.scrollHeight, missing: [...document.images].filter((i) => (!i.complete || !i.naturalWidth) && i.getClientRects().length).map((i) => i.currentSrc || i.src) };

@@ -32,6 +32,41 @@ function cutCorner({ box, cut }) {
   if (!cut?.radius) return undefined; const [x, y, w, h] = cross(box, cut.box), [X, Y, W, H] = cut.box, left = near(x, X), right = near(x + w, X + W), top = near(y, Y), foot = near(y + h, Y + H), there = [top && left, top && right, foot && right, foot && left]; if (there.every(Boolean)) return cut.radius;
   const given = String(cut.radius).split(" ").map(Number), each = there.map((is, i) => (is ? given[i] ?? given[0] : 0)); return each.some(Boolean) ? each.join(" ") : undefined;
 }
+/** What stands between the commas of a value, a bracket in one piece. */
+const inPieces = (v) => { const out = [""]; let deep = 0; for (const c of v) { if (c === "(") deep++; else if (c === ")") deep--; if (c === "," && !deep) out.push(""); else out[out.length - 1] += c; } return out.map((s) => s.trim()); };
+const TO = { "to top": 0, "to right": 90, "to bottom": 180, "to left": 270 }, LONG = "-?[\\d.]+(?:px|%)";
+/**
+ * A gradient as it runs in the part of its box that is seen: laid over a band wider than the window it does not begin where the
+ * window does. Places are reckoned in pixels from the seen corner, and nothing else of it changes. Null where it is written in a
+ * way that this cannot reckon: then nobody can say how it runs there.
+ */
+export function gradientIn(gradient, [X, Y, W, H], [x, y, w, h]) {
+  const at = (v, size) => (v.endsWith("%") ? (size * parseFloat(v)) / 100 : parseFloat(v)), made = inPieces(gradient).map((layer) => {
+    const [, kind, inner] = /^(linear|radial)-gradient\((.*)\)$/.exec(layer) ?? []; if (!kind) return null; const [first, ...rest] = inPieces(inner);
+    if (kind === "linear") {
+      const turn = /^(-?[\d.]+)deg$/.exec(first)?.[1] ?? TO[first]; if (turn === undefined && /^to |(?:turn|rad)$/.test(first)) return null; const a = ((turn ?? 180) * Math.PI) / 180, [dx, dy] = [Math.sin(a), -Math.cos(a)], [long, seen] = [[W, H], [w, h]].map(([p, q]) => Math.abs(p * dx) + Math.abs(q * dy)), by = (X + W / 2 - x - w / 2) * dx + (Y + H / 2 - y - h / 2) * dy + (seen - long) / 2; if (near(by, 0, 0.05) && near(long, seen, 0.05)) return layer;
+      const stops = (turn === undefined ? [first, ...rest] : rest).map((s) => { const m = new RegExp(`^(.*?)((?: ${LONG}){0,2})$`).exec(s); return /calc\(/.test(s) ? null : [m[1], m[2].trim().split(" ").filter(Boolean).map((v) => at(v, long))]; }); if (stops.length < 2 || stops.includes(null)) return null; if (!stops[0][1].length) stops[0][1] = [0]; if (!stops.at(-1)[1].length) stops.at(-1)[1] = [long];
+      return `linear-gradient(${[...(turn === undefined ? [] : [first]), ...stops.map(([colour, places]) => [colour, ...places.map((v) => px(v + by))].filter(Boolean).join(" "))].join(", ")})`;
+    }
+    const m = new RegExp(`^(circle|ellipse)?\\s*(farthest-corner|farthest-side|closest-side|${LONG}(?: ${LONG})?)?(?:\\s*at (${LONG}) (${LONG}))?$`).exec(first), said = m && first.trim(), cx = at(said && m[3] || "50%", W), cy = at(said && m[4] || "50%", H), size = (said && m[2]) || "farthest-corner", round = said && (m[1] === "circle" || /^\S+px$/.test(size)); if (!said && !/^(?:#|rgba?\(|color\(|okl|lab|lch|hsl|hwb|transparent|[a-z]+ ?-?[\d.]*%?$)/.test(first)) return null;
+    const far = [Math.max(cx, W - cx), Math.max(cy, H - cy)].map(Math.abs), close = [Math.min(cx, W - cx), Math.min(cy, H - cy)].map(Math.abs), own = size.split(" "), r = /^-?[\d.]/.test(size) ? (own.length > 1 ? [at(own[0], W), at(own[1], H)] : [at(own[0], W)]) : round ? [size === "farthest-corner" ? Math.hypot(...far) : size === "farthest-side" ? Math.max(...far) : Math.min(...close)] : size === "farthest-corner" ? far.map((v) => v * Math.SQRT2) : size === "farthest-side" ? far : close;
+    return `radial-gradient(${r.length > 1 ? "" : "circle "}${r.map(px).join(" ")} at ${px(cx - (x - X))} ${px(cy - (y - Y))}, ${(said ? rest : [first, ...rest]).join(", ")})`;
+  });
+  return made.includes(null) ? null : made.join(", ");
+}
+const COLOURS = /#[0-9a-f]{6}\b|\btransparent\b|\b(?:rgba?|color|oklch|oklab|lch|lab|hwb|hsl)\([^()]*\)/gi;
+/** A paint that lets through what is under it, by so much: each of its colours is that much clearer. */
+const faded = (paint, by) => paint?.replace(COLOURS, (c) => { const own = rgbaOf(c), more = (v) => Math.round(v * by * 1000) / 1000; return own ? `rgba(${own.slice(0, 3).join(", ")}, ${more(own[3])})` : / \/ [\d.]+\)$/.test(c) ? c.replace(/ \/ ([\d.]+)\)$/, (_, v) => ` / ${more(+v)})`) : c.replace(/\)$/, ` / ${more(1)})`); });
+/**
+ * How clear things are is read for each by itself, all that is around it counted in. In the list it holds for what stands in a box as
+ * well: so what the page keeps in that box says only what it has of its own; and where the page lays words over a clear ground that
+ * does not hold them, it is the ground alone that is clear, and its paint says so.
+ */
+function clearness(n, around = 1) {
+  const kids = [...(n.children ?? []), ...(n.over ?? [])], things = kids.flatMap(function real(k) { return ["row", "column"].includes(k.kind) ? [...(k.children ?? []), ...(k.over ?? [])].flatMap(real) : [k]; }), own = n.opacity === undefined ? 1 : Math.min(1, n.opacity / around); let inner = around;
+  if (n.kind === "box" && own < 0.98 && things.length) { if (things.every((k) => within(k, n))) inner = n.opacity; else { for (const k of ["fill", "line", "shadow", "gradient"]) if (n[k]) n[k] = faded(n[k], own); delete n.opacity; } }
+  if (n.opacity !== undefined) n.opacity = own < 0.98 ? Math.round(own * 100) / 100 : undefined; for (const k of kids) clearness(k, inner);
+}
 /** Everything of a tree that paints, flat, in the part's own frame. `whole`: the tree fills the frame, and its own paint is the part's. */
 function itemsOf(tree, frame, whole) {
   const out = []; let ids = 0;
@@ -40,6 +75,7 @@ function itemsOf(tree, frame, whole) {
     const o = n.opacity ?? opacity, clip = n.cut ? cross(n.box, n.cut.box) : n.box, look = Object.fromEntries(["fill", "line", "shadow", "gradient"].filter((k) => n[k]).map((k) => [k, n[k]])), corner = n.radius ?? (n.picture || n.fill ? cutCorner(n) : undefined);
     // What the edge of the window cuts off keeps its own width, and what stands in it: the row is what is cut, not the last thing in it.
     const shown = cross(clip, room), off = !top && n.box[0] > frame[0] + 1 && n.box[0] + n.box[2] > frame[0] + frame[2] + 4 && (!n.cut || n.cut.box[0] + n.cut.box[2] >= frame[0] + frame[2] - 1) && (n.picture || Object.keys(look).length) && area(shown) > area(n.box) * 0.3, seen = off ? [n.box[0], shown[1], n.box[2], shown[3]] : shown; if (off) room = [frame[0], frame[1], n.box[0] + n.box[2] - frame[0], frame[3]];
+    if (look.gradient && !n.layers && !top && /* a hair, or the line around it, moves nothing that one sees */ ![0, 1, 2, 3].every((i) => near(seen[i], n.box[i], 3))) { look.gradient = gradientIn(look.gradient, n.box, seen) ?? undefined; if (!look.gradient) look.lost = "gradient"; }
     if (!top && seen[2] > 0.4 && seen[3] > 0.4 && area(seen) > area(n.box) * 0.3) {
       const sign = Boolean(n.disc) || !n.ground && (n.picture === "icon" && Math.max(...n.box.slice(2)) <= 40 || /* beside letters of its own element */ Boolean(n.text && n.shape) && Math.max(n.shape[2], n.shape[3]) <= 40);
       // A sign is written with the size of its ink, so its distances are those of the ink as well; the room around it, for a finger, is not seen.
@@ -102,12 +138,16 @@ function dress(items) {
   const boxes = items.filter((i) => i.kind === "box" && !gone.has(i)); for (const a of boxes) for (const b of boxes) if (a !== b && a.z < b.z && !gone.has(a) && !gone.has(b) && alike(a, b)) { const [stay, go] = clear(b.fill) || !b.fill ? [a, b] : [b, a]; gone.add(go); for (const k of /* under a fill that hides it nothing of the ground is seen */ stay === b ? ["line", "shadow", "corner"] : ["fill", "line", "shadow", "gradient", "corner"]) stay[k] ??= go[k]; }
   return items.filter((i) => !gone.has(i));
 }
+/** Whether the page itself keeps one thing in the element of another, its own words among them. */
+const within = (i, host) => Boolean(i !== host && host.path && i.path && host.path.every((id, k) => id === i.path[k]));
 /** Who holds whom: the smallest painted box or picture under an item that holds nearly all of it. */
 function nest(items) {
   const hosts = items.filter((i) => i.kind === "box" || i.kind === "picture").sort((a, b) => area(a.box) - area(b.box)), roots = [];
   // Two cuts of one sign in one place are one sign.
   const twice = new Set(items.filter((i) => i.kind === "icon" && items.some((h) => h !== i && h.kind === "icon" && !(items.indexOf(h) > items.indexOf(i)) && over(h.box, i.box) > area(i.box) * 0.8 && area(i.box) > area(h.box) * 0.8))); items = items.filter((i) => !twice.has(i));
   for (const i of items) { const host = hosts.find((h) => h !== i && !twice.has(h) && (h.z <= i.z || (h.kind === "box" && h.line && !h.fill && !h.gradient)) && /* a mere outline holds what lies in it, painted before or after */ area(h.box) > area(i.box) * 1.02 && over(h.box, i.box) > area(i.box) * 0.85 && (h.kind !== "picture" || area(h.box) > 1200)) ; if (host) (host.items ??= []).push(i); else roots.push(i); }
+  // Words that stand out of a picture at its side are not set into it: it lies under them, and under all that is beside them there.
+  for (const h of hosts) if (h.kind === "picture" && h.items?.some((i) => i.kind === "text" && !within(i, h) && (i.box[0] < h.box[0] - 2 || i.box[0] + i.box[2] > h.box[0] + h.box[2] + 2))) { const list = [roots, ...hosts.map((o) => o.items)].find((l) => l?.includes(h)); list.push(...h.items); delete h.items; }
   // A veil that fills its picture and holds nothing is part of the picture.
   for (const h of hosts) if (h.kind === "picture" && h.items) h.items = h.items.filter((i) => !(i.kind === "box" && !i.items?.length && area(i.box) > area(h.box) * 0.8));
   return roots;
@@ -315,9 +355,11 @@ export function insideOf(part) {
   items = items.filter((i) => !(i.kind === "box" && !i.line && !i.shadow && !i.gradient && !/rgba/.test(i.fill) && i.fill === under(i)));
   if (t.picture && whole) items.unshift({ kind: "picture", of: t.picture, box: frame, z: t.z, corner: t.radius, ground: t.ground, tone: t.tone, shape: t.shape, ink: t.ink, src: t.src });
   // A box as large as the part itself is the part.
-  const /* a face with a strip under it ends before the button does */ onStrip = (i) => i.shadow && part.h - i.box[1] - i.box[3] > 1 && near(i.box[1], 0), same = items.find((i) => i.kind === "box" && near(i.box[2], part.w, 2) && near(i.box[3], part.h, 2) && !onStrip(i)); if (same && !root.fill) { if (same.fill && !/rgba/.test(same.fill)) delete root.gradient; Object.assign(root, Object.fromEntries(["fill", "line", "shadow", "gradient", "corner"].filter((k) => same[k]).map((k) => [k, same[k]]))); items = items.filter((i) => i !== same); }
+  const /* a face with a strip under it ends before the button does */ onStrip = (i) => i.shadow && part.h - i.box[1] - i.box[3] > 1 && near(i.box[1], 0), same = items.find((i) => i.kind === "box" && near(i.box[2], part.w, 2) && near(i.box[3], part.h, 2) && !onStrip(i)); if (same && !root.fill) {
+    /* one that lets its ground through does so as the part, too; over a gradient of the same colours nothing of that is seen */ const inks = (g) => String(g?.match(COLOURS)); if (same.opacity < 0.98 && !(root.gradient && inks(root.gradient) === inks(same.gradient)) && /* a veil that comes up together with its picture was read on the way, and is no clearer over it */ !items.some((i) => i.kind === "picture" && i.opacity === same.opacity && i.box[2] > part.w * 0.9 && i.box[3] > part.h * 0.9)) { for (const k of ["fill", "line", "shadow", "gradient"]) if (same[k]) same[k] = faded(same[k], same.opacity); if (same.gradient && root.gradient) same.gradient = `${same.gradient}, ${root.gradient}`; }
+    if (same.fill && !/rgba/.test(same.fill)) delete root.gradient; Object.assign(root, Object.fromEntries(["fill", "line", "shadow", "gradient", "corner"].filter((k) => same[k]).map((k) => [k, same[k]]))); items = items.filter((i) => i !== same); }
   if (!items.length) return root;
-  const roots = nest(dress(items)), inner = inside(roots, frame); Object.assign(root, { flow: inner.flow, children: inner.children, over: inner.over }); space(root, frame); repeat(root); plain(root);
+  const roots = nest(dress(items)), inner = inside(roots, frame); Object.assign(root, { flow: inner.flow, children: inner.children, over: inner.over }); clearness(root); space(root, frame); repeat(root); plain(root);
   (function seen(n) { const g = n.fill && n.gradient && laidOver(n.gradient, n.fill); if (g) { n.gradient = g; delete n.fill; } n.children?.forEach(seen); n.over?.forEach(seen); })(root);
   // The largest letters are the title; short ones a name; long ones text.
   const texts = []; (function all(n) { if (n.kind === "text") texts.push(n); n.children?.forEach(all); n.over?.forEach(all); })(root); const weight = (x) => x.type.size * 100 + x.type.weight, top = Math.max(0, ...texts.filter((x) => !x.own && !slotOf(x.words)).map(weight));

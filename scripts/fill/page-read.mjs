@@ -212,8 +212,8 @@ export function readLayout(els, page) {
 /* ─────────── parts ─────────── */
 
 const MOST = 1200;
-/** Parts that have in them what lies over them from outside their own element: a link over a card, or the button at the end of a row of tabs, which is no tab. */
-export const TAKES_IN = ["panel", "card", "tile", "hero", "tabs"];
+/** Parts that have in them what lies over them from outside their own element: a link over a card, the button at the end of a row of tabs, which is no tab, or the sign in a field. */
+export const TAKES_IN = ["panel", "card", "tile", "hero", "tabs", "field", "search"];
 /** The inside of a part: boxes relative to it, in the page's own order, each with its place in the painting (z). */
 export function treeOf(root, frame = root.vis, els = null) {
   let left = MOST;

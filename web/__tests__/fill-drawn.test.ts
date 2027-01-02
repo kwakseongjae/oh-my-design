@@ -9,9 +9,10 @@ import { join, resolve } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { covered, drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
+import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
 import { drawnLayers, elementsOf, findNamed, findParts, leftOut, mainControls, paintPage, staysInPlace, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
-import { HIGHEST, OURS, picture, settle, sheet, shoot } from "../../scripts/fill/shots.mjs";
-import { coverAddresses, pressFirst, reach, statesOf, withoutAddress, wordsInFields } from "../../scripts/fill/sweep.mjs";
+import { HIGHEST, moveTo, OURS, picture, settle, sheet, shoot } from "../../scripts/fill/shots.mjs";
+import { coverAddresses, pressFirst, reach, statesOf, withoutAddress, wordsInFields, zoomedIn } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 
@@ -66,6 +67,22 @@ describe("a page of a phone", () => {
       const [cut] = linesOf(long); expect(cut.b[0] + cut.b[2]).toBeCloseTo(long.b[0] + 300 - 9, 1);
     });
   }, 30_000);
+  it("has the hint of a field as pale as one sees it, in bytes, and the sign that lies over the field", async (ctx) => {
+    if (!browser) return ctx.skip(); const BOX = "display:block;box-sizing:border-box;width:300px;height:46px;border:1px solid #888;margin:0;padding:0 44px 0 12px;font:16px/24px sans-serif;color:#191f28;";
+    await phone(`<style>.a::placeholder{color:inherit;opacity:.42}.b::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent);opacity:1}.c::placeholder{color:#8b95a1;opacity:1}</style><div style="position:relative;margin:20px;width:300px"><input class="a" placeholder="Pale" style="${BOX}"><svg width="20" height="20" style="position:absolute;right:12px;top:13px"><path d="M0 0h20v20z" fill="#191f28"/></svg></div><input class="b" placeholder="Mixed" style="${BOX}"><input class="c" placeholder="Grey" style="${BOX}"><input class="a" value="Said" style="${BOX}">`, async (on) => {
+      const session = await on.context().newCDPSession(on), count = () => on.evaluate(() => document.querySelectorAll("*").length), was = await count(); await wordsInFields(on, session); expect(await count()).toBe(was); const { els, size } = await painted(on), fields = els.filter((e) => e.name === "input");
+      expect(fields.map((e) => (treeOf(e, e.vis) as Any).text.color)).toEqual(["rgba(25, 31, 40, 0.42)", "rgba(25, 31, 40, 0.5)", "#8b95a1", "#191f28"]);
+      const part = (findParts(els, size) as Any[]).find((p) => p.el === fields[0])!; expect(part.kind).toBe("field"); expect(TAKES_IN).toContain("field"); const lines = toLines(insideOf({ ...part, w: part.f[2], h: part.f[3], on: "#ffffff", tree: treeOf(part.el, part.f, els as never) } as never)).join("\n"); expect(lines).toContain("rgba(25, 31, 40, 0.42)"); expect(lines).toMatch(/icon.*20px × 20px/);
+    });
+  }, 30_000);
+  it("tells of what it lays out larger than it is written", async (ctx) => {
+    if (!browser) return ctx.skip(); const inside = (css: string) => `<div id="all" style="${css}"><p>Words</p></div><div style="display:none;zoom:2">Away</div>`; await phone(inside("zoom:1.04"), async (on) => expect(await zoomedIn(on)).toEqual(["div#all by 1.04"])); await phone(inside("zoom:1"), async (on) => expect(await zoomedIn(on)).toEqual([]));
+  }, 30_000);
+  it("is scrolled by the browser, also where the page has put a scrollTo of its own in that place", async (ctx) => {
+    if (!browser) return ctx.skip(); await phone(`<script>window.scrollTo = () => { throw new TypeError("smooth only"); }; Element.prototype.scrollTo = window.scrollTo;</script>${Array.from({ length: 30 }, (_, k) => `<div style="height:100px;background:rgb(${k * 8},0,0)"></div>`).join("")}`, async (on) => {
+      expect(await moveTo(on, 1200)).toEqual({ at: 1200, due: 1200 }); expect((await settle(on)).height).toBe(3000); const { data, info } = await sharp(await picture(on, 390, 3000, 844)).removeAlpha().raw().toBuffer({ resolveWithObject: true }); expect([150, 1250, 2950].map((y) => data[y * 2 * info.width * 3])).toEqual([8, 96, 232]);
+    });
+  }, 30_000);
   it("finds a button whose face a ::before draws behind its words, with the words on the face, and reads how it goes down when pressed", async (ctx) => {
     if (!browser) return ctx.skip(); const RULE = "<style>.b{display:block;position:relative;isolation:isolate;box-sizing:border-box;margin:20px;width:350px;height:50px;border:0;padding:0 16px 4px;background:none;color:#fff;font:700 15px/20px sans-serif}.b::before{content:'';position:absolute;inset:0 0 4px;z-index:-1;border-radius:12px;background:#58cc02;box-shadow:0 4px 0 #58a700}.b:active{transform:translateY(4px)}.b:active::before{box-shadow:none}.w{color:#1cb0f6}.w::before{background:#fff;box-shadow:0 4px 0 color(srgb 0.5 0.5 0.5)}</style>";
     await phone(`${RULE}<button class="b">Start now</button><button class="b w">I have an account</button>`, async (on) => {
@@ -111,7 +128,7 @@ describe("a page of a phone", () => {
       const { height } = await settle(on); expect(height).toBe(10040); const file = join(dir, "long.png"); await sheet(on, file); const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true }); expect([info.width, info.height]).toEqual([780, height * 2]); expect(info.height).toBeGreaterThan(HIGHEST);
       const at = (y: number) => [...data.subarray(y * 2 * info.width * 3 + 300, y * 2 * info.width * 3 + 303)]; expect(at(20)).toEqual([0x12, 0x34, 0x56]); /* all the way down: a bar that came along would lie on the first lines of every window */ const wrong = []; for (let y = 41; y < height; y += 3) { const band = Math.floor((y - 40) / 100); if (at(y).join() !== [band * 2, 0, 0].join()) wrong.push(y); } expect(wrong).toEqual([]);
       // One that stops a little further down than it was sent leaves no line of nothing, and a picture that is still on its way is told.
-      await on.evaluate(() => { const go = window.scrollTo.bind(window); window.scrollTo = ((to: ScrollToOptions) => go({ ...to, top: to.top ? to.top + 2 : 0 })) as typeof window.scrollTo; }); const again = await sharp(await picture(on, 390, 2400, 844)).removeAlpha().raw().toBuffer({ resolveWithObject: true }), bare = []; for (let y = 41; y < 2400; y++) if (again.data[y * 2 * 780 * 3 + 301] > 200) bare.push(y); expect(bare).toEqual([]);
+      await on.evaluate(() => { document.documentElement.style.scrollSnapType = "y mandatory"; for (let y = 0; y < 2400; y += 836) { const stop = document.createElement("i"); stop.style.cssText = `position:absolute;left:0;top:${y ? y + 2 : 0}px;width:1px;height:1px;scroll-snap-align:start`; document.body.append(stop); } }); const again = await sharp(await picture(on, 390, 2400, 844)).removeAlpha().raw().toBuffer({ resolveWithObject: true }), bare = []; for (let y = 41; y < 2400; y++) if (again.data[y * 2 * 780 * 3 + 301] > 200) bare.push(y); expect(bare).toEqual([]);
     }); await phone("<p>Words</p>", async (on) => { await on.route("**/late.png", () => {}); await on.evaluate(() => { const late = new Image(60, 20); late.src = "https://made-up.example/late.png"; document.body.append(late); }); expect((await settle(on)).missing).toEqual([expect.stringContaining("late.png")]); }); } finally { rmSync(dir, { recursive: true, force: true }); }
   }, 60_000);
   it("is photographed on our own site and nowhere else, whatever leads away from it, and nothing is downloaded", async (ctx) => {
