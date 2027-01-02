@@ -14,19 +14,19 @@ import "./kit.css";
 import "./top-bar.css";
 
 const COPY = {
-  en: { brands: "Brands", logos: "Logos", screens: "Screens", skills: "Skills", docs: "Docs", blog: "Blog", connect: "Connect an agent", menu: "Menu" },
-  ko: { brands: "브랜드", logos: "로고", screens: "화면", skills: "스킬", docs: "문서", blog: "블로그", connect: "에이전트 연결", menu: "메뉴" },
+  en: { brands: "Brands", components: "Components", logos: "Logos", screens: "Screens", skills: "Skills", docs: "Docs", blog: "Blog", connect: "Connect an agent", menu: "Menu" },
+  ko: { brands: "브랜드", components: "컴포넌트", logos: "로고", screens: "화면", skills: "스킬", docs: "문서", blog: "블로그", connect: "에이전트 연결", menu: "메뉴" },
 } as const;
 
 /**
- * The header of the pages of trays (brand, list, logos, connect, home). The other pages keep SiteHeaderA until each has
+ * The header of the pages of trays (brand, list, components, logos, connect, home). The other pages keep SiteHeaderA until each has
  * its own approved mock-up; both take their links from components/site-links.ts. GitHub in place of a search button, and
  * the three agents on the connect button: owner, 2026-12-30. Search is on the home and the brand list.
  */
 export function TopBar({ locale, section, hrefs, origin = "" }: {
   locale: PageLocale;
   /** The section this page belongs to. */
-  section?: "brands" | "logos" | "screens" | "connect" | "blog";
+  section?: "brands" | "components" | "logos" | "screens" | "connect" | "blog";
   /** Prefix main-site paths when the blog lives on another host. */
   origin?: string;
   /** This page in both languages; a page that exists only in English names only that. Left out on the home, which every language has. */

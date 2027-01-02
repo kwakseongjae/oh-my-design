@@ -1,0 +1,8 @@
+/* One drawn part at the width it was measured at (part-art.tsx). */
+/*
+ * It is made smaller as one, never redrawn: --s is the room it has over its own width, at most 1. tan(atan2()) turns two
+ * lengths into a number; a browser without it shows the part cut, not broken. The place around it is a size container.
+ */
+.bp-fit{--s:min(1,tan(atan2(100cqw,calc(var(--w)*1px))));width:calc(var(--w)*1px*var(--s));height:calc((var(--h) + 2)*1px*var(--s));overflow:hidden}
+.bp-fit>div{width:calc(var(--w)*1px);transform:scale(var(--s));transform-origin:0 0;color:#13131a;text-align:left}
+.bp-fit img{display:block}

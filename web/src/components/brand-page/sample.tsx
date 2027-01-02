@@ -8,10 +8,14 @@ const VARS: readonly [keyof Paint, string][] = [["fill", "bg"], ["text", "fg"], 
 /** A state's paint as custom properties, so that the real pointer and the real keyboard bring it out (brand-page.css). */
 const vars = (paint: Paint, prefix = "") => Object.fromEntries(VARS.flatMap(([key, name]) => (paint[key] === undefined ? [] : [[`--${prefix}${name}`, paint[key]]])));
 
+/** What a control looks like at rest, near the pointer (h), pressed (a) and reached by the keyboard (f), each as far as its file records it. */
+export function paintVars(s: ComponentSample) {
+  const paint = (...keys: string[]) => s.states.find((state) => keys.includes(state.key))?.paint ?? {};
+  return { ...vars({ fill: s.fill, text: s.text, border: s.borderCss, shadow: s.shadow }), ...vars(paint("hover"), "h-"), ...vars(paint("pressed", "active"), "a-"), ...vars(paint("focus"), "f-") };
+}
+
 /** One part, drawn from its recorded values. It answers the pointer and the keyboard only in the ways the file records. */
 export function Sample({ sample: s, word, still = false }: { sample: ComponentSample; /** Its label when the file quotes none. */ word: string; still?: boolean }) {
-  const paint = (...keys: string[]) => s.states.find((state) => keys.includes(state.key))?.paint ?? {};
-  const hover = paint("hover"), press = paint("pressed", "active"), focus = paint("focus");
   const pressState = s.press ?? (s.states.some((state) => state.key === "pressed" || state.key === "active") ? "read" : "unrecorded");
   const label = labelOf(s, word);
   const props = {
@@ -19,7 +23,7 @@ export function Sample({ sample: s, word, still = false }: { sample: ComponentSa
     "data-type": s.type,
     "data-press": pressState,
     style: {
-      ...vars({ fill: s.fill, text: s.text, border: s.borderCss, shadow: s.shadow }), ...vars(hover, "h-"), ...vars(press, "a-"), ...vars(focus, "f-"),
+      ...paintVars(s),
       borderRadius: s.radius, height: s.height, padding: s.padding, fontSize: s.fontSize, fontWeight: s.fontWeight,
     } as CSSProperties,
   };

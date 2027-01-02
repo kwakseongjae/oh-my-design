@@ -6,7 +6,7 @@
 .kit-top .sq-logo-icon{width:30px;height:30px}
 .kit-top .sq-logo-text{font-size:17px}
 .kit-top-nav{display:flex;gap:28px}
-.kit-top-nav a{display:inline-flex;align-items:center;min-height:36px;transition:color .15s}
+.kit-top-nav a{display:inline-flex;align-items:center;min-height:36px;white-space:nowrap;transition:color .15s}
 .kit-top-nav a:hover,.kit-top a[data-on]{color:var(--sq-ink)}
 .kit-top a[data-on]{font-weight:600}
 .kit-top-tools{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--sq-ink)}
@@ -22,12 +22,14 @@
 .kit-top-more summary{list-style:none}
 .kit-top-more summary::-webkit-details-marker{display:none}
 .kit-top-more svg{width:23px;height:23px}
-.kit-top-sheet{position:absolute;left:0;right:0;top:100%;display:grid;gap:12px;padding:8px 16px 20px;background:var(--sq-paper);box-shadow:var(--sq-shadow-panel)}
+.kit-top-sheet{position:absolute;left:0;right:0;top:100%;display:grid;gap:12px;padding:8px 16px 20px;/* never longer than the window under the header: what is left is scrolled to */max-height:calc(100dvh - 100%);overflow-y:auto;overscroll-behavior:contain;background:var(--sq-paper);box-shadow:var(--sq-shadow-panel)}
 .kit-top-sheet nav a{display:flex;align-items:center;min-height:48px;font-size:17px;color:var(--sq-ink)}
 .kit-top-sheet .kit-pill{height:48px;font-size:16px}
-@media (max-width:860px){
-  .kit-top-in{height:56px;padding:0 16px;gap:14px}
+@media (max-width:1180px){.kit-top-in,.kit-top-nav{gap:18px}}
+/* beside the tools there is no room for the words of the menu in English: they are in the sheet */
+@media (max-width:1060px){
   .kit-top-nav,.kit-top-tools>.kit-pill,.kit-top-tools>.sq-lp-wrap{display:none}
   .kit-top-more{display:block}
   .kit-top-tools{gap:0;margin-right:-10px}
 }
+@media (max-width:860px){.kit-top-in{height:56px;padding:0 16px;gap:14px}}

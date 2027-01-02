@@ -1011,7 +1011,7 @@ export function paintOf(key: StateKey, recorded: string, rest: Paint): Paint | n
 }
 
 /** Composites `color` over `under` RGB channels; null when the colour cannot be evaluated (e.g. a gradient). */
-function compositeOver(color: string | undefined, under: readonly [number, number, number]): readonly [number, number, number] | null {
+export function compositeOver(color: string | undefined, under: readonly [number, number, number]): readonly [number, number, number] | null {
   if (!color || color === "transparent") return under;
   const mix = /^color-mix\(in srgb, (.+) ([\d.]+)%, (.+)\)$/.exec(color);
   if (mix) {
