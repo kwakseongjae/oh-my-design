@@ -938,10 +938,5 @@ Elice speaks in short, declarative Korean that names what the product does — l
 
 ### Known Gaps
 
-- **Contrast, `outline-button`.** Text `#212121` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-button`.** Text `#212121` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `small-text-button`.** Text `#212121` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `large-outline-button`.** Text `#212121` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `product-tab`.** Text `#343e4b` on `#00000000` measures 1.94:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `segmented-toggle`.** Text `#0000008a` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-menu-item`.** Text `#191f28` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast:** not measured for the controls that have no fill of their own. The values that stood here before took a clear ground for black.
+- **Behind the sign-in:** the learning platform and the cloud were not read.

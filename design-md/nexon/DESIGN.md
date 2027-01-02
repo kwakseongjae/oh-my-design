@@ -274,7 +274,7 @@ The company today is a group: Nexon Games, Neople (creator of Dungeon&Fighter), 
 *Editorial readings of the captured surfaces and the brand guide, not Nexon statements.*
 
 1. **The frame is quiet so the games can be loud.** White, near-black and grey chrome with square corners leaves colour to game art.
-2. **One accent for interaction.** `#0077ff` marks what responds to the pointer and what needs attention, and nothing else.
+2. **Blue for what responds and what is on.** `#0077ff` marks what answers the pointer, the tab of the opening art that is shown, words that mark an event, and the count of notifications. Links of the security centre have a blue of their own, `#0a74ff`.
 3. **Own the letters.** Navigation and headings are set in Nexon's own Lv.1 Gothic and the identity in the exclusive KlavikaNX.
 4. **Identity is a doorway.** The symbol's "gate" framing — a passage to new fun — is the story the CI tells.
 
@@ -701,7 +701,7 @@ Nexon talks in two registers. The company and brand pages are warm and first-per
 - "Game grid: cards 302 x 320 with a 224px image area and a 16px NEXON Gothic Bold title in `#17191d`, square corners, no shadow."
 
 ### Iteration Guide
-1. One accent — `#0077ff` — and only for interaction
+1. One accent — `#0077ff` — for what responds, what is shown, events and counts
 2. Square by default
 3. NEXON Gothic for navigation and headings, system text for 12px detail
 4. The game art is the colour; keep the frame grey

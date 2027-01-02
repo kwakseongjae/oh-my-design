@@ -283,14 +283,14 @@ Read signed out on 2 January 2027: on a desktop and a phone the home page and th
 ### Primary tasks
 
 - Browse courses, bootcamps, and AI education in one place
-- Search the homepage for a course to take (the July 2026 search input; absent on 2026-09-29)
+- Pick a kind of course from the three doors of the home page, or a single course from the cards below them
 - Weigh up a business education program for a team
 
 ### Brand Narrative
 
 LikeLion’s official history page describes an online/offline programming-education brand that began in 2013 around the value of realizing one’s own idea. It presents “HACK YOUR LIFE!” as the through-line, then describes a move into a commercial corporation and additional education initiatives. The current public home surface shows the present offer as a mix of courses, bootcamps, AI education, and business education; the business surface describes AX learning as problem-led, mentored, and collaborative. [Official history](https://k-digital.likelion.net/364c521d-31d4-425e-a281-7d056ce3f8a6) · [Business education](https://likelion.net/b2b)
 
-The orange-and-warm-neutral homepage is a separately observed public course-marketing expression of that educational role. It should not be read as proof of a single interface across the learner product, business program, or documentation site.
+The home page read on 2 January 2027 is a public page that presents courses: white, with near-black blocks and one orange. It should not be read as proof of a single interface across the learner product, business program, or documentation site.
 
 ### Principles
 
@@ -638,8 +638,5 @@ LikeLion’s official materials are practical, encouraging, and learning-oriente
 
 ### Known Gaps
 
-- **Contrast, `account-pill`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-link`.** Text `#262626` on `#00000000` measures 1.39:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-link`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `filter-pill`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `category-button`.** Text `#737373` on `#00000000` measures 4.43:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast:** not measured for the controls that have no fill of their own. The values that stood here before took a clear ground for black.
+- **Behind the sign-in:** the lessons were not read.
