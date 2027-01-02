@@ -245,9 +245,3 @@ Not assessed as authored voice.
 - "A yellow `#ffd400` bar with `#141414` 16px/500 Cera Pro menus that gain a 3px black underline on
   hover."
 - "A white button with `#dd1a22` text and border, 4px radius, inverting to black on hover."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `nav-menu`.** Text `#141414` on `#00000000` measures 1.14:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

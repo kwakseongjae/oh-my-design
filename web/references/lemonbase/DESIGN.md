@@ -440,7 +440,3 @@ The public copy frames HR work around records, fairness and organizational chang
 - The primary action pairs `#1a2128` on `#ffffff`, and running text pairs `#fafafa` or `#677583` on `#111111`.
 - The collector recorded no focus-visible, keyboard or screen-reader behaviour, and no field error styling. Implementations should supply an explicit focus indicator and field-level error treatment rather than infer them.
 - `#677583` on `#111111` is a lower-contrast pairing for 14px text and should be checked before reuse.
-
-### Known Gaps
-
-- **Contrast, `pill-segment`.** Text `#677583` on `#00000000` measures 4.45:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

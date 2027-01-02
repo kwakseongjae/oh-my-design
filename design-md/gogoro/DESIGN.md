@@ -529,4 +529,3 @@ Gogoro speaks like an industrial designer who is also an environmentalist — pr
 
 - **Contrast, `button-cta`.** Text `#ffffff` on `#2b96ed` measures 3.14:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `button-marketing`.** Text `#ffffff` on `#0074ff` measures 4.25:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-outline`.** Text `#323237` on `#00000000` measures 1.65:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

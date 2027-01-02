@@ -213,9 +213,3 @@ Not assessed as authored voice.
 - "A 32px teal `#007782` button, white 12px/500 label, 6px radius; hover a 2% white overlay, press
   8%."
 - "A teal outline twin with a 2% teal overlay on hover."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-auth`.** Text `#007782` on `#00000000` measures 3.96:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

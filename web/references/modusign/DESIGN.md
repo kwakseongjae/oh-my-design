@@ -897,6 +897,5 @@ Modusign's voice is **direct, standard-setting and reassuring**. The home page s
 
 ### Known Gaps
 
-- **Contrast, `nav-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `plan-blue-cta`.** Text `#ffffff` on `#217aff` measures 3.97:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `new-badge`.** Text `#e0a100` on `#fff1cc` measures 2.02:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

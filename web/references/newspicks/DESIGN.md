@@ -373,9 +373,3 @@ highlight · `#886c0f` investment gold · `#de3535`/`#ab0000` caution · `#ed535
   fill `rgba(34,34,34,0.05)`."
 - "A 40px filter pill: 20px radius; selected is `#146af5` with white 12px label and does not
   react to hover; unselected is transparent with a `#222222` outline and the 5% ink wash."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `tab-inactive`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

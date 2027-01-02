@@ -602,5 +602,4 @@ QANDA speaks like a slightly older sibling who happens to be very good at math: 
 ### Known Gaps
 
 - **Contrast, `badge-accent`.** Text `#ffffff` on `#ff5500` measures 3.21:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-text`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `badge-success`.** Text `#0d9974` on `#ecf7f4` measures 3.29:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -601,16 +601,3 @@ TMAP's voice is plain and reassuring: it names a destination, a capability or a 
 4. Outlines (2px) instead of fills for badges and pills over imagery
 5. Radii: 4 / 9.6 / 19.2 / 34.56 / 43.2px
 6. One shadow, on the search pill
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `header-nav-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `mega-menu-title`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `mega-menu-link`.** Text `#585858` on `#00000000` measures 2.95:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `category-chip`.** Text `#464646` on `#00000000` measures 2.22:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `outline-pill-dark`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `history-year`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

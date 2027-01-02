@@ -606,9 +606,3 @@ The corporate site frames the company as "전 세계 K스타일 상품 확산을
 3. Pills for actions, 16–20px cards
 4. Light and dark bands; shadows only for floating pills and carousel focus
 5. Declare only rest and selected states unless a probe measures more
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `slider-control`.** Text `#ffffff` on `#ffffff33` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

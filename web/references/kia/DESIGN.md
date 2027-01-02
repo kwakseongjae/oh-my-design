@@ -641,14 +641,3 @@ Kia's voice centres on the brand line **"Movement that inspires"**: confident, f
 4. Selection by colour change, not by fills (except the segmented switch)
 5. No shadows except floating buttons
 6. Photography leads; chrome stays thin
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `best-kia-tab`.** Text `#697278` on `#00000000` measures 4.28:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `vehicle-category-tab`.** Text `#697279` on `#00000000` measures 4.28:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `vehicle-subnav-link`.** Text `#697278` on `#00000000` measures 4.28:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `trim-segmented-control`.** Text `#05141f` on `#00000000` measures 1.13:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -463,12 +463,3 @@ Official Group language is future-facing and practical: its stated mission is to
 1. Decide which evidence domain the task targets: NOL product UI or Yanolja Group identity.
 2. Keep unmeasured component properties absent rather than filling them with a generic travel-product pattern.
 3. Retain Pretendard only where it can be loaded; do not represent a system fallback as Pretendard.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `ghost-action`.** Text `#1b1c1f` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `icon-button`.** Text `#1b1c1f` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-input`.** Text `#1b1c1f` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-text-link`.** Text `#6e6f73` on `#00000000` measures 4.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

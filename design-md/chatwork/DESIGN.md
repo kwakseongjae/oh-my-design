@@ -306,4 +306,3 @@ foreground · `#191919` rules · `#949aa2` muted · `#ffffff` canvas
 ### Known Gaps
 
 - **Contrast, `button-cta`.** Text `#ffffff` on `#f03748` measures 3.93:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `link-brand`.** Text `#df1c13` on `#00000000` measures 4.31:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

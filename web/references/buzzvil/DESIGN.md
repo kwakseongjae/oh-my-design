@@ -590,4 +590,3 @@ Buzzvil's voice is **confident, human-centred and proven in numbers**. It frames
 ### Known Gaps
 
 - **Contrast, `contact-button`.** Text `#ffffff` on `#f44336` measures 3.68:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `lang-toggle`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -424,13 +424,3 @@ KakaoPage's voice is short and service-plain. Menu labels are single nouns (ì¶”ì
 3. 8px radius for cards and chips; fully round for carousel buttons
 4. No shadows
 5. Treat the reading action's yellow as documented, not tokenised
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `main-menu-item`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `reaction-chip`.** Text `#000000` on `#0000000d` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-input`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

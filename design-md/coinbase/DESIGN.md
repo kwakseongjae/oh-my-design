@@ -553,11 +553,3 @@ Coinbase's voice is **compliance-aware-but-friendly** — a fintech that's been 
 ### Example Component Prompts
 - "Create hero: white background. CoinbaseDisplay 80px, line-height 1.00. Pill CTA (#eef0f3, 56px radius). Hover: #578bfa."
 - "Build dark section: #0a0b0d background. CoinbaseDisplay 64px white text. Blue accent link (#0052ff)."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-transparent`.** Text `#0a0b0d` on `#00000000` measures 1.07:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-blue-bordered`.** Text `#0052ff` on `#00000000` measures 3.65:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-input`.** Text `#0a0b0d` on `#00000000` measures 1.07:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

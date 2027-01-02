@@ -650,15 +650,3 @@ goorm's voice is **encouraging, plain-spoken and growth-oriented** — a company
 3. Flat cards — fill and hairline, no shadow
 4. 8px corners throughout
 5. Inset strokes for outlined edges; shadows only for floating menus
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `header-nav-button`.** Text `#262626` on `#00000000` measures 1.39:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `edu-header-link`.** Text `#2b2d36` on `#00000000` measures 1.53:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `edu-course-tab`.** Text `#4c4c4c` on `#00000000` measures 2.45:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `family-bar-link`.** Text `#262626` on `#00000000` measures 1.39:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `family-bar-account-link`.** Text `#5d5d5d` on `#00000000` measures 3.19:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

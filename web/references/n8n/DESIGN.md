@@ -205,9 +205,3 @@ Not assessed as authored voice.
 - "A 40px button with a 30° `#fd8925 → #ff0c00` gradient, white 14px Geomanist, 8px radius; hover adds
   a 12% white layer."
 - "A glass button at `rgba(163,163,163,0.2)` on `#0e0918`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-glass`.** Text `#ffffff` on `#a3a3a333` measures 2.52:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

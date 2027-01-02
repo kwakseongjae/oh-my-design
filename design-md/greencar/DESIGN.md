@@ -437,5 +437,4 @@ The June record's English hero tagline "Create a Better Life" is not on the curr
 
 ### Known Gaps
 
-- **Contrast, `button-line`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `coupon-badge`.** Text `#ffffff` on `#f83333` measures 3.81:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

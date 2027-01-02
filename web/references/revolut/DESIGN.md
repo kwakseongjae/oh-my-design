@@ -399,10 +399,3 @@ Revolut's voice is **fintech-bold and segment-aware.** "Banking & Beyond" — co
 2. All buttons are pills (9999px) with generous padding
 3. Zero shadows — flat is the Revolut identity
 4. Near-black + white for marketing, semantic colors for product
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-outlined`.** Text `#191c1f` on `#00000000` measures 1.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-ghost`.** Text `#f4f4f4` on `#f4f4f41a` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

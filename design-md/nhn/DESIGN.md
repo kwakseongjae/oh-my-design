@@ -413,8 +413,4 @@ Use this reference only for an NHN-like **corporate information surface**: white
 
 ### Known Gaps
 
-- **Contrast, `gnb-submenu-link`.** Text `#57575b` on `#00000000` measures 2.92:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `gnb-link`.** Text `#36363d` on `#00000000` measures 1.75:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `feature-card`.** Text `#ffffff` on `#f8f8f8` measures 1.06:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `news-list-item`.** Text `#36363d` on `#00000000` measures 1.75:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-link`.** Text `#212126` on `#00000000` measures 1.31:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

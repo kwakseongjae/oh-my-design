@@ -327,5 +327,3 @@ Use this reference as a public-marketing starting point only: warm cream `#fffef
 
 - **Contrast, `marketing-primary-action`.** Text `#fffefb` on `#ff4f00` measures 3.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `header-sign-up`.** Text `#fffefb` on `#ff4f00` measures 3.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `product-gallery-tab`.** Text `#201515` on `#00000000` measures 1.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `pricing-menu-option`.** Text `#36342e` on `#00000000` measures 1.69:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

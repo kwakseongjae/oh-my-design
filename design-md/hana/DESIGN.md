@@ -413,9 +413,3 @@ The portal speaks in short, functional category nouns (조회, 이체, 공과금
 - Main-navigation labels pair `#000000` on `#ffffff`, and body text pairs `#555555` or `#666666` on white at 12px. The small base size should be reviewed against current legibility practice before reuse.
 - The hover change to `#009591` bold is a colour-and-weight cue. No focus-visible styling was taken from the capture, so implementations must supply one.
 - Dotum is declared but was unavailable in the capture environment, so do not assume it renders.
-
-### Known Gaps
-
-- **Contrast, `lnb-link`.** Text `#637079` on `#00000000` measures 4.12:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `news-search-input`.** Text `#555555` on `#00000000` measures 2.82:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `pagination-item`.** Text `#6e6e6e` on `#00000000` measures 4.12:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

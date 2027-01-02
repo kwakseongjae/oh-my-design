@@ -588,11 +588,3 @@ Hackle writes like a growth consultant who also ships code: outcome first, then 
 3. Chips are 5px, contained buttons 4px, large CTAs 8px, cards 8–10px
 4. Pretendard for buttons; weight 700 and tight tracking for headlines
 5. Shadow only on MUI contained buttons
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `outline-chip`.** Text `#151618` on `#00000000` measures 1.16:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

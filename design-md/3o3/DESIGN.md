@@ -533,4 +533,3 @@ Live state probe, 2026-10-16 (`https://www.3o3.co.kr/`), `refund-cta`: focus —
 ### Known Gaps
 
 - **Contrast, `secure-cta`.** Text `#ffffff` on `#3e79ff` measures 3.90:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `post-card`.** Text `#2b2f34` on `#00000000` measures 1.56:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

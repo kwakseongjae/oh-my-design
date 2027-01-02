@@ -793,12 +793,3 @@ Airbridge's voice is **declarative and evidence-led**: short imperatives that pr
 4. Translucent white washes for secondary actions, never a second colour
 5. 8px actions, 10px controls, 18px cards
 6. The only glow belongs to the primary call-to-action
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `ghost-cta`.** Text `#fafafa` on `#ffffff09` measures 1.04:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `suggestion-chip`.** Text `#155dfc` on `#155dfc0d` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

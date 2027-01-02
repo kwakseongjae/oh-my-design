@@ -255,7 +255,3 @@ Use a **considerate, clear, and future-facing** voice. Panasonic’s public bran
 - **Public-web capture:** Panasonic Holdings home, corporate about, and corporate technology surfaces from the supplied 2026-07-13 packet.
 - **Typography resource:** `Noto Sans` is visibly loaded; `swiper-icons` remains a declared-only icon asset; unresolved `Noto Sands` stays excluded.
 - **Not included:** consumer product sites, authenticated experiences, checkout, support flows, downloaded Panasonic design guidelines, product interaction recordings, and a public official component specification.
-
-### Known Gaps
-
-- **Contrast, `search-toggle`.** Text `#1a1a1a` on `#00000000` measures 1.21:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

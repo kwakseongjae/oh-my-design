@@ -619,12 +619,3 @@ Kyobo's voice is written down in the KDS Voice guide. It uses 구어체 (해요�
 4. 8px actions, 4px tags, 16px 16px 16px 0px covers
 5. -1% tracking at every size
 6. Pretendard on commerce routes; Roboto with NotoSansKR on the portal, as KDS specifies
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `outline-button`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `error-outline-button`.** Text `#5055b1` on `#00000000` measures 3.28:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

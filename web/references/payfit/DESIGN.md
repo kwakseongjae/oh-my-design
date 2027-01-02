@@ -234,9 +234,3 @@ Not assessed as authored voice.
 - "A 48px button, `#0d0d0c`, white 16px/500 Restart Soft, 8px radius; hover `#333332`; focus a 2px
   `#0d9ad8` outline."
 - "A white secondary button with a `#5c5957` border; hover `#f5f5f4`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `nav-item`.** Text `#0d0d0c` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

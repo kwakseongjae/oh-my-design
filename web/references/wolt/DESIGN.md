@@ -262,10 +262,3 @@ Not assessed as authored voice.
 - "A 46px text button: `#145367` 16px/500, 12px radius; focus `outline: 3px solid #23748f`."
 - "A 58px address pill: white, 100px radius, transparent 2px border that turns `#009de0` on hover and
   `#0f2594` on focus."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-register`.** Text `#145367` on `#00000000` measures 2.46:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `link-nav`.** Text `#272b42` on `#00000000` measures 1.51:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

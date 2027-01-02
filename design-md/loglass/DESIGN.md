@@ -397,10 +397,3 @@ text steps · `#d5d5dc` borders · `#f1f1f5` / `#fafafb` / `#ffffff` surfaces ·
 ### Example Component Prompts
 - "A 40px button: `#2352c8`, white 14px/700, 4px radius, `6px 12px`; hover `#1337a1`."
 - "A white card with a `0 0 0 3px #ffffff80` ring that turns `0 0 0 3px #e77623` on hover."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-secondary`.** Text `#171725` on `#00000000` measures 1.19:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `link-nav`.** Text `#171725` on `#00000000` measures 1.19:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

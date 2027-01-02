@@ -563,4 +563,3 @@ Snapchat's voice is **playful, direct, and unapologetically Gen Z-native** — a
 ### Known Gaps
 
 - **Contrast, `button-login`.** Text `#ffffff` on `#0096e5` measures 3.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `input-text`.** Text `#121314` on `#0000000d` measures 1.13:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

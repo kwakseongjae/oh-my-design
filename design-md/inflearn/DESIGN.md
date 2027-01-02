@@ -489,8 +489,4 @@ The product home and course catalog are the only sources of product tokens and c
 ### Known Gaps
 
 - **Contrast, `product-search-submit`.** Text `#ffffff` on `#00c471` measures 2.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `product-content-tab`.** Text `#212529` on `#00000000` measures 1.36:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `gnb-text-button`.** Text `#495057` on `#00000000` measures 2.57:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `gnb-menu-item`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `course-tag-badge`.** Text `#228be6` on `#e7f5ff` measures 3.20:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `course-filter-chip`.** Text `#495057` on `#4950571a` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

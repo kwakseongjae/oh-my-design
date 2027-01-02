@@ -461,10 +461,3 @@ The official company statement is business-enabling and practical: it positions 
 ## Agent Prompt Guide
 
 For a corporate NHN Cloud marketing treatment, use `Pretendard Variable`, a white-on-`#125DE6` 30px pill CTA, and choose either the 40px / `8px 19px` / 15px-400 header sample or the 48px / `10px 27px` / 17px-500 section sample. For the captured resource menu, use a transparent `#727781` / `#51565F` 6px trigger and an expanded `#111111` panel with an 8px radius and the observed light overlay shadow. On hover and press the header CTA fill deepens to `#1446C8`, and the white outline pills dim to `#C8CCD4`. For the separate documentation shell, sidebar links take `#125DE6` text on a `#E9F1FF` fill on hover and press; keep that docs-local. Do not use this small marketing sample to synthesize a cloud-console UI or TOAST UI widget library.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `docs-category-link`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `docs-page-link`.** Text `#555555` on `#00000000` measures 2.82:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

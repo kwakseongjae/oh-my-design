@@ -316,11 +316,3 @@ Together AI’s official language is direct, research-led, and open-community or
 ## Agent Prompt Guide
 
 Design a public Together AI-inspired marketing section with a white canvas, black compact mono actions, The Future only when licensed, 4px control geometry, and flat surfaces. Use the documented cyan or lavender only for selector-specific selected tabs, not as a generic product palette. Do not invent authenticated-console, documentation, form-error, or motion patterns from this reference.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `secondary-action`.** Text `#000000` on `#00000014` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `research-card`.** Text `#ffffff` on `#ffffff14` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `disabled-slider-arrow`.** Text `#ffffff` on `#ffffff1f` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

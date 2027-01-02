@@ -360,9 +360,3 @@ ink black at 87% / 60% / 12% divider · `#bd0505` red container · `#ae8803` yel
 - "A 34px filled button: `#357a00`, white 14px/600 label, 8px radius, hover `#2b6300`."
 - "Its outline twin: white with `#357a00` text and border, hover fill `#f5f6f6`."
 - "A 39px filter pill: white, `1px solid rgba(0,0,0,.12)`, 21px radius, hover `#edeeee`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-icon`.** Text `#000000de` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

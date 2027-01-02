@@ -354,11 +354,3 @@ The reviewed official material supports a creator-facing invitation to begin: th
 - "Create the observed home outlined button only when its context warrants it: transparent background, 1px `rgba(255,255,255,0.298)` border, 12px radius, 14px 13px padding, 50px observed height; its label style was not sampled (corrected 2026-09-30: the July fragment gave it `#000000` text)."
 
 Do not request unverified cards, inputs, toasts, modal sheets, hover states, responsive behavior, or semantic colors as though they were observed Class101 specifications.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `legal-list-item`.** Text `#0c0c0c` on `#00000000` measures 1.07:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `legal-document-tab`.** Text `#373737cc` on `#00000000` measures 1.76:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `header-category-button`.** Text `#373737cc` on `#00000000` measures 1.76:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -579,6 +579,3 @@ Moreh's voice is precise, technical and quietly ambitious — the register of sy
 ### Known Gaps
 
 - **Contrast, `primary-button`.** Text `#ffffff` on `#ff5700` measures 3.17:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `ghost-button`.** Text `#050403` on `#00000000` measures 1.03:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-trigger`.** Text `#050403` on `#00000000` measures 1.03:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `language-switcher`.** Text `#65635f` on `#00000000` measures 3.50:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

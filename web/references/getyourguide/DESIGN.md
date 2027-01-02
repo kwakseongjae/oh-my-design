@@ -223,9 +223,3 @@ Not assessed as authored voice.
 - "A 56px pill search button, `#0071eb`, white 24px/700 GT Eesti; hover `#304c84`; focus a 2px
   `#0071eb` outline."
 - "An activity card on white with a `#1a2b49` title and `#63687a` meta line."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-header`.** Text `#63687a` on `#00000000` measures 3.79:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

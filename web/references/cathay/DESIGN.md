@@ -509,12 +509,3 @@ Cathay United Bank's voice is warm, reassuring, and service-led — the tone of 
 6. Canvas is `#fafafa`, not pure white; surfaces are `#ffffff`.
 7. Ground dark surfaces and footers in teal-navy `#00283d`.
 8. Reserve orange `#e87c07` strictly for warnings, never CTAs.
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-outline`.** Text `#00512a` on `#00000000` measures 2.21:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-link`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

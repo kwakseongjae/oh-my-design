@@ -239,4 +239,4 @@ This prompt reproduces the measured browse controls. Use the declared `#1351f9` 
 
 ### Known Gaps
 
-- **Contrast, `weekday-mon`.** Text `#ffffff66` on `#ffffff0d` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast, `weekday-mon`.** Text `#ffffff66` on `#ffffff0d` over `#1b1b1b` measures 3.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

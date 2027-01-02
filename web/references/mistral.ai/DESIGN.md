@@ -272,9 +272,3 @@ Official language is direct, technically ambitious, and oriented toward access a
 ## Agent Prompt Guide
 
 For a Mistral-like public commercial page, begin with a quiet `#fbfbf8` or `#f5f4ef` surface, black content, thin `#e4e3de` dividers, Inter for repeated reading, and ALTMistral only where it can be legally loaded. Use square list and pricing-plan shells plus the observed 6px segmented container; do not recreate Mistral’s product, documentation, or brand artwork from this limited public-web reference.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `disabled-compact-control`.** Text `#71717b` on `#07070b1a` measures 4.17:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

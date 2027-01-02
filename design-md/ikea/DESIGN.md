@@ -228,10 +228,3 @@ Not assessed as authored voice.
 - "A 14px/400 Noto IKEA header link in `#484848` that darkens to `#111111` and underlines on hover;
   focus a white 4px ring inside a 2px `#111111` outline."
 - "A primary action in `#111111` with white text (`--colour-interactive-primary-bg-default`); hover `#333333`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-header`.** Text `#484848` on `#00000000` measures 2.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `input-search`.** Text `#111111` on `#00000000` measures 1.11:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

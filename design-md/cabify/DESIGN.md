@@ -211,9 +211,3 @@ Not assessed as authored voice.
 - "A 40px button, `#7145d6`, white 14px/700 Cabify Ciudad Text, 8px radius; hover `#8a6ee4`; press
   adds a 2px `#a697ed` ring."
 - "A 50px aubergine `#1f123f` button, 18px/700; hover `#362065`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-header`.** Text `#5e6088` on `#00000000` measures 3.50:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

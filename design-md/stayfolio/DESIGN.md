@@ -587,12 +587,3 @@ Stayfolio writes like a travel editor: short, sensory lines about places, with t
 4. Colour only for discount and last-minute signals
 5. Radii: 4 / 5 / 8 / 10 / 20 / 100px
 6. Soft shadows only on floating controls
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `nav-menu-button`.** Text `#1a1a1a` on `#00000000` measures 1.21:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-chip`.** Text `#595959` on `#00000000` measures 3.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

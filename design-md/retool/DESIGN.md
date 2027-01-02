@@ -824,6 +824,3 @@ Retool talks to engineers like a senior colleague — direct, technically precis
 
 - **Contrast, `button-accent`.** Text `#ffffff` on `#e0613a` measures 3.54:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `button-destructive`.** Text `#ffffff` on `#e5484d` measures 3.91:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `badge-success`.** Text `#2fa86a` on `#2fa86a24` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `badge-error`.** Text `#e5484d` on `#e5484d24` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `badge-warning`.** Text `#e0a23a` on `#e0a23a24` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

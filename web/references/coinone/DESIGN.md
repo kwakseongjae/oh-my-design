@@ -458,7 +458,5 @@ Coinone's official mission emphasizes blockchain-enabled connection and names tr
 
 ### Known Gaps
 
-- **Contrast, `home-gnb-link`.** Text `#18191c` on `#00000000` measures 1.19:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `trading-sign-in-button`.** Text `#ffffff` on `#1772f8` measures 4.38:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `trading-ticker-tag`.** Text `#9e9e9e` on `#f8f8f9` measures 2.52:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `trading-ticker-search`.** Text `#424242` on `#00000000` measures 2.09:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -500,8 +500,3 @@ Use this reference as a constrained public-product-web sample, not a complete Sh
 ### Known Gaps
 
 - **Contrast, `badge-danger`.** Text `#f44f4f` on `#fff6f5` measures 3.25:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `badge-indigo`.** Text `#6268ff` on `#adadff33` measures 2.06:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `gnb-link`.** Text `#101828` on `#00000000` measures 1.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `dropdown-option`.** Text `#344054` on `#00000000` measures 2.01:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `detail-tab`.** Text `#667085` on `#00000000` measures 4.22:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `important-note-trigger`.** Text `#344054` on `#00000000` measures 2.01:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

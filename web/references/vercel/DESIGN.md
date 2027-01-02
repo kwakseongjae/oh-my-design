@@ -328,11 +328,3 @@ Vercel's public language is technical, direct, and outcome-oriented. It connects
 ## Agent Prompt Guide
 
 > Build a precise developer-platform surface on white with `#171717` headings, `#4d4d4d` body text, `#ebebeb` grid lines, Geist with compressed large-scale tracking, Geist Mono for technical content, and flat 6px ring-bordered controls. Omit unverified dashboard and deployment states.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `header-link`.** Text `#4d4d4d` on `#00000000` measures 2.48:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `geist-radio`.** Text `#4d4d4d` on `#00000000` measures 2.48:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `geist-example-card`.** Text `#171717` on `#00000000` measures 1.17:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

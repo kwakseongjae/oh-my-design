@@ -315,7 +315,3 @@ Use a **human, progressive, and curious** voice: these are Acer’s stated brand
 - **Public web capture:** Korean home, US laptop catalog, and Acer corporate surfaces from the supplied 2026-07-13 packet.
 - **Typography resources:** `Noto Sans` is visibly loaded; `acer-icons` is a separate icon font; declared-only faces remain excluded from tokens.
 - **Not included:** native application screens, downloaded brand guidelines, product interaction recordings, and a public official Acer design-system specification.
-
-### Known Gaps
-
-- **Contrast, `tertiary-cta`.** Text `#40810c` on `#00000000` measures 4.36:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

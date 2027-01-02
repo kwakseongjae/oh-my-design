@@ -575,13 +575,3 @@ Hwahae's voice is **trustworthy, plain-spoken and evidence-first** — a guide t
 4. Radii 4 / 8 / 12 / 16 / full, by role
 5. A narrow centred column, even on desktop
 6. Turquoise stays in the logo
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `nav-tab`.** Text `#111111` on `#00000000` measures 1.11:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `language-button`.** Text `#111111` on `#00000000` measures 1.11:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-info-toggle`.** Text `#3d3d3d` on `#00000000` measures 1.93:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

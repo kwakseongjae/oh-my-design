@@ -513,9 +513,5 @@ The June record's slogans "포스트, 창작의 가치를 수익으로" and "30�
 
 ### Known Gaps
 
-- **Contrast, `login-button`.** Text `#2c2c2f` on `#00000000` measures 1.51:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `outline-button-sm`.** Text `#2c2c2f` on `#00000000` measures 1.51:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `sidebar-item`.** Text `#2c2c2f` on `#00000000` measures 1.51:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `icon-button`.** Text `#2c2c2f` on `#00000000` measures 1.51:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `notice-alert`.** Text `#1a66ff` on `#ebf2ff` measures 4.26:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `alert-button`.** Text `#ffffff` on `#3478ff` measures 3.98:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

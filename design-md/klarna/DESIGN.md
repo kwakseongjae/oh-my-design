@@ -263,11 +263,3 @@ The guidelines name "How We Speak" as a section; not assessed here.
 - "A 42px pill button, `#0b051d` with an `#f9f8f5` 16px/500 Klarna Text label; hover `#2c2242`;
   focus a 2px `#0b051d` outline."
 - "A pink `#ffa8cd` promo panel with `#0b051d` Klarna Title heading."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-nav`.** Text `#0b051d` on `#00000000` measures 1.05:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `accordion-item`.** Text `#0b051d` on `#00000000` measures 1.05:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `input-search`.** Text `#0b051d` on `#00000000` measures 1.05:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

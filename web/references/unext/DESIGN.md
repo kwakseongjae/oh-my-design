@@ -222,4 +222,3 @@ The homepage pairs the compact combined-service proposition “観るのも読�
 
 - **Contrast, `trial-main`.** Text `#ffffff` on `#0080de` measures 4.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `trial-side`.** Text `#ffffff` on `#0080de` measures 4.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `login-side`.** Text `#ffffffbf` on `#ffffff0d` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

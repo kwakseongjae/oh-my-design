@@ -447,6 +447,3 @@ The official identity guideline frames the persona as an experienced, friendly c
 ### Known Gaps
 
 - **Contrast, `search-input`.** Text `#808080` on `#f2f2f2` measures 3.53:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `filter-control`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `career-card-icon-button`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `corporate-footer-link`.** Text `#4c4e52` on `#00000000` measures 2.52:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

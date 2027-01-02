@@ -541,12 +541,3 @@ Qraft's voice is **precise, institutional, and quietly ambitious** — the regis
 5. Cream (`#fbfaf7`) 16px cards for news; light-grey (`#f5f5f5` / `#e8eaed`) panels for data
 6. Ghost outline CTAs on dark; near-black inks (`#0e1420`, `#1b2230`) for reading text
 7. Milestone chips are full-round with blue or amber tints
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `milestone-tag-blue`.** Text `#234a93` on `#2f67d61a` measures 1.63:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `milestone-tag-amber`.** Text `#7a4600` on `#ffaf2a1f` measures 4.22:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

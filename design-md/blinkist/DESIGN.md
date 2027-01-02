@@ -211,9 +211,3 @@ mint · `#3b474a` secondary · `#6d787e` tertiary · `#fdbe21` yellow
 ### Example Component Prompts
 - "A 44px `#2ee081` button, `#033049` 16px/500 Cera Pro, 6px radius; hover 80% with a soft shadow."
 - "A 64px Cera Pro 700 heading in `#033049` on `#eff5f3`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-nav`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

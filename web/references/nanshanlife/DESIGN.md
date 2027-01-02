@@ -254,5 +254,5 @@ The company introduction speaks of preparation, mutual support and a better futu
 
 ### Known Gaps
 
-- **Contrast, `help-link`.** Text `#2e8aca` on `#cadce933` measures 2.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast, `help-link`.** Text `#2e8aca` on `#cadce933` over `#ffffff` measures 3.51:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `club-card`.** Text `#ffffff` on `#f3af00` measures 1.92:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -208,9 +208,3 @@ Illustrative, non-official examples based on that guidance:
 ## Agent Prompt Guide
 
 For a measured public QuickBooks-brand-hub treatment, use loaded `Avenir Next forINTUIT`, black `#000000` text on transparent navigation, and a square 84px role-button tab with `28px 0px` padding. Use the documented brand character—optimistic, supportive of small businesses, and visually clear—without claiming an unobserved application UI. A secondary public action was observed at 52px high with `#0D333F` text/border, a 4px radius, and `0px 28px` padding, but it is a separate product-expression sample. Do not add green hexes, generic finance-dashboard components, shadows, responsive values, or interaction variants not present in the evidence.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `global-nav-tab`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

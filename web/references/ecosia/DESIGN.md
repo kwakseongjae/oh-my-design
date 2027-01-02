@@ -214,9 +214,3 @@ Direct and purposeful — "Search with a purpose". Not assessed further.
 - "A 40px lime `#d7eb80` pill with `#333333` text; hover `#bbcf65`, press `#a1b353`; focus a 2px
   `#0094c7` outline."
 - "A 48px Founders Grotesk headline in white over a video, with glass buttons at 32% black."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-transparent`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

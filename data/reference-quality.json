@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01",
+  "generated_at": "2027-01-02",
   "generator": "scripts/build-reference-quality-data.mjs",
   "count": 619,
   "counts": {

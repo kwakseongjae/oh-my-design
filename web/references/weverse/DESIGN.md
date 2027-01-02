@@ -535,6 +535,3 @@ Weverse speaks to fans plainly and warmly, in Korean first with English product 
 ### Known Gaps
 
 - **Contrast, `login-button`.** Text `#00b8c1` on `#ffffff` measures 2.43:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `global-menu-item`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `community-badge`.** Text `#ffffff` on `#ffffff0a` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `dm-chip`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
