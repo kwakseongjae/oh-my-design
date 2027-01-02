@@ -320,7 +320,7 @@ components:
     hover: 'bg #ffffff, fg #06c755'
     pressed: 'bg #ffffff, fg #06c755'
     focus: 'outline 1px solid #06c755, offset 1px'
-    use: 'On a desktop, under the first headline: a wide round button with the words in the middle and an arrow at the right end. Under the pointer and pressed it turns white with green words and keeps the green edge; the button stays where it is, while its words roll up by one line and the same words follow from below.'
+    use: 'On a desktop, under the first headline: a wide round button with the words in the middle and an arrow at the right end. Under the pointer and pressed it turns white with green words and keeps the green edge; the button stays where it is, while its words roll up by one line and the same words follow from below. Picked with the keyboard, a thin green ring stands around it.'
   market-button-white:
     type: button
     backgroundColor: '#ffffff'
@@ -333,7 +333,7 @@ components:
     hover: 'bg #06c755, fg #ffffff'
     pressed: 'bg #06c755, fg #ffffff'
     focus: outline 1px solid, offset 1px
-    use: The same button the other way round, on a green section of the same page. Under the pointer and pressed it turns green with white words, which roll up in the same way; its edge stays white.
+    use: The same button the other way round, on a green section of the same page. Under the pointer and pressed it turns green with white words, which roll up in the same way; its edge stays white. Picked with the keyboard, its ring is white.
 fonts:
   roles:
     sans: System
@@ -833,7 +833,7 @@ A filter that is not chosen: the same round shape with a thin see-through edge a
 
 ### Green button of Creators Market
 
-On a desktop, under the first headline: a wide round button with the words in the middle and an arrow at the right end. Under the pointer and pressed it turns white with green words and keeps the green edge; the button stays where it is, while its words roll up by one line and the same words follow from below.
+On a desktop, under the first headline: a wide round button with the words in the middle and an arrow at the right end. Under the pointer and pressed it turns white with green words and keeps the green edge; the button stays where it is, while its words roll up by one line and the same words follow from below. Picked with the keyboard, a thin green ring stands around it.
 
 - part: 270px × 60px · pad 17.5px 24px 14.5px 106.7px · pushed apart · row · fill primary · line 2px solid primary · corner round
   - text "등록하기": market-button · canvas
@@ -841,7 +841,7 @@ On a desktop, under the first headline: a wide round button with the words in th
 
 ### White button of Creators Market
 
-The same button the other way round, on a green section of the same page. Under the pointer and pressed it turns green with white words, which roll up in the same way; its edge stays white.
+The same button the other way round, on a green section of the same page. Under the pointer and pressed it turns green with white words, which roll up in the same way; its edge stays white. Picked with the keyboard, its ring is white.
 
 - part: 320px × 60px · pad 17.5px 24px 14.5px 130px · pushed apart · row · fill canvas · line 2px solid canvas · corner round
   - text "이용 방법": market-button · primary
@@ -914,8 +914,6 @@ On LINE Today of Taiwan on a phone: round channels in a row that runs past the e
 
 - Button "All Product", the chosen filter of the services on line.me, 101 × 36px, desktop: hover: no change; pressed: no change; focus: no change.
 - Button "더보기", the green button under the questions of the help centre, 322 × 56px, phone: pressed: no change; focus: the browser's own ring.
-- Button "등록하기", the green button under the first headline of Creators Market, 270 × 60px, desktop: hover: fill canvas, letters primary, moves 28px up; pressed: fill canvas, letters primary, moves 28px up; focus: ring 1px solid primary 1px away.
-- Button "이용 방법", the white button on a green section of Creators Market, 320 × 60px, desktop: hover: fill primary, letters canvas, moves 28px up; pressed: fill primary, letters canvas, moves 28px up; focus: ring 1px solid 1px away.
 
 ### Box Button
 

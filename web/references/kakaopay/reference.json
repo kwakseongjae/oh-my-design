@@ -3,7 +3,6 @@
   "catalog": {
     "id": "kakaopay",
     "name": "KakaoPay",
-    "display_name_kr": "카카오페이",
     "country": "KR",
     "category": "fintech",
     "homepage": "https://www.kakaopay.com",
@@ -18,7 +17,8 @@
       "url": "https://story.kakaopay.com/225-kakaopay-design/",
       "type": "brand",
       "description": "Official KakaoPay article describing its graphic-accessibility work; it is not a public component library."
-    }
+    },
+    "display_name_kr": "카카오페이"
   },
   "tokens": {
     "source": "reconciled",
@@ -28,7 +28,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-09-30",
+    "checked": "2027-01-02",
     "surfaces": [
       {
         "id": "home",
@@ -53,6 +53,42 @@
         "kind": "corporate",
         "url": "https://www.kakaopay.com/qna/consumer/product_disclosure",
         "inspected": "2026-09-30"
+      },
+      {
+        "id": "owner-phone",
+        "kind": "product",
+        "url": "https://partner.kakaopay.com/ceo-plus/offline",
+        "inspected": "2027-01-02"
+      },
+      {
+        "id": "cards",
+        "kind": "product",
+        "url": "https://card-hub.kakaopay.com/",
+        "inspected": "2027-01-02"
+      },
+      {
+        "id": "faq",
+        "kind": "product",
+        "url": "https://partner.kakaopay.com/help/faq?type_id=offline_store",
+        "inspected": "2027-01-02"
+      },
+      {
+        "id": "articles-phone",
+        "kind": "product",
+        "url": "https://card-hub.kakaopay.com/contents",
+        "inspected": "2027-01-02"
+      },
+      {
+        "id": "online",
+        "kind": "product",
+        "url": "https://partner.kakaopay.com/partner/online/introduction",
+        "inspected": "2027-01-02"
+      },
+      {
+        "id": "support-phone",
+        "kind": "product",
+        "url": "https://support.kakaopay.com/web/faq-list/all",
+        "inspected": "2027-01-02"
       }
     ],
     "sources": [
@@ -85,6 +121,42 @@
         "kind": "product-surface",
         "url": "https://www.kakaopay.com/brand",
         "captured": "2026-09-30"
+      },
+      {
+        "id": "owner-phone-live",
+        "kind": "product-surface",
+        "url": "https://partner.kakaopay.com/ceo-plus/offline",
+        "captured": "2027-01-02"
+      },
+      {
+        "id": "cards-live",
+        "kind": "product-surface",
+        "url": "https://card-hub.kakaopay.com/",
+        "captured": "2027-01-02"
+      },
+      {
+        "id": "faq-live",
+        "kind": "product-surface",
+        "url": "https://partner.kakaopay.com/help/faq?type_id=offline_store",
+        "captured": "2027-01-02"
+      },
+      {
+        "id": "articles-phone-live",
+        "kind": "product-surface",
+        "url": "https://card-hub.kakaopay.com/contents",
+        "captured": "2027-01-02"
+      },
+      {
+        "id": "online-live",
+        "kind": "product-surface",
+        "url": "https://partner.kakaopay.com/partner/online/introduction",
+        "captured": "2027-01-02"
+      },
+      {
+        "id": "support-phone-live",
+        "kind": "product-surface",
+        "url": "https://support.kakaopay.com/web/faq-list/all",
+        "captured": "2027-01-02"
       }
     ],
     "conflicts": [],
@@ -984,6 +1056,762 @@
         "method": "computed-style",
         "selector": "surface-3::[data-omd-capture=\"19\"]",
         "captured": "2026-09-30"
+      },
+      "colors.card-ground": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.card-yellow": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.tile-ground": {
+        "surface_id": "cards",
+        "source_id": "cards-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.chip": {
+        "surface_id": "faq",
+        "source_id": "faq-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.chip-chosen": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.placeholder": {
+        "surface_id": "faq",
+        "source_id": "faq-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.article-yellow": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.blue": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.link-blue": {
+        "surface_id": "online",
+        "source_id": "online-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.article-violet": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline.fontSize": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline.fontWeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline.lineHeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline.letterSpacing": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline.fontFamily": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline-phone.fontSize": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline-phone.fontWeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline-phone.lineHeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline-phone.letterSpacing": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline-phone.fontFamily": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-headline-phone.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title.fontSize": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title.fontWeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title.lineHeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title.letterSpacing": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title.fontFamily": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title-phone.fontSize": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title-phone.fontWeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title-phone.lineHeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title-phone.letterSpacing": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title-phone.fontFamily": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-title-phone.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.step-title.fontSize": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.step-title.fontWeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.step-title.lineHeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.step-title.letterSpacing": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.step-title.fontFamily": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.step-title.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-lead.fontSize": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-lead.fontWeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-lead.lineHeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-lead.letterSpacing": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-lead.fontFamily": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.partner-lead.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.start-button.fontSize": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.start-button.fontWeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.start-button.lineHeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.start-button.letterSpacing": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.start-button.fontFamily": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.start-button.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.step-text.fontSize": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.step-text.fontWeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.step-text.lineHeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.step-text.letterSpacing": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.step-text.fontFamily": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.step-text.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.question.fontSize": {
+        "surface_id": "faq",
+        "source_id": "faq-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.question.fontWeight": {
+        "surface_id": "faq",
+        "source_id": "faq-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.question.lineHeight": {
+        "surface_id": "faq",
+        "source_id": "faq-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.question.fontFamily": {
+        "surface_id": "faq",
+        "source_id": "faq-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.question.use": {
+        "surface_id": "faq",
+        "source_id": "faq-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.fontSize": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.fontWeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.lineHeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.fontFamily": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.bar-button.fontSize": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.bar-button.fontWeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.bar-button.lineHeight": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.bar-button.letterSpacing": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.bar-button.fontFamily": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.bar-button.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.article-card-title.fontSize": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-card-title.fontWeight": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-card-title.lineHeight": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-card-title.fontFamily": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-card-title.use": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.article-title.fontSize": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-title.fontWeight": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-title.lineHeight": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-title.fontFamily": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-title.use": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.article-text.fontSize": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-text.fontWeight": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-text.lineHeight": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-text.fontFamily": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-text.use": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.tile-label.fontSize": {
+        "surface_id": "cards",
+        "source_id": "cards-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.tile-label.fontWeight": {
+        "surface_id": "cards",
+        "source_id": "cards-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.tile-label.lineHeight": {
+        "surface_id": "cards",
+        "source_id": "cards-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.tile-label.fontFamily": {
+        "surface_id": "cards",
+        "source_id": "cards-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.tile-label.use": {
+        "surface_id": "cards",
+        "source_id": "cards-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.support-row.fontSize": {
+        "surface_id": "support-phone",
+        "source_id": "support-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.support-row.fontWeight": {
+        "surface_id": "support-phone",
+        "source_id": "support-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.support-row.lineHeight": {
+        "surface_id": "support-phone",
+        "source_id": "support-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.support-row.letterSpacing": {
+        "surface_id": "support-phone",
+        "source_id": "support-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.support-row.fontFamily": {
+        "surface_id": "support-phone",
+        "source_id": "support-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.support-row.use": {
+        "surface_id": "support-phone",
+        "source_id": "support-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "rounded.step-card": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "rounded.step-card-phone": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "rounded.start-button": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "rounded.tile": {
+        "surface_id": "cards",
+        "source_id": "cards-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "rounded.article-card": {
+        "surface_id": "articles-phone",
+        "source_id": "articles-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "components.start-button.type": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "selector": "owner part 8",
+        "captured": "2027-01-02"
+      },
+      "components.start-button.backgroundColor": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "selector": "owner part 8",
+        "captured": "2027-01-02"
+      },
+      "components.start-button.textColor": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "selector": "owner part 8",
+        "captured": "2027-01-02"
+      },
+      "components.start-button.rounded": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "selector": "owner part 8",
+        "captured": "2027-01-02"
+      },
+      "components.start-button.height": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "selector": "owner part 8",
+        "captured": "2027-01-02"
+      },
+      "components.start-button.size": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "selector": "owner part 8",
+        "captured": "2027-01-02"
+      },
+      "components.start-button.typography": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "selector": "owner part 8",
+        "captured": "2027-01-02"
+      },
+      "components.start-button.pressed": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "computed-style",
+        "selector": "owner part 8",
+        "captured": "2027-01-02"
+      },
+      "components.start-button.use": {
+        "surface_id": "owner-phone",
+        "source_id": "owner-phone-live",
+        "method": "editorial",
+        "selector": "owner part 8",
+        "captured": "2027-01-02"
+      },
+      "components.start-button-dark.type": {
+        "surface_id": "online",
+        "source_id": "online-live",
+        "method": "editorial",
+        "selector": "online part 11",
+        "captured": "2027-01-02"
+      },
+      "components.start-button-dark.backgroundColor": {
+        "surface_id": "online",
+        "source_id": "online-live",
+        "method": "computed-style",
+        "selector": "online part 11",
+        "captured": "2027-01-02"
+      },
+      "components.start-button-dark.textColor": {
+        "surface_id": "online",
+        "source_id": "online-live",
+        "method": "computed-style",
+        "selector": "online part 11",
+        "captured": "2027-01-02"
+      },
+      "components.start-button-dark.rounded": {
+        "surface_id": "online",
+        "source_id": "online-live",
+        "method": "computed-style",
+        "selector": "online part 11",
+        "captured": "2027-01-02"
+      },
+      "components.start-button-dark.height": {
+        "surface_id": "online",
+        "source_id": "online-live",
+        "method": "computed-style",
+        "selector": "online part 11",
+        "captured": "2027-01-02"
+      },
+      "components.start-button-dark.size": {
+        "surface_id": "online",
+        "source_id": "online-live",
+        "method": "computed-style",
+        "selector": "online part 11",
+        "captured": "2027-01-02"
+      },
+      "components.start-button-dark.typography": {
+        "surface_id": "online",
+        "source_id": "online-live",
+        "method": "computed-style",
+        "selector": "online part 11",
+        "captured": "2027-01-02"
+      },
+      "components.start-button-dark.pressed": {
+        "surface_id": "online",
+        "source_id": "online-live",
+        "method": "computed-style",
+        "selector": "online part 11",
+        "captured": "2027-01-02"
+      },
+      "components.start-button-dark.use": {
+        "surface_id": "online",
+        "source_id": "online-live",
+        "method": "editorial",
+        "selector": "online part 11",
+        "captured": "2027-01-02"
       }
     }
   },
@@ -991,13 +1819,13 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 48,
+      "warnings": 80,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 10,
-      "extension-component-property": 29,
-      "orphaned-tokens": 9
+      "unknown-typography-property": 26,
+      "extension-component-property": 35,
+      "orphaned-tokens": 19
     },
     "findings": [
       {
@@ -1058,6 +1886,102 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.body.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.partner-headline.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.partner-headline-phone.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.partner-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.partner-title-phone.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.step-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.partner-lead.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.start-button.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.step-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.question.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.chip.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.bar-button.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.article-card-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.article-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.article-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.tile-label.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.support-row.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -1236,6 +2160,42 @@
       },
       {
         "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.start-button.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.start-button.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.start-button.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.start-button-dark.type",
+        "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.start-button-dark.pressed",
+        "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
+        "rule": "broken-ref",
+        "path": "components.start-button-dark.use",
+        "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
+      },
+      {
+        "severity": "warning",
         "rule": "orphaned-tokens",
         "path": "colors.ink",
         "message": "'ink' is defined but never referenced by any component."
@@ -1287,6 +2247,66 @@
         "rule": "orphaned-tokens",
         "path": "colors.control-border",
         "message": "'control-border' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.card-ground",
+        "message": "'card-ground' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.card-yellow",
+        "message": "'card-yellow' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.tile-ground",
+        "message": "'tile-ground' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.chip",
+        "message": "'chip' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.chip-chosen",
+        "message": "'chip-chosen' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.placeholder",
+        "message": "'placeholder' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.article-yellow",
+        "message": "'article-yellow' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.blue",
+        "message": "'blue' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.link-blue",
+        "message": "'link-blue' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.article-violet",
+        "message": "'article-violet' is defined but never referenced by any component."
       }
     ]
   },
@@ -1321,10 +2341,31 @@
       "typography.nav.letterSpacing",
       "typography.body.fontSize",
       "typography.body.letterSpacing",
+      "typography.partner-headline.fontSize",
+      "typography.partner-headline-phone.fontSize",
+      "typography.partner-title.fontSize",
+      "typography.partner-title-phone.fontSize",
+      "typography.step-title.fontSize",
+      "typography.partner-lead.fontSize",
+      "typography.start-button.fontSize",
+      "typography.step-text.fontSize",
+      "typography.question.fontSize",
+      "typography.chip.fontSize",
+      "typography.bar-button.fontSize",
+      "typography.article-card-title.fontSize",
+      "typography.article-title.fontSize",
+      "typography.article-text.fontSize",
+      "typography.tile-label.fontSize",
+      "typography.support-row.fontSize",
       "rounded.none",
       "rounded.control",
       "rounded.marker",
-      "rounded.pill"
+      "rounded.pill",
+      "rounded.step-card",
+      "rounded.step-card-phone",
+      "rounded.start-button",
+      "rounded.tile",
+      "rounded.article-card"
     ],
     "order": {
       "": [

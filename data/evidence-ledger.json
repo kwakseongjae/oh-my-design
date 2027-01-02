@@ -3,12 +3,12 @@
   "purpose": "Freeze what each reference claims to have observed, and when, so that relabelling a source kind, deleting an expired source, or rewriting a capture date appears as a reviewable diff.",
   "generator": "web/scripts/build-evidence-ledger.mjs",
   "references_with_verification_v2": 455,
-  "sources": 4260,
+  "sources": 4266,
   "sources_by_kind": {
     "brand-asset": 283,
     "license": 142,
     "official-doc": 2005,
-    "product-surface": 1830
+    "product-surface": 1836
   },
   "references": {
     "1111": {
@@ -11376,14 +11376,50 @@
       ]
     },
     "kakaopay": {
-      "checked": "2026-09-30",
+      "checked": "2027-01-02",
       "claims": 0,
       "sources": [
+        {
+          "id": "articles-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "card-hub.kakaopay.com"
+        },
+        {
+          "id": "cards-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "card-hub.kakaopay.com"
+        },
+        {
+          "id": "faq-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "partner.kakaopay.com"
+        },
         {
           "id": "kakaopay-probe-brand",
           "kind": "product-surface",
           "captured": "2026-09-30",
           "host": "www.kakaopay.com"
+        },
+        {
+          "id": "online-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "partner.kakaopay.com"
+        },
+        {
+          "id": "owner-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "partner.kakaopay.com"
+        },
+        {
+          "id": "support-phone-live",
+          "kind": "product-surface",
+          "captured": "2027-01-02",
+          "host": "support.kakaopay.com"
         },
         {
           "id": "surface-home",

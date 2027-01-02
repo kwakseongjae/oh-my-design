@@ -11,6 +11,16 @@ colors:
   on-dark: '#f2f2f2'
   pill-border: '#606a74'
   control-border: '#d2d2d2'
+  card-ground: '#f8f9fa'
+  card-yellow: '#fff9bf'
+  tile-ground: '#f5f6f7'
+  chip: '#f7f7f9'
+  chip-chosen: '#2e3338'
+  placeholder: '#87929c'
+  article-yellow: '#fff419'
+  blue: '#008dff'
+  link-blue: '#0a79eb'
+  article-violet: '#af52de'
 typography:
   hero:
     fontSize: 63px
@@ -72,11 +82,122 @@ typography:
     lineHeight: 1.15
     letterSpacing: 0px
     use: 'Document default on all four pages, 16.1px line, in #000000'
+  partner-headline:
+    fontSize: 86px
+    fontWeight: 700
+    lineHeight: 102px
+    letterSpacing: '-0.86px'
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: first title of the partner centre on a desktop
+  partner-headline-phone:
+    fontSize: 44px
+    fontWeight: 700
+    lineHeight: 58px
+    letterSpacing: '-0.44px'
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: the same title on a phone
+  partner-title:
+    fontSize: 52px
+    fontWeight: 700
+    lineHeight: 68px
+    letterSpacing: '-0.52px'
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: titles of its sections on a desktop
+  partner-title-phone:
+    fontSize: 28px
+    fontWeight: 700
+    lineHeight: 38px
+    letterSpacing: '-0.28px'
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: titles of its sections on a phone
+  step-title:
+    fontSize: 26px
+    fontWeight: 600
+    lineHeight: 38px
+    letterSpacing: '-0.26px'
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: titles of cards and the small titles over a section, on a desktop
+  partner-lead:
+    fontSize: 20px
+    fontWeight: 400
+    lineHeight: 30px
+    letterSpacing: '-0.2px'
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: text under a section title on a desktop
+  start-button:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 30px
+    letterSpacing: '-0.4px'
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: words of the large buttons
+  step-text:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 26px
+    letterSpacing: '-0.16px'
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: text in cards on a desktop
+  question:
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 28px
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: questions of the help centre for shops
+  chip:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 26px
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: chips and the words of the search field
+  bar-button:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 26px
+    letterSpacing: '-0.16px'
+    fontFamily: Pretendard, system-ui, AppleSDGothicNeo, sans-serif
+    use: the yellow button in the bar and the small black one
+  article-card-title:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 28px
+    fontFamily: Pretendard, system-ui
+    use: title on the coloured card of the card lab
+  article-title:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 24px
+    fontFamily: Pretendard, system-ui
+    use: titles in the rows of the card lab
+  article-text:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    fontFamily: Pretendard, system-ui
+    use: second line of such a row
+  tile-label:
+    fontSize: 15px
+    fontWeight: 600
+    lineHeight: 22px
+    fontFamily: Pretendard, system-ui
+    use: words under the drawing of a tile
+  support-row:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 22px
+    letterSpacing: '-0.05px'
+    fontFamily: NotoSans, Apple SD Gothic Neo, Malgun Gothic, 맑은 고딕, dotum, 돋움, sans-serif
+    use: subjects of the help centre for those who pay, on a phone
 rounded:
   none: 0px
   control: 4px
   marker: 8px
   pill: 9999px
+  step-card: 56px
+  step-card-phone: 24px
+  start-button: 32px
+  tile: 20px
+  article-card: 16px
 spacing:
   control: 8
   pill-x: 22
@@ -138,7 +259,7 @@ components:
     typography: 14px / 400 / 16.1px Noto Sans KR
     height: 30px
     selected: aria-selected=true on the fourth tab with the same recorded colour, weight and background as the other three
-    states: role=tab; the bundle records no computed difference between the selected and unselected tabs in the dumped properties
+    states: Seen at rest; the chosen tab was recorded with the same colour and weight as the others.
     use: Sub-menu tabs of the product-disclosure page (surface-4::[data-omd-capture="13"] to "16")
   service-card:
     type: card
@@ -148,6 +269,26 @@ components:
     padding: 40px
     size: 554px x 392px
     use: 'Linked service cards (결제할 때 바로 포인트 적립해드려요, 가스, 전기, 통신요금도 카톡에서 납부하세요) laid in pairs on the #eff2f4 band at the foot of the payment page (surface-3::[data-omd-capture="19"], "20")'
+  start-button:
+    type: button
+    backgroundColor: '#ffeb00'
+    textColor: '#060b11'
+    rounded: 32px
+    height: 66px
+    size: 209.5px x 66px
+    typography: 20px / 700 / Pretendard
+    pressed: scale 0.95
+    use: 'Under the first title of the page for shop owners on a desktop: a wide yellow round button with heavy near-black words. Under the pointer a hardly visible dark veil lies over it; pressed, it shrinks a little in place under the same veil. Picked with the keyboard, no change was read. On a phone it is a little narrower and its words are smaller.'
+  start-button-dark:
+    type: button
+    backgroundColor: '#060b11'
+    textColor: '#ffffff'
+    rounded: 32px
+    height: 66px
+    size: 281.3px x 66px
+    typography: 20px / 700 / Pretendard
+    pressed: scale 0.95
+    use: 'The same button on the yellow section of the page for online shops on a desktop: near-black with white words. Under the pointer and pressed it behaves in the same way, and picked with the keyboard no change was read.'
 fonts:
   roles:
     sans: Noto Sans KR
@@ -159,19 +300,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-KakaoPay (카카오페이) is a Korean financial platform. Its own brand page tells the company's history as a timeline: Korea's first simple-payment service in September 2014, KakaoTalk remittance in April 2016, spin-off as the independent Kakao Pay Corp. in April 2017, overseas payment and loan comparison in 2019, KakaoPay Point in 2020, a KOSPI listing in November 2021, the first own product from KakaoPay Insurance and the securities arm's MTS in 2022, and in 2023 loan refinancing, overseas ATM withdrawal and what it calls Korea's first instant insurance payout. The page closes with the brand line “마음 놓고 금융하다, 카카오페이” and the aim “누구나 카카오페이 하나로 금융하는 그날까지”. [Brand](https://www.kakaopay.com/brand)
+White pages with near-black, heavy titles; yellow is kept for one button and for highlights.
 
-The public site is mostly neutral. Pages are white, text is a near-black ink (`#060b11`) set in Noto Sans KR, and the home page opens on a full-bleed video with translucent dark pills over it. The recognisable KakaoPay yellow (`#ffeb00`) is not used on buttons. It appears as the logo mark in the brand-page headline, as the sixteen 16px markers down the brand timeline, and on one round control on home. Most of the feeling comes from large, light-weight Korean type: 63px hero, 52px and 36px headlines, and 31.5px two-line feature statements. The KakaoPay design story (read 2026-07-13) describes graphics rebuilt for accessibility: filled forms instead of black line art, a minimum 3:1 contrast between a graphic and its background, and separate icon, 2D and 3D levels. [Design story](https://story.kakaopay.com/225-kakaopay-design/)
+Kakao Pay is the payment and finance service of the Kakao group. The pages read here stand around the app. The partner centre, for shops that take payments, opens on a very large heavy title in the middle of a white page, with a yellow round button below it, then shows cards with very wide corners. The help centre for shops is plainer: bold questions between thin lines, grey round chips, a search field whose ring turns yellow when one types in it. The card lab puts rows, tiles and articles on white, each article with a small drawing on a bright colour. The brand site, kakaopay.com, is quieter and has its own face, Noto Sans KR; the others use Pretendard, and the help centre for those who pay a face that the page calls NotoSans.
 
-KakaoPay belongs to the Kakao group, and Kakao Corp. lists it among its services on kakaocorp.com. That listing is group context only. No token or component here is taken from it.
+- In the partner centre yellow is the ground of the button that starts something, with near-black words; on a yellow section the button is black with white words.
+- Pressed, the large buttons of the partner centre shrink a little in place.
+- Titles are heavy and very large on a desktop and about half as large on a phone; the text below them is near-black let through, so it reads as grey.
+- Cards have no edge: a pale grey ground and very wide corners set them off from the white page.
+- The articles of the card lab bring the colour: small solid drawings on violet, pink, green or blue.
 
-**Key Characteristics:**
+This is our reading of the screens, not the company's own words.
 
-- Neutral white and near-black `#060b11` pages; yellow `#ffeb00` kept for the logo mark and brand markers
-- Noto Sans KR, served from KakaoPay's own brand-site font path, at weights 300 to 700
-- Large light-weight Korean display type over generous white space
-- Fully round pills and circles (9999px) for controls over media; square 0px cards and sections
-- A video-led home page with translucent `rgba(0, 0, 0, 0.2)` controls
+Read signed out on 2 January 2027: the page for shop owners in the partner centre on a desktop and on a phone; the page for online shops, the help centre for shops and the home of the card lab on a desktop; the articles of the card lab and the help centre for those who pay on a phone. The home page of kakaopay.com was opened too, but while its opening film was still fading in, so no part was taken from it. The app and everything behind the sign-in were not read. Names of cards, amounts and benefits that stood on the pages are left out.
 
 ### Primary tasks
 
@@ -189,7 +330,7 @@ The site groups services under three verbs, 생활하다 (live), 관리하다 (m
 ### Principles
 
 1. **Finance as everyday life.** The service menu uses the verbs 생활하다 / 관리하다 / 금융하다. *UI implication:* describe actions in plain verbs, not product jargon.
-2. **Identity in the mark, not the controls.** Yellow is kept for the logo and brand markers. *UI implication:* keep action controls neutral and let the mark carry recognition.
+2. **On the brand site, identity in the mark, not the controls.** kakaopay.com keeps yellow for the logo and brand markers on a desktop. *UI implication:* keep its controls neutral and let the mark carry recognition. The partner centre goes another way and gives yellow to its first button.
 3. **Graphic accessibility.** The design story sets a 3:1 minimum graphic-to-background contrast and prefers filled forms. *UI implication:* check graphic contrast, especially yellow on white.
 4. **Type-led hierarchy.** Large 500/600 Korean headings over white space. *UI implication:* build hierarchy from size and weight before adding colour or depth.
 
@@ -199,9 +340,32 @@ No official persona research was reviewed. The public pages address people payin
 
 ## Colors
 
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): ground of the partner centre, the help centres and the card lab
+- `card-ground` (`#f8f9fa`): cards of the partner centre on white
+- `card-yellow` (`#fff9bf`): the second of three step cards on the page for shop owners
+- `tile-ground` (`#f5f6f7`): tiles of the card lab
+- `chip` (`#f7f7f9`): chips that are not chosen in the help centre for shops
+- `chip-chosen` (`#2e3338`): the chosen chip there, and a dark section of the page for shop owners
+
+**Text**
+- `ink` (`#060b11`): titles and text, and the ground of the black buttons
+- `text` (`#000000`): questions of the help centre for shops and the first row of its menu
+- `rgba(6, 11, 17, 0.56)`: text under titles, names of pages that are not open
+- `placeholder` (`#87929c`): words in the empty search field
+
+**Accents**
+- `primary` (`#ffeb00`): the button that starts something and the highlight under a word in a card, in the partner centre
+- `article-yellow` (`#fff419`): the small button on the coloured card of the card lab
+- `blue` (`#008dff`): small titles over the sections of the page for shop owners, labels of the card lab
+- `link-blue` (`#0a79eb`): the link to the guide on the page for online shops
+- `article-violet` (`#af52de`): ground of one article of the card lab
+
 ### Brand
 
-- **Primary / KakaoPay yellow** (`#ffeb00`): the logo mark in the brand-page headline (an SVG path filled `rgb(255, 235, 0)`), the sixteen 16px round markers on the brand timeline, and one 40px round control on home (the arrow button labelled 카카오페이증권 보도자료 페이지로 이동). No captured CTA, link or text uses it. It marks identity, not action.
+- **Primary / KakaoPay yellow** (`#ffeb00`): the logo mark in the brand-page headline (an SVG path filled `rgb(255, 235, 0)`), the sixteen 16px round markers on the brand timeline, and one 40px round control on home (the arrow button labelled 카카오페이증권 보도자료 페이지로 이동). On the desktop pages of kakaopay.com captured on 30 September 2026 no CTA, link or text uses it: there it marks identity, not action. The partner centre, read on 2 January 2027, wears it on the button that starts something.
 
 ### Ink & text
 
@@ -226,7 +390,9 @@ No official persona research was reviewed. The public pages address people payin
 
 ### Font family
 
-- **Noto Sans KR** is the only UI face. It is loaded at weights 300, 400, 500, 600 and 700 on all four pages and computed on 388 captured elements. It is served from KakaoPay's own path, `t1.kakaocdn.net/kakaopay/brand_site/font/NotoSans-*.woff`: Thin, DemiLight, Light, Regular, Medium, Bold and Black files. The declared stack is `"Noto Sans KR", system-ui, AppleSDGothicNeo, sans-serif`. The fallbacks are context, not tokens.
+- **Noto Sans KR** is the UI face of the brand site, kakaopay.com. It is loaded at weights 300, 400, 500, 600 and 700 on all four pages and computed on 388 captured elements. It is served from KakaoPay's own path, `t1.kakaocdn.net/kakaopay/brand_site/font/NotoSans-*.woff`: Thin, DemiLight, Light, Regular, Medium, Bold and Black files. The declared stack is `"Noto Sans KR", system-ui, AppleSDGothicNeo, sans-serif`. The fallbacks are context, not tokens.
+- **Pretendard** is the face of the partner centre, loaded at weights 400, 600 and 700, and leads the stack of the card lab, which loaded no file of it (read 2 January 2027). Whether a reader sees it in the card lab depends on the device.
+- **NotoSans** is what the help centre for those who pay calls its face, loaded at 400, 500 and 700 (support.kakaopay.com, read 2 January 2027). Which cut of Noto Sans stands behind the name was not established.
 - **kp-m-masking** is a font inlined as a data URI. It is declared but was not used on any captured element. It is a masking utility, not a brand face.
 - KakaoSmall and KakaoBig were recorded in July 2026 on Kakao Corp.'s service page for KakaoPay. They do not load on any kakaopay.com page captured on 2026-09-30 and are not part of this reference.
 
@@ -247,17 +413,32 @@ No official persona research was reviewed. The public pages address people payin
 
 ### Principles
 
-- Display type is large and set at 500 or 600, not bold. Among captured headings, weight 700 appears only on the brand-page opening headline (the 본문 바로가기 skip link is also 700).
+- On the brand site display type is large and set at 500 or 600, not bold. Among captured headings, weight 700 appears only on the brand-page opening headline (the 본문 바로가기 skip link is also 700). The titles of the partner centre are 700.
 - Header links rest at 300 and move to 500 on hover or when their section is current. Weight carries the state, not colour.
 - Korean headings use slight negative tracking (-0.2px to -0.4px). Body and nav stay at normal tracking.
 
 ## Layout
 
+### Columns and margins
+
+- partner.kakaopay.com/ceo-plus/offline, 390 wide: content 342px; 24px from the edge; pictures covered 34% of the page when it was read
+- partner.kakaopay.com/ceo-plus/offline, 1440 wide: content 1080px; 180px from the edge; pictures covered 48% of the page when it was read
+- partner.kakaopay.com/partner/online/introduction, 1440 wide: content 1080px; 180px from the edge; pictures covered 24% of the page when it was read
+- partner.kakaopay.com/help/faq, 1440 wide: content 1240px; 100px from the edge; pictures covered 1% of the page when it was read
+- card-hub.kakaopay.com/contents, 390 wide: content 342px; 24px from the edge; pictures covered 4% of the page when it was read
+- card-hub.kakaopay.com, 1440 wide: content 1024px; 208px from the edge; pictures covered 4% of the page when it was read
+- support.kakaopay.com/web/faq-list/all, 390 wide: pictures covered 0% of the page when it was read
+- www.kakaopay.com, 1440 wide: content 915px; 263px from the edge; 160px between blocks
+
+### Pictures
+
+- Drawing, in Step card; Tile of the card lab; Coloured card of the card lab; Article in the list of the card lab: Two kinds: small flat drawings in few colours on the tiles, and solid objects lit softly on one bright colour with the articles. On the page for shop owners figures of people and of a Kakao character stand beside a phone.
+
 ### Spacing
 
 - 8px padding inside round controls; 22px horizontal padding in the app-store pills.
 - 40px inner padding on service cards; 76px top padding (114px bottom) on the payment-page card band.
-- Header height 84px on every page.
+- Header height 84px on every page of kakaopay.com.
 
 ### Grid & container
 
@@ -276,7 +457,7 @@ Captured at a 1440px desktop viewport. The payment-page card band spans the full
 
 #### Breakpoints
 
-Not measured. Only the 1440 × 900 desktop viewport was captured.
+Not measured. kakaopay.com was captured at 1440 × 900. On 2 January 2027 the page for shop owners was read at 1440px and at 390px, the articles of the card lab and the help centre for those who pay at 390px, and the other pages at 1440px.
 
 #### Touch targets
 
@@ -292,7 +473,7 @@ Home feature images and payment-page screens are PNG and JPG files from `t1.kaka
 
 ## Elevation & Depth
 
-Every captured element computes `box-shadow: none`. Depth comes from colour: translucent dark controls over video, a pale `#eff2f4` band behind white cards, and light `#dfdfdf` text on the brand-page history section.
+On kakaopay.com every element captured on 30 September 2026 computes `box-shadow: none`. Depth comes from colour: translucent dark controls over video, a pale `#eff2f4` band behind white cards, and light `#dfdfdf` text on the brand-page history section. Elsewhere a shadow was read on 2 January 2027: the search field of the help centre for shops has a long, pale one.
 
 ### Values kept in prose
 
@@ -305,6 +486,143 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 Not measured. The home hero is a video with pause, captions, sound and fullscreen controls, and the merchant carousels have a pause control, but no transition durations or easing curves were captured.
 
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Bar of the partner centre
+
+Two rows that stay at the top on a desktop. The first has the logo and the menu; the second the name of the part one is in, its pages, the open one near-black and the others grey, and a yellow button at the right.
+
+- part: 1440px × 157px · pad 30.5px 0px 0px · gap 12px
+  - row: gap 48px · centre
+    - logo (combined): 172px × 21px
+    - 4 × text "가맹점 신청 | 가맹점 정보 | 사장님플러스 | 지원 및 문의": article-title line 26px · text · 149.2px after the one before
+    - text "파트너서비스": 16px/600 line 26px track -0.16px · ink
+    - icon (chevron-down, bold): 8.5px × 5.5px · ink · 4.5px after the one before
+    - text "로그인": article-title line 26px · ink · 284.7px after the one before
+  - box: full × 1px · fill linear-gradient(rgba(0, 0, 0, 0) 49%, rgba(0, 0, 0, 0.05) 0px) · 31.5px after the one before
+  - row: gap 48px · pushed apart after 1 · set in 100px 100px
+    - text "온라인 쇼핑몰": 20px/700 line 30px track -0.2px · ink
+    - text "가맹점 신청 안내": article-title line 26px · rgba(6, 11, 17, 0.56)
+    - text "소개": article-title line 26px · ink
+    - text "운영 가이드": article-title line 26px · rgba(6, 11, 17, 0.56)
+    - box: 155.2px × 44px · content in the middle · row · fill primary · corner round · 314.4px after the one before
+      - text "가맹점 신청하기": bar-button · ink
+  - box: full × 1px · fill linear-gradient(rgba(0, 0, 0, 0) 49%, rgba(0, 0, 0, 0.05) 0px)
+
+### Yellow button of the partner centre
+
+Under the first title of the page for shop owners on a desktop: a wide yellow round button with heavy near-black words. Under the pointer a hardly visible dark veil lies over it; pressed, it shrinks a little in place under the same veil. Picked with the keyboard, no change was read. On a phone it is a little narrower and its words are smaller.
+
+- part: 209.5px × 66px · content in the middle · row · fill primary · corner 32px
+  - text "지금 시작하기": start-button · ink
+
+### Black button on a yellow section
+
+The same button on the yellow section of the page for online shops on a desktop: near-black with white words. Under the pointer and pressed it behaves in the same way, and picked with the keyboard no change was read.
+
+- part: 281.3px × 66px · content in the middle · row · fill ink · corner 32px
+  - text "온라인 가맹점 시작하기": start-button · canvas
+
+### Step card
+
+One of three steps on the page for shop owners on a desktop: a black round number, a small drawing, a bold title and two grey lines, all in the middle of a card with very wide corners. The second of the three is pale yellow. On a phone the corners are less than half as wide. 3 stand beside each other, 24px apart.
+
+- part: 328px × 474px · pad 60px 58px 80.5px · gap 24px · fill card-ground (changes with the content) · corner 56px
+  - box: 44px × 44px · content in the middle · row · fill ink · corner round · centre
+    - text (step): step-title · canvas
+  - picture (drawing: two yellow app signs, wide, by the company): full × 140px · ground card-ground
+  - text (step title): step-title · ink · centre
+  - text (about the step): step-text · rgba(6, 11, 17, 0.56) · 2 lines · centre · 12px after the one before
+
+### Search of the help centre for shops
+
+A round white field on a desktop with a thin ring and a shadow that falls far below it, the sign at the left and grey words. Chosen for typing, the shadow goes and the ring turns yellow.
+
+- part: 740px × 58px · pad left 31px · gap 15px · row · fill canvas · corner round · shadow rgba(0, 0, 0, 0.1) 0px 12px 48px -20px, rgba(0, 0, 0, 0.04) 0px 1px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px
+  - icon (search, light): 20px × 20px · ink
+  - text "궁금한 점을 검색해 보세요.": chip · placeholder
+
+### Chosen chip of the questions
+
+In the help centre for shops: a dark round chip with bold white words. 7 stand beside each other, 8px apart.
+
+- part: 75.7px × 42px · content in the middle · row · fill chip-chosen · corner round
+  - text "전체": 16px/700 line 26px · canvas
+
+### Chip of the questions
+
+A chip that is not chosen: very pale grey with regular near-black words. Under the pointer and pressed the words are underlined.
+
+- part: 75.7px × 42px · content in the middle · row · fill chip · corner round
+  - text "계약": chip · ink
+
+### Question of the help centre for shops
+
+A closed question on a desktop: a Q, the question in bold and a small arrow at the right, with a pale line above it.
+
+- part: 740px × 77px · pad 0px 0px 24.5px · gap 24px
+  - box: full × 1px · fill linear-gradient(rgba(0, 0, 0, 0) 50%, rgb(235, 238, 240) 0px)
+  - row: gap 16px · pushed apart after 2 · set in 0px 4px
+    - text "Q": question · text
+    - text "가맹점 심사 진행 현황은 어디서 확인하나요?": question · text
+    - icon (chevron-down, bold): 10px × 6.5px · ink
+
+### Tile of the card lab
+
+A kind of place to pay, on a desktop: a small drawing in flat colours over one bold word on a pale grey tile with round corners. Eight of them stand in a row. 8 stand beside each other, 8px apart.
+
+- part: 115px × 130px · pad 20px 29.5px · gap 12px · fill tile-ground · corner 20px
+  - picture (drawing: yellow fuel pump, square, by the company): full × 56px
+  - text (kind of place): tile-label · rgba(6, 11, 17, 0.74) · centre
+
+### Coloured card of the card lab
+
+The newest article on a phone: a bold white title and two lines at the left, a solid drawing at the right, and a small yellow button at the foot, on one bright colour. The white letters let a little of the colour through.
+
+- part: 342px × 240px · pad 0px 20px · pushed apart · row · fill article-violet · corner 16px
+  - column: gap 8px
+    - text (article title): article-card-title · rgba(255, 255, 255, 0.74) · 3 lines
+    - text (about the article): article-text · rgba(255, 255, 255, 0.74) · 2 lines
+    - box: 76.4px × 32px · content in the middle · row · fill article-yellow · corner round · 36px after the one before
+      - text (words of the button): 14px/600 line 20px · ink
+  - column: gap 10px
+    - picture (drawing: popcorn with coloured glasses, square, by the company): 120px × 120px · ground article-violet
+    - text (day): 13px/400 line 20px · rgba(255, 255, 255, 0.74) · right
+
+### Article in the list of the card lab
+
+A row on a phone: a small drawing on a bright tile with very round corners, a bold title, a grey line and a thin arrow, with a pale line below.
+
+- part: 390px × 86px · pad 19.5px 24px 0px · gap 19px
+  - row: full · gap 12px
+    - picture (drawing: sweet machine on pink, square, by the company): 40px × 40px
+    - column: gap 3px
+      - text (article title): article-title · ink
+      - text (about the article): article-text · rgba(6, 11, 17, 0.56)
+    - icon (chevron-right, thin): 6.5px × 12px · #96989b · 30.9px after the one before
+  - box: full × 1px · fill linear-gradient(rgba(135, 146, 156, 0) 50%, rgba(135, 146, 156, 0.2) 50%)
+
+### Top of the help centre on a phone
+
+The help centre for those who pay: an arrow back and the title in the middle, then three grey words that lead to help, to ways of asking and to the centre for safe finance, over a thin line.
+
+- part: 390px × 88px
+  - box: full × 44px · pad 0px 163.7px 0px 16px · pushed apart · row · fill canvas
+    - icon (arrow-left, thin): 20.5px × 17px · ink
+    - text "고객센터": 17px/500 line 25.5px · ink
+  - box: full × 44px · pad left 42.9px · gap 77px · row · fill canvas · line 0 | 0 | 1px solid rgba(68, 75, 82, 0.1) | 0
+    - text "도움말": 16px/500 line 26px · rgba(6, 11, 17, 0.48)
+    - text "문의 채널": 16px/500 line 26px · rgba(6, 11, 17, 0.48)
+    - text "금융안심센터": 16px/500 line 26px · rgba(6, 11, 17, 0.48) · 54.5px after the one before
+
+### Main button and field
+
+- Button "가이드 자세히 알아보기", the blue link to the guide, 172 × 26px, desktop: hover: letters #1348ba, underline underline; pressed: letters #1348ba, underline underline; focus: no change.
+- Button "계약", a chip of the questions in the help centre for shops, 76 × 42px, desktop: hover: underline underline; pressed: underline underline; focus: no change.
+- Field "궁금한 점을 검색해 보세요.", the search field of the help centre for shops, 608 × 58px, desktop: hover: no change; focus: shadow of its box #ffd600 0px 0px 0px 1px.
 
 ### Buttons
 
@@ -363,32 +681,24 @@ Not measured. The home hero is a video with pause, captions, sound and fullscree
 
 The collector expanded no dialog, menu or tab (`interactionCount: 0`). No authenticated payment, checkout, receipt, transfer or account screen was captured. The payment page shows those screens only as images.
 
----
-**Verified:** 2026-09-30
-**Tier 1 sources:** https://www.kakaopay.com/; https://www.kakaopay.com/brand; https://www.kakaopay.com/services/life/payment; https://www.kakaopay.com/qna/consumer/product_disclosure
-**Tier 2 sources:** not attempted
-**Conflicts unresolved:** none
-
-The previous record (2026-07-13) took every token from Kakao Corp.'s service page on kakaocorp.com. This version re-sources all tokens from KakaoPay's own domain.
-
 ### States
 
-Recorded states are limited to the header links (weight 300 to 500 on hover and pressed; a colour change on home), the payment-page slide controls (6% ink tint on hover and pressed), a disabled carousel arrow on the payment page, and tab selection by `aria-selected` with no visual difference in the recorded properties. No loading, success, error or empty-state UI was captured. KakaoPay's developer documentation covers API error codes, not visual states. [Developer docs](https://developers.kakaopay.com/docs/payment/online/reference)
+On kakaopay.com recorded states are limited to the header links (weight 300 to 500 on hover and pressed; a colour change on home), the payment-page slide controls (6% ink tint on hover and pressed), a disabled carousel arrow on the payment page, and tab selection by `aria-selected` with no visual difference in the recorded properties. No loading, success, error or empty-state UI was captured. KakaoPay's developer documentation covers API error codes, not visual states. [Developer docs](https://developers.kakaopay.com/docs/payment/online/reference) In the partner centre and its help centre the states of two large buttons, a link, a chip and the search field were read on 2 January 2027; they stand under “Main button and field”.
 
 ## Do's and Don'ts
 
 ### Do
 
-- Keep pages white with `#060b11` ink, and let large Noto Sans KR type carry the hierarchy.
-- Use `#ffeb00` for the KakaoPay mark and small brand markers.
+- Keep pages white with `#060b11` ink, and let large type carry the hierarchy: Noto Sans KR on kakaopay.com, Pretendard in the partner centre.
+- Use `#ffeb00` for the KakaoPay mark and small brand markers, and, as the partner centre does, for the one button that starts something, with `#060b11` words.
 - Use fully round 9999px pills and circles for controls over imagery, with 1px light borders.
 - Mark the current or hovered header link with weight 500 rather than colour.
 
 ### Don't
 
-- Don't put yellow on primary buttons. No captured kakaopay.com CTA uses it.
+- Don't put yellow on the controls of the brand site: no CTA captured on the desktop pages of kakaopay.com uses it.
 - Don't substitute KakaoSmall or KakaoBig. Neither loads on kakaopay.com.
-- Don't give cards shadows or rounded corners. Captured cards are square and flat.
+- Don't round the cards of the brand site: those captured there are square and flat. The cards of the partner centre have very wide corners and no shadow.
 - Don't invent payment-app states, success or error colours. None were captured.
 
 ## Voice & Tone
@@ -411,4 +721,4 @@ KakaoPay's public copy is short and plain, and it sounds reassuring. The payment
 
 ### Iteration guide
 
-Start from neutral white and ink. Add yellow only as a mark. Check that the display type stays at 500 or 600 and the controls stay fully round.
+Start from neutral white and ink. For the brand site add yellow only as a mark, and keep the display type at 500 or 600. For a page of the partner centre give yellow to the one button that starts something and set the titles at 700. Controls stay fully round.
