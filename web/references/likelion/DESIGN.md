@@ -259,6 +259,9 @@ components:
 omitted:
   - section: spacing
     reason: No verified values in current evidence.
+fonts:
+  roles:
+    sans: Pretendard
 ---
 
 # Design System Inspiration of LikeLion

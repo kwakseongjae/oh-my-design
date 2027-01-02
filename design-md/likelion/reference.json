@@ -1591,6 +1591,12 @@
         "source_id": "ds-button-live",
         "method": "computed-style",
         "captured": "2027-01-02"
+      },
+      "fonts.roles.sans": {
+        "surface_id": "home-2027-01",
+        "source_id": "home-live-2027-01",
+        "method": "computed-style",
+        "captured": "2027-01-02"
       }
     }
   },
@@ -2215,6 +2221,26 @@
         "rounded",
         "shadow",
         "components"
+      ],
+      "tokens.typography": [
+        "family",
+        "body",
+        "section-heading",
+        "search",
+        "hero",
+        "door-title",
+        "section",
+        "door-lead",
+        "banner-action",
+        "card-title",
+        "banner-text",
+        "menu",
+        "label-strong",
+        "label",
+        "card-note",
+        "door-lead-phone",
+        "field",
+        "field-note"
       ]
     }
   }
