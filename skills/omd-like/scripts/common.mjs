@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { NAMES, groupsOf, shutFor } from "./robots.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 /** No page is walked further than this many screens: a feed has no end. */
@@ -27,31 +28,28 @@ export async function launch() {
 
 /* ── asking first ── */
 
-const robots = new Map();
-const plain = (path) => { try { return decodeURIComponent(path); } catch { return path; } };
+/** Whoever runs this skill: a rule for everyone, or for one of these, closes the page. */
+const AGENTS = ["*", ...NAMES, "chatgpt-user", "gptbot", "oai-searchbot"];
+const rules = new Map();
 
-/** What robots.txt says to everyone ("*") about this address. No answer is no. */
+/** What robots.txt says about this address. No answer is no. */
 export async function mayRead(url) {
   const at = new URL(url);
   if (!/^https?:$/.test(at.protocol)) return { ok: false, why: "only http and https pages are read" };
-  if (!robots.has(at.origin)) robots.set(at.origin, fetch(new URL("/robots.txt", at), { signal: AbortSignal.timeout(15000) })
-    .then(async (r) => (r.status === 404 || r.status === 410 ? { text: "" } : r.ok ? { text: await r.text() } : { no: `robots.txt answered ${r.status}` }), (e) => ({ no: `robots.txt could not be read (${e.name})` })));
-  const { text, no } = await robots.get(at.origin);
+  if (!rules.has(at.origin)) rules.set(at.origin, fetch(new URL("/robots.txt", at), { signal: AbortSignal.timeout(15000) })
+    .then(async (r) => (r.status === 404 || r.status === 410 ? { groups: [] } : r.ok ? { groups: groupsOf(await r.text()) } : { no: `robots.txt answered ${r.status}` }), (e) => ({ no: `robots.txt could not be read (${e.name})` })));
+  const { groups, no } = await rules.get(at.origin);
   if (no) return { ok: false, why: no };
-  const groups = []; let open;
-  for (const line of text.split(/\r\n|\r|\n/)) {
-    const m = /^\s*(user-agent|allow|disallow)\s*:\s*([^#]*)/i.exec(line); if (!m) continue;
-    const key = m[1].toLowerCase(), value = m[2].trim();
-    if (key !== "user-agent") { open?.rules.push({ allow: key === "allow", path: value }); continue; }
-    if (!open || open.rules.length) groups.push(open = { agents: [], rules: [] });
-    open.agents.push(value.toLowerCase());
+  for (const name of AGENTS) {
+    const rule = (name === "*" || groups.some((g) => g.agents.includes(name))) && shutFor(groups, name, at.pathname + at.search);
+    // The site's own text goes into what an agent reads: a path, and no more.
+    if (rule) return { ok: false, why: `robots.txt closes ${rule.replace(/[^\x21-\x7e]/g, "").slice(0, 60)} for ${name === "*" ? "everyone" : name}` };
   }
-  const path = plain(at.pathname + at.search);
-  const hit = (rule) => rule.path && new RegExp("^" + plain(rule.path).replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$")).test(path);
-  const best = groups.filter((g) => g.agents.includes("*")).flatMap((g) => g.rules).filter(hit).sort((a, b) => b.path.length - a.path.length || b.allow - a.allow)[0];
-  const said = best?.path.replace(/[^\x21-\x7e]/g, "").slice(0, 60); // the site's own text goes into what an agent reads: a path, and no more
-  return best && !best.allow ? { ok: false, why: `robots.txt: Disallow: ${said}` } : { ok: true, why: best ? `robots.txt: Allow: ${said}` : "robots.txt does not name it" };
+  return { ok: true, why: "robots.txt leaves it open" };
 }
+
+/** A wall that answers as if all were well: its words stand in the title, or on a page with little else. */
+const WALL = /access denied|forbidden|just a moment|attention required|captcha|are you (a )?robot|unusual traffic|request blocked|비정상적인 접근|접근이 거부|접근 제한/i;
 
 /** Opens a page of the web. An address that sends one on is followed step by step, and every host on the way is asked first. */
 export async function visit(page, url) {
@@ -66,6 +64,8 @@ export async function visit(page, url) {
   if (!answer || !answer.status() || answer.status() >= 400) stop(`${at} answered ${answer?.status() || answer?.why || "nothing"}. It is not read.`, 3);
   await page.waitForLoadState("load", { timeout: 25000 }).catch(() => {}); await page.waitForTimeout(1500);
   if (new URL(page.url()).origin !== new URL(at).origin) { at = page.url(); may = await mayRead(at); if (!may.ok) stop(`${at} is not read: ${may.why}. Pick another page.`, 3); }
+  const { title, text } = await page.evaluate(() => ({ title: document.title, text: document.body?.innerText.slice(0, 900) ?? "" }));
+  if (WALL.test(title) || (text.length < 800 && WALL.test(text))) stop(`${at} shows a wall, not its page. It is not read.`, 3);
   return { url: at, why: may.why };
 }
 
