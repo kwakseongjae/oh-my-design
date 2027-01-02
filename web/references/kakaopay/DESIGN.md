@@ -300,9 +300,9 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-White pages with near-black, heavy titles; yellow is kept for one button and for highlights.
+White pages with near-black, heavy titles; yellow marks the button that starts something and a few highlights.
 
-Kakao Pay is the payment and finance service of the Kakao group. The pages read here stand around the app. The partner centre, for shops that take payments, opens on a very large heavy title in the middle of a white page, with a yellow round button below it, then shows cards with very wide corners. The help centre for shops is plainer: bold questions between thin lines, grey round chips, a search field whose ring turns yellow when one types in it. The card lab puts rows, tiles and articles on white, each article with a small drawing on a bright colour. The brand site, kakaopay.com, is quieter and has its own face, Noto Sans KR; the others use Pretendard, and the help centre for those who pay a face that the page calls NotoSans.
+Kakao Pay is the payment and finance service of the Kakao group. The pages read here stand around the app. The partner centre, for shops that take payments, opens on a very large heavy title in the middle of a white page, with a yellow round button below it, then shows cards with very wide corners. The help centre for shops is plainer: bold questions between thin lines, grey round chips, a search field whose ring turns yellow when one types in it. The card lab puts rows, tiles and articles on white, each article with a small drawing on a bright colour. The brand site, kakaopay.com, is quieter and has its own face, Noto Sans KR. The partner centre uses Pretendard and the card lab asks for it first; the help centre for those who pay has a face that the page calls NotoSans.
 
 - In the partner centre yellow is the ground of the button that starts something, with near-black words; on a yellow section the button is black with white words.
 - Pressed, the large buttons of the partner centre shrink a little in place.
@@ -690,7 +690,7 @@ On kakaopay.com recorded states are limited to the header links (weight 300 to 5
 ### Do
 
 - Keep pages white with `#060b11` ink, and let large type carry the hierarchy: Noto Sans KR on kakaopay.com, Pretendard in the partner centre.
-- Use `#ffeb00` for the KakaoPay mark and small brand markers, and, as the partner centre does, for the one button that starts something, with `#060b11` words.
+- Use `#ffeb00` for the KakaoPay mark and small brand markers, and, as the partner centre does, for the button that starts something, with `#060b11` words.
 - Use fully round 9999px pills and circles for controls over imagery, with 1px light borders.
 - Mark the current or hovered header link with weight 500 rather than colour.
 
@@ -721,4 +721,4 @@ KakaoPay's public copy is short and plain, and it sounds reassuring. The payment
 
 ### Iteration guide
 
-Start from neutral white and ink. For the brand site add yellow only as a mark, and keep the display type at 500 or 600. For a page of the partner centre give yellow to the one button that starts something and set the titles at 700. Controls stay fully round.
+Start from neutral white and ink. For the brand site add yellow only as a mark, and keep the display type at 500 or 600. For a page of the partner centre give yellow to the button that starts something and set the titles at 700. Controls stay fully round.

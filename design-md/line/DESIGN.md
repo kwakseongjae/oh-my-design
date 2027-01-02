@@ -531,7 +531,7 @@ LINE is a messenger with many services around it. Its site, line.me, opens on a 
 
 - On a desktop the large buttons of Creators Market trade their two colours under the pointer: green with white words turns white with green words, and the white one turns green.
 - line.me uses a darker green than LINE Green for the chosen filter and for the short leads of its services; the help centre and Creators Market use LINE Green itself.
-- The round face LINE Seed is in the large headlines of line.me and in the texts of Creators Market, while the help centre uses the face of the device.
+- The round face LINE Seed is in the large headlines of line.me and in the texts of Creators Market, while the help centre keeps it for its own name in the top bar and sets the rest in the face of the device.
 - The service cards of line.me have small corners and a soft shadow below them; the panels of the help centre and of Creators Market have wider corners and a thin edge.
 
 This is our reading of the screens, not the company's own words.
@@ -639,7 +639,7 @@ The official color guide does not permit arbitrary opacity changes except for LI
 | line.me, text | Arial | device (Hiragino on a Mac) | | | |
 | lycorp.co.jp, the company | LINE Seed JP | LINE Seed JP | | | |
 | LINE Creators Market, in Korean | LINE Seed KR | | | LINE Seed KR | |
-| Help centre, in Korean | device | | | device | |
+| Help centre, in Korean | device; LINE Seed for its name in the top bar | | | device; LINE Seed for the same name | |
 
 The Messenger rows are the LINE Design System for Messenger (version 3.5, read again 2026-12-29): it selects the system font of each OS and lists the faces with the weights each one has. A phone maker may put its own face in place of Android's. On line.me the style sheet asks for `SFPro`, a name no file stands behind, so its text falls to Arial; that is a gap in the page, not LINE's choice of face.
 
