@@ -19,6 +19,8 @@ import { sheet } from "./shots.mjs";
 import { drawMarks } from "./marks.mjs";
 import { WEB } from "./page-model.mjs";
 import { sourceOf, wordless } from "./write.mjs";
+import { dayOf } from "./day.mjs";
+import { refusedBefore } from "./visits.mjs";
 
 const MOST = 8192, MANY = 34, OWN = 12, round = (n) => Math.round(n * 10) / 10, pct = (n) => (n >= 0.0995 ? `${Math.round(n * 100)}%` : `${round(n * 100)}%`), fold = (map, key, make) => map.get(key) ?? map.set(key, make()).get(key);
 export const hashOf = (file) => createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 16);
@@ -26,11 +28,11 @@ export const hashOf = (file) => createHash("sha256").update(readFileSync(file)).
 export function screensOf(home) {
   const plan = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8"));
   const screens = plan.surfaces.map((s) => {
-    const tried = join(home, "sweep", s.id, "tried.json"), then = existsSync(tried) ? JSON.parse(readFileSync(tried, "utf8")) : null; if (then?.refused) throw new Error(`${s.id} refused when it was asked again on ${then.read.slice(0, 10)}: ${then.refused}. What was read before is kept beside ${tried}; whether it may still be used is for a person to say, who then takes that file away`);
-    const file = join(home, "sweep", s.id, "sweep.json"), d = JSON.parse(readFileSync(file, "utf8")); if (d.refused || d.failed) throw new Error(`${s.id} was not read, take it out of the plan or read it again: ${d.refused ?? d.failed}`);
+    const shut = refusedBefore(home, s); if (shut) throw new Error(`${s.id}: ${shut.why}`); const tried = join(home, "sweep", s.id, "tried.json"), then = existsSync(tried) ? JSON.parse(readFileSync(tried, "utf8")) : null;
+    const file = join(home, "sweep", s.id, "sweep.json"), d = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { failed: "there is no reading of it" }; if (d.failed) throw new Error(`${s.id} was not read, take it out of the plan or read it again: ${d.failed}`);
     // A sweep stands for the page its plan asked for, and for no other that had its name before. One that does not say what it was asked for is not believed: the plan of today is no evidence of it.
     const { viewport } = d, differs = [!d.kind && "its sweep does not say what kind of page it is", d.asked !== s.url && `its sweep asked for ${d.asked}`, d.press !== s.press && `its sweep pressed ${d.press ? `"${d.press}"` : "nothing"}`, d.kind && viewport !== (s.viewport ?? "phone") && `its sweep is of a ${viewport} page`, d.kind && d.kind !== (s.kind ?? "product") && `its sweep is of a ${d.kind} page`].filter(Boolean);
-    return { ...s, viewport, kind: s.kind ?? "product", final: d.url, d, hash: hashOf(file), again: then && `${s.id} was asked again on ${then.read.slice(0, 10)}, and that failed: ${then.failed}`, problem: differs.length ? `${s.id}: ${differs.join(", ")}; sweep it again` : null };
+    return { ...s, viewport, kind: s.kind ?? "product", final: d.url, d, hash: hashOf(file), again: then && `${s.id} was asked again on ${dayOf(then.read)}, and that failed: ${then.failed}`, problem: differs.length ? `${s.id}: ${differs.join(", ")}; sweep it again` : null };
   });
   return { plan, screens };
 }
@@ -38,20 +40,17 @@ export function screensOf(home) {
 export const pagesOf = (screens) => Object.fromEntries(screens.map((s) => [s.id, { asked: s.url, url: s.final, viewport: s.viewport, kind: s.kind, ...(s.press ? { press: s.press } : {}) }]));
 
 const weightIn = (w) => ({ normal: 400, bold: 700 })[w] ?? (/^\d+(?:\.\d+)?$/.test(w) && +w >= 1 && +w <= 1000 ? +w : null);
-/** Every face that a text of a page asks for, in the steps and in the parts. */
-const askedOn = ({ texts = [], parts = [] }) => { const all = new Set(), add = (stack) => stack?.split(",").forEach((f) => all.add(f.trim().toLowerCase())); for (const x of texts) add(x.family); for (const p of parts) (function walk(n) { add(n?.text?.family); n?.children?.forEach(walk); })(p.tree); return all; };
 /**
  * The faces a page had loaded: { family, weight, files, sure }. A sweep from before 3 January 2027 has name and weight in one string.
  * "Face 400" and "Face 1451 400" are one thing each: 1451 is no weight. "Face 95 900" is Face from 95 to 900, or a face called
- * "Face 95": it is the one that the texts of the page ask for, and where they ask for both or for neither, neither is sure.
+ * "Face 95": nothing that was written down says which, so neither is sure.
  */
 export function loadedFaces(d) {
-  if (d.faces) return d.faces.map((f) => ({ ...f, sure: true })); const asked = askedOn(d);
-  return (d.loaded ?? []).flatMap((said) => {
-    const words = said.split(" "), of = (n) => ({ family: words.slice(0, -n).join(" "), weight: words.slice(-n).join(" "), files: [] }), [from, to] = words.slice(-2).map(weightIn); if (words.length < 2 || !to) return []; if (words.length < 3 || !from || from >= to) return [{ ...of(1), sure: true }];
-    const ways = [of(1), of(2)], meant = ways.filter((f) => asked.has(f.family.toLowerCase())); return meant.length === 1 ? [{ ...meant[0], sure: true }] : ways.map((f) => ({ ...f, sure: false }));
-  });
+  if (d.faces) return d.faces.map((f) => ({ ...f, sure: true }));
+  return (d.loaded ?? []).flatMap((said) => { const words = said.split(" "), of = (n, sure) => ({ family: words.slice(0, -n).join(" "), weight: words.slice(-n).join(" "), files: [], sure }); if (words.length < 2 || !weightIn(words.at(-1))) return []; return words.length > 2 && weightIn(words.at(-2)) ? [of(1, false), of(2, false)] : [of(1, true)]; });
 }
+/** Whether a face declared for these weights, "400", "bold" or "100 900", is one of this weight. */
+export const isFor = (said, weight) => { const [from, to = from] = said.split(" ").map(weightIn).sort((a, b) => a - b); return weight >= from && weight <= to; };
 
 /** Pages of the product itself. One that documents its system gives parts, and nothing else. */
 export const lived = (screens) => screens.filter((s) => s.kind !== "design-system");

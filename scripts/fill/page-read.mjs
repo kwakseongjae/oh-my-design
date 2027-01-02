@@ -30,7 +30,7 @@ export function elementsOf(snapshot, page) {
     if (N.nodeType[n] === 9) return;
     if (parent?.svg && /^use$/i.test(str(N.nodeName[n]))) { const list = N.attributes[n] ?? [], k = list.findIndex((v, k) => !(k % 2) && /^(?:xlink:)?href$/.test(str(v))); if (k >= 0) parent.uses ??= str(list[k + 1]); }
     if (i === undefined || parent?.leaf) { byNode.set(n, parent); if (i !== undefined && parent?.svg) parent.svg.push(L.styles[i].map(str)); return; }
-    if (N.nodeType[n] === 3) { const own = (lines.get(i) ?? []).filter((l) => l.words.trim() && l.b[2] > 0.5); if (parent && own.length) parent.texts.push({ lines: own, paint: L.paintOrders[i], order: i }); return; }
+    if (N.nodeType[n] === 3) { const own = (lines.get(i) ?? []).filter((l) => l.words.trim() && l.b[2] > 0.5); if (parent && own.length) parent.texts.push({ node: N.backendNodeId[n], lines: own, paint: L.paintOrders[i], order: i }); return; }
     if (!L.styles[i].length) { byNode.set(n, parent); return; }
     const attrs = {}; for (let k = 0; k < (N.attributes[n]?.length ?? 0); k += 2) attrs[str(N.attributes[n][k])] = str(N.attributes[n][k + 1]);
     const name = str(N.nodeName[n]).toLowerCase(), styles = L.styles[i].map(str), s = (key) => styles[AT[key]];
@@ -48,8 +48,8 @@ export function elementsOf(snapshot, page) {
     el.unclear = inset?.unclear; el.gone = parent?.gone || inset?.gone || inset?.unclear || /rect\(0px,? 0px,? 0px,? 0px\)|rect\(1px/.test(s("clip"));
     el.vis = cross(cross(el.b, el.cut?.b), [0, 0, page.width, page.height]);
     el.shown = !el.gone && s("visibility") === "visible" && el.opacity > 0.05 && el.vis[2] > 0.5 && el.vis[3] > 0.5;
-    for (const k of written.get(n) ?? []) { const own = (lines.get(k) ?? []).filter((l) => l.words.trim() && l.b[2] > 0.5); if (own.length) el.texts.push({ lines: own, paint: L.paintOrders[k], order: k }); }
-    if (attrs["data-omd-field"]) { const f = JSON.parse(attrs["data-omd-field"]), [x, y, w, h] = el.b, edge = w - px(s("padding-right")) - px(s("border-right-width")), lines = (f.lines ?? []).filter(({ b }) => b[1] < h && b[0] < edge).map(({ b, words }) => ({ b: [x + b[0], y + b[1], Math.min(b[2], edge - b[0]), b[3]], words })); if (lines.length) { el.fieldInk = f.color; el.texts.push({ lines, paint: el.paint, order: i + 0.5 }); } }
+    for (const k of written.get(n) ?? []) { const own = (lines.get(k) ?? []).filter((l) => l.words.trim() && l.b[2] > 0.5); if (own.length) el.texts.push({ node: el.node, lines: own, paint: L.paintOrders[k], order: k }); }
+    if (attrs["data-omd-field"]) { const f = JSON.parse(attrs["data-omd-field"]), [x, y, w, h] = el.b, edge = w - px(s("padding-right")) - px(s("border-right-width")), lines = (f.lines ?? []).filter(({ b }) => b[1] < h && b[0] < edge).map(({ b, words }) => ({ b: [x + b[0], y + b[1], Math.min(b[2], edge - b[0]), b[3]], words })); if (lines.length) { el.fieldInk = f.color; el.texts.push({ node: el.node, lines, paint: el.paint, order: i + 0.5 }); } }
     byNode.set(n, el); els.push(el); parent?.kids.push(el);
   });
   return overWhatLiesBehind(els);
@@ -190,12 +190,15 @@ export function readSurfaces(els) {
   }
   return [...map.values()].sort((a, b) => b.share - a.share || b.n - a.n);
 }
+/** Faces that letters were set in, several texts together: [{ face } | { machine } | { unknown }, n: how many letters, spaces too]. Undefined when nobody asked the browser. */
+export const wornBy = (texts) => { const all = new Map(); if (!texts.length || texts.some((t) => !t.worn)) return undefined; for (const { n, ...of } of texts.flatMap((t) => t.worn)) { const key = JSON.stringify(of); all.set(key, (all.get(key) ?? 0) + n); } return [...all].map(([of, n]) => ({ ...JSON.parse(of), n })); };
 export function readTexts(els) {
-  const map = new Map();
+  const map = new Map(), worn = new Map();
   for (const el of els) for (const t of el.shown && !glyphOf(el) ? el.texts : []) {
     const type = typeOf(el), chars = t.lines.reduce((n, l) => n + l.words.length, 0), v = fold(map, JSON.stringify(type), () => ({ ...type, chars: 0, n: 0, tags: {}, inks: {}, sample: t.lines[0].words.slice(0, 40) }));
-    v.chars += chars; v.n++; count(v.tags, within(el, ["h1", "h2", "h3", "h4", "button", "tab", "a", "label", "li", "p", "th", "td", "input"]) ?? el.name, chars); count(v.inks, `${lettersOf(el)} on ${t.on}`, chars);
+    v.chars += chars; v.n++; (worn.get(v) ?? worn.set(v, []).get(v)).push(t); count(v.tags, within(el, ["h1", "h2", "h3", "h4", "button", "tab", "a", "label", "li", "p", "th", "td", "input"]) ?? el.name, chars); count(v.inks, `${lettersOf(el)} on ${t.on}`, chars);
   }
+  for (const [v, texts] of worn) { const all = wornBy(texts); if (all) v.worn = all; }
   return [...map.values()].sort((a, b) => b.chars - a.chars);
 }
 export const readPictures = (els) => els.filter((e) => e.shown && pictureOf(e)).map((el) => ({ el, kind: pictureOf(el), w: r1(el.vis[2]), h: r1(el.vis[3]), radius: radiusOf(el) ?? (el.cut?.round && Math.abs(el.cut.of[2] - el.b[2]) < 2 ? el.cut.round : undefined), fit: el.s("object-fit"), on: el.on, share: el.seen ?? 0, ink: signInk(el) ?? undefined }));
@@ -233,7 +236,7 @@ export function treeOf(root, frame = root.vis, els = null) {
       if (el.opacity < 1) n.opacity = +el.opacity.toFixed(6); /* as it is: what is reckoned from it has to come out again */
       const cut = el !== root && el.cut && (fill || picture || gradientOf(el) || el.texts.length) ? el.cut : null, sticks = cut && (cut.b[0] > el.b[0] + 1 || cut.b[1] > el.b[1] + 1 || cut.b[0] + cut.b[2] < el.b[0] + el.b[2] - 1 || cut.b[1] + cut.b[3] < el.b[1] + el.b[3] - 1);
       if (cut && (sticks || cut.round)) n.cut = { box: rel(cut.round && !sticks ? cut.of : cut.b), ...(cut.round ? { radius: cut.round } : {}) };
-      const letters = el.texts.length && !glyphOf(el) ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: lettersOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), ...(own(el) && letters.reduce((n, l) => n + l.words.length, 0) < 28 ? { own: true } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
+      const letters = el.texts.length && !glyphOf(el) ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: lettersOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), ...(own(el) && letters.reduce((n, l) => n + l.words.length, 0) < 28 ? { own: true } : {}), ...(wornBy(el.texts) ? { worn: wornBy(el.texts) } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
     }
     const pad = SIDES.map((side) => r1(px(el.s(`padding-${side}`)))); if (pad.some(Boolean)) n.pad = pad.join(" ");
     const flow = /grid/.test(el.s("display")) ? "grid" : /flex/.test(el.s("display")) ? (el.s("flex-direction").startsWith("column") ? "column" : "row") : null; if (flow && deep.length > 1) { n.flow = flow; const gap = [px(el.s("row-gap")), px(el.s("column-gap"))]; if (gap.some(Boolean)) n.gap = gap.map(r1).join(" "); }

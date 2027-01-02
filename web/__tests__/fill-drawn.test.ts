@@ -10,9 +10,10 @@ import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { covered, drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
 import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
-import { drawnLayers, elementsOf, findNamed, findParts, leftOut, mainControls, paintPage, staysInPlace, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
+import { drawnLayers, elementsOf, findNamed, findParts, leftOut, mainControls, paintPage, staysInPlace, readTexts, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
+import { wornIn } from "../../scripts/fill/compile.mjs";
 import { HIGHEST, moveTo, OURS, picture, settle, sheet, shoot } from "../../scripts/fill/shots.mjs";
-import { coverAddresses, pressFirst, reach, statesOf, facesOn, withoutAddress, wordsInFields, zoomedIn } from "../../scripts/fill/sweep.mjs";
+import { coverAddresses, pressFirst, reach, statesOf, facesOn, withoutAddress, wordsInFields, wornOn, zoomedIn } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 
@@ -88,10 +89,27 @@ describe("a page of a phone", () => {
       const [x, y] = await Promise.all([seen, drawn].map((f) => sharp(f).removeAlpha().raw().toBuffer())); let off = 0; for (let k = 0; k < x.length; k++) if (Math.abs(x[k] - y[k]) > 2) off++; expect(off / x.length, `${what}\n${read.join("\n")}`).toBeLessThan(0.004);
     }
   }, 60_000);
+  const NAMED = "Wanted Sans Variable"; // what our own font files call themselves inside
+  it("says of each text which face its letters are in, and not which ones the page had loaded", async (ctx) => {
+    if (!browser) return ctx.skip(); /* one file with Hangul and no Latin, one with Latin and no Hangul */ const file = (n: number) => readFileSync(resolve(__dirname, `../public/fonts/wanted-sans/WantedSansVariable.split.${n}.woff2`)), rule = (family: string, weight: number, name: string) => `@font-face{font-family:"${family}";font-weight:${weight};src:url("https://made-up.example/${name}.woff2")}`, context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const local = { machine: expect.any(String) }, cases: [string, string, number, string, object[]][] = [
+      ["a", "Serif That Nobody Has, Arial, Ko", 400, "Go", [local]], ["b", "Arial, Ko", 400, "가나", [{ face: "Ko" }]], ["c", "Arial, Ko", 400, "Go가나", [{ face: "Ko" }, local]], ["d", "Ko, serif", 400, "Go", [local]], ["e", "La, Ko", 400, "가나", [{ unknown: NAMED }]], /* two files that call themselves the same */
+      ["f", "Alias, Ko", 400, "다라", [{ face: "Alias" }]], ["g", "Twin, Ko", 400, "다라", [{ unknown: NAMED }]], ["h", "Lost, serif", 400, "가나", [local]], ["i", "Lost, serif", 700, "가나", [{ face: "Lost" }]], ["j", "ko", 400, "다라", [{ face: "ko" }]],
+    ];
+    try {
+      const on = await context.newPage(); await on.route("**/*.woff2", (route: Any) => { const name = route.request().url().split("/").at(-1); return name.startsWith("missing") ? route.fulfill({ status: 404, body: "" }) : route.fulfill({ body: file(name.startsWith("la") ? 90 : 88), contentType: "font/woff2", headers: { "access-control-allow-origin": "*" } }); });
+      await on.setContent(`<style>${rule("Ko", 400, "ko")}${rule("La", 400, "la")}${rule("Alias", 400, "ko")}${rule("Twin", 400, "twin")}${rule("Lost", 400, "missing")}${rule("Lost", 700, "ko-bold")}#k::before{content:"시작";font-family:Ko}</style>${cases.map(([id, stack, weight, words]) => `<p id="${id}" style="font-family:${stack};font-weight:${weight}">${words}</p>`).join("")}<p id="k" style="font-family:Arial">Go <b style="font-family:Ko">가나</b></p>`); await on.evaluate(() => document.fonts.ready); await on.waitForTimeout(300);
+      const session = await context.newCDPSession(on), faces = await facesOn(on, session), { els } = await painted(on); await wornOn(session, els, faces); const of = (id: string) => els.find((e) => e.attrs.id === id)!, said = (texts: Any[]) => texts.flatMap((t) => t.worn.map(({ n, ...of }: Any) => of));
+      for (const [id, stack, , words, want] of cases) expect(said(of(id).texts), `${stack}: ${words}`).toEqual(expect.arrayContaining(want)); for (const [id, , , , want] of cases) expect(said(of(id).texts)).toHaveLength(want.length);
+      /* each text for itself: what stands beside it, and what CSS puts before it */ expect(said(of("k").texts)).toEqual([local]); expect(said(els.find((e) => e.name === "b")!.texts)).toEqual([{ face: "Ko" }]); expect(said(els.find((e) => e.pseudo === "before")!.texts)).toEqual([{ face: "Ko" }]);
+      /* a step has the letters of all its texts, and a part its own */ expect(treeOf(of("b"), of("b").vis)!.text).toMatchObject({ worn: [{ face: "Ko", n: 2 }] }); const step = readTexts(els).find((t: Any) => t.family === "Arial, Ko")! as Any; expect(step.worn).toEqual(expect.arrayContaining([{ face: "Ko", n: 4 }, { ...local, n: 2 }])); expect(step.n).toBe(2);
+      expect(wornIn("Arial, Ko", { faces } as Any, { worn: (treeOf(of("b"), of("b").vis) as Any).text.worn, weight: 400 })).toEqual({ face: "Ko", at: 1 }); expect(wornIn("Ko, serif", { faces } as Any, { worn: of("d").texts[0].worn, weight: 400 })).toHaveProperty("why");
+    } finally { await context.close(); }
+  }, 30_000);
   it("had loaded the faces its rules name, each with its weight and its file, and none that only a rule names", async (ctx) => {
     if (!browser) return ctx.skip(); const font = readFileSync(resolve(__dirname, "../public/fonts/wanted-sans/WantedSansVariable.split.66.woff2")), rule = (family: string, weight: string, name: string) => `@font-face{font-family:"${family}";font-weight:${weight};src:url("https://made-up.example/${name}.woff2")}`, context = await browser.newContext(); try {
-      const on = await context.newPage(); await on.route("**/*.woff2", (route: Any) => route.fulfill({ body: font, contentType: "font/woff2", headers: { "access-control-allow-origin": "*" } })); await on.setContent(`<style>${rule("DIN 1451", "400", "DIN%201451%20Mittelschrift")}${rule("Made", "100 900", "made")}${rule("Never", "700", "never")}</style><p style="font-family:'DIN 1451'">a</p><p style="font-family:Made">a</p>`); await on.evaluate(() => document.fonts.ready); await on.evaluate(() => Promise.all(["DIN 1451", "Made"].map((f) => document.fonts.load(`16px "${f}"`, "a"))));
-      const faces = await facesOn(on, await context.newCDPSession(on)); expect(faces).toEqual([{ family: "DIN 1451", weight: "400", files: ["https://made-up.example/DIN%201451%20Mittelschrift.woff2"] }, { family: "Made", weight: "100 900", files: ["https://made-up.example/made.woff2"] }]);
+      const on = await context.newPage(); await on.route(/\.woff2/, (route: Any) => route.fulfill({ body: font, contentType: "font/woff2", headers: { "access-control-allow-origin": "*" } })); await on.setContent(`<style>${rule("DIN 1451", "400", "DIN%201451%20Mittelschrift")}${rule("Made", "100 900", "made").replace(".woff2", ".woff2?v=2")}${rule("Never", "700", "never")}</style><p style="font-family:'DIN 1451'">a</p><p style="font-family:Made">a</p>`); await on.evaluate(() => document.fonts.ready); await on.evaluate(() => Promise.all(["DIN 1451", "Made"].map((f) => document.fonts.load(`16px "${f}"`, "a"))));
+      const faces = await facesOn(on, await context.newCDPSession(on)); expect(faces).toEqual([{ family: "DIN 1451", weight: "400", files: ["https://made-up.example/DIN%201451%20Mittelschrift.woff2"], inside: [NAMED] }, { family: "Made", weight: "100 900", files: ["https://made-up.example/made.woff2?v=2"], inside: [NAMED] }]);
     } finally { await context.close(); }
   }, 30_000);
   it("tells of what it lays out larger than it is written", async (ctx) => {

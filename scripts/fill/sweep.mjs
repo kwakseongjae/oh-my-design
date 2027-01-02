@@ -15,7 +15,8 @@
  * screens stay outside the repository; what is published, and what is masked, is decided there.
  * The browser says what it is, and a site is asked before each request, also on the way to another address (open-browser.mjs).
  * A page that refuses or fails is written down as that, in its sweep.json or, where it was read before, in tried.json beside what
- * was read then, and the run ends with 3 or 1. Nothing is taken away before the new reading is whole.
+ * was read then, and the run ends with 3 or 1. Nothing is taken away before the new reading is whole. One that has refused is not
+ * opened again before a person has taken its record away, and one run at a time works in a folder (visits.mjs).
  */
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
@@ -25,6 +26,8 @@ import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXI
 import { WEB } from "./page-model.mjs";
 import { mostSeen, sketchAll } from "./icons.mjs";
 import { beside, moveTo, picture } from "./shots.mjs";
+import { dayOf } from "./day.mjs";
+import { alone, refusedBefore, writeWhole } from "./visits.mjs";
 import { elementsOf, faceOf, findFixed, findNamed, findParts, leftOut, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, TAKES_IN, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
@@ -148,10 +151,30 @@ export async function wordsInFields(page, session) {
   }
 }
 
-/** The faces a page had loaded, as its @font-face rules declare them: name, weight, and the files they come from. In one string "DIN 1451 400" would be two things. */
+/** The faces a page had loaded, as its @font-face rules declare them: name, weight, the files they come from, and what those call themselves inside. In one string "DIN 1451 400" would be two things. */
 export async function facesOn(page, session) {
   const rules = [], hear = ({ font }) => font && rules.push(font); session.on("CSS.fontsUpdated", hear); await session.send("DOM.enable"); await session.send("CSS.enable"); await page.waitForTimeout(100); session.off("CSS.fontsUpdated", hear); const plain = (name) => name.replace(/^["']|["']$/g, ""), seen = new Map();
-  for (const { family, weight } of await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map(({ family, weight }) => ({ family, weight })))) { const name = plain(family), files = rules.filter((r) => plain(r.fontFamily) === name && r.fontWeight === weight).map((r) => r.src).filter((s) => /^https?:/.test(s)).map((s) => s.replace(/[?#].*$/, "")), key = `${name}|${weight}`, had = seen.get(key) ?? { family: name, weight, files: [] }; had.files = [...new Set([...had.files, ...files])]; seen.set(key, had); } return [...seen.values()];
+  for (const { family, weight } of await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map(({ family, weight }) => ({ family, weight })))) { const name = plain(family), its = rules.filter((r) => plain(r.fontFamily) === name && r.fontWeight === weight), /* with its query: that may be what tells two files apart */ files = its.map((r) => r.src).filter((s) => /^https?:/.test(s)).map((s) => s.replace(/#.*$/, "")), key = `${name}|${weight}`, had = seen.get(key) ?? { family: name, weight, files: [], inside: [] }; had.inside = [...new Set([...had.inside, ...its.map((r) => r.platformFontFamily)])]; had.files = [...new Set([...had.files, ...files])]; seen.set(key, had); } return [...seen.values()];
+}
+/**
+ * What the browser set the letters of each text in, asked text by text: a face that a page has loaded may be for other letters. Each
+ * text gets `worn`: a name of its own stack whose file the page had loaded ({ face }), a face of this machine ({ machine }), or one
+ * of the page that no name of the stack stands for, or more than one ({ unknown }), with how many letters, spaces too, are in it.
+ */
+export async function wornOn(session, els, faces) {
+  const nodes = new Map(); for (const el of els) for (const t of el.texts) if (t.node) { const had = nodes.get(t.node) ?? { el, texts: [] }; had.texts.push(t); nodes.set(t.node, had); }
+  await session.send("DOM.getDocument", { depth: 0 }); const all = [...nodes], same = (a, b) => a.toLowerCase() === b.toLowerCase();
+  for (let from = 0; from < all.length; from += 200) {
+    const some = all.slice(from, from + 200), { nodeIds } = await session.send("DOM.pushNodesByBackendIdsToFrontend", { backendNodeIds: some.map(([id]) => id) });
+    await Promise.all(some.map(async ([, { el, texts }], k) => {
+      const { fonts } = nodeIds[k] ? await session.send("CSS.getPlatformFontsForNode", { nodeId: nodeIds[k] }).catch(() => ({})) : {}; if (!fonts?.length) return;
+      const stack = el.s("font-family").split(",").map((f) => f.trim().replace(/["']/g, "")), worn = fonts.map(({ familyName, isCustomFont, glyphCount: n }) => {
+        if (!isCustomFont) return { machine: familyName, n }; const names = stack.filter((name) => faces.some((f) => same(f.family, name) && f.inside.includes(familyName))), filesOf = (name) => faces.filter((f) => same(f.family, name)).flatMap((f) => f.files);
+        /* two names of one file: the first is asked first */ return names.length && names.slice(1).every((name) => filesOf(name).every((file) => filesOf(names[0]).includes(file))) ? { face: names[0], n } : { unknown: familyName, n };
+      });
+      for (const text of texts) text.worn = worn;
+    }));
+  }
 }
 /** What a page lays out larger or smaller than it is written. Inside it the browser gives the boxes as they are seen, and the letters, lines and corners as they were written: two measures in one part. */
 export const zoomedIn = (page) => page.evaluate(() => [...document.querySelectorAll("*")].filter((e) => e.currentCSSZoom !== (e.parentElement?.currentCSSZoom ?? 1) && e.getClientRects().length).slice(0, 9).map((e) => `${e.localName}${e.id ? `#${e.id}` : ""} by ${Math.round(e.currentCSSZoom * 1000) / 1000}`));
@@ -179,12 +202,12 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
 
     /* as a visitor meets it: with what stays in place */
     await stand(page); await coverAddresses(page);
-    const window_ = { width, height: fold, fold }, first = await snapshot(session); if (addressIn(first)) throw new Error("the page shows a network address, maybe the visitor's, that could not be written over"); const met = elementsOf(first, window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
+    const window_ = { width, height: fold, fold }, first = await snapshot(session); if (addressIn(first)) throw new Error("the page shows a network address, maybe the visitor's, that could not be written over"); const met = elementsOf(first, window_), view = await picture(page, width, fold, fold); await wornOn(session, met, faces); paintPage(met, window_);
     writeFileSync(join(out, "view.png"), view); const elements = await page.evaluate(elementsIn), shotAt = new Date().toISOString();
     /* the page itself: what stays in place would lie over it */
     await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); }); await moveTo(page, 0);
     const tall = await reach(page, fold), height = Math.min(tall, LONGEST); await page.waitForTimeout(150);
-    const size = { width, height, fold }, second = await snapshot(session); if (addressIn(second)) throw new Error("the page shows a network address, maybe the visitor's, that could not be written over"); const els = elementsOf(second, size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
+    const size = { width, height, fold }, second = await snapshot(session); if (addressIn(second)) throw new Error("the page shows a network address, maybe the visitor's, that could not be written over"); const els = elementsOf(second, size), whole = await picture(page, width, height, fold), painted = paintPage(els, size); await wornOn(session, els, faces);
     writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
 
     const parts = [];
@@ -222,21 +245,33 @@ const readIn = (dir) => { try { const d = JSON.parse(readFileSync(join(dir, "swe
 /**
  * One page of a plan: read, or written down as refused or failed. It is read beside what is there, and takes its place only when it
  * is whole: a visit that fails takes nothing away. What was read before then stays with its own day, and `tried.json` beside it says
- * what came of the new visit (look.mjs). `read`: for the tests.
+ * what came of the new visit (look.mjs). One that has refused is not opened again. Only inside `alone`.
  */
-export async function visit(browser, home, plan, surface, read = sweep) {
-  const out = join(home, "sweep", surface.id), fresh = join(home, "sweep.new", surface.id), gone = join(home, "sweep.old", surface.id), clear = (dir) => { rmSync(dir, { recursive: true, force: true }); try { rmdirSync(dirname(dir)); } catch { /* others are in it, or it is not there */ } }; /* it was stopped between the two */ if (!existsSync(out) && existsSync(gone)) renameSync(gone, out); clear(fresh); const d = await read(browser, { locale: plan.locale, ...surface }, fresh).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
-  if (why) { clear(fresh); const had = readIn(out); if (!had) { clear(out); forget(home, surface.id); } mkdirSync(out, { recursive: true }); writeFileSync(join(out, had ? "tried.json" : "sweep.json"), JSON.stringify({ asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) }, null, 1) + "\n"); return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}${had ? `; what was read on ${had.read.slice(0, 10)} is still there` : ""}` }; }
-  clear(gone); if (existsSync(out)) { mkdirSync(dirname(gone), { recursive: true }); renameSync(out, gone); } mkdirSync(dirname(out), { recursive: true }); renameSync(fresh, out); clear(gone); forget(home, surface.id);
+async function visitOne(browser, home, plan, surface, read) {
+  const at = (top) => join(home, top, surface.id), out = at("sweep"), fresh = at("sweep.new"), gone = at("sweep.old"), clear = (dir) => { rmSync(dir, { recursive: true, force: true }); try { rmdirSync(dirname(dir)); } catch { /* others are in it, or it is not there */ } };
+  /* it was stopped between the two */ if (!existsSync(out) && existsSync(gone)) { mkdirSync(dirname(out), { recursive: true }); renameSync(gone, out); }
+  const shut = refusedBefore(home, surface); if (shut) return { code: shut.refused ? REFUSED_EXIT : 1, line: `${surface.id} was not opened: ${shut.why}` };
+  clear(fresh); const d = await read(browser, { locale: plan.locale, ...surface }, fresh).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
+  if (why) {
+    const had = readIn(out), name = had ? "tried.json" : "sweep.json"; writeWhole(join(out, name), { asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) });
+    if (!had) { for (const other of readdirSync(out)) if (other !== name) rmSync(join(out, other), { recursive: true, force: true }); forget(home, surface.id); } clear(fresh);
+    return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}${had ? `; what was read on ${dayOf(had.read)} is still there` : ""}` };
+  }
+  clear(gone); if (existsSync(out)) { mkdirSync(dirname(gone), { recursive: true }); renameSync(out, gone); } mkdirSync(dirname(out), { recursive: true }); renameSync(fresh, out); clear(fresh); clear(gone); forget(home, surface.id);
   if (surface.kind !== "design-system") keep(home, plan, surface, d);
   return { code: 0, line: `${surface.id} ${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}${d.unclear?.length ? `; left out, nobody can say how much of it is seen: ${d.unclear.join("; ")}` : ""}${d.zoomed ? `; ZOOMED, ${d.zoomed.join(", ")}: in it letters, lines and corners are written smaller or larger than they are seen, so take no part, step or corner from there` : ""}` };
 }
+/** The same by itself. `read`: for the tests. */
+export async function visit(browser, home, plan, surface, read = sweep) { const done = await alone(home, () => visitOne(browser, home, plan, surface, read)); return done.busy ? { code: 1, line: `${surface.id}: ${done.busy}` } : done; }
 
 if (process.argv[1]?.endsWith("fill/sweep.mjs")) {
   const args = process.argv.slice(2); if (!args[0] || args[0].startsWith("-")) { console.error("which plan? nothing was opened: node scripts/fill/sweep.mjs <plan.json> [--only <screen,…>]"); process.exit(1); }
   const planFile = resolve(args[0]), plan = JSON.parse(readFileSync(planFile, "utf8")), only = args[1] === "--only" ? (args[2] ?? "").split(",") : null, codes = [], ids = plan.surfaces.map((s) => s.id), strange = only ? [...args.slice(3), ...only.filter((id) => !ids.includes(id))] : args.slice(1);
   if (strange.length) { console.error(`${strange.join(", ")}: not understood, and nothing was opened. Some screens alone: node scripts/fill/sweep.mjs <plan.json> --only ${ids.slice(0, 2).join(",")}`); process.exit(1); }
-  const browser = await launchBrowser();
-  for (const surface of plan.surfaces) { if (only && !only.includes(surface.id)) continue; const { code, line } = await visit(browser, dirname(planFile), plan, surface); codes.push(code); console.log(line); }
-  await Promise.race([browser.close(), new Promise((done) => setTimeout(done, 5000))]); process.exit(codes.includes(1) ? 1 : Math.max(0, ...codes));
+  const home = dirname(planFile), done = await alone(home, async () => {
+    const browser = await launchBrowser();
+    for (const surface of plan.surfaces) { if (only && !only.includes(surface.id)) continue; const { code, line } = await visitOne(browser, home, plan, surface, sweep); codes.push(code); console.log(line); }
+    await Promise.race([browser.close(), new Promise((done) => setTimeout(done, 5000))]); return {};
+  });
+  if (done.busy) { console.error(done.busy); process.exit(1); } process.exit(codes.includes(1) ? 1 : Math.max(0, ...codes));
 }
