@@ -43,7 +43,7 @@ const SERIF = /^(?:ui-)?serif$|^(?:Georgia|Times(?: New Roman)?|Palatino|Baskerv
 export const sheetStack = (family) => { const faces = family.split(",").map((f) => f.trim().replace(/["']/g, "")).filter(Boolean), list = SERIF.test(faces[0] ?? "") ? faces : faces.filter((f) => !SERIF.test(f)); return `${list.map((f) => (GENERIC.test(f) ? f : `'${f}'`)).join(",")},Pretendard,sans-serif`; };
 const DATA = (name) => JSON.parse(readFileSync(join(WEB, "src/data", name), "utf8")), GENERIC = /^(?:sans-serif|serif|monospace|system-ui|-apple-system)$/;
 /** What the page puts into the drawing of one part, out of the words beside the file. */
-export const inPart = (look, title, words) => ({ ...look, part: title, slots: words?.slots, samples: words?.samples?.[title], ours: words?.ours?.[title] });
+export const inPart = (look, title, words) => ({ ...look, part: title, slots: words?.slots, weights: words?.weights, samples: words?.samples?.[title], ours: words?.ours?.[title] });
 export async function drawnWith(id, file, words) {
   const icons = {}; for (const one of Object.values(words?.ours ?? {}).flatMap(Object.values)) for (const name of [one.icon ?? []].flat()) icons[name] ??= await lucide(name);
   for (const p of file.parts) for (const { mark } of marksOf(p.root)) { const name = mark?.icon ?? mark?.app; if (name) icons[name] ??= await lucide(name); }
@@ -112,7 +112,8 @@ if (process.argv[1]?.endsWith("fill/file.mjs")) {
   for (const p of after.parts) { const old = had.find((x) => x.title === p.title), k = old ? Math.max(old.lines.findIndex((l, i) => l !== p.lines[i]), old.lines.length < p.lines.length && old.lines.every((l, i) => l === p.lines[i]) ? old.lines.length : -1) : -1; if (k >= 0) console.log(`${id}: the list of this part is another one than in the file; hold it against the picture: ${p.title}: "${(p.lines[k] ?? "nothing").trim()}", until now "${(old.lines[k] ?? "nothing").trim()}"`); }
   for (const w of landed) console.log(`${id}: the front page would take another value from this file, ${w}; give what belongs to another page a name that says so`);
   for (const w of result.untouched) console.log(`${id}: stays as it was, this reading does not give it: ${w}`);
-  for (const w of c.unsaid) console.log(`${id}: measured, and there are no words for it, so it is left out: ${w}`);
+  for (const w of c.again ?? []) console.log(`${id}: ${w}`);
+  for (const w of c.unsaid) console.log(`${id}: measured, and the list has no word for it: ${w}`);
   for (const w of c.wide) console.log(`${id}: hold this against the pictures again: ${w}`);
   const seen = [...c.sweeps.map((s) => `${s.screen} ${s.url}`), ...c.parts.map((p) => `${p.name} ${p.title.en}`), ...(JSON.parse(result.made.sidecarJson).verification_v2?.surfaces ?? []).map((s) => `${s.id} ${s.url}`)].join("\n").replace(/_/g, "-");
   for (const { under, kinds, sentence } of unseen(text, seen)) console.log(`${id}: nobody saw such a screen (${kinds.join(", ")}) and no page is cited; move it to the evidence, or cite one: ${under}: ${sentence}`);

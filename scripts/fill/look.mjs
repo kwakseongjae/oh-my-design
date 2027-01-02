@@ -26,15 +26,32 @@ export const hashOf = (file) => createHash("sha256").update(readFileSync(file)).
 export function screensOf(home) {
   const plan = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8"));
   const screens = plan.surfaces.map((s) => {
+    const tried = join(home, "sweep", s.id, "tried.json"), then = existsSync(tried) ? JSON.parse(readFileSync(tried, "utf8")) : null; if (then?.refused) throw new Error(`${s.id} refused when it was asked again on ${then.read.slice(0, 10)}: ${then.refused}. What was read before is kept beside ${tried}; whether it may still be used is for a person to say, who then takes that file away`);
     const file = join(home, "sweep", s.id, "sweep.json"), d = JSON.parse(readFileSync(file, "utf8")); if (d.refused || d.failed) throw new Error(`${s.id} was not read, take it out of the plan or read it again: ${d.refused ?? d.failed}`);
     // A sweep stands for the page its plan asked for, and for no other that had its name before. One that does not say what it was asked for is not believed: the plan of today is no evidence of it.
     const { viewport } = d, differs = [!d.kind && "its sweep does not say what kind of page it is", d.asked !== s.url && `its sweep asked for ${d.asked}`, d.press !== s.press && `its sweep pressed ${d.press ? `"${d.press}"` : "nothing"}`, d.kind && viewport !== (s.viewport ?? "phone") && `its sweep is of a ${viewport} page`, d.kind && d.kind !== (s.kind ?? "product") && `its sweep is of a ${d.kind} page`].filter(Boolean);
-    return { ...s, viewport, kind: s.kind ?? "product", final: d.url, d, hash: hashOf(file), problem: differs.length ? `${s.id}: ${differs.join(", ")}; sweep it again` : null };
+    return { ...s, viewport, kind: s.kind ?? "product", final: d.url, d, hash: hashOf(file), again: then && `${s.id} was asked again on ${then.read.slice(0, 10)}, and that failed: ${then.failed}`, problem: differs.length ? `${s.id}: ${differs.join(", ")}; sweep it again` : null };
   });
   return { plan, screens };
 }
 /** What a page was when it was looked at: a reading holds for these addresses, as the browser showed them in the end, and no others. */
 export const pagesOf = (screens) => Object.fromEntries(screens.map((s) => [s.id, { asked: s.url, url: s.final, viewport: s.viewport, kind: s.kind, ...(s.press ? { press: s.press } : {}) }]));
+
+const weightIn = (w) => ({ normal: 400, bold: 700 })[w] ?? (/^\d+(?:\.\d+)?$/.test(w) && +w >= 1 && +w <= 1000 ? +w : null);
+/** Every face that a text of a page asks for, in the steps and in the parts. */
+const askedOn = ({ texts = [], parts = [] }) => { const all = new Set(), add = (stack) => stack?.split(",").forEach((f) => all.add(f.trim().toLowerCase())); for (const x of texts) add(x.family); for (const p of parts) (function walk(n) { add(n?.text?.family); n?.children?.forEach(walk); })(p.tree); return all; };
+/**
+ * The faces a page had loaded: { family, weight, files, sure }. A sweep from before 3 January 2027 has name and weight in one string.
+ * "Face 400" and "Face 1451 400" are one thing each: 1451 is no weight. "Face 95 900" is Face from 95 to 900, or a face called
+ * "Face 95": it is the one that the texts of the page ask for, and where they ask for both or for neither, neither is sure.
+ */
+export function loadedFaces(d) {
+  if (d.faces) return d.faces.map((f) => ({ ...f, sure: true })); const asked = askedOn(d);
+  return (d.loaded ?? []).flatMap((said) => {
+    const words = said.split(" "), of = (n) => ({ family: words.slice(0, -n).join(" "), weight: words.slice(-n).join(" "), files: [] }), [from, to] = words.slice(-2).map(weightIn); if (words.length < 2 || !to) return []; if (words.length < 3 || !from || from >= to) return [{ ...of(1), sure: true }];
+    const ways = [of(1), of(2)], meant = ways.filter((f) => asked.has(f.family.toLowerCase())); return meant.length === 1 ? [{ ...meant[0], sure: true }] : ways.map((f) => ({ ...f, sure: false }));
+  });
+}
 
 /** Pages of the product itself. One that documents its system gives parts, and nothing else. */
 export const lived = (screens) => screens.filter((s) => s.kind !== "design-system");
@@ -102,7 +119,7 @@ export function write8(screens, look, silent = []) {
     "## Screens", ...screens.map((s) => s.kind === "design-system" ? `${short[s.id]} ${s.id}: the company's own documentation, only the parts it names` : `${short[s.id]} ${s.id}: ${s.viewport === "desktop" ? 1440 : 390} wide, ${s.d.page.tall ?? s.d.page.height} tall; middle column ${s.d.layout.centred.slice(0, 2).map((v) => `${v.px}×${v.n}`).join(" ") || "none"}; side ${s.d.layout.left.slice(0, 2).map((v) => v.px).join("/")}; between blocks ${s.d.layout.between.slice(0, 3).map((v) => v.px).join("/") || "-"}; pictures ${pct(s.d.pictures.share)} (${Object.entries(s.d.pictures.kinds).map(([k, n]) => `${k} ${n}`).join(", ")})`),
     "", "## Colours: area seen, letters written, borders; where; a name in the site's own CSS with this value", ...look.colours.slice(0, cut.c).map((c) => `${c.at} ${c.value} ${at(c.on)} ${[c.area > 0.0005 && `area ${pct(c.area)}`, c.letters > 0.0005 && `text ${pct(c.letters)}`, c.lines && `lines ${c.lines}`].filter(Boolean).join(", ")}; ${c.where.slice(0, cut.w).join("; ")}${c.name ? ` [${c.name.slice(0, 34)}]` : ""}`),
     "", `## Type: size/weight, line, tracking, share of letters. Faces: ${families.map((f, i) => `${i + 1} ${f.slice(0, 40)}`).join("; ")}`, ...look.steps.slice(0, cut.t).map((s) => `${s.at} ${s.size}/${s.weight} ${s.line}${s.track ? ` ${s.track}` : ""} face ${families.indexOf(s.family) + 1} ${at(s.on)} ${pct(s.share)} ${s.tags.join(",")} ${s.ink} "${s.sample.slice(0, 14)}"`),
-    "", "## Parts, numbered as in the pictures. After \"words\": what stands in each open place, 1, 2, 3 …", ...look.parts.slice(0, cut.p).map((p) => { const slots = slotsOf(p.inside); return `${p.p} ${short[p.screen]} ${p.kind}${p.n > 1 ? ` ×${p.n}` : ""} ${Math.round(p.w)}×${Math.round(p.h)}${p.stands?.beside > 1 ? `, ${p.stands.beside} side by side` : ""}${slots.length ? `; words ${slots.slice(0, cut.s).map((t, i) => `${i + 1} "${t.words.trim().slice(0, 9)}"`).join(" ")}` : ""}`; }),
+    "", "## Parts, numbered as in the pictures. After \"words\": what stands in each open place, 1, 2, 3 …", ...look.parts.slice(0, cut.p).map((p) => { const slots = slotsOf(p.inside); return `${p.p} ${short[p.screen]} ${p.kind}${p.n > 1 ? ` ×${p.n}` : ""} ${Math.round(p.w)}×${Math.round(p.h)}${p.stands?.beside > 1 ? `, ${p.stands.beside} side by side` : ""}${slots.length ? `; words ${slots.slice(0, cut.s).map((t, i) => `${i + 1} "${t.words.trim().slice(0, 9)}"`).join(" ")}` : ""}${p.inside.lost ? `; CANNOT BE WRITTEN as it was measured, take another: ${p.inside.lost[0].slice(0, 110)}` : ""}`; }),
   ].join("\n") + "\n";
   let cut = { c: 26, w: 2, t: 24, p: Math.max(MANY, look.least), s: 7 }, out = text(cut); for (const next of [{ s: 5 }, { w: 1 }, { t: 20 }, { c: 22 }, { s: 4 }, { p: 26 }, { t: 17 }, { c: 19 }, { p: 22 }]) { if (Buffer.byteLength(out) <= MOST) break; cut = { ...cut, ...next, ...(next.p && { p: Math.max(next.p, look.least) }) }; out = text(cut); }
   return { out, cut };

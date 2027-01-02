@@ -14,12 +14,12 @@
  * elements, and walk.json with address, title and time, in the shape tools/screen-archive reads. Pictures of other companies'
  * screens stay outside the repository; what is published, and what is masked, is decided there.
  * The browser says what it is, and a site is asked before each request, also on the way to another address (open-browser.mjs).
- * A page that refuses or fails is written down as that in its sweep.json, nothing of an earlier visit stays, and the run ends
- * with 3 or 1.
+ * A page that refuses or fails is written down as that, in its sweep.json or, where it was read before, in tried.json beside what
+ * was read then, and the run ends with 3 or 1. Nothing is taken away before the new reading is whole.
  */
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
@@ -148,6 +148,11 @@ export async function wordsInFields(page, session) {
   }
 }
 
+/** The faces a page had loaded, as its @font-face rules declare them: name, weight, and the files they come from. In one string "DIN 1451 400" would be two things. */
+export async function facesOn(page, session) {
+  const rules = [], hear = ({ font }) => font && rules.push(font); session.on("CSS.fontsUpdated", hear); await session.send("DOM.enable"); await session.send("CSS.enable"); await page.waitForTimeout(100); session.off("CSS.fontsUpdated", hear); const plain = (name) => name.replace(/^["']|["']$/g, ""), seen = new Map();
+  for (const { family, weight } of await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map(({ family, weight }) => ({ family, weight })))) { const name = plain(family), files = rules.filter((r) => plain(r.fontFamily) === name && r.fontWeight === weight).map((r) => r.src).filter((s) => /^https?:/.test(s)).map((s) => s.replace(/[?#].*$/, "")), key = `${name}|${weight}`, had = seen.get(key) ?? { family: name, weight, files: [] }; had.files = [...new Set([...had.files, ...files])]; seen.set(key, had); } return [...seen.values()];
+}
 /** What a page lays out larger or smaller than it is written. Inside it the browser gives the boxes as they are seen, and the letters, lines and corners as they were written: two measures in one part. */
 export const zoomedIn = (page) => page.evaluate(() => [...document.querySelectorAll("*")].filter((e) => e.currentCSSZoom !== (e.parentElement?.currentCSSZoom ?? 1) && e.getClientRects().length).slice(0, 9).map((e) => `${e.localName}${e.id ? `#${e.id}` : ""} by ${Math.round(e.currentCSSZoom * 1000) / 1000}`));
 
@@ -170,7 +175,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     await page.evaluate(() => { const place = /[가-힣]{1,6}(?:특별자치시|특별시|광역시|시|군|구)\s+[가-힣0-9]{1,8}(?:동|읍|면|리|구|가)(?![가-힣])/g, walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.length < 60 && place.test(n.data)) n.data = n.data.replace(place, "○○시 ○○동"); else if (/^\s*[가-힣]{2,5}\s*$/.test(n.data) && /^[^가-힣]*-?\d+(?:\.\d+)?\s*°/.test((n.parentElement?.parentElement?.textContent ?? "").trim().replace(/^[가-힣\s]*(?:온도|기온)\s*/, "")) && (n.parentElement.parentElement.textContent.trim().length < 24)) n.data = "○○"; });
     const zoomed = await zoomedIn(page);
     const vars = await page.evaluate(() => { const o = {}; for (const [k, v] of document.documentElement.computedStyleMap()) if (k.startsWith("--")) o[k] = String(v[0]).trim(); return o; });
-    const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replace(/["']/g, "")} ${f.weight}`));
+    const faces = await facesOn(page, session), loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replace(/["']/g, "")} ${f.weight}`));
 
     /* as a visitor meets it: with what stays in place */
     await stand(page); await coverAddresses(page);
@@ -196,7 +201,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
     writeFileSync(join(out, "elements.json"), JSON.stringify(elements, null, 1) + "\n");
     const data = {
-      url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, ...(press ? { press } : {}), viewport, kind, /* of faces: none is left out (page-read.mjs) */ stacks: "whole", read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
+      url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, ...(press ? { press } : {}), viewport, kind, /* of faces: none is left out (page-read.mjs) */ stacks: "whole", read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)], faces,
       surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
       pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
       layout: readLayout(els, size), states, vars, parts, unclear: [...new Set([...leftOut(met), ...leftOut(els)])], ...(zoomed.length ? { zoomed } : {}),
@@ -207,22 +212,29 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
   } catch (error) { if (error instanceof Refused) return { refused: error.message }; throw error; } finally { await context.close(); }
 }
 
-/** Everything an earlier visit left of a page: its data, its cuts, and its still with the record of it. */
+/** The still of an earlier visit, in every width, with the record of it. */
 function forget(home, id) {
-  rmSync(join(home, "sweep", id), { recursive: true, force: true }); const stills = join(home, "screens"), walk = join(stills, "walk.json"); if (!existsSync(stills)) return;
+  const stills = join(home, "screens"), walk = join(stills, "walk.json"); if (!existsSync(stills)) return;
   for (const dir of readdirSync(stills, { withFileTypes: true }).filter((d) => d.isDirectory())) for (const end of ["png", "elements.json"]) rmSync(join(stills, dir.name, `${id}.${end}`), { force: true });
   if (existsSync(walk)) { const was = JSON.parse(readFileSync(walk, "utf8")); writeFileSync(walk, JSON.stringify({ ...was, records: was.records.filter((r) => r.key !== id) }, null, 1) + "\n"); }
 }
-/** One page of a plan: read, or written down as refused or failed. An older reading never stands for it. `read`: for the tests. */
+const readIn = (dir) => { try { const d = JSON.parse(readFileSync(join(dir, "sweep.json"), "utf8")); return d.refused || d.failed ? null : d; } catch { return null; } };
+/**
+ * One page of a plan: read, or written down as refused or failed. It is read beside what is there, and takes its place only when it
+ * is whole: a visit that fails takes nothing away. What was read before then stays with its own day, and `tried.json` beside it says
+ * what came of the new visit (look.mjs). `read`: for the tests.
+ */
 export async function visit(browser, home, plan, surface, read = sweep) {
-  forget(home, surface.id); const out = join(home, "sweep", surface.id), d = await read(browser, { locale: plan.locale, ...surface }, out).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
-  if (why) { forget(home, surface.id); mkdirSync(out, { recursive: true }); writeFileSync(join(out, "sweep.json"), JSON.stringify({ asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) }, null, 1) + "\n"); return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}` }; }
+  const out = join(home, "sweep", surface.id), fresh = join(home, "sweep.new", surface.id), gone = join(home, "sweep.old", surface.id), clear = (dir) => rmSync(dir, { recursive: true, force: true }); clear(fresh); const d = await read(browser, { locale: plan.locale, ...surface }, fresh).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
+  if (why) { clear(fresh); const had = readIn(out); if (!had) { clear(out); forget(home, surface.id); } mkdirSync(out, { recursive: true }); writeFileSync(join(out, had ? "tried.json" : "sweep.json"), JSON.stringify({ asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) }, null, 1) + "\n"); return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}${had ? `; what was read on ${had.read.slice(0, 10)} is still there` : ""}` }; }
+  clear(gone); if (existsSync(out)) { mkdirSync(dirname(gone), { recursive: true }); renameSync(out, gone); } mkdirSync(dirname(out), { recursive: true }); renameSync(fresh, out); clear(gone); forget(home, surface.id);
   if (surface.kind !== "design-system") keep(home, plan, surface, d);
   return { code: 0, line: `${surface.id} ${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}${d.unclear?.length ? `; left out, nobody can say how much of it is seen: ${d.unclear.join("; ")}` : ""}${d.zoomed ? `; ZOOMED, ${d.zoomed.join(", ")}: in it letters, lines and corners are written smaller or larger than they are seen, so take no part, step or corner from there` : ""}` };
 }
 
 if (process.argv[1]?.endsWith("fill/sweep.mjs")) {
-  const args = process.argv.slice(2), planFile = resolve(args[0] ?? "plan.json"), plan = JSON.parse(readFileSync(planFile, "utf8")), only = args[1] === "--only" ? (args[2] ?? "").split(",") : null, codes = [], ids = plan.surfaces.map((s) => s.id), strange = only ? [...args.slice(3), ...only.filter((id) => !ids.includes(id))] : args.slice(1);
+  const args = process.argv.slice(2); if (!args[0] || args[0].startsWith("-")) { console.error("which plan? nothing was opened: node scripts/fill/sweep.mjs <plan.json> [--only <screen,…>]"); process.exit(1); }
+  const planFile = resolve(args[0]), plan = JSON.parse(readFileSync(planFile, "utf8")), only = args[1] === "--only" ? (args[2] ?? "").split(",") : null, codes = [], ids = plan.surfaces.map((s) => s.id), strange = only ? [...args.slice(3), ...only.filter((id) => !ids.includes(id))] : args.slice(1);
   if (strange.length) { console.error(`${strange.join(", ")}: not understood, and nothing was opened. Some screens alone: node scripts/fill/sweep.mjs <plan.json> --only ${ids.slice(0, 2).join(",")}`); process.exit(1); }
   const browser = await launchBrowser();
   for (const surface of plan.surfaces) { if (only && !only.includes(surface.id)) continue; const { code, line } = await visit(browser, dirname(planFile), plan, surface); codes.push(code); console.log(line); }

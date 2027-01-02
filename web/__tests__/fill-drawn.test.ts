@@ -12,7 +12,7 @@ import { covered, drawnWith, inPart, readFile_ } from "../../scripts/fill/file.m
 import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
 import { drawnLayers, elementsOf, findNamed, findParts, leftOut, mainControls, paintPage, staysInPlace, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
 import { HIGHEST, moveTo, OURS, picture, settle, sheet, shoot } from "../../scripts/fill/shots.mjs";
-import { coverAddresses, pressFirst, reach, statesOf, withoutAddress, wordsInFields, zoomedIn } from "../../scripts/fill/sweep.mjs";
+import { coverAddresses, pressFirst, reach, statesOf, facesOn, withoutAddress, wordsInFields, zoomedIn } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 
@@ -74,6 +74,24 @@ describe("a page of a phone", () => {
       expect(fields.map((e) => (treeOf(e, e.vis) as Any).text.color)).toEqual(["rgba(25, 31, 40, 0.42)", "rgba(25, 31, 40, 0.5)", "#8b95a1", "#191f28"]);
       const part = (findParts(els, size) as Any[]).find((p) => p.el === fields[0])!; expect(part.kind).toBe("field"); expect(TAKES_IN).toContain("field"); const lines = toLines(insideOf({ ...part, w: part.f[2], h: part.f[3], on: "#ffffff", tree: treeOf(part.el, part.f, els as never) } as never)).join("\n"); expect(lines).toContain("rgba(25, 31, 40, 0.42)"); expect(lines).toMatch(/icon.*20px × 20px/);
     });
+  }, 30_000);
+  it("comes out of its list as it stood: what is half clear, lies over another, is cut by the window or stands out of its ground", async (ctx) => {
+    if (!browser) return ctx.skip(); const G = "radial-gradient(2100px 2350px at 0% 0%, rgb(115, 83, 234) 0%, rgb(59, 126, 239) 50%, rgb(3, 169, 244) 100%)", box = (css: string, inner = "", id = "") => `<div ${id && `id="${id}"`} style="position:relative;box-sizing:border-box;${css}">${inner}</div>`, over = (css: string, inner = "") => `<div style="position:absolute;${css}">${inner}</div>`, word = (css: string) => `<span style="position:absolute;font:40px/48px sans-serif;color:#fff;${css}">█████</span>`;
+    for (const [what, html] of Object.entries({
+      "white words in a half clear black box": box("width:300px;height:80px;background:#000;opacity:.5", word("left:20px;top:16px"), "part"), "a clear thing in a clear box": box("width:300px;height:120px;background:#fff", over("left:20px;top:20px;width:260px;height:80px;background:#123456;opacity:.6", word("left:10px;top:16px;opacity:.35")), "part"),
+      "a band at 0.97 over another that begins elsewhere": box(`width:390px;height:200px;overflow:hidden;background:${G}`, over(`left:-765px;top:0;width:1920px;height:200px;background:${G};opacity:.97`) + word("left:20px;top:60px"), "part"), "a middle between two colours, cut by the window": box("width:390px;height:200px;overflow:hidden", over("left:-765px;top:0;width:1920px;height:200px;background:linear-gradient(90deg, rgb(0, 0, 0), 45%, rgb(0, 200, 120))") + word("left:20px;top:60px"), "part"),
+      "words that stand out of a band": box("width:390px;height:200px;overflow:hidden;background:#fff", over("left:10px;top:0;width:1920px;height:200px;background:#123456") + word("left:0;top:60px;color:#e5484d"), "part"),
+    })) {
+      let read: string[] = [], seen: Buffer = Buffer.alloc(0), size = [0, 0]; await phone(`<div style="background:#fff">${html}</div>`, async (on) => { const { els } = await painted(on), el = els.find((e) => e.attrs.id === "part")!; size = [el.vis[2], el.vis[3]]; const inside = insideOf({ id: 1, kind: "panel", n: 1, x: 0, y: 0, w: size[0], h: size[1], on: "#ffffff", tree: treeOf(el, el.vis) } as never) as Any; expect(inside.lost, what).toBeUndefined(); read = toLines(inside); seen = await on.screenshot({ clip: { x: 0, y: 0, width: size[0], height: size[1] } }); });
+      let drawn: Buffer = Buffer.alloc(0); await phone(`<div style="background:#fff;width:${size[0]}px">${drawing(read.join("\n"), { ...look, samples: { title: [{ en: "█████", ko: "█████" }], name: [{ en: "█████", ko: "█████" }] } }, kept)!.html}</div>`, async (on) => { drawn = await on.screenshot({ clip: { x: 0, y: 0, width: size[0], height: size[1] } }); });
+      const [x, y] = await Promise.all([seen, drawn].map((f) => sharp(f).removeAlpha().raw().toBuffer())); let off = 0; for (let k = 0; k < x.length; k++) if (Math.abs(x[k] - y[k]) > 2) off++; expect(off / x.length, `${what}\n${read.join("\n")}`).toBeLessThan(0.004);
+    }
+  }, 60_000);
+  it("had loaded the faces its rules name, each with its weight and its file, and none that only a rule names", async (ctx) => {
+    if (!browser) return ctx.skip(); const font = readFileSync(resolve(__dirname, "../public/fonts/wanted-sans/WantedSansVariable.split.66.woff2")), rule = (family: string, weight: string, name: string) => `@font-face{font-family:"${family}";font-weight:${weight};src:url("https://made-up.example/${name}.woff2")}`, context = await browser.newContext(); try {
+      const on = await context.newPage(); await on.route("**/*.woff2", (route: Any) => route.fulfill({ body: font, contentType: "font/woff2", headers: { "access-control-allow-origin": "*" } })); await on.setContent(`<style>${rule("DIN 1451", "400", "DIN%201451%20Mittelschrift")}${rule("Made", "100 900", "made")}${rule("Never", "700", "never")}</style><p style="font-family:'DIN 1451'">a</p><p style="font-family:Made">a</p>`); await on.evaluate(() => document.fonts.ready); await on.evaluate(() => Promise.all(["DIN 1451", "Made"].map((f) => document.fonts.load(`16px "${f}"`, "a"))));
+      const faces = await facesOn(on, await context.newCDPSession(on)); expect(faces).toEqual([{ family: "DIN 1451", weight: "400", files: ["https://made-up.example/DIN%201451%20Mittelschrift.woff2"] }, { family: "Made", weight: "100 900", files: ["https://made-up.example/made.woff2"] }]);
+    } finally { await context.close(); }
   }, 30_000);
   it("tells of what it lays out larger than it is written", async (ctx) => {
     if (!browser) return ctx.skip(); const inside = (css: string) => `<div id="all" style="${css}"><p>Words</p></div><div style="display:none;zoom:2">Away</div>`; await phone(inside("zoom:1.04"), async (on) => expect(await zoomedIn(on)).toEqual(["div#all by 1.04"])); await phone(inside("zoom:1"), async (on) => expect(await zoomedIn(on)).toEqual([]));

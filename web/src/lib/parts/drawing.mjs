@@ -91,9 +91,13 @@ const tamed = (map) => Object.fromEntries(Object.entries(map).filter(([, v]) => 
 const sides = (pad) => { const [t, r = t, b = t, l = r] = pad.split(" ").map(parseFloat); return [t, r, b, l]; };
 const light = (color) => { const m = /^#(..)(..)(..)$/.exec(color ?? "") ?? /^rgba?\((\d+), (\d+), (\d+)/.exec(color ?? ""); if (!m) return false; const [r, g, b] = m.slice(1).map((v) => (color[0] === "#" ? parseInt(v, 16) : +v)); return 0.3 * r + 0.59 * g + 0.11 * b > 170; };
 
-const CUTS = { thin: 100, extralight: 200, ultralight: 200, light: 300, medium: 500, semibold: 600, demibold: 600, bold: 700, extrabold: 800, ultrabold: 800, black: 900, heavy: 900 };
-/** A face that a company files as a family of its own for each weight, "NEXON Gothic Bold", stands on its page at 400 and is seen bold. Whoever has to draw it in another face draws that weight; where the face itself is there, nothing is made bolder than it is. `filedAs`: the face of the file, where the page has put another in its place. */
-const cutIn = (step) => { const [first] = (asWords(step.filedAs ?? step.fontFamily) ?? "").split(","), name = first.replace(/["'\s]+$/, ""), /* "Gothic Extra Bold", or in one word, "GothicOTFBold" */ words = [/[ -]((?:extra|ultra|semi|demi)?[ -]?[a-z]+)$/i, /[A-Za-z\d]((?:Extra|Ultra|Semi|Demi)?(?:Thin|Light|Medium|Bold|Black|Heavy))$/].map((way) => CUTS[way.exec(name)?.[1].toLowerCase().replace(/[ -]/g, "")]), weight = words[0] ?? words[1]; return parseFloat(step.fontWeight) === 400 && weight ? { weight, whole: true } : {}; };
+/**
+ * A face that a company registers by itself at 400 may hold heavier letters. Whoever has to draw it in another face draws them as
+ * heavy as `weights` says, which is what the company's own rule for the same file says (scripts/fill/compile.mjs, `cuts`); never
+ * what its name sounds like. Where the face itself is there, nothing is made bolder than it is. `filedAs`: the face of the file,
+ * where the page has put another in its place.
+ */
+const cutIn = (step, weights) => { const [first] = (asWords(step.filedAs ?? step.fontFamily) ?? "").split(","), weight = held(weights, first.replace(/["']/g, "").trim()); return Number.isFinite(weight) && parseFloat(step.fontWeight) === 400 ? { weight, whole: true } : {}; };
 /**
  * inside: the list as it stands in the file. look: { brand, part, colors, typography, face, ko, logo, slots, samples, ours }, as draw.ts says.
  * kept: { icons, stock }. Returns { html, width, height, without }, or null when the list has no size. `without`: every
@@ -111,7 +115,7 @@ export function drawing(inside, given, kept) {
   const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : undefined; }, /* a line height without a unit is so many times the size */ lineOf = (step) => { const v = num(step.lineHeight), size = num(step.fontSize); return v && v <= 4 && !/px$/.test(step.lineHeight) ? size && r1(v * size) : v; };
   /** The step of a text, or what is known of it: of one the file does not have, the line height that the list gives. */
   const typeOf = (said) => {
-    const m = /^([a-z][a-zA-Z0-9-]*)(?: line ([\d.]+)px)?$/.exec(said ?? ""), step = m && held(look.typography, m[1]); if (step && typeof step === "object") return { size: num(step.fontSize), weight: num(step.fontWeight), line: m[2] ? +m[2] : lineOf(step), track: num(step.letterSpacing) ?? 0, family: asWords(step.fontFamily), ...cutIn(step) };
+    const m = /^([a-z][a-zA-Z0-9-]*)(?: line ([\d.]+)px)?$/.exec(said ?? ""), step = m && held(look.typography, m[1]); if (step && typeof step === "object") return { size: num(step.fontSize), weight: num(step.fontWeight), line: m[2] ? +m[2] : lineOf(step), track: num(step.letterSpacing) ?? 0, family: asWords(step.fontFamily), ...cutIn(step, look.weights) };
     const own = /^([\d.]+)px\/(\d+)(?: line ([\d.]+)px)?(?: track (-?[\d.]+)px)?$/.exec(said ?? ""); if (own) return { size: +own[1], weight: +own[2], line: num(own[3]), track: num(own[4]) ?? 0, family: look.face }; tell(`the type step ${m?.[1] ?? said}`); return { line: num(m?.[2]) };
   };
   const key = `${look.brand}/${look.part}`, used = [], told = new Map(), nth = (slot) => { const n = told.get(slot) ?? 0; told.set(slot, n + 1); return n; }; let place = 0;
