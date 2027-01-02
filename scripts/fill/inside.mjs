@@ -76,7 +76,7 @@ function itemsOf(tree, frame, whole) {
     // What the edge of the window cuts off keeps its own width, and what stands in it: the row is what is cut, not the last thing in it.
     const shown = cross(clip, room), off = !top && n.box[0] > frame[0] + 1 && n.box[0] + n.box[2] > frame[0] + frame[2] + 4 && (!n.cut || n.cut.box[0] + n.cut.box[2] >= frame[0] + frame[2] - 1) && (n.picture || Object.keys(look).length) && area(shown) > area(n.box) * 0.3, seen = off ? [n.box[0], shown[1], n.box[2], shown[3]] : shown; if (off) room = [frame[0], frame[1], n.box[0] + n.box[2] - frame[0], frame[3]];
     if (look.gradient && !n.layers && !top && /* a hair, or the line around it, moves nothing that one sees */ ![0, 1, 2, 3].every((i) => near(seen[i], n.box[i], 3))) { look.gradient = gradientIn(look.gradient, n.box, seen) ?? undefined; if (!look.gradient) look.lost = "gradient"; }
-    if (!top && seen[2] > 0.4 && seen[3] > 0.4 && area(seen) > area(n.box) * 0.3) {
+    if (!top && seen[2] > 0.4 && seen[3] > 0.4 && (area(seen) > area(n.box) * 0.3 || /* a band far wider than the window, seen over all of the part */ area(seen) > area(frame) * 0.95)) {
       const sign = Boolean(n.disc) || !n.ground && (n.picture === "icon" && Math.max(...n.box.slice(2)) <= 40 || /* beside letters of its own element */ Boolean(n.text && n.shape) && Math.max(n.shape[2], n.shape[3]) <= 40);
       // A sign is written with the size of its ink, so its distances are those of the ink as well; the room around it, for a finger, is not seen.
       // A disc that is drawn into the picture of a sign is the box it stands in, in the colour that is seen.
