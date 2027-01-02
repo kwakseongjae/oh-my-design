@@ -513,7 +513,7 @@ The colours under Primary, Accent, Neutral & Surface, Text, Status and Product i
 ### Pictures
 
 - Drawing, in First screen; Card of a field of business; Course in the library, phone: Flat and soft drawings in violet, magenta and blue: slanted tiles, round signs, fine waves.
-- Photo, in Customer story, phone: Photos of class rooms and screens, set beside a plain pale colour.
+- Photo, in Customer story, phone: Photos of buildings, rooms and screens, set beside one plain colour.
 
 ### Spacing System
 - Actions: 8px vertical, 16px horizontal padding at 40px; 11px 20px at 46px
@@ -661,7 +661,7 @@ Two stand side by side on a phone, without an edge: a lavender cover that has th
 
 ### Page numbers, phone
 
-Under the list of courses and under the customer stories on a phone: five numbers, three dots and the last one between two arrows. The number one is on stands on a pale violet disc; the arrow that leads nowhere is paler.
+Under the list of courses on a phone: five numbers, three dots and the last one between two arrows. The number one is on stands on a pale violet disc; the arrow that leads nowhere is paler. Under the customer stories all seven numbers stand in a row, without dots.
 
 - part: 342px × 32px · content in the middle · gap 30px · row
   - icon (chevron-left, bold): 6.5px × 10px · #a8aaad
@@ -674,7 +674,7 @@ Under the list of courses and under the customer stories on a phone: five number
 
 ### Customer story, phone
 
-One below the other on a phone: a picture with round corners, half in one pale colour and half a photo, with a line of words and a mark of the customer set into it; then the name of the product in grey and the title on up to two lines. 24px to the one below.
+One below the other on a phone: a picture with round corners, its larger left part in one plain colour, pale or deep, with a line of words and a mark of the customer set into it, and a photo at the right; then the name of the product in grey and the title on up to two lines. 24px to the one below.
 
 - part: 358px × 311.6px · pad 0px 0px 20.5px · gap 19px · corner 20px
   - picture (photo: pale colour and a photo, wide, by the company): full × 201.4px · corner 16px

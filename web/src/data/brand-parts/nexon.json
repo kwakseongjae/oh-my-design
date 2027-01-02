@@ -37,7 +37,7 @@
   },
   "Recommended game": {
    "title": "추천 게임",
-   "use": "데스크톱 포털 위쪽에서 옆으로 넘겨 보는 세로로 긴 흰 타일입니다. 위쪽 절반은 그림이고, 작고 둥근 라벨과 두 줄까지의 이름이 이어지며 그 아래는 비어 있습니다. 모서리는 각집니다.",
+   "use": "데스크톱 포털 위쪽에서 옆으로 넘겨 보는 세로로 긴 흰 타일이고, 한 번에 넷이 보입니다. 위쪽 절반은 그림이고, 작고 둥근 라벨과 두 줄까지의 이름이 이어지며 그 아래는 비어 있습니다. 모서리는 각집니다.",
    "on": "page-ground"
   },
   "Game card of the portal": {
@@ -180,7 +180,7 @@
    ],
    "what it does": [
     {
-     "en": "Sign in only from the devices you have named before, and hear of every new one",
+     "en": "Sign in only from the devices you have named before",
      "ko": "미리 적어 둔 기기에서만 로그인하고, 새 기기가 나타나면 바로 알려 줍니다."
     }
    ]

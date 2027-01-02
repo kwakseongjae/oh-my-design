@@ -243,9 +243,9 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-A plain white and pale grey frame with square corners and near-black type, so that the game art brings all the colour.
+A plain white and pale grey frame with near-black type and, on a desktop, square corners, so that the game art brings all the colour.
 
-Nexon makes and runs online games. Its portal opens on one wide piece of game art with a row of tabs over its foot, then shows recommended games as tall white tiles beside a box to sign in, and then every game as a white card: art on top, the name, the kind of game, small round labels and signs for the devices it runs on. Corners are square and nothing lifts off the page. On a phone the same games become rows with the art at the left. The security centre is calmer, with thin-edged white cards on a very pale grey. The site for developers turns everything to a dark navy.
+Nexon makes and runs online games. Its portal opens on one wide piece of game art with a row of tabs over its foot, then shows recommended games as tall white tiles beside a box to sign in, and then every game as a white card: art on top, the name, the kind of game, small round labels and signs for the devices it runs on. On a desktop corners are square and nothing lifts off the page. On a phone the same games become rows with the art at the left, and the events above them are cards with round corners. The security centre is calmer, with thin-edged white cards on a very pale grey. The site for developers turns everything to a dark navy.
 
 - Names and menus are set in a gothic Nexon made for itself; its bold cut stands in for a heavier weight.
 - The near-black button to sign in turns blue under the pointer and when pressed.
@@ -435,7 +435,7 @@ Stays at the top on a phone: a menu sign, the name of the company in the middle 
 
 ### Recommended game
 
-One of the tall white tiles that slide sideways near the top of the portal on a desktop: art on the upper half, a small round label and the name on up to two lines, and white space below. Corners are square. 3 stand beside each other.
+One of the tall white tiles that slide sideways near the top of the portal on a desktop, four to be seen at a time: art on the upper half, a small round label and the name on up to two lines, and white space below. Corners are square.
 
 - part: 161px × 342px · pad 0px 8px 0px 0px · row
   - box: 153px × 342px · pad 0px 0px 92.5px · gap 16px · fill canvas
@@ -491,7 +491,7 @@ On a phone a game is a row: art at the left, the name, signs for the devices wit
 
 ### Notice, phone
 
-A notice on a phone takes the full width over a thin line: its title on one line, and under it its kind in square brackets at the left and the day at the right, both small and grey.
+A notice on a phone takes the full width under a thin line: its title on one line, and under it its kind in square brackets at the left and the day at the right, both small and grey.
 
 - part: 390px × 79.4px · pad 15.8px 16px 17.5px · gap 10px · line 1px solid notice-line | 0 | 0 | 0
   - text (title of the notice): notice · ink
