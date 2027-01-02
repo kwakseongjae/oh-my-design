@@ -46,9 +46,9 @@ npx oh-my-design-cli@latest
 npx oh-my-design-cli@latest doctor
 ```
 
-Claude Code、Codex、OpenCode 会获得完整套件的 33 个技能和 20 个智能体定义；Grok Build（原 Cursor）会获得 32 个兼容 Agent Skills、项目规则与参考文件。
+Claude Code、Codex、OpenCode 会获得完整套件的 34 个技能和 20 个智能体定义；Grok Build（原 Cursor）会获得 33 个兼容 Agent Skills、项目规则与参考文件。
 
-`npx skills add kwakseongjae/oh-my-design` 列出的是 12 个公开技能（`omd-init`、`omd-apply`、`omd-autopilot`、`omd-feel`、`hangul`、`omd-restraint`、`omd-slop-audit`、`omd-humanize`、`omd-landing`、`omd-shader-hero`、`omd-3d-hero`、`omd-cjk-type-shader`）。
+`npx skills add kwakseongjae/oh-my-design` 列出的是 13 个公开技能（`omd-init`、`omd-apply`、`omd-autopilot`、`omd-feel`、`hangul`、`omd-restraint`、`omd-slop-audit`、`omd-humanize`、`omd-landing`、`omd-like`、`omd-shader-hero`、`omd-3d-hero`、`omd-cjk-type-shader`）。
 
 文档：https://oh-my-design.kr/docs/zh-cn
 全部内容合成一个文件：https://oh-my-design.kr/llms-full.txt

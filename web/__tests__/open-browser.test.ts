@@ -80,6 +80,8 @@ const OWN_PAGES = [
   "skills/hangul/scripts/render-check.mjs", "skills/omd-3d-hero/scripts/verify.mjs", "skills/omd-brand-look/scripts/browser.mjs",
   "skills/omd-cjk-type-shader/scripts/verify.mjs", "skills/omd-restraint/scripts/audit.mjs", "skills/omd-shader-hero/scripts/verify.mjs",
 ];
+/** Opens the one page that whoever runs the skill names, after its robots.txt has been asked (mayRead), and refuses as the site does. */
+const NAMED_PAGE = "skills/omd-like/scripts/common.mjs";
 const COLLECTOR = "skills/omd-reference-capture/scripts/capture-reference-evidence.mjs";
 /** Drives the user's own claude.ai window, and still hides. */
 const CLAUDE_DESIGN = "skills/claude-design/scripts/drive_claude_design.cjs";
@@ -97,7 +99,7 @@ describe("no script goes round it", () => {
   });
 
   it("by opening a browser of its own", () => {
-    expect(tools.filter((path) => LAUNCHES.test(read(path).replace(/\/\*[\s\S]*?\*\//g, ""))).sort()).toEqual([...OWN_PAGES, "web/scripts/lib/open-browser.mjs"].sort());
+    expect(tools.filter((path) => LAUNCHES.test(read(path).replace(/\/\*[\s\S]*?\*\//g, ""))).sort()).toEqual([...OWN_PAGES, NAMED_PAGE, "web/scripts/lib/open-browser.mjs"].sort());
   });
 
   it("in the collector the skill ships: its own part of the bundle, without Playwright", () => {
