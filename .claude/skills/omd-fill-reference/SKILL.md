@@ -21,6 +21,7 @@ metadata:
 Every tool here asks `robots.txt` before each request, and again for each address it is led to (`web/scripts/lib/open-browser.mjs`). A page that is shut to every robot, or to any of Claude's names, is left, and so is one whose robots.txt cannot be read.
 Look at the **host**, not the company: a portal can be open while its search and its sign-in are shut. Not again, not under another name, not through a person's browser. Say in the file what was not read.
 A page that fails ends the run with 1 and may be read again. One that refuses ends it with 3 and stands in `~/.omd-workers/fill/refused.jsonl` from then on, by its address and the one that led there, for every folder: no tool here asks it again, and what was read there before is not used. An address nobody has asked yet may lead to it; that one is known from then on too. A file that was not given (403) stands there by itself, without its host. A line of that file that cannot be read stops everything. A line stays until a person has decided and takes it out. Never do that yourself; leave the page out of the plan.
+This holds while you are still **choosing** a company. Whoever is passed over because its page refused, or cut off a browser that says what it is, gets a line there as well, by hand where no tool wrote one: `{"at":["www.a.example"],"why":"what was seen, and where","day":"2026-12-29"}`. A server error (500) is no refusal.
 
 ## The steps
 Work in a folder outside the repository: `H=~/.omd-workers/fill/<date>/<id>`.
