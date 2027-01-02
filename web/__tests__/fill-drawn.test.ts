@@ -11,7 +11,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { covered, drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
 import { drawnLayers, elementsOf, findNamed, findParts, leftOut, mainControls, paintPage, staysInPlace, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
 import { HIGHEST, OURS, picture, settle, sheet, shoot } from "../../scripts/fill/shots.mjs";
-import { coverAddresses, pressFirst, reach, statesOf, withoutAddress } from "../../scripts/fill/sweep.mjs";
+import { coverAddresses, pressFirst, reach, statesOf, withoutAddress, wordsInFields } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 
@@ -55,6 +55,17 @@ describe("a page of a phone", () => {
   }, 60_000);
   /** The elements of a page of our own, painted. */
   const painted = async (on: Any) => { const size = { width: 390, height: 844, fold: 844 }, session = await on.context().newCDPSession(on), els = elementsOf(await session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true }), size) as Any[]; return { els, size, session, ...paintPage(els, size) }; };
+  it("has the words of a field where the browser has laid them, by no height reckoned from their size, and says nothing of one it cannot measure", async (ctx) => {
+    if (!browser) return ctx.skip(); const BOX = "display:block;box-sizing:border-box;width:300px;border:1px solid #888;margin:0;", FACE = "font-family:sans-serif;font-size:16px;";
+    await phone(`<input placeholder="Uneven" style="${BOX}${FACE}height:60px;padding:20px 3px 4px"><textarea placeholder="Tall" style="${BOX}${FACE}height:114px;padding:12px;line-height:24px"></textarea><textarea style="${BOX}${FACE}height:114px;padding:12px">One line and then another one that goes on below</textarea><input value="Cut where the field ends, and not one letter later than that" style="${BOX}${FACE}height:40px;padding:0 8px"><div hidden><input id="away" placeholder="Away"></div><span style="${FACE}">Uneven</span>`, async (on) => {
+      const session = await on.context().newCDPSession(on); await wordsInFields(on, session); expect(await on.evaluate(() => document.querySelector("#away")!.hasAttribute("data-omd-field"))).toBe(false);
+      const { els } = await painted(on), fields = els.filter((e) => ["input", "textarea"].includes(e.name)), linesOf = (e: Any) => e.texts.flatMap((t: Any) => t.lines) as Any[], from = (e: Any, l: Any) => l.b[1] + l.b[3] / 2 - e.b[1]; expect(fields).toHaveLength(4);
+      const letters: number = await on.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector("span")!); return r.getBoundingClientRect().height; }), [uneven, tall, two, long] = fields; expect(letters).not.toBeCloseTo(16 * 1.2, 1);
+      const [only] = linesOf(uneven); expect(only.words).toBe("Uneven"); expect(only.b[3]).toBeCloseTo(letters, 1); /* in the middle of what the padding leaves, 21 to 55 */ expect(Math.abs(from(uneven, only) - 38)).toBeLessThan(0.6);
+      expect(Math.abs(from(tall, linesOf(tall)[0]) - (13 + 12))).toBeLessThan(0.6); const turned = linesOf(two); expect(turned).toHaveLength(2); expect(turned.map((l) => l.words).join("")).toBe("One line and then another one that goes on below"); expect(turned[1].b[1] - turned[0].b[1]).toBeGreaterThan(letters - 1);
+      const [cut] = linesOf(long); expect(cut.b[0] + cut.b[2]).toBeCloseTo(long.b[0] + 300 - 9, 1);
+    });
+  }, 30_000);
   it("finds a button whose face a ::before draws behind its words, with the words on the face, and reads how it goes down when pressed", async (ctx) => {
     if (!browser) return ctx.skip(); const RULE = "<style>.b{display:block;position:relative;isolation:isolate;box-sizing:border-box;margin:20px;width:350px;height:50px;border:0;padding:0 16px 4px;background:none;color:#fff;font:700 15px/20px sans-serif}.b::before{content:'';position:absolute;inset:0 0 4px;z-index:-1;border-radius:12px;background:#58cc02;box-shadow:0 4px 0 #58a700}.b:active{transform:translateY(4px)}.b:active::before{box-shadow:none}.w{color:#1cb0f6}.w::before{background:#fff;box-shadow:0 4px 0 color(srgb 0.5 0.5 0.5)}</style>";
     await phone(`${RULE}<button class="b">Start now</button><button class="b w">I have an account</button>`, async (on) => {

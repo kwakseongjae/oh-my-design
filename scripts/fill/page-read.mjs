@@ -49,7 +49,7 @@ export function elementsOf(snapshot, page) {
     el.vis = cross(cross(el.b, el.cut?.b), [0, 0, page.width, page.height]);
     el.shown = !el.gone && s("visibility") === "visible" && el.opacity > 0.05 && el.vis[2] > 0.5 && el.vis[3] > 0.5;
     for (const k of written.get(n) ?? []) { const own = (lines.get(k) ?? []).filter((l) => l.words.trim() && l.b[2] > 0.5); if (own.length) el.texts.push({ lines: own, paint: L.paintOrders[k], order: k }); }
-    if (attrs["data-omd-field"]) { const f = JSON.parse(attrs["data-omd-field"]), [x, y, w, h] = el.b, left = px(s("padding-left")) + px(s("border-left-width")), right = px(s("padding-right")) + px(s("border-right-width")), room = w - left - right, wide = Math.min(f.w, room), high = f.size * 1.2; el.fieldInk = f.color; el.texts.push({ lines: [{ b: [f.align === "center" ? x + left + (room - wide) / 2 : /right|end/.test(f.align) ? x + w - right - wide : x + left, y + (h - high) / 2, wide, high], words: f.words }], paint: el.paint, order: i + 0.5 }); }
+    if (attrs["data-omd-field"]) { const f = JSON.parse(attrs["data-omd-field"]), [x, y, w, h] = el.b, edge = w - px(s("padding-right")) - px(s("border-right-width")), lines = (f.lines ?? []).filter(({ b }) => b[1] < h && b[0] < edge).map(({ b, words }) => ({ b: [x + b[0], y + b[1], Math.min(b[2], edge - b[0]), b[3]], words })); if (lines.length) { el.fieldInk = f.color; el.texts.push({ lines, paint: el.paint, order: i + 0.5 }); } }
     byNode.set(n, el); els.push(el); parent?.kids.push(el);
   });
   return overWhatLiesBehind(els);

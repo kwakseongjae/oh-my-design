@@ -128,6 +128,24 @@ const addressIn = ({ strings, documents: [{ layout, textBoxes: { layoutIndex } }
 /** How far down one gets: where something on a phone page is wider than the window, the browser counts a taller window than it shows, and the last rows are never on a picture. */
 export const reach = (page, fold) => page.evaluate((fold) => document.documentElement.scrollHeight - Math.max(0, innerHeight - fold), fold);
 
+/**
+ * A layout snapshot does not reach into a field. What it says, in which colour and where its lines stand is written on it: the lines as
+ * the browser has laid them out, never a height reckoned from the size of the letters. A field whose lines cannot be measured says nothing.
+ */
+export async function wordsInFields(page, session) {
+  await page.evaluate(() => { for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const p = getComputedStyle(e, e.value ? undefined : "::placeholder"); if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: p.color })); } });
+  const { root } = await session.send("DOM.getDocument", { depth: -1, pierce: true }), fields = [], under = (n) => [...(n.children ?? []), ...(n.shadowRoots ?? []), ...(n.contentDocument ? [n.contentDocument] : [])], lettersOf = (n) => (n.nodeType === 3 ? [n] : under(n).flatMap(lettersOf));
+  (function find(n) { const at = (n.attributes ?? []).findIndex((v, i) => !(i % 2) && v === "data-omd-field"); if (at >= 0) fields.push({ n, said: JSON.parse(n.attributes[at + 1]) }); else under(n).forEach(find); })(root);
+  const boxesOf = (n) => session.send("DOM.getContentQuads", { backendNodeId: n.backendNodeId }).then(({ quads }) => quads.map((q) => { const x = q.filter((_, i) => !(i % 2)), y = q.filter((_, i) => i % 2); return [Math.min(...x), Math.min(...y), Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)]; }), () => /* not laid out */ []);
+  for (const { n, said } of fields) {
+    const [field] = await boxesOf(n), lines = [];
+    for (const letters of lettersOf(n)) for (const b of field ? await boxesOf(letters) : []) { const on = lines.find((l) => Math.abs(l[1] - b[1]) < 2); if (!on) lines.push(b); else { const x = Math.min(on[0], b[0]); on.splice(0, 4, x, on[1], Math.max(on[0] + on[2], b[0] + b[2]) - x, on[3]); } }
+    if (!lines.length) { await session.send("DOM.removeAttribute", { nodeId: n.nodeId, name: "data-omd-field" }); continue; }
+    /* which words stand on which of several lines nobody says: they are shared out by how wide the lines are */ const wide = lines.reduce((sum, l) => sum + l[2], 0), words = [...said.words]; let to = 0;
+    await session.send("DOM.setAttributeValue", { nodeId: n.nodeId, name: "data-omd-field", value: JSON.stringify({ ...said, lines: lines.map((l, i) => { const from = to; to = i === lines.length - 1 ? words.length : Math.round(from + (words.length * l[2]) / wide); return { b: [l[0] - field[0], l[1] - field[1], l[2], l[3]], words: words.slice(from, to).join("") }; }) }) });
+  }
+}
+
 /** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. `press`: the button that opens them. */
 export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press, controls = [] }, out) {
   if (press && (kind !== "design-system" || !named?.length)) throw new Error("only on a page of kind design-system is a button pressed, and for the parts it names");
@@ -142,8 +160,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     const session = await context.newCDPSession(page);
     mkdirSync(join(out, "parts"), { recursive: true });
     await coverAddresses(page);
-    // A layout snapshot does not reach into a field: its words and their colour are written on it.
-    await page.evaluate(() => { const pen = document.createElement("canvas").getContext("2d"); for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const s = getComputedStyle(e), p = e.value ? s : getComputedStyle(e, "::placeholder"); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: p.color, align: s.textAlign, size: parseFloat(s.fontSize), w: pen.measureText(words).width })); } });
+    await wordsInFields(page, session);
     // Where the visitor is said to be comes from this machine's line, not from the design: it is written over before anything is kept.
     await page.evaluate(() => { const place = /[가-힣]{1,6}(?:특별자치시|특별시|광역시|시|군|구)\s+[가-힣0-9]{1,8}(?:동|읍|면|리|구|가)(?![가-힣])/g, walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.length < 60 && place.test(n.data)) n.data = n.data.replace(place, "○○시 ○○동"); else if (/^\s*[가-힣]{2,5}\s*$/.test(n.data) && /^[^가-힣]*-?\d+(?:\.\d+)?\s*°/.test((n.parentElement?.parentElement?.textContent ?? "").trim().replace(/^[가-힣\s]*(?:온도|기온)\s*/, "")) && (n.parentElement.parentElement.textContent.trim().length < 24)) n.data = "○○"; });
     const vars = await page.evaluate(() => { const o = {}; for (const [k, v] of document.documentElement.computedStyleMap()) if (k.startsWith("--")) o[k] = String(v[0]).trim(); return o; });
