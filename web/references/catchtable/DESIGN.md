@@ -479,9 +479,6 @@ Official careers copy frames the consumer experience around making a dining choi
 ### Known Gaps
 
 - **Contrast, `careers-orange-action`.** Text `#ffffff` on `#ff3d00` measures 3.55:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `merchant-gnb-link`.** Text `#37352f` on `#00000000` measures 1.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `careers-header-orange-item`.** Text `#ffffff` on `#ff3d00` measures 3.55:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `careers-blue-action`.** Text `#ffffff` on `#388fff` measures 3.21:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `careers-pill-action`.** Text `#ffffff` on `#ff3d00` measures 3.55:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `consumer-category-shortcut`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `consumer-restaurant-card`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

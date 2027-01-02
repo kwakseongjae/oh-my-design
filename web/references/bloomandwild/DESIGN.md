@@ -411,11 +411,3 @@ border · `#fcf5ea` search-hover · `#2771fc` focus ring (group platform)
   hover change, a 2px `#2771fc` focus outline."
 - "A pill search field: white background, `#534e46` placeholder text, `#e2e0dc` border; hover and
   press fill `#fcf5ea`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-secondary`.** Text `#262626` on `#00000000` measures 1.39:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-link`.** Text `#262626` on `#00000000` measures 1.39:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `icon-link`.** Text `#262626` on `#00000000` measures 1.39:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

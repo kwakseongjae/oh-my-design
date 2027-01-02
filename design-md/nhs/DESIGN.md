@@ -320,10 +320,3 @@ borders · `#f0f4f5` page · `#ffffff` cards · `#007f3b` / `#00662f` / `#00401e
   hover `#00662f`; focus yellow `#ffeb3b` with `#212b32` text and a `0 4px 0 #212b32` edge."
 - "A card link `#005eb8` 26px/600; hover `#7c2855`; focus yellow fill with a 4px black bottom
   border."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-card`.** Text `#005eb8` on `#00000000` measures 3.29:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `link-action`.** Text `#005eb8` on `#00000000` measures 3.29:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

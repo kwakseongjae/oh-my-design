@@ -723,9 +723,3 @@ Official TVING product policy pages use compact legal-navigation labels such as 
 ### Verified prompt boundary
 
 “Create the look of TVING's own pages: black ground, white headings, grey second lines, rows of upright posters with small corners that run past the right edge, charcoal panels beside a player, a red wordmark and a sign-in pill that fades from red to pink. Use loaded Pretendard. Do not add interaction states that this file does not give.”
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `live-selected-tab`.** Text `#ffffff` on `#ffffff33` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

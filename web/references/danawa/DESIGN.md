@@ -506,5 +506,4 @@ Avoid luxury framing and superlatives that no number backs up. Never let copy ob
 ### Known Gaps
 
 - **Contrast, `category-button`.** Text `#ffffff` on `#06b87f` measures 2.57:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `b2b-button`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `category-link`.** Text `#ffffff` on `#06b87f` measures 2.57:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

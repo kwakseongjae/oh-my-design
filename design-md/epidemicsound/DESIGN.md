@@ -223,10 +223,3 @@ Not assessed as authored voice.
 - "A 44px black pill, white 14px/600 Inter; hover `#272727`, press `#333333`; focus a 2px black
   outline."
 - "An 80px Sebenta headline in black on `#f1f0eb`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-secondary`.** Text `#000000` on `#3d4d741f` measures 2.51:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-ghost`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

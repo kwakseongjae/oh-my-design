@@ -214,10 +214,3 @@ Not assessed as authored voice.
 - "A 56px search button, `#ec0016`, white 16px/700 DB Screen Sans, 4px radius; hover `#c50014`;
   focus a 2px `#257fa8` outline."
 - "A header link in `#282d37` that shows an underline bar on hover."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-nav`.** Text `#282d37` on `#00000000` measures 1.52:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-ghost`.** Text `#16181b` on `#00000000` measures 1.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

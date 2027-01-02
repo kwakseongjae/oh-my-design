@@ -470,6 +470,4 @@ For a Classum public-marketing surface, use the verified lavender canvas, white 
 
 - **Contrast, `nav-primary-action`.** Text `#ffffff` on `#ff4438` measures 3.42:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `large-primary-action`.** Text `#ffffff` on `#ff4438` measures 3.42:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-link`.** Text `#232334` on `#00000000` measures 1.36:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `medium-primary-action`.** Text `#ffffff` on `#ff4438` measures 3.42:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `comparison-table-row`.** Text `#666b80` on `#00000000` measures 3.98:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

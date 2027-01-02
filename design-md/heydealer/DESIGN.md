@@ -629,10 +629,3 @@ Heydealer's copy is plain, concrete and reassuring: it states guarantees and num
 ### Known Gaps
 
 - **Contrast, `primary-button`.** Text `#ffffff` on `#396eff` measures 4.33:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `select-button`.** Text `#0c0d11` on `#61719f14` measures 4.04:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `search-trigger`.** Text `#0c0d11` on `#61719f14` measures 4.04:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-button`.** Text `#26376199` on `#00000000` measures 1.80:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `filter-chip`.** Text `#0c0d11` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `radio-chip`.** Text `#0c0d11` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `outline-small-button`.** Text `#0c0d11` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `faq-row`.** Text `#0c0d11` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -471,11 +471,3 @@ NC speaks as a game maker proud of its craft: warm about joy and connection at t
 3. Display Black only at 74px and above
 4. One white contained action per hero
 5. No shadows; square editorial blocks, 16px game tiles
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `media-more-button`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

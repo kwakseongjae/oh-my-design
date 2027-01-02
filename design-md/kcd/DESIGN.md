@@ -501,8 +501,6 @@ KCD talks about owners' days, not about finance. The /about/ page opens with "ì‚
 
 ### Known Gaps
 
-- **Contrast, `ghost-button`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `ghost-link`.** Text `#1e2137` on `#00000000` measures 1.33:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `cashnote-start-button`.** Text `#2d91ff` on `#f4f7f9` measures 2.95:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `cashnote-download-button`.** Text `#2d91ff` on `#f4f7f9` measures 2.95:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `cashnote-footer-download`.** Text `#2d91ff` on `#f4f7f9` measures 2.95:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

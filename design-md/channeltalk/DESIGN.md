@@ -760,16 +760,3 @@ Official Channel Talk writing centers customers, conversations, and practical op
 ## Agent Prompt Guide
 
 > Build a page in the look of channel.io: a photograph over the whole first window with a white sentence at the left and two speech bubbles of clouded glass over it, then white ground, heavy headings in the middle, warm grey panels without an edge and with large corners, and a black, fully rounded main button. The home page asks for Pretendard; the plans and the blog ask for Inter and, for Hangul, Noto Sans KR. For a tool in the look of the product use Bezier instead: low controls, slightly rounded corners, one violet for actions and green for what is on, set in Inter. Use the documentation scale for documentation-like pages. Do not draw inbox screens as if they were Channel Talk's: none was read.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `marketing-outline`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `marketing-tab`.** Text `#716f6d` on `#00000000` measures 4.20:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `docs-icon-button`.** Text `#000000d9` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `header-login-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `customer-case-carousel-nav`.** Text `#ffffff` on `#ffffff33` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `demo-input`.** Text `#0a0b0b` on `#00000000` measures 1.07:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `docs-search-button`.** Text `#000000d9` on `#0000000d` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

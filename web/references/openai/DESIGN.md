@@ -819,8 +819,6 @@ OpenAI speaks like a thoughtful researcher who respects your intelligence: clear
 ### Known Gaps
 
 - **Contrast, `button-teal`.** Text `#ffffff` on `#10a37f` measures 3.20:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-ghost`.** Text `#0d0d0d` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `badge-teal`.** Text `#1a7f64` on `#d9f2ea` measures 4.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `badge-amber`.** Text `#b8770f` on `#fdf0d5` measures 3.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `tab-underline`.** Text `#6e6e80` on `#00000000` measures 4.21:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `segmented`.** Text `#6e6e80` on `#ececec` measures 4.23:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

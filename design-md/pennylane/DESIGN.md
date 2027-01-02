@@ -201,9 +201,3 @@ Not assessed as authored voice.
 - "A 38px teal `#003d3d` button, white 14px/700 Manrope, 4px radius; on hover it rises 2px with a
   soft shadow."
 - "A teal hero with a flashy green `#00f872` highlight."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `nav-menu`.** Text `#003d3d` on `#00000000` measures 1.73:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

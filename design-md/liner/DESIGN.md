@@ -653,14 +653,3 @@ Liner speaks plainly about accuracy and getting work done. Korean pages address 
 3. Pretendard everywhere; tight tracking only at 52px and above
 4. Radius follows height: 8 / 10 / 12, pills 200, tabs 9999
 5. Flat, with one soft shadow for menus
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `product-tab`.** Text `#1e1e1f` on `#00000000` measures 1.26:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `billing-toggle`.** Text `#1e1e1f` on `#00000000` measures 1.26:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `header-nav-item`.** Text `#1e1e1f` on `#00000000` measures 1.26:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `faq-accordion`.** Text `#1e1e1f` on `#00000000` measures 1.26:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -650,5 +650,4 @@ Tabling's voice is **friendly, practical and app-first**. The consumer page open
 
 ### Known Gaps
 
-- **Contrast, `category-button`.** Text `#2e3137` on `#00000000` measures 1.61:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `chart-button`.** Text `#0d74f6` on `#ffffff` measures 4.33:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

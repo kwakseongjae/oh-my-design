@@ -275,9 +275,3 @@ Official Thumbtack language is practical, confidence-building, and homeowner-cen
 - For the observed public navigation search field, use transparent background, #2f3033 text, 4px radius, 9px 16px 9px 12px padding, 38px height, and 14px / 400 Rise.
 - Use #009fd9 as the observed public Thumbprint home CTA color, not as a guarantee for consumer marketplace flows.
 - Keep Source Code Pro declared-only and system-ui system-only; neither may stand in for Rise.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `global-search`.** Text `#2f3033` on `#00000000` measures 1.59:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

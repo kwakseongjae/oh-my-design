@@ -274,9 +274,3 @@ Pega’s official system language is practical and outcome-oriented: it describe
 ## Agent Prompt Guide
 
 Use this reference for a **Pega UX System public documentation or guided-enterprise-workflow direction**: a deep-blue utility header, white canvas, Roboto Flex when truly available, low-shadow separation, clear labels, and one highly legible dark rounded next-step action. Let the workflow and business information lead. Do not present this public documentation geometry as verified Pega product UI, and leave all interactive states and motion unspecified unless new product-surface evidence records them.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `header-search`.** Text `#ffffff` on `#ffffff24` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

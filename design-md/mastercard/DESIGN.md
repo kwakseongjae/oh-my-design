@@ -762,12 +762,3 @@ Mastercard's voice is confident, human, and optimistic — the "Priceless" sensi
 5. Border-radius: 8px product, 12px cards, 16px modals, 24px marketing pills
 6. Shadows are neutral, single-layer, low-opacity; prefer 1px borders for flat modernity
 7. Uppercase eyebrows with `0.08em` tracking for section kickers
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-secondary`.** Text `#141413` on `#00000000` measures 1.14:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `badge-success`.** Text `#008a00` on `#008a001f` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

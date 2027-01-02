@@ -284,9 +284,3 @@ Supabase’s official architecture and contribution pages use direct, technicall
 ## Agent Prompt Guide
 
 Use this reference as a public Supabase-web direction, not as a dashboard clone: prefer the observed mint action, light raw-computed surfaces, Inter UI rhythm, and Manrope display hierarchy. Keep the public-route selector boundary visible in implementation notes. Do not add a dark terminal canvas, Circular, generic product-console widgets, or fonts that the target cannot load.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `public-input`.** Text `#030303` on `#03030307` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

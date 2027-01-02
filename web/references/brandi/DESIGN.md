@@ -397,4 +397,3 @@ The supplied capture establishes the service name and commerce labels only; it d
 - **Contrast, `product-partner-buy-button`.** Text `#ffffff` on `#00c73c` measures 2.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `product-pagination`.** Text `#9a9a9e` on `#ffffff` measures 2.80:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `home-promo-tab`.** Text `#808893` on `#ffffff` measures 3.58:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `home-more-link`.** Text `#5f6773` on `#00000000` measures 3.67:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

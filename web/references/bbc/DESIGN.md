@@ -526,11 +526,3 @@ BBC's voice is the world's most trusted journalistic register — **impartial, c
 6. Body font in rem/em — never pixel-lock for accessibility compliance
 7. Line-height minimum 1.5 on body, 1.25 on headings — editorial reading comfort
 8. `max-width: 65ch` on article containers — GEL-mandated reading measure
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-sign-in`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

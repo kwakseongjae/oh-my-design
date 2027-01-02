@@ -496,9 +496,3 @@ Sentry's voice is **error-tracking-honest and developer-empathetic.** Sentry is 
 4. Lime green (#c2ef4e) is the "pop" color — use once per section maximum
 5. Frosted glass for overlaid panels, solid purple for primary surfaces
 6. Rubik handles 90% of typography — Dammit Sans is hero-only
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-glass`.** Text `#ffffff` on `#ffffff2e` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

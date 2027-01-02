@@ -237,9 +237,3 @@ Not assessed as authored voice.
 - "A 48px button, `#5c59f3`, white 16px/500 Alan Sans label, 16px radius, faint shadow; hover
   `#2f33a8`, press `#0c0a66`."
 - "A white secondary button with an indigo label and a `#ecf1fc` border."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `nav-segment`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

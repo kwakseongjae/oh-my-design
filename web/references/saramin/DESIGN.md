@@ -664,11 +664,3 @@ Saramin's voice is **practical, encouraging and matchmaking-framed**: it promise
 4. Blue-black `#292e41` text and a grey ladder, never pure black for labels
 5. Flat surfaces; the glow belongs to AI alone
 6. A 2px offset focus ring on every control
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `service-button`.** Text `#373f57` on `#00000000` measures 2.01:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

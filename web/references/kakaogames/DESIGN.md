@@ -295,9 +295,3 @@ Illustrative, not official UI copy: “Discover a new world to play together.”
 ## Agent Prompt Guide
 
 Use this reference for the observed Kakao Games public web shell, not for a game UI. Start with black `#000000` text, white `#ffffff` hero text when it sits on an existing dark/image field, SUIT Variable, square card geometry, and no shadow. Preserve the source boundary: do not generate in-game navigation, combat HUDs, account flows, store states, or interaction variants as though they were captured facts.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `home-game-filter-tab`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

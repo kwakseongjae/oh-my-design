@@ -304,10 +304,3 @@ Lovable’s public language is direct, constructive, and sequence-oriented. The 
 ## Agent Prompt Guide
 
 > Build only a public Lovable-inspired shell: `#fafafa` canvas, `#030303` type, `#eceae4` hairlines, Camera Plain Variable, a compact 8px near-black header action, and square header menu triggers. Keep pricing tabs and overlays component-local. Do not synthesize the authenticated builder or generic AI-app controls.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `header-nav-trigger`.** Text `#030303` on `#00000000` measures 1.02:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `pricing-cycle-tab`.** Text `#636363` on `#00000000` measures 3.50:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

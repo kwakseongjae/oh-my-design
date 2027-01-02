@@ -383,11 +383,3 @@ Kraken's voice is **earned-trust crypto** — confident without bombast, technic
 
 ### Example Component Prompts
 - "Create hero: white background. Kraken-Brand 48px weight 700, letter-spacing -1px. Purple CTA (#7132f5, 12px radius, 13px 16px padding)."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-subtle`.** Text `#7132f5` on `#855bfb29` measures 1.41:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `badge-success`.** Text `#026b3f` on `#149e6129` measures 1.92:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `badge-neutral`.** Text `#484b5e` on `#686b821f` measures 1.64:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

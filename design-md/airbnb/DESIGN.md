@@ -278,7 +278,4 @@ Airbnb's current public language is welcoming, concrete, and action-oriented. It
 
 ### Known Gaps
 
-- **Contrast, `hosting-action`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `category-tab`.** Text `#6a6a6a` on `#00000000` measures 3.88:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `disabled-icon-action`.** Text `#c1c1c1` on `#f2f2f2` measures 1.61:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `help-list-row`.** Text `#222222` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

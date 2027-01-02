@@ -434,9 +434,3 @@ These are source-derived communication characteristics, not permission to reuse 
 - `#0A0D14` on `#FFFFFF` and `#5B52FF` on `#FFFFFF` are observed public text/action pairings; implementations should test each exact size and weight rather than treating this reference as an accessibility audit.
 - Keyboard focus, measured 2026-09-29: the browser's default ring on four controls (Try Studio, Try in Playground, Learn more, the pricing-card link), an authored `2px #4D65FF` ring on the Products toggle, and nothing within scope on the current model tab; the inactive tab is outside the Tab order. Disabled, error, dialog and menu states are not established. Provide accessible behaviour in an implementation without claiming it is an observed Upstage state.
 - Geist has live FontFaceSet/source corroboration. Espeak is live only in the observed marketing hero; declared-only and system families must not be rendered as Upstage UI-family substitutes.
-
-### Known Gaps
-
-- **Contrast, `text-action`.** Text `#5b52ff` on `#00000000` measures 4.10:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `model-tab-inactive`.** Text `#525866` on `#00000000` measures 2.95:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `product-card`.** Text `#52525b` on `#00000000` measures 2.72:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

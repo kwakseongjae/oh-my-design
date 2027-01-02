@@ -267,5 +267,4 @@ When generating UI in Kdan's style, instruct the agent: "Build bold, developer-c
 
 ### Known Gaps
 
-- **Contrast, `button-outline`.** Text `#002d37` on `#00000000` measures 1.43:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `button-disabled`.** Text `#4b4b4b` on `#afafaf` measures 3.98:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

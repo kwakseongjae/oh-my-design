@@ -230,11 +230,3 @@ Not assessed as authored voice.
 ### Example Component Prompts
 - "A product tile with a `#2366cb` 14px OTTO Sans title that darkens to `#1c50a0` on hover."
 - "A sale badge filled `#dc001d` with white text."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-product`.** Text `#2366cb` on `#00000000` measures 3.83:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `input-search`.** Text `#212121` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `link-nav`.** Text `#212121` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

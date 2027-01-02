@@ -575,9 +575,3 @@ Mintlify's voice is **documentation-as-product and developer-warm.** "The Intell
 6. Geist Mono uppercase for technical labels, Inter for everything else
 7. Section padding is generous: 64px–96px on desktop, 48px on mobile
 8. No gray background sections — white throughout, separation through borders and whitespace
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-nav`.** Text `#0d0d0d` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

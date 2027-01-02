@@ -238,5 +238,3 @@ Not assessed as authored voice.
 ### Known Gaps
 
 - **Contrast, `button-primary`.** Text `#ffffff` on `#fc5757` measures 3.16:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `link-login`.** Text `#0f6378` on `#00000000` measures 3.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-menu`.** Text `#333330` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

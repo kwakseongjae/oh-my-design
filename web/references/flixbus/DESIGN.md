@@ -251,10 +251,3 @@ Not assessed as authored voice.
 - "A 36px lime `#97d700` button with a `#353535` 16px/500 Roboto label, 6px radius; hover adds a 6%
   black layer, press 12%; focus a white 4px halo inside a 2px `#016ae7` outline."
 - "A white header link, `#353535` 16px/500, with the same hover layer."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `nav-link`.** Text `#353535` on `#00000000` measures 1.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `input-destination`.** Text `#353535` on `#00000000` measures 1.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

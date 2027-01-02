@@ -214,9 +214,3 @@ Not assessed as authored voice.
 - "A 48px blue `#2a72de` pill, white 16px/700 Akkurat LL; hover `#2056a6`; focus a 2px `#3184ff`
   outline."
 - "A cream `#f7f1e8` section with an Editorial New serif headline in sandstone `#4a4741`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `nav-pill`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

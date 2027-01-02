@@ -524,9 +524,3 @@ When refining existing screens generated with this design system:
 4. Describe the desired "feel" alongside specific measurements — "assertive automotive energy" communicates the NouvelR Bold heading personality better than "font-weight: 700"
 5. Always check whether a section should be light or dark — the chessboard alternation is a core pattern
 6. Reserve Renault Yellow for ONE button per screen — if yellow appears in more than one CTA, the hierarchy collapses
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `text-link`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -370,4 +370,3 @@ To produce Grip-consistent UI:
 - **Contrast, `button-primary`.** Text `#ffffff` on `#eb2b51` measures 4.20:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `button-confirm`.** Text `#ffffff` on `#eb2b51` measures 4.20:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `card-coupon`.** Text `#eb2b51` on `#fff5f8` measures 3.94:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nudge-urgency`.** Text `#6456dc` on `#2f17fd0d` measures 1.47:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -486,6 +486,3 @@ Scatter Lab's voice is **earnest, first-person and metric-backed** — a team ex
 ### Known Gaps
 
 - **Contrast, `blog-header-cta`.** Text `#ffffff` on `#fbb401` measures 1.81:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `blog-email-input`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `blog-category-tab`.** Text `#646470` on `#00000000` measures 3.60:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `blog-icon-button`.** Text `#020a0f` on `#00000000` measures 1.05:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

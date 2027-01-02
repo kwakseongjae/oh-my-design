@@ -250,10 +250,3 @@ assessed further.
 - "A 48px button, `#285dab`, white 13px/700 Open Sans, 4px radius, a 2px `#1c4684` inset along the
   bottom; hover `#1c4684` with a `#14315c` inset; focus a 2px `#14315c` outline."
 - "A green `#008a00` add-to-basket button in the same shape."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link`.** Text `#0072d1` on `#00000000` measures 4.33:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `input-search`.** Text `#1b1e24` on `#00000000` measures 1.26:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

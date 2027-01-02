@@ -325,9 +325,3 @@ backgrounds · `#d03138` red
 - "A 36px pill: `linear-gradient(90deg, #70dfab, #3bd6cb, #20cfe3)`, white 16px/700; hover turns it
   white with a `#00c1d4` label and 2px `#00c1d4` border."
 - "An outline pill: 2px `#00c1d4` border and label; hover fills `#a5eaf5` with a white label."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `card-testimonial`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -312,9 +312,3 @@ Gousto," undated and unexplained on the page itself.
 - "A 48px button: `#615cff` fill, white 18px/400 Axiforma, 8px radius; hover and pressed
   `#412dee`; focus adds a white inset ring plus a 2px `#412dee` outline."
 - "A recipe-card link: `#615cff` text and border, turning `#3e3ac2` on hover, 402px tall."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-ghost`.** Text `#373a3c` on `#00000000` measures 1.83:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

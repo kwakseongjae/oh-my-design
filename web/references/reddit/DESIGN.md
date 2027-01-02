@@ -636,11 +636,3 @@ Reddit's voice is **irreverent, direct, community-owned, and proudly unpolished.
 6. `#333D42` is the default text color (not black) — warm, slightly blue-shifted
 7. Alien Blue `#1870F4` / `#0A449B` is for focus accessibility and system state, not branding
 8. Post titles at 18px / 600 create enough hierarchy over 14px / 400 body without display sizes
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-outlined`.** Text `#181c1f` on `#00000000` measures 1.22:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

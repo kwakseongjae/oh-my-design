@@ -372,11 +372,3 @@ a headline, two buttons and a nav.
   `#c42e2d`, press `#b02928`, no shadow."
 - "Its outline twin: transparent, `1px solid rgba(13,13,13,.48)`, `rgba(13,13,13,.9)` label,
   hover fill `rgba(13,13,13,.06)`, press `rgba(13,13,13,.1)`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-secondary`.** Text `#0d0d0de6` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-ghost`.** Text `#0d0d0de6` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-light`.** Text `#0d0d0da8` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

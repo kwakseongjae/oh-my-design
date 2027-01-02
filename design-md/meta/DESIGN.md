@@ -759,6 +759,4 @@ Meta speaks with the optimism of a company betting on connection and the next co
 
 ### Known Gaps
 
-- **Contrast, `button-outline`.** Text `#0064e0` on `#00000000` measures 3.90:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `badge-notif`.** Text `#ffffff` on `#fa383e` measures 3.68:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `tab`.** Text `#65676b` on `#00000000` measures 3.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

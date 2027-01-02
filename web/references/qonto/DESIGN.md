@@ -275,10 +275,3 @@ blueberry · `#dceaff` blueberry tint · `#093b75` navy band · `#6e45e3` plum �
 - "A 48px button: `#050505`, white 16px/400 QontoSans, 8px radius; hover `rgba(29,29,27,0.92)`, press
   `#373737`."
 - "A pricing card on `#dceaff`, 24px radius, a 72px QontoSans price."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-outline`.** Text `#050505` on `#00000000` measures 1.03:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `tab`.** Text `#3d3d3d` on `#00000000` measures 1.93:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

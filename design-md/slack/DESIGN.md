@@ -815,12 +815,3 @@ Slack speaks like a sharp, friendly colleague: clear, warm, occasionally witty, 
 5. The four-color logo is decorative only — never functional UI state colors.
 6. Conversation needs vertical air; keep message rows breathing.
 7. Shadows are neutral and reserved for floating elements.
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-outline`.** Text `#4a154b` on `#00000000` measures 1.50:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `tab-segmented`.** Text `#616061` on `#00000000` measures 3.35:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

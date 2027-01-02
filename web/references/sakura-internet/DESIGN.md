@@ -252,7 +252,3 @@ Voice samples (analyst paraphrases, not official copy):
 ### Accessibility Considerations
 
 The white/near-black public pairing gives the reference a strong contrast-oriented baseline, while muted `#6d6d75` and inverse `#f1f1f1` remain surface-specific observations rather than audited accessibility claims. Preserve semantic native tab controls where tabs are required and expose their selected state programmatically. Do not infer keyboard focus styling from the selected-tab capture; provide a tested focus treatment in any new implementation rather than claiming Sakura’s exact one.
-
-### Known Gaps
-
-- **Contrast, `service-initiative-list`.** Text `#1d1d1d` on `#00000000` measures 1.25:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

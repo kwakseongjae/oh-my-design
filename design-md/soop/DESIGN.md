@@ -407,6 +407,5 @@ This reference uses `artifacts/reference-evidence/soop.json` as the only raw com
 - **Contrast, `home-tag-chip`.** Text `#757b8a` on `#f6f6f9` measures 3.93:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `home-category-chip`.** Text `#757b8a` on `#e8ebed` measures 3.54:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `home-live-button`.** Text `#fcfcfd` on `#ff2f00` measures 3.62:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `home-login-button`.** Text `#525661` on `#00000000` measures 2.86:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `esports-status-badge`.** Text `#acb0b9` on `#e2e4e9` measures 1.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `esports-accent-button`.** Text `#0182ff` on `#fcfcfd` measures 3.63:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -802,6 +802,5 @@ Dell speaks like a knowledgeable, no-nonsense sales engineer: **clear, confident
 
 ### Known Gaps
 
-- **Contrast, `button-tertiary`.** Text `#0076ce` on `#00000000` measures 4.48:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `badge-instock`.** Text `#008a00` on `#e6f4e6` measures 3.98:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `badge-new`.** Text `#0076ce` on `#e5f1fa` measures 4.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

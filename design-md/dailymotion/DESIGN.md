@@ -204,9 +204,3 @@ Not assessed as authored voice.
 - "A 40px button with a 228° `#fab3f7 → #f682f2 → #a2a2fb` gradient, `#0d0d0d` 14px/500 ABC Favorit,
   6px radius; hover solid `#f682f2`, press `#fde1fc`."
 - "A light grey `#f8f8f8` button that gains a soft 8px shadow on hover."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-gradient`.** Text `#0d0d0d` on `#00000000` measures 1.08:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

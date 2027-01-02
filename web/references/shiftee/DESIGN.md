@@ -780,6 +780,4 @@ Shiftee's voice is **clear, capable and reassuring**: it names the job the produ
 
 ### Known Gaps
 
-- **Contrast, `login-button`.** Text `#004dc1` on `#00000000` measures 2.83:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `hero-ghost-button`.** Text `#ffffff` on `#ffffff33` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `plan-tag`.** Text `#ffffff` on `#0575e6` measures 4.47:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

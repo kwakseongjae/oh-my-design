@@ -212,9 +212,3 @@ Playful and plain — "Hey there, big file mover". Not assessed further.
 - "A 32px `#353535` button, `#f1f1f1` 14px/500 Actief Grotesque, 8px radius; hover `#464646`, press
   `#161616`; focus a 4px `#464646` ring."
 - "A text link in `#353535` that greys to `#676767` on hover, with a 1px `#4e7df7` focus outline."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-nav`.** Text `#353535` on `#00000000` measures 1.71:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

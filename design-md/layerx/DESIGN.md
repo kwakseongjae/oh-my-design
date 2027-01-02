@@ -791,6 +791,5 @@ LayerX speaks with the calm confidence of an infrastructure company that busines
 
 ### Known Gaps
 
-- **Contrast, `button-ghost`.** Text `#333b45` on `#00000000` measures 1.85:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `button-danger`.** Text `#ffffff` on `#e5484d` measures 3.91:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `tab-segmented`.** Text `#6b7585` on `#f0f2f5` measures 4.15:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -336,4 +336,3 @@ Not assessed as authored voice. 2,908 characters on the measured surface.
 ### Known Gaps
 
 - **Contrast, `button-primary`.** Text `#ffffff` on `#f26161` measures 3.15:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `link-nav`.** Text `#202128` on `#00000000` measures 1.31:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

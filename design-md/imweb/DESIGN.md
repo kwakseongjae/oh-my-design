@@ -674,15 +674,3 @@ Imweb's voice is **encouraging, plain-spoken and ease-obsessed**. The home page 
 3. imweb Sans for chrome, Pretendard 700 for headlines
 4. 8px corners; fully round icon buttons
 5. No shadows
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `header-nav-link`.** Text `#15181e` on `#00000000` measures 1.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `plan-promo-strip`.** Text `#0090d4` on `#00b9ff1a` measures 1.58:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `template-category-tab`.** Text `#15181e` on `#00000000` measures 1.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `billing-period-option`.** Text `#6b7280` on `#00000000` measures 4.34:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `ai-send-button`.** Text `#bcc0c6` on `#7176800d` measures 2.50:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

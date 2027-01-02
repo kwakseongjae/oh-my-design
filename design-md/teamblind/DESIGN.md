@@ -640,6 +640,4 @@ Blind's voice is direct and peer-level. Korean UI labels are plain and functiona
 ### Known Gaps
 
 - **Contrast, `login-button`.** Text `#ffffff` on `#fb5957` measures 3.15:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `gnb-tab`.** Text `#5f6b7c` on `#00000000` measures 3.88:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `more-link`.** Text `#5f6b7c` on `#00000000` measures 3.88:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `company-action`.** Text `#ffffff` on `#007aff` measures 4.02:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

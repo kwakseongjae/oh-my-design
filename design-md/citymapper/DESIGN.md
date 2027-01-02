@@ -343,5 +343,3 @@ page writes in short, emoji-punctuated lines.
 ### Known Gaps
 
 - **Contrast, `button-go`.** Text `#ffffff` on `#37ab2e` measures 2.99:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `pill-city`.** Text `#ffffff` on `#ffffff1a` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `input-search`.** Text `#4a4a4a` on `#00000000` measures 2.37:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

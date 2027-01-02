@@ -351,9 +351,3 @@ canvas · `#ff4e57` error · `#2ec7cc` success · `#e9c212` warning
   `#224bd2 solid 2px`."
 - "A 43px square select: `#f4f5f8` fill, `1px solid #d5d7e0`, `#1f2533` 16px/500 label,
   inverting to `#1f2533` on hover."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-contact`.** Text `#224bd2` on `#00000000` measures 3.01:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

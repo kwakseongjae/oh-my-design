@@ -423,11 +423,3 @@ Nota AI writes confident, capability-first English for engineers and technical b
 2. Roboto only
 3. Near-black text, navy titles
 4. 10px cards, soft shadow or hairline
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `blog-tag`.** Text `#3264f0` on `#3264f014` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

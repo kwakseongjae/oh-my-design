@@ -334,4 +334,3 @@ Resend’s official mission is to make human communication easier and help devel
 ### Known Gaps
 
 - **Contrast, `primary-cta`.** Text `#ffffff` on `#00a3ff` measures 2.73:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `selected-tab-panel`.** Text `#f0f0f0` on `#d6ebfd30` measures 1.07:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

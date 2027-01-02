@@ -610,4 +610,3 @@ Greeting's voice is **confident and outcome-framed**: it sells 채용 성공 (hi
 ### Known Gaps
 
 - **Contrast, `header-demo-button`.** Text `#ffffff` on `#1890ff` measures 3.24:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `promo-dialog-button`.** Text `#ffffff` on `#ffffff1f` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

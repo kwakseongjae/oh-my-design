@@ -570,4 +570,3 @@ Interpretive claims (e.g., "conventions over design innovation") are editorial r
 - **Contrast, `button-search-rent`.** Text `#ffffff` on `#ff8000` measures 2.52:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `tab-active`.** Text `#ffffff` on `#ff8000` measures 2.52:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `badge-tag`.** Text `#ff8000` on `#fff7e6` measures 2.36:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `badge-price`.** Text `#e60012` on `#00000000` measures 4.37:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

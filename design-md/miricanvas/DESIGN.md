@@ -489,10 +489,5 @@ For a public MiriCanvas-inspired CTA, use a white canvas, `#21afbf` filled actio
 ### Known Gaps
 
 - **Contrast, `primary-button`.** Text `#ffffff` on `#21afbf` measures 2.64:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-item`.** Text `#23242a` on `#00000000` measures 1.36:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-switcher-item`.** Text `#23242a` on `#00000000` measures 1.36:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `menu-trigger`.** Text `#23242a` on `#00000000` measures 1.36:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `hero-primary-cta`.** Text `#ffffff` on `#21afbf` measures 2.64:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `hero-secondary-cta`.** Text `#1c95a2` on `#ffffff` measures 3.58:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `pricing-billing-toggle`.** Text `#505462` on `#00000000` measures 2.79:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `template-search-input`.** Text `#16181d` on `#00000000` measures 1.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

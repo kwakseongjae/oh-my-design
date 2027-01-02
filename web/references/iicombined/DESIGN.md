@@ -443,13 +443,3 @@ IICOMBINED's own voice is declarative and aspirational; the Gentle Monster store
 3. Serif for titles, GentleSans 350–400 for UI
 4. 25px pills, 35px chips, 8px rectangles, 0px elsewhere
 5. No shadows; let photography carry colour and depth
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `load-more-button`.** Text `#111111` on `#00000000` measures 1.11:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `header-menu-item`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `underlined-text-action`.** Text `#111111` on `#00000000` measures 1.11:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -594,9 +594,3 @@ Linear's public language is concise, opinionated, and operational. Describe how 
 ## Agent Prompt Guide
 
 > Build a precise dark product-development surface with a `#08090a` canvas, near-white and stepped gray text, Inter Variable, restrained negative tracking, light-steel full-pill primary actions, and compact 6–8px product-preview controls. Use only verified menu-open/selected states and omit speculative workspace components.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `secondary-action`.** Text `#f7f8f8` on `#ffffff0d` measures 1.06:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

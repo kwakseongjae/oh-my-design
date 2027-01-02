@@ -475,6 +475,4 @@ Replicate's voice is **research-engineering-friendly and API-first.** "Run AI wi
 
 ### Known Gaps
 
-- **Contrast, `button-glass`.** Text `#202020` on `#00000000` measures 1.29:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `input`.** Text `#202020` on `#00000000` measures 1.29:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `status-badge`.** Text `#ffffff` on `#2b9a66` measures 3.55:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -733,12 +733,3 @@ Soomgo's voice is **plain, practical and reassuring** — the tone of a service 
 4. Pretendard, 700 headings, 600 labels
 5. 12px and 16px radii for most controls; 36px pills for region links
 6. Flat, except the sponsored cards
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `text-cta`.** Text `#693bf2` on `#00000000` measures 3.51:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `category-chip`.** Text `#1c242f` on `#00000000` measures 1.34:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

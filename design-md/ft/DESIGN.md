@@ -362,10 +362,3 @@ Not assessed as authored voice. 10,211 characters on the measured surface.
   standfirst in `#33302e`."
 - "A 28px Subscribe button: `#262a33`, white Metric 12px/700, 2px radius; focus ring
   `0 0 0 4px #fff, 0 0 0 8px #4d4845`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-signin`.** Text `#33302e` on `#00000000` measures 1.60:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `link-nav`.** Text `#33302e` on `#00000000` measures 1.60:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

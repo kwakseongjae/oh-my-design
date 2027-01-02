@@ -248,10 +248,3 @@ Not assessed as authored voice.
 - "A 45px `#0063d3` button, white 16px NS Sans, 4px radius, a 2px `#004ba0` inset bottom edge that
   fills the button on hover."
 - "A yellow `#ffc917` button with `#003082` text and a `#ffb519` edge."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-outline`.** Text `#003082` on `#00000000` measures 1.75:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `link-header`.** Text `#003082` on `#00000000` measures 1.75:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

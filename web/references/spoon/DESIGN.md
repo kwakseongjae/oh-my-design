@@ -627,6 +627,4 @@ Spoon speaks like a warm, casual community host inviting you into the room — f
 - **Contrast, `button-primary`.** Text `#ffffff` on `#ff5500` measures 3.21:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `button-golive`.** Text `#ffffff` on `#ff5500` measures 3.21:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `button-outline`.** Text `#ff5500` on `#ffffff` measures 3.21:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-ghost`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `badge-live`.** Text `#ffffff` on `#ff5500` measures 3.21:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `badge-gift`.** Text `#ffb300` on `#ffb30026` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

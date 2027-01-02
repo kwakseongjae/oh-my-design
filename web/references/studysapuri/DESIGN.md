@@ -375,9 +375,3 @@ surfaces · `#e9eeef` lines · subjects `#436fba` `#f56ca3` `#e7cc4c` `#b551e0` 
 - "A 69px sign-up button: white, `#0b41a0` 19px/700 label, 10px radius,
   `rgba(0,0,0,0.15) 0 3px 6px` shadow; hover fades to 0.9 over 0.3s."
 - "A grade pill: `#e3eefa`, `#0b41a0` 14px/700, 8px radius; hover fades to 0.7."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-login`.** Text `#0b41a0` on `#00000000` measures 2.28:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

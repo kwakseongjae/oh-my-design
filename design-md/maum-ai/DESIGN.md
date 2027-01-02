@@ -559,11 +559,3 @@ maum.ai's voice is **confident, technical and matter-of-fact**: short statements
 4. Charcoal pill for the marketing call to action
 5. 12px tiles, 10px cards, pills for the call to action
 6. Flat; 1px lines instead of shadows
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `chat-list-item`.** Text `#111111` on `#00000000` measures 1.11:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

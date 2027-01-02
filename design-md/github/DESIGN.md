@@ -1010,6 +1010,4 @@ GitHub speaks like a senior engineer writing good documentation: precise, direct
 
 ### Known Gaps
 
-- **Contrast, `button-invisible`.** Text `#0969da` on `#00000000` measures 4.04:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `icon-button`.** Text `#59636e` on `#00000000` measures 3.43:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `progress-bar`.** Text `#1f883d` on `#d1d9e0` measures 3.17:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

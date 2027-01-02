@@ -533,4 +533,3 @@ Voice samples:
 ### Known Gaps
 
 - **Contrast, `button-primary`.** Text `#ffffff` on `#21bddb` measures 2.24:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `input-text`.** Text `#000000d6` on `#0000000f` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

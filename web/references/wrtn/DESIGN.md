@@ -605,5 +605,4 @@ Wrtn's voice is **friendly, plain and generous** — AI presented as everyday he
 
 ### Known Gaps
 
-- **Contrast, `composer-textarea`.** Text `#262626` on `#00000000` measures 1.39:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `composer-send-button`.** Text `#c5c5c5` on `#f1f1f1` measures 1.53:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

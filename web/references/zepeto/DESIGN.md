@@ -643,11 +643,3 @@ ZEPETO's voice is inviting and creator-first. The web lobby speaks in short Kore
 3. Weight, not typeface, for hierarchy
 4. 8px utility, 16px cards, 24–34px pills
 5. Soft, rare shadows
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `guide-link`.** Text `#5c46ff` on `#00000000` measures 3.78:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

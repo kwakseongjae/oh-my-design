@@ -344,11 +344,3 @@ The official UI-text guideline calls for confident communication, easy-to-unders
 ## Agent Prompt Guide
 
 "Recreate the current Gangnamunni consumer-web filter area with `#ffffff` canvas, `#131517` foreground, `#697683` muted labels, and `#eff2f5` chips. Use loaded `PretendardVariable`; make chips 32px high with 9999px radius and 0px 10px padding. The small outline CTA uses 6px radius, 8px 12px padding, `#131517` text, and a 1px `#b5bfc9` border. Do not add an unobserved primary-orange CTA, shadows, or interaction states."
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `search-input`.** Text `#131517` on `#00000000` measures 1.15:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

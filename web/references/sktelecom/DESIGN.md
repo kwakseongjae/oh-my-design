@@ -437,9 +437,4 @@ For a public SK텔레콤 corporate-information composition, use the verified lan
 
 ### Known Gaps
 
-- **Contrast, `resource-download`.** Text `#1a2232` on `#00000000` measures 1.32:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `outline-title-link`.** Text `#595e6b` on `#00000000` measures 3.24:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
 - **Contrast, `top-action`.** Text `#ffffff` on `#727887` measures 4.42:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `brand-section-link`.** Text `#595e6b` on `#00000000` measures 3.24:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-menu-link`.** Text `#3a404e` on `#00000000` measures 2.02:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `content-row`.** Text `#3a404e` on `#00000000` measures 2.02:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -232,11 +232,3 @@ Not assessed as authored voice.
 - "A 36px indigo `#525199` button, white 16px/700 INGMe, 8px radius; hover adds an 8% white layer;
   focus a 2px `#335d7d` outline with a white inner ring."
 - "An orange `#ff6200` brand band on a light grey `#f0f0f0` page."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-login`.** Text `#525199` on `#00000000` measures 3.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-menu`.** Text `#333333` on `#00000000` measures 1.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `link-quick`.** Text `#525199` on `#00000000` measures 3.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

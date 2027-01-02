@@ -318,10 +318,3 @@ The current hero reads “One database for AI, apps and agents”. The earlier p
 “Create a navy product section with 40px-high, 20px-radius tabs. The selected rest appearance is white with teal 16px/700 text; the inactive appearance is cloud at 10% alpha with white 16px/500 text, increasing to 20% alpha on hover and press. Under it, use a square featured-card link with a white title, muted description, 24px padding, a 5% cloud background and the measured border/arrow interaction.”
 
 Use the evidence classes and declared type rules in §3 when expanding the layout. Substitute: none chosen.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `card-featured`.** Text `#ffffff` on `#edf2f80d` measures 1.13:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-tab-inactive`.** Text `#ffffff` on `#edf2f81a` measures 1.13:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

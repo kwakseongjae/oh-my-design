@@ -221,7 +221,3 @@ The packet establishes compact 16px public text and a square, flat investment-ca
 ### Reference Scope & Evidence
 
 This reference uses `artifacts/reference-evidence/taishinbank.json` as its only raw computed-style, font, component, and interaction evidence. The usable brand-owned visual surfaces are the public personal-banking and investment-product pages. The packet’s third capture is a Lia-Roc association page; it remains documented in `.verification.md` for auditability but is excluded from all Taishin tokens and claim paths. First-party bank materials add separate history, service, brand-evolution, integration, and fair-treatment context. getdesign and Refero were both attempted but supplied no usable competing record. The raw proof, field reconciliation, and source ledger live in `.verification.md` and `_research.md`.
-
-### Known Gaps
-
-- **Contrast, `investment-fund-card`.** Text `#212529` on `#00000000` measures 1.36:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

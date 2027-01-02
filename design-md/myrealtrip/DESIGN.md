@@ -411,8 +411,3 @@ For the selected locale control: “Use the observed selected tab only: `#101418
 ### Known Gaps
 
 - **Contrast, `primary-header-action`.** Text `#ffffff` on `#2b96ed` measures 3.14:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `header-text-button`.** Text `#666d75` on `#00000000` measures 4.01:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-sitemap-link`.** Text `#666d75` on `#00000000` measures 4.01:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-policy-link`.** Text `#666d75` on `#00000000` measures 4.01:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `about-nav-link`.** Text `#374151` on `#00000000` measures 2.04:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `about-footer-link`.** Text `#666666` on `#00000000` measures 3.66:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

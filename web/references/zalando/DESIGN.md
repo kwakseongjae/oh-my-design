@@ -277,9 +277,3 @@ pressed · `#f1f1f1` pill hover · `#5c6169` dark grey · `#6328e0` interactive 
 - "A 48px black pill button, white 16px/400 label; hover `#d2d8dd` with a black label, press
   `#b9c0c6`, focus a 30% black fill."
 - "A row of 36px white navigation pills, 16px/400 black labels, hover `#f1f1f1`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `input-search`.** Text `#000000` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

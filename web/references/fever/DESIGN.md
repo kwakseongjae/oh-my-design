@@ -225,9 +225,3 @@ Not assessed as authored voice.
 - "38px pill chips in Montserrat 14px/600: selected `#000405` with `#fafbfb` text, others white with
   a `#a7b2ba` border tinting `#fafbfb` on hover."
 - "A text field with a 2px `#0068b0` focus border and a 4px `#add4ee` glow."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-see-all`.** Text `#031419` on `#00000000` measures 1.12:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

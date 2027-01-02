@@ -237,10 +237,3 @@ charcoal · `#f7f9f8` ground · `#5b68f6` promo · `#eb4755` danger
 - "A 48px green `#2b8659` pill, white 18px/650 Inter; hover `#18784c`; pressed scale 0.97; focus a
   2px `#2a9c64` outline."
 - "A 32px charcoal `#2f313f` header pill lifting to `#414a55`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `button-app-soft`.** Text `#000a07a0` on `#01221211` measures 1.18:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `button-ghost`.** Text `#2f313f` on `#00000000` measures 1.63:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

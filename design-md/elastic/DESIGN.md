@@ -207,9 +207,3 @@ Source-grounded examples of the documentation’s framing are “Setup,” “St
 ## Agent Prompt Guide
 
 For a public EUI documentation-local surface, use a `#ffffff` canvas, `#1d2a3e` foreground, Inter at the measured 14px body/control sizes, a `#0b64dd` solid action, `#cad3e2` hairlines, and 4px control corners. Retain the sidebar category as a flat 14px/500 list row. Do not call this Elastic marketing, Kibana product UI, or an authenticated application surface; omit all unmeasured interactive and responsive behavior.
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `docs-sidebar-category`.** Text `#1d2a3e` on `#00000000` measures 1.45:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

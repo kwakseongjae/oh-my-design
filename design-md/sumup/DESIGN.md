@@ -259,9 +259,3 @@ Not assessed as authored voice.
 - "A 48px button: `#1e1c1c`, `#fbfbf9` 17px/550 SumUp Narrow, 12px radius; hover `#3f3a3a`; focus
   `0 0 0 2px #fbfbf9, 0 0 0 4px #1e1c1c`."
 - "An outlined button: `#fbfbf9`, `1px solid #d0cdc3`, `#1e1c1c` label; hover `#f0eee7`."
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `link-nav`.** Text `#1e1c1c` on `#00000000` measures 1.24:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.

@@ -536,11 +536,3 @@ IGAWorks' voice is **confident, technical, and evidence-first** — an infrastru
 5. Radius: 12px CTAs/cards, 8px inputs, full pills for badges
 6. Heading color is `#1a1d23` ink, body is `#373f49` slate — never pure black
 7. Red (`#ef4343`) and green (`#17cf63`) are data/status accents, echoing the logo dots
-
----
-
-## Governance
-
-### Known Gaps
-
-- **Contrast, `accent-badge`.** Text `#ef4343` on `#ef43431a` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
