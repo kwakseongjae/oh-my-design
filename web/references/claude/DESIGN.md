@@ -218,7 +218,7 @@ components:
     rounded: 9.6px
     height: 44px
     size: 390px x 44px
-    typography: 17px / 500 / anthropicSans
+    typography: 17px / 500
     pressed: scale 0.985
     focus: 'outline 2px solid #c46849, offset 2px'
     use: The lower button of the sign-up card on the public site, with rounder corners than the main button. Pressed, it shrinks a little and its words are underlined.
@@ -230,7 +230,7 @@ components:
     rounded: 10px
     height: 36px
     size: 262px x 36px
-    typography: 16px / 400 / anthropicSans
+    typography: 16px / 400
     focus: 'fg #141413, outline 2px solid #154c92, offset 4px'
     use: The sand-coloured button at the foot of a card on the company's site, with an arrow after the words. Read on a phone, in keyboard focus it has a dark blue ring.
 fonts:
@@ -545,7 +545,7 @@ On a phone the footer of the company's site is a list of groups that open: grey 
 
 ### Main button and field
 
-- Field "오늘 무엇을 도와드릴까요?", the field in the footer of claude.com, 222 × 25px, desktop: hover: no change; focus: line of its box #c46849, ring 1px solid #c46849 2px away.
+- Field "오늘 무엇을 도와드릴까요?", the field in the footer of claude.com, 222 × 25px, desktop: hover: no change; focus: line of its box #c46849, ring of its box 1px solid #c46849 2px away.
 - Button "Claude 사용해 보기", the black button of a plan card on claude.com, 306 × 40px, phone: pressed: no change; focus: ring 2px solid #c46849 4px away.
 - Button "Read announcement", the sand-coloured button of a card on anthropic.com, 262 × 36px, phone: pressed: no change; focus: letters foreground, ring 2px solid #154c92 4px away.
 

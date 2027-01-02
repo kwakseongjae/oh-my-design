@@ -147,7 +147,7 @@ components:
     rounded: 12px
     height: 46px
     size: 330px x 46px
-    typography: 15px / 700 / duolingo-sans
+    typography: 15px / 700
     hover: filter brightness(1.1)
     shadow: '#58a700 0px 4px 0px 0px'
     pressed: shadow none, translateY(4px), filter brightness(1.1)
@@ -160,7 +160,7 @@ components:
     rounded: 12px
     height: 48px
     size: 330px x 48px
-    typography: 15px / 700 / duolingo-sans
+    typography: 15px / 700
     hover: filter brightness(0.9)
     shadow: '#e5e5e5 0px 2px 0px 0px'
     pressed: shadow none, translateY(2px), filter brightness(0.9)

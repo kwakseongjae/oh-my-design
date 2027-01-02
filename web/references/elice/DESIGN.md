@@ -14,6 +14,10 @@ colors:
   tile-blue: '#2f5efb'
   tile-magenta: '#b853ea'
   tile-sky: '#03a9f4'
+  surface-soft: '#f3f5f8'
+  control-edge: '#d6dae1'
+  discount: '#c62828'
+  required: '#ef5350'
 typography:
   display:
     fontSize: 48px
@@ -25,6 +29,8 @@ typography:
     fontWeight: 500
     lineHeight: 1.2
     use: Home statistics and section heads (h3), Elice DX Neolli, tracking -2.4%
+    letterSpacing: '-2.4px'
+    fontFamily: Elice DX Neolli
   subsection:
     fontSize: 32px
     fontWeight: 500
@@ -40,16 +46,19 @@ typography:
     fontWeight: 500
     lineHeight: 1.5
     use: Page body, card copy and footer menu links, Pretendard
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
   button:
     fontSize: 14px
     fontWeight: 600
     lineHeight: 1.71
     use: Header and hero action labels, Pretendard (24px line)
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
   button-large:
     fontSize: 15px
     fontWeight: 700
     lineHeight: 1.6
     use: Closing-band action labels, Pretendard (24px line)
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
   button-small:
     fontSize: 13px
     fontWeight: 600
@@ -60,6 +69,7 @@ typography:
     fontWeight: 600
     lineHeight: 1.25
     use: Product tabs on the pricing page, Pretendard (17.5px line)
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
   toggle:
     fontSize: 13px
     fontWeight: 700
@@ -80,6 +90,100 @@ typography:
     fontWeight: 500
     lineHeight: 1.5
     use: Status tags (모집 중, 채용 중), Pretendard (16.5px line)
+  hero:
+    fontSize: 56px
+    fontWeight: 300
+    lineHeight: 56px
+    fontFamily: Elice DX Neolli, sans-serif
+    use: the thin words of the large line on the first screen, on a desktop
+  hero-strong:
+    fontSize: 56px
+    fontWeight: 500
+    lineHeight: 56px
+    fontFamily: Elice DX Neolli, sans-serif
+    use: the heavier word in that line
+  page-title-phone:
+    fontSize: 26px
+    fontWeight: 500
+    lineHeight: 33.8px
+    letterSpacing: '-2.4px'
+    fontFamily: Elice DX Neolli
+    use: title of a page on a phone
+  card-name:
+    fontSize: 24px
+    fontWeight: 500
+    lineHeight: 31.2px
+    letterSpacing: '-1px'
+    fontFamily: Elice DX Neolli
+    use: name at the head of the two outlined cards
+  product-line:
+    fontSize: 24px
+    fontWeight: 600
+    lineHeight: 31.2px
+    letterSpacing: '-1px'
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
+    use: two lines beside a product, name of a plan
+  product-line-phone:
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 26px
+    letterSpacing: '-1px'
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
+    use: the same two lines on a phone
+  plan-name:
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 27px
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
+    use: name of a machine in the price table
+  plan-text:
+    fontSize: 18px
+    fontWeight: 500
+    lineHeight: 27px
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
+    use: text of a plan
+  story-title:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 24px
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
+    use: title of a customer story on a phone
+  small:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 19.6px
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
+    use: lines under a headline, small print of a plan
+  course-title:
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 18.2px
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
+    use: title of a course, page numbers
+  table-note:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 17.52px
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
+    use: code of a machine, the price before a discount
+  discount:
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 17.52px
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
+    use: rate of a discount
+  course-label:
+    fontSize: 11px
+    fontWeight: 700
+    lineHeight: 15.18px
+    fontFamily: Pretendard, sans-serif
+    use: label on a course
+  course-note:
+    fontSize: 11px
+    fontWeight: 500
+    lineHeight: 14.52px
+    fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
+    use: level, length and language of a course
 rounded:
   button: 8px
   button-large: 10px
@@ -87,6 +191,8 @@ rounded:
   tag: 4px
   card: 24px
   tile: 12px
+  story: 20px
+  plan: 16px
 spacing:
   button-y: 8
   button-x: 16
@@ -102,7 +208,6 @@ components:
     padding: 8px 16px
     height: 40px
     typography: 14px / 600 / 24px Pretendard
-    states: rest on all three captured pages; the collector recorded no hover, pressed or focus frame for this control, so no state value is declared
     use: 무료로 시작하기 in the header of home and the pricing page at home::[data-omd-capture="8"], 120 x 40 (MuiButton-contained, colorSecondary)
     pressed: 'bg #4d4d4d (:hover + :active)'
     focus: 'bg #4d4d4d, browser default focus ring (outline auto) on :focus-visible'
@@ -120,13 +225,14 @@ components:
     type: button
     backgroundColor: transparent
     textColor: '#212121'
-    border: 1px rgba(33,33,33,0.5)
+    border: '1px solid #d6dae1'
     rounded: 8px
-    padding: 7px 15px
     height: 40px
-    typography: 14px / 600 / 24px Pretendard
-    states: rest; the recorded hover and pressed frames were read mid-change, so no state value is declared
-    use: 도입문의 in the header at home::[data-omd-capture="7"], 80 x 40 (MuiButton-outlined, colorSecondary)
+    size: 80.4px x 40px
+    typography: 14px / 600 / Pretendard
+    hover: 'bg rgba(33, 33, 33, 0.04), border #bec4cd'
+    pressed: 'bg rgba(33, 33, 33, 0.3), border #bec4cd'
+    use: 'Beside the filled button at the right of the top bar: no fill, a thin grey edge and near-black words.'
   hero-outline-button:
     type: button
     backgroundColor: transparent
@@ -163,11 +269,11 @@ components:
     backgroundColor: '#212121'
     textColor: '#ffffff'
     rounded: 10px
-    padding: 11px 20px
     height: 46px
-    typography: 15px / 700 / 24px Pretendard
-    states: rest only; no state frame
-    use: '무료로 시작하기 in the closing band of the pricing page at surface-2::[data-omd-capture="28"], 134 x 46; the home closing band repeats it with a #ffffff fill and #191f28 label'
+    size: 358px x 46px
+    typography: 15px / 700 / Pretendard
+    pressed: 'bg #4d4d4d'
+    use: Near-black with bold white words. Under the form on a phone it takes the full width; at the foot of the home page a white one stands in its place. Pressed on a phone it turns a dark grey.
   large-outline-button:
     type: button
     backgroundColor: transparent
@@ -188,7 +294,7 @@ components:
     height: 44px
     typography: 14px / 600 / 17.5px Pretendard
     selected: 'fg #7353ea on the Mui-selected tab (capture 9)'
-    states: selected read from rest values (capture 9 against 10); the recorded hover and pressed frames are not declared because their settling was not confirmed
+    states: The chosen tab has violet words; the others are dark grey. Nothing else was seen to settle.
     use: Product tabs on the pricing page (엘리스AI클라우드, ECI) at surface-2::[data-omd-capture="10"]
   segmented-toggle:
     type: toggle
@@ -249,19 +355,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Elice (엘리스) is 엘리스그룹, a Korean company founded in 2015 that now calls itself an "AI 풀스택 기업" — an AI full-stack company. Its newsroom divides the business into two halves: AX (AI transformation), which covers industry AX solutions, the learning platform 엘리스LXP for training AI talent of every age and the Helpy series of AI agents; and AI Cloud, which covers the AI PMDC mobile modular data centre, the ECI cloud-infrastructure OS and 엘리스AI클라우드. On 2026-08-21 the same newsroom announced that the company had filed its securities registration for a KOSDAQ listing. The brand page explains the logo in two parts: text drawn in a programming font stands for Elice's technical skill and problem solving, and the irregular shape around it stands for possibilities and opportunities not yet defined — under the line "기회와 가능성을 만들어내는 기술". Elice also gives away three typefaces of its own, among them 엘리스 DX널리체, which is named for spreading the value of DX "널리" (widely).
+White pages with near-black buttons; violet runs into blue on the first screen and through the large numbers, and marks what is chosen.
 
-The captured pages of elice.io read as a quiet, near-monochrome frame. Body text is a blue-black `#191f28` on a white `#ffffff` page, and the header actions are drawn in near-black `#212121`: a filled 무료로 시작하기, an outlined 도입문의 and text menu buttons, all 40px tall with an 8px radius. In the hero the same pair turns inverse — a white `#ffffff` action with a `#191f28` label and a white-bordered outline. Headings are set in Elice DX Neolli at weight 500 with −2.4% tracking. Violet `#7353ea` enters on the Elice Cloud pricing page, where it marks the selected product tab and the 가격 문의 links, and it is one of four product icon colours next to blue `#2f5efb`, magenta `#b853ea` and sky `#03a9f4`. Surfaces are flat: cards take a 1px `#e9ebf0` border and a 24px radius, and the only shadow on the captured pages sits under the selected option of the pricing page's GPU, NPU and CPU switch.
+Elice teaches and tests people in AI and rents out the machines that AI runs on. Its home opens on a wide band that runs from violet to blue, with fine pale waves, one light white line of words and two small buttons. Below it the page turns white and quiet: numbers, two outlined cards, then one row for each product with a coloured tile, two bold lines and a picture of the product. News stands on a near-black section, and another dark band with fine waves closes the page. On a phone the same things stand below each other.
 
-**Key Characteristics:**
-- Near-black `#212121` fills the contained primary action (무료로 시작하기) on light backgrounds on every captured page
-- Violet `#7353ea` for the selected pricing tab and the 가격 문의 links, not for action fills
-- Elice DX Neolli headings at weight 500 (48px, 40px, 32px) with −2.4% tracking at 48px and 40px
-- Pretendard for body and interface text, weight 500 in the body
-- Radii of 8px (actions), 10px (large actions), 6px (small buttons and toggles), 4px (tags and menu items), 12px (icon tiles) and 24px (cards)
-- Four product icon colours: `#7353ea`, `#2f5efb`, `#b853ea`, `#03a9f4`
-- Flat surfaces separated by `#e9ebf0` borders; one soft shadow, on the selected toggle
-- A header pair — filled and outlined — that repeats on every captured page and inverts over the hero
+- The large line on the first screen is thin. One word in it is heavier and stands in a pale outlined box.
+- Each product has its own small tile with a white sign: violet, blue, magenta or sky blue.
+- Cards are white with a thin pale edge and large round corners, and have no shadow.
+- In the library each course has a pale lavender cover with its title set into the picture.
+- The price page is plainer: thin lines between the rows, no fill, and violet words for a price one has to ask for.
+
+This is our reading of the screens, not the company's own words.
+
+Read signed out on 2 January 2027: on a desktop the home page and the prices of the cloud; on a phone the home page, the library of courses, the customer stories and the page to ask about adopting Elice. The learning platform, the test tool and the cloud itself stand behind a sign-in and were not read. Nothing was typed or sent. The fields of the forms are not among the components below. Names of customers and courses and amounts that stood on the pages are left out.
 
 ### Primary tasks
 
@@ -299,7 +405,39 @@ Type is part of the brand's public offer. 엘리스 디지털 배움체 is given
 
 ## Colors
 
-Every token below was read by the deterministic collector on 2026-09-30 from https://elice.io/ko and the Elice Cloud pricing page (https://elice.io/ko/cloud/pricing, which lands on /ko/cloud/pricing/ai-cloud).
+The colours under Primary, Accent, Neutral & Surface, Text, Status and Product icon tiles were read on 30 September 2026 from https://elice.io/ko and the Elice Cloud pricing page (https://elice.io/ko/cloud/pricing, which lands on /ko/cloud/pricing/ai-cloud). "By role" says where each was seen on 2 January 2027.
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): the page, cards and the filled button on the first screen
+- `primary` (`#212121`): the filled button, the news section, the label of a recommended course
+- `rgba(102, 113, 126, 0.04)`: head of the price table, cards of the customer stories on the home page
+- `surface-soft` (`#f3f5f8`): the lower half of the first card of the customer stories
+- `rgba(133, 103, 254, 0.08)`: the page number one is on
+- `success-tint` (`#dfebe0`): ground of the small labels in the footer menu
+
+**Text**
+- `ink` (`#191f28`): most text
+- `slate` (`#343e4b`): titles of cards and plans, tabs that are not chosen
+- `muted` (`#66717e`): text under titles, notes, address lines
+- `rgba(25, 31, 40, 0.38)`: small print of the prices, group names in the footer
+- `rgba(0, 0, 0, 0.54)`: a place of the switch that is not chosen
+
+**Lines**
+- `hairline` (`#e9ebf0`): edges of cards, lines between rows
+- `control-edge` (`#d6dae1`): edges of outlined buttons and of fields
+
+**Accents**
+- `accent` (`#7353ea`): the chosen tab, names of plans, words to tap in the price table
+- `tile-magenta` (`#b853ea`): tile of the assistant products
+- `tile-blue` (`#2f5efb`): tile of the test product
+- `tile-sky` (`#03a9f4`): tiles of the cloud products on the home page
+
+**Status**
+- `success-deep` (`#1b5e20`): words of the small labels in the footer menu
+- `discount` (`#c62828`): rate of a discount in the price table
+- `required` (`#ef5350`): star beside a field that has to be filled in
 
 ### Primary
 - **Action Black** (`#212121`): The fill of 무료로 시작하기 in the header of every captured page and of the large 무료로 시작하기 that closes the pricing page — five filled actions in the colour census, all this colour. It is also the text of the header menu buttons and of the outlined 도입문의. It is the primary because it is the colour the product renders in its primary action role. Violet `#7353ea` was considered and is the accent instead: on the captured pages it never fills an action; it colours the selected tab and the 가격 문의 links and fills one of the icon tiles. The home page's MUI button variables read `--variant-textColor: #7353ea` and `--variant-outlinedColor: #7353ea` (headless survey, 2026-09-30), which shows the theme keeps violet for text and outlined buttons, while every filled action on a light background uses the `colorSecondary` near-black; over the hero, the filled action is `colorPrimary` in white.
@@ -336,7 +474,7 @@ Every token below was read by the deterministic collector on 2026-09-30 from htt
   - **엘리스 디지털 코딩체**: a fixed-width face tuned from 디지털 배움체 for programming, also SIL Open Font License, also owned by (주)엘리스.
   - **엘리스 디지털 배움체**: a free title face. Its PDF says it follows the "Open Font License", © 2016–2021, and forbids selling the font files or redistributing modified versions.
 - **Declared only (no visible use)**: `Elice Digital Baeum` and `Elice Digital Coding`, declared from `cdn-front-door.elice.io`, and `gitlab_mono`, declared through next/font — 0 observed uses each.
-- **Unresolved**: the family name "Pretendard Variable", which 1,267 elements request first; no token is made from it. The language icon button computes Arial, a system face (one per captured page), and it is not a token.
+- **Unresolved**: the family name "Pretendard Variable", which most elements request first. No loaded face carries it; the letters one sees are those of Pretendard, the next name in the stack. The language icon button computes Arial, a system face (one per captured page), and it is not a token.
 
 ### Hierarchy
 
@@ -363,6 +501,20 @@ Every token below was read by the deterministic collector on 2026-09-30 from htt
 
 ## Layout
 
+### Columns and margins
+
+- elice.io/ko, 1440 wide: content 1280px; 80px from the edge; pictures covered 37% of the page when it was read
+- elice.io/ko, 390 wide: content 358px; 16px from the edge; pictures covered 31% of the page when it was read
+- elice.io/ko/ax/marketplace, 390 wide: content 358px; 16px from the edge; 32px between blocks; pictures covered 28% of the page when it was read
+- elice.io/ko/resources/case-study, 390 wide: content 358px; 16px from the edge; 24px between blocks; pictures covered 40% of the page when it was read
+- elice.io/ko/contact, 390 wide: content 358px; 16px from the edge; 24px between blocks; pictures covered 2% of the page when it was read
+- elice.io/ko/cloud/pricing/eci, 1440 wide: content 1200px; 120px from the edge; pictures covered less than 1% of the page when it was read
+
+### Pictures
+
+- Drawing, in First screen; Card of a field of business; Course in the library, phone: Flat and soft drawings in violet, magenta and blue: slanted tiles, round signs, fine waves.
+- Photo, in Customer story, phone: Photos of buildings, rooms and screens, set beside one plain colour.
+
 ### Spacing System
 - Actions: 8px vertical, 16px horizontal padding at 40px; 11px 20px at 46px
 - Card content: 32px padding
@@ -370,7 +522,7 @@ Every token below was read by the deterministic collector on 2026-09-30 from htt
 - Logo strip: 32px between logos
 
 ### Grid & Container
-- A 40px header with menu buttons on the left and the 도입문의 / 무료로 시작하기 pair on the right, on every captured page.
+- A top bar with menu buttons on the left and the 도입문의 / 무료로 시작하기 pair on the right, each control 40px tall, on every page read on a desktop.
 - Home runs from the hero into a logo strip, statistics (13,000 +, 2,810,000명 +), outlined cards, product sections with icon tiles, case-study cards, a press section (언론 속의 엘리스), a security section and a closing band with the inverse action pair.
 - The pricing page stacks a 48px title, the product tabs, 40px plan headings, the GPU, NPU and CPU switch and pricing tables, then a closing band with the filled and outlined large actions.
 
@@ -384,12 +536,14 @@ Every token below was read by the deterministic collector on 2026-09-30 from htt
 - 8px: header and hero actions, product tabs
 - 10px: large closing actions
 - 12px: icon tiles on home
+- 16px: plans on the price page
+- 20px: customer stories on a phone
 - 24px: outlined cards
 
 ### Responsive Behavior
 
 #### Breakpoints
-Only the 1440 × 900 desktop viewport was captured. No breakpoint was measured.
+Not measured. Pages were read at 1440px and at 390px only.
 
 #### Touch Targets
 - Header and hero actions: 40px tall
@@ -399,7 +553,7 @@ Only the 1440 × 900 desktop viewport was captured. No breakpoint was measured.
 - Footer menu items: 40px
 
 #### Collapsing Strategy
-- Not measured at other widths.
+- At 390px the top bar keeps the logo and a menu sign, the line on the first screen breaks into three, and cards and products stand below each other (read on 2 January 2027).
 
 #### Image Behavior
 - Product icon tiles keep their square shape at 32px and 24px; no image treatment was measured beyond that.
@@ -424,15 +578,170 @@ Measured values the DESIGN.md token grammar cannot carry, kept verbatim:
 
 The collector reads computed style, not animation, so no duration or easing is measured. The hover frames it recorded for the header buttons caught the background partway through a change, which shows the actions animate their states without timing them. The logo strip near the top of home is built as a LogoLoop component, whose name indicates a looping strip; its timing was not measured. Treat motion as unspecified rather than borrowing values, and honour `prefers-reduced-motion` in any build.
 
-<!--
-Sources — 2026-09-30 promotion to Verified v2
-- Tokens and §4: artifacts/reference-evidence/elice.json (capturedAt 2026-09-30T07:52:30.952Z), deterministic collector, 1440x900, logged out: https://elice.io/ko (the frontmatter homepage https://elice.io lands there) and https://elice.io/ko/cloud/pricing (lands on /ko/cloud/pricing/ai-cloud; the bundle records it twice, as surface-2 and surface-3, and claims cite surface-2). The route /ko/ax/lxp was excluded because it hangs the collector; academy.elice.io was not captured.
-- Labels (무료로 시작하기, 도입문의, 엘리스AI클라우드, GPU, 가격 문의, 모집 중) and the MUI button variables come from a headless survey of the same two pages on 2026-09-30 (ko-KR, 1440x1000), matched to captures by class, size and position.
-- §1, §2 brand assets, §3, §10, §11: https://elice.io/ko/resources/brand, https://elice.io/ko/resources/newsroom/elice-kosdaq-ipo-submission (datePublished 2026-08-21) and the three licence PDFs, opened 2026-09-30. These supply narrative and licence facts, never a token.
-- Personas are fictional archetypes. Interpretive readings are marked editorial.
--->
-
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Top bar
+
+Stays at the head of the page on a desktop: the logo, five places of the menu, three of them with an arrow that opens, then the sign for languages, an outlined and a near-black button and the words to sign in. On a phone only the logo and a menu sign are left.
+
+- part: 1440px × 65px · pad 0px 120px 0px 104px · gap 9px · pushed apart after 4 · row · fill canvas · line 0 | 0 | 1px solid hairline | 0
+  - logo (combined): 98.9px × 32px
+  - row: gap 29px · 40px after the one before
+    - 3 × row: gap 9px
+      - text "엘리스AX | 엘리스클라우드 | 리소스": button · primary
+      - icon (chevron-down, regular): 11px × 6.5px · primary
+  - text "블로그": button · primary · 28.5px after the one before
+  - text "고객 사례": button · primary · 32px after the one before
+  - icon (globe, fill): 15.5px × 16px · primary
+  - box: 80.4px × 40px · content in the middle · row · line 1px solid control-edge · corner 8px · 18.5px after the one before
+    - text "도입문의": button · primary
+  - box: 120px × 40px · content in the middle · row · fill primary · corner 8px
+    - text "무료로 시작하기": button · canvas
+  - text "로그인": button · primary · 26px after the one before
+
+### First screen
+
+Under the top bar: a wide band that runs from violet at the left to light blue at the right, with fine pale waves across its middle and in two corners. One large thin white line stands in the middle, its second word heavier and in a pale box, and under it a white and an outlined button. On a phone the same words take three lines, and the violet begins outside the window.
+
+- part: 1440px × 480px · pad 150.4px 0px 146px · content in the middle · gap 52px · fill radial-gradient(2100px 2350px at -240px 0px, rgba(115, 83, 234, 0.97) 0%, rgba(87, 105, 237, 0.97) 25%, rgba(59, 126, 239, 0.97) 50%, rgba(31, 148, 242, 0.97) 75%, rgba(17, 158, 243, 0.97) 87.5%, rgba(3, 169, 244, 0.97) 100%), radial-gradient(2100px 2350px at 0% 0%, rgb(115, 83, 234) 0%, rgb(87, 105, 237) 25%, rgb(59, 126, 239) 50%, rgb(31, 148, 242) 75%, rgb(17, 158, 243) 87.5%, rgb(3, 169, 244) 100%)
+  - row: gap 16px · centre
+    - text (first words): hero · canvas
+    - box: 243.7px × 91.2px · content in the middle · row · fill linear-gradient(90deg, color(display-p3 0.451 0.325 0.918 / 0.12) 0%, color(display-p3 0.31 0.765 0.969 / 0.12) 100%) · corner 8px · shadow rgba(255, 255, 255, 0.9) 1px 1px 1px -1px inset, rgba(255, 255, 255, 0.9) -1px -1px 1px -1px inset, rgba(255, 255, 255, 0.08) 0px 0px 1px 1px inset
+      - text (word in the box): hero-strong · canvas
+    - text (last words): hero · canvas
+  - row: gap 16px · centre
+    - box: 120px × 40px · content in the middle · row · fill canvas · corner 8px
+      - text "무료로 시작하기": button · ink
+    - box: 80.4px × 40px · content in the middle · row · line 1px solid canvas · corner 8px
+      - text "도입문의": button · canvas
+  - picture (drawing: fine pale waves, wide, by the company): 931.1px × 470.9px · laid under at bottom 0px right 159.2px
+
+### Card of a field of business
+
+One of two cards that stand side by side near the top of the home page: a name, two grey lines, and a drawing of slanted tiles that fills the foot of the card. 2 stand beside each other, 24px apart.
+
+- part: 522px × 353.2px · pad 32.4px 1px 1px · gap 8px · fill canvas · line 1px solid hairline · corner 24px
+  - text (name of the field): card-name · slate · set in 32px 32px
+  - text (what it covers): body · muted · 2 lines · set in 32px 32px
+  - picture (drawing: slanted tiles with white signs, wide, by the company): full × 200px · corner 0px 0px 24px 24px · 32.5px after the one before
+
+### Product on the home page, phone
+
+Each product has a band of its own over the full width, closed by a thin line: a coloured tile with a white sign and the name, two bold lines, words to tap with an arrow, and a picture of the product that is cut off at the foot. The ground takes a hint of the colour of the tile. On a desktop the picture stands at the right.
+
+- part: 390px × 381.2px · pad 32px 16px 1px · gap 24px · fill linear-gradient(99.77deg, rgba(184, 83, 234, 0.02) 0%, rgba(184, 83, 234, 0.1) 100%) · line 0 | 0 | 1px solid hairline | 0
+  - row: gap 8px
+    - box: 32px × 32px · content in the middle · row · fill tile-magenta · corner 12px
+      - icon (sparkles, fill): 16px × 16px · canvas
+    - text (name of the product): 15px/500 line 22.5px · ink
+  - text (what it is for): product-line-phone · ink · 2 lines
+  - row: gap 13px · set in 16px · 32px after the one before
+    - text "더 알아보기": button · primary
+    - icon (chevron-right, light): 8px × 14px · primary
+  - picture (drawing: app window behind tiles, wide, by the company): full × 160.2px
+
+### Course in the library, phone
+
+Two stand side by side on a phone, without an edge: a lavender cover that has the title of the course in the picture, a near-black label with a star on a recommended one, sometimes the number of people beside it, the title on up to two lines and a grey line with level, length and language. 2 stand beside each other, 12px apart.
+
+- part: 173px × 204.2px · pad 0px 0px 8.7px · gap 12px · fill canvas
+  - picture (drawing: lavender cover, wide, by the company): full × 97.3px · corner 4px
+  - row: gap 9px
+    - box: 62.6px × 20px · content in the middle · gap 3px · row · fill primary · corner 4px
+      - icon (star, fill): 11px × 11px · canvas
+      - text (label): course-label · canvas
+    - icon (user, fill): 11px × 11.5px · #000000
+    - text (people): course-label · #000000 · 2px after the one before
+  - text (course title): course-title · ink · 2 lines · 7.4px after the one before
+  - text (level, length, language): course-note · muted · 7.8px after the one before
+
+### Page numbers, phone
+
+Under the list of courses on a phone: five numbers, three dots and the last one between two arrows. The number one is on stands on a pale violet disc; the arrow that leads nowhere is paler. Under the customer stories all seven numbers stand in a row, without dots.
+
+- part: 342px × 32px · content in the middle · gap 30px · row
+  - icon (chevron-left, bold): 6.5px × 10px · #a8aaad
+  - box: 32px × 32px · pad 6.3px 6px 7.5px · fill rgba(133, 103, 254, 0.08) · corner round · 19px after the one before
+    - text (page one is on): course-title · ink · centre
+  - 4 × text (page): course-title · ink · 18.1px after the one before
+  - text "…": course-title · ink · 28.9px after the one before
+  - text (last page): course-title · ink · 26px after the one before
+  - icon (chevron-right, bold): 6.5px × 10px · ink · 28px after the one before
+
+### Customer story, phone
+
+One below the other on a phone: a picture with round corners, its larger left part in one plain colour, pale or deep, with a line of words and a mark of the customer set into it, and a photo at the right; then the name of the product in grey and the title on up to two lines. 24px to the one below.
+
+- part: 358px × 311.6px · pad 0px 0px 20.5px · gap 19px · corner 20px
+  - picture (photo: pale colour and a photo, wide, by the company): full × 201.4px · corner 16px
+  - text (product): course-title · muted
+  - text (story title): story-title · ink · 2 lines · 4.1px after the one before
+
+### Large button
+
+Near-black with bold white words. Under the form on a phone it takes the full width; at the foot of the home page a white one stands in its place. Pressed on a phone it turns a dark grey.
+
+- part: 358px × 46px · pad 11px 20px · fill primary · corner 10px
+  - text "도입 문의하기": button-large · canvas · centre
+
+### Outlined button of the top bar
+
+Beside the filled button at the right of the top bar: no fill, a thin grey edge and near-black words.
+
+- part: 80.4px × 40px · content in the middle · row · line 1px solid control-edge · corner 8px
+  - text "도입문의": button · primary
+
+### Tabs of the price page
+
+Two products of the cloud under the title of the page on a desktop. The chosen one is violet, the other dark grey; no line stands under them.
+
+- part: 157.1px × 46px · pad 12.6px 8px 16px 23.1px · pushed apart · row
+  - text "ECI": tab · accent
+  - text "AI 클라우드": tab · slate
+
+### Plan with a coloured foot
+
+One of three plans side by side on a desktop: its name in violet, a line that sums it up, and what it offers with a tick. This one has a foot that runs from violet to blue with one more line in white.
+
+- part: 384px × 245px · pad 32.9px 1px 1px · gap 2px · fill canvas · line 1px solid hairline · corner 16px
+  - text (name of the plan): product-line · accent · set in 32px
+  - text (in one line): plan-text · slate · set in 32px 32px
+  - row: gap 10px · set in 33.5px · 24px after the one before
+    - icon (check, bold): 21px × 15px · slate
+    - text (what it offers): plan-text · slate
+  - box: full × 43.6px · pad 11.2px 32px 12.8px · fill linear-gradient(90deg, rgb(150, 105, 255) 0%, rgb(0, 148, 255) 100%) · corner 0px 0px 16px 16px · 56.2px after the one before
+    - text (line on the foot): small · canvas · centre
+
+### Row of the price table
+
+On a desktop one machine takes one row: a grey code over its name, three sizes, two prices with the rate of the discount and the old price struck through above them, and violet words to ask for a third. A thin line closes the row.
+
+- part: 1200px × 81.5px · row
+  - box: 293.5px × 81.5px · pad 15.7px 16px 16.5px · gap 5px · line 0 | 0 | 1px solid hairline | 0
+    - text (code): table-note · rgba(25, 31, 40, 0.38)
+    - text (name of the machine): plan-name · slate
+  - box: 133.6px × 81.5px · pad 28.3px 16px 29.2px · line 0 | 0 | 1px solid hairline | 0
+    - text (memory of the cards): body · ink
+  - box: 144.1px × 81.5px · pad 28.3px 16px 29.2px · line 0 | 0 | 1px solid hairline | 0
+    - text (cores): body · ink
+  - box: 134.8px × 81.5px · pad 28.3px 16px 29.2px · line 0 | 0 | 1px solid hairline | 0
+    - text (memory): body · ink
+  - box: 183.2px × 81.5px · pad top 17.2px bottom 18.5px left 16px · gap 4px · line 0 | 0 | 1px solid hairline | 0
+    - row: gap 4px
+      - text (first discount): discount · discount
+      - text (price before): table-note · rgba(25, 31, 40, 0.38) · line-through
+    - text (price): body · ink
+  - box: 183.6px × 81.5px · pad top 17.2px bottom 18.5px left 16px · gap 4px · line 0 | 0 | 1px solid hairline | 0
+    - row: gap 4px
+      - text (second discount): discount · discount
+      - text (second price before): table-note · rgba(25, 31, 40, 0.38) · line-through
+    - text (second price): body · ink
+  - box: 127.2px × 81.5px · pad 28.3px 16px 29.2px · line 0 | 0 | 1px solid hairline | 0
+    - text "가격 문의": body · accent
 
 ### Buttons
 
@@ -443,7 +752,7 @@ Sources — 2026-09-30 promotion to Verified v2
 - Padding: 8px 16px
 - Height: 40px
 - Font: 14px / 600 / 24px Pretendard
-- States: rest on all three captured pages; no hover, pressed or focus frame was recorded for it, and no state value is declared
+- States: under the pointer it turns black, pressed dark grey (read on a desktop on 2 January 2027); in keyboard focus it has the pressed colour and the browser's own ring (16 October 2026)
 - Use: 무료로 시작하기 at the right of the header on home and the pricing page, 120 × 40
 
 **Primary action over the hero**
@@ -459,12 +768,12 @@ Sources — 2026-09-30 promotion to Verified v2
 **Outlined action**
 - Background: transparent
 - Text: `#212121`
-- Border: 1px rgba(33,33,33,0.5)
+- Border: a thin solid edge in `control-edge`, read on 2 January 2027; on 30 September 2026 it was 1px rgba(33,33,33,0.5)
 - Radius: 8px
 - Padding: 7px 15px
 - Height: 40px
 - Font: 14px / 600 / 24px Pretendard
-- States: rest; its hover and pressed frames were read mid-change and are not declared
+- States: under the pointer a faint dark veil and a slightly darker edge, pressed a deeper veil (read on a desktop on 2 January 2027)
 - Use: 도입문의 in the header, 80 × 40
 
 **Outlined action over the hero**
@@ -497,10 +806,9 @@ Sources — 2026-09-30 promotion to Verified v2
 
 **Large actions (closing bands)**
 - Filled: `#212121` background, `#ffffff` label, 10px radius, 11px 20px padding, 134 × 46, 15px / 700 / 24px Pretendard — 무료로 시작하기 closing the pricing page
-- Outlined: transparent, `#212121` label, 1px rgba(33,33,33,0.5) border, 10px radius, 10px 19px padding, 92 × 46 — 도입문의 beside it
+- Outlined: transparent, `#212121` label, a thin edge in `control-edge` (1px rgba(33,33,33,0.5) on 30 September 2026), 10px radius, 10px 19px padding, 92 × 46 — 도입문의 beside it
 - On the home closing band, whose headings are white, the pair inverts: a `#ffffff` fill with a `#191f28` label, and a white border with a white label
-- States: rest only
-
+- States: pressed, the filled one turns dark grey (read on a phone on 2 January 2027)
 ### Tabs & Toggles
 
 **Product tabs (pricing page)**
@@ -550,16 +858,9 @@ Sources — 2026-09-30 promotion to Verified v2
 - Header: menu buttons at `#212121` and the 도입문의 / 무료로 시작하기 pair at the right, all 40px tall.
 - Footer menu: links in `#191f28`, 16px / 500 / 24px Pretendard, 4px radius, 8px 12px padding, 237 × 40, grouped under labels in rgba(25,31,40,0.38) at 14px / 400 (AI 교육, AI 전환).
 
----
-
-**Verified:** 2026-09-30 (deterministic collector capture of https://elice.io/ko and the Elice Cloud pricing page, logged out, plus first-party brand, newsroom and font-licence sources)
-**Tier 1 sources:** https://elice.io/ko ; https://elice.io/ko/cloud/pricing/ai-cloud ; https://elice.io/ko/resources/brand ; https://elice.io/ko/resources/newsroom/elice-kosdaq-ipo-submission ; https://font.elice.io/static/downloads/EliceDXNeolli_License.pdf ; https://font.elice.io/static/downloads/EliceDigitalBaeum_License.pdf ; https://font.elice.io/static/downloads/EliceDigitalCoding_License.pdf
-**Tier 2 sources:** getdesign.md/elice (HTTP 200, 30,781 bytes; the name does not occur in the returned HTML) and styles.refero.design/?q=elice (HTTP 200, 47,383 bytes; the name occurs 4 times, as the page echoes the query), requested 2026-09-30; no Tier 2 value used
-**Conflicts unresolved:** none
-
 ### States
 
-Only these states were observed on the captured pages; nothing else is specified here.
+The table below is what the pages of 30 September 2026 showed at rest. Presses and the pointer were read on 2 January 2027 and stand under it.
 
 | State | Observation |
 |---|---|
@@ -567,14 +868,14 @@ Only these states were observed on the captured pages; nothing else is specified
 | **Selected (switch)** | The selected option fills `#ffffff` with `#191f28` text at weight 700 and the soft two-layer shadow; the others are transparent with rgba(0,0,0,0.54) text at weight 500. |
 | **Inverse over the hero** | The action pair turns white: `#ffffff` fill with a `#191f28` label, and a white outline. |
 
-The collector's hover and pressed frames for the header, hero and closing actions were read while the background was still changing, so no hover or pressed value is declared. The pricing tabs' hover and pressed frames are recorded in the verification notes but not declared, because their settling was not confirmed. Focus treatments were not measured. Error, empty, loading and success states were not captured and are not described.
+Read on a desktop on 2 January 2027: under the pointer the filled button of the top bar turns black, and the outlined one takes a faint dark veil and a slightly darker edge. Pressed, the filled one turns dark grey and the veil on the outlined one deepens. What a press does to the product tabs, and errors, empty screens, loading and success, were not read and are not described.
 
 Live state probe, 2026-10-16 (`https://elice.io/ko`), `primary-button`: pressed — bg #4d4d4d; focus — bg #4d4d4d, browser default focus ring (outline auto).
 
 ## Do's and Don'ts
 
 ### Do
-- Fill primary actions with `#212121` and white labels; pair them with a 1px rgba(33,33,33,0.5) outlined action
+- Fill primary actions with `#212121` and white labels; pair them with an outlined action that has a thin pale grey edge
 - Invert the pair over dark or photographic areas: a `#ffffff` fill with a `#191f28` label and a white outline
 - Use violet `#7353ea` for the selected tab and for inline links
 - Set headings in Elice DX Neolli at weight 500 with −2.4% tracking; set text in Pretendard
@@ -587,7 +888,7 @@ Live state probe, 2026-10-16 (`https://elice.io/ko`), `primary-button`: pressed 
 - Don't add drop shadows to cards or actions; the one shadow belongs to the selected switch option
 - Don't set headings in bold weights; they compute 500
 - Don't render another face and present it as Elice DX Neolli or Pretendard
-- Don't invent hover colours; none were measured as settled
+- Don't invent colours for a state; use the ones that were read for the two buttons of the top bar and the large one
 
 ## Voice & Tone
 
@@ -620,7 +921,7 @@ Elice speaks in short, declarative Korean that names what the product does — l
 - Status tag: `#1b5e20` on `#dfebe0`
 
 ### Example Component Prompts
-- "Create an Elice header pair: an outlined 도입문의 (transparent, 1px rgba(33,33,33,0.5) border, `#212121` label) and a filled 무료로 시작하기 (`#212121` background, `#ffffff` label), both 14px Pretendard weight 600, 8px radius, 40px tall, no shadow."
+- "Create an Elice header pair: an outlined 도입문의 (no fill, a thin edge in `control-edge`, `#212121` label) and a filled 무료로 시작하기 (`#212121` background, `#ffffff` label), both 14px Pretendard weight 600, 8px radius, 40px tall, no shadow."
 - "Build product tabs: 14px / 600 Pretendard, `#343e4b` unselected, `#7353ea` selected, 8px radius, 10px 8px padding, 44px tall."
 - "Make a three-option switch: options 128 × 35 with a 6px radius; unselected transparent with rgba(0,0,0,0.54) text at weight 500; selected `#ffffff` with `#191f28` text at weight 700 and a soft two-layer shadow."
 - "Design an outlined card: `#ffffff`, 1px `#e9ebf0` border, 24px radius, 32px padding, a 40px Elice DX Neolli heading at weight 500 with −2.4% tracking in `#343e4b`."
@@ -638,10 +939,5 @@ Elice speaks in short, declarative Korean that names what the product does — l
 
 ### Known Gaps
 
-- **Contrast, `outline-button`.** Text `#212121` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `nav-button`.** Text `#212121` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `small-text-button`.** Text `#212121` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `large-outline-button`.** Text `#212121` on `#00000000` measures 1.30:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `product-tab`.** Text `#343e4b` on `#00000000` measures 1.94:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `segmented-toggle`.** Text `#0000008a` on `#00000000` measures 1.00:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
-- **Contrast, `footer-menu-item`.** Text `#191f28` on `#00000000` measures 1.27:1, below the WCAG AA 4.5:1 minimum for normal-size text. Recorded as measured, not adjusted.
+- **Contrast:** not measured for the controls that have no fill of their own. The values that stood here before took a clear ground for black.
+- **Behind the sign-in:** the learning platform and the cloud were not read.

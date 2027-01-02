@@ -1,0 +1,253 @@
+{
+ "read": "2027-01-02",
+ "opening": "First screen",
+ "colors": {
+  "canvas": "카드와 타일, 바, 휴대폰 화면의 바탕",
+  "page-ground": "데스크톱 포털의 바탕",
+  "service-ground": "보안센터의 바탕",
+  "developer-ground": "개발자용 사이트의 바탕",
+  "update-label": "업데이트한 게임의 라벨",
+  "pick-label": "추천 게임의 라벨",
+  "tester-label": "테스터를 모집하는 게임의 라벨",
+  "developer-chosen": "개발자용 사이트의 필터에서 고른 게임",
+  "ink": "이름과 메뉴, 로그인 버튼의 바탕",
+  "helper": "게임 종류, 지금 열지 않은 메뉴",
+  "service-ink": "보안센터 카드의 제목",
+  "card-text": "그 카드의 글",
+  "date": "보안센터 공지 옆의 날짜, PC방 찾기의 빈 칸에 적힌 글",
+  "developer-ink": "개발자용 사이트의 이름",
+  "card-edge": "보안센터 카드와 목록의 테두리",
+  "notice-line": "휴대폰에서 공지 사이의 선",
+  "primary": "마우스를 올린 로그인 버튼, 이벤트를 알리는 글자, 첫 그림에서 지금 보이는 탭",
+  "link": "보안센터의 링크, 개발자용 사이트의 분류"
+ },
+ "type": {
+  "section": "포털에서 구역의 제목",
+  "card-title": "카드에 적는 게임 이름",
+  "tile-title": "추천 게임의 이름",
+  "tab-title": "첫 화면 탭에 적는 소식",
+  "page-title-phone": "휴대폰에서 제목",
+  "game-name-phone": "휴대폰 게임 줄의 이름",
+  "notice": "휴대폰에서 공지의 제목",
+  "developer-button": "개발자용 사이트의 긴 버튼 글자"
+ },
+ "parts": {
+  "Top bar, phone": {
+   "title": "상단 바, 휴대폰",
+   "use": "휴대폰에서 맨 위에 머뭅니다. 왼쪽에 메뉴 기호, 가운데에 회사 이름, 오른쪽에 로그인 기호가 있고 아래에 얇은 회색 선이 있습니다. 데스크톱에서는 메뉴가 글자와 함께 왼쪽에 놓이고, 오른쪽에 선물, 결제, PC방 기호와 둥근 테두리 버튼이 이어집니다.",
+   "on": "canvas"
+  },
+  "First screen": {
+   "title": "첫 화면",
+   "use": "데스크톱에서 상단 바 아래를 어두운 게임 그림 한 장이 채웁니다. 왼쪽에는 이벤트 이름을 그림 글자로 쓰고, 오른쪽에는 옅은 선을 두른 영상을 놓습니다. 검게 어두워지는 아래쪽에는 비치는 흰색의 각진 탭 넷을 나란히 얹습니다. 탭에는 작고 옅은 게임 이름과 그 소식이 있습니다. 고른 탭은 더 밝고, 소식은 새하얗고, 왼쪽 끝이 파랑입니다.",
+   "on": "page-ground"
+  },
+  "Recommended game": {
+   "title": "추천 게임",
+   "use": "데스크톱 포털 위쪽에서 옆으로 넘겨 보는 세로로 긴 흰 타일이고, 한 번에 넷이 보입니다. 위쪽 절반은 그림이고, 작고 둥근 라벨과 두 줄까지의 이름이 이어지며 그 아래는 비어 있습니다. 모서리는 각집니다.",
+   "on": "page-ground"
+  },
+  "Game card of the portal": {
+   "title": "포털의 게임 카드",
+   "use": "데스크톱 포털의 모든 게임이 한 줄에 넷씩 놓입니다. 위에는 그림, 그 아래에는 이름과 영상을 트는 기호, 회색으로 쓴 게임 종류, 소식이 있을 때 붙는 작고 둥근 라벨이 있고 오른쪽에 기기 기호가 놓입니다. 희고 각지고 납작합니다.",
+   "on": "page-ground"
+  },
+  "Search for a game": {
+   "title": "게임 검색칸",
+   "use": "데스크톱에서 게임 목록 위 오른쪽에 있습니다. 상자 없이 얇은 밑줄만 두고, 그 위에 무엇을 적을지 알려 주는 옅은 회색 글과 오른쪽 끝의 돋보기를 놓습니다. 마우스를 올리거나 칸을 고르면 밑줄이 조금 짙어지고, 고른 동안에는 브라우저가 기본으로 그리는 고리도 둘립니다.",
+   "on": "page-ground"
+  },
+  "Chosen tag": {
+   "title": "고른 태그",
+   "use": "데스크톱에서 게임 위에 줄지어 놓인 태그의 첫째입니다. 태그는 우물 정 자 뒤에 낱말을 붙여 씁니다. 고른 것은 검정에 가까운 둥근 칩에 흰 글자이고, 나머지는 회색 글자뿐입니다.",
+   "on": "canvas"
+  },
+  "Button to sign in": {
+   "title": "로그인 버튼",
+   "use": "추천 게임 옆의 흰 상자에서 가장 넓은 버튼입니다. 검정에 가깝고 각진 바탕에 회사 이름과 흰 글자를 놓습니다. 마우스를 올리거나 누르면 파랑으로 바뀌고, 키보드로 고르면 브라우저가 기본으로 그리는 고리가 둘립니다. 그 아래의 초록 버튼은 다른 회사의 것입니다.",
+   "on": "canvas"
+  },
+  "Game in the list, phone": {
+   "title": "목록의 게임, 휴대폰",
+   "use": "휴대폰에서는 게임 하나가 한 줄입니다. 왼쪽에 그림, 그 옆에 이름과 기기 기호와 게임 종류, 소식이 있을 때 붙는 작고 둥근 라벨이 있고, 오른쪽 위에 영상을 트는 기호가 놓입니다.",
+   "on": "canvas"
+  },
+  "Menu of the account pages": {
+   "title": "내 계정 화면의 메뉴",
+   "use": "데스크톱 보안센터에서 상단 바 아래에 놓이는 둘째 흰 줄입니다. 가운데에 여섯 자리가 회색으로 있고, 지금 연 것은 굵고 검정에 가까우며 아래에 두꺼운 선이 있습니다.",
+   "on": "canvas"
+  },
+  "Service of the security centre": {
+   "title": "보안센터의 서비스",
+   "use": "데스크톱에서 셋이 나란히 놓입니다. 얇고 옅은 테두리에 모서리가 거의 각진 흰 카드이고, 굵은 제목과 세 줄까지의 회색 글이 있으며 아래는 비워 둡니다.",
+   "on": "service-ground"
+  },
+  "Outlined pill of the top bar": {
+   "title": "상단 바의 둥근 테두리 버튼",
+   "use": "데스크톱 포털과 보안센터의 상단 바 오른쪽 끝에 있습니다. 완전히 둥글고, 흰 바탕에 두꺼운 검정에 가까운 테두리와 글자를 씁니다. 마우스를 올리거나 누르면 파랑으로 차고 글자가 희어집니다. 키보드로 고르면 브라우저가 기본으로 그리는 고리가 둘립니다.",
+   "on": "canvas"
+  },
+  "Long button of the site for developers": {
+   "title": "개발자용 사이트의 긴 버튼",
+   "use": "어두운 개발자용 사이트에서 서비스 목록 아래에 놓이는 길고 둥근 버튼입니다. 바탕보다 아주 조금 밝고 흰 글자와 화살표가 있습니다. 마우스를 올리면 바탕과 테두리가 조금 진해지고, 누르면 아래로 살짝 내려갑니다.",
+   "on": "developer-ground"
+  }
+ },
+ "slots": {
+  "game": "게임",
+  "news of the game": "게임 소식",
+  "label": "라벨",
+  "name of the game": "게임 이름",
+  "kind of game": "게임 종류",
+  "news": "소식",
+  "name of the service": "서비스 이름",
+  "what it does": "하는 일"
+ },
+ "samples": {
+  "First screen": {
+   "game": [
+    {
+     "en": "Cloud Racing",
+     "ko": "구름 레이싱"
+    },
+    {
+     "en": "Night Keep",
+     "ko": "밤의 성채"
+    },
+    {
+     "en": "Star Voyage",
+     "ko": "별의 항해"
+    },
+    {
+     "en": "Mushroom Hill",
+     "ko": "버섯 언덕"
+    }
+   ],
+   "news of the game": [
+    {
+     "en": "Join the first race",
+     "ko": "첫 달리기에 함께해요"
+    },
+    {
+     "en": "The dragon is back",
+     "ko": "용이 성으로 돌아왔어요"
+    },
+    {
+     "en": "A new island appears",
+     "ko": "새로운 섬이 나타났어요"
+    },
+    {
+     "en": "The winter fair is open",
+     "ko": "겨울 축제가 열렸어요"
+    }
+   ]
+  },
+  "Recommended game": {
+   "label": [
+    {
+     "en": "Pick",
+     "ko": "추천"
+    }
+   ],
+   "name of the game": [
+    {
+     "en": "Cloak and Lantern",
+     "ko": "망토와 등불"
+    }
+   ]
+  },
+  "Game card of the portal": {
+   "name of the game": [
+    {
+     "en": "Mushroom Hill",
+     "ko": "버섯 언덕"
+    }
+   ],
+   "kind of game": [
+    {
+     "en": "Adventure",
+     "ko": "모험"
+    }
+   ],
+   "news": [
+    {
+     "en": "NEW",
+     "ko": "새 소식"
+    }
+   ]
+  },
+  "Game in the list, phone": {
+   "name of the game": [
+    {
+     "en": "Snow Bridge",
+     "ko": "눈 덮인 다리"
+    }
+   ],
+   "kind of game": [
+    {
+     "en": "Action",
+     "ko": "액션"
+    }
+   ],
+   "news": [
+    {
+     "en": "NEW",
+     "ko": "새 소식"
+    }
+   ]
+  },
+  "Service of the security centre": {
+   "name of the service": [
+    {
+     "en": "Known devices",
+     "ko": "아는 기기만 허용"
+    }
+   ],
+   "what it does": [
+    {
+     "en": "Sign in only from the devices you have named before",
+     "ko": "미리 적어 둔 기기에서만 로그인하고, 새 기기가 나타나면 바로 알려 줍니다."
+    }
+   ]
+  }
+ },
+ "ours": {
+  "First screen": {
+   "1": {
+    "picture": "dragon-night"
+   },
+   "2": {
+    "word": {
+     "en": "Night Keep",
+     "ko": "밤의 성채"
+    },
+    "ink": "canvas",
+    "room": 0.56
+   },
+   "3": {
+    "picture": "snow-knights"
+   }
+  },
+  "Recommended game": {
+   "1": {
+    "picture": "cloak-hero"
+   }
+  },
+  "Game card of the portal": {
+   "1": {
+    "picture": "mushroom-hill"
+   },
+   "2": {
+    "icon": "square-play"
+   }
+  },
+  "Game in the list, phone": {
+   "1": {
+    "picture": "snow-knights"
+   },
+   "3": {
+    "icon": "square-play"
+   }
+  }
+ }
+}
