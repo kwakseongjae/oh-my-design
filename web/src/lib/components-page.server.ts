@@ -50,7 +50,7 @@ function shownPart(kind: PartKindKey, company: Company, part: DrawnPart, control
   const { name, title, html, width, height, tall } = part, view = viewOf(kind, width);
   const shown: ShownPart = {
     company, part: { name, title, html, width, height, tall }, ground: solid ? own : ground, ...(own && !solid ? { over: own } : {}), ...(part.fill ? {} : { bare: true as const }), dark: bestTextOn(hex) === "#ffffff", lightName: bestTextOn(solid ? hex : hexOf(under)) === "#ffffff",
-    ...(view ? { view } : {}), ...(control?.press === "read" ? { live: { control, inner: part.fill !== control.fill } } : {}),
+    ...(view ? { view } : {}), ...(control?.press === "read" ? { live: { control, inner: (part.fill ?? "transparent") !== control.fill } } : {}),
   };
   return { shown, light: luminance(hex) };
 }

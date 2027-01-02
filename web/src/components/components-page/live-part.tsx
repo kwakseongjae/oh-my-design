@@ -5,7 +5,7 @@ import "@/components/brand-page/part-art.css";
 import "./live-part.css";
 
 /** The looks a drawn button can take on, as sample.tsx names them; a change of anything else would need its own rule in live-part.css (the test says so). */
-export const ANSWERS = ["bg", "fg", "sh", "ol", "oo", "op", "tf", "fi"];
+export const ANSWERS = ["bg", "fg", "bd", "sh", "ol", "oo", "op", "tf", "fi"];
 const STATE = /^--[haf]-(\w+)$/;
 
 /** The words one sees in a drawing. */

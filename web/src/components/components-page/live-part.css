@@ -3,21 +3,22 @@
  * than that, and only what the file says of a state is touched (data-says). As in sample.css a press starts again from rest:
  * nothing of the hover stays unless the file says so, and with the keyboard on it the focus stays under the press.
  */
-.kit .cp-sec .cp-live{display:block;overflow:visible;content-visibility:visible;cursor:pointer;-webkit-tap-highlight-color:transparent;--n-bg:var(--bg);--n-fg:var(--fg);--n-sh:var(--sh,none);--n-ol:none;--n-oo:0px;--n-op:1;--n-tf:none;--n-fi:none}
+.kit .cp-sec .cp-live{display:block;overflow:visible;content-visibility:visible;cursor:pointer;-webkit-tap-highlight-color:transparent;--n-bg:var(--bg);--n-fg:var(--fg);--n-bd:var(--bd);--n-sh:var(--sh,none);--n-ol:none;--n-oo:0px;--n-op:1;--n-tf:none;--n-fi:none}
 .kit .cp-live:focus-visible{outline:none}
-@media (hover:hover){.kit .cp-live:hover{--n-bg:var(--h-bg,var(--bg));--n-fg:var(--h-fg,var(--fg));--n-sh:var(--h-sh,var(--sh,none));--n-ol:var(--h-ol,none);--n-oo:var(--h-oo,0px);--n-op:var(--h-op,1);--n-tf:var(--h-tf,none);--n-fi:var(--h-fi,none)}}
-.kit .cp-live:focus-visible{--n-bg:var(--f-bg,var(--bg));--n-fg:var(--f-fg,var(--fg));--n-sh:var(--f-sh,var(--sh,none));--n-ol:var(--f-ol,none);--n-oo:var(--f-oo,0px);--n-op:var(--f-op,1);--n-tf:var(--f-tf,none);--n-fi:var(--f-fi,none)}
-.kit .cp-live:active{--n-bg:var(--a-bg,var(--bg));--n-fg:var(--a-fg,var(--fg));--n-sh:var(--a-sh,var(--sh,none));--n-ol:var(--a-ol,none);--n-oo:var(--a-oo,0px);--n-op:var(--a-op,1);--n-tf:var(--a-tf,none);--n-fi:var(--a-fi,none)}
-.kit .cp-live:focus-visible:active{--n-bg:var(--a-bg,var(--f-bg,var(--bg)));--n-fg:var(--a-fg,var(--f-fg,var(--fg)));--n-sh:var(--a-sh,var(--f-sh,var(--sh,none)));--n-ol:var(--a-ol,var(--f-ol,none));--n-oo:var(--a-oo,var(--f-oo,0px));--n-op:var(--a-op,var(--f-op,1));--n-tf:var(--a-tf,var(--f-tf,none));--n-fi:var(--a-fi,var(--f-fi,none))}
+@media (hover:hover){.kit .cp-live:hover{--n-bg:var(--h-bg,var(--bg));--n-fg:var(--h-fg,var(--fg));--n-bd:var(--h-bd,var(--bd));--n-sh:var(--h-sh,var(--sh,none));--n-ol:var(--h-ol,none);--n-oo:var(--h-oo,0px);--n-op:var(--h-op,1);--n-tf:var(--h-tf,none);--n-fi:var(--h-fi,none)}}
+.kit .cp-live:focus-visible{--n-bg:var(--f-bg,var(--bg));--n-fg:var(--f-fg,var(--fg));--n-bd:var(--f-bd,var(--bd));--n-sh:var(--f-sh,var(--sh,none));--n-ol:var(--f-ol,none);--n-oo:var(--f-oo,0px);--n-op:var(--f-op,1);--n-tf:var(--f-tf,none);--n-fi:var(--f-fi,none)}
+.kit .cp-live:active{--n-bg:var(--a-bg,var(--bg));--n-fg:var(--a-fg,var(--fg));--n-bd:var(--a-bd,var(--bd));--n-sh:var(--a-sh,var(--sh,none));--n-ol:var(--a-ol,none);--n-oo:var(--a-oo,0px);--n-op:var(--a-op,1);--n-tf:var(--a-tf,none);--n-fi:var(--a-fi,none)}
+.kit .cp-live:focus-visible:active{--n-bg:var(--a-bg,var(--f-bg,var(--bg)));--n-fg:var(--a-fg,var(--f-fg,var(--fg)));--n-bd:var(--a-bd,var(--f-bd,var(--bd)));--n-sh:var(--a-sh,var(--f-sh,var(--sh,none)));--n-ol:var(--a-ol,var(--f-ol,none));--n-oo:var(--a-oo,var(--f-oo,0px));--n-op:var(--a-op,var(--f-op,1));--n-tf:var(--a-tf,var(--f-tf,none));--n-fi:var(--a-fi,var(--f-fi,none))}
 /* the painted box: the part itself, or the first thing in it. What is around it is not cut, or a ring would be */
 .cp-live>div>div{overflow:visible!important}
-.cp-live:not([data-inner])>div>div,.cp-live[data-inner]>div>div>div:first-child{transition:background-color .15s,box-shadow .15s,opacity .15s,transform .15s,filter .15s}
+.cp-live:not([data-inner])>div>div,.cp-live[data-inner]>div>div>div:first-child{transition:background-color .15s,box-shadow .15s,opacity .15s,transform .15s,filter .15s,outline-color .15s}
 .cp-live[data-says~="bg"]:not([data-inner])>div>div,.cp-live[data-says~="bg"][data-inner]>div>div>div:first-child{background:var(--n-bg)!important}
 .cp-live[data-says~="sh"]:not([data-inner])>div>div,.cp-live[data-says~="sh"][data-inner]>div>div>div:first-child{box-shadow:var(--n-sh)!important}
 .cp-live[data-says~="op"]:not([data-inner])>div>div,.cp-live[data-says~="op"][data-inner]>div>div>div:first-child{opacity:var(--n-op)!important}
 .cp-live[data-says~="tf"]:not([data-inner])>div>div,.cp-live[data-says~="tf"][data-inner]>div>div>div:first-child{transform:var(--n-tf)!important}
 .cp-live[data-says~="fi"]:not([data-inner])>div>div,.cp-live[data-says~="fi"][data-inner]>div>div>div:first-child{filter:var(--n-fi)!important}
 .cp-live[data-says~="fg"] :is(span,i){color:var(--n-fg)!important}
-/* a line of its own is drawn as an outline already, so a ring around it takes that place only while there is one */
+/* a line of its own is drawn as an outline already: that changes its colour, and a ring around it takes its place only while there is one */
+.cp-live[data-says~="bd"]:not([data-inner])>div>div,.cp-live[data-says~="bd"][data-inner]>div>div>div:first-child{outline:var(--n-bd)!important}
 .cp-live[data-says~="ol"]:focus-visible:not([data-inner])>div>div,.cp-live[data-says~="ol"]:focus-visible[data-inner]>div>div>div:first-child{outline:var(--n-ol)!important;outline-offset:var(--n-oo)!important}
 @media (prefers-reduced-motion:reduce){.kit .cp-live{--n-tf:none!important}}

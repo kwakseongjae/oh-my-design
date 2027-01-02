@@ -32,9 +32,9 @@ describe("the kinds of components", () => {
       expect(PART_KINDS.button.some(([b, p]) => b === brand && p === name), at).toBe(true);
       expect(control?.press, at).toBe("read");
       const { root } = fromLines(partsOf(sectionsOf(detail.designMd).find((s) => s.title === "Components")!.markdown).find((p) => p.name === name)!.inside.split("\n")) as unknown as { root: { fill?: string; h: number; corner?: string; children: { fill?: string; h: number; corner?: string }[] } };
-      const box = root.fill ? root : root.children[0], round = (v?: string) => (v === "round" || parseFloat(v ?? "0") > 40 ? "round" : v), part = brandComponents(detail, "ko").parts.find((p) => p.name === name)!;
+      const clear = control.fill === "transparent", box = root.fill || clear ? root : root.children[0], round = (v = "0px") => (v === "round" || 2 * parseFloat(v) >= box.h ? "round" : v), part = brandComponents(detail, "ko").parts.find((p) => p.name === name)!;
       expect([box.h, round(box.corner)], at).toEqual([parseFloat(control.height!), round(control.radius)]);
-      expect(part.html, at).toContain(`background:${control.fill}`);
+      if (clear) expect(part.fill, at).toBeNull(); else expect(part.html, at).toContain(`background:${control.fill}`);
       // A state that changes something else would be lost without a rule of its own (live-part.css).
       for (const change of Object.keys(paintVars(control)).flatMap((v) => /^--[haf]-(\w+)$/.exec(v)?.[1] ?? [])) expect(ANSWERS, at).toContain(change);
     }
