@@ -461,7 +461,7 @@ Every game of the portal on a desktop, four in a row: art on top, then the name 
 
 ### Search for a game
 
-Above the list of games on a desktop, at the right: no box, only a thin line under pale grey words that say what to type, and a magnifier at the right end. Under the pointer and while one types the line turns a little darker; picked with the keyboard, the ring of the browser itself stands around it too.
+Above the list of games on a desktop, at the right: no box, only a thin line under pale grey words that say what to type, and a magnifier at the right end. Under the pointer and in focus the line turns a little darker; in focus the ring of the browser itself stands around it too.
 
 - part: 302px × 44px · pad 14px 3px 15px · line 0 | 0 | 1px solid #dde1e5 | 0
   - text "게임명 검색": 12px/400 track -0.3px · #c7c8cc

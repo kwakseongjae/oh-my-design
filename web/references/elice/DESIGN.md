@@ -512,7 +512,7 @@ The colours under Primary, Accent, Neutral & Surface, Text, Status and Product i
 
 ### Pictures
 
-- Drawing, in First screen; Card of a field of business; Course in the library, phone: Flat and soft drawings in violet, magenta and blue: slanted tiles, round signs, fine waves.
+- Drawing, in First screen, phone; Card of a field of business; Course in the library, phone: Flat and soft drawings in violet, magenta and blue: slanted tiles, round signs, fine waves.
 - Photo, in Customer story, phone: Photos of buildings, rooms and screens, set beside one plain colour.
 
 ### Spacing System
@@ -603,18 +603,17 @@ Stays at the head of the page on a desktop: the logo, five places of the menu, t
     - text "무료로 시작하기": button · canvas
   - text "로그인": button · primary · 26px after the one before
 
-### First screen
+### First screen, phone
 
-The band under the top bar runs from violet to blue, with fine pale waves across it. In the middle one large thin white line with one heavier word in a pale box, and under it a white and an outlined button.
+Under the top bar on a phone: blue, a little lighter towards the right, with fine pale waves across it. The gradient in the list is that of a band 1920px wide that stands in the middle, so its violet beginning lies outside a phone. Three large thin white lines stand in the middle, the second one heavier and in a pale box, and under them a white and an outlined button. On a desktop the same words stand on one line, and the violet shows at the left.
 
-- part: 1440px × 480px · pad 9.1px 159.2px 0px 349.7px · row · fill radial-gradient(2100px 2350px at 0% 0%, rgb(115, 83, 234) 0%, rgb(87, 105, 237) 25%, rgb(59, 126, 239) 50%, rgb(31, 148, 242) 75%, rgb(17, 158, 243) 87.5%, rgb(3, 169, 244) 100%)
-  - picture (drawing: fine pale waves, wide, by the company): 931.1px × 470.9px · pad top 141.3px bottom 146px · gap 52px
-    - row: gap 16px · right
-      - text (first words): hero · canvas
-      - box: 243.7px × 91.2px · content in the middle · row · fill linear-gradient(90deg, color(display-p3 0.451 0.325 0.918 / 0.12) 0%, color(display-p3 0.31 0.765 0.969 / 0.12) 100%) · corner 8px · shadow rgba(255, 255, 255, 0.9) 1px 1px 1px -1px inset, rgba(255, 255, 255, 0.9) -1px -1px 1px -1px inset, rgba(255, 255, 255, 0.08) 0px 0px 1px 1px inset
-        - text (word in the box): hero-strong · canvas
-      - text (last words): hero · canvas
-    - row: gap 16px · set in 262.1px
+- part: 390px × 408px · fill radial-gradient(2100px 2350px at 0% 0%, rgb(115, 83, 234) 0%, rgb(87, 105, 237) 25%, rgb(59, 126, 239) 50%, rgb(31, 148, 242) 75%, rgb(17, 158, 243) 87.5%, rgb(3, 169, 244) 100%)
+  - picture (drawing: fine pale waves, square, by the company): full × 408px · pad 68px 86.8px 64px · gap 8px
+    - text (first words): 40px/300 line 48px · canvas · centre
+    - box: 183.2px × 72px · content in the middle · row · fill linear-gradient(90deg, color(display-p3 0.451 0.325 0.918 / 0.12) 0%, color(display-p3 0.31 0.765 0.969 / 0.12) 100%) · corner 8px · shadow rgba(255, 255, 255, 0.9) 1px 1px 1px -1px inset, rgba(255, 255, 255, 0.9) -1px -1px 1px -1px inset, rgba(255, 255, 255, 0.08) 0px 0px 1px 1px inset · centre
+      - text (word in the box): 40px/500 line 48px · canvas
+    - text (last words): 40px/300 line 48px · canvas · centre
+    - row: full · gap 16px · 52px after the one before
       - box: 120px × 40px · content in the middle · row · fill canvas · corner 8px
         - text "무료로 시작하기": button · ink
       - box: 80.4px × 40px · content in the middle · row · line 1px solid canvas · corner 8px
