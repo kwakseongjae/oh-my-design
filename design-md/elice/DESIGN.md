@@ -229,7 +229,7 @@ components:
     rounded: 8px
     height: 40px
     size: 80.4px x 40px
-    typography: 14px / 600 / Pretendard Variable
+    typography: 14px / 600 / Pretendard
     hover: 'bg rgba(33, 33, 33, 0.04), border #bec4cd'
     pressed: 'bg rgba(33, 33, 33, 0.3), border #bec4cd'
     use: 'Beside the filled button at the right of the top bar: no fill, a thin grey edge and near-black words.'
@@ -271,7 +271,7 @@ components:
     rounded: 10px
     height: 46px
     size: 358px x 46px
-    typography: 15px / 700 / Pretendard Variable
+    typography: 15px / 700 / Pretendard
     pressed: 'bg #4d4d4d'
     use: Near-black with bold white words. Under the form on a phone it takes the full width; at the foot of the home page a white one stands in its place. Pressed on a phone it turns a dark grey.
   large-outline-button:
@@ -607,7 +607,7 @@ Stays at the head of the page on a desktop: the logo, five places of the menu, t
 
 Under the top bar: a wide band that runs from violet at the left to light blue at the right, with fine pale waves across its middle and in two corners. One large thin white line stands in the middle, its second word heavier and in a pale box, and under it a white and an outlined button. On a phone the same words take three lines, and the violet begins outside the window.
 
-- part: 1440px × 480px · pad 150.4px 0px 146px · content in the middle · gap 52px · fill radial-gradient(2100px 2350px at -240px 0px, rgb(115, 83, 234) 0%, rgb(87, 105, 237) 25%, rgb(59, 126, 239) 50%, rgb(31, 148, 242) 75%, rgb(17, 158, 243) 87.5%, rgb(3, 169, 244) 100%)
+- part: 1440px × 480px · pad 150.4px 0px 146px · content in the middle · gap 52px · fill radial-gradient(2100px 2350px at -240px 0px, rgba(115, 83, 234, 0.97) 0%, rgba(87, 105, 237, 0.97) 25%, rgba(59, 126, 239, 0.97) 50%, rgba(31, 148, 242, 0.97) 75%, rgba(17, 158, 243, 0.97) 87.5%, rgba(3, 169, 244, 0.97) 100%), radial-gradient(2100px 2350px at 0% 0%, rgb(115, 83, 234) 0%, rgb(87, 105, 237) 25%, rgb(59, 126, 239) 50%, rgb(31, 148, 242) 75%, rgb(17, 158, 243) 87.5%, rgb(3, 169, 244) 100%)
   - row: gap 16px · centre
     - text (first words): hero · canvas
     - box: 243.7px × 91.2px · content in the middle · row · fill linear-gradient(90deg, color(display-p3 0.451 0.325 0.918 / 0.12) 0%, color(display-p3 0.31 0.765 0.969 / 0.12) 100%) · corner 8px · shadow rgba(255, 255, 255, 0.9) 1px 1px 1px -1px inset, rgba(255, 255, 255, 0.9) -1px -1px 1px -1px inset, rgba(255, 255, 255, 0.08) 0px 0px 1px 1px inset
