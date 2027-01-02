@@ -10,7 +10,7 @@ import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { covered, drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
 import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
-import { drawnLayers, elementsOf, findNamed, findParts, leftOut, mainControls, paintPage, staysInPlace, readTexts, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
+import { drawnLayers, elementsOf, findNamed, findParts, leftOut, mainControls, paintPage, staysInPlace, readLetters, readTexts, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
 import { wornIn } from "../../scripts/fill/compile.mjs";
 import { HIGHEST, moveTo, OURS, picture, settle, sheet, shoot } from "../../scripts/fill/shots.mjs";
 import { coverAddresses, pressFirst, reach, statesOf, facesOn, withoutAddress, wordsInFields, wornOn, zoomedIn } from "../../scripts/fill/sweep.mjs";
@@ -98,11 +98,12 @@ describe("a page of a phone", () => {
     ];
     try {
       const on = await context.newPage(); await on.route("**/*.woff2", (route: Any) => { const name = route.request().url().split("/").at(-1); return name.startsWith("missing") ? route.fulfill({ status: 404, body: "" }) : route.fulfill({ body: file(name.startsWith("la") ? 90 : 88), contentType: "font/woff2", headers: { "access-control-allow-origin": "*" } }); });
-      await on.setContent(`<style>${rule("Ko", 400, "ko")}${rule("La", 400, "la")}${rule("Alias", 400, "ko")}${rule("Twin", 400, "twin")}${rule("Lost", 400, "missing")}${rule("Lost", 700, "ko-bold")}#k::before{content:"시작";font-family:Ko}</style>${cases.map(([id, stack, weight, words]) => `<p id="${id}" style="font-family:${stack};font-weight:${weight}">${words}</p>`).join("")}<p id="k" style="font-family:Arial">Go <b style="font-family:Ko">가나</b></p>`); await on.evaluate(() => document.fonts.ready); await on.waitForTimeout(300);
+      await on.setContent(`<style>${rule("Ko", 400, "ko")}${rule("La", 400, "la")}${rule("Alias", 400, "ko")}${rule("Twin", 400, "twin")}${rule("Lost", 400, "missing")}${rule("Lost", 700, "ko-bold")}#k::before{content:"시작";font-family:Ko}</style>${cases.map(([id, stack, weight, words]) => `<p id="${id}" style="font-family:${stack};font-weight:${weight}">${words}</p>`).join("")}<p id="k" style="font-family:Arial">Go <b style="font-family:Ko">가나</b></p><button style="font:400 16px/20px Arial, Ko"><span>다라</span></button>`); await on.evaluate(() => document.fonts.ready); await on.waitForTimeout(300);
       const session = await context.newCDPSession(on), faces = await facesOn(on, session), { els } = await painted(on); await wornOn(session, els, faces); const of = (id: string) => els.find((e) => e.attrs.id === id)!, said = (texts: Any[]) => texts.flatMap((t) => t.worn.map(({ n, ...of }: Any) => of));
       for (const [id, stack, , words, want] of cases) expect(said(of(id).texts), `${stack}: ${words}`).toEqual(expect.arrayContaining(want)); for (const [id, , , , want] of cases) expect(said(of(id).texts)).toHaveLength(want.length);
       /* each text for itself: what stands beside it, and what CSS puts before it */ expect(said(of("k").texts)).toEqual([local]); expect(said(els.find((e) => e.name === "b")!.texts)).toEqual([{ face: "Ko" }]); expect(said(els.find((e) => e.pseudo === "before")!.texts)).toEqual([{ face: "Ko" }]);
       /* a step has the letters of all its texts, and a part its own */ expect(treeOf(of("b"), of("b").vis)!.text).toMatchObject({ worn: [{ face: "Ko", n: 2 }] }); const step = readTexts(els).find((t: Any) => t.family === "Arial, Ko")! as Any; expect(step.worn).toEqual(expect.arrayContaining([{ face: "Ko", n: 4 }, { ...local, n: 2 }])); expect(step.n).toBe(2);
+      /* asked for by themselves: the words of a control, and no others */ const letters = readLetters(els) as Any[]; expect(letters.filter((l) => l.words)).toEqual([{ words: "다라", family: "Arial, Ko", size: 16, weight: 400, line: 20, track: 0, n: 1, worn: [{ face: "Ko", n: 2 }] }]); expect(letters.find((l) => !l.words && l.family === "Arial, Ko" && l.line === "normal")).toMatchObject({ n: 2, worn: expect.arrayContaining([{ face: "Ko", n: 4 }]) });
       expect(wornIn("Arial, Ko", { faces } as Any, { worn: (treeOf(of("b"), of("b").vis) as Any).text.worn, weight: 400 })).toEqual({ face: "Ko", at: 1 }); expect(wornIn("Ko, serif", { faces } as Any, { worn: of("d").texts[0].worn, weight: 400 })).toHaveProperty("why");
     } finally { await context.close(); }
   }, 30_000);

@@ -33,7 +33,7 @@ import { elementsOf, faceOf, findFixed, findNamed, findParts, leftOut, lineage, 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
 const LONGEST = 12000, SCALE = 2;
 
-const snapshot = (session) => session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true });
+export const snapshot = (session) => session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true });
 /** Nothing moves between the data and the picture: timers stop, films and animations stand. */
 const stand = (page) => page.evaluate(() => { const last = setTimeout(() => {}); for (let i = 0; i <= last; i++) { clearTimeout(i); clearInterval(i); } window.requestAnimationFrame = () => 0; addEventListener("scroll", (e) => e.stopImmediatePropagation(), true); for (const v of document.querySelectorAll("video")) v.pause(); }).then(() => page.waitForTimeout(700)).then(() => page.evaluate(() => { for (const a of document.getAnimations()) a.pause(); }));
 const cut = (image, [x, y, w, h], max) => { const left = Math.max(0, Math.round(x * SCALE)), top = Math.max(0, Math.round(y * SCALE)); return sharp(image).extract({ left, top, width: Math.max(1, Math.min(max.w * SCALE - left, Math.round(w * SCALE))), height: Math.max(1, Math.min(max.h * SCALE - top, Math.round(h * SCALE))) }); };
@@ -179,17 +179,22 @@ export async function wornOn(session, els, faces) {
 /** What a page lays out larger or smaller than it is written. Inside it the browser gives the boxes as they are seen, and the letters, lines and corners as they were written: two measures in one part. */
 export const zoomedIn = (page) => page.evaluate(() => [...document.querySelectorAll("*")].filter((e) => e.currentCSSZoom !== (e.parentElement?.currentCSSZoom ?? 1) && e.getClientRects().length).slice(0, 9).map((e) => `${e.localName}${e.id ? `#${e.id}` : ""} by ${Math.round(e.currentCSSZoom * 1000) / 1000}`));
 
-/** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. `press`: the button that opens them. */
-export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press, controls = [] }, out) {
-  if (press && (kind !== "design-system" || !named?.length)) throw new Error("only on a page of kind design-system is a button pressed, and for the parts it names");
+/** Opens a page as it is read here, once it was asked whether it may be, and does `use` with it while it is open. Resolves { refused } where the site refuses, before or on the way. */
+export async function arrive(browser, { url, viewport = "phone", locale = "ko-KR" }, use) {
   const shut = await beforeOpening(url); if (shut) return { refused: shut.message };
-  const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
-  const context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
+  const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
   try {
     const page = await context.newPage(), answer = await openUrl(page, url, { waitUntil: "load", timeout: 45000, wait: 2500 });
     // Down once and back, for what loads when it comes into sight.
     await beside(page, async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 110)); } scrollTo({ top: 0, behavior: "instant" }); }, LONGEST);
-    await page.waitForTimeout(900); if (press) { await pressFirst(page, press, named); await moveTo(page, 0); }
+    await page.waitForTimeout(900); return await use({ page, context, answer, phone, width, fold });
+  } catch (error) { if (error instanceof Refused) return { refused: error.message }; throw error; } finally { await context.close(); }
+}
+/** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. `press`: the button that opens them. */
+export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press, controls = [] }, out) {
+  if (press && (kind !== "design-system" || !named?.length)) throw new Error("only on a page of kind design-system is a button pressed, and for the parts it names");
+  const started = Date.now(); return arrive(browser, { url, viewport, locale }, async ({ page, context, answer, phone, width, fold }) => {
+    if (press) { await pressFirst(page, press, named); await moveTo(page, 0); }
     const session = await context.newCDPSession(page);
     mkdirSync(join(out, "parts"), { recursive: true });
     await coverAddresses(page);
@@ -232,7 +237,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     data.seconds = Math.round((Date.now() - started) / 1000);
     writeFileSync(join(out, "sweep.json"), JSON.stringify(data, null, 1) + "\n");
     return data;
-  } catch (error) { if (error instanceof Refused) return { refused: error.message }; throw error; } finally { await context.close(); }
+  });
 }
 
 /** The still of an earlier visit, in every width, with the record of it. */

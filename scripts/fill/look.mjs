@@ -32,7 +32,8 @@ export function screensOf(home) {
     const file = join(home, "sweep", s.id, "sweep.json"), d = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { failed: "there is no reading of it" }; if (d.failed) throw new Error(`${s.id} was not read, take it out of the plan or read it again: ${d.failed}`);
     // A sweep stands for the page its plan asked for, and for no other that had its name before. One that does not say what it was asked for is not believed: the plan of today is no evidence of it.
     const { viewport } = d, differs = [!d.kind && "its sweep does not say what kind of page it is", d.asked !== s.url && `its sweep asked for ${d.asked}`, d.press !== s.press && `its sweep pressed ${d.press ? `"${d.press}"` : "nothing"}`, d.kind && viewport !== (s.viewport ?? "phone") && `its sweep is of a ${viewport} page`, d.kind && d.kind !== (s.kind ?? "product") && `its sweep is of a ${d.kind} page`].filter(Boolean);
-    return { ...s, viewport, kind: s.kind ?? "product", final: d.url, d, hash: hashOf(file), again: then && `${s.id} was asked again on ${dayOf(then.read)}, and that failed: ${then.failed}`, problem: differs.length ? `${s.id}: ${differs.join(", ")}; sweep it again` : null };
+    /* which faces its letters are in, when that was asked later (worn.mjs) */ const told = join(home, "worn", `${s.id}.json`), letters = existsSync(told) ? JSON.parse(readFileSync(told, "utf8")) : null; if (letters && (letters.asked !== s.url || letters.viewport !== viewport)) differs.push(`${told} is of ${letters.asked} (${letters.viewport})`);
+    return { ...s, viewport, kind: s.kind ?? "product", final: d.url, d, letters, hash: hashOf(file), again: then && `${s.id} was asked again on ${dayOf(then.read)}, and that failed: ${then.failed}`, problem: differs.length ? `${s.id}: ${differs.join(", ")}; sweep it again` : null };
   });
   return { plan, screens };
 }

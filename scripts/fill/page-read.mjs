@@ -201,6 +201,11 @@ export function readTexts(els) {
   for (const [v, texts] of worn) { const all = wornBy(texts); if (all) v.worn = all; }
   return [...map.values()].sort((a, b) => b.chars - a.chars);
 }
+/** Which face the letters of a page are in, and nothing else of it: each step, and by themselves the words on what one presses. */
+export function readLetters(els) {
+  const map = new Map(); for (const el of els) if (el.shown && el.texts.length && !glyphOf(el)) { const on = within(el, ["button", "tab", "a", "label"]), said = el.texts.flatMap((t) => t.lines.map((l) => l.words)).join("").replace(/\s+/g, " ").trim(), type = typeOf(el); for (const words of [null, ...(on && said.length < 30 ? [said] : [])]) { const v = fold(map, JSON.stringify([words, type]), () => ({ ...(words ? { words } : {}), ...type, n: 0, texts: [] })); v.n++; v.texts.push(...el.texts); } }
+  return [...map.values()].map(({ texts, ...v }) => ({ ...v, worn: wornBy(texts) ?? null }));
+}
 export const readPictures = (els) => els.filter((e) => e.shown && pictureOf(e)).map((el) => ({ el, kind: pictureOf(el), w: r1(el.vis[2]), h: r1(el.vis[3]), radius: radiusOf(el) ?? (el.cut?.round && Math.abs(el.cut.of[2] - el.b[2]) < 2 ? el.cut.round : undefined), fit: el.s("object-fit"), on: el.on, share: el.seen ?? 0, ink: signInk(el) ?? undefined }));
 
 /** Widths blocks keep in the middle of the page, its side margins, and the distances between the blocks of its longest column. */
