@@ -77,6 +77,7 @@ export const REQUIRED_PRODUCT_SKILLS = [
   'omd-issue',
   'omd-kr-writer',
   'omd-landing',
+  'omd-like',
   'omd-learn',
   'omd-locale-adapter',
   'omd-media',

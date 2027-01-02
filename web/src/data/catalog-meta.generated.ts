@@ -5,6 +5,6 @@
 // REFERENCE_COUNT = REGISTRY.length, emitted as a literal so client components can
 // print the count without bundling the 2 MB registry.
 export const REFERENCE_COUNT = 619;
-export const SKILL_COUNT = 33;
-export const PUBLIC_SKILL_COUNT = 12;
+export const SKILL_COUNT = 34;
+export const PUBLIC_SKILL_COUNT = 13;
 export const SUBAGENT_COUNT = 20;

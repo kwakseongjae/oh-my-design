@@ -50,15 +50,15 @@ npx oh-my-design-cli@latest          # 설치
 npx oh-my-design-cli@latest doctor   # 에이전트를 다시 켠 뒤 확인
 ```
 
-- Claude Code, Codex, OpenCode에는 전체 번들 스킬 33개와 에이전트 정의 20개를, Grok Build(전 Cursor)에는 호환 Agent Skills 32개와 프로젝트 규칙, 레퍼런스 파일을 설치합니다.
+- Claude Code, Codex, OpenCode에는 전체 번들 스킬 34개와 에이전트 정의 20개를, Grok Build(전 Cursor)에는 호환 Agent Skills 33개와 프로젝트 규칙, 레퍼런스 파일을 설치합니다.
 - 그다음에는 말로 부탁합니다. “가족 자산관리 앱에 차분한 디자인 시스템을 잡아줘”, “DESIGN.md에 맞춰 홈 화면을 고쳐줘”
 - 프로젝트의 `DESIGN.md`가 먼저이고, `.omd/preferences.md`에 적어 둔 교정, 프레임워크 기본값 순서입니다.
 
-`npx skills add kwakseongjae/oh-my-design`은 공개 스킬 12개를 보여 주고, 하나씩 설치할 수도 있습니다(`--skill <이름>`).
+`npx skills add kwakseongjae/oh-my-design`은 공개 스킬 13개를 보여 주고, 하나씩 설치할 수도 있습니다(`--skill <이름>`).
 
 - 시스템: `omd-init`, `omd-apply`, `omd-autopilot`
 - 화면 품질: `omd-feel`, `hangul`, `omd-restraint`, `omd-slop-audit`
 - 문장: `omd-humanize`
-- 첫 화면: `omd-landing`, `omd-shader-hero`, `omd-3d-hero`, `omd-cjk-type-shader`
+- 첫 화면: `omd-landing`, `omd-like`(주소를 준 사이트의 리듬으로 우리 페이지), `omd-shader-hero`, `omd-3d-hero`, `omd-cjk-type-shader`
 
 문서: https://oh-my-design.kr/docs/ko · 스킬 설명: https://oh-my-design.kr/docs/ko/skills · 한 파일로 된 전체: https://oh-my-design.kr/llms-full.txt · 모든 회사의 파일 주소: https://oh-my-design.kr/llms.txt · 소스: https://github.com/kwakseongjae/oh-my-design

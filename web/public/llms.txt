@@ -51,16 +51,16 @@ npx oh-my-design-cli@latest          # install
 npx oh-my-design-cli@latest doctor   # check, after restarting the agent
 ```
 
-- Claude Code, Codex and OpenCode receive the full 33-skill bundle and 20 sub-agents. Grok Build (formerly Cursor) receives 32 compatible Agent Skills under `.cursor/skills/`, a project rule and the reference files.
+- Claude Code, Codex and OpenCode receive the full 34-skill bundle and 20 sub-agents. Grok Build (formerly Cursor) receives 33 compatible Agent Skills under `.cursor/skills/`, a project rule and the reference files.
 - Then ask in plain words: "Set up the design system for a calm B2B fintech dashboard", "Make the empty state for the search results page".
 - A project's own `DESIGN.md` comes first, then corrections kept in `.omd/preferences.md`, then framework defaults.
 
-`npx skills add kwakseongjae/oh-my-design` lists the 12 public skills, and each also installs alone (`--skill <name>`):
+`npx skills add kwakseongjae/oh-my-design` lists the 13 public skills, and each also installs alone (`--skill <name>`):
 
 - The system: **omd-init** makes a DESIGN.md from a reference. **omd-apply** keeps UI work to it. **omd-autopilot** builds a product screen from one prompt.
 - Interface quality: **omd-feel** checks motion, spacing, type and accessibility against 113 graded rules. **hangul** fixes Korean typography and UX writing. **omd-restraint** measures what to leave out. **omd-slop-audit** finds default-looking UI and copy.
 - Copy: **omd-humanize** rewrites product text in Korean, English, Japanese and Chinese and keeps the facts.
-- Surfaces: **omd-landing** builds a landing page. **omd-shader-hero**, **omd-3d-hero** and **omd-cjk-type-shader** make a first screen in a brand's colors, a 3D scene, and a headline in ink.
+- Surfaces: **omd-landing** builds a landing page. **omd-like** reads a page you name and builds yours on the same rhythm, with your own words and pictures. **omd-shader-hero**, **omd-3d-hero** and **omd-cjk-type-shader** make a first screen in a brand's colors, a 3D scene, and a headline in ink.
 
 Documentation: [English](https://oh-my-design.kr/docs/en), [한국어](https://oh-my-design.kr/docs/ko), [日本語](https://oh-my-design.kr/docs/ja), [简体中文](https://oh-my-design.kr/docs/zh-cn), [繁體中文](https://oh-my-design.kr/docs/zh-tw). Everything in one file, with the skills and the changelog: https://oh-my-design.kr/llms-full.txt
 
