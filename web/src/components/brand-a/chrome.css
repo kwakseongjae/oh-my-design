@@ -59,6 +59,8 @@
   .sq-menu-m a{min-height:32px}
   .sq-star{padding:0 12px 0 10px;gap:7px}
 }
+/* the seven words of the Korean menu keep one line on a phone */
+@media (max-width:420px){.sq-menu-m:lang(ko){column-gap:13px}}
 @media (max-width:640px){.sq-brand{gap:8px}.sq-logo-icon{width:28px;height:28px}.sq-logo-text{font-size:16px}}
 /* 320–379px: the wordmark yields to the tools; the mark stays */
 @media (max-width:379px){.sq-logo-text{display:none}.sq-tools{gap:6px}.sq-star-n[data-wait]{min-width:0}}

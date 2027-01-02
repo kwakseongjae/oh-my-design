@@ -4,6 +4,7 @@ import { REGISTRY } from "@/data/registry.generated";
 import iconFiles from "@/data/brand-icons.json";
 import logoFiles from "@/data/brand-logos.json";
 import { ENGLISH_REFERENCE_IDS } from "@/lib/references/editorial";
+import { PART_BRANDS } from "@/lib/parts/kinds";
 import { lastRead } from "@/lib/references/read-days.server";
 import { DOC_LOCALES, DOC_PAGES, docsHref } from "@/lib/docs/locales";
 import { getAllPosts, lastModified } from "@/lib/blog/posts";
@@ -15,7 +16,8 @@ import { KO_CATALOG_PATH, koDetailPath } from "@/lib/i18n/ko-detail";
 import { HANGUL_PATH } from "@/components/hangul/copy";
 import { HANGUL_LANGUAGES } from "@/components/hangul/metadata";
 import { CONNECT_LANGUAGES } from "@/components/connect/metadata";
-import { CONNECT_PATH, FAQ_PATH, LOGOS_PATH, SUPPORT_PATH } from "@/components/kit/paths";
+import { COMPONENTS_LANGUAGES } from "@/components/components-page/metadata";
+import { COMPONENTS_PATH, CONNECT_PATH, FAQ_PATH, LOGOS_PATH, SUPPORT_PATH } from "@/components/kit/paths";
 import { FAQ_LANGUAGES } from "@/components/faq/metadata";
 import { LOGOS_LANGUAGES } from "@/components/logos/metadata";
 import { SUPPORT_LANGUAGES } from "@/components/support/metadata";
@@ -47,6 +49,7 @@ const absolute = (languages: Readonly<Record<string, string>>): Record<string, s
   Object.fromEntries(Object.entries(languages).map(([lang, path]) => [lang, `${siteUrl}${path}`]));
 
 const CONNECT_ALTERNATES = absolute(CONNECT_LANGUAGES);
+const COMPONENTS_ALTERNATES = absolute(COMPONENTS_LANGUAGES);
 const LOGOS_ALTERNATES = absolute(LOGOS_LANGUAGES);
 const SUPPORT_ALTERNATES = absolute(SUPPORT_LANGUAGES);
 const FAQ_ALTERNATES = absolute(FAQ_LANGUAGES);
@@ -109,6 +112,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
       alternates: { languages: SUPPORT_ALTERNATES },
+    })),
+    ...[COMPONENTS_PATH.en, COMPONENTS_PATH.ko].map((path) => ({
+      url: `${siteUrl}${path}`,
+      ...newest(PART_BRANDS.map(lastRead)),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      alternates: { languages: COMPONENTS_ALTERNATES },
     })),
     ...[LOGOS_PATH.en, LOGOS_PATH.ko].map((path) => ({
       url: `${siteUrl}${path}`,

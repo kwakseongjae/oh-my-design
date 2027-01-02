@@ -13,13 +13,6 @@
 /* Two rows of the tray for each part, so that captions side by side start on one line. */
 .kit .bp-drawn{grid-column:span var(--span);grid-row:span 2;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0;overflow:hidden}
 .bp-stage{min-height:180px;display:grid;place-items:center;padding:36px 20px;container-type:inline-size;overflow:hidden}
-/*
- * A part keeps the width it was measured at and is made smaller as one, never redrawn: --s is the room it has over its own
- * width, at most 1. tan(atan2()) turns two lengths into a number; a browser without it shows the part cut, not broken.
- */
-.bp-fit{--s:min(1,tan(atan2(100cqw,calc(var(--w)*1px))));width:calc(var(--w)*1px*var(--s));height:calc((var(--h) + 2)*1px*var(--s));overflow:hidden}
-.bp-fit>div{width:calc(var(--w)*1px);transform:scale(var(--s));transform-origin:0 0;color:#13131a;text-align:left}
-.bp-fit img{display:block}
 .bp-cap{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 22px 22px;border-top:1px solid var(--sq-panel)}
 .bp-cap h3{font-size:17px;font-weight:640;letter-spacing:-.02em;line-height:1.4}
 .kit .bp-cap p{font-size:14px;line-height:1.6;color:var(--sq-ink-2);margin-top:3px;letter-spacing:0}

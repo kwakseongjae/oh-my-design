@@ -74,6 +74,7 @@ export function SiteHeaderA({
   const meta = SITE_LOCALE_META[locale];
   const labels: Record<SiteLinkKey, string> = {
     brands: t.archive,
+    components: locale === "ko" ? "컴포넌트" : "Components",
     logos: locale === "ko" ? "로고" : "Logos",
     screens: locale === "ko" ? SCREENS_NAV_LABEL.ko : SCREENS_NAV_LABEL.en,
     skills: t.skills,

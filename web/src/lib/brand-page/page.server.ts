@@ -35,7 +35,7 @@ import { brandNotes, partWords } from "./notes.server";
 import { namesIn, partsOf as partsOfFile } from "@/lib/parts";
 import { drawnOf, hasOwnSizes, rolesOf, standInsOf, trayOf, type DrawnPart, type PartWords, type RoleGroup } from "./record";
 import { SCRIPT_LANG } from "./faces.server";
-import { faceFor, firstFamily, glyphsFor, isSystemFace, labelOf, lineFor, plainName, sampleFor, type ColorModel, type ComponentSample, type Face, type FontFace, type Swatch, type ToldButton, type TypeStep } from "./recorded";
+import { faceFor, firstFamily, glyphsFor, isSystemFace, labelOf, lineFor, plainName, sampleFor, type ColorModel, type ComponentSample, type Face, type FontFace, type Recorded, type Swatch, type ToldButton, type TypeStep } from "./recorded";
 import { editionOf, recordedOf } from "./recorded.server";
 import { colourLabel } from "./colour-words";
 import { colourLine } from "./words";
@@ -507,6 +507,25 @@ export function noteSourceOf(detail: LoadedDetail, recorded = recordedOf(detail)
 const shownValue = (value: NoteValue | null, locale: PageLocale): NoteValue =>
   value?.kind === "part" ? { ...value, sample: legible(value.sample, BRAND_PAGE_COPY[locale].parts.sample.main) } : value?.kind === "names" ? { ...value, names: value.names.slice(0, 2).map((n) => shortName(n, locale)) } : value ?? { kind: "section" };
 
+/**
+ * The parts, and the faces their words are set in: as everywhere, the brand's own where it can be drawn, else one that is
+ * named as standing in. `components`: that section of the file. Nothing for a reference that has not been filled yet.
+ */
+function componentsOf(id: string, recorded: Recorded, frontmatter: Data, components: string, locale: PageLocale): { parts: DrawnPart[]; type: TypeSection | null } {
+  const words = partWords(id), records = map(map(frontmatter.fonts).faces); if (!words) return { parts: [], type: null };
+  const type = typeOf(id, recorded, records, locale, words, new Set(partsOfFile(components).flatMap((p) => [...namesIn(p.inside)])));
+  const setIn = new Map((type?.rows ?? []).flatMap((r) => (r.specimen ? [[r.name, `${r.specimen.css}, ${OWN_FACE[locale]}`] as const] : [])));
+  return { type, parts: drawnOf({ id, brand: REGISTRY_BY_ID[id].name, components, colors: map(frontmatter.colors), typography: map(frontmatter.typography), words, ko: locale === "ko", logo: partLogos(id), faces: { of: (step) => setIn.get(step) ?? OWN_FACE[locale], other: OWN_FACE[locale] }, standIns: standInsOf(records) }) };
+}
+
+const askedOf = (type: TypeSection | null) => (type?.rows ?? []).flatMap((r) => (r.specimen ? [{ face: r.specimen, weight: r.specimen.weight ?? r.weight, text: r.specimen.text }] : []));
+
+/** The parts of one reference by themselves, as its own page draws them: with the controls its file records and the stylesheets of their faces. */
+export function brandComponents(detail: LoadedDetail, locale: PageLocale): { parts: DrawnPart[]; controls: readonly ComponentSample[]; sheets: string[] } {
+  const recorded = recordedOf(detail, locale), { parts, type } = componentsOf(detail.id, recorded, noteSourceOf(detail, recorded).frontmatter, sectionsOf(detail.designMd).find((s) => s.title === "Components")?.markdown ?? "", locale);
+  return { parts, controls: recorded.components, sheets: webFaces(detail.id, askedOf(type)).sheets.map((s) => s.href) };
+}
+
 export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale, popularity: Popularity = NO_COUNTS): BrandPageModel {
   const { id, designMd } = detail;
   const entry = REGISTRY_BY_ID[id], field = FIELDS[fieldOf(entry)], copy = BRAND_PAGE_COPY[locale];
@@ -532,11 +551,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
   const near = getRelatedReferences(id, REGISTRY.length, locale, popularity).filter((r) => locale === "en" || hasKoDetailId(r.id)).slice(0, 4).map((r) => brandCard(r.id, locale));
   const archive = catalogPathFor(locale);
 
-  /* The parts, and the faces their words are set in: as everywhere, the brand's own where it can be drawn, else one that is named as standing in. */
-  const components = under("Components"), typography = map(frontmatter.typography);
-  const partType = words ? typeOf(id, recorded, map(map(frontmatter.fonts).faces), locale, words, new Set(partsOfFile(components).flatMap((p) => [...namesIn(p.inside)]))) : null;
-  const setIn = new Map((partType?.rows ?? []).flatMap((r) => (r.specimen ? [[r.name, `${r.specimen.css}, ${OWN_FACE[locale]}`] as const] : [])));
-  const drawn = words ? trayOf(drawnOf({ id, brand: entry.name, components, colors: map(frontmatter.colors), typography, words, ko: locale === "ko", logo: partLogos(id), faces: { of: (step) => setIn.get(step) ?? OWN_FACE[locale], other: OWN_FACE[locale] }, standIns: standInsOf(map(map(frontmatter.fonts).faces)) })) : [];
+  const components = under("Components"), { type: partType, parts: drawnParts } = componentsOf(id, recorded, frontmatter, components, locale), drawn = trayOf(drawnParts);
 
   const about: About | null = notes ? {
     lede: say(notes.lede[locale], source), body: notes.body.map((p) => say(p[locale], source)),
@@ -599,7 +614,7 @@ export function brandPage(detail: LoadedDetail, name: string, locale: PageLocale
     official: getDesignSystem(id)?.url ?? null,
     faces: webFaces(id, [
       ...(type?.lead ? [type.lead.glyphs ?? "", type.lead.name].flatMap((text) => (text ? [{ face: faceFor(type.lead!.live, text), weight: 700, text }] : [])) : []),
-      ...[...(type?.rows ?? []), ...(partType?.rows ?? [])].flatMap((r) => (r.specimen ? [{ face: r.specimen, weight: r.specimen.weight ?? r.weight, text: r.specimen.text }] : [])),
+      ...askedOf(type), ...askedOf(partType),
       ...(type?.alternatives ?? []).map((a) => ({ face: a, weight: a.weight ?? 600, text: a.sample })),
       ...parts.map((p) => labelled(p.sample, copy.parts.sample[p.kind])),
       ...(about?.points ?? []).flatMap(({ value: v }) => {

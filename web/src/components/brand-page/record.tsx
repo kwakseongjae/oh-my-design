@@ -8,6 +8,7 @@ import { shownColor, type RoleGroup, type RoleKey } from "@/lib/brand-page/recor
 import type { BrandPageCopy } from "./copy";
 import { WhenHere } from "./faces";
 import { PartCopy, WideStage } from "./islands";
+import { PartArt } from "./part-art";
 import "./record.css";
 
 export function Roles({ roles, t }: { roles: readonly RoleGroup[]; t: BrandPageCopy }) {
@@ -38,16 +39,13 @@ export function Roles({ roles, t }: { roles: readonly RoleGroup[]; t: BrandPageC
 
 export function Tray({ page, t }: { page: BrandPageModel; t: BrandPageCopy }) {
   return (
-    <section className="kit-sec" aria-labelledby="drawn-heading">
+    <section id="components" className="kit-sec" aria-labelledby="drawn-heading">
       <h2 id="drawn-heading">{t.record.parts}</h2>
       <div className="kit-panel bp-tray" style={{ "--cols": 6, "--cols-s": 1 } as CSSProperties}>
         {page.drawn.map(({ part, span }) => { const Stage = part.width > 600 ? WideStage : "div"; return (
           <div key={part.title} className="kit-card bp-drawn" style={{ "--span": span } as CSSProperties}>
             <Stage className="bp-stage" style={{ background: part.ground ?? undefined }}>
-              {/* A picture to look at: nothing in it can be pressed, and its words are fillers. */}
-              <div className="bp-fit" role="img" aria-label={part.title} style={{ "--w": part.width, "--h": part.height } as CSSProperties}>
-                <div inert dangerouslySetInnerHTML={{ __html: part.html }} />
-              </div>
+              <PartArt part={part} label={part.title} />
             </Stage>
             <div className="bp-cap">
               <div><h3>{part.title}</h3><p>{part.use}</p></div>
