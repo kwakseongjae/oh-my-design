@@ -230,7 +230,7 @@ components:
     rounded: 10px
     height: 36px
     size: 262px x 36px
-    typography: 16px / 400 / anthropicSans
+    typography: 16px / 400
     focus: 'fg #141413, outline 2px solid #154c92, offset 4px'
     use: The sand-coloured button at the foot of a card on the company's site, with an arrow after the words. Read on a phone, in keyboard focus it has a dark blue ring.
 fonts:
