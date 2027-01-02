@@ -1,0 +1,190 @@
+{
+ "read": "2027-01-02",
+ "colors": {
+  "canvas": "파트너센터와 고객센터, 카드연구소의 바탕",
+  "card-ground": "흰 화면에 놓인 파트너센터의 카드",
+  "card-yellow": "사장님용 화면의 단계 카드 셋 가운데 둘째",
+  "tile-ground": "카드연구소의 타일",
+  "chip": "가게용 고객센터에서 고르지 않은 칩",
+  "chip-chosen": "그곳에서 고른 칩, 사장님용 화면의 어두운 구역",
+  "ink": "제목과 글, 검은 버튼의 바탕",
+  "text": "가게용 고객센터의 질문과 메뉴 첫 줄",
+  "rgba(6, 11, 17, 0.56)": "제목 아래의 글, 지금 열지 않은 화면의 이름",
+  "placeholder": "빈 검색칸에 적힌 글",
+  "primary": "파트너센터에서 무언가를 시작하는 버튼, 카드 속 낱말 아래의 강조",
+  "article-yellow": "카드연구소의 색 카드에 놓인 작은 버튼",
+  "blue": "사장님용 화면의 구역 위에 놓인 작은 제목, 카드연구소의 라벨",
+  "link-blue": "온라인 쇼핑몰용 화면에서 가이드로 가는 링크",
+  "article-violet": "카드연구소 글 하나의 바탕"
+ },
+ "type": {
+  "partner-headline": "데스크톱 파트너센터의 첫 제목",
+  "partner-headline-phone": "휴대폰에서 본 같은 제목",
+  "partner-title": "데스크톱 파트너센터의 구역 제목",
+  "partner-title-phone": "휴대폰 파트너센터의 구역 제목",
+  "step-title": "데스크톱에서 카드의 제목과 구역 위의 작은 제목",
+  "partner-lead": "데스크톱에서 구역 제목 아래의 글",
+  "start-button": "큰 버튼의 글자",
+  "step-text": "데스크톱에서 카드의 글",
+  "question": "가게용 고객센터의 질문",
+  "chip": "칩과 검색칸의 글",
+  "bar-button": "바 안의 노란 버튼과 작은 검은 버튼",
+  "article-card-title": "카드연구소 색 카드의 제목",
+  "article-title": "카드연구소 줄의 제목",
+  "article-text": "그 줄의 둘째 줄",
+  "tile-label": "타일의 그림 아래 글자",
+  "support-row": "휴대폰에서 본, 결제하는 사람을 위한 고객센터의 주제"
+ },
+ "parts": {
+  "Bar of the partner centre": {
+   "title": "파트너센터의 상단 바",
+   "use": "데스크톱에서 맨 위에 머무는 두 줄입니다. 첫 줄에는 로고와 메뉴가, 둘째 줄에는 지금 있는 곳의 이름과 그 안의 화면들이 있습니다. 연 화면은 검정에 가깝게, 나머지는 회색으로 쓰고, 오른쪽 끝에 노란 버튼을 둡니다.",
+   "on": "canvas"
+  },
+  "Yellow button of the partner centre": {
+   "title": "파트너센터의 노란 버튼",
+   "use": "데스크톱 사장님용 화면의 첫 제목 아래에 있습니다. 넓고 둥근 노란 버튼에 검정에 가까운 굵은 글자를 씁니다. 마우스를 올리면 거의 보이지 않는 어두운 막이 덮이고, 누르면 막이 덮인 채 제자리에서 조금 작아집니다. 키보드로 골랐을 때 달라지는 것은 읽히지 않았습니다. 휴대폰에서는 너비가 조금 좁고 글자가 작습니다.",
+   "on": "#fcfcfc"
+  },
+  "Black button on a yellow section": {
+   "title": "노란 구역의 검은 버튼",
+   "use": "데스크톱 온라인 쇼핑몰용 화면의 노란 구역에 놓인 같은 모양의 버튼입니다. 검정에 가까운 바탕에 흰 글자를 씁니다. 마우스를 올리면 같은 어두운 막이 덮이지만 검은 바탕이라 거의 보이지 않고, 누르면 같은 만큼 작아집니다. 키보드로 골랐을 때 달라지는 것은 읽히지 않았습니다.",
+   "on": "#ffef15"
+  },
+  "Step card": {
+   "title": "단계 카드",
+   "use": "데스크톱 사장님용 화면에서 세 단계를 나란히 알리는 카드입니다. 모서리가 아주 둥근 카드 가운데에 검은 동그라미 숫자, 작은 그림, 굵은 제목, 회색 글 두 줄이 차례로 놓입니다. 셋 가운데 둘째는 옅은 노랑입니다. 휴대폰에서는 모서리가 절반보다 작아집니다.",
+   "on": "canvas"
+  },
+  "Search of the help centre for shops": {
+   "title": "가게용 고객센터의 검색칸",
+   "use": "데스크톱에 있는 둥근 흰 칸입니다. 얇은 선이 둘레를 감싸고 그림자가 아래로 길게 집니다. 돋보기는 왼쪽에 있고 글자는 회색입니다. 글자를 적으려고 고르면 그림자가 사라지고 둘레가 노랗게 바뀝니다.",
+   "on": "canvas"
+  },
+  "Chosen chip of the questions": {
+   "title": "질문에서 고른 칩",
+   "use": "가게용 고객센터에서 고른 칩입니다. 어두운 둥근 바탕에 굵은 흰 글자를 씁니다.",
+   "on": "canvas"
+  },
+  "Chip of the questions": {
+   "title": "질문을 고르는 칩",
+   "use": "고르지 않은 칩입니다. 아주 옅은 회색 바탕에 보통 굵기의 글자를 씁니다. 마우스를 올렸을 때와 눌렀을 때 글자에 밑줄이 생깁니다.",
+   "on": "canvas"
+  },
+  "Question of the help centre for shops": {
+   "title": "가게용 고객센터의 질문",
+   "use": "데스크톱에서 접혀 있는 질문입니다. Q와 굵은 질문, 오른쪽의 작은 화살표가 있고 위에는 옅은 선이 있습니다.",
+   "on": "canvas"
+  },
+  "Tile of the card lab": {
+   "title": "카드연구소의 타일",
+   "use": "데스크톱에서 결제하는 곳의 종류를 고르는 타일입니다. 모서리가 둥근 옅은 회색 타일에 납작한 색의 작은 그림과 굵은 낱말 하나를 놓습니다. 여덟 개가 한 줄에 섭니다.",
+   "on": "canvas"
+  },
+  "Coloured card of the card lab": {
+   "title": "카드연구소의 색 카드",
+   "use": "휴대폰에서 가장 새로운 글을 알리는 카드입니다. 밝은 색 하나로 채운 바탕 왼쪽에 굵은 흰 제목과 글 두 줄, 오른쪽에 입체 그림, 아래에 작은 노란 버튼이 있습니다. 흰 글자에는 바탕색이 조금 비칩니다.",
+   "on": "canvas"
+  },
+  "Article in the list of the card lab": {
+   "title": "카드연구소 글 목록의 줄",
+   "use": "휴대폰 글 목록의 줄입니다. 모서리가 아주 둥근 밝은 타일 위의 작은 그림, 굵은 제목, 회색 글 한 줄, 얇은 화살표가 있고 아래에 옅은 선이 있습니다.",
+   "on": "canvas"
+  },
+  "Top of the help centre on a phone": {
+   "title": "휴대폰 고객센터의 맨 위",
+   "use": "결제하는 사람을 위한 고객센터입니다. 뒤로 가는 화살표와 가운데에 놓인 제목이 있고, 그 아래에 도움말과 문의 채널, 금융안심센터로 가는 회색 글자 셋이 얇은 선 위에 놓입니다.",
+   "on": "card-ground"
+  }
+ },
+ "slots": {
+  "step title": "단계 제목",
+  "about the step": "단계 설명",
+  "step": "1",
+  "kind of place": "곳의 종류",
+  "article title": "글 제목",
+  "about the article": "글 설명",
+  "words of the button": "버튼 글자",
+  "day": "27.01.02"
+ },
+ "samples": {
+  "Step card": {
+   "step title": [
+    {
+     "en": "Open a shop",
+     "ko": "가게 화면 열기"
+    }
+   ],
+   "about the step": [
+    {
+     "en": "Write the name of the shop and its opening hours",
+     "ko": "가게 이름과 여는 시간을 먼저 적어 둡니다"
+    }
+   ]
+  },
+  "Tile of the card lab": {
+   "kind of place": [
+    {
+     "en": "Books",
+     "ko": "서점"
+    }
+   ]
+  },
+  "Coloured card of the card lab": {
+   "article title": [
+    {
+     "en": "What to take along before an evening at the cinema",
+     "ko": "저녁에 영화관에 가기 전에 챙기면 좋은 작은 준비물"
+    }
+   ],
+   "about the article": [
+    {
+     "en": "Notes of the week, for a day out",
+     "ko": "이번 주 기록, 나들이하는 날"
+    }
+   ],
+   "words of the button": [
+    {
+     "en": "Read",
+     "ko": "읽기"
+    }
+   ]
+  },
+  "Article in the list of the card lab": {
+   "article title": [
+    {
+     "en": "A slow weekend spent close to home",
+     "ko": "집 가까이에서 천천히 보내는 주말 이야기"
+    }
+   ],
+   "about the article": [
+    {
+     "en": "Notes of the week",
+     "ko": "이번 주 기록"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Step card": {
+   "1": {
+    "picture": "linked-apps"
+   }
+  },
+  "Tile of the card lab": {
+   "1": {
+    "picture": "flat-book"
+   }
+  },
+  "Coloured card of the card lab": {
+   "1": {
+    "picture": "cool-popcorn"
+   }
+  },
+  "Article in the list of the card lab": {
+   "1": {
+    "picture": "tiny-tent"
+   }
+  }
+ }
+}

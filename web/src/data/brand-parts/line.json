@@ -1,0 +1,237 @@
+{
+ "read": "2027-01-02",
+ "opening": "First screen of line.me",
+ "colors": {
+  "canvas": "line.me와 고객센터, 크리에이터스 마켓의 바탕, 서비스 카드",
+  "services-ground": "데스크톱 line.me에서 앱의 기능과 서비스를 늘어놓는 구역",
+  "services-ground-phone": "휴대폰에서 본 같은 구역",
+  "market-band": "크리에이터스 마켓에서 판 뒤에 깔린 회색 구역",
+  "help-row-ground": "고객센터 도움말 가이드의 줄",
+  "help-footer": "고객센터의 어두운 푸터",
+  "foreground": "고객센터의 질문과 줄, line.me의 기능 제목",
+  "line-me-ink": "line.me의 구역 제목, 서비스 이름, 메뉴",
+  "market-ink": "크리에이터스 마켓의 제목과 글",
+  "text-secondary": "line.me에서 이름 아래의 설명",
+  "line-me-lead": "line.me 서비스 구역의 긴 글",
+  "help-placeholder": "고객센터의 빈 검색칸에 적힌 글",
+  "border": "크리에이터스 마켓의 판과 라인 투데이 채널의 테두리",
+  "help-row-edge": "고객센터 도움말 가이드 줄의 테두리",
+  "help-line": "고객센터에서 질문을 나누는 선과 그 판의 테두리",
+  "help-field-edge": "고객센터 검색칸의 테두리",
+  "primary": "고객센터의 제목과 큰 버튼, 크리에이터스 마켓의 버튼과 구역 전체",
+  "line-me-green": "line.me에서 고른 서비스 필터와 짧은 머리글",
+  "today-chosen": "라인 투데이에서 고른 채널"
+ },
+ "type": {
+  "marketing-creators-headline": "데스크톱 크리에이터스 마켓의 첫 제목",
+  "marketing-creators-section": "데스크톱 크리에이터스 마켓의 구역 제목",
+  "marketing-creators-headline-phone": "휴대폰 크리에이터스 마켓의 첫 제목",
+  "marketing-creators-section-phone": "휴대폰 크리에이터스 마켓의 구역 제목",
+  "market-lead": "데스크톱 크리에이터스 마켓에서 구역 제목 아래의 글",
+  "market-button": "크리에이터스 마켓 큰 버튼의 글자",
+  "help-lead": "휴대폰 고객센터의 초록 제목",
+  "help-question": "고객센터의 질문과 버튼",
+  "help-row": "고객센터 도움말 가이드의 줄",
+  "help-note": "고객센터의 작은 글",
+  "service-text": "데스크톱 line.me 서비스 구역의 글",
+  "today-channel": "라인 투데이의 채널"
+ },
+ "parts": {
+  "First screen of line.me": {
+   "title": "line.me의 첫 화면",
+   "use": "줄무늬 담요 위의 손들과 휴대폰을 찍은 사진이 창을 가득 채웁니다. 왼쪽 절반 위에 LINE Seed로 쓴 아주 크고 굵은 흰 제목과 흰 글 한 줄, 앱을 받는 곳의 작은 기호들이 놓입니다. 메뉴는 맨 위의 흰 바입니다.",
+   "on": "canvas"
+  },
+  "Top bar of line.me": {
+   "title": "line.me의 상단 바",
+   "use": "데스크톱에서 맨 위에 머뭅니다. 왼쪽에 로고, 가운데에 링크 셋, 오른쪽에 언어가 있습니다. 지금 보는 구역의 링크 아래에는 굵고 어두운 선이 있습니다.",
+   "on": "#b3a99f"
+  },
+  "Service on a phone": {
+   "title": "휴대폰의 서비스 줄",
+   "use": "휴대폰 line.me에서 서비스 하나를 알리는 줄입니다. 왼쪽에 서비스의 기호, 그 옆에 굵은 이름과 회색 설명 두 줄이 있고 아래에 얇은 선이 있습니다. 데스크톱에서는 같은 서비스가 모서리가 작고 아래로 그림자가 지는 흰 카드로 한 줄에 세 장씩 놓입니다.",
+   "on": "services-ground-phone"
+  },
+  "Chosen filter of the services": {
+   "title": "고른 서비스 필터",
+   "use": "데스크톱에서 필터는 서비스 카드 왼쪽에 세로로 놓입니다. 고른 필터는 line.me의 짙은 초록으로 채우고 흰 글자를 씁니다. 마우스를 올렸을 때, 눌렀을 때, 키보드로 골랐을 때의 상태에서 달라지는 것은 읽히지 않았습니다.",
+   "on": "services-ground"
+  },
+  "Filter of the services": {
+   "title": "서비스 필터",
+   "use": "고르지 않은 필터입니다. 같은 둥근 모양에 얇고 비치는 테두리와 회색 글자를 씁니다.",
+   "on": "services-ground"
+  },
+  "Green button of Creators Market": {
+   "title": "크리에이터스 마켓의 초록 버튼",
+   "use": "데스크톱에서 첫 제목 아래에 있습니다. 넓고 둥근 버튼이고, 글자는 가운데, 화살표는 오른쪽 끝에 있습니다. 마우스를 올렸을 때와 눌렀을 때는 초록 테두리를 남긴 채 흰 바탕에 초록 글자가 됩니다. 버튼은 제자리에 있고, 안의 글자만 한 줄 위로 올라가면서 같은 글자가 아래에서 따라 들어옵니다. 키보드로 고르면 얇은 초록 고리가 둘립니다.",
+   "on": "canvas"
+  },
+  "White button of Creators Market": {
+   "title": "크리에이터스 마켓의 흰 버튼",
+   "use": "같은 화면의 초록 구역 위에 놓인 반대 색 버튼입니다. 마우스를 올렸을 때와 눌렀을 때는 초록 바탕에 흰 글자가 되고 글자도 같은 방식으로 굴러 올라갑니다. 흰 테두리는 그대로 남습니다. 키보드로 고르면 구역과 같은 초록의 얇은 고리가 둘려서 거의 보이지 않습니다.",
+   "on": "primary"
+  },
+  "Panel of Creators Market": {
+   "title": "크리에이터스 마켓의 판",
+   "use": "데스크톱에서 마켓이 만드는 사람에게 주는 기능을 알리는 판입니다. 옅은 테두리를 두른 흰 판에 검은 선과 초록으로 그린 그림, 가운데에 놓인 초록 제목, 어두운 글 몇 줄이 있습니다.",
+   "on": "market-band"
+  },
+  "Questions of the help centre": {
+   "title": "고객센터의 질문 목록",
+   "use": "휴대폰 고객센터의 첫 판입니다. 오른쪽에 화살표가 붙은 굵은 질문을 얇은 선으로 나누고, 맨 아래에는 더 보여 주는 초록 버튼이 더하기 기호와 함께 있습니다.",
+   "on": "canvas"
+  },
+  "Row of the guide": {
+   "title": "도움말 가이드의 줄",
+   "use": "휴대폰 고객센터의 주제 하나입니다. 아주 옅은 바탕에 푸른 회색 테두리를 두르고, 검은 선으로 그린 기호와 굵은 이름을 놓습니다. 열두 줄이 아래로 이어집니다.",
+   "on": "canvas"
+  },
+  "Search of the help centre": {
+   "title": "고객센터의 검색칸",
+   "use": "휴대폰 고객센터의 아래쪽에 있습니다. 회색 테두리를 두른 둥근 흰 칸에 회색 글자가 있고, 돋보기는 오른쪽에 있습니다.",
+   "on": "canvas"
+  },
+  "Channels of LINE Today": {
+   "title": "라인 투데이의 채널",
+   "use": "휴대폰으로 본 대만 라인 투데이의 채널 줄입니다. 둥근 채널이 화면 밖까지 이어집니다. 고른 채널은 검은색이고 화면을 늘어놓는 방식을 고르는 기호 둘이 들어 있습니다. 나머지 가운데 몇은 작은 초록 점을 달고 있습니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "headline": "첫 제목",
+  "line under the headline": "제목 아래 한 줄",
+  "service name": "서비스 이름",
+  "about the service": "서비스 설명",
+  "sign of the service": "서비스의 기호",
+  "name of the function": "기능 이름",
+  "about the function": "기능 설명",
+  "question": "질문",
+  "subject": "주제",
+  "chosen channel": "고른 채널",
+  "channel": "채널"
+ },
+ "samples": {
+  "First screen of line.me": {
+   "headline": [
+    {
+     "en": "A day together",
+     "ko": "함께하는 하루"
+    }
+   ],
+   "line under the headline": [
+    {
+     "en": "One short line about being close to someone",
+     "ko": "가까운 사람과 보내는 하루를 적는 짧은 한 줄"
+    }
+   ]
+  },
+  "Service on a phone": {
+   "service name": [
+    {
+     "en": "Photo album",
+     "ko": "사진첩"
+    }
+   ],
+   "about the service": [
+    {
+     "en": "Pictures shared at home, in one place",
+     "ko": "가족과 나눈 사진을 한곳에 모아 둡니다"
+    }
+   ]
+  },
+  "Panel of Creators Market": {
+   "about the function": [
+    {
+     "en": "What the maker can look up here, and how often it changes",
+     "ko": "만든 사람이 여기에서 무엇을 볼 수 있고 얼마나 자주 새로 고쳐지는지 적는 두 줄짜리 글"
+    }
+   ]
+  },
+  "Questions of the help centre": {
+   "question": [
+    {
+     "en": "How do I change the picture that my friends see beside my name?",
+     "ko": "친구에게 보이는 프로필 사진은 어디에서 바꾸나요?"
+    },
+    {
+     "en": "I cannot hear the sound of new messages. What should I look at first?",
+     "ko": "새 메시지 알림 소리가 들리지 않아요. 무엇부터 확인해야 하나요?"
+    },
+    {
+     "en": "Can I go on reading the chats of my old phone on the new one?",
+     "ko": "예전 휴대폰에서 나눈 대화를 새 휴대폰에서도 이어서 볼 수 있나요?"
+    },
+    {
+     "en": "How do I leave a group without telling everyone who is in it?",
+     "ko": "단체 대화방에서 다른 사람에게 알리지 않고 나가려면 어떻게 하나요?"
+    },
+    {
+     "en": "Where do I make the letters larger?",
+     "ko": "글자 크기는 어디에서 바꾸나요?"
+    }
+   ]
+  },
+  "Row of the guide": {
+   "subject": [
+    {
+     "en": "Notifications and sounds",
+     "ko": "알림과 소리"
+    }
+   ]
+  },
+  "Channels of LINE Today": {
+   "chosen channel": [
+    {
+     "en": "For you",
+     "ko": "추천"
+    }
+   ],
+   "channel": [
+    {
+     "en": "Look",
+     "ko": "보기"
+    },
+    {
+     "en": "Topics",
+     "ko": "분류"
+    },
+    {
+     "en": "New",
+     "ko": "연말"
+    },
+    {
+     "en": "Hot",
+     "ko": "인기"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "First screen of line.me": {
+   "1": {
+    "picture": "blanket-phone"
+   }
+  },
+  "Top bar of line.me": {
+   "3": {
+    "icon": "chevron-down"
+   }
+  },
+  "Service on a phone": {
+   "1": {
+    "icon": "images"
+   }
+  },
+  "Panel of Creators Market": {
+   "1": {
+    "picture": "green-chart"
+   }
+  },
+  "Row of the guide": {
+   "1": {
+    "icon": "bell"
+   }
+  }
+ }
+}

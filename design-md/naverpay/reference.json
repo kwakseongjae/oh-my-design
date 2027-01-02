@@ -22,7 +22,7 @@
   "claimPaths": "design-md-v3",
   "verification_v2": {
     "schema": 2,
-    "checked": "2026-12-29",
+    "checked": "2027-01-02",
     "surfaces": [
       {
         "id": "home",
@@ -53,6 +53,30 @@
         "kind": "corporate",
         "url": "https://www.naverfincorp.com/",
         "inspected": "2026-12-29"
+      },
+      {
+        "id": "home-phone",
+        "kind": "product",
+        "url": "https://home.pay.naver.com/?hidePointDrawBanner=true",
+        "inspected": "2027-01-02"
+      },
+      {
+        "id": "story-phone",
+        "kind": "product",
+        "url": "https://story.pay.naver.com/popular",
+        "inspected": "2027-01-02"
+      },
+      {
+        "id": "bridge",
+        "kind": "design-system",
+        "url": "https://developers.pay.naver.com/design/bridge",
+        "inspected": "2027-01-02"
+      },
+      {
+        "id": "events-phone",
+        "kind": "product",
+        "url": "https://mkt-npay.naver.com/npay/event/",
+        "inspected": "2027-01-02"
       }
     ],
     "sources": [
@@ -103,6 +127,30 @@
         "kind": "product-surface",
         "url": "https://www.naverfincorp.com/",
         "captured": "2026-12-29"
+      },
+      {
+        "id": "home-phone-live",
+        "kind": "product-surface",
+        "url": "https://home.pay.naver.com/?hidePointDrawBanner=true",
+        "captured": "2027-01-02"
+      },
+      {
+        "id": "story-phone-live",
+        "kind": "product-surface",
+        "url": "https://story.pay.naver.com/popular",
+        "captured": "2027-01-02"
+      },
+      {
+        "id": "bridge-live",
+        "kind": "product-surface",
+        "url": "https://developers.pay.naver.com/design/bridge",
+        "captured": "2027-01-02"
+      },
+      {
+        "id": "events-phone-live",
+        "kind": "product-surface",
+        "url": "https://mkt-npay.naver.com/npay/event/",
+        "captured": "2027-01-02"
       }
     ],
     "conflicts": [],
@@ -401,13 +449,6 @@
         "selector": "home::[data-omd-capture=\"14\"]",
         "captured": "2026-09-30"
       },
-      "components.developer-link-card.states": {
-        "surface_id": "home",
-        "source_id": "surface-home",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"14\"]",
-        "captured": "2026-09-30"
-      },
       "components.developer-link-card.type": {
         "surface_id": "home",
         "source_id": "surface-home",
@@ -549,13 +590,6 @@
         "captured": "2026-09-30"
       },
       "components.guide-nav-link.rounded": {
-        "surface_id": "surface-2",
-        "source_id": "surface-surface-2",
-        "method": "computed-style",
-        "selector": "surface-2::[data-omd-capture=\"9\"]",
-        "captured": "2026-09-30"
-      },
-      "components.guide-nav-link.states": {
         "surface_id": "surface-2",
         "source_id": "surface-surface-2",
         "method": "computed-style",
@@ -717,13 +751,6 @@
         "captured": "2026-09-30"
       },
       "components.top-nav-link.rounded": {
-        "surface_id": "home",
-        "source_id": "surface-home",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"3\"]",
-        "captured": "2026-09-30"
-      },
-      "components.top-nav-link.states": {
         "surface_id": "home",
         "source_id": "surface-home",
         "method": "computed-style",
@@ -1283,6 +1310,541 @@
         "source_id": "surface-surface-2",
         "method": "computed-style",
         "captured": "2026-09-30"
+      },
+      "colors.panel-ground": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.green-tint": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.chip-chosen": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.app-black": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.field-edge": {
+        "surface_id": "bridge",
+        "source_id": "bridge-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.pay-green": {
+        "surface_id": "events-phone",
+        "source_id": "events-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "colors.home-green": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.panel-title.fontSize": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.panel-title.fontWeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.panel-title.lineHeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.panel-title.letterSpacing": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.panel-title.fontFamily": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.panel-title.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.card-title.fontSize": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.card-title.fontWeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.card-title.lineHeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.card-title.letterSpacing": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.card-title.fontFamily": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.card-title.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.card-text.fontSize": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.card-text.fontWeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.card-text.lineHeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.card-text.letterSpacing": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.card-text.fontFamily": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.card-text.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.row-text.fontSize": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-text.fontWeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-text.lineHeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-text.letterSpacing": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-text.fontFamily": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.row-text.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.row-strong.fontSize": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-strong.fontWeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-strong.lineHeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-strong.letterSpacing": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-strong.fontFamily": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.row-strong.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.small-strong.fontSize": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.small-strong.fontWeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.small-strong.lineHeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.small-strong.letterSpacing": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.small-strong.fontFamily": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.small-strong.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.fontSize": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.fontWeight": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.lineHeight": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.letterSpacing": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.fontFamily": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.chip.use": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.row-note.fontSize": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-note.fontWeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-note.lineHeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-note.letterSpacing": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.row-note.fontFamily": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.row-note.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.shortcut.fontSize": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.shortcut.fontWeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.shortcut.lineHeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.shortcut.letterSpacing": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.shortcut.fontFamily": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.shortcut.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.legal.fontSize": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.legal.fontWeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.legal.lineHeight": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.legal.letterSpacing": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.legal.fontFamily": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.legal.use": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.article-text.fontSize": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-text.fontWeight": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-text.lineHeight": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-text.fontFamily": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.article-text.use": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.article-note.fontSize": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-note.fontWeight": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-note.lineHeight": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-note.letterSpacing": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.article-note.fontFamily": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.article-note.use": {
+        "surface_id": "story-phone",
+        "source_id": "story-phone-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "typography.field.fontSize": {
+        "surface_id": "bridge",
+        "source_id": "bridge-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.field.fontWeight": {
+        "surface_id": "bridge",
+        "source_id": "bridge-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.field.lineHeight": {
+        "surface_id": "bridge",
+        "source_id": "bridge-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "typography.field.fontFamily": {
+        "surface_id": "bridge",
+        "source_id": "bridge-live",
+        "method": "computed-style",
+        "selector": "read there: -apple-system, system-ui, helvetica, Apple SD Gothic Neo, 나눔고딕, NanumGothic, 맑은 고딕, MalgunGothic, sans-serif; ours beside it, as substitutes: Pretendard Variable",
+        "captured": "2027-01-02"
+      },
+      "typography.field.use": {
+        "surface_id": "bridge",
+        "source_id": "bridge-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
+      },
+      "rounded.panel": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "rounded.event-panel": {
+        "surface_id": "events-phone",
+        "source_id": "events-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "rounded.wide-button": {
+        "surface_id": "home-phone",
+        "source_id": "home-phone-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
+      },
+      "rounded.field": {
+        "surface_id": "bridge",
+        "source_id": "bridge-live",
+        "method": "computed-style",
+        "captured": "2027-01-02"
       }
     }
   },
@@ -1290,13 +1852,13 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 62,
+      "warnings": 79,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 14,
-      "extension-component-property": 36,
-      "orphaned-tokens": 12
+      "unknown-typography-property": 27,
+      "extension-component-property": 33,
+      "orphaned-tokens": 19
     },
     "findings": [
       {
@@ -1385,6 +1947,84 @@
       },
       {
         "severity": "warning",
+        "rule": null,
+        "path": "typography.panel-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.card-title.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.card-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.row-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.row-strong.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.small-strong.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.chip.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.row-note.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.shortcut.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.legal.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.article-text.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.article-note.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
+        "rule": null,
+        "path": "typography.field.use",
+        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
+      },
+      {
+        "severity": "warning",
         "rule": "broken-ref",
         "path": "components.top-nav-link.type",
         "message": "'type' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
@@ -1400,12 +2040,6 @@
         "rule": "broken-ref",
         "path": "components.top-nav-link.pressed",
         "message": "'pressed' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.top-nav-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1434,12 +2068,6 @@
       {
         "severity": "warning",
         "rule": "broken-ref",
-        "path": "components.guide-nav-link.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
         "path": "components.guide-nav-link.use",
         "message": "'use' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
@@ -1460,12 +2088,6 @@
         "rule": "broken-ref",
         "path": "components.developer-link-card.hover",
         "message": "'hover' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
-      },
-      {
-        "severity": "warning",
-        "rule": "broken-ref",
-        "path": "components.developer-link-card.states",
-        "message": "'states' is not a recognized component sub-token. Valid sub-tokens: backgroundColor, textColor, typography, rounded, padding, size, height, width."
       },
       {
         "severity": "warning",
@@ -1670,6 +2292,48 @@
         "rule": "orphaned-tokens",
         "path": "colors.corporate-link",
         "message": "'corporate-link' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.panel-ground",
+        "message": "'panel-ground' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.green-tint",
+        "message": "'green-tint' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.chip-chosen",
+        "message": "'chip-chosen' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.app-black",
+        "message": "'app-black' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.field-edge",
+        "message": "'field-edge' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.pay-green",
+        "message": "'pay-green' is defined but never referenced by any component."
+      },
+      {
+        "severity": "warning",
+        "rule": "orphaned-tokens",
+        "path": "colors.home-green",
+        "message": "'home-green' is defined but never referenced by any component."
       }
     ]
   },
@@ -1824,9 +2488,26 @@
       "typography.corporate-lede.fontSize",
       "typography.corporate-lede.letterSpacing",
       "typography.corporate-section.fontSize",
+      "typography.panel-title.fontSize",
+      "typography.card-title.fontSize",
+      "typography.card-text.fontSize",
+      "typography.row-text.fontSize",
+      "typography.row-strong.fontSize",
+      "typography.small-strong.fontSize",
+      "typography.chip.fontSize",
+      "typography.row-note.fontSize",
+      "typography.shortcut.fontSize",
+      "typography.legal.fontSize",
+      "typography.article-text.fontSize",
+      "typography.article-note.fontSize",
+      "typography.field.fontSize",
       "rounded.hover-pill",
       "rounded.chip",
-      "rounded.link-card"
+      "rounded.link-card",
+      "rounded.panel",
+      "rounded.event-panel",
+      "rounded.wide-button",
+      "rounded.field"
     ],
     "order": {
       "tokens": [

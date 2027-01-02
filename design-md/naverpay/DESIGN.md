@@ -15,6 +15,13 @@ colors:
   corporate-ink: '#121212'
   corporate-muted: '#878890'
   corporate-link: '#03c75a'
+  panel-ground: '#f3f5f7'
+  green-tint: '#defae4'
+  chip-chosen: '#24282c'
+  app-black: '#000000'
+  field-edge: '#dcdee0'
+  pay-green: '#00de5a'
+  home-green: '#09ab49'
 typography:
   guide-title:
     fontSize: 32px
@@ -103,10 +110,103 @@ typography:
     lineHeight: 16.8px
     fontFamily: NanumSquare, Noto Sans KR, sans-serif
     use: footer
+  panel-title:
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 26px
+    letterSpacing: '-0.5px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: titles of panels and sections, headlines of the articles
+  card-title:
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 23px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: title of a card within a panel
+  card-text:
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 21px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: text of such a card
+  row-text:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 22px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: rows and buttons of the home page
+  row-strong:
+    fontSize: 16px
+    fontWeight: 700
+    lineHeight: 22px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: names in rows, the row that leads to the app
+  small-strong:
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 21px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: names in the list of services, words to tap, the chosen chip
+  chip:
+    fontSize: 15px
+    fontWeight: 500
+    lineHeight: 21px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: chips that are not chosen
+  row-note:
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 20px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: what belongs to a service, at the right of its row
+  shortcut:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 19px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: labels under the shortcuts
+  legal:
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 18px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: small print at the foot of the home page
+  article-text:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 22.4px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: lines under the headline of an article
+  article-note:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 18px
+    letterSpacing: '-0.3px'
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: day and readers of an article
+  field:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 22px
+    fontFamily: '-apple-system, Apple SD Gothic Neo, Pretendard Variable, sans-serif'
+    use: words in a field of the payment guide
 rounded:
   hover-pill: 8px
   chip: 10px
   link-card: 12px
+  panel: 12px
+  event-panel: 16px
+  wide-button: 6px
+  field: 6px
 spacing:
   top-nav-x: 15
   guide-nav-y: 12
@@ -125,7 +225,6 @@ components:
     typography: 15px / 400 / 21px
     hover: 'bg #edeff2, fg #1e1e23, 15px / 700, radius 8px'
     pressed: 'bg #edeff2, fg #1e1e23, 15px / 700, radius 8px'
-    states: 'hover and pressed are settled frames: four sibling links (captures 3-6) on home and on surface-2 record identical values on published grey steps; the current-section link (class on, surface-2 capture 5) rests at fg #09aa5c, 15px / 700 and keeps #09aa5c over the #edeff2 hover fill; that variant is described, not declared as a state, because the bundle records no aria-current or aria-selected'
     use: Developer-center top navigation link (a.link_lnb) at home::[data-omd-capture="3"], 95 x 44; text renders the OS system stack (-apple-system first), no webfont is loaded
   guide-nav-link:
     type: tab
@@ -136,7 +235,6 @@ components:
     typography: 18px / 500 / 24px
     hover: 'bg #f6f8fa, radius 8px, fg unchanged'
     pressed: 'bg #edeff2, radius 8px, fg unchanged'
-    states: 'settled frames on three sibling links (captures 9, 10, 12) and on the current link (capture 11), which takes the same fills; the current item (class on) rests at fg #09aa5c, 18px / 700, a described variant rather than a declared state (no aria-current or aria-selected recorded)'
     use: Design-guide side navigation link (a.link_guide) at surface-2::[data-omd-capture="9"], 230 x 48
   developer-link-card:
     type: card
@@ -146,7 +244,6 @@ components:
     padding: 37px 29px
     size: 400px x 156px
     hover: box-shadow rgba(0, 0, 0, 0.1) 0px 4px 16px 0px; bg and border unchanged
-    states: hover shadow on both sibling cards (captures 14, 15); the pressed frame keeps the same shadow; the anchor's own text colour is the browser default link blue, so no label colour is claimed
     use: Developer-center link card (a.item_link) at home::[data-omd-capture="14"]
   prompt-chip:
     type: card
@@ -191,7 +288,7 @@ components:
     textColor: '#03c75a'
     height: 18px
     typography: 15px / 700 / 18px NanumSquare
-    states: rest on two links (captures 6, 19); a third green link (capture 22, a.lk_view) records 15px / 600 / 24px; no pseudo-state frame on surface-3
+    states: Seen at rest.
     use: Naver Financial corporate section 'more' text link (a.lk_more) at surface-3::[data-omd-capture="6"], 69 x 18, no fill
   corporate-family-site-toggle:
     type: button
@@ -264,20 +361,19 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Naver Pay (네이버페이) is the payments and finance brand of Naver Financial (네이버파이낸셜), the Naver company that has run it since the financial business was incorporated as its own entity in November 2019. It began in June 2015 as a simple-payment service stitched into Naver search and shopping, grew a points economy, quick settlement for sellers and deferred payment around it, and now presents itself on the corporate site as "금융을 넓히는 기술, 네이버페이" — technology that widens finance, from payments through loans, insurance, cards, securities and real estate. The recent history is one of expansion from checkout into a full financial platform: a standalone Naver Pay app in 2021, a 2023 mobile overhaul that put assets, payments, financial products, securities and real estate in one place, and in 2024 overseas QR payment, a wallet beta, a mobile transit card and face-sign payment.
+White panels on a pale blue-grey ground, near-black words and small touches of green.
 
-The brand mark is governed tightly. The official logo guide calls the Naver Pay logo "the brand image that stands for the whole service", reserves it for Naver Pay partners, and sets the normal case as a Naver Pay Black logo on Naver Pay Green (`#00DE5A`), with Naver Green (`#03C75A`) allowed only as an exception on white when legibility demands it. That signature green lives on the logo, not in the interface.
+Naver Pay is the payment and finance service of Naver. Its home on a phone begins with shortcuts drawn as small tiles and goes on with white round-cornered panels on pale grey, then with articles on white. A bold near-black title leads each panel and grey text follows. Green stays small there: a few words to tap, a tile, a label. The button that opens the app is black with green words. The developer centre and its guide are quieter still, in greys with one green, and the site for advertisers and the company site set their text in NanumSquare.
 
-The interface that merchants and developers actually work in is calmer. The developer center and its design guide sit on white with a cool grey ladder that the bridge guide publishes as numbered steps — near-black ink `#1e1e23`, body grey `#404048`, meta grey `#767678`, idle `#aaaaac`, down to the `#f6f8fa` and `#edeff2` tints — and one working green, `#09aa5c` (the guide's Green 500), which marks where you are in the navigation. Hover never underlines or recolours in a loud way: links settle into soft 8px grey pills. Cards are flat white with a 1px `#edeff2` edge and lift only on hover. The corporate site (Naver Financial) speaks in a different, louder register — NanumSquare at weight 900 and 53px, tightly tracked, with Naver green `#03c75a` on its "more" links. The consumer app itself sits behind Naver login, so this reference reads the brand through its public developer, design-guide and corporate faces.
+- The bright green of the logo is in the interface too: on the events page black words stand on it in the labels, and on the home page it colours the words of the black button that opens the app.
+- The green words to tap on the home page are deeper than the logo, and the developer centre and the site for advertisers use one more green of their own.
+- The panels of the home and the events page have round corners and a shadow so light that it hardly shows.
+- In the list of services a name stands in bold at the left and what belongs to it in grey at the right; the row opens with an arrow.
+- In the guide for payment pages the edge of a field tells its state: a thin grey line at rest, a thicker near-black one while someone types, a red one with an error.
 
-**Key Characteristics:**
-- One working green, `#09aa5c`, used as the current-location marker in navigation
-- Signature Naver Pay Green `#00DE5A` reserved for the logo by the official guide
-- A published grey ladder (`#1e1e23` → `#f6f8fa`) that the live developer center is built from
-- Hover as a soft 8px grey pill (`#edeff2` or `#f6f8fa`), never an underline
-- Flat white cards with a 1px `#edeff2` edge; the only shadow appears on hover
-- No webfont on the developer surfaces — the OS system stack carries the UI
-- NanumSquare 900 at display size on the Naver Financial corporate site
+This is our reading of the screens, not the company's own words.
+
+Read signed out on 2 January 2027: on a phone the home page, the list of services, the articles of Money Story, the events page and the company site; on a desktop Money Story, the site for advertisers and the payment guide of the developer centre. The app, the payment screens and everything behind the sign-in were not read, because the sign-in page of Naver shuts out robots. Headlines, names of cards and amounts that stood on the pages are left out.
 
 ### Primary tasks
 
@@ -296,10 +392,10 @@ The company describes the arc in its own words: a simple payment connected seaml
 
 *Editorial readings of the captured surfaces and official guides, not Naver statements.*
 
-1. **The mark is protected, the interface is quiet.** The logo guide fixes the signature green and limits the logo to partners; the working interface uses a softer green only to show location.
+1. **The mark is protected, the guides are quiet.** The logo guide fixes the signature green and limits the logo to partners, and the developer centre uses a softer green to show location. The home and the events page, read on 2 January 2027, do use the signature green, on tiles, under the words of labels and for the words of the button that opens the app.
 2. **Greys are specified, not improvised.** The live developer center uses the same grey steps the bridge guide publishes, so partner pages and Naver Pay's own pages can match.
 3. **State through weight and tint.** Hover and current states change weight and add a soft grey pill instead of adding colour.
-4. **Flat until touched.** Cards carry an edge, not a shadow, and lift only under the pointer.
+4. **Flat until touched, in the developer centre.** Its cards carry an edge, not a shadow, and lift only under the pointer. The panels of the home and the events page rest on a very light shadow.
 
 ### Personas
 
@@ -314,6 +410,35 @@ The company describes the arc in its own words: a simple payment connected seaml
 **박미경, 44, 부산.** Runs a small restaurant and accepts Naver Pay QR; she cares about fees and settlement dates more than design, and expects plain Korean in every notice.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): panels, bars and most of the ground of the home page
+- `panel-ground` (`#f3f5f7`): the ground behind the panels at the top of the home page and on the events page, chips that are not chosen, the grey button under the articles
+- `surface-strong` (`#edeff2`): ground of Money Story at the foot, edges of panels and rows
+- `surface` (`#f6f8fa`): rows within a panel of the events page
+- `green-tint` (`#defae4`): two tiles in the points panel of the home page and the label of a new event
+- `chip-chosen` (`#24282c`): the chosen chip of Money Story
+- `app-black` (`#000000`): the button that opens the app
+
+**Text**
+- `ink` (`#1e1e23`): titles and names
+- `body` (`#404048`): labels of the bar at the foot, the rest of a name that begins in green
+- `muted` (`#767678`): text under titles, labels of the shortcuts
+- `subtle` (`#929294`): what belongs to a service in the list, words in an empty search field
+- `nav-idle` (`#aaaaac`): words in an empty field of the payment guide
+
+**Lines**
+- `field-edge` (`#dcdee0`): edge of a field of the payment guide at rest, and of the filter on the events page
+
+**Accents**
+- `pay-green` (`#00de5a`): labels of the events page under black words, words on the black button that opens the app
+- `home-green` (`#09ab49`): words to tap on the home page, the first places in a ranking on the events page
+- `primary` (`#09aa5c`): the filled and the outlined button of the site for advertisers, the current place in the developer centre
+
+**Status**
+- `error-text` (`#ff5252`): edge of a field with an error in the payment guide, and the line under it
 
 ### Interface (developer center and design guide, captured)
 - **Working Green** (`#09aa5c`): the current-section colour on the top navigation and the design-guide side navigation. The bridge guide publishes the same value as Green 500.
@@ -335,8 +460,8 @@ The company describes the arc in its own words: a simple payment connected seaml
 - **Navigation Black** (`#000000`): corporate top-navigation links.
 
 ### Declared by the official guides (not captured as computed style)
-- **Naver Pay Green** `#00DE5A` and **Naver Pay Black** `#000000` — the logo colours in the logo guide; Naver Green `#03C75A` is its white-background exception.
-- The bridge guide also publishes `#0B9552` (Green 600), `#EEF9F3` (Green 100), `#E3F6ED` (Green 200) and the grey steps `#BBBBBD`, `#C8CACC`, `#DCDEE0`, `#EFEFF0`, `#F3F5F7`. They belong to the partner-facing bridge specification; none of them appears as a computed value on the three captured surfaces, so they stay out of the token set.
+- **Naver Pay Green** `#00DE5A` and **Naver Pay Black** `#000000` are the logo colours in the logo guide; Naver Green `#03C75A` is its white-background exception. On 2 January 2027 the first two were also read in the interface, as `pay-green` and `app-black`.
+- The bridge guide also publishes `#0B9552` (Green 600), `#EEF9F3` (Green 100), `#E3F6ED` (Green 200) and the grey steps `#BBBBBD`, `#C8CACC`, `#DCDEE0`, `#EFEFF0`, `#F3F5F7`. None of them was a computed value on the three surfaces captured on 30 September 2026. On 2 January 2027 two were: `#DCDEE0` as the edge of the guide’s own field and `#F3F5F7` as a ground of the home page.
 
 ## Typography
 
@@ -347,9 +472,12 @@ The company describes the arc in its own words: a simple payment connected seaml
 | Developer center and design guide | Apple SD Gothic Neo on Apple devices | San Francisco | drawn by Chromium on macOS, 2026-12-29 (the design guide: read 2026-09-30) |
 | the same on other devices | the first the device has: Nanum Gothic or Malgun Gothic | the same | the stack of the page; not seen drawn |
 | The company site, naverfincorp.com | NanumSquare | NanumSquare | drawn 2026-12-29, from its own files |
+| The home page, the list of services and Money Story, on a phone | the face of the device: `-apple-system` leads the stack | the same | the stack of the pages, read 2027-01-02 |
+| The events page, on a phone | Apple SD Gothic Neo leads most texts, Pretendard some titles and labels | the same | the stack of the page and its loaded files, read 2027-01-02 |
+| The site for advertisers, npayad.naver.com | NanumSquare | NanumSquare, numbers in Helvetica Neue | read 2027-01-02, from its own files |
 | Naver Pay inside the NAVER app, and payment screens | not established | not established | no source read here names a face |
 
-The developer pages ask for `-apple-system, system-ui, helvetica, "Apple SD Gothic Neo", NanumGothic, MalgunGothic` and load no font. NanumSquare belongs to the company site only.
+The developer pages ask for `-apple-system, system-ui, helvetica, "Apple SD Gothic Neo", NanumGothic, MalgunGothic` and load no font. NanumSquare was read on the company site and on the site for advertisers.
 
 ### Measured steps
 
@@ -377,7 +505,7 @@ The developer pages ask for `-apple-system, system-ui, helvetica, "Apple SD Goth
 | Evidence class | Naver Pay status |
 |---|---|
 | **Official product-use** | none of the pages opened names a face for Naver Pay |
-| **Live surface-use** | the device's face on the developer pages, NanumSquare on the company site |
+| **Live surface-use** | the device’s face on the developer pages and on the home page; NanumSquare on the company site and the site for advertisers; Pretendard beside Apple SD Gothic Neo on the events page |
 | **Official distributed asset** | none by Naver Pay; NanumSquare comes from NAVER's family of Nanum fonts |
 | **Declared-only** | NotoSans and `swiper-icons` on the company site |
 | **Unresolved** | the payment screens; a June 2026 reading of the merchant center reported NanumSquareNeo and Pretendard and was not repeated |
@@ -392,6 +520,20 @@ The developer pages ask for `-apple-system, system-ui, helvetica, "Apple SD Goth
 
 ## Layout
 
+### Columns and margins
+
+- home.pay.naver.com, 390 wide: content 350px; 20px from the edge; 8, 14px between blocks; pictures covered 30% of the page when it was read
+- home.pay.naver.com/payservices, 390 wide: content 350px; 20px from the edge; pictures covered 3% of the page when it was read
+- story.pay.naver.com/popular, 390 wide: content 350px; 20px from the edge; 32, 18px between blocks; pictures covered 9% of the page when it was read
+- mkt-npay.naver.com/npay/event, 390 wide: content 360px; 15px from the edge; 11, 15px between blocks; pictures covered 7% of the page when it was read
+- story.pay.naver.com/popular, 1440 wide: content 681px; 380px from the edge; pictures covered 5% of the page when it was read
+- npayad.naver.com, 1440 wide: content 1280px; 80px from the edge; pictures covered 14% of the page when it was read
+- www.naverfincorp.com, 390 wide: content 335px; 28px from the edge; 63px between blocks; pictures covered 43% of the page when it was read
+
+### Pictures
+
+- Drawing, in Shortcut of the home page; Card within a panel: Small solid drawings in few colours, lit softly, on a white or pale round ground: a sack, a card, a piggy bank. The signs of Naver Pay itself are flat, black on bright green.
+
 ### Spacing
 - Top-navigation links pad 13px 15px 10px inside a 44px row; side-navigation rows are 48px with 12px 10px padding in a 230px column.
 - The design-guide content column is 1000px wide.
@@ -399,33 +541,180 @@ The developer pages ask for `-apple-system, system-ui, helvetica, "Apple SD Goth
 - Corporate content cards run 335px wide in rows.
 
 ### Radius
-- 0px on almost everything at rest (200 of 248 radius readings).
+- 0px on almost everything at rest in the capture of 30 September 2026 (200 of 248 radius readings).
 - 8px for the hover pill on navigation links.
 - 10px for prompt chips, 12px for link cards.
 
 ### Whitespace
-- Separation comes from white space, grey steps and a 1px `#edeff2` edge rather than rules or shadows.
+- In the developer centre separation comes from white space, grey steps and a 1px `#edeff2` edge rather than rules or shadows.
 
 ### Responsive Behavior
 
-All three surfaces were captured at a 1440 x 900 desktop viewport. No breakpoint behaviour was measured, so none is specified here. The measured touch-relevant sizes are the 44px top-navigation row and the 48px side-navigation row.
+The developer centre, its guide and the company site were captured at a 1440 x 900 desktop viewport on 30 September 2026. On 2 January 2027 the home page, the list of services, Money Story, the events page and the company site were read 390px wide. At which width a layout changes was not measured.
 
 ## Elevation & Depth
 
 | Level | Treatment | Where |
 |-------|-----------|-------|
-| Flat | no shadow | every captured element at rest |
+| Flat | no shadow | the developer centre, its guide and the company site at rest |
+| Panel | a very light shadow | the white panels of the home and the events page, at rest |
 | Tint | `#f6f8fa` / `#edeff2` fill | hover and pressed navigation pills |
 | Edge | 1px `#edeff2` | link cards |
 | Lift | `rgba(0, 0, 0, 0.1) 0px 4px 16px 0px` | link card on hover only |
 
-Resting shadows are absent across all three surfaces; the one shadow in the bundle is the link card's hover lift.
+Resting shadows are absent on the three surfaces captured on 30 September 2026; the one shadow there is the link card’s hover lift. The panels of the home and the events page have one at rest.
 
 ## Motion & Easing
 
 The evidence collector records computed colours, sizes and state endpoints, not transition or animation properties, so no duration or easing is declared for Naver Pay here. What is known is the endpoint of each change: navigation settles into its grey pill and weight 700, and the link card gains its hover shadow. Choose motion that keeps those endpoints intact and collapses to instant under `prefers-reduced-motion: reduce`.
 
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Top bar of the list of services
+
+Stays at the top on a phone: the logo at the left, then search, settings and the sign that closes the list. On the home page a round grey search field stands beside the logo instead, with the sign for sending money and the menu after it.
+
+- part: 390px × 56px · pad 0px 23px 0px 20px · gap 25px · pushed apart after 1 · row · fill canvas
+  - logo (combined): 64px × 22px
+  - icon (search, light): 21px × 20.5px · ink
+  - icon (settings, regular): 21px × 22.5px · ink
+  - icon (x, light): 18px × 18px · ink · 26.5px after the one before
+
+### Bar at the foot of the home page
+
+Five places with a sign and a small label, on a white bar with round upper corners and a light shadow above it. The sign of the open place is filled and its label is bold.
+
+- part: 390px × 68px · pad 14px 25.9px 12px 28.8px · gap 53px · row · fill canvas · line 1px solid rgba(0, 0, 0, 0.15) · corner 16px 16px 0px 0px · shadow rgba(0, 0, 0, 0.08) 0px -4px 12px 0px
+  - column: gap 4px
+    - icon (own shape): 22px × 19px · ink
+    - text "금융": 11px/700 line 17px track -0.3px · app-black · centre
+  - column: gap 3px
+    - icon (own shape): 22px × 22px · ink · centre
+    - text "포인트": 11px/500 line 17px track -0.3px · body · centre
+  - column: gap 3px
+    - icon (own shape): 20px × 21.5px · ink
+    - text "결제": 11px/500 line 17px track -0.3px · body · centre
+  - column: gap 3px · 58.1px after the one before
+    - icon (own shape): 20px × 20.5px · ink
+    - text "증권": 11px/500 line 17px track -0.3px · body · centre
+  - column: gap 3px
+    - icon (own shape): 20px × 21.5px · ink · centre
+    - text "부동산": 11px/500 line 17px track -0.3px · body · centre
+
+### Shortcut of the home page
+
+A tile with very round corners and a small grey label. Two rows of them open the home page on a phone; most are white with a small drawing, some are filled with the bright green of the logo. They slide sideways. 5 stand beside each other.
+
+- part: 79px × 73px · gap 6px
+  - picture (drawing: letter on a green tile, square, by the company): 48px × 48px · centre
+  - text "포인트내역": shortcut · muted · centre
+
+### Button that opens the app
+
+At the right of the first white panel of the home page: a black round button with the sign of Naver Pay and bright green words. On a phone its state for a press and for the keyboard showed no change.
+
+- part: 90px × 44px · pad top 8px bottom 10px left 8px · gap 6px · row · fill app-black · corner round
+  - logo (symbol): 26px × 26px
+  - text "앱열기": small-strong · pay-green
+
+### Card within a panel
+
+One of the cards that slide sideways in the second panel of the home page: a small picture and a bold title, two grey lines and a green line to tap with an arrow. A thin edge and a light shadow set it off from the white panel.
+
+- part: 280px × 160px · pad 1px · fill surface-strong · corner 13px · shadow rgba(0, 0, 0, 0.05) 0px 2px 4px 0px
+  - box: full × 158px · pad 19px 17px 19.5px · gap 12px · fill canvas · corner 12px
+    - row: gap 6px
+      - picture (drawing: yellow piggy bank, round, by the company): 30px × 30px · corner round
+      - text (card title): card-title · ink
+    - text (card text): card-text · muted · 2 lines
+    - row: gap 2px · 15px after the one before
+      - text (words to tap): small-strong · home-green
+      - icon (chevron-right, regular): 5.5px × 9.5px · home-green
+
+### Button under a list of articles
+
+As wide as the column and pale grey, with medium words and a thin arrow in the middle. In its state for a press on a phone nothing changed; picked with the keyboard, the ring of the browser itself stands around it.
+
+- part: 350px × 48px · content in the middle · gap 6px · row · fill panel-ground · corner 6px
+  - text "머니스토리 더보기": row-text · ink
+  - icon (chevron-right, light): 5px × 9px · #959698
+
+### Folded row of the list of services
+
+A group of services on a phone: its name in bold at the left, two or three of the services in it in grey at the right, and an arrow that opens the row. A thin line parts the rows.
+
+- part: 350px × 62px · pad 0px 2px 0px 0px · gap 10px · pushed apart after 1 · row · fill canvas · line 1px solid surface-strong | 0 | 0 | 0
+  - text "송금": small-strong · ink
+  - text "송금 • 송금 내역": row-note · subtle
+  - icon (chevron-down, bold): 10px × 7px · muted
+
+### Chips of Money Story
+
+Subjects of the articles on a phone, in a row that slides sideways: the chosen one is near-black with bold white words, the others pale grey with grey words.
+
+- part: 390px × 58px · pad 0px 34.1px 0px 16px · gap 6px · row
+  - box: 53.4px × 34px · content in the middle · row · fill chip-chosen · corner round
+    - text "전체": small-strong · canvas
+  - box: 104.1px × 34px · content in the middle · row · fill panel-ground · corner round
+    - text "투자인사이트": chip · muted
+  - box: 98.5px × 34px · content in the middle · row · fill panel-ground · corner round
+    - text "생활 속 머니": chip · muted
+  - box: 66px × 34px · content in the middle · row · fill panel-ground · corner round
+    - text "부동산": chip · muted
+
+### Article of Money Story
+
+The first article of the ranking on a phone: its place as a slanted number at the left, a wide picture with a dark label, a bold headline on two lines, two grey lines and a small line with the series, the day and the readers. From the second place on the picture is a small square at the right. 32px to the one below.
+
+- part: 390px × 246.8px · pad 0px 20px 0px 18px · pushed apart · row
+  - text (place in the ranking): 22px/700 line 30px · #2e343a · top
+  - column: gap 12px
+    - picture (photo: notebook and a calculator, wide, by the company): 325px × 100px · corner 8px · pad 8px 256.4px 66px 8px · row
+      - box: 60.6px × 26px · content in the middle · gap 2px · row · fill rgba(0, 0, 0, 0.55) · corner round
+        - icon (crown, fill): 12.5px × 11px · #fdd400
+        - text (label): 12px/700 line 18px track -0.3px · canvas
+    - text (headline): panel-title · ink · 2 lines
+    - text (first lines): article-text · muted · 2 lines · 7.8px after the one before
+    - row: gap 4px · 8.7px after the one before
+      - picture (drawing: sign of the series, round, by the company): 22px × 22px · corner round
+      - text (name of the series): 12px/700 line 18px track -0.3px · body
+      - rule: 1px × 12px · #dce2ed · 6px after the one before
+      - text (date): article-note · muted · 6px after the one before
+      - box: 3px × 3px · fill #dce2ed · corner 1.5px
+      - text (readers): article-note · muted
+
+### Field at rest, from the guide
+
+What the design guide of the developer centre shows for payment pages: a white field with a thin grey edge and pale grey words that say what to type.
+
+- part: 335px × 48px · pad 14px 0px 12px 14px · line 1px solid field-edge · corner 6px
+  - text (what to type): field · nav-idle
+
+### Field while typing, from the guide
+
+The same field while someone types: the edge is thicker and near-black, the words are near-black, and a grey sign at the right clears them. In focus and still empty, the guide shows the same edge with a blue caret.
+
+- part: 335px × 48px · pad 14px 16px 12px 15px · pushed apart · row · line 2px solid ink · corner 6px
+  - text (number typed): field · ink
+  - icon (circle-x, fill): 18px × 18px · subtle
+
+### Field with an error, from the guide
+
+The same field with something wrong in it: the edge is red and as thick as while typing, the words stay near-black. The guide sets one red line of text below it.
+
+- part: 335px × 48px · pad 14px 0px 12px 13px · line 2px solid error-text · corner 6px
+  - text (wrong number typed): field · ink
+
+### Main button and field
+
+- Button "앱열기", the black button that opens the app, 90 × 44px, phone: pressed: no change; focus: no change.
+- Button "머니스토리 더보기", the grey button under the articles of the home page, 350 × 48px, phone: pressed: no change; focus: the browser's own ring.
+- Button "상품 소개서 다운로드", the filled green button of the site for advertisers, 400 × 90px, desktop: hover: shadow rgba(0, 0, 0, 0.2) 0px 4px 10px 0px, moves 4px up; pressed: shadow rgba(0, 0, 0, 0.2) 0px 4px 10px 0px, moves 4px up; focus: the browser's own ring.
+- Button "광고 문의하기", the outlined button beside it, 400 × 90px, desktop: hover: shadow rgba(0, 0, 0, 0.2) 0px 4px 10px 0px, moves 4px up; pressed: shadow rgba(0, 0, 0, 0.2) 0px 4px 10px 0px, moves 4px up; focus: the browser's own ring.
 
 ### Navigation
 
@@ -501,13 +790,6 @@ The evidence collector records computed colours, sizes and state endpoints, not 
 ### State evidence
 Hover and pressed values above come from settled frames in the capture bundle: four sibling top-navigation links on two surfaces, four side-navigation links, and both link cards record identical values on the published grey steps. No focus value is declared. Several developer-center anchors keep the browser's default link colours on the anchor itself (their visible labels are child elements), so no label colour or pressed colour is taken from them.
 
----
-
-**Verified:** 2026-09-30 (deterministic evidence capture of three public first-party surfaces, reconciled with the official guides and corporate pages)
-**Tier 1 sources:** https://developers.pay.naver.com/, https://developers.pay.naver.com/design/bridge, https://www.naverfincorp.com/, https://developers.pay.naver.com/design/brand/logo, https://www.naverfincorp.com/introduce/introduceView
-**Tier 2 sources:** getdesign.md/naverpay returned a page with no Naver Pay content; styles.refero.design search for "naver pay" returned no usable result
-**Conflicts unresolved:** none
-
 ### States
 
 | State | Treatment (observed) |
@@ -519,10 +801,12 @@ Hover and pressed values above come from settled frames in the capture bundle: f
 | Pressed — side navigation | `#edeff2` pill, 8px radius |
 | Current — side navigation | text `#09aa5c`, weight 700 |
 | Hover — link card | shadow `rgba(0, 0, 0, 0.1) 0px 4px 16px 0px` |
-| Error — bridge example | error line in `#ff5252`, 14px / 20px |
+| Typing — field of the guide | near-black `#1e1e23` edge, twice as thick as at rest |
+| Error — field of the guide | `#ff5252` edge of the same thickness, error line in `#ff5252`, 14px / 20px |
+| Hover and pressed — the two large buttons of the site for advertisers | raised a little, with a shadow below; the values stand under “Main button and field” |
 | Open — corporate family-site select | 168 x 106 list, `#ffffff` fill, 1px `#c9c9c9` border |
 
-Focus, disabled, loading and empty states did not occur on these public surfaces and are not specified.
+The design guide shows its field at rest, in focus, while typing and with an error; these were read on 2 January 2027. Disabled, loading and empty states were not seen and are not specified.
 
 ## Do's and Don'ts
 
@@ -530,12 +814,12 @@ Focus, disabled, loading and empty states did not occur on these public surfaces
 - Mark the current location with `#09aa5c` text and weight 700
 - Build text hierarchy from the published greys: `#1e1e23`, `#404048`, `#767678`, `#aaaaac`
 - Show hover as an 8px `#edeff2` or `#f6f8fa` pill
-- Keep cards flat white with a 1px `#edeff2` edge and lift them only on hover
-- Keep the Naver Pay Green `#00DE5A` for the logo, as the logo guide requires
+- Keep the cards of the developer centre flat white with a 1px `#edeff2` edge and lift them only on hover
+- Keep the logo in the colours of the logo guide: Naver Pay Black on Naver Pay Green `#00DE5A`, and Naver Green on white as the exception
 
 ### Don't
-- Don't use the logo green `#00DE5A` as an interface fill or text colour
-- Don't add resting drop shadows
+- Don't set `#00DE5A` as words on white: on the pages read it is a ground for black, or words on black
+- Don't give the cards of the developer centre a shadow at rest
 - Don't substitute a webfont on the developer surfaces as though it were Naver Pay's own
 - Don't underline navigation on hover
 - Don't recolour or recompose the logo; the guide forbids arbitrary changes
@@ -578,8 +862,8 @@ Naver Pay writes plainly and in full Korean sentences. Guides state the rule and
 - "Link card: `#ffffff`, 1px `#edeff2` border, 12px radius, 37px 29px padding, no shadow; on hover add `rgba(0, 0, 0, 0.1) 0px 4px 16px 0px`."
 
 ### Iteration Guide
-1. Green marks location, not decoration
+1. In the developer centre green marks location, not decoration
 2. Greys come from the published ladder
 3. Hover is a soft pill, never an underline
-4. Flat by default; lift only on hover
+4. In the developer centre, flat by default; lift only on hover
 5. No brand webfont on the developer surfaces — do not invent one
