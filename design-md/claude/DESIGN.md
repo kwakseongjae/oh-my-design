@@ -545,7 +545,7 @@ On a phone the footer of the company's site is a list of groups that open: grey 
 
 ### Main button and field
 
-- Field "오늘 무엇을 도와드릴까요?", the field in the footer of claude.com, 222 × 25px, desktop: hover: no change; focus: line of its box #c46849, ring 1px solid #c46849 2px away.
+- Field "오늘 무엇을 도와드릴까요?", the field in the footer of claude.com, 222 × 25px, desktop: hover: no change; focus: line of its box #c46849, ring of its box 1px solid #c46849 2px away.
 - Button "Claude 사용해 보기", the black button of a plan card on claude.com, 306 × 40px, phone: pressed: no change; focus: ring 2px solid #c46849 4px away.
 - Button "Read announcement", the sand-coloured button of a card on anthropic.com, 262 × 36px, phone: pressed: no change; focus: letters foreground, ring 2px solid #154c92 4px away.
 

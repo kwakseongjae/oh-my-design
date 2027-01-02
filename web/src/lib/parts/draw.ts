@@ -15,6 +15,8 @@ export interface PartLook {
   colors: Record<string, unknown>;
   /** The file's steps, each with a `fontFamily` that is a ready CSS list. */
   typography: Record<string, unknown>;
+  /** How heavy the letters of a face are that is registered at 400, by its name: for another that is drawn in its place. */
+  weights?: Record<string, number>;
   /** For a text whose size is not one of the steps: a ready CSS list too. */
   face: string;
   ko: boolean;
@@ -27,7 +29,7 @@ export interface PartLook {
   ours?: Record<string, OurSign>;
 }
 /** An icon of Lucide (another for each repeat), one of our pictures, a word as text, or nothing. */
-export interface OurSign { icon?: string | string[]; picture?: string; word?: { ko: string; en: string }; /** The word stands on a tag of the sign's ink. */ tag?: boolean; /** A colour of the file. */ ink?: string; skip?: boolean }
+export interface OurSign { icon?: string | string[]; picture?: string; word?: { ko: string; en: string }; /** The word stands on a tag of the sign's ink. */ tag?: boolean; /** How much of the width of its place the word takes, where the page leaves room around its letters: 0.6. */ room?: number; /** A colour of the file. */ ink?: string; skip?: boolean }
 
 /** Null when the list has no size, or says something the drawing does not know. */
 export function drawPart(part: Part, look: PartLook): { html: string; width: number; height: number; /** A logo stands in it that no kept file has. */ noLogo: boolean } | null {

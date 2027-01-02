@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { KINDS, LOGOS, MAKERS, marksOf } from "../../web/src/lib/parts/list.mjs";
 import { WEB } from "./page-model.mjs";
+import { sheet } from "./shots.mjs";
 
 export const shapeOf = (n) => { const [w, h] = n.off ?? n.box.slice(2), r = w / h; return r > 0.9 && r < 1.12 ? (typeof n.corner === "number" && n.corner >= Math.min(w, h) / 2 - 1 ? "round" : "square") : r > 1 ? "wide" : "tall"; };
 const kindOf = (n) => ({ film: "film", drawing: "drawing", icon: "drawing" })[n.of] ?? "photo";
@@ -34,6 +35,6 @@ export async function drawMarks(list, to) {
     for (const [i, n] of marksOf(inside).entries()) { const [x, y, bw, bh] = n.shape && n.kind === "icon" ? n.shape : n.box, m = n.kind === "icon" ? 3 : 0, left = Math.max(0, Math.floor((x - m) * k)), top = Math.max(0, Math.floor((y - m) * k)), box = { left, top, width: Math.min(width, Math.ceil((x + bw + m) * k)) - left, height: Math.min(height, Math.ceil((y + bh + m) * k)) - top }; if (box.width < 3 || box.height < 3) continue; const cut = await sharp(from).extract(box).png().toBuffer(), z = Math.min(150 / box.width, 110 / box.height); cells.push(`<figure><b>${label}.${i + 1}</b><img src="data:image/png;base64,${cut.toString("base64")}" style="width:${box.width * z}px"></figure>`); }
   }
   const browser = await launchBrowser(), page = await browser.newPage({ viewport: { width: 1360, height: 900 } }), files = [], EACH = 64;
-  for (let i = 0; i < cells.length; i += EACH) { await page.setContent(`<style>body{margin:12px;background:#cfd5df;display:flex;flex-wrap:wrap;gap:12px;font:600 15px sans-serif}figure{margin:0;width:156px}b{display:block;color:#a00000;margin-bottom:3px}img{display:block}</style>${cells.slice(i, i + EACH).join("")}`); await page.waitForTimeout(150); files.push(`${to}-${files.length + 1}.jpg`); await page.screenshot({ path: files.at(-1), type: "jpeg", quality: 86, fullPage: true }); }
+  for (let i = 0; i < cells.length; i += EACH) { await page.setContent(`<style>body{margin:12px;background:#cfd5df;display:flex;flex-wrap:wrap;gap:12px;font:600 15px sans-serif}figure{margin:0;width:156px}b{display:block;color:#a00000;margin-bottom:3px}img{display:block}</style>${cells.slice(i, i + EACH).join("")}`); await page.waitForTimeout(150); files.push(`${to}-${files.length + 1}.jpg`); await sheet(page, files.at(-1), { type: "jpeg", quality: 86 }); }
   await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 4000))]); return files;
 }
