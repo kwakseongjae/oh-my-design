@@ -229,10 +229,10 @@
         "captured": "2026-07-13"
       },
       "typography.body.use": {
-        "surface_id": "home",
-        "source_id": "home-live",
-        "method": "computed-style",
-        "captured": "2026-07-13"
+        "surface_id": "bootcamp",
+        "source_id": "bootcamp-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
       },
       "typography.section-heading.fontSize": {
         "surface_id": "home",
@@ -1502,72 +1502,6 @@
         "method": "editorial",
         "captured": "2027-01-02"
       },
-      "typography.bootcamp-section.fontSize": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.bootcamp-section.fontWeight": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.bootcamp-section.lineHeight": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.bootcamp-section.fontFamily": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.bootcamp-section.use": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "editorial",
-        "captured": "2027-01-02"
-      },
-      "typography.question.fontSize": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.question.fontWeight": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.question.lineHeight": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.question.fontFamily": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.question.use": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "editorial",
-        "captured": "2027-01-02"
-      },
-      "typography.body.fontFamily": {
-        "surface_id": "bootcamp",
-        "source_id": "bootcamp-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
       "typography.field.fontSize": {
         "surface_id": "ds-field",
         "source_id": "ds-field-live",
@@ -1664,11 +1598,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 95,
+      "warnings": 93,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 19,
+      "unknown-typography-property": 17,
       "extension-component-property": 47,
       "contrast-ratio": 5,
       "orphaned-tokens": 24
@@ -1762,18 +1696,6 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.door-lead-phone.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.bootcamp-section.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.question.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -2272,8 +2194,6 @@
       "typography.label.fontSize",
       "typography.card-note.fontSize",
       "typography.door-lead-phone.fontSize",
-      "typography.bootcamp-section.fontSize",
-      "typography.question.fontSize",
       "typography.field.fontSize",
       "typography.field-note.fontSize",
       "rounded.promo",

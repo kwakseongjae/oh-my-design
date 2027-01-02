@@ -1335,96 +1335,6 @@
         "method": "editorial",
         "captured": "2027-01-02"
       },
-      "typography.service-title.fontSize": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-title.fontWeight": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-title.lineHeight": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-title.fontFamily": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-title.use": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "editorial",
-        "captured": "2027-01-02"
-      },
-      "typography.service-card-title.fontSize": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-card-title.fontWeight": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-card-title.lineHeight": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-card-title.fontFamily": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-card-title.use": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "editorial",
-        "captured": "2027-01-02"
-      },
-      "typography.service-card-text.fontSize": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-card-text.fontWeight": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-card-text.lineHeight": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-card-text.fontFamily": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "computed-style",
-        "captured": "2027-01-02"
-      },
-      "typography.service-card-text.use": {
-        "surface_id": "security",
-        "source_id": "security-live",
-        "method": "editorial",
-        "captured": "2027-01-02"
-      },
       "typography.developer-button.fontSize": {
         "surface_id": "openapi",
         "source_id": "openapi-live",
@@ -1599,11 +1509,11 @@
     "tool": "@google/design.md@0.4.0",
     "summary": {
       "errors": 0,
-      "warnings": 91,
+      "warnings": 88,
       "infos": 2
     },
     "byRule": {
-      "unknown-typography-property": 16,
+      "unknown-typography-property": 13,
       "extension-component-property": 48,
       "contrast-ratio": 2,
       "orphaned-tokens": 25
@@ -1679,24 +1589,6 @@
         "severity": "warning",
         "rule": null,
         "path": "typography.notice.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.service-title.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.service-card-title.use",
-        "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
-      },
-      {
-        "severity": "warning",
-        "rule": null,
-        "path": "typography.service-card-text.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -2179,9 +2071,6 @@
       "typography.page-title-phone.fontSize",
       "typography.game-name-phone.fontSize",
       "typography.notice.fontSize",
-      "typography.service-title.fontSize",
-      "typography.service-card-title.fontSize",
-      "typography.service-card-text.fontSize",
       "typography.developer-button.fontSize",
       "rounded.pill",
       "rounded.badge",

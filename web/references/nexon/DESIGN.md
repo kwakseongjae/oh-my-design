@@ -93,24 +93,6 @@ typography:
     lineHeight: 22.4px
     fontFamily: NEXONLv1GothicRegular
     use: title of a notice on a phone
-  service-title:
-    fontSize: 28px
-    fontWeight: 400
-    lineHeight: 42px
-    fontFamily: __pretendard_a2baf6, __pretendard_Fallback_a2baf6
-    use: titles of the security centre
-  service-card-title:
-    fontSize: 16px
-    fontWeight: 600
-    lineHeight: 24px
-    fontFamily: __pretendard_a2baf6, __pretendard_Fallback_a2baf6
-    use: title of a card of the security centre
-  service-card-text:
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 24px
-    fontFamily: __pretendard_a2baf6, __pretendard_Fallback_a2baf6
-    use: text of a card of the security centre
   developer-button:
     fontSize: 16px
     fontWeight: 500
@@ -366,6 +348,7 @@ The company today is a group: Nexon Games, Neople (creator of Dungeon&Fighter), 
 - **Official distributed font assets:** the brand guide stylesheet declares Nexon's own faces from `brand.nexon.com/font/` — NexonLv1Gothic, NexonLv2Gothic, NexonBazzi, NexonFootballGothic, NexonMapleStory, NexonWarhaven, NexonKartGothic, MabinogiClassic, DNFBitBitv2 and DNFForgedBlade — none of which renders visible text on the captured pages.
 - **Declared-only:** `Noto Sans KR` on the brand guide; `LatoWeb`, `Pretendard Variable` and `Pretendard Bold` from the shared GNB component; the `slick` and `swiper-icons` icon fonts.
 - **System, not brand:** the portal's body text declares `"malgun gothic", "sans serif"`; it is an OS face and gets no family token or specimen.
+- **Other sites of Nexon:** read on 2 January 2027, the security centre had loaded Pretendard under a name made by its framework, and the site for developers Pretendard and Noto Sans KR. On a phone the portal sets names and titles in `NEXONLv1GothicOTFBold` and `NEXONLv1GothicRegular`, the same Lv.1 Gothic under other names.
 - **Unresolved:** the licence of NEXON Lv.1 Gothic and the other in-house faces sits in a collapsed FAQ on the typeface page whose answers were not read in this pass.
 
 ### Hierarchy
@@ -538,8 +521,8 @@ A second white row under the top bar of the security centre on a desktop: six pl
 Three stand side by side on a desktop: a white card with a thin pale edge and corners that are hardly round, a bold title and grey text on up to three lines, with white space left below. 3 stand beside each other.
 
 - part: 296px × 200px · pad 26.4px 31.1px 85.1px · gap 17px · fill canvas · line 1px solid card-edge · corner 5px
-  - text (name of the service): service-card-title · service-ink
-  - text (what it does): service-card-text · card-text · 2 lines
+  - text (name of the service): 16px/600 line 24px · service-ink
+  - text (what it does): 14px/400 line 24px · card-text · 2 lines
 
 ### Outlined pill of the top bar
 

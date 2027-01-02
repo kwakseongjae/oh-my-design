@@ -32,8 +32,7 @@ typography:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
-    use: Observed home body copy; the computed Pretendard Variable face is unresolved, so no UI-family token is assigned.
-    fontFamily: __pretendard_64e6b3, __pretendard_Fallback_64e6b3
+    use: Text of the bootcamp site, in Pretendard; the home page of 2026 had the same size
   section-heading:
     fontSize: 32px
     fontWeight: 700
@@ -126,18 +125,6 @@ typography:
     letterSpacing: '-0.3px'
     fontFamily: Pretendard Variable, Pretendard, -apple-system, system-ui, system-ui, Roboto, Helvetica Neue, Segoe UI, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif
     use: line above the name on a door on a phone
-  bootcamp-section:
-    fontSize: 42px
-    fontWeight: 700
-    lineHeight: 55.44px
-    fontFamily: __pretendard_64e6b3, __pretendard_Fallback_64e6b3
-    use: titles of sections on the bootcamp site
-  question:
-    fontSize: 20px
-    fontWeight: 600
-    lineHeight: 28px
-    fontFamily: __pretendard_64e6b3, __pretendard_Fallback_64e6b3
-    use: questions and the large button of the bootcamp site
   field:
     fontSize: 15px
     fontWeight: 400
@@ -510,7 +497,7 @@ Four stand side by side on a desktop, two on a phone, without an edge or a shado
 The questions near the foot of the bootcamp site on a desktop: a bold question at the left, a thin arrow at the right and a pale line under it. On a phone the rows are lower and the words smaller.
 
 - part: 1200px × 93px · pad 0px 35.5px 0px 32px · pushed apart · row · line 0 | 0 | 1px solid hairline | 0
-  - text (question): question · bootcamp-ink
+  - text (question): 20px/600 line 28px · bootcamp-ink
   - icon (chevron-down, light): 17px × 9px · muted-secondary
 
 ### Round orange button of the bootcamp site
@@ -518,7 +505,7 @@ The questions near the foot of the bootcamp site on a desktop: a bold question a
 Stands in the middle under a section of the bootcamp site: fully round, orange, with bold white words. On a desktop the pointer and a press changed nothing; picked with the keyboard, the ring of the browser itself stands around it.
 
 - part: 280.9px × 64px · content in the middle · row · fill primary · corner round
-  - text "취업지원 프로그램 확인하기": question · canvas
+  - text "취업지원 프로그램 확인하기": 20px/600 line 28px · canvas
 
 ### Bar at the foot of a course, phone
 
