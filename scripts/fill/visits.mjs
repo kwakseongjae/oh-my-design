@@ -17,7 +17,7 @@ const REFUSALS = () => /* the tests have one of their own */ process.env.OMD_FIL
  * Every refusal, of every folder, is in one file, a line each: { at, why, day }. `at`: the address that was asked and the one that
  * refused, or its host where it was no one address. Lines are only ever added. One goes when a person takes it out.
  */
-export function refuse(at, why) { const file = REFUSALS(); mkdirSync(dirname(file), { recursive: true }); appendFileSync(file, `${JSON.stringify({ at: [...new Set(at)], why, day: dayOf(Date.now()) })}\n`); }
+export function refuse(at, why) { const file = REFUSALS(); mkdirSync(dirname(file), { recursive: true }); appendFileSync(file, `${JSON.stringify({ at: [...new Set(at.map((it) => (it.includes("://") ? placeOf(it) : it)))], why, day: dayOf(Date.now()) })}\n`); }
 /** Why one of these addresses is left alone, or null. A line that nobody can read may be about any of them. */
 export function refusedAt(...urls) {
   const file = REFUSALS(), places = urls.filter(Boolean).flatMap((url) => [placeOf(url), hostOf(url)]);
@@ -27,11 +27,12 @@ export function refusedAt(...urls) {
 function heed(...urls) { const why = refusedAt(...urls); if (why) throw Object.assign(new Refused(urls[0], urls[0], "on record"), { at: urls[0], message: `not asked again before a person has taken that line out: ${why}`, why }); }
 /**
  * Every tool here that opens or fetches an address of others does it in `go`. It is not asked when a refusal is on record for it, or
- * for `led`, where it led before; `go` is given `heed`, for the address it has led to now. Throws Refused, and puts it on record.
+ * for `led`, where it led before; `go` is given `heed`, for the address it has led to now. Throws Refused, and puts it on record. An
+ * answer that only reads as a refusal is put there by whoever reads it (fetch.mjs, sources.mjs).
  */
 export async function asking(url, go, led) {
   heed(url, led);
-  try { return await go(heed); } catch (error) { if (error instanceof Refused) refuse([placeOf(url), error.why ? placeOf(error.at) : error.record.address ? placeOf(error.record.address) : error.message.split(" ")[0]], error.why ?? error.message); throw error; }
+  try { return await go(heed); } catch (error) { if (error instanceof Refused) refuse([url, error.at ?? error.record.address ?? error.message.split(" ")[0]], error.why ?? error.message); throw error; }
 }
 
 const livesOn = (pid) => { try { process.kill(pid, 0); return true; } catch (error) { return error.code === "EPERM"; } };

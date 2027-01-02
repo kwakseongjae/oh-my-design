@@ -19,7 +19,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { launchBrowser, openUrl, refusal, refusing, siteOf } from "../../web/scripts/lib/open-browser.mjs";
 import { ask, Refused } from "./fetch.mjs";
-import { asking } from "./visits.mjs";
+import { asking, refuse } from "./visits.mjs";
 
 const run = promisify(execFile), REFS = "web/references", UA = "design-source-finder/0.1 (automated)";
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i < 0 ? d : args.splice(i, 2)[1]; };
@@ -47,7 +47,7 @@ const kindOf = (text) => (/\b(access|auth\w*|api|personal|bearer|refresh|countin
 async function get(url, { ms = 12000, head = false } = {}) {
   try {
     const r = await ask(url, { ms, method: head ? "HEAD" : "GET", headers: { "user-agent": UA, accept: "*/*" } });
-    const text = head ? "" : (await r.text()).slice(0, 400_000); return { status: r.status, url: r.url, type: r.headers.get("content-type") ?? "", text, refused: refusal({ status: r.status, title: /<title[^>]*>([^<]*)/i.exec(text)?.[1] ?? "", text: text.length < 3000 ? text : "" }) };
+    const text = head ? "" : (await r.text()).slice(0, 400_000); const said = refusal({ title: /<title[^>]*>([^<]*)/i.exec(text)?.[1] ?? "", text: text.length < 3000 ? text : "" }); if (said) refuse([url, r.url], said); return { status: r.status, url: r.url, type: r.headers.get("content-type") ?? "", text, refused: refusal({ status: r.status }) ?? said };
   } catch (e) { return { status: 0, url, type: "", text: "", ...(e instanceof Refused ? { refused: e.message } : { error: e.name }) }; }
 }
 const json = async (url) => { const r = await get(url); try { return JSON.parse(r.text); } catch { return null; } };
