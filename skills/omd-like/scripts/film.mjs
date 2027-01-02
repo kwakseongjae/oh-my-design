@@ -8,14 +8,14 @@
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { asUrl, launch, noGlide, quiet, rests, stop, visit, warm } from "./common.mjs";
+import { asUrl, launch, noGlide, quiet, reader, rests, stop, visit, warm } from "./common.mjs";
 
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf("--" + k); return i < 0 ? d : args[i + 1]; }, page_ = args[0]?.startsWith("--") || !args[0] ? "like/index.html" : args[0], read = opt("read", "like/read"), out = opt("out", "like/film.mp4"), each = +opt("beat", 1.9), FPS = 30;
 try { execFileSync("ffmpeg", ["-version"], { stdio: "ignore" }); } catch { stop("ffmpeg is not here (macOS: brew install ffmpeg)"); }
 if (!existsSync(join(read, "beats.json"))) stop(`${read}/beats.json is not there: run read.mjs first`); if (!/^https?:/.test(page_) && !existsSync(page_)) stop(`${page_} is not there`); if (!(each >= 0.5)) stop("--beat is seconds, 0.5 or more");
 const report = JSON.parse(readFileSync(join(read, "beats.json"), "utf8")), source = report.views.phone, fix = (s) => Object.fromEntries((s ?? "").split(",").filter(Boolean).map((x) => x.split("=")).map(([k, v]) => [k, +v])), left = fix(opt("left")), right = fix(opt("right"));
 const W = 430, BAR = 64, H = Math.round((1350 - BAR) * W / 538), [nameL, nameR = ""] = opt("names", new URL(report.url).hostname.replace(/^www\./, "")).split(","), browser = await launch();
-const view = { viewport: { width: W, height: H }, deviceScaleFactor: 538 / W, isMobile: true, hasTouch: true, locale: process.env.LOCALE || undefined }, [a, b] = await Promise.all([0, 1].map(async () => (await browser.newContext(view)).newPage()));
+const view = { viewport: { width: W, height: H }, deviceScaleFactor: 538 / W, isMobile: true, hasTouch: true }, [a, b] = await Promise.all([0, 1].map(() => reader(browser, view)));
 await Promise.all([visit(a, report.url).then(() => noGlide(a)).then(() => warm(a, 220)).then(() => quiet(a)), b.goto(asUrl(page_), { waitUntil: "load" }).then(() => noGlide(b)).then(() => warm(b, 60))]);
 
 /* ── where each beat lies, here: this screen is taller than the one that was read, so their titles are found again ── */

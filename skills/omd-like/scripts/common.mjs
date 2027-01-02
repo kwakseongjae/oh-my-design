@@ -1,6 +1,8 @@
 // What the scripts of omd-like share: the browser, asking a site before it is opened, and sheets of pictures.
 import { createRequire } from "node:module";
+import { lookup } from "node:dns/promises";
 import { rmSync, writeFileSync } from "node:fs";
+import { BlockList, isIP } from "node:net";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { NAMES, groupsOf, shutFor } from "./robots.mjs";
@@ -22,61 +24,103 @@ export async function launch() {
     if (!pw) try { pw = createRequire(join(resolve(dir), "noop.js"))(name); } catch { /* the next place */ }
   }
   if (!pw) stop("playwright-core is not here. In the folder you work in: npm i -D playwright-core (it uses the Chrome you have).");
-  const args = ["--enable-gpu", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required", ...(process.platform === "darwin" ? ["--use-angle=metal"] : [])];
+  const args = process.platform === "darwin" ? ["--use-angle=metal"] : [];
+  // A page can keep a script waiting for ever. Nothing here takes this long.
+  setTimeout(() => stop("It took more than 20 minutes and was ended.", 5), 20 * 60000).unref();
   try { return await pw.chromium.launch({ channel: "chrome", headless: true, args }); } catch { return pw.chromium.launch({ headless: true, args }); }
 }
 
 /* ── asking first ── */
 
+/** Addresses of this machine and of the network it stands in. A page of the web has no business there. */
+const INSIDE = new BlockList();
+for (const [net, bits] of [["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.168.0.0", 16], ["198.18.0.0", 15], ["224.0.0.0", 3]]) INSIDE.addSubnet(net, bits, "ipv4");
+for (const [net, bits] of [["::", 127], ["fc00::", 7], ["fe80::", 10], ["ff00::", 8]]) INSIDE.addSubnet(net, bits, "ipv6");
+const looked = new Map();
+export async function isInside(hostname) {
+  const host = hostname.replace(/^\[|\]$/g, "").replace(/\.$/, "").toLowerCase();
+  if (/(?:^|\.)(?:localhost|local|internal|lan|home\.arpa)$/.test(host)) return true;
+  if (!looked.has(host)) looked.set(host, isIP(host) ? Promise.resolve([{ address: host }]) : lookup(host, { all: true }).catch(() => []));
+  return (await looked.get(host)).some(({ address }) => { const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(address)?.[1] ?? address; return INSIDE.check(v4, isIP(v4) === 6 ? "ipv6" : "ipv4") || /^::ffff:/i.test(v4); });
+}
+
+/** An address for a line that an agent reads: where it is, without what a site may have written behind it. */
+export const short = (url) => { const at = new URL(url), s = at.origin + at.pathname; return s.length > 100 ? s.slice(0, 100) + "…" : s; };
+
+/** At most this much of a robots.txt is read (RFC 9309 asks for 500 KiB). */
+async function textOf(response, most = 512 * 1024) {
+  const reader = response.body?.getReader(), parts = []; let size = 0;
+  while (reader && size < most) { const { done, value } = await reader.read(); if (done) break; parts.push(value); size += value.length; }
+  await reader?.cancel().catch(() => {}); return Buffer.concat(parts).subarray(0, most).toString("utf8");
+}
+
 /** Whoever runs this skill: a rule for everyone, or for one of these, closes the page. */
 const AGENTS = ["*", ...NAMES, "chatgpt-user", "gptbot", "oai-searchbot"];
 const rules = new Map();
+async function rulesOf(origin, web) {
+  let at = new URL("/robots.txt", origin).href;
+  for (let hop = 0; hop < 6; hop++) {
+    if (!/^https?:/.test(at) || (web && await isInside(new URL(at).hostname))) return { no: "robots.txt leads off the web" };
+    const r = await fetch(at, { redirect: "manual", signal: AbortSignal.timeout(15000) }), to = r.status >= 300 && r.status < 400 && r.headers.get("location");
+    if (to) { await r.body?.cancel().catch(() => {}); at = new URL(to, at).href; continue; }
+    if (r.status === 404 || r.status === 410) return { groups: [] };
+    return r.ok ? { groups: groupsOf(await textOf(r)) } : { no: `robots.txt answered ${r.status}` };
+  }
+  return { no: "robots.txt sends one on without end" };
+}
 
-/** What robots.txt says about this address. No answer is no. */
-export async function mayRead(url) {
+/** What robots.txt says about this address. No answer is no. Nothing of the file itself is repeated: an agent reads this. */
+export async function mayRead(url, web = false) {
   const at = new URL(url);
   if (!/^https?:$/.test(at.protocol)) return { ok: false, why: "only http and https pages are read" };
-  if (!rules.has(at.origin)) rules.set(at.origin, fetch(new URL("/robots.txt", at), { signal: AbortSignal.timeout(15000) })
-    .then(async (r) => (r.status === 404 || r.status === 410 ? { groups: [] } : r.ok ? { groups: groupsOf(await r.text()) } : { no: `robots.txt answered ${r.status}` }), (e) => ({ no: `robots.txt could not be read (${e.name})` })));
+  if (!rules.has(at.origin)) rules.set(at.origin, rulesOf(at.origin, web).catch((e) => ({ no: `robots.txt could not be read (${e.name})` })));
   const { groups, no } = await rules.get(at.origin);
   if (no) return { ok: false, why: no };
-  for (const name of AGENTS) {
-    const rule = (name === "*" || groups.some((g) => g.agents.includes(name))) && shutFor(groups, name, at.pathname + at.search);
-    // The site's own text goes into what an agent reads: a path, and no more.
-    if (rule) return { ok: false, why: `robots.txt closes ${rule.replace(/[^\x21-\x7e]/g, "").slice(0, 60)} for ${name === "*" ? "everyone" : name}` };
-  }
-  return { ok: true, why: "robots.txt leaves it open" };
+  const shut = AGENTS.find((name) => (name === "*" || groups.some((g) => g.agents.includes(name))) && shutFor(groups, name, at.pathname + at.search));
+  return shut ? { ok: false, why: `robots.txt closes it for ${shut === "*" ? "everyone" : shut}` } : { ok: true, why: "robots.txt leaves it open" };
 }
 
 /** A wall that answers as if all were well: its words stand in the title, or on a page with little else. */
 const WALL = /access denied|forbidden|just a moment|attention required|captcha|are you (a )?robot|unusual traffic|request blocked|비정상적인 접근|접근이 거부|접근 제한/i;
 
+/** A window for a page of others: nothing is downloaded, nothing else opens, and it keeps nothing of yours. */
+export async function reader(browser, view) {
+  const context = await browser.newContext({ ...view, locale: process.env.LOCALE || undefined, acceptDownloads: false, serviceWorkers: "block" }), page = await context.newPage();
+  context.on("page", (other) => { if (other !== page) other.close().catch(() => {}); }); return page;
+}
+
 /** Opens a page of the web. An address that sends one on is followed step by step, and every host on the way is asked first. */
 export async function visit(page, url) {
-  let at = url, may;
+  // Someone may read a page on their own machine; a page of the web may not lead there.
+  const web = !(await isInside(new URL(url).hostname)), inside = async (at) => web && (await isInside(new URL(at).hostname)); let at = url, may;
+  const ask = async () => { if (await inside(at)) stop(`${short(url)} leads to an address inside your network. It is not read.`, 3); may = await mayRead(at, web); if (!may.ok) stop(`${short(at)} is not read: ${may.why}. Pick another page.`, 3); };
   for (let hop = 0; ; hop++) {
-    if (hop > 6) stop(`${url} sends one on without end. It is not read.`, 3);
-    may = await mayRead(at); if (!may.ok) stop(`${at} is not read: ${may.why}. Pick another page.`, 3);
+    if (hop > 6) stop(`${short(url)} sends one on without end. It is not read.`, 3);
+    await ask();
     const r = await fetch(at, { redirect: "manual", signal: AbortSignal.timeout(20000) }).catch(() => null), to = r && r.status >= 300 && r.status < 400 && r.headers.get("location");
     await r?.body?.cancel().catch(() => {}); if (!to) break; at = new URL(to, at).href;
   }
-  const answer = await page.goto(at, { waitUntil: "domcontentloaded", timeout: 60000 }).catch((e) => ({ status: () => 0, why: e.message.split("\n")[0] }));
-  if (!answer || !answer.status() || answer.status() >= 400) stop(`${at} answered ${answer?.status() || answer?.why || "nothing"}. It is not read.`, 3);
+  if (web) {
+    await page.context().route("**/*", async (route) => { const asked = route.request().url(); if (/^(?:data|blob|about):/.test(asked)) return route.continue(); return /^https?:/.test(asked) && !(await inside(asked)) ? route.continue() : route.abort(); });
+    await page.context().routeWebSocket?.(/./, (socket) => socket.close());
+  }
+  const answer = await page.goto(at, { waitUntil: "domcontentloaded", timeout: 60000 }).catch((e) => ({ status: () => 0, why: e.name }));
+  if (!answer || !answer.status() || answer.status() >= 400) stop(`${short(at)} answered ${answer?.status() || answer?.why || "nothing"}. It is not read.`, 3);
   await page.waitForLoadState("load", { timeout: 25000 }).catch(() => {}); await page.waitForTimeout(1500);
-  if (new URL(page.url()).origin !== new URL(at).origin) { at = page.url(); may = await mayRead(at); if (!may.ok) stop(`${at} is not read: ${may.why}. Pick another page.`, 3); }
+  if (new URL(page.url()).origin !== new URL(at).origin) { at = page.url(); await ask(); }
   const { title, text } = await page.evaluate(() => ({ title: document.title, text: document.body?.innerText.slice(0, 900) ?? "" }));
-  if (WALL.test(title) || (text.length < 800 && WALL.test(text))) stop(`${at} shows a wall, not its page. It is not read.`, 3);
+  if (WALL.test(title) || (text.length < 800 && WALL.test(text))) stop(`${short(at)} shows a wall, not its page. It is not read.`, 3);
   return { url: at, why: may.why };
 }
 
 /* ── in the page ── */
 
-/** How far down a page goes, up to MAX_SCREENS. */
-export const depth = (page) => page.evaluate((max) => Math.min(document.documentElement.scrollHeight, max * innerHeight), MAX_SCREENS);
+/** How far down a page goes, up to MAX_SCREENS. Reckoned here: a page can bend its own arithmetic. */
+export async function depth(page) { const H = page.viewportSize().height, far = Number(await page.evaluate(() => document.documentElement.scrollHeight)); return Number.isFinite(far) ? Math.min(Math.max(far, H), MAX_SCREENS * H) : H; }
 /** Once down and up again, so that what loads late is there. */
 export async function warm(page, pause) {
   const H = page.viewportSize().height;
-  for (let y = 0; y < (await depth(page)); y += H * 0.8) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(pause); }
+  for (let k = 0; k < MAX_SCREENS * 2 && k * H * 0.8 < (await depth(page)); k++) { await page.evaluate((y) => scrollTo(0, y), k * H * 0.8); await page.waitForTimeout(pause); }
   await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(1000);
 }
 export const noGlide = (page) => page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });

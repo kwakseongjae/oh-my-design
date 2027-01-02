@@ -22,7 +22,7 @@ const east = (s) => (s.match(EAST) ?? []).length > s.replace(/ /g, "").length / 
 const runs = (s, n, letters) => { const f = flat(s), parts = east(f) ? [...f.replace(/ /g, "")] : f.split(" "), size = east(f) ? letters : n, all = []; for (let i = 0; i + size <= parts.length; i++) all.push(parts.slice(i, i + size).join(east(f) ? "" : " ")); return all; };
 const long = new Map(), near = new Map(), titles = new Map();
 for (const [text, size] of words) { for (const r of runs(text, 7, 16)) long.set(r, text); for (const r of runs(text, 5, 11)) near.set(r, text); const f = flat(text); if (size >= 19 && (east(f) ? f.replace(/ /g, "").length >= 6 : f.split(" ").length >= 3)) titles.set(f, text); }
-const copied = (text) => { const f = flat(text), hit = titles.get(f) ?? runs(text, 7, 16).map((r) => long.get(r)).find(Boolean); if (hit) return wrong.add(`their words: "${text.slice(0, 50)}" stands in their "${hit.slice(0, 50)}"`); const close = runs(text, 5, 11).map((r) => near.get(r)).find(Boolean); if (close) note.add(`close to their words, look: "${text.slice(0, 50)}"`); };
+const copied = (text) => { const f = flat(text), hit = titles.get(f) ?? runs(text, 7, 16).map((r) => long.get(r)).find(Boolean); if (hit) return wrong.add(`their words: "${text.slice(0, 50)}"`); const close = runs(text, 5, 11).map((r) => near.get(r)).find(Boolean); if (close) note.add(`close to their words, look: "${text.slice(0, 50)}"`); };
 
 const browser = await launch();
 for (const [name, view] of Object.entries(VIEWS)) {
