@@ -19,7 +19,7 @@
  */
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
@@ -225,7 +225,7 @@ const readIn = (dir) => { try { const d = JSON.parse(readFileSync(join(dir, "swe
  * what came of the new visit (look.mjs). `read`: for the tests.
  */
 export async function visit(browser, home, plan, surface, read = sweep) {
-  const out = join(home, "sweep", surface.id), fresh = join(home, "sweep.new", surface.id), gone = join(home, "sweep.old", surface.id), clear = (dir) => rmSync(dir, { recursive: true, force: true }); clear(fresh); const d = await read(browser, { locale: plan.locale, ...surface }, fresh).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
+  const out = join(home, "sweep", surface.id), fresh = join(home, "sweep.new", surface.id), gone = join(home, "sweep.old", surface.id), clear = (dir) => { rmSync(dir, { recursive: true, force: true }); try { rmdirSync(dirname(dir)); } catch { /* others are in it, or it is not there */ } }; /* it was stopped between the two */ if (!existsSync(out) && existsSync(gone)) renameSync(gone, out); clear(fresh); const d = await read(browser, { locale: plan.locale, ...surface }, fresh).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
   if (why) { clear(fresh); const had = readIn(out); if (!had) { clear(out); forget(home, surface.id); } mkdirSync(out, { recursive: true }); writeFileSync(join(out, had ? "tried.json" : "sweep.json"), JSON.stringify({ asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) }, null, 1) + "\n"); return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}${had ? `; what was read on ${had.read.slice(0, 10)} is still there` : ""}` }; }
   clear(gone); if (existsSync(out)) { mkdirSync(dirname(gone), { recursive: true }); renameSync(out, gone); } mkdirSync(dirname(out), { recursive: true }); renameSync(fresh, out); clear(gone); forget(home, surface.id);
   if (surface.kind !== "design-system") keep(home, plan, surface, d);
