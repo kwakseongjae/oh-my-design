@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01",
+  "generated_at": "2027-01-02",
   "generator": "scripts/build-reference-quality-data.mjs",
   "count": 619,
   "counts": {
@@ -3374,8 +3374,8 @@
       "verified_at": "2026-07-11",
       "next_reverify_at": "2027-01-07",
       "evidence_coverage": 1,
-      "surface_count": 18,
-      "source_count": 20,
+      "surface_count": 22,
+      "source_count": 24,
       "conflict_count": 0,
       "reason_codes": []
     },
