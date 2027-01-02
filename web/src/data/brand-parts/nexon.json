@@ -1,5 +1,6 @@
 {
  "read": "2027-01-02",
+ "opening": "First screen",
  "colors": {
   "canvas": "카드와 타일, 바, 휴대폰 화면의 바탕",
   "page-ground": "데스크톱 포털의 바탕",
@@ -24,6 +25,7 @@
   "section": "포털에서 구역의 제목",
   "card-title": "카드에 적는 게임 이름",
   "tile-title": "추천 게임의 이름",
+  "tab-title": "첫 화면 탭에 적는 소식",
   "page-title-phone": "휴대폰에서 제목",
   "game-name-phone": "휴대폰 게임 줄의 이름",
   "notice": "휴대폰에서 공지의 제목",
@@ -34,6 +36,11 @@
    "title": "상단 바, 휴대폰",
    "use": "휴대폰에서 맨 위에 머뭅니다. 왼쪽에 메뉴 기호, 가운데에 회사 이름, 오른쪽에 로그인 기호가 있고 아래에 얇은 회색 선이 있습니다. 데스크톱에서는 메뉴가 글자와 함께 왼쪽에 놓이고, 오른쪽에 선물, 결제, PC방 기호와 둥근 테두리 버튼이 이어집니다.",
    "on": "canvas"
+  },
+  "First screen": {
+   "title": "첫 화면",
+   "use": "데스크톱에서 상단 바 아래를 어두운 게임 그림 한 장이 채웁니다. 왼쪽에는 이벤트 이름을 그림 글자로 쓰고, 오른쪽에는 옅은 선을 두른 영상을 놓습니다. 검게 어두워지는 아래쪽에는 비치는 흰색의 각진 탭 넷을 나란히 얹습니다. 탭에는 작고 옅은 게임 이름과 그 소식이 있습니다. 고른 탭은 더 밝고, 소식은 새하얗고, 왼쪽 끝이 파랑입니다.",
+   "on": "page-ground"
   },
   "Recommended game": {
    "title": "추천 게임",
@@ -65,11 +72,6 @@
    "use": "휴대폰에서는 게임 하나가 한 줄입니다. 왼쪽에 그림, 그 옆에 이름과 기기 기호와 게임 종류, 소식이 있을 때 붙는 작고 둥근 라벨이 있고, 오른쪽 위에 영상을 트는 기호가 놓입니다.",
    "on": "canvas"
   },
-  "Notice, phone": {
-   "title": "공지, 휴대폰",
-   "use": "휴대폰에서 공지 하나가 너비를 다 쓰고 위에 얇은 선이 있습니다. 제목은 한 줄이고, 그 아래 왼쪽에 대괄호로 묶은 종류, 오른쪽에 날짜를 작은 회색 글자로 적습니다.",
-   "on": "canvas"
-  },
   "Menu of the account pages": {
    "title": "내 계정 화면의 메뉴",
    "use": "데스크톱 보안센터에서 상단 바 아래에 놓이는 둘째 흰 줄입니다. 가운데에 여섯 자리가 회색으로 있고, 지금 연 것은 굵고 검정에 가까우며 아래에 두꺼운 선이 있습니다.",
@@ -92,17 +94,54 @@
   }
  },
  "slots": {
+  "game": "게임",
+  "news of the game": "게임 소식",
   "label": "라벨",
   "name of the game": "게임 이름",
   "kind of game": "게임 종류",
   "news": "소식",
-  "title of the notice": "공지 제목",
-  "kind of notice": "공지 종류",
-  "day": "2030-05-04",
   "name of the service": "서비스 이름",
   "what it does": "하는 일"
  },
  "samples": {
+  "First screen": {
+   "game": [
+    {
+     "en": "Cloud Racing",
+     "ko": "구름 레이싱"
+    },
+    {
+     "en": "Night Keep",
+     "ko": "밤의 성채"
+    },
+    {
+     "en": "Star Voyage",
+     "ko": "별의 항해"
+    },
+    {
+     "en": "Mushroom Hill",
+     "ko": "버섯 언덕"
+    }
+   ],
+   "news of the game": [
+    {
+     "en": "Join the first race",
+     "ko": "첫 달리기에 함께해요"
+    },
+    {
+     "en": "The dragon is back",
+     "ko": "용이 성으로 돌아왔어요"
+    },
+    {
+     "en": "A new island appears",
+     "ko": "새로운 섬이 나타났어요"
+    },
+    {
+     "en": "The winter fair is open",
+     "ko": "겨울 축제가 열렸어요"
+    }
+   ]
+  },
   "Recommended game": {
    "label": [
     {
@@ -157,20 +196,6 @@
     }
    ]
   },
-  "Notice, phone": {
-   "title of the notice": [
-    {
-     "en": "The servers rest on Thursday morning",
-     "ko": "목요일 아침 서버 점검 안내"
-    }
-   ],
-   "kind of notice": [
-    {
-     "en": "[Service]",
-     "ko": "[점검]"
-    }
-   ]
-  },
   "Service of the security centre": {
    "name of the service": [
     {
@@ -187,6 +212,22 @@
   }
  },
  "ours": {
+  "First screen": {
+   "1": {
+    "picture": "dragon-night"
+   },
+   "2": {
+    "word": {
+     "en": "Night Keep",
+     "ko": "밤의 성채"
+    },
+    "ink": "canvas",
+    "room": 0.56
+   },
+   "3": {
+    "picture": "snow-knights"
+   }
+  },
   "Recommended game": {
    "1": {
     "picture": "cloak-hero"

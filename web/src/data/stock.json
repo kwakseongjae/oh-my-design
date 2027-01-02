@@ -674,6 +674,15 @@
       "height": 707
     },
     {
+      "name": "dragon-night",
+      "words": ["dragon", "castle at night"],
+      "plain": false,
+      "kind": "drawing",
+      "dark": true,
+      "width": 2160,
+      "height": 630
+    },
+    {
       "name": "iso-tiles",
       "words": ["slanted tiles", "isometric"],
       "plain": false,

@@ -100,6 +100,11 @@ typography:
     letterSpacing: '-0.4px'
     fontFamily: Noto Sans KR, Pretendard, sans-serif
     use: words of the long button of the site for developers
+  tab-title:
+    fontSize: 18px
+    fontWeight: 400
+    fontFamily: NEXON Gothic Bold
+    use: news on the tabs over the opening art
 rounded:
   pill: 19px
   badge: 7px
@@ -382,7 +387,7 @@ The company today is a group: Nexon Games, Neople (creator of Dungeon&Fighter), 
 
 ### Pictures
 
-- Drawing, in Recommended game; Game card of the portal; Game in the list, phone: Art of the games themselves, from bright cartoons to dark paintings, cut square and laid edge to edge.
+- Drawing, in First screen; Recommended game; Game card of the portal; Game in the list, phone: Art of the games themselves, from bright cartoons to dark paintings, cut square and laid edge to edge.
 
 ### Spacing
 - The GNB row is 62px; menu links pad 23px 23px 21px, the outline pill 7px 18px 0px.
@@ -432,6 +437,29 @@ Stays at the top on a phone: a menu sign, the name of the company in the middle 
     - logo (wordmark): 98px × 15px
     - box: 48px × 48px · content in the middle · row
       - icon (log-in, bold): 18px × 18px · service-ink
+
+### First screen
+
+On a desktop one wide piece of dark game art fills the room under the top bar. The name of an event stands at the left as drawn letters, a film in a thin pale frame at the right. Over the foot of the art, which darkens to black, lie four square tabs of clear white in a row, each with the small pale name of a game and its news. The chosen one is lighter, its news is fully white, and its left end is blue.
+
+- part: 1440px × 420px · fill #000000
+  - picture (drawing: dark painted game art, wide, by the company): full × 419.9px · pad 60px 239.9px 0px 0px · gap 10px
+    - row: full · pushed apart
+      - picture (drawing: event name in lettering, wide, by the company): 645.1px × 270px
+      - picture (film: trailer of a game, wide, by the company): 480.1px × 270px
+    - row: gap 1px · set in 80px 97.1px
+      - box: 255px × 80px · pad 15px 15.5px 18px 16px · gap 10px · fill rgba(255, 255, 255, 0.1)
+        - text (game): 13px/700 track -0.3px · canvas · opacity 0.5
+        - text (news of the game): tab-title · canvas · opacity 0.6
+      - box: 255px × 80px · pad 15px 16px 18px · gap 10px · fill rgba(255, 255, 255, 0.3)
+        - text (game): 13px/700 track -0.3px · canvas · opacity 0.6
+        - text (news of the game): tab-title · canvas
+      - box: 255px × 80px · pad 15px 16px 18px · gap 10px · fill rgba(255, 255, 255, 0.1)
+        - text (game): 13px/700 track -0.3px · canvas · opacity 0.5
+        - text (news of the game): tab-title · canvas · opacity 0.6
+      - box: 255px × 80px · pad 15px 16px 18px · gap 10px · fill rgba(255, 255, 255, 0.1)
+        - text (game): 13px/700 track -0.3px · canvas · opacity 0.5
+        - text (news of the game): tab-title · canvas · opacity 0.6
 
 ### Recommended game
 
@@ -495,16 +523,6 @@ On a phone a game is a row: art at the left, the name, signs for the devices wit
     - box: 48.8px × 16px · content in the middle · row · fill update-label · corner round · 33px after the one before
       - text (news): 10px/400 line 11px · canvas
   - icon (own shape): 16px × 12px · #737881
-
-### Notice, phone
-
-A notice on a phone takes the full width under a thin line: its title on one line, and under it its kind in square brackets at the left and the day at the right, both small and grey.
-
-- part: 390px × 79.4px · pad 15.8px 16px 17.5px · gap 10px · line 1px solid notice-line | 0 | 0 | 0
-  - text (title of the notice): notice · ink
-  - row: full · pushed apart
-    - text (kind of notice): 12px/400 line 12px · helper
-    - text (day): 12px/400 line 12px · helper
 
 ### Menu of the account pages
 
