@@ -43,7 +43,9 @@ const DRAW = {
   // No company's screen: only the shape of one.
   screens: (lines) => beside(lines, `<div class="phones">${"<b><s></s><s></s><s></s><s></s><s></s></b>".repeat(3)}</div>`),
   // Three of the results on the page itself (public/try).
-  try: (lines) => beside(lines, `<div class="phones">${["karrot", "baemin", "netflix"].map((k) => `<b><img src="${asset(`try/${k}.webp`)}"></b>`).join("")}</div>`),
+  try: (lines) => beside(lines, `<div class="phones">${["karrot-hair", "baemin-laundry", "apple-cafe"].map((k) => `<b><img src="${asset(`try/${k}.webp`)}"></b>`).join("")}</div>`),
+  // Three of the words on the page, each caught on its way.
+  motion: (lines) => beside(lines, `<div class="moving">${["스르륵", "쫀득하게", "휙"].map((w) => `<i>${`<b>${w}</b>`.repeat(3)}</i>`).join("")}</div>`),
 };
 
 const NOTO = '@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&family=Noto+Sans+TC:wght@700&display=block");';
@@ -74,7 +76,13 @@ h1{font-size:92px;font-weight:700;letter-spacing:-.045em;line-height:1.14;word-b
 .phones b:nth-child(1){left:0;top:66px;rotate:-5deg}.phones b:nth-child(3){right:0;top:66px;rotate:5deg}.phones b:nth-child(2){left:152px;top:14px;z-index:1;background:#6749e2}
 .phones s{height:44px;border-radius:14px;background:#f3f2f8}.phones b:nth-child(2) s{background:rgba(255,255,255,.2)}
 .phones s:nth-child(1){width:58%;height:26px}.phones s:nth-child(2){height:128px}.phones s:nth-child(5){height:54px;margin-top:10px;background:#6749e2}.phones b:nth-child(2) s:nth-child(5){background:#fff}
-.phones b:has(img){padding:0;overflow:hidden}.phones img{display:block;width:100%}`;
+.phones b:has(img){padding:0;overflow:hidden}.phones img{display:block;width:100%}
+.moving{display:grid;gap:8px;height:518px;padding:8px;border-radius:44px;background:#f3f2f8}
+.moving i{position:relative;display:grid;place-items:center;border-radius:36px;background:#fff;overflow:hidden;font-style:normal}
+.moving b{grid-area:1/1;font-size:88px;font-weight:780;line-height:1.2;white-space:nowrap}.moving b:nth-child(1){color:#eaebfe}.moving b:nth-child(2){color:#d8d8ff}.moving b:nth-child(3){z-index:1}
+.moving i:nth-child(1) b:nth-child(1){translate:0 30px}.moving i:nth-child(1) b:nth-child(2){translate:0 12px}
+.moving i:nth-child(2) b:nth-child(1){scale:1.14 .8}.moving i:nth-child(2) b:nth-child(2){scale:1.07 .9}
+.moving i:nth-child(3) b:nth-child(1){translate:-96px 0}.moving i:nth-child(3) b:nth-child(2){translate:-20px 0}.moving i:nth-child(3) b:nth-child(3){translate:60px 0}`;
 
 const out = path.join(WEB, "public/og"), work = path.join(WEB, "node_modules/.cache/share-cards");
 fs.mkdirSync(out, { recursive: true });

@@ -20,6 +20,7 @@ import { FAQ_LANGUAGES } from "@/components/faq/metadata";
 import { LOGOS_LANGUAGES } from "@/components/logos/metadata";
 import { SUPPORT_LANGUAGES } from "@/components/support/metadata";
 import { TRY_PATH } from "@/components/try/copy";
+import { MOTION_PATH } from "@/components/motion/copy";
 import { SCREENS_PATH, screensServicePath } from "@/components/screens/copy";
 import { publicManifest } from "@/lib/screens/public.server";
 import { screensPublished } from "@/lib/screens/source.server";
@@ -101,6 +102,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // In Korean only, so it names no other version; its sheet to print is not listed.
     { url: `${siteUrl}${TRY_PATH}`, changeFrequency: "monthly", priority: 0.85 },
+    // In Korean only too: it is made of Korean words for how things move.
+    { url: `${siteUrl}${MOTION_PATH}`, changeFrequency: "monthly", priority: 0.85 },
     ...[SUPPORT_PATH.en, SUPPORT_PATH.ko].map((path) => ({
       url: `${siteUrl}${path}`,
       changeFrequency: "monthly" as const,
