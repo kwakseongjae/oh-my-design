@@ -7,7 +7,7 @@
 export const STYLES = ["display", "position", "visibility", "opacity", "mix-blend-mode", "overflow-x", "overflow-y", "clip", "clip-path", "transform", "color", "-webkit-text-fill-color", "background-color", "background-image", "background-size", "mask-image", "background-clip",
   "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color",
   "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "padding-top", "padding-right", "padding-bottom", "padding-left", "flex-direction", "row-gap", "column-gap", "justify-content", "align-items",
-  "font-family", "font-size", "font-weight", "line-height", "letter-spacing", "text-align", "text-decoration-line", "object-fit", "-webkit-line-clamp", "text-overflow", "background-origin", "width", "height", "fill", "stroke", "z-index"];
+  "font-family", "font-size", "font-weight", "line-height", "letter-spacing", "text-align", "text-decoration-line", "object-fit", "-webkit-line-clamp", "text-overflow", "background-origin", "width", "height", "fill", "stroke", "z-index", "content", "list-style-image"];
 const AT = Object.fromEntries(STYLES.map((name, i) => [name, i])), SIDES = ["top", "right", "bottom", "left"];
 const r1 = (n) => Math.round(n * 10) / 10, r2 = (n) => Math.round(n * 100) / 100, px = (v) => parseFloat(v) || 0;
 /** A colour a page mixes out of two is given in parts of one: color(srgb 0.75 0.95 0.9). */
@@ -20,7 +20,7 @@ const area = (b) => b[2] * b[3], ICON = 64, CELL = 4, IMAGE = -1;
 
 /** Elements with their boxes, styles, letters and place in the painting, from the snapshot's flat arrays. */
 export function elementsOf(snapshot, page) {
-  const { strings, documents: [doc] } = snapshot, str = (i) => (i === undefined || i < 0 ? "" : strings[i]), { nodes: N, layout: L, textBoxes: T } = doc;
+  const { strings, documents: [doc] } = snapshot, str = (i) => (i === undefined || i < 0 ? "" : strings[i]), { nodes: N, layout: L, textBoxes: T } = doc, base = str(doc.documentURL);
   // A node can have two entries: what CSS writes into a ::before is a second one, after its box.
   const laid = new Map(), written = new Map(); L.nodeIndex.forEach((n, i) => (laid.has(n) ? fold(written, n, () => []).push(i) : laid.set(n, i))); const pseudo = new Map(N.pseudoType.index.map((n, i) => [n, str(N.pseudoType.value[i])])), source = new Map(N.currentSourceURL.index.map((n, i) => [n, str(N.currentSourceURL.value[i])]));
   const lines = new Map(); T.layoutIndex.forEach((at, i) => (lines.get(at) ?? lines.set(at, []).get(at)).push({ b: T.bounds[i], words: str(L.text[at]).substr(T.start[i], T.length[i]) }));
@@ -28,18 +28,20 @@ export function elementsOf(snapshot, page) {
   N.parentIndex.forEach((parentNode, n) => {
     const parent = byNode.get(parentNode) ?? null, i = laid.get(n);
     if (N.nodeType[n] === 9) return;
+    if (parent?.svg && /^use$/i.test(str(N.nodeName[n]))) { const list = N.attributes[n] ?? [], k = list.findIndex((v, k) => !(k % 2) && /^(?:xlink:)?href$/.test(str(v))); if (k >= 0) parent.uses ??= str(list[k + 1]); }
     if (i === undefined || parent?.leaf) { byNode.set(n, parent); if (i !== undefined && parent?.svg) parent.svg.push(L.styles[i].map(str)); return; }
     if (N.nodeType[n] === 3) { const own = (lines.get(i) ?? []).filter((l) => l.words.trim() && l.b[2] > 0.5); if (parent && own.length) parent.texts.push({ lines: own, paint: L.paintOrders[i], order: i }); return; }
     if (!L.styles[i].length) { byNode.set(n, parent); return; }
     const attrs = {}; for (let k = 0; k < (N.attributes[n]?.length ?? 0); k += 2) attrs[str(N.attributes[n][k])] = str(N.attributes[n][k + 1]);
     const name = str(N.nodeName[n]).toLowerCase(), styles = L.styles[i].map(str), s = (key) => styles[AT[key]];
-    const el = { i: els.length, node: N.backendNodeId[n], name, attrs, parent, kids: [], texts: [], b: L.bounds[i], s, paint: L.paintOrders[i] ?? 0, order: i, src: source.get(n), pseudo: pseudo.get(n), leaf: ["svg", "img", "video", "canvas", "iframe", "picture"].includes(name) && name !== "picture" };
+    const el = { i: els.length, node: N.backendNodeId[n], name, attrs, parent, kids: [], texts: [], b: L.bounds[i], s, paint: L.paintOrders[i] ?? 0, order: i, src: source.get(n), base, pseudo: pseudo.get(n), leaf: ["svg", "img", "video", "canvas", "iframe", "picture"].includes(name) && name !== "picture" };
     if (name === "svg") el.svg = [];
+    /* a picture that CSS puts into a ::before or before an item of a list: its second entry is the picture itself */ const own = pseudoFile(el) ? (written.get(n) ?? []).find((k) => !(lines.get(k) ?? []).length) : undefined; if (own !== undefined) el.b = L.bounds[own];
     // What cuts it: the nearest box that hides what sticks out, and for a positioned one only from its containing block up.
-    const cut = s("position") === "fixed" ? null : s("position") === "absolute" ? parent?.cutPlaced : parent?.cutFlow, placed = s("position") !== "static" || s("transform") !== "none";
+    const inset = insetOf(el), around = s("position") === "fixed" ? null : s("position") === "absolute" ? parent?.cutPlaced : parent?.cutFlow, cut = inset ? { ...inset, b: cross(around?.b, inset.b) } : around, placed = s("position") !== "static" || s("transform") !== "none";
     const hides = (s("overflow-x") !== "visible" || s("overflow-y") !== "visible") && !["html", "body"].includes(name);
     const round = hides && radiusOf(el);
-    el.cut = cut ?? null; el.cutFlow = hides ? { b: cross(cut?.b, el.b), ...(round ? { round, of: el.b } : cut?.round ? { round: cut.round, of: cut.of } : {}) } : cut ?? null; el.cutPlaced = placed ? el.cutFlow : parent?.cutPlaced ?? null;
+    el.cut = cut ?? null; el.cutFlow = hides ? { b: cross(cut?.b, el.b), ...(round ? { round, of: el.b } : cut?.round ? { round: cut.round, of: cut.of } : {}) } : cut ?? null; el.cutPlaced = placed || inset ? el.cutFlow : parent?.cutPlaced ?? null;
     el.opacity = (parent?.opacity ?? 1) * +(s("opacity") || 1);
     el.gone = parent?.gone || /rect\(0px,? 0px,? 0px,? 0px\)|rect\(1px/.test(s("clip")) || /^inset\((?:50|100)%/.test(s("clip-path"));
     el.vis = cross(cross(el.b, cut?.b), [0, 0, page.width, page.height]);
@@ -62,6 +64,20 @@ function overWhatLiesBehind(els) {
   }
   for (const [holder, most] of last) { const { paint } = holder; (function raise(e) { for (const t of e.texts) if (t.paint === paint) t.paint = most + 0.5; for (const k of e.kids) { raise(k); if (k.paint === paint) k.paint = most + 0.5; } })(holder); }
   return els;
+}
+/** What a clip-path of the kind inset() leaves of an element and of all that is in it, with the corner it gives it. A field that is folded away by one keeps its box and is not seen. */
+const insetOf = (el) => {
+  const m = /^inset\(([^)]*)\)$/.exec(el.s("clip-path") ?? ""); if (!m) return null; const [sides, round] = m[1].split(/\s*round\s*/), v = sides.trim().split(/\s+/), [x, y, w, h] = el.b, [t, r = t, b = t, l = r] = v, by = (at, size) => (at.endsWith("%") ? (size * px(at)) / 100 : px(at));
+  const box = [x + by(l, w), y + by(t, h), Math.max(0, w - by(l, w) - by(r, w)), Math.max(0, h - by(t, h) - by(b, h))], corner = (round ?? "").split("/")[0].trim().split(/\s+/).filter(Boolean).map((c) => r1(by(c, Math.min(w, h)))); return { b: box, ...(corner.some(Boolean) ? { round: corner.length === 1 ? corner[0] : [0, 1, 2, 3].map((i) => corner[i] ?? corner[i - 2] ?? corner[0]).join(" "), of: box } : {}) };
+};
+/** The address in a style that names a file. */
+const fileIn = (v) => /url\("?([^")]+)/.exec(v ?? "")?.[1];
+/** The file that CSS writes into a ::before or ::after, or sets before an item of a list. */
+const pseudoFile = (el) => (el.pseudo === "marker" ? fileIn(el.s("list-style-image")) : el.pseudo ? fileIn(el.s("content")) : undefined);
+/** Where the file of a picture stands, so that it can be found again without opening the page: its address, or "in the page" when it is drawn there or written into it. */
+export function addressOf(el) {
+  const at = el.name === "svg" ? (el.uses && !el.uses.startsWith("#") ? el.uses : "data:") : el.name === "canvas" ? "data:" : ["img", "video", "iframe"].includes(el.name) ? el.src || el.attrs.src || el.attrs.poster : pseudoFile(el) ?? fileIn(el.s("mask-image")) ?? fileIn(el.s("background-image")); if (!at) return undefined; if (/^(?:data|blob):/.test(at) || (el.base && at.startsWith(`${el.base.split("#")[0]}#`))) return "in the page";
+  try { return new URL(at, el.base || undefined).href.slice(0, 500); } catch { return at.slice(0, 500); }
 }
 const radiusOf = (el) => { const [, , w, h] = el.b, v = ["top-left", "top-right", "bottom-right", "bottom-left"].map((c) => { const t = el.s(`border-${c}-radius`).split(" ")[0]; return t.endsWith("%") ? (Math.min(w, h) * px(t)) / 100 : px(t); }); return v.every((x) => !x) ? undefined : v.every((x) => x === v[0]) ? r1(v[0]) : v.map(r1).join(" "); };
 const lineOf = (el) => { const l = SIDES.map((side) => { const w = px(el.s(`border-${side}-width`)), st = el.s(`border-${side}-style`), c = say(el.s(`border-${side}-color`)); return w > 0 && st !== "none" && c ? `${r1(w)}px ${st} ${c}` : ""; }); return l.every((v) => v === l[0]) ? l[0] || undefined : l.some(Boolean) ? l.map((v) => v || "0").join(" | ") : undefined; };
@@ -100,7 +116,7 @@ export function pictureOf(el) {
   const small = Math.max(el.b[2], el.b[3]) <= ICON, vector = /\.svg(?:$|\?)|image\/svg/;
   if (el.name === "video") return "film"; if (el.name === "iframe") return "frame"; if (el.name === "canvas") return small ? "icon" : "drawing";
   if (el.name === "svg") return small ? "icon" : "drawing"; if (el.name === "img") return small && vector.test(el.src ?? "") ? "icon" : vector.test(el.src ?? "") ? "drawing" : small ? "small picture" : "photo";
-  if (masked(el) || triangleOf(el)) return "icon"; if (glyphOf(el)) return small ? "icon" : "drawing"; const bg = el.s("background-image"); return /url\(/.test(bg) && el.b[2] > 5 && el.b[3] > 3 ? (small ? "icon" : vector.test(bg) || el.b[3] <= 40 ? "drawing" : "photo") : null;
+  if (masked(el) || triangleOf(el)) return "icon"; if (pseudoFile(el)) return small ? "icon" : vector.test(pseudoFile(el)) ? "drawing" : "photo"; if (glyphOf(el)) return small ? "icon" : "drawing"; const bg = el.s("background-image"); return /url\(/.test(bg) && el.b[2] > 5 && el.b[3] > 3 ? (small ? "icon" : vector.test(bg) || el.b[3] <= 40 ? "drawing" : "photo") : null;
 }
 const inkOf = (el) => (el.fieldInk ? say(el.fieldInk) : null) ?? say(el.s("-webkit-text-fill-color")) ?? say(el.s("color"));
 /** The letters of a text: their colour, or the gradient that is seen through them where they are clear and the ground is cut to their shape. */
@@ -174,6 +190,8 @@ export function readLayout(els, page) {
 /* ─────────── parts ─────────── */
 
 const MOST = 1200;
+/** Parts that have in them what lies over them from outside their own element: a link over a card, or the button at the end of a row of tabs, which is no tab. */
+export const TAKES_IN = ["panel", "card", "tile", "hero", "tabs"];
 /** The inside of a part: boxes relative to it, in the page's own order, each with its place in the painting (z). */
 export function treeOf(root, frame = root.vis, els = null) {
   let left = MOST;
@@ -187,7 +205,7 @@ export function treeOf(root, frame = root.vis, els = null) {
     if (here) {
       const picture = pictureOf(el), fill = fillOf(el);
       if (fill) n.fill = fill; if (gradientOf(el)) n.gradient = gradientOf(el); if (radiusOf(el)) n.radius = radiusOf(el); if (lineOf(el) && !triangleOf(el)) n.line = lineOf(el); if (shadowOf(el)) n.shadow = shadowOf(el);
-      if (picture) { n.picture = picture; const ink = signInk(el); if (ink) n.ink = ink; n.at = el.vis; }
+      if (picture) { n.picture = picture; const ink = signInk(el), src = addressOf(el); if (ink) n.ink = ink; if (src) n.src = src; n.at = el.vis; }
       const m = /^matrix\(([-\d.e]+), ([-\d.e]+), ([-\d.e]+), ([-\d.e]+)/.exec(el.s("transform")); if (m && (Math.abs(m[2]) > 0.02 || Math.abs(m[3]) > 0.02) && px(el.s("width"))) { const w = px(el.s("width")), h = px(el.s("height")); n.turn = m.slice(1, 5).map((v) => Math.round(v * 1000) / 1000).join(" "); n.box = rel([el.b[0] + (el.b[2] - w) / 2, el.b[1] + (el.b[3] - h) / 2, w, h]); }
       if (n.gradient && !n.line && px(el.s("border-top-width")) && /,\s*(?:repeating-)?(?:linear|radial|conic)-gradient/.test(n.gradient)) { n.edge = px(el.s("border-top-width")); n.layers = [el.s("background-clip"), el.s("background-origin")]; }
       if (el.opacity < 0.98) n.opacity = Math.round(el.opacity * 100) / 100;
@@ -241,12 +259,17 @@ export function findNamed(els, classes) {
     for (const items of [...by.values()].slice(0, 10)) found.push({ kind: name, el: items[0], n: items.length, f: items[0].vis }); }
   return found;
 }
+/** The frame of a card that paints nothing and is lower than the words in it, as far as they stand out below: it ends where they do, not in the middle of their last line. */
+function withWords(el) {
+  const [x, y, w, h] = el.vis, foot = y + h, open = ["overflow-x", "overflow-y"].every((k) => el.s(k) === "visible"); if (!open || paints(el) || el.vis[3] < el.b[3] - 1) return el.vis;
+  const ends = (function all(e) { const size = px(el.s("font-size")); return e.shown ? [...seenLines(e).map((l) => l.b[1] + Math.max(l.b[3], size)), ...e.kids.flatMap(all)] : []; })(el).filter((to) => to > foot + 1 && to < foot + h * 0.25); return ends.length ? [x, y, w, Math.max(...ends) - y] : el.vis;
+}
 export function findParts(els, page) {
   const vw = page.width, shown = els.filter((e) => e.shown && !e.pseudo), found = [], text = new Map(), words = (el) => text.get(el) ?? text.set(el, wordsIn(el)).get(el);
   /** A field, a search or a row of tabs is cut with the box, line or label around it, when that is hardly larger. */
   const around = (el) => { let best = el; const most = Math.max(el.vis[3] * 1.7, el.vis[3] + 26, paints(el) ? 0 : 76); for (let e = el.parent, i = 0; e && i < 5; e = e.parent, i++) { if (!e.shown || e.vis[3] > most || e.vis[2] > vw * 0.995 && !paints(e)) break; if (lineOf(e) || radiusOf(e) || shadowOf(e) || (fillOf(e) && fillOf(e) !== e.on) || words(e).length > words(best).length) best = e; } return best; };
   const offer = (kind, found_, n = 1, more = {}) => {
-    const el = ["field", "search"].includes(kind) ? around(found_) : found_, f = el.vis, same = (p) => Math.abs(p.f[0] - f[0]) < 3 && Math.abs(p.f[1] - f[1]) < 3 && Math.abs(p.f[2] - f[2]) < 3 && Math.abs(p.f[3] - f[3]) < 3;
+    const el = ["field", "search"].includes(kind) ? around(found_) : found_, f = kind === "card" ? withWords(el) : el.vis, same = (p) => Math.abs(p.f[0] - f[0]) < 3 && Math.abs(p.f[1] - f[1]) < 3 && Math.abs(p.f[2] - f[2]) < 3 && Math.abs(p.f[3] - f[3]) < 3;
     if (f[2] < 14 || f[3] < 12 || f[3] > 1500 || f[1] > page.height - 10 || found.some(same) || (/바로가기|skip to/i.test(words(el)) && f[3] < 60 && f[1] < 40)) return;
     // Whom it stands for: of those counted with it, the ones that wear the same. A black button and a white one built alike are two.
     const dress = (e) => JSON.stringify([fillOf(e), gradientOf(e), lineOf(e), radiusOf(e), shadowOf(e), e.texts.length ? [inkOf(e), typeOf(e)] : 0, e.kids.filter((k) => k.shown).map(dress)]), its = more.all?.length > 1 ? dress(el) : "", all = [el, ...(more.all ?? []).filter((e) => e !== el && dress(e) === its)];

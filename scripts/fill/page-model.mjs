@@ -24,11 +24,20 @@ const WHY = (parseV3) => ({
   },
 });
 
+/** A module of the site, for a script: resolved the way the site resolves it. */
+async function siteModules() {
+  const { createJiti } = await import(pathToFileURL(createRequire(resolve(WEB, "package.json")).resolve("jiti")).href), jiti = createJiti(resolve(WEB, "gaps.mjs"), { alias: { "@": resolve(WEB, "src") }, jsx: true, fsCache: false });
+  return (path) => jiti.import(resolve(WEB, path));
+}
+/** What the sample cards of the front page take from a file: (id, tokens, verification) → its slots, or null for a brand that has no card there. */
+export async function landing() {
+  const load = await siteModules(), { resolveSlots } = await load("src/lib/landing-a/resolve.ts"), picks = await load("src/lib/landing-a/picks.ts");
+  return (id, tokens, verification) => (picks.GEN_UI_IDS.includes(id) ? resolveSlots(tokens, verification, { preferButton: picks.GEN_UI_PREFERRED_BUTTON[id], preferCard: picks.GEN_UI_PREFERRED_CARD[id], preferType: picks.GEN_UI_PREFERRED_TYPE[id] }) : null);
+}
+
 export async function pageModel() {
   process.chdir(WEB);
-  const { createJiti } = await import(pathToFileURL(createRequire(resolve(WEB, "package.json")).resolve("jiti")).href);
-  const jiti = createJiti(resolve(WEB, "gaps.mjs"), { alias: { "@": resolve(WEB, "src") }, jsx: true, fsCache: false });
-  const load = (path) => jiti.import(resolve(WEB, path));
+  const load = await siteModules();
   const { REGISTRY } = await load("src/data/registry.generated.ts"), { loadDetail } = await load("src/lib/references/detail-loader.server.ts");
   const { brandPage, partsPresent, PAGE_PARTS } = await load("src/lib/brand-page/page.server.ts");
   const { mainButtonsOf } = await load("src/lib/brief/brief.ts"), { sectionsOf } = await load("src/lib/mcp/catalog.ts");

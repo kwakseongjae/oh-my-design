@@ -2,13 +2,15 @@
  * What a drawing looks like once a browser has laid it out: where things stand, what is cut off, what can be seen. The other
  * tests of the lists read styles; a style is no place. Passed over on a machine without Chrome, and failed in CI without one.
  */
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
-import { elementsOf, findNamed, findParts, mainControls, paintPage, staysInPlace, STYLES, treeOf } from "../../scripts/fill/page-read.mjs";
-import { coverAddresses, picture, pressFirst, reach, statesOf, withoutAddress } from "../../scripts/fill/sweep.mjs";
+import { covered, drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
+import { elementsOf, findNamed, findParts, mainControls, paintPage, staysInPlace, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
+import { HIGHEST, OURS, picture, settle, sheet } from "../../scripts/fill/shots.mjs";
+import { coverAddresses, pressFirst, reach, statesOf, withoutAddress } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 
@@ -61,6 +63,29 @@ describe("a page of a phone", () => {
       const { button, more } = await statesOf(session, on, controls, true) as Any; for (const read of [button, ...more]) { expect(read.face).toBe("before"); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "itself", what: "transform", to: "matrix(1, 0, 0, 1, 0, 4)" })); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "before", what: "box-shadow", to: "none" })); } expect(more[0].words).toBe("I have an account");
     });
   }, 60_000);
+  it("keeps the address of every picture, sees a sign that CSS sets before a line, and does not see what a clip folds away", async (ctx) => {
+    if (!browser) return ctx.skip(); const TICK = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path d="M2 8l4 4 8-8" stroke="green" fill="none"/></svg>')}")`, RULE = `<style>ul{margin:0;padding:10px 20px 0;list-style:none inside}.m li{list-style-image:${TICK}}.b li::before{content:${TICK};margin-right:5px}.p{background:url(https://made-up.example/ground.png);width:300px;height:80px}.c{display:grid;gap:30px;width:250px}.c p{margin:0;height:70px;font:20px/28px sans-serif}.t{position:relative;width:360px}.t button{border:0;background:#eee}.t [role=tablist]{display:flex;gap:10px;width:360px;height:40px}.t>button{position:absolute;right:0;top:5px;width:60px;height:30px}</style>`;
+    await phone(`${RULE}<ul class="m"><li>Marked</li></ul><ul class="b"><li>Before</li></ul><div id="gone" style="clip-path:inset(0 0 0 100%)">Folded</div><div id="round" style="clip-path:inset(0 0 0 50% round 12px);width:200px;height:40px"><i style="display:block;width:200px;height:40px;background:#123456"></i></div><div class="p"></div><img src="https://made-up.example/logo.png" width="60" height="20"><svg width="40" height="20"><use href="/signs.svg#logo"/></svg><svg width="40" height="20"><path d="M0 0h9v9z"/></svg>
+      <div class="t"><div role="tablist"><button role="tab">First</button><button role="tab">Second</button></div><button>Fold</button></div><div class="c">${["One", "Two", "Three"].map((w) => `<p>${w}<br>second line<br>third line</p>`).join("")}</div>`, async (on) => {
+      const { els, size } = await painted(on), of = (test: (e: Any) => boolean) => els.find(test), tree = (e: Any, more: Any = null) => treeOf(e, e.vis, more) as Any, all = (n: Any): Any[] => [n, ...(n.children ?? []).flatMap(all)], srcOf = (e: Any) => all(tree(e)).find((n) => n.picture)?.src;
+      for (const words of ["Marked", "Before"]) { const item = of((e) => e.name === "li" && e.texts.some((t: Any) => t.lines[0].words.includes(words))), sign = all(tree(item)).find((n) => n.picture); expect(sign, words).toMatchObject({ picture: "icon", src: "in the page" }); expect(sign.box.slice(2), words).toEqual([16, 16]); }
+      expect(of((e) => e.attrs.id === "gone").shown).toBe(false); const half = all(tree(of((e) => e.attrs.id === "round"))).find((n) => n.fill === "#123456"); expect(half.cut).toEqual({ box: [0, 0, 100, 40], radius: 12 });
+      expect(srcOf(of((e) => e.attrs.class === "p"))).toBe("https://made-up.example/ground.png"); expect(srcOf(of((e) => e.name === "img"))).toBe("https://made-up.example/logo.png"); expect(els.filter((e) => e.name === "svg").map(srcOf)).toEqual([expect.stringContaining("/signs.svg#logo"), "in the page"]);
+      const parts = findParts(els, size) as Any[], tabs = parts.find((p) => p.kind === "tabs"), card = parts.find((p) => p.kind === "card" && p.n === 3); expect(JSON.stringify(tree(tabs.el, TAKES_IN.includes(tabs.kind) ? els : null))).toContain("Fold"); expect(card.f[3]).toBeGreaterThan(78); expect(card.f[3]).toBeLessThan(90);
+    });
+  }, 60_000);
+  it("tells the whole of a ring that comes up, and the colour of a layer that comes in", async (ctx) => {
+    if (!browser) return ctx.skip(); await phone('<style>button{position:relative;margin:20px;width:300px;height:50px;border:0;background:#ffeb00;color:#060b11}button::after{content:"";position:absolute;inset:0;background:rgba(6,11,17,.06);opacity:0}button:active::after{opacity:1}button:focus-visible{outline:2px solid;outline-offset:1px}</style><button>Start now</button>', async (on) => {
+      const { els, session } = await painted(on), { button } = await statesOf(session, on, mainControls(els) as Any, true) as Any; expect(button.pressed).toEqual([{ on: "after", what: "opacity", from: "0", to: "1", of: "rgba(6, 11, 17, 0.06)" }]); expect(button.focus).toEqual(expect.arrayContaining([["outline-style", "solid"], ["outline-color", "rgb(6, 11, 17)"], ["outline-width", "2px"]].map(([what, to]) => expect.objectContaining({ on: "itself", what, to }))));
+    });
+  }, 60_000);
+  it("is photographed whole, however long it is, with its top bar once, and only when it is ours", async (ctx) => {
+    for (const site of ["https://oh-my-design.kr", "http://localhost:4186"]) expect(OURS.test(site)).toBe(true); for (const site of ["https://line.me", "https://oh-my-design.kr.example.com", "http://localhost:4186@line.me"]) expect(OURS.test(site), site).toBe(false);
+    if (!browser) return ctx.skip(); const dir = mkdtempSync(join(tmpdir(), "omd-fill-shots-")); try { await phone(`<header style="position:sticky;top:0;height:40px;background:#123456"></header>${Array.from({ length: 100 }, (_, k) => `<div style="height:100px;background:rgb(${k * 2},0,0)"></div>`).join("")}<b style="position:fixed;bottom:0;height:50px;width:100%;background:#00ff00"></b>`, async (on) => {
+      const { height } = await settle(on); expect(height).toBe(10040); const file = join(dir, "long.png"); await sheet(on, file); const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true }); expect([info.width, info.height]).toEqual([780, height * 2]); expect(info.height).toBeGreaterThan(HIGHEST);
+      const at = (y: number) => [...data.subarray(y * 2 * info.width * 3 + 300, y * 2 * info.width * 3 + 303)]; expect(at(20)).toEqual([0x12, 0x34, 0x56]); for (const k of [0, 8, 41, 82, 83, 99]) expect(at(40 + k * 100 + 50), `band ${k}`).toEqual([k * 2, 0, 0]);
+    }); } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, 60_000);
   it("reads letters that a gradient is seen through, and draws them so", async (ctx) => {
     if (!browser) return ctx.skip(); await phone('<button style="display:block;margin:20px;width:300px;height:46px;border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #000;color:#fff"><span style="background:linear-gradient(90deg, rgb(20, 212, 244), rgb(167, 15, 255));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Try it</span></button>', async (on) => {
       const { els } = await painted(on), button = els.find((e) => e.name === "button"), [words] = treeOf(button, button.vis)!.children as Any[]; expect(words.text.color).toBe("linear-gradient(90deg, rgb(20, 212, 244), rgb(167, 15, 255))");
@@ -82,6 +107,10 @@ describe("a page of a phone", () => {
 });
 
 describe("a drawing in a browser", () => {
+  it("tells words that a picture slid over, and no words that stand on one", async (ctx) => {
+    if (!page) return ctx.skip(); const sheetOf = (left: number) => `<section style="position:relative"><h2>Card</h2><div class="fit" style="position:relative;width:300px;height:100px"><span style="position:absolute;left:10px;top:10px">1</span><div style="position:absolute;left:${left}px;top:0;width:200px;height:100px"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="position:absolute;inset:0;width:100%;height:100%"><span style="position:absolute;left:20px;top:40px">On it</span></div></div></section>`;
+    await page.setContent(sheetOf(40)); expect(await page.evaluate(covered)).toEqual([]); await page.setContent(sheetOf(12)); expect(await page.evaluate(covered)).toEqual([["Card", "1"]]);
+  });
   it("has words that are pushed to the foot of a picture at its foot, and those at the head at its head", async (ctx) => {
     if (!page) return ctx.skip(); await lay(drawing(["- part: 440px × 400px", "  - picture (photo: scene of a lane, tall, by the company): full × 400px · pad 20px 20px 30px · pushed apart", '    - text "Beta": 14px/400 line 20px · #ffffff', '    - text "What it is": 14px/400 line 20px · #ffffff'].join("\n"), look, kept)!.html);
     const [head, foot] = await texts(); expect([head.words, foot.words]).toEqual(["Beta", "What it is"]); expect(head.top).toBeGreaterThanOrEqual(18); expect(head.bottom).toBeLessThan(45); expect(foot.bottom).toBeGreaterThan(360); expect(foot.bottom).toBeLessThanOrEqual(372);
