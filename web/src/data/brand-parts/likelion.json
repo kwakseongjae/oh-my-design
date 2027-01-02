@@ -246,8 +246,26 @@
  },
  "ours": {
   "Banner that opens the home page": {
+   "1": {
+    "picture": "felt-robots"
+   },
    "3": {
     "icon": "chevron-left"
+   }
+  },
+  "Door to a kind of course": {
+   "1": {
+    "picture": "orange-case"
+   }
+  },
+  "Door to a kind of course, phone": {
+   "1": {
+    "picture": "orange-case"
+   }
+  },
+  "Course on the home page": {
+   "1": {
+    "picture": "class-thumb"
    }
   }
  }

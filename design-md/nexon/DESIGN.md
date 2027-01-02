@@ -168,7 +168,7 @@ components:
     padding: 0px 3px
     height: 44px
     typography: 12px / 400
-    states: rest only; the bundle holds no state frame for capture 40
+    states: Under the pointer and in focus the line under it turns a little darker; in focus the ring of the browser stands around it too.
     use: Portal game search field at home::[data-omd-capture="40"], 302 x 44, underline only, letter-spacing -0.3px; its text declares the system face malgun gothic
   game-card:
     type: card
@@ -459,6 +459,13 @@ Every game of the portal on a desktop, four in a row: art on top, then the name 
       - text (news): 10px/400 line 12px · canvas
     - icon (monitor, bold): 20px × 18px · #c4c9d4
 
+### Search for a game
+
+Above the list of games on a desktop, at the right: no box, only a thin line under pale grey words that say what to type, and a magnifier at the right end. Under the pointer and while one types the line turns a little darker; picked with the keyboard, the ring of the browser itself stands around it too.
+
+- part: 302px × 44px · pad 14px 3px 15px · line 0 | 0 | 1px solid #dde1e5 | 0
+  - text "게임명 검색": 12px/400 track -0.3px · #c7c8cc
+
 ### Chosen tag
 
 The first of a row of tags above the games on a desktop, each a word after a number sign. The chosen one is a near-black round chip with white words; the others are plain grey words. 15 stand beside each other, 16px apart.
@@ -498,13 +505,6 @@ A notice on a phone takes the full width under a thin line: its title on one lin
   - row: full · pushed apart
     - text (kind of notice): 12px/400 line 12px · helper
     - text (day): 12px/400 line 12px · helper
-
-### Button under the notices, phone
-
-Stands in the middle under the notices on a phone: square, with a thick grey edge and grey words, and no fill. Pressed it looks the same; picked with the keyboard, the ring of the browser itself stands around it.
-
-- part: 104px × 40px · pad 11.5px 0px 12.5px · line 2px solid helper
-  - text "더 보기": 14px/400 · helper · centre
 
 ### Menu of the account pages
 

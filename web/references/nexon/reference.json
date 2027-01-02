@@ -812,11 +812,10 @@
         "captured": "2026-09-30"
       },
       "components.search-input.states": {
-        "surface_id": "home",
-        "source_id": "surface-home",
-        "method": "computed-style",
-        "selector": "home::[data-omd-capture=\"40\"]",
-        "captured": "2026-09-30"
+        "surface_id": "home-2027-01",
+        "source_id": "home-live",
+        "method": "editorial",
+        "captured": "2027-01-02"
       },
       "components.search-input.type": {
         "surface_id": "home",

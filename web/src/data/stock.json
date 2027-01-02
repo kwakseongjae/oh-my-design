@@ -664,6 +664,96 @@
       "kind": "drawing",
       "width": 800,
       "height": 1200
+    },
+    {
+      "name": "wave-lines",
+      "words": ["ripple", "threads", "contour"],
+      "plain": false,
+      "kind": "drawing",
+      "dark": true,
+      "width": 1396,
+      "height": 706
+    },
+    {
+      "name": "iso-tiles",
+      "words": ["slanted tiles", "isometric"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 1040,
+      "height": 400
+    },
+    {
+      "name": "app-tiles",
+      "words": ["switches", "app windows", "dock"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 1074,
+      "height": 481
+    },
+    {
+      "name": "course-cover",
+      "words": ["lavender cover", "pencil"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 692,
+      "height": 389
+    },
+    {
+      "name": "class-split",
+      "words": ["classroom", "half plain"],
+      "plain": false,
+      "width": 1074,
+      "height": 604
+    },
+    {
+      "name": "felt-robots",
+      "words": ["felt robots", "workshop"],
+      "plain": false,
+      "kind": "drawing",
+      "dark": true,
+      "width": 1650,
+      "height": 645
+    },
+    {
+      "name": "orange-case",
+      "words": ["orange glass", "briefcase"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 782,
+      "height": 843
+    },
+    {
+      "name": "class-thumb",
+      "words": ["origami fox", "orange cards"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 870,
+      "height": 580
+    },
+    {
+      "name": "mushroom-hill",
+      "words": ["mushroom house", "explorer"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 906,
+      "height": 604
+    },
+    {
+      "name": "snow-knights",
+      "words": ["knights", "snowy bridge"],
+      "plain": false,
+      "kind": "drawing",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "name": "cloak-hero",
+      "words": ["adventurer", "fur cloak"],
+      "plain": false,
+      "kind": "drawing",
+      "keep": "top",
+      "width": 612,
+      "height": 765
     }
   ]
 }

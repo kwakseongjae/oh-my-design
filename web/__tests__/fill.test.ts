@@ -433,7 +433,7 @@ describe("icons and pictures", () => {
   it("darkens a picture under light letters, unless it is dark enough as it is", () => {
     const show = (more: object, ink = "#ffffff", own = false) => drawing(`- part: 300px × 200px\n  - picture (photo: ${own ? "person" : "man"} outdoors, wide, by the company): 300px × 200px\n    - text "Go": 14px/400 · ${ink}`, { ...look, ...(own ? { ours: { 1: { picture: "sky" } } } : {}) }, { icons: {}, stock: [{ name: "sky", words: ["man outdoors"], plain: false, ...more }] })!.html;
     for (const own of [false, true]) { expect(show({}, "#ffffff", own)).toContain("brightness(.62)"); expect(show({ dark: true }, "#ffffff", own)).toContain('src="/stock/sky.webp"'); expect(show({ dark: true }, "#ffffff", own)).not.toContain("brightness"); expect(show({}, "#111111", own)).not.toContain("brightness"); }
-    expect(stock.pictures.filter((p: { dark?: boolean }) => p.dark).map((p) => p.name)).toEqual(["phone-outdoors"]);
+    expect(stock.pictures.filter((p: { dark?: boolean }) => p.dark).map((p) => p.name)).toEqual(["phone-outdoors", /* painted on the blue band its white letters stand on */ "wave-lines", "felt-robots"]);
   });
   it("gives a picture the size it has, and 800 when none is said", () => {
     const show = (more: object) => drawing("- part: 90px × 60px\n  - picture (photo: car on a road, wide, by the press): 90px × 60px", look, { icons: {}, stock: [{ name: "car", words: ["car"], plain: false, ...more }] })!.html; expect(show({ width: 1200, height: 800 })).toContain('width="1200" height="800"'); expect(show({})).toContain('width="800" height="800"');

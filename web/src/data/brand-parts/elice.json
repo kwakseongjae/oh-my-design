@@ -275,5 +275,32 @@
     }
    ]
   }
+ },
+ "ours": {
+  "First screen": {
+   "1": {
+    "picture": "wave-lines"
+   }
+  },
+  "Card of a field of business": {
+   "1": {
+    "picture": "iso-tiles"
+   }
+  },
+  "Product on the home page, phone": {
+   "3": {
+    "picture": "app-tiles"
+   }
+  },
+  "Course in the library, phone": {
+   "1": {
+    "picture": "course-cover"
+   }
+  },
+  "Customer story, phone": {
+   "1": {
+    "picture": "class-split"
+   }
+  }
  }
 }
