@@ -357,7 +357,7 @@ fonts:
 
 White pages with near-black buttons; violet runs into blue on the first screen and through the large numbers, and marks what is chosen.
 
-Elice teaches and tests people in AI and rents out the machines that AI runs on. Its home opens on a wide band that runs from violet to blue, with fine pale waves, one light white line of words and two small buttons. Below it the page turns white and quiet: numbers, two outlined cards, then one row for each product with a coloured tile, two bold lines and a picture of the product. News stands on a near-black section, and a band in the same colours as the first screen closes the page. On a phone the same things stand below each other.
+Elice teaches and tests people in AI and rents out the machines that AI runs on. Its home opens on a wide band that runs from violet to blue, with fine pale waves, one light white line of words and two small buttons. Below it the page turns white and quiet: numbers, two outlined cards, then one row for each product with a coloured tile, two bold lines and a picture of the product. News stands on a near-black section, and another dark band with fine waves closes the page. On a phone the same things stand below each other.
 
 - The large line on the first screen is thin. One word in it is heavier and stands in a pale outlined box.
 - Each product has its own small tile with a white sign: violet, blue, magenta or sky blue.

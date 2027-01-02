@@ -423,7 +423,7 @@ Each list is one part from the outside in: a row or a column with its padding an
 
 ### Top bar, phone
 
-Stays at the top on a phone: a menu sign, the name of the company in the middle and a sign to sign in, over a thin grey line. On a desktop the menu stands at the left with its word beside it, and signs for gifts, notices and PC rooms and an outlined round button come after the name.
+Stays at the top on a phone: a menu sign, the name of the company in the middle and a sign to sign in, over a thin grey line. On a desktop the menu stands at the left with its word beside it, and signs for gifts, payment and PC rooms and an outlined round button come after the name.
 
 - part: 390px × 56px · fill canvas
   - box: full × 56px · content in the middle · gap 93px · row · line 0 | 0 | 1px solid #e4e7ea | 0

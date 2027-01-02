@@ -269,7 +269,7 @@ omitted:
 
 White pages with near-black blocks, and one orange for the logo, for what is open now and for the button that applies.
 
-LikeLion (멋쟁이사자처럼) teaches coding and work with AI. Its home opens on a wide dark banner with round corners, one of several that slide by. Three near-black doors follow, each with an object of orange glass, then rows of courses as plain cards: a picture, a title, a grey line and small square labels. Stories of students stand on a very pale grey, and the page ends in black. The bootcamp site puts a soft orange glow behind its logo and uses more orange: round buttons, chosen chips, small titles. The page of a single course on a phone is dark from top to bottom, with a white bar at the foot that stays.
+LikeLion (멋쟁이사자처럼) teaches coding and work with AI. Its home opens on a wide dark banner with round corners, one of several that slide by. Three near-black doors follow, each with an object of orange glass, then rows of courses as plain cards: a picture, a title, a grey line and small square labels. Stories of students stand on a very pale grey, and the page ends in black. The bootcamp site puts a soft orange glow behind its logo and uses more orange: round buttons, chosen chips, small titles. The page of a single course on a phone goes back and forth between near-black and white sections, with a white bar at the foot that stays.
 
 - The three doors on the home page each show one thing made of orange glass on near-black: a case, a cup, a stone with a star cut into it.
 - Labels are small and square with slightly round corners: one near-black, the others pale grey, and a pale orange one for what is open now.
@@ -318,7 +318,7 @@ The first-party sources in this pass establish learner and organisation-facing e
 - `notice` (`#2b2b2b`): the strip above the top bar
 - `story-ground` (`#f9fafb`): section with the stories of students on the home page
 - `bootcamp-ground` (`#f6f8f9`): sections of the bootcamp site
-- `course-dark` (`#171717`): ground of the page of one course on a phone
+- `course-dark` (`#171717`): dark sections of the page of one course on a phone
 - `label-ground` (`#f3f4f6`): labels of a course after the first, labels in the top bar
 - `primary-weak` (`#ffefe5`): ground of the label for what is open now
 
@@ -509,7 +509,7 @@ Stands in the middle under a section of the bootcamp site: fully round, orange, 
 
 ### Bar at the foot of a course, phone
 
-Stays at the foot of the page of one course on a phone, white over the dark page: one short line in the middle and a wide orange button with an arrow.
+Stays at the foot of the page of one course on a phone, white, over whatever section is there: one short line in the middle and a wide orange button with an arrow.
 
 - part: 390px × 98px · pad 12px 20px 16px · gap 10px · fill canvas
   - text (short line): 14px/600 line 20px · #262626 · centre
