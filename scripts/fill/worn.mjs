@@ -7,7 +7,7 @@
  *   node scripts/fill/worn.mjs <the same folder> --settle [--write]
  *
  * The first writes <folder>/worn/<screen>.json, and compile.mjs takes the faces of that page from there. A page that was asked is not
- * asked again, and one that refuses is written down as a sweep does it (visits.mjs). The second holds the names in the reference
+ * asked again, and a refusal is on record for every tool (visits.mjs). The second holds the names in the reference
  * against the answers: a face these letters are in stays, one they are not in goes, and .verification.md says which and why.
  * Nothing else of the file changes; what a new reading would change besides is for file.mjs.
  */
@@ -18,12 +18,11 @@ import { parseV3 } from "../../web/scripts/lib/design-md-v3.mjs";
 import { renderReference, writeReference } from "../design-md-v3/writer.mjs";
 import { compile } from "./compile.mjs";
 import { dayOf } from "./day.mjs";
-import { isFor } from "./look.mjs";
 import { ROOT, WEB } from "./page-model.mjs";
-import { elementsOf, readLetters } from "./page-read.mjs";
+import { elementsOf, readTexts } from "./page-read.mjs";
 import { moveTo } from "./shots.mjs";
-import { arrive, facesOn, reach, snapshot, withoutAddress, wornOn } from "./sweep.mjs";
-import { alone, refusedBefore, writeWhole } from "./visits.mjs";
+import { arrive, facesOn, reach, snapshot, wornOn } from "./sweep.mjs";
+import { alone, writeWhole } from "./visits.mjs";
 import { sourceOf, textOf } from "./write.mjs";
 
 const MOST = 12000;
@@ -31,20 +30,20 @@ const MOST = 12000;
 export const lettersOn = (browser, surface) => arrive(browser, surface, async ({ page, context, width, fold }) => {
   const session = await context.newCDPSession(page), faces = await facesOn(page, session); await moveTo(page, 0);
   const els = elementsOf(await snapshot(session), { width, height: Math.min(await reach(page, fold), MOST), fold }); await wornOn(session, els, faces);
-  return { url: page.url(), ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), read: new Date().toISOString(), faces, letters: readLetters(els).map((l) => (l.words ? { ...l, words: withoutAddress(l.words) } : l)) };
+  return { url: page.url(), ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), read: new Date().toISOString(), faces, letters: readTexts(els).map(({ family, size, weight, line, track, n, worn }) => ({ family, size, weight, line, track, n, worn })) };
 });
 /** One page. `read`: for the tests. */
 export async function ask(browser, home, plan, surface, read = lettersOn) {
-  const file = join(home, "worn", `${surface.id}.json`), shut = refusedBefore(home, surface), of = { asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product" }; if (shut) return { code: shut.refused ? REFUSED_EXIT : 1, line: `${surface.id} was not opened: ${shut.why}` };
+  const file = join(home, "worn", `${surface.id}.json`), of = { asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product" };
   if (existsSync(file)) return { code: 0, line: `${surface.id} was asked already, and is not opened again: ${file}` };
-  const d = await read(browser, { locale: plan.locale, ...surface }).catch((error) => ({ failed: String(error).slice(0, 300) }));
-  if (d.refused) { writeWhole(join(home, "sweep", surface.id, "tried.json"), { ...of, read: new Date().toISOString(), refused: d.refused }); return { code: REFUSED_EXIT, line: `${surface.id} refused: ${d.refused}` }; } if (d.failed) return { code: 1, line: `${surface.id} failed: ${d.failed}` };
+  const sweep = join(home, "sweep", surface.id, "sweep.json"), d = await read(browser, { locale: plan.locale, ...surface, led: existsSync(sweep) ? JSON.parse(readFileSync(sweep, "utf8")).url : undefined }).catch((error) => ({ failed: String(error).slice(0, 300) }));
+  if (d.refused) return { code: REFUSED_EXIT, line: `${surface.id} refused: ${d.refused}` }; if (d.failed) return { code: 1, line: `${surface.id} failed: ${d.failed}` };
   writeWhole(file, { ...of, ...d }); return { code: 0, line: `${surface.id}: ${d.letters.length} kinds of letters, in ${[...new Set(d.letters.flatMap((l) => l.worn ?? []).map((w) => w.face ?? (w.machine ? `${w.machine} of this machine` : `${w.unknown}, not told apart`)))].join(", ")}` };
 }
 
 /** Where a page had a face from: its one file, or how many and where; an address without its query. */
-const filesOf = ({ faces, type }, face) => {
-  const its = faces.filter((f) => f.family.toLowerCase() === face.toLowerCase()), fit = its.filter((f) => isFor(f.weight, type.weight)), some = fit.length ? fit : its, files = [...new Set(some.flatMap((f) => f.files).map((f) => f.replace(/\?.*$/, "")))], at = [...new Set(some.map((f) => f.weight.replace(" ", " to ")))].join(", "); let under = files[0]?.replace(/[^/]*$/, ""); while (under && !files.every((f) => f.startsWith(under))) under = under.replace(/[^/]*\/$/, "");
+const filesOf = ({ faces }, face) => {
+  const its = faces.filter((f) => f.family.toLowerCase() === face.toLowerCase()), files = [...new Set(its.flatMap((f) => f.files).map((f) => f.replace(/\?.*$/, "")))], at = [...new Set(its.map((f) => f.weight.replace(" ", " to ")))].join(", "); let under = files[0]?.replace(/[^/]*$/, ""); while (under && !files.every((f) => f.startsWith(under))) under = under.replace(/[^/]*\/$/, "");
   return `registered at ${at}${files.length === 1 ? `, from ${files[0]}` : files.length ? `, from ${files.length} files under ${under}` : ", from no file that could be read"}`;
 };
 const SECTION = (day) => `## Faces, asked for by themselves — ${day}`;
@@ -53,7 +52,7 @@ const SECTION = (day) => `## Faces, asked for by themselves — ${day}`;
  * its faces and controls with what the page said (`asked`).
  */
 export function settle(before, c) {
-  const fm = structuredClone(before.fm), problems = [...c.wrong], lines = [], gone = [], told = ({ of, n, url, viewport, type, words }) => { const all = of?.reduce((sum, w) => sum + w.n, 0); return `${words ? `"${words}"` : `${n} texts`}, ${type.size}px / ${type.weight}, on ${url} (${viewport}): ${of ? of.map((w) => `${w.n} of ${all} glyphs in ${w.face ?? (w.machine ? `${w.machine}, which is installed on the machine that read the page` : `a font of the page that calls itself ${w.unknown}, and the browser does not tell which name of the stack stands for it`)}`).join("; ") : "the browser did not say what they are in"}`; };
+  const fm = structuredClone(before.fm), problems = [...c.wrong], lines = [], gone = [], told = ({ of, n, url, viewport, type }) => { const all = of?.reduce((sum, w) => sum + w.n, 0); return `${n ?? "no"} texts at ${type.size}px / ${type.weight}, on ${url} (${viewport}): ${of ? of.map((w) => `${w.n} of ${all} glyphs in ${w.face ?? (w.machine ? `${w.machine}, which is installed on the machine that read the page` : `a font of the page that calls itself ${w.unknown}, and the browser does not tell which name of the stack stands for it`)}`).join("; ") : "the browser did not say what they are in"}`; };
   for (const { role, face, asked } of c.faces) if (asked) { if (fm.tokens.typography?.family?.[role] !== face) problems.push(`fonts.roles.${role} is ${fm.tokens.typography?.family?.[role]} in the file, and the letters are in ${face}`); else lines.push(`- \`fonts.roles.${role}\`: ${face} stays. ${told(asked)}, ${filesOf(asked, face)}.`); }
   for (const { name, recipe, asked } of c.parts) if (recipe && asked) {
     const x = fm.tokens.components?.[name], had = x?.font, path = `components.${name}.typography`; if (!had) { problems.push(`there is no ${path}`); continue; }

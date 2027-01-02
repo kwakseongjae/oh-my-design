@@ -19,6 +19,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { launchBrowser, openUrl, refusal, refusing, siteOf } from "../../web/scripts/lib/open-browser.mjs";
 import { ask, Refused } from "./fetch.mjs";
+import { asking } from "./visits.mjs";
 
 const run = promisify(execFile), REFS = "web/references", UA = "design-source-finder/0.1 (automated)";
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i < 0 ? d : args.splice(i, 2)[1]; };
@@ -61,7 +62,7 @@ async function gh(path, search = false) {
 async function linksOf(context, url) {
   const page = await context.newPage();
   try {
-    const r = await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 30000, wait: 1800 });
+    const r = await asking(url, async (heed) => { const answer = await openUrl(page, url, { waitUntil: "domcontentloaded", timeout: 30000, wait: 1800 }); heed(page.url()); return answer; });
     const seen = await page.evaluate(() => ({ title: document.title, text: (document.body?.innerText ?? "").slice(0, 2500), links: [...document.querySelectorAll("a[href]")].slice(0, 900).map((a) => [a.href, (a.innerText || a.getAttribute("aria-label") || a.title || "").trim().replace(/\s+/g, " ").slice(0, 80)]) }));
     return { status: r?.status() ?? 0, url: page.url(), ...seen, refused: refusal({ status: r?.status(), title: seen.title, text: seen.text.length < 400 ? seen.text : "" }) };
   } catch (e) { return { status: 0, url, links: [], ...(e instanceof Refused ? { refused: e.message } : { error: String(e.message ?? e).slice(0, 90) }) }; } finally { await page.close(); }

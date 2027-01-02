@@ -191,7 +191,7 @@ export function readSurfaces(els) {
   return [...map.values()].sort((a, b) => b.share - a.share || b.n - a.n);
 }
 /** Faces that letters were set in, several texts together: [{ face } | { machine } | { unknown }, n: how many letters, spaces too]. Undefined when nobody asked the browser. */
-export const wornBy = (texts) => { const all = new Map(); if (!texts.length || texts.some((t) => !t.worn)) return undefined; for (const { n, ...of } of texts.flatMap((t) => t.worn)) { const key = JSON.stringify(of); all.set(key, (all.get(key) ?? 0) + n); } return [...all].map(([of, n]) => ({ ...JSON.parse(of), n })); };
+const wornBy = (texts) => { const all = new Map(); if (!texts.length || texts.some((t) => !t.worn)) return undefined; for (const { n, ...of } of texts.flatMap((t) => t.worn)) { const key = JSON.stringify(of); all.set(key, (all.get(key) ?? 0) + n); } return [...all].map(([of, n]) => ({ ...JSON.parse(of), n })); };
 export function readTexts(els) {
   const map = new Map(), worn = new Map();
   for (const el of els) for (const t of el.shown && !glyphOf(el) ? el.texts : []) {
@@ -200,11 +200,6 @@ export function readTexts(els) {
   }
   for (const [v, texts] of worn) { const all = wornBy(texts); if (all) v.worn = all; }
   return [...map.values()].sort((a, b) => b.chars - a.chars);
-}
-/** Which face the letters of a page are in, and nothing else of it: each step, and by themselves the words on what one presses. */
-export function readLetters(els) {
-  const map = new Map(); for (const el of els) if (el.shown && el.texts.length && !glyphOf(el)) { const on = within(el, ["button", "tab", "a", "label"]), said = el.texts.flatMap((t) => t.lines.map((l) => l.words)).join("").replace(/\s+/g, " ").trim(), type = typeOf(el); for (const words of [null, ...(on && said.length < 30 ? [said] : [])]) { const v = fold(map, JSON.stringify([words, type]), () => ({ ...(words ? { words } : {}), ...type, n: 0, texts: [] })); v.n++; v.texts.push(...el.texts); } }
-  return [...map.values()].map(({ texts, ...v }) => ({ ...v, worn: wornBy(texts) ?? null }));
 }
 export const readPictures = (els) => els.filter((e) => e.shown && pictureOf(e)).map((el) => ({ el, kind: pictureOf(el), w: r1(el.vis[2]), h: r1(el.vis[3]), radius: radiusOf(el) ?? (el.cut?.round && Math.abs(el.cut.of[2] - el.b[2]) < 2 ? el.cut.round : undefined), fit: el.s("object-fit"), on: el.on, share: el.seen ?? 0, ink: signInk(el) ?? undefined }));
 
@@ -241,7 +236,7 @@ export function treeOf(root, frame = root.vis, els = null) {
       if (el.opacity < 1) n.opacity = +el.opacity.toFixed(6); /* as it is: what is reckoned from it has to come out again */
       const cut = el !== root && el.cut && (fill || picture || gradientOf(el) || el.texts.length) ? el.cut : null, sticks = cut && (cut.b[0] > el.b[0] + 1 || cut.b[1] > el.b[1] + 1 || cut.b[0] + cut.b[2] < el.b[0] + el.b[2] - 1 || cut.b[1] + cut.b[3] < el.b[1] + el.b[3] - 1);
       if (cut && (sticks || cut.round)) n.cut = { box: rel(cut.round && !sticks ? cut.of : cut.b), ...(cut.round ? { radius: cut.round } : {}) };
-      const letters = el.texts.length && !glyphOf(el) ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: lettersOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), ...(own(el) && letters.reduce((n, l) => n + l.words.length, 0) < 28 ? { own: true } : {}), ...(wornBy(el.texts) ? { worn: wornBy(el.texts) } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
+      const letters = el.texts.length && !glyphOf(el) ? seenLines(el) : []; if (letters.length) n.text = { ...typeOf(el), color: lettersOf(el), on: letters[0].on, ...(/center|right|end/.test(el.s("text-align")) ? { align: el.s("text-align") } : {}), ...(el.s("text-decoration-line") !== "none" ? { deco: el.s("text-decoration-line") } : {}), ...(+el.s("-webkit-line-clamp") ? { clamp: +el.s("-webkit-line-clamp") } : {}), ...(own(el) && letters.reduce((n, l) => n + l.words.length, 0) < 28 ? { own: true } : {}), runs: letters.map((l) => [...rel(l.b), l.words.replace(/\s+/g, " "), l.z]) };
     }
     const pad = SIDES.map((side) => r1(px(el.s(`padding-${side}`)))); if (pad.some(Boolean)) n.pad = pad.join(" ");
     const flow = /grid/.test(el.s("display")) ? "grid" : /flex/.test(el.s("display")) ? (el.s("flex-direction").startsWith("column") ? "column" : "row") : null; if (flow && deep.length > 1) { n.flow = flow; const gap = [px(el.s("row-gap")), px(el.s("column-gap"))]; if (gap.some(Boolean)) n.gap = gap.map(r1).join(" "); }

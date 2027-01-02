@@ -14,9 +14,10 @@
  * elements, and walk.json with address, title and time, in the shape tools/screen-archive reads. Pictures of other companies'
  * screens stay outside the repository; what is published, and what is masked, is decided there.
  * The browser says what it is, and a site is asked before each request, also on the way to another address (open-browser.mjs).
- * A page that refuses or fails is written down as that, in its sweep.json or, where it was read before, in tried.json beside what
- * was read then, and the run ends with 3 or 1. Nothing is taken away before the new reading is whole. One that has refused is not
- * opened again before a person has taken its record away, and one run at a time works in a folder (visits.mjs).
+ * A page that fails is written down as that, in its sweep.json or, where it was read before, in tried.json beside what was read
+ * then, and the run ends with 1. One that refuses ends it with 3 and is on record for every folder; it is not opened again before a
+ * person has taken that line out. Nothing is taken away before a new reading is whole, and one run at a time works in a folder
+ * (visits.mjs).
  */
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
@@ -27,7 +28,7 @@ import { WEB } from "./page-model.mjs";
 import { mostSeen, sketchAll } from "./icons.mjs";
 import { beside, moveTo, picture } from "./shots.mjs";
 import { dayOf } from "./day.mjs";
-import { alone, refusedBefore, writeWhole } from "./visits.mjs";
+import { alone, asking, writeWhole } from "./visits.mjs";
 import { elementsOf, faceOf, findFixed, findNamed, findParts, leftOut, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, TAKES_IN, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
@@ -159,7 +160,7 @@ export async function facesOn(page, session) {
 /**
  * What the browser set the letters of each text in, asked text by text: a face that a page has loaded may be for other letters. Each
  * text gets `worn`: a name of its own stack whose file the page had loaded ({ face }), a face of this machine ({ machine }), or one
- * of the page that no name of the stack stands for, or more than one ({ unknown }), with how many letters, spaces too, are in it.
+ * of the page that no name of the stack stands for, or more than one may ({ unknown }), with how many letters, spaces too, are in it.
  */
 export async function wornOn(session, els, faces) {
   const nodes = new Map(); for (const el of els) for (const t of el.texts) if (t.node) { const had = nodes.get(t.node) ?? { el, texts: [] }; had.texts.push(t); nodes.set(t.node, had); }
@@ -169,8 +170,8 @@ export async function wornOn(session, els, faces) {
     await Promise.all(some.map(async ([, { el, texts }], k) => {
       const { fonts } = nodeIds[k] ? await session.send("CSS.getPlatformFontsForNode", { nodeId: nodeIds[k] }).catch(() => ({})) : {}; if (!fonts?.length) return;
       const stack = el.s("font-family").split(",").map((f) => f.trim().replace(/["']/g, "")), worn = fonts.map(({ familyName, isCustomFont, glyphCount: n }) => {
-        if (!isCustomFont) return { machine: familyName, n }; const names = stack.filter((name) => faces.some((f) => same(f.family, name) && f.inside.includes(familyName))), filesOf = (name) => faces.filter((f) => same(f.family, name)).flatMap((f) => f.files);
-        /* two names of one file: the first is asked first */ return names.length && names.slice(1).every((name) => filesOf(name).every((file) => filesOf(names[0]).includes(file))) ? { face: names[0], n } : { unknown: familyName, n };
+        if (!isCustomFont) return { machine: familyName, n }; /* a face whose file says no name may be the one too */ const names = stack.filter((name) => faces.some((f) => same(f.family, name) && (!f.inside.length || f.inside.includes(familyName))));
+        return names.length === 1 && faces.some((f) => same(f.family, names[0]) && f.inside.includes(familyName)) ? { face: names[0], n } : { unknown: familyName, n };
       });
       for (const text of texts) text.worn = worn;
     }));
@@ -179,21 +180,26 @@ export async function wornOn(session, els, faces) {
 /** What a page lays out larger or smaller than it is written. Inside it the browser gives the boxes as they are seen, and the letters, lines and corners as they were written: two measures in one part. */
 export const zoomedIn = (page) => page.evaluate(() => [...document.querySelectorAll("*")].filter((e) => e.currentCSSZoom !== (e.parentElement?.currentCSSZoom ?? 1) && e.getClientRects().length).slice(0, 9).map((e) => `${e.localName}${e.id ? `#${e.id}` : ""} by ${Math.round(e.currentCSSZoom * 1000) / 1000}`));
 
-/** Opens a page as it is read here, once it was asked whether it may be, and does `use` with it while it is open. Resolves { refused } where the site refuses, before or on the way. */
-export async function arrive(browser, { url, viewport = "phone", locale = "ko-KR" }, use) {
-  const shut = await beforeOpening(url); if (shut) return { refused: shut.message };
-  const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
+/**
+ * Opens a page as it is read here, once it was asked whether it may be, and does `use` with it while it is open. Resolves { refused }
+ * where the site refuses, or did before: this address, the one it led to then (`led`) or the one it leads to now (visits.mjs).
+ */
+export async function arrive(browser, { url, led, viewport = "phone", locale = "ko-KR" }, use) {
+  const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000; let context;
   try {
-    const page = await context.newPage(), answer = await openUrl(page, url, { waitUntil: "load", timeout: 45000, wait: 2500 });
-    // Down once and back, for what loads when it comes into sight.
-    await beside(page, async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 110)); } scrollTo({ top: 0, behavior: "instant" }); }, LONGEST);
-    await page.waitForTimeout(900); return await use({ page, context, answer, phone, width, fold });
-  } catch (error) { if (error instanceof Refused) return { refused: error.message }; throw error; } finally { await context.close(); }
+    return await asking(url, async (heed) => {
+      const shut = await beforeOpening(url); if (shut) throw shut; context = await browser.newContext({ viewport: { width, height: fold }, locale, deviceScaleFactor: SCALE, ...(phone ? { isMobile: true, hasTouch: true, userAgent: phoneAgent(browser) } : {}) });
+      const page = await context.newPage(), answer = await openUrl(page, url, { waitUntil: "load", timeout: 45000, wait: 2500 }); heed(page.url());
+      // Down once and back, for what loads when it comes into sight.
+      await beside(page, async (most) => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, most); y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 110)); } scrollTo({ top: 0, behavior: "instant" }); }, LONGEST);
+      await page.waitForTimeout(900); return use({ page, context, answer, phone, width, fold });
+    }, led);
+  } catch (error) { if (error instanceof Refused) return { refused: error.message }; throw error; } finally { await context?.close(); }
 }
 /** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. `press`: the button that opens them. */
-export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press, controls = [] }, out) {
+export async function sweep(browser, { url, led, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press, controls = [] }, out) {
   if (press && (kind !== "design-system" || !named?.length)) throw new Error("only on a page of kind design-system is a button pressed, and for the parts it names");
-  const started = Date.now(); return arrive(browser, { url, viewport, locale }, async ({ page, context, answer, phone, width, fold }) => {
+  const started = Date.now(); return arrive(browser, { url, led, viewport, locale }, async ({ page, context, answer, phone, width, fold }) => {
     if (press) { await pressFirst(page, press, named); await moveTo(page, 0); }
     const session = await context.newCDPSession(page);
     mkdirSync(join(out, "parts"), { recursive: true });
@@ -246,21 +252,20 @@ function forget(home, id) {
   for (const dir of readdirSync(stills, { withFileTypes: true }).filter((d) => d.isDirectory())) for (const end of ["png", "elements.json"]) rmSync(join(stills, dir.name, `${id}.${end}`), { force: true });
   if (existsSync(walk)) { const was = JSON.parse(readFileSync(walk, "utf8")); writeFileSync(walk, JSON.stringify({ ...was, records: was.records.filter((r) => r.key !== id) }, null, 1) + "\n"); }
 }
-const readIn = (dir) => { try { const d = JSON.parse(readFileSync(join(dir, "sweep.json"), "utf8")); return d.refused || d.failed ? null : d; } catch { return null; } };
+const readIn = (dir) => { try { const d = JSON.parse(readFileSync(join(dir, "sweep.json"), "utf8")); return d.failed ? null : d; } catch { return null; } };
 /**
- * One page of a plan: read, or written down as refused or failed. It is read beside what is there, and takes its place only when it
+ * One page of a plan: read, or written down as failed. It is read beside what is there, and takes its place only when it
  * is whole: a visit that fails takes nothing away. What was read before then stays with its own day, and `tried.json` beside it says
- * what came of the new visit (look.mjs). One that has refused is not opened again. Only inside `alone`.
+ * what came of the new visit (look.mjs). A refusal is on record for every folder (`arrive`). Only inside `alone`.
  */
 async function visitOne(browser, home, plan, surface, read) {
   const at = (top) => join(home, top, surface.id), out = at("sweep"), fresh = at("sweep.new"), gone = at("sweep.old"), clear = (dir) => { rmSync(dir, { recursive: true, force: true }); try { rmdirSync(dirname(dir)); } catch { /* others are in it, or it is not there */ } };
   /* it was stopped between the two */ if (!existsSync(out) && existsSync(gone)) { mkdirSync(dirname(out), { recursive: true }); renameSync(gone, out); }
-  const shut = refusedBefore(home, surface); if (shut) return { code: shut.refused ? REFUSED_EXIT : 1, line: `${surface.id} was not opened: ${shut.why}` };
-  clear(fresh); const d = await read(browser, { locale: plan.locale, ...surface }, fresh).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
-  if (why) {
-    const had = readIn(out), name = had ? "tried.json" : "sweep.json"; writeWhole(join(out, name), { asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) });
-    if (!had) { for (const other of readdirSync(out)) if (other !== name) rmSync(join(out, other), { recursive: true, force: true }); forget(home, surface.id); } clear(fresh);
-    return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}${had ? `; what was read on ${dayOf(had.read)} is still there` : ""}` };
+  const had = readIn(out); clear(fresh); const d = await read(browser, { locale: plan.locale, ...surface, led: had?.url }, fresh).catch((error) => ({ failed: String(error).slice(0, 300) }));
+  if (d.refused) { clear(fresh); return { code: REFUSED_EXIT, line: `${surface.id} refused: ${d.refused}` }; }
+  if (d.failed) {
+    if (!had) { clear(out); forget(home, surface.id); } writeWhole(join(out, had ? "tried.json" : "sweep.json"), { asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), failed: d.failed }); clear(fresh);
+    return { code: 1, line: `${surface.id} failed: ${d.failed}${had ? `; what was read on ${dayOf(had.read)} is still there` : ""}` };
   }
   clear(gone); if (existsSync(out)) { mkdirSync(dirname(gone), { recursive: true }); renameSync(out, gone); } mkdirSync(dirname(out), { recursive: true }); renameSync(fresh, out); clear(fresh); clear(gone); forget(home, surface.id);
   if (surface.kind !== "design-system") keep(home, plan, surface, d);

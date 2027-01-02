@@ -43,7 +43,7 @@ const SERIF = /^(?:ui-)?serif$|^(?:Georgia|Times(?: New Roman)?|Palatino|Baskerv
 export const sheetStack = (family) => { const faces = family.split(",").map((f) => f.trim().replace(/["']/g, "")).filter(Boolean), list = SERIF.test(faces[0] ?? "") ? faces : faces.filter((f) => !SERIF.test(f)); return `${list.map((f) => (GENERIC.test(f) ? f : `'${f}'`)).join(",")},Pretendard,sans-serif`; };
 const DATA = (name) => JSON.parse(readFileSync(join(WEB, "src/data", name), "utf8")), GENERIC = /^(?:sans-serif|serif|monospace|system-ui|-apple-system)$/;
 /** What the page puts into the drawing of one part, out of the words beside the file. */
-export const inPart = (look, title, words) => ({ ...look, part: title, slots: words?.slots, weights: words?.weights, samples: words?.samples?.[title], ours: words?.ours?.[title] });
+export const inPart = (look, title, words) => ({ ...look, part: title, slots: words?.slots, samples: words?.samples?.[title], ours: words?.ours?.[title] });
 export async function drawnWith(id, file, words) {
   const icons = {}; for (const one of Object.values(words?.ours ?? {}).flatMap(Object.values)) for (const name of [one.icon ?? []].flat()) icons[name] ??= await lucide(name);
   for (const p of file.parts) for (const { mark } of marksOf(p.root)) { const name = mark?.icon ?? mark?.app; if (name) icons[name] ??= await lucide(name); }

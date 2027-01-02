@@ -10,12 +10,15 @@ import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { covered, drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
 import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
-import { drawnLayers, elementsOf, findNamed, findParts, leftOut, mainControls, paintPage, staysInPlace, readLetters, readTexts, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
-import { wornIn } from "../../scripts/fill/compile.mjs";
+import { drawnLayers, elementsOf, findNamed, findParts, leftOut, mainControls, paintPage, staysInPlace, readTexts, STYLES, TAKES_IN, treeOf } from "../../scripts/fill/page-read.mjs";
+import { wornFace } from "../../scripts/fill/compile.mjs";
 import { HIGHEST, moveTo, OURS, picture, settle, sheet, shoot } from "../../scripts/fill/shots.mjs";
 import { coverAddresses, pressFirst, reach, statesOf, facesOn, withoutAddress, wordsInFields, wornOn, zoomedIn } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
+
+// The refusals of this machine are no matter of a test.
+process.env.OMD_FILL_REFUSED = join(tmpdir(), `omd-refused-${process.pid}-c.jsonl`);
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any -- the tools are plain JavaScript and hand over plain objects
 let browser: Any = null, page: Any = null;
@@ -79,7 +82,7 @@ describe("a page of a phone", () => {
   it("comes out of its list as it stood: what is half clear, lies over another, is cut by the window or stands out of its ground", async (ctx) => {
     if (!browser) return ctx.skip(); const G = "radial-gradient(2100px 2350px at 0% 0%, rgb(115, 83, 234) 0%, rgb(59, 126, 239) 50%, rgb(3, 169, 244) 100%)", box = (css: string, inner = "", id = "") => `<div ${id && `id="${id}"`} style="position:relative;box-sizing:border-box;${css}">${inner}</div>`, over = (css: string, inner = "") => `<div style="position:absolute;${css}">${inner}</div>`, word = (css: string) => `<span style="position:absolute;font:40px/48px sans-serif;color:#fff;${css}">█████</span>`;
     for (const [what, html] of Object.entries({
-      "white words in a half clear black box": box("width:300px;height:80px;background:#000;opacity:.5", word("left:20px;top:16px"), "part"), "a clear thing in a clear box": box("width:300px;height:120px;background:#fff", over("left:20px;top:20px;width:260px;height:80px;background:#123456;opacity:.6", word("left:10px;top:16px;opacity:.35")), "part"),
+      "white words in a half clear black box": box("width:300px;height:80px;background:#000;opacity:.5", word("left:20px;top:16px"), "part"), "a clear box with its words in it": box("width:300px;height:120px;background:#fff", over("left:20px;top:20px;width:260px;height:80px;background:#123456;opacity:.6", word("left:10px;top:16px")), "part"), "a clear box that words only lie on": box("width:300px;height:120px;background:#fff", over("left:20px;top:20px;width:260px;height:80px;background:#123456;opacity:.6") + word("left:30px;top:36px"), "part"),
       "a band at 0.97 over another that begins elsewhere": box(`width:390px;height:200px;overflow:hidden;background:${G}`, over(`left:-765px;top:0;width:1920px;height:200px;background:${G};opacity:.97`) + word("left:20px;top:60px"), "part"), "a middle between two colours, cut by the window": box("width:390px;height:200px;overflow:hidden", over("left:-765px;top:0;width:1920px;height:200px;background:linear-gradient(90deg, rgb(0, 0, 0), 45%, rgb(0, 200, 120))") + word("left:20px;top:60px"), "part"),
       "what is nearly as dense as it can be": box("width:300px;height:80px;background:#fff", over("left:20px;top:10px;width:200px;height:60px;background:#000;opacity:.985"), "part"),
       "words that stand out of a band": box("width:390px;height:200px;overflow:hidden;background:#fff", over("left:10px;top:0;width:1920px;height:200px;background:#123456") + word("left:0;top:60px;color:#e5484d"), "part"),
@@ -94,7 +97,7 @@ describe("a page of a phone", () => {
     if (!browser) return ctx.skip(); /* one file with Hangul and no Latin, one with Latin and no Hangul */ const file = (n: number) => readFileSync(resolve(__dirname, `../public/fonts/wanted-sans/WantedSansVariable.split.${n}.woff2`)), rule = (family: string, weight: number, name: string) => `@font-face{font-family:"${family}";font-weight:${weight};src:url("https://made-up.example/${name}.woff2")}`, context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const local = { machine: expect.any(String) }, cases: [string, string, number, string, object[]][] = [
       ["a", "Serif That Nobody Has, Arial, Ko", 400, "Go", [local]], ["b", "Arial, Ko", 400, "가나", [{ face: "Ko" }]], ["c", "Arial, Ko", 400, "Go가나", [{ face: "Ko" }, local]], ["d", "Ko, serif", 400, "Go", [local]], ["e", "La, Ko", 400, "가나", [{ unknown: NAMED }]], /* two files that call themselves the same */
-      ["f", "Alias, Ko", 400, "다라", [{ face: "Alias" }]], ["g", "Twin, Ko", 400, "다라", [{ unknown: NAMED }]], ["h", "Lost, serif", 400, "가나", [local]], ["i", "Lost, serif", 700, "가나", [{ face: "Lost" }]], ["j", "ko", 400, "다라", [{ face: "ko" }]],
+      ["f", "Alias, Ko", 400, "다라", [{ unknown: NAMED }]], ["g", "Twin, Ko", 400, "다라", [{ unknown: NAMED }]], ["h", "Lost, serif", 400, "가나", [local]], ["i", "Lost, serif", 700, "가나", [{ face: "Lost" }]], ["j", "ko", 400, "다라", [{ face: "ko" }]],
     ];
     try {
       const on = await context.newPage(); await on.route("**/*.woff2", (route: Any) => { const name = route.request().url().split("/").at(-1); return name.startsWith("missing") ? route.fulfill({ status: 404, body: "" }) : route.fulfill({ body: file(name.startsWith("la") ? 90 : 88), contentType: "font/woff2", headers: { "access-control-allow-origin": "*" } }); });
@@ -102,9 +105,8 @@ describe("a page of a phone", () => {
       const session = await context.newCDPSession(on), faces = await facesOn(on, session), { els } = await painted(on); await wornOn(session, els, faces); const of = (id: string) => els.find((e) => e.attrs.id === id)!, said = (texts: Any[]) => texts.flatMap((t) => t.worn.map(({ n, ...of }: Any) => of));
       for (const [id, stack, , words, want] of cases) expect(said(of(id).texts), `${stack}: ${words}`).toEqual(expect.arrayContaining(want)); for (const [id, , , , want] of cases) expect(said(of(id).texts)).toHaveLength(want.length);
       /* each text for itself: what stands beside it, and what CSS puts before it */ expect(said(of("k").texts)).toEqual([local]); expect(said(els.find((e) => e.name === "b")!.texts)).toEqual([{ face: "Ko" }]); expect(said(els.find((e) => e.pseudo === "before")!.texts)).toEqual([{ face: "Ko" }]);
-      /* a step has the letters of all its texts, and a part its own */ expect(treeOf(of("b"), of("b").vis)!.text).toMatchObject({ worn: [{ face: "Ko", n: 2 }] }); const step = readTexts(els).find((t: Any) => t.family === "Arial, Ko")! as Any; expect(step.worn).toEqual(expect.arrayContaining([{ face: "Ko", n: 4 }, { ...local, n: 2 }])); expect(step.n).toBe(2);
-      /* asked for by themselves: the words of a control, and no others */ const letters = readLetters(els) as Any[]; expect(letters.filter((l) => l.words)).toEqual([{ words: "다라", family: "Arial, Ko", size: 16, weight: 400, line: 20, track: 0, n: 1, worn: [{ face: "Ko", n: 2 }] }]); expect(letters.find((l) => !l.words && l.family === "Arial, Ko" && l.line === "normal")).toMatchObject({ n: 2, worn: expect.arrayContaining([{ face: "Ko", n: 4 }]) });
-      expect(wornIn("Arial, Ko", { faces } as Any, { worn: (treeOf(of("b"), of("b").vis) as Any).text.worn, weight: 400 })).toEqual({ face: "Ko", at: 1 }); expect(wornIn("Ko, serif", { faces } as Any, { worn: of("d").texts[0].worn, weight: 400 })).toHaveProperty("why");
+      /* a step has the letters of all its texts */ const step = readTexts(els).find((t: Any) => t.family === "Arial, Ko")! as Any; expect(step.worn).toEqual(expect.arrayContaining([{ face: "Ko", n: 4 }, { ...local, n: 2 }])); expect(step.n).toBe(2);
+      const inFace = (family: string) => wornFace({ d: { texts: readTexts(els) } } as Any, readTexts(els).find((t: Any) => t.family === family) as Any) as Any; expect(inFace("ko")).toMatchObject({ face: "ko" }); for (const mixed of ["Arial, Ko", "Ko, serif", "Alias, Ko"]) expect(inFace(mixed), mixed).toHaveProperty("why");
     } finally { await context.close(); }
   }, 30_000);
   it("had loaded the faces its rules name, each with its weight and its file, and none that only a rule names", async (ctx) => {

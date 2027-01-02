@@ -20,7 +20,7 @@ import { drawMarks } from "./marks.mjs";
 import { WEB } from "./page-model.mjs";
 import { sourceOf, wordless } from "./write.mjs";
 import { dayOf } from "./day.mjs";
-import { refusedBefore } from "./visits.mjs";
+import { refusedAt } from "./visits.mjs";
 
 const MOST = 8192, MANY = 34, OWN = 12, round = (n) => Math.round(n * 10) / 10, pct = (n) => (n >= 0.0995 ? `${Math.round(n * 100)}%` : `${round(n * 100)}%`), fold = (map, key, make) => map.get(key) ?? map.set(key, make()).get(key);
 export const hashOf = (file) => createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 16);
@@ -28,30 +28,17 @@ export const hashOf = (file) => createHash("sha256").update(readFileSync(file)).
 export function screensOf(home) {
   const plan = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8"));
   const screens = plan.surfaces.map((s) => {
-    const shut = refusedBefore(home, s); if (shut) throw new Error(`${s.id}: ${shut.why}`); const tried = join(home, "sweep", s.id, "tried.json"), then = existsSync(tried) ? JSON.parse(readFileSync(tried, "utf8")) : null;
-    const file = join(home, "sweep", s.id, "sweep.json"), d = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { failed: "there is no reading of it" }; if (d.failed) throw new Error(`${s.id} was not read, take it out of the plan or read it again: ${d.failed}`);
+    const tried = join(home, "sweep", s.id, "tried.json"), then = existsSync(tried) ? JSON.parse(readFileSync(tried, "utf8")) : null;
+    const file = join(home, "sweep", s.id, "sweep.json"), d = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { failed: "there is no reading of it" }; const told = join(home, "worn", `${s.id}.json`), letters = existsSync(told) ? JSON.parse(readFileSync(told, "utf8")) : null, shut = refusedAt(s.url, d.url, letters?.url); if (shut) throw new Error(`${s.id}: ${shut}`); if (d.failed ?? d.refused) throw new Error(`${s.id} was not read, take it out of the plan or read it again: ${d.failed ?? d.refused}`);
     // A sweep stands for the page its plan asked for, and for no other that had its name before. One that does not say what it was asked for is not believed: the plan of today is no evidence of it.
     const { viewport } = d, differs = [!d.kind && "its sweep does not say what kind of page it is", d.asked !== s.url && `its sweep asked for ${d.asked}`, d.press !== s.press && `its sweep pressed ${d.press ? `"${d.press}"` : "nothing"}`, d.kind && viewport !== (s.viewport ?? "phone") && `its sweep is of a ${viewport} page`, d.kind && d.kind !== (s.kind ?? "product") && `its sweep is of a ${d.kind} page`].filter(Boolean);
-    /* which faces its letters are in, when that was asked later (worn.mjs) */ const told = join(home, "worn", `${s.id}.json`), letters = existsSync(told) ? JSON.parse(readFileSync(told, "utf8")) : null; if (letters && (letters.asked !== s.url || letters.viewport !== viewport)) differs.push(`${told} is of ${letters.asked} (${letters.viewport})`);
+    /* which faces its letters are in, when that was asked later (worn.mjs) */ if (letters && (letters.asked !== s.url || letters.viewport !== viewport)) differs.push(`${told} is of ${letters.asked} (${letters.viewport})`);
     return { ...s, viewport, kind: s.kind ?? "product", final: d.url, d, letters, hash: hashOf(file), again: then && `${s.id} was asked again on ${dayOf(then.read)}, and that failed: ${then.failed}`, problem: differs.length ? `${s.id}: ${differs.join(", ")}; sweep it again` : null };
   });
   return { plan, screens };
 }
 /** What a page was when it was looked at: a reading holds for these addresses, as the browser showed them in the end, and no others. */
 export const pagesOf = (screens) => Object.fromEntries(screens.map((s) => [s.id, { asked: s.url, url: s.final, viewport: s.viewport, kind: s.kind, ...(s.press ? { press: s.press } : {}) }]));
-
-const weightIn = (w) => ({ normal: 400, bold: 700 })[w] ?? (/^\d+(?:\.\d+)?$/.test(w) && +w >= 1 && +w <= 1000 ? +w : null);
-/**
- * The faces a page had loaded: { family, weight, files, sure }. A sweep from before 3 January 2027 has name and weight in one string.
- * "Face 400" and "Face 1451 400" are one thing each: 1451 is no weight. "Face 95 900" is Face from 95 to 900, or a face called
- * "Face 95": nothing that was written down says which, so neither is sure.
- */
-export function loadedFaces(d) {
-  if (d.faces) return d.faces.map((f) => ({ ...f, sure: true }));
-  return (d.loaded ?? []).flatMap((said) => { const words = said.split(" "), of = (n, sure) => ({ family: words.slice(0, -n).join(" "), weight: words.slice(-n).join(" "), files: [], sure }); if (words.length < 2 || !weightIn(words.at(-1))) return []; return words.length > 2 && weightIn(words.at(-2)) ? [of(1, false), of(2, false)] : [of(1, true)]; });
-}
-/** Whether a face declared for these weights, "400", "bold" or "100 900", is one of this weight. */
-export const isFor = (said, weight) => { const [from, to = from] = said.split(" ").map(weightIn).sort((a, b) => a - b); return weight >= from && weight <= to; };
 
 /** Pages of the product itself. One that documents its system gives parts, and nothing else. */
 export const lived = (screens) => screens.filter((s) => s.kind !== "design-system");

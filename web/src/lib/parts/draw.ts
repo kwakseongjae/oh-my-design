@@ -15,8 +15,6 @@ export interface PartLook {
   colors: Record<string, unknown>;
   /** The file's steps, each with a `fontFamily` that is a ready CSS list. */
   typography: Record<string, unknown>;
-  /** How heavy the letters of a face are that is registered at 400, by its name: for another that is drawn in its place. */
-  weights?: Record<string, number>;
   /** For a text whose size is not one of the steps: a ready CSS list too. */
   face: string;
   ko: boolean;
