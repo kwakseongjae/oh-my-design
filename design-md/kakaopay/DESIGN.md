@@ -288,7 +288,7 @@ components:
     size: 281.3px x 66px
     typography: 20px / 700 / Pretendard
     pressed: scale 0.95
-    use: 'The same button on the yellow section of the page for online shops on a desktop: near-black with white words. Under the pointer and pressed it behaves in the same way, and picked with the keyboard no change was read.'
+    use: 'The same button on the yellow section of the page for online shops on a desktop: near-black with white words. Under the pointer the same dark veil lies over it and hardly shows on the near-black ground; pressed, it shrinks in the same way. Picked with the keyboard, no change was read.'
 fonts:
   roles:
     sans: Noto Sans KR
@@ -306,8 +306,8 @@ Kakao Pay is the payment and finance service of the Kakao group. The pages read 
 
 - In the partner centre yellow is the ground of the button that starts something, with near-black words; on a yellow section the button is black with white words.
 - Pressed, the large buttons of the partner centre shrink a little in place.
-- Titles are heavy and very large on a desktop and about half as large on a phone; the text below them is near-black let through, so it reads as grey.
-- Cards have no edge: a pale grey ground and very wide corners set them off from the white page.
+- The titles of the partner centre are heavy and very large on a desktop and about half as large on a phone; the text below them is near-black let through, so it reads as grey.
+- The step cards of the partner centre have no edge: a pale grey ground and very wide corners set them off from the white page.
 - The articles of the card lab bring the colour: small solid drawings on violet, pink, green or blue.
 
 This is our reading of the screens, not the company's own words.
@@ -473,7 +473,7 @@ Home feature images and payment-page screens are PNG and JPG files from `t1.kaka
 
 ## Elevation & Depth
 
-On kakaopay.com every element captured on 30 September 2026 computes `box-shadow: none`. Depth comes from colour: translucent dark controls over video, a pale `#eff2f4` band behind white cards, and light `#dfdfdf` text on the brand-page history section. Elsewhere a shadow was read on 2 January 2027: the search field of the help centre for shops has a long, pale one.
+On kakaopay.com every element captured on 30 September 2026 computes `box-shadow: none`. Depth comes from colour: translucent dark controls over video, a pale `#eff2f4` band behind white cards, and light `#dfdfdf` text on the brand-page history section. Elsewhere shadows were read on a desktop on 2 January 2027: a long, pale one under the search field of the help centre for shops, and a soft one under some cards of the card lab.
 
 ### Values kept in prose
 
@@ -521,7 +521,7 @@ Under the first title of the page for shop owners on a desktop: a wide yellow ro
 
 ### Black button on a yellow section
 
-The same button on the yellow section of the page for online shops on a desktop: near-black with white words. Under the pointer and pressed it behaves in the same way, and picked with the keyboard no change was read.
+The same button on the yellow section of the page for online shops on a desktop: near-black with white words. Under the pointer the same dark veil lies over it and hardly shows on the near-black ground; pressed, it shrinks in the same way. Picked with the keyboard, no change was read.
 
 - part: 281.3px × 66px · content in the middle · row · fill ink · corner 32px
   - text "온라인 가맹점 시작하기": start-button · canvas

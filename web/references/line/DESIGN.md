@@ -333,7 +333,7 @@ components:
     hover: 'bg #06c755, fg #ffffff'
     pressed: 'bg #06c755, fg #ffffff'
     focus: outline 1px solid, offset 1px
-    use: The same button the other way round, on a green section of the same page. Under the pointer and pressed it turns green with white words, which roll up in the same way; its edge stays white. Picked with the keyboard, its ring is white.
+    use: The same button the other way round, on a green section of the same page. Under the pointer and pressed it turns green with white words, which roll up in the same way; its edge stays white. Picked with the keyboard, a thin ring in the green of the section stands around it and hardly shows.
 fonts:
   roles:
     sans: System
@@ -527,12 +527,12 @@ fonts:
 
 LINE Green on white and pale grey, with round, heavy letters for the titles.
 
-LINE is a messenger with many services around it. Its site, line.me, opens on a photograph with a very large white headline and lists the services further down as white cards on pale grey. The help centre sets bold black questions between thin grey lines, and green marks its titles and its one large button. Creators Market, where people sell stickers they made, is the playful one: cartoon characters float around the first headline and green fills whole sections. The screens of the messenger itself were not read; the values this file gives for them come from the design system that LINE publishes.
+LINE is a messenger with many services around it. Its site, line.me, opens on a photograph with a very large white headline and lists the services further down, on a desktop as white cards on pale grey. The help centre sets bold black questions between thin grey lines, and green marks its titles and its one large button. Creators Market, where people sell stickers they made, is the playful one: cartoon characters float around the first headline and green fills whole sections. The screens of the messenger itself were not read; the values this file gives for them come from the design system that LINE publishes.
 
 - On a desktop the large buttons of Creators Market trade their two colours under the pointer: green with white words turns white with green words, and the white one turns green.
 - line.me uses a darker green than LINE Green for the chosen filter and for the short leads of its services; the help centre and Creators Market use LINE Green itself.
 - The round face LINE Seed is in the large headlines of line.me and in the texts of Creators Market, while the help centre keeps it for its own name in the top bar and sets the rest in the face of the device.
-- The service cards of line.me have small corners and a soft shadow below them; the panels of the help centre and of Creators Market have wider corners and a thin edge.
+- On a desktop the service cards of line.me have small corners and a soft shadow below them; the panels of the help centre and of Creators Market have wider corners and a thin edge.
 
 This is our reading of the screens, not the company's own words.
 
@@ -750,7 +750,7 @@ No canonical CSS breakpoints were published in the inspected Messenger documents
 
 ## Elevation & Depth
 
-The public and documentation surfaces read in July 2026 were mostly flat, with `box-shadow: none`. The service cards of line.me, read on 2 January 2027, have a soft shadow below them. Component hierarchy is otherwise expressed through color, borders, scrims, fixed placement, and content order.
+The public and documentation surfaces read in July 2026 were mostly flat, with `box-shadow: none`. The service cards of line.me, read on a desktop on 2 January 2027, have a soft shadow below them. Component hierarchy is otherwise expressed through color, borders, scrims, fixed placement, and content order.
 
 A popup is elevated semantically in front of app content using a scrim. Sticky buttons sit above scrolling content but below dialogs and sheets. No reusable shadow value was published or reliably extracted, so the canonical shadow token remains `none` rather than an invented modal shadow.
 
@@ -841,7 +841,7 @@ On a desktop, under the first headline: a wide round button with the words in th
 
 ### White button of Creators Market
 
-The same button the other way round, on a green section of the same page. Under the pointer and pressed it turns green with white words, which roll up in the same way; its edge stays white. Picked with the keyboard, its ring is white.
+The same button the other way round, on a green section of the same page. Under the pointer and pressed it turns green with white words, which roll up in the same way; its edge stays white. Picked with the keyboard, a thin ring in the green of the section stands around it and hardly shows.
 
 - part: 320px × 60px · pad 17.5px 24px 14.5px 130px · pushed apart · row · fill canvas · line 2px solid canvas · corner round
   - text "이용 방법": market-button · primary
