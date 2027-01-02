@@ -2,9 +2,9 @@
   "schema_version": 3,
   "generated_at": "2026-12-28",
   "note": "Brand-logo SVG collection. Each record cites its SOURCE LIBRARY/official-doc + license (provenance). simpleicons-cdn = hotlinked CC0; stored = web/public/brand-svg/<id>/; none = source-only (no open-library SVG yet). Web-only; not shipped in npm.",
-  "count": 91,
+  "count": 93,
   "counts": {
-    "available": 90,
+    "available": 92,
     "source_only": 1
   },
   "records": [
@@ -2351,11 +2351,53 @@
       "license_url": "https://about.google/brand-resource-center/guidance/",
       "license_note": "Google's brand guidance lets anyone name it in plain text, and use its logo without a request only for teaching, school projects and earned badges. Other uses need a request, so no file is kept (read 2026-12-28).",
       "variants": {}
+    },
+    {
+      "id": "duolingo",
+      "name": "Duolingo",
+      "country": "US",
+      "status": "available",
+      "risk_tier": "med",
+      "variants": {
+        "combined": {
+          "ref": "brand-svg/duolingo/combined.svg",
+          "width": 179,
+          "height": 42,
+          "source": "Official site (www.duolingo.com), top bar",
+          "source_url": "https://www.duolingo.com/",
+          "license": "brand-asset-official",
+          "license_url": "https://www.duolingo.com/",
+          "usage_note": "회사 사이트 상단 바의 파일, 2027-01-02에 받음 · 식별용",
+          "source_tier": "official"
+        }
+      },
+      "default_variant": "combined"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "country": "US",
+      "status": "available",
+      "risk_tier": "med",
+      "variants": {
+        "combined": {
+          "ref": "brand-svg/claude/combined.svg",
+          "width": 573,
+          "height": 125,
+          "source": "Official site (claude.com), top bar",
+          "source_url": "https://claude.com/",
+          "license": "brand-asset-official",
+          "license_url": "https://claude.com/",
+          "usage_note": "회사 사이트 상단 바의 그림, 2027-01-02에 받음 · 그 자리의 글자색 #141413을 그대로 적음 · 식별용",
+          "source_tier": "official"
+        }
+      },
+      "default_variant": "combined"
     }
   ],
   "source_breakdown": {
     "unit": "variants",
-    "official": 93,
+    "official": 95,
     "Wikimedia Commons": 17
   }
 }
