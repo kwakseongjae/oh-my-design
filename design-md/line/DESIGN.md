@@ -678,11 +678,12 @@ LINE warns that Japanese and Thai run longer than English, so leave room when a 
 
 ### Measured on the web
 
-Read 2026-12-29 at 1440px. On 2 January 2027 the first headline of the Korean page, in a window of 1440×1000, stood at 140px; its style asks for the weight 400, but the page loads the bold file of the face alone, so its letters are heavy.
+Read 2026-12-29 at 1440px, the first headline on 2 January 2027 in a window of 1440×1000. The Korean page writes Life on LINE twice: first in white over the photograph, at 140px, and after it in the page as a dark heading at 70px. The step `marketing-hero` is the dark heading, not the first headline. On 2 January 2027 the dark one was in the page with the size, weight and colour it had in July 2026, but it stood in none of our pictures of the page. The style of the first headline asks for the weight 400, while the page loads the bold file of the face alone, so its letters are heavy.
 
 | Role | Surface | Face | Size | Weight | Line height | Tracking |
 |---|---|---|---:|---:|---:|---:|
-| First headline | line.me | LINE Seed | 70px | 700 | normal | normal |
+| First headline, white over the photograph | line.me | LINE Seed | 140px | 400 | normal | normal |
+| Dark heading Life on LINE, `marketing-hero` | line.me | LINE Seed | 70px | 700 | normal | normal |
 | Service headline | line.me | LINE Seed | 60px | 700 | 80px | normal |
 | Service title | line.me | Arial | 40px | 700 | 48px | normal |
 | Product name | line.me | Arial | 22px | 700 | 26px | normal |
@@ -1081,7 +1082,7 @@ Official examples include “Keep it short,” “Buttons are the user's voice,�
 - “Build a LINE popup with content, optional area, mandatory dismissal path, action area, and scrim. Keep affirmative action right or above dismissive action and allow only one popup.”
 - “Build a LINE tab row with selected, unselected, and pressed states. Use a green selected indicator and enable horizontal scroll when localized labels do not fit.”
 
-Treat the public 70px LINESeed headline as marketing typography. Do not transfer it into Messenger product screens.
+Treat the two LINE Seed headlines of line.me, the first one at 140px and the dark one at 70px (`marketing-hero`), as marketing typography. Do not transfer them into Messenger product screens.
 
 ## Governance
 
